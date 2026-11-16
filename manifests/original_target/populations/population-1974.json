@@ -4,8 +4,8 @@
     "id": "population-1974",
     "inventory_sha256": "05b8636cbafaea9f5c7c39b1a3a4490abea3415b0a1e0158291722e3d02725ef",
     "gaps_sha256": "1483ab260e98d0a0f9bdcaa41b2e59e985f8fb5f586e40c15b1b601be6139f8c",
-    "historical_population_sha256": "88f396c698846026c01a2722be96b7b856ace4494843be16d579e0fd446941f7",
-    "historical_acceptance_sha256": "15f837a305e443b86607fcb01175bf03f5cc75acdb5a100c65303bf815c79a38"
+    "historical_population_sha256": "ee8301c605e7a57b434c3deabb9535b3b17ae3229d709171ddf82696c91427ef",
+    "historical_acceptance_sha256": "114f9a4cc450610925091b94df471de4b269d8742fa7358bff5b9bb058912064"
   },
   "references": {
     "??8UnknownStreamPtr@@": 4805072,
@@ -614,7 +614,7 @@
     "?FUN_004cde90@": 5037712,
     "_Session_00a3d298": 10736280,
     "?FUN_0051c5b0@": 5359024,
-    "?FUN_006f64b0@": 7300272,
+    "?unknown_beacon_key_006f64b0@": 7300272,
     "_MapCellStride_0084e804": 8710148,
     "_map_generation_cells_00a70a24": 10947108,
     "?FUN_00581870@": 5773424,
@@ -2023,7 +2023,7 @@
     "?ID@?$DynamicVectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6999296,
     "?Detach@TeamClass@@UAEXPAVAbstractClass@@_N@Z": 7050640,
     "?ID@?$VectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEHABV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z": 7079408,
-    "?FUN_006f8a00@seed_006f8a00@@YIXH@Z": 7309824,
+    "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z": 7309824,
     "?Unknown_006F8A20@@YIXPAVBuildingClass@@@Z": 7309856,
     "?ID@?$VectorClass@E@@UAEHPBE@Z": 7402864,
     "?ID@?$DynamicVectorClass@UWaypointClass@@@@UAEHPBUWaypointClass@@@Z": 7492368,

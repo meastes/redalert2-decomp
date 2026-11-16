@@ -596,33 +596,23 @@ void Unknown_006F9D90()
 }
 
 
-// 0x006f9f80: function not yet identified
-//
-// Body: 44 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: bool FUN_006f9f80(void)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to
-// match the original; edit freely, this file is no longer regenerated.
+// int unknown_language_check_006f9f80() (0x006F9F80): true when the current language's table entry
+// (0x007F8CF0, +0x0C) has no string or its string equals the one at 0x007F8E34 (stricmp; no callers).
 
 namespace seed_006f9f80 {
 
 extern unsigned int  stricmp_00781f20(unsigned char *first_buffer, unsigned char *second_buffer);
-extern "C" unsigned int DAT_007f8da0;
-extern "C" unsigned int DAT_007f8e34;
+extern "C" unsigned int unknown_text_7f8e34;
 
-int  FUN_006f9f80(void)
+int  unknown_language_check_006f9f80(void)
 {
     int entry_or_comparison_result;
 
-    entry_or_comparison_result = (int)(*(int *)(DAT_007f8da0 * 0x10 + 0x7f8cfc));
+    entry_or_comparison_result = (int)(*(int *)(unknown_language_7f8da0 * 0x10 + 0x7f8cfc));
     if (entry_or_comparison_result == 0) {
         return true;
     }
-    entry_or_comparison_result = (int)(stricmp_00781f20((unsigned char *)(entry_or_comparison_result), (unsigned char *)(&DAT_007f8e34)));
+    entry_or_comparison_result = (int)(stricmp_00781f20((unsigned char *)(entry_or_comparison_result), (unsigned char *)(&unknown_text_7f8e34)));
     return entry_or_comparison_result == 0;
 }
 
@@ -653,45 +643,26 @@ void __fastcall Set_Text_Option_006f9fb0(int value)
 }
 
 
-// 0x006fa010: function not yet identified
-//
-// Body: 6 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: undefined4 FUN_006fa010(void)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// unsigned int Get_Text_Option_006fa010() (0x006FA010): returns the text option at 0x00AD0450
+// (set by Set_Text_Option_006f9fb0; no callers).
 
 namespace seed_006fa010 {
 
-extern "C" unsigned int DAT_00ad0450;
-
-unsigned int  FUN_006fa010(void)
+unsigned int  Get_Text_Option_006fa010(void)
 {
-    return DAT_00ad0450;
+    return unknown_text_option_ad0450;
 }
 
 }  // namespace seed_006fa010
 
 
-// 0x006fa020: function not yet identified
-//
-// Body: 6 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: undefined4 FUN_006fa020(void)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// unsigned int unknown_get_allow_text_006fa020() (0x006FA020): returns the flag at 0x007F8CE8 (no callers).
 
 namespace seed_006fa020 {
 
-extern "C" unsigned int DAT_007f8ce8;
-
-unsigned int  FUN_006fa020(void)
+unsigned int  unknown_get_allow_text_006fa020(void)
 {
-    return DAT_007f8ce8;
+    return unknown_allow_text_7f8ce8;
 }
 
 }  // namespace seed_006fa020

@@ -4,8 +4,8 @@
     "id": "population-3050",
     "inventory_sha256": "9beab8513dd053e35fe7193292a02a850206abd6c1f9266ee507ebd8c66f6218",
     "gaps_sha256": "f3fc4f5809587122462251532e8b7751a3da499179cedf49c6020ab784b43ef6",
-    "historical_population_sha256": "3307f4d99dc0396626e76d0822fc94d30e91a96c9c71d3df24e0a902af35ed94",
-    "historical_acceptance_sha256": "66e8ec5a43ef048e38028de57f540c3610950dca41e026f4d97b6a7c0d9cd13b"
+    "historical_population_sha256": "c689ea7c6d20e8989b2dfe9697b441a9a046a3420f8504482ae07dbeb9ee4ada",
+    "historical_acceptance_sha256": "3aa0e6d0a184f9ea7a5e0188f72b086254db19af3106bf9a6f1bf170eeeed81e"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1121,7 +1121,7 @@
     "?unknown_slot2@SimpleDialogControl@OwnerDraw@@UAE_NXZ": 6295920,
     "?Is_Inactive@ParticleSystemClass@@UBE_NXZ": 6343792,
     "?Techno_Type_Class@TechnoClass@@UAEPAVTechnoTypeClass@@XZ": 7082688,
-    "?FUN_006f8a00@seed_006f8a00@@YIXH@Z": 7309824,
+    "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z": 7309824,
     "?FUN_006f8a20@seed_006f8a20@@YIXH@Z": 7309856,
     "?In_Which_Layer@VeinholeMonsterClass@@UBEHXZ": 7415584,
     "?unknown_18@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525008,

@@ -4,8 +4,8 @@
     "id": "population-3714",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "b44157571596e452147ae6f71cb62d499937760da8572a21541297f7c3fc0321",
-    "historical_acceptance_sha256": "aebd3a4990040d9f0ce4845efc566e209ec14f933fc5c93e890468adc3cb0a74"
+    "historical_population_sha256": "32af2beac8ed64306156500410f4fd84d33ff72b834c32686fbbca124bff9e95",
+    "historical_acceptance_sha256": "e709f4569083abe0747e6634d3e5b88b336192eede8086ca686b50d200b0c794"
   },
   "references": {
     "__strupr": 7954916,
@@ -2552,7 +2552,7 @@
     "?unknown_slot2@SimpleDialogControl@OwnerDraw@@UAE_NXZ": 6295920,
     "?Is_Inactive@ParticleSystemClass@@UBE_NXZ": 6343792,
     "?Techno_Type_Class@TechnoClass@@UAEPAVTechnoTypeClass@@XZ": 7082688,
-    "?FUN_006f8a00@seed_006f8a00@@YIXH@Z": 7309824,
+    "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z": 7309824,
     "?FUN_006f8a20@seed_006f8a20@@YIXH@Z": 7309856,
     "?In_Which_Layer@VeinholeMonsterClass@@UBEHXZ": 7415584,
     "?Init_Ports@UDPInterfaceClass@@UAE_NXZ": 7784144,
@@ -6911,7 +6911,7 @@
     "?FUN_006f76b0@": 7304880,
     "_DAT_00ac1334": 11277108,
     "_DAT_00ac1338": 11277112,
-    "?FUN_006f8a00@": 7309824,
+    "?unknown_file_pending_building_006f8a00@": 7309824,
     "?FUN_006f8a20@": 7309856,
     "?FUN_006fa0c0@": 7315648,
     "?UnitClass_Is_Immobilized@": 7381568,

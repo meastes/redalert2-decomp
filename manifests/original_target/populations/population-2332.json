@@ -4,8 +4,8 @@
     "id": "population-2332",
     "inventory_sha256": "76cc31bf2121336622675c652515b2450ff2311f3d67e038eecacdf30bb105dc",
     "gaps_sha256": "7073f14aea03992e6b55d6f6168945149e7932a55137855bd291b5e4fd7f09c5",
-    "historical_population_sha256": "5ff903f3c28b60e21b5180251e2b72a93f0e2da5d3f47714599f752b346c5c18",
-    "historical_acceptance_sha256": "398fbc5cea690902b752f83ec08c000d809bc3a0833d7f679ed2c53b81c1f6c9",
+    "historical_population_sha256": "7c7f85693af18052b85ee1562b6be1f710316447746dcd4ea98f2d58bab2253f",
+    "historical_acceptance_sha256": "a980dc25bc77408c7d78dc3211d875a4a6946986931fc02603f565af4d28bc4b",
     "separate_units": true
   },
   "references": {
@@ -6198,7 +6198,7 @@
     "?Turn_Off@ToggleClass@@QAEXXZ": 7254384,
     "?Enable@TriggerClass@@QAEXXZ": 7265120,
     "?Is_Sidebar_Art_Loaded@@YI_NXZ": 7292304,
-    "?FUN_006f8a00@seed_006f8a00@@YIXH@Z": 7309824,
+    "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z": 7309824,
     "?Unknown_006F8A20@@YIXPAVBuildingClass@@@Z": 7309856,
     "?Get_Value@FlagGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z": 7506000,
     "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHABUCentroid@WorldDominationTour@@@Z": 7518288,

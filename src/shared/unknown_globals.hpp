@@ -600,7 +600,7 @@ void __fastcall Unknown_0063C790();
 
 // Forgets a building pending placement (0x006F8A20; seed name FUN_006f8a20).
 void __fastcall Unknown_006F8A20(BuildingClass *building);
-// Pending placement of a completed building (0x006F8A00; seed FUN_006f8a00).
+// Pending placement of a completed building (0x006F8A00; uicmnds.cpp defines it as unknown_file_pending_building_006f8a00).
 void __fastcall Unknown_006F8A00(BuildingClass *building);
 // An empty scenario writer (0x00668EA0; Write_Scenario_INI calls it like the task
 // force and team type writers, with the INI and 0).
