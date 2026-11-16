@@ -182,10 +182,14 @@ def main():
                            bravo_out, re.M):
         print('lan-ios-sim: Bravo %s' % line)
     if not a.no_backgrounds:
-        for want in ('host: background (network game: the game runs on', 'host: foreground (network game ran on)',
-                     'left the network game, holding'):
+        for want in ('host: background (network game: the game runs on', 'host: foreground (network game ran on)'):
             if want not in bravo_out:
                 problems.append('Bravo: no "%s"' % want)
+        # The final background: Bravo leaves when its background time runs low, or (the Simulator
+        # gives an app launched from simctl unlimited background time: no estimate is logged) plays
+        # on in the background to Alpha's end, in step.
+        if 'left the network game, holding' not in bravo_out and len(both) < a.frames - 100:
+            problems.append('Bravo neither left the game nor played on to its end in the background')
     hits = re.findall(r'^harness-shoot #\d+ #(\d+)$', alpha.out + '\n' + bravo_out, re.M)
     print('lan-ios-sim: shots ordered at %s' % hits)
     if problems:
