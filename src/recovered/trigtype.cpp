@@ -148,7 +148,7 @@ TriggerTypeClass::TriggerTypeClass(char const *name) :
 
 TriggerTypeClass::~TriggerTypeClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     TriggerTypes.Delete(this);
     TActionClass *action = FirstAction;
     while (action != 0) {

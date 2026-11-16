@@ -4113,7 +4113,7 @@ bool FootClass::unknown_slot224(int source)
             tilt *= 1.0 / 2147483646.0;
             unknown_28c = (float)(tilt * 0.1);
         }
-        Unknown_006ECB90(this, false);
+        Detach_This_From_All(this, false);
         return true;
     }
     return false;

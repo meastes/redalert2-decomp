@@ -423,7 +423,7 @@ BuildingClass::~BuildingClass()
         delete unknown_4e8;
         unknown_4e8 = 0;
     }
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Limbo();
     unknown_BuildingClass_list_00a40af8.Delete(this);
     DestroyNthAnim(-2);

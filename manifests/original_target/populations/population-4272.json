@@ -4,8 +4,8 @@
     "id": "population-4272",
     "inventory_sha256": "31a287778a1711b1b922bec2102bbd08ce3fbd92555c3559bf3ae73ff2ac2a65",
     "gaps_sha256": "640459b5d6fcc79d78771a65e5936f588e188f7a050a7d5302b5267b602843db",
-    "historical_population_sha256": "c723f037c83aaa233d3c773183b27d0bf80ba891e5729c826395e6d3bd750306",
-    "historical_acceptance_sha256": "2ad686968c59336ee78561be50c3dd8ec928c9dac022deabdc68e515327a6294"
+    "historical_population_sha256": "8075a100a886f9f6f0fbf9a989e4004db327a9ec3d36d5adf14598692f82a240",
+    "historical_acceptance_sha256": "529ca86cfd6ed7a9e77e77696099e7cbe4c80a72d2b6d3ec83fbc7a1a05d7921"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2020,7 +2020,7 @@
     "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": 10691224,
     "?SuperWeaponTypes@@3V?$DynamicVectorClass@PAVSuperWeaponTypeClass@@@@A": 10748728,
     "?unknown_rules_839848@@3PAUUnknownRules839848@@A": 8624200,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Set_Local_Dimensions@MapClass@@UAEXH@Z": 5544672,
     "?Set_Local_Dimensions@RadarClass@@UAEXH@Z": 6490176,
     "?Load@DisplayClass@@UAEJPAUIStream@@@Z": 4843536,
@@ -7342,7 +7342,6 @@
     "?Get_Mouse_Start@MouseClass@@QBEHH@Z": 5898016,
     "?Get_Mouse_Count@MouseClass@@QBEHH@Z": 5898048,
     "?Cell_To_LocalRect@MapClass@@QAE?AVCell@@ABV2@@Z": 5537584,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??0BombClass@@QAE@XZ": 4414432,
     "?Submit@LogicClass@@UAE_NPAVObjectClass@@_N@Z": 5497648,
     "?Encroach_Fog@DisplayClass@@QAEXXZ": 4836640,

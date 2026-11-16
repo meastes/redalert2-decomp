@@ -4,8 +4,8 @@
     "id": "population-4195",
     "inventory_sha256": "31d639dbaf9424d5a06d0d3dff0394405aaf49af7f8c2ec587c0c470a7bde64e",
     "gaps_sha256": "c39982183334853b1d09bc43d6f8f5b7a3ee17249bfc4054e8b26a97dfef201c",
-    "historical_population_sha256": "383993f7f80cfba859828c6bf4382d109f7c1f8fa5edddb4d0e2c6878e1de902",
-    "historical_acceptance_sha256": "fe55670d98f6c93c95e078147aa62cc9acae21fd7aaa8216505ecc7e3ad7db2e"
+    "historical_population_sha256": "9a3345363bcf2f17f0b89ccbb6abf7922715da7586aaa42cf96fda8726653634",
+    "historical_acceptance_sha256": "c8291536937f58c3616ed67ff4781b138938cd1309f50e2044889271ede206d5"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3650,7 +3650,7 @@
     "?Init@UnknownAudioController@@QAEXXZ": 4217840,
     "?Load@ObjectClass@@UAGJPAUIStream@@@Z": 6113120,
     "?unknown_game_mode_a3d298@@3HA": 10736280,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?On_Ground@ObjectClass@@UBE_NXZ": 6116320,
     "?In_Air@ObjectClass@@UBE_NXZ": 6116368,
     "??0ObjectTypeClass@@QAE@ABVNoInitClass@@@Z": 6118016,
@@ -7309,7 +7309,6 @@
     "??_7CampaignClass@@6BINoticeSink@@@": 7984764,
     "??_7CampaignClass@@6BINoticeSource@@@": 7984756,
     "??1CampaignClass@@UAE@XZ": 4609280,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??_GCampaignClass@@UAEPAXI@Z": 4610416,
     "??0RadSiteClass@@QAE@XZ": 6517408,
     "??_7RadSiteClass@@6BIPersistStream@@@": 8031184,

@@ -4,8 +4,8 @@
     "id": "population-4456",
     "inventory_sha256": "b74438acc86622b2c05c5a89957495d9f7834c409027a33fcfc9c065b59fad96",
     "gaps_sha256": "53fdc6151831fa25236eebff75bbda80a907aee6e1ee02848bdd7b6b0f6cce5f",
-    "historical_population_sha256": "ef20578f0ca7fadd062bd78a4918b3f77ae5f8b757598d335bcbdb2819028d92",
-    "historical_acceptance_sha256": "e9140486c5e79b993aaa14f77c946732c0086f26871e5b4f609f3bb0e5da1c1b"
+    "historical_population_sha256": "bc54631e0f594d34efeb875b235cfab51902b8b49704eca1d2ce920f8f223e47",
+    "historical_acceptance_sha256": "46fa78bcfa147dfe8fe988fd607d5dfa59fb639174ac067b715050f9c414664e"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2715,7 +2715,7 @@
     "?Init@UnknownAudioController@@QAEXXZ": 4217840,
     "?Swizzle@SwizzleManagerClass@@UAGJPAPAX@Z": 6945568,
     "?unknown_game_mode_a3d298@@3HA": 10736280,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?On_Ground@ObjectClass@@UBE_NXZ": 6116320,
     "?In_Air@ObjectClass@@UBE_NXZ": 6116368,
     "?QueryInterface@GScreenClass@@UAGJABUGUID@@PAPAX@Z": 5114096,
@@ -10752,7 +10752,6 @@
     "?Init_Clear@MapClass@@UAEXXZ": 5538496,
     "?Init_Clear@PowerClass@@UAEXXZ": 6407376,
     "?Init_Clear@RadarClass@@UAEXXZ": 6484576,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Destination@LocomotionClass@@UAG?AUCoordStruct@@XZ": 5494128,
     "?Destination@RocketLocomotionClass@@UAG?AUCoordStruct@@XZ": 6544304,
     "?Destination@MechLocomotionClass@@UAG?AUCoordStruct@@XZ": 5838688,

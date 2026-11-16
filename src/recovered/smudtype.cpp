@@ -153,7 +153,7 @@ SmudgeTypeClass::SmudgeTypeClass(NoInitClass const &noinit) :
 
 SmudgeTypeClass::~SmudgeTypeClass()
 {
-    Unknown_006ECB90((ObjectClass *)(AbstractClass *)this, true);
+    Detach_This_From_All((ObjectClass *)(AbstractClass *)this, true);
     SmudgeTypes.Delete(this);
 }
 

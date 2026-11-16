@@ -211,7 +211,7 @@ InfantryClass::~InfantryClass()
         House->Tracking_Remove(this);
         InfantryClass::Limbo();
     }
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Infantry.Delete(this);
     TargetTracker.Remove_Index(Fetch_ID());
     IsActive = false;

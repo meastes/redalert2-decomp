@@ -4,8 +4,8 @@
     "id": "population-4439",
     "inventory_sha256": "a8e8ee0a982936e3257d5cfc3ff32a19ca6f0afb2e2fb73aada98b68ca26a551",
     "gaps_sha256": "66bb3f0691ffa9509aa5d663dd0354cd3e10bc6fee895ea0ffd704aaf0dbd9fc",
-    "historical_population_sha256": "282de799f302076ebca982715915598111e30cdf5ad52c9c3ecec2be98a98473",
-    "historical_acceptance_sha256": "0bdfa62949aade9adbb47aa29d343e49009b26cec5f9f82803c8d1576d1ffcc3"
+    "historical_population_sha256": "7d8811e5391147d17d3ff4ad1fad495c493012aa3d5674a122b661c3597710c3",
+    "historical_acceptance_sha256": "25d009721f5957f16aa5d2fcf004092942f87bd076f76cfc75914b5d77020440"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -4620,7 +4620,7 @@
     "?Center_Coord@ObjectClass@@UBE?AUCoordStruct@@XZ": 6114880,
     "?Delete_Me@ObjectClass@@UAEXXZ": 6114960,
     "?Disarm@BombClass@@QAEXXZ": 4415408,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Set_Coord@ObjectClass@@UAEXABUCoordStruct@@@Z": 6115776,
     "?Get_Cell_Ptr@ObjectClass@@UAEPAVAbstractClass@@XZ": 6115808,
     "??AMapClass@@QAEAAVCellClass@@ABUCoordStruct@@@Z": 5537792,
@@ -11178,7 +11178,6 @@
     "??0AStarClass@@QAE@XZ": 4358064,
     "??1AStarClass@@QAE@XZ": 4358624,
     "_CLSID_TubeClass": 8002752,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Speech_Clear@@YIXXZ": 7428016,
     "?Speech_Play@@YIXHHH@Z": 7428288,
     "?Update_All_Indexes@TubeClass@@SAXXZ": 7271424,

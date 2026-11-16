@@ -108,7 +108,7 @@ TagTypeClass::TagTypeClass(char const *name) :
 
 TagTypeClass::~TagTypeClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     TriggerTypeClass *trigtype = FirstTrigger;
     FirstTrigger = 0;
     while (trigtype != 0) {

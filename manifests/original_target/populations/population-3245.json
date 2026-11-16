@@ -4,8 +4,8 @@
     "id": "population-3245",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "64cb52bb44006adf89cff5d1ef7154d5c42506e91ebad56ff4979dfe64c70f8a",
-    "historical_acceptance_sha256": "917216dcfaabf1e8ca59ebf6efa1a38aa5646af61efdfa87b9a2e085be2338f7"
+    "historical_population_sha256": "52c9813508833ddf58687d41ab3eb8f49a27ff85b3747d86b1f3dcfb6a1fc60b",
+    "historical_acceptance_sha256": "4a330eb8ec7582e9ebd6ec9aa996d2f983472833d95af37cf1348e4fd3262150"
   },
   "references": {
     "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z": 4239472,
@@ -7498,7 +7498,7 @@
     "??0AbstractTypeClass@@QAE@PBD@Z": 4261248,
     "?Unknown_00405D50@UnknownAudioController@@QAEXXZ": 4218192,
     "?Unknown_00405C10@UnknownAudioController@@QAEXXZ": 4217872,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Sort_Y@ObjectClass@@UBEHXZ": 6116432,
     "?unknown_slot41@ObjectClass@@UBE?AUCoordStruct@@H@Z": 6116592,
     "?Unknown_00405FE0@UnknownAudioController@@QAEXXZ": 4218848,
@@ -7558,7 +7558,6 @@
     "?Get_Mouse_Hotspot@MouseClass@@QBE?AUPoint2D@@H@Z": 5894608,
     "?CanAttackMove@InfantryTypeClass@@UBE_NXZ": 5286304,
     "?CanAttackMove@UnitTypeClass@@UBE_NXZ": 7383280,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??_7TaskForceClass@@6BIPersistStream@@@": 8046752,
     "??_7TaskForceClass@@6BIRTTITypeInfo@@@": 8046724,
     "??_7TaskForceClass@@6BINoticeSink@@@": 8046716,

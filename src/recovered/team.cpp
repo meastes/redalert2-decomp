@@ -194,7 +194,7 @@ TeamClass::~TeamClass()
             Tag = 0;
         }
     }
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     NeuronPtrTracker.Delete(this);
     ObjectPtrTracker.Delete(this);
     AbstractTypePtrTracker.Delete(this);

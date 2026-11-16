@@ -4,8 +4,8 @@
     "id": "population-3661",
     "inventory_sha256": "8d10881ab879567ae7fb70c5798a1f9864f41f6a2754c56d6aa87fc6aa87acdc",
     "gaps_sha256": "77a7ad72046be1995d51daa874b5eced65b2024dcc66f9387ab8c14cdb26e15c",
-    "historical_population_sha256": "0d4aaf713748ea8d73fb25cf6afbfb1f89f51440be66184650b7c8844de7e3ae",
-    "historical_acceptance_sha256": "46c849ce99ba61073ef56866220fd758e9e1ac2ce6f08769c5668a271ef7ff2c"
+    "historical_population_sha256": "d4bfd59243828b546ea2a0f7468a99cc5a09b0ed6beeb42955d48ce25f74ec59",
+    "historical_acceptance_sha256": "2c04cd729c83ff02339218aa56e8387eb6812d628d8ec670ad58f8d732c97a40"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3097,7 +3097,7 @@
     "?Compute_CRC@ObjectClass@@UBEXAAVWWCRCEngine@@@Z": 6114064,
     "?Init@UnknownAudioController@@QAEXXZ": 4217840,
     "?Load@ObjectClass@@UAGJPAUIStream@@@Z": 6113120,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?On_Ground@ObjectClass@@UBE_NXZ": 6116320,
     "?In_Air@ObjectClass@@UBE_NXZ": 6116368,
     "??0ObjectTypeClass@@QAE@ABVNoInitClass@@@Z": 6118016,

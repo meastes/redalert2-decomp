@@ -613,7 +613,7 @@
    "padding_bytes": 6
   },
   {
-   "symbol": "?FUN_0070a240@seed_0070a240@@YIIH@Z",
+   "symbol": "?UnitClass_Is_Immobilized@@YIIH@Z",
    "entry": "0070a240",
    "body_bytes": 27,
    "padding_bytes": 5
@@ -2751,6 +2751,10 @@
    "address": "00463bc0"
   },
   {
+   "symbol": "?IonStormClass_Is_Ion_Storm_Active@@YA_NXZ",
+   "address": "0051fc50"
+  },
+  {
    "symbol": "?Ion_Sensitives_Should_Be_Offline@HouseClass@@QAE_NXZ",
    "address": "0051fc80"
   },
@@ -2803,7 +2807,7 @@
    "address": "004f52f0"
   },
   {
-   "symbol": "?Is_Immobilized_006d8e80@seed_0070a240@@YIIXZ",
+   "symbol": "?Is_Immobilized_006d8e80@@YIIXZ",
    "address": "006d8e80"
   },
   {
@@ -2925,6 +2929,10 @@
   {
    "symbol": "?Not_Underground@ObjectClass@@UBE_NXZ",
    "address": "005d5490"
+  },
+  {
+   "symbol": "?NukeFlash_IsFadingIn@@YA_NXZ",
+   "address": "0051fc60"
   },
   {
    "symbol": "?Occupy_List@ObjectClass@@UAEPBVCell@@H@Z",
@@ -3251,6 +3259,14 @@
    "address": "006c1a70"
   },
   {
+   "symbol": "?UnitClass_Harvester_Load_List@@3QBHB",
+   "address": "007f8f4c"
+  },
+  {
+   "symbol": "?UnitClass_INI_NAME@@3PBDB",
+   "address": "007addc0"
+  },
+  {
    "symbol": "?UnitTypes@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A",
    "address": "00a35d48"
   },
@@ -3305,14 +3321,6 @@
   {
    "symbol": "?Unknown_004F52F0@HouseClass@@QAE_NXZ",
    "address": "004f52f0"
-  },
-  {
-   "symbol": "?Unknown_0051FC50@@YA_NXZ",
-   "address": "0051fc50"
-  },
-  {
-   "symbol": "?Unknown_0051FC60@@YA_NXZ",
-   "address": "0051fc60"
   },
   {
    "symbol": "?Unknown_0054A550@MapClass@@QAEXABUCoordStruct@@HHH@Z",
@@ -3477,10 +3485,6 @@
   {
    "symbol": "?unknown_facing_scale_79b628@@3NB",
    "address": "0079b628"
-  },
-  {
-   "symbol": "?unknown_facings_7f8f4c@@3QBHB",
-   "address": "007f8f4c"
   },
   {
    "symbol": "?unknown_flag_a3d2c1@@3_NA",
@@ -4101,10 +4105,6 @@
   {
    "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
    "address": "004ba410"
-  },
-  {
-   "symbol": "?unknown_units_section_7addc0@@3PBDB",
-   "address": "007addc0"
   },
   {
    "symbol": "?unknown_unload_offset_851a88@@3VCell@@B",

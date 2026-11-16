@@ -226,7 +226,7 @@ IsometricTileClass::IsometricTileClass(int type, Cell const &cell) :
 
 IsometricTileClass::~IsometricTileClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     IsometricTileClass::Limbo();
     Type = 0;
     IsoTiles.Delete(this);

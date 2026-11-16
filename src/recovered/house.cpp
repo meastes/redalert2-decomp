@@ -721,7 +721,7 @@ extern HouseClass *unknown_house_84e894;    // 0x0084E894
 
 HouseClass::~HouseClass()
 {
-    Unknown_006ECB90((ObjectClass *)this, true);
+    Detach_This_From_All((ObjectClass *)this, true);
     Type = 0;
     for (int index = 0; index < 12; index++) {
         delete WaypointPaths[index];

@@ -4,8 +4,8 @@
     "id": "population-3514",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "24f4d56b02ac16334078637ace9f758452c945fb8e413cf1cdc0fb21e30acab0",
-    "historical_acceptance_sha256": "631b59c91e4f9a30565f9c976739eeac2f31d01540f5821c59b09ef0cf77a9ca"
+    "historical_population_sha256": "2c156996234eebc570c9356f0b52d4048802ed7251f0168dfefdbd02d1b0226b",
+    "historical_acceptance_sha256": "0487cd342c8ef3ba90c1d64fa54df805c4a72cbecfdebc8238133dd94d27d185"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4205,7 +4205,7 @@
     "?Unknown_006D8FD0@@YIXPAVFootClass@@H@Z": 7180240,
     "?UpdateThreatInCell@TechnoClass@@QAEXPAVAbstractClass@@@Z": 7181840,
     "?Unknown_006E24C0@UnknownTechno208@@QAEXPAVAbstractClass@@@Z": 7218368,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Unknown_0070C490@UnknownHouseTracker@@QAEXH@Z": 7390352,
     "?Made_A_Kill@VeterancyClass@@QAEXHH@Z": 7418720,
     "?Voc_Play@@YIPAUAudioEvent@@HMHPAUAudioEventHandle@@@Z": 7421360,
@@ -7733,7 +7733,6 @@
     "?Unknown_005C2C80@@YAXHPBGZZ": 6040704,
     "?unknown_color_7a7360@@3HA": 8024928,
     "?unknown_name_a3d3a0@@3PADA": 10736544,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??0CaptureManagerClass@@QAE@PAVTechnoClass@@@Z": 4619696,
     "??_7CaptureManagerClass@@6BIPersistStream@@@": 7985080,
     "??_7CaptureManagerClass@@6BIRTTITypeInfo@@@": 7985052,

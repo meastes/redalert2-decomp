@@ -479,7 +479,8 @@
    "address": "007c0228",
    "bytes": 16,
    "kind": "rtti",
-   "section": 62
+   "section": 62,
+   "known_difference": "hierarchy ambiguous bit"
   },
   {
    "symbol": "??_R4ParticleTypeClass@@6BIPersistStream@@@",
@@ -1067,7 +1068,8 @@
    "symbol": "??_R3ParticleTypeClass@@8",
    "address": "007c0228",
    "bytes": 16,
-   "kind": "rtti"
+   "kind": "rtti",
+   "known_difference": "hierarchy ambiguous bit"
   },
   {
    "symbol": "??_R4ParticleTypeClass@@6BIPersistStream@@@",

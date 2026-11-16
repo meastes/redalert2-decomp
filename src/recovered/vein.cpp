@@ -219,7 +219,7 @@ VeinholeMonsterClass::~VeinholeMonsterClass()
     }
     unknown_76 = true;
     unknown_74 = false;
-    if (Strength > 0) Unknown_006ECB90(this, true);
+    if (Strength > 0) Detach_This_From_All(this, true);
     Clear_Growth();
     VeinholeMonsters.Delete(this);
     TargetTracker.Remove_Index(Fetch_ID());
@@ -479,7 +479,7 @@ int VeinholeMonsterClass::Take_Damage(int *damage, int distance, WarheadTypeClas
         break;
     case 4:
         DesiredState = 3;
-        Unknown_006ECB90(this, false);
+        Detach_This_From_All(this, false);
         break;
     case 5:
         return 5;

@@ -4,8 +4,8 @@
     "id": "population-4279",
     "inventory_sha256": "60c9051a0bbb18428d471c337a46bbe3cda87b1f8cc820f3f618342048128eec",
     "gaps_sha256": "b1b6e97e26a79e6c7240fd0831533ce6de58b744c75e77d1043d3f8f8e29c36a",
-    "historical_population_sha256": "5ad2deb7a224ee74d604952ababe45fae4788e3cc2472c1dd851a83f1895fc84",
-    "historical_acceptance_sha256": "a411056ed623429ea458bcd3460e382f18375bb6ca12f431ad6e485339bf333f"
+    "historical_population_sha256": "911a0526710649684b739de7f593216e8fc7a3f9ee047776856b1aed00398a8f",
+    "historical_acceptance_sha256": "587660a9d24450ba4c763a7eca81e468e0837ea8463cbb0e69790d31529d0693"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -6682,7 +6682,7 @@
     "?Distance_Squared@ObjectClass@@QBEHABUCoordStruct@@@Z": 6114816,
     "?Delete_Me@ObjectClass@@UAEXXZ": 6114960,
     "?Disarm@BombClass@@QAEXXZ": 4415408,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Set_Coord@ObjectClass@@UAEXABUCoordStruct@@@Z": 6115776,
     "?Get_Cell_Ptr@ObjectClass@@UAEPAVAbstractClass@@XZ": 6115808,
     "?Get_Target_Cell@ObjectClass@@UBE?AVCell@@XZ": 6115904,

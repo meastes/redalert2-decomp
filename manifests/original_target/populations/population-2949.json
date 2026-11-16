@@ -4,8 +4,8 @@
     "id": "population-2949",
     "inventory_sha256": "fb3b78171b8758e677af40d73b3fcd17ec2fd3cfbabd3ff1d0582e42575d0b52",
     "gaps_sha256": "8fa1c563c22c87fcd9cc9dd81de0b122c7b6e3f61f011c5f7674fa13887dfb63",
-    "historical_population_sha256": "e8223114bd003b4765aa106c843aa560607d8da75890e6f951359b9cfad9b904",
-    "historical_acceptance_sha256": "7fc94125feef526614c9295a15cc8758e5eb6e3a9dd6e0ccf5171246461885a3"
+    "historical_population_sha256": "85700c7ad9524cd0f2237006e369b4ba554c9544de4a9826f20ada86cb19a60c",
+    "historical_acceptance_sha256": "408a1aeefff5ccdcf20be80f8edc468a7e521583eaf5990c03852199a8f8e444"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4707,7 +4707,7 @@
     "??_GAbstractTypeClass@@UAEPAXI@Z": 4262320,
     "??0AbstractTypeClass@@QAE@PBD@Z": 4261248,
     "?Load@ObjectClass@@UAGJPAUIStream@@@Z": 6113120,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?QueryInterface@GScreenClass@@UAGJABUGUID@@PAPAX@Z": 5114096,
     "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z": 4641536,
     "?One_Time@DisplayClass@@UAEXXZ": 4819824,
@@ -6159,7 +6159,6 @@
     "??_7CampaignClass@@6BINoticeSink@@@": 7984764,
     "??_7CampaignClass@@6BINoticeSource@@@": 7984756,
     "??1CampaignClass@@UAE@XZ": 4609280,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??_GCampaignClass@@UAEPAXI@Z": 4610416,
     "?Read_INI@TaskForceClass@@UAE_NAAVCCINIClass@@@Z": 7040496,
     "?Write_INI@TaskForceClass@@UBE_NAAVCCINIClass@@@Z": 7040720,

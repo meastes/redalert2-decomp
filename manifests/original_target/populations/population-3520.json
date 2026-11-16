@@ -4,8 +4,8 @@
     "id": "population-3520",
     "inventory_sha256": "d92fe89baf1aa754e74f13a2d494f61ef5a82b17f2fa62cb67ebe989cb373011",
     "gaps_sha256": "4d78cf9484ad4bdd1e5633fae42a50934a72a426171a831d0294880ae569f793",
-    "historical_population_sha256": "4f6697df533696adc6fcdf67ba3807b64960f731fd00dc6ad8e00c427b5f8f1d",
-    "historical_acceptance_sha256": "9ea2b9174fd5639375391201aa6ad9d59d4842d6c1a0e215e97b11c6fc2e1762"
+    "historical_population_sha256": "61a93d64448d102fc2a938f40e70f1534803dce6268866f825b4e8ca6f1cb21e",
+    "historical_acceptance_sha256": "ae47e73def8fab373e71f12a0185dea69d7660b8d02c0a8c8c30271995457dee"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1499,7 +1499,7 @@
     "?Save@WarheadTypeClass@@UAGJPAUIStream@@H@Z": 7474880,
     "?Size_Of@WarheadTypeClass@@UBEHXZ": 7475312,
     "?SuperWeaponTypes@@3V?$DynamicVectorClass@PAVSuperWeaponTypeClass@@@@A": 10748728,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?What_Am_I@AbstractClass@@UAGHXZ": 4259760,
     "?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z": 4262160,
     "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
@@ -8921,7 +8921,8 @@
     "?Contains@GraphicMenuItem@@UAE_NABUPoint2D@@@Z": 5112256,
     "?Set_Position@VQMovieHandle@@UAEXHH@Z": 5904560,
     "?Movies@@3V?$DynamicVectorClass@PBD@@A": 10948688,
-    "?Set_Position@DropListClass@@UAEXHH@Z": 4871312
+    "?Set_Position@DropListClass@@UAEXHH@Z": 4871312,
+    "?Explosion_Damage@@YIHABUCoordStruct@@HPAVTechnoClass@@PAVWarheadTypeClass@@_N@Z": 4711104
   },
   "regions": [
     {
@@ -10571,7 +10572,7 @@
         {
           "offset": 34,
           "kind": 20,
-          "symbol": "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z",
+          "symbol": "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z",
           "target": 7261072,
           "addend": 0,
           "resolved": 4294752986
@@ -10705,7 +10706,7 @@
           "resolved": 396189
         }
       ],
-      "source_sha256": "685117801337cb17a4ee821f15e65a777d50a41eddcf5d76557a9bc4f7c8c73c",
+      "source_sha256": "d612e370bc0d3feaba7a55829215409a8b4a2bf94f406e38410ad68ddd81bf57",
       "source": "src/recovered/classes/WarheadTypeClass/Scalar_Deleting_Destructor.cpp",
       "population": "population-3520",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -10766,7 +10767,7 @@
         {
           "offset": 34,
           "kind": 20,
-          "symbol": "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z",
+          "symbol": "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z",
           "target": 7261072,
           "addend": 0,
           "resolved": 4294756250

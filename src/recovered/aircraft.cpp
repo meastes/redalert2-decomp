@@ -185,7 +185,7 @@ AircraftClass::~AircraftClass()
         FootClass::Limbo();
         Type = 0;
     }
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Aircraft.Delete(this);
     TargetTracker.Remove_Index(Fetch_ID());
     IsActive = false;
