@@ -830,6 +830,26 @@
    "old": "delete \\[\\] (DAT_00B0FB(?:70|68|60|78));",
    "new": "delete \\1;",
    "why": "NATIVE (lane Y5): FUN_0072B230 (the menu palettes' release at exit) calls the four drawers' deleting destructor with the vector flag (gamemd.exe 0x0072B257 push 3), though FUN_0072ADE0 makes each with a plain new; Windows' heap let the bad free pass at exit, the native heap aborts (the combined app ends YR through Exit Game at every swap). Scalar delete, as the objects were made."
+  },
+  {
+   "file": "*",
+   "regex": true,
+   "old": "RadioMessageType message, int &",
+   "new": "RadioMessageType message, intptr_t &",
+   "why": "The radio's message parameter carries an object pointer for RADIO_MOVE_HERE and RADIO_NEED_TO_MOVE (param = (int)this; object = (ObjectClass *)param): an int on VC6, where a pointer fits; natively the int cut the 64-bit address and the receiver faulted (a harvester docking at a refinery, lane Y6). Pointer-sized natively, as the RA2 tree has it (shared/radio.hpp: AbstractClass *&param); every value is the same."
+  },
+  {
+   "file": "*",
+   "regex": true,
+   "old": "\\bparam = \\(int\\)",
+   "new": "param = (intptr_t)",
+   "why": "The pointer stores into the radio parameter above (BuildingClass, UnitClass, AircraftClass, FootClass Receive_Message): kept whole natively."
+  },
+  {
+   "file": "hdr/globals.h",
+   "old": "extern int LParam;",
+   "new": "extern intptr_t LParam;",
+   "why": "The radio's default parameter (Transmit_Message(message, LParam, to)) is passed by reference as the parameter above; pointer-sized natively, defined in native/yr/glue/yr_globals.cpp (zero, as in gamemd.exe's .bss)."
   }
  ]
 }
