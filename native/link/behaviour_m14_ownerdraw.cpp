@@ -1150,6 +1150,38 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
             }
             return 0;
         }
+        case 0x149: case 0x4BD: case 0x4C3: {
+            // An item's text length (CB_GETLBTEXTLEN), or its text copied out narrow (0x4BD) or
+            // wide (0x4C3), from the item record (C16 audit, 0x005F6296-0x005F6352): the buffer
+            // is cleared first; row -1 or a row without a record answers 0; else the length.
+            if (lparam && message != 0x149) {
+                if (message == 0x4C3) *(unsigned short *)lparam = 0;
+                else *(char *)lparam = 0;
+            }
+            if ((int)wparam == -1) return 0;
+            ComboItem *item = Combo_Item(window, (int)wparam);
+            if (!item) return message == 0x149 ? Original(window, 0x149, wparam, lparam) : 0;
+            wchar_t const *text = item->text ? item->text : L"";
+            int length = 0;
+            while (text[length]) ++length;
+            if (lparam && message == 0x4C3) {
+                for (int i = 0; i <= length; ++i) ((unsigned short *)lparam)[i] = (unsigned short)text[i];
+            } else if (lparam && message == 0x4BD) {
+                WideToCharString_006fa0f0((char *)lparam, (unsigned short const *)text, -1);
+            }
+            return length;
+        }
+        case 0x4E8: {                               // the item at a point: asked of the dropped list
+            // (0x005F63C9: the point moved from the box's window to the list's; -1 when not dropped)
+            HWND drop = Combo_Drop(window, false);
+            if (!drop) return -1;
+            RECT box, list;
+            GetWindowRect(window, &box);
+            GetWindowRect(drop, &list);
+            unsigned x = (unsigned)((lparam & 0xFFFF) + box.left - list.left) & 0xFFFF;
+            unsigned y = (unsigned)(((unsigned long)lparam >> 16) - list.top + box.top) & 0xFFFF;
+            return SendMessageA(drop, 0x4E8, 0, (LPARAM)(x | y << 16));
+        }
         case 0x157:                                 // CB_GETDROPPEDSTATE
             return Combo_Drop(window, false) ? 1 : 0;
         case 0x14F: {                               // CB_SHOWDROPDOWN
