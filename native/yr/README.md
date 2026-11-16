@@ -513,8 +513,12 @@ the third start a reset of its data, then a skirmish): passes. Simulator: `ios_s
 --app build/ios-one-simulator/RA2YR.app --bundle io.github.ra2native.RA2YR --launch-arg=--game=yr
 [--toggle]`: a 180 s Yuri's Revenge skirmish against three computer players passes; `--toggle`
 (the YR main menu's toggle, then the play in Red Alert 2) found YR's exit crashing with sound on
-(lane Y8 section: wpaudio's device, fixed). Not done: the import of both games' files in one flow (each engine imports what it
-needs), the thread stop, one host_apple copy, a device build.
+(lane Y8 section: wpaudio's device, fixed). The import is one flow: each engine of the one-game app takes both games' files
+(app_mode.hpp `import_wanted` under RA2_NATIVE_ENGINE; an import replaces the whole GameData, so
+before this the second game's import threw the first game's files away): a fresh RA2YR.app started
+in Red Alert 2 imported 29 files (1.89 GB) once, and Yuri's Revenge after the toggle found its own
+(`--game=ra2 --toggle`: the swap with sound, Yuri's Revenge's menus and a skirmish at 62 frames a
+second, 140 MB). Not done: the thread stop, one host_apple copy, a device build of RA2YR.app.
 
 Size (lane time, one lane): the two `-r` objects with markers and the app link in CMake (iOS and
 the Mac, so the Mac can test it without bundles) 1 day; RA2's initialisers deferred, the pristine

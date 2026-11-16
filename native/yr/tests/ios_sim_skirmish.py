@@ -331,7 +331,14 @@ def main():
             failures.append('play: menus %s' % ' -> '.join(order))
         if a.toggle and 'one-game: swap:' not in text:
             failures.append('play: no swap through the toggle')
-        if dumps < a.play_seconds // 5 // 2:
+        if a.toggle:
+            # After a swap the second engine's window dumps come back empty on the Simulator (its
+            # renderer's read-back); its frames are the host's 30 s stats lines after the swap.
+            after = text[text.find('one-game: swap:'):] if 'one-game: swap:' in text else ''
+            rates = [float(r) for r in re.findall(r'host: stats: ([0-9.]+) frames/s', after)]
+            if not rates or max(rates) < 20:
+                failures.append('play: no game frames after the swap (%s)' % rates)
+        elif dumps < a.play_seconds // 5 // 2:
             failures.append('play: too few window presents (%d)' % dumps)
         checks = [('touch: pan from', 'the swipe pan'), ('touch: left down', 'a tap')]
         if 'controls=modern' in a.enhancements:
