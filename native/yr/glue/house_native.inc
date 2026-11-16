@@ -368,3 +368,176 @@ skip:
 	}
 	return(1);
 }
+
+// ---------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y4): HouseClass::Where_To_Place_Building, unmatched in ra2-decomp.
+// TibSun's text (TibSun archive code/house.cpp; same licence notice as above); native changes are
+// marked NATIVE. Behaviour code for the native build only; gamemd.exe's version is not compared.
+// ---------------------------------------------------------------------------------------------
+Cell HouseClass::Where_To_Place_Building(BuildingTypeClass *buildingtype, int (*func)(HouseClass const &, Cell const &, int, int), int context)
+{
+	int i;
+	DynamicVectorClass<Cell> sorted_cells;
+
+	if (Base.PlacementCenter == Cell(0, 0)) {
+		return(BaseCenter);		// NATIVE: YR keeps the base centre as a cell (BaseCenter)
+	}
+
+	/*
+	 * Rank the cells the base occupies by the weight the caller's function gives them.
+	 */
+	IndexClass<int, Cell> ranking;
+	sorted_cells.Clear();
+
+	for (i = 0; i < Base.InnerCells.Count(); i++) {
+		Cell cell = Base.InnerCells[i];
+		int score;
+		if (!buildingtype->IsCloakGenerator) {
+			score = func(*this, cell, i, context);
+		} else {
+			score = i + 1000 * (Coord(BaseCenter) - Coord(cell)).Length();	// NATIVE: BaseCenter
+		}
+		ranking.Add_Index(score, cell);
+	}
+
+	/// Pull the ranked cells out in ascending weight order.
+	for (i = 0; i < ranking.Count(); i++) {
+		sorted_cells.Add(ranking.Fetch_By_Position(i));
+	}
+
+	/// Height at base placement center.
+	int base_height = Map[Base.PlacementCenter].Height;
+	int house_mask  = 1 << HeapID;
+
+	/// Declared out here deliberately -- scoped to the loop, MSVC6 pools its frame slot with
+	/// the cloak generator distance temporary and the whole slot map shifts.
+	Cell base_cell;
+
+	for (int pass = 0; pass < 2; pass++) {
+		for (int index = 0; index < sorted_cells.Count(); index++) {
+			base_cell = sorted_cells[index];
+			Cell occupied_dir(0, 0);
+
+			/// Sum the directions of the neighbors this house already occupies.
+			for (int face = 0; face < FACING_COUNT; face++) {
+				CellClass *cptr = &Map[Adjacent_Cell(base_cell, (FacingType)face)];
+				if (cptr->OccupiedBy & house_mask) {
+					occupied_dir = Adjacent_Cell(occupied_dir, (FacingType)face);
+				}
+			}
+
+			if (occupied_dir == Cell(0, 0)) {
+				continue;
+			}
+
+			/// Face away from the mass of the base, so the structure lands on its outside.
+			int x = -(int)occupied_dir.X;
+			int y = -(int)occupied_dir.Y;
+			double angle = fastmath::atan2((double)-y, (double)x);
+			DirType dir = DirType(angle);
+			FacingType facing = dir.As_Facing();
+
+			/*
+			 * Offset the placement so the structure's own footprint and the base
+			 * spacing fall on the side the facing points away from.
+			 */
+			Cell place_offset(0, 0);
+			if (facing >= FACING_NE && facing <= FACING_SE) {
+				place_offset.X = (short)Rule->AIBaseSpacing;
+			} else if (facing >= FACING_SW && facing <= FACING_NW) {
+				place_offset.X = (short)(1 - Rule->AIBaseSpacing - buildingtype->Width());
+			}
+			if (facing >= FACING_SE && facing <= FACING_SW) {
+				place_offset.Y = (short)Rule->AIBaseSpacing;
+			} else if (facing >= FACING_NW || facing <= FACING_NE) {
+				place_offset.Y = (short)(1 - Rule->AIBaseSpacing - buildingtype->Height(false));
+			}
+
+			static Cell scan_offsets[FACING_COUNT] = {
+				Cell(-1,  0), Cell(-1, -1), Cell( 0, -1), Cell( 1, -1),
+				Cell( 1,  0), Cell( 1,  1), Cell( 0,  1), Cell(-1,  1)
+			};
+			static Cell step_offsets[FACING_COUNT] = {
+				Cell( 1,  0), Cell( 1,  1), Cell( 0,  1), Cell(-1,  1),
+				Cell(-1,  0), Cell(-1, -1), Cell( 0, -1), Cell( 1, -1)
+			};
+
+			int trial = 0;
+
+			do {
+				/*
+				 * Compute start position for placement search.
+				 */
+				Cell pos = base_cell + place_offset + scan_offsets[facing];
+
+				/*
+				 * On the second placement try, start one cell away from the
+				 * occupied mass (opposite facing).
+				 */
+				if (trial == 1) {
+					pos = Adjacent_Cell(pos, Facing_Sub(facing, FACING_COUNT / 2));
+				}
+
+				/// The spacing border applies only on the first placement try.
+				int use_spacing = (trial != 1);
+				int attempt = 0;
+
+				while (attempt < 3) {
+					int total_height = buildingtype->Height(false);
+					total_height += 2 * (Rule->AIBaseSpacing * use_spacing);
+					int spacing      = Rule->AIBaseSpacing * use_spacing;
+					int total_width  = buildingtype->Width() + 2 * spacing;
+
+					Rect rect;
+					rect.X      = pos.X - spacing;
+					rect.Y      = pos.Y - spacing;
+					rect.Width  = total_width;
+					rect.Height = total_height;
+
+					/// The second pass relaxes the area-availability requirement.
+					if (pass == 1 || Map.IsAreaFree(rect, HeapID) /* NATIVE: YR's name */) {
+						if (buildingtype->Legal_Placement(pos, this)) {
+							if (abs(base_height - Map[pos].Height) < 3 && Can_Build_Here(buildingtype, pos)) {
+								return(pos);
+							}
+						}
+					}
+
+					pos += step_offsets[facing];
+					attempt++;
+				}
+				trial++;
+			} while (trial < 2);
+		}
+	}
+
+	return(Cell(0, 0));
+}
+
+// ---------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y4): HouseClass::Can_Build_Here, unmatched in ra2-decomp.
+// TibSun's text (TibSun archive code/house.cpp; same licence notice as above); native changes are
+// marked NATIVE. Behaviour code for the native build only; gamemd.exe's version is not compared.
+// ---------------------------------------------------------------------------------------------
+bool HouseClass::Can_Build_Here(BuildingTypeClass *building, Cell const & cell)
+{
+	if (Session.Type == GAME_NORMAL) {
+		return(true);
+	}
+
+	int spacing = Rule->AIBaseSpacing;
+	int width = (2 * spacing) + building->Width();
+	int height = (2 * spacing) + building->Height();
+
+	int mask = 1 << HeapID;
+
+	for (int x = cell.X - spacing - 1; x < cell.X + width + 1; x++) {
+		for (int y = cell.Y - spacing - 1; y < cell.Y + height + 1; y++) {
+			if (Map[Cell(x, y)].OccupiedBy & mask) {
+				return(true);
+			}
+		}
+	}
+
+	return(false);
+}
