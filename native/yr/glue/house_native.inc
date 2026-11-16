@@ -84,8 +84,9 @@ void HouseClass::Update_Present_Super_Weapons(void)
 // OpenTS contributors, EA's GPL section 7 terms; THIRD_PARTY.md) with the RA2 twin's YR-era tests
 // (src/recovered/house.cpp, RA2 0x004F7870's shape: override prerequisites, stolen technology,
 // required and forbidden houses) in place of TibSun's ownable/construction-yard test, marked YR;
-// TibSun's GDI/Nod factory groups become YR's refinery group. Behaviour code for the native build
-// only; gamemd.exe's version is not compared yet.
+// TibSun's GDI/Nod factory groups become YR's refinery group. Lane Y6 compared the ownership tests
+// with gamemd.exe 0x004F7870 and added YR's secret-lab grant and the super-weapons-off test; the
+// rest is not compared. Behaviour code for the native build only.
 // ---------------------------------------------------------------------------------------------
 int HouseClass::Can_Build(ObjectTypeClass const * type, bool forced, bool include_in_progress) const
 {
@@ -101,6 +102,16 @@ int HouseClass::Can_Build(ObjectTypeClass const * type, bool forced, bool includ
 		*/
 		for (int i = 0; i < ttype->PrerequisiteOverride.Count(); i++) {
 			if (ABQuantity.Value(ttype->PrerequisiteOverride[i]) > 0) {
+				goto skip;
+			}
+		}
+
+		/*
+		**	YR (gamemd.exe 0x004F78E4, lane Y6): what one of the house's secret labs gives is
+		**	allowed without further tests.
+		*/
+		for (int i = 0; i < SecretLabs.Count(); i++) {
+			if (SecretLabs[i]->FUN_00459840() == ttype) {
 				goto skip;
 			}
 		}
@@ -140,6 +151,18 @@ int HouseClass::Can_Build(ObjectTypeClass const * type, bool forced, bool includ
 			if ((ttype->RequiredHouses & alt) == 0) return(0);
 		}
 		if (ttype->ForbiddenHouses != (DWORD)-1 && (ttype->ForbiddenHouses & (1 << Class->House)) != 0) return(0);
+
+		/*
+		**	YR (gamemd.exe 0x004F7A9A, lane Y6): with super weapons off, a building whose super weapon
+		**	can be switched off from the setup is not built, unless it is one of the rules' BuildTech.
+		*/
+		if (!Unsorted::SWAllowed && (RTTIType)type->RTTI == RTTI_BUILDINGTYPE) {
+			BuildingTypeClass const * btype = (BuildingTypeClass const *)type;
+			if (btype->SuperWeapon != SUPER_NONE && !Rule->BuildTech.Is_In_List(btype)
+					&& SuperWeapon[btype->SuperWeapon]->Class->DisableableFromShell) {
+				return(0);
+			}
+		}
 
 		if (((TechnoTypeClass const *)type)->Level > level) return(0);
 
