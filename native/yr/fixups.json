@@ -882,6 +882,11 @@
    "old": "\t\tFUN_0072DFB0();\n\t\tSession.Pause();",
    "new": "\t\tvoid yr_native_play_over(void);\n\t\tyr_native_play_over();\n\t\tFUN_0072DFB0();\n\t\tSession.Pause();",
    "why": "lane Y7: the game loop is over (won, lost or aborted): the host's in-play mark is cleared (glue/yr_app_hooks.cpp), so the touch toolbar leaves with the game; nothing else changes."
+  },
+  {
+   "file": "src/fly.cpp",
+   "append": "fly_native.inc",
+   "why": "FlyLocomotionClass::Nearing_Target (0x004CEFB0) is unmatched in the YR tree; a native draft from the RA2 tree's twin and gamemd.exe's code (lane Y7), appended to the fly unit."
   }
  ]
 }

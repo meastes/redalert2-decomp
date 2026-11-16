@@ -90,13 +90,18 @@ def play_script(play_w, play_ms):
     lines += ['%s toolbar 4' % at(g, 28000)]
     lines += ['%s toolbar 5' % at(g, 36000)]
     lines += ['%s toolbar 3' % at(g, 38000), '%s toolbar 3' % at(g, 40000)]
-    # Every 20 s: H, a tap on a sidebar cameo (start building), a tap on the map.
+    # Then build: every 40 s H, a tap on the sidebar's first icon (production starts: a power
+    # plant once the construction yard stands), 35 s later a tap on it again (the finished
+    # building is picked up for placement) and taps beside the yard (placed).
     t = 45000
-    while t < play_ms - 5000:
+    while t < play_ms - 40000:
         lines += ['%s key H' % at(g, t)]
-        lines += tap(at(g, t + 2000), play_w - 120, 260)
-        lines += tap(at(g, t + 6000), cx + 60, cy + 40)
-        t += 20000
+        lines += tap(at(g, t + 1000), play_w - 120, 260)
+        lines += ['%s key H' % at(g, t + 34000)]
+        lines += tap(at(g, t + 35000), play_w - 120, 260)
+        lines += tap(at(g, t + 36500), cx - 130, cy + 50)
+        lines += tap(at(g, t + 38000), cx + 130, cy + 70)
+        t += 40000
     return lines
 
 
