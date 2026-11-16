@@ -1008,6 +1008,31 @@ void Combo_Free(HWND window, int index)
     delete [] item->text;
     delete item;
 }
+// The box's current item (+0xF8, -1 for none; OD_SUBCLASSED 0x497 sets -1): the original answers
+// CB_GETCURSEL from it and keeps it on CB_SETCURSEL (0x005F571C, 0x005F5731); a deleted item that
+// was current leaves none (WM_DELETEITEM, 0x005F5664); other deletions leave it as it was.
+// NATIVE: a side table by window.
+struct ComboCurrent { HWND combo; int current; };
+ComboCurrent combo_currents[32];
+int &Combo_Current(HWND combo)
+{
+    static int none;
+    for (int i = 0; i < 32; ++i)
+        if (combo_currents[i].combo == combo) return combo_currents[i].current;
+    for (int i = 0; i < 32; ++i)
+        if (!combo_currents[i].combo) {
+            combo_currents[i].combo = combo;
+            combo_currents[i].current = -1;
+            return combo_currents[i].current;
+        }
+    none = -1;
+    return none;
+}
+void Combo_Current_Free(HWND combo)
+{
+    for (int i = 0; i < 32; ++i)
+        if (combo_currents[i].combo == combo) combo_currents[i].combo = 0;
+}
 HWND &Combo_Drop(HWND combo, bool make)
 {
     static HWND none;
@@ -1093,7 +1118,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
                 }
                 if (match && exact && item->text[k] != 0) match = false;
                 if (!match) continue;
-                if (select) { Original(window, 0x14E, i, 0); InvalidateRect(window, 0, TRUE); }
+                if (select) { SendMessageA(window, 0x14E, i, 0); InvalidateRect(window, 0, TRUE); }
                 return i;
             }
             return -1;
@@ -1107,7 +1132,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
             // Options > Keyboard (0x005D97A0 case 0x464) reads the category this way: the
             // commands list stayed empty.
             if (!lparam || (int)wparam <= 0) return 0;
-            int selected = (int)Original(window, 0x147, 0, 0);
+            int selected = Combo_Current(window);
             ComboItem *item = selected >= 0 ? Combo_Item(window, selected) : 0;
             wchar_t const *text = item && item->text ? item->text : L"";
             int n = 0;
@@ -1134,11 +1159,21 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
         }
         case 0x144:                                 // CB_DELETESTRING
             Combo_Free(window, (int)wparam);
+            if ((int)wparam == Combo_Current(window)) Combo_Current(window) = -1;
             break;
         case 0x14B: {                               // CB_RESETCONTENT
             int count = (int)Original(window, 0x146, 0, 0);
             for (int i = 0; i < count; ++i) Combo_Free(window, i);
+            if (count > 0) Combo_Current(window) = -1;
             break;
+        }
+        case 0x147:                                 // CB_GETCURSEL
+            return Combo_Current(window);
+        case 0x14E: {                               // CB_SETCURSEL: kept, the box repainted; a drop list
+            Combo_Current(window) = (int)wparam;    // (not CBS_DROPDOWN) also tells the Win32 list
+            InvalidateRect(window, 0, FALSE);
+            if ((GetWindowLongA(window, GWL_STYLE) & 3) == 2) return 0;
+            return Original(window, 0x14E, wparam, lparam);
         }
         case 0x201: case 0x203: {                   // WM_LBUTTONDOWN / DBLCLK: the arrow drops the list
             Voc_Play(Rules->GUIComboOpenSound, 1.0f, 0x2000, 0);
@@ -1246,6 +1281,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
             int *colors = record->item_colors_110;
             if (message == 0x497) {
                 memset(colors, 0xFF, 50 * sizeof(int));
+                Combo_Current(window) = -1;
             } else if (wparam < 50) {
                 colors[wparam] = (int)lparam;
             }
@@ -1253,6 +1289,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
         }
         case 0x2:                                   // WM_DESTROY
             SendMessageA(window, 0x14F, 0, 0);
+            Combo_Current_Free(window);
             break;
         // M26 (Scout1208): the record's flag messages (pass-6a decompile 005f4ba0 cases
         // 0x4DD, 0x4DE, 0x4F1; 0x4DA/0x4DB go to the parent). 0x4DD with 1 makes the box a
@@ -1272,7 +1309,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
         }
     }
     if (!record || message != 0xF) {
-        if (message == 0x14) return 1;
+        if (message == 0x14) return 0;                 // WM_ERASEBKGND (0x005F6352)
         LRESULT result = Original(window, message, wparam, lparam);
         if (record && (message == 0x14E || message == 0x14B)) InvalidateRect(window, 0, TRUE);
         return result;
@@ -1300,7 +1337,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
         unknown_draw_arrow_5fd960(surface, arrow, dropped, dropped, record->alternate_cd);
         if (disabled) Unknown_005feb60(&area, surface, 0, record->unknown_c8);
         if ((style & 3) == 3) {
-            int selected = (int)Original(window, 0x147, 0, 0);
+            int selected = Combo_Current(window);
             wchar_t text[256];
             text[0] = 0;
             ComboItem *item = selected >= 0 ? Combo_Item(window, selected) : 0;
