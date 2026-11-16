@@ -579,9 +579,10 @@ LRESULT SendMessageA(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)
     if (log_messages && (w->is_dialog || w->parent) && (log_messages > 1 || (message != 0x0200 && message != 0x0113 && message != 0x000F)))
         fprintf(stderr, "msg %p %s id %d tmpl %u: 0x%x %lx %lx\n", (void *)hwnd, w->cls.c_str(), (int)w->id, w->template_id,
                 message, (unsigned long)wparam, (unsigned long)lparam);
-    // The owner-draw list's add-text message 0x4CD (the lobby's chat and message lines,
-    // Add_List_Text 0x005C2F20) with its text (tests/lan_lobby.py reads the chat lines).
-    if (log_messages && message == 0x4CD && lparam) {
+    // RA2_NATIVE_LIST_LOG=1: the owner-draw list's add-text message 0x4CD (the lobby's chat and
+    // message lines, Add_List_Text 0x005C2F20) with its text (tests/lan_lobby.py reads the chat lines).
+    static bool log_list_text = getenv("RA2_NATIVE_LIST_LOG") != nullptr;
+    if (log_list_text && message == 0x4CD && lparam) {
         const unsigned short *t = (const unsigned short *)lparam;
         char line[256];
         int n = 0;
