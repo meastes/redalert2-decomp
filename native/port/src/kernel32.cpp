@@ -736,9 +736,13 @@ struct ThreadStart { THREAD_PROC proc; void *param; Thread *thread; };
 // engine of the one-game app can wait for them before its data is reset (the Thread objects are
 // handles the game may close; this list is the port's own).
 namespace {
-std::mutex live_lock;
-std::condition_variable live_cv;
-std::vector<THREAD_PROC> live_threads;
+// Never destroyed: read after the exit handlers ran (and by threads outliving them).
+std::mutex &live_lock_() { static std::mutex *m = new std::mutex; return *m; }
+std::condition_variable &live_cv_() { static auto *c = new std::condition_variable; return *c; }
+std::vector<THREAD_PROC> &live_threads_() { static auto *v = new std::vector<THREAD_PROC>; return *v; }
+#define live_lock live_lock_()
+#define live_cv live_cv_()
+#define live_threads live_threads_()
 }
 
 static void *thread_main(void *arg)
