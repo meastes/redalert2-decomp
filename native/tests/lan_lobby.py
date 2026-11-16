@@ -15,7 +15,7 @@ do without Apple's multicast entitlement; port/src/wsock32.cpp). In each run:
     user's "iOS sees the players but no hosted game", in both directions).
 Passes when, in both runs: Alpha's Internet button is listed disabled (WS_DISABLED in its
 RA2_NATIVE_MSG_LOG control line) and no WM_COMMAND from it (0x684) reached the menu; each side's
-lobby shows the other's chat line (the "list text" lines of RA2_NATIVE_MSG_LOG); Bravo reaches
+lobby shows the other's chat line (the "list text" lines of RA2_NATIVE_LIST_LOG); Bravo reaches
 the join screen (its third dialog); no fault. Skipped (77) without the installed game.
 
   lan_lobby.py --binary <ra2-native> --data-dir <installed RA2> --game-exe <game.exe> --work <dir>
@@ -24,7 +24,6 @@ import argparse
 import os
 import re
 import sys
-import time
 
 import lan_pair
 
@@ -93,16 +92,18 @@ def main():
             for inst in (alpha, bravo):
                 inst.env['RA2_NATIVE_MSG_LOG'] = '1'
                 inst.env['RA2_NATIVE_NET_LOG'] = '1'
+                inst.env['RA2_NATIVE_LIST_LOG'] = '1'
+                # The session's UniqueID (SessionClass::Compute_Unique_ID, session.cpp: timeGetTime,
+                # the free disk space capped at 2 GB, then PATH through Add_CRC, which keeps only a
+                # few of the time's bits) came out equal for the two games about one run in two, and
+                # each then ignores the other's chat announcements (as two original games would). A
+                # PATH ending in each one's own name makes the IDs differ in their low bits.
+                inst.env['PATH'] = inst.env.get('PATH', '') + ':/ra2-lan-' + inst.name
                 inst.env.pop('RA2_NATIVE_TEST_NO_BROADCAST', None)
                 if inst.name == restricted:
                     inst.env['RA2_NATIVE_TEST_NO_BROADCAST'] = '1'
             try:
-                # Bravo starts 1.5 s later: the session's UniqueID (SessionClass::Compute_Unique_ID,
-                # session.cpp) hashes timeGetTime, which the port counts from the process start, the disk's
-                # free space (capped at 2 GB) and PATH, so two games started in the same millisecond
-                # on one machine share it and each ignores the other's chat announcements.
                 alpha.start()
-                time.sleep(1.5)
                 bravo.start()
                 bravo.finish(240, stop=True)
                 alpha.finish(120, stop=True)

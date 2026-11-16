@@ -611,7 +611,7 @@ BombClass 0x00435FB0, WDTState::Is_Valid).
   `native-lan-lobby` (`tests/lan_lobby.py`) plays a lobby pair twice, each side once with
   `RA2_NATIVE_TEST_NO_BROADCAST=1` (every broadcast refused as on iOS): both chat lines arrive,
   the joiner sees and joins the host's game, and the Internet button is disabled.
-  `RA2_NATIVE_MSG_LOG` lists the lobby's chat and message lines (`list text id N: ...`) and
+  `RA2_NATIVE_LIST_LOG=1` lists the lobby's chat and message lines (`list text id N: ...`) and
   `RA2_NATIVE_NET_LOG` the peer copies (`broadcast to peer`).
   The IPX layer delivers each datagram once: on a Mac with Ethernet and Wi-Fi on
   one subnet every broadcast arrived twice, the Wi-Fi copy late, and a stale
