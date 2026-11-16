@@ -612,6 +612,14 @@ BombClass 0x00435FB0, WDTState::Is_Valid).
   `native-lan-lobby` (`tests/lan_lobby.py`) plays a lobby pair twice, each side once with
   `RA2_NATIVE_TEST_NO_BROADCAST=1` (every broadcast refused as on iOS): both chat lines arrive,
   the joiner sees and joins the host's game, and the Internet button is disabled.
+  The session's UniqueID (SessionClass::Compute_Unique_ID: timeGetTime, the free disk space,
+  which the port caps at 2 GB, and PATH through Add_CRC, which shifts the time almost entirely
+  out) came out equal for two games with the same PATH about one time in two (two iPhones, two
+  Macs started from Finder), and each then ignores the other's chat announcements. A fixup adds
+  the installation's random id last (`ra2port_install_id`; the app keeps it in its settings file
+  as `install_id`, never in the game folder that moves between devices; a run without `--app`
+  draws one per process); `native-lan-lobby` runs both games with the same PATH and requires
+  different IDs (owner ruling, lane C20).
   `RA2_NATIVE_LIST_LOG=1` lists the lobby's chat and message lines (`list text id N: ...`) and
   `RA2_NATIVE_NET_LOG` the peer copies (`broadcast to peer`).
   The IPX layer delivers each datagram once: on a Mac with Ethernet and Wi-Fi on
