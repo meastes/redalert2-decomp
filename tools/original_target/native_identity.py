@@ -35,9 +35,24 @@ Bytes that carry a name, and only these, are compared by kind instead of content
    first place that references it); the rest of the file is compared as text with the trap and
    placeholder lines removed.
 
+3. The source folder's path in strings (__FILE__ in native/link, e.g. native_enhancements.cpp's
+   Load_String calls; the path of an unnamed type below): a lane worktree and the main checkout
+   build the same game.
+4. An unnamed or anonymous type's (or a lambda's) line and column in its compiler-made name,
+   "(unnamed struct at <file>:<line>:<col>)": a rename that adds or removes lines above it moves
+   them (vox.cpp's in 0d65d9378).
+5. The type in ra2port::original_type_name<T>()'s __PRETTY_FUNCTION__ text, "... [T = <type>]"
+   (port/include/ra2port/prelude.hpp: the static type name original saves look layouts up by;
+   the layout table, gen/original_layouts.cpp, is generated from the same sources, so a rename
+   renames both).
+
+Carriers 3-5 are replaced inside string atoms; when one changes length inside an atom that holds
+other referenced strings after it (a merged block), the later references move and the builds
+compare different: the comparison errs towards "different", never towards "equal".
+
 Nothing else is excluded: the recovered sources are built with -DNDEBUG and have no __func__ or
-stringised identifiers; a log string that spells a renamed name compares different (and would be
-listed here once evidenced). The record also carries the digest of the test scripts and of the
+stringised identifiers; any other string that spells a renamed name compares different (and would
+be listed here once evidenced). The record also carries the digest of the test scripts and of the
 ctest registrations: a changed test never rests on an older pass.
 """
 import argparse
@@ -143,7 +158,8 @@ def link_statement(build):
         if p not in seen:
             seen.append(p)
     root = str(Path(build).resolve())
-    flags = {k: re.sub(r'\S*\.(?:o|a)\b', '<input>', v.replace(root, '<build>'))
+    # The build folder's own path (also as written in a copied folder's build.ninja) is not compared.
+    flags = {k: re.sub(r'\S*\.(?:o|a)\b', '<input>', re.sub(r'/\S+/(gen/alias_list\.txt)', r'<build>/\1', v.replace(root, '<build>')))
              for k, v in variables.items() if k in ('FLAGS', 'LINK_FLAGS', 'LINK_LIBRARIES', 'LINK_PATH')}
     return inputs, seen, flags
 
@@ -179,6 +195,8 @@ class Linked:
                 parts = line.split()
                 if len(parts) == 2:
                     self.aliases[parts[1]] = parts[0]
+        found = re.search(r'(/\S+)/native/CMakeLists\.txt', (self.build / 'build.ninja').read_text(errors='replace'))
+        self.root = found.group(1).encode() if found else None
         self.closure = next((i for i, (label, _) in enumerate(self.objects) if label.endswith(CLOSURE_NAME)), None)
         self._atoms()
         self._definitions()
@@ -254,7 +272,7 @@ def object_digests(linked):
                 else:
                     target = ('sect', symbolnum)
                 rows.append(((source, rtype, length, pcrel, extern), target, address))
-                key = closure_key(linked, target)
+                key = closure_key(linked, target) if obj != linked.closure else None
                 if key is not None:
                     where = (obj,) + source
                     if key not in closure_refs or where < closure_refs[key]:
@@ -270,7 +288,7 @@ def object_digests(linked):
             return ['common', target[2]]
         return list(target)
 
-    digests, carriers = [], dict(rtti=0)
+    digests, carriers = [], dict(rtti=0, source_root=0, unnamed_line=0, type_name=0)
     for obj, (label, o) in enumerate(linked.objects):
         if obj == linked.closure:
             digests.append(None)
@@ -311,6 +329,8 @@ def object_digests(linked):
                     if rtti:
                         carriers['rtti'] += 1
                         chunk = b'<RTTI type name>'
+                    elif linked.root:
+                        chunk = scrub(chunk, linked.root, carriers)
                     hs.update(struct.pack('<I', len(chunk)) + chunk)
             relocs.sort()
             hs.update(json.dumps(relocs, separators=(',', ':')).encode())
@@ -330,8 +350,24 @@ def object_digests(linked):
         template = '\n'.join(l for l in source.read_text(errors='replace').splitlines()
                              if not re.match(r'(?:void ra2_trap_|unsigned char ra2_hole_)', l)) if source.exists() else ''
         closure = dict(input=label, template_sha256=sha(template.encode()), items=len(items),
-                       items_sha256=sha(json.dumps(items).encode()))
+                       items_sha256=sha(json.dumps(items).encode()), list=items)
     return digests, closure, carriers
+
+
+TYPE_NAME = re.compile(rb'(original_type_name\(\) \[T = )[^\]\0]*(\])')
+UNNAMED = re.compile(rb'(\((?:unnamed|anonymous) \w+ at |\(lambda at )([^\0)]*?):\d+:\d+\)')
+
+
+def scrub(chunk, root, carriers):
+    """A string atom with the name carriers 3-5 replaced (see the module comment)."""
+    if root in chunk:
+        carriers['source_root'] += chunk.count(root)
+        chunk = chunk.replace(root, b'<root>')
+    chunk, n = UNNAMED.subn(rb'\1\2)', chunk)
+    carriers['unnamed_line'] += n
+    chunk, n = TYPE_NAME.subn(rb'\1<type>\2', chunk)
+    carriers['type_name'] += n
+    return chunk
 
 
 def closure_key(linked, target):
@@ -408,7 +444,12 @@ def compare(old, new):
     if (old.get('closure') or {}) != (new.get('closure') or {}):
         a, b = old.get('closure') or {}, new.get('closure') or {}
         what = [k for k in ('template_sha256', 'items', 'items_sha256') if a.get(k) != b.get(k)]
-        level_b.append('link closure: %s (items %s -> %s)' % (', '.join(what), a.get('items'), b.get('items')))
+        if what:
+            gone = [x for x in a.get('list', []) if x not in b.get('list', [])]
+            new = [x for x in b.get('list', []) if x not in a.get('list', [])]
+            refs = sorted({x[2][0] for x in gone + new if x[2]})
+            level_b.append('link closure: %s (items %s -> %s; %d changed, first referenced from inputs %s)'
+                           % (', '.join(what), a.get('items'), b.get('items'), len(new), refs[:8]))
     if not level_b:
         return dict(verdict='equivalent', reasons=reasons, tests_same=tests_same)
     return dict(verdict='different', reasons=level_b + reasons, tests_same=tests_same)
