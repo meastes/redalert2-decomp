@@ -20415,7 +20415,7 @@
     "entry": "005a2610",
     "bytes": 40,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_diagonal_init_005a2610.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): needs header state the unit does not have: #include \"shared/unknown_static_rect.hpp\""
    },
    {
@@ -20423,7 +20423,7 @@
     "entry": "005a2640",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_b_init_005a2640.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_b_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_b is 00a71a30 in the unit and 00a71140 in the row's population"
    },
    {
@@ -20431,7 +20431,7 @@
     "entry": "005a2660",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_c_init_005a2660.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_c_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_b is 00a71a30 in the unit and 00a71140 in the row's population"
    },
    {
@@ -20439,7 +20439,7 @@
     "entry": "005a2680",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle45_init_005a2680.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle45 is 00a71a00 in the unit and 00a71108 in the row's population"
    },
    {
@@ -20447,7 +20447,7 @@
     "entry": "005a26a0",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle60_init_005a26a0.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle60 is 00a719d0 in the unit and 00a710e0 in the row's population"
    },
    {
@@ -20455,7 +20455,7 @@
     "entry": "005a26c0",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle90_init_005a26c0.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle90 is 00a719a8 in the unit and 00a710b8 in the row's population"
    },
    {
@@ -20463,7 +20463,7 @@
     "entry": "005a26e0",
     "bytes": 49,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_g_init_005a26e0.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_g_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle60 is 00a719d0 in the unit and 00a710e0 in the row's population"
    },
    {
@@ -20471,7 +20471,7 @@
     "entry": "005a2720",
     "bytes": 33,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_h_init_005a2720.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_h_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_g is 00a71a38 in the unit and 00a71148 in the row's population"
    },
    {
@@ -20479,7 +20479,7 @@
     "entry": "005a2750",
     "bytes": 44,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_i_init_005a2750.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_i_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_diagonal is 00a719c8 in the unit and 00a710d8 in the row's population"
    },
    {
@@ -20487,7 +20487,7 @@
     "entry": "005a2780",
     "bytes": 39,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_j_init_005a2780.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_j_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_g is 00a71a38 in the unit and 00a71148 in the row's population"
    },
    {
@@ -20495,7 +20495,7 @@
     "entry": "005a27b0",
     "bytes": 15,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_k_init_005a27b0.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_k_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_k is 00a719c0 in the unit and 00a710d0 in the row's population"
    },
    {
@@ -20503,7 +20503,7 @@
     "entry": "005a27c0",
     "bytes": 18,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_l_init_005a27c0.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_l_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_l is 00a719e8 in the unit and 00a710f0 in the row's population"
    },
    {
@@ -20511,7 +20511,7 @@
     "entry": "005a27e0",
     "bytes": 23,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_static_rect_init_005a27e0.cpp",
+    "source": "src/recovered/header_statics/005a2610/HeaderStatics_static_rect_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_static_rect is 00a719b0 in the unit and 00a710c0 in the row's population"
    },
    {
@@ -23800,7 +23800,7 @@
     "entry": "0048dc70",
     "bytes": 40,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_diagonal_init_0048dc70.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_diagonal_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3596)"
    },
    {
@@ -23808,7 +23808,7 @@
     "entry": "0048dca0",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_b_init_0048dca0.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_b_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E2)"
    },
    {
@@ -23816,7 +23816,7 @@
     "entry": "0048dcc0",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_c_init_0048dcc0.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_c_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E3)"
    },
    {
@@ -23824,7 +23824,7 @@
     "entry": "0048dce0",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle45_init_0048dce0.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E4)"
    },
    {
@@ -23832,7 +23832,7 @@
     "entry": "0048dd00",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle60_init_0048dd00.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E5)"
    },
    {
@@ -23840,7 +23840,7 @@
     "entry": "0048dd20",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle90_init_0048dd20.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E6)"
    },
    {
@@ -23848,7 +23848,7 @@
     "entry": "0048dd40",
     "bytes": 49,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_g_init_0048dd40.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_g_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E7)"
    },
    {
@@ -23856,7 +23856,7 @@
     "entry": "0048dd80",
     "bytes": 33,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_h_init_0048dd80.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_h_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E8)"
    },
    {
@@ -23864,7 +23864,7 @@
     "entry": "0048ddb0",
     "bytes": 44,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_i_init_0048ddb0.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_i_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E9)"
    },
    {
@@ -23872,7 +23872,7 @@
     "entry": "0048dde0",
     "bytes": 39,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_j_init_0048dde0.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_j_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E10)"
    },
    {
@@ -23880,7 +23880,7 @@
     "entry": "0048de10",
     "bytes": 15,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_k_init_0048de10.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_k_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E11)"
    },
    {
@@ -23888,7 +23888,7 @@
     "entry": "0048de20",
     "bytes": 18,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_l_init_0048de20.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_l_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E12)"
    },
    {
@@ -23896,7 +23896,7 @@
     "entry": "0048de40",
     "bytes": 23,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_static_rect_init_0048de40.cpp",
+    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_static_rect_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E13)"
    },
    {
@@ -23936,7 +23936,7 @@
     "entry": "00491090",
     "bytes": 27,
     "population": "population-4442",
-    "source": "src/recovered/classes/DynamicVectorClass_char_ptr/DynamicVectorClass_char_ptr_ID_pointer_00491090.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_char_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -23984,7 +23984,7 @@
     "entry": "00491200",
     "bytes": 51,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_ID_object_00491200.cpp",
+    "source": "src/recovered/classes/VectorClass_char_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -23992,7 +23992,7 @@
     "entry": "00491240",
     "bytes": 27,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_ID_pointer_00491240.cpp",
+    "source": "src/recovered/classes/VectorClass_char_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -24008,7 +24008,7 @@
     "entry": "00491310",
     "bytes": 38,
     "population": "population-4442",
-    "source": "src/recovered/classes/DynamicVectorClass_char_ptr/DynamicVectorClass_char_ptr_ID_object_00491310.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_char_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    }
   ],
@@ -27478,7 +27478,7 @@
     "entry": "005b8fd0",
     "bytes": 27,
     "population": "population-1597",
-    "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/DynamicVectorClass_MultiplayerTeam_ptr_ID_pointer_005b8fd0.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -27526,7 +27526,7 @@
     "entry": "005b9300",
     "bytes": 51,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/VectorClass_MultiplayerTeam_ptr_ID_object_005b9300.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -27534,7 +27534,7 @@
     "entry": "005b9340",
     "bytes": 27,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/VectorClass_MultiplayerTeam_ptr_ID_pointer_005b9340.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -27550,7 +27550,7 @@
     "entry": "005b9410",
     "bytes": 38,
     "population": "population-1597",
-    "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/DynamicVectorClass_MultiplayerTeam_ptr_ID_object_005b9410.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -27582,7 +27582,7 @@
     "entry": "005b9560",
     "bytes": 51,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/VectorClass_MultiplayerGameMode_ptr_ID_object_005b9560.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -27590,7 +27590,7 @@
     "entry": "005b95a0",
     "bytes": 27,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/VectorClass_MultiplayerGameMode_ptr_ID_pointer_005b95a0.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -28242,7 +28242,7 @@
     "entry": "0063ff40",
     "bytes": 27,
     "population": "population-1622",
-    "source": "src/recovered/classes/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr_ID_pointer_0063ff40.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -28282,7 +28282,7 @@
     "entry": "00640090",
     "bytes": 51,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_ID_object_00640090.cpp",
+    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -28290,7 +28290,7 @@
     "entry": "006400d0",
     "bytes": 27,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_ID_pointer_006400d0.cpp",
+    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/ID_pointer.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -28306,7 +28306,7 @@
     "entry": "006401a0",
     "bytes": 38,
     "population": "population-1622",
-    "source": "src/recovered/classes/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr_ID_object_006401a0.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr/ID_object.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    }
   ],
@@ -30057,7 +30057,7 @@
     "entry": "0068aa50",
     "bytes": 27,
     "population": "population-1622",
-    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_ID_pointer_0068aa50.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/ID_pointer.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -30097,7 +30097,7 @@
     "entry": "0068ac00",
     "bytes": 51,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_ID_object_0068ac00.cpp",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/ID_object.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -30105,7 +30105,7 @@
     "entry": "0068ac40",
     "bytes": 27,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_ID_pointer_0068ac40.cpp",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/ID_pointer.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -30121,7 +30121,7 @@
     "entry": "0068ad10",
     "bytes": 38,
     "population": "population-1622",
-    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_ID_object_0068ad10.cpp",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/ID_object.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    }
   ],
@@ -32369,7 +32369,7 @@
     "entry": "0069b170",
     "bytes": 23,
     "population": "population-3436",
-    "source": "src/recovered/0069b170.cpp",
+    "source": "src/recovered/subtitle/unknown_static_rect_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3436)"
    },
    {
@@ -43033,7 +43033,7 @@
     "entry": "006f1830",
     "bytes": 40,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_diagonal_init_006f1830.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43041,7 +43041,7 @@
     "entry": "006f1860",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_b_init_006f1860.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_b_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43049,7 +43049,7 @@
     "entry": "006f1880",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_c_init_006f1880.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_c_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43057,7 +43057,7 @@
     "entry": "006f18a0",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle45_init_006f18a0.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43065,7 +43065,7 @@
     "entry": "006f18c0",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle60_init_006f18c0.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43073,7 +43073,7 @@
     "entry": "006f18e0",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle90_init_006f18e0.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43081,7 +43081,7 @@
     "entry": "006f1900",
     "bytes": 49,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_g_init_006f1900.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_g_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43089,7 +43089,7 @@
     "entry": "006f1940",
     "bytes": 33,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_h_init_006f1940.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_h_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43097,7 +43097,7 @@
     "entry": "006f1970",
     "bytes": 44,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_i_init_006f1970.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_i_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43105,7 +43105,7 @@
     "entry": "006f19a0",
     "bytes": 39,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_j_init_006f19a0.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_j_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43113,7 +43113,7 @@
     "entry": "006f19d0",
     "bytes": 15,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_k_init_006f19d0.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_k_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43121,7 +43121,7 @@
     "entry": "006f19e0",
     "bytes": 18,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_l_init_006f19e0.cpp",
+    "source": "src/recovered/header_statics/006f1810/HeaderStatics_l_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
