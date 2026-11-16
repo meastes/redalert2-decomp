@@ -310,7 +310,7 @@ TechnoTypeClass::TechnoTypeClass(char const * ininame, SpeedType speed) :
 	ZFudgeBridge = 0;
 	Palette = NULL;
 	PaletteFile[0] = '\0';
-	IsHasRadialIndicator = true;
+	IsSentient = true;	// +0x234: gamemd.exe's ObjectClass::Unlimbo (0x005F4FEF) reads IsSentient there (lane Y4)
 
 	DebrisTypes.Clear();
 	DebrisAnims.Clear();
