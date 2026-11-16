@@ -4,8 +4,8 @@
     "id": "population-2717",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "50121c9cd2d31900d8cc6fef20e0251231f60e570f4ab2a8e9775380a9f3f554",
-    "historical_acceptance_sha256": "db815d2a2fa187f6e2d69abd3e364fb813ffabbd633c9828b473821cc0c379f6",
+    "historical_population_sha256": "4949413dd0b97d1658367c7596665c65e5fb61b75c6c2bf84af34c549468f22c",
+    "historical_acceptance_sha256": "93bd981fc817cc27a552bcd2538f6ca3b1ab9e029b5f8c1bb63918356e3736bf",
     "separate_units": true
   },
   "references": {
@@ -1633,12 +1633,12 @@
         }
       ],
       "source_sha256": "6d27315fa92dec7280023993ff9fb8d4865bbddacdab32f96ad8737352aa0cc1",
-      "source": "src/recovered/unowned/unknown_init_color_ac10f4_006f1aa0.cpp",
+      "source": "src/recovered/txtlabel2/unknown_init_color_yellow.cpp",
       "population": "population-2717",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_init_color_ac10f4_006f1aa0",
+      "semantic_name": "unknown_init_color_yellow",
       "source_order": 105342
     },
     {
@@ -1684,12 +1684,12 @@
         }
       ],
       "source_sha256": "cdb8fcbcfaf6b1fa4fe6ba019c3de300ce83dbe5c8eaa5e7ac329998f893febe",
-      "source": "src/recovered/unowned/unknown_init_color_ac1100_006f1a60.cpp",
+      "source": "src/recovered/txtlabel2/unknown_init_color_dark_red.cpp",
       "population": "population-2717",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_init_color_ac1100_006f1a60",
+      "semantic_name": "unknown_init_color_dark_red",
       "source_order": 105343
     },
     {
