@@ -589,6 +589,18 @@
    "why": "DAT_00886FB8 is VisibleRect.Width (gamemd.exe's VisibleRect at 0x00886FB0): natively the name reads the unit's VisibleRect, not a separate zero-filled store the link closure would make (lane Y4)."
   },
   {
+   "file": "src/mpscore.cpp",
+   "regex": true,
+   "old": "qsort\\(DAT_00ABF958, ([^,]+), 4, FUN_005C9AE0\\)",
+   "new": "qsort(DAT_00ABF958, \\1, sizeof(DAT_00ABF958[0]), FUN_005C9AE0)",
+   "why": "The score screen sorts its table of score pointers with an element size of 4 (a 32-bit pointer); natively a pointer is 8 bytes, so the size is the element's (lane Y4)."
+  },
+  {
+   "file": "src/combat.cpp",
+   "append": "combat_native.inc",
+   "why": "The area damage (0x00489280) is unmatched in the YR tree; TibSun's Explosion_Damage text (lane Y4)."
+  },
+  {
    "file": "src/bounce.cpp",
    "append": "bounce_native.inc",
    "why": "BounceClass::AI is unmatched in the YR tree; TibSun's text (lane Y4)."
