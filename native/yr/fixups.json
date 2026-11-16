@@ -541,6 +541,11 @@
    "why": "ShapeSet::Get_Color is unmatched in the YR tree; TibSun's inline text (lane Y3)."
   },
   {
+   "file": "src/foot.cpp",
+   "append": "foot_native.inc",
+   "why": "FootClass::Active_Click_With(ActionType, ObjectClass *, bool) is unmatched in the YR tree; TibSun's text with gamemd.exe's cases (lane Y4)."
+  },
+  {
    "file": "src/infantry.cpp",
    "append": "infantry_native.inc",
    "why": "InfantryClass::Assign_Destination is unmatched in the YR tree; TibSun's text with gamemd.exe's changes (lane Y4)."
