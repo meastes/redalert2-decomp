@@ -734,3 +734,42 @@ if(RA2_NATIVE_SDL)
     message(STATUS "SDL3 not found: ra2-native host skipped")
   endif()
 endif()
+
+# Gate tiers (lane P2, 2026-11-16): every test carries one tier label, and the slow ones an area
+# label, so the native gate (tools/original_target/native_gate.py --tier) and gate_scope.py choose:
+#   static   no game play: unit checks, layouts, link closure, view and name audits (always run);
+#   fast     played checks under ~100 s each (every native change);
+#   slow     the long played checks (once per landing batch, before any build for the user's
+#            devices, and whenever a change touches their area).
+# area:<name> ties a slow test to the paths that send it into a fast run (gate_scope.py AREAS).
+set(ra2_static_tests native-core-check native-mod-layers native-asm-check native-view-audit
+    native-original-layouts native-enhancements-settings native-vtable-views native-link-closure
+    native-link-closure-selftest native-name-rules native-draw-selftest native-vqa-selftest)
+set(ra2_slow_tests native-lan-pair network native-lan-lobby network native-lan-background network
+    native-campaign-allied campaign native-campaign-soviet campaign
+    native-original-save-write saves native-hd-air-base hd-aircraft native-hd-air-base-3x hd-aircraft)
+get_property(ra2_all_tests DIRECTORY PROPERTY TESTS)
+set(ra2_tiered "")
+foreach(ra2_test IN LISTS ra2_static_tests)
+  if(TEST ${ra2_test})
+    set_property(TEST ${ra2_test} APPEND PROPERTY LABELS static)
+    list(APPEND ra2_tiered ${ra2_test})
+  endif()
+endforeach()
+set(ra2_slow_index 0)
+list(LENGTH ra2_slow_tests ra2_slow_count)
+while(ra2_slow_index LESS ra2_slow_count)
+  list(GET ra2_slow_tests ${ra2_slow_index} ra2_test)
+  math(EXPR ra2_slow_index "${ra2_slow_index} + 1")
+  list(GET ra2_slow_tests ${ra2_slow_index} ra2_area)
+  math(EXPR ra2_slow_index "${ra2_slow_index} + 1")
+  if(TEST ${ra2_test})
+    set_property(TEST ${ra2_test} APPEND PROPERTY LABELS slow "area:${ra2_area}")
+    list(APPEND ra2_tiered ${ra2_test})
+  endif()
+endwhile()
+foreach(ra2_test IN LISTS ra2_all_tests)
+  if(NOT ra2_test IN_LIST ra2_tiered)
+    set_property(TEST ${ra2_test} APPEND PROPERTY LABELS fast)
+  endif()
+endforeach()
