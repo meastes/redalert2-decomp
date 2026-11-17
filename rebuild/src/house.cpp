@@ -4844,7 +4844,7 @@ int HouseClass::AI_Building(void)
 				 * Build our chosen power structure before building whatever else we're trying to build.
 				 */
 				int id = Base.Nodes.ID(node);
-				Base.Nodes.Insert_After(id - 1, BaseNodeClass(choice->HeapID, Cell(0, 0)));
+				Base.Nodes.Insert_After(id - 1, BaseNodeClass(choice->HeapID, Cell(0, 0), false, 0));
 				return(1);
 			}
 		}
@@ -7754,7 +7754,7 @@ void HouseClass::Plan_Naval_Yard_Path(int node) // RA2: RA2's form
 	for (int step = first; step < path->Length; step++) { // RA2: as above
 		if (counter == 0) { // RA2: as above
 			counter = 3; // RA2: as above
-			Base.Nodes.Insert_After(at, BaseNodeClass((StructType)type, cell)); // RA2: as above
+			Base.Nodes.Insert_After(BaseNodeClass((StructType)type, cell, false, 0), at); // RA2: the object-first order
 			at++; // RA2: as above
 		} else {
 			counter--; // RA2: as above
@@ -8027,9 +8027,9 @@ void HouseClass::Make_Base_Nodes(void) // RA2: the body follows the executable
 	for (index = 0; index < final_queue.Count(); index++) { // RA2: as above
 		BuildingTypeClass const * type = final_queue[index]; // RA2: as above
 		if ((int)type < 0 && (int)type >= -4) { // RA2: as above
-			Base.Nodes.Add(BaseNodeClass((StructType)(int)type, Cell(0, 0))); // RA2: as above
+			Base.Nodes.Add(BaseNodeClass((StructType)(int)type, Cell(0, 0), false, 0)); // RA2: as above
 		} else {
-			Base.Nodes.Add(BaseNodeClass(type->HeapID, Cell(0, 0))); // RA2: as above
+			Base.Nodes.Add(BaseNodeClass(type->HeapID, Cell(0, 0), false, 0)); // RA2: as above
 		}
 	}
 }
@@ -9516,7 +9516,13 @@ void HouseClass::Invalidate_Base_Node_Position(BuildingClass * building)
 /// the existing construction yard, and inserts base-defense, wall-tower and power
 /// nodes so the AI can maintain and expand the captured base.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 2106 of 2731 bytes differ (mischa85 text; the old-tree body is not carried yet)
+/*
+**	RA2: a computer house in a network game.
+*/
+inline bool Is_Network_Computer(HouseClass * house)
+{
+	return(!house->Is_Human_Player() && Session.Type != GAME_NORMAL);
+}
 void HouseClass::AI_Takeover(void) // RA2: the body follows the executable
 {
 	if (!Is_Human_Player()) { // RA2: as TibSun
@@ -9563,7 +9569,7 @@ void HouseClass::AI_Takeover(void) // RA2: the body follows the executable
 
 	Cell center = conyard->Get_Coord().As_Cell(); // RA2: as above
 	Center = Coord(center, 0); // RA2: as above
-	if (!Is_Human_Player() && Session.Type != GAME_NORMAL) { // RA2: a computer house in a network game turns paranoid
+	if (Is_Network_Computer(this)) { // RA2: a computer house in a network game turns paranoid
 		Computer_Paranoid(); // RA2: as above
 	}
 	if (Base.Nodes.Count() == 0) { // RA2: as above
@@ -9674,9 +9680,9 @@ void HouseClass::AI_Takeover(void) // RA2: the body follows the executable
 		power_node = 0; // RA2: as above
 		power = 0; // RA2: as above
 		drain = 0; // RA2: as above
-		for (index = 0; index < Buildings.Count(); index++) { // RA2: as above
-			BuildingClass * building = Buildings[index]; // RA2: as above
-			if (building->IsInLimbo || building->Class != Rule->GDIPowerPlant || building->UpgradeLevel <= 0) { // RA2: no owner test
+		for (index = 0; index < ::Buildings.Count(); index++) { // RA2: every building in the game, with an owner test
+			BuildingClass * building = ::Buildings[index];
+			if (building->House != this || building->IsInLimbo || building->Class != Rule->GDIPowerPlant || building->UpgradeLevel <= 0) {
 				continue; // RA2: as above
 			}
 			for (int upgrade = 0; upgrade < building->UpgradeLevel; upgrade++) { // RA2: as above
@@ -9699,7 +9705,6 @@ void HouseClass::AI_Takeover(void) // RA2: the body follows the executable
 		}
 	}
 }
-#endif
 
 
 
@@ -10215,7 +10220,6 @@ void HouseClass::Begin_Construction(void)
 
 
 
-#ifdef RA2_NON_MATCHING // not exact: 1956 of 1399 bytes differ (mischa85 text; the old-tree body is not carried yet)
 bool HouseClass::Add_Wall_Nodes(int node) // RA2: RA2's form
 {
 	int wall = -1; // RA2: as above
@@ -10247,21 +10251,20 @@ bool HouseClass::Add_Wall_Nodes(int node) // RA2: RA2's form
 	Cell corner = cell - Cell(1, 1); // RA2: as above
 
 	for (node = 1; node <= width; node++) { // RA2: as above
-		Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(node, 0))); // RA2: as above
-		Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(node, height + 1))); // RA2: as above
+		Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(node, 0)), index); // RA2: the object-first order
+		Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(node, height + 1)), index); // RA2: the object-first order
 	}
 	for (node = 1; node <= height; node++) { // RA2: as above
-		Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(0, node))); // RA2: as above
-		Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(width + 1, node))); // RA2: as above
+		Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(0, node)), index); // RA2: the object-first order
+		Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(width + 1, node)), index); // RA2: the object-first order
 	}
 
-	Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(0, 0))); // RA2: as above
-	Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(width + 1, 0))); // RA2: as above
-	Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(0, height + 1))); // RA2: as above
-	Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(width + 1, height + 1))); // RA2: as above
+	Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(0, 0)), index); // RA2: the object-first order
+	Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(width + 1, 0)), index); // RA2: the object-first order
+	Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(0, height + 1)), index); // RA2: the object-first order
+	Base.Nodes.Insert_After(BaseNodeClass((StructType)wall, corner + Cell(width + 1, height + 1)), index); // RA2: the object-first order
 	return(true);
 }
-#endif
 
 
 
@@ -10589,5 +10592,13 @@ int HouseClass::Fetch_Heap_ID(void) const
 #include "ihouse_i.c"
 
 
-
-
+/// <summary>
+/// RA2: a base node for a building type at a cell, not yet placed and with no attempts made.
+/// </summary>
+BaseNodeClass::BaseNodeClass(StructType building, Cell const & cell)
+{
+	Type = building;
+	CellID = cell;
+	Placed = false;
+	Attempts = 0;
+}

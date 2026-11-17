@@ -48,8 +48,24 @@ def write():
             exact.remove(row)
         if not exact:
             refused.append('%s: no exact row' % unit); continue
-        if len(exact) != len(info['rows']) and not info.get('partial_ok'):
-            refused.append('%s: %d of %d rows exact' % (unit, len(exact), len(info['rows']))); continue
+        # Every row of mischa85's module range (the unit's own functions) must be exact unless the
+        # unit guards its drafts (partial_ok); rows outside it (initializers, compiler-emitted
+        # copies the object may or may not hold) count when exact.
+        core = info.get('core')
+        inside = [r for r in info['rows'] if core and core[0] <= r['entry'] < core[1]] if core else info['rows']
+        missed = [r for r in inside if results.get(r['entry'], {}).get('status') != 'exact']
+        if missed and not info.get('partial_ok'):
+            refused.append('%s: %d of %d own rows not exact' % (unit, len(missed), len(inside))); continue
+        # Every initializer the object registers (.CRT$XCU) must be an exact row: the audit checks
+        # the whole table against the original.
+        from coff import Coff
+        coff = Coff(Path(last['object']).read_bytes())
+        registered = {coff.symbols[x]['name'] for s in coff.sections if s['name'].startswith('.CRT$XC')
+                      for o, x, k in s['relocs']}
+        exact_names = {r['symbol'] for r in exact}
+        if registered - exact_names:
+            refused.append('%s: initializers not exact rows: %s' % (unit, ' '.join(sorted(registered - exact_names))[:80]))
+            continue
         pid = 'rebuild-' + unit.replace('_', '-')
         homes = {}
         for row in exact:

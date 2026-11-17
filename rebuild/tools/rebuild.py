@@ -64,8 +64,18 @@ _CATALOG = []
 
 
 def main_catalog():
+    """Main's catalog (read-only here), cached in build/r keyed by its index digest."""
     if not _CATALOG:
-        _CATALOG.append(catalog_io.load(ROOT / 'manifests/original_target'))
+        import hashlib, pickle
+        index = ROOT / 'manifests/original_target/index.json'
+        key = hashlib.sha256(index.read_bytes()).hexdigest()[:16]
+        cache = WORK / ('main-catalog-%s.pickle' % key)
+        if cache.exists():
+            _CATALOG.append(pickle.loads(cache.read_bytes()))
+        else:
+            _CATALOG.append(catalog_io.load(ROOT / 'manifests/original_target'))
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_bytes(pickle.dumps(_CATALOG[0], protocol=pickle.HIGHEST_PROTOCOL))
     return _CATALOG[0]
 
 
@@ -79,8 +89,18 @@ def mischa_names():
         return {r['symbol']: int(r['address'], 16) for r in csv.DictReader(f)}
 
 
+_GLOBAL = []
+
+
 def global_table(catalog):
     """Names main binds to exactly one address (population tables and accepted symbols)."""
+    if _GLOBAL:
+        return _GLOBAL[0]
+    _GLOBAL.append(_global_table(catalog))
+    return _GLOBAL[0]
+
+
+def _global_table(catalog):
     seen = {}
     for table in catalog['population_references'].values():
         for name, address in table.items():
@@ -115,13 +135,16 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
         while before and before[-1]['symbol'].startswith('_$E') and \
                 before[-1]['entry'] + before[-1]['full_extent_bytes'] >= (start if not before[:-1] else start) - 16:
             start = before.pop()['entry']
+        # After it: the run of compiler-emitted copies (template members, deleting destructors,
+        # vector iterators) up to the next module or the next row of any other kind.
         following = sorted((int(m['start'], 16) for m in modules.values() if m['category'] != 'unknown' and
                             int(m['start'], 16) >= end))
         nxt = following[0] if following else end
-        lead = [r for r in rows_sorted if end <= r['entry'] < nxt]
-        while lead and lead[-1]['symbol'].startswith('_$E'):
-            lead.pop()
-        end = max(end, lead[-1]['entry'] + lead[-1]['full_extent_bytes']) if lead else end
+        for r in [r for r in rows_sorted if end <= r['entry'] < nxt]:
+            s = r['symbol']
+            if not (s.startswith(('??_G', '??_E', '??_H', '??_I', '?get@Leaf_', '?get@Storage_')) or '?$' in s):
+                break
+            end = r['entry'] + r['full_extent_bytes']
     catalog = main_catalog()
     rows = sorted((r for r in catalog['regions'] if start <= r['entry'] < end), key=lambda r: r['entry'])
     names = {a: s for s, a in mischa_names().items()}
@@ -135,6 +158,7 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
         chosen = list(max(counts, key=counts.get)) if counts else OPTION_SETS[0]
     overrides = units.get(unit, {}).get('symbol_overrides', {})
     units[unit] = dict(
+        core=[module['start'][2:].lower().zfill(8), module['end'][2:].lower().zfill(8)],
         symbol_overrides=overrides, source='rebuild/src/%s.cpp' % (source or unit), options=chosen, status='pending',
         range=['%08x' % start, '%08x' % end], mischa85=module['category'] + ': ' + module['evidence'],
         main_options=sorted(map(list, options)),

@@ -23,6 +23,14 @@
         "sha256": "4b3cb4206ddac5e345765aaf507d0f698b124fdf4ae5b9dcd8ecee489344a3b4"
       },
       {
+        "path": "rebuild/include/_bench.h",
+        "sha256": "66dbaf969439a8378e3a5a4cf427d2d3bc7279167d9ae27cd4e4aa45279158f0"
+      },
+      {
+        "path": "rebuild/include/_convert.h",
+        "sha256": "098347e8c792299f2c78257065844c002f6270e625b097718d028812647a7e08"
+      },
+      {
         "path": "rebuild/include/_house.h",
         "sha256": "d5d3d7a150212a42dab2afed8ed666eed97b45c5cccb32354f6aec277e7c4bad"
       },
@@ -41,6 +49,10 @@
       {
         "path": "rebuild/include/_mixfile.h",
         "sha256": "11fe95cc9232a7cc5756d1b777278cd856f3bc43b1eebd0b711e804ee7099246"
+      },
+      {
+        "path": "rebuild/include/_mono.h",
+        "sha256": "226894fcf9aeb09b87b1497f8666bbf809435327fe36f4105238bbab321b64a6"
       },
       {
         "path": "rebuild/include/_pk.h",
@@ -87,6 +99,10 @@
         "sha256": "5ad8226ada82b93a6259d249374318b4bcb943c9b0c8ed064085dcc1fdeba339"
       },
       {
+        "path": "rebuild/include/_warhead.h",
+        "sha256": "bf8b556aa0d965450b9dba358effac82ee39349a7965fae713c5d3628cd53765"
+      },
+      {
         "path": "rebuild/include/_weapon.h",
         "sha256": "1e5bb35a771f27ea17f98fcfd929b10ef8b6a608c89febcc91f6ef3a448cb048"
       },
@@ -100,7 +116,7 @@
       },
       {
         "path": "rebuild/include/abstract.h",
-        "sha256": "341ce5d23adba1b060c5c6f6581738e078ab13b149005566c4b1fff502e6d0f6"
+        "sha256": "0c3aa5d9f0eeee15b7b65d717ff0815b513654cf513803722b546f36a9494de5"
       },
       {
         "path": "rebuild/include/abstype.h",
@@ -145,6 +161,10 @@
       {
         "path": "rebuild/include/armor.hh",
         "sha256": "c143dc6b69e161cf8f3029aaa41c2d47e682c974e7568711d1be9c7b5bf23f29"
+      },
+      {
+        "path": "rebuild/include/arraylist.h",
+        "sha256": "ce057b41c4825fa93081eaee7b97019d8070ae2c22e05919ec21b51923cf6fd7"
       },
       {
         "path": "rebuild/include/assert.h",
@@ -240,7 +260,7 @@
       },
       {
         "path": "rebuild/include/base.h",
-        "sha256": "19a38f829299ed4b9203aa59df9dfb275c5ac8f46d0b50601fecb288bd77c537"
+        "sha256": "dacc32e17e25ef9afe86ad7841f0191a14664f8fa1b33b332708bd42d64a8bb4"
       },
       {
         "path": "rebuild/include/base64.h",
@@ -251,8 +271,20 @@
         "sha256": "970fe7d78c96136f34488f32b67e953d8390e7a47aba9087a929aaf3e03efc61"
       },
       {
+        "path": "rebuild/include/bench.h",
+        "sha256": "48d3b50a0c177f1d93a3e7b4d2411cedcc5d3a4c95c98a511a0fd6c212f876c0"
+      },
+      {
+        "path": "rebuild/include/bench.hh",
+        "sha256": "6e25926953c77cda63b2ca5e0a3bbe1438c7ed5a8050db0e01cc2a051a115bae"
+      },
+      {
         "path": "rebuild/include/bfiofile.h",
         "sha256": "b0cfdcf9af2a9aac1f0e75ed0f39128bf072ace76daaef3bcaefe771b7d579e5"
+      },
+      {
+        "path": "rebuild/include/bitfont.h",
+        "sha256": "c9d9bbc37a57e7f6a4e838c0fa5bfeb7c0b8135a8735575dc98bf1aed059a8ed"
       },
       {
         "path": "rebuild/include/blowfish.h",
@@ -341,6 +373,10 @@
       {
         "path": "rebuild/include/check.hh",
         "sha256": "e65755f57312eca1e8a1a4e1d0bb29af2cbd209a7e24666a51d13aa804733596"
+      },
+      {
+        "path": "rebuild/include/checkbox.h",
+        "sha256": "fe5d462228272a503bd905e69d707144787b5113083ad1d6958c6c6f7ca72187"
       },
       {
         "path": "rebuild/include/cloak.hh",
@@ -435,6 +471,10 @@
         "sha256": "672ec030ef86d560f231bffb7d9887f06aa10266349fc920843f8b287f4c554d"
       },
       {
+        "path": "rebuild/include/dialog.h",
+        "sha256": "0cda265a5f8cf003f1cd83ed66f1c12d46d1485bd933635d21fd14f6515bb28c"
+      },
+      {
         "path": "rebuild/include/dialog.hh",
         "sha256": "f9d716b67db5cd2da9c075cace27d9f115b2c5fa26a781975828e1a3f454a9d5"
       },
@@ -449,6 +489,10 @@
       {
         "path": "rebuild/include/display.h",
         "sha256": "92772249884062c74653cde2ba271d9d8c6923f8567f17bbf2f3873dc4a848d6"
+      },
+      {
+        "path": "rebuild/include/dllver.h",
+        "sha256": "c96d093632fe8066d10e1bf52da4361fc703ee91b30d1335a72fa25480d0afa4"
       },
       {
         "path": "rebuild/include/do.hh",
@@ -477,6 +521,10 @@
       {
         "path": "rebuild/include/event.h",
         "sha256": "757278f754d3c9fc82f82f7e1aeb3c8808a93c1c832b99a8b4a591930a5f8daa"
+      },
+      {
+        "path": "rebuild/include/expand.h",
+        "sha256": "5b7a0112b19a3f3d2a0a4c86704728aa260d443f306ea1a8648b67a433dd9bcc"
       },
       {
         "path": "rebuild/include/face.h",
@@ -523,8 +571,20 @@
         "sha256": "c7c812cf28964af0ef0421cd3d6ddf81ed8ecbce6591e1208fb65410bc3886cd"
       },
       {
+        "path": "rebuild/include/geoconst1.h",
+        "sha256": "7c20fdb42799ca957923dccb15e4d361826271639fddd2f6841299f2c77ca843"
+      },
+      {
+        "path": "rebuild/include/geoconst2.h",
+        "sha256": "55c101c43cdd29552f16a515bb4f583cb325d72cf03a96df20b6b307069c922e"
+      },
+      {
         "path": "rebuild/include/geometry.h",
         "sha256": "fd1f51fb6d425670092fd9e23bfbda93a5feb54aff10af8cbf27a6c755005965"
+      },
+      {
+        "path": "rebuild/include/geozero.h",
+        "sha256": "1844b19ed7be9c94746e256a1a532750e876cf6be76dfad9947765c973bfdb81"
       },
       {
         "path": "rebuild/include/globals.h",
@@ -627,12 +687,20 @@
         "sha256": "72670cfebc307697c91dec25b4434feb0a920fe698c418b306b99bd1e134fee1"
       },
       {
+        "path": "rebuild/include/init.h",
+        "sha256": "e44523dbe6580f1c7848485c3836f7322d3983263bddaeaea4eeb4819d1b8e9b"
+      },
+      {
         "path": "rebuild/include/inline.h",
         "sha256": "bb837b37177d803b15db22ea1e4fafbad42d0e2d26109c7513413bf4655c583d"
       },
       {
         "path": "rebuild/include/int.h",
         "sha256": "a6a5eabd757330a2cfb52a4a55a523b71306be4f25941d9060a677fc5545263d"
+      },
+      {
+        "path": "rebuild/include/intro.h",
+        "sha256": "64b455fdfd5e03f00b6ddbd5dba1a369f35eee3b87129af5ac43870cd77109fc"
       },
       {
         "path": "rebuild/include/ion.h",
@@ -693,6 +761,10 @@
       {
         "path": "rebuild/include/layer.hh",
         "sha256": "5fe253dd902ea9bae645c7fb365c74fb9b42df0d61865dbfad8cb6cbc506ea6e"
+      },
+      {
+        "path": "rebuild/include/lcw.h",
+        "sha256": "2f12285517ee7396b6559f19657676e5447688586ea1048b7360664eb4f01369"
       },
       {
         "path": "rebuild/include/lightcon.h",
@@ -791,8 +863,16 @@
         "sha256": "2525541b3396f478888ef8d6d825af0168fe090d4fe2677c2554f4509acc4a95"
       },
       {
+        "path": "rebuild/include/mpfreeforall.h",
+        "sha256": "f9f95b99ae5aaa56a849a19fe3ce6cad0479cc024d0c41fc78653c50505bb03e"
+      },
+      {
         "path": "rebuild/include/mph.hh",
         "sha256": "404613d63d16d4c9f5aa5d77ed0aec36629a59b123fd4928a940917a2d59eb33"
+      },
+      {
+        "path": "rebuild/include/mplayer.h",
+        "sha256": "4abbdba2d53d5a3a20997079057514a3840a223aca79fc27d4b77e28b3c46eff"
       },
       {
         "path": "rebuild/include/mplayerscore.h",
@@ -801,6 +881,26 @@
       {
         "path": "rebuild/include/mpmath.h",
         "sha256": "90de6524f467e99c13afe11089807d3d1f45785437c788fbfb9e8f49e0fd8127"
+      },
+      {
+        "path": "rebuild/include/mpsiege.h",
+        "sha256": "07e14363e05555f269bc5e22d9236d796eac3ed0055507df81b0b6b3b4fadbc4"
+      },
+      {
+        "path": "rebuild/include/mpu.h",
+        "sha256": "831b8d199ce97174a2954f5406243be221d751e377789e966549fc0e73481b3c"
+      },
+      {
+        "path": "rebuild/include/msanim.h",
+        "sha256": "36243ff86d7108ee6a39f34bf741eaec7b59c7b4e289aa5dc3329c56f92d1e3e"
+      },
+      {
+        "path": "rebuild/include/msengine.h",
+        "sha256": "7707fe67ef12c0998969797b82899e3b3c1cceab94c06131388b13279986b0e3"
+      },
+      {
+        "path": "rebuild/include/msgbox.h",
+        "sha256": "cf7fdfbed0d582f54a0e087fbda2b16e5b7b6f224da430faad70d505f6645855"
       },
       {
         "path": "rebuild/include/msglist.h",
@@ -823,6 +923,14 @@
         "sha256": "aad55dfd3ebbe7d39626447fc0cc40e783b5d42719c4a709e964ad902f84cfa6"
       },
       {
+        "path": "rebuild/include/nullconn.h",
+        "sha256": "b80e7a3ca9029c51972856536ff79c58dbb531a634e82b5acc9b5423a536855a"
+      },
+      {
+        "path": "rebuild/include/nulldlg.h",
+        "sha256": "2c3efc19ae71d24d1872d61f75857954f23376e48297a9d3d3100d7e0caa839b"
+      },
+      {
         "path": "rebuild/include/object.h",
         "sha256": "10b142a7d2398613c6f49a2573e56797b116430906cc38c83df150ac7d888e04"
       },
@@ -841,6 +949,10 @@
       {
         "path": "rebuild/include/overtype.h",
         "sha256": "6293ec4dfa300854d4a2970f774d20e21fb1ade1b3eb93a08d3bfc9c09b374bc"
+      },
+      {
+        "path": "rebuild/include/ownrdraw.h",
+        "sha256": "1f7b6ba14e91a5b659be8204b078a182d4bee06e037ce2333604c57ca1172e10"
       },
       {
         "path": "rebuild/include/palette.h",
@@ -877,6 +989,10 @@
       {
         "path": "rebuild/include/planning.h",
         "sha256": "44627f103092822559ce44be9fcfe481e826b870f316a014614668dcc2efbaec"
+      },
+      {
+        "path": "rebuild/include/playcd.h",
+        "sha256": "8027b73dd7a5d050ed166d47290f2cc467a83170832370927813b88e8444a6c7"
       },
       {
         "path": "rebuild/include/point.h",
@@ -923,8 +1039,16 @@
         "sha256": "bc9a55f443a08c55e4915551903e4939a105fb55d1a8675d24abf38da42fef6d"
       },
       {
+        "path": "rebuild/include/rcptr.h",
+        "sha256": "ebfb9233b9fe654de6dc3c3200bb23819e5be1f57888e1c8f636d4c7238b3492"
+      },
+      {
         "path": "rebuild/include/rect.h",
         "sha256": "80d01397dd7196a141c302f6859a1bdd91441c9aa72901fd5bf015ed50499849"
+      },
+      {
+        "path": "rebuild/include/refcount.h",
+        "sha256": "a5532fb24338d4bf162ac54177b30d0a681ac7d39c1c8f9260719ced73f4f1bb"
       },
       {
         "path": "rebuild/include/region.h",
@@ -1219,6 +1343,10 @@
         "sha256": "0706667babb09ab6cf5a7b281788a53b0e4f1d49a84f734203c5c651e597d842"
       },
       {
+        "path": "rebuild/include/txtlabel.h",
+        "sha256": "a4b788e0a57159b418631d47bd6573154cb506c66542adb1cba69a0da5924efd"
+      },
+      {
         "path": "rebuild/include/typelist.h",
         "sha256": "9a5c097ae4a3ed14eb41a14276352cb3500ca8f69a591b4d1babd5dffae1e63c"
       },
@@ -1252,7 +1380,7 @@
       },
       {
         "path": "rebuild/include/vector.h",
-        "sha256": "fa8c57eff1d928559f3c3f2ced2d4841e0d567a8e391637c40d0854c256179c0"
+        "sha256": "b0bd5083c8f74910d1e95903413c6326510fb3643cc95dc2e8021680dbbd1925"
       },
       {
         "path": "rebuild/include/vector3.h",
@@ -1363,6 +1491,10 @@
         "sha256": "5d1e5285889310e1d1caabb777ee4515fd41c559e9bbba6a3373c9e6ea4ed90e"
       },
       {
+        "path": "rebuild/include/warhead.h",
+        "sha256": "6bd2cd87f8be79716377e204244f2159c8e45d517537bd9bca2a09363c268d8b"
+      },
+      {
         "path": "rebuild/include/warhead.hh",
         "sha256": "6b56c64b265470f23a4f8774e7ab6023dbd898b07c67b3b60b8120c02ade9114"
       },
@@ -1373,6 +1505,10 @@
       {
         "path": "rebuild/include/waypoint.hh",
         "sha256": "c5694c326c21474e9bfa83060731957f43205536ba76258c1c422c78d8e5c872"
+      },
+      {
+        "path": "rebuild/include/wdtnet.h",
+        "sha256": "3d371cc12ca64b7016b74cff2d304f783355ddb87139b8fcd55b9acbf77069ea"
       },
       {
         "path": "rebuild/include/weapon.h",
@@ -1391,8 +1527,20 @@
         "sha256": "85289df342a6e5fe341b036dd508483d6ffe18b9a5d23c7e9f8377efe749eb4f"
       },
       {
+        "path": "rebuild/include/wincomm.h",
+        "sha256": "5f401999c0e11a751f3bee62f65b6a0fb873a2c5e0a9c87dfd4bfc1d6722ddf4"
+      },
+      {
         "path": "rebuild/include/windlg.h",
         "sha256": "03edc794437a47f73e38d7d70551bed341b7555eabd0ef4f8a2e224667e0a262"
+      },
+      {
+        "path": "rebuild/include/winfix.h",
+        "sha256": "61cb77dcc8af6c063751942181b818fa5eb1be2ef32699f521d429f641bbb4f8"
+      },
+      {
+        "path": "rebuild/include/worlddom.h",
+        "sha256": "4014f49654a9add6bba8fdb9ce210e0ac8f30e282358f854e9ea33bb4bad966d"
       },
       {
         "path": "rebuild/include/wstring.h",
@@ -1437,15 +1585,25 @@
     }
   },
   "populations": [
+    "rebuild-audmpool",
+    "rebuild-ahtoi",
+    "rebuild-capmgr",
     "rebuild-ccini",
+    "rebuild-dllver",
     "rebuild-facing",
     "rebuild-flasher",
+    "rebuild-getcd",
+    "rebuild-hicolor",
     "rebuild-house",
     "rebuild-kamikaze",
+    "rebuild-load",
+    "rebuild-rc-ptr-base",
     "rebuild-spawnmanager",
     "population-02",
     "population-10",
+    "population-12",
     "population-123",
+    "population-1334",
     "population-15",
     "population-1596",
     "population-1597",
@@ -1454,39 +1612,58 @@
     "population-1622",
     "population-19",
     "population-1918",
+    "population-1929",
     "population-2016",
     "population-2017",
     "population-2168",
     "population-22",
     "population-2714",
     "population-29",
+    "population-3038",
+    "population-3056",
+    "population-3431",
     "population-3656",
+    "population-3671",
     "population-3722",
+    "population-3739",
+    "population-3751",
     "population-3772",
     "population-3817",
     "population-42",
     "population-43",
     "population-4352",
     "population-4382",
+    "population-4435",
     "population-4442",
     "population-4487",
     "population-4488",
     "population-67",
     "population-70",
-    "population-71"
+    "population-71",
+    "population-953"
   ],
   "region_runs": [
+    ["rebuild-audmpool", 5],
+    ["rebuild-ahtoi", 1],
+    ["rebuild-capmgr", 43],
     ["rebuild-ccini", 155],
+    ["rebuild-dllver", 1],
     ["rebuild-facing", 12],
     ["rebuild-flasher", 1],
-    ["rebuild-house", 312],
+    ["rebuild-getcd", 2],
+    ["rebuild-hicolor", 5],
+    ["rebuild-house", 314],
     ["rebuild-kamikaze", 35],
+    ["rebuild-load", 1],
+    ["rebuild-rc-ptr-base", 5],
     ["rebuild-spawnmanager", 59]
   ],
   "shards": {
     "population-02": "51b13f07c7cdc88e029eca563d9e9ce1d63bf2c00633b0b5f7a3f94a90a572d2",
     "population-10": "177b6777b3a3c67cc6d7b074eada6be89a89a35f1b5570cf4c2b218d70006b47",
+    "population-12": "29c717c51f91f9d87187f2a26f4eeafcdd9cac2cd9a916c9aed9d61e147b5bf4",
     "population-123": "4a6c0962fd5df9b9c0fafbd53ffe8f126ea4b1df0e9c6e35bddc7dd4ea98b874",
+    "population-1334": "768c724bf1acdfa841453821fbe7022477d1a74759458d46692e7c46f6fb7864",
     "population-15": "202969073ba7cd94485979b8bf4a73c9900f4015a1d00d7a491f1fe6381201f6",
     "population-1596": "51ea9dbbebaa4bd49cf2500e0e04a0f8692d5ea6da7c252af83c3c5623d1ff71",
     "population-1597": "413642e527cb39d35bd562c4684b6b92745d455e0a71d4431ffe66ac5a7510c6",
@@ -1495,31 +1672,48 @@
     "population-1622": "f95f7ccd6a66ab86e529792d0f4e602d3b4e78eda6c6ab8421d6da523224c1d3",
     "population-19": "6ddcd69ec63258a1bb3cb135b0f441cffbdd9bb91b49e574386de7d4eb4881db",
     "population-1918": "27683905f1b1412f56cca2ec5746e90739d36def4d2b7bcc76b883c6f75472e5",
+    "population-1929": "13cd84aab9cc63ff55866690d7257aabc981d98f6cab857ea0f33adcfd36a966",
     "population-2016": "231a3f72c884d54998bc32b51353c386b0f8ab0477b27206d8b99041922b676d",
     "population-2017": "7c4028a0e5bfe870e2857de83b10b7595fb547d2914d3c02ff46b043a2cbe820",
     "population-2168": "be6d38c9ee3c6493c1c8d99a9397195cd17ede3360186c23aa1d2999f6226ed3",
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
     "population-2714": "b437f5da644eaeb7940ad0d04b9c8e7df2e2469072f9e18ff0bd560d4c109ec9",
     "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
+    "population-3038": "15433ccfa5ca0427dc90d68d5068a28fb2491b189bafc50474b8e7ed5c71ab28",
+    "population-3056": "2d12045e5d3214e6c33d4ac7b57d5c809cd4799214a8f3f00ea270981e28cdd8",
+    "population-3431": "1c4fcdaa18c09251ec02df5fd3ec873222dfdb61ae8a8f878fa22e3f4efb489a",
     "population-3656": "76e6ef96ab2866e9533049b5c60613ab55f382e0e4fab65e5a211bb9c46f9596",
+    "population-3671": "c6cce66da8c4dffc107bc6d8761973cae684ed575975a0eea2a3a9fd82acee03",
     "population-3722": "c474dc7ad9f2ab89b56630a552546eb1057ebb4ad388e431ce4db18538535fd1",
+    "population-3739": "eb0ef15ba2ab68ab51e3ac3ef04428de7bb542ed5d5f32efa1194ce53e8af969",
+    "population-3751": "ad69a1e849f1606981f2e59028a14ddd05430134b629cee17808a65fb424dc32",
     "population-3772": "6e59fe55255a31d606b03ecc30a4a8c31d33ddab564d6f202172f763553676b6",
     "population-3817": "dc324447fe269658b264335cf0f698d7868966c23c9ecf07be53b340297b42f1",
     "population-42": "d77583ea65c6e6fa450908f22a59f324eec5aad0efda07356a1f9f4e85d601a4",
     "population-43": "027d47850a386feadf61edeea395431e7526cd4c436ccb7677ed434b0085f2e6",
     "population-4352": "e864d71526afe91cd38d11e26308cd3e99ba1338d5ae86fbd24a7adda964520d",
     "population-4382": "c911f2c0cc38cf474a3d70ba1640002121a9d7b7598a02683cad1797290fe276",
+    "population-4435": "821d3720020e2fb1d7c6401bfb9982f8a5f792454251ccdf8d21b8c4967260db",
     "population-4442": "bbbd3d8b412e067dc8b53d70d1f9344882127c12f543116a18603f55b8aa1789",
     "population-4487": "e8d845d66a4bfae2f68632a358ad0bff8e000d1034c903d31fd6dd1bd9f0a5d2",
     "population-4488": "31e39ad7f2b7d25afd7d76d57c98cf4fbaed266ab6d8f341bb3aeceacb10a2a2",
     "population-67": "0c6bf7e8d39e5e0b1cbf6f386841f5e082aaf6803a0921b3c19e7c2f214df2f7",
     "population-70": "abd6dfaa154239ad1f6be6ef71efce9caf87cba5fb8c7013412102ddd1a92606",
     "population-71": "9f6f0d6975ed1f534c9eb19eadac319b4d6da0cc818cf2de6e43de7dee2a5a50",
-    "rebuild-ccini": "ee005f8039238662dc1b467e096adb1b7c3d8ff0683835d4c8ff18ea738c62cf",
+    "population-953": "8a7c19a067439ea7b24e0b4bf853123ad5edd58cc811bda634d23dae65438088",
+    "rebuild-ahtoi": "67e4eb47deaed54a7b4db2466b56ea24fde0eb6482daf9ea671b196007dac2e3",
+    "rebuild-audmpool": "82ac6e484c727721487d12180f3c1bb7783928189fb997b2281750d18e16b6ca",
+    "rebuild-capmgr": "6f7d04626999022e9339058319e949a3c025d6691df5db2db6decbfa99f75a9d",
+    "rebuild-ccini": "5f4731c2d6ab7de2cbb740764d969353ae4afb74feb5a463a6d9c430609b7f3e",
+    "rebuild-dllver": "093ce47cea5ac1d8823ca10116ab5b228c640f9fd20acc1ddd9a33303188c9db",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
-    "rebuild-house": "cbcae337af25b36765903e5f5af3ca98266c9fd962ac5f29f654925ca491a637",
-    "rebuild-kamikaze": "0ea138ee41ed423e12e5c5ca129017b63ab071bc317c19852dcda2901b6cf9a3",
-    "rebuild-spawnmanager": "b8677be6ce7eab958bf472bcaf4acd74e54313a0b151de26e66d6dcb40a81251"
+    "rebuild-getcd": "e6cb483e2ed5e1a8cac3b08a1ddd9dfb4ceab75981c484b8c0b521f7842deaa9",
+    "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
+    "rebuild-house": "01098b910462f6d4d5715a3563ec4d00564d44e251dff8dc189d5b3499978e28",
+    "rebuild-kamikaze": "aff9135a40e23ada76e6b522063c5f2031137c9563e2ff27b413cfb64b6e2620",
+    "rebuild-load": "759aa7c603759769a393b5b2545b0a2e5fb620f665260a616b1b9c9098daf941",
+    "rebuild-rc-ptr-base": "6625d1b9d8fd1be0c50487aef3073740db57769d24e9d28cc014a7648fcc0669",
+    "rebuild-spawnmanager": "ed53722079c1360f6040cc5eb42814ec17ff2cfcca8c00fe13261b8679fd2d24"
   }
 }

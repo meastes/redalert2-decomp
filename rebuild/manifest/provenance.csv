@@ -1,4 +1,47 @@
 unit,entry,symbol,body_bytes,class,text_source,first_try,minutes,note
+capmgr,00467b40,_$E2,40,a,mischa85,yes,,
+capmgr,00467b70,_$E5,19,a,mischa85,yes,,
+capmgr,00467b90,_$E8,19,a,mischa85,yes,,
+capmgr,00467bb0,_$E11,19,a,mischa85,yes,,
+capmgr,00467bd0,_$E14,19,a,mischa85,yes,,
+capmgr,00467bf0,_$E17,19,a,mischa85,yes,,
+capmgr,00467c10,_$E20,49,a,mischa85,yes,,
+capmgr,00467c50,_$E23,33,a,mischa85,yes,,
+capmgr,00467c80,_$E26,44,a,mischa85,yes,,
+capmgr,00467cb0,_$E29,39,a,mischa85,yes,,
+capmgr,00467ce0,_$E32,15,a,mischa85,yes,,
+capmgr,00467cf0,_$E35,18,a,mischa85,yes,,
+capmgr,00467d10,_$E38,23,a,mischa85,yes,,
+capmgr,00467d30,_$E69,61,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00467d70,_$E67,59,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00467db0,??0CaptureManagerClass@@QAE@PAVTechnoClass@@@Z,137,c,seed,edit,2,body assignments
+capmgr,00467e40,??0CaptureManagerClass@@QAE@XZ,132,c,seed,edit,2,body assignments
+capmgr,00467ed0,??0CaptureManagerClass@@QAE@ABVNoInitClass@@@Z,46,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00467f00,??1CaptureManagerClass@@UAE@XZ,114,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00467f80,?Can_Capture@CaptureManagerClass@@QAE_NPAVTechnoClass@@@Z,109,c,seed,edit,2,if/return form
+capmgr,00468120,?Detach_Target@CaptureManagerClass@@QAE_NPBVAbstractClass@@@Z,24,c,seed,edit,2,always returns true (misread)
+capmgr,00468140,?Detach_Unused@CaptureManagerClass@@QAE_NPAVAbstractClass@@@Z,5,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468150,?Draw_Link@CaptureManagerClass@@QBEXXZ,139,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,004681e0,?FreeAll@CaptureManagerClass@@QAEXXZ,53,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468220,?Compute_CRC@CaptureManagerClass@@UBEXAAVCRCEngine@@@Z,94,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468280,?Load@CaptureManagerClass@@UAGJPAUIStream@@@Z,115,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468300,?Save@CaptureManagerClass@@UAGJPAUIStream@@H@Z,23,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468320,?GetClassID@CaptureManagerClass@@UAGJPAU_GUID@@@Z,56,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468360,?Fetch_Object_Size@CaptureManagerClass@@UBEHXZ,6,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468370,?Fetch_RTTI@CaptureManagerClass@@UBE?AW4RTTIType@@XZ,6,c,seed,yes,2,written from the instructions; class header adopted (capmgr.h)
+capmgr,00468380,??_GCaptureManagerClass@@UAEPAXI@Z,134,a,mischa85,yes,,
+capmgr,00468410,?Clear@?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEXXZ,42,a,mischa85,yes,,
+capmgr,00468440,?ID@?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEHPBQAVCaptureManagerClass@@@Z,27,a,mischa85,yes,,
+capmgr,00468460,?GetItem@?$VectorClass@PAVCaptureManagerClass@@@@UBEPAVCaptureManagerClass@@H@Z,13,a,mischa85,yes,,
+capmgr,00468470,??8?$VectorClass@PAVCaptureManagerClass@@@@UBE_NABV0@@Z,62,a,mischa85,yes,,
+capmgr,004684b0,?Resize@?$VectorClass@PAVCaptureManagerClass@@@@UAE_NHPBQAVCaptureManagerClass@@@Z,174,a,mischa85,yes,,
+capmgr,00468560,?Clear@?$VectorClass@PAVCaptureManagerClass@@@@UAEXXZ,39,a,mischa85,yes,,
+capmgr,00468590,?ID@?$VectorClass@PAVCaptureManagerClass@@@@UAEHABQAVCaptureManagerClass@@@Z,51,a,mischa85,yes,,
+capmgr,004685d0,?ID@?$VectorClass@PAVCaptureManagerClass@@@@UAEHPBQAVCaptureManagerClass@@@Z,27,a,mischa85,yes,,
+capmgr,004685f0,?Resize@?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAE_NHPBQAVCaptureManagerClass@@@Z,176,a,mischa85,yes,,
+capmgr,004686a0,?ID@?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEHABQAVCaptureManagerClass@@@Z,38,a,mischa85,yes,,
+capmgr,004686d0,??_G?$VectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
+capmgr,00468720,??_G?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 ccini,004694c0,_$E2,40,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,004694f0,_$E5,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,00469510,_$E8,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
