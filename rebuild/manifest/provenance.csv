@@ -1,4 +1,10 @@
 unit,entry,symbol,body_bytes,class,text_source,first_try,minutes,note
+ahtoi,00412390,?ahtoi@@YIHPBD@Z,74,a,mischa85,yes,,
+audmpool,00407400,?MemoryPoolCreate@@YIPAUAudioMemoryPool@@II@Z,61,a,mischa85,yes,,
+audmpool,00407440,?MemoryPoolDestroy@@YIXPAUAudioMemoryPool@@@Z,8,a,mischa85,yes,,
+audmpool,00407450,?MemoryPoolGetItem@@YIPAXPAUAudioMemoryPool@@@Z,15,a,mischa85,yes,,
+audmpool,00407460,?MemoryPoolReturnItem@@YIXPAUAudioMemoryPool@@PAX@Z,10,a,mischa85,yes,,
+audmpool,00407470,?MemoryPoolCount@@YIHPAUAudioMemoryPool@@@Z,16,a,mischa85,yes,,
 capmgr,00467b40,_$E2,40,a,mischa85,yes,,
 capmgr,00467b70,_$E5,19,a,mischa85,yes,,
 capmgr,00467b90,_$E8,19,a,mischa85,yes,,
@@ -197,6 +203,7 @@ ccini,0046dbd0,??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@HPBQAVTechnoTypeClass@
 ccini,0046dc20,??4?$VectorClass@PAVTechnoTypeClass@@@@QAEAAV0@ABV0@@Z,108,a,mischa85,yes,,
 ccini,0046dc90,??0?$VectorClass@VRGBClass@@@@QAE@HPBVRGBClass@@@Z,136,a,mischa85,yes,,
 ccini,0046dd20,??4?$VectorClass@VRGBClass@@@@QAEAAV0@ABV0@@Z,163,a,mischa85,yes,,
+dllver,0049ee00,?GetDllVersion@@YIKPBD@Z,116,a,mischa85,yes,,
 facing,004b89d0,??0FacingClass@@QAE@XZ,28,a,mischa85,yes,,
 facing,004b89f0,??0FacingClass@@QAE@H@Z,52,a,mischa85,yes,,
 facing,004b8a30,?Set_Desired@FacingClass@@QAE_NABVDirType@@@Z,223,a,mischa85,yes,,
@@ -210,6 +217,13 @@ facing,004b8d40,?Difference@FacingClass@@QAE?AVDirType@@XZ,157,a,mischa85,yes,,
 facing,004b8de0,?Difference@FacingClass@@QAE?AVDirType@@ABV2@@Z,161,a,mischa85,yes,,
 facing,004b8e90,?Set_ROT@FacingClass@@QAEXH@Z,25,a,mischa85,yes,,
 flasher,004bbf00,?Process@FlasherClass@@QAE_NXZ,27,a,mischa85,yes,,
+getcd,004d2940,??0GetCDClass@@QAE@XZ,194,a,mischa85,yes,,
+getcd,004d2a10,??1GetCDClass@@QAE@XZ,1,a,mischa85,yes,,
+hicolor,004e12b0,?rgb24_clamp@@YIXPAEH@Z,19,a,mischa85,yes,,
+hicolor,004e12d0,?rgb32_to_rgb24_clamped@@YIXPAEH@Z,38,a,mischa85,yes,,
+hicolor,004e1300,?rgb24_to_rgb555@@YIXPAEHHH@Z,80,a,mischa85,yes,,
+hicolor,004e1350,?rgb24_to_rgb1555@@YIXPAEHHHH@Z,108,a,mischa85,yes,,
+hicolor,004e13c0,?rgb32_to_rgb24@@YIXPAEHHH@Z,46,a,mischa85,yes,,
 house,004e13f0,_$E2,23,a,mischa85,edit,5,"header-static initializer; geometry.h after rect.h, globals.h externs guarded"
 house,004e1410,_$E5,40,a,mischa85,edit,5,"header-static initializer; geometry.h after rect.h, globals.h externs guarded"
 house,004e1440,_$E8,19,a,mischa85,edit,5,"header-static initializer; geometry.h after rect.h, globals.h externs guarded"
@@ -274,7 +288,7 @@ house,004e63f0,?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@
 house,004e64f0,?Abandon_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N@Z,680,a,mischa85,yes,,
 house,004e67a0,?Special_Weapon_AI@HouseClass@@QAEXW4SuperWeaponType@@@Z,298,a,mischa85,yes,,
 house,004e68d0,?Place_Special_Blast@HouseClass@@QAE_NW4SuperWeaponType@@ABVCell@@@Z,127,a,mischa85,yes,,
-house,004e6950,?Place_Object@HouseClass@@QAE_NW4RTTIType@@H_NABVCell@@@Z,1460,b,old tree,edit,10,old body carried; Fetch_RTTI for Kind_Of; RADAREVENT_UNIT_PRODUCED added
+house,004e6950,?Place_Object@HouseClass@@QAE_NW4RTTIType@@H_NABVCell@@@Z,1460,b,old tree,edit,10,old body carried; Fetch_RTTI; RADAREVENT_UNIT_PRODUCED
 house,004e6f10,?Just_Built@HouseClass@@QAEXPAVTechnoClass@@@Z,351,a,mischa85,yes,,
 house,004e7070,?Manual_Place@HouseClass@@QAE_NPAVBuildingClass@@0@Z,223,a,mischa85,yes,,
 house,004e7150,?Clobber_All@HouseClass@@QAEXXZ,141,a,mischa85,yes,,
@@ -284,7 +298,7 @@ house,004e74c0,?Suggest_New_Object@HouseClass@@QBEPBVTechnoTypeClass@@W4RTTIType
 house,004e7580,?Flag_Remove@HouseClass@@QAE_NPAVAbstractClass@@_N@Z,281,a,mischa85,yes,,
 house,004e76a0,?Flag_Attach@HouseClass@@QAE_NABVCell@@_N@Z,251,a,mischa85,yes,,
 house,004e77a0,?Flag_Attach@HouseClass@@QAE_NPAVUnitClass@@_N@Z,75,a,mischa85,yes,,
-house,004e77f0,?MPlayer_Defeated@HouseClass@@QAEXXZ,1535,b,old tree,edit,15,old body carried; headers gained RadarClass
+house,004e77f0,?MPlayer_Defeated@HouseClass@@QAEXXZ,1535,b,old tree,edit,15,old body carried; header additions
 house,004e7df0,?Blowup_All@HouseClass@@QAEXXZ,137,a,mischa85,yes,,
 house,004e7e80,?Flag_To_Die@HouseClass@@QAE_NXZ,87,a,mischa85,yes,,
 house,004e7ee0,?Flag_To_Win@HouseClass@@QAE_N_N@Z,487,a,mischa85,yes,,
@@ -397,6 +411,7 @@ house,004f3c50,?AI_Drop_Pods@HouseClass@@QAEXPAVSuperClass@@@Z,277,a,mischa85,ye
 house,004f3d70,?AI_Ion_Cannon@HouseClass@@QAEXPAVSuperClass@@@Z,140,a,mischa85,yes,,
 house,004f3e00,?AI_Strike_Best_Building@HouseClass@@QAEXPAVSuperClass@@@Z,318,a,mischa85,yes,,
 house,004f3f40,?Invalidate_Base_Node_Position@HouseClass@@QAEXPAVBuildingClass@@@Z,290,a,mischa85,yes,,
+house,004f4070,?AI_Takeover@HouseClass@@QAEXXZ,2731,b,old tree,edit,15,global building list and owner test; old-tree helper Is_Network_Computer; index-first Insert_After reads VectorMax
 house,004f4b20,?Update_Present_Super_Weapons@HouseClass@@QAEXXZ,646,b,old tree,yes,3,old body carried with mischa85 names
 house,004f4db0,?Enable_Available_Super_Weapons@HouseClass@@QAEXXZ,374,a,mischa85,yes,,
 house,004f4f30,?Is_Build_Limited@HouseClass@@QBE_NPBVTechnoTypeClass@@@Z,882,a,mischa85,yes,,
@@ -416,6 +431,7 @@ house,004f5a70,?Buildtime_Multiplier@HouseClass@@QBEMPBVTechnoTypeClass@@@Z,186,
 house,004f5b30,?Income_Multiplier@HouseClass@@QBEMXZ,10,a,mischa85,yes,,
 house,004f5b40,?House_Index_From_Name@@YIHPBD@Z,157,a,mischa85,yes,,
 house,004f5be0,?Begin_Construction@HouseClass@@QAEXXZ,328,a,mischa85,yes,,
+house,004f5d30,?Add_Wall_Nodes@HouseClass@@QAE_NH@Z,1399,b,old tree,edit,20,"object-first Insert_After and BaseNodeClass(type, Cell const &) defined in house.cpp (old-tree form)"
 house,004f62b0,?Cheer@HouseClass@@QAEXXZ,82,a,mischa85,yes,,
 house,004f6310,?Recall_Units_To_Base@HouseClass@@QAEXXZ,419,a,mischa85,yes,,
 house,004f64c0,?Can_Rebuild_Node@HouseClass@@QAE_NABVBaseNodeClass@@@Z,224,a,mischa85,yes,,
@@ -559,6 +575,12 @@ kamikaze,00531e10,?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamika
 kamikaze,00531e40,??_G?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 kamikaze,00531e90,??_G?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 kamikaze,00531ee0,??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z,74,a,mischa85,yes,,
+load,0053aeb0,?Uncompress_Data@@YIIPBXPAX@Z,61,a,mischa85,yes,,
+rc_ptr_base,006394f0,??0rc_ptr_base@@QAE@PAVrc_object@@@Z,25,a,mischa85,yes,,
+rc_ptr_base,00639510,??1rc_ptr_base@@UAE@XZ,28,a,mischa85,yes,,
+rc_ptr_base,00639530,?Assign@rc_ptr_base@@QAEXPAX@Z,47,a,mischa85,yes,,
+rc_ptr_base,00639560,??0rc_ptr_base@@QAE@ABV0@@Z,30,a,mischa85,yes,,
+rc_ptr_base,00639580,??_Grc_ptr_base@@UAEPAXI@Z,50,a,mischa85,yes,,
 spawnmanager,006894a0,_$E2,40,a,mischa85,yes,,
 spawnmanager,006894d0,_$E5,19,a,mischa85,yes,,
 spawnmanager,006894f0,_$E8,19,a,mischa85,yes,,
