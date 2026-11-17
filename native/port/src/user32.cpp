@@ -1624,12 +1624,14 @@ WNDPROC predefined_proc(const std::string &cls)
 // The combined app's game toggle (lane Y5; win32_port.hpp set_game_toggle): in the main menu (the
 // dialog with Exit Game, 0x3EE "GUI:ExitGame") a clone of its Exit Game button, with the other
 // game's name, above the left end of its bottom bar (0x695, the tool tip line). Since lane C23 (user
-// request 2026-11-16: the version-line clone of lane Y5 read as help text) it is a red menu button:
-// the game's own owner-draw button code paints it with the menu buttons' art and press feedback,
-// told so by the id kToggleId (RA2: port/fixups.json, unknown_5e7eb0 0x005E7EB0; YR: yr/fixups.json,
-// ClassifyLayoutBand) and drawn again over each frame of the menu's movie (the statics' movie timer,
-// link/behaviour_m14_ownerdraw.cpp and yr/glue/ownrdraw_native.inc), at Exit Game's size after the
-// game has laid the menu out. Its WM_COMMAND
+// requests 2026-11-16: the version-line clone of lane Y5 read as help text; then: like the dialogs'
+// push buttons, Keyboard Options' Assign and Reset All, and without flicker) it is drawn by the
+// game's own owner-drawn button code as those buttons are (kind 3: the 126x25 push button shape,
+// red with yellow text, its lit and pressed frames and the click sound), told so by the id kToggleId
+// (RA2: port/fixups.json, 0x005E7EB0; YR: yr/fixups.json, ClassifyLayoutBand), at that shape's size.
+// The menu's movie (632x570 at the top left) covers everything above the bar on the left, so the
+// movie's timer draws the toggle on each new frame before the frame is shown (link/
+// behaviour_m14_ownerdraw.cpp, yr/glue/ownrdraw_native.inc). Its WM_COMMAND
 // never reaches the game's procedure (it has no such control); a click ends the game through Exit
 // Game and the question's OK (0x5AE in the message box with the text 0x5B0, WWMessageBox::Process
 // 0x005B46B0), pressed by the port.
@@ -1647,17 +1649,17 @@ Window *child_with(Window *dlg, LONG id)
     return nullptr;
 }
 // The toggle's place: once the game has laid the menu out (it moves its controls for the screen
-// size before showing the dialog, and sizes the menu buttons to their art), Exit Game's size, just
-// above the left end of the bottom bar.
+// size before showing the dialog), the push button shape's size, just above the left end of the
+// bottom bar.
 void place_toggle(HWND menu)
 {
     Window *dlg = win(menu);
     if (!dlg) return;
-    Window *t = child_with(dlg, kToggleId), *bar = child_with(dlg, kBottomBarId), *exit_button = child_with(dlg, kExitGameId);
-    if (!t || !bar || !exit_button) return;
-    int w = exit_button->rect.right - exit_button->rect.left, h = exit_button->rect.bottom - exit_button->rect.top;
-    if (w <= 0 || h <= 0 || bar->rect.top < h) return;
-    t->rect = {bar->rect.left, bar->rect.top - h - 2, bar->rect.left + w, bar->rect.top - 2};
+    Window *t = child_with(dlg, kToggleId), *bar = child_with(dlg, kBottomBarId);
+    if (!t || !bar) return;
+    const int w = 126, h = 25;   // the push button shape (0x00AC10C0, YR's CloseButtonShape) at every screen size
+    if (bar->rect.top < h + 6) return;
+    t->rect = {bar->rect.left, bar->rect.top - h - 6, bar->rect.left + w, bar->rect.top - 6};
     invalidate(menu);
     fprintf(stderr, "port: game toggle \"%s\" at %d,%d %dx%d in the main menu\n", toggle_label.c_str(), (int)t->rect.left,
             (int)t->rect.top, w, h);
