@@ -2022,6 +2022,13 @@ pk,0060f950,??6?$Int@$0EA@@@QBE?AV0@H@Z,70,a,mischa85,yes,,
 pk,0060f9a0,??O?$Int@$0EA@@@QBE_NABV0@@Z,23,a,mischa85,yes,,
 pk,0060f9c0,??0RemainderTable@?$Int@$0EA@@@QAE@ABV1@@Z,89,a,mischa85,yes,,
 pk,0060fa20,?Increment@RemainderTable@?$Int@$0EA@@@QAEXG@Z,108,a,mischa85,yes,,
+pkpipe,0060fa90,??0PKPipe@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z,83,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
+pkpipe,0060faf0,?Put_To@PKPipe@@UAEXPAVPipe@@@Z,79,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
+pkpipe,0060fb40,?Key@PKPipe@@QAEXPBVPKey@@@Z,91,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
+pkpipe,0060fba0,?Put@PKPipe@@UAEHPBXH@Z,360,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
+pkpipe,0060fd10,?Encrypted_Key_Length@PKPipe@@ABEHXZ,40,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
+pkpipe,0060fd40,?Plain_Key_Length@PKPipe@@ABEHXZ,39,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
+pkpipe,0060fd70,??_GBlowPipe@@UAEPAXI@Z,70,a,mischa85,yes,0.286,Address-suffixed names 0; calibration not used
 pkstraw,0060fe30,??0PKStraw@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z,98,a,mischa85,yes,0.333,Address-suffixed names 0; calibration not used
 pkstraw,0060fea0,?Get_From@PKStraw@@UAEXPAVStraw@@@Z,76,a,mischa85,yes,0.333,Address-suffixed names 0; calibration not used
 pkstraw,0060fef0,?Key@PKStraw@@QAEXPBVPKey@@@Z,32,a,mischa85,yes,0.333,Address-suffixed names 0; calibration not used
