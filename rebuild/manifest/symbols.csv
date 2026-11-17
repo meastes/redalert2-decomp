@@ -133,3 +133,9 @@ symbol,address,evidence
 ?VoxelZSurface@@3VBSurface@@A,0x00AE0C80,inferred: voxdrsys rows 00716e20 00716e20 00716e20 00716e20 differ only at its sites
 ?WDT_Get_Tech_Level@WorldDominationTour@@YIHPBVWDTTerritory@@@Z,0x00727B80,inferred: wdtconflict rows 00727480 differ only at its sites
 ?WDT_Get_Unit_Count@WorldDominationTour@@YIHPBVWDTTerritory@@@Z,0x00727B70,inferred: wdtconflict rows 00727480 differ only at its sites
+??_ELZOPipe@@UAEPAXI@Z,0x0053EF60,slot +04 of ??_7LZOPipe@@6B@ at 007a58b0; main row ??_GLZOPipe@@UAEPAXI@Z
+??_ELZOStraw@@UAEPAXI@Z,0x0053F220,slot +04 of ??_7LZOStraw@@6B@ at 007a58c8; main row ??_GLZOStraw@@UAEPAXI@Z
+??_ELinkClass@@UAEPAXI@Z,0x004CF710,slot +04 of ??_7LinkClass@@6B@ at 007a18b0; main row ??_GLinkClass@@UAEPAXI@Z
+??_EPipe@@UAEPAXI@Z,0x0049EDB0,slot +04 of ??_7Pipe@@6B@ at 0079ea1c; main row ??_GPipe@@UAEPAXI@Z
+??_ERandomStraw@@UAEPAXI@Z,0x0063D890,slot +04 of ??_7RandomStraw@@6B@ at 007a8eb8; main row ??_GRandomStraw@@UAEPAXI@Z
+??_EStraw@@UAEPAXI@Z,0x0049ED40,slot +04 of ??_7Straw@@6B@ at 0079e9f4; main row ??_GStraw@@UAEPAXI@Z
