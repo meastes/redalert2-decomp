@@ -11,7 +11,10 @@
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/vqa_uncomp.asm AudioUnzap",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "returns the source bytes read (the asm's incount), not the output size"
+   "notes": "returns the source bytes read (the asm's incount), not the output size",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007813EB",
@@ -22,7 +25,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/vqa_uncomp.asm VQA_LCW_Uncompress",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00780560",
@@ -33,7 +39,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/vqa_sos.asm VQA_sosCODECInitStream",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00780581",
@@ -45,7 +54,10 @@
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/vqa_sos.asm VQA_sosCODECDecompressData + difftb.inc/indextb.inc/nybbtb.inc",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "tables generated (IMA ADPCM); the test compares all 1,424 entries of each with the .inc text"
+   "notes": "tables generated (IMA ADPCM); the test compares all 1,424 entries of each with the .inc text",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x0077FF50",
@@ -56,7 +68,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/unvq_asm.asm ASM_UnVQ_4x2",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x0077FFE6",
@@ -67,7 +82,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/unvq_asm.asm ASM_UnVQ_4x4",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007800A4",
@@ -78,7 +96,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/unvq_asm.asm ASM_UnVQ_4x4_HALF",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007801D8",
@@ -89,7 +110,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_vqa.cpp",
    "source": "src/recovered/asm/unvq_asm.asm ASM_UnVQ1_C1_4x4",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x0079813A",
@@ -100,7 +124,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm BRIGHTEN_COLOR (rgb565)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00798217",
@@ -111,7 +138,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm BRIGHTEN_COLOR (rgb655)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007982F4",
@@ -122,7 +152,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm BRIGHTEN_COLOR (rgb556)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007983D1",
@@ -133,7 +166,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm BRIGHTEN_COLOR (rgb555)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007984C0",
@@ -144,7 +180,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm MMX_BRIGHTEN_COLOR (rgb565)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00798602",
@@ -155,7 +194,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm MMX_BRIGHTEN_COLOR (rgb555)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00798740",
@@ -167,7 +209,10 @@
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm MMX_BRIGHTEN_COLOR (rgb556)",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "packs G with six bits at bit 6 (its top bit lands on R bit 11), as the archive constants do"
+   "notes": "packs G with six bits at bit 6 (its top bit lands on R bit 11), as the archive constants do",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00798880",
@@ -179,7 +224,10 @@
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm MMX_BRIGHTEN_COLOR (rgb655)",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "masks G << 4 with 0x423A0A60 (the archive constant), R unmasked"
+   "notes": "masks G << 4 with 0x423A0A60 (the archive constant), R unmasked",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00799241",
@@ -190,7 +238,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm Asm_Interpolate",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x007992E6",
@@ -201,7 +252,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm Asm_Interpolate_Line_Double",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x0079943B",
@@ -213,7 +267,10 @@
    "file": "native/link/behaviour_asm_draw.cpp",
    "source": "src/recovered/asm/winasm.asm Asm_Interpolate_Line_Interpolate, Interpolate_Single_Line, Interpolate_Between_Lines",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "the last output line interpolates the source line after the last one (the original reads it); kept"
+   "notes": "the last output line interpolates the source line after the last one (the original reads it); kept",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x0077F274",
@@ -225,7 +282,10 @@
    "file": "native/link/behaviour_asm_lib.cpp",
    "source": "src/recovered/asm/detproc.asm Get_CPU_Clock",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "virtual 1 GHz TSC (monotonic nanoseconds)"
+   "notes": "virtual 1 GHz TSC (monotonic nanoseconds)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00534D40",
@@ -237,7 +297,10 @@
    "file": "native/link/behaviour_asm_lib.cpp",
    "source": "src/recovered/lcw/LCW_Comp.cpp (evidenced __asm, TibSun lcw.cpp)",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "register-program transliteration; the out-of-range esi[64] read is skipped (cannot change the output)"
+   "notes": "register-program transliteration; the out-of-range esi[64] read is skipped (cannot change the output)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x004861C0",
@@ -248,7 +311,10 @@
    "exact": false,
    "file": "native/link/behaviour_asm_lib.cpp",
    "source": "src/recovered/classes/BlitTransXlat_unsigned_short/BlitForward.cpp (evidenced __asm, TibSun blitblit.h)",
-   "test": "native/tests/asm_check.cpp (native-asm-check)"
+   "test": "native/tests/asm_check.cpp (native-asm-check)",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x005ABF60",
@@ -260,7 +326,10 @@
    "file": "native/link/behaviour_asm_lib.cpp",
    "source": "src/recovered/mpu.cpp (evidenced __asm, TibSun mpu.cpp)",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "unreferenced natively; defines TSC_Low/TSC_High (0x00A71780/0x00A7177C) itself"
+   "notes": "unreferenced natively; defines TSC_Low/TSC_High (0x00A71780/0x00A7177C) itself",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x005ABF70",
@@ -272,7 +341,10 @@
    "file": "native/link/behaviour_asm_lib.cpp",
    "source": "src/recovered/mpu.cpp (evidenced __asm, TibSun mpu.cpp)",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
-   "notes": "returns 1000 (the virtual TSC rate in MHz) instead of measuring it"
+   "notes": "returns 1000 (the virtual TSC rate in MHz) instead of measuring it",
+   "reach": "reached by a test",
+   "reach_reason": "native/tests/asm_check.cpp (native-asm-check) runs it on synthetic inputs against a reference built from the algorithm (no game run is claimed; no static verdict against the original yet)",
+   "reach_checked_by": "N1 2026-11-17: the test field and native/tests/asm_check.cpp"
   },
   {
    "entry": "0x00481BF0",
@@ -4132,6 +4204,38 @@
    "file": "native/link/behaviour_c16_vqa.cpp",
    "source": "src/recovered/unvqtblc.cpp",
    "notes": "C16 (owner item 1, 2026-11-15): The parked draft (src/recovered/unvqtblc.cpp RA2_NON_MATCHING, 75.55) checked against the original's instructions and carried natively. native-vqa-selftest."
+  },
+  {
+   "entry": "0x007746C0",
+   "name": "XSurface::Draw_Ellipse",
+   "symbol": "__ZN8XSurface12Draw_EllipseE7Point2Dii4Recti",
+   "origin_class": "unmatched (RA2_NON_MATCHING draft in src/recovered)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_m23_surface.cpp",
+   "source": "the original's instructions 0x007746C0-0x00774C83 (lane N1); first written M23 Scout1187",
+   "notes": "listed by lane N1 (the rewrite had no row). The outline from both axes as the original walks it; Put_Pixel for every pixel (the original stores 16-bit words through Lock for all but the four axis points: the same pixels on the game's 16-bit surfaces).",
+   "behaviour_verdict": "differs, fixed: the M23 rewrite was one midpoint walk with a second region, which puts other pixels near where the two halves meet; rewritten to the original's two walks (top/bottom until 2*b2*x >= 2*a2*y, undrawn; sides until 2*a2*y > 2*b2*x, drawn), 32-bit products, a2/4 toward zero, no negative-radius guard",
+   "behaviour_checked_by": "N1 2026-11-17: static check against the original's instructions",
+   "reach": "reviewed",
+   "reach_reason": "XSurface vtable slot 8 (DSurface/BSurface inherit it); Draw_Radial_Indicator 0x00451BF0 draws a selected or placed building's range circle with it (gap generators, psychic sensor, Iron Curtain placement)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+  },
+  {
+   "entry": "0x004AC650",
+   "name": "DSurface::Draw_Depth_Antialiased_Line",
+   "symbol": "__ZN8DSurface27Draw_Depth_Antialiased_LineERK4RectRK7Point2DS5_RK8RGBClassiibbbbf",
+   "origin_class": "unmatched (RA2_NON_MATCHING draft in src/recovered)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_m23_surface.cpp",
+   "source": "the original's code (pass-6a decompile broken), M25 Scout1202",
+   "notes": "listed by lane N1 (the rewrite had no row); its header comment lists what it keeps and its one known difference (the weight clamped to 0..256: the original indexes past the falloff table for an intensity above 1).",
+   "behaviour_verdict": "cannot tell: not checked instruction by instruction (lane N1 ran out of time box); the laser beam draws as the original in the harness order laser (d/laser.png, M25)",
+   "behaviour_checked_by": "N1 2026-11-17: listed, not statically checked",
+   "reach": "reviewed",
+   "reach_reason": "DSurface vtable slot 15; LaserDrawClass::Draw_It 0x005334F0 (Prism towers, laser weapons) draws with it; the harness order laser reached it in M25",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   }
  ]
 }
