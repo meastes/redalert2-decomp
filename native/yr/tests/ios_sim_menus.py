@@ -44,7 +44,10 @@ def script(play_w):
     lines += ['s5+1500 dump']
     lines += tap('s5+2000', mx + 720, 220)        # Single Player
     lines += tap('s6+1500', mx + 720, 304)        # Skirmish
-    lines += ['s7+1500 dump']
+    lines += ['s7+1000 dump']
+    lines += tap('s7+1200', mx + 135, 68)         # the player name field (the on-screen keyboard)
+    lines += ['s7+1700 dump']
+    lines += tap('s7+2100', mx + 600, 300)        # away from it (the keyboard goes)
     lines += tap('s7+2500', mx + 720, 262)        # Start Game
     cx, cy = (play_w - 168) // 2, 300
     for t in range(500, 12000, 500):              # the loading screen and the first seconds of play
@@ -86,6 +89,7 @@ def main():
     ap.add_argument('--shot-seconds', type=float, default=20)
     ap.add_argument('--enhancements', default='menufill=backdrop,vsync=on,scaling=smooth')
     ap.add_argument('--keep-booted', action='store_true')
+    ap.add_argument('--movies', action='store_true', help='play the movies (the loading screen as a player sees it)')
     a = ap.parse_args()
     a.data_dir = os.path.abspath(a.data_dir)
     a.work = os.path.abspath(a.work)
@@ -104,7 +108,8 @@ def main():
         for game in a.games.split(','):
             shots = os.path.join(a.work, game + '-dumps')
             os.makedirs(shots, exist_ok=True)
-            env = {'RA2_NATIVE_ENHANCEMENTS': a.enhancements, 'RA2_NATIVE_WINDOW_DUMP': os.path.join(shots, 'w')}
+            env = {'RA2_NATIVE_ENHANCEMENTS': a.enhancements, 'RA2_NATIVE_WINDOW_DUMP': os.path.join(shots, 'w'),
+                   'RA2_NATIVE_MOVIE_SKIP': '0' if a.movies else '1'}
             text = one.launch(a, game, ['--game=' + game], [script(a.play_w)], a.play_seconds, env)
             if 'unrecovered ' in text or 'crash: signal' in text:
                 failures.append('%s: a trap or fault: %s' % (game, [l for l in text.splitlines() if 'unrecovered' in l or 'crash:' in l][:2]))
@@ -125,7 +130,7 @@ def main():
                     elif red < 0.6:
                         failures.append('%s: %s: the backdrop is noise' % (game, step))
             for l in text.splitlines():
-                if l.startswith('host: touch controls:') or 'combo' in l.lower() and 'resolution' in l.lower():
+                if l.startswith('host: touch controls:') or l.startswith('host: on-screen keyboard'):
                     print('%s: %s' % (game, l))
     finally:
         if booted_here and not a.keep_booted:
