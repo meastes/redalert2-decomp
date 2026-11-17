@@ -81,3 +81,6 @@ __ZN10HouseClass19RelinquishBuildingsEPS_	__ZN10HouseClass12FUN_0050D2D0EPS_
 # CellClass::On_Ground (AbstractClass vtable slot 20) is the tree's CellClass::Is_Tile_Not_Water (lane Y12: gamemd.exe's CellClass vtable
 # 0x007E4EEC holds 0x004867E0 at slot 20, the folded body of both; reached when a unit attacks another and checks its target on the ground).
 __ZNK9CellClass9On_GroundEv	__ZNK9CellClass17Is_Tile_Not_WaterEv
+# FUN_004C3E30 (the main menu's Credits, init.cpp) is Show_Who_Was_Responsible (lane Y12: gamemd.exe's Do_Win 0x006859EE calls 0x004C3E30
+# after a campaign's final movie; glue/egos_native.inc).
+__Z12FUN_004C3E30v	__Z24Show_Who_Was_Responsiblev
