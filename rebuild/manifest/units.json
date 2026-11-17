@@ -5236,5 +5236,83 @@
    "_RECT_NONE": "00abcfc0"
   },
   "partial_ok": true
+ },
+ "audattr": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/audattr.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00401000",
+   "004011b0"
+  ],
+  "mischa85": "source: functions compiled from src/audattr.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00401000",
+    "body": 117,
+    "padding": 11,
+    "symbol": "?AudioAttribsInit@@YIXPAUAudioAttribs@@@Z",
+    "main_symbol": "?Init@AudioLevelSet@@QAIXXZ",
+    "main_source": "src/recovered/audattr.cpp"
+   },
+   {
+    "entry": "00401080",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?AudioAttribsUpdate@@YIXPAUAudioAttribs@@@Z",
+    "main_symbol": "?Update@AudioLevelSet@@QAEXXZ",
+    "main_source": "src/recovered/audattr.cpp"
+   },
+   {
+    "entry": "004010a0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?AudioAttribsChanged@@YIHPAUAudioAttribs@@@Z",
+    "main_symbol": "?AudioLevelSet_Changed_004010a0@@YIIPAE@Z",
+    "main_source": "src/recovered/audattr.cpp"
+   },
+   {
+    "entry": "004010c0",
+    "body": 164,
+    "padding": 12,
+    "symbol": "?AudioAttribsApply@@YIXPAUAudioAttribs@@0@Z",
+    "main_symbol": "?Audio_Level_Set_Combine@@YIXPAUAudioLevelSet@@0@Z",
+    "main_source": "src/recovered/audattr.cpp"
+   },
+   {
+    "entry": "00401170",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?AudioAttribsUsed@@YIXPAUAudioAttribs@@@Z",
+    "main_symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+    "main_source": "src/recovered/audattr.cpp"
+   },
+   {
+    "entry": "00401190",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?AudioAttribsCalcPitch@@YIHPAUAudioAttribs@@H@Z",
+    "main_symbol": "?Scale_Frequency@AudioLevelSet@@QAIHH@Z",
+    "main_source": "src/recovered/audattr.cpp"
+   }
+  ],
+  "references": {}
  }
 }

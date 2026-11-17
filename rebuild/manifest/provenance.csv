@@ -1,4 +1,10 @@
 unit,entry,symbol,body_bytes,class,text_source,first_try,minutes,note
+audattr,00401000,?AudioAttribsInit@@YIXPAUAudioAttribs@@@Z,117,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audattr,00401080,?AudioAttribsUpdate@@YIXPAUAudioAttribs@@@Z,25,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audattr,004010a0,?AudioAttribsChanged@@YIHPAUAudioAttribs@@@Z,27,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audattr,004010c0,?AudioAttribsApply@@YIXPAUAudioAttribs@@0@Z,164,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audattr,00401170,?AudioAttribsUsed@@YIXPAUAudioAttribs@@@Z,28,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audattr,00401190,?AudioAttribsCalcPitch@@YIHPAUAudioAttribs@@H@Z,29,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 ccini,004694c0,_$E2,40,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,004694f0,_$E5,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,00469510,_$E8,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
