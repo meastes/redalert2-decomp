@@ -32,7 +32,7 @@ extern char const unknown_ai_default_007ceaec[];
 // @ref ?unknown_ai_default_007ceaec@@3QBDB=007ceaec
 extern char const unknown_token_delimiters_007ce9c0[];
 // @ref ?unknown_token_delimiters_007ce9c0@@3QBDB=007ce9c0
-UnknownDescriptionList_00490E00::UnknownDescriptionList_00490E00()
+CoopCampListClass::CoopCampListClass()
 {
     CCFileClass file(unknown_campaign_file_007d514c);
     if(!Ini.Load(file,false,false)) {
@@ -44,7 +44,7 @@ UnknownDescriptionList_00490E00::UnknownDescriptionList_00490E00()
     Count=Ini.Entry_Count(unknown_campaigns_key_007d5140);
     if(Count<=0) { Count=0; Entries=0; }
     else {
-        Entries=new UnknownDescriptionRecord_00490E00[Count];
+        Entries=new CoopCampEntry[Count];
         if(Entries) {
             for(int i=0;i<Count;++i) {
                 char const *entry=Ini.Get_Entry(unknown_campaigns_key_007d5140,i);

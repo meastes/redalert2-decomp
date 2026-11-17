@@ -1,7 +1,7 @@
 #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/unknown_description_list.hpp"
 extern "C" wchar_t *__cdecl wcscpy(wchar_t *,wchar_t const *);
-bool UnknownDescriptionList_00490E00::Copy_Names(DynamicVectorClass<wchar_t *> &names) {
+bool CoopCampListClass::Copy_Names(DynamicVectorClass<wchar_t *> &names) {
  if(Initialized) {
  names.Resize(Count,0);
  for(int i=0;i<Count;++i) {

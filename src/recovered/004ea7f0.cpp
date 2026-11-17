@@ -3,6 +3,6 @@
 #include "shared/coord.hpp"
 #include "shared/string_table.hpp"
 #include "shared/house_screen.hpp"
-void HouseClass::unknown_4ea7f0(TechnoClass *object)
+void HouseClass::Production_Begun(TechnoClass *object)
 {
 }

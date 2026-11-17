@@ -2,7 +2,7 @@
 //
 // Body: 11 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void unknown_007856a2(undefined4 string)
+// Ghidra prototype: void unlink_007856a2(undefined4 string)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,7 +13,7 @@ namespace seed_007856a2 {
 
 extern unsigned int  unknown_00785678(LPCSTR string);
 
-void  unknown_007856a2(unsigned int string)
+void  unlink_007856a2(unsigned int string)
 {
     unknown_00785678((LPCSTR)(string));
     return;

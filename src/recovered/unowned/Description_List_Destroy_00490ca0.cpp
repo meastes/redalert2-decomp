@@ -1,4 +1,4 @@
-UnknownDescriptionList_00490E00::~UnknownDescriptionList_00490E00()
+CoopCampListClass::~CoopCampListClass()
 {
     if (Entries) {
         for (int i=0; i<Count; ++i) {
