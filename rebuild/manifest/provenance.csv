@@ -1,4 +1,6 @@
 unit,entry,symbol,body_bytes,class,text_source,first_try,minutes,note
+base64,0042d520,?Base64_Encode@@YIHPBXHPAXH@Z,285,a,mischa85,yes,0.6,
+base64,0042d640,?Base64_Decode@@YIHPBXHPAXH@Z,304,a,mischa85,yes,0.6,
 buff,004382c0,??0Buffer@@QAE@PAXH@Z,49,a,mischa85,yes,0.19,
 buff,00438300,??0Buffer@@QAE@PADH@Z,49,a,mischa85,yes,0.19,
 buff,00438340,??0Buffer@@QAE@PBXH@Z,49,a,mischa85,yes,0.19,
