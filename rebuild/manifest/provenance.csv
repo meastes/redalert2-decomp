@@ -219,6 +219,11 @@ facing,004b8d40,?Difference@FacingClass@@QAE?AVDirType@@XZ,157,a,mischa85,yes,,
 facing,004b8de0,?Difference@FacingClass@@QAE?AVDirType@@ABV2@@Z,161,a,mischa85,yes,,
 facing,004b8e90,?Set_ROT@FacingClass@@QAEXH@Z,25,a,mischa85,yes,,
 flasher,004bbf00,?Process@FlasherClass@@QAE_NXZ,27,a,mischa85,yes,,
+hicolor,004e12b0,?rgb24_clamp@@YIXPAEH@Z,19,a,mischa85,yes,0.6,
+hicolor,004e12d0,?rgb32_to_rgb24_clamped@@YIXPAEH@Z,38,a,mischa85,yes,0.6,
+hicolor,004e1300,?rgb24_to_rgb555@@YIXPAEHHH@Z,80,a,mischa85,yes,0.6,
+hicolor,004e1350,?rgb24_to_rgb1555@@YIXPAEHHHH@Z,108,a,mischa85,yes,0.6,
+hicolor,004e13c0,?rgb32_to_rgb24@@YIXPAEHHH@Z,46,a,mischa85,yes,0.6,
 house,004e13f0,_$E2,23,a,mischa85,edit,5,"header-static initializer; geometry.h after rect.h, globals.h externs guarded"
 house,004e1410,_$E5,40,a,mischa85,edit,5,"header-static initializer; geometry.h after rect.h, globals.h externs guarded"
 house,004e1440,_$E8,19,a,mischa85,edit,5,"header-static initializer; geometry.h after rect.h, globals.h externs guarded"
