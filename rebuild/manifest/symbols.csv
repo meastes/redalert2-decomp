@@ -11,6 +11,7 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@PAVAbstractClass@@@@UAEPAXI@Z,0x004CDF30,slot +00 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a177c; main row ??_G?$DynamicVectorClass@PAVAbstractClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBCE0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2364; main row ?get@Leaf_4dbce0@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAEPAXI@Z,0x004DCEB0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2764; main row ?get@Leaf_4dceb0@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z,0x00468720,slot +00 of ??_7?$DynamicVectorClass@PAVCaptureManagerClass@@@@6B@ at 0079d74c; main row ?get@Leaf_468720@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,0x00531E90,slot +00 of ??_7?$DynamicVectorClass@PAVKamikazeControl@@@@6B@ at 007a53b4; main row ?get@Leaf_531e90@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,0x0068B090,slot +04 of ??_7?$DynamicVectorClass@PAVSpawnManagerClass@@@@6B@ at 007ab858; main row ?get@Leaf_68b090@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVSuperClass@@@@UAEPAXI@Z,0x004DBD80,slot +00 of ??_7?$DynamicVectorClass@PAVSuperClass@@@@6B@ at 007a2a24; main row ?get@Leaf_4dbd80@@QAEPAXI@Z
@@ -33,6 +34,7 @@ symbol,address,evidence
 ??_E?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z,0x004CDF90,slot +00 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a179c; main row ??_G?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBC90,slot +00 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2384; main row ?get@Leaf_4dbc90@@QAEPAXI@Z
 ??_E?$VectorClass@PAVBuildingTypeClass@@@@UAEPAXI@Z,0x004DCE60,slot +00 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?get@Leaf_4dce60@@QAEPAXI@Z
+??_E?$VectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z,0x004686D0,slot +00 of ??_7?$VectorClass@PAVCaptureManagerClass@@@@6B@ at 0079d76c; main row ?get@Leaf_4686d0@@QAEPAXI@Z
 ??_E?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,0x00531E40,slot +00 of ??_7?$VectorClass@PAVKamikazeControl@@@@6B@ at 007a53d4; main row ?get@Leaf_531e40@@QAEPAXI@Z
 ??_E?$VectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,0x0068B040,slot +04 of ??_7?$VectorClass@PAVSpawnManagerClass@@@@6B@ at 007ab878; main row ?get@Leaf_68b040@@QAEPAXI@Z
 ??_E?$VectorClass@PAVSuperClass@@@@UAEPAXI@Z,0x004DBD30,slot +00 of ??_7?$VectorClass@PAVSuperClass@@@@6B@ at 007a2a44; main row ?get@Leaf_4dbd30@@QAEPAXI@Z
@@ -48,11 +50,13 @@ symbol,address,evidence
 ??_E?$VectorClass@VCell@@@@UAEPAXI@Z,0x0042D390,slot +00 of ??_7?$VectorClass@VCell@@@@6B@ at 0079c5e0; main row ??_G?$VectorClass@VCell@@@@UAEPAXI@Z
 ??_E?$VectorClass@VRGBClass@@@@UAEPAXI@Z,0x0046DB10,slot +04 of ??_7?$VectorClass@VRGBClass@@@@6B@ at 0079da50; main row ??_G?$VectorClass@VRGBClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@_N@@UAEPAXI@Z,0x004F8760,slot +00 of ??_7?$VectorClass@_N@@6B@ at 007a2f64; main row ??_G?$VectorClass@_N@@UAEPAXI@Z
+??_ECaptureManagerClass@@UAEPAXI@Z,0x00468380,slot +20 of ??_7CaptureManagerClass@@6BIPersistStream@@@ at 0079d7b8; main row ??_GCaptureManagerClass@@UAEPAXI@Z
 ??_EFilePipe@@UAEPAXI@Z,0x0046CBD0,slot +04 of ??_7FilePipe@@6B@ at 0079d9b8; main row ??_GFilePipe@@UAEPAXI@Z
 ??_EFileStraw@@UAEPAXI@Z,0x0046CBB0,slot +04 of ??_7FileStraw@@6B@ at 0079d9a8; main row ??_GFileStraw@@UAEPAXI@Z
 ??_EHouseClass@@UAEPAXI@Z,0x004F6BA0,slot +20 of ??_7HouseClass@@6BIPersistStream@@@ at 007a2de0; main row ??_GHouseClass@@UAEPAXI@Z
 ??_ESHAPipe@@UAEPAXI@Z,0x0046CB90,slot +04 of ??_7SHAPipe@@6B@ at 0079d990; main row ??_GSHAPipe@@UAEPAXI@Z
 ??_ESpawnManagerClass@@UAEPAXI@Z,0x0068AA00,slot +24 of ??_7SpawnManagerClass@@6BIPersistStream@@@ at 007ab8c4; main row ??_GSpawnManagerClass@@UAEPAXI@Z
+??_Erc_ptr_base@@UAEPAXI@Z,0x00639580,slot +04 of ??_7rc_ptr_base@@6B@ at 007a8d08; main row ??_Grc_ptr_base@@UAEPAXI@Z
 ?BuildChoice@HouseClass@@0V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A,0x00A40F20,inferred: house rows 004e15e0 004e15e0 004e15e0 004e15e0 differ only at its sites
 ?Clear@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEXXZ,0x004BA060,slot +0c of ??_7?$DynamicVectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f44; main row ?Clear_004ba060@seed_004ba060@@YIXH@Z
 ?Clear@?$VectorClass@PBVTechnoTypeClass@@@@UAEXXZ,0x004BA1B0,slot +0c of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?Clear@?$VectorClass@PAVTechnoTypeClass@@@@UAEXXZ

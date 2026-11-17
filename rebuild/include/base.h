@@ -53,7 +53,8 @@ class BaseNodeClass
 {
 	public:
 		BaseNodeClass(void) {};
-		BaseNodeClass(StructType building, Cell cell) : Type(building), CellID(cell), Placed(false), Attempts(0) {}; // RA2: the executable's two-argument constructor clears the placed flag and the attempt count
+		BaseNodeClass(StructType building, Cell const & cell); // RA2: defined in house.cpp; clears the placed flag and the attempt count
+		BaseNodeClass(StructType building, Cell cell, bool placed, int attempts) : Type(building), CellID(cell), Placed(placed), Attempts(attempts) {}; // RA2
 		BaseNodeClass(BaseNodeClass const & node) : Type(node.Type), CellID(node.CellID), Placed(node.Placed), Attempts(node.Attempts) {}; // RA2
 		bool operator == (BaseNodeClass const & node);
 		bool operator != (BaseNodeClass const & node);
