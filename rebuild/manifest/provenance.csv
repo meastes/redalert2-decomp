@@ -26,6 +26,24 @@ buffer,00438470,??0BufferClass@@QAE@PAXH@Z,51,a,mischa85,yes,0.5,
 buffer,004384b0,??0BufferClass@@QAE@H@Z,31,a,mischa85,yes,0.5,
 buffer,004384d0,??0BufferClass@@QAE@XZ,13,a,mischa85,yes,0.5,
 buffer,004384e0,??1BufferClass@@QAE@XZ,17,a,mischa85,yes,0.5,
+cargo,00468770,_$E2,40,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,004687a0,_$E5,19,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,004687c0,_$E8,19,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,004687e0,_$E11,19,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468800,_$E14,19,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468820,_$E17,19,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468840,_$E20,49,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468880,_$E23,33,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,004688b0,_$E26,44,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,004688e0,_$E29,39,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468910,_$E32,15,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468920,_$E35,18,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468940,_$E38,23,a,landed geometry.h and rect.h,edit,0.28,Adopted cargo source adds geometry.h before foot.h; original 13-entry CRT table confirmed; no header edits
+cargo,00468960,?Attach@CargoClass@@QAEXPAVFootClass@@@Z,143,a,mischa85,yes,0.28,
+cargo,004689f0,?Detach_Object@CargoClass@@QAEPAVFootClass@@XZ,24,a,mischa85,yes,0.28,
+cargo,00468a10,?Attached_Object@CargoClass@@QBEPAVFootClass@@XZ,4,a,mischa85,yes,0.28,
+cargo,00468a20,?GetTotalSize@CargoClass@@QBEHXZ,77,a,mischa85,yes,0.28,
+cargo,00468a70,?Detach@CargoClass@@QAEXPAVFootClass@@@Z,65,a,mischa85,yes,0.28,
 ccini,004694c0,_$E2,40,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,004694f0,_$E5,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,00469510,_$E8,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
