@@ -5996,5 +5996,51 @@
    }
   ],
   "references": {}
+ },
+ "shapipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/shapipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00675380",
+   "006753c0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/shapipe.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00675380",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?Put@SHAPipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@SHAPipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/shapipe.cpp"
+   },
+   {
+    "entry": "006753b0",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?Result@SHAPipe@@QBEHPAX@Z",
+    "main_symbol": "?Result@SHAPipe@@QBEHPAX@Z",
+    "main_source": "src/recovered/shapipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
