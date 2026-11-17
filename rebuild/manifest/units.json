@@ -7150,5 +7150,75 @@
    }
   ],
   "references": {}
+ },
+ "rgb": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/rgb.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0063cc80",
+   "0063d150"
+  ],
+  "mischa85": "tibsun: functions compiled from src/rgb.cpp, matched, without gaps; _$E3 not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0063cc80",
+    "body": 355,
+    "padding": 13,
+    "symbol": "?Lerp@RGBClass@@QAEAAV1@ABV1@0M@Z",
+    "main_symbol": "??0RGBClass@@QAE@ABV0@0M@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063cdf0",
+    "body": 290,
+    "padding": 14,
+    "symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+    "main_symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063cf20",
+    "body": 134,
+    "padding": 10,
+    "symbol": "?Adjust@RGBClass@@QAEXHABV1@@Z",
+    "main_symbol": "?Adjust@RGBClass@@QAEXHABV1@@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063cfb0",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?Difference@RGBClass@@QBEHABV1@@Z",
+    "main_symbol": "?Difference@RGBClass@@QBEHABV1@@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063d000",
+    "body": 321,
+    "padding": 15,
+    "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+    "main_symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+    "main_source": "src/recovered/rgb.cpp"
+   }
+  ],
+  "references": {}
  }
 }
