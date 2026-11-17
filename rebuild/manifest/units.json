@@ -6478,5 +6478,43 @@
    }
   ],
   "references": {}
+ },
+ "lzo1x_d": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/lzo1x_d.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0053e970",
+   "0053eb40"
+  ],
+  "mischa85": "tibsun: functions compiled from src/lzo1x_d.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0053e970",
+    "body": 457,
+    "padding": 7,
+    "symbol": "?lzo1x_decompress@@YIHPBEIPAEPAIPAX@Z",
+    "main_symbol": "?lzo1x_decompress@@YIHPBEIPAEPAIPAX@Z",
+    "main_source": "src/recovered/lzo1x_d.cpp"
+   }
+  ],
+  "references": {}
  }
 }
