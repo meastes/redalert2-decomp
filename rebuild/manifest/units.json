@@ -5804,5 +5804,43 @@
    }
   ],
   "references": {}
+ },
+ "b64straw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/b64straw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0042b850",
+   "0042b950"
+  ],
+  "mischa85": "tibsun: functions compiled from src/b64straw.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0042b850",
+    "body": 245,
+    "padding": 11,
+    "symbol": "?Get@Base64Straw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@Base64Straw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/b64straw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
