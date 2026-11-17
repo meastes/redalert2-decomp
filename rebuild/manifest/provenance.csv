@@ -17,6 +17,28 @@ audcache,00401fb0,?AudioCacheItemInUse@@YIHPAUAudioCacheItem@@@Z,4,c,seed,yes,0.
 audcache,00401fc0,?AudioCacheItemFree@@YIXPAUAudioCacheItem@@@Z,95,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
 audcache,00402020,?AudioCacheItemId@@YIHPAUAudioCacheItem@@@Z,4,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
 audcache,00402030,?AudioCacheItemSample@@YIPAUAudioSample@@PAUAudioCacheItem@@@Z,4,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audchanl,00402040,?audioChannelCreate@@YIPAUAudioChannel@@PAUAudioDevice@@@Z,302,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402170,?audioChannelDestroy@@YIXPAUAudioChannel@@@Z,23,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402190,?audioChannelMakeStandard@@YIXPAUAudioChannel@@@Z,137,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402220,?audioChannelRecalcAttribs@@YIXPAUAudioChannel@@@Z,155,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004022c0,?audioChannelNextFrame@@YIHPAUAudioChannel@@@Z,108,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402330,?audioChannelNextSample@@YIHPAUAudioChannel@@@Z,178,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004023f0,?audioChannelSampleDone@@YIHPAUAudioChannel@@@Z,64,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402430,?AudioChannelTaken@@YIHPAUAudioChannel@@@Z,10,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402440,?AudioChannelReserve@@YIXPAUAudioChannel@@H@Z,87,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004024a0,?AudioChannelRelease@@YIXPAUAudioChannel@@@Z,165,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402550,?AudioChannelDestroy@@YIXPAUAudioChannel@@@Z,96,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004025b0,?AudioChannelStop@@YIXPAUAudioChannel@@@Z,69,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402600,?AudioChannelPause@@YIXPAUAudioChannel@@@Z,73,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402650,?AudioChannelResume@@YIXPAUAudioChannel@@@Z,73,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004026a0,?AudioChannelLock@@YIXPAUAudioChannel@@@Z,9,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004026b0,?AudioChannelUnlock@@YIXPAUAudioChannel@@@Z,9,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004026c0,?AudioChannelUse@@YIXPAUAudioChannel@@@Z,39,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,004026f0,?AudioChannelNoUse@@YIXPAUAudioChannel@@@Z,39,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402720,?AudioChannelStart@@YIHPAUAudioChannel@@@Z,110,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402790,?AudioChannelSetSample@@YIXPAUAudioChannel@@PAUAudioSample@@@Z,98,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402800,?AudioChannelSetFormat@@YIHPAUAudioChannel@@PAUAudioFormat@@@Z,72,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audchanl,00402850,?AudioControlInit@@YIXPAUAudioControl@@@Z,9,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audlists,004071f0,?ListInit@@YIXPAUListNode@@@Z,9,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 audlists,00407200,?ListNodeInit@@YIXPAUListNode@@@Z,13,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 audlists,00407210,?ListAddNodeSortAscending@@YIHPAUListNode@@0@Z,74,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
