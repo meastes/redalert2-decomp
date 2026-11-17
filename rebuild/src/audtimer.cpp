@@ -8,9 +8,6 @@
 #include "audtimer.h"
 
 static LONGLONG timerMilliSecScale;
-static TimeStamp lastTime = 0;
-static TimeStamp interval = 0;
-static TimeStamp timeOut = 0;
 static TimeStamp (*timerFunc)(void) = NULL;
 
 static TimeStamp failsafeGetTime(void);
