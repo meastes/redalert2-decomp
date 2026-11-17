@@ -5741,5 +5741,54 @@
    }
   ],
   "references": {}
+ },
+ "vqalib_dstream": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_dstream.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00778450",
+   "00778680"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_dstream.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00778450",
+    "body": 344,
+    "padding": 8,
+    "symbol": "?Disk_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z",
+    "main_symbol": "?Disk_VQA_Stream_Handler@@YAHPAUVQAHandle@@HHH@Z",
+    "main_source": "src/recovered/vqalib_dstream.cpp"
+   },
+   {
+    "entry": "007785b0",
+    "body": 208,
+    "padding": 0,
+    "symbol": "?Memory_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z",
+    "main_symbol": "?Memory_VQA_Stream_Handler@@YAHPAUVQAHandle@@HHH@Z",
+    "main_source": "src/recovered/vqalib_dstream.cpp"
+   }
+  ],
+  "references": {
+   "_close": "0078ad04",
+   "_filelength": "00797198"
+  }
  }
 }

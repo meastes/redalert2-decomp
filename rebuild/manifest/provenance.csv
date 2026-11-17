@@ -613,6 +613,8 @@ spawnmanager,0068aff0,??_G?$DynamicVectorClass@PAUSpawnControl@@@@UAEPAXI@Z,73,a
 spawnmanager,0068b040,??_G?$VectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 spawnmanager,0068b090,??_G?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 spawnmanager,0068b0e0,??0?$VectorClass@PAUSpawnControl@@@@QAE@HPBQAUSpawnControl@@@Z,74,a,mischa85,yes,,
+vqalib_dstream,00778450,?Disk_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,344,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
+vqalib_dstream,007785b0,?Memory_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,208,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb20,?VQA_SetTimer@@YIXPAU_VQAHandleP@@J@Z,56,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb60,?VQA_StepTimer@@YIXPAU_VQAHandleP@@J@Z,7,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb70,?VQA_GetTime@@YIKPAU_VQAHandleP@@@Z,36,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
