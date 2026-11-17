@@ -2966,5 +2966,1391 @@
    "_$S226": "00a40ef0"
   },
   "partial_ok": true
+ },
+ "ccini": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/ccini.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004694c0",
+   "0046ddd0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/ccini.cpp, matched, without gaps; 22 placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004694c0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "004694f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469510",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469530",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469550",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469570",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469590",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "004695d0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469600",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469630",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469660",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469670",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469690",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "004696b0",
+    "body": 301,
+    "padding": 3,
+    "symbol": "?Load@CCINIClass@@QAEHAAVFileClass@@_N1@Z",
+    "main_symbol": "?Load@CCINIClass@@QAEHAAVFileClass@@_N1@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "004697e0",
+    "body": 266,
+    "padding": 6,
+    "symbol": "?Load@CCINIClass@@QAEHAAVStraw@@_N1@Z",
+    "main_symbol": "?Load@CCINIClass@@QAEHAAVStraw@@_N1@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "004698f0",
+    "body": 258,
+    "padding": 14,
+    "symbol": "?Save@CCINIClass@@QBEHAAVFileClass@@_N@Z",
+    "main_symbol": "?Save@CCINIClass@@QAEHAAVFileClass@@_N@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469a00",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?Save@CCINIClass@@QBEHAAVPipe@@_N@Z",
+    "main_symbol": "?Save@CCINIClass@@QAEHAAVPipe@@_N@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469ae0",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Get_Lepton@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_Lepton@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469b20",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Put_Lepton@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_Lepton@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469b50",
+    "body": 79,
+    "padding": 1,
+    "symbol": "?Put_Angle@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_Facing@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469ba0",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?Get_Angle@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_Facing@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469c00",
+    "body": 116,
+    "padding": 12,
+    "symbol": "?Get_Cell@CCINIClass@@QBE?AVCell@@PBD0ABV2@@Z",
+    "main_symbol": "?Get_Cell@CCINIClass@@QBE?AVCell@@PBD0ABV2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469c80",
+    "body": 66,
+    "padding": 14,
+    "symbol": "?Put_Cell@CCINIClass@@QAE_NPBD0ABVCell@@@Z",
+    "main_symbol": "?Put_Cell@CCINIClass@@QAE_NPBD0ABVCell@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469cd0",
+    "body": 86,
+    "padding": 10,
+    "symbol": "?Get_MPHType@CCINIClass@@QBE?AW4MPHType@@PBD0W42@@Z",
+    "main_symbol": "?Get_Percent@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469d30",
+    "body": 46,
+    "padding": 2,
+    "symbol": "?Put_MPHType@CCINIClass@@QAE_NPBD0W4MPHType@@@Z",
+    "main_symbol": "?Put_Percent@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469d60",
+    "body": 106,
+    "padding": 6,
+    "symbol": "?Get_PipEnum@CCINIClass@@QBE?AW4PipEnum@@PBD0W42@@Z",
+    "main_symbol": "?Get_PipType@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469dd0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Put_PipEnum@CCINIClass@@QAE_NPBD0W4PipEnum@@@Z",
+    "main_symbol": "?Put_PipType@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469e00",
+    "body": 112,
+    "padding": 0,
+    "symbol": "?Get_PipScaleType@CCINIClass@@QBE?AW4PipScaleType@@PBD0W42@@Z",
+    "main_symbol": "?Get_PipScale@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469e70",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Put_PipScaleType@CCINIClass@@QAE_NPBD0W4PipScaleType@@@Z",
+    "main_symbol": "?Put_PipScale@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469ea0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Get_CategoryType@CCINIClass@@QBE?AW4CategoryType@@PBD0W42@@Z",
+    "main_symbol": "?Get_CategoryType@CCINIClass@@QBE?AW4CategoryType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469ee0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "?Put_CategoryType@CCINIClass@@QAE_NPBD0W4CategoryType@@@Z",
+    "main_symbol": "?Put_CategoryType@CCINIClass@@QAE_NPBD0W4CategoryType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469f10",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Get_xTarget@CCINIClass@@QBE?AUTargetStruct@@PBD0U2@@Z",
+    "main_symbol": "?Get_UnknownHex_469f10@CCINIClass@@QBE?AUUnknownHexValue@@PBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469f30",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Put_xTarget@CCINIClass@@QAE_NPBD0UTargetStruct@@@Z",
+    "main_symbol": "?Put_UnknownHex_469f30@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469f50",
+    "body": 138,
+    "padding": 6,
+    "symbol": "?Get_Scheme_Index@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_ColorScheme@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "00469fe0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?Put_Scheme_Index@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_ColorScheme@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a010",
+    "body": 207,
+    "padding": 1,
+    "symbol": "?Get_RGBClass@CCINIClass@@QBE?AVRGBClass@@PBD0ABV2@@Z",
+    "main_symbol": "?Get_RGB@CCINIClass@@QBE?AVRGBClass@@PBD0ABV2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a0e0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?Put_RGBClass@CCINIClass@@QAE_NPBD0ABVRGBClass@@@Z",
+    "main_symbol": "?Put_RGB@CCINIClass@@QAE_NPBD0ABVRGBClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a130",
+    "body": 221,
+    "padding": 3,
+    "symbol": "?Get_HSVClass@CCINIClass@@QBE?AVHSVClass@@PBD0ABV2@@Z",
+    "main_symbol": "?Get_HSV@CCINIClass@@QBE?AVHSVClass@@PBD0ABV2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a210",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?Put_HSVClass@CCINIClass@@QAE_NPBD0ABVHSVClass@@@Z",
+    "main_symbol": "?Put_HSV@CCINIClass@@QAE_NPBD0ABVHSVClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a260",
+    "body": 103,
+    "padding": 9,
+    "symbol": "?Get_BSizeType@CCINIClass@@QBE?AW4BSizeType@@PBD0W42@@Z",
+    "main_symbol": "?Get_Foundation@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a2d0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Put_BSizeType@CCINIClass@@QAE_NPBD0W4BSizeType@@@Z",
+    "main_symbol": "?Put_Foundation@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a300",
+    "body": 99,
+    "padding": 13,
+    "symbol": "?Get_MZoneType@CCINIClass@@QBE?AW4MZoneType@@PBD0W42@@Z",
+    "main_symbol": "?Get_MovementZone@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a370",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Put_MZoneType@CCINIClass@@QAE_NPBD0W4MZoneType@@@Z",
+    "main_symbol": "?Put_MovementZone@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a3a0",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?Get_ActionType@CCINIClass@@QBE?AW4ActionType@@PBD0W42@@Z",
+    "main_symbol": "?Get_ActionType@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a410",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?Get_SuperWeaponType@CCINIClass@@QBE?AW4SuperWeaponType@@PBD0W42@@Z",
+    "main_symbol": "?Get_SuperWeaponType@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a460",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?Get_VoxType@CCINIClass@@QBE?AW4VoxType@@PBD0W42@@Z",
+    "main_symbol": "?Get_VoxType@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a4b0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Get_RTTIType@CCINIClass@@QBE?AW4RTTIType@@PBD0W42@@Z",
+    "main_symbol": "?Get_RTTIType@CCINIClass@@QBE?AW4RTTIType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a4f0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Put_RTTIType@CCINIClass@@QAE_NPBD0W4RTTIType@@@Z",
+    "main_symbol": "?Put_RTTIType@CCINIClass@@QAE_NPBD0W4RTTIType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a520",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Get_BuildCat@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_BuildCat@CCINIClass@@QBE?AW4BuildCat@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a560",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Put_BuildCat@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_BuildCat@CCINIClass@@QAE_NPBD0W4BuildCat@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a590",
+    "body": 115,
+    "padding": 13,
+    "symbol": "?Get_Owners@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_Owners@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a610",
+    "body": 260,
+    "padding": 12,
+    "symbol": "?Put_Owners@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_Owners@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a720",
+    "body": 124,
+    "padding": 4,
+    "symbol": "?Get_Houses@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_Houses@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a7a0",
+    "body": 260,
+    "padding": 12,
+    "symbol": "?Put_Houses@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_Houses@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a8b0",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Get_ArmorType@CCINIClass@@QBE?AW4ArmorType@@PBD0W42@@Z",
+    "main_symbol": "?Get_ArmorType@CCINIClass@@QBE?AW4ArmorType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a900",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Put_ArmorType@CCINIClass@@QAE_NPBD0W4ArmorType@@@Z",
+    "main_symbol": "?Put_ArmorType@CCINIClass@@QAE_NPBD0W4ArmorType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a920",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?Put_VocType@CCINIClass@@QAE_NPBD0W4VocType@@@Z",
+    "main_symbol": "?Put_VocType@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a970",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?Get_LandType@CCINIClass@@QBE?AW4LandType@@PBD0W42@@Z",
+    "main_symbol": "?Get_LandType@CCINIClass@@QBE?AW4LandType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046a9d0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Put_LandType@CCINIClass@@QAE_NPBD0W4LandType@@@Z",
+    "main_symbol": "?Put_LandType@CCINIClass@@QAE_NPBD0W4LandType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046aa00",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?Get_HousesType@CCINIClass@@QBE?AW4HousesType@@PBD0W42@@Z",
+    "main_symbol": "?Get_HousesType@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046aab0",
+    "body": 118,
+    "padding": 10,
+    "symbol": "?Put_HousesType@CCINIClass@@QAE_NPBD0W4HousesType@@@Z",
+    "main_symbol": "?Put_HousesType@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ab30",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?Get_Side@CCINIClass@@QBE?AW4SideType@@PBD0W42@@Z",
+    "main_symbol": "?Get_Side@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046abe0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "?Put_Side@CCINIClass@@QAE_NPBD0W4SideType@@@Z",
+    "main_symbol": "?Put_Side@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ac10",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?Get_VQType@CCINIClass@@QBE?AW4VQType@@PBD0W42@@Z",
+    "main_symbol": "?Get_Listed_Name@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ac60",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?Put_VQType@CCINIClass@@QAE_NPBD0W4VQType@@@Z",
+    "main_symbol": "?Put_Listed_Name@CCINIClass@@QAE_NPBD0I@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046acb0",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Get_TheaterType@CCINIClass@@QBE?AW4TheaterType@@PBD0W42@@Z",
+    "main_symbol": "?Get_TheaterType@CCINIClass@@QBE?AW4TheaterType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ad00",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?Put_TheaterType@CCINIClass@@QAE_NPBD0W4TheaterType@@@Z",
+    "main_symbol": "?Put_TheaterType@CCINIClass@@QAE_NPBD0W4TheaterType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ad30",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?Get_ThemeType@CCINIClass@@QBE?AW4ThemeType@@PBD0W42@@Z",
+    "main_symbol": "?Get_ThemeType@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ad90",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Put_ThemeType@CCINIClass@@QAE_NPBD0W4ThemeType@@@Z",
+    "main_symbol": "?Put_ThemeType@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046adc0",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Get_SourceType@CCINIClass@@QBE?AW4SourceType@@PBD0W42@@Z",
+    "main_symbol": "?Get_SourceType@CCINIClass@@QBE?AW4SourceType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ae10",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Put_SourceType@CCINIClass@@QAE_NPBD0W4SourceType@@@Z",
+    "main_symbol": "?Put_SourceType@CCINIClass@@QAE_NPBD0W4SourceType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ae30",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Get_CrateType@CCINIClass@@QBE?AW4CrateType@@PBD0W42@@Z",
+    "main_symbol": "?Get_CrateType@CCINIClass@@QBE?AW4CrateType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ae80",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Put_CrateType@CCINIClass@@QAE_NPBD0W4CrateType@@@Z",
+    "main_symbol": "?Put_CrateType@CCINIClass@@QAE_NPBD0W4CrateType@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046aea0",
+    "body": 263,
+    "padding": 9,
+    "symbol": "?Get_Buildings@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_Buildings@CCINIClass@@QBEHPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046afb0",
+    "body": 251,
+    "padding": 5,
+    "symbol": "?Put_Buildings@CCINIClass@@QAE_NPBD0H@Z",
+    "main_symbol": "?Put_Buildings@CCINIClass@@QAE_NPBD0H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b0b0",
+    "body": 247,
+    "padding": 9,
+    "symbol": "?Put_VocType_List@CCINIClass@@QAE_NPBD0V?$TypeList@H@@@Z",
+    "main_symbol": "?Put_Voc_List@CCINIClass@@QAE_NPBD0V?$TypeList@H@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b1b0",
+    "body": 441,
+    "padding": 7,
+    "symbol": "?Get_IntList@CCINIClass@@QBE?AV?$TypeList@H@@PBD0V2@@Z",
+    "main_symbol": "?Get_Integer_List@CCINIClass@@QAE?AV?$TypeList@H@@PBD0V2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b370",
+    "body": 238,
+    "padding": 2,
+    "symbol": "?Put_IntList@CCINIClass@@QAE_NPBD0ABV?$TypeList@H@@@Z",
+    "main_symbol": "?Put_Integer_List@CCINIClass@@QAE_NPBD0ABV?$TypeList@H@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b460",
+    "body": 540,
+    "padding": 4,
+    "symbol": "?Get_Target_List@CCINIClass@@QBE?AV?$TypeList@H@@PBD0V2@@Z",
+    "main_symbol": "?Get_Anim_Target_List@CCINIClass@@QAE?AV?$TypeList@H@@PBD0V2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b680",
+    "body": 250,
+    "padding": 6,
+    "symbol": "?Put_Target_List@CCINIClass@@QAE_NPBD0ABV?$TypeList@H@@@Z",
+    "main_symbol": "?Put_Anim_Target_List@CCINIClass@@QAE_NPBD0ABV?$TypeList@H@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b780",
+    "body": 222,
+    "padding": 2,
+    "symbol": "?Get_Vector@CCINIClass@@QBE?AV?$TPoint3D@M@@PBD0ABV2@@Z",
+    "main_symbol": "?Get_Float_Triple@CCINIClass@@QAE?AUINIVector3@@PBD0ABU2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b860",
+    "body": 206,
+    "padding": 2,
+    "symbol": "?Get_Offset@CCINIClass@@QBE?AV?$TPoint3D@H@@PBD0ABV2@@Z",
+    "main_symbol": "?Get_Integer_Triple@CCINIClass@@QAE?AUINIPoint3D@@PBD0ABU2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046b930",
+    "body": 502,
+    "padding": 10,
+    "symbol": "?Get_TechnoType_List@CCINIClass@@QBE?AV?$TypeList@PAVTechnoTypeClass@@@@PBD0V2@@Z",
+    "main_symbol": "?Get_Techno_List@CCINIClass@@QAE?AV?$TypeList@PAVTechnoTypeClass@@@@PBD0V2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046bb30",
+    "body": 207,
+    "padding": 1,
+    "symbol": "?Put_TechnoType_List@CCINIClass@@QAE_NPBD0ABV?$TypeList@PAVTechnoTypeClass@@@@@Z",
+    "main_symbol": "?Put_Techno_List@CCINIClass@@QAE_NPBD0ABV?$TypeList@PAVTechnoTypeClass@@@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046bc00",
+    "body": 608,
+    "padding": 0,
+    "symbol": "?Get_House_List@CCINIClass@@QBE?AV?$TypeList@H@@PBD0V2@@Z",
+    "main_symbol": "?Get_House_List@CCINIClass@@QAE?AV?$TypeList@H@@PBD0V2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046be60",
+    "body": 253,
+    "padding": 3,
+    "symbol": "?Put_House_List@CCINIClass@@QAE_NPBD0V?$TypeList@W4HousesType@@@@@Z",
+    "main_symbol": "?Put_House_List@CCINIClass@@QAE_NPBD0V?$TypeList@H@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046bf60",
+    "body": 598,
+    "padding": 10,
+    "symbol": "?Get_RGBClass_List@CCINIClass@@QBE?AV?$TypeList@VRGBClass@@@@PBD0V2@@Z",
+    "main_symbol": "?Get_Color_List@CCINIClass@@QAE?AV?$TypeList@VRGBClass@@@@PBD0V2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c1c0",
+    "body": 157,
+    "padding": 3,
+    "symbol": "?Get_Unique_ID@CCINIClass@@QBEHXZ",
+    "main_symbol": "?Get_Unique_ID@CCINIClass@@QBEHXZ",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c260",
+    "body": 123,
+    "padding": 5,
+    "symbol": "?Calculate_Message_Digest@CCINIClass@@AAEXXZ",
+    "main_symbol": "?Calculate_Message_Digest@CCINIClass@@QAEXXZ",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c2e0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Invalidate_Message_Digest@CCINIClass@@AAEXXZ",
+    "main_symbol": "?CCINIClass_Invalidate_Message_Digest@@YIXH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c2f0",
+    "body": 186,
+    "padding": 6,
+    "symbol": "?Get_TechnoType@CCINIClass@@QBEPAVTechnoTypeClass@@PBD0@Z",
+    "main_symbol": "?Get_Object_Type@CCINIClass@@QAEPAVObjectTypeClass@@PBD0@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c3b0",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Put_Target@CCINIClass@@QAE_NPBD0ABVTargetClass@@@Z",
+    "main_symbol": "?Put_Target_Type@CCINIClass@@QAE_NPBD0ABVTargetClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c400",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?Get_SpeedType@CCINIClass@@QBE?AW4SpeedType@@PBD0W42@@Z",
+    "main_symbol": "?Get_SpeedType@CCINIClass@@QAE?AW4SpeedType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c460",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Put_SpeedType@CCINIClass@@QAE_NPBD0W4SpeedType@@@Z",
+    "main_symbol": "?get@Leaf_46c460@@QAEIIII@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c490",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?Get_LayerType@CCINIClass@@QBE?AW4LayerType@@PBD0W42@@Z",
+    "main_symbol": "?Get_LayerType@CCINIClass@@QAE?AW4LayerType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c4f0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Put_LayerType@CCINIClass@@QAE_NPBD0W4LayerType@@@Z",
+    "main_symbol": "?get@Leaf_46c4f0@@QAEIIII@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c520",
+    "body": 859,
+    "padding": 5,
+    "symbol": "?Get_BuildingType_List@CCINIClass@@SI?AV?$TypeList@H@@ABV1@PBD1V2@@Z",
+    "main_symbol": "?Get_Prerequisite_List@@YI?AV?$TypeList@H@@AAVCCINIClass@@PBD1V1@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c880",
+    "body": 200,
+    "padding": 8,
+    "symbol": "?Get_Int3@CCINIClass@@QBEXPBD0PAH11@Z",
+    "main_symbol": "?Get_Integers@CCINIClass@@QAEXPBD0AAH11@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c950",
+    "body": 116,
+    "padding": 12,
+    "symbol": "?Put_Int3@CCINIClass@@QAE_NPBD0HHH@Z",
+    "main_symbol": "?Put_Integers@CCINIClass@@QAE_NPBD0HHH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046c9d0",
+    "body": 170,
+    "padding": 6,
+    "symbol": "?Get_VHPScan@CCINIClass@@QBEHPBD0H@Z",
+    "main_symbol": "?Get_Level@CCINIClass@@QAE?AW4LevelType@@PBD0W42@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ca80",
+    "body": 245,
+    "padding": 11,
+    "symbol": "?Get_Abilities@CCINIClass@@QBE?AUAbilityFlagsType@@PBD0ABU2@@Z",
+    "main_symbol": "?Get_Abilities@CCINIClass@@QAE?AUAbilitiesStruct@@PBD0ABU2@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cb80",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?End@Pipe@@UAEHXZ",
+    "main_symbol": "?End_0046cb80@@YIXPAH@Z",
+    "main_source": "src/recovered/classes/Pipe/End.cpp"
+   },
+   {
+    "entry": "0046cb90",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GSHAPipe@@UAEPAXI@Z",
+    "main_symbol": "??_GSHAPipe@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cbb0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GFileStraw@@UAEPAXI@Z",
+    "main_symbol": "??_GFileStraw@@UAEPAXI@Z",
+    "main_source": "src/recovered/classes/FileStraw/Scalar_Deleting_Destructor.cpp"
+   },
+   {
+    "entry": "0046cbd0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GFilePipe@@UAEPAXI@Z",
+    "main_symbol": "??_GFilePipe@@UAEPAXI@Z",
+    "main_source": "src/recovered/classes/FilePipe/Scalar_Deleting_Destructor.cpp"
+   },
+   {
+    "entry": "0046cbf0",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$TypeList@H@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$TypeList@H@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cc80",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@H@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@H@@UAEXXZ",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ccb0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@H@@UAEHPBH@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@H@@UAEHPBH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ccd0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@H@@UBEHH@Z",
+    "main_symbol": "?Fetch@?$VectorClass@H@@UBEHH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cce0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cd10",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cd30",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cd40",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@VRGBClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@URGBClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_RGBClass/Clear.cpp"
+   },
+   {
+    "entry": "0046cd70",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?ID@?$DynamicVectorClass@VRGBClass@@@@UAEHPBVRGBClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@URGBClass@@@@UAEHPBURGBClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_RGBClass/ID.cpp"
+   },
+   {
+    "entry": "0046cda0",
+    "body": 37,
+    "padding": 11,
+    "symbol": "?GetItem@?$VectorClass@VRGBClass@@@@UBE?AVRGBClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@URGBClass@@@@UBE?AURGBClass@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_RGBClass/Fetch.cpp"
+   },
+   {
+    "entry": "0046cdd0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$TypeList@H@@UAEPAXI@Z",
+    "main_symbol": "??_G?$TypeList@H@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ce20",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$DynamicVectorClass@H@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$DynamicVectorClass@H@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046ceb0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$TypeList@PAVTechnoTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$TypeList@PAVTechnoTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cf00",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$TypeList@VRGBClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$TypeList@VRGBClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cf50",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@H@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@H@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046cfa0",
+    "body": 124,
+    "padding": 4,
+    "symbol": "??0?$VectorClass@H@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$VectorClass@H@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d020",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@H@@QAE@HPBH@Z",
+    "main_symbol": "??0?$VectorClass@H@@QAE@IPBH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d070",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@H@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@H@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d0b0",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@H@@UAE_NHPBH@Z",
+    "main_symbol": "?Resize@?$VectorClass@H@@UAE_NHPBH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d160",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@H@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@H@@UAEXXZ",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d190",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@H@@UAEHABH@Z",
+    "main_symbol": "?ID@?$VectorClass@H@@UAEHABH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d1d0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@H@@UAEHPBH@Z",
+    "main_symbol": "?ID@?$VectorClass@H@@UAEHPBH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d1f0",
+    "body": 93,
+    "padding": 3,
+    "symbol": "??0?$DynamicVectorClass@H@@QAE@IPBH@Z",
+    "main_symbol": "??0?$DynamicVectorClass@H@@QAE@IPBH@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_int/Constructor.cpp"
+   },
+   {
+    "entry": "0046d250",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d300",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+    "main_symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d350",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d380",
+    "body": 124,
+    "padding": 4,
+    "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d400",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVTechnoTypeClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVTechnoTypeClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d440",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d4f0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVTechnoTypeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVTechnoTypeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d520",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d560",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d580",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d630",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d660",
+    "body": 181,
+    "padding": 11,
+    "symbol": "??0?$VectorClass@VRGBClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$VectorClass@VRGBClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d720",
+    "body": 94,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@VRGBClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@VRGBClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d780",
+    "body": 242,
+    "padding": 14,
+    "symbol": "?Resize@?$VectorClass@VRGBClass@@@@UAE_NHPBVRGBClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@VRGBClass@@@@UAE_NHPBVRGBClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d880",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@VRGBClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@URGBClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_RGBClass/Clear.cpp"
+   },
+   {
+    "entry": "0046d8b0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?ID@?$VectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046d900",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@VRGBClass@@@@UAEHPBVRGBClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@URGBClass@@@@UAEHPBURGBClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_RGBClass/ID.cpp"
+   },
+   {
+    "entry": "0046d930",
+    "body": 248,
+    "padding": 8,
+    "symbol": "?Resize@?$DynamicVectorClass@VRGBClass@@@@UAE_NHPBVRGBClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@VRGBClass@@@@UAE_NHPBVRGBClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046da30",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?ID@?$DynamicVectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046da70",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@H@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@H@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046dac0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046db10",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@VRGBClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@VRGBClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046db60",
+    "body": 108,
+    "padding": 4,
+    "symbol": "??4?$VectorClass@H@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "??4?$VectorClass@H@@QAEAAV0@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046dbd0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@HPBQAVTechnoTypeClass@@@Z",
+    "main_symbol": "?get@Storage_46dbd0@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046dc20",
+    "body": 108,
+    "padding": 4,
+    "symbol": "??4?$VectorClass@PAVTechnoTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "??4?$VectorClass@PAVTechnoTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   },
+   {
+    "entry": "0046dc90",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$VectorClass@VRGBClass@@@@QAE@HPBVRGBClass@@@Z",
+    "main_symbol": "??0?$VectorClass@VRGBClass@@@@QAE@IPBVRGBClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_RGBClass/Constructor.cpp"
+   },
+   {
+    "entry": "0046dd20",
+    "body": 163,
+    "padding": 13,
+    "symbol": "??4?$VectorClass@VRGBClass@@@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "??4?$VectorClass@VRGBClass@@@@QAEAAV0@ABV0@@Z",
+    "main_source": "src/recovered/ccini.cpp"
+   }
+  ],
+  "references": {
+   "??_C@_05DOGI@green?$AA@": "007d1bc8",
+   "??_C@_06GNCM@yellow?$AA@": "007d1bc0",
+   "??_C@_05GMF@white?$AA@": "007d1bb8",
+   "??_C@_03CMLD@red?$AA@": "007d1bb4",
+   "??_C@_04FEG@blue?$AA@": "007d1bac",
+   "??_C@_03MAKE@1x1?$AA@": "007d1b94",
+   "??_C@_03DGJP@2x1?$AA@": "007d1b90",
+   "??_C@_03DPBN@1x2?$AA@": "007d1b8c",
+   "??_C@_03MJCG@2x2?$AA@": "007d1b88",
+   "??_C@_03GDLB@2x3?$AA@": "007d1b84",
+   "??_C@_03JLDA@3x2?$AA@": "007d1b80",
+   "??_C@_03DBKH@3x3?$AA@": "007d1b7c",
+   "??_C@_03MONF@3x5?$AA@": "007d1b78",
+   "??_C@_03CFFB@4x2?$AA@": "007d1b74",
+   "??_C@_0M@NOOI@3x3Refinery?$AA@": "007d1b68",
+   "??_C@_03JFIK@1x3?$AA@": "007d1b64",
+   "??_C@_03GEIJ@3x1?$AA@": "007d1b60",
+   "??_C@_03IPMG@4x3?$AA@": "007d1b5c",
+   "??_C@_03MAGP@1x4?$AA@": "007d1b58",
+   "??_C@_03GKPI@1x5?$AA@": "007d1b54",
+   "??_C@_03GDHK@2x6?$AA@": "007d1b50",
+   "??_C@_03JMMD@2x5?$AA@": "007d1b4c",
+   "??_C@_03NNNA@5x3?$AA@": "007d1b48",
+   "??_C@_03NKCD@4x4?$AA@": "007d1b44",
+   "??_C@_03GEEC@3x4?$AA@": "007d1b40",
+   "??_C@_03HOAO@6x4?$AA@": "007d1b3c",
+   "??_C@_03DICF@0x0?$AA@": "007d1b38",
+   "??_C@_09LNEI@Destroyer?$AA@": "007d1b1c",
+   "??_C@_0BE@GOPH@AmphibiousDestroyer?$AA@": "007d1b08",
+   "??_C@_0BC@GMND@AmphibiousCrusher?$AA@": "007d1af4",
+   "??_C@_0N@CKFE@Subterannean?$AA@": "007d1ad8",
+   "??_C@_08NHGF@Infantry?$AA@": "007cde28",
+   "??_C@_0BC@JBHJ@InfantryDestroyer?$AA@": "007d1ac4",
+   "??_C@_03FJKL@Fly?$AA@": "007d1ac0",
+   "??_C@_0L@CNPB@WaterBeach?$AA@": "007d1aac",
+   "??_C@_04LCOO@Move?$AA@": "007cd8f4",
+   "??_C@_06GGAI@NoMove?$AA@": "007d1e88",
+   "??_C@_05LEJJ@Enter?$AA@": "007cd8cc",
+   "??_C@_04CLDK@Self?$AA@": "007d1e80",
+   "??_C@_07KEBN@Harvest?$AA@": "007cd8b4",
+   "??_C@_06ININ@Select?$AA@": "007d1e78",
+   "??_C@_0N@BCDB@ToggleSelect?$AA@": "007d1e68",
+   "??_C@_07JNMH@Capture?$AA@": "007cd8c4",
+   "??_C@_05DDCD@Eaten?$AA@": "007cd8bc",
+   "??_C@_06NNPN@Repair?$AA@": "007cd854",
+   "??_C@_04CKKM@Sell?$AA@": "007d1e60",
+   "??_C@_08DLOL@SellUnit?$AA@": "007d1e54",
+   "??_C@_06POEK@NoSell?$AA@": "007d1e4c",
+   "??_C@_08ONFC@NoRepair?$AA@": "007d1e40",
+   "??_C@_08NBJL@Sabotage?$AA@": "007cd874",
+   "??_C@_04MFFI@Tote?$AA@": "007d1e38",
+   "??_C@_08FOKN@DontUse2?$AA@": "007d1e2c",
+   "??_C@_08PEDK@DontUse3?$AA@": "007d1e20",
+   "??_C@_04FLBH@Nuke?$AA@": "007d1e18",
+   "??_C@_08KBNP@DontUse4?$AA@": "007d1e0c",
+   "??_C@_08LEI@DontUse5?$AA@": "007d1e00",
+   "??_C@_08PEPB@DontUse6?$AA@": "007d1df4",
+   "??_C@_08FOGG@DontUse7?$AA@": "007d1de8",
+   "??_C@_08FPDL@DontUse8?$AA@": "007d1ddc",
+   "??_C@_04MDLP@Heal?$AA@": "007d1dc8",
+   "??_C@_07LBHN@GRepair?$AA@": "007d1dc0",
+   "??_C@_08JMJH@NoDeploy?$AA@": "007d1db4",
+   "??_C@_07BLEN@NoEnter?$AA@": "007d1dac",
+   "??_C@_09LEN@NoGRepair?$AA@": "007d1da0",
+   "??_C@_0O@GHKI@NoTogglePower?$AA@": "007d1d90",
+   "??_C@_0M@CHED@EnterTunnel?$AA@": "007d1d84",
+   "??_C@_0O@LJAJ@NoEnterTunnel?$AA@": "007d1d74",
+   "??_C@_0M@HIBF@IronCurtain?$AA@": "007d1d68",
+   "??_C@_0P@KEDH@LightningStorm?$AA@": "007d1d58",
+   "??_C@_0N@HHJP@ChronoSphere?$AA@": "007d1d48",
+   "??_C@_0L@BHAL@ChronoWarp?$AA@": "007d1d3c",
+   "??_C@_08KGMC@ParaDrop?$AA@": "007d1d30",
+   "??_C@_0O@DJHI@PlaceWaypoint?$AA@": "007d1d20",
+   "??_C@_09OACE@TibSunBug?$AA@": "007d1d14",
+   "??_C@_0BC@CEPO@EnterWaypointMode?$AA@": "007d1d00",
+   "??_C@_0P@BPAO@FollowWaypoint?$AA@": "007d1cf0",
+   "??_C@_0P@KLIK@SelectWaypoint?$AA@": "007d1ce0",
+   "??_C@_0BB@GGFP@LoopWaypointPath?$AA@": "007d1ccc",
+   "??_C@_0N@KKKB@DragWaypoint?$AA@": "007d1cbc",
+   "??_C@_0P@MLHF@AttackWaypoint?$AA@": "007d1cac",
+   "??_C@_0O@EDBC@EnterWaypoint?$AA@": "007d1c9c",
+   "??_C@_0P@PFLJ@PatrolWaypoint?$AA@": "007d1c8c",
+   "??_C@_0L@PKJP@AreaAttack?$AA@": "007d1c80",
+   "??_C@_0L@FDP@NoIvanBomb?$AA@": "007d1c68",
+   "??_C@_08FCGM@Detonate?$AA@": "007d1c5c",
+   "??_C@_0M@NCIK@DetonateAll?$AA@": "007d1c50",
+   "??_C@_0L@JLDE@DisarmBomb?$AA@": "007d1c44",
+   "??_C@_0L@HHAH@SelectNode?$AA@": "007d1c38",
+   "??_C@_0O@CCNB@AttackSupport?$AA@": "007d1c28",
+   "??_C@_0N@HIDE@SelectBeacon?$AA@": "007d1c0c",
+   "??_C@_0O@LFEH@AttackMoveNav?$AA@": "007d1bfc",
+   "??_C@_0O@KOJ@AttackMoveTar?$AA@": "007d1bec",
+   "??_C@_08NPPI@Demolish?$AA@": "007d1be0",
+   "??_C@_0N@JEEB@AmerParaDrop?$AA@": "007d1bd0",
+   "_BRIDGE_LEPTON_HEIGHT": "00850788",
+   "_CELL_DIAG_SLOPE_ANGLE": "00850770",
+   "_CELL_LEPTON_DIAG": "00850748",
+   "_CELL_NONE": "00850740",
+   "_CELL_SLOPE_ANGLE": "00850758",
+   "_COORD_NONE": "00850760",
+   "_ISO_TILE_SIZE": "0079d878",
+   "_LEPTONS_PER_PIXEL": "00850790",
+   "_LEVEL_LEPTON_H": "00850798",
+   "_ONE_RAD": "0079d880",
+   "_PIXELS_PER_LEPTON": "00850780",
+   "_RAD_45": "00850778",
+   "_RAD_60": "00850750",
+   "_RAD_90": "00850728",
+   "_RECT_NONE": "00850730"
+  }
  }
 }

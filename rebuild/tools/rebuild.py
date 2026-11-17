@@ -47,7 +47,8 @@ CONFIG = ROOT / 'private/original-target.interactive.json'
 WORK = ROOT / 'build/r'
 OPTION_SETS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
                ['/O1', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr'],
-               ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR']]
+               ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR'],
+               ['/O2', '/Ob2', '/G5', '/Gy', '/Gr', '/GR']]
 
 
 def load_json(path, default):
@@ -96,7 +97,7 @@ def extra_symbols():
         return {r['symbol']: int(r['address'], 16) for r in csv.DictReader(f)}
 
 
-def init_unit(unit, source=None, option_index=None, start=None, end=None):
+def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=False):
     """start/end widen mischa85's module range to the unit's whole object contribution: its
     `_$E` initializers before it and its inline/template copies after it (the original linker
     keeps each object's code together). Symbols already assigned to a row are kept."""
@@ -106,6 +107,21 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None):
     module = modules[unit]
     start = int(start, 16) if start else int(module['start'], 16)
     end = int(end, 16) if end else int(module['end'], 16)
+    if auto:
+        # The unit's object contribution: the run of `_$E` initializer rows just before mischa85's
+        # range, and after it everything up to the next module (whose own leading `_$E` run is its).
+        rows_sorted = sorted(main_catalog()['regions'], key=lambda r: r['entry'])
+        before = [r for r in rows_sorted if r['entry'] < start]
+        while before and before[-1]['symbol'].startswith('_$E') and \
+                before[-1]['entry'] + before[-1]['full_extent_bytes'] >= (start if not before[:-1] else start) - 16:
+            start = before.pop()['entry']
+        following = sorted((int(m['start'], 16) for m in modules.values() if m['category'] != 'unknown' and
+                            int(m['start'], 16) >= end))
+        nxt = following[0] if following else end
+        lead = [r for r in rows_sorted if end <= r['entry'] < nxt]
+        while lead and lead[-1]['symbol'].startswith('_$E'):
+            lead.pop()
+        end = max(end, lead[-1]['entry'] + lead[-1]['full_extent_bytes']) if lead else end
     catalog = main_catalog()
     rows = sorted((r for r in catalog['regions'] if start <= r['entry'] < end), key=lambda r: r['entry'])
     names = {a: s for s, a in mischa_names().items()}
@@ -430,7 +446,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('init'); p.add_argument('unit'); p.add_argument('--source'); p.add_argument('--options', type=int)
-    p.add_argument('--start'); p.add_argument('--end')
+    p.add_argument('--start'); p.add_argument('--end'); p.add_argument('--auto', action='store_true')
     p = sub.add_parser('check'); p.add_argument('unit'); p.add_argument('--asm', action='append', default=[])
     p.add_argument('--learn', action='store_true')
     p = sub.add_parser('adopt'); p.add_argument('unit'); p.add_argument('--origin', default='mischa85')
@@ -440,7 +456,7 @@ def main():
     if args.command == 'adopt':
         adopt(args.unit, args.origin, args.source_only)
     elif args.command == 'init':
-        init_unit(args.unit, args.source, args.options, args.start, args.end)
+        init_unit(args.unit, args.source, args.options, args.start, args.end, args.auto)
     elif args.command == 'check':
         sys.exit(check(args.unit, args.asm, args.learn))
     elif args.command == 'catalog':

@@ -26,9 +26,10 @@ if '--learn' in sys.argv:
     rows = list(csv.DictReader(open(R.SYMBOLS))) if R.SYMBOLS.exists() else []
     known = {r['symbol'] for r in rows}
     for i, s in enumerate(c.sections, 1):
-        names = [n['name'] for n in c.symbols.values() if n['section'] == i and n['name'].startswith('??_7')]
+        vt = [n for n in c.symbols.values() if n['section'] == i and n['name'].startswith('??_7')]
+        names = [n['name'] for n in vt]
         if not names or names[0] not in refs: continue
-        base = refs[names[0]]
+        base = refs[names[0]] - vt[0]['value']     # a /GR vtable starts with its locator pointer
         for o, x, k in sorted(s['relocs']):
             n = c.symbols[x]['name']
             if n in known: continue
