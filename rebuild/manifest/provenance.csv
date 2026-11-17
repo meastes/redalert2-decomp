@@ -1019,6 +1019,11 @@ gamedlg,004cf920,?Dialog@GameControlsClass@@QAEXXZ,219,a,mischa85,yes,,
 gamedlg,004cfa00,?Set@GameControlsClass@@AAEXXZ,511,a,mischa85,yes,,
 gamedlg,004cfc00,?Game_Controls_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,935,a,mischa85,yes,,
 gamedlg,004cffb0,?Game_Controls_Command@@YIXPAUHWND__@@H0I@Z,115,a,mischa85,yes,,
+gametime,004d0030,_$E2,12,a,mischa85,yes,0.800,Address-suffixed names 0; calibration not used
+gametime,004d0040,??0GameTimeClass@@QAE@XZ,15,a,mischa85,yes,0.800,Address-suffixed names 0; calibration not used
+gametime,004d0050,?Get_Time@GameTimeClass@@QAEIXZ,23,a,mischa85,yes,0.800,Address-suffixed names 0; calibration not used
+gametime,004d0070,?Get_Game_Time@@YIIXZ,23,a,mischa85,yes,0.800,Address-suffixed names 0; calibration not used
+gametime,004d0090,?Get_Game_Time_50@@YIIXZ,53,a,mischa85,yes,0.800,Address-suffixed names 0; calibration not used
 gauge,004d00d0,_$E2,23,a,mischa85,yes,,
 gauge,004d00f0,??0GaugeClass@@QAE@IHHHH@Z,127,a,mischa85,yes,,
 gauge,004d0170,?Set_Maximum@GaugeClass@@UAEHH@Z,32,a,mischa85,yes,,

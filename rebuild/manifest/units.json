@@ -66211,5 +66211,79 @@
    }
   ],
   "references": {}
+ },
+ "gametime": {
+  "core": [
+   "004d0040",
+   "004d00d0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/gametime.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004d0030",
+   "004d00d0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/gametime.cpp, matched, without gaps; _$E2 not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004d0030",
+    "body": 12,
+    "padding": 4,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/gametime.cpp"
+   },
+   {
+    "entry": "004d0040",
+    "body": 15,
+    "padding": 1,
+    "symbol": "??0GameTimeClass@@QAE@XZ",
+    "main_symbol": "??0GameTimeClass@@QAE@XZ",
+    "main_source": "src/recovered/gametime.cpp"
+   },
+   {
+    "entry": "004d0050",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Get_Time@GameTimeClass@@QAEIXZ",
+    "main_symbol": "?Get_Time@GameTimeClass@@QBEHXZ",
+    "main_source": "src/recovered/gametime.cpp"
+   },
+   {
+    "entry": "004d0070",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Get_Game_Time@@YIIXZ",
+    "main_symbol": "?Get_Game_Time@@YAHXZ",
+    "main_source": "src/recovered/gametime.cpp"
+   },
+   {
+    "entry": "004d0090",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Get_Game_Time_50@@YIIXZ",
+    "main_symbol": "?Get_Game_Time_50@@YAKXZ",
+    "main_source": "src/recovered/gametime.cpp"
+   }
+  ],
+  "references": {}
  }
 }
