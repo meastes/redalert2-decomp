@@ -66658,5 +66658,97 @@
    }
   ],
   "references": {}
+ },
+ "bench": {
+  "core": [
+   "0042f0c0",
+   "0042f200"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/bench.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0042f0a0",
+   "0042f200"
+  ],
+  "mischa85": "tibsun: functions compiled from src/bench.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0042f0a0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/bench.cpp"
+   },
+   {
+    "entry": "0042f0c0",
+    "body": 47,
+    "padding": 1,
+    "symbol": "??0Benchmark@@QAE@XZ",
+    "main_symbol": "??0Benchmark@@QAE@XZ",
+    "main_source": "src/recovered/bench.cpp"
+   },
+   {
+    "entry": "0042f0f0",
+    "body": 12,
+    "padding": 4,
+    "symbol": "?Reset@Benchmark@@QAEXXZ",
+    "main_symbol": "?Reset@Benchmark@@QAEXXZ",
+    "main_source": "src/recovered/bench.cpp"
+   },
+   {
+    "entry": "0042f100",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Begin@Benchmark@@QAEX_N@Z",
+    "main_symbol": "?Begin@Benchmark@@QAEX_N@Z",
+    "main_source": "src/recovered/bench.cpp"
+   },
+   {
+    "entry": "0042f140",
+    "body": 90,
+    "padding": 6,
+    "symbol": "?End@Benchmark@@QAEXXZ",
+    "main_symbol": "?End@Benchmark@@QAEXXZ",
+    "main_source": "src/recovered/bench.cpp"
+   },
+   {
+    "entry": "0042f1a0",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Step@Benchmark@@QAEIXZ",
+    "main_symbol": "?Step@Benchmark@@QAEKXZ",
+    "main_source": "src/recovered/bench.cpp"
+   },
+   {
+    "entry": "0042f1e0",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Value@Benchmark@@QBEIXZ",
+    "main_symbol": "?Value@Benchmark@@QBEKXZ",
+    "main_source": "src/recovered/bench.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "0084e998"
+  }
  }
 }

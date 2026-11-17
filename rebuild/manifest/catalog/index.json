@@ -2879,7 +2879,9 @@
     "rebuild-packet",
     "population-3745",
     "rebuild-field",
-    "population-1567"
+    "population-1567",
+    "rebuild-bench",
+    "population-3765"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2898,6 +2900,7 @@
     ["rebuild-b64straw", 1],
     ["rebuild-bar", 6],
     ["rebuild-base64", 2],
+    ["rebuild-bench", 7],
     ["rebuild-bfiofile", 17],
     ["rebuild-blowfish", 5],
     ["rebuild-blowpipe", 3],
@@ -3177,6 +3180,7 @@
     "population-3745": "4328c4ac14a0e1bf53c0953b854d981da0db69e4ae1b52de613c8ab1593a44f1",
     "population-3751": "ad69a1e849f1606981f2e59028a14ddd05430134b629cee17808a65fb424dc32",
     "population-3761": "6afbd9c8d6deaa9dfa1b84f123b6a4edc95b474ea4a01e7d99753e4c463ba8dc",
+    "population-3765": "e9ce8e88bcc5f411b43af4e7644d34b2cecf582547149dc8c1e129e681bccd24",
     "population-3766": "83624acb42e50965c5d4b2b2fe4ffcfac45da13beb72c45d34bd75698a5691c4",
     "population-3772": "6e59fe55255a31d606b03ecc30a4a8c31d33ddab564d6f202172f763553676b6",
     "population-3808": "e5aa66c9f42083f77cc72d04c628b2d35f5bdb0220f8df256263582cb6dff9c2",
@@ -3267,6 +3271,7 @@
     "rebuild-b64straw": "127bc3b6d2b59d7e9c08da063373995bd65b591a544376a70238919ab736b991",
     "rebuild-bar": "b901ae0c7308e507e8282423f511fb3a6153308df09a20bbb6c768574057ed97",
     "rebuild-base64": "2b38343894235378c6b53fef10b4d9113ad976da1c0d493e64ab285f4952a721",
+    "rebuild-bench": "1a0870978065c849a8123c4096b1e834f44168d60e014b094f33125179b87f78",
     "rebuild-bfiofile": "d4e53b1d334022c85ba4430336a6eb7fe631de38c2339573f033e1d94a3b491e",
     "rebuild-blowfish": "11a3a542751a71c7757c9424daa42de510fdc25d974691c9fea584ad8f102f70",
     "rebuild-blowpipe": "537b1d58dd70023b23d7d58a36881e6621f6fcffe485a6ef78ec5086d8877aba",
