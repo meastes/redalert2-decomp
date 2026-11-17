@@ -2415,6 +2415,21 @@ progress,006203c0,?Has_Dialog@ProgressScreenClass@@QAE_NXZ,11,a,mischa85,yes,,
 progress,006203d0,?Clear_Dialog@ProgressScreenClass@@QAEXXZ,8,a,mischa85,yes,,
 progress,006203e0,?Unknown_Virtual_0@ProgressScreenClass@@UAEXH@Z,10,a,mischa85,yes,,
 progress,006203f0,?Get_Current_Progress@ProgressScreenClass@@QBENH@Z,28,a,mischa85,yes,,
+quat,00622180,?Set@Quaternion@@QAEXMMMM@Z,30,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,006221a0,?Normalize@Quaternion@@QAEXXZ,89,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622200,?Scale@Quaternion@@QAEXM@Z,41,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622230,??AQuaternion@@QAEAAMH@Z,10,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622240,??AQuaternion@@QBE?BMH@Z,10,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622250,??4Quaternion@@QAE?AV0@ABV0@@Z,59,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622400,??D@YI?AVQuaternion@@ABV0@0@Z,367,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622570,??K@YI?AVQuaternion@@ABV0@0@Z,122,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,006225f0,?Inverse@@YI?AVQuaternion@@ABV1@@Z,69,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622640,?Conjugate@@YI?AVQuaternion@@ABV1@@Z,69,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622690,?Trackball@@YI?AVQuaternion@@MMMMM@Z,785,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,006229b0,?Axis_To_Quat@@YI?AVQuaternion@@ABVVector3@@M@Z,266,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622ac0,?Slerp@@YI?AVQuaternion@@ABV1@0M@Z,409,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622c60,?Build_Quaternion@@YI?AVQuaternion@@ABVMatrix3D@@@Z,581,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
+quat,00622eb0,?Build_Matrix3D@@YI?AVMatrix3D@@ABVQuaternion@@@Z,245,a,mischa85,edit,0.267,Address-suffixed names 0; calibration not used
 random,006386f0,??0RandomClass@@QAE@I@Z,11,c,"Ghidra seed, landed random.h and verified original instructions",yes,0.56,"No old or reference body consulted; Mix tables remain original data; no Ghidra export, constructor from layout and original instructions"
 random,00638700,??RRandomClass@@QAEHXZ,24,c,"Ghidra seed, landed random.h and verified original instructions",yes,0.56,No old or reference body consulted; Mix tables remain original data
 random,00638720,??RRandomClass@@QAEHHH@Z,106,c,"Ghidra seed, landed random.h and verified original instructions",yes,0.56,No old or reference body consulted; Mix tables remain original data
