@@ -317,8 +317,10 @@ extern const int LEVEL_PIXEL_H_1;
 extern const int BRIDGE_LEPTON_HEIGHT;
 
 
+#ifndef RA2_GEOMETRY_H // geometry.h defines its own copies; redeclaring them extern after that makes VC6 register an empty initializer for each
 extern const Cell CELL_NONE;
 extern const Coord COORD_NONE;
+#endif
 
 
 extern char BuildNumber[64];

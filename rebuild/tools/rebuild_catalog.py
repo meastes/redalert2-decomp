@@ -39,6 +39,13 @@ def write():
             refused.append('%s: no check of the current text' % unit); continue
         results = {r['entry']: r for r in last['results']}
         exact = [row for row in info['rows'] if results.get(row['entry'], {}).get('status') == 'exact']
+        # A row frozen in a closed compiler-output population (main's A14 array-construction
+        # policy) cannot join another translation unit: it stays original bytes, reported.
+        closed = {p['id'] for p in catalog['populations'] if p.get('compiler_output_policy')}
+        for row in [r for r in exact if by_entry[int(r['entry'], 16)].get('bound_population',
+                                                                            by_entry[int(r['entry'], 16)]['population']) in closed]:
+            refused.append('%s: %s held by a closed compiler-output population' % (unit, row['entry']))
+            exact.remove(row)
         if not exact:
             refused.append('%s: no exact row' % unit); continue
         if len(exact) != len(info['rows']) and not info.get('partial_ok'):
@@ -73,7 +80,14 @@ def write():
                 if binding['symbol'] != '$local':
                     table[binding['symbol']] = binding['target']
             regions.append(region)
-        for name in last['others']:
+        # Every other name the object defines or references (kept-elsewhere copies, vtables and
+        # their slots, literals) that resolves gets its binding; the audit decides what it accepts.
+        from coff import Coff
+        coff = Coff(Path(last['object']).read_bytes())
+        for symbol in coff.symbols.values():
+            name = symbol['name']
+            if name.startswith(('.', '$L', '$SG')) or symbol['storage'] not in (2, 3) or name in table:
+                continue
             address, label = resolve(name)
             if address is not None:
                 table[name] = address

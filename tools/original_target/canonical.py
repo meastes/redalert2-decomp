@@ -567,8 +567,10 @@ def validate_includes(data, headers, name=None, sdk=None):
                         'SDK include does not resolve to a pinned header: <%s>' % angle[1])
                 continue
             match = re.fullmatch(r'\s*#\s*include\s+"([^"\n]+)"\s*', line)
-            require(match is not None and match[1] in headers, 'Untracked/noncanonical include dependency')
-            includes.add(match[1])
+            spelled = match[1].replace('\\', '/') if match is not None and tree.REBUILD else match and match[1]
+            require(match is not None and spelled in headers, 'Untracked/noncanonical include dependency' +
+                    (': "%s"' % match[1] if match is not None and tree.REBUILD else ''))
+            includes.add(spelled)
     require(not switch, 'Unbalanced conditional directive')
     return includes
 
