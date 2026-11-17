@@ -5298,5 +5298,97 @@
    }
   ],
   "references": {}
+ },
+ "straw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/straw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0069b010",
+   "0069b170"
+  ],
+  "mischa85": "tibsun: functions compiled from src/straw.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0069b010",
+    "body": 50,
+    "padding": 14,
+    "symbol": "??1Straw@@UAE@XZ",
+    "main_symbol": "??1Straw@@UAE@XZ",
+    "main_source": "src/recovered/straw.cpp"
+   },
+   {
+    "entry": "0069b050",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Get_From@Straw@@UAEXPAV1@@Z",
+    "main_symbol": "?Get_From@Straw@@UAEXPAV1@@Z",
+    "main_source": "src/recovered/straw.cpp"
+   },
+   {
+    "entry": "0069b0a0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Get@Straw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@Straw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/straw.cpp"
+   },
+   {
+    "entry": "0069b0c0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "??0SubTitle@@QAE@XZ",
+    "main_symbol": "??0SubTitle@@QAE@XZ",
+    "main_source": "src/recovered/straw/SubTitle_Constructor.cpp"
+   },
+   {
+    "entry": "0069b0f0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "??1SubTitle@@QAE@XZ",
+    "main_symbol": "??1SubTitle@@QAE@XZ",
+    "main_source": "src/recovered/straw/SubTitle_Destructor.cpp"
+   },
+   {
+    "entry": "0069b100",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Set_RGB_Color@SubTitle@@QAEXEEE@Z",
+    "main_symbol": "?Set_RGB_Color@SubTitle@@QAEXEEE@Z",
+    "main_source": "src/recovered/straw/SubTitle_Set_RGB_Color.cpp"
+   },
+   {
+    "entry": "0069b120",
+    "body": 76,
+    "padding": 4,
+    "symbol": "?Set_Caption@SubTitle@@QAEXPAG@Z",
+    "main_symbol": "?Set_Caption@SubTitle@@QAEXPBG@Z",
+    "main_source": "src/recovered/straw/SubTitle_Set_Caption.cpp"
+   }
+  ],
+  "references": {}
  }
 }
