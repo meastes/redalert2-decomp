@@ -18,6 +18,6 @@ REBUILD = NAME == 'rebuild'
 SOURCES = 'rebuild/src' if REBUILD else 'src/recovered'        # catalogued sources
 HEADERS = 'rebuild/include' if REBUILD else 'src/shared'       # catalogued headers
 INCLUDE_ROOT = 'rebuild/include' if REBUILD else 'src'         # the compile's /I directory
-HEADER_SUFFIXES = ('.h', '.hpp', '.hh') if REBUILD else ('.h', '.hpp')
+HEADER_SUFFIXES = ('.h', '.hpp', '.hh', '.c') if REBUILD else ('.h', '.hpp')     # .c: MIDL interface-id files a unit includes
 SOURCE_SUFFIXES = ('.cpp', '.c') if REBUILD else ('.cpp',)
 MIN_SOURCE_PARTS = 3                                            # rebuild/src/x.cpp, src/recovered/x.cpp

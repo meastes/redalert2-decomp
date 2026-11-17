@@ -137,6 +137,7 @@
 #include "_map.h"
 #include "_rtti.h"
 #include "_rules.h"
+#include "_rect.h" // RA2: TacticalRect for Place_Object
 #include "_surface.h"
 #include "_tactica.h"
 #include "aircraft.h"
@@ -2978,11 +2979,12 @@ bool HouseClass::Place_Special_Blast(SuperWeaponType id, Cell const & cell)
  * HISTORY:                                                                                    *
  *   05/18/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool HouseClass::Place_Object(RTTIType type, Cell const & cell)
+bool HouseClass::Place_Object(RTTIType type, int id, bool naval, Cell const & cell) // RA2: the factory is found by kind, ship flag and build category
 {
 	bool placed = false;
 	TechnoClass * tech = 0;
-	FactoryClass * factory = Fetch_Factory(type);
+	int category = Build_Category(type, id);
+	FactoryClass * factory = Fetch_Factory(type, naval, category);
 
 	/*
 	**	Only if there is a factory active for this type, can it be "placed".
@@ -2997,70 +2999,75 @@ bool HouseClass::Place_Object(RTTIType type, Cell const & cell)
 
 		if (cell == CELL_NONE || cell == Cell(-1, -1)) {
 			if (tech != NULL) {
-
-				/*
-				**	Try to find a place for the object to appear from. For helicopters, it has the
-				**	option of finding a nearby helipad if no helipads are free.
-				*/
-				TechnoClass * builder = tech->Who_Can_Build_Me(false, true);
-				if (builder == NULL && tech->RTTI == RTTI_AIRCRAFT) {
+				BuildingClass * builder = tech->Who_Can_Build_Me(false, true);
+				if (builder == NULL && tech->Fetch_RTTI() == RTTI_AIRCRAFT) {
 					builder = tech->Who_Can_Build_Me(true, true);
-
 				}
 
 				if (builder != NULL) {
 					int exit = builder->Exit_Object(tech);
-					if (exit == 2 || (exit == 1 && builder->RTTI == RTTI_BUILDING && ((BuildingClass *)builder)->Factory != NULL)) {
+					if (exit == 2 || (exit == 1 && builder->Fetch_RTTI() == RTTI_BUILDING && builder->Factory != NULL)) {
+						if (Is_Player_Control()) { // RA2: the player hears the unit is ready
+							if (Submit_Radar_Event(RADAREVENT_UNIT_PRODUCED, builder->Center_Coord().As_Cell())) {
+								Queue_Speech("EVA_UnitReady", -1, -1);
+							}
+						}
 
 						/*
 						**	Since the object has left the factory under its own power, delete
 						**	the production manager tied to this slot in the sidebar. Its job
 						**	has been completed.
 						*/
-						LastRadarEventCell = builder->Center_Coord().As_Cell();
 						factory->Completed();
-						Abandon_Production(type, -1);
+						Abandon_Production(type, id, naval);
 						placed = true;
 					} else {
 						/*
 						**	The object could not leave under it's own power. Just wait
 						**	until the player tries to place the object again.
 						*/
-						if (tech->RTTI != RTTI_BUILDING) {
+						if (tech->Fetch_RTTI() != RTTI_BUILDING) {
 							DebugString("Failed to exit object from factory - refunding money\n");
-							Abandon_Production(type, -1);
+							Abandon_Production(type, id, naval);
 						}
 						return(placed);
 					}
-				} else {
-					return(placed);
 				}
 			}
-
 		} else {
+			Cell location = cell; // RA2: placed at the cell's center coordinate
 			if (tech) {
-				TechnoClass * builder = tech->Who_Can_Build_Me(false, false);
+				BuildingClass * builder = tech->Who_Can_Build_Me(false, false);
 				if (builder) {
 
+					/*
+					**	Try to place the object onto the map.
+					*/
 					builder->Transmit_Message(RADIO_HELLO, tech);
-					if (tech->Unlimbo((Cell)cell)) {
-						if (tech->RTTI == RTTI_BUILDING) {
-							if (((BuildingClass *)tech)->Class->IsFirestormWall) {
-								Map.Place_Firestorm_Wall(cell, this, ((BuildingClass *)tech)->Class);
-							} else if (((BuildingClass *)tech)->Class->ToOverlay != NULL && ((BuildingClass *)tech)->Class->ToOverlay->IsWall) {
-								Map.Place_Wall(cell, this, ((BuildingClass *)tech)->Class);
+					if (tech->Unlimbo(Coord(location.X * 256 + 128, location.Y * 256 + 128, 0), DIR_N)) {
+						if (tech->Fetch_RTTI() == RTTI_BUILDING) {
+							BuildingTypeClass const * btype = ((BuildingClass *)tech)->Class;
+							if (btype->IsFirestormWall) {
+								Map.Place_Firestorm_Wall(location, this, btype);
+							} else if (btype->ToOverlay != NULL && btype->ToOverlay->IsWall) {
+								Map.Place_Wall(location, this, btype);
 							}
 						}
 						factory->Completed();
 						tech->Transmit_Message(RADIO_COMPLETE, builder);
-						Abandon_Production(type, -1);
+						Abandon_Production(type, id, naval);
 						placed = true;
 
 						if (PlayerPtr == this) {
 							if (tech->IsActive && !tech->IsDiscoveredByPlayer) {
 								tech->Revealed(this);
 							}
-							Sound_Effect(Rule->BuildingSlam);
+							VocClass::PlayGlobal(Rule->BuildingSlam, 1.0f, 0x2000);
+							if (!Debug_Map) { // RA2: the copy of the placement cursor goes too
+								Map.Set_Copy_Cursor_Shape(0);
+								Map.CopyPendingObjectPtr = 0;
+								Map.CopyPendingObject = 0;
+							}
 							Map.Set_Cursor_Shape(0);
 							Map.PendingObjectPtr = 0;
 							Map.PendingObject = 0;
@@ -3069,21 +3076,50 @@ bool HouseClass::Place_Object(RTTIType type, Cell const & cell)
 					} else {
 						placed = false;
 						if (this == PlayerPtr) {
-							Speak(VOX_DEPLOY);
+							Queue_Speech("EVA_CannotDeployHere", -1, -1);
+						}
+						if (!Debug_Map && this == PlayerPtr) { // RA2: the placement cursor comes back from its copy
+							Map.PendingObjectPtr = Map.CopyPendingObjectPtr;
+							Map.PendingObject = Map.CopyPendingObject;
+							Map.PendingHouse = Map.CopyPendingHouse;
+							Map.ZoneCell = Map.CopyZoneCell;
+							Map.ZoneOffset = Map.CopyZoneOffset;
+							Map.CursorSize = Map.CopyCursorSize;
+							if (Map.CopyPendingObject) {
+								Map.Set_Cursor_Shape(Map.CopyPendingObject->Occupy_List(true));
+								Point2D xy = MouseCursor->Get_Mouse_Point();
+								TacticalMap->Pixel_To_Coord(xy);
+								xy -= Point2D(TacticalRect.X, TacticalRect.Y);
+								Cell mouse_cell;
+								Coord mouse_coord;
+								ObjectClass * object = 0;
+								bool fog, shadow;
+								Map.Resolve_Point(xy, mouse_cell, mouse_coord, object, fog, shadow);
+								Map.Set_Cursor_Pos(mouse_cell);
+							}
+							Map.Set_Copy_Cursor_Shape(0);
+							Map.CopyPendingObjectPtr = 0;
+							Map.CopyPendingObject = 0;
 						}
 					}
 					builder->Transmit_Message(RADIO_OVER_OUT);
 				}
-			} else {
-
-				// Play a bad sound here?
-				return(placed);
 			}
 		}
 
-		if (placed) Just_Built(tech);
+		/*
+		**	Perform any normal object placement checks
+		**	(e.g. Set the Just_Built flag).
+		*/
+		if (placed) {
+			Just_Built(tech);
+			BuildingClass * builder = tech->Who_Can_Build_Me(false, true); // RA2: the builder's creation sound
+			if (builder && builder->Fetch_RTTI() == RTTI_BUILDING) {
+				int sound = builder->Class->CreateUnitSound;
+				if (sound != -1) VocClass::PlayIndexAtPos(sound, tech->PositionCoord, 0);
+			}
+		}
 	}
-
 	return(placed);
 }
 
