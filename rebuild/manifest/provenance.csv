@@ -675,11 +675,11 @@ random,006388a0,??RRandom2Class@@QAEHHH@Z,173,c,"Ghidra seed, landed random.h an
 random,00638950,??0Random3Class@@QAE@II@Z,18,c,"Ghidra seed, landed random.h and verified original instructions",yes,0.56,No old or reference body consulted; Mix tables remain original data
 random,00638970,??RRandom3Class@@QAEHXZ,94,c,"Ghidra seed, landed random.h and verified original instructions",edit,0.56,No old or reference body consulted; Mix tables remain original data
 random,006389d0,??RRandom3Class@@QAEHHH@Z,230,c,"Ghidra seed, landed random.h and verified original instructions",edit,0.56,No old or reference body consulted; Mix tables remain original data
-rgb,0063cc80,?Lerp@RGBClass@@QAEAAV1@ABV1@0M@Z,355,a,mischa85,yes,1.0,
-rgb,0063cdf0,?Set@RGBClass@@QAEAAV1@ABV1@M@Z,290,a,mischa85,yes,1.0,
-rgb,0063cf20,?Adjust@RGBClass@@QAEXHABV1@@Z,134,a,mischa85,yes,1.0,
-rgb,0063cfb0,?Difference@RGBClass@@QBEHABV1@@Z,70,a,mischa85,yes,1.0,
-rgb,0063d000,??BRGBClass@@QBE?AVHSVClass@@XZ,321,a,mischa85,yes,1.0,
+rgb,0063cc80,?Lerp@RGBClass@@QAEAAV1@ABV1@0M@Z,355,a,mischa85,yes,0.4,Zero-new-credit correction of r2059: five primary rows unchanged exact; emitted BlackColor initializer independently exact18+14 at frozen0063cb60; unique registration slot007cb450; original unit table boundary remains owner audit
+rgb,0063cdf0,?Set@RGBClass@@QAEAAV1@ABV1@M@Z,290,a,mischa85,yes,0.4,Zero-new-credit correction of r2059: five primary rows unchanged exact; emitted BlackColor initializer independently exact18+14 at frozen0063cb60; unique registration slot007cb450; original unit table boundary remains owner audit
+rgb,0063cf20,?Adjust@RGBClass@@QAEXHABV1@@Z,134,a,mischa85,yes,0.4,Zero-new-credit correction of r2059: five primary rows unchanged exact; emitted BlackColor initializer independently exact18+14 at frozen0063cb60; unique registration slot007cb450; original unit table boundary remains owner audit
+rgb,0063cfb0,?Difference@RGBClass@@QBEHABV1@@Z,70,a,mischa85,yes,0.4,Zero-new-credit correction of r2059: five primary rows unchanged exact; emitted BlackColor initializer independently exact18+14 at frozen0063cb60; unique registration slot007cb450; original unit table boundary remains owner audit
+rgb,0063d000,??BRGBClass@@QBE?AVHSVClass@@XZ,321,a,mischa85,yes,0.4,Zero-new-credit correction of r2059: five primary rows unchanged exact; emitted BlackColor initializer independently exact18+14 at frozen0063cb60; unique registration slot007cb450; original unit table boundary remains owner audit
 rndstraw,0063d2d0,??0RandomStraw@@QAE@XZ,80,a,mischa85,yes,0.12,
 rndstraw,0063d320,??1RandomStraw@@UAE@XZ,36,a,mischa85,yes,0.12,
 rndstraw,0063d350,?Reset@RandomStraw@@QAEXXZ,23,a,mischa85,yes,0.12,
