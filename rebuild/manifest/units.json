@@ -6632,5 +6632,67 @@
    }
   ],
   "references": {}
+ },
+ "lzostraw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/lzostraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0053efb0",
+   "0053f270"
+  ],
+  "mischa85": "tibsun: functions compiled from src/lzostraw.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0053efb0",
+    "body": 91,
+    "padding": 5,
+    "symbol": "??0LZOStraw@@QAE@W4CompControl@0@H@Z",
+    "main_symbol": "??0LZOStraw@@QAE@W4CompControl@0@H@Z",
+    "main_source": "src/recovered/lzostraw.cpp"
+   },
+   {
+    "entry": "0053f010",
+    "body": 53,
+    "padding": 11,
+    "symbol": "??1LZOStraw@@UAE@XZ",
+    "main_symbol": "??1LZOStraw@@UAE@XZ",
+    "main_source": "src/recovered/lzostraw.cpp"
+   },
+   {
+    "entry": "0053f050",
+    "body": 458,
+    "padding": 6,
+    "symbol": "?Get@LZOStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@LZOStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/lzostraw.cpp"
+   },
+   {
+    "entry": "0053f220",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GLZOStraw@@UAEPAXI@Z",
+    "main_symbol": "??_GLZOStraw@@UAEPAXI@Z",
+    "main_source": "src/recovered/lzostraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
