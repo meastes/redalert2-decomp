@@ -2888,7 +2888,9 @@
     "rebuild-pkstraw",
     "population-101",
     "rebuild-pkpipe",
-    "population-100"
+    "population-100",
+    "rebuild-lcwstraw",
+    "population-92"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2967,6 +2969,7 @@
     ["rebuild-ipxgconn", 31],
     ["rebuild-kamikaze", 35],
     ["rebuild-layer", 18],
+    ["rebuild-lcwstraw", 4],
     ["rebuild-lcwuncmp", 1],
     ["rebuild-lightcon", 15],
     ["rebuild-link", 12],
@@ -3259,6 +3262,7 @@
     "population-69": "9cc1b82c5f8b510083af49615c0f800126062fdfb6556606756254783185f7b0",
     "population-70": "abd6dfaa154239ad1f6be6ef71efce9caf87cba5fb8c7013412102ddd1a92606",
     "population-71": "9f6f0d6975ed1f534c9eb19eadac319b4d6da0cc818cf2de6e43de7dee2a5a50",
+    "population-92": "bfbedb2725dfa8efa77b24650e082a03bfaab9e0dc8a88af1531d8f28e3a1a30",
     "population-94": "f546fe93fe7bf935d759c75879ac38782172f1ca7b449902eabe292c3f0eed13",
     "population-95": "f598ff4cdbe6878549fbbae71d4bd9cb71ce771ad844478de105cbb24b97e9e9",
     "population-953": "8a7c19a067439ea7b24e0b4bf853123ad5edd58cc811bda634d23dae65438088",
@@ -3346,6 +3350,7 @@
     "rebuild-ipxgconn": "3c0ae6332abaf678032e82af796d31183be2e370b2843783fc9ac149a742dab8",
     "rebuild-kamikaze": "eee1b941efa0170c839bbec167d9d53ea6288e28c0f55ae0bbefadde01b4d754",
     "rebuild-layer": "21a498c5c1d876414145ea9a7e9403134710eb5388d2fa15b1b04d1ca3830e08",
+    "rebuild-lcwstraw": "fbf37781bbb9836a1f9cca2e10c5271d595e57986e80faae38dce1cbe1e166f1",
     "rebuild-lcwuncmp": "caea9117993b3cc7d1a67d12ea9273cf4bfaa05f7de1f4dd19bd3355b5c860fd",
     "rebuild-lightcon": "567b124e595466c8ab20dc32d253d2f413c58a2f2975a32837df5bfc4b5ea9f0",
     "rebuild-link": "24778dd73477f82dcb773ac835fa63567517b87e66da58153c789ddb4bca4c18",
