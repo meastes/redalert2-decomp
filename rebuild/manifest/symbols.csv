@@ -51,6 +51,7 @@ symbol,address,evidence
 ??_EFilePipe@@UAEPAXI@Z,0x0046CBD0,slot +04 of ??_7FilePipe@@6B@ at 0079d9b8; main row ??_GFilePipe@@UAEPAXI@Z
 ??_EFileStraw@@UAEPAXI@Z,0x0046CBB0,slot +04 of ??_7FileStraw@@6B@ at 0079d9a8; main row ??_GFileStraw@@UAEPAXI@Z
 ??_EHouseClass@@UAEPAXI@Z,0x004F6BA0,slot +20 of ??_7HouseClass@@6BIPersistStream@@@ at 007a2de0; main row ??_GHouseClass@@UAEPAXI@Z
+??_EPipe@@UAEPAXI@Z,0x0049EDB0,slot +04 of ??_7Pipe@@6B@ at 0079ea1c; main row ??_GPipe@@UAEPAXI@Z
 ??_ESHAPipe@@UAEPAXI@Z,0x0046CB90,slot +04 of ??_7SHAPipe@@6B@ at 0079d990; main row ??_GSHAPipe@@UAEPAXI@Z
 ??_ESpawnManagerClass@@UAEPAXI@Z,0x0068AA00,slot +24 of ??_7SpawnManagerClass@@6BIPersistStream@@@ at 007ab8c4; main row ??_GSpawnManagerClass@@UAEPAXI@Z
 ?BuildChoice@HouseClass@@0V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A,0x00A40F20,inferred: house rows 004e15e0 004e15e0 004e15e0 004e15e0 differ only at its sites
