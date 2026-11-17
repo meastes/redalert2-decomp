@@ -14,7 +14,7 @@
 #include "dbgprint.h"
 #include "gametime.h"
 #include "vqalib/vqaplayp.h"
-extern GameOptionsClass Options; // RA2: without globals.h
+#include "globals.h"
 
 #ifndef DSBCAPS_GETCURRENTPOSITION2
 #define DSBCAPS_GETCURRENTPOSITION2	0x00010000

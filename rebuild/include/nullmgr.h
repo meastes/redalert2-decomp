@@ -225,3 +225,6 @@ extern NullModemClass NullModem;
 extern bool ModemDialogIsOpen;
 
 /*************************** end of nullmgr.h ******************************/
+
+// Declarations moved from the units that used them (one declaration per name).
+extern char ModemRXString[];

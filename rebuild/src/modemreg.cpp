@@ -49,9 +49,9 @@
 #include "dbgprint.h"
 
 #include <cstdio>
+#include "wincomm.h"
 
 
-extern HKEY Get_Registry_Sub_Key (HKEY base_key, char const *search_key, bool close);
 
 
 /***********************************************************************************************

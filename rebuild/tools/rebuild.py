@@ -505,6 +505,12 @@ def main():
     elif args.command == 'check':
         sys.exit(check(args.unit, args.asm, args.learn))
     elif args.command == 'catalog':
+        # The structure gate (user, 2026-11-17): a tree over its structure budget does not land.
+        import rebuild_census
+        violations = rebuild_census.gate(rebuild_census.main(quiet=True))
+        if violations:
+            print('catalog refused by the structure gate: ' + '; '.join(violations))
+            sys.exit(3)
         import rebuild_catalog
         rebuild_catalog.write()
     elif args.command == 'census':

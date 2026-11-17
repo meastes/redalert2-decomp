@@ -42,6 +42,7 @@
 #include "scheme.h" // RA2: as above
 
 #include <cstring>
+#include "globals.h"
 
 
 /***********************************************************************************************
@@ -293,11 +294,6 @@ class HashString { // RA2: the table key, a 256 byte name (the hash functions ar
 		char Str[256]; // RA2: +0x0
 };
 
-struct HashIterator { // RA2: where a walk over the table stands
-	int BucketIndex; // RA2: +0x0
-	int InBucketIndex; // RA2: +0x4
-	bool OutOfBuckets; // RA2: +0x8
-};
 
 class SchemeNode { // RA2: the schemes generated from one palette file
 	public: // RA2: as above
@@ -369,7 +365,6 @@ class SchemeLibrary { // RA2: the table of palette files and the list of player 
 		SchemeTable * Table; // RA2: +0xC
 };
 
-extern SchemeLibrary * TheSchemeLibrary; // RA2: 0x00A76414
 
 inline SchemeLibrary * Scheme_Library(void) // RA2: the library is made on first use
 {
@@ -435,10 +430,6 @@ int __fastcall SchemeHash(HashString const & key) // RA2: 0x00603610, the bucket
 }
 
 
-struct SchemeListIterator : public HashIterator { // RA2: ion.cpp declares the same walk
-	DynamicVectorClass<ColorScheme *> * Next(void); // RA2: 0x00603640
-	SchemeListIterator(void) { BucketIndex = 0; InBucketIndex = 0; OutOfBuckets = false; } // RA2: as above
-};
 
 DynamicVectorClass<ColorScheme *> * SchemeListIterator::Next(void) // RA2: 0x00603640, the next palette's schemes
 {

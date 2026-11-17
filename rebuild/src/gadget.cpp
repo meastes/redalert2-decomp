@@ -83,8 +83,6 @@ GadgetClass * GadgetClass::Focused = 0;
 
 GadgetClass * GadgetClass::MouseOver = 0; // RA2: the gadget under the mouse
 
-extern int const ScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
-extern int const ScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
 
 
 /*

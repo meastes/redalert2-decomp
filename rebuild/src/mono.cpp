@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Adopted from mischa85/RedAlert2 (src/mono.cpp, commit 32ed14c); that file carries no notice of its own.
+// See rebuild/LICENSE.md and THIRD_PARTY.md.
 /**
  *  RA2: the monochrome debug window (MonoClass): an 80 x 25 character page drawn with GDI.
  *  In the executable these functions lie directly before motlib.cpp's (0x0059E160-0x0059EB60).

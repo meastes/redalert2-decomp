@@ -59,7 +59,6 @@
 #include "bench.hh"
 #include "color.hh"
 
-extern RGBClass TooltipColor; // RA2: the outline colour of a tooltip
 
 
 /***********************************************************************************************

@@ -60,12 +60,6 @@ DSurfaceColorMode PrimaryColorMode = COLORMODE_INVALID;
 /// requests the default mask, which tints every color.</param>
 
 
-/*
-**	RA2: the nuke flash. Its state is kept elsewhere.
-*/
-struct NukeFlash {
-	static bool IsFadingIn(void);
-};
 LightConvertClass::LightConvertClass(PaletteClass const & artpalette, PaletteClass const & screenpalette, Surface const & typicalsurface, int red_tint, int green_tint, int blue_tint, bool blitters_created, bool * tint_mask, int intensity_levels) :
 	BASECLASS(artpalette, screenpalette, typicalsurface, intensity_levels, true),
 	ArtPalette(artpalette),

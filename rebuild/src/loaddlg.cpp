@@ -66,7 +66,6 @@ void __fastcall Set_Dialog_Hidden(HWND control); // RA2: 0x5E62D0, as above
 void __fastcall Clear_Dialog_Hidden(HWND control); // RA2: 0x5E6330, as above
 } // RA2: as above
 wchar_t * __fastcall wcstrim(wchar_t * buffer); // RA2: 0x6EEF80, as above
-extern wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, narrow text to wide text in a static buffer (used by Fill_List)
 
 
 /***********************************************************************************************

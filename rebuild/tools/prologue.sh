@@ -7,7 +7,7 @@ P=${RA2_PYTHON:-python3}
 u=$1; src=rebuild/src/$u.cpp
 grep -q '#include "geometry.h"' $src && { echo "$u: already has geometry.h"; exit 0; }
 /bin/cp -f $src build/r/prologue-$u.orig
-count() { $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1; (cd rebuild/tools && $P xcu.py $u >/dev/null 2>&1); $P -B rebuild/tools/rebuild.py check $u --learn 2>/dev/null | grep -o "[0-9]*/[0-9]* rows" | cut -d/ -f1; }
+count() { (cd rebuild/tools && $P reset_refs.py $u >/dev/null); $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1; (cd rebuild/tools && $P xcu.py $u >/dev/null 2>&1); $P -B rebuild/tools/rebuild.py check $u --learn 2>/dev/null | grep -o "[0-9]*/[0-9]* rows" | cut -d/ -f1; }
 base=$(count); best=$base; bestv=none
 for v in gr rg; do
   /bin/cp -f build/r/prologue-$u.orig $src

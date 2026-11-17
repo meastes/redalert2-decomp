@@ -46,7 +46,6 @@
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x6FA120, static buffer
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x6FA180, static buffer
 wchar_t * __fastcall wcstrim(wchar_t * buffer);
-extern char ModemRXString[];
 void __fastcall Char_To_Wide(wchar_t * dest, char const * source, int limit);
 
 namespace OwnerDraw {

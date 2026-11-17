@@ -56,7 +56,7 @@
 /*
 ********************************* Globals ***********************************
 */
-#include "_wsproto.h"
+#include "_WSProto.h"
 #include "ipxgconn.h"
 #include "ipxmgr.h"
 #include "ownertalk.h"

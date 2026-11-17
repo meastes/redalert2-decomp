@@ -73,7 +73,6 @@
 
 ShapeSet const * TabClass::TabShape = NULL;
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548
 
 ShapeButtonClass TabClass::CommandButtons[TabClass::BUTTON_COUNT]; // RA2: 0xABD918
 ShapeButtonClass TabClass::ThumbOpenButton; // RA2: 0xABE400
@@ -1032,7 +1031,7 @@ void TabClass::Set_Active(int select)
  * HISTORY:                                                                                    *
  *   09/20/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-extern int const NoAdvancedCommand = -1; // RA2: 0x7F67F4; defined after its uses, so that they load it
-extern char const * const CommandNames[TabClass::COMMAND_COUNT] = { // RA2: 0x7F67F8
+int const NoAdvancedCommand = -1; // RA2: 0x7F67F4; defined after its uses, so that they load it
+char const * const CommandNames[TabClass::COMMAND_COUNT] = { // RA2: 0x7F67F8
 	"Team01", "Team02", "Team03", "TypeSelect", "Deploy", "AttackMove", "Guard", "Beacon", "Stop", "PlanningMode", "Cheer" // RA2: as above
 }; // RA2: as above

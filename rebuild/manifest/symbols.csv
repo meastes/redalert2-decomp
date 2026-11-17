@@ -99,12 +99,16 @@ symbol,address,evidence
 ??_EToggleClass@@UAEPAXI@Z,0x004A57C0,slot +04 of ??_7ToggleClass@@6B@ at 007a072c; main row ??_GToggleClass@@UAEPAXI@Z
 ??_ETriColorGaugeClass@@UAEPAXI@Z,0x004D0CD0,slot +04 of ??_7TriColorGaugeClass@@6B@ at 007a199c; main row ??_GTriColorGaugeClass@@UAEPAXI@Z
 ??_Erc_ptr_base@@UAEPAXI@Z,0x00639580,slot +04 of ??_7rc_ptr_base@@6B@ at 007a8d08; main row ??_Grc_ptr_base@@UAEPAXI@Z
+?Asm_Interpolate@@YAXPAE0HHH@Z,0x00799241,inferred: interpal rows 0051eb00 differ only at its sites
+?Asm_Interpolate_Line_Double@@YAXPAE0HHH@Z,0x007992E6,inferred: interpal rows 0051eb00 differ only at its sites
+?Asm_Interpolate_Line_Interpolate@@YAXPAE0HHH@Z,0x0079943B,inferred: interpal rows 0051eb00 differ only at its sites
 ?BRIDGE_LEPTON_HEIGHT@@3HB,0x00A71768,inferred: mpsiegeteam rows 005abd60 differ only at its sites
 ?BuildChoice@HouseClass@@0V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A,0x00A40F20,inferred: house rows 004e15e0 004e15e0 004e15e0 004e15e0 differ only at its sites
 ?CELL_DIAG_SLOPE_ANGLE@@3NB,0x00A71750,inferred: mpsiegeteam rows 005abd30 differ only at its sites
 ?CELL_LEPTON_DIAG@@3NB,0x00A71728,inferred: mpsiegeteam rows 005abbf0 005abc20 005abcc0 005abd30 differ only at its sites
 ?CELL_NONE@@3VCell@@B,0x00A71720,inferred: mpsiegeteam rows 005abd90 005abd90 differ only at its sites
 ?CELL_SLOPE_ANGLE@@3NB,0x00A71738,inferred: mpsiegeteam rows 005abd00 differ only at its sites
+?CLSID_BombClass@@3U_GUID@@B,0x007A1E00,inferred: bomb rows 00436100 00436100 00436100 00436100 differ only at its sites
 ?COORD_NONE@@3VCoord@@B,0x00A71740,inferred: mpsiegeteam rows 005abda0 005abda0 005abda0 differ only at its sites
 ?Clear@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEXXZ,0x004BA060,slot +0c of ??_7?$DynamicVectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f44; main row ?Clear_004ba060@seed_004ba060@@YIXH@Z
 ?Clear@?$VectorClass@PBVTechnoTypeClass@@@@UAEXXZ,0x004BA1B0,slot +0c of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?Clear@?$VectorClass@PAVTechnoTypeClass@@@@UAEXXZ

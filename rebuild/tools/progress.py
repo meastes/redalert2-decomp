@@ -27,8 +27,29 @@ line = dict(time_utc=now.strftime('%Y-%m-%dT%H:%MZ'), units=units, functions_exa
             lane_hours='%.2f' % ((now - START).total_seconds() / 3600),
             source_share_of_text='%.3f%%' % (100.0 * (total_b + workers[1]) / TEXT),
             reproduced_text='%.3f%%' % (100.0 * (total_b + workers[1] + LIBRARY + ASSEMBLY) / TEXT))
+# Structure beside the percent (user, 2026-11-17): the census gate's measures, the units still held
+# (pending), and the functions not exact in any unit with their bytes (1 KB and over apart: the trend).
+import rebuild_census
+m = rebuild_census.main(quiet=True)
+units_info = R.load_json(R.UNITS, {})
+landed = {r['source'] for r in cat['regions']}
+import cleanup_census as C
+ext_landed = sum(len(C.extern_names(C.code_only((R.ROOT / i['source']).read_text(errors='replace'))))
+                 for i in units_info.values() if i['source'] in landed)
+parked_f = parked_b = large_b = large_f = 0
+for u, i in units_info.items():
+    last = R.load_json(R.WORK / 'last' / (u + '.json'), None)
+    res = {r['entry']: r['status'] for r in last['results']} if last else {}
+    for r in i['rows']:
+        if res.get(r['entry']) != 'exact':
+            parked_f += 1; parked_b += r['body']
+            if r['body'] >= 1024: large_f += 1; large_b += r['body']
+line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m['externs'],
+            address_suffixed=m['address_suffixed'], parked_units=sum(i['source'] not in landed for i in units_info.values()),
+            parked_functions=parked_f, parked_bytes=parked_b, parked_large_functions=large_f, parked_large_bytes=large_b)
 path = R.MANIFEST / 'progress.csv'
-new = not path.exists()
-with open(path, 'a', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=list(line)); new and w.writeheader(); w.writerow(line)
+rows = list(csv.DictReader(open(path))) if path.exists() else []
+rows.append({k: str(v) for k, v in line.items()})
+with open(path, 'w', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(line), restval=''); w.writeheader(); w.writerows(rows)
 print(line)

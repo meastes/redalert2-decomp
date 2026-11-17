@@ -41,3 +41,7 @@ void Enter_Main_Loop(void); // RA2: 0x0053F470
 void Leave_Main_Loop(void); // RA2: 0x0053F480
 void Disconnect_Gracefully(void); // RA2: 0x0053F780; its own debug text names it
 bool Process_Game_End(void); // RA2: 0x0053F840; acts on the win, lose, restart and abort flags
+
+// Declarations moved from the units that used them (one declaration per name).
+extern int TeamEvent;
+extern int TeamNumber;

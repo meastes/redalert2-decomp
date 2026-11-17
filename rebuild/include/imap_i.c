@@ -26,23 +26,7 @@ extern "C"{
 #endif
 
 
-#ifndef __IID_DEFINED__
-#define __IID_DEFINED__
-
-typedef struct _IID
-{
-    unsigned long x;
-    unsigned short s1;
-    unsigned short s2;
-    unsigned char  c[8];
-} IID;
-
-#endif // __IID_DEFINED__
-
-#ifndef CLSID_DEFINED
-#define CLSID_DEFINED
-typedef IID CLSID;
-#endif // CLSID_DEFINED
+#include "midliid.h"
 
 const IID IID_IGameMap = {0x96F02EC7,0x6FE8,0x11D1,{0xB6,0xFD,0x00,0xA0,0x24,0xDD,0xAF,0xD1}};
 

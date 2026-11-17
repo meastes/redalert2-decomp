@@ -49,6 +49,7 @@
 #include "timer.h"
 
 #include <cstdio>
+#include "win.h"
 
 
 /*
@@ -325,7 +326,6 @@ bool Get_Modem_Name_From_Registry(char *buffer, int buffer_len)
 
 VOID FAR PASCAL lineCallbackFunc(DWORD ,DWORD ,DWORD ,DWORD ,DWORD ,DWORD);
 
-extern HINSTANCE ProgramInstance;
 
 HANDLE	WinModemClass::Serial_Port_Open (int com, int baud, int parity, int wordlen, int stopbits)
 {

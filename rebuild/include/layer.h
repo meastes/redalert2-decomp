@@ -54,3 +54,6 @@ class LayerClass : public DynamicVectorClass<ObjectClass *>
 		virtual void Init(void) {Clear();};
 		virtual void One_Time(void) {};
 };
+
+// Declarations moved from the units that used them (one declaration per name).
+extern char const * LayerName[LAYER_COUNT]; // RA2: 0x007D38C8, the layer names Layer_From_Name and Name_From_Layer read

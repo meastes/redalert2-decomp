@@ -19,7 +19,6 @@
 
 #include "win.h"
 
-extern ULONG COMRefCount;
 
 
 /// <summary>

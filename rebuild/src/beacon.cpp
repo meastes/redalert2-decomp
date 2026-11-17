@@ -55,10 +55,8 @@
 #include "rules.h" // RA2: the includes this file needs
 #include "dbgprint.h" // RA2: the includes this file needs
 #include "geometry.h" // RA2: this module holds its own copy of the geometry constants (initialized first, at 0x0042D770)
+#include "alphashp.h"
 
-extern Rect const __fastcall Intersect(Rect const & bounding_rect, Rect const & draw_rect, int * x, int * y); // RA2: 0x0041FDF0, the compiled copy of rect.h's Intersect that the callers do not expand
-extern char * __fastcall Wide_To_Narrow(wchar_t const * wide); // RA2: 0x006FA120, a static buffer
-extern wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, a static buffer
 
 ShapeSet const * BeaconArt; // RA2: 0x0084E98C; PBEACON.SHP, the marker on the tactical view
 ShapeSet const * RadarBeaconArt; // RA2: 0x0084E990; RDRBEACN.SHP, the marker on the radar

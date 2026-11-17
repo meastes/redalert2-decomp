@@ -65,6 +65,7 @@
 
 #include <cstdio>
 #include <nspapi.h>
+#include "queue.h"
 
 
 /*
@@ -72,7 +73,6 @@
 */
 static int WS_Protocol_List[] = { 17, 1000, 0 };
 
-extern void Add_CRC(unsigned int *crc, unsigned int val);
 
 /***********************************************************************************************
  * WIC::WinsockInterfaceClass -- constructor for the WinsockInterfaceClass                     *

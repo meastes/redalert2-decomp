@@ -44,7 +44,7 @@
 #include "ipxgconn.h"
 
 #include "_timer.h"
-#include "_wsproto.h"
+#include "_WSProto.h"
 #include "dbgprint.h"
 #include "globals.h"
 #include "ipxmgr.h"

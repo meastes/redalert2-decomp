@@ -66,10 +66,10 @@
 #include "waypoint.h"
 
 #include "special.hh"
+#include "wave.h"
 
 
 // for some reason in wave..
-extern FacingType Facing_Between_Points(Point2D const & pt1, Point2D const & pt2);
 
 #define	SCROLL_DELAY	1
 

@@ -28,3 +28,19 @@ extern "C"{
 	extern unsigned char *InterpolationPalette;
 	void __cdecl Asm_Create_Palette_Interpolation_Table(void);
 }
+
+extern void __cdecl Asm_Interpolate (unsigned char* src_ptr ,
+						 						unsigned char* dest_ptr ,
+												int				lines ,
+												int				src_width ,
+												int				dest_width);
+extern void __cdecl Asm_Interpolate_Line_Double (unsigned char* src_ptr ,
+						 						unsigned char* dest_ptr ,
+												int				lines ,
+												int				src_width ,
+												int				dest_width);
+extern void __cdecl Asm_Interpolate_Line_Interpolate (unsigned char* src_ptr ,
+						 						unsigned char* dest_ptr ,
+												int				lines ,
+												int				src_width ,
+												int				dest_width);

@@ -81,8 +81,19 @@ def write():
             if s['flags'] & 0xc0 and not s['flags'] & 0x1020 and not s['name'].startswith(('.CRT', '.debug', '.drectve')):
                 loose += [n['name'] for n in coff.symbols.values() if n['section'] == i and n['storage'] in (2, 3)
                           and not n['name'].startswith(('.', '$')) and resolve_u(n['name'])[0] is None]
+        # Floating constants (COMDAT .rdata __real@) must bind too: the build refuses an unbound one.
+        loose += [n['name'] for n in coff.symbols.values() if n['name'].startswith('__real@')
+                  and n['section'] > 0 and resolve_u(n['name'])[0] is None and n['name'] not in
+                  {b['symbol'] for r in exact for b in results[r['entry']].get('relocations', [])}]
         if loose:
             refused.append('%s: emitted functions with no row or binding: %s' % (unit, ' '.join(loose)[:100]))
+            continue
+        # The structure gate per unit (user, 2026-11-17): stray externs and address-suffixed names
+        # within the unit's budget (rebuild/manifest/structure_budget.json; zero for a new unit).
+        import rebuild_census
+        faults = rebuild_census.unit_faults(unit, source.read_text(errors='replace'))
+        if faults:
+            refused.append('%s: structure: %s' % (unit, '; '.join(faults)))
             continue
         pid = 'rebuild-' + unit.replace('_', '-')
         homes = {}

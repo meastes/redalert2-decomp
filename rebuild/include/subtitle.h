@@ -42,3 +42,14 @@ class SubTitle
 		Alignment Align; // RA2: +0x10; Center (2) from the constructor
 		wchar_t * Caption; // RA2: +0x14; owned copy of the text
 };
+
+// Declarations moved from the units that used them (one declaration per name).
+extern wchar_t * __fastcall wcstrim(wchar_t * buffer); // RA2: 0x006EEF80; cuts the blanks off both ends of the text in place
+extern void __stdcall Parse_Token(wchar_t const * token, wchar_t * param, SubTitle * subtitle); // RA2: 0x0069BC60; defined in subtitle2.cpp
+extern void __fastcall Parse_Time(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BE30; defined in subtitle2.cpp
+extern void __fastcall Parse_Duration(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BE40; defined in subtitle2.cpp
+extern void __fastcall Parse_Position(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BE60; defined in subtitle2.cpp
+extern void __fastcall Parse_Color(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BEF0; defined in subtitle2.cpp
+extern void __fastcall Parse_Text(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BF70; defined in subtitle2.cpp
+class Straw;
+extern bool __fastcall Read_Line(Straw & input, wchar_t * buffer, int count); // RA2: 0x0069C100; defined at the end of subtitle2.cpp

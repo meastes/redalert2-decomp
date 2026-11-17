@@ -37,6 +37,7 @@
 #include "lightcon.h"
 #include "mixfile.h"
 #include "mouse.h"
+#include "palette.h"
 #include "rules.h"
 #include "scenario.h"
 #include "scheme.h"
@@ -57,32 +58,16 @@
 #include "ftimer.h"
 
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548
 
 void Combat_Lighting(Coord coord, int damage, WarheadTypeClass const * warhead, int forced, int flags); // RA2: 0x0047F600; combat.h declares the call with one argument less (bool forced)
 
 enum { RADAREVENT_SUPERWEAPON_ACTIVATED = 13 }; // RA2: the radar event of a storm that has broken
 
 /*
-**	RA2: the color scheme lists the storm tints (0x00603640 walks them, 0x00603C10 counts the schemes of a list).
-**	The color scheme table is not reconstructed yet.
+**	RA2: the color scheme lists give the storm tints (palette.h walks them; 0x00603C10 counts the schemes of a list).
 */
-struct SchemeListIterator { // RA2: as above
-	DynamicVectorClass<ColorScheme *> * Next(void); // RA2: 0x00603640; the next list, NULL at the end
-	int Bucket; // RA2: +0x0
-	int Index; // RA2: +0x4
-	bool Done; // RA2: +0x8
-	SchemeListIterator(void) : Bucket(0), Index(0), Done(false) {} // RA2: as above
-};
 int Scheme_List_Count(void); // RA2: 0x00603C10
 
-/*
-**	RA2: the nuke flash is the storm's lighting state (0x0051FC60 and 0x0051FC70 read it).
-*/
-struct NukeFlash { // RA2: as above
-	static bool IsFadingIn(void); // RA2: 0x0051FC60
-	static bool IsFadingOut(void); // RA2: 0x0051FC70
-};
 
 bool IonStormClass::IsActive = false; // RA2: 0x00A51934
 int IonStormClass::Deferment = 0; // RA2: 0x00A51938

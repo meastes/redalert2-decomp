@@ -28,8 +28,6 @@
 
 #include "geometry.h" // RA2: this module holds its own copy of the geometry constants (initialized after the rectangle, from 0x0073A110)
 
-extern int Online_Session_State; // RA2: 0x00A3D2A4, 0 in the Internet menu, 1 in a quick match, 2 in a tournament, 3 in the lobby session, 4 in the online menu, 5 in the lobby (as in ownrdraw.cpp)
-extern int Online_Session_Return; // RA2: 0x00A3D2A8, the state the online menu (4) returns to; cleared whenever the session ends
 int Online_Login_Kind = 0; // RA2: 0x00B264F0, the session kind (1 normal, 2 tournament) the player is logged in for; 0 when not logged in
 
 void __fastcall Reset_Channel_State(void); // RA2: 0x00753F10, clears the channel lists and the current channel

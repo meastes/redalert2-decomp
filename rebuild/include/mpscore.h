@@ -13,3 +13,12 @@ class HouseClass;
 
 bool Single_Score_Presentation(HouseClass * house);
 void Multi_Score_Presentation(void);
+
+class MPScoreScreen // RA2: the screen (YR: MPScoreScreen, ctor 0x5AAA20)
+{
+	public:
+		MPScoreScreen(void);
+		void Presentation_005AAA40(void); // RA2: 0x5AAA40, shows the screen (placeholder name)
+};
+
+

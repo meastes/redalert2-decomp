@@ -179,7 +179,6 @@ BOOL CALLBACK Modem_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, 
 	return(rc);
 }
 
-extern char ModemRXString[];
 
 static inline LRESULT Send_Control_Message(HWND window, UINT message, WPARAM wparam = 0, LPARAM lparam = 0)
 {

@@ -44,3 +44,6 @@ class BombClass : public AbstractClass
 		int Get_Current_Flicker_Frame(void) const;
 		bool Time_To_Explode(void) const;
 };
+
+// Declarations moved from the units that used them (one declaration per name).
+extern "C" const CLSID CLSID_BombClass; // RA2: the class identifier GetClassID returns
