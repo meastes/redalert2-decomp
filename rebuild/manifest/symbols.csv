@@ -82,13 +82,19 @@ symbol,address,evidence
 ??_EGraphicMenuImageItem@@UAEPAXI@Z,0x004DFF10,slot +04 of ??_7GraphicMenuImageItem@@6B@ at 007a2bb0; main row ??_GGraphicMenuImageItem@@UAEPAXI@Z
 ??_EGraphicMenuItem@@UAEPAXI@Z,0x004E01F0,slot +04 of ??_7GraphicMenuItem@@6B@ at 007a2bcc; main row ??_GGraphicMenuItem@@UAEPAXI@Z
 ??_EHouseClass@@UAEPAXI@Z,0x004F6BA0,slot +20 of ??_7HouseClass@@6BIPersistStream@@@ at 007a2de0; main row ??_GHouseClass@@UAEPAXI@Z
+??_ELZOPipe@@UAEPAXI@Z,0x0053EF60,slot +04 of ??_7LZOPipe@@6B@ at 007a58b0; main row ??_GLZOPipe@@UAEPAXI@Z
+??_ELZOStraw@@UAEPAXI@Z,0x0053F220,slot +04 of ??_7LZOStraw@@6B@ at 007a58c8; main row ??_GLZOStraw@@UAEPAXI@Z
+??_ELinkClass@@UAEPAXI@Z,0x004CF710,slot +04 of ??_7LinkClass@@6B@ at 007a18b0; main row ??_GLinkClass@@UAEPAXI@Z
 ??_EListClass@@UAEPAXI@Z,0x0053AA20,slot +00 of ??_7ListClass@@6B@ at 007a5644; main row ??_GListClass@@UAEPAXI@Z
 ??_ENullModemConnClass@@UAEPAXI@Z,0x005CDCD0,slot +04 of ??_7NullModemConnClass@@6B@ at 007a73c4; main row ??_GNullModemConnClass@@UAEPAXI@Z
+??_EPipe@@UAEPAXI@Z,0x0049EDB0,slot +04 of ??_7Pipe@@6B@ at 0079ea1c; main row ??_GPipe@@UAEPAXI@Z
 ??_EPixelFXClass@@UAEPAXI@Z,0x0060ED20,slot +04 of ??_7PixelFXClass@@6B@ at 007a8178; main row ??_GPixelFXClass@@UAEPAXI@Z
+??_ERandomStraw@@UAEPAXI@Z,0x0063D890,slot +04 of ??_7RandomStraw@@6B@ at 007a8eb8; main row ??_GRandomStraw@@UAEPAXI@Z
 ??_ESHAPipe@@UAEPAXI@Z,0x0046CB90,slot +04 of ??_7SHAPipe@@6B@ at 0079d990; main row ??_GSHAPipe@@UAEPAXI@Z
 ??_EShapeButtonClass@@UAEPAXI@Z,0x004A57A0,slot +00 of ??_7ShapeButtonClass@@6B@ at 007a06a0; main row ??_GShapeButtonClass@@UAEPAXI@Z
 ??_ESliderClass@@UAEPAXI@Z,0x0053AB40,slot +04 of ??_7SliderClass@@6B@ at 007a5750; main row ??_GSliderClass@@UAEPAXI@Z
 ??_ESpawnManagerClass@@UAEPAXI@Z,0x0068AA00,slot +24 of ??_7SpawnManagerClass@@6BIPersistStream@@@ at 007ab8c4; main row ??_GSpawnManagerClass@@UAEPAXI@Z
+??_EStraw@@UAEPAXI@Z,0x0049ED40,slot +04 of ??_7Straw@@6B@ at 0079e9f4; main row ??_GStraw@@UAEPAXI@Z
 ??_ETemporalClass@@UAEPAXI@Z,0x006E2A20,slot +20 of ??_7TemporalClass@@6BIPersistStream@@@ at 007ad320; main row ??_GTemporalClass@@UAEPAXI@Z
 ??_EToggleClass@@UAEPAXI@Z,0x004A57C0,slot +04 of ??_7ToggleClass@@6B@ at 007a072c; main row ??_GToggleClass@@UAEPAXI@Z
 ??_ETriColorGaugeClass@@UAEPAXI@Z,0x004D0CD0,slot +04 of ??_7TriColorGaugeClass@@6B@ at 007a199c; main row ??_GTriColorGaugeClass@@UAEPAXI@Z
@@ -133,9 +139,3 @@ symbol,address,evidence
 ?VoxelZSurface@@3VBSurface@@A,0x00AE0C80,inferred: voxdrsys rows 00716e20 00716e20 00716e20 00716e20 differ only at its sites
 ?WDT_Get_Tech_Level@WorldDominationTour@@YIHPBVWDTTerritory@@@Z,0x00727B80,inferred: wdtconflict rows 00727480 differ only at its sites
 ?WDT_Get_Unit_Count@WorldDominationTour@@YIHPBVWDTTerritory@@@Z,0x00727B70,inferred: wdtconflict rows 00727480 differ only at its sites
-??_ELZOPipe@@UAEPAXI@Z,0x0053EF60,slot +04 of ??_7LZOPipe@@6B@ at 007a58b0; main row ??_GLZOPipe@@UAEPAXI@Z
-??_ELZOStraw@@UAEPAXI@Z,0x0053F220,slot +04 of ??_7LZOStraw@@6B@ at 007a58c8; main row ??_GLZOStraw@@UAEPAXI@Z
-??_ELinkClass@@UAEPAXI@Z,0x004CF710,slot +04 of ??_7LinkClass@@6B@ at 007a18b0; main row ??_GLinkClass@@UAEPAXI@Z
-??_EPipe@@UAEPAXI@Z,0x0049EDB0,slot +04 of ??_7Pipe@@6B@ at 0079ea1c; main row ??_GPipe@@UAEPAXI@Z
-??_ERandomStraw@@UAEPAXI@Z,0x0063D890,slot +04 of ??_7RandomStraw@@6B@ at 007a8eb8; main row ??_GRandomStraw@@UAEPAXI@Z
-??_EStraw@@UAEPAXI@Z,0x0049ED40,slot +04 of ??_7Straw@@6B@ at 0079e9f4; main row ??_GStraw@@UAEPAXI@Z
