@@ -66327,5 +66327,76 @@
    }
   ],
   "references": {}
+ },
+ "mpu": {
+  "core": [
+   "005abf20",
+   "005ac140"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/mpu.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "005abf20",
+   "005ac140"
+  ],
+  "mischa85": "tibsun: functions compiled from src/mpu.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "005abf20",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Get_CPU_Rate@@YIIAAI@Z",
+    "main_symbol": "?Get_CPU_Rate@@YIIAAI@Z",
+    "main_source": "src/recovered/mpu.cpp"
+   },
+   {
+    "entry": "005abf60",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?RDTSC@@YIXXZ",
+    "main_symbol": "?RDTSC@@YAXXZ",
+    "main_source": "src/recovered/mpu.cpp"
+   },
+   {
+    "entry": "005abf70",
+    "body": 450,
+    "padding": 14,
+    "symbol": "?Get_RDTSC_CPU_Speed@@YIHXZ",
+    "main_symbol": "?Get_RDTSC_CPU_Speed@@YAHXZ",
+    "main_source": "src/recovered/mpu.cpp"
+   }
+  ],
+  "references": {},
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "005abf60",
+    "status": "non_exact",
+    "note": "Not attempted: original/reference body requires inline assembly, forbidden by rebuild worker rule 3; retained outside delivery in read-only references"
+   },
+   {
+    "entry": "005abf70",
+    "status": "non_exact",
+    "note": "Not attempted: original/reference body requires inline assembly, forbidden by rebuild worker rule 3; retained outside delivery in read-only references"
+   }
+  ]
  }
 }

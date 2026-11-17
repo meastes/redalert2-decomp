@@ -2873,7 +2873,9 @@
     "rebuild-gametime",
     "population-3766",
     "rebuild-getcpu",
-    "population-3640"
+    "population-3640",
+    "rebuild-mpu",
+    "population-4334"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2969,6 +2971,7 @@
     ["rebuild-motlib", 5],
     ["rebuild-mplayer", 16],
     ["rebuild-mpscore", 21],
+    ["rebuild-mpu", 1],
     ["rebuild-mstimer", 4],
     ["rebuild-multiplayerteam", 20],
     ["rebuild-firewall", 27],
@@ -3195,6 +3198,7 @@
     "population-4279": "d97b8f93b4abf1cd887169394240fe6c4e7b0e16a1a6d8b07c25e366197d1938",
     "population-43": "027d47850a386feadf61edeea395431e7526cd4c436ccb7677ed434b0085f2e6",
     "population-4303": "ecebe1137d32129a5a50f14063ba5708b518e49b955211ff5beb46fca0a86edf",
+    "population-4334": "72c68c9206a1996485505dc973c1f46741fd8ce9660564eb49703e33ab99207d",
     "population-4351": "6ddecfc4cccf0a9730f7359b33201cec6a2bab3f22ebebab9f4e0bd4473413e9",
     "population-4352": "e864d71526afe91cd38d11e26308cd3e99ba1338d5ae86fbd24a7adda964520d",
     "population-4362": "dcf84e4fd0bf12f0e7eb622e3ecb827fbb9bad0cfe714742719067bbc0f9f4f0",
@@ -3333,6 +3337,7 @@
     "rebuild-motlib": "60ea5269df990beaef9153184648145f45fec984eb94eca56f69ee8e2b716835",
     "rebuild-mplayer": "2efbd1405365299f10ebf32623e5eadf54037dae053bf61df805b5c568fbe995",
     "rebuild-mpscore": "d1826a8ef276b6fc2e4aa7c6d788d01fc90bda86bb9b7de8d9bf7d918bdfac3c",
+    "rebuild-mpu": "de57c83d93ca78416d3dc61da0f873bcdac033709b562d2156ea8d36cc855744",
     "rebuild-mstimer": "873013d59c253d7b5373e369a0fd8e5cd8dc8e5a601a8eeb2b8aaf9054d8ae36",
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
