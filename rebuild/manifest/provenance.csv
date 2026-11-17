@@ -1886,6 +1886,10 @@ mpscore,005aabd0,?MP_Score_Tally@@YIXXZ,498,a,mischa85,yes,,
 mpscore,005aadd0,?MP_Score_Sort@@YIXXZ,62,a,mischa85,yes,,
 mpscore,005aae10,?MP_Score_Compare@@YAHPBX0@Z,40,a,mischa85,yes,,
 mpscore,005aae40,?MP_Score_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,1392,a,mischa85,yes,,
+mstimer,005b6a00,??0MillisecondSystemTimerClass@@QAE@XZ,15,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+mstimer,005b6a10,??1MillisecondSystemTimerClass@@QAE@XZ,9,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+mstimer,005b6a20,??RMillisecondSystemTimerClass@@QBEHXZ,6,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+mstimer,005b6a30,??BMillisecondSystemTimerClass@@QBEHXZ,6,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 multiplayerteam,005b9930,_$E2,23,a,mischa85,yes,,
 multiplayerteam,005b9950,_$E5,40,a,mischa85,yes,,
 multiplayerteam,005b9980,_$E8,19,a,mischa85,yes,,
