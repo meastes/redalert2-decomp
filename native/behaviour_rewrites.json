@@ -4304,8 +4304,8 @@
    "file": "native/link/behaviour_m23_surface.cpp",
    "source": "the original's code (pass-6a decompile broken), M25 Scout1202",
    "notes": "listed by lane N1 (the rewrite had no row); its header comment lists what it keeps and its one known difference (the weight clamped to 0..256: the original indexes past the falloff table for an intensity above 1).",
-   "behaviour_verdict": "cannot tell: not checked instruction by instruction (lane N1 ran out of time box); the laser beam draws as the original in the harness order laser (d/laser.png, M25)",
-   "behaviour_checked_by": "N1 2026-11-17: listed, not statically checked",
+   "behaviour_verdict": "same apart from the weight clamped to 0..256 (the original indexes past the falloff table for an intensity above 1) and a null AlphaBuffer (0x008315B4) returning false (the original checks only DepthBuffer 0x00839C6C and would fault); abuf/zbuf names are swapped against their classes but each reads the right buffer",
+   "behaviour_checked_by": "N2 2026-11-17: static check against the original's instructions 0x004AC650-0x004ADDFD (falloff table, clip, sort, clipped-end depths, buffer setup, all four bodies, per-pixel test, blend and write_depth); callees matched by address only",
    "reach": "reviewed",
    "reach_reason": "DSurface vtable slot 15; LaserDrawClass::Draw_It 0x005334F0 (Prism towers, laser weapons) draws with it; the harness order laser reached it in M25",
    "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
