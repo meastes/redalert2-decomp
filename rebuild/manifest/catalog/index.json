@@ -1473,9 +1473,11 @@
     "population-4488",
     "population-67",
     "population-70",
-    "population-71"
+    "population-71",
+    "rebuild-audattr"
   ],
   "region_runs": [
+    ["rebuild-audattr", 6],
     ["rebuild-ccini", 155],
     ["rebuild-facing", 12],
     ["rebuild-flasher", 1],
@@ -1515,6 +1517,7 @@
     "population-67": "0c6bf7e8d39e5e0b1cbf6f386841f5e082aaf6803a0921b3c19e7c2f214df2f7",
     "population-70": "abd6dfaa154239ad1f6be6ef71efce9caf87cba5fb8c7013412102ddd1a92606",
     "population-71": "9f6f0d6975ed1f534c9eb19eadac319b4d6da0cc818cf2de6e43de7dee2a5a50",
+    "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
     "rebuild-ccini": "ee005f8039238662dc1b467e096adb1b7c3d8ff0683835d4c8ff18ea738c62cf",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
