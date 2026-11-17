@@ -4,8 +4,8 @@
     "id": "population-3492",
     "inventory_sha256": "75f37c09c5152853b983bfb4d0a960bda6a301955cb0ebe3bdeea029d0276df3",
     "gaps_sha256": "1ff519f1940af0793a8ed0a79d2e86d8f566c60ebb5b5695839e62bbc5df53f5",
-    "historical_population_sha256": "1c671ba4bef20a3be493334141bc8e4643f133eb5c75773d2060ef5b83e054d0",
-    "historical_acceptance_sha256": "345215ff3cc2f6b5acc60a39e0321643319c45784a676de0e2524d57818505b6"
+    "historical_population_sha256": "acd5e11a4a22382dd65cbd0fb030d9098b0adc45853a2c5f7db9ee3a22066162",
+    "historical_acceptance_sha256": "1237ddcce7f170777cf2b80404c43c1b72b15f6de56271b4158de930929a42e3"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -10847,7 +10847,7 @@
     "?INoticeSink_Unknown@InfantryClass@@UAE_NHH@Z": 5281168,
     "?Cell_Shadow@Tactical@@QAEHABVCell@@_N@Z": 6982976,
     "?Flag_Cell@Tactical@@QAEXPAVCellClass@@@Z": 6991312,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Override_Mouse_Shape@MouseClass@@UAE_NH_N@Z": 5894736,
     "?End_Rubber_Band@Tactical@@QAEXXZ": 6989680,
     "?Mouse_Small@MouseClass@@UAEX_N@Z": 5894288,
@@ -10963,7 +10963,7 @@
     "?Free_Themes@ThemeClass@@QAEXXZ": 7240304,
     "??0ThemeClass@@QAE@XZ": 7240800,
     "?Still_Playing@ThemeClass@@QBE_NXZ": 7242448,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Unknown_0055C2C0@MapClass@@QAE_NHH@Z": 5620416,
     "?Try_Open_Gate@MapClass@@QAE_NPAVObjectClass@@ABVCell@@@Z": 5614800,
     "?Redraw@ProgressBarClass@@QBEXXZ": 4373120,

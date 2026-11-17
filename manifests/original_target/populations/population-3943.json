@@ -4,8 +4,8 @@
     "id": "population-3943",
     "inventory_sha256": "fa25448e4455e604b027056d8f46436c1b25fbcc1f3c1b7ee08d722896aece56",
     "gaps_sha256": "57480b68f1ddfbf7ad69c897684c743a762962f4de40560ebfbc5a7768a78971",
-    "historical_population_sha256": "2075e6c1bfd0b07a60880c4f8fa463bb219b756ce7b7a3489eca3552673e640a",
-    "historical_acceptance_sha256": "3a1211dddc7468d1314e2ae96c5dfe6ae302e69b81e69067d6500aec9923c4ef"
+    "historical_population_sha256": "6b073bf87c3c335ed47e725d6937cbe3972a490177ccd8a4b39b90fadbb5bfd9",
+    "historical_acceptance_sha256": "824c6a5723f97459339493ff993daa93d91bd83f02ff2e4d82de0a2cd7e16c68"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9841,7 +9841,7 @@
     "?Unknown_00634970@RadarClass@@QAEXH@Z": 6506864,
     "?SidebarClass_GetObjectTabIdx@@YIHHHH@Z": 6822096,
     "?Unknown_0049E5E0@DisplayClass@@QAEXXZ": 4842976,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Init_IO@TabClass@@UAEXXZ": 6949968,
     "?Open_Thumb@TabClass@@QAEXXZ": 6954688,
     "?Close_Thumb@TabClass@@QAEXXZ": 6954768,
@@ -9859,7 +9859,7 @@
     "?Unknown_0067C530@SidebarClass@@QAE_NHH@Z": 6800688,
     "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@H@Z": 5671376,
     "?Get_High_Ground_Mask@MapClass@@QAEIPAVCellClass@@@Z": 5619056,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Unknown_0055C2C0@MapClass@@QAE_NHH@Z": 5620416,
     "?Try_Open_Gate@MapClass@@QAE_NPAVObjectClass@@ABVCell@@@Z": 5614800,
     "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVObjectClass@@@Z": 5660336,

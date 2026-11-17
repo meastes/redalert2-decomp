@@ -4,8 +4,8 @@
     "id": "population-4457",
     "inventory_sha256": "16075ac18d5996109440a5bbf1f234abff36ca42b0b67886aa2564a3cef21356",
     "gaps_sha256": "811af9619f93d9f7e2db2eed0ff8cf8b4b14f027a9818d4ad10716196c37642a",
-    "historical_population_sha256": "83d537d17c2fa50624488d82479800e97e6f4712e36bbaa18c802e07f9bfc126",
-    "historical_acceptance_sha256": "6b9651a1ffb5a0d9faaf4b1af347dcaa487bc096840bf23342b3de0b49abc414"
+    "historical_population_sha256": "b9c559ff971dec15174fd5fa72268cb09e285fe681a200367d7e8a62eacf2b4a",
+    "historical_acceptance_sha256": "6eb1ef0d2a84a9ae96e3931dc7cbf4f3ee52111925105a42c6854036f602fec1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10378,7 +10378,7 @@
     "?unknown_slot54@ObjectClass@@UAEX_N@Z": 6110224,
     "?Update_Cell_Zone@MapClass@@QAEXABVCell@@@Z": 5569312,
     "?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z": 5661504,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?unknown_slot54@TabClass@@UAE_NH@Z": 6950304,
     "?unknown_slot54@SidebarClass@@UAE_NH@Z": 6808080,
     "?Encroach_Shadow@DisplayClass@@QAEXXZ": 4836384,
@@ -11231,7 +11231,7 @@
     "?Blit_Sidebar@SidebarClass@@QAEX_N@Z": 6804512,
     "?Unknown_0049E3B0@DisplayClass@@QAEXXZ": 4842416,
     "?Message_Handler@ScrollClass@@QAEXPAUHWND__@@AAI1AAJ@Z": 6726656,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Unknown_00435D30@BombClass@@QAEXXZ": 4414768,
     "?Set_WasUnderBridge_Flags@MapClass@@QAEXXZ": 5671680,
     "?Radar_Cell@RadarClass@@QAEXABVCell@@@Z": 6498544,

@@ -5500,7 +5500,7 @@ bool __fastcall Rectangle_Has_Region_Cells_00583630(Rect const &area,int region,
 bool MapGeneratorClass::Expand_All_High_Ground()
 {
     bool success=true;
-    Map.Unknown_00498F10(0);
+    Map.Set_Cursor_Shape(0);
     Map.Reset_Iterator();
     CellClass *cell=Map.Iterate();
     while (cell!=0) {

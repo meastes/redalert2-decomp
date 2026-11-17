@@ -6912,7 +6912,7 @@ bool MapClass::Build_All_Cliffs(int unused, int region_id)
         Get_Cell_Data_0056dbc0(i).unknown_45[5] = 1;
     }
 
-    Map.Unknown_00498F10(0);
+    Map.Set_Cursor_Shape(0);
 
     Map.Reset_Iterator();
     CellClass *cellptr = Map.Iterate();
@@ -7213,7 +7213,7 @@ unsigned int MapClass::Get_High_Ground_Mask(CellClass *cellptr)
 
 bool MapClass::Build_All_Shores(int region_id, bool set_region)
 {
-    Map.Unknown_00498F10(0);
+    Map.Set_Cursor_Shape(0);
 
     bool is_temp_data = false;
     if (RMGCellData == 0) {
@@ -10500,7 +10500,7 @@ void MapClass::Unknown_00567380()
 
 bool MapClass::Rebuild_Shores_At(Cell const &origin)
 {
-    Map.Unknown_00498F10(0);
+    Map.Set_Cursor_Shape(0);
 
     bool is_temp_data = false;
     if (RMGCellData == 0) {
@@ -10661,7 +10661,7 @@ bool MapClass::Rebuild_Cliffs_At(Cell const &cell)
         }
     }
 
-    Map.Unknown_00498F10(0);
+    Map.Set_Cursor_Shape(0);
 
     Map.Reset_Iterator();
     CellClass *cellptr = Map.Iterate();

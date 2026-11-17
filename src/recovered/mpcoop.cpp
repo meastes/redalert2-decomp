@@ -933,7 +933,7 @@ void MPCooperative::unknown_slot34(bool player_wins)
     CrapEngineers = unknown_session_a3d298.unknown_34;
     unknown_game_speed_c4 = unknown_session_a3d298.GameSpeed_30;
     unknown_session_a3d298.MultiplayerObserver = 0;
-    Map.Unknown_00498F10(0);
+    Map.Set_Cursor_Shape(0);
     unknown_833680 = 0;
     unknown_833684 = 0;
     unknown_833688 = -1;

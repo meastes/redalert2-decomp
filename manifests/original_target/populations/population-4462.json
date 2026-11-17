@@ -4,8 +4,8 @@
     "id": "population-4462",
     "inventory_sha256": "9c4511266e6f4bb6baeebc308636aecf6398e536624059e422d18acfd6a7d1fc",
     "gaps_sha256": "58667a1d65a6054e28efea4cf9a8d99045b5b76cd6cb4f6bc45988085117bf7f",
-    "historical_population_sha256": "0c9df46eb09283083291590e408abb46be558c0c2d57c97390932f846e3269a7",
-    "historical_acceptance_sha256": "d7fa64b0ba936d0bd0215c7018692c4c518d16c9a0b0272b62114cfca7d6f8ea"
+    "historical_population_sha256": "42d2396217e112cb161defaa90e128b865081f450588c6296639f30dcd7ff548",
+    "historical_acceptance_sha256": "9766cd5b24b9d80778fa623aa610e9e59bfe83dfded714fac9e31913e52dc970"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8791,7 +8791,7 @@
     "?Compute_Radar_Image@RadarClass@@QAEXXZ": 6490624,
     "?Reset_Radar@RadarClass@@QAEXXZ": 6495552,
     "?Post_Load_Radar_Fixup@RadarClass@@QAEXXZ": 6495952,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Init_IO@TabClass@@UAEXXZ": 6949968,
     "?Place_Random_Crate@MapClass@@QAE_NXZ": 5563408,
     "?Cell_Threat@MapClass@@QAEHABVCell@@PAVHouseClass@@@Z": 5563296,
@@ -10285,7 +10285,7 @@
     "??_GBitTextClass@@UAEPAXI@Z": 4402464,
     "??0SubzoneTrackingStruct@@QAE@XZ": 5683632,
     "?Print_Box@BitTextClass@@QAE_NPAVBitFontClass@@PAVSurface@@PBGHHHHHHH@Z": 4400272,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Get@Base64Straw@@UAEHPAXH@Z": 4372560,
     "?Find_Entry@INISection@INIClass@@QBEPAUINIEntry@2@PBD@Z": 5308880,
     "?Put@Base64Pipe@@UAEHPBXH@Z": 4372080,

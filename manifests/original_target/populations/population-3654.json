@@ -4,8 +4,8 @@
     "id": "population-3654",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "dd7575025680979f4a75d87e401ca8faa923395fa015474077c0d3fe0acfc268",
-    "historical_acceptance_sha256": "82bc651565ad0f72a7f86262ee487344c01b8b472c1d776ff4f3dbbc63f7f79f"
+    "historical_population_sha256": "cd8fb2df5f57442cf59356e4b79586b0dc7151250dca7839ce51950744128d0a",
+    "historical_acceptance_sha256": "3861bb2aae9a3f30a8c74d14e7507a1be114cbc5cdcc2c1a762440cc3dfe9581"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8380,7 +8380,7 @@
     "?Is_Player_Names@RadarClass@@QAE_NXZ": 6500768,
     "?Update_Cell_Zone@MapClass@@QAEXABVCell@@@Z": 5569312,
     "?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z": 5661504,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Override_Mouse_Shape@MouseClass@@UAE_NH_N@Z": 5894736,
     "?Mouse_Small@MouseClass@@UAEX_N@Z": 5894288,
     "?Init_IO@TabClass@@UAEXXZ": 6949968,
@@ -8439,7 +8439,7 @@
     "?Unknown_0067C530@SidebarClass@@QAE_NHH@Z": 6800688,
     "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@H@Z": 5671376,
     "?Get_High_Ground_Mask@MapClass@@QAEIPAVCellClass@@@Z": 5619056,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Unknown_0055C2C0@MapClass@@QAE_NHH@Z": 5620416,
     "?Try_Open_Gate@MapClass@@QAE_NPAVObjectClass@@ABVCell@@@Z": 5614800,
     "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVObjectClass@@@Z": 5660336,
