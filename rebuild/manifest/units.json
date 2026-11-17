@@ -5314,5 +5314,163 @@
    }
   ],
   "references": {}
+ },
+ "audlists": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/audlists.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004071f0",
+   "00407400"
+  ],
+  "mischa85": "source: functions compiled from src/audlists.cpp, matched, without gaps; three placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004071f0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?ListInit@@YIXPAUListNode@@@Z",
+    "main_symbol": "?Audio_List_Init@@YIXPAUAudioListNode@@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407200",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?ListNodeInit@@YIXPAUListNode@@@Z",
+    "main_symbol": "?Audio_List_Init_Node@@YIXPAUAudioListNode@@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407210",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?ListAddNodeSortAscending@@YIHPAUListNode@@0@Z",
+    "main_symbol": "?Audio_List_Add_Ascending@@YIHPAUAudioListNode@@0@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407260",
+    "body": 66,
+    "padding": 14,
+    "symbol": "?ListAddNode@@YIXPAUListNode@@0@Z",
+    "main_symbol": "?Audio_List_Add_Descending@@YIXPAUAudioListNode@@0@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004072b0",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?ListMerge@@YIXPAUListNode@@0@Z",
+    "main_symbol": "?Audio_List_Move_All@@YIXPAUAudioListNode@@0@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004072e0",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?ListCountItems@@YIHPAUListNode@@@Z",
+    "main_symbol": "?Audio_List_Count@@YIHPAUAudioListNode@@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004072f0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?ListFirstItem@@YIPAUListNode@@PAU1@@Z",
+    "main_symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407310",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?ListNextItem@@YIPAUListNode@@PAU1@@Z",
+    "main_symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407330",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?ListGetItem@@YIPAUListNode@@PAU1@H@Z",
+    "main_symbol": "?Audio_List_Nth@@YIPAUAudioListNode@@PAU1@H@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407350",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?ListNodeInsert@@YIXPAUListNode@@0@Z",
+    "main_symbol": "?Audio_List_Add_Tail@@YIXPAUAudioListNode@@0@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407370",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?ListNodeAppend@@YIXPAUListNode@@0@Z",
+    "main_symbol": "?Audio_List_Add_Head@@YIXPAUAudioListNode@@0@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "00407380",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?ListNodeRemove@@YIXPAUListNode@@@Z",
+    "main_symbol": "?Audio_List_Remove@@YIXPAUAudioListNode@@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004073a0",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?ListNodeNext@@YIPAUListNode@@PAU1@@Z",
+    "main_symbol": "?Audio_List_Next_Unchecked@@YIPAUAudioListNode@@PAU1@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004073b0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?ListNodePrev@@YIPAUListNode@@PAU1@@Z",
+    "main_symbol": "?Audio_List_Last@@YIPAUAudioListNode@@PAU1@@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004073c0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?ListNodeLoopNext@@YIPAUListNode@@PAU1@@Z",
+    "main_symbol": "?ListNodeLoopNext@@YIPAHPAH@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   },
+   {
+    "entry": "004073e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?ListNodeLoopPrev@@YIPAUListNode@@PAU1@@Z",
+    "main_symbol": "?ListNodeLoopPrev@@YIHH@Z",
+    "main_source": "src/recovered/audlists.cpp"
+   }
+  ],
+  "references": {}
  }
 }
