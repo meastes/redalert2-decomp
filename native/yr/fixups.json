@@ -1418,6 +1418,11 @@
    "file": "src/vanim.cpp",
    "append": "vanim_native.inc",
    "why": "VoxelAnimClass's main constructor (0x007493B0) is unmatched in the YR tree; TibSun's text with gamemd.exe's audio and particle changes (lane Y12)."
+  },
+  {
+   "file": "src/rocket.cpp",
+   "append": "rocket_native.inc",
+   "why": "RocketLocomotionClass::Process (gamemd.exe 0x006622C0) is unmatched in the YR tree: Red Alert 2's text with gamemd.exe's YR changes (lane Y13)."
   }
  ]
 }
