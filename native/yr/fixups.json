@@ -1332,9 +1332,9 @@
   },
   {
    "file": "src/ownrdraw.cpp",
-   "old": "\t\tif (FUN_00609E20(parent, window)) {\n\t\t\tdata->Dialog.LayoutBand = 3;\n",
-   "new": "\t\tif (FUN_00609E20(parent, window) || GetDlgCtrlID(window) == 0x7F5E) {\t// NATIVE (lane C23): the one-game toggle\n\t\t\tdata->Dialog.LayoutBand = 3;\n",
-   "why": "lane C23 (user requests 2026-11-16: the one-game toggle should look like the dialogs' push buttons, Keyboard Options' Assign and Reset All): the one-game app's toggle (port/src/user32.cpp, id 0x7F5E, a clone of the main menu's Exit Game 0x3EE) takes those buttons' kind (WinData +0xB0 = 3: the push button shape's normal, lit and pressed frames), as RA2's twin 0x005E7EB0 gives it (port/fixups.json). FUN_00609E20 knows only the listed dialogs' ids."
+   "old": "\t\tif (FUN_00609BC0(parent, window)) {\n\t\t\tdata->Dialog.LayoutBand = 1;\n",
+   "new": "\t\tif (FUN_00609BC0(parent, window) || GetDlgCtrlID(window) == 0x7F5E) {\t// NATIVE (lane C23, Y11): the one-game toggle\n\t\t\tdata->Dialog.LayoutBand = 1;\n",
+   "why": "Native addition: the one-game app's toggle (port/src/user32.cpp, id 0x7F5E, a clone of the main menu's Exit Game 0x3EE) is drawn and animated as the main menu's sidebar buttons (WinData +0xB0 = 1, as FUN_00609BC0 gives Exit Game), as RA2's twin 0x005E7EB0 gives it (port/fixups.json). FUN_00609BC0 knows only the listed dialogs' ids. Lane Y11 (user request 2026-11-17, adopted by the owner): the toggle is a regular main-menu sidebar button in the slot directly above Exit Game, so it takes the sidebar buttons' kind as Exit Game does (record +0xB0 = 1) instead of the dialogs' push buttons' (3)."
   }
  ]
 }
