@@ -5712,5 +5712,51 @@
    }
   ],
   "references": {}
+ },
+ "base64": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/base64.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0042d520",
+   "0042d770"
+  ],
+  "mischa85": "tibsun: functions compiled from src/base64.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0042d520",
+    "body": 285,
+    "padding": 3,
+    "symbol": "?Base64_Encode@@YIHPBXHPAXH@Z",
+    "main_symbol": "?Base64_Encode@@YIHPBXHPAXH@Z",
+    "main_source": "src/recovered/base64.cpp"
+   },
+   {
+    "entry": "0042d640",
+    "body": 304,
+    "padding": 0,
+    "symbol": "?Base64_Decode@@YIHPBXHPAXH@Z",
+    "main_symbol": "?Base64_Decode@@YIHPBXHPAXH@Z",
+    "main_source": "src/recovered/base64.cpp"
+   }
+  ],
+  "references": {}
  }
 }
