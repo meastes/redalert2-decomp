@@ -7342,5 +7342,195 @@
    }
   ],
   "references": {}
+ },
+ "cargo": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/cargo.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00468770",
+   "00468ac0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/cargo.cpp, matched, without gaps; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00468770",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_diagonal_init.cpp"
+   },
+   {
+    "entry": "004687a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_b_init.cpp"
+   },
+   {
+    "entry": "004687c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_c_init.cpp"
+   },
+   {
+    "entry": "004687e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_angle45_init.cpp"
+   },
+   {
+    "entry": "00468800",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_angle60_init.cpp"
+   },
+   {
+    "entry": "00468820",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_angle90_init.cpp"
+   },
+   {
+    "entry": "00468840",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_g_init.cpp"
+   },
+   {
+    "entry": "00468880",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_h_init.cpp"
+   },
+   {
+    "entry": "004688b0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_i_init.cpp"
+   },
+   {
+    "entry": "004688e0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_j_init.cpp"
+   },
+   {
+    "entry": "00468910",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_k_init.cpp"
+   },
+   {
+    "entry": "00468920",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_l_init.cpp"
+   },
+   {
+    "entry": "00468940",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/header_statics/cargo/HeaderStatics_static_rect_init.cpp"
+   },
+   {
+    "entry": "00468960",
+    "body": 143,
+    "padding": 1,
+    "symbol": "?Attach@CargoClass@@QAEXPAVFootClass@@@Z",
+    "main_symbol": "?Attach@CargoClass@@QAEXPAVFootClass@@@Z",
+    "main_source": "src/recovered/cargo.cpp"
+   },
+   {
+    "entry": "004689f0",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?Detach_Object@CargoClass@@QAEPAVFootClass@@XZ",
+    "main_symbol": "?Detach_Object@CargoClass@@QAEPAVObjectClass@@XZ",
+    "main_source": "src/recovered/cargo.cpp"
+   },
+   {
+    "entry": "00468a10",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Attached_Object@CargoClass@@QBEPAVFootClass@@XZ",
+    "main_symbol": "?Attached_Object@CargoClass@@QBEPAVObjectClass@@XZ",
+    "main_source": "src/recovered/cargo.cpp"
+   },
+   {
+    "entry": "00468a20",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?GetTotalSize@CargoClass@@QBEHXZ",
+    "main_symbol": "?GetTotalSize@CargoClass@@QBEHXZ",
+    "main_source": "src/recovered/cargo.cpp"
+   },
+   {
+    "entry": "00468a70",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?Detach@CargoClass@@QAEXPAVFootClass@@@Z",
+    "main_symbol": "?Detach@CargoClass@@QAEXPAVFootClass@@@Z",
+    "main_source": "src/recovered/cargo.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00850688",
+   "_CELL_DIAG_SLOPE_ANGLE": "00850670",
+   "_CELL_LEPTON_DIAG": "00850648",
+   "_CELL_NONE": "00850640",
+   "_CELL_SLOPE_ANGLE": "00850658",
+   "_COORD_NONE": "00850660",
+   "_ISO_TILE_SIZE": "0079d818",
+   "_LEPTONS_PER_PIXEL": "00850690",
+   "_LEVEL_LEPTON_H": "00850698",
+   "_ONE_RAD": "0079d820",
+   "_PIXELS_PER_LEPTON": "00850680",
+   "_RAD_45": "00850678",
+   "_RAD_60": "00850650",
+   "_RAD_90": "00850628",
+   "_RECT_NONE": "00850630"
+  }
  }
 }
