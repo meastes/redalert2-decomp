@@ -5381,7 +5381,23 @@
     "main_source": "src/recovered/intro.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00a51850",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a51838",
+   "_CELL_LEPTON_DIAG": "00a51810",
+   "_CELL_NONE": "00a51808",
+   "_CELL_SLOPE_ANGLE": "00a51820",
+   "_COORD_NONE": "00a51828",
+   "_ISO_TILE_SIZE": "007a4530",
+   "_LEPTONS_PER_PIXEL": "00a51858",
+   "_LEVEL_LEPTON_H": "00a51860",
+   "_ONE_RAD": "007a4538",
+   "_PIXELS_PER_LEPTON": "00a51848",
+   "_RAD_45": "00a51840",
+   "_RAD_60": "00a51818",
+   "_RAD_90": "00a517f0",
+   "_RECT_NONE": "00a517f8"
+  }
  },
  "load": {
   "symbol_overrides": {},
@@ -5701,7 +5717,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00ac0f78"
+   "_RECT_NONE": "00ac0f78",
+   "_BRIDGE_LEPTON_HEIGHT": "00ac0fd0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ac0fb8",
+   "_CELL_LEPTON_DIAG": "00ac0f90",
+   "_CELL_NONE": "00ac0f88",
+   "_CELL_SLOPE_ANGLE": "00ac0fa0",
+   "_COORD_NONE": "00ac0fa8",
+   "_ISO_TILE_SIZE": "007adcb8",
+   "_LEPTONS_PER_PIXEL": "00ac0fd8",
+   "_LEVEL_LEPTON_H": "00ac0fe0",
+   "_ONE_RAD": "007adcc0",
+   "_PIXELS_PER_LEPTON": "00ac0fc8",
+   "_RAD_45": "00ac0fc0",
+   "_RAD_60": "00ac0f98",
+   "_RAD_90": "00ac0f70"
   }
  },
  "trim": {
@@ -6070,7 +6100,23 @@
     "main_source": "src/recovered/classes/FootClass/Find_Path.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00865d20",
+   "_CELL_DIAG_SLOPE_ANGLE": "00865d08",
+   "_CELL_LEPTON_DIAG": "00865ce0",
+   "_CELL_NONE": "00865cd8",
+   "_CELL_SLOPE_ANGLE": "00865cf0",
+   "_COORD_NONE": "00865cf8",
+   "_ISO_TILE_SIZE": "007a0fb8",
+   "_LEPTONS_PER_PIXEL": "00865d28",
+   "_LEVEL_LEPTON_H": "00865d30",
+   "_ONE_RAD": "007a0fc0",
+   "_PIXELS_PER_LEPTON": "00865d18",
+   "_RAD_45": "00865d10",
+   "_RAD_60": "00865ce8",
+   "_RAD_90": "00865cc0",
+   "_RECT_NONE": "00865cc8"
+  }
  },
  "_warhead": {
   "core": [
@@ -6113,7 +6159,7 @@
     "entry": "0040f070",
     "body": 27,
     "padding": 5,
-    "symbol": "_$E4",
+    "symbol": "_$E2",
     "main_symbol": "_$E4",
     "main_source": "src/recovered/globals/VoxelStaticBuffer_init.cpp"
    },
@@ -6129,7 +6175,7 @@
     "entry": "0040f0a0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E2",
+    "symbol": "_$E5",
     "main_symbol": "_$E2",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_diagonal_init.cpp"
    },
@@ -6137,7 +6183,7 @@
     "entry": "0040f0d0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E5",
+    "symbol": "_$E8",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_b_init.cpp"
    },
@@ -6145,7 +6191,7 @@
     "entry": "0040f0f0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E8",
+    "symbol": "_$E11",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_c_init.cpp"
    },
@@ -6153,7 +6199,7 @@
     "entry": "0040f110",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E11",
+    "symbol": "_$E14",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_angle45_init.cpp"
    },
@@ -6161,7 +6207,7 @@
     "entry": "0040f130",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E14",
+    "symbol": "_$E17",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_angle60_init.cpp"
    },
@@ -6169,7 +6215,7 @@
     "entry": "0040f150",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E17",
+    "symbol": "_$E20",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_angle90_init.cpp"
    },
@@ -6177,7 +6223,7 @@
     "entry": "0040f170",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E20",
+    "symbol": "_$E23",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_g_init.cpp"
    },
@@ -6185,7 +6231,7 @@
     "entry": "0040f1b0",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E23",
+    "symbol": "_$E26",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_h_init.cpp"
    },
@@ -6193,7 +6239,7 @@
     "entry": "0040f1e0",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E26",
+    "symbol": "_$E29",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_i_init.cpp"
    },
@@ -6201,7 +6247,7 @@
     "entry": "0040f210",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E29",
+    "symbol": "_$E32",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_j_init.cpp"
    },
@@ -6209,7 +6255,7 @@
     "entry": "0040f240",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E32",
+    "symbol": "_$E35",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_k_init.cpp"
    },
@@ -6217,7 +6263,7 @@
     "entry": "0040f250",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E35",
+    "symbol": "_$E38",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_l_init.cpp"
    },
@@ -6225,7 +6271,7 @@
     "entry": "0040f270",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E9",
+    "symbol": "_$E45",
     "main_symbol": "_$E40",
     "main_source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_init.cpp"
    },
@@ -6233,7 +6279,7 @@
     "entry": "0040f2b0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E7",
+    "symbol": "_$E43",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_atexit_destructor.cpp"
    },
@@ -6350,7 +6396,22 @@
     "main_source": "src/recovered/_warhead.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00839b28",
+   "_CELL_DIAG_SLOPE_ANGLE": "00839af8",
+   "_CELL_LEPTON_DIAG": "00839ad0",
+   "_CELL_NONE": "00839ac8",
+   "_CELL_SLOPE_ANGLE": "00839ae0",
+   "_COORD_NONE": "00839ae8",
+   "_ISO_TILE_SIZE": "0079acf8",
+   "_LEPTONS_PER_PIXEL": "00839b30",
+   "_LEVEL_LEPTON_H": "00839b38",
+   "_ONE_RAD": "0079ad00",
+   "_PIXELS_PER_LEPTON": "00839b20",
+   "_RAD_45": "00839b18",
+   "_RAD_60": "00839ad8",
+   "_RAD_90": "00839ac0"
+  }
  },
  "getcd": {
   "symbol_overrides": {},
@@ -6558,7 +6619,23 @@
     "main_source": "src/recovered/mplayer.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00a71228",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71210",
+   "_CELL_LEPTON_DIAG": "00a711e8",
+   "_CELL_NONE": "00a711e0",
+   "_CELL_SLOPE_ANGLE": "00a711f8",
+   "_COORD_NONE": "00a71200",
+   "_ISO_TILE_SIZE": "007a69c8",
+   "_LEPTONS_PER_PIXEL": "00a71230",
+   "_LEVEL_LEPTON_H": "00a71238",
+   "_ONE_RAD": "007a69d0",
+   "_PIXELS_PER_LEPTON": "00a71220",
+   "_RAD_45": "00a71218",
+   "_RAD_60": "00a711f0",
+   "_RAD_90": "00a711c8",
+   "_RECT_NONE": "00a711d0"
+  }
  },
  "mpfreeforall": {
   "core": [
@@ -6992,7 +7069,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00a71a48"
+   "_RECT_NONE": "00a71a48",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71aa0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71a88",
+   "_CELL_LEPTON_DIAG": "00a71a60",
+   "_CELL_NONE": "00a71a58",
+   "_CELL_SLOPE_ANGLE": "00a71a70",
+   "_COORD_NONE": "00a71a78",
+   "_ISO_TILE_SIZE": "007a7300",
+   "_LEPTONS_PER_PIXEL": "00a71aa8",
+   "_LEVEL_LEPTON_H": "00a71ab0",
+   "_ONE_RAD": "007a7308",
+   "_PIXELS_PER_LEPTON": "00a71a98",
+   "_RAD_45": "00a71a90",
+   "_RAD_60": "00a71a68",
+   "_RAD_90": "00a71a40"
   }
  },
  "_rtti": {
@@ -7335,7 +7426,22 @@
    "??_C@_0N@NKOL@SpawnManager?$AA@": "007cdbf0",
    "??_C@_0P@DJPK@CaptureManager?$AA@": "007cdbe0",
    "??_C@_04NDCH@Bomb?$AA@": "007cdbcc",
-   "??_C@_07GEO@RadSite?$AA@": "007cdbb8"
+   "??_C@_07GEO@RadSite?$AA@": "007cdbb8",
+   "_BRIDGE_LEPTON_HEIGHT": "008396b0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00839698",
+   "_CELL_LEPTON_DIAG": "00839670",
+   "_CELL_NONE": "00839668",
+   "_CELL_SLOPE_ANGLE": "00839680",
+   "_COORD_NONE": "00839688",
+   "_ISO_TILE_SIZE": "0079aac0",
+   "_LEPTONS_PER_PIXEL": "008396b8",
+   "_LEVEL_LEPTON_H": "008396c0",
+   "_ONE_RAD": "0079aac8",
+   "_PIXELS_PER_LEPTON": "008396a8",
+   "_RAD_45": "008396a0",
+   "_RAD_60": "00839678",
+   "_RAD_90": "00839650",
+   "_RECT_NONE": "00839620"
   }
  },
  "emember": {
@@ -7491,7 +7597,21 @@
    }
   ],
   "references": {
-   "_?_buf@?1??Build_INI_Entry@EnlistedMemberClass@@QBEPBDXZ@4PADA": "00855960"
+   "_?_buf@?1??Build_INI_Entry@EnlistedMemberClass@@QBEPBDXZ@4PADA": "00855960",
+   "_BRIDGE_LEPTON_HEIGHT": "008559b8",
+   "_CELL_DIAG_SLOPE_ANGLE": "008559a0",
+   "_CELL_LEPTON_DIAG": "00855958",
+   "_CELL_NONE": "00855950",
+   "_CELL_SLOPE_ANGLE": "00855988",
+   "_COORD_NONE": "00855990",
+   "_ISO_TILE_SIZE": "007a0d28",
+   "_LEPTONS_PER_PIXEL": "008559c0",
+   "_LEVEL_LEPTON_H": "008559c8",
+   "_ONE_RAD": "007a0d30",
+   "_PIXELS_PER_LEPTON": "008559b0",
+   "_RAD_45": "008559a8",
+   "_RAD_60": "00855980",
+   "_RAD_90": "00855948"
   }
  },
  "wdthistory": {
@@ -13322,7 +13442,7 @@
     "entry": "0073a110",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E5",
+    "symbol": "_$E29",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13330,7 +13450,7 @@
     "entry": "0073a140",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E8",
+    "symbol": "_$E32",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13338,7 +13458,7 @@
     "entry": "0073a160",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E11",
+    "symbol": "_$E35",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13346,7 +13466,7 @@
     "entry": "0073a180",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E14",
+    "symbol": "_$E38",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13354,7 +13474,7 @@
     "entry": "0073a1a0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E17",
+    "symbol": "_$E41",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13362,7 +13482,7 @@
     "entry": "0073a1c0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E20",
+    "symbol": "_$E44",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13370,7 +13490,7 @@
     "entry": "0073a1e0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E23",
+    "symbol": "_$E47",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13378,7 +13498,7 @@
     "entry": "0073a220",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E26",
+    "symbol": "_$E50",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13386,7 +13506,7 @@
     "entry": "0073a250",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E29",
+    "symbol": "_$E53",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13394,7 +13514,7 @@
     "entry": "0073a280",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E32",
+    "symbol": "_$E56",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13402,7 +13522,7 @@
     "entry": "0073a2b0",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E35",
+    "symbol": "_$E59",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13410,7 +13530,7 @@
     "entry": "0073a2c0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E38",
+    "symbol": "_$E62",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -13432,7 +13552,9 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00b26480"
+   "_RECT_NONE": "00b26480",
+   "_LEPTONS_PER_PIXEL": "00b264e0",
+   "_PIXELS_PER_LEPTON": "00b264d0"
   }
  },
  "side": {
@@ -24038,7 +24160,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00724780",
    "00725bf0"
