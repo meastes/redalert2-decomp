@@ -7220,5 +7220,51 @@
    }
   ],
   "references": {}
+ },
+ "trim": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/trim.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006eef10",
+   "006eefe0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/trim.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006eef10",
+    "body": 103,
+    "padding": 9,
+    "symbol": "?strtrim@@YIPADPAD@Z",
+    "main_symbol": "?strtrim@@YIPADPAD@Z",
+    "main_source": "src/recovered/trim.cpp"
+   },
+   {
+    "entry": "006eef80",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?wcstrim@@YIPAGPAG@Z",
+    "main_symbol": "?wcstrim@@YIPAGPAG@Z",
+    "main_source": "src/recovered/trim.cpp"
+   }
+  ],
+  "references": {}
  }
 }

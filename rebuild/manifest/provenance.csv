@@ -695,6 +695,8 @@ straw,0069b0c0,??0SubTitle@@QAE@XZ,44,a,mischa85,yes,0.43,
 straw,0069b0f0,??1SubTitle@@QAE@XZ,15,a,mischa85,yes,0.43,
 straw,0069b100,?Set_RGB_Color@SubTitle@@QAEXEEE@Z,31,a,mischa85,yes,0.43,
 straw,0069b120,?Set_Caption@SubTitle@@QAEXPAG@Z,76,a,mischa85,yes,0.43,
+trim,006eef10,?strtrim@@YIPADPAD@Z,103,a,mischa85,yes,2.0,
+trim,006eef80,?wcstrim@@YIPAGPAG@Z,95,b,main src/recovered/trim.cpp reshaped to landed system headers,yes,2.0,Wide-character trim body absent from adopted source; no header changes
 utracker,0070c440,??0UnitTrackerClass@@QAE@XZ,49,a,mischa85,yes,0.8,
 utracker,0070c480,??1UnitTrackerClass@@QAE@XZ,1,a,mischa85,yes,0.8,
 utracker,0070c490,?Increment_Unit_Total@UnitTrackerClass@@QAEXH@Z,20,a,mischa85,yes,0.8,
