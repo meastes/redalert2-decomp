@@ -702,6 +702,14 @@ redraws its command bar only once the mouse passes over it.
   games show the menu at its original size, centred; Menu fill's new choice Scale to fit shows the
   800x600 menu as large as the screen holds in both games (off in the Original preset; the Enhanced
   preset keeps Blurred backdrop). one-game-menu-backdrop checks both looks at 1024x768.
+* More traps off the play paths: HouseClass::Is_Build_Limited (a second unit queued in a factory),
+  MindControlBuildings and RelinquishBuildings are the tree's FUN_0050B370, FUN_0050D290 and
+  FUN_0050D2D0 (data/name_aliases.tsv, from gamemd.exe's callers); the TibSun-text drafts called
+  TibSun's Speak, Sound_Effect, Harvested and Remove_Target, which YR does not have: they call
+  VoxClass::Play, VocClass::PlayAt/PlayGlobal, Give_Tiberium and AbstractClass::BecomeUntargetable as
+  gamemd.exe does there (selling, repairing bridges, walls and bridges destroyed, barrels); NON-EXACT
+  BuildingClass::FUN_00457DE0 (gamemd.exe 0x00457DE0: a garrisoned building lets its occupants out).
+  Link closure 236 (lane Y11 start) -> 219.
 * Fix on main: lane CB s2's native rekey had renamed the YR glue's DisplayClass::Set_Cursor_Shape to
   RA2's Set_Copy_Cursor_Shape (yr-native did not compile).
 
