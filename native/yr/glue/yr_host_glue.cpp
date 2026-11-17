@@ -2,7 +2,7 @@
 // native/port/src/user32.cpp), for yr-native (lanes Y1, Y2). The YR globals' table is generated
 // (native/yr/tools/yr_data.py); there are no RA2 self-tests here.
 #include <stdint.h>
-#ifndef _WIN32
+#ifndef __MINGW32__
 #include <mach-o/getsect.h>
 #include <dlfcn.h>
 #endif
@@ -25,7 +25,7 @@ extern const char launcher_expected_message_007d52b8[] = "UIDATA,3DDATA,MAPS";
 // (the units' order), as the original's _initterm ran them with its data in place.
 void yr_construct_globals();   // yr_globals.cpp
 
-#ifdef _WIN32
+#ifdef __MINGW32__
 // The x86_64 Windows build (lane Y13): defer_initializers.py renamed the units' .ctors sections
 // .yrini$m; lld groups them in link order between these two markers.
 typedef void (*YrInitialiser)(void);

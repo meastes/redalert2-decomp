@@ -173,7 +173,15 @@ if(WIN32)
     ra2_windows_game_link(YRNative)
     add_dependencies(YRNative yr-native)   # after yr-native's PRE_LINK has moved the initialisers
   endif()
-  return()   # the ctests below run the Mac build (the Windows ones: yr/tests under Wine, later)
+  # ctest yr-native-skirmish-smoke on the Windows build: the same route, yr-native.exe under Wine in a
+  # fresh prefix (cmake/windows.cmake RA2_NATIVE_WINE; skipped without Wine or the installed game).
+  set(RA2_NATIVE_YR_DATA_DIR "$ENV{RA2_NATIVE_YR_DATA_DIR}" CACHE PATH "Installed RA2 + Yuri's Revenge folder for the yr-native tests (read only)")
+  add_test(NAME yr-native-skirmish-smoke COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/yr/tests/yr_skirmish_smoke.py"
+           --binary $<TARGET_FILE:yr-native> --data-dir "${RA2_NATIVE_YR_DATA_DIR}"
+           --work "${CMAKE_CURRENT_BINARY_DIR}/yr-skirmish-smoke"
+           --wine-prefix "${CMAKE_CURRENT_BINARY_DIR}/wine/yr-smoke" --wine "${RA2_NATIVE_WINE}")
+  set_tests_properties(yr-native-skirmish-smoke PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 420)
+  return()   # the other ctests below run the Mac build
 endif()
 target_link_options(yr-native PRIVATE "LINKER:-alias_list,${RA2_NATIVE_YR_GEN}/alias_list.txt")
 set_property(TARGET yr-native APPEND PROPERTY LINK_DEPENDS "${RA2_NATIVE_YR_GEN}/alias_list.txt")

@@ -18,7 +18,7 @@ char *strlwr(char *s) { return _strlwr(s); }
 int strnicmp(const char *a, const char *b, size_t n) { return _strnicmp(a, b, n); }
 char *strrev(char *s) { return _strrev(s); }
 char *itoa(int value, char *out, int radix) { return _itoa(value, out, radix); }
-#ifndef _WIN32   // (Windows: the C library's own, inline in its headers; lane Y13)
+#ifndef __MINGW32__   // (Windows: the C library's own, inline in its headers; lane Y13)
 int sprintf_s(char *dst, size_t cap, const char *fmt, ...)
 {
     va_list ap;
