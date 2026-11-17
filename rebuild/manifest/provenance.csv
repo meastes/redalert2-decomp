@@ -1020,6 +1020,21 @@ firewall,005baee0,?Rank_A@FirewallHelperClass@@QAEHH@Z,57,a,mischa85,yes,,
 firewall,005baf20,?Rank_B@FirewallHelperClass@@QAEHH@Z,42,a,mischa85,yes,,
 firewall,005baf50,?Get_Next_Mangled_Source_Port@FirewallHelperClass@@QAEGG@Z,1014,a,mischa85,yes,,
 flasher,004bbf00,?Process@FlasherClass@@QAE_NXZ,27,a,mischa85,yes,,
+fuse,004cec20,_$E2,40,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cec50,_$E5,19,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cec70,_$E8,19,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cec90,_$E11,19,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cecb0,_$E14,19,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cecd0,_$E17,19,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cecf0,_$E20,49,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004ced30,_$E23,33,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004ced60,_$E26,44,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004ced90,_$E29,39,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cedc0,_$E32,15,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cedd0,_$E35,18,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cedf0,??0FuseClass@@QAE@XZ,40,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004cee20,?Arm_Fuse@FuseClass@@QAEXABVCoord@@0HH@Z,188,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
+fuse,004ceee0,?Fuse_Checkup@FuseClass@@QAE?AW4FuseResultType@@ABVCoord@@@Z,189,a,mischa85,edit,0.400,Address-suffixed names 0; calibration not used
 gamedlg,004cf730,_$E2,23,a,mischa85,yes,,
 gamedlg,004cf750,_$E5,40,a,mischa85,yes,,
 gamedlg,004cf780,_$E8,19,a,mischa85,yes,,
