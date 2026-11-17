@@ -37,6 +37,11 @@ def write():
         source = R.ROOT / info['source']
         if last is None or last['source_sha256'] != sha(source.read_bytes()):
             refused.append('%s: no check of the current text' % unit); continue
+        # A unit with inline assembly needs the evidenced-asm flag and citation per row (main's rule);
+        # the rebuild catalog does not carry those yet, so such units stay pending.
+        from canonical import inline_asm_blocks
+        if inline_asm_blocks(source.read_text(errors='replace')):
+            refused.append('%s: inline assembly (evidence flags not carried yet)' % unit); continue
         results = {r['entry']: r for r in last['results']}
         exact = [row for row in info['rows'] if results.get(row['entry'], {}).get('status') == 'exact']
         # A row frozen in a closed compiler-output population (main's A14 array-construction
@@ -65,6 +70,19 @@ def write():
         exact_names = {r['symbol'] for r in exact}
         if registered - exact_names:
             refused.append('%s: initializers not exact rows: %s' % (unit, ' '.join(sorted(registered - exact_names))[:80]))
+            continue
+        # Every other function the object emits must bind to an original address (a copy kept
+        # elsewhere); an unbound one would be unaccounted code.
+        resolve_u = R.resolver(unit, info)
+        loose = [s['name'] for s in coff._functions if s['name'] not in exact_names and
+                 not s['name'].startswith(('??_G', '??_E')) and resolve_u(s['name'])[0] is None]
+        # Data the object defines (.bss, .data) must bind by name or by the data binder.
+        for i, s in enumerate(coff.sections, 1):
+            if s['flags'] & 0xc0 and not s['flags'] & 0x1020 and not s['name'].startswith(('.CRT', '.debug', '.drectve')):
+                loose += [n['name'] for n in coff.symbols.values() if n['section'] == i and n['storage'] in (2, 3)
+                          and not n['name'].startswith(('.', '$')) and resolve_u(n['name'])[0] is None]
+        if loose:
+            refused.append('%s: emitted functions with no row or binding: %s' % (unit, ' '.join(loose)[:100]))
             continue
         pid = 'rebuild-' + unit.replace('_', '-')
         homes = {}
