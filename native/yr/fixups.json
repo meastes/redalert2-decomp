@@ -876,6 +876,11 @@
    "why": "TechnoClass functions unmatched in the YR tree; TibSun's text adjusted to gamemd.exe as native drafts (lane Y3)."
   },
   {
+   "file": "src/techno.cpp",
+   "append": "fire_at_native.inc",
+   "why": "TechnoClass::Fire_At (0x006FDD50) is unmatched in the YR tree (the first shot of a long game reached its trap); a native draft from Red Alert 2's text and gamemd.exe's YR changes (lane Y11b)."
+  },
+  {
    "file": "src/bullet.cpp",
    "append": "bullet_native.inc",
    "why": "BulletClass::Unlimbo (0x00468670), BulletClass::AI (0x004666E0), BulletClass::Shrapnel (0x0046A310) and Projectile_Motion (0x005B20F0) are unmatched in the YR tree; native drafts from the RA2 twins and TibSun's text with gamemd.exe's YR changes (lane Y11)."
