@@ -11816,7 +11816,7 @@
     "entry": "004d2ba0",
     "bytes": 40,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_diagonal_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11824,7 +11824,7 @@
     "entry": "004d2bd0",
     "bytes": 19,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_b_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11832,7 +11832,7 @@
     "entry": "004d2bf0",
     "bytes": 19,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_c_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11840,7 +11840,7 @@
     "entry": "004d2c10",
     "bytes": 19,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_angle45_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11848,7 +11848,7 @@
     "entry": "004d2c30",
     "bytes": 19,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_angle60_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11856,7 +11856,7 @@
     "entry": "004d2c50",
     "bytes": 19,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_angle90_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11864,7 +11864,7 @@
     "entry": "004d2c70",
     "bytes": 49,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_g_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11872,7 +11872,7 @@
     "entry": "004d2cb0",
     "bytes": 33,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_h_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11880,7 +11880,7 @@
     "entry": "004d2ce0",
     "bytes": 44,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_i_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11888,7 +11888,7 @@
     "entry": "004d2d10",
     "bytes": 39,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_j_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11896,7 +11896,7 @@
     "entry": "004d2d40",
     "bytes": 15,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_k_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11904,7 +11904,7 @@
     "entry": "004d2d50",
     "bytes": 18,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_l_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -11912,7 +11912,7 @@
     "entry": "004d2d70",
     "bytes": 23,
     "population": "population-3698",
-    "source": "src/recovered/header_statics/004d2ba0/HeaderStatics_static_rect_init.cpp",
+    "source": "src/recovered/header_statics/globals/HeaderStatics_static_rect_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -18063,7 +18063,7 @@
     "entry": "005bbb20",
     "bytes": 23,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_empty_rect_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_empty_rect_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): needs header state the unit does not have: #include \"shared/shape_file.hpp\"; #include \"shared/unknown_geometry.hpp\""
    },
    {
@@ -18071,7 +18071,7 @@
     "entry": "005bbb40",
     "bytes": 40,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18079,7 +18079,7 @@
     "entry": "005bbb70",
     "bytes": 19,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_b_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18087,7 +18087,7 @@
     "entry": "005bbb90",
     "bytes": 19,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_c_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18095,7 +18095,7 @@
     "entry": "005bbbb0",
     "bytes": 19,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18103,7 +18103,7 @@
     "entry": "005bbbd0",
     "bytes": 19,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18111,7 +18111,7 @@
     "entry": "005bbbf0",
     "bytes": 19,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18119,7 +18119,7 @@
     "entry": "005bbc10",
     "bytes": 49,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_g_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18127,7 +18127,7 @@
     "entry": "005bbc50",
     "bytes": 33,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_h_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18135,7 +18135,7 @@
     "entry": "005bbc80",
     "bytes": 44,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_i_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18143,7 +18143,7 @@
     "entry": "005bbcb0",
     "bytes": 39,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_j_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18151,7 +18151,7 @@
     "entry": "005bbce0",
     "bytes": 15,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_k_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -18159,7 +18159,7 @@
     "entry": "005bbcf0",
     "bytes": 18,
     "population": "population-291",
-    "source": "src/recovered/header_statics/005bbb20/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/netdlg2/HeaderStatics_l_init.cpp",
     "cause": "held by population-291; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-291) does not join"
    },
    {
@@ -20415,7 +20415,7 @@
     "entry": "005a2610",
     "bytes": 40,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): needs header state the unit does not have: #include \"shared/unknown_static_rect.hpp\""
    },
    {
@@ -20423,7 +20423,7 @@
     "entry": "005a2640",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_b_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_b is 00a71a30 in the unit and 00a71140 in the row's population"
    },
    {
@@ -20431,7 +20431,7 @@
     "entry": "005a2660",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_c_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_b is 00a71a30 in the unit and 00a71140 in the row's population"
    },
    {
@@ -20439,7 +20439,7 @@
     "entry": "005a2680",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle45 is 00a71a00 in the unit and 00a71108 in the row's population"
    },
    {
@@ -20447,7 +20447,7 @@
     "entry": "005a26a0",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle60 is 00a719d0 in the unit and 00a710e0 in the row's population"
    },
    {
@@ -20455,7 +20455,7 @@
     "entry": "005a26c0",
     "bytes": 19,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle90 is 00a719a8 in the unit and 00a710b8 in the row's population"
    },
    {
@@ -20463,7 +20463,7 @@
     "entry": "005a26e0",
     "bytes": 49,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_g_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_angle60 is 00a719d0 in the unit and 00a710e0 in the row's population"
    },
    {
@@ -20471,7 +20471,7 @@
     "entry": "005a2720",
     "bytes": 33,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_h_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_g is 00a71a38 in the unit and 00a71148 in the row's population"
    },
    {
@@ -20479,7 +20479,7 @@
     "entry": "005a2750",
     "bytes": 44,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_i_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_diagonal is 00a719c8 in the unit and 00a710d8 in the row's population"
    },
    {
@@ -20487,7 +20487,7 @@
     "entry": "005a2780",
     "bytes": 39,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_j_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_g is 00a71a38 in the unit and 00a71148 in the row's population"
    },
    {
@@ -20495,7 +20495,7 @@
     "entry": "005a27b0",
     "bytes": 15,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_k_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_k is 00a719c0 in the unit and 00a710d0 in the row's population"
    },
    {
@@ -20503,7 +20503,7 @@
     "entry": "005a27c0",
     "bytes": 18,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_l_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_geometry_l is 00a719e8 in the unit and 00a710f0 in the row's population"
    },
    {
@@ -20511,7 +20511,7 @@
     "entry": "005a27e0",
     "bytes": 23,
     "population": "population-455",
-    "source": "src/recovered/header_statics/005a2610/HeaderStatics_static_rect_init.cpp",
+    "source": "src/recovered/header_statics/mpcoop/HeaderStatics_static_rect_init.cpp",
     "cause": "held by population-455; not joined (.CRT$XCU xcu-exclusion): binding: _unknown_static_rect is 00a719b0 in the unit and 00a710c0 in the row's population"
    },
    {
@@ -22152,7 +22152,7 @@
     "entry": "0063b300",
     "bytes": 40,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_diagonal_init.cpp",
     "cause": "frozen in another population's inventory pass (population-1617)"
    },
    {
@@ -22160,7 +22160,7 @@
     "entry": "0063b330",
     "bytes": 19,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_b_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E82)"
    },
    {
@@ -22168,7 +22168,7 @@
     "entry": "0063b350",
     "bytes": 19,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_c_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E83)"
    },
    {
@@ -22176,7 +22176,7 @@
     "entry": "0063b370",
     "bytes": 19,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E84)"
    },
    {
@@ -22184,7 +22184,7 @@
     "entry": "0063b390",
     "bytes": 19,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E85)"
    },
    {
@@ -22192,7 +22192,7 @@
     "entry": "0063b3b0",
     "bytes": 19,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E86)"
    },
    {
@@ -22200,7 +22200,7 @@
     "entry": "0063b3d0",
     "bytes": 49,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_g_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E87)"
    },
    {
@@ -22208,7 +22208,7 @@
     "entry": "0063b410",
     "bytes": 33,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_h_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E88)"
    },
    {
@@ -22216,7 +22216,7 @@
     "entry": "0063b440",
     "bytes": 44,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_i_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E89)"
    },
    {
@@ -22224,7 +22224,7 @@
     "entry": "0063b470",
     "bytes": 39,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_j_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E90)"
    },
    {
@@ -22232,7 +22232,7 @@
     "entry": "0063b4a0",
     "bytes": 15,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_k_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E91)"
    },
    {
@@ -22240,7 +22240,7 @@
     "entry": "0063b4b0",
     "bytes": 18,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_l_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E92)"
    },
    {
@@ -22248,7 +22248,7 @@
     "entry": "0063b4d0",
     "bytes": 23,
     "population": "population-1617",
-    "source": "src/recovered/header_statics/0063b300/HeaderStatics_static_rect_init.cpp",
+    "source": "src/recovered/header_statics/revent/HeaderStatics_static_rect_init.cpp",
     "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E93)"
    },
    {
@@ -23800,7 +23800,7 @@
     "entry": "0048dc70",
     "bytes": 40,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_diagonal_init.cpp",
     "cause": "frozen in another population's inventory pass (population-3596)"
    },
    {
@@ -23808,7 +23808,7 @@
     "entry": "0048dca0",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_b_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E2)"
    },
    {
@@ -23816,7 +23816,7 @@
     "entry": "0048dcc0",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_c_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E3)"
    },
    {
@@ -23824,7 +23824,7 @@
     "entry": "0048dce0",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E4)"
    },
    {
@@ -23832,7 +23832,7 @@
     "entry": "0048dd00",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E5)"
    },
    {
@@ -23840,7 +23840,7 @@
     "entry": "0048dd20",
     "bytes": 19,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E6)"
    },
    {
@@ -23848,7 +23848,7 @@
     "entry": "0048dd40",
     "bytes": 49,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_g_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E7)"
    },
    {
@@ -23856,7 +23856,7 @@
     "entry": "0048dd80",
     "bytes": 33,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_h_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E8)"
    },
    {
@@ -23864,7 +23864,7 @@
     "entry": "0048ddb0",
     "bytes": 44,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_i_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E9)"
    },
    {
@@ -23872,7 +23872,7 @@
     "entry": "0048dde0",
     "bytes": 39,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_j_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E10)"
    },
    {
@@ -23880,7 +23880,7 @@
     "entry": "0048de10",
     "bytes": 15,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_k_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E11)"
    },
    {
@@ -23888,7 +23888,7 @@
     "entry": "0048de20",
     "bytes": 18,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_l_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E12)"
    },
    {
@@ -23896,7 +23896,7 @@
     "entry": "0048de40",
     "bytes": 23,
     "population": "population-3596",
-    "source": "src/recovered/header_statics/0048dc70/HeaderStatics_static_rect_init.cpp",
+    "source": "src/recovered/header_statics/coopcamp/HeaderStatics_static_rect_init.cpp",
     "cause": "held by population-3596; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E13)"
    },
    {
@@ -34191,7 +34191,7 @@
     "entry": "00716d80",
     "bytes": 23,
     "population": "population-3516",
-    "source": "src/recovered/header_statics/00716d80/HeaderStatics_static_rect_init.cpp",
+    "source": "src/recovered/header_statics/voxdrsys/HeaderStatics_static_rect_init.cpp",
     "cause": "held by population-3516; needs header state the unit does not have: #include \"shared/unknown_static_rect.hpp\""
    },
    {
@@ -35822,7 +35822,7 @@
     "entry": "00531f30",
     "bytes": 23,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_empty_rect_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_empty_rect_init.cpp",
     "cause": "frozen in another population's inventory pass (population-251)"
    },
    {
@@ -35830,7 +35830,7 @@
     "entry": "00531f50",
     "bytes": 40,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E2)"
    },
    {
@@ -35838,7 +35838,7 @@
     "entry": "00531f80",
     "bytes": 19,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_b_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E3)"
    },
    {
@@ -35846,7 +35846,7 @@
     "entry": "00531fa0",
     "bytes": 19,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_c_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E4)"
    },
    {
@@ -35854,7 +35854,7 @@
     "entry": "00531fc0",
     "bytes": 19,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E5)"
    },
    {
@@ -35862,7 +35862,7 @@
     "entry": "00531fe0",
     "bytes": 19,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E6)"
    },
    {
@@ -35870,7 +35870,7 @@
     "entry": "00532000",
     "bytes": 19,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E7)"
    },
    {
@@ -35878,7 +35878,7 @@
     "entry": "00532020",
     "bytes": 49,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_g_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E8)"
    },
    {
@@ -35886,7 +35886,7 @@
     "entry": "00532060",
     "bytes": 33,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_h_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E9)"
    },
    {
@@ -35894,7 +35894,7 @@
     "entry": "00532090",
     "bytes": 44,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_i_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E10)"
    },
    {
@@ -35902,7 +35902,7 @@
     "entry": "005320c0",
     "bytes": 39,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_j_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E11)"
    },
    {
@@ -35910,7 +35910,7 @@
     "entry": "005320f0",
     "bytes": 15,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_k_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E12)"
    },
    {
@@ -35918,7 +35918,7 @@
     "entry": "00532100",
     "bytes": 18,
     "population": "population-251",
-    "source": "src/recovered/header_statics/00531f30/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/keyboard/HeaderStatics_l_init.cpp",
     "cause": "held by population-251; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E13)"
    }
   ],
@@ -38870,7 +38870,7 @@
     "entry": "006f13d0",
     "bytes": 23,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_empty_rect_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_empty_rect_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): needs header state the unit does not have: #include \"shared/shape_file.hpp\"; #include \"shared/unknown_geometry.hpp\""
    },
    {
@@ -38878,7 +38878,7 @@
     "entry": "006f13f0",
     "bytes": 40,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38886,7 +38886,7 @@
     "entry": "006f1420",
     "bytes": 19,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_b_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38894,7 +38894,7 @@
     "entry": "006f1440",
     "bytes": 19,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_c_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38902,7 +38902,7 @@
     "entry": "006f1460",
     "bytes": 19,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38910,7 +38910,7 @@
     "entry": "006f1480",
     "bytes": 19,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38918,7 +38918,7 @@
     "entry": "006f14a0",
     "bytes": 19,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38926,7 +38926,7 @@
     "entry": "006f14c0",
     "bytes": 49,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_g_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38934,7 +38934,7 @@
     "entry": "006f1500",
     "bytes": 33,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_h_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38942,7 +38942,7 @@
     "entry": "006f1530",
     "bytes": 44,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_i_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38950,7 +38950,7 @@
     "entry": "006f1560",
     "bytes": 39,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_j_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38958,7 +38958,7 @@
     "entry": "006f1590",
     "bytes": 15,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_k_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38966,7 +38966,7 @@
     "entry": "006f15a0",
     "bytes": 18,
     "population": "population-369",
-    "source": "src/recovered/header_statics/006f13d0/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel/HeaderStatics_l_init.cpp",
     "cause": "held by population-369; not joined (.CRT$XCU xcu-exclusion): comment-only: its emitter (population population-369) does not join"
    },
    {
@@ -38974,7 +38974,7 @@
     "entry": "006f1810",
     "bytes": 23,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_empty_rect_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_empty_rect_init.cpp",
     "cause": "frozen in another population's inventory pass (population-370)"
    }
   ],
@@ -43033,7 +43033,7 @@
     "entry": "006f1830",
     "bytes": 40,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_diagonal_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_diagonal_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43041,7 +43041,7 @@
     "entry": "006f1860",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_b_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_b_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43049,7 +43049,7 @@
     "entry": "006f1880",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_c_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_c_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43057,7 +43057,7 @@
     "entry": "006f18a0",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle45_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_angle45_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43065,7 +43065,7 @@
     "entry": "006f18c0",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle60_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_angle60_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43073,7 +43073,7 @@
     "entry": "006f18e0",
     "bytes": 19,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_angle90_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_angle90_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43081,7 +43081,7 @@
     "entry": "006f1900",
     "bytes": 49,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_g_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_g_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43089,7 +43089,7 @@
     "entry": "006f1940",
     "bytes": 33,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_h_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_h_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43097,7 +43097,7 @@
     "entry": "006f1970",
     "bytes": 44,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_i_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_i_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43105,7 +43105,7 @@
     "entry": "006f19a0",
     "bytes": 39,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_j_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_j_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43113,7 +43113,7 @@
     "entry": "006f19d0",
     "bytes": 15,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_k_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_k_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
@@ -43121,7 +43121,7 @@
     "entry": "006f19e0",
     "bytes": 18,
     "population": "population-370",
-    "source": "src/recovered/header_statics/006f1810/HeaderStatics_l_init.cpp",
+    "source": "src/recovered/header_statics/txtlabel2/HeaderStatics_l_init.cpp",
     "cause": "held by population-370; not joined (.CRT$XCU single): comment-only: its emitter (population population-370) does not join"
    },
    {
