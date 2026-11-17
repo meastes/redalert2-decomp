@@ -67178,5 +67178,174 @@
    }
   ],
   "references": {}
+ },
+ "fuse": {
+  "core": [
+   "004cedf0",
+   "004cefa0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/fuse.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004cec20",
+   "004cefa0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/fuse.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004cec20",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cec50",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cec70",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cec90",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cecb0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cecd0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cecf0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004ced30",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004ced60",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004ced90",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cedc0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cedd0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cedf0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "??0FuseClass@@QAE@XZ",
+    "main_symbol": "?get@Leaf_4cedf0@@QAEIXZ",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004cee20",
+    "body": 188,
+    "padding": 4,
+    "symbol": "?Arm_Fuse@FuseClass@@QAEXABVCoord@@0HH@Z",
+    "main_symbol": "?Initialize_004cee20@UnknownBulletData@@QAEXABUCoordStruct@@0HH@Z",
+    "main_source": "src/recovered/fuse.cpp"
+   },
+   {
+    "entry": "004ceee0",
+    "body": 189,
+    "padding": 3,
+    "symbol": "?Fuse_Checkup@FuseClass@@QAE?AW4FuseResultType@@ABVCoord@@@Z",
+    "main_symbol": "?Proximity_004ceee0@UnknownBulletData@@QAEHABUCoordStruct@@@Z",
+    "main_source": "src/recovered/fuse.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00865fc8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00865fb0",
+   "_CELL_LEPTON_DIAG": "00865f88",
+   "_CELL_NONE": "00865f80",
+   "_CELL_SLOPE_ANGLE": "00865f98",
+   "_COORD_NONE": "00865fa0",
+   "_ISO_TILE_SIZE": "007a1818",
+   "_LEPTONS_PER_PIXEL": "00865fd0",
+   "_LEVEL_LEPTON_H": "00865fd8",
+   "_ONE_RAD": "007a1820",
+   "_PIXELS_PER_LEPTON": "00865fc0",
+   "_RAD_45": "00865fb8",
+   "_RAD_60": "00865f90",
+   "_RAD_90": "00865f78"
+  }
  }
 }

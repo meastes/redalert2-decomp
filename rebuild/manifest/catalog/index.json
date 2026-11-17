@@ -2892,7 +2892,9 @@
     "rebuild-lcwstraw",
     "population-92",
     "rebuild-lcwpipe",
-    "population-91"
+    "population-91",
+    "rebuild-fuse",
+    "population-3587"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2954,6 +2956,7 @@
     ["rebuild-field", 11],
     ["rebuild-findpath", 14],
     ["rebuild-flasher", 1],
+    ["rebuild-fuse", 15],
     ["rebuild-gamedlg", 17],
     ["rebuild-gametime", 5],
     ["rebuild-gauge", 13],
@@ -3168,6 +3171,7 @@
     "population-3560": "378b0bd0ab2b8944d79c714ed4585d637e1ef484500f934bd8d9229961547ba5",
     "population-3576": "82f936b24ab1c31c623f67290b75b854190635f6a5855a6a8f27c5a21c74f6e7",
     "population-3582": "8d5024fc89eefb8f698ff5f33a503f7d5bf451cfdc50f2ba643638ebdbb1a7af",
+    "population-3587": "d7dab1b39f4326f9559a44015c9a24211622ceeee92a9f2e1b83ef57dc301d99",
     "population-3595": "fd69b4fac030326ea38d05b8fb85ac523b212502075bde9c53487e16b9a21e15",
     "population-3596": "eac52d1467461b728f250f0b54a05b097023da107c372a9dacc8ecf8f9f116c1",
     "population-3624": "e93fd6f0170cfa17f678ef45e9cc0506f1360b056b7f8562b4eb469118a6114c",
@@ -3337,6 +3341,7 @@
     "rebuild-findpath": "91a709c66b24776ecd1d725f0d43e9cb9338aa042c22993088d0f5ee3ac622ff",
     "rebuild-firewall": "f223186428c35a12d2e99f76efd0f9bde4e397aee3ec217712751c5ea5bd6af4",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
+    "rebuild-fuse": "5d104ce0e15eb66d9cc3108f17958d09772dd57d334f13912f02d47018fab3b7",
     "rebuild-gamedlg": "6c9de2ad3cf870835053a41a942089a61af608c83153e616ea9c168e1f05e451",
     "rebuild-gametime": "e619d2eea3aa97d1f77708336c6be28994b4530b7c1ac66428c25c1efd73eb02",
     "rebuild-gauge": "598834e7a3409add1969534d84ec41c076ad19795fb3faa49ce1fb8b273cb8cd",
