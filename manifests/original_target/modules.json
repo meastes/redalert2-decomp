@@ -1611,7 +1611,7 @@
     "entry": "004f8ae0",
     "bytes": 147,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_004f8ae0.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004f8ae0.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    },
    {
@@ -1627,7 +1627,7 @@
     "entry": "004f8d20",
     "bytes": 71,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_004f8d20.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004f8d20.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    },
    {
@@ -3272,7 +3272,7 @@
     "entry": "006cd6e0",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/006cd6e0.cpp",
+    "source": "src/recovered/awaiting_join/member_views/006cd6e0.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (13 bytes differ)"
    },
    {
@@ -4305,7 +4305,7 @@
     "entry": "00768260",
     "bytes": 34,
     "population": "population-3996",
-    "source": "src/recovered/unowned/unknown_list_get_00768260.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/unknown_list_get_00768260.cpp",
     "cause": "held by population-3996; not joined: the unit's option set is not evidenced against /O2 /Ob2 /G5 /Gy /GR (all 385 unit rows reproduce under it too)"
    },
    {
@@ -4556,7 +4556,7 @@
     "entry": "005eac10",
     "bytes": 1,
     "population": "population-4352",
-    "source": "src/recovered/005eac10.cpp",
+    "source": "src/recovered/awaiting_join/member_views/005eac10.cpp",
     "cause": "held by population-4352; not joined: differs under the unit's state (Function symbol ambiguous/missing: ?get@Leaf_5eac10@@)"
    },
    {
@@ -4564,7 +4564,7 @@
     "entry": "005eac20",
     "bytes": 1,
     "population": "population-4352",
-    "source": "src/recovered/005eac20.cpp",
+    "source": "src/recovered/awaiting_join/member_views/005eac20.cpp",
     "cause": "held by population-4352; not joined: differs under the unit's state (Function symbol ambiguous/missing: ?get@Leaf_5eac20@@)"
    },
    {
@@ -4612,7 +4612,7 @@
     "entry": "00600350",
     "bytes": 115,
     "population": "population-2786",
-    "source": "src/recovered/unowned/UnknownListOwner_Release_00600350.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/UnknownListOwner_Release_00600350.cpp",
     "cause": "frozen in another population's inventory pass (population-2786)"
    },
    {
@@ -4772,7 +4772,7 @@
     "entry": "00602510",
     "bytes": 138,
     "population": "population-2786",
-    "source": "src/recovered/unowned/UnknownListOwner_Release_00602510.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/UnknownListOwner_Release_00602510.cpp",
     "cause": "frozen in another population's inventory pass (population-2786)"
    }
   ],
@@ -5647,7 +5647,7 @@
     "entry": "0058e170",
     "bytes": 93,
     "population": "population-28",
-    "source": "src/recovered/word_storage/InitializeWordStorage_0058e170.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/InitializeWordStorage_0058e170.cpp",
     "cause": "frozen in another population's inventory pass (population-28)"
    },
    {
@@ -5831,7 +5831,7 @@
     "entry": "0058eff0",
     "bytes": 80,
     "population": "population-19",
-    "source": "src/recovered/0058eff0.cpp",
+    "source": "src/recovered/awaiting_join/member_views/0058eff0.cpp",
     "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
@@ -5847,7 +5847,7 @@
     "entry": "0058f260",
     "bytes": 112,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_0058f260.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0058f260.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    },
    {
@@ -17230,7 +17230,7 @@
     "entry": "0042b620",
     "bytes": 73,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_0042b620.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0042b620.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    }
   ],
@@ -18020,7 +18020,7 @@
     "entry": "006824f0",
     "bytes": 45,
     "population": "population-03",
-    "source": "src/recovered/classes/DisplayClass/006824f0.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/DisplayClass_006824f0.cpp",
     "cause": "held by population-03; not joined: differs under the unit's state (12 bytes differ)"
    },
    {
@@ -18028,7 +18028,7 @@
     "entry": "00682580",
     "bytes": 117,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_00682580.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_00682580.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    }
   ],
@@ -18354,7 +18354,7 @@
     "entry": "00672830",
     "bytes": 71,
     "population": "population-2717",
-    "source": "src/recovered/unowned/unknown_save_block_a3d2b0_00672830.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/unknown_save_block_a3d2b0_00672830.cpp",
     "cause": "frozen in another population's inventory pass (population-2717)"
    },
    {
@@ -18362,7 +18362,7 @@
     "entry": "00672880",
     "bytes": 80,
     "population": "population-2717",
-    "source": "src/recovered/unowned/unknown_load_block_a3d2b0_00672880.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/unknown_load_block_a3d2b0_00672880.cpp",
     "cause": "frozen in another population's inventory pass (population-2717)"
    },
    {
@@ -19105,7 +19105,7 @@
     "entry": "00413770",
     "bytes": 54,
     "population": "population-37",
-    "source": "src/recovered/coordinates/CopyDiv256PairAsSignedWords_00413770.cpp",
+    "source": "src/recovered/awaiting_join/member_views/CopyDiv256PairAsSignedWords_00413770.cpp",
     "cause": "frozen in another population's inventory pass (population-37)"
    }
   ],
@@ -20972,7 +20972,7 @@
     "entry": "007320b0",
     "bytes": 13,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_set_name_007320b0.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/unknown_set_name_007320b0.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -22953,7 +22953,7 @@
     "entry": "0042ce60",
     "bytes": 117,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_0042ce60.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0042ce60.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    },
    {
@@ -22961,7 +22961,7 @@
     "entry": "0042d430",
     "bytes": 112,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_0042d430.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0042d430.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    },
    {
@@ -24694,7 +24694,7 @@
     "entry": "006051f0",
     "bytes": 148,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_006051f0.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_006051f0.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    }
   ],
@@ -24775,7 +24775,7 @@
     "entry": "0069ed20",
     "bytes": 13,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_add_ref_member_0069ed20.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/unknown_add_ref_member_0069ed20.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -24971,7 +24971,7 @@
     "entry": "004c2520",
     "bytes": 144,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_004c2520.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004c2520.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    }
   ],
@@ -25148,7 +25148,7 @@
     "entry": "0072a6d0",
     "bytes": 69,
     "population": "population-1648",
-    "source": "src/recovered/unowned/UnknownToggle_Set_Unknown_74_0072a6d0.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/UnknownToggle_Set_Unknown_74_0072a6d0.cpp",
     "cause": "held by population-1648; not joined: does not compile in the unit: accepted.cpp(530) : error C2011: 'MSEngine' : 'class' type redefinition"
    },
    {
@@ -25156,7 +25156,7 @@
     "entry": "0072a720",
     "bytes": 69,
     "population": "population-1648",
-    "source": "src/recovered/unowned/UnknownToggle_Set_Unknown_68_0072a720.cpp",
+    "source": "src/recovered/awaiting_join/nested_class_members/UnknownToggle_Set_Unknown_68_0072a720.cpp",
     "cause": "held by population-1648; not joined: does not compile in the unit: accepted.cpp(568) : error C2011: 'UnknownShape_72a6d0' : 'class' type redefinition"
    },
    {
@@ -27357,7 +27357,7 @@
     "entry": "006a17b0",
     "bytes": 15,
     "population": "population-02",
-    "source": "src/recovered/006a17b0.cpp",
+    "source": "src/recovered/awaiting_join/member_views/006a17b0.cpp",
     "cause": "held by population-02; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
@@ -33468,7 +33468,7 @@
     "entry": "00621fa0",
     "bytes": 148,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_00621fa0.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_00621fa0.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    }
   ],
@@ -33600,7 +33600,7 @@
     "entry": "0059ffe0",
     "bytes": 117,
     "population": "population-36",
-    "source": "src/recovered/containers/ConstructArrayStorageExtension_0059ffe0.cpp",
+    "source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0059ffe0.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
    }
   ],
@@ -35435,7 +35435,7 @@
     "entry": "0040d120",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/DisplayClass/0040d120.cpp",
+    "source": "src/recovered/awaiting_join/member_views/DisplayClass_0040d120.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (13 bytes differ)"
    }
   ],

@@ -1,5 +1,5 @@
 {
- "note": "Address-named source files that keep their address, each with its reason (src/recovered/unidentified/ holds the files with no evidenced name, README there; docs/DECISIONS.md address-free file names; lane CN). tools/original_target/cleanup_census.py does not read this list.",
+ "note": "Address-named source files that keep their address, each with its reason (src/recovered/unidentified/ holds the files with no evidenced name and src/recovered/awaiting_join/ the evidenced views waiting on a join, layout or population policy, README in each; docs/DECISIONS.md address-free file names; lane CN). tools/original_target/cleanup_census.py does not read this list.",
  "files": [
   {
    "file": "src/recovered/unidentified/uncalled_copies/0056d620.cpp",
@@ -122,51 +122,51 @@
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/unowned/UnknownListOwner_Release_00600350.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/UnknownListOwner_Release_00600350.cpp",
    "reason": "the original OwnerDraw::WinData destructor (mischa85 names.csv); the placeholder class UnknownListOwner_00600350 carries an address until the nested OwnerDraw::WinData layout lands"
   },
   {
-   "file": "src/recovered/unowned/UnknownListOwner_Release_00602510.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/UnknownListOwner_Release_00602510.cpp",
    "reason": "a deleting release of an OwnerDraw::WinData-like owner (no evidenced name); its placeholder class carries an address until the nested OwnerDraw layout lands"
   },
   {
-   "file": "src/recovered/unowned/UnknownToggle_Set_Unknown_68_0072a720.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/UnknownToggle_Set_Unknown_68_0072a720.cpp",
    "reason": "member of the original nested class WorldDominationTour::Map (Set_Back_Down, mischa85 names.csv); the placeholder class UnknownToggle_72a6d0 carries an address until that nested layout lands"
   },
   {
-   "file": "src/recovered/unowned/UnknownToggle_Set_Unknown_74_0072a6d0.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/UnknownToggle_Set_Unknown_74_0072a6d0.cpp",
    "reason": "member of the original nested class WorldDominationTour::Map (Set_Back_Hot, mischa85 names.csv); the placeholder class UnknownToggle_72a6d0 carries an address until that nested layout lands"
   },
   {
-   "file": "src/recovered/unowned/unknown_add_ref_member_0069ed20.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/unknown_add_ref_member_0069ed20.cpp",
    "reason": "a _com_ptr_t<ILocomotion>::_AddRef instance (ra2-decomp twin); the placeholder class carries an address until the template instance is spelled"
   },
   {
-   "file": "src/recovered/unowned/unknown_list_get_00768260.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/unknown_list_get_00768260.cpp",
    "reason": "an ArrayList<int>::get instance (ra2-decomp twin); the placeholder class carries an address until the template instance is spelled"
   },
   {
-   "file": "src/recovered/unowned/unknown_load_block_a3d2b0_00672880.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/unknown_load_block_a3d2b0_00672880.cpp",
    "reason": "GameOptionsType::Load (mischa85 names.csv); kept under the placeholder UnknownBlock_a3d2b0: the port's save layer keys object layouts by class name and the shared lobby.hpp GameOptionsType has no fields yet (renaming broke ctest native-original-save-write)"
   },
   {
-   "file": "src/recovered/unowned/unknown_save_block_a3d2b0_00672830.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/unknown_save_block_a3d2b0_00672830.cpp",
    "reason": "GameOptionsType::Save (mischa85 names.csv); kept under the placeholder UnknownBlock_a3d2b0 for the same reason as its Load"
   },
   {
-   "file": "src/recovered/unowned/unknown_set_name_007320b0.cpp",
+   "file": "src/recovered/awaiting_join/nested_class_members/unknown_set_name_007320b0.cpp",
    "reason": "member of the original nested class WorldDominationTour::Voices::Group (Set_Name, mischa85 names.csv); the placeholder class UnknownNamed_007320b0 carries an address until that nested layout lands"
   },
   {
-   "file": "src/recovered/classes/RawFileClass/00401940.cpp",
+   "file": "src/recovered/awaiting_join/member_views/RawFileClass_00401940.cpp",
    "reason": "view of ?File_Name@RawFileClass@@UBEPBDXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_SubzoneConnectionStruct/0040b230.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_SubzoneConnectionStruct_0040b230.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_TechnoClass_ptr/0040bbc0.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_TechnoClass_ptr_0040bbc0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVTechnoClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
@@ -174,39 +174,39 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/LayerClass/0040cb00.cpp",
+   "file": "src/recovered/awaiting_join/member_views/LayerClass_0040cb00.cpp",
    "reason": "view of ?unknown_slot9@LayerClass@@UAEXXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_ObjectClass_ptr/0040ce20.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_ObjectClass_ptr_0040ce20.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVObjectClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DisplayClass/0040d120.cpp",
+   "file": "src/recovered/awaiting_join/member_views/DisplayClass_0040d120.cpp",
    "reason": "view of ?unknown_slot43@DisplayClass@@UAEXXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/classes/MouseClass/0040d150.cpp",
+   "file": "src/recovered/awaiting_join/member_views/MouseClass_0040d150.cpp",
    "reason": "view of ?unknown_slot40@MouseClass@@UAEHXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/0040d1d0.cpp",
+   "file": "src/recovered/awaiting_join/member_views/0040d1d0.cpp",
    "reason": "view of ??1?$CDTimerClass@VFrameTimerClass@@@@QAE@XZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_ScriptClass_ptr/0040e8d0.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_ScriptClass_ptr_0040e8d0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVScriptClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_ScriptClass_ptr/0040e920.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_ScriptClass_ptr_0040e920.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVScriptClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/0040ef80.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_VoxelAnimClass_ptr_0040ef80.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVVoxelAnimClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_VoxelAnimClass_ptr/0040efd0.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_VoxelAnimClass_ptr_0040efd0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVVoxelAnimClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
@@ -226,11 +226,11 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/0040fc30.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_WeaponTypeClass_ptr_0040fc30.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVWeaponTypeClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_WeaponTypeClass_ptr/0040fc80.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_WeaponTypeClass_ptr_0040fc80.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVWeaponTypeClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
@@ -242,7 +242,7 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/coordinates/CopyDiv256PairAsSignedWords_00413770.cpp",
+   "file": "src/recovered/awaiting_join/member_views/CopyDiv256PairAsSignedWords_00413770.cpp",
    "reason": "view of ?As_Cell@CoordStruct@@QBE?AVCell@@XZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
@@ -250,15 +250,15 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_0042b620.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0042b620.cpp",
    "reason": "constructor view of ??0?$VectorClass@G@@QAE@IPBG@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_0042ce60.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0042ce60.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@VCell@@@@QAE@IPBV1@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_0042d430.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0042d430.cpp",
    "reason": "constructor view of ??0?$VectorClass@VBaseNodeClass@@@@QAE@IPBVBaseNodeClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
@@ -266,11 +266,11 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/VectorClass_CaptureManagerClass_ptr/004686d0.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_CaptureManagerClass_ptr_004686d0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_CaptureManagerClass_ptr/00468720.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_CaptureManagerClass_ptr_00468720.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
@@ -294,15 +294,15 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/VectorClass_EgoClass_ptr/004b45f0.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_EgoClass_ptr_004b45f0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVEgoClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_EgoClass_ptr/004b4640.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_EgoClass_ptr_004b4640.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVEgoClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/004b8960.cpp",
+   "file": "src/recovered/awaiting_join/member_views/004b8960.cpp",
    "reason": "view of __purecall (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
@@ -314,15 +314,15 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_004c2520.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004c2520.cpp",
    "reason": "constructor view of ??0?$VectorClass@UDrawRecord@FoggedObjectClass@@@@QAE@IPBUDrawRecord@FoggedObjectClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_004f8ae0.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004f8ae0.cpp",
    "reason": "constructor view of ??0?$VectorClass@UAngerStruct@@@@QAE@IPBUAngerStruct@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_004f8d20.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004f8d20.cpp",
    "reason": "constructor view of ??0?$VectorClass@_N@@QAE@IPB_N@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
@@ -330,7 +330,7 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00522e80.cpp",
+   "file": "src/recovered/awaiting_join/member_views/00522e80.cpp",
    "reason": "view of ?Get_Input_Record_Mode@@YAHXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
@@ -358,19 +358,19 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/word_storage/InitializeWordStorage_0058e170.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/InitializeWordStorage_0058e170.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE@IPBQAVBuildingTypeClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/0058eff0.cpp",
+   "file": "src/recovered/awaiting_join/member_views/0058eff0.cpp",
    "reason": "view of ?Add@?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE_NABQAVBuildingTypeClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_0058f260.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0058f260.cpp",
    "reason": "constructor view of ??0?$VectorClass@VRect@@@@QAE@IPBVRect@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_0059ffe0.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_0059ffe0.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@U?$HashObject@II@@@@QAE@IPBU?$HashObject@II@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
@@ -378,19 +378,19 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/VectorClass_HWND___ptr/005b6870.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_HWND___ptr_005b6870.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAUHWND__@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_HWND___ptr/005b68c0.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_HWND___ptr_005b68c0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAUHWND__@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_AcceleratorTracker/005b6910.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/VectorClass_AcceleratorTracker_005b6910.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@UAcceleratorTracker@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_AcceleratorTracker/005b6960.cpp",
+   "file": "src/recovered/awaiting_join/deleting_destructors/DynamicVectorClass_AcceleratorTracker_005b6960.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@UAcceleratorTracker@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
@@ -398,15 +398,15 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/005eac10.cpp",
+   "file": "src/recovered/awaiting_join/member_views/005eac10.cpp",
    "reason": "view of ?Unknown_005EAC10@@YIXXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/005eac20.cpp",
+   "file": "src/recovered/awaiting_join/member_views/005eac20.cpp",
    "reason": "view of ?Unknown_005EAC20@@YAXXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_006051f0.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_006051f0.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@VHSVClass@@@@QAE@IPBVHSVClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
@@ -414,7 +414,7 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_00621fa0.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_00621fa0.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@VRGBClass@@@@QAE@IPBVRGBClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
@@ -430,11 +430,11 @@
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/DisplayClass/006824f0.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/DisplayClass_006824f0.cpp",
    "reason": "constructor view of ??0DisplayClass@@QAE@ABVNoInitClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/containers/ConstructArrayStorageExtension_00682580.cpp",
+   "file": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_00682580.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@UPoint2D@@@@QAE@IPBUPoint2D@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
@@ -442,7 +442,7 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/006a17b0.cpp",
+   "file": "src/recovered/awaiting_join/member_views/006a17b0.cpp",
    "reason": "view of ?Unknown_006A17B0@TabClass@@QAEXXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
@@ -450,7 +450,7 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/006cd6e0.cpp",
+   "file": "src/recovered/awaiting_join/member_views/006cd6e0.cpp",
    "reason": "view of ?unknown_slot195@TechnoClass@@UAE_NXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {

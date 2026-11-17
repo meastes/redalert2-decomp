@@ -173,8 +173,11 @@ class Census(unittest.TestCase):
         inputs['tree'].append('src/recovered/unidentified/seed_views/0040bc60.cpp')
         result = cleanup_census.census(inputs, read, dict(tibsun=set(), mischa85=set()), file_backed_non_code=1000)
         self.assertEqual(result['address_named']['unidentified'], 1)
-        self.assertIn('2 files, 1 directories; 1 of the files in src/recovered/unidentified/, 1 elsewhere',
-                      cleanup_census.block(result).splitlines()[5])
+        inputs['tree'].append('src/recovered/awaiting_join/member_views/0040d1d0.cpp')
+        result = cleanup_census.census(inputs, read, dict(tibsun=set(), mischa85=set()), file_backed_non_code=1000)
+        self.assertEqual(result['address_named']['awaiting_join'], 1)
+        self.assertIn('3 files, 1 directories; 1 of the files in src/recovered/unidentified/, '
+                      '1 in src/recovered/awaiting_join/, 1 elsewhere', cleanup_census.block(result).splitlines()[5])
 
     def test_clean_unit_without_counterpart_allows_placeholders(self):
         inputs, read = self.inputs()
