@@ -5884,5 +5884,151 @@
    }
   ],
   "references": {}
+ },
+ "vqalib_drawer": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_drawer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00777870",
+   "00778450"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_drawer.cpp, matched, without gaps; ?UnVQ_Nop@@YAXPAE00KKK@Z not placed; ?PageFlip_Nop@@YIJPAU_VQAHandle@@@Z not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00777870",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?VQA_ResetLastFrameNum@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?VQA_ResetLastFrameNum@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00777880",
+    "body": 447,
+    "padding": 1,
+    "symbol": "?VQA_Configure_Drawer@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?VQA_Configure_Drawer@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00777a40",
+    "body": 269,
+    "padding": 3,
+    "symbol": "?VQA_DispatchFrameChunks@@YIXPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_DispatchFrameChunks@@YIXPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00777b50",
+    "body": 243,
+    "padding": 13,
+    "symbol": "?VQA_UnVQFrame@@YIXPAU_VQAHandleP@@PAU_VQAFrameNode@@@Z",
+    "main_symbol": "?VQA_UnVQFrame@@YIXPAUVQAHandleP@@PAUVQAFrameNode@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00777c50",
+    "body": 57,
+    "padding": 7,
+    "symbol": "?DrawFrame_MCGA@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?DrawFrame_MCGA@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00777c90",
+    "body": 921,
+    "padding": 7,
+    "symbol": "?Select_Frame@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Select_Frame@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00778030",
+    "body": 436,
+    "padding": 12,
+    "symbol": "?VQA_ComputeDesiredFrame@@YIJPAU_VQAHandleP@@PAU_VQAConfig@@PAU_VQADrawer@@PAU_VQAFrameNode@@K@Z",
+    "main_symbol": "?VQA_ComputeDesiredFrame@@YIJPAUVQAHandleP@@PAUVQAConfig@@PAUVQADrawer@@PAUVQAFrameNode@@K@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "007781f0",
+    "body": 203,
+    "padding": 5,
+    "symbol": "?Prepare_Frame@@YIXPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Prepare_Frame@@YIXPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "007782c0",
+    "body": 138,
+    "padding": 6,
+    "symbol": "?PageFlip_MCGA@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?PageFlip_MCGA@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00778350",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?DrawFrame_MCGABuf@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?DrawFrame_MCGABuf@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "007783a0",
+    "body": 129,
+    "padding": 15,
+    "symbol": "?PageFlip_MCGABuf@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?PageFlip_MCGABuf@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_drawer.cpp"
+   },
+   {
+    "entry": "00778430",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?UnVQ_Nop@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ_Nop@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib/drawer/UnVQ_Nop.cpp"
+   },
+   {
+    "entry": "00778440",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?PageFlip_Nop@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?PageFlip_Nop@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib/drawer/PageFlip_Nop.cpp"
+   }
+  ],
+  "references": {},
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00777c90",
+    "status": "non_exact",
+    "best_differing": 887,
+    "draft": "build/class-work/codex2/parked-vqalib_drawer/drawer.cpp",
+    "result": "build/class-work/codex2/parked-vqalib_drawer/drawer.json",
+    "guard": "#if 0",
+    "note": "Seed/layout only; byte layout and register lifetimes differ; calibration not used"
+   }
+  ]
  }
 }
