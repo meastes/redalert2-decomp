@@ -5390,5 +5390,67 @@
    }
   ],
   "references": {}
+ },
+ "buffer": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/buffer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00438470",
+   "00438500"
+  ],
+  "mischa85": "tibsun: functions compiled from src/buffer.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00438470",
+    "body": 51,
+    "padding": 13,
+    "symbol": "??0BufferClass@@QAE@PAXH@Z",
+    "main_symbol": "??0BufferClass@@QAE@PAXH@Z",
+    "main_source": "src/recovered/buffer.cpp"
+   },
+   {
+    "entry": "004384b0",
+    "body": 31,
+    "padding": 1,
+    "symbol": "??0BufferClass@@QAE@H@Z",
+    "main_symbol": "??0BufferClass@@QAE@H@Z",
+    "main_source": "src/recovered/buffer.cpp"
+   },
+   {
+    "entry": "004384d0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "??0BufferClass@@QAE@XZ",
+    "main_symbol": "??0BufferClass@@QAE@XZ",
+    "main_source": "src/recovered/buffer.cpp"
+   },
+   {
+    "entry": "004384e0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "??1BufferClass@@QAE@XZ",
+    "main_symbol": "??1BufferClass@@QAE@XZ",
+    "main_source": "src/recovered/buffer.cpp"
+   }
+  ],
+  "references": {}
  }
 }
