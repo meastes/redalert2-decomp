@@ -5,6 +5,18 @@ audattr,004010a0,?AudioAttribsChanged@@YIHPAUAudioAttribs@@@Z,27,a,mischa85,yes,
 audattr,004010c0,?AudioAttribsApply@@YIXPAUAudioAttribs@@0@Z,164,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 audattr,00401170,?AudioAttribsUsed@@YIXPAUAudioAttribs@@@Z,28,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 audattr,00401190,?AudioAttribsCalcPitch@@YIHPAUAudioAttribs@@H@Z,29,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audcache,004019e0,?AudioCacheCreate@@YIPAUAudioCache@@PAVAudioIDXData@@HHH@Z,275,c,seed,edit,0.5,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401b00,?AudioCacheDestroy@@YIXPAUAudioCache@@@Z,172,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401bb0,?AudioCacheGetItem@@YIPAUAudioCacheItem@@PAUAudioCache@@H@Z,33,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401be0,?AudioCacheInvalidate@@YIXPAUAudioCache@@@Z,22,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401c00,?AudioCacheLoadItem@@YIPAUAudioCacheItem@@PAUAudioCache@@H@Z,738,c,seed,rematch,2.5,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401ef0,?AudioCacheFreeOldestItem@@YIHPAUAudioCache@@@Z,139,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401f80,?AudioCacheItemLock@@YIXPAUAudioCacheItem@@@Z,8,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401f90,?AudioCacheItemUnlock@@YIXPAUAudioCacheItem@@@Z,19,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401fb0,?AudioCacheItemInUse@@YIHPAUAudioCacheItem@@@Z,4,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00401fc0,?AudioCacheItemFree@@YIXPAUAudioCacheItem@@@Z,95,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00402020,?AudioCacheItemId@@YIHPAUAudioCacheItem@@@Z,4,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
+audcache,00402030,?AudioCacheItemSample@@YIPAUAudioSample@@PAUAudioCacheItem@@@Z,4,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
 audlists,004071f0,?ListInit@@YIXPAUListNode@@@Z,9,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 audlists,00407200,?ListNodeInit@@YIXPAUListNode@@@Z,13,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 audlists,00407210,?ListAddNodeSortAscending@@YIHPAUListNode@@0@Z,74,a,mischa85,yes,0.188,No address-suffixed names; calibration not used

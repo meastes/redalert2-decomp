@@ -5553,5 +5553,131 @@
    "__imp__timeGetTime@0": "0079a524",
    "_?time@?1??failsafeGetTime@@YI_KXZ@4_KC": "007ccde8"
   }
+ },
+ "audcache": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/audcache.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004019e0",
+   "00402040"
+  ],
+  "mischa85": "source: functions compiled from src/audcache.cpp, matched, without gaps; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004019e0",
+    "body": 275,
+    "padding": 13,
+    "symbol": "?AudioCacheCreate@@YIPAUAudioCache@@PAVAudioIDXData@@HHH@Z",
+    "main_symbol": "?Audio_Bank_Create@@YIPAUAudioBank@@PAUAudioBag@@HHH@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401b00",
+    "body": 172,
+    "padding": 4,
+    "symbol": "?AudioCacheDestroy@@YIXPAUAudioCache@@@Z",
+    "main_symbol": "?Audio_Bank_Destroy@@YIXPAUAudioBank@@@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401bb0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?AudioCacheGetItem@@YIPAUAudioCacheItem@@PAUAudioCache@@H@Z",
+    "main_symbol": "?Audio_Bank_Find@@YIPAUAudioBankEntry@@PAUAudioBank@@H@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401be0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?AudioCacheInvalidate@@YIXPAUAudioCache@@@Z",
+    "main_symbol": "?AudioCacheInvalidate@@YIXH@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401c00",
+    "body": 738,
+    "padding": 14,
+    "symbol": "?AudioCacheLoadItem@@YIPAUAudioCacheItem@@PAUAudioCache@@H@Z",
+    "main_symbol": "?Audio_Bank_Load@@YIPAUAudioBankEntry@@PAUAudioBank@@H@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401ef0",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?AudioCacheFreeOldestItem@@YIHPAUAudioCache@@@Z",
+    "main_symbol": "?Audio_Bank_Evict@@YIHPAUAudioBank@@@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401f80",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AudioCacheItemLock@@YIXPAUAudioCacheItem@@@Z",
+    "main_symbol": "?Enter@AudioCountedList@@QAIXXZ",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401f90",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?AudioCacheItemUnlock@@YIXPAUAudioCacheItem@@@Z",
+    "main_symbol": "?Leave@AudioCountedList@@QAIXXZ",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401fb0",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioCacheItemInUse@@YIHPAUAudioCacheItem@@@Z",
+    "main_symbol": "?AudioCacheItemInUse@@YIIH@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00401fc0",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?AudioCacheItemFree@@YIXPAUAudioCacheItem@@@Z",
+    "main_symbol": "?Audio_Bank_Entry_Destroy@@YIXPAUAudioBankEntry@@@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00402020",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioCacheItemId@@YIHPAUAudioCacheItem@@@Z",
+    "main_symbol": "?AudioCacheItemId@@YIIH@Z",
+    "main_source": "src/recovered/audcache.cpp"
+   },
+   {
+    "entry": "00402030",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioCacheItemSample@@YIPAUAudioSample@@PAUAudioCacheItem@@@Z",
+    "main_symbol": "?Get_Source@AudioBankEntry@@QAIPAUAudioSource@@XZ",
+    "main_source": "src/recovered/audcache.cpp"
+   }
+  ],
+  "references": {}
  }
 }
