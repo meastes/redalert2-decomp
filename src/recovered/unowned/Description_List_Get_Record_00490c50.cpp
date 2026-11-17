@@ -9,7 +9,7 @@
 // @ref ??_7?$VectorClass@PAD@@6B@=0079e57c
 // @ref ??1INIClass@@UAE@XZ=0050b8d0
 
-bool UnknownDescriptionList_00490E00::Get_Record_00490C50(int index, UnknownDescriptionRecord_00490E00 **record)
+bool CoopCampListClass::Get_Record(int index, CoopCampEntry **record)
 {
     if (index >= 0 && index < Count) {
         *record = &Entries[index];
