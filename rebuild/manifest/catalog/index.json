@@ -2869,7 +2869,9 @@
     "population-995",
     "population-998",
     "rebuild-mstimer",
-    "population-4449"
+    "population-4449",
+    "rebuild-gametime",
+    "population-3766"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2930,6 +2932,7 @@
     ["rebuild-findpath", 14],
     ["rebuild-flasher", 1],
     ["rebuild-gamedlg", 17],
+    ["rebuild-gametime", 5],
     ["rebuild-gauge", 13],
     ["rebuild-getcd", 2],
     ["rebuild-grphmenu2", 6],
@@ -3159,6 +3162,7 @@
     "population-3739": "eb0ef15ba2ab68ab51e3ac3ef04428de7bb542ed5d5f32efa1194ce53e8af969",
     "population-3751": "ad69a1e849f1606981f2e59028a14ddd05430134b629cee17808a65fb424dc32",
     "population-3761": "6afbd9c8d6deaa9dfa1b84f123b6a4edc95b474ea4a01e7d99753e4c463ba8dc",
+    "population-3766": "83624acb42e50965c5d4b2b2fe4ffcfac45da13beb72c45d34bd75698a5691c4",
     "population-3772": "6e59fe55255a31d606b03ecc30a4a8c31d33ddab564d6f202172f763553676b6",
     "population-3808": "e5aa66c9f42083f77cc72d04c628b2d35f5bdb0220f8df256263582cb6dff9c2",
     "population-3817": "dc324447fe269658b264335cf0f698d7868966c23c9ecf07be53b340297b42f1",
@@ -3290,6 +3294,7 @@
     "rebuild-firewall": "f223186428c35a12d2e99f76efd0f9bde4e397aee3ec217712751c5ea5bd6af4",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
     "rebuild-gamedlg": "6c9de2ad3cf870835053a41a942089a61af608c83153e616ea9c168e1f05e451",
+    "rebuild-gametime": "e619d2eea3aa97d1f77708336c6be28994b4530b7c1ac66428c25c1efd73eb02",
     "rebuild-gauge": "598834e7a3409add1969534d84ec41c076ad19795fb3faa49ce1fb8b273cb8cd",
     "rebuild-getcd": "e6cb483e2ed5e1a8cac3b08a1ddd9dfb4ceab75981c484b8c0b521f7842deaa9",
     "rebuild-grphmenu2": "f30e74e80be0fa28a83ea761dd46b99d9a8c4d989a34aa9c304beab9775afdba",
