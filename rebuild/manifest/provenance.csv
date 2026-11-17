@@ -157,6 +157,13 @@ bar,0042ba10,?Outline@ProgressBarClass@@ABEXXZ,100,a,mischa85,yes,,
 bar,0042ba80,?Redraw@ProgressBarClass@@QBEXXZ,591,a,mischa85,yes,,
 base64,0042d520,?Base64_Encode@@YIHPBXHPAXH@Z,285,a,mischa85,yes,0.6,
 base64,0042d640,?Base64_Decode@@YIHPBXHPAXH@Z,304,a,mischa85,yes,0.6,
+bench,0042f0a0,_$E2,23,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
+bench,0042f0c0,??0Benchmark@@QAE@XZ,47,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
+bench,0042f0f0,?Reset@Benchmark@@QAEXXZ,12,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
+bench,0042f100,?Begin@Benchmark@@QAEX_N@Z,64,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
+bench,0042f140,?End@Benchmark@@QAEXXZ,90,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
+bench,0042f1a0,?Step@Benchmark@@QAEIXZ,58,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
+bench,0042f1e0,?Value@Benchmark@@QBEIXZ,21,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
 bfiofile,0042f200,??0BufferIOFileClass@@QAE@PBD@Z,225,a,mischa85,yes,,
 bfiofile,0042f2f0,??0BufferIOFileClass@@QAE@XZ,92,a,mischa85,yes,,
 bfiofile,0042f350,??1BufferIOFileClass@@UAE@XZ,64,a,mischa85,yes,,
