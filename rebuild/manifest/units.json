@@ -5842,5 +5842,51 @@
    }
   ],
   "references": {}
+ },
+ "crcpipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/crcpipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00494210",
+   "00494290"
+  ],
+  "mischa85": "tibsun: functions compiled from src/crcpipe.cpp, matched, without gaps; one object inferred from alphabetical link order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00494210",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?Put@CRCPipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@CRCPipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/crcpipe.cpp"
+   },
+   {
+    "entry": "00494240",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?Result@CRCPipe@@QBEHXZ",
+    "main_symbol": "?Result@CRCPipe@@QAEKXZ",
+    "main_source": "src/recovered/crcpipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
