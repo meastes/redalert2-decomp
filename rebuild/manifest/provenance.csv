@@ -16,6 +16,27 @@ _rtti,0040db60,?Name_From_RTTI@@YIPBDW4RTTIType@@@Z,36,a,mischa85,yes,,
 _rtti,0040db90,?RTTI_From_Name@@YI?AW4RTTIType@@PBD@Z,57,a,mischa85,yes,,
 _rtti,0040dbd0,?Dynamic_Cast@@YIPBVTechnoClass@@PBVAbstractClass@@@Z,67,a,mischa85,yes,,
 _rtti,0040dc20,?Dynamic_Cast@@YIPAVTechnoClass@@PAVAbstractClass@@@Z,67,a,mischa85,yes,,
+abstype,004103b0,_$E2,40,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,004103e0,_$E5,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410400,_$E8,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410420,_$E11,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410440,_$E14,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410460,_$E17,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410480,_$E20,49,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,004104c0,_$E23,33,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,004104f0,_$E26,44,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410520,_$E29,39,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410550,_$E32,15,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410560,_$E35,18,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410580,??0AbstractTypeClass@@QAE@PBD@Z,340,a,mischa85,yes,0.19,
+abstype,004106e0,??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z,86,b,main src/recovered/abstype.cpp load constructor reshaped to landed TStringID,edit,0.19,Preserves UINameLabel using NoInit and refetches UIName; C-string first-byte read matches old FixedString conversion
+abstype,00410740,??1AbstractTypeClass@@UAE@XZ,114,a,mischa85,yes,0.19,
+abstype,004107c0,??8AbstractTypeClass@@QBE_NPBD@Z,25,a,mischa85,yes,0.19,
+abstype,004107e0,?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z,292,a,mischa85,yes,0.19,
+abstype,00410910,?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z,71,a,mischa85,yes,0.19,
+abstype,00410960,?Compute_CRC@AbstractTypeClass@@UBEXAAVCRCEngine@@@Z,52,a,mischa85,yes,0.19,
+abstype,004109a0,?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z,3,a,mischa85,yes,0.19,Mapped the landed Init_Theater(TheaterType) method to frozen original row; enum and int argument are both 32 bits; exact complete body
+abstype,004109b0,??_GAbstractTypeClass@@UAEPAXI@Z,134,a,mischa85,yes,0.19,
 abuffer,00410a40,_$E2,23,a,mischa85,yes,,
 abuffer,00410a60,??0ABuffer@@QAE@V?$TRect@H@@@Z,214,a,mischa85,yes,,
 abuffer,00410b40,?Copy_To@ABuffer@@QAEXPAVSurface@@V?$TRect@H@@@Z,137,a,mischa85,yes,,
@@ -571,6 +592,12 @@ coord,00491620,_$E120,172,a,mischa85,yes,,
 coord,004916d0,_$E123,116,a,mischa85,yes,,
 coord,00491750,?Coord_Scatter@@YI?AVCoord@@ABV1@H_N@Z,289,a,mischa85,yes,,
 coord,00491880,?Adjacent_Coord_With_Height@@YI?AVCoord@@ABV1@W4FacingType@@@Z,111,a,mischa85,yes,,
+copyprotection,004918f0,?IsLauncherRunning@CopyProtection@@YI_NXZ,62,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491930,?NotifyLauncher@CopyProtection@@YI_NXZ,117,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,004919b0,?DispatchLauncherMessage@CopyProtection@@YIXPAUtagMSG@@@Z,88,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491a10,?CheckProtectedData@CopyProtection@@YI_NXZ,233,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491b00,?ShutDown@CopyProtection@@YIXXZ,101,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491b70,?CheckVersion@CopyProtection@@YI_NXZ,135,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
 counter,00491c00,??0CounterClass@@QAE@XZ,24,a,mischa85,yes,0.15,
 counter,00491c20,??1CounterClass@@UAE@XZ,45,a,mischa85,yes,0.15,
 counter,00491c50,?Increment@CounterClass@@QAEHH@Z,93,a,mischa85,yes,0.15,
@@ -2231,14 +2258,36 @@ serialed,0066dcf0,?Set_Init_String@SerialEdit@@AAEXXZ,100,a,mischa85,yes,,
 serialed,0066dd60,?Set_Custom_Port@SerialEdit@@AAEXHHPAD@Z,279,a,mischa85,yes,,
 serialed,0066de80,?Add_Init_String@SerialEdit@@AAEXXZ,348,a,mischa85,yes,,
 serialed,0066dfe0,?Delete_Init_String@SerialEdit@@AAEXXZ,180,a,mischa85,yes,,
-sha,00674bf0,?Process_Partial@SHAEngine@@AAEXAAPBXAAH@Z,147,a,mischa85,yes,0.22,
-sha,00674c90,?Hash@SHAEngine@@QAEXPBXH@Z,121,a,mischa85,yes,0.22,
-sha,00674d10,?Result@SHAEngine@@QBEHPAX@Z,333,a,mischa85,yes,0.22,
-sha,00674e60,?Process_Block@SHAEngine@@ABEXPBXAATSHADigest@1@@Z,405,a,mischa85,yes,0.22,
+sha,00674bf0,?Process_Partial@SHAEngine@@AAEXAAPBXAAH@Z,147,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
+sha,00674c90,?Hash@SHAEngine@@QAEXPBXH@Z,121,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
+sha,00674d10,?Result@SHAEngine@@QBEHPAX@Z,333,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
+sha,00674e60,?Process_Block@SHAEngine@@ABEXPBXAATSHADigest@1@@Z,405,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
 shapipe,00675380,?Put@SHAPipe@@UAEHPBXH@Z,38,a,mischa85,yes,0.46,
 shapipe,006753b0,?Result@SHAPipe@@QBEHPAX@Z,16,a,mischa85,yes,0.46,
 shastraw,006753c0,?Get@SHAStraw@@UAEHPAXH@Z,63,a,mischa85,yes,0.47,
 shastraw,00675400,?Result@SHAStraw@@QBEHPAX@Z,16,a,mischa85,yes,0.47,
+side,0067ac40,_$E2,40,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ac70,_$E5,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ac90,_$E8,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067acb0,_$E11,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067acd0,_$E14,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067acf0,_$E17,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ad10,_$E20,49,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ad50,_$E23,33,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ad80,_$E26,44,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067adb0,_$E29,39,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ade0,_$E32,15,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067adf0,_$E35,18,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ae10,??0SideClass@@QAE@PBD@Z,192,a,mischa85,yes,0.18,
+side,0067aed0,??1SideClass@@UAE@XZ,187,a,mischa85,yes,0.18,
+side,0067af90,?From_Name@SideClass@@SI?AW4SideType@@PBD@Z,61,a,mischa85,yes,0.18,
+side,0067afd0,?Compute_CRC@SideClass@@UBEXAAVCRCEngine@@@Z,33,a,mischa85,yes,0.18,
+side,0067b000,?GetClassID@SideClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,yes,0.18,
+side,0067b040,?Load@SideClass@@UAGJPAUIStream@@@Z,273,a,mischa85,yes,0.18,
+side,0067b160,?Save@SideClass@@UAGJPAUIStream@@H@Z,97,a,mischa85,yes,0.18,
+side,0067b1d0,?Fetch_Object_Size@SideClass@@UBEHXZ,6,a,mischa85,yes,0.18,Tiny method identity verified from original SideClass IPersistStream vtable slot; proof in side-tiny-vtable-proof.json
+side,0067b1e0,?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,yes,0.18,Tiny method identity verified from original SideClass IPersistStream vtable slot; proof in side-tiny-vtable-proof.json
+side,0067b1f0,??_GSideClass@@UAEPAXI@Z,207,a,mischa85,yes,0.18,
 slider,006846c0,_$E2,23,a,mischa85,yes,,
 slider,006846e0,??0SliderClass@@QAE@IHHHHH@Z,467,a,mischa85,yes,,
 slider,006848c0,??1SliderClass@@UAE@XZ,58,a,mischa85,yes,,
@@ -2353,6 +2402,35 @@ subtitle,0069b420,?Process@MovieSubtitles@@QAE_NK@Z,179,a,mischa85,yes,,
 subtitle,0069b4e0,?Reset@MovieSubtitles@@QAEXXZ,9,a,mischa85,yes,,
 subtitle,0069b4f0,?SetCallback@MovieSubtitles@@QAEXP6IXPAX@Z@Z,10,a,mischa85,yes,,
 subtitle,0069b500,?Draw_Sub_Title@MovieSubtitles@@QAEXPAVSubTitle@@@Z,378,a,mischa85,yes,,
+swizzle,0069f950,_$E4,115,a,mischa85,yes,0.1,
+swizzle,0069f9d0,_$E2,133,a,mischa85,yes,0.1,
+swizzle,0069fa60,??0SwizzleManagerClass@@QAE@XZ,79,a,mischa85,yes,0.1,
+swizzle,0069fab0,??1SwizzleManagerClass@@QAE@XZ,94,a,mischa85,yes,0.1,
+swizzle,0069fb10,?Reset@SwizzleManagerClass@@UAGJXZ,14,a,mischa85,yes,0.1,
+swizzle,0069fb20,?Swizzle@SwizzleManagerClass@@UAGJPAPAX@Z,118,a,mischa85,yes,0.1,
+swizzle,0069fba0,?Here_I_Am@SwizzleManagerClass@@UAGJJPAX@Z,89,a,mischa85,yes,0.1,
+swizzle,0069fc00,?ptr_compare_func@@YAHPBX0@Z,34,a,mischa85,yes,0.1,
+swizzle,0069fc30,?Process_Tables@SwizzleManagerClass@@AAEXXZ,177,a,mischa85,yes,0.1,
+swizzle,0069fcf0,?Get_Save_Size@SwizzleManagerClass@@UAGJPAH@Z,27,a,mischa85,yes,0.1,
+swizzle,0069fd10,?QueryInterface@SwizzleManagerClass@@UAGJABU_GUID@@PAPAX@Z,91,a,mischa85,yes,0.1,
+swizzle,0069fd70,?Fetch_Swizzle_ID@SwizzleManagerClass@@UAGJPAXPAJ@Z,31,a,mischa85,yes,0.1,
+swizzle,0069fd90,?AddRef@SwizzleManagerClass@@UAGKXZ,8,a,mischa85,yes,0.1,
+swizzle,0069fda0,?Release@SwizzleManagerClass@@UAGKXZ,8,a,mischa85,yes,0.1,
+swizzle,0069fdb0,?Save_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAUIUnknown@@@Z,8,a,mischa85,yes,0.1,
+swizzle,0069fdc0,?Load_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAU_GUID@@PAPAX@Z,8,a,mischa85,yes,0.1,
+swizzle,0069fdd0,?Clear@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEXXZ,42,a,mischa85,yes,0.1,
+swizzle,0069fe00,?ID@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEHPBVSwizzlePointerClass@@@Z,27,a,mischa85,yes,0.1,
+swizzle,0069fe20,?GetItem@?$VectorClass@VSwizzlePointerClass@@@@UBE?AVSwizzlePointerClass@@H@Z,28,a,mischa85,yes,0.1,
+swizzle,0069fe40,??8?$VectorClass@VSwizzlePointerClass@@@@UBE_NABV0@@Z,62,a,mischa85,yes,0.1,
+swizzle,0069fe80,?Resize@?$VectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z,240,a,mischa85,yes,0.1,
+swizzle,0069ff70,?Clear@?$VectorClass@VSwizzlePointerClass@@@@UAEXXZ,39,a,mischa85,yes,0.1,
+swizzle,0069ffa0,?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z,51,a,mischa85,yes,0.1,
+swizzle,0069ffe0,?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHPBVSwizzlePointerClass@@@Z,27,a,mischa85,yes,0.1,
+swizzle,006a0000,?Resize@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z,250,a,mischa85,yes,0.1,
+swizzle,006a0100,?ID@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z,38,a,mischa85,yes,0.1,
+swizzle,006a0130,??_G?$VectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,0.1,
+swizzle,006a0180,??_G?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,0.1,
+swizzle,006a01d0,??0?$VectorClass@VSwizzlePointerClass@@@@QAE@HPBVSwizzlePointerClass@@@Z,147,a,mischa85,yes,0.1,
 target,006b5250,_$E2,40,a,mischa85,yes,,
 target,006b5280,_$E5,19,a,mischa85,yes,,
 target,006b52a0,_$E8,19,a,mischa85,yes,,
