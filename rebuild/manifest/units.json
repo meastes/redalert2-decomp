@@ -5888,5 +5888,51 @@
    }
   ],
   "references": {}
+ },
+ "crcstraw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/crcstraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00494290",
+   "00494320"
+  ],
+  "mischa85": "tibsun: functions compiled from src/crcstraw.cpp, matched, without gaps; one object inferred from alphabetical link order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00494290",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Get@CRCStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@CRCStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/crcstraw.cpp"
+   },
+   {
+    "entry": "004942d0",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?Result@CRCStraw@@QBEHXZ",
+    "main_symbol": "?Result@CRCStraw@@QAEKXZ",
+    "main_source": "src/recovered/crcstraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
