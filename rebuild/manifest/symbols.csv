@@ -20,6 +20,7 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z,0x004F8580,slot +00 of ??_7?$DynamicVectorClass@UAngerStruct@@@@6B@ at 007a2e64; main row ??_G?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z,0x004F8620,slot +00 of ??_7?$DynamicVectorClass@UScoutStruct@@@@6B@ at 007a2e44; main row ??_G?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z,0x0042D3E0,slot +00 of ??_7?$DynamicVectorClass@VCell@@@@6B@ at 0079c5a0; main row ??_G?$DynamicVectorClass@VCell@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z,0x006A0180,slot +00 of ??_7?$DynamicVectorClass@VSwizzlePointerClass@@@@6B@ at 007ac35c; main row ??_G?$DynamicVectorClass@USwizzlePointerClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@_N@@UAEPAXI@Z,0x004F87B0,slot +00 of ??_7?$DynamicVectorClass@_N@@6B@ at 007a2f84; main row ??_G?$DynamicVectorClass@_N@@UAEPAXI@Z
 ??_E?$TypeList@H@@UAEPAXI@Z,0x0046CDD0,slot +00 of ??_7?$TypeList@H@@6B@ at 0079d9f4; main row ??_G?$TypeList@H@@UAEPAXI@Z
 ??_E?$TypeList@PAVTechnoTypeClass@@@@UAEPAXI@Z,0x0046CEB0,slot +04 of ??_7?$TypeList@PAVTechnoTypeClass@@@@6B@ at 0079da30; main row ??_G?$TypeList@PAVTechnoTypeClass@@@@UAEPAXI@Z
@@ -47,6 +48,7 @@ symbol,address,evidence
 ??_E?$VectorClass@VBaseNodeClass@@@@UAEPAXI@Z,0x0042D340,slot +00 of ??_7?$VectorClass@VBaseNodeClass@@@@6B@ at 0079c600; main row ??_G?$VectorClass@VBaseNodeClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@VCell@@@@UAEPAXI@Z,0x0042D390,slot +00 of ??_7?$VectorClass@VCell@@@@6B@ at 0079c5e0; main row ??_G?$VectorClass@VCell@@@@UAEPAXI@Z
 ??_E?$VectorClass@VRGBClass@@@@UAEPAXI@Z,0x0046DB10,slot +04 of ??_7?$VectorClass@VRGBClass@@@@6B@ at 0079da50; main row ??_G?$VectorClass@VRGBClass@@@@UAEPAXI@Z
+??_E?$VectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z,0x006A0130,slot +00 of ??_7?$VectorClass@VSwizzlePointerClass@@@@6B@ at 007ac37c; main row ??_G?$VectorClass@USwizzlePointerClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@_N@@UAEPAXI@Z,0x004F8760,slot +00 of ??_7?$VectorClass@_N@@6B@ at 007a2f64; main row ??_G?$VectorClass@_N@@UAEPAXI@Z
 ??_ECounterClass@@UAEPAXI@Z,0x00491F00,slot +00 of ??_7CounterClass@@6B@ at 0079e5ac; main row ??_GCounterClass@@UAEPAXI@Z
 ??_EFilePipe@@UAEPAXI@Z,0x0046CBD0,slot +04 of ??_7FilePipe@@6B@ at 0079d9b8; main row ??_GFilePipe@@UAEPAXI@Z
