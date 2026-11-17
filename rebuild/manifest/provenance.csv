@@ -649,3 +649,8 @@ vqalib_unvqtran,0077dd90,?UnVQ2_C0_4x4_KEY@@YAXPAE00KKK@Z,1034,a,mischa85,yes,0.
 vqalib_unvqtran,0077e1a0,?UnVQ2_C0_4x4_TRANS_HALF@@YAXPAE00KKK@Z,1026,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
 vqalib_unvqtran,0077e5b0,?UnVQ2_C0_4x2_TRANS@@YAXPAE00KKK@Z,1057,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
 vqalib_unvqtran,0077e9e0,?UnVQ2_C0_4x2_KEY@@YAXPAE00KKK@Z,1003,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqoption,0071db20,?Initialize_Options@@YIXXZ,53,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqoption,0071db60,?Set_Option@@YIXH@Z,19,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqoption,0071db80,?Clear_Option@@YIXH@Z,29,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqoption,0071dba0,?Get_Option@@YI_NH@Z,24,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqoption,0071dbc0,?Toggle_Option@@YIHH@Z,77,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used

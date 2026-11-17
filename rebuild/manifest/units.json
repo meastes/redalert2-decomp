@@ -6176,5 +6176,75 @@
    }
   ],
   "references": {}
+ },
+ "vqoption": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqoption.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0071db20",
+   "0071dc10"
+  ],
+  "mischa85": "tibsun: functions compiled from src/vqoption.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0071db20",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Initialize_Options@@YIXXZ",
+    "main_symbol": "?Initialize_Options@@YIXXZ",
+    "main_source": "src/recovered/vqoption.cpp"
+   },
+   {
+    "entry": "0071db60",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?Set_Option@@YIXH@Z",
+    "main_symbol": "?Set_Option@@YIXH@Z",
+    "main_source": "src/recovered/vqoption.cpp"
+   },
+   {
+    "entry": "0071db80",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Clear_Option@@YIXH@Z",
+    "main_symbol": "?Clear_Option@@YIXH@Z",
+    "main_source": "src/recovered/vqoption.cpp"
+   },
+   {
+    "entry": "0071dba0",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?Get_Option@@YI_NH@Z",
+    "main_symbol": "?Get_Option@@YI_NH@Z",
+    "main_source": "src/recovered/vqoption.cpp"
+   },
+   {
+    "entry": "0071dbc0",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Toggle_Option@@YIHH@Z",
+    "main_symbol": "?Toggle_Option@@YIHH@Z",
+    "main_source": "src/recovered/vqoption.cpp"
+   }
+  ],
+  "references": {}
  }
 }
