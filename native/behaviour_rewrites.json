@@ -612,7 +612,10 @@
    "file": "native/link/behaviour_frame.cpp",
    "source": "leaf src/recovered/00406320.cpp",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "VocClass::PlayGlobal/PlayAt (0x00713DE9, 0x00713E97) call it when a sound is started with an audio controller (a tracked, updatable voice); the audio runs played none",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00406140",
@@ -636,7 +639,10 @@
    "file": "native/link/behaviour_frame.cpp",
    "source": "seed src/recovered/00406100.cpp",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "VocClass::PlayGlobal/PlayAt/UpdateAt, Controller_Set_Voc, RadarClass::Play_Movie/Update_Transmission: a controlled voice or a radar transmission with audio on; the audio runs played none",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423DC0",
@@ -660,7 +666,10 @@
    "file": "native/link/behaviour_frame.cpp",
    "source": "seed src/recovered/planmgr/Planning_Active.cpp",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "called by Tactical::Render every frame (src/recovered/tactical.cpp, the draft 006a45a0 keeps the call; 5 call sites in ra2-native), TechnoClass::Player_Assign_Mission/ClickedEvent and Command_Guard; the C21 report missed it because the link alias Planning_Mode_Active_614840 shares its address (coverage_runs.py now credits every name at an address)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00496CE0",
@@ -720,7 +729,10 @@
    "file": "native/link/behaviour_frames.cpp",
    "source": "seed src/recovered/0042ebe0.cpp",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the base game",
+   "reach_reason": "only caller HouseClass::Flag_Attach(UnitClass *) 0x004E77A0, whose only caller Create_Units runs it when Scen->Special.IsCaptureTheFlag (test byte [Scen] & 0x10 at 0x0066088B; ra2-decomp scenario.cpp 2421); capture the flag is a Tiberian Sun mode that no Red Alert 2 menu offers",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00735B20",
@@ -852,7 +864,10 @@
    "file": "native/link/behaviour_coord.cpp",
    "source": "leaf src/recovered/classes/ObjectClass/00423e60.cpp (returns 0)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 115 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006D8640",
@@ -1092,7 +1107,10 @@
    "file": "native/link/behaviour_m10_fog.cpp",
    "source": "seed decompile 0x004C2030",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass::What_Action over a fogged cell (0x006CCE70); fogged objects exist only under fog of war, which no Red Alert 2 menu turns on (probably unreachable; not proven)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00405A00",
@@ -1117,7 +1135,10 @@
    "source": "seed decompile 0x004B9420 (Leaf_4b9420: the +0x58 byte)",
    "notes": "reads the real FactoryClass at its native layout (Scout1111: the harness build order reaches it through StripClass::AI 0x0067F050)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "SidebarClass::StripClass::AI (0x0067F466) asks it for a cameo whose build is on hold; the in-game-keys run right-clicks a cameo but did not reach it; a scripted hold remains to be written",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004B9430",
@@ -1156,7 +1177,10 @@
    "source": "seed decompile 0x004B9940 (Leaf_4b9940: +0x64)",
    "notes": "reads the real FactoryClass at its native layout (Scout1111: the harness build order reaches it through StripClass::AI 0x0067F050)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "SidebarClass::StripClass::Recalc (0x00680F66) for a factory building a special (super weapon) item; no run built one through the sidebar",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": null,
@@ -1182,7 +1206,10 @@
    "source": "TibSun blitblit.h (backward = forward)",
    "notes": "vtable slot of the blitter (entry address not bound in the catalog); the sidebar build clock reaches the 50% forward blit (Scout1111)",
    "behaviour_verdict": "same (the original 0x004870E0 calls the forward slot with the same arguments and 0)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the blitter's backward slot: a translucent shape drawn right to left (mirrored); the runs drew the sidebar clock only forwards",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": null,
@@ -1195,7 +1222,10 @@
    "source": "TibSun blitblit.h (backward = forward); forward 0x00487110 recovered",
    "notes": "vtable slot of the blitter (entry address not bound in the catalog); the sidebar build clock reaches the 50% forward blit (Scout1111)",
    "behaviour_verdict": "same (the original 0x00487170 calls the forward slot)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the blitter's backward slot (as the 50% row)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": null,
@@ -1208,7 +1238,10 @@
    "source": "TibSun blitblit.h (backward = forward); forward 0x00486FF0 recovered",
    "notes": "vtable slot of the blitter (entry address not bound in the catalog); the sidebar build clock reaches the 50% forward blit (Scout1111)",
    "behaviour_verdict": "same (the original 0x00487050 calls the forward slot)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the blitter's backward slot (as the 50% row)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006F8A00",
@@ -1550,7 +1583,10 @@
    "source": "pass-6a decompile 00482e00",
    "notes": "shared empty leaf (Leaf_482e00::get); UnitClass::Explode calls it; Scout1125 (M15)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "UnitClass::Explode (a unit that explodes on death, e.g. the Demolition Truck) and BuildingClass::Unlimbo; no run destroyed such a unit",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": null,
@@ -1574,7 +1610,10 @@
    "source": "recovered siblings BlitTransLucent25ZRead/75ZRead, 0x00487C50",
    "notes": "same family as the darken row; Scout1125 (M15)",
    "behaviour_verdict": "same (0x00487D20 25%: palette * 3 + dest, 0x00487B80 75%: palette + dest * 3, each quarter masked; the backward slots 0x00487DC0/0x00487C20/0x00487CF0 call the forward slot)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the depth-reading translucent blitters (25%/75% forward and backward, 50% backward): shapes with depth drawn translucent; no run drew one",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0053B190",
@@ -1598,7 +1637,10 @@
    "source": "pass-6a decompiles 0053c970..0053c9d0",
    "notes": "string table labels GUI:LoadMissionMenu, GUI:SaveMissionMenu, GUI:DeleteMissionMenu, TXT_GAME_WAS_SAVED; Scout1125 (M15)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "LoadOptionsClass vtable slot 5 (the load/save/delete dialog's captions); the in-game save and load ran through other slots",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0047A410",
@@ -1706,7 +1748,10 @@
    "source": "recovered twin EnumConnectionsClass 0x004924B0/0x00492210/Next",
    "notes": "a native IEnumConnectionPoints built in the house's allocation; Next fails when exhausted (ends Adjust_Drain's loop); Clone not implemented; Scout1125 (M15)",
    "behaviour_verdict": "same for the constructor (the points copied and each AddRef'd, as 0x00492E20 does); the enumerator's Next/Release follow the recovered twin EnumConnectionsClass and were not compared slot by slot",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the base game",
+   "reach_reason": "only caller HouseClass::EnumConnectionPoints 0x004ED36F, a COM IConnectionPointContainer method referenced only by the house's COM vtable: an external COM client would call it, the game never does",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006EA9B0",
@@ -1742,7 +1787,10 @@
    "source": "pass-6a decompile 005aa800",
    "notes": "forwards to MultiplayerTeam slot 1; the vtable's key function; Scout1133 (M16)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MultiplayerObserverTeam vtable slot 1: observer teams are made by MP_Score_Dialog_Proc and MultiplayerGameMode::CreateMPTeams; reached with an observer in a network game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005E8710",
@@ -1778,7 +1826,10 @@
    "source": "the recovered Release_Held copies (0x00509860, 0x004A4D10)",
    "notes": "reached by an aircraft taking off (the win loop, frame ~19k); Scout1133 (M16)",
    "behaviour_verdict": "same (as the recovered copies 0x00509860 / 0x004A4D10: Release through slot 2 of what is held; this instance's own copy is not located)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions (of the sibling copies); not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions (of the sibling copies); not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "an aircraft taking off (the win loop at frame ~19k, Scout1133); the instance has no symbol the coverage report can find (template instance, out-of-line copy not located), so no run can credit it",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0058FE10",
@@ -1826,7 +1877,10 @@
    "source": "pass-6a decompile 007291f0",
    "notes": "Scout1138 (M17)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the base game",
+   "reach_reason": "MSFrameAnim is never made: its constructor 0x007291C0 has no call or reference in game.exe, and the destructor none either",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00729200",
@@ -1838,7 +1892,10 @@
    "source": "pass-6a decompile 00729200 (accepted as unknown_callback_6f3650)",
    "notes": "Scout1138 (M17)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the base game",
+   "reach_reason": "MSFrameAnim vtable slot 4; the class is never made (constructor 0x007291C0 unreferenced)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00728B70",
@@ -1850,7 +1907,10 @@
    "source": "pass-6a decompile 00728b70",
    "notes": "Scout1138 (M17)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "World Domination Tour, a Westwood Online feature: reached only from the online lobby (Wonline_Main), and the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00728AB0",
@@ -1862,7 +1922,10 @@
    "source": "pass-6a decompile 00728ab0",
    "notes": "Scout1138 (M17)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "World Domination Tour, a Westwood Online feature: reached only from the online lobby (Wonline_Main), and the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004F3120",
@@ -1874,7 +1937,10 @@
    "source": "unowned view unknown_slot_ready_004f3120.cpp (0x154-byte pad) against house_screen.hpp/waypoint_path.hpp",
    "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ScrollClass::What_Action in waypoint mode (adding a waypoint to a path); the in-game runs toggled Z but clicked no path cell that asks it",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00435FB0",
@@ -1886,7 +1952,10 @@
    "source": "unowned view Unknown435FB0Owner_unknown_435fb0_00435fb0.cpp (char pads) against object.hpp",
    "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass::Delete_Me, BulletClass::Detonate, BuildingClass::Toggle_Primary for an object carrying a bomb (Tanya's C4, Crazy Ivan); no run planted one",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0047CE40",
@@ -1970,7 +2039,10 @@
    "source": "pass-6a decompile 00408450",
    "notes": "Scout1170 M21: reached by Allied 1's win, the score screen and Allied 2 (TRAP_CONTINUE)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the audio cache (AudioCacheCreate/Destroy/FreeOldestItem/ItemFree/LoadItem) frees a sample: a full cache or shutdown; the runs end by _exit before the audio shuts down and never filled the cache",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B3E0",
@@ -2018,7 +2090,10 @@
    "source": "pass-6a decompile 0072a6d0 against wdt_map.hpp (RA2_WDT_MAP_LOAD_LAYOUT)",
    "notes": "Scout1170 M21: the unowned UnknownToggle_72a6d0 view is refused by the padded-view alias rule",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "World Domination Tour, a Westwood Online feature: reached only from the online lobby (Wonline_Main), and the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0072A720",
@@ -2030,7 +2105,10 @@
    "source": "pass-6a decompile 0072a720 against wdt_map.hpp (RA2_WDT_MAP_LOAD_LAYOUT)",
    "notes": "Scout1170 M21: the unowned UnknownToggle_72a6d0 view is refused by the padded-view alias rule",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "World Domination Tour, a Westwood Online feature: reached only from the online lobby (Wonline_Main), and the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0072C390",
@@ -2042,7 +2120,10 @@
    "source": "unowned view unknown_has_44_0072c390.cpp (0x44-byte pad) against wdt_state.hpp",
    "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "only caller Open_Buddy_Dialog (Westwood Online buddy list, Wonline_Main); the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423DA0",
@@ -2054,7 +2135,10 @@
    "source": "pass-6a decompile 00423da0 (return false)",
    "notes": "Scout1161 M20 play-stability sweep trap",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 48 default slot inherited by AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423DB0",
@@ -2066,7 +2150,10 @@
    "source": "pass-6a decompile 00423db0 (return false)",
    "notes": "Scout1161 M20 play-stability sweep trap",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot (IsDisguisedAs) default slot inherited by AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B2E0",
@@ -2078,7 +2165,10 @@
    "source": "pass-6a decompile 0041b2e0 (return 0)",
    "notes": "Scout1161 M20 play-stability sweep trap",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot (GetDisguiseHouse) default slot inherited by AircraftClass, AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass, BuildingClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00542590",
@@ -2138,7 +2228,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "BuildingClass::SensorArrayActivate (a building with a sensor array, e.g. the Psychic Sensor) marks the cells; no run built one",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0047C390",
@@ -2150,7 +2243,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "BuildingClass::DisguiseDetectorDeactivate (the sensor building removed); no run built one",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0047C300",
@@ -2186,7 +2282,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "InfantryClass/UnitClass::What_Action over a tunnel entrance cell; tunnels are a Tiberian Sun feature and no shipped Red Alert 2 map was seen with one (probably unreachable; not proven)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B310",
@@ -2198,7 +2297,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 92 default slot inherited by AircraftClass, BuildingClass, InfantryClass, UnitClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B2F0",
@@ -2210,7 +2312,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 74 default slot inherited by AircraftClass, InfantryClass, UnitClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B2D0",
@@ -2222,7 +2327,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot (GetDisguise) default slot inherited by AircraftClass, BuildingClass, AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423D40",
@@ -2234,7 +2342,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same (the original returns the wide string at 0x007CECB0, \"No name\")",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 35 (\"No name\") default slot inherited by AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423E10",
@@ -2246,7 +2357,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 102 default slot inherited by BuildingClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423D10",
@@ -2258,7 +2372,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot (Is_Players_Army) default slot inherited by AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423D20",
@@ -2270,7 +2387,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 25 default slot inherited by AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423DD0",
@@ -2282,7 +2402,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 66 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423DE0",
@@ -2294,7 +2417,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot (IronCurtain) default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423DF0",
@@ -2306,7 +2432,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 93 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423E20",
@@ -2318,7 +2447,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 111 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423E30",
@@ -2330,7 +2462,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 112 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423E40",
@@ -2342,7 +2477,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 113 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00423E50",
@@ -2354,7 +2492,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectClass slot 114 default slot inherited by BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004CDDD0",
@@ -2366,7 +2507,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the base game",
+   "reach_reason": "in the vtables of abstract classes only (ObjectClass, MissionClass, RadioClass, TechnoClass, FootClass): every class that is ever made overrides the slot",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00426760",
@@ -2378,7 +2522,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ObjectTypeClass slot (Get_Ownable) default slot inherited by AnimTypeClass, BulletTypeClass, IsometricTileTypeClass, OverlayTypeClass, ParticleSystemTypeClass, ParticleTypeClass, SmudgeTypeClass, TerrainTypeClass, VoxelAnimTypeClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006D4880",
@@ -2390,7 +2537,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot (Exit_Object) default slot inherited by InfantryClass, UnitClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00453BA0",
@@ -2402,7 +2552,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 189 default slot inherited by BuildingClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00453BB0",
@@ -2414,7 +2567,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 194 default slot inherited by BuildingClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006CD6E0",
@@ -2426,7 +2582,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 195 (IsPowerOnline) default slot inherited by AircraftClass, InfantryClass, UnitClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00453BC0",
@@ -2438,7 +2597,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 202 default slot inherited by BuildingClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B3D0",
@@ -2450,7 +2612,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 204 (CanCheer) default slot inherited by AircraftClass, BuildingClass, UnitClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00453BD0",
@@ -2462,7 +2627,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 224 default slot inherited by BuildingClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B400",
@@ -2474,7 +2642,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 240 default slot inherited by AircraftClass, BuildingClass, UnitClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0041B430",
@@ -2486,7 +2657,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass slot 256 (ClearDisguise) default slot inherited by AircraftClass, BuildingClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004CD060",
@@ -2498,7 +2672,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "FootClass slot 280 (ReceiveGunner) default slot inherited by AircraftClass, InfantryClass (the IFV is a UnitClass, which overrides it); reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004CD070",
@@ -2510,7 +2687,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "FootClass slot 281 (RemoveGunner) default slot inherited by AircraftClass, InfantryClass (the IFV is a UnitClass, which overrides it); reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004F3160",
@@ -2522,7 +2702,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "BuildingClass::Limbo/Unlimbo call it on a branch the runs did not take (a building that is a threat node for the AI)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006A17B0",
@@ -2546,7 +2729,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the beacon command (TabClass::AI, TauntCommandClass): placing a beacon, a network-game feature; the skirmish runs pressed B, which places none in a skirmish",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006818B0",
@@ -2570,7 +2756,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "DisplayClass slot 43 default slot inherited by MouseClass (the Map object); reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00681940",
@@ -2618,7 +2807,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same (the CRT's _isctype(c, _SPACE) in the C locale: 8 for the six space characters, else 0)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "StringTable::LoadFile/ReadFile, Read_Text_Entry and the CRT's _winput: the text-file string loaders (the game reads ra2.csf through another path) and wide scanf",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00672140",
@@ -2630,7 +2822,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (Find_Owner_User, Net2ReadyToGo, Update_Network_Dialog_Preview; Open_Buddy_Dialog online); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006715C0",
@@ -2642,7 +2837,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "Main_Loop calls it for the session's object trap, a debugging aid set from the debug keys; release play never sets it",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005D5F40",
@@ -2678,7 +2876,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "DisplayClass::Mouse_Left_Up for action 71's cursor; no run released the mouse with that action",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006F6740",
@@ -2690,7 +2891,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "DisplayClass::Mouse_Left_Up for the area-guard cursor (Ctrl+Alt click); no run made that click",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00495770",
@@ -2702,7 +2906,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "only caller DSurface::Create_Primary on a DirectDraw failure result; the port's DirectDraw stand-in never fails",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0047E2B0",
@@ -2714,7 +2921,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TerrainClass's destructor (a tree or terrain object destroyed) and WaveClass::Sonic_Damage; no run destroyed terrain",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0054F240",
@@ -2726,7 +2936,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MouseClass::Load and MapClass::One_Time on a branch the runs did not take",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0040CAF0",
@@ -2750,7 +2963,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "LayerClass slot 9 default slot inherited by LogicClass (the Logic object); reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004C2040",
@@ -2762,7 +2978,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "FoggedObjectClass vtable slot: fogged objects exist only under fog of war, which no Red Alert 2 menu turns on (probably unreachable; not proven)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004052F0",
@@ -2774,7 +2993,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "VocClass::UpdateAt for a controlled voice; the audio runs updated none",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005B55E0",
@@ -2786,7 +3008,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "Message_Input (typing a chat message in a network game); the LAN-pair run sends no chat",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005B69E0",
@@ -2798,7 +3023,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MSEngine's destructor (the menus' animated screens: the campaign map selection, the WDT selection, GraphicMenu); the campaign runs left the map selection by a path that keeps the engine",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00436100",
@@ -2810,7 +3038,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "BombClass COM slot (GetClassID): saving a game while a bomb is planted; no run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004361D0",
@@ -2822,7 +3053,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "BombClass::Save: saving a game while a bomb is planted; no run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004B53D0",
@@ -2834,7 +3068,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "EMPulseClass::Save: saving a game while an EM pulse is active; no run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004B5400",
@@ -2846,7 +3083,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "EMPulseClass vtable slot (Kind_Of) during a save or a pointer swizzle with a pulse active",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004B53F0",
@@ -2858,7 +3098,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "differs by design: the native object's size where the original answers 0x34 (AbstractClass::Save writes Size_Of bytes of the native object, as the comment says); no RA2 weapon makes an EM pulse",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "EMPulseClass vtable slot (Size_Of) during a save with a pulse active",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005DBCE0",
@@ -2870,7 +3113,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "OverlayClass::Save on a save with overlay objects (the scenario's overlays are saved as packs instead)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005A6280",
@@ -2882,7 +3128,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005A31F0",
@@ -2894,7 +3143,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005A46B0",
@@ -2906,7 +3158,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005A3F70",
@@ -2918,7 +3173,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005A5340",
@@ -2930,7 +3188,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005A62A0",
@@ -2942,7 +3203,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005AC390",
@@ -2954,7 +3218,10 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "UnholyAlliance vtable slot: the start check of a network game in the Unholy Alliance mode; no test starts one",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00775980",
@@ -2966,7 +3233,10 @@
    "source": "blitter.hpp template semantics (handwritten assembly in the original)",
    "notes": "Scout1177 M22 8-bit transparent copy",
    "behaviour_verdict": "same for lengths >= 0 (a negative length would run the original's counter round; no caller passes one)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the 8-bit transparent blitter (vtable slot after Mouse's): only 8-bit surfaces use it, and the game draws 16-bit surfaces",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "(741 entries)",
@@ -2989,7 +3259,10 @@
    "source": "pass-6a decompile 00493df0",
    "notes": "forwards to the recovered CRCEngine body at the same address (one class, two names); Scout1191 (M24)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "CRCEngine::operator()(char) from the Compute_CRC methods: sync CRCs, taken in network games when a CRC check is due; the LAN-pair run did not take it",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00493E80",
@@ -3002,7 +3275,10 @@
    "source": "pass-6a decompile 00493e80",
    "notes": "forwards to CRCEngine (same address); Scout1191 (M24)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "CRCEngine::operator()(bool) from the Compute_CRC methods (as 0x00493DF0)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00493FC0",
@@ -3015,7 +3291,10 @@
    "source": "pass-6a decompile 00493fc0",
    "notes": "forwards to CRCEngine (same address); Scout1191 (M24)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "CRCEngine::operator()(void const *, int) (as 0x00493DF0; also INIClass::Clear)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006E9380",
@@ -3028,7 +3307,10 @@
    "source": "pass-6a decompile 006e9380",
    "notes": "pass-6a decompile: AbstractClass size + Debris count*4 + 4; Scout1191 (M24)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TiberiumClass COM slot (GetSizeMax): only a COM stream sizing the object calls it; the save code does not",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006EA9E0",
@@ -3041,7 +3323,10 @@
    "source": "pass-6a decompile 006ea9e0",
    "notes": "returns ArrayIndex (+0x98); Scout1191 (M24)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TiberiumClass vtable slot 16 (Fetch_Heap_ID)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004C1F80",
@@ -3054,7 +3339,10 @@
    "source": "pass-6a decompile 004c1f80",
    "notes": "pass-6a decompile; Scout1191 (M24)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "FoggedObjectClass::Compute_CRC: fogged objects need fog of war (probably unreachable; not proven)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00448400",
@@ -3156,7 +3444,10 @@
    "source": "pass-6a decompile 0069a430",
    "notes": "same body as operator long; Scout1208 (M26)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the original's 160 callers are compiled natively against the inline operator long (shared/system_timer.hpp, 554 native call sites), so this out-of-line copy keeps two native callers: Register_Game_Start_Time 0x0069A130 (SystemTimerClass::operator()) and unknown_restart_timer 0x0069A160 (UnknownTimeSource_0069a160::Value), neither on a path the runs took",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00770400",
@@ -3169,7 +3460,10 @@
    "source": "pass-6a decompile 00770400",
    "notes": "second copy of Get_Char 0x00770470; Scout1208 (M26)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "WideWstring::get from MSPrintAnim::Advance (the menus' typed-text animation)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00435FF0",
@@ -3182,7 +3476,10 @@
    "source": "pass-6a decompile 00435ff0",
    "notes": "returns Type (+0x30); Scout1208 (M26)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "TechnoClass::What_Action over an object carrying a bomb; no run planted one",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00579960",
@@ -3195,7 +3492,10 @@
    "source": "pass-6a decompile 00579960; RMG.INI keys from game.exe strings",
    "notes": "Get_Int defaults kept as current values; skirmish Random Map; Scout1208 (M27)",
    "behaviour_verdict": "same: Get_Int defaults are the current values as the original pushes them (0x00579A24)",
-   "behaviour_checked_by": "C16 audit 2026-11-15: static check against the original's instructions; not reached in the coverage runs"
+   "behaviour_checked_by": "C16 audit 2026-11-15: static check against the original's instructions; not reached in the coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00482100",
@@ -3260,7 +3560,10 @@
    "source": "Ghidra decompile inventory/decompiled/0057d3a0.c; ra2-decomp twin FUN_0059BBC0 (callers only)",
    "notes": "land patch grower; start cell via Map_Random_Range (other maps per seed than the original); Scout1208 (M28)",
    "behaviour_verdict": "same: the start cell's draws are the original's inline Map_Random_Range (0x0057D469-0x0057D50F), the region growth as the original",
-   "behaviour_checked_by": "C16 audit 2026-11-15: static check against the original's instructions; not reached in the coverage runs"
+   "behaviour_checked_by": "C16 audit 2026-11-15: static check against the original's instructions; not reached in the coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet (Seed_Land_Type0/1/2)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00582A50",
@@ -3273,7 +3576,10 @@
    "source": "asm 0x00582A50",
    "notes": "Scout1208 (M28)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the base game",
+   "reach_reason": "no call, jump or address reference anywhere in game.exe",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0056EF20",
@@ -3286,7 +3592,10 @@
    "source": "TibSun mapgen.cpp MapRegionClass::Split_Region; RA2 differences from inventory/decompiled/0056ef20.c",
    "notes": "Scout1209 (r3): heap tie order; an empty height list keeps the height (the original indexes past it)",
    "behaviour_verdict": "same except the empty height list guard (the original reads past an empty list): the heap's insert and sift-down compare strictly as the original's (0x0056F14D, 0x0058F090)",
-   "behaviour_checked_by": "C16 audit 2026-11-15: static check of the heap against the original's instructions; not reached in the coverage runs"
+   "behaviour_checked_by": "C16 audit 2026-11-15: static check of the heap against the original's instructions; not reached in the coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet (MapRegionClass::Make_Ice_Regions)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006F7020",
@@ -3299,7 +3608,10 @@
    "source": "decompile and asm 0x006F7020; 0x006F69F0/0x006F7800 accepted siblings",
    "notes": "Scout1209 (r5): the selection loop is written out (the original inlines 0x006F69F0's) and the test is called with the name pointer",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "DisplayClass::Mouse_Left_Release (unselecting a type); no run made that release",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0069A430",
@@ -3312,7 +3624,10 @@
    "source": "shared/system_timer.hpp 0x0069A430 (SystemTimerClass::operator())",
    "notes": "Scout1209 (r5): unknown_restart_timer 0x0069A160's name for the system clock",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the original's 160 callers are compiled natively against the inline operator long (shared/system_timer.hpp, 554 native call sites), so this out-of-line copy keeps two native callers: Register_Game_Start_Time 0x0069A130 (SystemTimerClass::operator()) and unknown_restart_timer 0x0069A160 (UnknownTimeSource_0069a160::Value), neither on a path the runs took",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006729F0",
@@ -3364,7 +3679,10 @@
    "source": "src/recovered/005bbd10.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (Net_Join_Dialog, Get_Join_Responses, Scenario_Select_Callback, CreateRandomMap); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005DEF80",
@@ -3377,7 +3695,10 @@
    "source": "src/recovered/ownrdraw/unknown_focus_next_tab_item.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (IPX_Options_Proc and Net2ReadyToGo: Tab in a network dialog); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005C9320",
@@ -3390,7 +3711,10 @@
    "source": "src/recovered/005c9320.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (Send_Player_List, Find_Owner_User, Compare_Users, Show_Wait_Window, Store_Slot_Pings); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005C9370",
@@ -3403,7 +3727,10 @@
    "source": "src/recovered/005c9370.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "only caller Reply_To_Last_Pager 0x007466C0 (the Westwood Online pager); the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005C93A0",
@@ -3416,7 +3743,10 @@
    "source": "src/recovered/005c93a0.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "unreachable in the port",
+   "reach_reason": "only caller Reply_To_Last_Pager 0x007466C0 (the Westwood Online pager); the port disables the Internet button",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x007837D3",
@@ -3442,7 +3772,10 @@
    "source": "src/recovered/00672f20.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (Destroy_Connection, Compare_Users: a player leaving); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00737B00",
@@ -3455,7 +3788,10 @@
    "source": "src/recovered/winstub/Build_By_String.cpp (accepted seed); string from game.exe at run time",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the version dialog, Print_CRCs/Write_Sync_File (a desync) and Dump_Exception_Info (a crash)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00738100",
@@ -3468,7 +3804,10 @@
    "source": "src/recovered/00738100.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MessageListClass::Input/Remove_Edit (typing a chat message in a network game)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005C2940",
@@ -3494,7 +3833,10 @@
    "source": "src/recovered/wonline/unknown_send_4dc.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (Handle_Reset_Ready, Set_Player_Map_State); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x0073BDB0",
@@ -3507,7 +3849,10 @@
    "source": "src/recovered/0073bdb0.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "the LAN/network dialogs (Set_Player_Map_State); the LAN-pair run did not take this branch",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00668EA0",
@@ -3520,7 +3865,10 @@
    "source": "src/recovered/00668ea0.cpp (accepted seed, empty)",
    "notes": "Scout1209 (r14): reachable from the random map dialog (Write_Scenario_INI 0x0065F980)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "ScriptTypeClass::Write_All from Write_Scenario_INI, which only Do_Random_Map calls: the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x006F8A50",
@@ -3546,7 +3894,10 @@
    "source": "none (6-byte getter: mov eax, [0x00AC1338]; ret)",
    "notes": "Scout1281: the sidebar tab hot key (SetDefenseTabCommandClass::Execute 0x0051B0F0) reads it; a link-closure trap before (static reach from executed code, coverage battery)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "CreateTeamCommandClass / the sidebar defence-tab hot key (SetDefenseTabCommandClass::Execute 0x0051B0F0) with a building waiting for placement",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00617A00",
@@ -3559,7 +3910,10 @@
    "source": "src/recovered/00617a00.cpp (Leaf_617a00, raw read of 0x00A766B0)",
    "notes": "Scout1281: the Delete command (DeleteCommandClass::Execute 0x0051DA30 -> unknown_dispatch 0x006F6490) reads it; a link-closure trap before (static reach from executed code, coverage battery)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "Command_Delete_Plan_Or_Beacon (Delete in planning mode with a node selected)",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00454BF0",
@@ -3585,7 +3939,10 @@
    "source": "src/recovered/unidentified/seed_views/MapSeedClass_005794d0.cpp (seed scaffolding)",
    "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Delete Map: Delete_Save_File 0x0053C7D0; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MapSeedClass vtable slot (the random map dialog's seed list, a LoadOptionsClass kind; made by MapGeneratorClass 0x00577015 and Do_Random_Map): the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x005796F0",
@@ -3598,7 +3955,10 @@
    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_005796f0.cpp (seed scaffolding)",
    "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Load Map dialog title GUI:LoadMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MapSeedClass vtable slot (the random map dialog's seed list, a LoadOptionsClass kind; made by MapGeneratorClass 0x00577015 and Do_Random_Map): the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00579710",
@@ -3611,7 +3971,10 @@
    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579710.cpp (seed scaffolding)",
    "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map dialog title GUI:SaveMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MapSeedClass vtable slot (the random map dialog's seed list, a LoadOptionsClass kind; made by MapGeneratorClass 0x00577015 and Do_Random_Map): the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00579730",
@@ -3624,7 +3987,10 @@
    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579730.cpp (seed scaffolding)",
    "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Delete Map dialog title GUI:DeleteMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MapSeedClass vtable slot (the random map dialog's seed list, a LoadOptionsClass kind; made by MapGeneratorClass 0x00577015 and Do_Random_Map): the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x00579750",
@@ -3637,7 +4003,10 @@
    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579750.cpp (seed scaffolding)",
    "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map's message GUI:MapSaved; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "MapSeedClass vtable slot (the random map dialog's seed list, a LoadOptionsClass kind; made by MapGeneratorClass 0x00577015 and Do_Random_Map): the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004CDA80",
@@ -3676,7 +4045,10 @@
    "source": "src/recovered/004cdab0.cpp (seed scaffolding)",
    "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed.",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
+   "reach": "reviewed",
+   "reach_reason": "FootClass slot 271 (HaveAttackMoveTarget, after a Ctrl+Shift attack-move) default slot inherited by AircraftClass, InfantryClass, UnitClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
+   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
   },
   {
    "entry": "0x004CDAC0",
