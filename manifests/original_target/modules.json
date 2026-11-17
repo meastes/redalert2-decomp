@@ -2031,7 +2031,7 @@
     "entry": "0056ad10",
     "bytes": 27,
     "population": "population-11",
-    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0056ad10.cpp",
+    "source": "src/recovered/unidentified/seed_views/GetGuardedScaledOffset_0056ad10.cpp",
     "cause": "frozen in another population's inventory pass (population-11)"
    },
    {
@@ -2079,7 +2079,7 @@
     "entry": "0056bc90",
     "bytes": 62,
     "population": "population-13",
-    "source": "src/recovered/word_sequences/EqualWordSequences_0056bc90.cpp",
+    "source": "src/recovered/unidentified/seed_views/EqualWordSequences_0056bc90.cpp",
     "cause": "frozen in another population's inventory pass (population-13)"
    },
    {
@@ -2103,7 +2103,7 @@
     "entry": "0056bdb0",
     "bytes": 51,
     "population": "population-14",
-    "source": "src/recovered/word_sequences/FindFirstWordIndexGuarded_0056bdb0.cpp",
+    "source": "src/recovered/unidentified/seed_views/FindFirstWordIndexGuarded_0056bdb0.cpp",
     "cause": "frozen in another population's inventory pass (population-14)"
    },
    {
@@ -2127,7 +2127,7 @@
     "entry": "0056bec0",
     "bytes": 38,
     "population": "population-14",
-    "source": "src/recovered/word_sequences/FindFirstWordIndex_0056bec0.cpp",
+    "source": "src/recovered/unidentified/seed_views/FindFirstWordIndex_0056bec0.cpp",
     "cause": "frozen in another population's inventory pass (population-14)"
    },
    {
@@ -4460,7 +4460,7 @@
     "entry": "005e0760",
     "bytes": 1594,
     "population": "population-2727",
-    "source": "src/recovered/unowned/OwnerDraw_Control_Test_005e0760.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/OwnerDraw_Control_Test_005e0760.cpp",
     "cause": "held by population-2727; not joined: does not compile in the unit: accepted.cpp(789) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
    },
    {
@@ -4500,7 +4500,7 @@
     "entry": "005e5130",
     "bytes": 15,
     "population": "population-2913",
-    "source": "src/recovered/005e5130.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/005e5130.cpp",
     "cause": "frozen in another population's inventory pass (population-2913)"
    },
    {
@@ -4508,7 +4508,7 @@
     "entry": "005e5140",
     "bytes": 15,
     "population": "population-2913",
-    "source": "src/recovered/005e5140.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/005e5140.cpp",
     "cause": "frozen in another population's inventory pass (population-2913)"
    },
    {
@@ -4516,7 +4516,7 @@
     "entry": "005e6860",
     "bytes": 2512,
     "population": "population-2737",
-    "source": "src/recovered/unowned/OwnerDraw_Control_Test_005e6860.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/OwnerDraw_Control_Test_005e6860.cpp",
     "cause": "frozen in another population's inventory pass (population-2737)"
    },
    {
@@ -4532,7 +4532,7 @@
     "entry": "005e8120",
     "bytes": 15,
     "population": "population-2913",
-    "source": "src/recovered/005e8120.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/005e8120.cpp",
     "cause": "frozen in another population's inventory pass (population-2913)"
    },
    {
@@ -4540,7 +4540,7 @@
     "entry": "005e86c0",
     "bytes": 15,
     "population": "population-2913",
-    "source": "src/recovered/005e86c0.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/005e86c0.cpp",
     "cause": "frozen in another population's inventory pass (population-2913)"
    },
    {
@@ -4548,7 +4548,7 @@
     "entry": "005e8710",
     "bytes": 15,
     "population": "population-2913",
-    "source": "src/recovered/005e8710.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/005e8710.cpp",
     "cause": "frozen in another population's inventory pass (population-2913)"
    },
    {
@@ -5087,7 +5087,7 @@
     "entry": "0056d620",
     "bytes": 19,
     "population": "population-3817",
-    "source": "src/recovered/0056d620.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/0056d620.cpp",
     "cause": "held by population-3817; not joined: rows of the unit differ when it joins (00587cf0)"
    },
    {
@@ -5095,7 +5095,7 @@
     "entry": "0056d640",
     "bytes": 19,
     "population": "population-3817",
-    "source": "src/recovered/0056d640.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/0056d640.cpp",
     "cause": "held by population-3817; not joined: rows of the unit differ when it joins (00587cf0)"
    },
    {
@@ -5103,7 +5103,7 @@
     "entry": "0056d660",
     "bytes": 19,
     "population": "population-3817",
-    "source": "src/recovered/0056d660.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/0056d660.cpp",
     "cause": "held by population-3817; not joined: rows of the unit differ when it joins (00587cf0)"
    },
    {
@@ -5295,7 +5295,7 @@
     "entry": "005794d0",
     "bytes": 13,
     "population": "population-18",
-    "source": "src/recovered/classes/MapSeedClass/005794d0.cpp",
+    "source": "src/recovered/unidentified/seed_views/MapSeedClass_005794d0.cpp",
     "cause": "held by population-18; not joined: rows of the unit differ when it joins (00587cf0)"
    },
    {
@@ -5311,7 +5311,7 @@
     "entry": "005796f0",
     "bytes": 23,
     "population": "population-4429",
-    "source": "src/recovered/classes/MapSeedClass/005796f0.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_005796f0.cpp",
     "cause": "frozen in another population's inventory pass (population-4429)"
    },
    {
@@ -5319,7 +5319,7 @@
     "entry": "00579710",
     "bytes": 23,
     "population": "population-4429",
-    "source": "src/recovered/classes/MapSeedClass/00579710.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579710.cpp",
     "cause": "frozen in another population's inventory pass (population-4429)"
    },
    {
@@ -5327,7 +5327,7 @@
     "entry": "00579730",
     "bytes": 23,
     "population": "population-4429",
-    "source": "src/recovered/classes/MapSeedClass/00579730.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579730.cpp",
     "cause": "frozen in another population's inventory pass (population-4429)"
    },
    {
@@ -5335,7 +5335,7 @@
     "entry": "00579750",
     "bytes": 23,
     "population": "population-4429",
-    "source": "src/recovered/classes/MapSeedClass/00579750.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579750.cpp",
     "cause": "frozen in another population's inventory pass (population-4429)"
    },
    {
@@ -5575,7 +5575,7 @@
     "entry": "0058de90",
     "bytes": 27,
     "population": "population-11",
-    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0058de90.cpp",
+    "source": "src/recovered/unidentified/seed_views/GetGuardedScaledOffset_0058de90.cpp",
     "cause": "frozen in another population's inventory pass (population-11)"
    },
    {
@@ -17325,7 +17325,7 @@
     "entry": "007701b0",
     "bytes": 21,
     "population": "population-02",
-    "source": "src/recovered/007701b0.cpp",
+    "source": "src/recovered/unidentified/seed_views/007701b0.cpp",
     "cause": "held by population-02; not joined: differs under the unit's state (11 bytes differ)"
    }
   ],
@@ -17825,7 +17825,7 @@
     "entry": "005cd5e0",
     "bytes": 13,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Fetch_005cd5e0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Fetch_005cd5e0.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17833,7 +17833,7 @@
     "entry": "005cd5f0",
     "bytes": 62,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_operator_equal_005cd5f0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_operator_equal_005cd5f0.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17841,7 +17841,7 @@
     "entry": "005cd630",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Resize_005cd630.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Resize_005cd630.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17849,7 +17849,7 @@
     "entry": "005cd6e0",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Clear_005cd6e0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Clear_005cd6e0.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17857,7 +17857,7 @@
     "entry": "005cd710",
     "bytes": 51,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_object_005cd710.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_object_005cd710.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17865,7 +17865,7 @@
     "entry": "005cd750",
     "bytes": 27,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_pointer_005cd750.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_pointer_005cd750.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17873,7 +17873,7 @@
     "entry": "005cd7d0",
     "bytes": 176,
     "population": "population-1597",
-    "source": "src/recovered/classes/DynamicVectorClass_MultiMission_ptr/DynamicVectorClass_MultiMission_ptr_Resize_005cd7d0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/DynamicVectorClass_MultiMission_ptr_Resize_005cd7d0.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -17881,7 +17881,7 @@
     "entry": "005cd880",
     "bytes": 80,
     "population": "population-19",
-    "source": "src/recovered/005cd880.cpp",
+    "source": "src/recovered/unidentified/seed_views/005cd880.cpp",
     "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
@@ -17954,7 +17954,7 @@
     "entry": "006bc230",
     "bytes": 27,
     "population": "population-02",
-    "source": "src/recovered/006bc230.cpp",
+    "source": "src/recovered/unidentified/seed_views/006bc230.cpp",
     "cause": "held by population-02; not joined: differs under the unit's state (5 bytes differ)"
    }
   ],
@@ -18418,7 +18418,7 @@
     "entry": "00673900",
     "bytes": 27,
     "population": "population-11",
-    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_00673900.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/GetGuardedScaledOffset_00673900.cpp",
     "cause": "frozen in another population's inventory pass (population-11)"
    },
    {
@@ -18426,7 +18426,7 @@
     "entry": "00673920",
     "bytes": 13,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Fetch_00673920.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Fetch_00673920.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18490,7 +18490,7 @@
     "entry": "00673b60",
     "bytes": 51,
     "population": "population-14",
-    "source": "src/recovered/word_sequences/FindFirstWordIndexGuarded_00673b60.cpp",
+    "source": "src/recovered/unidentified/seed_views/FindFirstWordIndexGuarded_00673b60.cpp",
     "cause": "frozen in another population's inventory pass (population-14)"
    },
    {
@@ -18578,7 +18578,7 @@
     "entry": "00674070",
     "bytes": 62,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_operator_equal_00674070.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_operator_equal_00674070.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18586,7 +18586,7 @@
     "entry": "006740b0",
     "bytes": 174,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Resize_006740b0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Resize_006740b0.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18594,7 +18594,7 @@
     "entry": "00674160",
     "bytes": 39,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Clear_00674160.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Clear_00674160.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18602,7 +18602,7 @@
     "entry": "00674190",
     "bytes": 51,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_object_00674190.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_object_00674190.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18610,7 +18610,7 @@
     "entry": "006741d0",
     "bytes": 27,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_pointer_006741d0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_pointer_006741d0.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18618,7 +18618,7 @@
     "entry": "006741f0",
     "bytes": 176,
     "population": "population-2685",
-    "source": "src/recovered/classes/DynamicVectorClass_MultiMission_ptr/DynamicVectorClass_MultiMission_ptr_Resize_006741f0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/DynamicVectorClass_MultiMission_ptr_Resize_006741f0.cpp",
     "cause": "frozen in another population's inventory pass (population-2685)"
    },
    {
@@ -18626,7 +18626,7 @@
     "entry": "006742a0",
     "bytes": 38,
     "population": "population-14",
-    "source": "src/recovered/word_sequences/FindFirstWordIndex_006742a0.cpp",
+    "source": "src/recovered/unidentified/multimission_instances/FindFirstWordIndex_006742a0.cpp",
     "cause": "frozen in another population's inventory pass (population-14)"
    },
    {
@@ -22280,7 +22280,7 @@
     "entry": "0063b890",
     "bytes": 116,
     "population": "population-3353",
-    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_delete_all_0063b890.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/RadarEventClass_unknown_delete_all_0063b890.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -22304,7 +22304,7 @@
     "entry": "0063c640",
     "bytes": 116,
     "population": "population-3353",
-    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_delete_all_0063c640.cpp",
+    "source": "src/recovered/unidentified/uncalled_copies/RadarEventClass_unknown_delete_all_0063c640.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -24963,7 +24963,7 @@
     "entry": "004c2040",
     "bytes": 55,
     "population": "population-37",
-    "source": "src/recovered/coordinates/CopyDiv256PairAsSignedWords_004c2040.cpp",
+    "source": "src/recovered/unidentified/seed_views/CopyDiv256PairAsSignedWords_004c2040.cpp",
     "cause": "frozen in another population's inventory pass (population-37)"
    },
    {
@@ -33844,7 +33844,7 @@
     "entry": "006eb2c0",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/006eb2c0.cpp",
+    "source": "src/recovered/unidentified/seed_views/006eb2c0.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -33930,7 +33930,7 @@
     "entry": "00411400",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00411400.cpp",
+    "source": "src/recovered/unidentified/seed_views/00411400.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -34099,7 +34099,7 @@
     "entry": "00736210",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00736210.cpp",
+    "source": "src/recovered/unidentified/seed_views/00736210.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    },
    {
@@ -34683,7 +34683,7 @@
     "entry": "00434920",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00434920.cpp",
+    "source": "src/recovered/unidentified/seed_views/00434920.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    },
    {
@@ -34915,7 +34915,7 @@
     "entry": "0047d130",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/0047d130.cpp",
+    "source": "src/recovered/unidentified/seed_views/0047d130.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -35498,7 +35498,7 @@
     "entry": "004981a0",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/004981a0.cpp",
+    "source": "src/recovered/unidentified/seed_views/004981a0.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -36975,7 +36975,7 @@
     "entry": "00423f70",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00423f70.cpp",
+    "source": "src/recovered/unidentified/seed_views/00423f70.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -38095,7 +38095,7 @@
     "entry": "00698740",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00698740.cpp",
+    "source": "src/recovered/unidentified/seed_views/00698740.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -39529,7 +39529,7 @@
     "entry": "00480b00",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00480b00.cpp",
+    "source": "src/recovered/unidentified/seed_views/00480b00.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    }
   ],
@@ -42397,7 +42397,7 @@
     "entry": "00496d10",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00496d10.cpp",
+    "source": "src/recovered/unidentified/seed_views/00496d10.cpp",
     "cause": "held by population-09; not joined: differs under the unit's state (9 bytes differ)"
    },
    {

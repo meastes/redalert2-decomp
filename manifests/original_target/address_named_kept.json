@@ -1,124 +1,124 @@
 {
- "note": "Address-named source files that keep their address, each with its reason (docs/DECISIONS.md address-free file names; lane CN). tools/original_target/cleanup_census.py does not read this list.",
+ "note": "Address-named source files that keep their address, each with its reason (src/recovered/unidentified/ holds the files with no evidenced name, README there; docs/DECISIONS.md address-free file names; lane CN). tools/original_target/cleanup_census.py does not read this list.",
  "files": [
   {
-   "file": "src/recovered/0056d620.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/0056d620.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/0056d640.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/0056d640.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/0056d660.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/0056d660.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/005e5130.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/005e5130.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/005e5140.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/005e5140.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/005e8120.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/005e8120.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/005e86c0.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/005e86c0.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/005e8710.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/005e8710.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_MultiMission_ptr/DynamicVectorClass_MultiMission_ptr_Resize_005cd7d0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/DynamicVectorClass_MultiMission_ptr_Resize_005cd7d0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/DynamicVectorClass_MultiMission_ptr/DynamicVectorClass_MultiMission_ptr_Resize_006741f0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/DynamicVectorClass_MultiMission_ptr_Resize_006741f0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/MapSeedClass/005796f0.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/MapSeedClass_005796f0.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/MapSeedClass/00579710.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579710.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/MapSeedClass/00579730.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579730.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/MapSeedClass/00579750.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/MapSeedClass_00579750.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_delete_all_0063b890.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/RadarEventClass_unknown_delete_all_0063b890.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_delete_all_0063c640.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/RadarEventClass_unknown_delete_all_0063c640.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Clear_005cd6e0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Clear_005cd6e0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Clear_00674160.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Clear_00674160.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Fetch_005cd5e0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Fetch_005cd5e0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Fetch_00673920.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Fetch_00673920.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_object_005cd710.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_object_005cd710.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_object_00674190.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_object_00674190.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_pointer_005cd750.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_pointer_005cd750.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_ID_pointer_006741d0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_ID_pointer_006741d0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Resize_005cd630.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Resize_005cd630.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_Resize_006740b0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_Resize_006740b0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_operator_equal_005cd5f0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_operator_equal_005cd5f0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/classes/VectorClass_MultiMission_ptr/VectorClass_MultiMission_ptr_operator_equal_00674070.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/VectorClass_MultiMission_ptr_operator_equal_00674070.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/unowned/OwnerDraw_Control_Test_005e0760.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/OwnerDraw_Control_Test_005e0760.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
-   "file": "src/recovered/unowned/OwnerDraw_Control_Test_005e6860.cpp",
+   "file": "src/recovered/unidentified/uncalled_copies/OwnerDraw_Control_Test_005e6860.cpp",
    "reason": "no caller in the image; byte-identical copies in one unit (owner ruling 4, 2026-11-16)"
   },
   {
@@ -170,7 +170,7 @@
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVTechnoClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/0040bc60.cpp",
+   "file": "src/recovered/unidentified/seed_views/0040bc60.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -210,19 +210,19 @@
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVVoxelAnimClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/0040f020.cpp",
+   "file": "src/recovered/unidentified/seed_views/0040f020.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/0040f040.cpp",
+   "file": "src/recovered/unidentified/seed_views/0040f040.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/0040f050.cpp",
+   "file": "src/recovered/unidentified/seed_views/0040f050.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/0040f060.cpp",
+   "file": "src/recovered/unidentified/seed_views/0040f060.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -234,11 +234,11 @@
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVWeaponTypeClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/0040fef0.cpp",
+   "file": "src/recovered/unidentified/seed_views/0040fef0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00411400.cpp",
+   "file": "src/recovered/unidentified/seed_views/00411400.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -246,7 +246,7 @@
    "reason": "view of ?As_Cell@CoordStruct@@QBE?AVCell@@XZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/00423f70.cpp",
+   "file": "src/recovered/unidentified/seed_views/00423f70.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -262,7 +262,7 @@
    "reason": "constructor view of ??0?$VectorClass@VBaseNodeClass@@@@QAE@IPBVBaseNodeClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/00434920.cpp",
+   "file": "src/recovered/unidentified/seed_views/00434920.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -274,23 +274,23 @@
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVCaptureManagerClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/00468f30.cpp",
+   "file": "src/recovered/unidentified/seed_views/00468f30.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/0047d130.cpp",
+   "file": "src/recovered/unidentified/seed_views/0047d130.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00480b00.cpp",
+   "file": "src/recovered/unidentified/seed_views/00480b00.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00496d10.cpp",
+   "file": "src/recovered/unidentified/seed_views/00496d10.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/004981a0.cpp",
+   "file": "src/recovered/unidentified/seed_views/004981a0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -306,24 +306,16 @@
    "reason": "view of __purecall (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/004bbee0.cpp",
+   "file": "src/recovered/unidentified/seed_views/004bbee0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/coordinates/CopyDiv256PairAsSignedWords_004c2040.cpp",
+   "file": "src/recovered/unidentified/seed_views/CopyDiv256PairAsSignedWords_004c2040.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
    "file": "src/recovered/containers/ConstructArrayStorageExtension_004c2520.cpp",
    "reason": "constructor view of ??0?$VectorClass@UDrawRecord@FoggedObjectClass@@@@QAE@IPBUDrawRecord@FoggedObjectClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004f6ea0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004f82a0.cpp",
-   "reason": "view of ?ID@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
   },
   {
    "file": "src/recovered/containers/ConstructArrayStorageExtension_004f8ae0.cpp",
@@ -334,7 +326,7 @@
    "reason": "constructor view of ??0?$VectorClass@_N@@QAE@IPB_N@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/00522540.cpp",
+   "file": "src/recovered/unidentified/seed_views/00522540.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -342,27 +334,27 @@
    "reason": "view of ?Get_Input_Record_Mode@@YAHXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0056ad10.cpp",
+   "file": "src/recovered/unidentified/seed_views/GetGuardedScaledOffset_0056ad10.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/word_sequences/EqualWordSequences_0056bc90.cpp",
+   "file": "src/recovered/unidentified/seed_views/EqualWordSequences_0056bc90.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/word_sequences/FindFirstWordIndexGuarded_0056bdb0.cpp",
+   "file": "src/recovered/unidentified/seed_views/FindFirstWordIndexGuarded_0056bdb0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_0056bec0.cpp",
+   "file": "src/recovered/unidentified/seed_views/FindFirstWordIndex_0056bec0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/MapSeedClass/005794d0.cpp",
+   "file": "src/recovered/unidentified/seed_views/MapSeedClass_005794d0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0058de90.cpp",
+   "file": "src/recovered/unidentified/seed_views/GetGuardedScaledOffset_0058de90.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -382,7 +374,7 @@
    "reason": "constructor view of ??0?$DynamicVectorClass@U?$HashObject@II@@@@QAE@IPBU?$HashObject@II@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/005b5dc0.cpp",
+   "file": "src/recovered/unidentified/seed_views/005b5dc0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -402,7 +394,7 @@
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@UAcceleratorTracker@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
-   "file": "src/recovered/005cd880.cpp",
+   "file": "src/recovered/unidentified/seed_views/005cd880.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -418,7 +410,7 @@
    "reason": "constructor view of ??0?$DynamicVectorClass@VHSVClass@@@@QAE@IPBVHSVClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/0060d0f0.cpp",
+   "file": "src/recovered/unidentified/seed_views/0060d0f0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -426,23 +418,15 @@
    "reason": "constructor view of ??0?$DynamicVectorClass@VRGBClass@@@@QAE@IPBVRGBClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_00673900.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/GetGuardedScaledOffset_00673900.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
-   "file": "src/recovered/word_sequences/EqualWordSequences_00673a40.cpp",
-   "reason": "view of ??8?$VectorClass@W4DiskID@@@@UBE_NABV0@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndexGuarded_00673b60.cpp",
+   "file": "src/recovered/unidentified/seed_views/FindFirstWordIndexGuarded_00673b60.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_00673c70.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@W4DiskID@@@@UAEHABW4DiskID@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_006742a0.cpp",
+   "file": "src/recovered/unidentified/multimission_instances/FindFirstWordIndex_006742a0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
   },
   {
@@ -454,7 +438,7 @@
    "reason": "constructor view of ??0?$DynamicVectorClass@UPoint2D@@@@QAE@IPBUPoint2D@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/00698740.cpp",
+   "file": "src/recovered/unidentified/seed_views/00698740.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
@@ -462,59 +446,43 @@
    "reason": "view of ?Unknown_006A17B0@TabClass@@QAEXXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/006bc230.cpp",
+   "file": "src/recovered/unidentified/seed_views/006bc230.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_006c03a0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_006c0640.cpp",
-   "reason": "view of ?ID@?$VectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
   },
   {
    "file": "src/recovered/006cd6e0.cpp",
    "reason": "view of ?unknown_slot195@TechnoClass@@UAE_NXZ (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
-   "file": "src/recovered/006eb2c0.cpp",
+   "file": "src/recovered/unidentified/seed_views/006eb2c0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00734100.cpp",
+   "file": "src/recovered/unidentified/seed_views/00734100.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00736210.cpp",
+   "file": "src/recovered/unidentified/seed_views/00736210.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0076bb30.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_0076bd90.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAVWinsockBufferType@WinsockInterfaceClass@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/007701b0.cpp",
+   "file": "src/recovered/unidentified/seed_views/007701b0.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/0078215d.cpp",
+   "file": "src/recovered/unidentified/seed_views/0078215d.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/classes/exception/0078b1e7.cpp",
+   "file": "src/recovered/unidentified/seed_views/exception_0078b1e7.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/0078f3f5.cpp",
+   "file": "src/recovered/unidentified/seed_views/0078f3f5.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/00793976.cpp",
+   "file": "src/recovered/unidentified/seed_views/00793976.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   }
  ]
