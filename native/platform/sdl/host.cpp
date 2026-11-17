@@ -52,11 +52,6 @@ extern "C" __attribute__((weak)) int ra2_native_leave_network_game(void) { retur
 // The touch app hides the game's own cursor, each mouse the game makes once (Scout1249;
 // link/native_touch_cursor.cpp). Weak default: nothing to hide.
 extern "C" __attribute__((weak)) int ra2_native_hide_game_cursor(void) { return 1; }
-// The game's in-game resolution (lane Y11b; Yuri's Revenge's glue/yr_app_hooks.cpp): Yuri's Revenge runs
-// its shell in a separate 800x600 mode, so its menus are shown at the scale the game's own resolution
-// gets (the original size, centred), as Red Alert 2's menus are, unless Menu fill is Scale to fit. Weak
-// default: no answer (Red Alert 2's shell already runs at the game's resolution).
-extern "C" __attribute__((weak)) int ra2_game_play_size(int *, int *) { return 0; }
 extern "C" int ra2port_last_frame(void);
 extern "C" int ra2port_text_input_wanted(void);   // port/src/user32.cpp: an edit control has the focus
 extern "C" int ra2port_focus_at(int x, int y);   // port/src/user32.cpp: the pixel is on the focused control
@@ -552,22 +547,19 @@ void update_layout()
     render_scale = ra2_enh_render_scale();
     if (render_scale > 1 && update_layout_scaled()) return;
     double pw = split_on ? pic_w - kSidebarWidth + kSidebarWidth * split_ratio : pic_w;
-    // The menus' size (lane Y11b, user decision 2026-11-17): by default each game's 800x600 menu at the
-    // scale its in-game resolution gets, centred (Red Alert 2's shell already runs at that resolution;
-    // Yuri's Revenge's runs at 800x600, ra2_game_play_size above). Menu fill's Scale to fit shows the
-    // menu's 800x600 panel as large as the window holds, keeping its aspect (the rest of a larger
-    // screen, black, overflows the window and is cut). Menus only, not during a movie or in play.
+    // The menus' size (lane Y11b, user rule 2026-11-17: the original by default, filling as an
+    // enhancement). By default each game as its original: Red Alert 2 runs its menus at the game
+    // resolution with the 800x600 menu centred (game.exe 0x005115F0); Yuri's Revenge runs them in a
+    // separate 800x600 display mode, GameOptionsClass::ShellWidth x ShellHeight (gamemd.exe WinMain
+    // 0x006BDB7E-0x006BDB90), so its menu fills the screen as the picture does. Menu fill's Scale to
+    // fit shows the 800x600 menu as large as the window holds, keeping its aspect, in both games (the
+    // rest of a larger screen, black, overflows the window and is cut). Menus only, not during a movie
+    // or in play.
     double fit_w = pw, fit_h = pic_h;
-    if (!split_on && !zoom_on && ra2port_menu_shown() && !ra2port::movie_playing() && !ra2_enh_game_in_play()
-            && pic_w >= 800 && pic_h >= 600) {
-        int gw = 0, gh = 0;
-        if (menu_scale_fit) {
-            fit_w = 800;
-            fit_h = 600;
-        } else if (ra2_game_play_size(&gw, &gh) && gw >= pic_w && gh >= pic_h) {
-            fit_w = gw;
-            fit_h = gh;
-        }
+    if (menu_scale_fit && !split_on && !zoom_on && ra2port_menu_shown() && !ra2port::movie_playing()
+            && !ra2_enh_game_in_play() && pic_w >= 800 && pic_h >= 600) {
+        fit_w = 800;
+        fit_h = 600;
     }
     double scale = SDL_min(usable.w / fit_w, usable.h / fit_h);
     split_scale = scale;
