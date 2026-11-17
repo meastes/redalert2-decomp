@@ -5679,5 +5679,67 @@
    }
   ],
   "references": {}
+ },
+ "vqalib_timer": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_timer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0077cb20",
+   "0077cbd0"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_timer.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0077cb20",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?VQA_SetTimer@@YIXPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_SetTimer@@YIXPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_timer.cpp"
+   },
+   {
+    "entry": "0077cb60",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?VQA_StepTimer@@YIXPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_StepTimer@@YIXPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_timer.cpp"
+   },
+   {
+    "entry": "0077cb70",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?VQA_GetTime@@YIKPAU_VQAHandleP@@@Z",
+    "main_symbol": "?VQA_GetTime@@YIKPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_timer.cpp"
+   },
+   {
+    "entry": "0077cba0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?VQA_GetMovieTime@@YIKPAU_VQAHandle@@@Z",
+    "main_symbol": "?VQA_GetMovieTime@@YIHPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_timer.cpp"
+   }
+  ],
+  "references": {}
  }
 }

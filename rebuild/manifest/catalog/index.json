@@ -1483,7 +1483,9 @@
     "population-998",
     "rebuild-audcache",
     "population-3481",
-    "population-4362"
+    "population-4362",
+    "rebuild-vqalib-timer",
+    "population-3121"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -1495,7 +1497,8 @@
     ["rebuild-flasher", 1],
     ["rebuild-house", 312],
     ["rebuild-kamikaze", 35],
-    ["rebuild-spawnmanager", 59]
+    ["rebuild-spawnmanager", 59],
+    ["rebuild-vqalib-timer", 4]
   ],
   "shards": {
     "population-02": "51b13f07c7cdc88e029eca563d9e9ce1d63bf2c00633b0b5f7a3f94a90a572d2",
@@ -1515,6 +1518,7 @@
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
     "population-2714": "b437f5da644eaeb7940ad0d04b9c8e7df2e2469072f9e18ff0bd560d4c109ec9",
     "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
+    "population-3121": "f9ed41b6a0a19c3b08d9856c7fbf76630a9446cb97a5cb6069fd6320a3fcdb01",
     "population-3481": "d7a45eb3cab16e35c42b25f87de124b55986909bbd0937a72a92a932e69b6ebe",
     "population-3656": "76e6ef96ab2866e9533049b5c60613ab55f382e0e4fab65e5a211bb9c46f9596",
     "population-3722": "c474dc7ad9f2ab89b56630a552546eb1057ebb4ad388e431ce4db18538535fd1",
@@ -1544,6 +1548,7 @@
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
     "rebuild-house": "cbcae337af25b36765903e5f5af3ca98266c9fd962ac5f29f654925ca491a637",
     "rebuild-kamikaze": "0ea138ee41ed423e12e5c5ca129017b63ab071bc317c19852dcda2901b6cf9a3",
-    "rebuild-spawnmanager": "b8677be6ce7eab958bf472bcaf4acd74e54313a0b151de26e66d6dcb40a81251"
+    "rebuild-spawnmanager": "b8677be6ce7eab958bf472bcaf4acd74e54313a0b151de26e66d6dcb40a81251",
+    "rebuild-vqalib-timer": "9764c922ef4f6074a27ffe21f67b56b26daf91cddc821cb9047e5f6a8c257651"
   }
 }
