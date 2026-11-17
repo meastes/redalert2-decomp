@@ -7738,5 +7738,83 @@
    "_RAD_60": "00a71a68",
    "_RAD_90": "00a71a40"
   }
+ },
+ "copyprotection": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/copyprotection.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004918f0",
+   "00491c00"
+  ],
+  "mischa85": "source: functions compiled from src/copyprotection.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004918f0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?IsLauncherRunning@CopyProtection@@YI_NXZ",
+    "main_symbol": "?CopyProtection_Check_Already_Running_004918f0@@YA_NXZ",
+    "main_source": "src/recovered/copyprotection.cpp"
+   },
+   {
+    "entry": "00491930",
+    "body": 117,
+    "padding": 11,
+    "symbol": "?NotifyLauncher@CopyProtection@@YI_NXZ",
+    "main_symbol": "?Notify_Launcher_00491930@@YA_NXZ",
+    "main_source": "src/recovered/copyprotection.cpp"
+   },
+   {
+    "entry": "004919b0",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?DispatchLauncherMessage@CopyProtection@@YIXPAUtagMSG@@@Z",
+    "main_symbol": "?Receive_Launcher_Message_004919b0@@YIXPBUtagMSG@@@Z",
+    "main_source": "src/recovered/copyprotection.cpp"
+   },
+   {
+    "entry": "00491a10",
+    "body": 233,
+    "padding": 7,
+    "symbol": "?CheckProtectedData@CopyProtection@@YI_NXZ",
+    "main_symbol": "?Validate_Launcher_00491a10@@YI_NXZ",
+    "main_source": "src/recovered/copyprotection.cpp"
+   },
+   {
+    "entry": "00491b00",
+    "body": 101,
+    "padding": 11,
+    "symbol": "?ShutDown@CopyProtection@@YIXXZ",
+    "main_symbol": "?CopyProtection_Shutdown_00491b00@@YAXXZ",
+    "main_source": "src/recovered/copyprotection.cpp"
+   },
+   {
+    "entry": "00491b70",
+    "body": 135,
+    "padding": 9,
+    "symbol": "?CheckVersion@CopyProtection@@YI_NXZ",
+    "main_symbol": "?Probe_Launcher_Registry_00491b70@@YI_NXZ",
+    "main_source": "src/recovered/copyprotection.cpp"
+   }
+  ],
+  "references": {}
  }
 }

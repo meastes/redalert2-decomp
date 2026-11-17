@@ -208,6 +208,12 @@ control,00483520,?Get_ID@ControlClass@@MBEIXZ,4,a,mischa85,yes,0.22,
 control,00483530,?Draw_Me@ControlClass@@UAEHH@Z,33,a,mischa85,yes,0.22,
 control,00483560,?Peer_To_Peer@GadgetClass@@UAEXIAAW4KeyNumType@@AAVControlClass@@@Z,3,a,mischa85,yes,0.22,
 control,00483570,??_GControlClass@@UAEPAXI@Z,30,a,mischa85,yes,0.22,
+copyprotection,004918f0,?IsLauncherRunning@CopyProtection@@YI_NXZ,62,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491930,?NotifyLauncher@CopyProtection@@YI_NXZ,117,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,004919b0,?DispatchLauncherMessage@CopyProtection@@YIXPAUtagMSG@@@Z,88,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491a10,?CheckProtectedData@CopyProtection@@YI_NXZ,233,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491b00,?ShutDown@CopyProtection@@YIXXZ,101,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
+copyprotection,00491b70,?CheckVersion@CopyProtection@@YI_NXZ,135,a,mischa85,yes,0.5,"Replaced unused globals.h include with the existing VerNum extern declaration; removes unrelated geometry initializer, no header edits"
 counter,00491c00,??0CounterClass@@QAE@XZ,24,a,mischa85,yes,0.15,
 counter,00491c20,??1CounterClass@@UAE@XZ,45,a,mischa85,yes,0.15,
 counter,00491c50,?Increment@CounterClass@@QAEHH@Z,93,a,mischa85,yes,0.15,
