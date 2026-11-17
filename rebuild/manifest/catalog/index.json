@@ -2875,7 +2875,9 @@
     "rebuild-getcpu",
     "population-3640",
     "rebuild-mpu",
-    "population-4334"
+    "population-4334",
+    "rebuild-packet",
+    "population-3745"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2977,6 +2979,7 @@
     ["rebuild-firewall", 27],
     ["rebuild-netdlg", 19],
     ["rebuild-obscure", 1],
+    ["rebuild-packet", 13],
     ["rebuild-phoneed", 26],
     ["rebuild-pipe", 4],
     ["rebuild-pixelfx", 6],
@@ -3167,6 +3170,7 @@
     "population-3731": "33d0a5fca80c2fa59ca295cc7462dd771d240226a51ccb6027924b83b53128b2",
     "population-3733": "fe0c657c389fb37038ec94261b80763a7b947a5e6ad82614e4b4002003e5a21b",
     "population-3739": "eb0ef15ba2ab68ab51e3ac3ef04428de7bb542ed5d5f32efa1194ce53e8af969",
+    "population-3745": "4328c4ac14a0e1bf53c0953b854d981da0db69e4ae1b52de613c8ab1593a44f1",
     "population-3751": "ad69a1e849f1606981f2e59028a14ddd05430134b629cee17808a65fb424dc32",
     "population-3761": "6afbd9c8d6deaa9dfa1b84f123b6a4edc95b474ea4a01e7d99753e4c463ba8dc",
     "population-3766": "83624acb42e50965c5d4b2b2fe4ffcfac45da13beb72c45d34bd75698a5691c4",
@@ -3342,6 +3346,7 @@
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
     "rebuild-obscure": "263d1ecb29d59da2e646f484116f7d7bd886e6d5f0f9fa961e74417affd7bf3e",
+    "rebuild-packet": "f3317c513a29308a53943ff9df787b15971697e88b58a7fdae965f88dbcd591a",
     "rebuild-phoneed": "2037ce29c9ea111bef55217845429d72bcb95a0aae1fc7d2435ef10b19aed4ba",
     "rebuild-pipe": "e26d7311dba2cdd2a64ba8dfd3b3f00a8b2d52a90df0856dbd15106c0531edc8",
     "rebuild-pixelfx": "7aeca381f7381fcd6f2191aa24df175a439e9d889bfa473935ab53fdf241f5a6",
