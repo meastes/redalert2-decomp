@@ -66816,5 +66816,55 @@
    }
   ],
   "references": {}
+ },
+ "readline": {
+  "core": [
+   "006395c0",
+   "00639710"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/readline.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006395c0",
+   "00639710"
+  ],
+  "mischa85": "tibsun: functions compiled from src/readline.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006395c0",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Read_Line@@YIHAAVFileClass@@PADHAA_N@Z",
+    "main_symbol": "?Read_Line@@YIHAAVFileClass@@PADHAA_N@Z",
+    "main_source": "src/recovered/readline.cpp"
+   },
+   {
+    "entry": "00639670",
+    "body": 152,
+    "padding": 8,
+    "symbol": "?Read_Line@@YIHAAVStraw@@PADHAA_N@Z",
+    "main_symbol": "?Read_Line@@YIHAAVStraw@@PADHAA_N@Z",
+    "main_source": "src/recovered/readline.cpp"
+   }
+  ],
+  "references": {}
  }
 }

@@ -2883,7 +2883,8 @@
     "rebuild-bench",
     "population-3765",
     "rebuild-rle",
-    "population-3446"
+    "population-3446",
+    "rebuild-readline"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2996,6 +2997,7 @@
     ["rebuild-progress", 48],
     ["rebuild-random", 9],
     ["rebuild-rc-ptr-base", 5],
+    ["rebuild-readline", 2],
     ["rebuild-restate", 15],
     ["rebuild-rle", 4],
     ["rebuild-rndstraw", 11],
@@ -3369,6 +3371,7 @@
     "rebuild-progress": "abbef2dc830f3e815834d90dc238315c765f4bb654dc89bdccf714785701dcb9",
     "rebuild-random": "28476b063c636817de15a748ce22a77db3bedf92e2761600ecd0aacd90b8f370",
     "rebuild-rc-ptr-base": "6625d1b9d8fd1be0c50487aef3073740db57769d24e9d28cc014a7648fcc0669",
+    "rebuild-readline": "10eaf78077c6098a71c039542ca22ff1a75222478cb8d91631f7a89b044886fb",
     "rebuild-restate": "38989de366c947f17e05e89f1accea8878b069313eebd8992889ada4484c5aac",
     "rebuild-rle": "c20bd7eea82f499a7d46df145858be2dfa873a9ac893f66d269f3ec9d2c02d5a",
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
