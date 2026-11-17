@@ -4,6 +4,7 @@ symbol,address,evidence
 ??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z,0x00531EE0,inferred: kamikaze rows 00531550 differ only at its sites
 ??0BaseNodeClass@@QAE@W4StructType@@ABVCell@@@Z,0x004F6BE0,"main: ??0BaseNodeClass@@QAE@HABVCell@@@Z (the same constructor, its first parameter typed int there)"
 ??0CRCEngine@@QAE@H@Z,0x00510B20,inferred: ini rows 0050d0f0 0050d400 0050d400 0050e5f0 differ only at its sites
+??0Coord@@QAE@HHH@Z,0x00434820,inferred: waypoint rows 007256c0 differ only at its sites
 ??1BuildType@StripClass@SidebarClass@@QAE@XZ,0x0040D130,inferred: scroll rows 0066ac60 differ only at its sites
 ??8?$VectorClass@PBVTechnoTypeClass@@@@UBE_NABV0@@Z,0x004BA0C0,slot +04 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ??8?$VectorClass@PAVTechnoTypeClass@@@@UBE_NABV0@@Z
 ??8?$_com_ptr_t@V?$_com_IIID@UIStream@@$1?_GUID_0000000c_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@QAE_NH@Z,0x004951D0,inferred: cstream rows 004950f0 differ only at its sites
