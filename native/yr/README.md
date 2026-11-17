@@ -737,7 +737,9 @@ redraws its command bar only once the mouse passes over it.
   (TechnoClass vtable slot 0x3D8, 0x0070B280), MapClass::Reveal (0x00577D90); the ship locomotor (glue/ship_native.inc:
   gamemd.exe's ShipLocomotionClass is a clone of the drive locomotor, Draw_Matrix compared instruction by instruction,
   so the drive drafts' text under the ship's name); the hover locomotor's Process, While_Moving and Start_Of_Move
-  (TibSun's text, glue/hover_native.inc, not yet compared with gamemd.exe).
+  (TibSun's text, glue/hover_native.inc, not yet compared with gamemd.exe); off the chains' paths but on the campaign's
+  play paths: TActionClass::TAction_IRON_CURTAIN (0x006E36E0) and the voxel debris' VoxelAnimClass constructor
+  (0x007493B0, TibSun's text with gamemd.exe's audio and particle changes).
 * **Bindings** (data/name_aliases.tsv): CellClass::On_Ground = Is_Tile_Not_Water (0x004867E0), FUN_004C3E30 =
   Show_Who_Was_Responsible, Submit_Radar_Event = RadarEventClass::Create (0x0065FA70), FUN_00622B50 =
   UI::StandardWndProc, FUN_005BF390 = Play_Ingame_Movie, FUN_0041C610 = IndexClass<int, AbstractClass *>::search_compfunc.
@@ -747,7 +749,10 @@ redraws its command bar only once the mouse passes over it.
   (glue/yr_enhancements.cpp Tap_Selects_Across_Houses); the rest was wired by lane Y8.
 * **Long game**: 30 minutes against three hard opponents on map 30 (Mac, `RA2_NATIVE_TRAP_CONTINUE=1`): no trap, no
   fault.
-* Link closure 219 (lane Y11b) -> 188.
+* Link closure 219 (lane Y11b) -> 186. Of the 186: Westwood Online and internet 36, LAN / multiplayer / coop 42,
+  the random map generator 11, TibSun leftovers YR does not use (veins, fences, tunnels, ion storms, VQA) 40, shell
+  and Win32 16, Speech_Name (the trigger INI writer) 1, play paths 40 (planning mode, the rocket's Process, radiation beams, gas particles, hijackers, spies,
+  psychic dominator AI) (lane Y12 trace, by caller).
 * **Open**: an LTNK (Allied 2, Soviet 7) gets a garbage position from its drive locomotor; MapClass::Place_Down and
   Pick_Up now log a cell off the cell array and leave it alone (`place-down:` / `pick-up:` lines, five each) instead
   of faulting. The Mac window dumps of a skirmish show a black tactical view with only health bars and the
