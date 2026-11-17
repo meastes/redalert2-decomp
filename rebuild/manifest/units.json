@@ -6458,5 +6458,163 @@
    }
   ],
   "references": {}
+ },
+ "audbag": {
+  "symbol_overrides": {
+   "00401940": "?File_Name@RawFileClass@@UBEPBDXZ"
+  },
+  "source": "rebuild/src/audbag.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004011b0",
+   "004019e0"
+  ],
+  "mischa85": "source: functions compiled from src/audbag.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004011b0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?GetEntry@AudioIDXData@@QAIPAUAudioIDXEntry@@H@Z",
+    "main_symbol": "?AudioIDXData_GetEntry@@YIHPAHH@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "004011c0",
+    "body": 953,
+    "padding": 7,
+    "symbol": "?Create@AudioIDXData@@SIPAV1@PBD0@Z",
+    "main_symbol": "?Audio_Bag_Create@@YIPAUAudioBag@@PBD0@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "00401580",
+    "body": 61,
+    "padding": 3,
+    "symbol": "?Destroy@AudioIDXData@@QAEXXZ",
+    "main_symbol": "?Audio_Bag_Destroy@@YIXPAUAudioBag@@@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "004015c0",
+    "body": 55,
+    "padding": 9,
+    "symbol": "?FindSampleIndex@AudioIDXData@@QAIHPBD@Z",
+    "main_symbol": "?FindSampleIndex_004015c0@@YIIPAHI@Z",
+    "main_source": "src/recovered/audbag/FindSampleIndex.cpp"
+   },
+   {
+    "entry": "00401600",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?GetSampleName@AudioIDXData@@QAIPBDH@Z",
+    "main_symbol": "?AudioIDXData_GetSampleName@@YIPADPAHH@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "00401620",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?GetSampleSize@AudioIDXData@@QAIHH@Z",
+    "main_symbol": "?AudioIDXData_GetSampleSize@@YIIPAHH@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "00401640",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?GetSampleInformation@AudioIDXData@@QAIPAUAudioFormat@@HPAU2@@Z",
+    "main_symbol": "?Audio_Bag_Get_Format@@YIXPAUAudioBag@@HPAUAudioFormat@@@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "004016b0",
+    "body": 60,
+    "padding": 4,
+    "symbol": "?SetSampleInformation@AudioIDXData@@QAIXHPAUAudioFormat@@@Z",
+    "main_symbol": "?AudioIDXData_SetSampleInformation@@YIXPAHHH@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "004016f0",
+    "body": 457,
+    "padding": 7,
+    "symbol": "?OpenSample@AudioIDXData@@QAIHH@Z",
+    "main_symbol": "?Audio_Bag_Open@@YIHPAUAudioBag@@H@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "004018c0",
+    "body": 72,
+    "padding": 8,
+    "symbol": "?ReadSample@AudioIDXData@@QAIHPAXH@Z",
+    "main_symbol": "?Audio_Bag_Read@@YIHPAUAudioBag@@PAXH@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "00401910",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?ClearCurrentSample@AudioIDXData@@QAEXXZ",
+    "main_symbol": "?Audio_Bag_Close@@YIXPAUAudioBag@@@Z",
+    "main_source": "src/recovered/audbag.cpp"
+   },
+   {
+    "entry": "00401940",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?File_Name@RawFileClass@@UBEPBDXZ",
+    "main_symbol": "?get@Leaf_401940@@QAEIXZ",
+    "main_source": "src/recovered/awaiting_join/member_views/RawFileClass_00401940.cpp"
+   },
+   {
+    "entry": "00401950",
+    "body": 36,
+    "padding": 12,
+    "symbol": "??_GCDFileClass@@UAEPAXI@Z",
+    "main_symbol": "??_GCDFileClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/cdfile.cpp"
+   },
+   {
+    "entry": "00401980",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Open@CCFileClass@@UAEHPBDH@Z",
+    "main_symbol": "?Open@CCFileClass@@UAEHPBDH@Z",
+    "main_source": "src/recovered/ccfile.cpp"
+   },
+   {
+    "entry": "004019a0",
+    "body": 59,
+    "padding": 5,
+    "symbol": "??_GCCFileClass@@UAEPAXI@Z",
+    "main_symbol": "??_GCCFileClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/ccfile.cpp"
+   }
+  ],
+  "references": {}
  }
 }

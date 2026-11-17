@@ -5,6 +5,21 @@ audattr,004010a0,?AudioAttribsChanged@@YIHPAUAudioAttribs@@@Z,27,a,mischa85,yes,
 audattr,004010c0,?AudioAttribsApply@@YIXPAUAudioAttribs@@0@Z,164,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 audattr,00401170,?AudioAttribsUsed@@YIXPAUAudioAttribs@@@Z,28,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 audattr,00401190,?AudioAttribsCalcPitch@@YIHPAUAudioAttribs@@H@Z,29,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audbag,004011b0,?GetEntry@AudioIDXData@@QAIPAUAudioIDXEntry@@H@Z,9,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,004011c0,?Create@AudioIDXData@@SIPAV1@PBD0@Z,953,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401580,?Destroy@AudioIDXData@@QAEXXZ,61,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,004015c0,?FindSampleIndex@AudioIDXData@@QAIHPBD@Z,55,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401600,?GetSampleName@AudioIDXData@@QAIPBDH@Z,24,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401620,?GetSampleSize@AudioIDXData@@QAIHH@Z,22,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401640,?GetSampleInformation@AudioIDXData@@QAIPAUAudioFormat@@HPAU2@@Z,97,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,004016b0,?SetSampleInformation@AudioIDXData@@QAIXHPAUAudioFormat@@@Z,60,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,004016f0,?OpenSample@AudioIDXData@@QAIHH@Z,457,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,004018c0,?ReadSample@AudioIDXData@@QAIHPAXH@Z,72,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401910,?ClearCurrentSample@AudioIDXData@@QAEXXZ,41,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401940,?File_Name@RawFileClass@@UBEPBDXZ,4,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401950,??_GCDFileClass@@UAEPAXI@Z,36,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,00401980,?Open@CCFileClass@@UAEHPBDH@Z,31,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
+audbag,004019a0,??_GCCFileClass@@UAEPAXI@Z,59,a,mischa85,yes,0.200,Address-suffixed names 0; calibration not used
 audcache,004019e0,?AudioCacheCreate@@YIPAUAudioCache@@PAVAudioIDXData@@HHH@Z,275,c,seed,edit,0.5,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
 audcache,00401b00,?AudioCacheDestroy@@YIXPAUAudioCache@@@Z,172,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
 audcache,00401bb0,?AudioCacheGetItem@@YIPAUAudioCacheItem@@PAUAudioCache@@H@Z,33,c,seed,yes,0.2,Ghidra seed and landed layouts only; address-suffixed names 0; calibration not used
