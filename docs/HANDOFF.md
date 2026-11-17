@@ -31,9 +31,16 @@ rough"; STATUS "Structure:" rows from `cleanup_census.py --structure`). Stopped,
 - **Convergence toward mischa85's tree** (their unit map, names and headers adopted here). Lane S2
   measured the cost against a local build of their tree; the lab files are in the lane-s2 worktree,
   `build/s2/` (`m85-last.log` ends "1665800 of 4485392 bytes built from source (9319 functions; 10651
-  pending)"; `overlap.json`, `tier0.json`, `rebuilt_A.json`/`rebuilt_B.json`, `m85-nomatch.txt`). The
-  owner holds the summary of what those figures cost; copy it here before lane-s2's worktree is
-  pruned. Resume: pull `private/reference/mischa85-RedAlert2`, rerun S2's `build/s2/tier0.py` and
+  pending)"; `overlap.json`, `tier0.json`, `rebuilt_A.json`/`rebuilt_B.json`, `m85-nomatch.txt`).
+  Summary (S2, 2026-11-17, mischa85 at 32ed14c): their tree builds here with our VC6 and reproduces
+  their claims (7,356 of 8,450 verified by their build.py, 6 need their RTM C2). Both match 8,443 rows
+  (2.10 MB); only we match 9,467 rows (1.18 MB); only they match 7. Free carry-over 408 rows (28 KB) +
+  138 template-edit rows (21 KB); hand sample 4 of 13 matched in minutes, 5 need re-matching. Of the
+  236 large our-only rows (536 KB), 62% of bytes sit where they already hold an unmatched draft.
+  Estimate: 140-225 lane-days for everything we match that they lack, 90-120 after a week of their
+  growth, plus 25-35 to move the native ports. Their process overlays matched COMDATs onto the original
+  (no strict audit, bounds, flags or per-population options). Not pursued; the user chose the ports
+  plus a rebuild trial (AGENTS.md 2026-11-17). Resume: pull `private/reference/mischa85-RedAlert2`, rerun S2's `build/s2/tier0.py` and
   `mcmp.py`, adopt with attribution per THIRD_PARTY.md.
 - **Field-name batches** (lanes CA2 a-l and CB2 m-z: `unknown_` fields take mischa85's names by class,
   offset and size through `member_rename.py`/`apply_rename.py` `member_renames`; last landed CA2 b3
