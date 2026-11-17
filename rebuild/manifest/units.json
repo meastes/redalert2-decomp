@@ -6100,5 +6100,81 @@
    }
   ],
   "references": {}
+ },
+ "vqalib_unvqtran": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_unvqtran.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0077d940",
+   "0077edd0"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_unvqtran.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0077d940",
+    "body": 1101,
+    "padding": 3,
+    "symbol": "?UnVQ2_C0_4x4_TRANS@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C0_4x4_TRANS@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvqtran/UnVQ2_C0_4x4_TRANS.cpp"
+   },
+   {
+    "entry": "0077dd90",
+    "body": 1034,
+    "padding": 6,
+    "symbol": "?UnVQ2_C0_4x4_KEY@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C0_4x4_KEY@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvqtran.cpp"
+   },
+   {
+    "entry": "0077e1a0",
+    "body": 1026,
+    "padding": 14,
+    "symbol": "?UnVQ2_C0_4x4_TRANS_HALF@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C0_4x4_TRANS_HALF@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvqtran.cpp"
+   },
+   {
+    "entry": "0077e5b0",
+    "body": 1057,
+    "padding": 15,
+    "symbol": "?UnVQ2_C0_4x2_TRANS@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C0_4x2_TRANS@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvqtran.cpp"
+   },
+   {
+    "entry": "0077e9e0",
+    "body": 1003,
+    "padding": 5,
+    "symbol": "?UnVQ2_C0_4x2_KEY@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C0_4x2_KEY@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvqtran.cpp"
+   }
+  ],
+  "references": {}
  }
 }
