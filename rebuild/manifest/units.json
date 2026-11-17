@@ -6158,5 +6158,59 @@
    }
   ],
   "references": {}
+ },
+ "blowpipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/blowpipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00435690",
+   "00435840"
+  ],
+  "mischa85": "tibsun: functions compiled from src/blowpipe.cpp, matched, without gaps; one placed by alphabetical order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00435690",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Flush@BlowPipe@@UAEHXZ",
+    "main_symbol": "?Flush@BlowPipe@@UAEHXZ",
+    "main_source": "src/recovered/blowpipe.cpp"
+   },
+   {
+    "entry": "004356d0",
+    "body": 291,
+    "padding": 13,
+    "symbol": "?Put@BlowPipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@BlowPipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/blowpipe.cpp"
+   },
+   {
+    "entry": "00435800",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Key@BlowPipe@@QAEXPBXH@Z",
+    "main_symbol": "?Key@BlowPipe@@QAEXPBXH@Z",
+    "main_source": "src/recovered/blowpipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
