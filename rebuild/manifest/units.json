@@ -64009,5 +64009,405 @@
    }
   ],
   "references": {}
+ },
+ "counter": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/counter.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00491c00",
+   "00491f50"
+  ],
+  "mischa85": "tibsun: functions compiled from src/counter.cpp, matched, without gaps; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00491c00",
+    "body": 24,
+    "padding": 8,
+    "symbol": "??0CounterClass@@QAE@XZ",
+    "main_symbol": "??0CounterClass@@QAE@XZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491c20",
+    "body": 45,
+    "padding": 3,
+    "symbol": "??1CounterClass@@UAE@XZ",
+    "main_symbol": "??1?$VectorClass@H@@UAE@XZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491c50",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Increment@CounterClass@@QAEHH@Z",
+    "main_symbol": "?Increment@CounterClass@@QAEHH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491cb0",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Decrement@CounterClass@@QAEHH@Z",
+    "main_symbol": "?Decrement@CounterClass@@QAEHH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491d10",
+    "body": 81,
+    "padding": 15,
+    "symbol": "?Value@CounterClass@@QBEHH@Z",
+    "main_symbol": "?Get@CounterClass@@QAEHH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491d70",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Clear@CounterClass@@UAEXXZ",
+    "main_symbol": "?Clear@CounterClass@@UAEXXZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491d90",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Total@CounterClass@@QBEHXZ",
+    "main_symbol": "?Sum@CounterClass@@QBEHXZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491db0",
+    "body": 85,
+    "padding": 11,
+    "symbol": "?Save@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_symbol": "?Save@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491e10",
+    "body": 137,
+    "padding": 7,
+    "symbol": "?Load@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_symbol": "?Load@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491ea0",
+    "body": 81,
+    "padding": 15,
+    "symbol": "?Reserve@CounterClass@@QAE_NH@Z",
+    "main_symbol": "?Ensure_Index@CounterClass@@QAE_NH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491f00",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GCounterClass@@UAEPAXI@Z",
+    "main_symbol": "??_GCounterClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/counter.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "control": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/control.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00483410",
+   "00483590"
+  ],
+  "mischa85": "tibsun: functions compiled from src/control.cpp, matched, without gaps; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00483410",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483430",
+    "body": 66,
+    "padding": 14,
+    "symbol": "??0ControlClass@@QAE@IHHHHI_N@Z",
+    "main_symbol": "??0ControlClass@@QAE@IHHHHI_N@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483480",
+    "body": 39,
+    "padding": 9,
+    "symbol": "??0ControlClass@@QAE@ABV0@@Z",
+    "main_symbol": "??0ControlClass@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "004834b0",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?Action@ControlClass@@MAEHIAAW4KeyNumType@@@Z",
+    "main_symbol": "?Action@ControlClass@@UAEHIAAI@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483510",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?Make_Peer@ControlClass@@UAEXAAVGadgetClass@@@Z",
+    "main_symbol": "?Make_Peer@ControlClass@@UAEXAAVGadgetClass@@@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483520",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Get_ID@ControlClass@@MBEIXZ",
+    "main_symbol": "?Get_ID@ControlClass@@UBEIXZ",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483530",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?Draw_Me@ControlClass@@UAEHH@Z",
+    "main_symbol": "?Draw_Me@ControlClass@@UAEHH@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483560",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Peer_To_Peer@GadgetClass@@UAEXIAAW4KeyNumType@@AAVControlClass@@@Z",
+    "main_symbol": "?Peer_To_Peer@GadgetClass@@UAEXIAAIAAVControlClass@@@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483570",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GControlClass@@UAEPAXI@Z",
+    "main_symbol": "??_GControlClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/control.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "00851130"
+  }
+ },
+ "utracker": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/utracker.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0070c440",
+   "0070c610"
+  ],
+  "mischa85": "tibsun: functions compiled from src/utracker.cpp, matched, without gaps; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0070c440",
+    "body": 49,
+    "padding": 15,
+    "symbol": "??0UnitTrackerClass@@QAE@XZ",
+    "main_symbol": "??0UnitTrackerClass@@QAE@XZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c480",
+    "body": 1,
+    "padding": 15,
+    "symbol": "??1UnitTrackerClass@@QAE@XZ",
+    "main_symbol": "??1UnitTrackerClass@@QAE@XZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c490",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?Increment_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_symbol": "?Increment_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c4b0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?Decrement_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_symbol": "?Decrement_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c4d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Populate_Unit_Count@UnitTrackerClass@@QAEXH@Z",
+    "main_symbol": "?Set_Unit_Count@UnitTrackerClass@@QAEXH@Z",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c510",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Get_Unit_Total@UnitTrackerClass@@QAEHXZ",
+    "main_symbol": "?Get_All_Totals_Sum@UnitTrackerClass@@QAEHXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c530",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Get_All_Totals@UnitTrackerClass@@QAEPAHXZ",
+    "main_symbol": "?Get_All_Totals@UnitTrackerClass@@QAEPAHXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c540",
+    "body": 37,
+    "padding": 11,
+    "symbol": "?Clear_Unit_Total@UnitTrackerClass@@QAEXXZ",
+    "main_symbol": "?Clear_Unit_Total@UnitTrackerClass@@QAEXXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c570",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?To_Network_Format@UnitTrackerClass@@QAEXXZ",
+    "main_symbol": "?To_Network_Format@UnitTrackerClass@@QAEXXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c5c0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?To_PC_Format@UnitTrackerClass@@QAEXXZ",
+    "main_symbol": "?To_PC_Format@UnitTrackerClass@@QAEXXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "rgb": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/rgb.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0063cc80",
+   "0063d150"
+  ],
+  "mischa85": "tibsun: functions compiled from src/rgb.cpp, matched, without gaps; _$E3 not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0063cc80",
+    "body": 355,
+    "padding": 13,
+    "symbol": "?Lerp@RGBClass@@QAEAAV1@ABV1@0M@Z",
+    "main_symbol": "??0RGBClass@@QAE@ABV0@0M@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063cdf0",
+    "body": 290,
+    "padding": 14,
+    "symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+    "main_symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063cf20",
+    "body": 134,
+    "padding": 10,
+    "symbol": "?Adjust@RGBClass@@QAEXHABV1@@Z",
+    "main_symbol": "?Adjust@RGBClass@@QAEXHABV1@@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063cfb0",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?Difference@RGBClass@@QBEHABV1@@Z",
+    "main_symbol": "?Difference@RGBClass@@QBEHABV1@@Z",
+    "main_source": "src/recovered/rgb.cpp"
+   },
+   {
+    "entry": "0063d000",
+    "body": 321,
+    "padding": 15,
+    "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+    "main_symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+    "main_source": "src/recovered/rgb.cpp"
+   }
+  ],
+  "references": {}
  }
 }
