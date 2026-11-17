@@ -1487,7 +1487,9 @@
     "rebuild-vqalib-timer",
     "population-3121",
     "rebuild-vqalib-dstream",
-    "population-3129"
+    "population-3129",
+    "rebuild-vqalib-audio",
+    "population-3118"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -1500,6 +1502,7 @@
     ["rebuild-house", 312],
     ["rebuild-kamikaze", 35],
     ["rebuild-spawnmanager", 59],
+    ["rebuild-vqalib-audio", 8],
     ["rebuild-vqalib-dstream", 2],
     ["rebuild-vqalib-timer", 4]
   ],
@@ -1521,6 +1524,7 @@
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
     "population-2714": "b437f5da644eaeb7940ad0d04b9c8e7df2e2469072f9e18ff0bd560d4c109ec9",
     "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
+    "population-3118": "1a1202bceb1e62963f0ea72b05e68a55a5092554d77aa003e55ac052684261d3",
     "population-3121": "f9ed41b6a0a19c3b08d9856c7fbf76630a9446cb97a5cb6069fd6320a3fcdb01",
     "population-3129": "683dd29468cbd71ad9713c67b6c1d43960d69069c00c71167024bbddda681890",
     "population-3481": "d7a45eb3cab16e35c42b25f87de124b55986909bbd0937a72a92a932e69b6ebe",
@@ -1553,6 +1557,7 @@
     "rebuild-house": "cbcae337af25b36765903e5f5af3ca98266c9fd962ac5f29f654925ca491a637",
     "rebuild-kamikaze": "0ea138ee41ed423e12e5c5ca129017b63ab071bc317c19852dcda2901b6cf9a3",
     "rebuild-spawnmanager": "b8677be6ce7eab958bf472bcaf4acd74e54313a0b151de26e66d6dcb40a81251",
+    "rebuild-vqalib-audio": "b247fd75befacd58b606aea347fe2859822ea0b1356f878571af201f7b1ad6d2",
     "rebuild-vqalib-dstream": "ab8aaf0fa8072b06d54afe5a6231a1d40f64d98691b96fb55b7d6c9c64300fb1",
     "rebuild-vqalib-timer": "9764c922ef4f6074a27ffe21f67b56b26daf91cddc821cb9047e5f6a8c257651"
   }
