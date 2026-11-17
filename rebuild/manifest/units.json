@@ -66536,5 +66536,127 @@
    }
   ],
   "references": {}
+ },
+ "field": {
+  "core": [
+   "004bad50",
+   "004bb160"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/field.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004bad50",
+   "004bb160"
+  ],
+  "mischa85": "tibsun: functions compiled from src/field.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004bad50",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??0FieldClass@@QAE@PBDD@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDD@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004badb0",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??0FieldClass@@QAE@PBDE@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDE@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004bae10",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??0FieldClass@@QAE@PBDF@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDF@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004bae70",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??0FieldClass@@QAE@PBDG@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDG@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004baed0",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??0FieldClass@@QAE@PBDH@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDH@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004baf30",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??0FieldClass@@QAE@PBDI@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDI@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004baf90",
+    "body": 99,
+    "padding": 13,
+    "symbol": "??0FieldClass@@QAE@PBD0@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBD0@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004bb000",
+    "body": 90,
+    "padding": 6,
+    "symbol": "??0FieldClass@@QAE@PBDPAXH@Z",
+    "main_symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004bb060",
+    "body": 24,
+    "padding": 8,
+    "symbol": "??1FieldClass@@QAE@XZ",
+    "main_symbol": "??1FieldClass@@QAE@XZ",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004bb080",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?Host_To_Net@FieldClass@@QAEXXZ",
+    "main_symbol": "?Host_To_Network_004BB080@FieldClass@@QAEXXZ",
+    "main_source": "src/recovered/field.cpp"
+   },
+   {
+    "entry": "004bb0f0",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?Net_To_Host@FieldClass@@QAEXXZ",
+    "main_symbol": "?Network_To_Host_004BB0F0@FieldClass@@QAEXXZ",
+    "main_source": "src/recovered/field.cpp"
+   }
+  ],
+  "references": {}
  }
 }

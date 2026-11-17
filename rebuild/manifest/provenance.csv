@@ -960,6 +960,17 @@ fastmath,004bab30,?init_atan_tab@@YIMXZ,112,a,mischa85,yes,,
 fastmath,004baba0,?atan2f@fastmath@@YIMMM@Z,165,a,mischa85,yes,,
 fastmath,004bac50,?atanf@fastmath@@YIMM@Z,64,a,mischa85,yes,,
 fastmath,004bac90,?Sabotage_Sine@@YIXXZ,189,a,mischa85,yes,,
+field,004bad50,??0FieldClass@@QAE@PBDD@Z,84,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004badb0,??0FieldClass@@QAE@PBDE@Z,84,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004bae10,??0FieldClass@@QAE@PBDF@Z,84,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004bae70,??0FieldClass@@QAE@PBDG@Z,84,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004baed0,??0FieldClass@@QAE@PBDH@Z,84,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004baf30,??0FieldClass@@QAE@PBDI@Z,84,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004baf90,??0FieldClass@@QAE@PBD0@Z,99,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004bb000,??0FieldClass@@QAE@PBDPAXH@Z,90,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004bb060,??1FieldClass@@QAE@XZ,24,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004bb080,?Host_To_Net@FieldClass@@QAEXXZ,108,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
+field,004bb0f0,?Net_To_Host@FieldClass@@QAEXXZ,108,a,mischa85,yes,0.182,Address-suffixed names 0; calibration not used
 findpath,004bb160,_$E2,23,a,mischa85,yes,,
 findpath,004bb180,_$E5,40,a,mischa85,yes,,
 findpath,004bb1b0,_$E8,19,a,mischa85,yes,,
