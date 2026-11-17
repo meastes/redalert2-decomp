@@ -40,6 +40,13 @@ the native port is in progress. Per-batch evidence through A15 is in
 | Partial-match average (unmatched functions at best recorded score, 0 if none, sized by inventory bounds; 90 of 94 scored) | 98.92% by bytes, 99.87% per function |
 | In-scope functions with source (exact or draft: accepted rows plus non-exact drafts in source) | 17,983 of 17,986 (99.98%) |
 | Non-exact drafts in source (#ifdef RA2_NON_MATCHING, manifests/original_target/non_exact.json; never compiled by the exact build; no .text credit) | 96 functions, 181,989 bytes, mean score 68.49 |
+| Structure: class/struct names defined more than once under src/ (cleanup_census.py --structure (a)) | 155 of 1,986 names (276 extra definitions) |
+| Structure: files under src/recovered/ outside their unit's file ((c); a one-function file holds one catalog row) | 1,967 (1,962 one-function) beside 406 unit files |
+| Structure: functions free or on a stand-in class where a reference has a class member ((d); mischa85 by address, ra2-decomp/TibSun by unit-scoped name) | 482 rows, 57,986 bytes (free 275, stand-in 207) |
+| Structure: address-suffixed identifiers ((e)) | 7,194 distinct, 36,015 occurrences in 1,033 files |
+| Structure: RA2_ preprocessor switches ((b); include guards excluded) | 260 distinct in 199 files |
+| Structure: "// @ref" comment lines ((f)) | 0 in 0 files |
+| Structure: extern declarations in .cpp files ((g)) | 4,741 lines, 2,614 names, 486 files |
 | Original .text scaffold bytes | 243,631 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 603 |
