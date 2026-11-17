@@ -7266,5 +7266,81 @@
    }
   ],
   "references": {}
+ },
+ "hicolor": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/hicolor.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004e12b0",
+   "004e13f0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/hicolor.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004e12b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?rgb24_clamp@@YIXPAEH@Z",
+    "main_symbol": "?rgb24_clamp@@YIXPAEI@Z",
+    "main_source": "src/recovered/hicolor/rgb24_clamp.cpp"
+   },
+   {
+    "entry": "004e12d0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?rgb32_to_rgb24_clamped@@YIXPAEH@Z",
+    "main_symbol": "?rgb32_to_rgb24_clamped_004e12d0@@YIXPAEH@Z",
+    "main_source": "src/recovered/hicolor.cpp"
+   },
+   {
+    "entry": "004e1300",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?rgb24_to_rgb555@@YIXPAEHHH@Z",
+    "main_symbol": "?rgb24_to_rgb555_004e1300@@YIXPAEIII@Z",
+    "main_source": "src/recovered/hicolor.cpp"
+   },
+   {
+    "entry": "004e1350",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?rgb24_to_rgb1555@@YIXPAEHHHH@Z",
+    "main_symbol": "?rgb24_to_rgb1555_004e1350@@YIXPAEHHHH@Z",
+    "main_source": "src/recovered/hicolor.cpp"
+   },
+   {
+    "entry": "004e13c0",
+    "body": 46,
+    "padding": 2,
+    "symbol": "?rgb32_to_rgb24@@YIXPAEHHH@Z",
+    "main_symbol": "?rgb32_to_rgb24_004e13c0@@YIXPAEIII@Z",
+    "main_source": "src/recovered/hicolor.cpp"
+   }
+  ],
+  "references": {}
  }
 }
