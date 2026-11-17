@@ -747,6 +747,9 @@ redraws its command bar only once the mouse passes over it.
   vtables hold LocomotionClass's.
 * **Modern controls on touch**: RA2's tap across player-controlled houses (lane C18) carried over
   (glue/yr_enhancements.cpp Tap_Selects_Across_Houses); the rest was wired by lane Y8.
+* **Simulator** ("RA2 Duo Validation", RA2YR.app, `--game=yr`, yr/tests/ios_sim_skirmish.py): 12 starts of a skirmish
+  (30 s of play each) all reached the time limit without a trap or a fault (the one start crash in 10 seen by lane Y7
+  did not recur); a 90 s run with `controls=modern` passed, its two-finger tap giving Modern's order.
 * **Long game**: 30 minutes against three hard opponents on map 30 (Mac, `RA2_NATIVE_TRAP_CONTINUE=1`): no trap, no
   fault.
 * Link closure 219 (lane Y11b) -> 186. Of the 186: Westwood Online and internet 36, LAN / multiplayer / coop 42,
