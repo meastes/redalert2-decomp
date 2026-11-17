@@ -5614,5 +5614,65 @@
    }
   ],
   "references": {}
+ },
+ "xstraw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/xstraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00773840",
+   "00773930"
+  ],
+  "mischa85": "tibsun: functions compiled from src/xstraw.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00773840",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?Get@BufferStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@BufferStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/classes/BufferStraw/Get.cpp"
+   },
+   {
+    "entry": "007738a0",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Get@FileStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@FileStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/xstraw.cpp"
+   },
+   {
+    "entry": "00773900",
+    "body": 48,
+    "padding": 0,
+    "symbol": "??1FileStraw@@UAE@XZ",
+    "main_symbol": "??1FileStraw@@UAE@XZ",
+    "main_source": "src/recovered/xstraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
