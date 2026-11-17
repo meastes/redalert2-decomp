@@ -615,6 +615,26 @@ lzostraw,0053efb0,??0LZOStraw@@QAE@W4CompControl@0@H@Z,91,a,mischa85,yes,0.31,
 lzostraw,0053f010,??1LZOStraw@@UAE@XZ,53,a,mischa85,yes,0.31,
 lzostraw,0053f050,?Get@LZOStraw@@UAEHPAXH@Z,458,a,mischa85,yes,0.31,
 lzostraw,0053f220,??_GLZOStraw@@UAEPAXI@Z,73,a,mischa85,yes,0.31,
+multiplayerteam,005b9930,_$E2,23,a,mischa85,yes,0.2,
+multiplayerteam,005b9950,_$E5,40,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9980,_$E8,19,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b99a0,_$E11,19,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b99c0,_$E14,19,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b99e0,_$E17,19,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9a00,_$E20,19,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9a20,_$E23,49,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9a60,_$E26,33,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9a90,_$E29,44,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9ac0,_$E32,39,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9af0,_$E35,15,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9b00,_$E38,18,a,landed geometry.h,edit,0.2,Added geometry.h after rect.h; original rectangle-first initializer ordering; no header edits
+multiplayerteam,005b9b20,??0MultiplayerTeam@@QAE@ABVWideWstring@@H@Z,35,a,mischa85,yes,0.2,
+multiplayerteam,005b9b50,??1MultiplayerTeam@@UAE@XZ,14,a,mischa85,yes,0.2,
+multiplayerteam,005b9b60,?IsTeamIncluded@MultiplayerTeam@@UAE_NH@Z,26,a,mischa85,yes,0.2,
+multiplayerteam,005b9b80,?SetPlayerTeam@MultiplayerTeam@@UAE_NH@Z,45,a,mischa85,yes,0.2,
+multiplayerteam,005b9bb0,?CountMembers@MultiplayerTeam@@QAEHXZ,40,a,mischa85,yes,0.2,
+multiplayerteam,005b9be0,?AddToList@MultiplayerTeam@@QAEHPAUHWND__@@@Z,59,a,mischa85,yes,0.2,
+multiplayerteam,005b9c20,??_GMultiplayerTeam@@UAEPAXI@Z,39,a,mischa85,yes,0.2,
 pipe,0060ea60,??1Pipe@@UAE@XZ,50,a,mischa85,yes,0.8,
 pipe,0060eaa0,?Put_To@Pipe@@UAEXPAV1@@Z,75,a,mischa85,yes,0.8,
 pipe,0060eaf0,?Put@Pipe@@UAEHPBXH@Z,32,a,mischa85,yes,0.8,
