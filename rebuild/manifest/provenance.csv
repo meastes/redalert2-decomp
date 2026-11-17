@@ -1577,6 +1577,11 @@ layer,00534920,?Sort@LayerClass@@QAEXXZ,85,a,mischa85,yes,,
 layer,00534980,?Sorted_Add@LayerClass@@QAEHQBVObjectClass@@@Z,140,a,mischa85,yes,,
 layer,00534a10,?Save@LayerClass@@QAEJPAUIStream@@@Z,98,a,mischa85,yes,,
 layer,00534a80,?Load@LayerClass@@QAEJPAUIStream@@@Z,199,a,mischa85,yes,,
+lcwpipe,00534ee0,??0LCWPipe@@QAE@W4CompControl@0@H@Z,110,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+lcwpipe,00534f50,??1LCWPipe@@UAE@XZ,53,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+lcwpipe,00534f90,?Put@LCWPipe@@UAEHPBXH@Z,551,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+lcwpipe,005351c0,?Flush@LCWPipe@@UAEHXZ,191,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+lcwpipe,00535280,??_GLCWPipe@@UAEPAXI@Z,73,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
 lcwstraw,005352d0,??0LCWStraw@@QAE@W4CompControl@0@H@Z,103,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 lcwstraw,00535340,??1LCWStraw@@UAE@XZ,53,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 lcwstraw,00535380,?Get@LCWStraw@@UAEHPAXH@Z,346,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used

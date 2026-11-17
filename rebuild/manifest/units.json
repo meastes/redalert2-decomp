@@ -67104,5 +67104,79 @@
    }
   ],
   "references": {}
+ },
+ "lcwpipe": {
+  "core": [
+   "00534ee0",
+   "00535280"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/lcwpipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00534ee0",
+   "005352d0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/lcwpipe.cpp, matched, without gaps; one placed by alphabetical order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00534ee0",
+    "body": 110,
+    "padding": 2,
+    "symbol": "??0LCWPipe@@QAE@W4CompControl@0@H@Z",
+    "main_symbol": "??0LCWPipe@@QAE@W4CompControl@0@H@Z",
+    "main_source": "src/recovered/lcwpipe.cpp"
+   },
+   {
+    "entry": "00534f50",
+    "body": 53,
+    "padding": 11,
+    "symbol": "??1LCWPipe@@UAE@XZ",
+    "main_symbol": "??1LCWPipe@@UAE@XZ",
+    "main_source": "src/recovered/lcwpipe.cpp"
+   },
+   {
+    "entry": "00534f90",
+    "body": 551,
+    "padding": 9,
+    "symbol": "?Put@LCWPipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@LCWPipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/lcwpipe.cpp"
+   },
+   {
+    "entry": "005351c0",
+    "body": 191,
+    "padding": 1,
+    "symbol": "?Flush@LCWPipe@@UAEHXZ",
+    "main_symbol": "?Flush@LCWPipe@@UAEHXZ",
+    "main_source": "src/recovered/lcwpipe.cpp"
+   },
+   {
+    "entry": "00535280",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GLCWPipe@@UAEPAXI@Z",
+    "main_symbol": "??_GLCWPipe@@UAEPAXI@Z",
+    "main_source": "src/recovered/lcwpipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
