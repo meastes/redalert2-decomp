@@ -66866,5 +66866,87 @@
    }
   ],
   "references": {}
+ },
+ "pkstraw": {
+  "core": [
+   "0060fe30",
+   "00610140"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/pkstraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0060fe30",
+   "00610140"
+  ],
+  "mischa85": "tibsun: functions compiled from src/pkstraw.cpp, matched, without gaps; two placed by alphabetical order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0060fe30",
+    "body": 98,
+    "padding": 14,
+    "symbol": "??0PKStraw@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z",
+    "main_symbol": "??0PKStraw@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z",
+    "main_source": "src/recovered/pkstraw.cpp"
+   },
+   {
+    "entry": "0060fea0",
+    "body": 76,
+    "padding": 4,
+    "symbol": "?Get_From@PKStraw@@UAEXPAVStraw@@@Z",
+    "main_symbol": "?Get_From@PKStraw@@UAEXPAVStraw@@@Z",
+    "main_source": "src/recovered/pkstraw.cpp"
+   },
+   {
+    "entry": "0060fef0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?Key@PKStraw@@QAEXPBVPKey@@@Z",
+    "main_symbol": "?Key@PKStraw@@QAEXPBVPKey@@@Z",
+    "main_source": "src/recovered/pkstraw.cpp"
+   },
+   {
+    "entry": "0060ff10",
+    "body": 455,
+    "padding": 9,
+    "symbol": "?Get@PKStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@PKStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/pkstraw.cpp"
+   },
+   {
+    "entry": "006100e0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Encrypted_Key_Length@PKStraw@@ABEHXZ",
+    "main_symbol": "?Encrypted_Key_Length@PKStraw@@ABEHXZ",
+    "main_source": "src/recovered/pkstraw.cpp"
+   },
+   {
+    "entry": "00610110",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Plain_Key_Length@PKStraw@@ABEHXZ",
+    "main_symbol": "?Plain_Key_Length@PKStraw@@ABEHXZ",
+    "main_source": "src/recovered/pkstraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
