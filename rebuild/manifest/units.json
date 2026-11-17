@@ -6042,5 +6042,51 @@
    }
   ],
   "references": {}
+ },
+ "shastraw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/shastraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006753c0",
+   "00675410"
+  ],
+  "mischa85": "tibsun: functions compiled from src/shastraw.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006753c0",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Get@SHAStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@SHAStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/shastraw.cpp"
+   },
+   {
+    "entry": "00675400",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?Result@SHAStraw@@QBEHPAX@Z",
+    "main_symbol": "?Result@SHAStraw@@QBEHPAX@Z",
+    "main_source": "src/recovered/shastraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
