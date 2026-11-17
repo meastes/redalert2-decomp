@@ -615,11 +615,6 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00698cd032unknown_exit_game_timer_00698cf0Ev",
-   "name": "seed_00698cd0::unknown_exit_game_timer_00698cf0()",
-   "cls": "cxx-function"
-  },
-  {
    "symbol": "__ZN13seed_00698cd015Callee_0069a43041SystemTimerClass_Long_Conversion_0069a430Ev",
    "name": "seed_00698cd0::Callee_0069a430::SystemTimerClass_Long_Conversion_0069a430()",
    "cls": "cxx-function"
@@ -627,6 +622,11 @@
   {
    "symbol": "__ZN13seed_00698cd015atexit_0078298aEj",
    "name": "seed_00698cd0::atexit_0078298a(unsigned int)",
+   "cls": "cxx-function"
+  },
+  {
+   "symbol": "__ZN13seed_00698cd032unknown_exit_game_timer_00698cf0Ev",
+   "name": "seed_00698cd0::unknown_exit_game_timer_00698cf0()",
    "cls": "cxx-function"
   },
   {
