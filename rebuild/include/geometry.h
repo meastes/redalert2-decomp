@@ -30,3 +30,4 @@ const int BRIDGE_LEPTON_HEIGHT = (int)((LEVEL_LEPTON_H * BRIDGE_CELL_HEIGHT) + 0
 
 const Cell CELL_NONE(0, 0);
 const Coord COORD_NONE(0, 0, 0);
+#define GEOMETRY_NONE_DEFINED // globals.h then leaves these two alone
