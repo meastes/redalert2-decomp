@@ -809,7 +809,7 @@ class HouseClass : public AbstractClass, public IHouse, public IPublicHouse, pub
 		ProdFailType Begin_Production(RTTIType type, int id, bool naval, bool resume=false); // RA2: naval
 		ProdFailType Suspend_Production(RTTIType type, int id, bool naval); // RA2: id and ship flag added
 		ProdFailType Abandon_Production(RTTIType type, int id, bool naval = false); // RA2: naval
-		bool Place_Object(RTTIType type, Cell const & cell);
+		bool Place_Object(RTTIType type, int id, bool naval, Cell const & cell); // RA2: id and ship flag added
 		bool Manual_Place(BuildingClass * builder, BuildingClass * object);
 		void Just_Built(TechnoClass * product);
 		void Special_Weapon_AI(SuperWeaponType id);

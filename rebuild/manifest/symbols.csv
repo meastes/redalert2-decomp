@@ -1,5 +1,8 @@
 symbol,address,evidence
 ?CELL_NONE@@3VCell@@B,0x00A40F10,inferred: house rows 004e4f60 004e7580 004e7580 004e7580 differ only at its sites
 ?COORD_NONE@@3VCoord@@B,0x00A40F48,inferred: house rows 004e8610 004e8610 004e8610 004e8640 differ only at its sites
+?Place_Firestorm_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PBVBuildingTypeClass@@@Z,0x0056A480,inferred: house rows 004e6950 differ only at its sites
+?Place_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PBVBuildingTypeClass@@@Z,0x0056A660,inferred: house rows 004e6950 differ only at its sites
 ?ThumbWasActive@@3_NA,0x007D9FE8,inferred: house rows 004e77f0 004e77f0 004e77f0 differ only at its sites
 ?Update_Diplomacy_Rows@RadarClass@@QAEXPAUHWND__@@@Z,0x00634970,inferred: house rows 004e77f0 differ only at its sites
+??0BaseNodeClass@@QAE@W4StructType@@ABVCell@@@Z,0x004F6BE0,"main: ??0BaseNodeClass@@QAE@HABVCell@@@Z (the same constructor, its first parameter typed int there)"
