@@ -66285,5 +66285,47 @@
    }
   ],
   "references": {}
+ },
+ "getcpu": {
+  "core": [
+   "004d2a20",
+   "004d2a60"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/getcpu.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004d2a20",
+   "004d2a60"
+  ],
+  "mischa85": "tibsun: functions compiled from src/getcpu.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004d2a20",
+    "body": 59,
+    "padding": 5,
+    "symbol": "?Get_CPU_Type@@YIXAAHAA_NPADH@Z",
+    "main_symbol": "?Get_CPU_Info@@YIXPAHPAEPADI@Z",
+    "main_source": "src/recovered/getcpu.cpp"
+   }
+  ],
+  "references": {}
  }
 }
