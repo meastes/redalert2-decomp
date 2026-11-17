@@ -6820,5 +6820,121 @@
    }
   ],
   "references": {}
+ },
+ "counter": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/counter.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00491c00",
+   "00491f50"
+  ],
+  "mischa85": "tibsun: functions compiled from src/counter.cpp, matched, without gaps; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00491c00",
+    "body": 24,
+    "padding": 8,
+    "symbol": "??0CounterClass@@QAE@XZ",
+    "main_symbol": "??0CounterClass@@QAE@XZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491c20",
+    "body": 45,
+    "padding": 3,
+    "symbol": "??1CounterClass@@UAE@XZ",
+    "main_symbol": "??1?$VectorClass@H@@UAE@XZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491c50",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Increment@CounterClass@@QAEHH@Z",
+    "main_symbol": "?Increment@CounterClass@@QAEHH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491cb0",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Decrement@CounterClass@@QAEHH@Z",
+    "main_symbol": "?Decrement@CounterClass@@QAEHH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491d10",
+    "body": 81,
+    "padding": 15,
+    "symbol": "?Value@CounterClass@@QBEHH@Z",
+    "main_symbol": "?Get@CounterClass@@QAEHH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491d70",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Clear@CounterClass@@UAEXXZ",
+    "main_symbol": "?Clear@CounterClass@@UAEXXZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491d90",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Total@CounterClass@@QBEHXZ",
+    "main_symbol": "?Sum@CounterClass@@QBEHXZ",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491db0",
+    "body": 85,
+    "padding": 11,
+    "symbol": "?Save@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_symbol": "?Save@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491e10",
+    "body": 137,
+    "padding": 7,
+    "symbol": "?Load@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_symbol": "?Load@CounterClass@@QAEJPAUIStream@@@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491ea0",
+    "body": 81,
+    "padding": 15,
+    "symbol": "?Reserve@CounterClass@@QAE_NH@Z",
+    "main_symbol": "?Ensure_Index@CounterClass@@QAE_NH@Z",
+    "main_source": "src/recovered/counter.cpp"
+   },
+   {
+    "entry": "00491f00",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GCounterClass@@UAEPAXI@Z",
+    "main_symbol": "??_GCounterClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/counter.cpp"
+   }
+  ],
+  "references": {}
  }
 }
