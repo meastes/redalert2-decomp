@@ -2894,7 +2894,10 @@
     "rebuild-lcwpipe",
     "population-91",
     "rebuild-fuse",
-    "population-3587"
+    "population-3587",
+    "rebuild-milsectmr",
+    "population-269",
+    "population-3749"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2988,6 +2991,7 @@
     ["rebuild-lzopipe", 5],
     ["rebuild-lzostraw", 4],
     ["rebuild-matrix3d", 42],
+    ["rebuild-milsectmr", 16],
     ["rebuild-modemgst", 33],
     ["rebuild-modemhst", 50],
     ["rebuild-modemreg", 4],
@@ -3125,6 +3129,7 @@
     "population-2398": "4e2f18b7171a0399dbfb00c45032d19aa6d43f200b50ec6acb522c8ce9ca574e",
     "population-256": "dd77c755125862a84ef3e63a0133f3223d849fa894f5ea12ba7ee841b344da9d",
     "population-2655": "2fce2c3d9d2df3db2b785f96bb27cd431235eb1c88f568a3b118ba588a10b286",
+    "population-269": "23e9c411f78cf133bc4bd119002b7a971ca7834ad49019b0c868da4d8af134a6",
     "population-2702": "916cf1446e63c5dabfb9993fcbf7f57364e6cc338cfadfef8a66e799341c9869",
     "population-2713": "f1f5caa80bd161a0df37460b3bc04b852c2f6504a1ba231a7ff74d1cf708b56e",
     "population-2714": "b437f5da644eaeb7940ad0d04b9c8e7df2e2469072f9e18ff0bd560d4c109ec9",
@@ -3202,6 +3207,7 @@
     "population-3733": "fe0c657c389fb37038ec94261b80763a7b947a5e6ad82614e4b4002003e5a21b",
     "population-3739": "eb0ef15ba2ab68ab51e3ac3ef04428de7bb542ed5d5f32efa1194ce53e8af969",
     "population-3745": "4328c4ac14a0e1bf53c0953b854d981da0db69e4ae1b52de613c8ab1593a44f1",
+    "population-3749": "5d169fc7089fe8ee69b25a84824e3359061aedba3860db4c73c3b9ac120130b0",
     "population-3751": "ad69a1e849f1606981f2e59028a14ddd05430134b629cee17808a65fb424dc32",
     "population-3761": "6afbd9c8d6deaa9dfa1b84f123b6a4edc95b474ea4a01e7d99753e4c463ba8dc",
     "population-3765": "e9ce8e88bcc5f411b43af4e7644d34b2cecf582547149dc8c1e129e681bccd24",
@@ -3373,6 +3379,7 @@
     "rebuild-lzopipe": "c803ab28806295bfe89451cf7eccc3904b893d3f85c199984611089c2bd69e5c",
     "rebuild-lzostraw": "65f573540b348193af72e2c57442d0d0fea569d75e3aaa1d3171351d441a4e67",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
+    "rebuild-milsectmr": "deab72b0cafbde05be0bbdba8e2961355beb0456076b82a486362f60d0e9b731",
     "rebuild-modemgst": "46ae7e3bb3050f19de25e445edff0ff2175588f946a6e17fa274be144a0c9825",
     "rebuild-modemhst": "e8b75d090a4b8c2ec29dc1435e72167fbb9fdb385bd0ee264f007b7298efa26e",
     "rebuild-modemreg": "acbb7c1c7814a6367279d7866e2d6524e0d31441cf195f3fb2a5f6e072ec67bd",

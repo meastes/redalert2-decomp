@@ -67347,5 +67347,189 @@
    "_RAD_60": "00865f90",
    "_RAD_90": "00865f78"
   }
+ },
+ "milsectmr": {
+  "core": [
+   "00593530",
+   "00593680"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/milsectmr.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00593340",
+   "00593680"
+  ],
+  "mischa85": "tibsun: functions compiled from src/milsectmr.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00593340",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_empty_rect_init.cpp"
+   },
+   {
+    "entry": "00593360",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_diagonal_init.cpp"
+   },
+   {
+    "entry": "00593390",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_b_init.cpp"
+   },
+   {
+    "entry": "005933b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_c_init.cpp"
+   },
+   {
+    "entry": "005933d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_angle45_init.cpp"
+   },
+   {
+    "entry": "005933f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_angle60_init.cpp"
+   },
+   {
+    "entry": "00593410",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_angle90_init.cpp"
+   },
+   {
+    "entry": "00593430",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_g_init.cpp"
+   },
+   {
+    "entry": "00593470",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_h_init.cpp"
+   },
+   {
+    "entry": "005934a0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_i_init.cpp"
+   },
+   {
+    "entry": "005934d0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_j_init.cpp"
+   },
+   {
+    "entry": "00593500",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_k_init.cpp"
+   },
+   {
+    "entry": "00593510",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/header_statics/milsectmr/HeaderStatics_l_init.cpp"
+   },
+   {
+    "entry": "00593530",
+    "body": 144,
+    "padding": 0,
+    "symbol": "??0MillisecondTimerClass@@QAE@XZ",
+    "main_symbol": "??0MillisecondTimerClass@@QAE@XZ",
+    "main_source": "src/recovered/milsectmr.cpp"
+   },
+   {
+    "entry": "005935c0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "??1MillisecondTimerClass@@QAE@XZ",
+    "main_symbol": "??1MillisecondTimerClass@@QAE@XZ",
+    "main_source": "src/recovered/milsectmr.cpp"
+   },
+   {
+    "entry": "005935e0",
+    "body": 149,
+    "padding": 11,
+    "symbol": "??BMillisecondTimerClass@@QBENXZ",
+    "main_symbol": "??BMillisecondTimerClass@@QBENXZ",
+    "main_source": "src/recovered/milsectmr.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00a70bb8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a70ba0",
+   "_CELL_LEPTON_DIAG": "00a70b78",
+   "_CELL_NONE": "00a70b70",
+   "_CELL_SLOPE_ANGLE": "00a70b88",
+   "_COORD_NONE": "00a70b90",
+   "_ISO_TILE_SIZE": "007a61a0",
+   "_LEPTONS_PER_PIXEL": "00a70bc0",
+   "_LEVEL_LEPTON_H": "00a70bc8",
+   "_ONE_RAD": "007a61a8",
+   "_PIXELS_PER_LEPTON": "00a70bb0",
+   "_RAD_45": "00a70ba8",
+   "_RAD_60": "00a70b80",
+   "_RAD_90": "00a70b58",
+   "_RECT_NONE": "00a70b60"
+  }
  }
 }
