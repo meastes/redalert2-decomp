@@ -5758,5 +5758,51 @@
    }
   ],
   "references": {}
+ },
+ "b64pipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/b64pipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0042b670",
+   "0042b850"
+  ],
+  "mischa85": "tibsun: functions compiled from src/b64pipe.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0042b670",
+    "body": 386,
+    "padding": 14,
+    "symbol": "?Put@Base64Pipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@Base64Pipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/b64pipe.cpp"
+   },
+   {
+    "entry": "0042b800",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?Flush@Base64Pipe@@UAEHXZ",
+    "main_symbol": "?Flush@Base64Pipe@@UAEHXZ",
+    "main_source": "src/recovered/b64pipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
