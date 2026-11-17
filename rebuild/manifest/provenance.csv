@@ -613,6 +613,14 @@ spawnmanager,0068aff0,??_G?$DynamicVectorClass@PAUSpawnControl@@@@UAEPAXI@Z,73,a
 spawnmanager,0068b040,??_G?$VectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 spawnmanager,0068b090,??_G?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 spawnmanager,0068b0e0,??0?$VectorClass@PAUSpawnControl@@@@QAE@HPBQAUSpawnControl@@@Z,74,a,mischa85,yes,,
+vqalib_audio,00776380,?VQA_OpenAudio@@YIJPAU_VQAHandleP@@@Z,159,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,00776420,?VQA_CloseAudio@@YIXPAU_VQAHandleP@@@Z,84,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,00776480,?VQA_StartAudio@@YIXPAU_VQAHandleP@@@Z,32,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,007764a0,?VQA_PauseAudio@@YIXPAU_VQAHandleP@@@Z,32,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,007764c0,?VQA_StopAudio@@YIXPAU_VQAHandleP@@@Z,32,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,007764e0,?CopyAudio@@YIJPAU_VQAHandleP@@@Z,406,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,00776680,?VQA_AudioFillCallback@@YAJPAU_VQAHandleP@@@Z,330,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_audio,007767d0,?VQA_AudioDoneCallback@@YAJPAU_VQAHandleP@@K@Z,197,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
 vqalib_dstream,00778450,?Disk_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,344,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
 vqalib_dstream,007785b0,?Memory_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,208,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb20,?VQA_SetTimer@@YIXPAU_VQAHandleP@@J@Z,56,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
