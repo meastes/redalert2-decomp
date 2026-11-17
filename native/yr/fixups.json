@@ -1395,6 +1395,24 @@
    "file": "src/hover.cpp",
    "append": "hover_native.inc",
    "why": "HoverLocomotionClass::Process, While_Moving and Start_Of_Move are unmatched in the YR tree; TibSun's text (lane Y12)."
+  },
+  {
+   "file": "hdr/rocket.h",
+   "old": "\t\tvirtual HRESULT STDMETHODCALLTYPE Save(IStream * stream, BOOL cleardirty) override;\n",
+   "new": "",
+   "why": "gamemd.exe's RocketLocomotionClass vtables (ILocomotion 0x007F0A90.., IPersistStream 0x007F0BE8) hold LocomotionClass's own Save (0x0055AA60), Do_Turn (0x0055AC30) and Mark_All_Occupation_Bits (0x004B6620): the rocket does not override them. The tree declared overrides it never defines (link-closure traps; a Soviet mission's save reached Save, lane Y12); the declarations go, so the class inherits them as the original does."
+  },
+  {
+   "file": "hdr/rocket.h",
+   "old": "\t\tvirtual void STDMETHODCALLTYPE Do_Turn(DirStruct coord) override;\n",
+   "new": "",
+   "why": "gamemd.exe's RocketLocomotionClass vtables (ILocomotion 0x007F0A90.., IPersistStream 0x007F0BE8) hold LocomotionClass's own Save (0x0055AA60), Do_Turn (0x0055AC30) and Mark_All_Occupation_Bits (0x004B6620): the rocket does not override them. The tree declared overrides it never defines (link-closure traps; a Soviet mission's save reached Save, lane Y12); the declarations go, so the class inherits them as the original does."
+  },
+  {
+   "file": "hdr/rocket.h",
+   "old": "\t\tvirtual void STDMETHODCALLTYPE Mark_All_Occupation_Bits(int mark) override;\n",
+   "new": "",
+   "why": "gamemd.exe's RocketLocomotionClass vtables (ILocomotion 0x007F0A90.., IPersistStream 0x007F0BE8) hold LocomotionClass's own Save (0x0055AA60), Do_Turn (0x0055AC30) and Mark_All_Occupation_Bits (0x004B6620): the rocket does not override them. The tree declared overrides it never defines (link-closure traps; a Soviet mission's save reached Save, lane Y12); the declarations go, so the class inherits them as the original does."
   }
  ]
 }
