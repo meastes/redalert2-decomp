@@ -682,6 +682,11 @@ spawnmanager,0068aff0,??_G?$DynamicVectorClass@PAUSpawnControl@@@@UAEPAXI@Z,73,a
 spawnmanager,0068b040,??_G?$VectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 spawnmanager,0068b090,??_G?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 spawnmanager,0068b0e0,??0?$VectorClass@PAUSpawnControl@@@@QAE@HPBQAUSpawnControl@@@Z,74,a,mischa85,yes,,
+unvqtblc,0070b690,?Hicolor_Init_Table@@YI_NH@Z,320,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used
+unvqtblc,0070b7d0,?Hicolor_Clear_Table@@YIXXZ,29,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used
+unvqtblc,0070b7f0,?Hicolor_Translate@@YIXPAXH@Z,34,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used
+unvqtblc,0070b820,?UnVQ2_4x4_Table@@YAXPAE00KKK@Z,916,b,old tree,yes,0.600,Address-suffixed names 0; calibration not used
+unvqtblc,0070bf60,?UnVQ1_4x4_Table@@YAXPAE00KKK@Z,312,b,old tree,yes,0.600,Address-suffixed names 0; calibration not used
 vqalib_audio,00776380,?VQA_OpenAudio@@YIJPAU_VQAHandleP@@@Z,159,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
 vqalib_audio,00776420,?VQA_CloseAudio@@YIXPAU_VQAHandleP@@@Z,84,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
 vqalib_audio,00776480,?VQA_StartAudio@@YIXPAU_VQAHandleP@@@Z,32,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
