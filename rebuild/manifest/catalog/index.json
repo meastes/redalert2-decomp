@@ -1493,7 +1493,9 @@
     "rebuild-vqalib-drawer",
     "population-3128",
     "rebuild-vqalib-unvq",
-    "population-4229"
+    "population-4229",
+    "rebuild-vqalib-unvqtran",
+    "population-4047"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -1510,7 +1512,8 @@
     ["rebuild-vqalib-drawer", 12],
     ["rebuild-vqalib-dstream", 2],
     ["rebuild-vqalib-timer", 4],
-    ["rebuild-vqalib-unvq", 5]
+    ["rebuild-vqalib-unvq", 5],
+    ["rebuild-vqalib-unvqtran", 5]
   ],
   "shards": {
     "population-02": "51b13f07c7cdc88e029eca563d9e9ce1d63bf2c00633b0b5f7a3f94a90a572d2",
@@ -1539,6 +1542,7 @@
     "population-3722": "c474dc7ad9f2ab89b56630a552546eb1057ebb4ad388e431ce4db18538535fd1",
     "population-3772": "6e59fe55255a31d606b03ecc30a4a8c31d33ddab564d6f202172f763553676b6",
     "population-3817": "dc324447fe269658b264335cf0f698d7868966c23c9ecf07be53b340297b42f1",
+    "population-4047": "95491aca14f3f2340cb4704889c492b5264f2be6b61e8908c5f6a618092dac66",
     "population-42": "d77583ea65c6e6fa450908f22a59f324eec5aad0efda07356a1f9f4e85d601a4",
     "population-4229": "c335ec37aeeb490d643b606bd62656380aced48d2fa9e0d98ca326668435107d",
     "population-43": "027d47850a386feadf61edeea395431e7526cd4c436ccb7677ed434b0085f2e6",
@@ -1569,6 +1573,7 @@
     "rebuild-vqalib-drawer": "ce197f32cf1d1efd23b3f024ec99d9b9ff135dbfd44ba3d57e93452503705da2",
     "rebuild-vqalib-dstream": "ab8aaf0fa8072b06d54afe5a6231a1d40f64d98691b96fb55b7d6c9c64300fb1",
     "rebuild-vqalib-timer": "9764c922ef4f6074a27ffe21f67b56b26daf91cddc821cb9047e5f6a8c257651",
-    "rebuild-vqalib-unvq": "db4c0fef68b3357501504d1c269cc228e6763c097e067806db531053b16d1fd8"
+    "rebuild-vqalib-unvq": "db4c0fef68b3357501504d1c269cc228e6763c097e067806db531053b16d1fd8",
+    "rebuild-vqalib-unvqtran": "91bc9f22f88b85aeea41067ff6cdbb370ff7615f37d3e6b790755c52bf475cc2"
   }
 }
