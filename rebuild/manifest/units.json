@@ -7040,5 +7040,115 @@
   "references": {
    "_RECT_NONE": "00851130"
   }
+ },
+ "utracker": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/utracker.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0070c440",
+   "0070c610"
+  ],
+  "mischa85": "tibsun: functions compiled from src/utracker.cpp, matched, without gaps; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0070c440",
+    "body": 49,
+    "padding": 15,
+    "symbol": "??0UnitTrackerClass@@QAE@XZ",
+    "main_symbol": "??0UnitTrackerClass@@QAE@XZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c480",
+    "body": 1,
+    "padding": 15,
+    "symbol": "??1UnitTrackerClass@@QAE@XZ",
+    "main_symbol": "??1UnitTrackerClass@@QAE@XZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c490",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?Increment_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_symbol": "?Increment_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c4b0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?Decrement_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_symbol": "?Decrement_Unit_Total@UnitTrackerClass@@QAEXH@Z",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c4d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Populate_Unit_Count@UnitTrackerClass@@QAEXH@Z",
+    "main_symbol": "?Set_Unit_Count@UnitTrackerClass@@QAEXH@Z",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c510",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Get_Unit_Total@UnitTrackerClass@@QAEHXZ",
+    "main_symbol": "?Get_All_Totals_Sum@UnitTrackerClass@@QAEHXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c530",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Get_All_Totals@UnitTrackerClass@@QAEPAHXZ",
+    "main_symbol": "?Get_All_Totals@UnitTrackerClass@@QAEPAHXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c540",
+    "body": 37,
+    "padding": 11,
+    "symbol": "?Clear_Unit_Total@UnitTrackerClass@@QAEXXZ",
+    "main_symbol": "?Clear_Unit_Total@UnitTrackerClass@@QAEXXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c570",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?To_Network_Format@UnitTrackerClass@@QAEXXZ",
+    "main_symbol": "?To_Network_Format@UnitTrackerClass@@QAEXXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   },
+   {
+    "entry": "0070c5c0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?To_PC_Format@UnitTrackerClass@@QAEXXZ",
+    "main_symbol": "?To_PC_Format@UnitTrackerClass@@QAEXXZ",
+    "main_source": "src/recovered/utracker.cpp"
+   }
+  ],
+  "references": {}
  }
 }
