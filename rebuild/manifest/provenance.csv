@@ -2106,6 +2106,10 @@ rgb,0063cdf0,?Set@RGBClass@@QAEAAV1@ABV1@M@Z,290,a,mischa85,yes,1.0,
 rgb,0063cf20,?Adjust@RGBClass@@QAEXHABV1@@Z,134,a,mischa85,yes,1.0,
 rgb,0063cfb0,?Difference@RGBClass@@QBEHABV1@@Z,70,a,mischa85,yes,1.0,
 rgb,0063d000,??BRGBClass@@QBE?AVHSVClass@@XZ,321,a,mischa85,yes,1.0,
+rle,0063d150,?Compress@RLEEngine@@QBEHPBXPAXH@Z,95,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+rle,0063d1b0,?Line_Compress@RLEEngine@@QBEHPBXPAXH@Z,62,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+rle,0063d1f0,?Decompress@RLEEngine@@QBEHPBXPAXH@Z,98,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+rle,0063d260,?Line_Decompress@RLEEngine@@QBEHPBXPAX@Z,101,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 rndstraw,0063d2d0,??0RandomStraw@@QAE@XZ,80,a,mischa85,yes,0.12,
 rndstraw,0063d320,??1RandomStraw@@UAE@XZ,36,a,mischa85,yes,0.12,
 rndstraw,0063d350,?Reset@RandomStraw@@QAEXXZ,23,a,mischa85,yes,0.12,

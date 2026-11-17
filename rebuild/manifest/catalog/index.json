@@ -2881,7 +2881,9 @@
     "rebuild-field",
     "population-1567",
     "rebuild-bench",
-    "population-3765"
+    "population-3765",
+    "rebuild-rle",
+    "population-3446"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2995,6 +2997,7 @@
     ["rebuild-random", 9],
     ["rebuild-rc-ptr-base", 5],
     ["rebuild-restate", 15],
+    ["rebuild-rle", 4],
     ["rebuild-rndstraw", 11],
     ["rebuild-scheme", 13],
     ["rebuild-serialed", 28],
@@ -3132,6 +3135,7 @@
     "population-3415": "c694c4396fceaa1220c5b68647e3f24400bae79a863065f6994428d1696bdbfd",
     "population-3431": "1c4fcdaa18c09251ec02df5fd3ec873222dfdb61ae8a8f878fa22e3f4efb489a",
     "population-3436": "d2c134a549fb053ea50ee8495c365d707d07016847441731150a14a2c6189d47",
+    "population-3446": "5f0710e11839ac112f2085b100bd59e39beb126b9bc46cf144daa7c52033897d",
     "population-3459": "5b0afb0ef27e282a826893cd108f37683d3946df27bfb8ed94cdffef87d92126",
     "population-3469": "733f2f7a8778a207adbe0a206c09c3de3aa7741c131f16efea015232f216e301",
     "population-3470": "0c1b7d466f4ad062a060dfa25da2480cabbb931d0df6a4a395c58cec983daee4",
@@ -3366,6 +3370,7 @@
     "rebuild-random": "28476b063c636817de15a748ce22a77db3bedf92e2761600ecd0aacd90b8f370",
     "rebuild-rc-ptr-base": "6625d1b9d8fd1be0c50487aef3073740db57769d24e9d28cc014a7648fcc0669",
     "rebuild-restate": "38989de366c947f17e05e89f1accea8878b069313eebd8992889ada4484c5aac",
+    "rebuild-rle": "c20bd7eea82f499a7d46df145858be2dfa873a9ac893f66d269f3ec9d2c02d5a",
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
     "rebuild-serialed": "3858445ab2d7ba37495d066d4998ba3da489f69a33e1e19b6b817d59e44c7d72",
