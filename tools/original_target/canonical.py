@@ -22,7 +22,9 @@ from verify_manifest import Audit, require, TARGET_BYTES, TARGET_SHA256
 # RTTI structure it emits is bound to the original's copy by the strict audit.
 RECORDED_OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
                     ['/O1', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr'],
-                    ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR']]
+                    ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR'],
+                    # Rebuild tree (lane R): __fastcall default with RTTI, mischa85's measured flag set
+                    ['/O2', '/Ob2', '/G5', '/Gy', '/Gr', '/GR']]
 BASE_COMPILER_ARGUMENTS = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3']
 
 

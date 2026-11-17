@@ -55,12 +55,20 @@
         "sha256": "d0b2bc7383015aa555cce9faa48f89ada1ae4167f14938bc01e36fc32354d77d"
       },
       {
+        "path": "rebuild/include/_source.h",
+        "sha256": "4738335430a388f5a8df756ab8bc0bfbbffb22e54c6a38051e442e6c55b105a2"
+      },
+      {
         "path": "rebuild/include/_surface.h",
         "sha256": "edb315799d8deb00af3fa17db10e1c4ec79c3cd9ed3e8b0e26d5833ded554923"
       },
       {
         "path": "rebuild/include/_tactica.h",
         "sha256": "bcde41edc5677c72a35c6aed987facf7399adde0e74e25e5061e7ccb7c0f2238"
+      },
+      {
+        "path": "rebuild/include/_theater.h",
+        "sha256": "551bd72cc1fd454274e68ad009b9147629513fc9ca91f6c748c5c362430de313"
       },
       {
         "path": "rebuild/include/_voxel.h",
@@ -197,6 +205,10 @@
       {
         "path": "rebuild/include/cargo.h",
         "sha256": "c8ccd01edaf3e453a7b4d8879d713cdd8860a65abad011ad347b4051a5c5ef3d"
+      },
+      {
+        "path": "rebuild/include/category.h",
+        "sha256": "65366ac31b933077d0ae5ea2ed5364f9dde6243a13661879de6b8d38fa4a4de7"
       },
       {
         "path": "rebuild/include/category.hh",
@@ -619,6 +631,10 @@
         "sha256": "1b33b58f5a47c36c4ddba64ed48e5ccb5907f73065881fa80fcfee4ea4873eb2"
       },
       {
+        "path": "rebuild/include/movie.h",
+        "sha256": "2525541b3396f478888ef8d6d825af0168fe090d4fe2677c2554f4509acc4a95"
+      },
+      {
         "path": "rebuild/include/mph.hh",
         "sha256": "404613d63d16d4c9f5aa5d77ed0aec36629a59b123fd4928a940917a2d59eb33"
       },
@@ -693,6 +709,10 @@
       {
         "path": "rebuild/include/pip.hh",
         "sha256": "78018a8b95d42f3d365d8f5c59cdf0f3af0bb6c60324c8f605339ee35278f964"
+      },
+      {
+        "path": "rebuild/include/pipe.h",
+        "sha256": "99b4ca5dbf3d25e870f8679a190e7b0cee2fa9d40fa28e5f4c470d5de865ffaf"
       },
       {
         "path": "rebuild/include/pk.h",
@@ -803,8 +823,16 @@
         "sha256": "7db155751adb1e947344ea3c0850adb2e7da91d536d831991fbe50812e82a302"
       },
       {
+        "path": "rebuild/include/sha.h",
+        "sha256": "788ce4ee68b48d6576282038dd3997ba9a72388927e744a7d94eb48ca2be2993"
+      },
+      {
         "path": "rebuild/include/shapebtn.h",
         "sha256": "ee0cee5bb8dff5a5c7f0c724c51405a0ec34419cdd6b330338a68d2b69d7c3d9"
+      },
+      {
+        "path": "rebuild/include/shapipe.h",
+        "sha256": "817e2329b368a8c7e8955d7623c38b7ef9dc794d901a0114ee9925bdaaae5556"
       },
       {
         "path": "rebuild/include/side.h",
@@ -971,6 +999,10 @@
         "sha256": "7d01ed9ef42a7afba72ffac3328816cd62b1cf51b4d19295b09a153915f6dfb5"
       },
       {
+        "path": "rebuild/include/theme.h",
+        "sha256": "a7e2cf264a5d93cf1ab83d6eb74219c580a74318610793c436229c611d1f7231"
+      },
+      {
         "path": "rebuild/include/theme.hh",
         "sha256": "e67ec9be64d2f9c848db953421068a34eeb1792fe94e2dad88b32d5a1aa08418"
       },
@@ -1127,6 +1159,10 @@
         "sha256": "c5694c326c21474e9bfa83060731957f43205536ba76258c1c422c78d8e5c872"
       },
       {
+        "path": "rebuild/include/weapon.h",
+        "sha256": "6fe9e55935f2aadb5916e4f4660b3ce526155d7b20b679e30e0fcafde1236c5d"
+      },
+      {
         "path": "rebuild/include/weapon.hh",
         "sha256": "5b9eaf1f8a159ec4568b2dd15b047c66416eba85742fa452a146c9476aa30cd4"
       },
@@ -1155,6 +1191,14 @@
         "sha256": "9b68677ccf083ef65946811bb3c7975fbae1ef36c1dd36130b28964266f6ddbc"
       },
       {
+        "path": "rebuild/include/xpipe.h",
+        "sha256": "4774994290b83f221fb45707029562ebf811b74d82e36e33cd31dd992526217a"
+      },
+      {
+        "path": "rebuild/include/xstraw.h",
+        "sha256": "a448f8e6e9b1191cfc3aff48ac664468b7c3d29a25aef558f6609fea12f8912f"
+      },
+      {
         "path": "rebuild/include/xsurface.h",
         "sha256": "31d3d204cb6e490437ee3686673d9e2276d3a7cc9d78ddef2d36e784f65c4241"
       },
@@ -1177,19 +1221,25 @@
     }
   },
   "populations": [
+    "rebuild-ccini",
     "rebuild-facing",
     "rebuild-flasher",
     "rebuild-house",
+    "population-02",
     "population-10",
     "population-123",
     "population-15",
     "population-1596",
     "population-1597",
+    "population-1621",
+    "population-19",
     "population-1918",
     "population-2016",
     "population-2017",
     "population-2168",
     "population-22",
+    "population-29",
+    "population-3722",
     "population-3772",
     "population-3817",
     "population-42",
@@ -1198,24 +1248,33 @@
     "population-4382",
     "population-4442",
     "population-4487",
-    "population-67"
+    "population-4488",
+    "population-67",
+    "population-70",
+    "population-71"
   ],
   "region_runs": [
+    ["rebuild-ccini", 155],
     ["rebuild-facing", 12],
     ["rebuild-flasher", 1],
     ["rebuild-house", 312]
   ],
   "shards": {
+    "population-02": "51b13f07c7cdc88e029eca563d9e9ce1d63bf2c00633b0b5f7a3f94a90a572d2",
     "population-10": "177b6777b3a3c67cc6d7b074eada6be89a89a35f1b5570cf4c2b218d70006b47",
     "population-123": "4a6c0962fd5df9b9c0fafbd53ffe8f126ea4b1df0e9c6e35bddc7dd4ea98b874",
     "population-15": "202969073ba7cd94485979b8bf4a73c9900f4015a1d00d7a491f1fe6381201f6",
     "population-1596": "51ea9dbbebaa4bd49cf2500e0e04a0f8692d5ea6da7c252af83c3c5623d1ff71",
     "population-1597": "413642e527cb39d35bd562c4684b6b92745d455e0a71d4431ffe66ac5a7510c6",
+    "population-1621": "fc8d383d3da932066fae839ae6ebf86d22f5ffbc603c9cd926dc24c8b39e8c5b",
+    "population-19": "6ddcd69ec63258a1bb3cb135b0f441cffbdd9bb91b49e574386de7d4eb4881db",
     "population-1918": "27683905f1b1412f56cca2ec5746e90739d36def4d2b7bcc76b883c6f75472e5",
     "population-2016": "231a3f72c884d54998bc32b51353c386b0f8ab0477b27206d8b99041922b676d",
     "population-2017": "7c4028a0e5bfe870e2857de83b10b7595fb547d2914d3c02ff46b043a2cbe820",
     "population-2168": "be6d38c9ee3c6493c1c8d99a9397195cd17ede3360186c23aa1d2999f6226ed3",
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
+    "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
+    "population-3722": "c474dc7ad9f2ab89b56630a552546eb1057ebb4ad388e431ce4db18538535fd1",
     "population-3772": "6e59fe55255a31d606b03ecc30a4a8c31d33ddab564d6f202172f763553676b6",
     "population-3817": "dc324447fe269658b264335cf0f698d7868966c23c9ecf07be53b340297b42f1",
     "population-42": "d77583ea65c6e6fa450908f22a59f324eec5aad0efda07356a1f9f4e85d601a4",
@@ -1224,9 +1283,13 @@
     "population-4382": "c911f2c0cc38cf474a3d70ba1640002121a9d7b7598a02683cad1797290fe276",
     "population-4442": "bbbd3d8b412e067dc8b53d70d1f9344882127c12f543116a18603f55b8aa1789",
     "population-4487": "e8d845d66a4bfae2f68632a358ad0bff8e000d1034c903d31fd6dd1bd9f0a5d2",
+    "population-4488": "31e39ad7f2b7d25afd7d76d57c98cf4fbaed266ab6d8f341bb3aeceacb10a2a2",
     "population-67": "0c6bf7e8d39e5e0b1cbf6f386841f5e082aaf6803a0921b3c19e7c2f214df2f7",
+    "population-70": "abd6dfaa154239ad1f6be6ef71efce9caf87cba5fb8c7013412102ddd1a92606",
+    "population-71": "9f6f0d6975ed1f534c9eb19eadac319b4d6da0cc818cf2de6e43de7dee2a5a50",
+    "rebuild-ccini": "e499339d07afbbb6032ac42cc5ff370f3fabff748e393b43de2fa9ce1eedbdca",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
-    "rebuild-house": "219701afe2f335ab893b152b8867576a9c9bbf7b8482d24411e085746e3c82ed"
+    "rebuild-house": "9f4524d57619adff9dd151a9f22f2277043cb31d6607d11c7d816c8edc66d86d"
   }
 }
