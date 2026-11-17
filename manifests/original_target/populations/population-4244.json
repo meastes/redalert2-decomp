@@ -4,8 +4,8 @@
     "id": "population-4244",
     "inventory_sha256": "a25b373685c33d93386dc1c0371af8d3ed37aaf1fa7d2a10d656151c70ed640d",
     "gaps_sha256": "8c2de6fda00f381424fdfdc96849cce3c291cfe014806ef443cb5d0247a5b382",
-    "historical_population_sha256": "b729c68087f7487e6080b874a60dd5d4642833fd096a3482e113bd05849f1038",
-    "historical_acceptance_sha256": "db2c7e33816cf3d56dc6d0ab3b2b7742618ad69f1fae1d4eb926ff71e3fc5b42"
+    "historical_population_sha256": "3c46acc3738d318f91badcbd0233f00c53a7abffb9d4b141f9a73beaeae5f282",
+    "historical_acceptance_sha256": "269f408f19a5a87bd7bb62c7acdbc62eb6accc3eefca0efb854add9d8f5063a9"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -5141,12 +5141,12 @@
         }
       ],
       "source_sha256": "4cd397a08b2281c0fdbdbd198b053a1f579d03b608891844248925fe82d9c909",
-      "source": "src/recovered/classes/TTimerClass/TTimerClass_conversion_to_int_005cfdb0.cpp",
+      "source": "src/recovered/classes/TTimerClass/operator_int.cpp",
       "population": "population-4244",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TTimerClass_conversion_to_int_005cfdb0",
+      "semantic_name": "operator_int",
       "source_order": 218524
     }
   ]

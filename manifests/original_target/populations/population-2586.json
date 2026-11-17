@@ -4,8 +4,8 @@
     "id": "population-2586",
     "inventory_sha256": "019ab614e1cd5681966df2cabfa6ca898afe8af0771f56dc70dbd51698bca6e8",
     "gaps_sha256": "9931a322d7e2d816169f5139ab2b2dd9ed0cb72b8ec63f56294c0c933cffd7ee",
-    "historical_population_sha256": "cd487227807fddf57890c9515cd5f5e3fddcaf5c61ee23dc9c5aed3e5ebea57e",
-    "historical_acceptance_sha256": "cc48770fe7e1f6b86566519122588e2bbd903b08994cfe9a91e260d0c40a6320",
+    "historical_population_sha256": "e04a525cad2b2ac0ff6a598b97821adc5d2fe6c8204b9a038488692ae3a5564d",
+    "historical_acceptance_sha256": "573d7110adb4400c9fc73d2a93c5da8c099a5a3ed9fff0d967f9204f8dacb7aa",
     "separate_units": true
   },
   "references": {
@@ -413,12 +413,12 @@
         }
       ],
       "source_sha256": "5a657baf19bf9485a4a0da249f02574164c866cc276b506db07f107c39a8f1f3",
-      "source": "src/recovered/unowned/unknown_add_node_006003d0.cpp",
+      "source": "src/recovered/ownrdraw/NodeList_unknown_add_node.cpp",
       "population": "population-2586",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_add_node_006003d0",
+      "semantic_name": "NodeList_unknown_add_node",
       "source_order": 99114
     },
     {
@@ -456,12 +456,12 @@
         }
       ],
       "source_sha256": "0ab11b451e7d811ef7db24cb2ede4d935428f649b1f37b422f901ce790bb3565",
-      "source": "src/recovered/unowned/unknown_remove_node_00600410.cpp",
+      "source": "src/recovered/ownrdraw/NodeList_Remove_Node.cpp",
       "population": "population-2586",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_remove_node_00600410",
+      "semantic_name": "NodeList_Remove_Node",
       "source_order": 99115
     }
   ]
