@@ -699,6 +699,28 @@ shapipe,00675380,?Put@SHAPipe@@UAEHPBXH@Z,38,a,mischa85,yes,0.46,
 shapipe,006753b0,?Result@SHAPipe@@QBEHPAX@Z,16,a,mischa85,yes,0.46,
 shastraw,006753c0,?Get@SHAStraw@@UAEHPAXH@Z,63,a,mischa85,yes,0.47,
 shastraw,00675400,?Result@SHAStraw@@QBEHPAX@Z,16,a,mischa85,yes,0.47,
+side,0067ac40,_$E2,40,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ac70,_$E5,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ac90,_$E8,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067acb0,_$E11,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067acd0,_$E14,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067acf0,_$E17,19,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ad10,_$E20,49,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ad50,_$E23,33,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ad80,_$E26,44,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067adb0,_$E29,39,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ade0,_$E32,15,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067adf0,_$E35,18,a,landed geometry.h,edit,0.18,Added existing geometry declarations before side.h; no header edits
+side,0067ae10,??0SideClass@@QAE@PBD@Z,192,a,mischa85,yes,0.18,
+side,0067aed0,??1SideClass@@UAE@XZ,187,a,mischa85,yes,0.18,
+side,0067af90,?From_Name@SideClass@@SI?AW4SideType@@PBD@Z,61,a,mischa85,yes,0.18,
+side,0067afd0,?Compute_CRC@SideClass@@UBEXAAVCRCEngine@@@Z,33,a,mischa85,yes,0.18,
+side,0067b000,?GetClassID@SideClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,yes,0.18,
+side,0067b040,?Load@SideClass@@UAGJPAUIStream@@@Z,273,a,mischa85,yes,0.18,
+side,0067b160,?Save@SideClass@@UAGJPAUIStream@@H@Z,97,a,mischa85,yes,0.18,
+side,0067b1d0,?Fetch_Object_Size@SideClass@@UBEHXZ,6,a,mischa85,yes,0.18,Tiny method identity verified from original SideClass IPersistStream vtable slot; proof in side-tiny-vtable-proof.json
+side,0067b1e0,?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,yes,0.18,Tiny method identity verified from original SideClass IPersistStream vtable slot; proof in side-tiny-vtable-proof.json
+side,0067b1f0,??_GSideClass@@UAEPAXI@Z,207,a,mischa85,yes,0.18,
 spawnmanager,006894a0,_$E2,40,a,mischa85,yes,,
 spawnmanager,006894d0,_$E5,19,a,mischa85,yes,,
 spawnmanager,006894f0,_$E8,19,a,mischa85,yes,,
