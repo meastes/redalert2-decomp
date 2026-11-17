@@ -6212,5 +6212,51 @@
    }
   ],
   "references": {}
+ },
+ "blwstraw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/blwstraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00435840",
+   "00435970"
+  ],
+  "mischa85": "tibsun: functions compiled from src/blwstraw.cpp, matched, without gaps; one placed by alphabetical order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00435840",
+    "body": 227,
+    "padding": 13,
+    "symbol": "?Get@BlowStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@BlowStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/blwstraw.cpp"
+   },
+   {
+    "entry": "00435930",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Key@BlowStraw@@QAEXPBXH@Z",
+    "main_symbol": "?Key@BlowStraw@@QAEXPBXH@Z",
+    "main_source": "src/recovered/blwstraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
