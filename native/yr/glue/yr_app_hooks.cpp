@@ -115,3 +115,16 @@ extern "C" int ra2_native_hide_game_cursor(void)
     if (!MouseCursor->Is_Hidden()) MouseCursor->Hide_Mouse();
     return 1;
 }
+
+// The game's in-game resolution for the host's menu scale (lane Y11b, platform/sdl/host.cpp
+// update_layout): Yuri's Revenge sets its shell's display mode from GameOptionsClass::ShellWidth x
+// ShellHeight (800x600; gamemd.exe WinMain 0x006BDB7E-0x006BDB90) and the game's from ScreenWidth x
+// ScreenHeight; the host shows the shell at the game resolution's scale (user decision 2026-11-17).
+#include "options.h"
+extern "C" int ra2_game_play_size(int *width, int *height)
+{
+    if (Options.ScreenWidth <= 0 || Options.ScreenHeight <= 0) return 0;
+    *width = Options.ScreenWidth;
+    *height = Options.ScreenHeight;
+    return 1;
+}
