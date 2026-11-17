@@ -680,6 +680,31 @@ redraws its command bar only once the mouse passes over it.
 * Simulator walk: `yr/tests/ios_sim_menus.py` (not a ctest) runs both games' shell, a skirmish's setup,
   load and first play with the same settings on "RA2 Duo Validation" and checks the backdrops.
 
+## Lane Y11b (2026-11-17): the loading screen, Fire_At, the menus' size
+
+* **The loading screen** (glue/ldprgmgr_native.inc, NON-EXACT): the map preview (MapPreviewClass, the
+  scenario's [Preview] or a random map's picture) and the texts: the country's name on a dimmed strip,
+  its special unit in black on the title band, its briefing (lower in a cooperative game) and Loading,
+  from Red Alert 2's loading-screen text with YR's places and tenth country (gamemd.exe
+  0x005536A0-0x005540E7). The campaign screen is still not drawn.
+* **NON-EXACT drafts**: TechnoClass::Fire_At (glue/fire_at_native.inc, gamemd.exe 0x006FDD50: Red
+  Alert 2's text with YR's drain weapon, spray attack, area fire, disk laser, damage multipliers,
+  occupant cycling, berserk rearm and magnetron; the railgun's beam damage, gamemd.exe 0x0070C690, left
+  out), BuildingClass::Drop_Debris (glue/building_native.inc, 0x00442D90: TibSun's text with YR's
+  release of absorbed units) and ParticleClass::Spark_Behavior_AI (glue/particle_native.inc,
+  0x0062C6E0). Two 20-minute games (three hard opponents on map 30, one on The Alamo) reached no trap.
+* **The menus' size** (user decision 2026-11-17): Yuri's Revenge runs its shell in a separate display
+  mode, GameOptionsClass::ShellWidth x ShellHeight (800x600 from its constructor, read from no INI;
+  gamemd.exe WinMain 0x006BDB7E-0x006BDB90 passes Options+0x2C/+0x30 to Set_Video_Mode, and
+  ScenarioClass returns to it after a game, ra2-decomp src/scenario.cpp:605); Red Alert 2 runs its shell
+  at the game resolution with the 800x600 menu centred (game.exe 0x005115F0). The host now shows Yuri's
+  Revenge's menus at the game resolution's scale (glue/yr_app_hooks.cpp ra2_game_play_size), so both
+  games show the menu at its original size, centred; Menu fill's new choice Scale to fit shows the
+  800x600 menu as large as the screen holds in both games (off in the Original preset; the Enhanced
+  preset keeps Blurred backdrop). one-game-menu-backdrop checks both looks at 1024x768.
+* Fix on main: lane CB s2's native rekey had renamed the YR glue's DisplayClass::Set_Cursor_Shape to
+  RA2's Set_Copy_Cursor_Shape (yr-native did not compile).
+
 ## Next
 
 1. The buttons' targets (input not yet exercised; the runs are unattended): each submenu
