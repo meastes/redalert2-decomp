@@ -416,7 +416,10 @@ HWND GetFocus(void) { return focus_hwnd; }
 extern "C" int ra2port_text_input_wanted(void)
 {
     Window *w = win(focus_hwnd);
-    return w && w->visible && !strcasecmp(w->cls.c_str(), "Edit");
+    // Yuri's Revenge's text fields are its own "NewEdit" window class (UI::RegisterComboDropAndNewEdit-
+    // Classes, gamemd.exe 0x0060D450; lane Y11, user report 2026-11-17: no keyboard on the Duo); Red
+    // Alert 2's NewEdit is a list box, answered by native/link/native_text_entry.cpp.
+    return w && w->visible && (!strcasecmp(w->cls.c_str(), "Edit") || !strcasecmp(w->cls.c_str(), "NewEdit"));
 }
 // The game pixel (screen coordinates) lies on the control that has the focus (not the main
 // window): a tap on a text field brings back a keyboard put away with Return or the Keys
