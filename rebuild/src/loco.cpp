@@ -29,7 +29,6 @@
 #include "visual.hh"
 #include "zgrad.hh"
 
-extern ULONG COMRefCount;
 
 
 /// <summary>

@@ -630,3 +630,6 @@ void Toggle_Display_Mode(bool ingame);
 
 extern ScenarioClass * Scen;
 extern unsigned int ScenarioCRC;
+
+// Declarations moved from the units that used them (one declaration per name).
+extern DynamicVectorClass<Cell> Build_Start_Waypoint_List(char); // RA2: 0x0065FFF0 (scenario.cpp), the starting cells of the scenario

@@ -12,8 +12,8 @@
 #include "cstream.h"
 
 #include "lzo.h"
+#include "globals.h"
 
-extern ULONG COMRefCount;
 
 /// <summary>
 /// Creates a compressing stream object.

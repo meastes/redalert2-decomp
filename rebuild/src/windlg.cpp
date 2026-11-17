@@ -17,7 +17,6 @@
 
 BOOL CALLBACK Resize_Dialog(HWND window, LPARAM lParam);
 
-extern bool g_PlayingNetGame;
 namespace OwnerDraw { bool __fastcall WS_Save_Dialog_Values(HWND dialog); } // RA2: 0x5E5FC0, ownrdraw.cpp's
 
 BOOL CALLBACK Resize_Dialog_Proc(HWND window, UINT message, WPARAM wParam, LPARAM lParam);

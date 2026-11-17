@@ -31,6 +31,7 @@
 #include "misc.h" // RA2: VideoModeWidth
 #include "netshare.h" // RA2: ODMessageBox
 #include "stringtable.h" // RA2: the texts are loaded by label
+#include "movie.h"
 #undef LoadString // RA2: windows.h maps it to LoadStringA
 
 
@@ -45,7 +46,6 @@ void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: 0x005FE380, as above
 void __fastcall Slide_Pending_Dialog(HWND window); // RA2: 0x005E5F20, as above
 bool __fastcall Test_Display_Mode_Dialog(int width, int height); // RA2: 0x00543A70, asks the player to confirm a screen mode (not in this module)
 int Start_Quick_Match(void); // RA2: 0x00759E20, starts the match (not in this module); 1 once the game is over
-extern void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool stretch, bool clrscrn_before, bool fullscreen); // RA2: 0x005A02D0, the overload with the fullscreen flag (movie.cpp)
 
 
 rc_ptr<Campaign> const & __fastcall Current_WDT_Campaign(void); // RA2: 0x00769670, defined below
@@ -92,33 +92,6 @@ Wstring const & __fastcall Faction_Code(int faction) // RA2: 0x007686D0
 	}
 	static Wstring unknown("XX"); // RA2: as above
 	return unknown; // RA2: as above
-}
-
-
-namespace OwnerDraw { // RA2: the modal dialog control classes live in ownrdraw.cpp and no header declares them; their layout is the executable's
-	class DialogControl { // RA2: as in ownrdraw.cpp, where the dialog loop is
-		public: // RA2: as above
-			DialogControl(void); // RA2: as above
-			virtual ~DialogControl(void); // RA2: as above
-			virtual void Set_Window(unsigned int key, HWND window) = 0; // RA2: as above
-			virtual bool Is_Done(void) = 0; // RA2: as above
-			virtual HWND Get_Window(void) = 0; // RA2: as above
-			virtual bool Is_Cancelled(void) = 0; // RA2: as above
-	};
-
-	class SimpleDialogControl : public DialogControl { // RA2: the base of the side choice control (constructor 0x006010C0, destructor 0x006010E0, Set_Window 0x006010F0)
-		public: // RA2: as above
-			SimpleDialogControl(void); // RA2: 0x006010C0
-			virtual ~SimpleDialogControl(void); // RA2: 0x006010E0
-			virtual void Set_Window(unsigned int key, HWND window); // RA2: 0x006010F0
-			virtual bool Is_Done(void); // RA2: 0x00601170
-			virtual HWND Get_Window(void); // RA2: 0x00601180
-			virtual bool Is_Cancelled(void); // RA2: as above
-			HWND window; // RA2: as above
-			bool IsDone; // RA2: as above
-	};
-
-	int __fastcall Controlled_Dialog(int resource, DLGPROC procedure, DialogControl * control); // RA2: 0x006011A0
 }
 
 
@@ -204,13 +177,6 @@ void WorldDominationTour::FactionSelectDialogControl::Draw(int unused) // RA2: 0
 		AlternateSurface->Blit_From(rect, *Current, rect, false, true); // RA2: as above
 	}
 }
-
-
-struct ToolTipTextRequest { // RA2: what the dialog is asked for with message 0x4E9
-	HWND Window; // RA2: the control
-	int Item; // RA2: the list item under the cursor, -1 for none
-	WideWstring Text; // RA2: the answer
-};
 
 
 /// <summary>

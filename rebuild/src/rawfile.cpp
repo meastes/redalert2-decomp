@@ -57,9 +57,9 @@
 #include <cstring>
 #include <direct.h>
 #include <share.h>
+#include "globals.h"
 
 
-extern bool IsReadingAudioFile; // RA2: set while the streamer reads from a file
 
 
 /***********************************************************************************************

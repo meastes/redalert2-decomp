@@ -82,32 +82,17 @@ namespace FPSCounter { extern unsigned CurrentFrameRate; extern unsigned TotalFr
 #include "connect.h" // RA2: PacketRouterConnection
 #include "multiplayer.h" // RA2: the game mode's virtual slots
 #include "ownertalk.h" // RA2: the packet router
-#include "_wsproto.h" // RA2: PacketTransport
+#include "_WSProto.h" // RA2: PacketTransport
+#include "winstub.h"
 
 #define RA2_SOURCE "D:\\Ra2\\MainLoop.CPP" // RA2: the file name RA2 passes to StringTable::LoadString
-extern bool InMainLoop; // RA2: as above
-extern wchar_t IMEResultString[256]; // RA2: characters received through WM_IME_CHAR (winstub.cpp)
-extern int IMEComposing; // RA2: as above
-extern wchar_t IMECompositionString[256]; // RA2: as above
 unsigned int __fastcall Compute_Name_CRC(wchar_t const * name); // RA2: 0x005BBA50, the wide form of netdlg.h's
-extern int ChatTarget; // RA2: 0x00A6EBE0; who a typed message goes to: 1 everybody, 2 allies, 3 one player, 0 nobody
-extern char LastPagerName[]; // RA2: 0x00B2AC48; who paged last
 namespace OwnerDraw { void __fastcall WideToCharString(char * dest, wchar_t const * src, int count); } // RA2: wide to narrow text, as modemgst.cpp declares it
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, a static buffer
 char * __fastcall Wide_To_Narrow(wchar_t const * wide); // RA2: 0x006FA120, a static buffer
 int __fastcall Parse_Page_Command(wchar_t const * text); // RA2: 0x00746480
 int __fastcall Parse_Online_Command(wchar_t const * text); // RA2: 0x00746240
 int __fastcall Reply_To_Last_Pager(wchar_t const * text); // RA2: 0x007466C0
-extern unsigned int DebugTime; // RA2: 0x007EC498; milliseconds shown at the top of the screen, -1 for none
-extern int LastNetFrameTimer; // RA2: 0x00A6EBCC; the net frame timer as Main_Loop first set it
-extern int UnlockInputFrame; // RA2: 0x00AB9174; the frame input unlocks itself at
-extern int ScrollKeys; // RA2: 0x00A6EBDC; the scroll direction keys now held
-extern bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0; the scenario's save name is made once
-extern bool GameControlsShown; // RA2: 0x00A40D84; set with a session game, its sliders then stay visible
-extern int ScrollSpeed; // RA2: 0x007DFB70
-extern float ScrollBoost; // RA2: 0x007DFB74
-extern int MapSizeX; // RA2: 0x008325D0
-extern int MapSizeY; // RA2: 0x008325D4
 void __fastcall Reload_Art_Set(void); // RA2: 0x006F31B0; frees and loads again the art the end of a game replaced
 void __fastcall Send_Port_Unreachable(void); // RA2: 0x0062E840
 void __fastcall Planning_Update(void); // RA2: 0x00614010; the planning mode's per frame update

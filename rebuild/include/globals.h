@@ -352,3 +352,69 @@ extern "C"{
 }
 
 extern bool CursorCheat; // RA2: toggled by the CursorCheat debug command; tooltips then show without delay
+
+// Declarations moved from the units that used them (one declaration per name).
+class RGBClass;
+class SchemeLibrary;
+extern char * __fastcall Wide_To_Narrow(wchar_t const * wide); // RA2: 0x006FA120, a static buffer
+extern wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x006FA180, a static buffer
+extern RGBClass TooltipColor; // RA2: the outline colour of a tooltip
+extern int ObserverMode; // RA2: 0x00A72C68, nonzero for an observer
+extern void * PacketLater; // RA2: 0x00ABD530, cleared when an internet game starts
+extern bool ConnectionLost; // RA2: 0x00ABD500 (defined in queue.cpp)
+extern int ProbeDelay; // RA2: 0x007D333C, 1200 ticks between two port probes
+extern bool g_ConnectionLost; // RA2: 0x00B2ABDA (wonline.cpp), the online connection is gone
+extern unsigned long COMRefCount; // the COM objects alive (ULONG)
+extern int ManglerCount; // RA2: 0x00B2AC34, how many mangler servers the WOL server list gave
+extern int ManglerIndex; // RA2: 0x00B2AC38, the one picked from them at random
+extern int RouterType; // RA2: 0x00B2AC30, 1 with -DLINK1, 2 with -NETGEAR
+extern char ManglerAddresses[64][128]; // RA2: 0xB26CBC, WOL mangler server addresses (filled from the server list)
+extern int ManglerPorts[64]; // RA2: 0xB291A4, their ports
+extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as the other files declare it)
+extern char const * const Difficulty_Labels[3]; // RA2: 0x007D8404, as init.cpp declares it
+extern bool GameControlsShown; // RA2: 0x00A40D84, set by -SPEEDCONTROL, as init.cpp declares it
+extern int const ScreenWidths[]; // RA2: {640, 800, 1024} at 0x007ADD68
+extern int const ScreenHeights[]; // RA2: {480, 600, 768} at 0x007ADD74
+extern bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0, as in mainloop.cpp
+extern bool InMainLoop; // RA2: as above
+extern int ChatTarget; // RA2: 0x00A6EBE0; who a typed message goes to: 1 everybody, 2 allies, 3 one player, 0 nobody
+extern char LastPagerName[]; // RA2: 0x00B2AC48; who paged last
+extern unsigned int DebugTime; // RA2: 0x007EC498; milliseconds shown at the top of the screen, -1 for none
+extern int LastNetFrameTimer; // RA2: 0x00A6EBCC; the net frame timer as Main_Loop first set it
+extern int UnlockInputFrame; // RA2: 0x00AB9174; the frame input unlocks itself at
+extern int ScrollKeys; // RA2: 0x00A6EBDC; the scroll direction keys now held
+extern int ScrollSpeed; // RA2: 0x007DFB70
+extern float ScrollBoost; // RA2: 0x007DFB74
+extern int MapSizeX; // RA2: 0x008325D0
+extern int MapSizeY; // RA2: 0x008325D4
+extern int LobbyObserverSlot; // RA2: 0x007E6D90 (netdlg2.cpp), the lobby slot of the observer
+extern int GameID; // RA2: 0x00B2A7FC, the game's number for the statistics (TXT_GAME_ID)
+extern int GameProduct; // RA2: 0x00B2AB84, the product the statistics are sent for (set from g_GameSKU)
+extern char PlayerNickname[]; // RA2: 0x00B2A6D8, the nickname of the local player, copied from g_NickName
+extern int PlayerPings[8]; // RA2: 0x00B2A734, the ping of each player of the game
+extern char Squad1Names[]; // RA2: 0x00B2A820, comma-separated names of the first fixed squad (session.cpp)
+extern char Squad2Names[]; // RA2: 0x00B293D8, the second squad (session.cpp)
+extern int g_GameSKU; // RA2: 0x007FD370 (wonline.cpp)
+extern unsigned short primeTable[3511];
+extern int SidebarMovieX; // RA2: 0x008336CC
+extern int SidebarMovieY; // RA2: 0x008336D0
+extern bool MovieAudioSuspended; // RA2: set while the movie has the audio suspended
+extern "C" int __cdecl _wcsicmp(wchar_t const * left, wchar_t const * right); // RA2: the category compare
+extern SchemeLibrary * TheSchemeLibrary; // RA2: 0x00A76414
+extern bool IsReadingAudioFile; // RA2: set while the streamer reads from a file
+extern int DeformPointXAdd;
+extern int DeformPointYAdd;
+extern int DeformPointWidth;
+extern int DeformPointHeight;
+extern bool Asm_Ripple_Deform_Points(int startpointx, int startpointy, int general_direction, bool forced);
+extern int g_WDTGameSKU; // RA2: 0x00B2668C, 0x2300, the product of the tournament ladder, set at game start in wonline.cpp
+extern long GameStartTime; // RA2: 0x00B2A638, time(0) when the game started
+extern char GameHostName[]; // RA2: 0x00B2A808, the name of the first user of the channel, the host
+extern char g_WDTServerHost[]; // RA2: 0x00B2AB00, the address of the second results server, from the server list
+extern int g_WDTServerPort; // RA2: 0x00B28DD4, its port
+extern int Online_Session_State; // RA2: 0x00A3D2A4, 2 in a tournament session (as in ownrdraw.cpp)
+extern "C" unsigned int __cdecl _mbsnccnt(const unsigned char * string, unsigned int count);
+extern int WideScreenThreshold; // RA2: 0x007ADD70
+extern int Online_Session_Return; // RA2: 0x00A3D2A8, the state the online menu (4) returns to; cleared whenever the session ends
+extern bool g_PlayingNetGame;
+extern int WestwoodOnline_PortNumber;

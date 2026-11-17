@@ -35,7 +35,7 @@
 #include "mouse.h" // RA2: as above
 #include "wonline.h" // RA2: as above
 #include "ipxmgr.h" // RA2: as above
-#include "_wsproto.h" // RA2: as above
+#include "_WSProto.h" // RA2: as above
 #include "wsproto.h" // RA2: as above
 #include "goptions.h" // RA2: as above
 #include "_tooltip.h" // RA2: as above
@@ -57,8 +57,6 @@
 #include "rect.h" // RA2: as above
 
 
-extern DynamicVectorClass<Cell> Build_Start_Waypoint_List(char); // RA2: 0x0065FFF0 (scenario.cpp), the starting cells of the scenario
-extern int LobbyObserverSlot; // RA2: 0x007E6D90 (netdlg2.cpp), the lobby slot of the observer
 void __fastcall Fill_Side_Combos(HWND dialog); // RA2: 0x004D16D0 (netdlg2.cpp)
 int __fastcall Player_Side_Combo_ID(int player); // RA2: 0x004D1350 (netdlg2.cpp)
 void __fastcall Select_Side_Combo(HWND dialog, int id, int side); // RA2: 0x004D1A90 (netshare.cpp)
@@ -73,13 +71,6 @@ const UINT LB_ADDITEM = 0x4CD; // RA2: WM_USER + 205, the game's own list box me
 const int IDC_SCENARIO_LIST = 0x553; // RA2: the list of maps of the lobby dialog that the game opens first
 const UINT ST_SETTEXT = 0x4B2; // RA2: WM_USER + 178, the game's own message that sets the text of an owner-drawn control
 static int PlayerColors[8]; // RA2: 0x00A71118, the colors taken while the colors of the players are picked
-extern int GameID; // RA2: 0x00B2A7FC, the game's number for the statistics (TXT_GAME_ID)
-extern int GameProduct; // RA2: 0x00B2AB84, the product the statistics are sent for (set from g_GameSKU)
-extern char PlayerNickname[]; // RA2: 0x00B2A6D8, the nickname of the local player, copied from g_NickName
-extern int PlayerPings[8]; // RA2: 0x00B2A734, the ping of each player of the game
-extern char Squad1Names[]; // RA2: 0x00B2A820, comma-separated names of the first fixed squad (session.cpp)
-extern char Squad2Names[]; // RA2: 0x00B293D8, the second squad (session.cpp)
-extern int g_GameSKU; // RA2: 0x007FD370 (wonline.cpp)
 const int IDC_CAMPAIGN_DESCRIPTION = 0x72F; // RA2: the lobby's control that shows the description of the campaign
 
 /// <summary>

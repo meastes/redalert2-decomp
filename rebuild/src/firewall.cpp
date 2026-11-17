@@ -35,11 +35,6 @@
 #include "rect.h" // RA2: the includes this file needs
 
 
-extern int ManglerCount; // RA2: 0x00B2AC34, how many mangler servers the WOL server list gave
-extern int ManglerIndex; // RA2: 0x00B2AC38, the one picked from them at random
-extern int RouterType; // RA2: 0x00B2AC30, 1 with -DLINK1, 2 with -NETGEAR
-extern char ManglerAddresses[64][128]; // RA2: 0xB26CBC, WOL mangler server addresses (filled from the server list)
-extern int ManglerPorts[64]; // RA2: 0xB291A4, their ports
 
 FirewallHelperClass FirewallHelper; // RA2: 0x00A71B18, its initializer is the last one before the first function (0x005B9E40)
 

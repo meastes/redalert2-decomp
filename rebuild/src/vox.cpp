@@ -29,8 +29,6 @@
 #include <stdlib.h> // RA2: the includes this file needs
 #include <string.h> // RA2: the includes this file needs
 
-extern AudioAttribs * AudioVoiceAttribs; // RA2: 0x00831450
-extern AudioAttribs * AudioGroupAttribs2; // RA2: 0x00831460
 
 DynamicVectorClass<VoxClass *> Voxs; // RA2: 0x00AD0930; the EVA voices
 

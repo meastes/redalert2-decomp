@@ -27,16 +27,10 @@
 #include <stdlib.h> // RA2: the includes this file needs
 #include <string.h> // RA2: the includes this file needs
 #include <wchar.h> // RA2: the includes this file needs
+#include "globals.h"
+#include "readline.h"
 
-extern wchar_t * __fastcall wcstrim(wchar_t * buffer); // RA2: 0x006EEF80; cuts the blanks off both ends of the text in place
-extern bool __fastcall Read_Line(Straw & input, wchar_t * buffer, int count); // RA2: 0x0069C100; defined at the end of this file
-extern void __stdcall Parse_Token(wchar_t const * token, wchar_t * param, SubTitle * subtitle); // RA2: 0x0069BC60; defined below
 
-extern void __fastcall Parse_Time(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BE30; defined below
-extern void __fastcall Parse_Duration(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BE40; defined below
-extern void __fastcall Parse_Position(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BE60; defined below
-extern void __fastcall Parse_Color(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BEF0; defined below
-extern void __fastcall Parse_Text(wchar_t * value, SubTitle * subtitle); // RA2: 0x0069BF70; defined below
 
 /// <summary>
 /// RA2: the names a subtitle control file line may set and the routine that reads each value (0x007F62F0).

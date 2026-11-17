@@ -88,9 +88,9 @@
 #include <climits>
 #include <cstdlib>
 #include <cstring>
+#include "globals.h"
 
 
-extern unsigned short primeTable[3511];
 
 
 #define	UPPER_MOST_BIT			0x80000000L

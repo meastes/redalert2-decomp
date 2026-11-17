@@ -33,6 +33,8 @@
 
 
 #include "geometry.h" // RA2: this module holds its own copy of the geometry constants (initialized after the rectangle, from 0x00738470)
+#include "widewstring.h"
+#include "wstring.h"
 
 enum PersonaControl // RA2: the controls of the profile dialog this file fills, by the settings they show
 {
@@ -58,8 +60,6 @@ enum ProfileMessage // RA2: the messages of the owner drawn combo box and static
 	PM_HAS_WIDE_TEXT = 0x4CE // RA2: whether the combo box holds wide text
 };
 
-extern WideWstring __fastcall Wstring_ToWide(Wstring const & text); // RA2: 0x007711C0
-extern WideWstring __fastcall WideWstring_FromInt(int value); // RA2: 0x007710C0
 
 Wstring DefaultProfileSection("_Default_"); // RA2: 0x00B26418, the section of wolinfo.ini that holds the profile of no persona
 

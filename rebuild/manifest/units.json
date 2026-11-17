@@ -5717,7 +5717,6 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00ac0f78",
    "_BRIDGE_LEPTON_HEIGHT": "00ac0fd0",
    "_CELL_DIAG_SLOPE_ANGLE": "00ac0fb8",
    "_CELL_LEPTON_DIAG": "00ac0f90",
@@ -5731,7 +5730,8 @@
    "_PIXELS_PER_LEPTON": "00ac0fc8",
    "_RAD_45": "00ac0fc0",
    "_RAD_60": "00ac0f98",
-   "_RAD_90": "00ac0f70"
+   "_RAD_90": "00ac0f70",
+   "_RECT_NONE": "00ac0f78"
   }
  },
  "trim": {
@@ -6870,10 +6870,10 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00a71710",
    "_LEPTONS_PER_PIXEL": "00a71770",
    "_LEVEL_LEPTON_H": "00a71778",
-   "_PIXELS_PER_LEPTON": "00a71760"
+   "_PIXELS_PER_LEPTON": "00a71760",
+   "_RECT_NONE": "00a71710"
   }
  },
  "multiplayerteam": {
@@ -9855,7 +9855,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b5830",
    "004b5c90"
@@ -10041,6 +10041,7 @@
    }
   ],
   "references": {
+   "_$E51": "004b5a60",
    "_BRIDGE_LEPTON_HEIGHT": "00855b10",
    "_CELL_DIAG_SLOPE_ANGLE": "00855af8",
    "_CELL_LEPTON_DIAG": "00855a88",
@@ -10055,8 +10056,7 @@
    "_RAD_45": "00855b00",
    "_RAD_60": "00855ad8",
    "_RAD_90": "00855a68",
-   "_RECT_NONE": "00855a70",
-   "_$E51": "004b5a60"
+   "_RECT_NONE": "00855a70"
   }
  },
  "veteran": {
@@ -10212,7 +10212,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00494320",
    "00494760"
@@ -10358,22 +10358,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "0079e6d8",
-   "_ONE_RAD": "0079e6e0",
-   "_PIXELS_PER_LEPTON": "00851c98",
-   "_RAD_60": "00851c80",
-   "_RAD_90": "00851c58",
-   "__real@8@3fff8000000000000000": "00851c50",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00851c90",
    "_CELL_DIAG_SLOPE_ANGLE": "00851c78",
    "_CELL_LEPTON_DIAG": "00851c50",
    "_CELL_NONE": "00851c48",
    "_CELL_SLOPE_ANGLE": "00851c60",
    "_COORD_NONE": "00851c68",
+   "_ISO_TILE_SIZE": "0079e6d8",
+   "_LEPTONS_PER_PIXEL": "00851c98",
    "_LEVEL_LEPTON_H": "00851ca0",
+   "_ONE_RAD": "0079e6e0",
+   "_PIXELS_PER_LEPTON": "00851c88",
    "_RAD_45": "00851c80",
+   "_RAD_60": "00851c58",
+   "_RAD_90": "00851c30",
    "_RECT_NONE": "00851c38"
   }
  },
@@ -10942,7 +10940,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0063aea0",
    "0063b300"
@@ -11080,22 +11078,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a8d30",
-   "_ONE_RAD": "007a8d38",
-   "_PIXELS_PER_LEPTON": "00ab6758",
-   "_RAD_60": "00ab6740",
-   "_RAD_90": "00ab6718",
-   "__real@8@3fff8000000000000000": "00ab6710",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00ab6750",
    "_CELL_DIAG_SLOPE_ANGLE": "00ab6738",
    "_CELL_LEPTON_DIAG": "00ab6710",
    "_CELL_NONE": "00ab6708",
    "_CELL_SLOPE_ANGLE": "00ab6720",
    "_COORD_NONE": "00ab6728",
+   "_ISO_TILE_SIZE": "007a8d30",
+   "_LEPTONS_PER_PIXEL": "00ab6758",
    "_LEVEL_LEPTON_H": "00ab6760",
+   "_ONE_RAD": "007a8d38",
+   "_PIXELS_PER_LEPTON": "00ab6748",
    "_RAD_45": "00ab6740",
+   "_RAD_60": "00ab6718",
+   "_RAD_90": "00ab66f0",
    "_RECT_NONE": "00ab66f8"
   }
  },
@@ -13553,9 +13549,9 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00b26480",
    "_LEPTONS_PER_PIXEL": "00b264e0",
-   "_PIXELS_PER_LEPTON": "00b264d0"
+   "_PIXELS_PER_LEPTON": "00b264d0",
+   "_RECT_NONE": "00b26480"
   }
  },
  "side": {
@@ -13848,10 +13844,10 @@
    }
   ],
   "references": {
-   "_?_name2key@?1??GM_Build_Key@@YIIABVWstring@@@Z@4PAU__unnamed@@A": "007d9ef8",
-   "_RECT_NONE": "00a40e68",
    "??_C@_09LAOB@backspace?$AA@": "007d9f0c",
-   "??_C@_03PLAL@esc?$AA@": "007d9f08"
+   "??_C@_03PLAL@esc?$AA@": "007d9f08",
+   "_?_name2key@?1??GM_Build_Key@@YIIABVWstring@@@Z@4PAU__unnamed@@A": "007d9ef8",
+   "_RECT_NONE": "00a40e68"
   }
  },
  "vector": {
@@ -14373,7 +14369,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00523980",
    "00523fc0"
@@ -14583,22 +14579,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a4630",
-   "_ONE_RAD": "007a4638",
-   "_PIXELS_PER_LEPTON": "00a523f8",
-   "_RAD_60": "00a523d8",
-   "_RAD_90": "00a523a0",
-   "__real@8@3fff8000000000000000": "00a52390",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a523f0",
    "_CELL_DIAG_SLOPE_ANGLE": "00a523c8",
    "_CELL_LEPTON_DIAG": "00a52390",
    "_CELL_NONE": "00a52388",
    "_CELL_SLOPE_ANGLE": "00a523a8",
    "_COORD_NONE": "00a523b8",
+   "_ISO_TILE_SIZE": "007a4630",
+   "_LEPTONS_PER_PIXEL": "00a523f8",
    "_LEVEL_LEPTON_H": "00a52400",
+   "_ONE_RAD": "007a4638",
+   "_PIXELS_PER_LEPTON": "00a523e8",
    "_RAD_45": "00a523d8",
+   "_RAD_60": "00a523a0",
+   "_RAD_90": "00a52368",
    "_RECT_NONE": "00a52378"
   }
  },
@@ -15364,21 +15358,19 @@
   ],
   "references": {
    "_BRIDGE_LEPTON_HEIGHT": "0084ec68",
-   "_LEPTONS_PER_PIXEL": "0079ca68",
-   "_ONE_RAD": "0079ca70",
-   "_PIXELS_PER_LEPTON": "0084ec70",
-   "_RAD_60": "0084ec58",
-   "_RAD_90": "0084ec30",
-   "__real@8@3fff8000000000000000": "0084ec28",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_CELL_DIAG_SLOPE_ANGLE": "0084ec50",
    "_CELL_LEPTON_DIAG": "0084ec28",
    "_CELL_NONE": "0084ec20",
    "_CELL_SLOPE_ANGLE": "0084ec38",
    "_COORD_NONE": "0084ec40",
+   "_ISO_TILE_SIZE": "0079ca68",
+   "_LEPTONS_PER_PIXEL": "0084ec70",
    "_LEVEL_LEPTON_H": "0084ec78",
+   "_ONE_RAD": "0079ca70",
+   "_PIXELS_PER_LEPTON": "0084ec60",
    "_RAD_45": "0084ec58",
+   "_RAD_60": "0084ec30",
+   "_RAD_90": "0084ec08",
    "_RECT_NONE": "0084ec10"
   }
  },
@@ -16102,7 +16094,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00493740",
    "00493df0"
@@ -16256,22 +16248,20 @@
    }
   ],
   "references": {
-   "_CELL_NONE": "00851bd0",
-   "_LEPTONS_PER_PIXEL": "0079e6c0",
-   "_ONE_RAD": "0079e6c8",
-   "_PIXELS_PER_LEPTON": "00851c20",
-   "_RAD_60": "00851c08",
-   "_RAD_90": "00851be0",
-   "__real@8@3fff8000000000000000": "00851bd8",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00851c18",
    "_CELL_DIAG_SLOPE_ANGLE": "00851c00",
    "_CELL_LEPTON_DIAG": "00851bd8",
+   "_CELL_NONE": "00851bd0",
    "_CELL_SLOPE_ANGLE": "00851be8",
    "_COORD_NONE": "00851bf0",
+   "_ISO_TILE_SIZE": "0079e6c0",
+   "_LEPTONS_PER_PIXEL": "00851c20",
    "_LEVEL_LEPTON_H": "00851c28",
+   "_ONE_RAD": "0079e6c8",
+   "_PIXELS_PER_LEPTON": "00851c10",
    "_RAD_45": "00851c08",
+   "_RAD_60": "00851be0",
+   "_RAD_90": "00851bb8",
    "_RECT_NONE": "00851bc0"
   }
  },
@@ -16290,7 +16280,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0068b130",
    "0068b7e0"
@@ -16460,25 +16450,23 @@
    }
   ],
   "references": {
+   "??_C@_0N@LGFI@SpecialFlags?$AA@": "007f43f8",
    "_?SPECIAL@?1??Read_INI@SpecialClass@@QAEXABVCCINIClass@@@Z@4PBDB": "007f43f4",
    "_?SPECIAL@?1??Write_INI@SpecialClass@@QBEXAAVCCINIClass@@@Z@4PBDB": "007f43f0",
-   "??_C@_0N@LGFI@SpecialFlags?$AA@": "007f43f8",
-   "_LEPTONS_PER_PIXEL": "007ab968",
-   "_ONE_RAD": "007ab970",
-   "_PIXELS_PER_LEPTON": "00abd0b0",
-   "_RAD_60": "00abd098",
-   "_RAD_90": "00abd070",
-   "__real@8@3fff8000000000000000": "00abd068",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00abd0a8",
    "_CELL_DIAG_SLOPE_ANGLE": "00abd090",
    "_CELL_LEPTON_DIAG": "00abd068",
    "_CELL_NONE": "00abd060",
    "_CELL_SLOPE_ANGLE": "00abd078",
    "_COORD_NONE": "00abd080",
+   "_ISO_TILE_SIZE": "007ab968",
+   "_LEPTONS_PER_PIXEL": "00abd0b0",
    "_LEVEL_LEPTON_H": "00abd0b8",
+   "_ONE_RAD": "007ab970",
+   "_PIXELS_PER_LEPTON": "00abd0a0",
    "_RAD_45": "00abd098",
+   "_RAD_60": "00abd070",
+   "_RAD_90": "00abd048",
    "_RECT_NONE": "00abd050"
   }
  },
@@ -16587,7 +16575,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0046ddd0",
    "0046e4a0"
@@ -16749,23 +16737,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "008507a8",
-   "_LEPTONS_PER_PIXEL": "0079dab0",
-   "_ONE_RAD": "0079dab8",
-   "_PIXELS_PER_LEPTON": "00850808",
-   "_RAD_60": "008507f0",
-   "_RAD_90": "008507c8",
-   "__real@8@3fff8000000000000000": "008507c0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00850800",
    "_CELL_DIAG_SLOPE_ANGLE": "008507e8",
    "_CELL_LEPTON_DIAG": "008507c0",
    "_CELL_NONE": "008507b8",
    "_CELL_SLOPE_ANGLE": "008507d0",
    "_COORD_NONE": "008507d8",
+   "_ISO_TILE_SIZE": "0079dab0",
+   "_LEPTONS_PER_PIXEL": "00850808",
    "_LEVEL_LEPTON_H": "00850810",
-   "_RAD_45": "008507f0"
+   "_ONE_RAD": "0079dab8",
+   "_PIXELS_PER_LEPTON": "008507f8",
+   "_RAD_45": "008507f0",
+   "_RAD_60": "008507c8",
+   "_RAD_90": "008507a0",
+   "_RECT_NONE": "008507a8"
   }
  },
  "smudge": {
@@ -18021,6 +18007,10 @@
    }
   ],
   "references": {
+   "??_C@_0N@BOJI@WDT?3SmallMap?$AA@": "007fbbec",
+   "??_C@_0O@IFIL@WDT?3MediumMap?$AA@": "007fbbdc",
+   "??_C@_0N@OBFC@WDT?3LargeMap?$AA@": "007fbbcc",
+   "??_C@_0BB@JCFN@WDT?3VeryLargeMap?$AA@": "007fbbb8",
    "_?_labels@?1??Get_String@MapSizeGameOption@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV4@@Z@4QBQBDB": "007af140",
    "_?_table@?1??Get_Display_Priority@MapSizeGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z@4PAY03HA": "007fbb78",
    "_CELL_LEPTON_DIAG": "00b25710",
@@ -18032,11 +18022,7 @@
    "_PIXELS_PER_LEPTON": "00b25748",
    "_RAD_45": "00b25740",
    "_RAD_60": "00b25718",
-   "_RAD_90": "00b256f0",
-   "??_C@_0N@BOJI@WDT?3SmallMap?$AA@": "007fbbec",
-   "??_C@_0O@IFIL@WDT?3MediumMap?$AA@": "007fbbdc",
-   "??_C@_0N@OBFC@WDT?3LargeMap?$AA@": "007fbbcc",
-   "??_C@_0BB@JCFN@WDT?3VeryLargeMap?$AA@": "007fbbb8"
+   "_RAD_90": "00b256f0"
   }
  },
  "draw": {
@@ -18230,7 +18216,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005bb350",
    "005bbb20"
@@ -18400,22 +18386,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a7330",
-   "_ONE_RAD": "007a7338",
-   "_PIXELS_PER_LEPTON": "00a71ba8",
-   "_RAD_60": "00a71b90",
-   "_RAD_90": "00a71b68",
-   "__real@8@3fff8000000000000000": "00a71b60",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a71ba0",
    "_CELL_DIAG_SLOPE_ANGLE": "00a71b88",
    "_CELL_LEPTON_DIAG": "00a71b60",
    "_CELL_NONE": "00a71b58",
    "_CELL_SLOPE_ANGLE": "00a71b70",
    "_COORD_NONE": "00a71b78",
+   "_ISO_TILE_SIZE": "007a7330",
+   "_LEPTONS_PER_PIXEL": "00a71ba8",
    "_LEVEL_LEPTON_H": "00a71bb0",
+   "_ONE_RAD": "007a7338",
+   "_PIXELS_PER_LEPTON": "00a71b98",
    "_RAD_45": "00a71b90",
+   "_RAD_60": "00a71b68",
+   "_RAD_90": "00a71b40",
    "_RECT_NONE": "00a71b48"
   }
  },
@@ -18937,7 +18921,9 @@
    }
   ],
   "references": {
-   "_LEVEL_LEPTON_H": "0083c550",
+   "_$E71": "0041bf80",
+   "_?$S70@?1??Occupy_List@AircraftTypeClass@@UBEPBVCell@@_N@Z@4EA": "0083c51c",
+   "_?_list@?1??Occupy_List@AircraftTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "0083c528",
    "_BRIDGE_LEPTON_HEIGHT": "0083c540",
    "_CELL_DIAG_SLOPE_ANGLE": "0083c520",
    "_CELL_LEPTON_DIAG": "0083c4f8",
@@ -18946,6 +18932,7 @@
    "_COORD_NONE": "0083c510",
    "_ISO_TILE_SIZE": "0079b638",
    "_LEPTONS_PER_PIXEL": "0083c548",
+   "_LEVEL_LEPTON_H": "0083c550",
    "_ONE_RAD": "0079b640",
    "_PIXELS_PER_LEPTON": "0083c538",
    "_RAD_45": "0083c530",
@@ -19644,23 +19631,21 @@
    }
   ],
   "references": {
-   "_IID_IUnknown": "007afce0",
-   "_COORD_NONE": "00a6ea60",
-   "_LEPTONS_PER_PIXEL": "007a5880",
-   "_ONE_RAD": "007a5888",
-   "_PIXELS_PER_LEPTON": "00a6ea90",
-   "_RAD_60": "00a6ea78",
-   "_RAD_90": "00a6ea50",
-   "__real@8@3fff8000000000000000": "00a6ea48",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a6ea88",
    "_CELL_DIAG_SLOPE_ANGLE": "00a6ea70",
    "_CELL_LEPTON_DIAG": "00a6ea48",
    "_CELL_NONE": "00a6ea40",
    "_CELL_SLOPE_ANGLE": "00a6ea58",
+   "_COORD_NONE": "00a6ea60",
+   "_IID_IUnknown": "007afce0",
+   "_ISO_TILE_SIZE": "007a5880",
+   "_LEPTONS_PER_PIXEL": "00a6ea90",
    "_LEVEL_LEPTON_H": "00a6ea98",
+   "_ONE_RAD": "007a5888",
+   "_PIXELS_PER_LEPTON": "00a6ea80",
    "_RAD_45": "00a6ea78",
+   "_RAD_60": "00a6ea50",
+   "_RAD_90": "00a6ea28",
    "_RECT_NONE": "00a6ea30"
   }
  },
@@ -19819,7 +19804,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00538670",
    "00538f20"
@@ -19957,22 +19942,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a55c8",
-   "_ONE_RAD": "007a55d0",
-   "_PIXELS_PER_LEPTON": "00a6e900",
-   "_RAD_60": "00a6e8e8",
-   "_RAD_90": "00a6e8c0",
-   "__real@8@3fff8000000000000000": "00a6e8b8",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a6e8f8",
    "_CELL_DIAG_SLOPE_ANGLE": "00a6e8e0",
    "_CELL_LEPTON_DIAG": "00a6e8b8",
    "_CELL_NONE": "00a6e8b0",
    "_CELL_SLOPE_ANGLE": "00a6e8c8",
    "_COORD_NONE": "00a6e8d0",
+   "_ISO_TILE_SIZE": "007a55c8",
+   "_LEPTONS_PER_PIXEL": "00a6e900",
    "_LEVEL_LEPTON_H": "00a6e908",
+   "_ONE_RAD": "007a55d0",
+   "_PIXELS_PER_LEPTON": "00a6e8f0",
    "_RAD_45": "00a6e8e8",
+   "_RAD_60": "00a6e8c0",
+   "_RAD_90": "00a6e898",
    "_RECT_NONE": "00a6e8a0"
   }
  },
@@ -20383,7 +20366,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004cf730",
    "004d0030"
@@ -20537,7 +20520,6 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00866008",
    "??_C@_0M@KBKM@TXT_SLOWEST?$AA@": "007d8490",
    "??_C@_0L@OKMH@TXT_SLOWER?$AA@": "007d8484",
    "??_C@_08ILNF@TXT_SLOW?$AA@": "007d8478",
@@ -20547,22 +20529,21 @@
    "??_C@_0M@FOAI@TXT_FASTEST?$AA@": "007d8448",
    "??_C@_07EJME@TXT_LOW?$AA@": "007d8440",
    "??_C@_08JMKH@TXT_HIGH?$AA@": "007d8434",
-   "_LEPTONS_PER_PIXEL": "007a18e0",
-   "_ONE_RAD": "007a18e8",
-   "_PIXELS_PER_LEPTON": "00866068",
-   "_RAD_60": "00866050",
-   "_RAD_90": "00866028",
-   "__real@8@3fff8000000000000000": "00866020",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00866060",
    "_CELL_DIAG_SLOPE_ANGLE": "00866048",
    "_CELL_LEPTON_DIAG": "00866020",
    "_CELL_NONE": "00866018",
    "_CELL_SLOPE_ANGLE": "00866030",
    "_COORD_NONE": "00866038",
+   "_ISO_TILE_SIZE": "007a18e0",
+   "_LEPTONS_PER_PIXEL": "00866068",
    "_LEVEL_LEPTON_H": "00866070",
-   "_RAD_45": "00866050"
+   "_ONE_RAD": "007a18e8",
+   "_PIXELS_PER_LEPTON": "00866058",
+   "_RAD_45": "00866050",
+   "_RAD_60": "00866028",
+   "_RAD_90": "00866000",
+   "_RECT_NONE": "00866008"
   }
  },
  "wdtterr": {
@@ -22912,9 +22893,7 @@
     "main_source": "src/recovered/version.cpp"
    }
   ],
-  "references": {
-   "_AbilityName": "007f991c"
-  }
+  "references": {}
  },
  "connect": {
   "core": [
@@ -22931,7 +22910,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00480c30",
    "00481650"
@@ -23160,22 +23139,20 @@
    "??_C@_05CKPB@ADATA?$AA@": "007d30f4",
    "??_C@_05ELCB@NDATA?$AA@": "007d30ec",
    "??_C@_03EICH@ACK?$AA@": "007d30e8",
-   "_LEPTONS_PER_PIXEL": "0079ddb8",
-   "_ONE_RAD": "0079ddc0",
-   "_PIXELS_PER_LEPTON": "00850d78",
-   "_RAD_60": "00850d60",
-   "_RAD_90": "00850d38",
-   "__real@8@3fff8000000000000000": "00850d30",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00850d70",
    "_CELL_DIAG_SLOPE_ANGLE": "00850d58",
    "_CELL_LEPTON_DIAG": "00850d30",
    "_CELL_NONE": "00850d28",
    "_CELL_SLOPE_ANGLE": "00850d40",
    "_COORD_NONE": "00850d48",
+   "_ISO_TILE_SIZE": "0079ddb8",
+   "_LEPTONS_PER_PIXEL": "00850d78",
    "_LEVEL_LEPTON_H": "00850d80",
+   "_ONE_RAD": "0079ddc0",
+   "_PIXELS_PER_LEPTON": "00850d68",
    "_RAD_45": "00850d60",
+   "_RAD_60": "00850d38",
+   "_RAD_90": "00850d10",
    "_RECT_NONE": "00850d18"
   }
  },
@@ -24130,6 +24107,7 @@
    }
   ],
   "references": {
+   "_$E162": "004b4ba0",
    "_BRIDGE_LEPTON_HEIGHT": "00855a50",
    "_CELL_DIAG_SLOPE_ANGLE": "00855a20",
    "_CELL_LEPTON_DIAG": "008559f8",
@@ -24143,8 +24121,7 @@
    "_RAD_45": "00855a40",
    "_RAD_60": "00855a00",
    "_RAD_90": "008559d8",
-   "_RECT_NONE": "008559e0",
-   "_$E162": "004b4ba0"
+   "_RECT_NONE": "008559e0"
   }
  },
  "waypoint": {
@@ -24715,7 +24692,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004e06e0",
    "004e1130"
@@ -24965,24 +24942,22 @@
    }
   ],
   "references": {
-   "_IID_IUnknown": "007afce0",
-   "_RECT_NONE": "00a40e80",
-   "_LEPTONS_PER_PIXEL": "007a2c18",
-   "_ONE_RAD": "007a2c20",
-   "_PIXELS_PER_LEPTON": "00a40ee0",
-   "_RAD_60": "00a40ec8",
-   "_RAD_90": "00a40ea0",
-   "__real@8@3fff8000000000000000": "00a40e98",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a40ed8",
    "_CELL_DIAG_SLOPE_ANGLE": "00a40ec0",
    "_CELL_LEPTON_DIAG": "00a40e98",
    "_CELL_NONE": "00a40e90",
    "_CELL_SLOPE_ANGLE": "00a40ea8",
    "_COORD_NONE": "00a40eb0",
+   "_IID_IUnknown": "007afce0",
+   "_ISO_TILE_SIZE": "007a2c18",
+   "_LEPTONS_PER_PIXEL": "00a40ee0",
    "_LEVEL_LEPTON_H": "00a40ee8",
-   "_RAD_45": "00a40ec8"
+   "_ONE_RAD": "007a2c20",
+   "_PIXELS_PER_LEPTON": "00a40ed0",
+   "_RAD_45": "00a40ec8",
+   "_RAD_60": "00a40ea0",
+   "_RAD_90": "00a40e78",
+   "_RECT_NONE": "00a40e80"
   }
  },
  "terrtype": {
@@ -25274,27 +25249,23 @@
    }
   ],
   "references": {
-   "_$E118": "006e5620",
-   "_?$S117@?3??Occupy_List@TerrainTypeClass@@UBEPBVCell@@_N@Z@4EA": "00ac0400",
-   "_?_simple@?3??Occupy_List@TerrainTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00ac03e0",
    "_$E151": "006e5620",
    "_?$S150@?3??Occupy_List@TerrainTypeClass@@UBEPBVCell@@_N@Z@4EA": "00ac0400",
-   "_CELL_NONE": "00ac03e4",
-   "_LEPTONS_PER_PIXEL": "007ad5a0",
-   "_ONE_RAD": "007ad5a8",
-   "_PIXELS_PER_LEPTON": "00ac07a8",
-   "_RAD_60": "00ac0420",
-   "_RAD_90": "00ac03f0",
-   "__real@8@3fff8000000000000000": "00ac03e8",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
+   "_?_simple@?3??Occupy_List@TerrainTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00ac03e0",
    "_BRIDGE_LEPTON_HEIGHT": "00ac07a0",
    "_CELL_DIAG_SLOPE_ANGLE": "00ac0418",
    "_CELL_LEPTON_DIAG": "00ac03e8",
+   "_CELL_NONE": "00ac03e4",
    "_CELL_SLOPE_ANGLE": "00ac03f8",
    "_COORD_NONE": "00ac0408",
+   "_ISO_TILE_SIZE": "007ad5a0",
+   "_LEPTONS_PER_PIXEL": "00ac07a8",
    "_LEVEL_LEPTON_H": "00ac07b0",
+   "_ONE_RAD": "007ad5a8",
+   "_PIXELS_PER_LEPTON": "00ac0428",
    "_RAD_45": "00ac0420",
+   "_RAD_60": "00ac03f0",
+   "_RAD_90": "00ac03c8",
    "_RECT_NONE": "00ac03d0"
   }
  },
@@ -25539,10 +25510,10 @@
    }
   ],
   "references": {
-   "_?_BehaviorNames@?1??Particle_System_Behavior_From_Name@@YI?AW4ParticleSystemBehaviorType@@PBD@Z@4PAPBDA": "007ebfd8",
    "??_C@_03PDHP@Gas?$AA@": "007d37e0",
    "??_C@_05LBML@Spark?$AA@": "007ebff4",
    "??_C@_07MJPA@Railgun?$AA@": "007ebfec",
+   "_?_BehaviorNames@?1??Particle_System_Behavior_From_Name@@YI?AW4ParticleSystemBehaviorType@@PBD@Z@4PAPBDA": "007ebfd8",
    "_BRIDGE_LEPTON_HEIGHT": "00a76af0",
    "_CELL_DIAG_SLOPE_ANGLE": "00a76ad8",
    "_CELL_LEPTON_DIAG": "00a76ab0",
@@ -25720,8 +25691,8 @@
    }
   ],
   "references": {
-   "_?_names@?1??Special_From_Name@@YI?AW4SuperWeaponType@@PBD@Z@4PAPBDA": "007f6648",
-   "??_C@_0N@IFPC@MultiMissile?$AA@": "007f6664"
+   "??_C@_0N@IFPC@MultiMissile?$AA@": "007f6664",
+   "_?_names@?1??Special_From_Name@@YI?AW4SuperWeaponType@@PBD@Z@4PAPBDA": "007f6648"
   }
  },
  "cstream": {
@@ -27571,7 +27542,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005aa830",
    "005ab3b0"
@@ -27757,22 +27728,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a6b68",
-   "_ONE_RAD": "007a6b70",
-   "_PIXELS_PER_LEPTON": "00a71678",
-   "_RAD_60": "00a71660",
-   "_RAD_90": "00a71638",
-   "__real@8@3fff8000000000000000": "00a71630",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a71670",
    "_CELL_DIAG_SLOPE_ANGLE": "00a71658",
    "_CELL_LEPTON_DIAG": "00a71630",
    "_CELL_NONE": "00a71628",
    "_CELL_SLOPE_ANGLE": "00a71640",
    "_COORD_NONE": "00a71648",
+   "_ISO_TILE_SIZE": "007a6b68",
+   "_LEPTONS_PER_PIXEL": "00a71678",
    "_LEVEL_LEPTON_H": "00a71680",
+   "_ONE_RAD": "007a6b70",
+   "_PIXELS_PER_LEPTON": "00a71668",
    "_RAD_45": "00a71660",
+   "_RAD_60": "00a71638",
+   "_RAD_90": "00a71610",
    "_RECT_NONE": "00a71618"
   }
  },
@@ -28476,6 +28445,7 @@
    }
   ],
   "references": {
+   "_$E207": "005371e0",
    "_?_commit_ready@?1??Process_Lighting@LightSourceClass@@SIXH_N@Z@4_NA": "00a6e884",
    "_?_last_update_frame@?1??Process_Lighting@LightSourceClass@@SIXH_N@Z@4IA": "00a6e878",
    "_?_pending_index@?1??Process_Lighting@LightSourceClass@@SIXH_N@Z@4HA": "00a6e87c",
@@ -28496,8 +28466,7 @@
    "_RAD_45": "00a6e838",
    "_RAD_60": "00a6e7f8",
    "_RAD_90": "00a6e7d0",
-   "_RECT_NONE": "00a6e7d8",
-   "_$E207": "005371e0"
+   "_RECT_NONE": "00a6e7d8"
   }
  },
  "modemreg": {
@@ -30259,7 +30228,6 @@
    }
   ],
   "references": {
-   "_wcsnicmp": "007970a0",
    "??_C@_19GDBK@?$AAT?$AAi?$AAm?$AAe?$AA?$AA@": "007f63a8",
    "??_C@_1BC@BAFD@?$AAD?$AAu?$AAr?$AAa?$AAt?$AAi?$AAo?$AAn?$AA?$AA@": "007f6394",
    "??_C@_1BC@DNJM@?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AA?$AA@": "007f6380",
@@ -30267,7 +30235,8 @@
    "??_C@_19PMHI@?$AAT?$AAe?$AAx?$AAt?$AA?$AA@": "007f6368",
    "??_C@_19JBL@?$AAL?$AAe?$AAf?$AAt?$AA?$AA@": "007f635c",
    "??_C@_1M@MJLL@?$AAR?$AAi?$AAg?$AAh?$AAt?$AA?$AA@": "007f6350",
-   "??_C@_1O@BFCN@?$AAC?$AAe?$AAn?$AAt?$AAe?$AAr?$AA?$AA@": "007f6340"
+   "??_C@_1O@BFCN@?$AAC?$AAe?$AAn?$AAt?$AAe?$AAr?$AA?$AA@": "007f6340",
+   "_wcsnicmp": "007970a0"
   }
  },
  "droppod": {
@@ -31192,28 +31161,24 @@
    }
   ],
   "references": {
-   "_$E109": "005dc860",
-   "_?$S108@?1??Occupy_List@OverlayTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a73188",
-   "_?_simple@?1??Occupy_List@OverlayTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a7318c",
-   "_RECT_NONE": "00a73140",
    "_$E142": "005dc860",
    "_?$S141@?1??Occupy_List@OverlayTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a73188",
-   "_CELL_NONE": "00a73150",
-   "_LEPTONS_PER_PIXEL": "007a79c8",
-   "_ONE_RAD": "007a79d0",
-   "_PIXELS_PER_LEPTON": "00a731b0",
-   "_RAD_60": "00a73198",
-   "_RAD_90": "00a73160",
-   "__real@8@3fff8000000000000000": "00a73158",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
+   "_?_simple@?1??Occupy_List@OverlayTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a7318c",
    "_BRIDGE_LEPTON_HEIGHT": "00a731a8",
    "_CELL_DIAG_SLOPE_ANGLE": "00a73180",
    "_CELL_LEPTON_DIAG": "00a73158",
+   "_CELL_NONE": "00a73150",
    "_CELL_SLOPE_ANGLE": "00a73168",
    "_COORD_NONE": "00a73170",
+   "_ISO_TILE_SIZE": "007a79c8",
+   "_LEPTONS_PER_PIXEL": "00a731b0",
    "_LEVEL_LEPTON_H": "00a731b8",
-   "_RAD_45": "00a73198"
+   "_ONE_RAD": "007a79d0",
+   "_PIXELS_PER_LEPTON": "00a731a0",
+   "_RAD_45": "00a73198",
+   "_RAD_60": "00a73160",
+   "_RAD_90": "00a73138",
+   "_RECT_NONE": "00a73140"
   }
  },
  "wdtcampaign": {
@@ -31231,7 +31196,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00725bf0",
    "00726ab0"
@@ -31481,22 +31446,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007aefc8",
-   "_ONE_RAD": "007aefd0",
-   "_PIXELS_PER_LEPTON": "00b25650",
-   "_RAD_60": "00b25638",
-   "_RAD_90": "00b25610",
-   "__real@8@3fff8000000000000000": "00b25608",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00b25648",
    "_CELL_DIAG_SLOPE_ANGLE": "00b25630",
    "_CELL_LEPTON_DIAG": "00b25608",
    "_CELL_NONE": "00b25600",
    "_CELL_SLOPE_ANGLE": "00b25618",
    "_COORD_NONE": "00b25620",
+   "_ISO_TILE_SIZE": "007aefc8",
+   "_LEPTONS_PER_PIXEL": "00b25650",
    "_LEVEL_LEPTON_H": "00b25658",
+   "_ONE_RAD": "007aefd0",
+   "_PIXELS_PER_LEPTON": "00b25640",
    "_RAD_45": "00b25638",
+   "_RAD_60": "00b25610",
+   "_RAD_90": "00b255e8",
    "_RECT_NONE": "00b255f0"
   }
  },
@@ -32756,10 +32719,7 @@
     "main_source": "src/recovered/tooltip.cpp"
    }
   ],
-  "references": {
-   "??0NodeElement@?$IndexClass@IPBVToolTip@@@@QAE@XZ": "006ec270",
-   "?search_compfunc@?$IndexClass@IPBVToolTip@@@@CAHPBX0@Z": "006ec320"
-  }
+  "references": {}
  },
  "wdtnet": {
   "core": [
@@ -33018,7 +32978,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00523fc0",
    "00524e40"
@@ -33284,22 +33244,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a4670",
-   "_ONE_RAD": "007a4678",
-   "_PIXELS_PER_LEPTON": "00a52478",
-   "_RAD_60": "00a52460",
-   "_RAD_90": "00a52438",
-   "__real@8@3fff8000000000000000": "00a52430",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a52470",
    "_CELL_DIAG_SLOPE_ANGLE": "00a52458",
    "_CELL_LEPTON_DIAG": "00a52430",
    "_CELL_NONE": "00a52428",
    "_CELL_SLOPE_ANGLE": "00a52440",
    "_COORD_NONE": "00a52448",
+   "_ISO_TILE_SIZE": "007a4670",
+   "_LEPTONS_PER_PIXEL": "00a52478",
    "_LEVEL_LEPTON_H": "00a52480",
+   "_ONE_RAD": "007a4678",
+   "_PIXELS_PER_LEPTON": "00a52468",
    "_RAD_45": "00a52460",
+   "_RAD_60": "00a52438",
+   "_RAD_90": "00a52410",
    "_RECT_NONE": "00a52418"
   }
  },
@@ -33980,23 +33938,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00850358",
-   "_LEPTONS_PER_PIXEL": "0079d580",
-   "_ONE_RAD": "0079d588",
-   "_PIXELS_PER_LEPTON": "008503b8",
-   "_RAD_60": "008503a0",
-   "_RAD_90": "00850378",
-   "__real@8@3fff8000000000000000": "00850370",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "008503b0",
    "_CELL_DIAG_SLOPE_ANGLE": "00850398",
    "_CELL_LEPTON_DIAG": "00850370",
    "_CELL_NONE": "00850368",
    "_CELL_SLOPE_ANGLE": "00850380",
    "_COORD_NONE": "00850388",
+   "_ISO_TILE_SIZE": "0079d580",
+   "_LEPTONS_PER_PIXEL": "008503b8",
    "_LEVEL_LEPTON_H": "008503c0",
-   "_RAD_45": "008503a0"
+   "_ONE_RAD": "0079d588",
+   "_PIXELS_PER_LEPTON": "008503a8",
+   "_RAD_45": "008503a0",
+   "_RAD_60": "00850378",
+   "_RAD_90": "00850350",
+   "_RECT_NONE": "00850358"
   }
  },
  "base": {
@@ -34882,10 +34838,10 @@
    }
   ],
   "references": {
-   "_?_BehaviorNames@?1??Particle_Behavior_From_Name@@YI?AW4ParticleBehaviorType@@PBD@Z@4PAPBDA": "007ec1b4",
    "??_C@_03PDHP@Gas?$AA@": "007d37e0",
    "??_C@_05LBML@Spark?$AA@": "007ebff4",
    "??_C@_07MJPA@Railgun?$AA@": "007ebfec",
+   "_?_BehaviorNames@?1??Particle_Behavior_From_Name@@YI?AW4ParticleBehaviorType@@PBD@Z@4PAPBDA": "007ec1b4",
    "_BRIDGE_LEPTON_HEIGHT": "00a76b58",
    "_CELL_DIAG_SLOPE_ANGLE": "00a76b40",
    "_CELL_LEPTON_DIAG": "00a76b18",
@@ -35191,22 +35147,20 @@
   "references": {
    "_?socket_receive_buffer_size@?1??Set_Socket_Options@WinsockInterfaceClass@@UAE_NI@Z@4HA": "00800ac0",
    "_?socket_transmit_buffer_size@?1??Set_Socket_Options@WinsockInterfaceClass@@UAE_NI@Z@4HA": "00800abc",
-   "_LEPTONS_PER_PIXEL": "007afa68",
-   "_ONE_RAD": "007afa70",
-   "_PIXELS_PER_LEPTON": "00b2ae90",
-   "_RAD_60": "00b2ae78",
-   "_RAD_90": "00b2ae50",
-   "__real@8@3fff8000000000000000": "00b2ae48",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00b2ae88",
    "_CELL_DIAG_SLOPE_ANGLE": "00b2ae70",
    "_CELL_LEPTON_DIAG": "00b2ae48",
    "_CELL_NONE": "00b2ae40",
    "_CELL_SLOPE_ANGLE": "00b2ae58",
    "_COORD_NONE": "00b2ae60",
+   "_ISO_TILE_SIZE": "007afa68",
+   "_LEPTONS_PER_PIXEL": "00b2ae90",
    "_LEVEL_LEPTON_H": "00b2ae98",
+   "_ONE_RAD": "007afa70",
+   "_PIXELS_PER_LEPTON": "00b2ae80",
    "_RAD_45": "00b2ae78",
+   "_RAD_60": "00b2ae50",
+   "_RAD_90": "00b2ae28",
    "_RECT_NONE": "00b2ae30"
   }
  },
@@ -35224,7 +35178,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b7a00",
    "004b8963"
@@ -35391,8 +35345,6 @@
    }
   ],
   "references": {
-   "_?_code_txt@?1??Dump_Exception_Info@@YIXPAU_EXCEPTION_POINTERS@@@Z@4PAPBDA": "007d6b28",
-   "_?_codes@?1??Dump_Exception_Info@@YIXPAU_EXCEPTION_POINTERS@@@Z@4QBIB": "007a0e48",
    "??_C@_0L@CPNA@SymCleanup?$AA@": "007d78cc",
    "??_C@_0BC@JLJA@SymGetSymFromAddr?$AA@": "007d78b8",
    "??_C@_0O@FCHA@SymInitialize?$AA@": "007d78a8",
@@ -35423,22 +35375,22 @@
    "??_C@_0JF@HOAO@Error?5code?3?5EXCEPTION_SINGLE_STE@": "007d6c04",
    "??_C@_0FC@OADN@Error?5code?3?5EXCEPTION_STACK_OVER@": "007d6bb0",
    "??_C@_0DE@DHCC@Error?5code?3?5?$DP?$DP?$DP?$DP?$DP?$AN?$AN?6Description?3@": "007d6b7c",
-   "_LEPTONS_PER_PIXEL": "007a0e38",
-   "_ONE_RAD": "007a0e40",
-   "_PIXELS_PER_LEPTON": "00865c08",
-   "_RAD_60": "00865bf0",
-   "_RAD_90": "00865bc8",
-   "__real@8@3fff8000000000000000": "00865bc0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
+   "_?_code_txt@?1??Dump_Exception_Info@@YIXPAU_EXCEPTION_POINTERS@@@Z@4PAPBDA": "007d6b28",
+   "_?_codes@?1??Dump_Exception_Info@@YIXPAU_EXCEPTION_POINTERS@@@Z@4QBIB": "007a0e48",
    "_BRIDGE_LEPTON_HEIGHT": "00865c00",
    "_CELL_DIAG_SLOPE_ANGLE": "00865be8",
    "_CELL_LEPTON_DIAG": "00865bc0",
    "_CELL_NONE": "00865bb8",
    "_CELL_SLOPE_ANGLE": "00865bd0",
    "_COORD_NONE": "00865bd8",
+   "_ISO_TILE_SIZE": "007a0e38",
+   "_LEPTONS_PER_PIXEL": "00865c08",
    "_LEVEL_LEPTON_H": "00865c10",
+   "_ONE_RAD": "007a0e40",
+   "_PIXELS_PER_LEPTON": "00865bf8",
    "_RAD_45": "00865bf0",
+   "_RAD_60": "00865bc8",
+   "_RAD_90": "00855ba0",
    "_RECT_NONE": "00865ba8"
   }
  },
@@ -36316,22 +36268,20 @@
   ],
   "references": {
    "_?_str@?1??Help_Text@PowerClass@@UAEPBDH@Z@4PAGA": "00a767e0",
-   "_LEPTONS_PER_PIXEL": "007a8318",
-   "_ONE_RAD": "007a8320",
-   "_PIXELS_PER_LEPTON": "00a76910",
-   "_RAD_60": "00a768f8",
-   "_RAD_90": "00a767d0",
-   "__real@8@3fff8000000000000000": "00a767c8",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a76908",
    "_CELL_DIAG_SLOPE_ANGLE": "00a768f0",
    "_CELL_LEPTON_DIAG": "00a767c8",
    "_CELL_NONE": "00a767c0",
    "_CELL_SLOPE_ANGLE": "00a767d8",
    "_COORD_NONE": "00a768e0",
+   "_ISO_TILE_SIZE": "007a8318",
+   "_LEPTONS_PER_PIXEL": "00a76910",
    "_LEVEL_LEPTON_H": "00a76918",
+   "_ONE_RAD": "007a8320",
+   "_PIXELS_PER_LEPTON": "00a76900",
    "_RAD_45": "00a768f8",
+   "_RAD_60": "00a767d0",
+   "_RAD_90": "00a767a8",
    "_RECT_NONE": "00a767b0"
   }
  },
@@ -37405,23 +37355,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00abcf30",
-   "_CELL_NONE": "00abcf40",
-   "_COORD_NONE": "00abcf60",
-   "_LEPTONS_PER_PIXEL": "007ab760",
-   "_ONE_RAD": "007ab768",
-   "_PIXELS_PER_LEPTON": "00abcf90",
-   "_RAD_60": "00abcf78",
-   "_RAD_90": "00abcf50",
-   "__real@8@3fff8000000000000000": "00abcf48",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00abcf88",
    "_CELL_DIAG_SLOPE_ANGLE": "00abcf70",
    "_CELL_LEPTON_DIAG": "00abcf48",
+   "_CELL_NONE": "00abcf40",
    "_CELL_SLOPE_ANGLE": "00abcf58",
+   "_COORD_NONE": "00abcf60",
+   "_ISO_TILE_SIZE": "007ab760",
+   "_LEPTONS_PER_PIXEL": "00abcf90",
    "_LEVEL_LEPTON_H": "00abcf98",
-   "_RAD_45": "00abcf78"
+   "_ONE_RAD": "007ab768",
+   "_PIXELS_PER_LEPTON": "00abcf80",
+   "_RAD_45": "00abcf78",
+   "_RAD_60": "00abcf50",
+   "_RAD_90": "00abcf28",
+   "_RECT_NONE": "00abcf30"
   }
  },
  "audfile": {
@@ -38544,7 +38492,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00491f50",
    "00493740"
@@ -39114,22 +39062,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "0079e5c8",
-   "_ONE_RAD": "0079e5d0",
-   "_PIXELS_PER_LEPTON": "00851ba8",
-   "_RAD_60": "00851b90",
-   "_RAD_90": "00851b68",
-   "__real@8@3fff8000000000000000": "00851b60",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00851ba0",
    "_CELL_DIAG_SLOPE_ANGLE": "00851b88",
    "_CELL_LEPTON_DIAG": "00851b60",
    "_CELL_NONE": "00851b58",
    "_CELL_SLOPE_ANGLE": "00851b70",
    "_COORD_NONE": "00851b78",
+   "_ISO_TILE_SIZE": "0079e5c8",
+   "_LEPTONS_PER_PIXEL": "00851ba8",
    "_LEVEL_LEPTON_H": "00851bb0",
+   "_ONE_RAD": "0079e5d0",
+   "_PIXELS_PER_LEPTON": "00851b98",
    "_RAD_45": "00851b90",
+   "_RAD_60": "00851b68",
+   "_RAD_90": "00851b40",
    "_RECT_NONE": "00851b48"
   }
  },
@@ -40105,14 +40051,15 @@
    }
   ],
   "references": {
+   "_$E208": "0059f000",
    "_?startup@?1??Override_Mouse_Shape@MouseClass@@UAE_NW4MouseType@@_N@Z@4_NA": "00a70fa5",
-   "_IID_IUnknown": "007afce0",
    "_BRIDGE_LEPTON_HEIGHT": "00a70f90",
    "_CELL_DIAG_SLOPE_ANGLE": "00a70f68",
    "_CELL_LEPTON_DIAG": "00a70f40",
    "_CELL_NONE": "00a70f38",
    "_CELL_SLOPE_ANGLE": "00a70f50",
    "_COORD_NONE": "00a70f58",
+   "_IID_IUnknown": "007afce0",
    "_ISO_TILE_SIZE": "007a64c8",
    "_LEPTONS_PER_PIXEL": "00a70f98",
    "_LEVEL_LEPTON_H": "00a70fa0",
@@ -40121,8 +40068,7 @@
    "_RAD_45": "00a70f80",
    "_RAD_60": "00a70f48",
    "_RAD_90": "00a70f20",
-   "_RECT_NONE": "00a70f28",
-   "_$E208": "0059f000"
+   "_RECT_NONE": "00a70f28"
   }
  },
  "worlddom": {
@@ -40821,8 +40767,7 @@
    "_?_ver98@?1??Version_String@WindowsVersionInfo@@QAEPADXZ@4PADA": "007fd05c",
    "_?_verNT4@?1??Version_String@WindowsVersionInfo@@QAEPADXZ@4PADA": "007fd068",
    "_?_verNT5@?1??Version_String@WindowsVersionInfo@@QAEPADXZ@4PADA": "007fd078",
-   "_?version@?1??Version_String@WindowsVersionInfo@@QAEPADXZ@4PADA": "00b25df0",
-   "_?_unknown@?1??Version_String@WindowsVersionInfo@@QAEPADXZ@4PADA": "007fd088"
+   "_?version@?1??Version_String@WindowsVersionInfo@@QAEPADXZ@4PADA": "00b25df0"
   }
  },
  "warhead": {
@@ -41816,7 +41761,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0060d780",
    "0060ea60"
@@ -42042,22 +41987,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a8168",
-   "_ONE_RAD": "007a8170",
-   "_PIXELS_PER_LEPTON": "00a76618",
-   "_RAD_60": "00a76600",
-   "_RAD_90": "00a765d8",
-   "__real@8@3fff8000000000000000": "00a765d0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a76610",
    "_CELL_DIAG_SLOPE_ANGLE": "00a765f8",
    "_CELL_LEPTON_DIAG": "00a765d0",
    "_CELL_NONE": "00a765c8",
    "_CELL_SLOPE_ANGLE": "00a765e0",
    "_COORD_NONE": "00a765e8",
+   "_ISO_TILE_SIZE": "007a8168",
+   "_LEPTONS_PER_PIXEL": "00a76618",
    "_LEVEL_LEPTON_H": "00a76620",
+   "_ONE_RAD": "007a8170",
+   "_PIXELS_PER_LEPTON": "00a76608",
    "_RAD_45": "00a76600",
+   "_RAD_60": "00a765d8",
+   "_RAD_90": "00a765b0",
    "_RECT_NONE": "00a765b8"
   }
  },
@@ -46434,11 +46377,6 @@
    }
   ],
   "references": {
-   "??_7?$DynamicVectorClass@PBVAnimTypeClass@@@@6B@": "007a3b7c",
-   "_$E114": "0050a060",
-   "_?$S113@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a411a0",
-   "_?_list@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a4117c",
-   "_LEVEL_LEPTON_H": "00a411b0",
    "??_C@_05BFNN@Ready?$AA@": "007db148",
    "??_C@_05EJFP@Prone?$AA@": "007db140",
    "??_C@_04KCFL@Walk?$AA@": "007db138",
@@ -46452,6 +46390,10 @@
    "??_C@_04PDMP@Die3?$AA@": "007db0e8",
    "??_C@_04KGCK@Die4?$AA@": "007db0e0",
    "??_C@_04MLN@Die5?$AA@": "007db0d8",
+   "??_7?$DynamicVectorClass@PBVAnimTypeClass@@@@6B@": "007a3b7c",
+   "_$E147": "0050a060",
+   "_?$S146@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a411a0",
+   "_?_list@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a4117c",
    "_BRIDGE_LEPTON_HEIGHT": "00a411a4",
    "_CELL_DIAG_SLOPE_ANGLE": "00a41188",
    "_CELL_LEPTON_DIAG": "00a41158",
@@ -46460,6 +46402,7 @@
    "_COORD_NONE": "00a41170",
    "_ISO_TILE_SIZE": "007a3a38",
    "_LEPTONS_PER_PIXEL": "00a411a8",
+   "_LEVEL_LEPTON_H": "00a411b0",
    "_ONE_RAD": "007a3a40",
    "_PIXELS_PER_LEPTON": "00a41198",
    "_RAD_45": "00a41190",
@@ -47668,7 +47611,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0066c880",
    "0066e0a0"
@@ -47910,7 +47853,6 @@
    }
   ],
   "references": {
-   "_?portname@?1??Build_Port_Listbox@SerialEdit@@AAEXXZ@4PAPBDA": "007f305c",
    "??_C@_1M@JDNE@?$AA1?$AA4?$AA4?$AA0?$AA0?$AA?$AA@": "007f30c8",
    "??_C@_1M@KNIA@?$AA1?$AA9?$AA2?$AA0?$AA0?$AA?$AA@": "007f30bc",
    "??_C@_1M@HJNO@?$AA2?$AA8?$AA8?$AA0?$AA0?$AA?$AA@": "007f30b0",
@@ -47921,22 +47863,21 @@
    "??_C@_08PCHB@TXT_COM2?$AA@": "007f30f8",
    "??_C@_08FIOG@TXT_COM3?$AA@": "007f30ec",
    "??_C@_08NAD@TXT_COM4?$AA@": "007f30e0",
-   "_LEPTONS_PER_PIXEL": "007a9530",
-   "_ONE_RAD": "007a9538",
-   "_PIXELS_PER_LEPTON": "00ab71b0",
-   "_RAD_60": "00ab7198",
-   "_RAD_90": "00ab7170",
-   "__real@8@3fff8000000000000000": "00ab7168",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
+   "_?portname@?1??Build_Port_Listbox@SerialEdit@@AAEXXZ@4PAPBDA": "007f305c",
    "_BRIDGE_LEPTON_HEIGHT": "00ab71a8",
    "_CELL_DIAG_SLOPE_ANGLE": "00ab7190",
    "_CELL_LEPTON_DIAG": "00ab7168",
    "_CELL_NONE": "00ab7160",
    "_CELL_SLOPE_ANGLE": "00ab7178",
    "_COORD_NONE": "00ab7180",
+   "_ISO_TILE_SIZE": "007a9530",
+   "_LEPTONS_PER_PIXEL": "00ab71b0",
    "_LEVEL_LEPTON_H": "00ab71b8",
+   "_ONE_RAD": "007a9538",
+   "_PIXELS_PER_LEPTON": "00ab71a0",
    "_RAD_45": "00ab7198",
+   "_RAD_60": "00ab7170",
+   "_RAD_90": "00ab7148",
    "_RECT_NONE": "00ab7150"
   }
  },
@@ -48317,8 +48258,9 @@
    }
   ],
   "references": {
-   "_$E129": "0066a280",
-   "_?$S128@?4??Scroll_Edge@ScrollClass@@IAEXABVPoint2D@@@Z@4EA": "00ab7054",
+   "_$E156": "006695c0",
+   "_$E162": "0066a280",
+   "_?$S161@?4??Scroll_Edge@ScrollClass@@IAEXABVPoint2D@@@Z@4EA": "00ab7054",
    "_?_facing@?BM@??Scroll_Coast@ScrollClass@@IAEXABVPoint2D@@@Z@4PAW4FacingType@@A": "007f2c0c",
    "_?_mouse@?GA@??Scroll_Coast@ScrollClass@@IAEXABVPoint2D@@@Z@4PAW4MouseType@@A": "007f2c30",
    "_?_rate@?BN@??Scroll_Edge@ScrollClass@@IAEXABVPoint2D@@@Z@4PAHA": "007f2be8",
@@ -48326,23 +48268,20 @@
    "_?direction@?4??Scroll_Edge@ScrollClass@@IAEXABVPoint2D@@@Z@4W4Dir256@@A": "00ab706c",
    "_?hratio@?L@??Scroll_Edge@ScrollClass@@IAEXABVPoint2D@@@Z@4NA": "007f2be0",
    "_?wratio@?L@??Scroll_Edge@ScrollClass@@IAEXABVPoint2D@@@Z@4NA": "007f2bd8",
-   "_LEVEL_LEPTON_H": "00ab70c8",
-   "_CELL_NONE": "00ab7068",
-   "_COORD_NONE": "00ab7088",
-   "_LEPTONS_PER_PIXEL": "007a9428",
-   "_ONE_RAD": "007a9430",
-   "_PIXELS_PER_LEPTON": "00ab70c0",
-   "_RAD_60": "00ab70a8",
-   "_RAD_90": "00ab7078",
-   "__real@8@3fff8000000000000000": "00ab7070",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
-   "_$E156": "006695c0",
    "_BRIDGE_LEPTON_HEIGHT": "00ab70b8",
    "_CELL_DIAG_SLOPE_ANGLE": "00ab7098",
    "_CELL_LEPTON_DIAG": "00ab7070",
+   "_CELL_NONE": "00ab7068",
    "_CELL_SLOPE_ANGLE": "00ab7080",
+   "_COORD_NONE": "00ab7088",
+   "_ISO_TILE_SIZE": "007a9428",
+   "_LEPTONS_PER_PIXEL": "00ab70c0",
+   "_LEVEL_LEPTON_H": "00ab70c8",
+   "_ONE_RAD": "007a9430",
+   "_PIXELS_PER_LEPTON": "00ab70b0",
    "_RAD_45": "00ab70a8",
+   "_RAD_60": "00ab7078",
+   "_RAD_90": "00ab7040",
    "_RECT_NONE": "00ab7058"
   }
  },
@@ -48485,7 +48424,7 @@
     "entry": "0042d960",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E109",
+    "symbol": "_$E178",
     "main_symbol": "_$E109",
     "main_source": "src/recovered/beacon.cpp"
    },
@@ -48493,7 +48432,7 @@
     "entry": "0042d990",
     "body": 71,
     "padding": 9,
-    "symbol": "_$E175",
+    "symbol": "_$E176",
     "main_symbol": "_$E107",
     "main_source": "src/recovered/beacon.cpp"
    },
@@ -48733,7 +48672,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "007312d0",
    "00732c30"
@@ -49141,22 +49080,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007af3f8",
-   "_ONE_RAD": "007af400",
-   "_PIXELS_PER_LEPTON": "00b25b18",
-   "_RAD_60": "00b25b00",
-   "_RAD_90": "00b25ad8",
-   "__real@8@3fff8000000000000000": "00b25ad0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00b25b10",
    "_CELL_DIAG_SLOPE_ANGLE": "00b25af8",
    "_CELL_LEPTON_DIAG": "00b25ad0",
    "_CELL_NONE": "00b25ac8",
    "_CELL_SLOPE_ANGLE": "00b25ae0",
    "_COORD_NONE": "00b25ae8",
+   "_ISO_TILE_SIZE": "007af3f8",
+   "_LEPTONS_PER_PIXEL": "00b25b18",
    "_LEVEL_LEPTON_H": "00b25b20",
+   "_ONE_RAD": "007af400",
+   "_PIXELS_PER_LEPTON": "00b25b08",
    "_RAD_45": "00b25b00",
+   "_RAD_60": "00b25ad8",
+   "_RAD_90": "00b25ab0",
    "_RECT_NONE": "00b25ab8"
   }
  },
@@ -49544,7 +49481,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0061eab0",
    "00620410"
@@ -49945,23 +49882,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00a769a8",
-   "_LEPTONS_PER_PIXEL": "007a8428",
-   "_ONE_RAD": "007a8430",
-   "_PIXELS_PER_LEPTON": "00a76a90",
-   "_RAD_60": "00a76a78",
-   "_RAD_90": "00a769c8",
-   "__real@8@3fff8000000000000000": "00a769c0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a76a88",
    "_CELL_DIAG_SLOPE_ANGLE": "00a76a70",
    "_CELL_LEPTON_DIAG": "00a769c0",
    "_CELL_NONE": "00a769b8",
    "_CELL_SLOPE_ANGLE": "00a769d0",
    "_COORD_NONE": "00a769d8",
+   "_ISO_TILE_SIZE": "007a8428",
+   "_LEPTONS_PER_PIXEL": "00a76a90",
    "_LEVEL_LEPTON_H": "00a76a98",
-   "_RAD_45": "00a76a78"
+   "_ONE_RAD": "007a8430",
+   "_PIXELS_PER_LEPTON": "00a76a80",
+   "_RAD_45": "00a76a78",
+   "_RAD_60": "00a769c8",
+   "_RAD_90": "00a769a0",
+   "_RECT_NONE": "00a769a8"
   }
  },
  "mschoice": {
@@ -50148,7 +50083,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0053aef0",
    "0053c970"
@@ -50437,22 +50372,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a5808",
-   "_ONE_RAD": "007a5810",
-   "_PIXELS_PER_LEPTON": "00a6ea18",
-   "_RAD_60": "00a6ea00",
-   "_RAD_90": "00a6e9d8",
-   "__real@8@3fff8000000000000000": "00a6e9d0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a6ea10",
    "_CELL_DIAG_SLOPE_ANGLE": "00a6e9f8",
    "_CELL_LEPTON_DIAG": "00a6e9d0",
    "_CELL_NONE": "00a6e9c8",
    "_CELL_SLOPE_ANGLE": "00a6e9e0",
    "_COORD_NONE": "00a6e9e8",
+   "_ISO_TILE_SIZE": "007a5808",
+   "_LEPTONS_PER_PIXEL": "00a6ea18",
    "_LEVEL_LEPTON_H": "00a6ea20",
+   "_ONE_RAD": "007a5810",
+   "_PIXELS_PER_LEPTON": "00a6ea08",
    "_RAD_45": "00a6ea00",
+   "_RAD_60": "00a6e9d8",
+   "_RAD_90": "00a6e9b0",
    "_RECT_NONE": "00a6e9b8"
   }
  },
@@ -50729,7 +50662,6 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "0084c728",
    "_BRIDGE_LEPTON_HEIGHT": "0084c780",
    "_CELL_DIAG_SLOPE_ANGLE": "0084c768",
    "_CELL_LEPTON_DIAG": "0084c740",
@@ -50743,7 +50675,8 @@
    "_PIXELS_PER_LEPTON": "0084c778",
    "_RAD_45": "0084c770",
    "_RAD_60": "0084c748",
-   "_RAD_90": "0084c720"
+   "_RAD_90": "0084c720",
+   "_RECT_NONE": "0084c728"
   }
  },
  "conquer": {
@@ -50990,9 +50923,7 @@
    "_$E127": "00482aa0",
    "_?$S126@?1??IPX_Call_Back@@YIXXZ@4EA": "00850db4",
    "_?_last_pump_time@?BB@??Call_Back@@YIXXZ@4HA": "00850e10",
-   "__real@8@3ff58000000000000000": "0079de08",
-   "_$E160": "00482aa0",
-   "_?$S159@?1??IPX_Call_Back@@YIXXZ@4EA": "00850db4"
+   "__real@8@3ff58000000000000000": "0079de08"
   }
  },
  "ion": {
@@ -51450,6 +51381,9 @@
    }
   ],
   "references": {
+   "_$E190": "0051f150",
+   "_$E196": "0051f1f0",
+   "_$E202": "0051f290",
    "_BRIDGE_LEPTON_HEIGHT": "00a51920",
    "_CELL_DIAG_SLOPE_ANGLE": "00a518f0",
    "_CELL_LEPTON_DIAG": "00a518b0",
@@ -51464,10 +51398,7 @@
    "_RAD_45": "00a518f8",
    "_RAD_60": "00a518b8",
    "_RAD_90": "00a51870",
-   "_RECT_NONE": "00a51898",
-   "_$E190": "0051f150",
-   "_$E196": "0051f1f0",
-   "_$E202": "0051f290"
+   "_RECT_NONE": "00a51898"
   }
  },
  "convert": {
@@ -52109,10 +52040,10 @@
    }
   ],
   "references": {
+   "_$E23": "004835f0",
    "_?z_read_flags@?1??Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z@4W44@A": "007d3a74",
    "_?z_read_flags@?1??RLEBlitter_From_Flags@ConvertClass@@QBEPBVRLEBlitter@@W4ShapeFlags_Type@@@Z@4W44@A": "007d3a78",
-   "_RECT_NONE": "00851140",
-   "_$E23": "004835f0"
+   "_RECT_NONE": "00851140"
   }
  },
  "coopcamp": {
@@ -52954,25 +52885,23 @@
    }
   ],
   "references": {
-   "_LEVEL_LEPTON_H": "00865ee0",
-   "_LEPTONS_PER_PIXEL": "007a1108",
-   "_ONE_RAD": "007a1110",
-   "_PIXELS_PER_LEPTON": "00865ed8",
-   "_RAD_60": "00865ec0",
-   "_RAD_90": "00865e80",
-   "__real@8@3fff8000000000000000": "00865e78",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_$E160": "004bff00",
+   "_$E166": "004bff90",
    "_BRIDGE_LEPTON_HEIGHT": "00865ed0",
    "_CELL_DIAG_SLOPE_ANGLE": "00865eb8",
    "_CELL_LEPTON_DIAG": "00865e78",
    "_CELL_NONE": "00865e70",
    "_CELL_SLOPE_ANGLE": "00865e88",
    "_COORD_NONE": "00865ea8",
+   "_ISO_TILE_SIZE": "007a1108",
+   "_LEPTONS_PER_PIXEL": "00865ed8",
+   "_LEVEL_LEPTON_H": "00865ee0",
+   "_ONE_RAD": "007a1110",
+   "_PIXELS_PER_LEPTON": "00865ec8",
    "_RAD_45": "00865ec0",
-   "_RECT_NONE": "00865e60",
-   "_$E166": "004bff90"
+   "_RAD_60": "00865e80",
+   "_RAD_90": "00865e58",
+   "_RECT_NONE": "00865e60"
   }
  },
  "mainloop": {
@@ -53208,27 +53137,24 @@
    }
   ],
   "references": {
-   "_$E144": "00540c10",
-   "_?$S142@?4??Motion_Capture@@YIXXZ@4EA": "00a6eb80",
-   "_?$S143@?BJ@??Sync_Delay@@YIXXZ@4EA": "00a6eb81",
-   "_RECT_NONE": "00a6eb40",
+   "_$E177": "00540c10",
    "_?$S175@?4??Motion_Capture@@YIXXZ@4EA": "00a6eb80",
-   "_LEPTONS_PER_PIXEL": "007a58d8",
-   "_ONE_RAD": "007a58e0",
-   "_PIXELS_PER_LEPTON": "00a6ebb8",
-   "_RAD_60": "00a6eba0",
-   "_RAD_90": "00a6eb70",
-   "__real@8@3fff8000000000000000": "00a6eb58",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
+   "_?$S176@?BJ@??Sync_Delay@@YIXXZ@4EA": "00a6eb81",
    "_BRIDGE_LEPTON_HEIGHT": "00a6ebb4",
    "_CELL_DIAG_SLOPE_ANGLE": "00a6eb98",
    "_CELL_LEPTON_DIAG": "00a6eb58",
    "_CELL_NONE": "00a6eb50",
    "_CELL_SLOPE_ANGLE": "00a6eb78",
    "_COORD_NONE": "00a6eb88",
+   "_ISO_TILE_SIZE": "007a58d8",
+   "_LEPTONS_PER_PIXEL": "00a6ebb8",
    "_LEVEL_LEPTON_H": "00a6ebc0",
-   "_RAD_45": "00a6eba0"
+   "_ONE_RAD": "007a58e0",
+   "_PIXELS_PER_LEPTON": "00a6eba8",
+   "_RAD_45": "00a6eba0",
+   "_RAD_60": "00a6eb70",
+   "_RAD_90": "00a6eb38",
+   "_RECT_NONE": "00a6eb40"
   }
  },
  "modemgst": {
@@ -53246,7 +53172,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00595e20",
    "00598c20"
@@ -53528,22 +53454,20 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007a6488",
-   "_ONE_RAD": "007a6490",
-   "_PIXELS_PER_LEPTON": "00a70d60",
-   "_RAD_60": "00a70d48",
-   "_RAD_90": "00a70d20",
-   "__real@8@3fff8000000000000000": "00a70d18",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a70d58",
    "_CELL_DIAG_SLOPE_ANGLE": "00a70d40",
    "_CELL_LEPTON_DIAG": "00a70d18",
    "_CELL_NONE": "00a70d10",
    "_CELL_SLOPE_ANGLE": "00a70d28",
    "_COORD_NONE": "00a70d30",
+   "_ISO_TILE_SIZE": "007a6488",
+   "_LEPTONS_PER_PIXEL": "00a70d60",
    "_LEVEL_LEPTON_H": "00a70d68",
+   "_ONE_RAD": "007a6490",
+   "_PIXELS_PER_LEPTON": "00a70d50",
    "_RAD_45": "00a70d48",
+   "_RAD_60": "00a70d20",
+   "_RAD_90": "00a70cf8",
    "_RECT_NONE": "00a70d00"
   }
  },
@@ -53562,7 +53486,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00598c20",
    "0059cba0"
@@ -53981,24 +53905,22 @@
   ],
   "references": {
    "_?first_time@?1??InitDialog@ModemHost@@AAEXXZ@4_NA": "007e2410",
-   "_wcsicmp": "00796318",
-   "_LEPTONS_PER_PIXEL": "007a6498",
-   "_ONE_RAD": "007a64a0",
-   "_PIXELS_PER_LEPTON": "00a70dd8",
-   "_RAD_60": "00a70dc0",
-   "_RAD_90": "00a70d98",
-   "__real@8@3fff8000000000000000": "00a70d90",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_BRIDGE_LEPTON_HEIGHT": "00a70dd0",
    "_CELL_DIAG_SLOPE_ANGLE": "00a70db8",
    "_CELL_LEPTON_DIAG": "00a70d90",
    "_CELL_NONE": "00a70d88",
    "_CELL_SLOPE_ANGLE": "00a70da0",
    "_COORD_NONE": "00a70da8",
+   "_ISO_TILE_SIZE": "007a6498",
+   "_LEPTONS_PER_PIXEL": "00a70dd8",
    "_LEVEL_LEPTON_H": "00a70de0",
+   "_ONE_RAD": "007a64a0",
+   "_PIXELS_PER_LEPTON": "00a70dc8",
    "_RAD_45": "00a70dc0",
-   "_RECT_NONE": "00a70d78"
+   "_RAD_60": "00a70d98",
+   "_RAD_90": "00a70d70",
+   "_RECT_NONE": "00a70d78",
+   "_wcsicmp": "00796318"
   }
  },
  "mpcoop": {
@@ -54486,9 +54408,9 @@
    "_RAD_45": "00a71108",
    "_RAD_60": "00a710e0",
    "_RAD_90": "00a710b8",
+   "_RECT_NONE": "00a710c0",
    "_strnicmp": "007858d0",
-   "_wcsicmp": "00796318",
-   "_RECT_NONE": "00a710c0"
+   "_wcsicmp": "00796318"
   }
  },
  "score": {
@@ -54802,6 +54724,11 @@
    }
   ],
   "references": {
+   "_$E58": "00667410",
+   "_?$S57@?1??Animate_Cursor@ScoreClass@@AAEXHH@Z@4EA": "00ab6f18",
+   "_?_lastpos@?1??Animate_Cursor@ScoreClass@@AAEXHH@Z@4HA": "00ab6fa0",
+   "_?_state@?1??Animate_Cursor@ScoreClass@@AAEXHH@Z@4HA": "00ab6f88",
+   "_?_timer@?1??Animate_Cursor@ScoreClass@@AAEXHH@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": "00ab6f50",
    "_RECT_NONE": "00ab6f20"
   }
  },
@@ -55214,7 +55141,10 @@
    }
   ],
   "references": {
-   "_LEVEL_LEPTON_H": "00a72fdc",
+   "_$E85": "005d5790",
+   "_$E91": "005d5df0",
+   "_?$S90@?1??Occupy_List@ObjectTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a72fd8",
+   "_?_list@?1??Occupy_List@ObjectTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a72fb0",
    "_BRIDGE_LEPTON_HEIGHT": "00a72fc8",
    "_CELL_DIAG_SLOPE_ANGLE": "00a72fa8",
    "_CELL_LEPTON_DIAG": "00a72f68",
@@ -55223,13 +55153,13 @@
    "_COORD_NONE": "00a72f80",
    "_ISO_TILE_SIZE": "007a7678",
    "_LEPTONS_PER_PIXEL": "00a72fd0",
+   "_LEVEL_LEPTON_H": "00a72fdc",
    "_ONE_RAD": "007a7680",
    "_PIXELS_PER_LEPTON": "00a72fc0",
    "_RAD_45": "00a72fb8",
    "_RAD_60": "00a72f70",
    "_RAD_90": "00a72f48",
-   "_RECT_NONE": "00a72f50",
-   "_$E85": "005d5790"
+   "_RECT_NONE": "00a72f50"
   }
  },
  "object": {
@@ -56129,9 +56059,6 @@
    }
   ],
   "references": {
-   "_LEVEL_LEPTON_H": "00a72f40",
-   "_RECT_NONE": "00a72ed0",
-   "__real@8@3fffb333333333333000": "007a7668",
    "_$E176": "005d44f0",
    "_?$S175@?1??Occupy_List@ObjectClass@@UBEPBVCell@@_N@Z@4EA": "00a72f0c",
    "_?_list@?1??Occupy_List@ObjectClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a72f18",
@@ -56143,12 +56070,15 @@
    "_COORD_NONE": "00a72f00",
    "_ISO_TILE_SIZE": "007a7458",
    "_LEPTONS_PER_PIXEL": "00a72f38",
+   "_LEVEL_LEPTON_H": "00a72f40",
    "_ONE_RAD": "007a7460",
    "_PIXELS_PER_LEPTON": "00a72f28",
    "_RAD_45": "00a72f20",
    "_RAD_60": "00a72ef0",
    "_RAD_90": "00a72ec8",
-   "__real@8@3ffd8000000000000000": "007a7670"
+   "_RECT_NONE": "00a72ed0",
+   "__real@8@3ffd8000000000000000": "007a7670",
+   "__real@8@3fffb333333333333000": "007a7668"
   }
  },
  "mpmath": {
@@ -56913,9 +56843,6 @@
    }
   ],
   "references": {
-   "?search_compfunc@?$IndexClass@HPBVCommandClass@@@@CAHPBX0@Z": "00480c00",
-   "_?_adjust@?1??Normalize_Delay@OptionsClass@@QBEHH@Z@4PAY07HA": "007e8394",
-   "_?current_selection@?1??Hotkey_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4HA": "007e8414",
    "??_C@_0BA@JEKK@Name?3IntroMovie?$AA@": "007e8664",
    "??_C@_08MJNE@A01_F00e?$AA@": "007e8658",
    "??_C@_0L@CIG@Name?3All01?$AA@": "007e864c",
@@ -56965,6 +56892,9 @@
    "??_C@_0L@CMDH@Name?3Sov11?$AA@": "007e843c",
    "??_C@_08ELBF@S12_F00e?$AA@": "007e8430",
    "??_C@_0L@NDIO@Name?3Sov12?$AA@": "007e8424",
+   "?search_compfunc@?$IndexClass@HPBVCommandClass@@@@CAHPBX0@Z": "00480c00",
+   "_?_adjust@?1??Normalize_Delay@OptionsClass@@QBEHH@Z@4PAY07HA": "007e8394",
+   "_?current_selection@?1??Hotkey_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4HA": "007e8414",
    "_BRIDGE_LEPTON_HEIGHT": "00a73058",
    "_CELL_DIAG_SLOPE_ANGLE": "00a73040",
    "_CELL_LEPTON_DIAG": "00a73018",
@@ -57247,17 +57177,26 @@
    }
   ],
   "references": {
-   "_?_direction_to_end@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8b10",
-   "_?_overlay_fixup@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8b08",
-   "_?_type_to_join_direction@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8af8",
-   "_?_type_to_overlay@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8ae8",
-   "_?_type_to_direction@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8ad8",
-   "_?_direction_to_end@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8ac8",
-   "_?_overlay_fixup@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8ac0",
-   "_?_type_to_join_direction@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8ab0",
-   "_?_type_to_overlay@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8aa0",
-   "_?_type_to_direction@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8a90",
    "??_C@_07CGNH@OVERLAY?$AA@": "007e8b20",
+   "_$E175": "005db660",
+   "_$E176": "005db650",
+   "_$E177": "005db640",
+   "_$E178": "005db630",
+   "_?$S174@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4EA": "00a73120",
+   "_?_direction_to_end@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8ac8",
+   "_?_direction_to_end@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8b10",
+   "_?_offset_fixup@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAY02VCell@@A": "00a730e0",
+   "_?_offset_fixup@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAY02VCell@@A": "00a730f8",
+   "_?_overlay_fixup@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8ac0",
+   "_?_overlay_fixup@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8b08",
+   "_?_type_to_direction@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8a90",
+   "_?_type_to_direction@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8ad8",
+   "_?_type_to_join_direction@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8ab0",
+   "_?_type_to_join_direction@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4FacingType@@A": "007e8af8",
+   "_?_type_to_offset@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAVCell@@A": "00a730a8",
+   "_?_type_to_offset@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAVCell@@A": "00a730b8",
+   "_?_type_to_overlay@?EA@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8aa0",
+   "_?_type_to_overlay@?FM@??Mark@OverlayClass@@UAE_NW4MarkType@@@Z@4PAW4OverlayType@@A": "007e8ae8",
    "_BRIDGE_LEPTON_HEIGHT": "00a73124",
    "_CELL_DIAG_SLOPE_ANGLE": "00a730d8",
    "_CELL_LEPTON_DIAG": "00a73090",
@@ -57700,7 +57639,6 @@
    }
   ],
   "references": {
-   "_?_ids@?1??Stream_Name_From_ID@@YIPBGH@Z@4PAUpidsiStruct@@A": "007f1c10",
    "??_C@_1CK@DAHF@?$AAS?$AAc?$AAe?$AAn?$AAa?$AAr?$AAi?$AAo?$AA?5?$AAD?$AAe?$AAs?$AAc?$AAr?$AAi?$AAp?$AAt?$AAi?$AAo?$AAn@": "007f1db0",
    "??_C@_1BK@OOLI@?$AAP?$AAl?$AAa?$AAy?$AAe?$AAr?$AA?5?$AAH?$AAo?$AAu?$AAs?$AAe?$AA?$AA@": "007f1d94",
    "??_C@_1BA@KDAF@?$AAV?$AAe?$AAr?$AAs?$AAi?$AAo?$AAn?$AA?$AA@": "007f1d84",
@@ -57713,7 +57651,8 @@
    "??_C@_1BK@ELLF@?$AAP?$AAl?$AAa?$AAy?$AAe?$AAr?$AA?5?$AAN?$AAa?$AAm?$AAe?$AA2?$AA?$AA@": "007f1cc0",
    "??_C@_1CA@LHHH@?$AAS?$AAc?$AAe?$AAn?$AAa?$AAr?$AAi?$AAo?$AA?5?$AAN?$AAu?$AAm?$AAb?$AAe?$AAr?$AA?$AA@": "007f1ca0",
    "??_C@_1BC@HLDB@?$AAC?$AAa?$AAm?$AAp?$AAa?$AAi?$AAg?$AAn?$AA?$AA@": "007f1c8c",
-   "??_C@_1BC@IGO@?$AAG?$AAa?$AAm?$AAe?$AAT?$AAy?$AAp?$AAe?$AA?$AA@": "007f1c78"
+   "??_C@_1BC@IGO@?$AAG?$AAa?$AAm?$AAe?$AAT?$AAy?$AAp?$AAe?$AA?$AA@": "007f1c78",
+   "_?_ids@?1??Stream_Name_From_ID@@YIPBGH@Z@4PAUpidsiStruct@@A": "007f1c10"
   }
  },
  "smartdeform": {
@@ -58069,26 +58008,8 @@
    }
   ],
   "references": {
-   "__ramp_corners20": "007f4164",
-   "__ramp_corners19": "007f4154",
-   "__ramp_corners18": "007f4144",
-   "__ramp_corners17": "007f4134",
-   "__ramp_corners16": "007f4124",
-   "__ramp_corners15": "007f4114",
-   "__ramp_corners14": "007f4104",
-   "__ramp_corners13": "007f40f4",
-   "__ramp_corners12": "007f40e4",
-   "__ramp_corners11": "007f40d4",
-   "__ramp_corners10": "007f40c4",
-   "__ramp_corners9": "007f40b4",
-   "__ramp_corners8": "007f40a4",
-   "__ramp_corners7": "007f4094",
-   "__ramp_corners6": "007f4084",
-   "__ramp_corners5": "007f4074",
-   "__ramp_corners4": "007f4064",
-   "__ramp_corners3": "007f4054",
-   "__ramp_corners2": "007f4044",
-   "__ramp_corners1": "007f4034",
+   "??_7?$DynamicVectorClass@UDeformUndoStruct@@@@6B@": "007ab50c",
+   "_$E228": "00684f80",
    "_BRIDGE_LEPTON_HEIGHT": "00abce88",
    "_CELL_DIAG_SLOPE_ANGLE": "00abce70",
    "_CELL_LEPTON_DIAG": "00abce48",
@@ -58103,9 +58024,7 @@
    "_RAD_45": "00abce78",
    "_RAD_60": "00abce50",
    "_RAD_90": "00abce10",
-   "_RECT_NONE": "00abce30",
-   "??_7?$DynamicVectorClass@UDeformUndoStruct@@@@6B@": "007ab50c",
-   "_$E228": "00684f80"
+   "_RECT_NONE": "00abce30"
   }
  },
  "tab": {
@@ -58592,15 +58511,8 @@
    }
   ],
   "references": {
-   "_LEPTONS_PER_PIXEL": "007ac398",
-   "_ONE_RAD": "007ac3a0",
-   "_PIXELS_PER_LEPTON": "00abe470",
-   "_RAD_60": "00abe3f0",
-   "_RAD_90": "00abe2b0",
-   "__real@8@3fff8000000000000000": "00abe2a0",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
    "_$E128": "006a0490",
+   "_$E134": "006a04e0",
    "_$E139": "006a0520",
    "_BRIDGE_LEPTON_HEIGHT": "00abe46c",
    "_CELL_DIAG_SLOPE_ANGLE": "00abe380",
@@ -58608,8 +58520,14 @@
    "_CELL_NONE": "00abe29c",
    "_CELL_SLOPE_ANGLE": "00abe2c0",
    "_COORD_NONE": "00abe360",
+   "_ISO_TILE_SIZE": "007ac398",
+   "_LEPTONS_PER_PIXEL": "00abe470",
    "_LEVEL_LEPTON_H": "00abe47c",
+   "_ONE_RAD": "007ac3a0",
+   "_PIXELS_PER_LEPTON": "00abe3f8",
    "_RAD_45": "00abe3f0",
+   "_RAD_60": "00abe2b0",
+   "_RAD_90": "00abd908",
    "_RECT_NONE": "00abe280"
   }
  },
@@ -58998,33 +58916,30 @@
    }
   ],
   "references": {
+   "_$E218": "0070f7c0",
    "_?_ramps@?7???0VeinholeMonsterClass@@QAE@ABVCell@@@Z@4PAY02DA": "007f9508",
    "_?_state_entry_stage@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PAHA": "007f9614",
    "_?_state_entry_step@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PAHA": "007f9604",
    "_?_state_loop_stage@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PAHA": "007f95f4",
    "_?_state_to_mouth_frame@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PAY0N@HA": "007f9514",
    "_?_state_transition_stage@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PAHA": "007f95e4",
-   "__real@8@3ff783126e978d4fe000": "007ae718",
-   "__real@8@3ffbccccccccccccd000": "007ae720",
-   "_?_unused_bools@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PA_NA": "007f9624",
-   "_LEPTONS_PER_PIXEL": "007ae708",
-   "_ONE_RAD": "007ae710",
-   "_PIXELS_PER_LEPTON": "00ad0790",
-   "_RAD_60": "00ad0778",
-   "_RAD_90": "00ad0738",
-   "__real@8@3fff8000000000000000": "00ad0730",
-   "__real@8@4004f000000000000000": "0079a710",
-   "__real@8@4005b400000000000000": "0079a718",
-   "_$E218": "0070f7c0",
    "_BRIDGE_LEPTON_HEIGHT": "00ad0788",
    "_CELL_DIAG_SLOPE_ANGLE": "00ad0770",
    "_CELL_LEPTON_DIAG": "00ad0730",
    "_CELL_NONE": "00ad0728",
    "_CELL_SLOPE_ANGLE": "00ad0740",
    "_COORD_NONE": "00ad0760",
+   "_ISO_TILE_SIZE": "007ae708",
+   "_LEPTONS_PER_PIXEL": "00ad0790",
    "_LEVEL_LEPTON_H": "00ad0798",
+   "_ONE_RAD": "007ae710",
+   "_PIXELS_PER_LEPTON": "00ad0780",
    "_RAD_45": "00ad0778",
-   "_RECT_NONE": "00ad0718"
+   "_RAD_60": "00ad0738",
+   "_RAD_90": "00ad0710",
+   "_RECT_NONE": "00ad0718",
+   "__real@8@3ff783126e978d4fe000": "007ae718",
+   "__real@8@3ffbccccccccccccd000": "007ae720"
   }
  },
  "wolpersonainformation": {
@@ -59042,7 +58957,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00738450",
    "0073a0f0"
@@ -59362,6 +59277,7 @@
    }
   ],
   "references": {
+   "_$E46": "00738660",
    "_BRIDGE_LEPTON_HEIGHT": "00b26460",
    "_CELL_DIAG_SLOPE_ANGLE": "00b26448",
    "_CELL_LEPTON_DIAG": "00b26420",
@@ -59376,8 +59292,7 @@
    "_RAD_45": "00b26450",
    "_RAD_60": "00b26428",
    "_RAD_90": "00b26400",
-   "_RECT_NONE": "00b26408",
-   "_$E46": "00738660"
+   "_RECT_NONE": "00b26408"
   }
  },
  "temporal": {
@@ -61468,6 +61383,9 @@
    }
   ],
   "references": {
+   "_$E25": "005ae460",
+   "_?$S24@?1??Get_Rect@MSVQAnim@@UBE?AV?$TRect@H@@XZ@4EA": "00a71800",
+   "_?_rect_none@?1??Get_Rect@MSVQAnim@@UBE?AV?$TRect@H@@XZ@4V3@A": "00a71818",
    "_RECT_NONE": "00a71808"
   }
  },

@@ -26,9 +26,9 @@
 #include "bitfont.h" // RA2: text is drawn with BitFont
 #include "bittext.h" // RA2: and BitText
 
-extern RGBClass TooltipColor; // RA2: the outline colour of a tooltip
 
 #include "color.hh"
+#include "globals.h"
 
 
 /// <summary>

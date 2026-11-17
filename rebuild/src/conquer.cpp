@@ -76,7 +76,7 @@
 #include "_theater.h"
 #include "_timer.h"	// RA2: needed by the functions below
 #include "_tooltip.h"
-#include "_wsproto.h"
+#include "_WSProto.h"
 #include "beacon.h"	// RA2: needed by the functions below
 #include "cctooltip.h"
 #include "data.h"
@@ -148,20 +148,12 @@ void Print_MP_Stats(void);
 //
 // Special module globals for recording and playback
 //
-extern int TeamEvent;
-extern int TeamNumber;
 
-extern int ObserverMode;	// RA2: 0x00A72C68, nonzero for an observer
-extern void * PacketLater;	// RA2: 0x00ABD530, cleared when an internet game starts
-extern bool ConnectionLost;	// RA2: 0x00ABD500 (defined in queue.cpp)
-extern char const * LayerName[LAYER_COUNT];	// RA2: 0x007D38C8, the layer names Layer_From_Name and Name_From_Layer read
-extern int ProbeDelay;	// RA2: 0x007D333C, 1200 ticks between two port probes
 void __fastcall Reload_Art_Set(void);	// RA2: 0x006F31B0 (txtlabel2.cpp), frees and loads again the art the end of a game replaced
 void __fastcall Diplomacy_Dialog(MouseClass * map);	// RA2: 0x00634A00 (radar.cpp), shows the diplomacy dialog (resource 115) and redraws the map; a member of RadarClass once radar.cpp lands (a declaration in radar.h would unmatch base.cpp)
 void __fastcall Register_Game_Start_Time(void);	// RA2: 0x0069A130, notes when the game started; the sibling of Register_Game_End_Time in internet.h (a declaration there would risk unmatching other files)
 void Game_Options_Dialog(void);	// RA2: 0x004DD7D0, the options menu that Ingame_Menu_Dialog opens (dialog 181, 3002 or 255 by game type)
 void Set_Type_Select_Mode(unsigned mode);	// RA2: 0x006F6780 (uicmnds.cpp), the select-by-type mode; 0 leaves it
-extern bool g_ConnectionLost;	// RA2: 0x00B2ABDA (wonline.cpp), the online connection is gone
 void Audio_Service(void);	// RA2: 0x00406EA0 (audio.cpp), the sound callback, theme and speech in one routine
 void Queue_Ipx_Clear(void);	// RA2: 0x00623280 (queue.cpp)
 void Stamp_Their_Timing(int index);	// RA2: 0x00623300 (queue.cpp)

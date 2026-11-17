@@ -26,6 +26,7 @@
 #include "tactical.h"
 
 #include "ramp.hh"
+#include "globals.h"
 
 #define MAX_TERRAIN_HEIGHT (12)
 
@@ -119,13 +120,8 @@ extern "C" {
 
 DeformPointStruct * DeformPoints = NULL;
 
-extern int DeformPointXAdd;
-extern int DeformPointYAdd;
 
-extern int DeformPointWidth;
-extern int DeformPointHeight;
 
-extern bool Asm_Ripple_Deform_Points(int startpointx, int startpointy, int general_direction, bool forced);
 
 }
 

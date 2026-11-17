@@ -33,9 +33,8 @@
 #include "queue.h" // RA2: the includes this file needs
 #include "win.h" // RA2: MainWindow
 #include "wsproto.h" // RA2: the includes this file needs
-#include "_wsproto.h" // RA2: PacketTransport
+#include "_WSProto.h" // RA2: PacketTransport
 
-extern char * Wide_To_Narrow(wchar_t const * text); // RA2: 0x006FA120 (wonline.cpp), converts to a static buffer
 
 #pragma pack(push, 1) // RA2: as above
 struct TalkPacketType { // RA2: the message to the router: 0x152 bytes, the command, one parameter and the table of players

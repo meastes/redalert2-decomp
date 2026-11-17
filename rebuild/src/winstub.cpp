@@ -18,6 +18,7 @@
 #include "draw.h"
 #include "dsurface.h"
 #include "globals.h"
+#include "txtlabel2.h"
 #include "init.h"
 #include "misc.h"
 #include "movie.h"
@@ -335,7 +336,6 @@ char *Build_Version_String(char * buffer, int buflen)
 HICON ProgramIcon;
 HCURSOR ProgramCursor;
 
-extern "C" unsigned int __cdecl _mbsnccnt(const unsigned char * string, unsigned int count);
 
 #define CC_ICON		93	// RA2
 #define CC_CURSOR	104
@@ -511,9 +511,6 @@ int __fastcall IME_Service_Message(HWND hwnd, UINT message, WPARAM wParam, LPARA
 	return(0);
 }
 
-extern int WideScreenThreshold;	// RA2: 0x007ADD70
-extern void __fastcall Draw_Interface_Screen(Surface * surface, Rect const & rect, bool arg3);	// RA2: 0x006F3A20, draws the dialog frame and its backdrop (txtlabel2.cpp)
-extern Rect __fastcall Get_Title_Screen_Area(void);	// RA2: 0x006F1F30
 
 int IME_Get_Result(void)
 {

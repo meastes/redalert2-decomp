@@ -22,6 +22,7 @@ template<class T> class DynamicVectorClass;
 extern DynamicVectorClass<char const *> Movies;
 
 void Play_Movie(char const * name, ThemeType theme=THEME_NONE, bool clrscrn_after=true, bool stretch=true, bool clrscrn_before=true);
+void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool stretch, bool clrscrn_before, bool fullscreen); // RA2: 0x005A02D0, the overload with the fullscreen flag
 void Play_Movie(VQType vq, ThemeType theme=THEME_NONE, bool clrscrn=true, bool stretch=true, bool clrscrn_before=true); // RA2: one more argument, as the name overload has
 void Play_Ingame_Movie(VQType vq, bool loop); // RA2: 0x5A0920, as movie.cpp defines it
 void Pause_Ingame_Movie(bool pause);

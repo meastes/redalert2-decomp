@@ -41,7 +41,6 @@
 #include "vector.h" // RA2: the includes this file needs
 #include "voc.h" // RA2: the includes this file needs
 
-extern "C" const CLSID CLSID_BombClass; // RA2: the class identifier GetClassID returns
 
 
 DynamicVectorClass<BombClass *> Bombs; // RA2: 0x0084EB78; every BombClass object, added by its constructor and removed by its destructor

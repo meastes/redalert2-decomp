@@ -28,12 +28,8 @@
 #include "msglist.h"
 #include "geoconst2.h"
 #include <math.h>
+#include "auddsnd.h"
 
-extern AudioAttribs * AudioGroupAttribs1; // RA2: 0x00831468
-extern AudioAttribs * AudioGroupAttribs2; // RA2: 0x00831460
-extern int SidebarMovieX; // RA2: 0x008336CC
-extern int SidebarMovieY; // RA2: 0x008336D0
-extern bool MovieAudioSuspended; // RA2: set while the movie has the audio suspended
 
 void Audio_Pause_Channels(void); // RA2: 0x00406DE0
 void Audio_Resume_Channels(void); // RA2: 0x00406E00
@@ -48,7 +44,6 @@ void __fastcall Ingame_Movie_Subtitle(void * data);
 
 bool __fastcall Find_Movie_File(char const * name, char * out, bool unused); // RA2: 0x005A1BB0
 MovieHandle * __fastcall OwnerDraw_InitMovieHandle(char const * name, Surface * surface, Rect * bounds);
-void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool stretch, bool clrscrn_before, bool fullscreen);
 
 void Rebuild_Interpolated_Palette(unsigned char * interpal)
 {

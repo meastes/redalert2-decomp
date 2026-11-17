@@ -855,6 +855,15 @@ void CommBufferClass::Configure_Debug(int type_offset, int type_size,
 }	/* end of Configure_Debug */
 
 
+/*
+**	The packet header as the debug printers read it; this mirrors the CommHeaderType.
+*/
+struct CommHdr {
+	unsigned short MagicNumber;
+	unsigned char Code;
+	unsigned int PacketID;
+};
+
 /***************************************************************************
  * Mono_Debug_Print -- Debug output routine                                *
  *                                                                         *
@@ -881,11 +890,7 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 	int row,col;                            // current row,col for printing
 	int num;                                // max # items to print
 
-	struct CommHdr {									// this mirrors the CommHeaderType
-		unsigned short MagicNumber;
-		unsigned char Code;
-		unsigned int PacketID;
-	} *hdr;
+	CommHdr *hdr;
 
 	//------------------------------------------------------------------------
 	// If few enough entries, call the verbose debug version
@@ -1019,11 +1024,7 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 	char txt[80];
 	int val;
 
-	struct CommHdr {									// this mirrors the CommHeaderType
-		unsigned short MagicNumber;
-		unsigned char Code;
-		unsigned int PacketID;
-	} *hdr;
+	CommHdr *hdr;
 
 	//------------------------------------------------------------------------
 	// Refresh the screen

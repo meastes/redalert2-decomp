@@ -28,6 +28,7 @@
 #include "gscreen.h" // RA2: Update_Visible_Surface
 #include "houstype.h" // RA2: HouseTypeClass::IsMultiplayPassive
 #include "misc.h" // RA2: VideoModeWidth and VideoModeHeight
+#include "mpscore.h"
 #include "mplayerscore.h" // RA2: MPlayerScoreType
 #include "ownrdraw.h" // RA2: OwnerDraw::Default_Dialog_Proc
 #include "scenario.h" // RA2: Scen, ElapsedTimer
@@ -40,8 +41,6 @@
 #include <stdio.h> // RA2: swprintf
 #include <wchar.h> // RA2: wcscpy
 
-extern int GameID; // RA2: 0x00B2A7FC, the game's number (mpcoop.cpp declares it the same way)
-extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (stats.cpp declares it the same way)
 int __fastcall Dialog_Box(int resource, int (__stdcall * proc)(struct HWND__ *, unsigned int, unsigned int, long), bool show); // RA2: 0x005EAB60 (ownrdraw.cpp)
 void __fastcall Blend_Rect(Rect * area, Surface * surface, int color, int alpha); // RA2: 0x005FEB60 (ownrdraw.cpp), blends a colour over the rectangle
 void __fastcall Inflate_Rect(Rect & rect, int dx, int dy); // RA2: 0x006F1B30 (txtlabel2.cpp)
@@ -79,13 +78,6 @@ static int const MPScoreControls[MAX_MULTI_NAMES][MPSCORE_COLUMNS] = { // RA2: 0
 static MPlayerScoreType * SortedScores[MAX_MULTI_NAMES]; // RA2: 0x00A715F0, the score table ordered by score
 static int ReservedA; // RA2: 0x00A71684, cleared by the screen's constructor and read by nothing else (YR: the same pair beside its sorted table)
 static int ReservedB; // RA2: 0x00A71688, as above
-
-class MPScoreScreen // RA2: the screen (YR: MPScoreScreen, ctor 0x5AAA20); scenario.cpp declares it the same way
-{
-	public:
-		MPScoreScreen(void);
-		void Presentation_005AAA40(void); // RA2: 0x5AAA40, shows the screen (placeholder name; scenario.cpp declares it the same way)
-};
 
 void __fastcall MP_Score_Format_Time(wchar_t * buffer, int time);
 void __fastcall MP_Score_Set_Number(HWND dialog, int id, int value);

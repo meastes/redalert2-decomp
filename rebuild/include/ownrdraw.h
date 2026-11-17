@@ -490,3 +490,38 @@ inline unsigned short __cdecl Blend_Color(unsigned short pixel, unsigned short c
  * Used by: combo-box dropdown (ComboDropWinCtrlProc).  Input: none.  Output: none.
  */
 #define OD_DROPSUBCLASSED			(WM_USER + 1000)
+
+/*
+**	RA2: a modal control a dialog loop waits on (Is_Done / Is_Cancelled), and the text request owner-drawn
+**	controls answer for message 0x4E9.
+*/
+namespace OwnerDraw {
+class DialogControl { // RA2: the base of the controls dialogs report to (vtable 0x007A7B28)
+public:
+	DialogControl(void); // RA2: 0x00601030
+	virtual ~DialogControl(void); // RA2: as above
+	virtual void Set_Window(unsigned int key, HWND window) = 0; // RA2: as above
+	virtual bool Is_Done(void) = 0; // RA2: as above
+	virtual HWND Get_Window(void) = 0; // RA2: as above
+	virtual bool Is_Cancelled(void) = 0; // RA2: as above
+};
+class SimpleDialogControl : public DialogControl { // RA2: vtable 0x007A7B40
+public:
+	SimpleDialogControl(void); // RA2: 0x006010C0, defined in another file
+	virtual ~SimpleDialogControl(void); // RA2: 0x006010E0, as above
+	virtual void Set_Window(unsigned int key, HWND window); // RA2: 0x006010F0
+	virtual bool Is_Done(void); // RA2: 0x00601170, reads the byte at +8
+	virtual HWND Get_Window(void); // RA2: 0x00601180, returns the dword at +4 (the dialogs store their answer there)
+	virtual bool Is_Cancelled(void); // RA2: 0x00601190
+	HWND window; // RA2: +0x04
+	bool IsDone; // RA2: +0x08
+};
+int __fastcall Controlled_Dialog(int resource, DLGPROC procedure, DialogControl * control); // RA2: 0x006011A0, runs the dialog until its control reports
+}
+
+struct ToolTipTextRequest { // RA2: what a combo box asks for with message 0x4E9
+	HWND Window; // RA2: the control
+	int Item; // RA2: the list item under the cursor, -1 for none
+	WideWstring Text; // RA2: the answer
+};
+

@@ -58,8 +58,6 @@
 
 int __fastcall AudioDeviceAvailable(void); // RA2: 0x00406F30
 AudioDevice * __fastcall AudioGetDevice(void); // RA2: 0x00406F40, as auddsnd.h declares it
-extern AudioAttribs * AudioScoreAttribs; // RA2: as auddsnd.h declares it
-extern AudioAttribs * AudioFadeAttribs; // RA2: as above
 
 #include "ccfile.h"
 #include "ccini.h"
@@ -71,6 +69,7 @@ extern AudioAttribs * AudioFadeAttribs; // RA2: as above
 #include "incdec.h"
 #include "session.h"
 #include "vector.h"
+#include "auddsnd.h"
 
 
 /// <summary>

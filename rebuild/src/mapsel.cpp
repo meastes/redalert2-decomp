@@ -42,7 +42,6 @@
 
 #define RA2_SOURCE "D:\\Ra2\\MapSel.CPP" // RA2: the path the executable passes with each lookup
 
-extern bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0, as in mainloop.cpp
 
 
 /// The binary confirms this was in the cpp as the vtable is inside this module

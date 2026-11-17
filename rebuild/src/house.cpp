@@ -212,8 +212,6 @@
 #include "color.hh"
 #include "strategy.hh"
 
-extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), as stats.cpp declares it
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as super.cpp declares it)
 int __fastcall Sidebar_Which_Tab_By_Category(RTTIType, int, bool); // RA2: 0x681940, the sidebar tab of a kind and build category (defined in sidebar.cpp)
 
 ThreatType __fastcall Quarry_To_Threat(int quarry); // RA2: 0x6220E0, a script quarry as a threat type

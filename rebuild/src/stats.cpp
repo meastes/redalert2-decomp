@@ -122,17 +122,7 @@ int								GameEndTime; // RA2: 0x00ABD4E0
 bool								GameTimerInUse = false; // RA2: 0x00ABD52C
 void								*PacketLater = NULL; // RA2: 0x00ABD530
 
-extern HouseClass * ObserverHouse; // RA2: 0x00A72D28, the house of the observer (the player with team -1), set up in scenario.cpp
-extern int g_WDTGameSKU; // RA2: 0x00B2668C, 0x2300, the product of the tournament ladder, set at game start in wonline.cpp
-extern long GameStartTime; // RA2: 0x00B2A638, time(0) when the game started
-extern char GameHostName[]; // RA2: 0x00B2A808, the name of the first user of the channel, the host
-extern char g_WDTServerHost[]; // RA2: 0x00B2AB00, the address of the second results server, from the server list
-extern int g_WDTServerPort; // RA2: 0x00B28DD4, its port
-extern int Online_Session_State; // RA2: 0x00A3D2A4, 2 in a tournament session (as in ownrdraw.cpp)
 int __fastcall Get_Unit_Count(int *buf, int count); // RA2: 0x0069A110, defined after Send_Statistics_Packet
-extern int GameID; // RA2: 0x00B2A7FC, the game's number (mpcoop.cpp declares it the same way)
-extern int GameProduct; // RA2: 0x00B2AB84
-extern char PlayerNickname[]; // RA2: 0x00B2A6D8
 
 #define GET_UNIT_TOTALS(tracker) (void*) player->tracker.Get_All_Totals(), Get_Unit_Count(player->tracker.Get_All_Totals(),player->tracker.Get_Unit_Count())*4 // RA2: as above
 

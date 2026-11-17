@@ -55,9 +55,9 @@
 #include "session.h"
 #include "_rand.h"
 #include "random.h"
+#include "globals.h"
 
 
-extern int WestwoodOnline_PortNumber;
 
 /***********************************************************************************************
  * UDPInterfaceClass::UDPInterfaceClass -- Class constructor.                                  *

@@ -55,7 +55,6 @@
 
 #include "special.hh"
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted (as the other files declare it)
 namespace Game { extern int SpecialDialog; }
 
 
@@ -88,8 +87,6 @@ char const * const Game_Detail_Labels[OptionsClass::MAX_DETAIL_SETTING] = { // R
 
 BOOL CALLBACK Game_Controls_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 void __fastcall Game_Controls_Command(HWND window, int message, HWND control, unsigned code); // RA2: replaces Game_Controls_Dialog_On_COMMAND
-extern char const * const Difficulty_Labels[3]; // RA2: 0x007D8404, as init.cpp declares it
-extern bool GameControlsShown; // RA2: 0x00A40D84, set by -SPEEDCONTROL, as init.cpp declares it
 
 /***********************************************************************************************
  * OptionsClass::Process -- Handles all the options graphic interface.                         *
