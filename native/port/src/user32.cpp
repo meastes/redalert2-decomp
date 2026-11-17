@@ -135,6 +135,7 @@ void fire_timers()
 
 }  // namespace
 namespace { extern HWND toggle_menu; void place_toggle(HWND menu); }   // the game toggle (lane Y5), below
+namespace ra2port { void toggle_watch_report(); }                       // the game toggle watch (lane C23), below
 
 namespace ra2port {
 HWND main_window() { return main_hwnd; }
@@ -1299,6 +1300,7 @@ LRESULT button_proc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)
     switch (message) {
     case 0x0201: case 0x0203:                                  // WM_LBUTTONDOWN / DBLCLK
         if (!w->enabled) return 0;
+        if (w->id == 0x7F5E) ra2port::toggle_watch_report();   // the game toggle (kToggleId, below): tests (lane C23)
         capture_hwnd = hwnd;
         set_focus(hwnd);
         w->pushed = true;
@@ -1845,6 +1847,39 @@ HWND build_dialog(const void *templ, unsigned id, HWND parent, DLGPROC proc, LPA
 
 }  // namespace
 namespace ra2port {
+// RA2_NATIVE_TEST_TOGGLE_WATCH=1 (test scaffolding, lane C23: the toggle flickered over the menu's
+// movie): every primary present (ddraw_dsound.cpp) checks the toggle's rectangle; until it is
+// pressed, the number of presents whose rectangle differs from the one before is counted, and the
+// press logs it ("port: game toggle watch: ..."). A steady button changes once (its first picture);
+// one wiped by each movie frame and drawn again changes on every other present.
+static const bool toggle_watch_on = getenv("RA2_NATIVE_TEST_TOGGLE_WATCH") != nullptr;
+static uint32_t toggle_watch_last = 0;
+static long toggle_watch_presents = 0, toggle_watch_changes = 0;
+void toggle_watch(const void *pixels, int width, int height, int pitch)
+{
+    if (!toggle_watch_on || !toggle_menu) return;
+    Window *dlg = win(toggle_menu);
+    Window *t = dlg ? child_with(dlg, kToggleId) : nullptr;
+    if (!t || !dlg->visible || t->pushed) return;
+    RECT r = t->rect;
+    if (r.left < 0 || r.top < 0 || r.right > width || r.bottom > height || r.left >= r.right) return;
+    uint32_t h = 2166136261u;
+    for (LONG y = r.top; y < r.bottom; ++y) {
+        const uint16_t *row = (const uint16_t *)((const unsigned char *)pixels + (size_t)y * pitch);
+        for (LONG x = r.left; x < r.right; ++x) h = (h ^ row[x]) * 16777619u;
+    }
+    ++toggle_watch_presents;
+    if (h != toggle_watch_last) ++toggle_watch_changes;
+    toggle_watch_last = h;
+}
+void toggle_watch_report()
+{
+    if (!toggle_watch_on) return;
+    fprintf(stderr, "port: game toggle watch: %ld presents, its picture changed %ld times before the press\n",
+            toggle_watch_presents, toggle_watch_changes);
+    toggle_watch_presents = toggle_watch_changes = 0;
+    toggle_watch_last = 0;
+}
 void set_game_toggle(const char *label, void (*clicked)())
 {
     toggle_label = label ? label : "";

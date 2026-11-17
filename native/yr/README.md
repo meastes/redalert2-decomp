@@ -448,7 +448,10 @@ menu, game frames in both skirmishes, the settings and that no process of the ru
 toggle is clicked by its id (input script `@ctl=32606`), and window dumps check it: six pictures
 120 ms apart over the running movie must each show it red (at least 30% of its rectangle: 70-74%
 measured; the menu-button art of the first version 27%, the version-line clone 0%) and the same
-(no flicker), and the picture while it is held must differ (the pressed frame) (lane C23).
+(no flicker), and the picture while it is held must differ (the pressed frame); and with
+`RA2_NATIVE_TEST_TOGGLE_WATCH=1` the port checks the toggle's rectangle at every present of the screen
+until the press: at most 2 changes (measured 2 in 310 presents; the after-the-frame version 78-80)
+(lane C23).
 
 Fixed on the way: YR's exit freed the menu drawers with the vector deleting destructor
 (gamemd.exe 0x0072B230, harmless at exit on Windows, an abort natively; fixups.json).
