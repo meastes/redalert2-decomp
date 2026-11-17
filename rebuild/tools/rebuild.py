@@ -158,24 +158,34 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
         unit, len(rows), covered, end - start, ' '.join(chosen)))
 
 
-def include_closure(text, roots, seen=None):
-    """Quoted includes of `text` resolved in `roots` (first hit), transitively."""
+def include_closure(text, roots, seen=None, here=None, prefix=''):
+    """Quoted includes of `text` resolved in `roots` (first hit), transitively; an include is
+    first looked for beside the including header (`here`), as the compiler does."""
     import re
     seen = {} if seen is None else seen
-    for name in re.findall(r'^\s*#\s*include\s+"([^"]+)"', text, flags=re.M):
+    for spelled in re.findall(r'^\s*#\s*include\s+"([^"]+)"', text, flags=re.M):
+        name = spelled
+        if here is not None and (here / spelled.replace('\\', '/')).exists():
+            name = prefix + spelled
+            if name not in seen:
+                seen[name] = here / spelled.replace('\\', '/')
+                include_closure(seen[name].read_text(errors='replace'), roots, seen, seen[name].parent, prefix)
+            continue
         if name in seen:
             continue
         for root in roots:
             if (root / name.replace('\\', '/')).exists():
                 seen[name] = root / name.replace('\\', '/')
-                include_closure(seen[name].read_text(errors='replace'), roots, seen)
+                sub = name.replace('\\', '/').rpartition('/')[0]
+                include_closure(seen[name].read_text(errors='replace'), roots, seen,
+                                seen[name].parent if sub else None, sub + '/' if sub else '')
                 break
         else:
             seen[name] = None
     return seen
 
 
-def adopt(unit, origin='mischa85', source_only=False):
+def adopt(unit, origin='mischa85', source_only=False, headers_only=False):
     """Copy an origin's unit file and the headers it needs that the rebuild tree lacks.
     Existing rebuild headers are never overwritten (one definition per class): a differing
     origin copy is reported for a manual merge. Each copied file is listed in
@@ -195,7 +205,9 @@ def adopt(unit, origin='mischa85', source_only=False):
         rows[:] = [r for r in rows if r['file'] != rel]
         rows.append(dict(file=rel, origin=origin, commit=commit, origin_path=origin_path.relative_to(base).as_posix(),
                          sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-    if target.exists():
+    if headers_only:
+        target = source     # the closure of the origin's unit file; the unit itself is not copied
+    elif target.exists():
         print('kept existing %s' % target.relative_to(ROOT))
     else:
         target.write_bytes(source.read_bytes()); record(target, source); print('adopted %s' % source.relative_to(base))
@@ -456,11 +468,11 @@ def main():
     p = sub.add_parser('check'); p.add_argument('unit'); p.add_argument('--asm', action='append', default=[])
     p.add_argument('--learn', action='store_true')
     p = sub.add_parser('adopt'); p.add_argument('unit'); p.add_argument('--origin', default='mischa85')
-    p.add_argument('--source-only', action='store_true')
+    p.add_argument('--source-only', action='store_true'); p.add_argument('--headers-only', action='store_true')
     sub.add_parser('catalog'); sub.add_parser('census')
     args = parser.parse_args()
     if args.command == 'adopt':
-        adopt(args.unit, args.origin, args.source_only)
+        adopt(args.unit, args.origin, args.source_only, args.headers_only)
     elif args.command == 'init':
         init_unit(args.unit, args.source, args.options, args.start, args.end, args.auto)
     elif args.command == 'check':
