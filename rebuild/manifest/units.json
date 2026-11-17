@@ -6258,5 +6258,107 @@
    }
   ],
   "references": {}
+ },
+ "random": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/random.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006386f0",
+   "00638ac0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/random.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006386f0",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??0RandomClass@@QAE@I@Z",
+    "main_symbol": "??0RandomClass@@QAE@I@Z",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "00638700",
+    "body": 24,
+    "padding": 8,
+    "symbol": "??RRandomClass@@QAEHXZ",
+    "main_symbol": "??RRandomClass@@QAEHXZ",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "00638720",
+    "body": 106,
+    "padding": 6,
+    "symbol": "??RRandomClass@@QAEHHH@Z",
+    "main_symbol": "??RRandomClass@@QAEHHH@Z",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "00638790",
+    "body": 170,
+    "padding": 6,
+    "symbol": "??0Random2Class@@QAE@I@Z",
+    "main_symbol": "??0Random2Class@@QAE@I@Z",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "00638840",
+    "body": 81,
+    "padding": 15,
+    "symbol": "??RRandom2Class@@QAEHXZ",
+    "main_symbol": "??RRandom2Class@@QAEHXZ",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "006388a0",
+    "body": 173,
+    "padding": 3,
+    "symbol": "??RRandom2Class@@QAEHHH@Z",
+    "main_symbol": "??RRandom2Class@@QAEHHH@Z",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "00638950",
+    "body": 18,
+    "padding": 14,
+    "symbol": "??0Random3Class@@QAE@II@Z",
+    "main_symbol": "??0Random3Class@@QAE@II@Z",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "00638970",
+    "body": 94,
+    "padding": 2,
+    "symbol": "??RRandom3Class@@QAEHXZ",
+    "main_symbol": "??RRandom3Class@@QAEHXZ",
+    "main_source": "src/recovered/random.cpp"
+   },
+   {
+    "entry": "006389d0",
+    "body": 230,
+    "padding": 10,
+    "symbol": "??RRandom3Class@@QAEHHH@Z",
+    "main_symbol": "??RRandom3Class@@QAEHHH@Z",
+    "main_source": "src/recovered/random.cpp"
+   }
+  ],
+  "references": {}
  }
 }
