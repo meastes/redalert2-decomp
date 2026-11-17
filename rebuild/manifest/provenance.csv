@@ -639,3 +639,8 @@ vqalib_timer,0077cb20,?VQA_SetTimer@@YIXPAU_VQAHandleP@@J@Z,56,a,mischa85,yes,0.
 vqalib_timer,0077cb60,?VQA_StepTimer@@YIXPAU_VQAHandleP@@J@Z,7,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb70,?VQA_GetTime@@YIKPAU_VQAHandleP@@@Z,36,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cba0,?VQA_GetMovieTime@@YIKPAU_VQAHandle@@@Z,40,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+vqalib_unvq,0077cbd0,?UnVQ2_C1_4x4@@YAXPAE00KKK@Z,918,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqalib_unvq,0077cf70,?UnVQ1_C4_4x4@@YAXPAE00KKK@Z,326,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqalib_unvq,0077d0c0,?UnVQ2_C4_4x4@@YAXPAE00KKK@Z,929,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqalib_unvq,0077d470,?UnVQ1_C4_4x2@@YAXPAE00KKK@Z,317,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
+vqalib_unvq,0077d5b0,?UnVQ2_C4_4x2@@YAXPAE00KKK@Z,901,a,mischa85,yes,0.400,Address-suffixed names 0; calibration not used
