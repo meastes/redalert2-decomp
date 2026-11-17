@@ -1390,6 +1390,11 @@
    "file": "src/ship.cpp",
    "append": "ship_native.inc",
    "why": "ShipLocomotionClass::Draw_Matrix and While_Moving (and its track tables) are unmatched in the YR tree; gamemd.exe's ship locomotor is a clone of the drive locomotor, so the drive drafts' text under the ship's name (lane Y12)."
+  },
+  {
+   "file": "src/hover.cpp",
+   "append": "hover_native.inc",
+   "why": "HoverLocomotionClass::Process, While_Moving and Start_Of_Move are unmatched in the YR tree; TibSun's text (lane Y12)."
   }
  ]
 }
