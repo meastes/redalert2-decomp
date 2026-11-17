@@ -67531,5 +67531,389 @@
    "_RAD_90": "00a70b58",
    "_RECT_NONE": "00a70b60"
   }
+ },
+ "alphashp": {
+  "core": [
+   "0041ebe0",
+   "0041f9c0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/alphashp.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0041e970",
+   "0041fdf0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/alphashp.cpp, without gaps; matched except ?Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z and ?Draw_All@AlphaShapeClass@@SIXABV?$TRect@H@@@Z; three placed by the gap; ?Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z to ?Draw_All@AlphaShapeClass@@SIXABV?$TRect@H@@@Z share the room between their neighbours",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0041e970",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041e990",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041e9c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041e9e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ea00",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ea20",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ea40",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ea60",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eaa0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ead0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eb00",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eb30",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eb40",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eb60",
+    "body": 61,
+    "padding": 3,
+    "symbol": "_$E58",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eba0",
+    "body": 59,
+    "padding": 5,
+    "symbol": "_$E56",
+    "main_symbol": "_$E41",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ebe0",
+    "body": 399,
+    "padding": 1,
+    "symbol": "??0AlphaShapeClass@@QAE@PAVObjectClass@@HH@Z",
+    "main_symbol": "??0AlphaShapeClass@@QAE@PAVObjectClass@@HH@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ed70",
+    "body": 351,
+    "padding": 1,
+    "symbol": "??0AlphaShapeClass@@QAE@XZ",
+    "main_symbol": "??0AlphaShapeClass@@QAE@XZ",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041eed0",
+    "body": 46,
+    "padding": 2,
+    "symbol": "??0AlphaShapeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0AlphaShapeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041ef00",
+    "body": 187,
+    "padding": 5,
+    "symbol": "??1AlphaShapeClass@@UAE@XZ",
+    "main_symbol": "??1AlphaShapeClass@@UAE@XZ",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041efc0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@AlphaShapeClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@AlphaShapeClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f000",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@AlphaShapeClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@AlphaShapeClass@@UBEHXZ",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f010",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@AlphaShapeClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@AlphaShapeClass@@UBEHXZ",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f020",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Compute_CRC@AlphaShapeClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@AlphaShapeClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f060",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?Load@AlphaShapeClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@AlphaShapeClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f0c0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?Save@AlphaShapeClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@AlphaShapeClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f0f0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?Detach@AlphaShapeClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@AlphaShapeClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f110",
+    "body": 170,
+    "padding": 6,
+    "symbol": "?Update_All@AlphaShapeClass@@SIXXZ",
+    "main_symbol": "?Update_All@AlphaShapeClass@@SAXXZ",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f950",
+    "body": 112,
+    "padding": 0,
+    "symbol": "?Calculate_Brightness_Table@AlphaShapeClass@@SIXXZ",
+    "main_symbol": "?Init_Alpha_Table@AlphaShapeClass@@SAXXZ",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041f9c0",
+    "body": 207,
+    "padding": 1,
+    "symbol": "??_GAlphaShapeClass@@UAEPAXI@Z",
+    "main_symbol": "??_GAlphaShapeClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041fa90",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "0041fac0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEHPBQAVAlphaShapeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEHPBQAVAlphaShapeClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0041fae0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVAlphaShapeClass@@@@UBEPAVAlphaShapeClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVAlphaShapeClass@@@@UBEPAVAlphaShapeClass@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/Fetch.cpp"
+   },
+   {
+    "entry": "0041faf0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVAlphaShapeClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVAlphaShapeClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/operator_equal.cpp"
+   },
+   {
+    "entry": "0041fb30",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVAlphaShapeClass@@@@UAE_NHPBQAVAlphaShapeClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVAlphaShapeClass@@@@UAE_NHPBQAVAlphaShapeClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "0041fbe0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVAlphaShapeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVAlphaShapeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "0041fc10",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVAlphaShapeClass@@@@UAEHABQAVAlphaShapeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVAlphaShapeClass@@@@UAEHABQAVAlphaShapeClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0041fc50",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVAlphaShapeClass@@@@UAEHPBQAVAlphaShapeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVAlphaShapeClass@@@@UAEHPBQAVAlphaShapeClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0041fc70",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAE_NHPBQAVAlphaShapeClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAE_NHPBQAVAlphaShapeClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "0041fd20",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEHABQAVAlphaShapeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEHABQAVAlphaShapeClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0041fd50",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVAlphaShapeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVAlphaShapeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   },
+   {
+    "entry": "0041fda0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/alphashp.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "0084c670",
+   "_CELL_DIAG_SLOPE_ANGLE": "0083c640",
+   "_CELL_LEPTON_DIAG": "0083c618",
+   "_CELL_NONE": "0083c610",
+   "_CELL_SLOPE_ANGLE": "0083c628",
+   "_COORD_NONE": "0083c630",
+   "_ISO_TILE_SIZE": "0079b840",
+   "_LEPTONS_PER_PIXEL": "0084c678",
+   "_LEVEL_LEPTON_H": "0084c680",
+   "_ONE_RAD": "0079b848",
+   "_PIXELS_PER_LEPTON": "0083c668",
+   "_RAD_45": "0083c660",
+   "_RAD_60": "0083c620",
+   "_RAD_90": "0083c5f8",
+   "_RECT_NONE": "0083c600"
+  }
  }
 }
