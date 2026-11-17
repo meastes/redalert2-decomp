@@ -5252,7 +5252,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0051ecf0",
    "0051ef10"
@@ -5972,7 +5972,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004bb160",
    "004bb3f0"
@@ -6474,7 +6474,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005a71f0",
    "005a74b0"
@@ -6891,7 +6891,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005b9930",
    "005b9c50"
@@ -7101,7 +7101,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0040d770",
    "0040dc70"
@@ -8311,7 +8311,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00467b40",
    "00468770"
@@ -10055,7 +10055,8 @@
    "_RAD_45": "00855b00",
    "_RAD_60": "00855ad8",
    "_RAD_90": "00855a68",
-   "_RECT_NONE": "00855a70"
+   "_RECT_NONE": "00855a70",
+   "_$E51": "004b5a60"
   }
  },
  "veteran": {
@@ -12588,7 +12589,7 @@
     "entry": "005b5e60",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E9",
+    "symbol": "_$E48",
     "main_symbol": "_$E9",
     "main_source": "src/recovered/unowned/Accelerators_init.cpp"
    },
@@ -15396,7 +15397,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00539170",
    "00539bd0"
@@ -21673,7 +21674,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00663610",
    "00663df0"
@@ -35788,7 +35789,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00716d80",
    "00717cd0"
@@ -44726,7 +44727,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0046ea40",
    "0046fd30"
@@ -44960,7 +44961,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00715480",
    "00716d80"
@@ -51465,7 +51466,8 @@
    "_RAD_90": "00a51870",
    "_RECT_NONE": "00a51898",
    "_$E190": "0051f150",
-   "_$E196": "0051f1f0"
+   "_$E196": "0051f1f0",
+   "_$E202": "0051f290"
   }
  },
  "convert": {
@@ -52109,7 +52111,8 @@
   "references": {
    "_?z_read_flags@?1??Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z@4W44@A": "007d3a74",
    "_?z_read_flags@?1??RLEBlitter_From_Flags@ConvertClass@@QBEPBVRLEBlitter@@W4ShapeFlags_Type@@@Z@4W44@A": "007d3a78",
-   "_RECT_NONE": "00851140"
+   "_RECT_NONE": "00851140",
+   "_$E23": "004835f0"
   }
  },
  "coopcamp": {
@@ -52968,7 +52971,8 @@
    "_CELL_SLOPE_ANGLE": "00865e88",
    "_COORD_NONE": "00865ea8",
    "_RAD_45": "00865ec0",
-   "_RECT_NONE": "00865e60"
+   "_RECT_NONE": "00865e60",
+   "_$E166": "004bff90"
   }
  },
  "mainloop": {
@@ -58099,7 +58103,9 @@
    "_RAD_45": "00abce78",
    "_RAD_60": "00abce50",
    "_RAD_90": "00abce10",
-   "_RECT_NONE": "00abce30"
+   "_RECT_NONE": "00abce30",
+   "??_7?$DynamicVectorClass@UDeformUndoStruct@@@@6B@": "007ab50c",
+   "_$E228": "00684f80"
   }
  },
  "tab": {
@@ -59370,7 +59376,8 @@
    "_RAD_45": "00b26450",
    "_RAD_60": "00b26428",
    "_RAD_90": "00b26400",
-   "_RECT_NONE": "00b26408"
+   "_RECT_NONE": "00b26408",
+   "_$E46": "00738660"
   }
  },
  "temporal": {

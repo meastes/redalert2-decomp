@@ -286,8 +286,11 @@ def resolver(unit, info):
     local = {n: next(iter(a)) for n, a in own.items() if len(a) == 1}
     # The rows of every rebuild unit bind their own symbols to their entries.
     rows = {}
-    for other in load_json(UNITS, {}).values():
+    for name, other in load_json(UNITS, {}).items():
         for row in other['rows']:
+            # Initializer and guard names repeat in every unit: only this unit's own rows bind them.
+            if row['symbol'].startswith(('_$E', '_$S', '$T')) and other.get('source') != info.get('source'):
+                continue
             rows[row['symbol']] = int(row['entry'], 16)
 
     def resolve(name):
