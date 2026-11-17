@@ -691,10 +691,10 @@ rndstraw,0063d680,?Seed_Long@RandomStraw@@QAEXH@Z,259,a,mischa85,yes,0.12,
 rndstraw,0063d790,?Scramble_Seed@RandomStraw@@AAEXXZ,151,a,mischa85,yes,0.12,
 rndstraw,0063d830,?Get@RandomStraw@@UAEHPAXH@Z,88,a,mischa85,yes,0.12,
 rndstraw,0063d890,??_GRandomStraw@@UAEPAXI@Z,58,a,mischa85,yes,0.12,
-sha,00674bf0,?Process_Partial@SHAEngine@@AAEXAAPBXAAH@Z,147,a,mischa85,yes,0.22,
-sha,00674c90,?Hash@SHAEngine@@QAEXPBXH@Z,121,a,mischa85,yes,0.22,
-sha,00674d10,?Result@SHAEngine@@QBEHPAX@Z,333,a,mischa85,yes,0.22,
-sha,00674e60,?Process_Block@SHAEngine@@ABEXPBXAATSHADigest@1@@Z,405,a,mischa85,yes,0.22,
+sha,00674bf0,?Process_Partial@SHAEngine@@AAEXAAPBXAAH@Z,147,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
+sha,00674c90,?Hash@SHAEngine@@QAEXPBXH@Z,121,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
+sha,00674d10,?Result@SHAEngine@@QBEHPAX@Z,333,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
+sha,00674e60,?Process_Block@SHAEngine@@ABEXPBXAATSHADigest@1@@Z,405,a,mischa85,edit,0.5,Structure correction: removed unused source-local memrev declaration; all four rows unchanged exact; zero new credit (previously frozen r2052); source-only structure gate passed; owner header reconciliation pending
 shapipe,00675380,?Put@SHAPipe@@UAEHPBXH@Z,38,a,mischa85,yes,0.46,
 shapipe,006753b0,?Result@SHAPipe@@QBEHPAX@Z,16,a,mischa85,yes,0.46,
 shastraw,006753c0,?Get@SHAStraw@@UAEHPAXH@Z,63,a,mischa85,yes,0.47,
