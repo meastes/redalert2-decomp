@@ -5674,5 +5674,43 @@
    }
   ],
   "references": {}
+ },
+ "cstraw": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/cstraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00494760",
+   "00494800"
+  ],
+  "mischa85": "tibsun: functions compiled from src/cstraw.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00494760",
+    "body": 147,
+    "padding": 13,
+    "symbol": "?Get@CacheStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@CacheStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/cstraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
