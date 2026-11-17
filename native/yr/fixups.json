@@ -1385,6 +1385,11 @@
    "old": "int __fastcall FUN_0072B380(void);",
    "new": "class ConvertClass;\nConvertClass * FUN_0072B380(void);",
    "why": "Native: scenario.cpp declares FUN_0072B380 (txtlabel2.cpp, the load bar's drawer) as returning int; the ConvertClass pointer it returns was cut to 32 bits before Set_Graphic_Data kept it, and the campaign's load bar faulted in Draw_Shape (lane Y12). Declared as txtlabel2.cpp defines it."
+  },
+  {
+   "file": "src/ship.cpp",
+   "append": "ship_native.inc",
+   "why": "ShipLocomotionClass::Draw_Matrix and While_Moving (and its track tables) are unmatched in the YR tree; gamemd.exe's ship locomotor is a clone of the drive locomotor, so the drive drafts' text under the ship's name (lane Y12)."
   }
  ]
 }
