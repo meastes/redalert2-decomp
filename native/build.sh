@@ -14,7 +14,7 @@
 # no game file is read or bundled (the apps ask for the player's installed game at run time).
 #
 # Prerequisites (README "Building the apps"): a Mac on Apple silicon with Xcode (or its command
-# line tools for mac/windows), CMake 3.24+, Ninja, Python 3; for mac and mac-one Homebrew's sdl3;
+# line tools for mac/windows), CMake 3.20+, Ninja, Python 3; for mac and mac-one Homebrew's sdl3;
 # for mac-one, ios and windows the llvm-mingw 20261020 macOS release extracted (RA2_LLVM_MINGW, or
 # private/toolchains/llvm-mingw-20261020/ in this checkout); for ios and windows the SDL 3.4.2
 # source (private/vendor/SDL3-3.4.2.tar.gz or RA2_SDL_SOURCE); for an iPhone/iPad device build
