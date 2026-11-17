@@ -1577,6 +1577,10 @@ layer,00534920,?Sort@LayerClass@@QAEXXZ,85,a,mischa85,yes,,
 layer,00534980,?Sorted_Add@LayerClass@@QAEHQBVObjectClass@@@Z,140,a,mischa85,yes,,
 layer,00534a10,?Save@LayerClass@@QAEJPAUIStream@@@Z,98,a,mischa85,yes,,
 layer,00534a80,?Load@LayerClass@@QAEJPAUIStream@@@Z,199,a,mischa85,yes,,
+lcwstraw,005352d0,??0LCWStraw@@QAE@W4CompControl@0@H@Z,103,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+lcwstraw,00535340,??1LCWStraw@@UAE@XZ,53,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+lcwstraw,00535380,?Get@LCWStraw@@UAEHPAXH@Z,346,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
+lcwstraw,005354e0,??_GLCWStraw@@UAEPAXI@Z,73,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 lcwuncmp,00535530,_LCW_Uncompress,482,a,mischa85,yes,,
 lightcon,00538670,_$E2,23,a,mischa85,yes,,
 lightcon,00538690,_$E5,40,a,mischa85,yes,,

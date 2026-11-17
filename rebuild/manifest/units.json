@@ -67038,5 +67038,71 @@
    }
   ],
   "references": {}
+ },
+ "lcwstraw": {
+  "core": [
+   "005352d0",
+   "005354e0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/lcwstraw.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "005352d0",
+   "00535530"
+  ],
+  "mischa85": "tibsun: functions compiled from src/lcwstraw.cpp, matched, without gaps; one placed by alphabetical order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "005352d0",
+    "body": 103,
+    "padding": 9,
+    "symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+    "main_symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+    "main_source": "src/recovered/lcwstraw.cpp"
+   },
+   {
+    "entry": "00535340",
+    "body": 53,
+    "padding": 11,
+    "symbol": "??1LCWStraw@@UAE@XZ",
+    "main_symbol": "??1LCWStraw@@UAE@XZ",
+    "main_source": "src/recovered/lcwstraw.cpp"
+   },
+   {
+    "entry": "00535380",
+    "body": 346,
+    "padding": 6,
+    "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+    "main_symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+    "main_source": "src/recovered/lcwstraw.cpp"
+   },
+   {
+    "entry": "005354e0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GLCWStraw@@UAEPAXI@Z",
+    "main_symbol": "??_GLCWStraw@@UAEPAXI@Z",
+    "main_source": "src/recovered/lcwstraw.cpp"
+   }
+  ],
+  "references": {}
  }
 }
