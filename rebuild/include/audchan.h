@@ -75,7 +75,8 @@ struct AudioChannel
 	char padC4[0x10];
 	AudioChannelDriver * driver;
 	AudioAttribs attribs;
-	char pad150[0xc];
+	char pad150[8];
+	struct AudioDriverChannel * drvData; // the driver's own state for the channel (drv_dsnd)
 	AudioChannelCB drvCBNextFrame;
 	AudioChannelCB drvCBNextSample;
 	AudioChannelCB drvCBSampleDone;

@@ -29,15 +29,15 @@ class KamikazeControl
 };
 
 
-class KamikazeTrackerClass
+class KamikazeClass
 {
 	public:
-		KamikazeTrackerClass(void);
-		~KamikazeTrackerClass(void);
+		KamikazeClass(void);
+		~KamikazeClass(void);
 
 		void Add(AircraftClass * missile, AbstractClass * target);
-		void AI(void);
-		void Detach(AbstractClass * target);
+		void Update(void);
+		void Remove(AbstractClass * target);
 		void Clear(void);
 
 		HRESULT Save(IStream * stream);
@@ -52,4 +52,4 @@ class KamikazeTrackerClass
 		DynamicVectorClass<KamikazeControl *> Nodes;
 };
 
-extern KamikazeTrackerClass KamikazeTracker;
+extern KamikazeClass Kamikazes;

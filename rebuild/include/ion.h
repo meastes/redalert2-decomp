@@ -17,7 +17,6 @@
 
 class AnimClass; // RA2: the clouds and bolts
 class HouseClass; // RA2: the owner of a storm
-struct NukeFlash; // RA2: as above
 
 class IonStormClass
 {
@@ -58,4 +57,12 @@ class IonStormClass
 		static DynamicVectorClass<AnimClass *> CloudsManifesting; // RA2: 0x00A51880; clouds that have yet to strike
 		static DynamicVectorClass<AnimClass *> CloudsPresent; // RA2: 0x00A518C8
 		static DynamicVectorClass<AnimClass *> BoltsPresent; // RA2: 0x00A51908
+};
+
+/*
+**	RA2: the nuke flash is the storm's lighting state (0x0051FC60 and 0x0051FC70 read it).
+*/
+struct NukeFlash {
+	static bool IsFadingIn(void); // RA2: 0x0051FC60
+	static bool IsFadingOut(void); // RA2: 0x0051FC70
 };

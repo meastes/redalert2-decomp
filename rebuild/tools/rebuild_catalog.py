@@ -37,6 +37,11 @@ def write():
         source = R.ROOT / info['source']
         if last is None or last['source_sha256'] != sha(source.read_bytes()):
             refused.append('%s: no check of the current text' % unit); continue
+        # A unit with inline assembly needs the evidenced-asm flag and citation per row (main's rule);
+        # the rebuild catalog does not carry those yet, so such units stay pending.
+        from canonical import inline_asm_blocks
+        if inline_asm_blocks(source.read_text(errors='replace')):
+            refused.append('%s: inline assembly (evidence flags not carried yet)' % unit); continue
         results = {r['entry']: r for r in last['results']}
         exact = [row for row in info['rows'] if results.get(row['entry'], {}).get('status') == 'exact']
         # A row frozen in a closed compiler-output population (main's A14 array-construction
@@ -48,8 +53,48 @@ def write():
             exact.remove(row)
         if not exact:
             refused.append('%s: no exact row' % unit); continue
-        if len(exact) != len(info['rows']) and not info.get('partial_ok'):
-            refused.append('%s: %d of %d rows exact' % (unit, len(exact), len(info['rows']))); continue
+        # Every row of mischa85's module range (the unit's own functions) must be exact unless the
+        # unit guards its drafts (partial_ok); rows outside it (initializers, compiler-emitted
+        # copies the object may or may not hold) count when exact.
+        core = info.get('core')
+        inside = [r for r in info['rows'] if core and core[0] <= r['entry'] < core[1]] if core else info['rows']
+        missed = [r for r in inside if results.get(r['entry'], {}).get('status') != 'exact']
+        if missed and not info.get('partial_ok'):
+            refused.append('%s: %d of %d own rows not exact' % (unit, len(missed), len(inside))); continue
+        # Every initializer the object registers (.CRT$XCU) must be an exact row: the audit checks
+        # the whole table against the original.
+        from coff import Coff
+        coff = Coff(Path(last['object']).read_bytes())
+        registered = {coff.symbols[x]['name'] for s in coff.sections if s['name'].startswith('.CRT$XC')
+                      for o, x, k in s['relocs']}
+        exact_names = {r['symbol'] for r in exact}
+        if registered - exact_names:
+            refused.append('%s: initializers not exact rows: %s' % (unit, ' '.join(sorted(registered - exact_names))[:80]))
+            continue
+        # Every other function the object emits must bind to an original address (a copy kept
+        # elsewhere); an unbound one would be unaccounted code.
+        resolve_u = R.resolver(unit, info)
+        loose = [s['name'] for s in coff._functions if s['name'] not in exact_names and
+                 not s['name'].startswith(('??_G', '??_E')) and resolve_u(s['name'])[0] is None]
+        # Data the object defines (.bss, .data) must bind by name or by the data binder.
+        for i, s in enumerate(coff.sections, 1):
+            if s['flags'] & 0xc0 and not s['flags'] & 0x1020 and not s['name'].startswith(('.CRT', '.debug', '.drectve')):
+                loose += [n['name'] for n in coff.symbols.values() if n['section'] == i and n['storage'] in (2, 3)
+                          and not n['name'].startswith(('.', '$')) and resolve_u(n['name'])[0] is None]
+        # Floating constants (COMDAT .rdata __real@) must bind too: the build refuses an unbound one.
+        loose += [n['name'] for n in coff.symbols.values() if n['name'].startswith('__real@')
+                  and n['section'] > 0 and resolve_u(n['name'])[0] is None and n['name'] not in
+                  {b['symbol'] for r in exact for b in results[r['entry']].get('relocations', [])}]
+        if loose:
+            refused.append('%s: emitted functions with no row or binding: %s' % (unit, ' '.join(loose)[:100]))
+            continue
+        # The structure gate per unit (user, 2026-11-17): stray externs and address-suffixed names
+        # within the unit's budget (rebuild/manifest/structure_budget.json; zero for a new unit).
+        import rebuild_census
+        faults = rebuild_census.unit_faults(unit, source.read_text(errors='replace'))
+        if faults:
+            refused.append('%s: structure: %s' % (unit, '; '.join(faults)))
+            continue
         pid = 'rebuild-' + unit.replace('_', '-')
         homes = {}
         for row in exact:

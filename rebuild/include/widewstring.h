@@ -67,3 +67,6 @@ class WideWstring
 
 class Wstring;
 WideWstring Wstring_ToWide(Wstring const & text); // RA2: widens each character of a narrow string
+
+// Declarations moved from the units that used them (one declaration per name).
+extern WideWstring __fastcall WideWstring_FromInt(int value); // RA2: 0x007710C0

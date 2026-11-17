@@ -37,7 +37,7 @@
     "_COORD_NONE": 10937472,
     "_RECT_NONE": 10937424,
     "?Frame@@3HA": 10751276,
-    "?KamikazeTracker@@3VKamikazeTrackerClass@@A": 10937384,
+    "?Kamikazes@@3VKamikazeClass@@A": 10937384,
     "??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z": 5447392,
     "_$E147": 5445056,
     "??_7?$DynamicVectorClass@PAVKamikazeControl@@@@6B@": 8016820,
@@ -51,31 +51,31 @@
     "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z": 5537904,
     "?Swizzler@@3VSwizzleManagerClass@@A": 11262056,
     "?Swizzle@SwizzleManagerClass@@UAGJPAPAX@Z": 6945568,
-    "_$E2": 6853792,
-    "_$E5": 6853840,
-    "_$E8": 6853872,
-    "_$E11": 6853904,
-    "_$E14": 6853936,
-    "_$E17": 6853968,
-    "_$E20": 6854000,
-    "_$E23": 6854064,
-    "_$E26": 6854112,
-    "_$E29": 6854160,
-    "_$E32": 6854208,
-    "_$E35": 6854224,
-    "_$E38": 6854256,
+    "_$E2": 5444448,
+    "_$E5": 5444496,
+    "_$E8": 5444528,
+    "_$E11": 5444560,
+    "_$E14": 5444592,
+    "_$E17": 5444624,
+    "_$E20": 5444656,
+    "_$E23": 5444720,
+    "_$E26": 5444768,
+    "_$E29": 5444816,
+    "_$E32": 5444864,
+    "_$E35": 5444880,
+    "_$E38": 5444912,
     "??_H@YGXPAXIHP6EX0@Z@Z": 4239056,
     "??_I@YGXPAXIHP6EX0@Z@Z": 4239104,
-    "_$E149": 6854288,
+    "_$E149": 5444944,
     "??_G?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z": 5447312,
     "??_G?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z": 5447232,
-    "??0KamikazeTrackerClass@@QAE@XZ": 5445200,
-    "?Add@KamikazeTrackerClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z": 5445280,
-    "?Detach@KamikazeTrackerClass@@QAEXPAVAbstractClass@@@Z": 5445760,
-    "??1KamikazeTrackerClass@@QAE@XZ": 5446016,
-    "?Clear@KamikazeTrackerClass@@QAEXXZ": 5446112,
-    "?Save@KamikazeTrackerClass@@QAEJPAUIStream@@@Z": 5446208,
-    "?Load@KamikazeTrackerClass@@QAEJPAUIStream@@@Z": 5446304,
+    "??0KamikazeClass@@QAE@XZ": 5445200,
+    "?Add@KamikazeClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z": 5445280,
+    "?Remove@KamikazeClass@@QAEXPAVAbstractClass@@@Z": 5445760,
+    "??1KamikazeClass@@QAE@XZ": 5446016,
+    "?Clear@KamikazeClass@@QAEXXZ": 5446112,
+    "?Save@KamikazeClass@@QAEJPAUIStream@@@Z": 5446208,
+    "?Load@KamikazeClass@@QAEJPAUIStream@@@Z": 5446304,
     "?Clear@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEXXZ": 5446528,
     "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z": 5446576,
     "?GetItem@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z": 5446608,
@@ -158,7 +158,7 @@
           "resolved": 10937448
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444448,
@@ -209,7 +209,7 @@
           "resolved": 10937520
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444496,
@@ -260,7 +260,7 @@
           "resolved": 10937504
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444528,
@@ -311,7 +311,7 @@
           "resolved": 10937496
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444560,
@@ -362,7 +362,7 @@
           "resolved": 10937456
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444592,
@@ -413,7 +413,7 @@
           "resolved": 10937376
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444624,
@@ -496,7 +496,7 @@
           "resolved": 10937528
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444656,
@@ -555,7 +555,7 @@
           "resolved": 10937464
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444720,
@@ -614,7 +614,7 @@
           "resolved": 10937488
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444768,
@@ -673,7 +673,7 @@
           "resolved": 10937512
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444816,
@@ -716,7 +716,7 @@
           "resolved": 10937442
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444864,
@@ -767,7 +767,7 @@
           "resolved": 10937480
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444880,
@@ -826,7 +826,7 @@
           "resolved": 10937436
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444912,
@@ -863,7 +863,7 @@
         {
           "offset": 9,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -871,7 +871,7 @@
         {
           "offset": 14,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 0,
           "resolved": 10937384
@@ -879,7 +879,7 @@
         {
           "offset": 24,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 8,
           "resolved": 10937392
@@ -911,7 +911,7 @@
         {
           "offset": 58,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -927,7 +927,7 @@
         {
           "offset": 68,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 32,
           "resolved": 10937416
@@ -935,7 +935,7 @@
         {
           "offset": 78,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 28,
           "resolved": 10937412
@@ -943,7 +943,7 @@
         {
           "offset": 87,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 0,
           "resolved": 10937384
@@ -951,7 +951,7 @@
         {
           "offset": 93,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 4,
           "resolved": 10937388
@@ -959,7 +959,7 @@
         {
           "offset": 99,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 8,
           "resolved": 10937392
@@ -973,7 +973,7 @@
           "resolved": 2429902
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5444944,
@@ -1002,7 +1002,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 28,
           "resolved": 10937412
@@ -1010,7 +1010,7 @@
         {
           "offset": 18,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 16,
           "resolved": 10937400
@@ -1026,7 +1026,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -1034,7 +1034,7 @@
         {
           "offset": 44,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 20,
           "resolved": 10937404
@@ -1042,7 +1042,7 @@
         {
           "offset": 49,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -1050,7 +1050,7 @@
         {
           "offset": 58,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -1058,7 +1058,7 @@
         {
           "offset": 65,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -1066,7 +1066,7 @@
         {
           "offset": 73,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 16,
           "resolved": 10937400
@@ -1074,7 +1074,7 @@
         {
           "offset": 79,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 12,
           "resolved": 10937396
@@ -1090,7 +1090,7 @@
         {
           "offset": 93,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 25,
           "resolved": 10937409
@@ -1106,7 +1106,7 @@
         {
           "offset": 110,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 16,
           "resolved": 10937400
@@ -1114,7 +1114,7 @@
         {
           "offset": 116,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 25,
           "resolved": 10937409
@@ -1122,13 +1122,13 @@
         {
           "offset": 122,
           "kind": 6,
-          "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
+          "symbol": "?Kamikazes@@3VKamikazeClass@@A",
           "target": 10937384,
           "addend": 20,
           "resolved": 10937404
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5445056,
@@ -1144,8 +1144,8 @@
       "full_extent_sha256": "7a6b0d0d70f66803544286d9a5e0dc79823aaa3911d32394482427fc6f796116",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "??0KamikazeTrackerClass@@QAE@XZ",
-      "symbol_prefix": "??0KamikazeTrackerClass@@QAE@XZ",
+      "symbol": "??0KamikazeClass@@QAE@XZ",
+      "symbol_prefix": "??0KamikazeClass@@QAE@XZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -1179,7 +1179,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5445200,
@@ -1195,8 +1195,8 @@
       "full_extent_sha256": "8d4fefe49ba97a8f5a5b330e00817a39270a02d28982d1dbeb6fd31fba9aba44",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Add@KamikazeTrackerClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z",
-      "symbol_prefix": "?Add@KamikazeTrackerClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z",
+      "symbol": "?Add@KamikazeClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z",
+      "symbol_prefix": "?Add@KamikazeClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -1246,7 +1246,7 @@
           "resolved": 92427
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5445280,
@@ -1262,8 +1262,8 @@
       "full_extent_sha256": "73ee438f69f2405b2f2c941b322e18f0d282bea06e14387ca7465415b30c01ca",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Detach@KamikazeTrackerClass@@QAEXPAVAbstractClass@@@Z",
-      "symbol_prefix": "?Detach@KamikazeTrackerClass@@QAEXPAVAbstractClass@@@Z",
+      "symbol": "?Remove@KamikazeClass@@QAEXPAVAbstractClass@@@Z",
+      "symbol_prefix": "?Remove@KamikazeClass@@QAEXPAVAbstractClass@@@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -1297,7 +1297,7 @@
           "resolved": 91948
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5445760,
@@ -1313,8 +1313,8 @@
       "full_extent_sha256": "913247e0eb782e320ce35b62c6012a13715b626353d4a3c6cc114c53ea428869",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "??1KamikazeTrackerClass@@QAE@XZ",
-      "symbol_prefix": "??1KamikazeTrackerClass@@QAE@XZ",
+      "symbol": "??1KamikazeClass@@QAE@XZ",
+      "symbol_prefix": "??1KamikazeClass@@QAE@XZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -1348,7 +1348,7 @@
           "resolved": 2425709
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446016,
@@ -1364,8 +1364,8 @@
       "full_extent_sha256": "6b8448c443d47b6c4421216aaafee38f0ce0488a66d6de82a4b242973b17b397",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Clear@KamikazeTrackerClass@@QAEXXZ",
-      "symbol_prefix": "?Clear@KamikazeTrackerClass@@QAEXXZ",
+      "symbol": "?Clear@KamikazeClass@@QAEXXZ",
+      "symbol_prefix": "?Clear@KamikazeClass@@QAEXXZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -1391,7 +1391,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446112,
@@ -1407,8 +1407,8 @@
       "full_extent_sha256": "d7c59486b71f0cc87c71b47d094d979c6616c7841228808098b5d1fe22368c41",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Save@KamikazeTrackerClass@@QAEJPAUIStream@@@Z",
-      "symbol_prefix": "?Save@KamikazeTrackerClass@@QAEJPAUIStream@@@Z",
+      "symbol": "?Save@KamikazeClass@@QAEJPAUIStream@@@Z",
+      "symbol_prefix": "?Save@KamikazeClass@@QAEJPAUIStream@@@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -1417,7 +1417,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446208,
@@ -1433,8 +1433,8 @@
       "full_extent_sha256": "44713b2920099e453f66b4141ff674bbffcf1ed61409b348554c3227fd6cbf20",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Load@KamikazeTrackerClass@@QAEJPAUIStream@@@Z",
-      "symbol_prefix": "?Load@KamikazeTrackerClass@@QAEJPAUIStream@@@Z",
+      "symbol": "?Load@KamikazeClass@@QAEJPAUIStream@@@Z",
+      "symbol_prefix": "?Load@KamikazeClass@@QAEJPAUIStream@@@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -1484,7 +1484,7 @@
           "resolved": 1499148
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446304,
@@ -1519,7 +1519,7 @@
           "resolved": 2425248
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446528,
@@ -1546,7 +1546,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446576,
@@ -1573,7 +1573,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446608,
@@ -1600,7 +1600,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446624,
@@ -1644,7 +1644,7 @@
           "resolved": 2424992
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446688,
@@ -1680,7 +1680,7 @@
           "resolved": 2424915
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446864,
@@ -1707,7 +1707,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446912,
@@ -1734,7 +1734,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5446976,
@@ -1778,7 +1778,7 @@
           "resolved": 2424685
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5447008,
@@ -1805,7 +1805,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5447184,
@@ -1857,7 +1857,7 @@
           "resolved": 2424507
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5447232,
@@ -1909,7 +1909,7 @@
           "resolved": 2424427
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5447312,
@@ -1953,7 +1953,7 @@
           "resolved": 2425085
         }
       ],
-      "source_sha256": "5f15281e0d0898d2da96ae30f4fdd43591f3f29a230df5447930ef4755984ad3",
+      "source_sha256": "94c2f070c491577f3dc3c2af4adac5ec0e667550b3adf194395a739d127734ed",
       "source": "rebuild/src/kamikaze.cpp",
       "population": "rebuild-kamikaze",
       "source_order": 5447392,

@@ -67,3 +67,17 @@ class PaletteClass
 	protected:
 		RGBClass Palette[COLOR_COUNT];
 };
+
+class ColorScheme;
+template<class T> class DynamicVectorClass;
+
+struct HashIterator { // RA2: where a walk over the table stands
+	int BucketIndex; // RA2: +0x0
+	int InBucketIndex; // RA2: +0x4
+	bool OutOfBuckets; // RA2: +0x8
+};
+
+struct SchemeListIterator : public HashIterator { // RA2: the walk over the palette files' scheme lists (ion.cpp uses it for the storm tints)
+	DynamicVectorClass<ColorScheme *> * Next(void); // RA2: 0x00603640
+	SchemeListIterator(void) { BucketIndex = 0; InBucketIndex = 0; OutOfBuckets = false; } // RA2: as above
+};
