@@ -250,10 +250,6 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0042ae90.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@G@@UAEHPBG@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/containers/ConstructArrayStorageExtension_0042b620.cpp",
    "reason": "constructor view of ??0?$VectorClass@G@@QAE@IPBG@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
@@ -268,14 +264,6 @@
   {
    "file": "src/recovered/00434920.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_00453e10.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVReestablish@@@@UAEHPBQAVReestablish@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_004546e0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVReestablish@@@@UAEHABQAVReestablish@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/classes/VectorClass_CaptureManagerClass_ptr/004686d0.cpp",
@@ -298,14 +286,6 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004964a0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUDDSURFACEDESC@@@@UAEHPBQAUDDSURFACEDESC@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_00496700.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUDDSURFACEDESC@@@@UAEHABQAUDDSURFACEDESC@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/00496d10.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
@@ -314,48 +294,12 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004a9b30.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004a9b90.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_004a9df0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_004aa050.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/classes/VectorClass_EgoClass_ptr/004b45f0.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$VectorClass@PAVEgoClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
   },
   {
    "file": "src/recovered/classes/DynamicVectorClass_EgoClass_ptr/004b4640.cpp",
    "reason": "compiler-generated scalar deleting destructor (??_E?$DynamicVectorClass@PAVEgoClass@@@@UAEPAXI@Z): nothing to define in a file of its own; needs a join into the unit that emits the vtable (lane N5 precedent)"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004b54e0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVEMPulseClass@@@@UAEHPBQAVEMPulseClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/004b5500.cpp",
-   "reason": "view of ?Fetch@?$VectorClass@PAVEMPulseClass@@@@UBEPAVEMPulseClass@@H@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndexGuarded_004b5630.cpp",
-   "reason": "view of ?ID@?$VectorClass@PAVEMPulseClass@@@@UAEHABQAVEMPulseClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004b5670.cpp",
-   "reason": "view of ?ID@?$VectorClass@PAVEMPulseClass@@@@UAEHPBQAVEMPulseClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_004b5740.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVEMPulseClass@@@@UAEHABQAVEMPulseClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/004b8960.cpp",
@@ -374,10 +318,6 @@
    "reason": "constructor view of ??0?$VectorClass@UDrawRecord@FoggedObjectClass@@@@QAE@IPBUDrawRecord@FoggedObjectClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004d8dd0.cpp",
-   "reason": "view of ?ID@?$VectorClass@PAVSideClass@@@@UAEHPBQAVSideClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/address_offsets/GetGuardedScaledOffset_004f6ea0.cpp",
    "reason": "view of ?ID@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
   },
@@ -392,14 +332,6 @@
   {
    "file": "src/recovered/containers/ConstructArrayStorageExtension_004f8d20.cpp",
    "reason": "constructor view of ??0?$VectorClass@_N@@QAE@IPB_N@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0051e0d0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVCCINIClass@@@@UAEHPBQAVCCINIClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVCCINIClass@@@@UAEHABQAVCCINIClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/00522540.cpp",
@@ -430,24 +362,12 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0058dd60.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUWIN32_FIND_DATA@@@@UAEHPBQAUWIN32_FIND_DATA@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0058ddc0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@VRect@@@@UAEHPBVRect@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0058de90.cpp",
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
    "file": "src/recovered/word_storage/InitializeWordStorage_0058e170.cpp",
    "reason": "constructor view of ??0?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE@IPBQAVBuildingTypeClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_0058e500.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUWIN32_FIND_DATA@@@@UAEHABQAUWIN32_FIND_DATA@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/0058eff0.cpp",
@@ -506,20 +426,8 @@
    "reason": "constructor view of ??0?$DynamicVectorClass@VRGBClass@@@@QAE@IPBVRGBClass@@@Z: to be rebound as an explicit constructor specialization (lane N5 views batch 3 method), not done yet"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_00653320.cpp",
-   "reason": "view of ?ID@?$VectorClass@PAVVoxelAnimTypeClass@@@@UAEHPBQAVVoxelAnimTypeClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/address_offsets/GetGuardedScaledOffset_00673900.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_00673960.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@UAEHPBQAUUnknownGlobalPacket@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_006739c0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEHPBQAVPhoneEntryClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/word_sequences/EqualWordSequences_00673a40.cpp",
@@ -536,14 +444,6 @@
   {
    "file": "src/recovered/word_sequences/FindFirstWordIndex_006742a0.cpp",
    "reason": "two RTTI-identical VectorClass<MultiMission *> / DynamicVectorClass<MultiMission *> instances (vtables 0x007A7388 netshare, 0x007A95C4 session) spelled alike; no file name tells them apart (owner ruling 3, 2026-11-16)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_00674500.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@UAEHABQAUUnknownGlobalPacket@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_00674760.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEHABQAVPhoneEntryClass@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/classes/DisplayClass/006824f0.cpp",
@@ -590,28 +490,12 @@
    "reason": "seed view with no evidenced member name: no reference table binds a real name at this address and no unit compile emits it"
   },
   {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_00765e30.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVtConnInfoStruct@@@@UAEHPBQAVtConnInfoStruct@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_00766750.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAVtConnInfoStruct@@@@UAEHABQAVtConnInfoStruct@@@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
    "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0076bb30.cpp",
    "reason": "view of ?ID@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
   },
   {
    "file": "src/recovered/word_sequences/FindFirstWordIndex_0076bd90.cpp",
    "reason": "view of ?ID@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAVWinsockBufferType@WinsockInterfaceClass@@@Z: its template argument (a nested class or enum) is not spelled in the shared headers yet"
-  },
-  {
-   "file": "src/recovered/address_offsets/GetGuardedScaledOffset_0076d5e0.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAE@@UAEHPBQAE@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
-  },
-  {
-   "file": "src/recovered/word_sequences/FindFirstWordIndex_0076d840.cpp",
-   "reason": "view of ?ID@?$DynamicVectorClass@PAE@@UAEHABQAE@Z (the name the reference tables bind here): a member file in its joined view population would emit code the audit refuses; needs its unit compile (a join)"
   },
   {
    "file": "src/recovered/007701b0.cpp",
