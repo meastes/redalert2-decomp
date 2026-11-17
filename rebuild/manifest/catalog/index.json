@@ -1,0 +1,123 @@
+{
+  "schema": "ra2-original-target-shards-v1",
+  "keys": [
+    "schema",
+    "target",
+    "baseline_manifest_sha256",
+    "populations",
+    "population_references",
+    "regions",
+    "headers",
+    "source_quality_checkpoint"
+  ],
+  "catalog": {
+    "schema": "ra2-canonical-source-v1",
+    "target": {
+      "sha256": "e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f",
+      "size": 4485392
+    },
+    "baseline_manifest_sha256": "429cc0e10efac56a089c0ba31234c0d9f917768a2fd9c26c138b162b05939d01",
+    "headers": [
+      {
+        "path": "rebuild/include/ability.hh",
+        "sha256": "a26c0f01ccc53e361b1f0c10bccf1a5bd060bdc31cf5f9eee6a83b61baba9477"
+      },
+      {
+        "path": "rebuild/include/always.h",
+        "sha256": "a3991ec18345abb1aa8b360a68e74be256e1ccf9f1079464163453567583a1de"
+      },
+      {
+        "path": "rebuild/include/comtypes.h",
+        "sha256": "9ed0dc1cb19d9d291986b6eb9364449f9ddb64e11542c7cbab3d1bae34ce30a3"
+      },
+      {
+        "path": "rebuild/include/coord.h",
+        "sha256": "b86524b747794ed25812035ef4515379b1a880d732a61833c86dbff72fab3b01"
+      },
+      {
+        "path": "rebuild/include/do.hh",
+        "sha256": "3bb36f549c7b0b32702a306d1d38c822af79684217ca220c8977e9ce8b03089e"
+      },
+      {
+        "path": "rebuild/include/face.h",
+        "sha256": "83af9833fb3c77a63ab590ffd5d9b99420246ddbe08b00b07f9d3bbac4835090"
+      },
+      {
+        "path": "rebuild/include/facing.h",
+        "sha256": "a26f5a4dce68b20bf4a2c48b4cd2141b5a774698dfd501631d60cf638c2721ac"
+      },
+      {
+        "path": "rebuild/include/facing.hh",
+        "sha256": "a5fc4df398082ca87dd73bcc25058cc732864c941d0d8bd44f77570625d1e8fe"
+      },
+      {
+        "path": "rebuild/include/fastmath.h",
+        "sha256": "d54a656cb32338b4b53f1c17f468aea68b544a8423e87b95b28575d3710a015b"
+      },
+      {
+        "path": "rebuild/include/flasher.h",
+        "sha256": "a209817f6d60be50ba51aca3173668d12a81e909bd0695988fa073c750f580b4"
+      },
+      {
+        "path": "rebuild/include/ftimer.h",
+        "sha256": "84bd155642540b05793d589661bbed582a36adab4ca4d0788bbeab3027f48261"
+      },
+      {
+        "path": "rebuild/include/isun.h",
+        "sha256": "b12ce5ae72afa3a50c48c262aaa655f3fafd14a3a1f5219f555fa0b7b467ef91"
+      },
+      {
+        "path": "rebuild/include/mono.h",
+        "sha256": "4214f34daf0c3e8dc36ca8cfea65622584b62eb276ca56cfd0694a3f99c7ef6f"
+      },
+      {
+        "path": "rebuild/include/noinit.h",
+        "sha256": "aad55dfd3ebbe7d39626447fc0cc40e783b5d42719c4a709e964ad902f84cfa6"
+      },
+      {
+        "path": "rebuild/include/point.h",
+        "sha256": "576470129d20d136b59824f75fe6cfc819487239f8c60dfaef754d9576cf2365"
+      },
+      {
+        "path": "rebuild/include/sun.h",
+        "sha256": "e95876f9d1d30268e090f403048b55615ff4e48d382812aa03b4918bfa44c061"
+      },
+      {
+        "path": "rebuild/include/timer.h",
+        "sha256": "8017ad0b030ca9e9fd43387a7fb0c19630dcae3e9eaaf4e9c323d594073ebc48"
+      },
+      {
+        "path": "rebuild/include/visualc.h",
+        "sha256": "3439606858551d374a8926a65d72bad73efe8250cb69e3ce5730adcf110738d6"
+      },
+      {
+        "path": "rebuild/include/win.h",
+        "sha256": "85289df342a6e5fe341b036dd508483d6ffe18b9a5d23c7e9f8377efe749eb4f"
+      }
+    ],
+    "source_quality_checkpoint": {
+      "accepted_family": "34 COM collection serializers share one bounded layout and named API bindings",
+      "new_family": "17 readable derived word-storage initializers; class identity and fields0c/10/14 unresolved",
+      "remaining_debt": "Most canonical files retain historical compressed formatting/synthetic declarations. No whole-tree semantic cleanup or class-understanding claim.",
+      "bounded_catchup": "823 existing regions named/navigable;789 multiline sources use four bounded storage views. Zero new recovery/body credit; full counts unchanged.",
+      "connected_storage": "17 new copy methods share 16/24-byte layouts; seven initializer/copy pairs share both dispatch tables and one class declaration; concrete game identities and tails0c/10/14 remain uncertain.",
+      "connected_message": "Actual base/node constructors, admission/focus and accepted gadget operations share observed layouts and original base-call/table connections. Node30 is UTF16 pointer, correcting native slot vocabulary; larger drawing caller and HSV remain unrecovered."
+    }
+  },
+  "populations": [
+    "rebuild-facing",
+    "rebuild-flasher",
+    "population-1918",
+    "population-2168"
+  ],
+  "region_runs": [
+    ["rebuild-facing", 12],
+    ["rebuild-flasher", 1]
+  ],
+  "shards": {
+    "population-1918": "27683905f1b1412f56cca2ec5746e90739d36def4d2b7bcc76b883c6f75472e5",
+    "population-2168": "be6d38c9ee3c6493c1c8d99a9397195cd17ede3360186c23aa1d2999f6226ed3",
+    "rebuild-facing": "301435bd8b8c801df790ff5aa516a65c6e55fb39571352a67047a715df1657bb",
+    "rebuild-flasher": "bf114074982079deb37b52aefc6f430cf7bf3ef56eb2ca91c20ca8719b73043c"
+  }
+}

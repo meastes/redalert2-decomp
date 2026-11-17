@@ -3,6 +3,7 @@
 Historical manifests remain evidence only. Runtime inputs are the catalog, its
 tracked sources, pinned private boundary inventories, and the supplied executable.
 """
+import tree
 import hashlib
 import json
 import re
@@ -29,9 +30,14 @@ def compiler_arguments(options):
     """Base compiler arguments followed by an option set. An option set
     naming /GR replaces the base /GR- in place (never both on one line)."""
     options = list(options)
+    # Rebuild tree (tree.py): structure packing at the compiler's default (/Zp8), as the class
+    # headers it adopts were matched with; main's tree keeps /Zp4.
+    # It also defines NDEBUG and WIN32, the release settings of the original project (assert off).
+    base = [a for a in BASE_COMPILER_ARGUMENTS if not (tree.REBUILD and a == '/Zp4')]
+    base += ['/DNDEBUG', '/DWIN32'] if tree.REBUILD else []
     if '/GR' in options:
-        return ['/GR' if a == '/GR-' else a for a in BASE_COMPILER_ARGUMENTS] + [o for o in options if o != '/GR']
-    return BASE_COMPILER_ARGUMENTS + options
+        return ['/GR' if a == '/GR-' else a for a in base] + [o for o in options if o != '/GR']
+    return base + options
 
 
 def sha(data):
@@ -47,17 +53,17 @@ def validate_headers(repository, catalog, read=None):
         path = Path(value)
         require(not path.is_absolute() and path.as_posix() == value and '..' not in path.parts,
                 'Noncanonical header path')
-        require(path.parts[:2] == ('src', 'shared') and path.suffix in ('.h', '.hpp'),
+        require(path.parts[:2] == tuple(tree.HEADERS.split('/')) and path.suffix in tree.HEADER_SUFFIXES,
                 'Header outside canonical shared tree')
         resolved = (repository / path).resolve()
-        require(resolved.is_relative_to((repository / 'src/shared').resolve()), 'Header escapes tree')
+        require(resolved.is_relative_to((repository / tree.HEADERS).resolve()), 'Header escapes tree')
         require(value not in paths, 'Duplicate canonical header')
         data = read[resolved] = resolved.read_bytes()
         require(sha(data) == header['sha256'], 'Header hash drift')
         paths.add(value)
-        blobs[path.relative_to('src').as_posix()] = data
-    actual = {p.relative_to(repository).as_posix() for p in (repository/'src/shared').rglob('*')
-              if p.is_file() and p.suffix in ('.h', '.hpp')}
+        blobs[path.relative_to(tree.INCLUDE_ROOT).as_posix()] = data
+    actual = {p.relative_to(repository).as_posix() for p in (repository/tree.HEADERS).rglob('*')
+              if p.is_file() and p.suffix in tree.HEADER_SUFFIXES}
     require(paths == actual, 'Uncatalogued/missing shared header')
     return blobs
 
@@ -549,6 +555,11 @@ def validate_includes(data, headers, name=None, sdk=None):
             switch.pop()
         elif kind.startswith('include'):
             angle = re.fullmatch(r'\s*#\s*include\s*<([^<>"\n]+)>\s*', line)
+            if angle is not None and tree.REBUILD:
+                # Rebuild tree: every unit compiles with the pinned system headers after its own.
+                require(sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is not None,
+                        'SDK include does not resolve to a pinned header: <%s>' % angle[1])
+                continue
             if angle is not None:
                 require(name in SDK_WRAPPERS, 'Angle include outside an SDK wrapper header (canonical.SDK_WRAPPERS)')
                 require(any(switch), 'SDK include outside an #ifdef %s block' % SDK_SWITCH)
@@ -575,7 +586,7 @@ def dependency_headers(audit, sources):
         if name in seen: continue
         seen.add(name)
         pending.update(validate_includes(headers[name], headers, name) - seen)
-    return [dict(path='src/' + name, sha256=sha(headers[name])) for name in sorted(seen)]
+    return [dict(path=tree.INCLUDE_ROOT + '/' + name, sha256=sha(headers[name])) for name in sorted(seen)]
 
 
 def compile_group_key(row, separate_populations):
@@ -683,6 +694,14 @@ def validate_catalog(repository, catalog, modules=True):
     require(bool(entries), 'Empty canonical source catalog')
     # Draft-only files (non_exact.json: a non-exact draft of a unit without a module, guarded by
     # RA2_NON_MATCHING) are the only uncatalogued sources; the exact build never compiles them.
+    if tree.REBUILD:
+        # Rebuild tree: every unit file is catalogued once it holds an exact row; a unit file
+        # still being matched is listed in rebuild/manifest/units.json as pending.
+        pending = rebuild_pending_sources(repository)
+        actual = {p.relative_to(repository).as_posix() for p in (repository/tree.SOURCES).rglob('*')
+                  if p.suffix in tree.SOURCE_SUFFIXES}
+        require(set(paths) | pending == actual, 'Uncatalogued/missing rebuild sources')
+        return read
     import non_exact
     drafts = non_exact.draft_only_sources(repository, catalog)
     require(set(paths) | drafts == {p.relative_to(repository).as_posix() for p in (repository/'src/recovered').rglob('*.cpp')},
@@ -692,6 +711,15 @@ def validate_catalog(repository, catalog, modules=True):
     if modules:
         validate_modules(repository, catalog)
     return read
+
+
+def rebuild_pending_sources(repository):
+    """Rebuild unit files with no catalogued row yet (rebuild/manifest/units.json "pending")."""
+    path = Path(repository) / 'rebuild/manifest/units.json'
+    if not path.exists():
+        return set()
+    units = json.loads(path.read_text())
+    return {u['source'] for u in units.values() if u.get('status') == 'pending'}
 
 
 def validate_modules(repository, catalog):
