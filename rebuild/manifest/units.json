@@ -5452,5 +5452,99 @@
    }
   ],
   "references": {}
+ },
+ "buff": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/buff.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004382c0",
+   "00438470"
+  ],
+  "mischa85": "tibsun: functions compiled from src/buff.cpp, matched, without gaps; five placed by definition order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004382c0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "??0Buffer@@QAE@PAXH@Z",
+    "main_symbol": "??0Buffer@@QAE@PAXJ@Z",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "00438300",
+    "body": 49,
+    "padding": 15,
+    "symbol": "??0Buffer@@QAE@PADH@Z",
+    "main_symbol": "??0Buffer@@QAE@PADJ@Z",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "00438340",
+    "body": 49,
+    "padding": 15,
+    "symbol": "??0Buffer@@QAE@PBXH@Z",
+    "main_symbol": "??0Buffer@@QAE@PBXJ@Z",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "00438380",
+    "body": 45,
+    "padding": 3,
+    "symbol": "??0Buffer@@QAE@H@Z",
+    "main_symbol": "??0Buffer@@QAE@J@Z",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "004383b0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "??0Buffer@@QAE@ABV0@@Z",
+    "main_symbol": "??0Buffer@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "004383d0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "??4Buffer@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "??4Buffer@@QAEAAV0@ABV0@@Z",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "00438410",
+    "body": 40,
+    "padding": 8,
+    "symbol": "??1Buffer@@QAE@XZ",
+    "main_symbol": "??1Buffer@@QAE@XZ",
+    "main_source": "src/recovered/buff.cpp"
+   },
+   {
+    "entry": "00438440",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Reset@Buffer@@QAEXXZ",
+    "main_symbol": "?Reset@Buffer@@QAEXXZ",
+    "main_source": "src/recovered/buff.cpp"
+   }
+  ],
+  "references": {}
  }
 }
