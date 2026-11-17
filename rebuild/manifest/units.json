@@ -12387,10 +12387,6 @@
   "references": {}
  },
  "copyprotection": {
-  "core": [
-   "004918f0",
-   "00491c00"
-  ],
   "symbol_overrides": {},
   "source": "rebuild/src/copyprotection.cpp",
   "options": [
@@ -13555,11 +13551,10 @@
   }
  },
  "side": {
-  "core": [
-   "0067ae10",
-   "0067b1d0"
-  ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "0067b1e0": "?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ",
+   "0067b1d0": "?Fetch_Object_Size@SideClass@@UBEHXZ"
+  },
   "source": "rebuild/src/side.cpp",
   "options": [
    "/O2",
@@ -13569,10 +13564,10 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0067ac40",
-   "0067b1d0"
+   "0067b2c0"
   ],
   "mischa85": "tibsun: functions compiled from src/side.cpp, matched, without gaps; two placed by the gap",
   "main_options": [
@@ -13736,6 +13731,30 @@
     "symbol": "?Save@SideClass@@UAGJPAUIStream@@H@Z",
     "main_symbol": "?Save@SideClass@@UAGJPAUIStream@@H@Z",
     "main_source": "src/recovered/side.cpp"
+   },
+   {
+    "entry": "0067b1d0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@SideClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@SideClass@@UBEHXZ",
+    "main_source": "src/recovered/side.cpp"
+   },
+   {
+    "entry": "0067b1e0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@SideClass@@UBEHXZ",
+    "main_source": "src/recovered/side.cpp"
+   },
+   {
+    "entry": "0067b1f0",
+    "body": 207,
+    "padding": 1,
+    "symbol": "??_GSideClass@@UAEPAXI@Z",
+    "main_symbol": "??_GSideClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/side.cpp"
    }
   ],
   "references": {
@@ -13752,7 +13771,13 @@
    "_PIXELS_PER_LEPTON": "00ab9250",
    "_RAD_45": "00ab9248",
    "_RAD_60": "00ab9220",
-   "_RAD_90": "00ab9208"
+   "_RAD_90": "00ab9208",
+   "?GetClassID@SideClass@@UAGJPAU_GUID@@@Z": "0067b000",
+   "?Load@SideClass@@UAGJPAUIStream@@@Z": "0067b040",
+   "?Save@SideClass@@UAGJPAUIStream@@H@Z": "0067b160",
+   "?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ": "0067b1e0",
+   "?Fetch_Object_Size@SideClass@@UBEHXZ": "0067b1d0",
+   "?Compute_CRC@SideClass@@UBEXAAVCRCEngine@@@Z": "0067afd0"
   }
  },
  "grphmsct": {
@@ -14915,10 +14940,6 @@
   }
  },
  "swizzle": {
-  "core": [
-   "0069f950",
-   "0069fd90"
-  ],
   "symbol_overrides": {},
   "source": "rebuild/src/swizzle.cpp",
   "options": [
@@ -14928,10 +14949,10 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0069f950",
-   "0069fd90"
+   "006a0270"
   ],
   "mischa85": "tibsun: functions compiled from src/swizzle.cpp, matched, without gaps; two placed by the gap",
   "main_options": [
@@ -15038,10 +15059,166 @@
     "symbol": "?Fetch_Swizzle_ID@SwizzleManagerClass@@UAGJPAXPAJ@Z",
     "main_symbol": "?Fetch_Swizzle_ID@SwizzleManagerClass@@UAGJPAXPAJ@Z",
     "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "0069fd90",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AddRef@SwizzleManagerClass@@UAGKXZ",
+    "main_symbol": "?AddRef@SwizzleManagerClass@@UAGKXZ",
+    "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "0069fda0",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Release@SwizzleManagerClass@@UAGKXZ",
+    "main_symbol": "?Release@SwizzleManagerClass@@UAGKXZ",
+    "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "0069fdb0",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Save_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAUIUnknown@@@Z",
+    "main_symbol": "?Save_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAUIUnknown@@@Z",
+    "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "0069fdc0",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Load_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAU_GUID@@PAPAX@Z",
+    "main_symbol": "?Load_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "0069fdd0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@USwizzlePointerClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SwizzlePointerClass/Clear.cpp"
+   },
+   {
+    "entry": "0069fe00",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEHPBVSwizzlePointerClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@USwizzlePointerClass@@@@UAEHPBUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SwizzlePointerClass/ID_pointer.cpp"
+   },
+   {
+    "entry": "0069fe20",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?GetItem@?$VectorClass@VSwizzlePointerClass@@@@UBE?AVSwizzlePointerClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@USwizzlePointerClass@@@@UBE?AUSwizzlePointerClass@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_SwizzlePointerClass/Fetch.cpp"
+   },
+   {
+    "entry": "0069fe40",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@VSwizzlePointerClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@USwizzlePointerClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SwizzlePointerClass/operator_equal.cpp"
+   },
+   {
+    "entry": "0069fe80",
+    "body": 240,
+    "padding": 0,
+    "symbol": "?Resize@?$VectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@USwizzlePointerClass@@@@UAE_NHPBUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SwizzlePointerClass/Resize.cpp"
+   },
+   {
+    "entry": "0069ff70",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@VSwizzlePointerClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@USwizzlePointerClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_SwizzlePointerClass/Clear.cpp"
+   },
+   {
+    "entry": "0069ffa0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@USwizzlePointerClass@@@@UAEHABUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SwizzlePointerClass/ID_object.cpp"
+   },
+   {
+    "entry": "0069ffe0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHPBVSwizzlePointerClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@USwizzlePointerClass@@@@UAEHPBUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SwizzlePointerClass/ID_pointer.cpp"
+   },
+   {
+    "entry": "006a0000",
+    "body": 250,
+    "padding": 6,
+    "symbol": "?Resize@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@USwizzlePointerClass@@@@UAE_NHPBUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SwizzlePointerClass/Resize.cpp"
+   },
+   {
+    "entry": "006a0100",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@USwizzlePointerClass@@@@UAEHABUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SwizzlePointerClass/ID_object.cpp"
+   },
+   {
+    "entry": "006a0130",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@USwizzlePointerClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "006a0180",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@USwizzlePointerClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/swizzle.cpp"
+   },
+   {
+    "entry": "006a01d0",
+    "body": 147,
+    "padding": 13,
+    "symbol": "??0?$VectorClass@VSwizzlePointerClass@@@@QAE@HPBVSwizzlePointerClass@@@Z",
+    "main_symbol": "??0?$VectorClass@USwizzlePointerClass@@@@QAE@IPBUSwizzlePointerClass@@@Z",
+    "main_source": "src/recovered/swizzle.cpp"
    }
   ],
   "references": {
-   "_IID_IUnknown": "007afce0"
+   "_IID_IUnknown": "007afce0",
+   "?QueryInterface@SwizzleManagerClass@@UAGJABU_GUID@@PAPAX@Z": "0069fd10",
+   "?AddRef@SwizzleManagerClass@@UAGKXZ": "0069fd90",
+   "?Release@SwizzleManagerClass@@UAGKXZ": "0069fda0",
+   "?Reset@SwizzleManagerClass@@UAGJXZ": "0069fb10",
+   "?Swizzle@SwizzleManagerClass@@UAGJPAPAX@Z": "0069fb20",
+   "?Fetch_Swizzle_ID@SwizzleManagerClass@@UAGJPAXPAJ@Z": "0069fd70",
+   "?Here_I_Am@SwizzleManagerClass@@UAGJJPAX@Z": "0069fba0",
+   "?Save_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAUIUnknown@@@Z": "0069fdb0",
+   "?Load_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAU_GUID@@PAPAX@Z": "0069fdc0",
+   "?Get_Save_Size@SwizzleManagerClass@@UAGJPAH@Z": "0069fcf0",
+   "??8?$VectorClass@VSwizzlePointerClass@@@@UBE_NABV0@@Z": "0069fe40",
+   "?Resize@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z": "006a0000",
+   "?Clear@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEXXZ": "0069fdd0",
+   "?ID@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z": "006a0100",
+   "?ID@?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEHPBVSwizzlePointerClass@@@Z": "0069fe00",
+   "?GetItem@?$VectorClass@VSwizzlePointerClass@@@@UBE?AVSwizzlePointerClass@@H@Z": "0069fe20",
+   "?Resize@?$VectorClass@VSwizzlePointerClass@@@@UAE_NHPBVSwizzlePointerClass@@@Z": "0069fe80",
+   "?Clear@?$VectorClass@VSwizzlePointerClass@@@@UAEXXZ": "0069ff70",
+   "?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHABVSwizzlePointerClass@@@Z": "0069ffa0",
+   "?ID@?$VectorClass@VSwizzlePointerClass@@@@UAEHPBVSwizzlePointerClass@@@Z": "0069ffe0"
   }
  },
  "sprite": {
@@ -98695,5 +98872,224 @@
    "?Load@JumpjetLocomotionClass@@UAGJPAUIStream@@@Z": "0052fbe0"
   },
   "partial_ok": true
+ },
+ "abstype": {
+  "symbol_overrides": {
+   "004109a0": "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z"
+  },
+  "source": "rebuild/src/abstype.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004103b0",
+   "00410a40"
+  ],
+  "mischa85": "tibsun: functions compiled from src/abstype.cpp, without gaps; matched except ??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z; ??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z placed at their function starts",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004103b0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004103e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410400",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410420",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410440",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410460",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410480",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004104c0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004104f0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410520",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410550",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410560",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410580",
+    "body": 340,
+    "padding": 12,
+    "symbol": "??0AbstractTypeClass@@QAE@PBD@Z",
+    "main_symbol": "??0AbstractTypeClass@@QAE@PBD@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004106e0",
+    "body": 86,
+    "padding": 10,
+    "symbol": "??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410740",
+    "body": 114,
+    "padding": 14,
+    "symbol": "??1AbstractTypeClass@@UAE@XZ",
+    "main_symbol": "??1AbstractTypeClass@@UAE@XZ",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004107c0",
+    "body": 25,
+    "padding": 7,
+    "symbol": "??8AbstractTypeClass@@QBE_NPBD@Z",
+    "main_symbol": "??8AbstractTypeClass@@QBE_NPBD@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004107e0",
+    "body": 292,
+    "padding": 12,
+    "symbol": "?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@AbstractTypeClass@@UAE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410910",
+    "body": 71,
+    "padding": 9,
+    "symbol": "?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z",
+    "main_symbol": "?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410960",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?Compute_CRC@AbstractTypeClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@AbstractTypeClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004109a0",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z",
+    "main_symbol": "?Init_Theater@AbstractTypeClass@@UAEXH@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004109b0",
+    "body": 134,
+    "padding": 10,
+    "symbol": "??_GAbstractTypeClass@@UAEPAXI@Z",
+    "main_symbol": "??_GAbstractTypeClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00839d38",
+   "_CELL_DIAG_SLOPE_ANGLE": "00839d20",
+   "_CELL_LEPTON_DIAG": "00839cf8",
+   "_CELL_NONE": "00839cf0",
+   "_CELL_SLOPE_ANGLE": "00839d08",
+   "_COORD_NONE": "00839d10",
+   "_ISO_TILE_SIZE": "0079ae48",
+   "_LEPTONS_PER_PIXEL": "00839d40",
+   "_LEVEL_LEPTON_H": "00839d48",
+   "_ONE_RAD": "0079ae50",
+   "_PIXELS_PER_LEPTON": "00839d30",
+   "_RAD_45": "00839d28",
+   "_RAD_60": "00839d00",
+   "_RAD_90": "00839ce8",
+   "?Compute_CRC@AbstractTypeClass@@UBEXAAVCRCEngine@@@Z": "00410960",
+   "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z": "004109a0",
+   "?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z": "004107e0",
+   "?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z": "00410910"
+  }
  }
 }

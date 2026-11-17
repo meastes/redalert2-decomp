@@ -140,6 +140,7 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEPAXI@Z,0x004CEB30,slot +04 of ??_7?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@ at 007a17f8; main row ??_G?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z,0x0042D3E0,slot +00 of ??_7?$DynamicVectorClass@VCell@@@@6B@ at 0079c5a0; main row ??_G?$DynamicVectorClass@VCell@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@VPoint2D@@@@UAEPAXI@Z,0x005B2850,slot +00 of ??_7?$DynamicVectorClass@VPoint2D@@@@6B@ at 007a6fa8; main row ??_G?$DynamicVectorClass@UPoint2D@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z,0x006A0180,slot +00 of ??_7?$DynamicVectorClass@VSwizzlePointerClass@@@@6B@ at 007ac35c; main row ??_G?$DynamicVectorClass@USwizzlePointerClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@VWstring@@@@UAEPAXI@Z,0x00674850,slot +00 of ??_7?$DynamicVectorClass@VWstring@@@@6B@ at 007a9664; main row ??_G?$DynamicVectorClass@VWstring@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@_N@@UAEPAXI@Z,0x004F87B0,slot +00 of ??_7?$DynamicVectorClass@_N@@6B@ at 007a2f84; main row ??_G?$DynamicVectorClass@_N@@UAEPAXI@Z
 ??_E?$Initializer@VFreeForAll@@@MultiplayerGameMode@@UAEPAXI@Z,0x005B8F60,slot +00 of ??_7?$Initializer@VFreeForAll@@@MultiplayerGameMode@@6B@ at 007a72c8; main row ??_G?$Initializer@VFreeForAll@@@MultiplayerGameMode@@UAEPAXI@Z
@@ -239,6 +240,7 @@ symbol,address,evidence
 ??_E?$VectorClass@VCell@@@@UAEPAXI@Z,0x0042D390,slot +00 of ??_7?$VectorClass@VCell@@@@6B@ at 0079c5e0; main row ??_G?$VectorClass@VCell@@@@UAEPAXI@Z
 ??_E?$VectorClass@VPoint2D@@@@UAEPAXI@Z,0x005B2800,slot +00 of ??_7?$VectorClass@VPoint2D@@@@6B@ at 007a6fc8; main row ??_G?$VectorClass@UPoint2D@@@@UAEPAXI@Z
 ??_E?$VectorClass@VRGBClass@@@@UAEPAXI@Z,0x0046DB10,slot +04 of ??_7?$VectorClass@VRGBClass@@@@6B@ at 0079da50; main row ??_G?$VectorClass@VRGBClass@@@@UAEPAXI@Z
+??_E?$VectorClass@VSwizzlePointerClass@@@@UAEPAXI@Z,0x006A0130,slot +00 of ??_7?$VectorClass@VSwizzlePointerClass@@@@6B@ at 007ac37c; main row ??_G?$VectorClass@USwizzlePointerClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@VWstring@@@@UAEPAXI@Z,0x006747E0,slot +00 of ??_7?$VectorClass@VWstring@@@@6B@ at 007a9644; main row ??_G?$VectorClass@VWstring@@@@UAEPAXI@Z
 ??_E?$VectorClass@W4DiskID@@@@UAEPAXI@Z,0x00674790,slot +00 of ??_7?$VectorClass@W4DiskID@@@@6B@ at 007a9624; main row ??_G?$VectorClass@W4DiskID@@@@UAEPAXI@Z
 ??_E?$VectorClass@_N@@UAEPAXI@Z,0x004F8760,slot +00 of ??_7?$VectorClass@_N@@6B@ at 007a2f64; main row ??_G?$VectorClass@_N@@UAEPAXI@Z
@@ -253,6 +255,7 @@ symbol,address,evidence
 ??_E?$rc_ptr@VState@WorldDominationTour@@@@UAEPAXI@Z,0x00726B70,slot +04 of ??_7?$rc_ptr@VState@WorldDominationTour@@@@6B@ at 007aefe0; main row ??_G?$rc_ptr@VState@WorldDominationTour@@@@UAEPAXI@Z
 ??_E?$rc_ptr@VTerritory@WorldDominationTour@@@@UAEPAXI@Z,0x0072B940,slot +04 of ??_7?$rc_ptr@VTerritory@WorldDominationTour@@@@6B@ at 007af278; main row ??_E?$rc_ptr@VTerritory@WorldDominationTour@@@@UAEPAXI@Z
 ??_E?$rc_ptr@VWDTTerritory@@@@UAEPAXI@Z,0x0051E600,slot +04 of ??_7?$rc_ptr@VWDTTerritory@@@@6B@ at 007a4528; main row ??_E?$rc_ptr@VWDTTerritory@@@@UAEPAXI@Z
+??_EAbstractTypeClass@@UAEPAXI@Z,0x004109B0,slot +24 of ??_7AbstractTypeClass@@6BIPersistStream@@@ at 0079ae84; main row ??_GAbstractTypeClass@@UAEPAXI@Z
 ??_EAircraftClass@@UAEPAXI@Z,0x0041B610,slot +24 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ??_GAircraftClass@@UAEPAXI@Z
 ??_EAnimClass@@UAEPAXI@Z,0x00423ED0,slot +24 of ??_7AnimClass@@6BIPersistStream@@@ at 0079c080; main row ??_GAnimClass@@UAEPAXI@Z
 ??_EBSurface@@UAEPAXI@Z,0x004113D0,slot +04 of ??_7BSurface@@6B@ at 0079aef4; main row ??_GBSurface@@UAEPAXI@Z
@@ -316,6 +319,7 @@ symbol,address,evidence
 ??_ESelection@WorldDominationTour@@UAEPAXI@Z,0x00730290,slot +04 of ??_7Selection@WorldDominationTour@@6B@ at 007af368; main row ??_GSelection@WorldDominationTour@@UAEPAXI@Z
 ??_EShapeButtonClass@@UAEPAXI@Z,0x004A57A0,slot +00 of ??_7ShapeButtonClass@@6B@ at 007a06a0; main row ??_GShapeButtonClass@@UAEPAXI@Z
 ??_EShipLocomotionClass@@UAEPAXI@Z,0x0067AB90,slot +24 of ??_7ShipLocomotionClass@@6BIPersistStream@@@ at 007ab200; main row ??_GShipLocomotionClass@@UAEPAXI@Z
+??_ESideClass@@UAEPAXI@Z,0x0067B1F0,slot +24 of ??_7SideClass@@6BIPersistStream@@@ at 007ab26c; main row ??_GSideClass@@UAEPAXI@Z
 ??_ESliderClass@@UAEPAXI@Z,0x0053AB40,slot +04 of ??_7SliderClass@@6B@ at 007a5750; main row ??_GSliderClass@@UAEPAXI@Z
 ??_ESpawnManagerClass@@UAEPAXI@Z,0x0068AA00,slot +24 of ??_7SpawnManagerClass@@6BIPersistStream@@@ at 007ab8c4; main row ??_GSpawnManagerClass@@UAEPAXI@Z
 ??_EStraw@@UAEPAXI@Z,0x0049ED40,slot +04 of ??_7Straw@@6B@ at 0079e9f4; main row ??_GStraw@@UAEPAXI@Z
@@ -1214,6 +1218,7 @@ symbol,address,evidence
 ?Reacquire_Target@TechnoClass@@UAEXXZ,0x0041B400,slot +3c4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_41b400@@QAEXXZ
 ?Read@BufferIOFileClass@@UAEHPAXH@Z,0x0042FA80,slot +28 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Read@BufferIOFileClass@@UAEJPAXJ@Z
 ?Read@CCFileClass@@UAEHPAXH@Z,0x00469060,slot +28 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Read@CCFileClass@@UAEJPAXJ@Z
+?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z,0x004107E0,slot +68 of ??_7SideClass@@6BIPersistStream@@@ at 007ab26c; main row ?Read_INI@AbstractTypeClass@@UAE_NAAVCCINIClass@@@Z
 ?Read_INI@DisplayClass@@UAEXABVCCINIClass@@@Z,0x0049CFD0,slot +80 of ??_7RadarClass@@6B@ at 007a871c; main row ?Read_INI_0049CFD0@DisplayClass@@QAEXAAVCCINIClass@@@Z
 ?Read_INI@ObjectTypeClass@@UAE_NABVCCINIClass@@@Z,0x005D7810,slot +68 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Read_INI@ObjectTypeClass@@UAE_NAAVCCINIClass@@@Z
 ?Ready_To_Commence@MissionClass@@UAE_NXZ,0x004CDDE0,slot +1ec of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4cdde0@@QAEEXZ
