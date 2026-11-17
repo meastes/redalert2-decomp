@@ -774,6 +774,16 @@
    "why": "TechnoClass functions unmatched in the YR tree; TibSun's text adjusted to gamemd.exe as native drafts (lane Y3)."
   },
   {
+   "file": "src/bullet.cpp",
+   "append": "bullet_native.inc",
+   "why": "BulletClass::Unlimbo (0x00468670), BulletClass::AI (0x004666E0), BulletClass::Shrapnel (0x0046A310) and Projectile_Motion (0x005B20F0) are unmatched in the YR tree; native drafts from the RA2 twins and TibSun's text with gamemd.exe's YR changes (lane Y11)."
+  },
+  {
+   "file": "src/team.cpp",
+   "append": "team_native.inc",
+   "why": "TeamClass::AI (0x006E9140) is unmatched in the YR tree; a native draft from gamemd.exe's code and the RA2 twin, appended to the team unit so it reaches the unit's TMission_* handlers (lane Y11)."
+  },
+  {
    "file": "src/credits.cpp",
    "append": "credits_native.inc",
    "why": "CreditClass::Graphic_Logic is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
