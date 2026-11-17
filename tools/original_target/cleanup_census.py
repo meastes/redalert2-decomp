@@ -462,7 +462,8 @@ Code is scanned with comments, strings and inline assembly blanked (code_only), 
       under src/, with the count per class and the files.
   (b) RA2_ preprocessor switches: RA2_ names read by #if/#ifdef/#ifndef/#elif/defined(), excluding
       include guards (an #ifndef X whose next directive is #define X); distinct switches and the
-      files reading each.
+      files reading each. A guard name (_HPP/_H/_INC) read in another file (is that header included?)
+      counts as a switch and is shown separately.
   (c) files under src/recovered/ that are not a unit's own file (a module map's "source"), by the
       number of catalog rows they hold (one-function files = exactly one row) and by folder.
   (d) functions whose counterpart is a class member while ours is a free function or a member of a
@@ -723,6 +724,7 @@ def structure(repository=REPOSITORY, references=None, tree=None, regions=None, u
                      extra_definitions=sum(len(v) - 1 for v in multi.values()),
                      top=[dict(name=k, definitions=len(v), files=sorted(set(v))) for k, v in top[:20]]),
         switches=dict(count=len(switches), files=len({p for v in switches.values() for p in v}),
+                      guard_tests=sum(1 for k in switches if re.search(r'_(?:HPP|H|INC)$', k)),
                       by_switch={k: sorted(v) for k, v in sorted(switches.items(), key=lambda kv: (-len(kv[1]), kv[0]))}),
         files_outside=dict(unit_files=len([p for p in recovered if p in homes]), outside=len(outside),
                            one_function=len(one), one_function_folders=len(one_folders),
@@ -756,7 +758,8 @@ def structure_block(result):
     return '\n'.join([
         '(a) Classes/structs defined more than once under src/: {:,} of {:,} defined names ({:,} extra '
         'definitions); top 20: {}'.format(c['multiply_defined'], c['defined'], c['extra_definitions'], top),
-        '(b) RA2_ preprocessor switches: {:,} distinct, read in {:,} files'.format(s['count'], s['files']),
+        '(b) RA2_ preprocessor switches: {:,} distinct ({:,} of them another header\'s include guard tested '
+        'elsewhere), read in {:,} files'.format(s['count'], s['guard_tests'], s['files']),
         "(c) Files under src/recovered/ outside their unit's file: {:,} (one function {:,} in {:,} folders under {:,} "
         "top-level folders, several {:,}, no catalog row {:,}) beside {:,} unit files".format(
             f['outside'], f['one_function'], f['one_function_folders'], f['one_function_top_folders'],
