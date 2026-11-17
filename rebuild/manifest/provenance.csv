@@ -5,6 +5,22 @@ audattr,004010a0,?AudioAttribsChanged@@YIHPAUAudioAttribs@@@Z,27,a,mischa85,yes,
 audattr,004010c0,?AudioAttribsApply@@YIXPAUAudioAttribs@@0@Z,164,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 audattr,00401170,?AudioAttribsUsed@@YIXPAUAudioAttribs@@@Z,28,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
 audattr,00401190,?AudioAttribsCalcPitch@@YIHPAUAudioAttribs@@H@Z,29,a,mischa85,yes,1.667,No address-suffixed names; calibration not used; resumed earlier adopted draft
+audlists,004071f0,?ListInit@@YIXPAUListNode@@@Z,9,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407200,?ListNodeInit@@YIXPAUListNode@@@Z,13,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407210,?ListAddNodeSortAscending@@YIHPAUListNode@@0@Z,74,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407260,?ListAddNode@@YIXPAUListNode@@0@Z,66,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004072b0,?ListMerge@@YIXPAUListNode@@0@Z,35,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004072e0,?ListCountItems@@YIHPAUListNode@@@Z,16,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004072f0,?ListFirstItem@@YIPAUListNode@@PAU1@@Z,18,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407310,?ListNextItem@@YIPAUListNode@@PAU1@@Z,18,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407330,?ListGetItem@@YIPAUListNode@@PAU1@H@Z,24,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407350,?ListNodeInsert@@YIXPAUListNode@@0@Z,17,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407370,?ListNodeAppend@@YIXPAUListNode@@0@Z,15,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,00407380,?ListNodeRemove@@YIXPAUListNode@@@Z,21,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004073a0,?ListNodeNext@@YIPAUListNode@@PAU1@@Z,14,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004073b0,?ListNodePrev@@YIPAUListNode@@PAU1@@Z,15,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004073c0,?ListNodeLoopNext@@YIPAUListNode@@PAU1@@Z,17,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audlists,004073e0,?ListNodeLoopPrev@@YIPAUListNode@@PAU1@@Z,19,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 ccini,004694c0,_$E2,40,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,004694f0,_$E5,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,00469510,_$E8,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
