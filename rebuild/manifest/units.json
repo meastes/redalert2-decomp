@@ -1,0 +1,1863 @@
+{
+ "flasher": {
+  "source": "rebuild/src/flasher.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004bbf00",
+   "004bbf20"
+  ],
+  "mischa85": "tibsun: functions compiled from src/flasher.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004bbf00",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?Process@FlasherClass@@QAE_NXZ",
+    "main_symbol": "?Process@FlasherClass@@QAE_NXZ",
+    "main_source": "src/recovered/flasher.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "facing": {
+  "source": "rebuild/src/facing.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004b89d0",
+   "004b8eb0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/facing.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004b89d0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "??0FacingClass@@QAE@XZ",
+    "main_symbol": "??0FacingClass@@QAE@XZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b89f0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "??0FacingClass@@QAE@H@Z",
+    "main_symbol": "??0FacingClass@@QAE@H@Z",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8a30",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?Set_Desired@FacingClass@@QAE_NABVDirType@@@Z",
+    "main_symbol": "?Set_Desired@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8b10",
+    "body": 202,
+    "padding": 6,
+    "symbol": "?Set@FacingClass@@QAE_NABVDirType@@@Z",
+    "main_symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8be0",
+    "body": 153,
+    "padding": 7,
+    "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+    "main_symbol": "?Current@FacingClass@@QBE?AUUnknownFacingDir@@XZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8c80",
+    "body": 11,
+    "padding": 5,
+    "symbol": "?Desired@FacingClass@@QBE?AVDirType@@XZ",
+    "main_symbol": "?Desired@FacingClass@@QBE?AUUnknownFacingDir@@XZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8c90",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?Is_Rotating@FacingClass@@QBE_NXZ",
+    "main_symbol": "?Is_Rotating@FacingClass@@QBE_NXZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8cc0",
+    "body": 60,
+    "padding": 4,
+    "symbol": "?Is_Rotating_CW@FacingClass@@QBE_NXZ",
+    "main_symbol": "?Is_Rotating_CW@FacingClass@@QBEDXZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8d00",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Is_Rotating_CCW@FacingClass@@QBE_NXZ",
+    "main_symbol": "?Is_Rotating_CCW@FacingClass@@QBEDXZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8d40",
+    "body": 157,
+    "padding": 3,
+    "symbol": "?Difference@FacingClass@@QAE?AVDirType@@XZ",
+    "main_symbol": "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8de0",
+    "body": 161,
+    "padding": 15,
+    "symbol": "?Difference@FacingClass@@QAE?AVDirType@@ABV2@@Z",
+    "main_symbol": "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@ABU2@@Z",
+    "main_source": "src/recovered/facing.cpp"
+   },
+   {
+    "entry": "004b8e90",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Set_ROT@FacingClass@@QAEXH@Z",
+    "main_symbol": "?Set_ROT@FacingClass@@QAEXH@Z",
+    "main_source": "src/recovered/facing.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "house": {
+  "source": "rebuild/src/house.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "pending",
+  "range": [
+   "004e1680",
+   "004f6ba0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/house.cpp, without gaps; matched except ?AI@HouseClass@@UAEXXZ and ?Begin_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N1@Z and ?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@@Z and ?Place_Object@HouseClass@@QAE_NW4RTTIType@@ABVCell@@@Z and ?MPlayer_Defeated@HouseClass@@QAEXXZ and ?AI_Building@HouseClass@@AAEHXZ and ?AI_Unit@HouseClass@@AAEHXZ and ?Random_Cell_In_Zone@HouseClass@@QBE?AVCell@@W4ZoneType@@@Z and ?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z and ?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z and ?AI_Build_Wall@HouseClass@@QAEXXZ and ?AI_Takeover@HouseClass@@QAEXXZ and ?Update_Present_Super_Weapons@HouseClass@@QAEXXZ and ?Add_Wall_Nodes@HouseClass@@QAE_NH@Z; four placed by the gap; ?AI@HouseClass@@UAEXXZ and ?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z and ?AI_Build_Wall@HouseClass@@QAEXXZ and ?AI_Building@HouseClass@@AAEHXZ and ?AI_Takeover@HouseClass@@QAEXXZ and ?AI_Unit@HouseClass@@AAEHXZ and ?Add_Wall_Nodes@HouseClass@@QAE_NH@Z and ?Begin_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N1@Z and ?MPlayer_Defeated@HouseClass@@QAEXXZ and ?Place_Object@HouseClass@@QAE_NW4RTTIType@@ABVCell@@@Z and ?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@@Z and ?Update_Present_Super_Weapons@HouseClass@@QAEXXZ and ?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z placed at their function starts; ?Fetch_Factory@HouseClass@@QBEPAVFactoryClass@@W4RTTIType@@@Z not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004e1680",
+    "body": 564,
+    "padding": 12,
+    "symbol": "??0HouseClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0HouseClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e18c0",
+    "body": 3860,
+    "padding": 12,
+    "symbol": "??0HouseClass@@QAE@PBVHouseTypeClass@@@Z",
+    "main_symbol": "??0HouseClass@@QAE@PAVHouseTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e27e0",
+    "body": 481,
+    "padding": 15,
+    "symbol": "?Can_Make_Money@HouseClass@@QAE_NXZ",
+    "main_symbol": "?Can_Make_Money_004e27e0@HouseClass@@QAE_NXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e29d0",
+    "body": 215,
+    "padding": 9,
+    "symbol": "?QueryInterface@HouseClass@@UAGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@HouseClass@@UAGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2ab0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Is_Powered@HouseClass@@UAG_NXZ",
+    "main_symbol": "?Is_Powered@HouseClass@@UAG_NXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2ad0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Get_Application@HouseClass@@UAGPAUIApplication@@XZ",
+    "main_symbol": "?Get_Application@HouseClass@@UAGPAVIApplication@@XZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2af0",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?Name@HouseClass@@UAGPAGXZ",
+    "main_symbol": "?Name@HouseClass@@UAGPAGXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2b30",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Available_Money@HouseClass@@UAGJXZ",
+    "main_symbol": "?Available_Money@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2b70",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?Available_Storage@HouseClass@@UAGJXZ",
+    "main_symbol": "?Available_Storage@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2ba0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?Power_Output@HouseClass@@UAGJXZ",
+    "main_symbol": "?Power_Output@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2bb0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?Power_Drain@HouseClass@@UAGJXZ",
+    "main_symbol": "?Power_Drain@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2bc0",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?Category_Quantity@HouseClass@@UAGJW4CategoryType@@@Z",
+    "main_symbol": "?Category_Quantity@HouseClass@@UAGJH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2c20",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?Apparent_Category_Quantity@HouseClass@@UAGJW4CategoryType@@@Z",
+    "main_symbol": "?Public_Category_Quantity@HouseClass@@UAGJH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2c80",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?Category_Power@HouseClass@@UAGJW4CategoryType@@@Z",
+    "main_symbol": "?Category_Power@HouseClass@@UAGJH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2cf0",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?Apparent_Category_Power@HouseClass@@UAGJW4CategoryType@@@Z",
+    "main_symbol": "?Public_Category_Power@HouseClass@@UAGJH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2d60",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Base_Center@HouseClass@@UAG?AUCellStruct@@XZ",
+    "main_symbol": "?Base_Center@HouseClass@@UAG?AVCell@@XZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2da0",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Apparent_Base_Center@HouseClass@@UAG?AUCellStruct@@XZ",
+    "main_symbol": "?Public_Base_Center@HouseClass@@UAG?AVCell@@XZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2de0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?ID_Number@HouseClass@@UAGJXZ",
+    "main_symbol": "?ID_Number@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2df0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?Tiberium_Fraction@HouseClass@@QBENXZ",
+    "main_symbol": "?Tiberium_Fraction@HouseClass@@QBENXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2e30",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?One_Time@HouseClass@@SIXXZ",
+    "main_symbol": "?Unknown_004E2E30@@YAXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e2e40",
+    "body": 630,
+    "padding": 10,
+    "symbol": "?Assign_Handicap@HouseClass@@QAE?AW4DiffType@@W42@@Z",
+    "main_symbol": "?Assign_Handicap@HouseClass@@QAEHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e30c0",
+    "body": 1393,
+    "padding": 15,
+    "symbol": "??1HouseClass@@UAE@XZ",
+    "main_symbol": "??1HouseClass@@UAE@XZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e3640",
+    "body": 23,
+    "padding": 9,
+    "symbol": "??0HouseStaticClass@@QAE@XZ",
+    "main_symbol": "@Initialize_Five_Word_State_004e3640@4",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e3660",
+    "body": 2608,
+    "padding": 0,
+    "symbol": "?Can_Build@HouseClass@@QBEHPBVObjectTypeClass@@_N1@Z",
+    "main_symbol": "?Can_Build@HouseClass@@QAEHPBVTechnoTypeClass@@_N1@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e4090",
+    "body": 113,
+    "padding": 15,
+    "symbol": "?Factory_Producing_This@HouseClass@@QBEPAVFactoryClass@@PBVObjectTypeClass@@@Z",
+    "main_symbol": "?Factory_Producing_This_004e4090@HouseClass@@QBEPAVFactoryClass@@PBVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e4110",
+    "body": 3544,
+    "padding": 8,
+    "symbol": "?AI@HouseClass@@UAEXXZ",
+    "main_symbol": "?AI@HouseClass@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e4ef0",
+    "body": 110,
+    "padding": 2,
+    "symbol": "?Super_Weapon_Handler@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4e4ef0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e4f60",
+    "body": 414,
+    "padding": 2,
+    "symbol": "?Attacked@HouseClass@@QAEXPAVBuildingClass@@@Z",
+    "main_symbol": "?Attacked@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5100",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?Give_Tiberium@HouseClass@@QAEMMH@Z",
+    "main_symbol": "?Harvested@HouseClass@@QAEMMH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5160",
+    "body": 141,
+    "padding": 3,
+    "symbol": "?Emptiest_Storage_Building@HouseClass@@QAEPAVBuildingClass@@XZ",
+    "main_symbol": "?unknown_func_4e5160@HouseClass@@QAEPAVBuildingClass@@XZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e51f0",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?Harvested_Weed@HouseClass@@QAEXHH@Z",
+    "main_symbol": "?Place_Tiberium@HouseClass@@QAEXHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5240",
+    "body": 55,
+    "padding": 9,
+    "symbol": "?Weed_Fraction@HouseClass@@QBENXZ",
+    "main_symbol": "?Weed_Fraction@HouseClass@@QBENXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5280",
+    "body": 436,
+    "padding": 12,
+    "symbol": "?Spend_Money@HouseClass@@QAEXH@Z",
+    "main_symbol": "?Spend_Money_004e5280@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5440",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Refund_Money@HouseClass@@QAEXH@Z",
+    "main_symbol": "?Refund_Money@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5460",
+    "body": 155,
+    "padding": 5,
+    "symbol": "?Silo_Redraw_Check@HouseClass@@AAEXHH@Z",
+    "main_symbol": "?Silo_Redraw_Check@HouseClass@@QAEXHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5500",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?Is_Ally@HouseClass@@QBE_NW4HousesType@@@Z",
+    "main_symbol": "?Is_Ally@HouseClass@@QBE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5540",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Is_Ally@HouseClass@@QBE_NPBV1@@Z",
+    "main_symbol": "?Is_Ally@HouseClass@@QBE_NPBV1@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5580",
+    "body": 81,
+    "padding": 15,
+    "symbol": "?Is_Ally@HouseClass@@QBE_NPBVObjectClass@@@Z",
+    "main_symbol": "?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e55e0",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?Is_Ally@HouseClass@@QBE_NPBVAbstractClass@@@Z",
+    "main_symbol": "?Is_Ally@HouseClass@@QBE_NPBVObjectClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5640",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Make_Ally@HouseClass@@QAEXW4HousesType@@_N@Z",
+    "main_symbol": "?Make_Ally@HouseClass@@QAEXH_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5660",
+    "body": 1006,
+    "padding": 2,
+    "symbol": "?Make_Ally@HouseClass@@QAEXPAV1@_N@Z",
+    "main_symbol": "?Make_Ally@HouseClass@@QAEXPAV1@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5a50",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Make_Enemy@HouseClass@@QAEXW4HousesType@@_N@Z",
+    "main_symbol": "?Make_Enemy@HouseClass@@QAEXH_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5a70",
+    "body": 634,
+    "padding": 6,
+    "symbol": "?Make_Enemy@HouseClass@@QAEXPAV1@_N@Z",
+    "main_symbol": "?Make_Enemy@HouseClass@@QAEXPAV1@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5cf0",
+    "body": 199,
+    "padding": 9,
+    "symbol": "?Suggested_New_Team@HouseClass@@QAE?AV?$TypeList@PBVTeamTypeClass@@@@_N@Z",
+    "main_symbol": "?Suggested_New_Team@HouseClass@@QAE?AV?$TypeList@PBVTeamTypeClass@@@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5dc0",
+    "body": 106,
+    "padding": 6,
+    "symbol": "?Adjust_Threat@HouseClass@@QAEXHH@Z",
+    "main_symbol": "?unknown_func_4e5dc0@HouseClass@@QAEXHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e5e30",
+    "body": 1464,
+    "padding": 8,
+    "symbol": "?Begin_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N1@Z",
+    "main_symbol": "?Begin_Production@HouseClass@@QAEHHH_N0@Z",
+    "main_source": "src/recovered/classes/HouseClass/Begin_Production.cpp"
+   },
+   {
+    "entry": "004e63f0",
+    "body": 252,
+    "padding": 4,
+    "symbol": "?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N@Z",
+    "main_symbol": "?unknown_func_4e63f0@HouseClass@@QAEHHH_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e64f0",
+    "body": 680,
+    "padding": 8,
+    "symbol": "?Abandon_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N@Z",
+    "main_symbol": "?Abandon_Production@HouseClass@@QAEHHH_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e67a0",
+    "body": 298,
+    "padding": 6,
+    "symbol": "?Special_Weapon_AI@HouseClass@@QAEXW4SuperWeaponType@@@Z",
+    "main_symbol": "?unknown_func_4e67a0@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e68d0",
+    "body": 127,
+    "padding": 1,
+    "symbol": "?Place_Special_Blast@HouseClass@@QAE_NW4SuperWeaponType@@ABVCell@@@Z",
+    "main_symbol": "?unknown_func_4e68d0@HouseClass@@QAE_NHABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e6950",
+    "body": 1460,
+    "padding": 12,
+    "symbol": "?Place_Object@HouseClass@@QAE_NW4RTTIType@@ABVCell@@@Z",
+    "main_symbol": "?Unknown_004E6950@HouseClass@@QAE_NHH_NABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e6f10",
+    "body": 351,
+    "padding": 1,
+    "symbol": "?Just_Built@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_symbol": "?Just_Built@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7070",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?Manual_Place@HouseClass@@QAE_NPAVBuildingClass@@0@Z",
+    "main_symbol": "?unknown_func_4e7070@HouseClass@@QAE_NPAVTechnoClass@@PAVBuildingClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7150",
+    "body": 141,
+    "padding": 3,
+    "symbol": "?Clobber_All@HouseClass@@QAEXXZ",
+    "main_symbol": "?Clobber_All@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e71e0",
+    "body": 600,
+    "padding": 8,
+    "symbol": "?Detach@HouseClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@HouseClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7440",
+    "body": 113,
+    "padding": 15,
+    "symbol": "?Does_Enemy_Building_Exist@HouseClass@@QBE_NW4StructType@@@Z",
+    "main_symbol": "?unknown_func_4e7440@HouseClass@@QAE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e74c0",
+    "body": 180,
+    "padding": 12,
+    "symbol": "?Suggest_New_Object@HouseClass@@QBEPBVTechnoTypeClass@@W4RTTIType@@_N@Z",
+    "main_symbol": "?unknown_func_4e74c0@HouseClass@@QAEPAVTechnoTypeClass@@H_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7580",
+    "body": 281,
+    "padding": 7,
+    "symbol": "?Flag_Remove@HouseClass@@QAE_NPAVAbstractClass@@_N@Z",
+    "main_symbol": "?unknown_func_4e7580@HouseClass@@QAE_NPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e76a0",
+    "body": 251,
+    "padding": 5,
+    "symbol": "?Flag_Attach@HouseClass@@QAE_NABVCell@@_N@Z",
+    "main_symbol": "?Flag_Attach@HouseClass@@QAE_NABVCell@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e77a0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Flag_Attach@HouseClass@@QAE_NPAVUnitClass@@_N@Z",
+    "main_symbol": "?unknown_func_4e77a0@HouseClass@@QAE_NPAVObjectClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e77f0",
+    "body": 1535,
+    "padding": 1,
+    "symbol": "?MPlayer_Defeated@HouseClass@@QAEXXZ",
+    "main_symbol": "?MPlayer_Defeated_004e77f0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7df0",
+    "body": 137,
+    "padding": 7,
+    "symbol": "?Blowup_All@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4e7df0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7e80",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?Flag_To_Die@HouseClass@@QAE_NXZ",
+    "main_symbol": "?Flag_To_Die@HouseClass@@QAE_NXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e7ee0",
+    "body": 487,
+    "padding": 9,
+    "symbol": "?Flag_To_Win@HouseClass@@QAE_N_N@Z",
+    "main_symbol": "?Flag_To_Win@HouseClass@@QAE_N_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e80d0",
+    "body": 495,
+    "padding": 1,
+    "symbol": "?Flag_To_Lose@HouseClass@@QAE_N_N@Z",
+    "main_symbol": "?Flag_To_Lose@HouseClass@@QAE_N_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e82c0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Flag_To_End@HouseClass@@QAEXXZ",
+    "main_symbol": "?Flag_To_End@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8300",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?Init_Data@HouseClass@@QAEXHW4HousesType@@H@Z",
+    "main_symbol": "?Init_Data@HouseClass@@QAEXHHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8330",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Power_Fraction@HouseClass@@QBENXZ",
+    "main_symbol": "?Power_Fraction@HouseClass@@QBENXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8380",
+    "body": 443,
+    "padding": 5,
+    "symbol": "?Sell_Wall@HouseClass@@QAEXABVCell@@_N@Z",
+    "main_symbol": "?Sell_Wall@HouseClass@@QAEXABVCell@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8540",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?Suggest_New_Building@HouseClass@@QBEPBVBuildingTypeClass@@XZ",
+    "main_symbol": "?unknown_lookup_553c_004e8540@@YIIH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8560",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Find_Building@HouseClass@@QBEPAVBuildingClass@@W4StructType@@W4ZoneType@@@Z",
+    "main_symbol": "?Find_Building@HouseClass@@QAEPAVBuildingClass@@HH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8610",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?Find_Build_Location@HouseClass@@QBE?AVCoord@@PAVBuildingClass@@@Z",
+    "main_symbol": "?unknown_func_4e8610@HouseClass@@QBE?AUCoordStruct@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8640",
+    "body": 838,
+    "padding": 10,
+    "symbol": "?Recalc_Center@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4e8640@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8990",
+    "body": 902,
+    "padding": 10,
+    "symbol": "?Expert_AI@HouseClass@@QAEHXZ",
+    "main_symbol": "?Expert_AI@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8d20",
+    "body": 92,
+    "padding": 4,
+    "symbol": "?Check_Fire_Sale@HouseClass@@QAE?AW4UrgencyType@@XZ",
+    "main_symbol": "?unknown_func_4e8d20@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e8d80",
+    "body": 827,
+    "padding": 5,
+    "symbol": "?Check_Raise_Money@HouseClass@@QAE?AW4UrgencyType@@XZ",
+    "main_symbol": "?Check_Raise_Money_004e8d80@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e90c0",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?AI_Fire_Sale@HouseClass@@QAE_NW4UrgencyType@@@Z",
+    "main_symbol": "?unknown_func_4e90c0@HouseClass@@QAE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e90f0",
+    "body": 1379,
+    "padding": 13,
+    "symbol": "?AI_Raise_Money@HouseClass@@QAE_NW4UrgencyType@@@Z",
+    "main_symbol": "?AI_Raise_Money_004e90f0@HouseClass@@QAE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e9660",
+    "body": 1578,
+    "padding": 6,
+    "symbol": "?AI_Building@HouseClass@@AAEHXZ",
+    "main_symbol": "?AI_Building@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e9c90",
+    "body": 1310,
+    "padding": 2,
+    "symbol": "?AI_Unit@HouseClass@@AAEHXZ",
+    "main_symbol": "?AI_Unit@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ea1b0",
+    "body": 786,
+    "padding": 14,
+    "symbol": "?AI_Infantry@HouseClass@@AAEHXZ",
+    "main_symbol": "?AI_Infantry@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ea4d0",
+    "body": 786,
+    "padding": 14,
+    "symbol": "?AI_Aircraft@HouseClass@@AAEHXZ",
+    "main_symbol": "?AI_Aircraft@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ea7f0",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Production_Begun@HouseClass@@QAEXPBVTechnoClass@@@Z",
+    "main_symbol": "?Production_Begun@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house/HouseClass_Production_Begun.cpp"
+   },
+   {
+    "entry": "004ea800",
+    "body": 368,
+    "padding": 0,
+    "symbol": "?Tracking_Remove@HouseClass@@QAEXPBVTechnoClass@@@Z",
+    "main_symbol": "?Tracking_Remove@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ea970",
+    "body": 411,
+    "padding": 5,
+    "symbol": "?Tracking_Add@HouseClass@@QAEXPBVTechnoClass@@@Z",
+    "main_symbol": "?Tracking_Add@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eab10",
+    "body": 144,
+    "padding": 0,
+    "symbol": "?Factory_Counter@HouseClass@@QAEPAHW4RTTIType@@_N@Z",
+    "main_symbol": "?unknown_func_4eab10@HouseClass@@QAEPAHH_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eaba0",
+    "body": 200,
+    "padding": 8,
+    "symbol": "?Active_Remove@HouseClass@@QAEXPBVTechnoClass@@@Z",
+    "main_symbol": "?unknown_func_4eaba0@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eac70",
+    "body": 200,
+    "padding": 8,
+    "symbol": "?Active_Add@HouseClass@@QAEXPBVTechnoClass@@@Z",
+    "main_symbol": "?unknown_func_4eac70@HouseClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ead40",
+    "body": 362,
+    "padding": 6,
+    "symbol": "?Which_Zone@HouseClass@@QBE?AW4ZoneType@@ABVCoord@@@Z",
+    "main_symbol": "?Which_Zone@HouseClass@@QBEHABUCoordStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eaeb0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Which_Zone@HouseClass@@QBE?AW4ZoneType@@PBVObjectClass@@@Z",
+    "main_symbol": "?Which_Zone@HouseClass@@QBEHPBVObjectClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eaef0",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Which_Zone@HouseClass@@QBE?AW4ZoneType@@ABVCell@@@Z",
+    "main_symbol": "?Which_Zone@HouseClass@@QBEHABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eaf30",
+    "body": 828,
+    "padding": 4,
+    "symbol": "?Zone_Cell@HouseClass@@QBE?AVCell@@W4ZoneType@@@Z",
+    "main_symbol": "?Zone_Cell@HouseClass@@QBE?AVCell@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb270",
+    "body": 240,
+    "padding": 0,
+    "symbol": "?Where_To_Go@HouseClass@@QBE?AVCell@@PBVFootClass@@@Z",
+    "main_symbol": "?Where_To_Go@HouseClass@@QAE?AVCell@@PAVFootClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb360",
+    "body": 483,
+    "padding": 13,
+    "symbol": "?Find_Juicy_Target@HouseClass@@QBEPAVAbstractClass@@ABVCoord@@@Z",
+    "main_symbol": "?unknown_func_4eb360@HouseClass@@QAEPAVAbstractClass@@ABUCoordStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb550",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Build_Category@HouseClass@@SIHW4RTTIType@@H@Z",
+    "main_symbol": "?unknown_func_4eb550@HouseClass@@SIHHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb580",
+    "body": 160,
+    "padding": 0,
+    "symbol": "?Fetch_Factory@HouseClass@@QBEPAVFactoryClass@@W4RTTIType@@_NH@Z",
+    "main_symbol": "?Fetch_Factory@HouseClass@@QAEPAVFactoryClass@@H_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb620",
+    "body": 164,
+    "padding": 12,
+    "symbol": "?Set_Production_Pending@HouseClass@@QAEXW4RTTIType@@_NH@Z",
+    "main_symbol": "?unknown_func_4eb620@HouseClass@@QAEXH_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb6d0",
+    "body": 160,
+    "padding": 0,
+    "symbol": "?Clear_Production_Pending@HouseClass@@QAEXW4RTTIType@@_NH@Z",
+    "main_symbol": "?unknown_func_4eb6d0@HouseClass@@QAEXH_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb770",
+    "body": 160,
+    "padding": 0,
+    "symbol": "?Is_Production_Pending@HouseClass@@QAE_NW4RTTIType@@_NH@Z",
+    "main_symbol": "?unknown_func_4eb770@HouseClass@@QAE_NH_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb810",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Assign_Production_Pending@HouseClass@@QAEXW4RTTIType@@_NH1@Z",
+    "main_symbol": "?unknown_func_4eb810@HouseClass@@QAEXH_NH0@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb8c0",
+    "body": 180,
+    "padding": 12,
+    "symbol": "?Set_Factory@HouseClass@@QAEXPAVFactoryClass@@W4RTTIType@@_NH@Z",
+    "main_symbol": "?Set_Factory@HouseClass@@QAEXPAVFactoryClass@@H_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eb980",
+    "body": 148,
+    "padding": 12,
+    "symbol": "?Factory_Count@HouseClass@@QBEHW4RTTIType@@_N@Z",
+    "main_symbol": "?unknown_func_4eb980@HouseClass@@QAEHH_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eba20",
+    "body": 396,
+    "padding": 4,
+    "symbol": "?Read_All@HouseClass@@SIXABVCCINIClass@@@Z",
+    "main_symbol": "?Read_Scenario_INI@HouseClass@@SIXAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ebbb0",
+    "body": 1483,
+    "padding": 5,
+    "symbol": "?Read_INI@HouseClass@@QAEXABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@HouseClass@@QAEXAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec180",
+    "body": 169,
+    "padding": 7,
+    "symbol": "?Write_All@HouseClass@@SIXAAVCCINIClass@@@Z",
+    "main_symbol": "?Write_Scenario_INI@HouseClass@@SIXAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec230",
+    "body": 395,
+    "padding": 5,
+    "symbol": "?Write_INI@HouseClass@@QAEXAAVCCINIClass@@@Z",
+    "main_symbol": "?Write_INI@HouseClass@@QAEXAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec3c0",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?Fire_Sale@HouseClass@@UAGJXZ",
+    "main_symbol": "?Fire_Sale@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec420",
+    "body": 185,
+    "padding": 7,
+    "symbol": "?All_To_Hunt@HouseClass@@UAGJXZ",
+    "main_symbol": "?All_To_Hunt@HouseClass@@UAGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec4e0",
+    "body": 251,
+    "padding": 5,
+    "symbol": "?Is_Allowed_To_Ally@HouseClass@@QBE_NPAV1@@Z",
+    "main_symbol": "?Is_Allowed_To_Ally@HouseClass@@QAE_NPAV1@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec5e0",
+    "body": 252,
+    "padding": 4,
+    "symbol": "?Computer_Paranoid@HouseClass@@SIXXZ",
+    "main_symbol": "?Computer_Paranoid@HouseClass@@SAXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec6e0",
+    "body": 359,
+    "padding": 9,
+    "symbol": "?Adjust_Power@HouseClass@@QAEXH@Z",
+    "main_symbol": "?Adjust_Power@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec850",
+    "body": 342,
+    "padding": 10,
+    "symbol": "?Adjust_Drain@HouseClass@@QAEXH@Z",
+    "main_symbol": "?Adjust_Drain@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ec9b0",
+    "body": 120,
+    "padding": 8,
+    "symbol": "?Update_Spied_Power_Plants@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4ec9b0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eca30",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?Find_Cell_In_Zone@HouseClass@@QBE?AVCell@@PBVTechnoClass@@W4ZoneType@@@Z",
+    "main_symbol": "?unknown_func_4eca30@HouseClass@@QAE?AVCell@@HH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ecf50",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?Make_Ally@HouseClass@@QAEXPAVObjectClass@@_N@Z",
+    "main_symbol": "?Make_Ally@HouseClass@@QAEXPAVObjectClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ecf80",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?Make_Enemy@HouseClass@@QAEXPAVObjectClass@@_N@Z",
+    "main_symbol": "?Make_Enemy@HouseClass@@QAEXPAVObjectClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ecfb0",
+    "body": 294,
+    "padding": 10,
+    "symbol": "?Place_Waypoint@HouseClass@@QAEXABVCoord@@@Z",
+    "main_symbol": "?unknown_func_4ecfb0@HouseClass@@QAEXABUCoordStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed0e0",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?Select_Waypoint@HouseClass@@QAE_NABVCoord@@@Z",
+    "main_symbol": "?Add_Waypoint@HouseClass@@QAEXABUCoordStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed140",
+    "body": 191,
+    "padding": 1,
+    "symbol": "?Can_Place_Waypoint@HouseClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?unknown_func_4ed140@HouseClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed200",
+    "body": 163,
+    "padding": 13,
+    "symbol": "?Waypoint_At@HouseClass@@QAEPAVWaypointClass@@ABVCell@@@Z",
+    "main_symbol": "?Waypoint_At@HouseClass@@QAEPAUWaypointClass@@ABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed2b0",
+    "body": 134,
+    "padding": 10,
+    "symbol": "?Fetch_Waypoint_Data@HouseClass@@QAE_NPAVWaypointClass@@AAW4PathType@@AAD@Z",
+    "main_symbol": "?Fetch_Waypoint_Data@HouseClass@@QAE_NPAUWaypointClass@@PAHPAD@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed340",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?EnumConnectionPoints@HouseClass@@UAGJPAPAUIEnumConnectionPoints@@@Z",
+    "main_symbol": "?EnumConnectionPoints@HouseClass@@UAGJPAPAUIEnumConnectionPoints@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed3a0",
+    "body": 147,
+    "padding": 13,
+    "symbol": "?FindConnectionPoint@HouseClass@@UAGJABU_GUID@@PAPAUIConnectionPoint@@@Z",
+    "main_symbol": "?FindConnectionPoint@HouseClass@@UAGJABUGUID@@PAPAUIConnectionPoint@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed440",
+    "body": 463,
+    "padding": 1,
+    "symbol": "?Tracking_Active_Remove@HouseClass@@QAEXPAVTechnoClass@@_N@Z",
+    "main_symbol": "?Unknown_004ED440@HouseClass@@QAEXPAVTechnoClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed610",
+    "body": 327,
+    "padding": 9,
+    "symbol": "?Tracking_Active_Add@HouseClass@@QAEXPAVTechnoClass@@_N@Z",
+    "main_symbol": "?Tracking_Active_Add@HouseClass@@QAEXPAVTechnoClass@@_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed760",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?House_From_HousesType@@YIPAVHouseClass@@W4HousesType@@@Z",
+    "main_symbol": "?As_Pointer@HouseClass@@SIPAV1@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ed790",
+    "body": 720,
+    "padding": 0,
+    "symbol": "?Compute_CRC@HouseClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@HouseClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eda60",
+    "body": 2526,
+    "padding": 2,
+    "symbol": "?Load@HouseClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@HouseClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ee440",
+    "body": 1033,
+    "padding": 7,
+    "symbol": "?Save@HouseClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@HouseClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ee850",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@HouseClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@HouseClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ee890",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@HouseClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@HouseClass@@UBEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ee8a0",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Ensure_Path@HouseClass@@QAEPAVWaypointPathClass@@W4PathType@@@Z",
+    "main_symbol": "?Make_Waypoint_Path@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ee8f0",
+    "body": 329,
+    "padding": 7,
+    "symbol": "?Activate_Firestorm@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4ee8f0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eea40",
+    "body": 329,
+    "padding": 7,
+    "symbol": "?Deactivate_Firestorm@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4eea40@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eeb90",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?Lost_Firestorm_Generator@HouseClass@@QAEXXZ",
+    "main_symbol": "?get@Leaf_4eeb90@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eeba0",
+    "body": 205,
+    "padding": 3,
+    "symbol": "?Add_Anger@HouseClass@@QAEXHPBV1@@Z",
+    "main_symbol": "?Add_Anger@HouseClass@@QAEXHPAV1@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eec70",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?Mark_Scouted@HouseClass@@QAEXPBV1@@Z",
+    "main_symbol": "?Mark_Scouted_004eec70@Owner_004eec70@seed_004eec70@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004eecb0",
+    "body": 2278,
+    "padding": 10,
+    "symbol": "?Plan_Naval_Yard_Path@HouseClass@@QAEXH@Z",
+    "main_symbol": "?Plan_Naval_Yard_Path_004eecb0@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ef5a0",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?Ensure_Base_Nodes@HouseClass@@QAEXXZ",
+    "main_symbol": "?Unknown_004EF5A0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ef600",
+    "body": 229,
+    "padding": 11,
+    "symbol": "?Get_First_Ownable@HouseClass@@QBEPBVBuildingTypeClass@@ABV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_symbol": "?unknown_func_4ef600@HouseClass@@QAEPAVBuildingTypeClass@@ABV?$DynamicVectorClass@PAVBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ef6f0",
+    "body": 79,
+    "padding": 1,
+    "symbol": "?Get_First_Ownable@HouseClass@@QBEPBVUnitTypeClass@@ABV?$TypeList@PBVUnitTypeClass@@@@@Z",
+    "main_symbol": "?Get_First_Ownable@HouseClass@@QAEPAVUnitTypeClass@@ABV?$TypeList@PAVUnitTypeClass@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ef740",
+    "body": 324,
+    "padding": 12,
+    "symbol": "?AI_Has_Prerequisites@HouseClass@@QBE_NPBVTechnoTypeClass@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@H@Z",
+    "main_symbol": "?unknown_func_4ef740@HouseClass@@QAE_NPAVBuildingTypeClass@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004ef890",
+    "body": 2545,
+    "padding": 15,
+    "symbol": "?Make_Base_Nodes@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4ef890@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f0290",
+    "body": 66,
+    "padding": 14,
+    "symbol": "?Base_Cell_Weight_By_Distance@HouseClass@@SIHABV1@ABVCell@@HH@Z",
+    "main_symbol": "?House_Base_Distance_Score@@YIHPAVHouseClass@@ABVCell@@HH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f02e0",
+    "body": 212,
+    "padding": 12,
+    "symbol": "?Base_Cell_Weight_By_Defense_Coverage@HouseClass@@SIHABV1@ABVCell@@HH@Z",
+    "main_symbol": "?House_Facing_Score@@YIHPAVHouseClass@@ABVCell@@HH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f03c0",
+    "body": 2629,
+    "padding": 11,
+    "symbol": "?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z",
+    "main_symbol": "?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHPAV1@ABV2@HH@ZH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f0e10",
+    "body": 1,
+    "padding": 15,
+    "symbol": "??1?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@QAE@XZ",
+    "main_symbol": "_$E67",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f0e20",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?DebugString@@YAXPBDZZ",
+    "main_symbol": "_$E66",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f0e30",
+    "body": 320,
+    "padding": 0,
+    "symbol": "?Where_To_Place_Upgrade@HouseClass@@QBE?AVCell@@PBVBuildingTypeClass@@@Z",
+    "main_symbol": "?unknown_func_4f0e30@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f0f70",
+    "body": 124,
+    "padding": 4,
+    "symbol": "?Clamp_Cell@@YI?AVCell@@ABV?$TRect@H@@ABV1@@Z",
+    "main_symbol": "?Clamp_Cell_004F0F70@@YI?AVCell@@ABVRect@@ABV1@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f0ff0",
+    "body": 406,
+    "padding": 10,
+    "symbol": "?Calculate_Defense_Values@HouseClass@@QBEXPBVBuildingClass@@HPAHABV?$TRect@H@@@Z",
+    "main_symbol": "?unknown_func_4f0ff0@HouseClass@@QAEXPBVObjectClass@@HPAHABVRect@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f1190",
+    "body": 3264,
+    "padding": 0,
+    "symbol": "?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z",
+    "main_symbol": "?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f1e50",
+    "body": 405,
+    "padding": 11,
+    "symbol": "?Get_Anti_Air_Defense_Buildings@HouseClass@@QBE?AV?$DynamicVectorClass@PAVBuildingTypeClass@@@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_symbol": "?Get_Anti_Air_Defense_Buildings_004f1e50@HouseClass@@QAE?AV?$DynamicVectorClass@PAVBuildingTypeClass@@@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f1ff0",
+    "body": 405,
+    "padding": 11,
+    "symbol": "?Get_Anti_Armor_Defense_Buildings@HouseClass@@QBE?AV?$DynamicVectorClass@PAVBuildingTypeClass@@@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_symbol": "?Get_Anti_Armor_Defense_Buildings_004f1ff0@HouseClass@@QAE?AV?$DynamicVectorClass@PAVBuildingTypeClass@@@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f2190",
+    "body": 405,
+    "padding": 11,
+    "symbol": "?Get_Anti_Ground_Defense_Buildings@HouseClass@@QBE?AV?$DynamicVectorClass@PAVBuildingTypeClass@@@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_symbol": "?Get_Anti_Ground_Defense_Buildings_004f2190@HouseClass@@QAE?AV?$DynamicVectorClass@PAVBuildingTypeClass@@@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f2330",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?Calculate_Enemy_Predictions@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_reset_ratios_004f2330@@YIXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f2350",
+    "body": 2405,
+    "padding": 11,
+    "symbol": "?AI_Build_Wall@HouseClass@@QAEXXZ",
+    "main_symbol": "?AI_Build_Wall@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f2cc0",
+    "body": 393,
+    "padding": 7,
+    "symbol": "?Recalc_Power_Drain@HouseClass@@QAEXXZ",
+    "main_symbol": "?Recalc_Power_004f2cc0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f2e50",
+    "body": 357,
+    "padding": 11,
+    "symbol": "?Recalc_Radar_Availability@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4f2e50@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f2fc0",
+    "body": 259,
+    "padding": 13,
+    "symbol": "?Update_Spy_Satellite@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4f2fc0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f30d0",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?New_Waypoint_Path@HouseClass@@QBE?AW4PathType@@XZ",
+    "main_symbol": "?unknown_func_4f30d0@HouseClass@@QAEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3120",
+    "body": 61,
+    "padding": 3,
+    "symbol": "?Can_Add_Waypoint_To_Path@HouseClass@@QBE_NXZ",
+    "main_symbol": "?unknown_slot_ready_004f3120@@YI_NPBUUnknownSlotOwner_004f3120@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3160",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Activate_Threat_Node@HouseClass@@QAEXXZ",
+    "main_symbol": "?get@Leaf_4f3160@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3170",
+    "body": 422,
+    "padding": 10,
+    "symbol": "?Update_Factories@HouseClass@@QAEXW4RTTIType@@_NH@Z",
+    "main_symbol": "?unknown_func_4f3170@HouseClass@@QAEXH_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3320",
+    "body": 186,
+    "padding": 6,
+    "symbol": "?Update_Spied_Radar@HouseClass@@QAEXPAV1@@Z",
+    "main_symbol": "?unknown_func_4f3320@HouseClass@@QAEXPAV1@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f33e0",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Clear_Anger@HouseClass@@QAEXPBV1@@Z",
+    "main_symbol": "?unknown_func_4f33e0@HouseClass@@QAEXPAV1@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3420",
+    "body": 453,
+    "padding": 11,
+    "symbol": "?Recalc_Threat_Regions@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4f3420@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f35f0",
+    "body": 61,
+    "padding": 3,
+    "symbol": "?Owned_Team_Count@HouseClass@@QBEHPBVTeamTypeClass@@@Z",
+    "main_symbol": "?Team_Count@HouseClass@@QAEHPAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3630",
+    "body": 237,
+    "padding": 3,
+    "symbol": "?Can_Create_Team@HouseClass@@QAE_NPBVTeamTypeClass@@@Z",
+    "main_symbol": "?Can_Build_Team@HouseClass@@QAE_NPAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3720",
+    "body": 492,
+    "padding": 4,
+    "symbol": "?Update_Production_Mode@HouseClass@@QAEXW4RTTIType@@@Z",
+    "main_symbol": "?unknown_func_4f3720@HouseClass@@QAEXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3910",
+    "body": 456,
+    "padding": 8,
+    "symbol": "?AI_Super_Weapons@HouseClass@@QAEXXZ",
+    "main_symbol": "?AI_Supers_004f3910@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3ae0",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?AI_Multi_Missile@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_func_4f3ae0@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3b70",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?AI_Hunter_Seeker@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_func_4f3b70@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3bb0",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?AI_Chem_Missile@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_func_4f3bb0@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3c40",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?AI_Super_Unused@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_empty_004f3c40@@YGXH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3c50",
+    "body": 277,
+    "padding": 11,
+    "symbol": "?AI_Drop_Pods@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_func_4f3c50@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3d70",
+    "body": 140,
+    "padding": 4,
+    "symbol": "?AI_Ion_Cannon@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_func_4f3d70@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3e00",
+    "body": 318,
+    "padding": 2,
+    "symbol": "?AI_Strike_Best_Building@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_symbol": "?unknown_func_4f3e00@HouseClass@@QAEXPAVSuperClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f3f40",
+    "body": 290,
+    "padding": 14,
+    "symbol": "?Invalidate_Base_Node_Position@HouseClass@@QAEXPAVBuildingClass@@@Z",
+    "main_symbol": "?unknown_func_4f3f40@HouseClass@@QAEXPAVBuildingClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f4070",
+    "body": 2731,
+    "padding": 5,
+    "symbol": "?AI_Takeover@HouseClass@@QAEXXZ",
+    "main_symbol": "?AI_Takeover@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f4b20",
+    "body": 646,
+    "padding": 10,
+    "symbol": "?Update_Present_Super_Weapons@HouseClass@@QAEXXZ",
+    "main_symbol": "?Update_Present_Super_Weapons@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f4db0",
+    "body": 374,
+    "padding": 10,
+    "symbol": "?Enable_Available_Super_Weapons@HouseClass@@QAEXXZ",
+    "main_symbol": "?Enable_Available_Super_Weapons_004f4db0@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f4f30",
+    "body": 882,
+    "padding": 14,
+    "symbol": "?Is_Build_Limited@HouseClass@@QBE_NPBVTechnoTypeClass@@@Z",
+    "main_symbol": "?Is_Build_Limited_004F4F30@HouseClass@@QAE_NPAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f52b0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?Is_Player_Control@HouseClass@@QBE_NXZ",
+    "main_symbol": "?Is_Player_Control@HouseClass@@QAE_NXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f52f0",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?Is_Human_Player@HouseClass@@QBE_NXZ",
+    "main_symbol": "?Is_Human_Player@HouseClass@@QAE_NXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5320",
+    "body": 219,
+    "padding": 5,
+    "symbol": "?Can_Build_Here@HouseClass@@QAE_NPAVBuildingTypeClass@@ABVCell@@@Z",
+    "main_symbol": "?unknown_func_4f5320@HouseClass@@QAE_NPAVBuildingTypeClass@@ABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5400",
+    "body": 144,
+    "padding": 0,
+    "symbol": "?Initialize_Radar_Color@HouseClass@@QAEXXZ",
+    "main_symbol": "?Update_Color@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5490",
+    "body": 219,
+    "padding": 5,
+    "symbol": "?Normalize_Color@@YIXAAN00@Z",
+    "main_symbol": "?Normalize_Color@@YIXAAN00@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5570",
+    "body": 656,
+    "padding": 0,
+    "symbol": "?Update_Laser_Color@HouseClass@@QAEXXZ",
+    "main_symbol": "?Update_Laser_Color@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5800",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Begin_Power_Blackout@HouseClass@@QAEXH@Z",
+    "main_symbol": "?unknown_func_4f5800@HouseClass@@QAEXJ@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5840",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Begin_Radar_Blackout@HouseClass@@QAEXH@Z",
+    "main_symbol": "?unknown_func_4f5840@HouseClass@@QAEXJ@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5880",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Spy_Satellite_Lost@HouseClass@@QAEXXZ",
+    "main_symbol": "?unknown_func_4f5880@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f58a0",
+    "body": 186,
+    "padding": 6,
+    "symbol": "?Armor_Multiplier@HouseClass@@QBEMPBVTechnoTypeClass@@@Z",
+    "main_symbol": "?Armor_Multiplier@HouseClass@@QAEMPAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5960",
+    "body": 186,
+    "padding": 6,
+    "symbol": "?Cost_Multiplier@HouseClass@@QBEMPBVTechnoTypeClass@@@Z",
+    "main_symbol": "?Cost_Multiplier@HouseClass@@QAEMPBVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5a20",
+    "body": 76,
+    "padding": 4,
+    "symbol": "?Speed_Multiplier@HouseClass@@QBEMPBVTechnoTypeClass@@@Z",
+    "main_symbol": "?unknown_func_4f5a20@HouseClass@@QAEMPAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5a70",
+    "body": 186,
+    "padding": 6,
+    "symbol": "?Buildtime_Multiplier@HouseClass@@QBEMPBVTechnoTypeClass@@@Z",
+    "main_symbol": "?GetArmorMultiplier@HouseClass@@QAEMPAVTechnoTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5b30",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?Income_Multiplier@HouseClass@@QBEMXZ",
+    "main_symbol": "?unknown_type_float_148_004f5b30@@YIOH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5b40",
+    "body": 157,
+    "padding": 3,
+    "symbol": "?House_Index_From_Name@@YIHPBD@Z",
+    "main_symbol": "?Find_Index@HouseClass@@SIHPBD@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5be0",
+    "body": 328,
+    "padding": 8,
+    "symbol": "?Begin_Construction@HouseClass@@QAEXXZ",
+    "main_symbol": "?Begin_Construction@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f5d30",
+    "body": 1399,
+    "padding": 9,
+    "symbol": "?Add_Wall_Nodes@HouseClass@@QAE_NH@Z",
+    "main_symbol": "?unknown_func_4f5d30@HouseClass@@QAE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f62b0",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?Cheer@HouseClass@@QAEXXZ",
+    "main_symbol": "?Cheer@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6310",
+    "body": 419,
+    "padding": 13,
+    "symbol": "?Recall_Units_To_Base@HouseClass@@QAEXXZ",
+    "main_symbol": "?Recall_Units_To_Base@HouseClass@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f64c0",
+    "body": 224,
+    "padding": 0,
+    "symbol": "?Can_Rebuild_Node@HouseClass@@QAE_NABVBaseNodeClass@@@Z",
+    "main_symbol": "?unknown_func_4f64c0@HouseClass@@QAE_NABVBaseNodeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f65a0",
+    "body": 1238,
+    "padding": 10,
+    "symbol": "?Best_Super_Weapon_Target@HouseClass@@QAE?AVCell@@XZ",
+    "main_symbol": "?unknown_func_4f65a0@HouseClass@@QAE?AVCell@@XZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6a80",
+    "body": 222,
+    "padding": 2,
+    "symbol": "?Threat_Target_Cell@HouseClass@@QAE?AVCell@@H@Z",
+    "main_symbol": "?unknown_func_4f6a80@HouseClass@@QAE?AVCell@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6b60",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AddRef@HouseClass@@UAGKXZ",
+    "main_symbol": "?AddRef@HouseClass@@UAGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6b70",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Release@HouseClass@@UAGKXZ",
+    "main_symbol": "?Release@HouseClass@@UAGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6b80",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@HouseClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@HouseClass@@UBEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6b90",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Fetch_Heap_ID@HouseClass@@UBEHXZ",
+    "main_symbol": "?Fetch_Heap_ID@HouseClass@@UBEHXZ",
+    "main_source": "src/recovered/house.cpp"
+   }
+  ],
+  "references": {
+   "_?_thr@?1??Adjust_Threat@HouseClass@@QAEXHH@Z@4PAHA": "007d9fc4",
+   "_?_val@?1??Adjust_Threat@HouseClass@@QAEXHH@Z@4PAHA": "007d9fa0",
+   "_IID_IUnknown": "007afce0"
+  }
+ }
+}

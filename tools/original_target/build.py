@@ -2,6 +2,7 @@
 """Fresh accepted-only compile, strict V4 comparison, fixed-address link/package.
 All authored execution dependencies are tracked. Proprietary inputs stay private.
 """
+import tree
 import argparse
 from collections import OrderedDict
 from contextlib import contextmanager
@@ -181,6 +182,8 @@ def defines_sdk_switch(data):
     """Whether a unit text defines the RA2_SDK_HEADERS migration switch (a
     converted unit: its compile also searches the pinned SDK header tree)."""
     import re
+    if tree.REBUILD:
+        return True         # rebuild tree: every unit searches the pinned system headers (tree.py)
     return re.search(rb'^[ \t]*#[ \t]*define[ \t]+RA2_SDK_HEADERS\b', data, flags=re.M) is not None
 
 
@@ -249,7 +252,7 @@ def stage_fixed(units, sdk=None):
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
-    link_directory(root / 'src', REPOSITORY / 'src')
+    link_directory(root / 'src', REPOSITORY / tree.INCLUDE_ROOT)
     if sdk is not None:
         link_directory(root / 'sdk', Path(sdk))
     staged = []
@@ -325,7 +328,7 @@ def compile_units(config, directory, units, name, parallel=True, timeout=3600, h
             print('remote compile unavailable (%s); compiling locally' % fallback, file=sys.stderr, flush=True)
     root, staged = stage_fixed(units, sdk)
     try:
-        rendered = [unit_lines(u, win, win(REPOSITORY/'src'), win(Path(config['compiler_directory'])/'CL.EXE'),
+        rendered = [unit_lines(u, win, win(REPOSITORY/tree.INCLUDE_ROOT), win(Path(config['compiler_directory'])/'CL.EXE'),
                                win(sdk) if sdk else None)
                     for u in staged]
         if parallel:

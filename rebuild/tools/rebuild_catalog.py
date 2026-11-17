@@ -1,0 +1,104 @@
+"""Write the rebuild tree's canonical catalog (rebuild/manifest/catalog/) and its build config.
+
+Only rebuilt units are catalogued; every other byte of the image stays original scaffold, as
+in main's first phase. Each unit is one population `rebuild-<unit>` (one translation unit,
+its own reference table). Its rows keep main's frozen evidence unchanged: bound, body and
+padding hashes, padding provenance and the inventory pass, which the row names as its
+`bound_population` (main's population that froze it). The build config is main's private
+config plus one entry per rebuild population, pointing at the home population's inventory
+(written to build/r/rebuild-config.json, never tracked).
+
+Every row of a catalogued unit must be exact in the last `rebuild.py check` of the unit's
+current source text; otherwise the unit is left out and reported.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+import rebuild as R
+
+KEEP = ('entry', 'method', 'body_bytes', 'body_sha256', 'padding_bytes', 'full_extent_bytes',
+        'full_extent_sha256', 'padding_sha256', 'boundary_confidence', 'switch_data_bytes', 'padding_provenance')
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def write():
+    catalog = R.main_catalog()
+    by_entry = {r['entry']: r for r in catalog['regions']}
+    populations = {p['id']: p for p in catalog['populations']}
+    units = R.load_json(R.UNITS, {})
+    config = json.loads(R.CONFIG.read_text())
+    regions, pops, tables, needed, refused = [], [], {}, set(), []
+    for unit, info in sorted(units.items(), key=lambda kv: kv[1]['range'][0]):
+        last = R.load_json(R.WORK / 'last' / (unit + '.json'), None)
+        source = R.ROOT / info['source']
+        if last is None or last['source_sha256'] != sha(source.read_bytes()):
+            refused.append('%s: no check of the current text' % unit); continue
+        results = {r['entry']: r for r in last['results']}
+        exact = [row for row in info['rows'] if results.get(row['entry'], {}).get('status') == 'exact']
+        if not exact:
+            refused.append('%s: no exact row' % unit); continue
+        if len(exact) != len(info['rows']) and not info.get('partial_ok'):
+            refused.append('%s: %d of %d rows exact' % (unit, len(exact), len(info['rows']))); continue
+        pid = 'rebuild-' + unit.replace('_', '-')
+        homes = {}
+        for row in exact:
+            main = by_entry[int(row['entry'], 16)]
+            own = main.get('bound_population', main['population'])
+            homes[own] = homes.get(own, 0) + row['body']
+        home = max(homes, key=homes.get)
+        pops.append(dict(id=pid, inventory_sha256=populations[home]['inventory_sha256'],
+                         gaps_sha256=populations[home]['gaps_sha256'],
+                         historical_population_sha256=populations[home]['historical_population_sha256'],
+                         historical_acceptance_sha256=populations[home]['historical_acceptance_sha256']))
+        config['populations'][pid] = dict(config['populations'][home])
+        table = tables.setdefault(pid, {})
+        resolve = R.resolver(unit, info)
+        for row in exact:
+            main = by_entry[int(row['entry'], 16)]
+            result = results[row['entry']]
+            own = main.get('bound_population', main['population'])
+            region = {k: main[k] for k in KEEP if k in main}
+            region.update(symbol=result['symbol'], symbol_prefix=result['symbol'], options=info['options'],
+                          relocations=result['relocations'], source_sha256=last['source_sha256'],
+                          source=info['source'], population=pid, source_order=main['entry'],
+                          source_quality_family='rebuild')
+            if own != home:
+                region['bound_population'] = own
+                needed.add(own)
+            for binding in result['relocations']:
+                if binding['symbol'] != '$local':
+                    table[binding['symbol']] = binding['target']
+            regions.append(region)
+        for name in last['others']:
+            address, label = resolve(name)
+            if address is not None:
+                table[name] = address
+        needed.add(home)
+    for own in sorted(needed - {p['id'] for p in pops}):
+        pops.append(dict(populations[own]))
+    headers = [dict(path=p.relative_to(R.ROOT).as_posix(), sha256=sha(p.read_bytes()))
+               for p in sorted((R.REBUILD / 'include').rglob('*')) if p.is_file()]
+    for region in regions:
+        region['references'] = tables[region['population']]
+    out = dict(schema=catalog['schema'], target=catalog['target'],
+               baseline_manifest_sha256=catalog['baseline_manifest_sha256'],
+               populations=pops, population_references={}, regions=sorted(regions, key=lambda r: r['entry']),
+               headers=headers, source_quality_checkpoint=catalog.get('source_quality_checkpoint'))
+    import catalog_io
+    target = R.MANIFEST / 'catalog'
+    catalog_io.dump(out, target)
+    # Units with no catalogued row stay pending (canonical.rebuild_pending_sources).
+    catalogued = {r['source'] for r in regions}
+    for unit, info in units.items():
+        info['status'] = 'catalogued' if info['source'] in catalogued else 'pending'
+    R.write_json(R.UNITS, units)
+    R.write_json(R.WORK / 'rebuild-config.json', config)
+    print('catalog: %d units, %d rows, %d body bytes; %d populations (%d bound-only)' % (
+        len(catalogued), len(regions), sum(r['body_bytes'] for r in regions), len(pops),
+        len(pops) - len(catalogued)))
+    for line in refused:
+        print('  left out: ' + line)
