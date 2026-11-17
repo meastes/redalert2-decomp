@@ -6616,5 +6616,291 @@
    }
   ],
   "references": {}
+ },
+ "audstrm": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/audstrm.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00408710",
+   "00409280"
+  ],
+  "mischa85": "source: functions compiled from src/audstrm.cpp, matched, without gaps; five placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00408710",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?STM_StreamCreate@@YIPAUSTM_STREAM@@XZ",
+    "main_symbol": "?Audio_Ring_Create@@YAPAUAudioStream@@XZ",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408760",
+    "body": 228,
+    "padding": 12,
+    "symbol": "?STM_StreamDestroy@@YIXPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Destroy@@YIXPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408850",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?STM_access_return_to_start@@YIXPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Reset@@YIXPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408890",
+    "body": 242,
+    "padding": 14,
+    "symbol": "?STM_StreamDestroyBuffers@@YIXPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Clear@@YIXPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408990",
+    "body": 159,
+    "padding": 1,
+    "symbol": "?STM_StreamReset@@YIXPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Reset@@YIXPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408a30",
+    "body": 44,
+    "padding": 4,
+    "symbol": "?STM_StreamAddSBuffer@@YIXPAUSTM_STREAM@@PAUSTM_SBUFFER@@@Z",
+    "main_symbol": "?Audio_Ring_Add_Node@@YIXPAUAudioStream@@PAUAudioStreamNode@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408a60",
+    "body": 235,
+    "padding": 5,
+    "symbol": "?STM_StreamCreateSBuffers@@YIHPAUSTM_STREAM@@HHH@Z",
+    "main_symbol": "?Audio_Ring_Add_Nodes@@YIHPAUAudioStream@@HHH@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408b50",
+    "body": 254,
+    "padding": 2,
+    "symbol": "?STM_StreamAcquireAccess@@YIPAUSTM_ACCESS@@PAUSTM_STREAM@@H@Z",
+    "main_symbol": "?Audio_Ring_Acquire@@YIPAUAudioQueue@@PAUAudioStream@@H@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408c50",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?STM_StreamTotalBytesIn@@YIIPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Drain_Available@@YIHPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408c60",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?STM_StreamTotalBytesTillFull@@YIIPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Fill_Available@@YIHPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408c70",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?STM_StreamTotalBytes@@YIHPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Size@@YIHPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408c80",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?STM_StreamFull@@YIHPAUSTM_STREAM@@@Z",
+    "main_symbol": "?Audio_Ring_Is_Full@@YIHPAUAudioStream@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408ca0",
+    "body": 115,
+    "padding": 13,
+    "symbol": "?STM_SBufferCreate@@YIPAUSTM_SBUFFER@@HH@Z",
+    "main_symbol": "?Audio_Ring_Node_Create@@YIPAUAudioStreamNode@@HH@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408d20",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?STM_SBufferDestroy@@YIXPAUSTM_SBUFFER@@@Z",
+    "main_symbol": "?Audio_Ring_Node_Destroy@@YIXPAUAudioStreamNode@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408d40",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?STM_SBufferRemove@@YIXPAUSTM_SBUFFER@@@Z",
+    "main_symbol": "?Audio_Ring_Node_Remove@@YIXPAUAudioStreamNode@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408d70",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?STM_SBufferNext@@YIPAUSTM_SBUFFER@@PAU1@@Z",
+    "main_symbol": "?Audio_Ring_Node_Next@@YIPAUAudioStreamNode@@PAU1@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408d90",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?STM_AccessRelease@@YIXPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Release@@YIXPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408dd0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?STM_AccessSetMode@@YIHPAUSTM_ACCESS@@H@Z",
+    "main_symbol": "?Audio_Queue_Set_18@@YIHPAUAudioQueue@@H@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408de0",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?STM_AccessMode@@YIHPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Get_18@@YIHPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408df0",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?STM_AccessID@@YIHPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Index@@YIHPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408e00",
+    "body": 152,
+    "padding": 8,
+    "symbol": "?STM_AccessTransfer@@YIHPAUSTM_ACCESS@@PAXH@Z",
+    "main_symbol": "?Audio_Queue_Copy@@YIHPAUAudioQueue@@PAXH@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408ea0",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?STM_AccessFileTransfer@@YIHPAUSTM_ACCESS@@PAVFileClass@@HPAH@Z",
+    "main_symbol": "?Audio_Queue_File@@YIHPAUAudioQueue@@PAVFileClass@@HPAH@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00408f50",
+    "body": 187,
+    "padding": 5,
+    "symbol": "?STM_AccessCRTFileTransfer@@YIHPAUSTM_ACCESS@@PAU_iobuf@@HPAH@Z",
+    "main_symbol": "?Audio_Queue_Stdio@@YIHPAUAudioQueue@@PAXHPAH@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409010",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?STM_AccessGetError@@YIHPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Error@@YIJPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409020",
+    "body": 188,
+    "padding": 4,
+    "symbol": "?STM_AccessUpdate@@YIHPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Commit@@YIHPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "004090e0",
+    "body": 237,
+    "padding": 3,
+    "symbol": "?STM_AccessAdvance@@YIHPAUSTM_ACCESS@@H@Z",
+    "main_symbol": "?Audio_Queue_Update@@YIHPAUAudioQueue@@H@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "004091d0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?STM_AccessReturnToStart@@YIXPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Rewind@@YIXPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409210",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?STM_AccessNextBlock@@YIHPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Flush@@YIJPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409230",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?STM_AccessGetBlock@@YIHPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Ready@@YIHPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409240",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?STM_AccessTotalBytes@@YIIPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Available@@YIHPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409250",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?STM_AccessPosition@@YIIPAUSTM_ACCESS@@@Z",
+    "main_symbol": "?Audio_Queue_Position@@YIHPAUAudioQueue@@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   },
+   {
+    "entry": "00409260",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?STM_AccessUpStreamAccessor@@YIPAUSTM_ACCESS@@PAU1@@Z",
+    "main_symbol": "?Audio_Queue_Partner@@YIPAUAudioQueue@@PAU1@@Z",
+    "main_source": "src/recovered/audstrm.cpp"
+   }
+  ],
+  "references": {}
  }
 }
