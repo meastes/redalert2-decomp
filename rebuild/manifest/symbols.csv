@@ -1,4 +1,5 @@
 symbol,address,evidence
+??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z,0x00531EE0,inferred: kamikaze rows 00531550 differ only at its sites
 ??0BaseNodeClass@@QAE@W4StructType@@ABVCell@@@Z,0x004F6BE0,"main: ??0BaseNodeClass@@QAE@HABVCell@@@Z (the same constructor, its first parameter typed int there)"
 ??8?$VectorClass@PBVTechnoTypeClass@@@@UBE_NABV0@@Z,0x004BA0C0,slot +04 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ??8?$VectorClass@PAVTechnoTypeClass@@@@UBE_NABV0@@Z
 ??_E?$DynamicVectorClass@H@@UAEPAXI@Z,0x0046CF50,slot +00 of ??_7?$DynamicVectorClass@H@@6B@ at 0079da94; main row ??_G?$DynamicVectorClass@H@@UAEPAXI@Z
@@ -7,6 +8,7 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@PAVAbstractClass@@@@UAEPAXI@Z,0x004CDF30,slot +00 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a177c; main row ??_G?$DynamicVectorClass@PAVAbstractClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBCE0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2364; main row ?get@Leaf_4dbce0@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAEPAXI@Z,0x004DCEB0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2764; main row ?get@Leaf_4dceb0@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,0x00531E90,slot +00 of ??_7?$DynamicVectorClass@PAVKamikazeControl@@@@6B@ at 007a53b4; main row ?get@Leaf_531e90@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVSuperClass@@@@UAEPAXI@Z,0x004DBD80,slot +00 of ??_7?$DynamicVectorClass@PAVSuperClass@@@@6B@ at 007a2a24; main row ?get@Leaf_4dbd80@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVTagClass@@@@UAEPAXI@Z,0x004DBC40,slot +00 of ??_7?$DynamicVectorClass@PAVTagClass@@@@6B@ at 007a2ae4; main row ?get@Leaf_4dbc40@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z,0x004F84E0,slot +00 of ??_7?$DynamicVectorClass@PBVBuildingTypeClass@@@@6B@ at 007a2f28; main row ??_G?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z
@@ -25,6 +27,7 @@ symbol,address,evidence
 ??_E?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z,0x004CDF90,slot +00 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a179c; main row ??_G?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBC90,slot +00 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2384; main row ?get@Leaf_4dbc90@@QAEPAXI@Z
 ??_E?$VectorClass@PAVBuildingTypeClass@@@@UAEPAXI@Z,0x004DCE60,slot +00 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?get@Leaf_4dce60@@QAEPAXI@Z
+??_E?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,0x00531E40,slot +00 of ??_7?$VectorClass@PAVKamikazeControl@@@@6B@ at 007a53d4; main row ?get@Leaf_531e40@@QAEPAXI@Z
 ??_E?$VectorClass@PAVSuperClass@@@@UAEPAXI@Z,0x004DBD30,slot +00 of ??_7?$VectorClass@PAVSuperClass@@@@6B@ at 007a2a44; main row ?get@Leaf_4dbd30@@QAEPAXI@Z
 ??_E?$VectorClass@PAVTagClass@@@@UAEPAXI@Z,0x004DBBF0,slot +00 of ??_7?$VectorClass@PAVTagClass@@@@6B@ at 007a2b04; main row ?get@Leaf_4dbbf0@@QAEPAXI@Z
 ??_E?$VectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z,0x0046DAC0,slot +04 of ??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@ at 0079da10; main row ??_G?$VectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z

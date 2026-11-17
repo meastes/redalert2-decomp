@@ -547,6 +547,10 @@
         "sha256": "eeca3a6b5bbb50b9a5d2cf1154185995d83755093ce53d977bc9e869c21ba86c"
       },
       {
+        "path": "rebuild/include/kamikaze.h",
+        "sha256": "eed261078f2398f6d73eb9aaa5d55a7ec94afbaac5be619283eea9f2f6604c9d"
+      },
+      {
         "path": "rebuild/include/keyboard.h",
         "sha256": "05a93ab286d5859a0047ac2b879256e5aa08a73ac4b97a22db65c7097d7f8743"
       },
@@ -1225,12 +1229,14 @@
     "rebuild-facing",
     "rebuild-flasher",
     "rebuild-house",
+    "rebuild-kamikaze",
     "population-02",
     "population-10",
     "population-123",
     "population-15",
     "population-1596",
     "population-1597",
+    "population-16",
     "population-1621",
     "population-19",
     "population-1918",
@@ -1239,6 +1245,7 @@
     "population-2168",
     "population-22",
     "population-29",
+    "population-3656",
     "population-3722",
     "population-3772",
     "population-3817",
@@ -1257,7 +1264,8 @@
     ["rebuild-ccini", 155],
     ["rebuild-facing", 12],
     ["rebuild-flasher", 1],
-    ["rebuild-house", 312]
+    ["rebuild-house", 312],
+    ["rebuild-kamikaze", 35]
   ],
   "shards": {
     "population-02": "51b13f07c7cdc88e029eca563d9e9ce1d63bf2c00633b0b5f7a3f94a90a572d2",
@@ -1266,6 +1274,7 @@
     "population-15": "202969073ba7cd94485979b8bf4a73c9900f4015a1d00d7a491f1fe6381201f6",
     "population-1596": "51ea9dbbebaa4bd49cf2500e0e04a0f8692d5ea6da7c252af83c3c5623d1ff71",
     "population-1597": "413642e527cb39d35bd562c4684b6b92745d455e0a71d4431ffe66ac5a7510c6",
+    "population-16": "32bda855f7bd335c0f5eeefd6bd1f7feb0ddf07713cb776b15d1158c7f118d6e",
     "population-1621": "fc8d383d3da932066fae839ae6ebf86d22f5ffbc603c9cd926dc24c8b39e8c5b",
     "population-19": "6ddcd69ec63258a1bb3cb135b0f441cffbdd9bb91b49e574386de7d4eb4881db",
     "population-1918": "27683905f1b1412f56cca2ec5746e90739d36def4d2b7bcc76b883c6f75472e5",
@@ -1274,6 +1283,7 @@
     "population-2168": "be6d38c9ee3c6493c1c8d99a9397195cd17ede3360186c23aa1d2999f6226ed3",
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
     "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
+    "population-3656": "76e6ef96ab2866e9533049b5c60613ab55f382e0e4fab65e5a211bb9c46f9596",
     "population-3722": "c474dc7ad9f2ab89b56630a552546eb1057ebb4ad388e431ce4db18538535fd1",
     "population-3772": "6e59fe55255a31d606b03ecc30a4a8c31d33ddab564d6f202172f763553676b6",
     "population-3817": "dc324447fe269658b264335cf0f698d7868966c23c9ecf07be53b340297b42f1",
@@ -1287,9 +1297,10 @@
     "population-67": "0c6bf7e8d39e5e0b1cbf6f386841f5e082aaf6803a0921b3c19e7c2f214df2f7",
     "population-70": "abd6dfaa154239ad1f6be6ef71efce9caf87cba5fb8c7013412102ddd1a92606",
     "population-71": "9f6f0d6975ed1f534c9eb19eadac319b4d6da0cc818cf2de6e43de7dee2a5a50",
-    "rebuild-ccini": "e499339d07afbbb6032ac42cc5ff370f3fabff748e393b43de2fa9ce1eedbdca",
+    "rebuild-ccini": "869f1c28f018a63e24d4752bc6544d05e43b053812988e0d0e759e7231811964",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
-    "rebuild-house": "9f4524d57619adff9dd151a9f22f2277043cb31d6607d11c7d816c8edc66d86d"
+    "rebuild-house": "b93a1f66036bcaca5fadefa45a489909fc8a137a83d39011445a4cd1f27bc1ac",
+    "rebuild-kamikaze": "4933ce761b38f0362d8212019084099a452d61e58dd6d3018c4f91b7882ea03c"
   }
 }

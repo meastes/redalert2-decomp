@@ -481,3 +481,38 @@ house,004f8ec0,?Name@HouseClass@@W3AGPAGXZ,10,a,mischa85,yes,,
 house,004f8ed0,?QueryInterface@HouseClass@@WCM@AGJABU_GUID@@PAPAX@Z,10,a,mischa85,yes,,
 house,004f8ee0,?AddRef@HouseClass@@WCM@AGKXZ,10,a,mischa85,yes,,
 house,004f8ef0,?Release@HouseClass@@WCM@AGKXZ,10,a,mischa85,yes,,
+kamikaze,00531360,_$E2,40,a,mischa85,yes,,
+kamikaze,00531390,_$E5,19,a,mischa85,yes,,
+kamikaze,005313b0,_$E8,19,a,mischa85,yes,,
+kamikaze,005313d0,_$E11,19,a,mischa85,yes,,
+kamikaze,005313f0,_$E14,19,a,mischa85,yes,,
+kamikaze,00531410,_$E17,19,a,mischa85,yes,,
+kamikaze,00531430,_$E20,49,a,mischa85,yes,,
+kamikaze,00531470,_$E23,33,a,mischa85,yes,,
+kamikaze,005314a0,_$E26,44,a,mischa85,yes,,
+kamikaze,005314d0,_$E29,39,a,mischa85,yes,,
+kamikaze,00531500,_$E32,15,a,mischa85,yes,,
+kamikaze,00531510,_$E35,18,a,mischa85,yes,,
+kamikaze,00531530,_$E38,23,a,mischa85,yes,,
+kamikaze,00531550,_$E149,112,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,005315c0,_$E147,129,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,00531650,??0KamikazeTrackerClass@@QAE@XZ,79,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,005316a0,?Add@KamikazeTrackerClass@@QAEXPAVAircraftClass@@PAVAbstractClass@@@Z,288,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,00531880,?Detach@KamikazeTrackerClass@@QAEXPAVAbstractClass@@@Z,253,c,seed,edit,3,operand order of the two compares
+kamikaze,00531980,??1KamikazeTrackerClass@@QAE@XZ,94,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,005319e0,?Clear@KamikazeTrackerClass@@QAEXXZ,85,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,00531a40,?Save@KamikazeTrackerClass@@QAEJPAUIStream@@@Z,83,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,00531aa0,?Load@KamikazeTrackerClass@@QAEJPAUIStream@@@Z,215,c,seed,yes,4,written from the instructions and decompiler output; layout from the executable
+kamikaze,00531b80,?Clear@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEXXZ,42,a,mischa85,yes,,
+kamikaze,00531bb0,?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z,27,a,mischa85,yes,,
+kamikaze,00531bd0,?GetItem@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z,13,a,mischa85,yes,,
+kamikaze,00531be0,??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z,62,a,mischa85,yes,,
+kamikaze,00531c20,?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z,174,a,mischa85,yes,,
+kamikaze,00531cd0,?Clear@?$VectorClass@PAVKamikazeControl@@@@UAEXXZ,39,a,mischa85,yes,,
+kamikaze,00531d00,?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z,51,a,mischa85,yes,,
+kamikaze,00531d40,?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z,27,a,mischa85,yes,,
+kamikaze,00531d60,?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z,176,a,mischa85,yes,,
+kamikaze,00531e10,?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z,38,a,mischa85,yes,,
+kamikaze,00531e40,??_G?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,73,a,mischa85,yes,,
+kamikaze,00531e90,??_G?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,73,a,mischa85,yes,,
+kamikaze,00531ee0,??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z,74,a,mischa85,yes,,
