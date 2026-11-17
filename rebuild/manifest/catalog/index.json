@@ -2871,7 +2871,9 @@
     "rebuild-mstimer",
     "population-4449",
     "rebuild-gametime",
-    "population-3766"
+    "population-3766",
+    "rebuild-getcpu",
+    "population-3640"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2935,6 +2937,7 @@
     ["rebuild-gametime", 5],
     ["rebuild-gauge", 13],
     ["rebuild-getcd", 2],
+    ["rebuild-getcpu", 1],
     ["rebuild-grphmenu2", 6],
     ["rebuild-grphmimg", 9],
     ["rebuild-grphmitm", 12],
@@ -3136,6 +3139,7 @@
     "population-3596": "eac52d1467461b728f250f0b54a05b097023da107c372a9dacc8ecf8f9f116c1",
     "population-3624": "e93fd6f0170cfa17f678ef45e9cc0506f1360b056b7f8562b4eb469118a6114c",
     "population-3633": "32bcb8e9d879ed1094d8e8d5584c87d4d3f183dfc49a17e6880a6133b5c01b43",
+    "population-3640": "82f88242e92515770eacbcb5b323498e99366531d47e85ea6b54020be2fdde8b",
     "population-3642": "ef0ddbb91fd705acbdc7728247175409cb39805d1a6417ade31ca7f35e099860",
     "population-3643": "13fdccd3d5bd445c73c7b5d7b476b44a9847cad397dfaadff6da996fdebe4ffe",
     "population-3646": "ad0185fc2fa4e2070dc8ff7d30fa59f732b390c0172c99ee91a8ada626a0fe98",
@@ -3297,6 +3301,7 @@
     "rebuild-gametime": "e619d2eea3aa97d1f77708336c6be28994b4530b7c1ac66428c25c1efd73eb02",
     "rebuild-gauge": "598834e7a3409add1969534d84ec41c076ad19795fb3faa49ce1fb8b273cb8cd",
     "rebuild-getcd": "e6cb483e2ed5e1a8cac3b08a1ddd9dfb4ceab75981c484b8c0b521f7842deaa9",
+    "rebuild-getcpu": "81b0a3c71bd3b4f8bc3534d1b1489fec94618134ad640bc708ffdb82384b00f5",
     "rebuild-grphmenu2": "f30e74e80be0fa28a83ea761dd46b99d9a8c4d989a34aa9c304beab9775afdba",
     "rebuild-grphmimg": "c0e72bbe8a9da9b847cef98e98b82dd89cdc70c9dbcaff24a2f39b06ce116154",
     "rebuild-grphmitm": "9e3f858c5a5bdb280bdee1d1fd92ec3a91497569886e5acd2e21df8e48dc7319",

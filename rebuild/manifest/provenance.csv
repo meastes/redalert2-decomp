@@ -1039,6 +1039,7 @@ gauge,004d0700,?Set_Yellow_Limit@TriColorGaugeClass@@UAEHH@Z,34,a,mischa85,yes,,
 gauge,004d0730,?Draw_Me@TriColorGaugeClass@@UAEHH@Z,1360,a,mischa85,yes,,
 getcd,004d2940,??0GetCDClass@@QAE@XZ,194,a,mischa85,yes,,
 getcd,004d2a10,??1GetCDClass@@QAE@XZ,1,a,mischa85,yes,,
+getcpu,004d2a20,?Get_CPU_Type@@YIXAAHAA_NPADH@Z,59,a,mischa85,edit,3.000,Address-suffixed names 0; calibration not used
 grphmenu2,004df330,_$E2,23,a,mischa85,yes,,
 grphmenu2,004df350,?GM_Read_Anim_Item@@YIPAVGraphicMenuItem@@ABVWstring@@ABVINIClass@@AAVMSEngine@@AAVPoint2D@@@Z,669,a,mischa85,yes,,
 grphmenu2,004df5f0,??0GraphicMenuAnimItem@@QAE@HAAVMSEngine@@ABVPoint2D@@ABV?$TRect@H@@ABVWstring@@3H_N@Z,333,a,mischa85,yes,,
