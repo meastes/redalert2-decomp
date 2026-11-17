@@ -158,6 +158,16 @@
   "references": {}
  },
  "house": {
+  "symbol_overrides": {
+   "004e63f0": "?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N@Z",
+   "004e6950": "?Place_Object@HouseClass@@QAE_NW4RTTIType@@H_NABVCell@@@Z",
+   "004e77f0": "?MPlayer_Defeated@HouseClass@@QAEXXZ",
+   "004e9c90": "?AI_Unit@HouseClass@@AAEHXZ",
+   "004f03c0": "?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z",
+   "004f5d30": "?Add_Wall_Nodes@HouseClass@@QAE_NH@Z",
+   "004e15e0": "_$E228",
+   "004e1620": "_$E225"
+  },
   "source": "rebuild/src/house.cpp",
   "options": [
    "/O2",
@@ -166,10 +176,10 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
-   "004e1680",
-   "004f6ba0"
+   "004e13f0",
+   "004f8f00"
   ],
   "mischa85": "tibsun: functions compiled from src/house.cpp, without gaps; matched except ?AI@HouseClass@@UAEXXZ and ?Begin_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N1@Z and ?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@@Z and ?Place_Object@HouseClass@@QAE_NW4RTTIType@@ABVCell@@@Z and ?MPlayer_Defeated@HouseClass@@QAEXXZ and ?AI_Building@HouseClass@@AAEHXZ and ?AI_Unit@HouseClass@@AAEHXZ and ?Random_Cell_In_Zone@HouseClass@@QBE?AVCell@@W4ZoneType@@@Z and ?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z and ?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z and ?AI_Build_Wall@HouseClass@@QAEXXZ and ?AI_Takeover@HouseClass@@QAEXXZ and ?Update_Present_Super_Weapons@HouseClass@@QAEXXZ and ?Add_Wall_Nodes@HouseClass@@QAE_NH@Z; four placed by the gap; ?AI@HouseClass@@UAEXXZ and ?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z and ?AI_Build_Wall@HouseClass@@QAEXXZ and ?AI_Building@HouseClass@@AAEHXZ and ?AI_Takeover@HouseClass@@QAEXXZ and ?AI_Unit@HouseClass@@AAEHXZ and ?Add_Wall_Nodes@HouseClass@@QAE_NH@Z and ?Begin_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@H_N1@Z and ?MPlayer_Defeated@HouseClass@@QAEXXZ and ?Place_Object@HouseClass@@QAE_NW4RTTIType@@ABVCell@@@Z and ?Suspend_Production@HouseClass@@QAE?AW4ProdFailType@@W4RTTIType@@@Z and ?Update_Present_Super_Weapons@HouseClass@@QAEXXZ and ?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z placed at their function starts; ?Fetch_Factory@HouseClass@@QBEPAVFactoryClass@@W4RTTIType@@@Z not placed",
   "main_options": [
@@ -181,6 +191,126 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "004e13f0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1410",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1440",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1460",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1480",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e14a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e14c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e14e0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1520",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1550",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1580",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e15b0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e15c0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e15e0",
+    "body": 61,
+    "padding": 3,
+    "symbol": "_$E228",
+    "main_symbol": "_$E63",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004e1620",
+    "body": 88,
+    "padding": 8,
+    "symbol": "_$E225",
+    "main_symbol": "_$E60",
+    "main_source": "src/recovered/house.cpp"
+   },
    {
     "entry": "004e1680",
     "body": 564,
@@ -1353,7 +1483,7 @@
     "entry": "004f0e10",
     "body": 1,
     "padding": 15,
-    "symbol": "??1?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@QAE@XZ",
+    "symbol": "_$E67",
     "main_symbol": "_$E67",
     "main_source": "src/recovered/house.cpp"
    },
@@ -1361,7 +1491,7 @@
     "entry": "004f0e20",
     "body": 1,
     "padding": 15,
-    "symbol": "?DebugString@@YAXPBDZZ",
+    "symbol": "_$E66",
     "main_symbol": "_$E66",
     "main_source": "src/recovered/house.cpp"
    },
@@ -1852,12 +1982,989 @@
     "symbol": "?Fetch_Heap_ID@HouseClass@@UBEHXZ",
     "main_symbol": "?Fetch_Heap_ID@HouseClass@@UBEHXZ",
     "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6ba0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GHouseClass@@UAEPAXI@Z",
+    "main_symbol": "??_GHouseClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6bc0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Set@RGBClass@@QAEXEEE@Z",
+    "main_symbol": "?Set@RGBClass@@QAEXEEE@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6be0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?unset004f6be0",
+    "main_symbol": "??0BaseNodeClass@@QAE@HABVCell@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6c00",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6c30",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEHPBQBVBuildingTypeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAEHPBQAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6c50",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PBVBuildingTypeClass@@@@UBEPBVBuildingTypeClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6c60",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@UAngerStruct@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@UAngerStruct@@@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6c90",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHPBUAngerStruct@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHPBUAngerStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6cb0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?GetItem@?$VectorClass@UAngerStruct@@@@UBE?AUAngerStruct@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@UAngerStruct@@@@UBE?AUAngerStruct@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6cd0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@UScoutStruct@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@UScoutStruct@@@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6d00",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHPBUScoutStruct@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHPBUScoutStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6d20",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?unset004f6d20",
+    "main_symbol": "?Fetch@?$VectorClass@UScoutStruct@@@@UBE?AUScoutStruct@@H@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6d40",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVBuildChoiceClass@HouseClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "004f6d70",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEHPBQAUBuildChoiceClass@HouseClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVBuildChoiceClass@HouseClass@@@@UAEHPBQAVBuildChoiceClass@HouseClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "004f6d90",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UBEPAUBuildChoiceClass@HouseClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVBuildChoiceClass@HouseClass@@@@UBEPAVBuildChoiceClass@HouseClass@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/Fetch.cpp"
+   },
+   {
+    "entry": "004f6da0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVTeamTypeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "004f6dd0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEHPBQBVTeamTypeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVTeamTypeClass@@@@UAEHPBQAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "004f6df0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PBVTeamTypeClass@@@@UBEPBVTeamTypeClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVTeamTypeClass@@@@UBEPAVTeamTypeClass@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Fetch.cpp"
+   },
+   {
+    "entry": "004f6e00",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@_N@@UAEXXZ",
+    "main_symbol": "?get@Cleanup_4f6e00@@QAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6e30",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?ID@?$DynamicVectorClass@_N@@UAEHPB_N@Z",
+    "main_symbol": "?unknown_offset_of_004f6e30@Owner_004f6e30@seed_004f6e30@@QAEHH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6e50",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@_N@@UBE_NH@Z",
+    "main_symbol": "?Fetch@?$VectorClass@_N@@UBE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6e60",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?unset004f6e60",
+    "main_symbol": "?Clear@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Clear.cpp"
+   },
+   {
+    "entry": "004f6ea0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?unset004f6ea0",
+    "main_symbol": "?ID@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/ID_pointer.cpp"
+   },
+   {
+    "entry": "004f6ec0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?unset004f6ec0",
+    "main_symbol": "?Fetch@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UBE?AV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/Fetch.cpp"
+   },
+   {
+    "entry": "004f6ee0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$TypeList@PBVTeamTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$TypeList@PBVTeamTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6f30",
+    "body": 136,
+    "padding": 8,
+    "symbol": "?unset004f6f30",
+    "main_symbol": "??0?$DynamicVectorClass@PBVTeamTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f6fc0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?unset004f6fc0",
+    "main_symbol": "??_G?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7010",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PBVBuildingTypeClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVBuildingTypeClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7050",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PBVBuildingTypeClass@@@@UAE_NHPBQBVBuildingTypeClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVBuildingTypeClass@@@@UAE_NHPBQAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7100",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PBVBuildingTypeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVBuildingTypeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7130",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PBVBuildingTypeClass@@@@UAEHABQBVBuildingTypeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVBuildingTypeClass@@@@UAEHABQAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7170",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PBVBuildingTypeClass@@@@UAEHPBQBVBuildingTypeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVBuildingTypeClass@@@@UAEHPBQAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7190",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAE_NHPBQBVBuildingTypeClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAE_NHPBQAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7240",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEHABQBVBuildingTypeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAEHABQAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7270",
+    "body": 161,
+    "padding": 15,
+    "symbol": "?unset004f7270",
+    "main_symbol": "?Insert_After@?$DynamicVectorClass@VBaseNodeClass@@@@QAE_NABVBaseNodeClass@@H@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_BaseNodeClass/Insert_After.cpp"
+   },
+   {
+    "entry": "004f7320",
+    "body": 82,
+    "padding": 14,
+    "symbol": "??8?$VectorClass@UAngerStruct@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@UAngerStruct@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7380",
+    "body": 240,
+    "padding": 0,
+    "symbol": "?Resize@?$VectorClass@UAngerStruct@@@@UAE_NHPBUAngerStruct@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@UAngerStruct@@@@UAE_NHPBUAngerStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7470",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@UAngerStruct@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@UAngerStruct@@@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f74a0",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?ID@?$VectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z",
+    "main_symbol": "?ID@?$VectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f74f0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@UAngerStruct@@@@UAEHPBUAngerStruct@@@Z",
+    "main_symbol": "?ID@?$VectorClass@UAngerStruct@@@@UAEHPBUAngerStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7510",
+    "body": 250,
+    "padding": 6,
+    "symbol": "?Resize@?$DynamicVectorClass@UAngerStruct@@@@UAE_NHPBUAngerStruct@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@UAngerStruct@@@@UAE_NHPBUAngerStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7610",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7650",
+    "body": 84,
+    "padding": 12,
+    "symbol": "??8?$VectorClass@UScoutStruct@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@UScoutStruct@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f76b0",
+    "body": 240,
+    "padding": 0,
+    "symbol": "?Resize@?$VectorClass@UScoutStruct@@@@UAE_NHPBUScoutStruct@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@UScoutStruct@@@@UAE_NHPBUScoutStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f77a0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@UScoutStruct@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@UScoutStruct@@@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f77d0",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?ID@?$VectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z",
+    "main_symbol": "?ID@?$VectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7820",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@UScoutStruct@@@@UAEHPBUScoutStruct@@@Z",
+    "main_symbol": "?ID@?$VectorClass@UScoutStruct@@@@UAEHPBUScoutStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7840",
+    "body": 250,
+    "padding": 6,
+    "symbol": "?Resize@?$DynamicVectorClass@UScoutStruct@@@@UAE_NHPBUScoutStruct@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@UScoutStruct@@@@UAE_NHPBUScoutStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7940",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7980",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVBuildChoiceClass@HouseClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/operator_equal.cpp"
+   },
+   {
+    "entry": "004f79c0",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAE_NHPBQAUBuildChoiceClass@HouseClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVBuildChoiceClass@HouseClass@@@@UAE_NHPBQAVBuildChoiceClass@HouseClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "004f7a70",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVBuildChoiceClass@HouseClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "004f7aa0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEHABQAUBuildChoiceClass@HouseClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVBuildChoiceClass@HouseClass@@@@UAEHABQAVBuildChoiceClass@HouseClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "004f7ae0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEHPBQAUBuildChoiceClass@HouseClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVBuildChoiceClass@HouseClass@@@@UAEHPBQAVBuildChoiceClass@HouseClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "004f7b00",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAE_NHPBQAUBuildChoiceClass@HouseClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVBuildChoiceClass@HouseClass@@@@UAE_NHPBQAVBuildChoiceClass@HouseClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "004f7bb0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEHABQAUBuildChoiceClass@HouseClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVBuildChoiceClass@HouseClass@@@@UAEHABQAVBuildChoiceClass@HouseClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "004f7be0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PBVTeamTypeClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVTeamTypeClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/operator_equal.cpp"
+   },
+   {
+    "entry": "004f7c20",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PBVTeamTypeClass@@@@UAE_NHPBQBVTeamTypeClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVTeamTypeClass@@@@UAE_NHPBQAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "004f7cd0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PBVTeamTypeClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVTeamTypeClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "004f7d00",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PBVTeamTypeClass@@@@UAEHABQBVTeamTypeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVTeamTypeClass@@@@UAEHABQAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "004f7d40",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PBVTeamTypeClass@@@@UAEHPBQBVTeamTypeClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVTeamTypeClass@@@@UAEHPBQAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "004f7d60",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PBVTeamTypeClass@@@@UAE_NHPBQBVTeamTypeClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVTeamTypeClass@@@@UAE_NHPBQAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "004f7e10",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEHABQBVTeamTypeClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVTeamTypeClass@@@@UAEHABQAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "004f7e40",
+    "body": 60,
+    "padding": 4,
+    "symbol": "??8?$VectorClass@_N@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@_N@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7e80",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?Resize@?$VectorClass@_N@@UAE_NHPB_N@Z",
+    "main_symbol": "?Resize@?$VectorClass@_N@@UAE_NHPB_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7f30",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@_N@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@_N@@UAEXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7f60",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?ID@?$VectorClass@_N@@UAEHAB_N@Z",
+    "main_symbol": "?ID@?$VectorClass@_N@@UAEHAB_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7fa0",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?ID@?$VectorClass@_N@@UAEHPB_N@Z",
+    "main_symbol": "?ID@?$VectorClass@_N@@UAEHPB_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f7fc0",
+    "body": 169,
+    "padding": 7,
+    "symbol": "?Resize@?$DynamicVectorClass@_N@@UAE_NHPB_N@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@_N@@UAE_NHPB_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8070",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?ID@?$DynamicVectorClass@_N@@UAEHAB_N@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@_N@@UAEHAB_N@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f80a0",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?unset004f80a0",
+    "main_symbol": "??8?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/operator_equal.cpp"
+   },
+   {
+    "entry": "004f8100",
+    "body": 257,
+    "padding": 15,
+    "symbol": "?unset004f8100",
+    "main_symbol": "?Resize@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAE_NHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/Resize.cpp"
+   },
+   {
+    "entry": "004f8210",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?unset004f8210",
+    "main_symbol": "?Clear@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/Clear.cpp"
+   },
+   {
+    "entry": "004f8250",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?unset004f8250",
+    "main_symbol": "?ID@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHABV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/ID.cpp"
+   },
+   {
+    "entry": "004f82a0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?unset004f82a0",
+    "main_symbol": "?ID@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/ID_pointer.cpp"
+   },
+   {
+    "entry": "004f82c0",
+    "body": 285,
+    "padding": 3,
+    "symbol": "?unset004f82c0",
+    "main_symbol": "?Resize@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAE_NHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Resize.cpp"
+   },
+   {
+    "entry": "004f83e0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?unset004f83e0",
+    "main_symbol": "?unknown_empty_004f83e0@@YAXXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f83f0",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?unset004f83f0",
+    "main_symbol": "?Add@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@QAE_NABV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Add.cpp"
+   },
+   {
+    "entry": "004f8450",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?unset004f8450",
+    "main_symbol": "?ID_004f8450@Owner_004f8450@seed_004f8450@@QAEHPAH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8490",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f84e0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8530",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@UAngerStruct@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@UAngerStruct@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8580",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f85d0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@UScoutStruct@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@UScoutStruct@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8620",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8670",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f86c0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8710",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8760",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@_N@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@_N@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f87b0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@_N@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@_N@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8800",
+    "body": 84,
+    "padding": 12,
+    "symbol": "?unset004f8800",
+    "main_symbol": "??_G?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8860",
+    "body": 59,
+    "padding": 5,
+    "symbol": "?unset004f8860",
+    "main_symbol": "??_E?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@QAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f88a0",
+    "body": 84,
+    "padding": 12,
+    "symbol": "?unset004f88a0",
+    "main_symbol": "??_G?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8900",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVBuildingTypeClass@@@@QAE@HPBQAVBuildingTypeClass@@@Z",
+    "main_symbol": "?get@Storage_4f8900@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8950",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVSuperClass@@@@QAE@HPBQAVSuperClass@@@Z",
+    "main_symbol": "?get@Storage_4f8950@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f89a0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PBVBuildingTypeClass@@@@QAE@HPBQBVBuildingTypeClass@@@Z",
+    "main_symbol": "??0?$VectorClass@PBVBuildingTypeClass@@@@QAE@IPBQBVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f89f0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAUIConnectionPoint@@@@QAE@HPBQAUIConnectionPoint@@@Z",
+    "main_symbol": "?get@Storage_4f89f0@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8a40",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVTagClass@@@@QAE@HPBQAVTagClass@@@Z",
+    "main_symbol": "?get@Storage_4f8a40@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8a90",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVBuildingClass@@@@QAE@HPBQAVBuildingClass@@@Z",
+    "main_symbol": "?get@Storage_4f8a90@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8ae0",
+    "body": 147,
+    "padding": 13,
+    "symbol": "??0?$VectorClass@UAngerStruct@@@@QAE@HPBUAngerStruct@@@Z",
+    "main_symbol": "??0ArrayStorageExtension_004f8ae0@@QAE@HPAUArrayElementExtension_004f8ae0@@@Z",
+    "main_source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004f8ae0.cpp"
+   },
+   {
+    "entry": "004f8b80",
+    "body": 147,
+    "padding": 13,
+    "symbol": "??0?$VectorClass@UScoutStruct@@@@QAE@HPBUScoutStruct@@@Z",
+    "main_symbol": "??0?$VectorClass@UScoutStruct@@@@QAE@IPBUScoutStruct@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_ScoutStruct/Constructor.cpp"
+   },
+   {
+    "entry": "004f8c20",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Delete_Index@?$DynamicVectorClass@PAVHouseClass@@@@QAE_NH@Z",
+    "main_symbol": "?Delete@?$DynamicVectorClass@PAVHouseClass@@@@QAE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8c60",
+    "body": 134,
+    "padding": 10,
+    "symbol": "?Increase_Table_Size@?$IndexClass@HVCell@@@@AAE_NH@Z",
+    "main_symbol": "?Grow@?$UnknownGrowArray@UUnknownGrowElement8@@@@QAE_NH@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8cf0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?search_compfunc@?$IndexClass@HVCell@@@@CAHPBX0@Z",
+    "main_symbol": "?unknown_compare_004f8cf0@@YAHPAH0@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8d20",
+    "body": 71,
+    "padding": 9,
+    "symbol": "??0?$VectorClass@_N@@QAE@HPB_N@Z",
+    "main_symbol": "??0ArrayStorageExtension_004f8d20@@QAE@HPAE@Z",
+    "main_source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_004f8d20.cpp"
+   },
+   {
+    "entry": "004f8d70",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?unset004f8d70",
+    "main_symbol": "??0?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@QAE@IPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e20",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?QueryInterface@HouseClass@@W3AGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@HouseClass@@W3AGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e30",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?AddRef@HouseClass@@W3AGKXZ",
+    "main_symbol": "?AddRef@HouseClass@@W3AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e40",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?Release@HouseClass@@W3AGKXZ",
+    "main_symbol": "?Release@HouseClass@@W3AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e50",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?QueryInterface@HouseClass@@WCE@AGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@HouseClass@@WCE@AGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e60",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?AddRef@HouseClass@@WCE@AGKXZ",
+    "main_symbol": "?AddRef@HouseClass@@WCE@AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e70",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?Release@HouseClass@@WCE@AGKXZ",
+    "main_symbol": "?Release@HouseClass@@WCE@AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e80",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?QueryInterface@HouseClass@@WCI@AGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@HouseClass@@WCI@AGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8e90",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?AddRef@HouseClass@@WCI@AGKXZ",
+    "main_symbol": "?AddRef@HouseClass@@WCI@AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8ea0",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?Release@HouseClass@@WCI@AGKXZ",
+    "main_symbol": "?Release@HouseClass@@WCI@AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8eb0",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?ID_Number@HouseClass@@W3AGJXZ",
+    "main_symbol": "?ID_Number@HouseClass@@W3AGJXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8ec0",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?Name@HouseClass@@W3AGPAGXZ",
+    "main_symbol": "?Name@HouseClass@@W3AGPAGXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8ed0",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?QueryInterface@HouseClass@@WCM@AGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@HouseClass@@WCM@AGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8ee0",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?AddRef@HouseClass@@WCM@AGKXZ",
+    "main_symbol": "?AddRef@HouseClass@@WCM@AGKXZ",
+    "main_source": "src/recovered/house.cpp"
+   },
+   {
+    "entry": "004f8ef0",
+    "body": 10,
+    "padding": 0,
+    "symbol": "?Release@HouseClass@@WCM@AGKXZ",
+    "main_symbol": "?Release@HouseClass@@WCM@AGKXZ",
+    "main_source": "src/recovered/house.cpp"
    }
   ],
   "references": {
    "_?_thr@?1??Adjust_Threat@HouseClass@@QAEXHH@Z@4PAHA": "007d9fc4",
    "_?_val@?1??Adjust_Threat@HouseClass@@QAEXHH@Z@4PAHA": "007d9fa0",
-   "_IID_IUnknown": "007afce0"
-  }
+   "_IID_IUnknown": "007afce0",
+   "_BRIDGE_LEPTON_HEIGHT": "00a40fb0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a40f58",
+   "_CELL_LEPTON_DIAG": "00a40f18",
+   "_CELL_NONE": "00a40f10",
+   "_CELL_SLOPE_ANGLE": "00a40f40",
+   "_COORD_NONE": "00a40f48",
+   "_ISO_TILE_SIZE": "007a2c98",
+   "_LEPTONS_PER_PIXEL": "00a40fb8",
+   "_LEVEL_LEPTON_H": "00a40fc4",
+   "_ONE_RAD": "007a2ca0",
+   "_PIXELS_PER_LEPTON": "00a40fa8",
+   "_RAD_45": "00a40fa0",
+   "_RAD_60": "00a40f38",
+   "_RAD_90": "00a40ef8",
+   "_RECT_NONE": "00a40f00",
+   "_$S226": "00a40ef0"
+  },
+  "partial_ok": true
  }
 }

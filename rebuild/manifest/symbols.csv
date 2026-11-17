@@ -1,8 +1,55 @@
 symbol,address,evidence
-?CELL_NONE@@3VCell@@B,0x00A40F10,inferred: house rows 004e4f60 004e7580 004e7580 004e7580 differ only at its sites
-?COORD_NONE@@3VCoord@@B,0x00A40F48,inferred: house rows 004e8610 004e8610 004e8610 004e8640 differ only at its sites
+??0BaseNodeClass@@QAE@W4StructType@@ABVCell@@@Z,0x004F6BE0,"main: ??0BaseNodeClass@@QAE@HABVCell@@@Z (the same constructor, its first parameter typed int there)"
+??8?$VectorClass@PBVTechnoTypeClass@@@@UBE_NABV0@@Z,0x004BA0C0,slot +04 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ??8?$VectorClass@PAVTechnoTypeClass@@@@UBE_NABV0@@Z
+??_E?$DynamicVectorClass@H@@UAEPAXI@Z,0x0046CF50,slot +00 of ??_7?$DynamicVectorClass@H@@6B@ at 0079da94; main row ??_G?$DynamicVectorClass@H@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z,0x004F86C0,slot +00 of ??_7?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@6B@ at 007a2cf4; main row ??_G?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z,0x00493060,slot +00 of ??_7?$DynamicVectorClass@PAUIConnectionPoint@@@@6B@ at 0079e6a0; main row ??_G?$DynamicVectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAVAbstractClass@@@@UAEPAXI@Z,0x004CDF30,slot +00 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a177c; main row ??_G?$DynamicVectorClass@PAVAbstractClass@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBCE0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2364; main row ?get@Leaf_4dbce0@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PAVBuildingTypeClass@@@@UAEPAXI@Z,0x004DCEB0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2764; main row ?get@Leaf_4dceb0@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PAVSuperClass@@@@UAEPAXI@Z,0x004DBD80,slot +00 of ??_7?$DynamicVectorClass@PAVSuperClass@@@@6B@ at 007a2a24; main row ?get@Leaf_4dbd80@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PAVTagClass@@@@UAEPAXI@Z,0x004DBC40,slot +00 of ??_7?$DynamicVectorClass@PAVTagClass@@@@6B@ at 007a2ae4; main row ?get@Leaf_4dbc40@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z,0x004F84E0,slot +00 of ??_7?$DynamicVectorClass@PBVBuildingTypeClass@@@@6B@ at 007a2f28; main row ??_G?$DynamicVectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEPAXI@Z,0x004BA370,slot +00 of ??_7?$DynamicVectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f44; main row ?get@Leaf_4ba370@@QAEPAXI@Z
+??_E?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z,0x004F8580,slot +00 of ??_7?$DynamicVectorClass@UAngerStruct@@@@6B@ at 007a2e64; main row ??_G?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z,0x004F8620,slot +00 of ??_7?$DynamicVectorClass@UScoutStruct@@@@6B@ at 007a2e44; main row ??_G?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z,0x0042D3E0,slot +00 of ??_7?$DynamicVectorClass@VCell@@@@6B@ at 0079c5a0; main row ??_G?$DynamicVectorClass@VCell@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@_N@@UAEPAXI@Z,0x004F87B0,slot +00 of ??_7?$DynamicVectorClass@_N@@6B@ at 007a2f84; main row ??_G?$DynamicVectorClass@_N@@UAEPAXI@Z
+??_E?$TypeList@H@@UAEPAXI@Z,0x0046CDD0,slot +00 of ??_7?$TypeList@H@@6B@ at 0079d9f4; main row ??_G?$TypeList@H@@UAEPAXI@Z
+??_E?$TypeList@PBVTeamTypeClass@@@@UAEPAXI@Z,0x004F6EE0,slot +00 of ??_7?$TypeList@PBVTeamTypeClass@@@@6B@ at 007a2ec4; main row ??_G?$TypeList@PBVTeamTypeClass@@@@UAEPAXI@Z
+??_E?$VectorClass@H@@UAEPAXI@Z,0x0046DA70,slot +00 of ??_7?$VectorClass@H@@6B@ at 0079d9d4; main row ??_G?$VectorClass@H@@UAEPAXI@Z
+??_E?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z,0x004F8670,slot +00 of ??_7?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@6B@ at 007a2d14; main row ??_G?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z
+??_E?$VectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z,0x004936F0,slot +00 of ??_7?$VectorClass@PAUIConnectionPoint@@@@6B@ at 0079e660; main row ??_G?$VectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z
+??_E?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z,0x004CDF90,slot +00 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a179c; main row ??_G?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z
+??_E?$VectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBC90,slot +00 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2384; main row ?get@Leaf_4dbc90@@QAEPAXI@Z
+??_E?$VectorClass@PAVBuildingTypeClass@@@@UAEPAXI@Z,0x004DCE60,slot +00 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?get@Leaf_4dce60@@QAEPAXI@Z
+??_E?$VectorClass@PAVSuperClass@@@@UAEPAXI@Z,0x004DBD30,slot +00 of ??_7?$VectorClass@PAVSuperClass@@@@6B@ at 007a2a44; main row ?get@Leaf_4dbd30@@QAEPAXI@Z
+??_E?$VectorClass@PAVTagClass@@@@UAEPAXI@Z,0x004DBBF0,slot +00 of ??_7?$VectorClass@PAVTagClass@@@@6B@ at 007a2b04; main row ?get@Leaf_4dbbf0@@QAEPAXI@Z
+??_E?$VectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z,0x004F8490,slot +00 of ??_7?$VectorClass@PBVBuildingTypeClass@@@@6B@ at 007a2f08; main row ??_G?$VectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z
+??_E?$VectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z,0x004F8710,slot +00 of ??_7?$VectorClass@PBVTeamTypeClass@@@@6B@ at 007a2ee4; main row ??_G?$VectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z
+??_E?$VectorClass@PBVTechnoTypeClass@@@@UAEPAXI@Z,0x004BA320,slot +00 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?get@Leaf_4ba320@@QAEPAXI@Z
+??_E?$VectorClass@UAngerStruct@@@@UAEPAXI@Z,0x004F8530,slot +00 of ??_7?$VectorClass@UAngerStruct@@@@6B@ at 007a2e84; main row ??_G?$VectorClass@UAngerStruct@@@@UAEPAXI@Z
+??_E?$VectorClass@UScoutStruct@@@@UAEPAXI@Z,0x004F85D0,slot +00 of ??_7?$VectorClass@UScoutStruct@@@@6B@ at 007a2ea4; main row ??_G?$VectorClass@UScoutStruct@@@@UAEPAXI@Z
+??_E?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,0x0040B230,slot +00 of ??_7?$VectorClass@USubzoneConnectionStruct@@@@6B@ at 0079a76c; main row ?get@Leaf_40b230@@QAEPAXI@Z
+??_E?$VectorClass@VBaseNodeClass@@@@UAEPAXI@Z,0x0042D340,slot +00 of ??_7?$VectorClass@VBaseNodeClass@@@@6B@ at 0079c600; main row ??_G?$VectorClass@VBaseNodeClass@@@@UAEPAXI@Z
+??_E?$VectorClass@VCell@@@@UAEPAXI@Z,0x0042D390,slot +00 of ??_7?$VectorClass@VCell@@@@6B@ at 0079c5e0; main row ??_G?$VectorClass@VCell@@@@UAEPAXI@Z
+??_E?$VectorClass@_N@@UAEPAXI@Z,0x004F8760,slot +00 of ??_7?$VectorClass@_N@@6B@ at 007a2f64; main row ??_G?$VectorClass@_N@@UAEPAXI@Z
+??_EHouseClass@@UAEPAXI@Z,0x004F6BA0,slot +20 of ??_7HouseClass@@6BIPersistStream@@@ at 007a2de0; main row ??_GHouseClass@@UAEPAXI@Z
+?BuildChoice@HouseClass@@0V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A,0x00A40F20,inferred: house rows 004e15e0 004e15e0 004e15e0 004e15e0 differ only at its sites
+?Clear@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEXXZ,0x004BA060,slot +0c of ??_7?$DynamicVectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f44; main row ?Clear_004ba060@seed_004ba060@@YIXH@Z
+?Clear@?$VectorClass@PBVTechnoTypeClass@@@@UAEXXZ,0x004BA1B0,slot +0c of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?Clear@?$VectorClass@PAVTechnoTypeClass@@@@UAEXXZ
+?Destination_Coord@AbstractClass@@UBE?AVCoord@@PAVTechnoClass@@@Z,0x00410290,slot +4c of ??_7HouseClass@@6BIPersistStream@@@ at 007a2de0; main row ?Destination_Coord@AbstractClass@@UBE?AUCoordStruct@@PAVTechnoClass@@@Z
+?GetItem@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z,0x004D54E0,slot +18 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?Fetch@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z
+?GetItem@?$VectorClass@PBVTechnoTypeClass@@@@UBEPBVTechnoTypeClass@@H@Z,0x004BA0B0,slot +18 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?Fetch@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z
+?ID@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEHABQBVTechnoTypeClass@@@Z,0x004BA2F0,slot +10 of ??_7?$DynamicVectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f44; main row ?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z
+?ID@?$VectorClass@PAVBuildingTypeClass@@@@UAEHPBQAVBuildingTypeClass@@@Z,0x004DA0D0,slot +14 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?ID@?$VectorClass@PAVBuildingTypeClass@@@@UAEHPBQAVBuildingTypeClass@@@Z
+?ID@?$VectorClass@PBVTechnoTypeClass@@@@UAEHABQBVTechnoTypeClass@@@Z,0x004BA1E0,slot +10 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z
+?ID@?$VectorClass@PBVTechnoTypeClass@@@@UAEHPBQBVTechnoTypeClass@@@Z,0x004BA220,slot +14 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z
 ?Place_Firestorm_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PBVBuildingTypeClass@@@Z,0x0056A480,inferred: house rows 004e6950 differ only at its sites
 ?Place_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PBVBuildingTypeClass@@@Z,0x0056A660,inferred: house rows 004e6950 differ only at its sites
+?Resize@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAE_NHPBQBVTechnoTypeClass@@@Z,0x004BA240,slot +08 of ??_7?$DynamicVectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f44; main row ?Resize@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z
+?Resize@?$VectorClass@PBVTechnoTypeClass@@@@UAE_NHPBQBVTechnoTypeClass@@@Z,0x004BA100,slot +08 of ??_7?$VectorClass@PBVTechnoTypeClass@@@@6B@ at 007a0f64; main row ?Resize@?$VectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z
 ?ThumbWasActive@@3_NA,0x007D9FE8,inferred: house rows 004e77f0 004e77f0 004e77f0 differ only at its sites
+?Unknown_Virtual_0@AbstractClass@@UAEXH@Z,0x00410330,slot +00 of ??_7HouseClass@@6BINoticeSource@@@ at 007a2db4; main row ?INoticeSource_Unknown@AbstractClass@@UAGXXZ
+?Unknown_Virtual_0@AbstractClass@@UAE_NHH@Z,0x00410320,slot +00 of ??_7HouseClass@@6BINoticeSink@@@ at 007a2dbc; main row ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z
 ?Update_Diplomacy_Rows@RadarClass@@QAEXPAUHWND__@@@Z,0x00634970,inferred: house rows 004e77f0 differ only at its sites
-??0BaseNodeClass@@QAE@W4StructType@@ABVCell@@@Z,0x004F6BE0,"main: ??0BaseNodeClass@@QAE@HABVCell@@@Z (the same constructor, its first parameter typed int there)"

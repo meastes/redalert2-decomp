@@ -897,7 +897,6 @@ class HouseClass : public AbstractClass, public IHouse, public IPublicHouse, pub
 		bool Can_Add_Waypoint_To_Path(void) const;
 
 		// Factory controls.
-		FactoryClass * Fetch_Factory(RTTIType rtti) const;
 		FactoryClass * Fetch_Factory(RTTIType rtti, bool naval, int category) const; // RA2: 0x4EB580; the naval and defense factories apart
 		void Set_Production_Pending(RTTIType type, bool naval, int category); // RA2: 0x4EB620; production of the kind is pending
 		void Clear_Production_Pending(RTTIType type, bool naval, int category); // RA2: 0x4EB6D0; production of the kind is no longer pending

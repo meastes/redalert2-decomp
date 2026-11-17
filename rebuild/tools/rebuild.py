@@ -96,11 +96,16 @@ def extra_symbols():
         return {r['symbol']: int(r['address'], 16) for r in csv.DictReader(f)}
 
 
-def init_unit(unit, source=None, option_index=None):
+def init_unit(unit, source=None, option_index=None, start=None, end=None):
+    """start/end widen mischa85's module range to the unit's whole object contribution: its
+    `_$E` initializers before it and its inline/template copies after it (the original linker
+    keeps each object's code together). Symbols already assigned to a row are kept."""
     units = load_json(UNITS, {})
+    previous = {r['entry']: r for r in units.get(unit, {}).get('rows', [])}
     modules = mischa_modules()
     module = modules[unit]
-    start, end = int(module['start'], 16), int(module['end'], 16)
+    start = int(start, 16) if start else int(module['start'], 16)
+    end = int(end, 16) if end else int(module['end'], 16)
     catalog = main_catalog()
     rows = sorted((r for r in catalog['regions'] if start <= r['entry'] < end), key=lambda r: r['entry'])
     names = {a: s for s, a in mischa_names().items()}
@@ -112,14 +117,25 @@ def init_unit(unit, source=None, option_index=None):
         for r in rows:
             counts[tuple(r['options'])] = counts.get(tuple(r['options']), 0) + r['body_bytes']
         chosen = list(max(counts, key=counts.get)) if counts else OPTION_SETS[0]
+    overrides = units.get(unit, {}).get('symbol_overrides', {})
     units[unit] = dict(
-        source='rebuild/src/%s.cpp' % (source or unit), options=chosen, status='pending',
+        symbol_overrides=overrides, source='rebuild/src/%s.cpp' % (source or unit), options=chosen, status='pending',
         range=['%08x' % start, '%08x' % end], mischa85=module['category'] + ': ' + module['evidence'],
         main_options=sorted(map(list, options)),
         rows=[dict(entry='%08x' % r['entry'], body=r['body_bytes'], padding=r['padding_bytes'],
                    symbol=names.get(r['entry'], r['symbol']), main_symbol=r['symbol'],
                    main_source=r['source']) for r in rows],
-        references={})
+        references=units.get(unit, {}).get('references', {}))
+    overrides = units[unit].get('symbol_overrides', {})
+    for row in units[unit]['rows']:
+        if row['entry'] in previous:
+            row['symbol'] = previous[row['entry']]['symbol']
+        row['symbol'] = overrides.get(row['entry'], row['symbol'])
+    if previous:
+        units[unit]['options'] = units_options = load_json(UNITS, {})[unit]['options']
+        for key in ('partial_ok',):
+            if key in load_json(UNITS, {})[unit]:
+                units[unit][key] = load_json(UNITS, {})[unit][key]
     covered = sum(r['body_bytes'] + r['padding_bytes'] for r in rows)
     write_json(UNITS, units)
     print('%s: %d rows, %d of %d bytes of the module range accepted in main; options %s' % (
@@ -216,13 +232,26 @@ def resolver(unit, info):
         for name, address in catalog['population_references'].get(p, {}).items():
             own.setdefault(name, set()).add(address)
     local = {n: next(iter(a)) for n, a in own.items() if len(a) == 1}
+    # The rows of every rebuild unit bind their own symbols to their entries.
+    rows = {}
+    for other in load_json(UNITS, {}).values():
+        for row in other['rows']:
+            rows[row['symbol']] = int(row['entry'], 16)
 
     def resolve(name):
-        for table, label in ((info.get('references', {}), 'unit'), (extra, 'symbols.csv'), (local, 'main-unit'),
+        per_unit = name.startswith(('_$E', '_$S', '$T'))
+        for table, label in ((info.get('references', {}), 'unit'), (extra, 'symbols.csv'), (rows, 'rows'), (local, 'main-unit'),
                              (unique, 'main'), (mischa, 'mischa85')):
+            if per_unit and label in ('main', 'mischa85', 'symbols.csv', 'main-unit'):
+                continue    # initializer names repeat in every unit: only this unit's own bindings
             if name in table:
                 value = table[name]
                 return (int(value, 16) if isinstance(value, str) else value), label
+        # Main spells VectorClass's element accessor Fetch (TibSun's name); mischa85 GetItem.
+        if name.startswith('?GetItem@?$VectorClass@'):
+            alias = '?Fetch@' + name[len('?GetItem@'):]
+            if alias in unique:
+                return unique[alias], 'main (Fetch spelling)'
         return None, ('ambiguous in main' if name in ambiguous else 'unbound')
     return resolve
 
@@ -304,7 +333,7 @@ def learn_bindings(unit, info, inferred):
             print('  conflicting sites for %s: %s' % (name, {('%08x' % t): v for t, v in targets.items()}))
             continue
         (target, sites), = targets.items()
-        if name.startswith(PER_UNIT) or '@?' in name:
+        if name.startswith(PER_UNIT) or '@?' in name or not name.startswith('?'):   # C-named statics are per unit
             info.setdefault('references', {})[name] = '%08x' % target
         elif name not in known:
             rows.append(dict(symbol=name, address='0x%08X' % target,
@@ -330,22 +359,35 @@ def check(unit, asm=(), learn=False):
     resolve = resolver(unit, info)
     functions = {s['name']: s for s in coff._functions}
     used, results, exact_bytes, inferred = set(), [], 0, {}
+    claimed = {row['symbol'] for row in info['rows']}
     for row in info['rows']:
         entry = int(row['entry'], 16)
         name = row['symbol']
         found = name if name in functions else None
+        if found and learn and resolve(found)[1] == 'symbols.csv' and resolve(found)[0] != entry:
+            found = None    # the name belongs to another address (a vtable slot says so): learn again
         result = dict(entry=row['entry'], symbol=name, body=row['body'])
-        if found is None and learn:
+        if found is None and learn and row['body'] >= 8:     # tiny bodies (ret) match any empty function
             # The symbol whose resolved bytes equal the original body (renamed in the rebuild tree).
+            # Among byte-identical candidates (template instances share code) the name closest to
+            # main's spelling for the address wins.
+            import difflib
+            exact_names = []
             for candidate in functions:
-                if candidate in used:
+                if candidate in used or candidate in claimed:
                     continue
+                bound, label = resolve(candidate)
+                if bound is not None and bound != entry and label != 'rows':
+                    continue    # the name is another copy's (a template instance kept elsewhere)
                 try:
                     status, *_ = compare(audit, coff, candidate, entry, row['body'], row['padding'], resolve)
                 except ValueError:
                     continue
                 if status == 'exact':
-                    found = candidate; row['symbol'] = candidate; break
+                    exact_names.append(candidate)
+            if exact_names:
+                found = max(exact_names, key=lambda n: difflib.SequenceMatcher(None, n, row['main_symbol']).ratio())
+                row['symbol'] = found
         if found is None:
             result.update(status='missing')
         else:
@@ -388,6 +430,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('init'); p.add_argument('unit'); p.add_argument('--source'); p.add_argument('--options', type=int)
+    p.add_argument('--start'); p.add_argument('--end')
     p = sub.add_parser('check'); p.add_argument('unit'); p.add_argument('--asm', action='append', default=[])
     p.add_argument('--learn', action='store_true')
     p = sub.add_parser('adopt'); p.add_argument('unit'); p.add_argument('--origin', default='mischa85')
@@ -397,7 +440,7 @@ def main():
     if args.command == 'adopt':
         adopt(args.unit, args.origin, args.source_only)
     elif args.command == 'init':
-        init_unit(args.unit, args.source, args.options)
+        init_unit(args.unit, args.source, args.options, args.start, args.end)
     elif args.command == 'check':
         sys.exit(check(args.unit, args.asm, args.learn))
     elif args.command == 'catalog':

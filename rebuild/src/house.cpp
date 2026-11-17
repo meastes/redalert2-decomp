@@ -130,6 +130,8 @@
 
 #define INCLUDE_COM
 #include "always.h"
+#include "rect.h" // RA2: the empty rectangle is initialized first, then the geometry constants
+#include "geometry.h"
 
 #include "house.h"
 
@@ -1499,6 +1501,7 @@ FactoryClass *HouseClass::Factory_Producing_This(ObjectTypeClass const * object)
  *   12/27/1994 JLB : Created.                                                                 *
  *   07/17/1995 JLB : Limits EVA speaking unless the player can do something.                  *
  *=============================================================================================*/
+#ifdef RA2_NON_MATCHING // not exact: 3426 of 3544 bytes differ (mischa85 text; the old-tree body is not carried yet)
 void HouseClass::AI(void)
 {
 	//assert(Houses.ID(this) == ID);
@@ -1972,6 +1975,7 @@ void HouseClass::AI(void)
 		Map.All_To_Look();
 	}
 }
+#endif
 
 
 /***********************************************************************************************
@@ -4750,127 +4754,118 @@ int HouseClass::AI_Building(void)
 	if (ConYards.Count() == 0) return(TICKS_PER_SECOND);
 
 	BaseNodeClass * node = Base.Next_Buildable();
-
 	if (node == NULL) return(TICKS_PER_SECOND);
 
 	/*
-	 * Build some walls.
-	 */
-	if (node->Type == WALL) {
-		Base.Nodes.Delete_Index(Base.Nodes.ID(node));
-		AI_Build_Wall();
-		return(1);
-	}
-
-	/*
-	**	Always build up some base defense.
+	**	RA2: a naval node is dropped while naval buildings are not allowed, and the next taken.
 	*/
-	if (node->Type == DEFENSE || BuildingTypes[node->Type] == Rule->WallTower && node->CellID == Cell(0, 0)) {
-
-		int nodeid = Base.Nodes.ID(node);
-		DynamicVectorClass<Cell> * cells = NULL;
-		if (Base.OuterCells.Count() > 0) {
-			cells = &Base.OuterCells;
-		}
-
-		if (!AI_Build_Defense(nodeid, cells)) {
-
-			/*
-			 * A wall tower node is deleted twice, so the node that follows it goes
-			 * with it.
-			 */
-			if (node->Type == Rule->WallTower->HeapID) {
-				Base.Nodes.Delete_Index(nodeid);
-			}
-
-			/*
-			 * Remove the node from the list.
-			 */
-			Base.Nodes.Delete_Index(nodeid);
-			return(1);
-		}
-
+	if (node->Type >= 0 && BuildingTypes[node->Type]->Naval && !IsNavalBaseAllowed) {
+		Base.Nodes.Delete_Index(Base.Nodes.ID(node));
 		node = Base.Next_Buildable();
 	}
 
-	if (node == NULL || node->Type == STOP) return(TICKS_PER_SECOND);
+	if (node != NULL) {
 
-	BuildingTypeClass * b = BuildingTypes[node->Type];
+		/*
+		 * Build some walls.
+		 */
+		if (node->Type == WALL) {
+			Base.Nodes.Delete_Index(Base.Nodes.ID(node));
+			AI_Build_Wall();
+			return(1);
+		}
 
-	/*
-	**	Try to build a power plant if there is insufficient power.
-	*/
-	if (Session.Type != GAME_NORMAL && b->Drain + Drain > Power - PowerSurplus && b != Rule->BuildConst[0] && b->Drain > 0) {
+		BaseNodeClass copy = *node;
+		if (copy.Type == DEFENSE || (BuildingTypes[copy.Type] == Rule->WallTower && node->CellID == Cell(0, 0))) {
+			int nodeid = Base.Nodes.ID(node);
 
-		BuildingTypeClass const * choice;
+			/*
+			**	RA2: by the difficulty's percentage, the defense is a wall around the last building instead.
+			*/
+			if (Random_Pick(0, 99) < Rule->AIPickWallDefensePercent[Difficulty] && Add_Wall_Nodes(nodeid)) {
+				Base.Nodes.Delete_Index(Base.Nodes.ID(copy));
+				return(1);
+			}
 
-		if (stricmp(Class->IniName, "GDI") == 0) {
+			DynamicVectorClass<Cell> * cells = NULL;
+			if (Base.OuterCells.Count() > 0) {
+				cells = &Base.OuterCells;
+			}
+			if (!AI_Build_Defense(nodeid, cells)) {
 
-			bool can_build_turbine = false;
-			for (int i = 0; i < Buildings.Count(); i++) {
+				/*
+				 * A wall tower node is deleted twice, so the node that follows it goes
+				 * with it.
+				 */
+				if (node->Type == Rule->WallTower->HeapID) {
+					Base.Nodes.Delete_Index(nodeid);
+				}
 
-				BuildingClass * owned_b = Buildings[i];
-				if (owned_b->House == this) {
-					if (owned_b->Class == Rule->GDIPowerPlant && owned_b->UpgradeLevel < owned_b->Class->Upgrades) {
-						can_build_turbine = true;
-						break;
+				/*
+				 * Remove the node from the list.
+				 */
+				Base.Nodes.Delete_Index(nodeid);
+				return(1);
+			}
+		}
+
+		if (node->Type == STOP) return(TICKS_PER_SECOND);
+
+		/*
+		**	RA2: a building the power would not cover is preceded by a power plant, unless it is a
+		**	construction yard.
+		*/
+		BuildingTypeClass * b = BuildingTypes[node->Type];
+		if (Drain + b->Drain > Power - PowerSurplus) {
+			bool is_conyard = false;
+			for (int i = 0; i < Rule->BuildConst.Count(); i++) {
+				if (Rule->BuildConst[i] == b) {
+					is_conyard = true;
+					break;
+				}
+			}
+			if (!is_conyard && b->Drain > 0) {
+				BuildingTypeClass const * choice;
+				if (ActLike == 0) {
+					choice = Rule->GDIPowerPlant;
+				} else {
+					DynamicVectorClass<BuildingTypeClass const *> owned_buildings;
+					for (int i = Buildings.Count() - 1; i >= 0; i--) {
+						owned_buildings.Add((BuildingTypeClass const *)Buildings[i]);
+					}
+					if (AI_Has_Prerequisites(Rule->NodAdvancedPower, owned_buildings, owned_buildings.Count())) {
+						choice = Rule->NodAdvancedPower;
+					} else {
+						choice = Rule->NodRegularPower;
 					}
 				}
-			}
 
-			if (can_build_turbine && (Random_Pick(0, INT_MAX-1) / (double)(INT_MAX-1)) < Rule->AIUseTurbineUpgradeChance) {
-				choice = Rule->GDIPowerTurbine;
-			} else {
-				choice = Rule->GDIPowerPlant;
-			}
-
-		} else {
-
-			DynamicVectorClass<BuildingTypeClass const *> owned_buildings;
-
-			for (int i = 0; i < Buildings.Count(); i++) {
-				BuildingClass * b2 = Buildings[i];
-				if (b2->House == this) {
-					owned_buildings.Add(b2->Class);
-				}
-			}
-
-			if (AI_Has_Prerequisites(Rule->NodAdvancedPower, owned_buildings, owned_buildings.Count())) {
-				choice = Rule->NodAdvancedPower;
-			} else {
-				choice = Rule->NodRegularPower;
+				/*
+				 * Build our chosen power structure before building whatever else we're trying to build.
+				 */
+				int id = Base.Nodes.ID(node);
+				Base.Nodes.Insert_After(id - 1, BaseNodeClass(choice->HeapID, Cell(0, 0)));
+				return(1);
 			}
 		}
 
 		/*
-		 * Build our chosen power structure before building whatever else we're trying to build.
+		 * If this is a building upgrade, check that it can actually be placed where it is
+		 * scheduled to go.
 		 */
-		int id = Base.Nodes.ID(node);
-		Base.Nodes.Insert_After(id - 1, BaseNodeClass(choice->HeapID, Cell(0, 0)));
-
-		return(1);
-	}
-
-	/*
-	 * If this is a building upgrade, check that it can actually be placed where it is
-	 * scheduled to go.
-	 */
-	if (b->PowersUpToLevel <= 0 && b->PowersUpToLevel == -1 && node->CellID != CELL_NONE && b->PowersUpBuilding[0]) {
-
-		BuildingClass * existing_building = Map[node->CellID].Cell_Building();
-		BuildingTypeClass * powerup = BuildingTypes[BuildingTypeClass::From_Name(b->PowersUpBuilding)];
-
-		if (existing_building == NULL) {
-			node->CellID = Cell(0, 0);
-		} else if (existing_building->Class != powerup) {
-			node->CellID = Cell(0, 0);
-		} else if (existing_building->Class->PowersUpToLevel == -1 && existing_building->UpgradeLevel >= existing_building->Class->Upgrades || existing_building->Class->PowersUpToLevel > 0 && existing_building->UpgradeLevel > 0) {
-			node->CellID = Cell(0, 0);
+		if (b->PowersUpToLevel <= 0 && b->PowersUpToLevel == -1 && node->CellID != CELL_NONE && b->PowersUpBuilding[0]) {
+			BuildingClass * existing_building = Map[node->CellID].Cell_Building();
+			BuildingTypeClass * powerup = BuildingTypes[BuildingTypeClass::From_Name(b->PowersUpBuilding)];
+			if (existing_building == NULL) {
+				node->CellID = Cell(0, 0);
+			} else if (existing_building->Class != powerup) {
+				node->CellID = Cell(0, 0);
+			} else if ((existing_building->Class->PowersUpToLevel == -1 && existing_building->UpgradeLevel >= existing_building->Class->Upgrades) || (existing_building->Class->PowersUpToLevel > 0 && existing_building->UpgradeLevel > 0)) {
+				node->CellID = Cell(0, 0);
+			}
 		}
+		BuildStructure = (StructType)node->Type;
 	}
-
-	BuildStructure = node->Type;
-
 	return(TICKS_PER_SECOND);
 }
 
@@ -4889,6 +4884,7 @@ int HouseClass::AI_Building(void)
  * HISTORY:                                                                                    *
  *   09/29/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
+#ifdef RA2_NON_MATCHING // not exact: 17 of 1310 bytes differ (mischa85 text; the old-tree body is not carried yet)
 int HouseClass::AI_Unit(void)
 {
 	if (BuildUnit != UNIT_NONE) return(TICKS_PER_SECOND);
@@ -4993,6 +4989,7 @@ int HouseClass::AI_Unit(void)
 
 	return(TICKS_PER_SECOND);
 }
+#endif
 
 
 
@@ -8124,6 +8121,7 @@ inline int Coord_Span2(Coord const & a, Coord const & b) // RA2: the same distan
 /// <param name="func">The weight function used to rank the candidate cells; lower wins.</param>
 /// <param name="context">Extra context handed through to the weight function.</param>
 /// <returns>Returns with the cell to build upon, or Cell(0,0) if the base has no room.</returns>
+#ifdef RA2_NON_MATCHING // not exact: 803 of 2629 bytes differ (mischa85 text; the old-tree body is not carried yet)
 Cell HouseClass::Where_To_Place_Building(BuildingTypeClass * buildingtype, int (__fastcall *func)(HouseClass const &, Cell const &, int, int), int context) // RA2: the executable places ship buildings by the yard rule and uses the static offset tables of Facing_Offset
 {
 	if (buildingtype->Naval) { // RA2: a ship building (the naval yard) is placed on the water next to the construction yard
@@ -8237,6 +8235,7 @@ Cell HouseClass::Where_To_Place_Building(BuildingTypeClass * buildingtype, int (
 		return(Cell(0, 0)); // RA2: as above
 	}
 }
+#endif
 
 
 
@@ -8357,6 +8356,7 @@ void HouseClass::Calculate_Defense_Values(BuildingClass const * building, int va
 /// <param name="cells">The threat cells to defend against, or NULL to simply defend the
 /// base.</param>
 /// <returns>bool; Was a defense settled upon the node?</returns>
+#ifdef RA2_NON_MATCHING // not exact: 2633 of 3264 bytes differ (mischa85 text; the old-tree body is not carried yet)
 bool HouseClass::AI_Build_Defense(int nodeindex, DynamicVectorClass<Cell> * cells) // RA2: RA2's form
 {
 	int i; // RA2: as above
@@ -8617,6 +8617,7 @@ bool HouseClass::AI_Build_Defense(int nodeindex, DynamicVectorClass<Cell> * cell
 
 	return(success); // RA2: as above
 }
+#endif
 
 
 
@@ -8714,6 +8715,7 @@ void HouseClass::Calculate_Enemy_Predictions(void)
 /// wherever the ground will take them, setting a gate into the middle of any run long enough
 /// to need one. GDI additionally gets a share of wall towers to man the finished line.
 /// </summary>
+#ifdef RA2_NON_MATCHING // not exact: 1879 of 2405 bytes differ (mischa85 text; the old-tree body is not carried yet)
 void HouseClass::AI_Build_Wall(void) // RA2: the body follows the executable (no GDI wall defenses)
 {
 	Rect & area = Base.BaseAreaRect; // RA2: the base area is widened by one cell on every side into a local first
@@ -8832,6 +8834,7 @@ void HouseClass::AI_Build_Wall(void) // RA2: the body follows the executable (no
 	}
 	Base.BaseAreaRect = Base.LastBaseAreaRect; // RA2: as above
 }
+#endif
 
 
 
@@ -9513,6 +9516,7 @@ void HouseClass::Invalidate_Base_Node_Position(BuildingClass * building)
 /// the existing construction yard, and inserts base-defense, wall-tower and power
 /// nodes so the AI can maintain and expand the captured base.
 /// </summary>
+#ifdef RA2_NON_MATCHING // not exact: 2106 of 2731 bytes differ (mischa85 text; the old-tree body is not carried yet)
 void HouseClass::AI_Takeover(void) // RA2: the body follows the executable
 {
 	if (!Is_Human_Player()) { // RA2: as TibSun
@@ -9695,6 +9699,7 @@ void HouseClass::AI_Takeover(void) // RA2: the body follows the executable
 		}
 	}
 }
+#endif
 
 
 
@@ -10210,6 +10215,7 @@ void HouseClass::Begin_Construction(void)
 
 
 
+#ifdef RA2_NON_MATCHING // not exact: 1956 of 1399 bytes differ (mischa85 text; the old-tree body is not carried yet)
 bool HouseClass::Add_Wall_Nodes(int node) // RA2: RA2's form
 {
 	int wall = -1; // RA2: as above
@@ -10255,6 +10261,7 @@ bool HouseClass::Add_Wall_Nodes(int node) // RA2: RA2's form
 	Base.Nodes.Insert_After(index, BaseNodeClass((StructType)wall, corner + Cell(width + 1, height + 1))); // RA2: as above
 	return(true);
 }
+#endif
 
 
 
@@ -10584,51 +10591,3 @@ int HouseClass::Fetch_Heap_ID(void) const
 
 
 
-/***********************************************************************************************
- * HouseClass::Fetch_Factory -- Finds the factory associated with the object type specified.   *
- *                                                                                             *
- *    This is the counterpart to the Set_Factory function. It will return with a factory       *
- *    pointer that is associated with the object type specified.                               *
- *                                                                                             *
- * INPUT:   rtti  -- The RTTI of the object type to find the factory for.                      *
- *                                                                                             *
- * OUTPUT:  Returns with a pointer to the factory (if present) that can manufacture the        *
- *          object type specified.                                                             *
- *                                                                                             *
- * WARNINGS:   If this returns a non-NULL pointer, then the factory is probably already busy   *
- *             producing another unit of that category.                                        *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   07/09/1996 JLB : Created.                                                                 *
- *=============================================================================================*/
-FactoryClass * HouseClass::Fetch_Factory(RTTIType rtti) const // RA2: no such function; the one-argument form is TibSun's, so it sits unplaced at the end
-{
-	FactoryClass * factory;
-
-	switch (rtti) {
-		case RTTI_INFANTRY:
-		case RTTI_INFANTRYTYPE:
-			factory = InfantryFactory;
-			break;
-
-		case RTTI_UNIT:
-		case RTTI_UNITTYPE:
-			factory = UnitFactory;
-			break;
-
-		case RTTI_BUILDING:
-		case RTTI_BUILDINGTYPE:
-			factory = BuildingFactory;
-			break;
-
-		case RTTI_AIRCRAFT:
-		case RTTI_AIRCRAFTTYPE:
-			factory = AircraftFactory;
-			break;
-
-		default:
-			factory = NULL;
-			break;
-	}
-	return(factory);
-}

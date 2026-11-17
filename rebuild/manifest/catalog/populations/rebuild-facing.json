@@ -9,7 +9,19 @@
   },
   "references": {
     "?Frame@@3HA": 10751276,
-    "??B?$CDTimerClass@VFrameTimerClass@@@@QBEHXZ": 4538032
+    "??B?$CDTimerClass@VFrameTimerClass@@@@QBEHXZ": 4538032,
+    "??0FacingClass@@QAE@XZ": 4950480,
+    "??0FacingClass@@QAE@H@Z": 4950512,
+    "?Set_Desired@FacingClass@@QAE_NABVDirType@@@Z": 4950576,
+    "?Set@FacingClass@@QAE_NABVDirType@@@Z": 4950800,
+    "?Current@FacingClass@@QBE?AVDirType@@XZ": 4951008,
+    "?Desired@FacingClass@@QBE?AVDirType@@XZ": 4951168,
+    "?Is_Rotating@FacingClass@@QBE_NXZ": 4951184,
+    "?Is_Rotating_CW@FacingClass@@QBE_NXZ": 4951232,
+    "?Is_Rotating_CCW@FacingClass@@QBE_NXZ": 4951296,
+    "?Difference@FacingClass@@QAE?AVDirType@@XZ": 4951360,
+    "?Difference@FacingClass@@QAE?AVDirType@@ABV2@@Z": 4951520,
+    "?Set_ROT@FacingClass@@QAEXH@Z": 4951696
   },
   "regions": [
     {
