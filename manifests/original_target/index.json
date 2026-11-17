@@ -880,14 +880,14 @@
       },
       {
         "path": "src/shared/building_light.hpp",
-        "sha256": "654a43328fd368e587e06c29e1ae0f4dabfc14a2927c65a4e95cd7553e6fa698"
+        "sha256": "a47e59ec5e6819d4dea4103165fb2a4b5a57484fb001d36dd893a88cbdcc96db"
       },
       {
         "path": "src/shared/debug_printf.hpp",
         "sha256": "cffcd95d34b897372da5009f1963b1602124b6ee472abde85fb0c8268f3895b5"
       },
       {
-        "path": "src/shared/unknown_list_832470.hpp",
+        "path": "src/shared/unknown_object_list.hpp",
         "sha256": "94e6cacf8d4aefd45718f7a74e9e377974f1247b9426c1693fec771d5fcc6f78"
       },
       {
@@ -895,7 +895,7 @@
         "sha256": "d6ccc75fe3ff4155346438fb3e229c4f7fbb00d4c34fa7ec5d74c1d48d762357"
       },
       {
-        "path": "src/shared/unknown_base_539000.hpp",
+        "path": "src/shared/unknown_assignable_base.hpp",
         "sha256": "a553bb0b635bc9f8316e88019150e6c9ffced45e2c4ea7e4e7a7c3ebc5c067e7"
       },
       {
@@ -984,7 +984,7 @@
       },
       {
         "path": "src/shared/wave.hpp",
-        "sha256": "9c388312dbfb2592982fcf98ca7d76c00753bb80060d46ddfc2987a9e6548a40"
+        "sha256": "f114dcceb624b5989bee1fe3f3b8bafe099189262c982084d5881e2564e29caa"
       },
       {
         "path": "src/shared/plain_xlat_alpha_blitter.hpp",
@@ -2072,7 +2072,7 @@
       },
       {
         "path": "src/shared/saveload_lists.hpp",
-        "sha256": "d744b8a45121d1f76154d94147e502eea6e15cc62ac5fa5bf882f05aed56aa0a"
+        "sha256": "adad17dca8503b59e72dda1243f943a76bdfcf44caeceac51a66c5eeec87de65"
       },
       {
         "path": "src/shared/saveload_game.hpp",
@@ -14369,7 +14369,7 @@
     "population-3958": "4b7bfeee9d199f9ebb193a5e34ca29c26cfd263b36aed25ea573295344b08ca7",
     "population-3959": "366e886336b1d869822c4bf13ef625f197a93a89f91d2ecc36437b2463319cbe",
     "population-396": "3851c0ddb0dcb2a8128a880cdb32ea89456fabc68b60072e272713e7cc6acf91",
-    "population-3960": "dde0c669d3457844e656b88454c973cb6a60e52073e1dea571f3f803626e4007",
+    "population-3960": "f5593489c94b28401aa3a666ee75b8d88053cd1f25a25973feba8b1d8bfa64bc",
     "population-3961": "0846f93ef070b41242ebcc10b98c6589db2b0e585262983cfa80c2b911169e18",
     "population-3962": "a515f7fd12d790acbddddeea0bde412aae360146a49ead7fe84f6055511f6c6a",
     "population-3963": "7a9106c77f3616f4c36621ed7f19c579d3e2c147608aa29eefdbe05d3dedf379",
@@ -14675,7 +14675,7 @@
     "population-4233": "9ba7b88c1dfe39ee2dab5692f0a18d0be47a4cd51f33b4ff58a48805b0d6e146",
     "population-4234": "b2133b0e50cd8eb19124c3b98af0885af483cc7238448f5019bcf412f106a25f",
     "population-4235": "b9873aa722c5011860c192950126575bed58cbbd20948db2b5ffd7ab51cc00d4",
-    "population-4236": "2b2deae68c62816e720490a34b7a7257001a76fde694502e3831e57ea37bda0c",
+    "population-4236": "c89aa17ebf5e7309b98e57857ee37cafe71cb9ed2df55b6079a09356ff22af0d",
     "population-4237": "01b36458f8d501fece461c6713936a51f41f19f9c74f9720d0fe0e34af77a07b",
     "population-4238": "029c3875dcd28a50e248debf77ebc1f07d04857fe67ce65010d76a579f313c8a",
     "population-4239": "21a57dc7c0739855d9732ba42eb85be5938f9dbd7732d728a6641a582cb93d47",
@@ -14794,7 +14794,7 @@
     "population-4340": "cf91626a9d75886031afb780102e152ccbe8780e4cb31b9a001bcf93fc768b0b",
     "population-4341": "7c90e7e1d775870255f94bfc7232017233703fe12147281d14adc82657f2d001",
     "population-4342": "6efb4bd7f446a64db9e7e7adf9dd3cb848e9982afe9bcd9252785e3a185ec534",
-    "population-4343": "f296da2ccdb211f275a9f3d7b6d7b978102c3bd75fb73e9ad40f53a451734974",
+    "population-4343": "6ac7aef61187b81975646fef464cb61a6ea58b6418f34c3fb33ad4d0c887bb2d",
     "population-4344": "843b882dc7cad9dd7621964a0903f599eeb38d7b59d3b4d6c9ae30971f6dfdc6",
     "population-4345": "f28b82d4d8dd04d3d2e30da3ef449a05b88995984db69ebded538e8937dd2eba",
     "population-4346": "b75adef472b7fbf18f3a7352e8677efcc9c8884cdd356dc4f51f8f8cff830213",
@@ -14837,7 +14837,7 @@
     "population-438": "34f67a2f251e9a5749ea411a42479a927620335109992b0449161aaa111686cc",
     "population-4380": "2842af0aa05d6e8851a765f3d3938134f290857e8d0e6fb0dc172e83222d4cb3",
     "population-4381": "ae21de94aba9ccf072346fd46edc95926c8e3169de0e94df53f34b2c45b510b9",
-    "population-4382": "4cd3e291ebc8f08a5f3a7027c45f51905cbb25f481b2ef9fc6483bf9df559f0e",
+    "population-4382": "0d2cca91559d94023b74a485395003f0e60cffcb9b2000ca017a5e2153c7b309",
     "population-4383": "c44b234258d1271bbb46586f7a5d99c092bee9577d17bf634c3ed469b2e2e3d0",
     "population-4384": "5127ac1b17ee59a73a595388b905270b59dbadbf35bfc122fa463079e06a60ef",
     "population-4385": "0754d8f2396d973b69bc34de4a7d8d3aecb5122b1fc41d171774bed00ca75e41",
@@ -14916,7 +14916,7 @@
     "population-4450": "dbf48693bc87446ec2bd365b7d56c54e3158ad051948dde1793fb193e58b48b2",
     "population-4451": "792a8f9521d6d01dd4015dc469ad3311719651a9076ae78f8d7e00b29da5a435",
     "population-4452": "330e7c41dde6db2d3a0992220720bd7f4dcb063268abb364a7aefd854dc5b68d",
-    "population-4453": "443e1dd7b06f8aaa8ad967136f76264f98020ea3f5dd400eaa4bb0671c15f684",
+    "population-4453": "4b81279ec2e846e8e8a64640d28902ce5608a48d2ca05c0fc663a0372820c3a0",
     "population-4454": "7e13eee05596e8c9612123d2e42360dcd2ee1bcc7f4028add9fee96ac1419cdf",
     "population-4455": "8384a086c252922fb22d9abb10b8941b63886b715072c7ca81edaeb8767a57f6",
     "population-4456": "fa41015ff958c8db894552fc8b60f3ae0399fc96911bbc49afdcd928e800314f",

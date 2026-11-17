@@ -49,7 +49,9 @@ Address-named paths (lane CN2, 2026-11-16): a path is address-named when its fil
 on it carries a 6-8 digit hex address token (rename_files.ADDRESS_TOKEN), so a file inside
 header_statics/<address>/ counts like a file named <address>.cpp. The tree line below the five
 counts every tracked file under src/ that is address-named and every folder under src/ whose own
-name is, which is what a reader of the tree sees.
+name is, which is what a reader of the tree sees. Files under src/recovered/unidentified/
+(accepted sources with no evidenced name, each group's reason in its README; lane CN2) are shown
+separately: the end point allows them there and nowhere else.
 
 The five lines:
   1. Counterpart units reading as ordinary source: done = no decompiler-style token, no placeholder
@@ -104,6 +106,7 @@ LEXEME = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])
 ASM = re.compile(r'\b_?_asm\b\s*(?:\{[^}]*\}|[^\n]*)')
 COMPILER_NUMBERED = re.compile(r'^_?\$[ES]\d+$')
 HEADER_STATICS = 'src/recovered/header_statics/'
+UNIDENTIFIED = 'src/recovered/unidentified/'
 from rename_files import ADDRESS_TOKEN
 
 
@@ -385,6 +388,7 @@ def census(inputs, read, stems, file_backed_non_code=None, ra2decomp=None):
                   generated=generated, file_backed=file_backed_non_code, untyped_from_original=untyped),
         drafts=dict(count=len(inputs['drafts']), bytes=sum(int(d['bytes']) for d in inputs['drafts'])),
         address_named=dict(files=len(named_tree['files']), directories=len(named_tree['directories']),
+                           unidentified=sum(p.startswith(UNIDENTIFIED) for p in named_tree['files']),
                            file_list=named_tree['files'], directory_list=named_tree['directories']),
     )
 
@@ -419,7 +423,10 @@ def block(result):
             d['generated']),
         '5. Non-exact drafts: {:,} functions, {:,} bytes'.format(n['count'], n['bytes']),
         'Address-named paths under src/ (an address token in a file stem or a folder name): {:,} files, '
-        '{:,} directories'.format(result['address_named']['files'], result['address_named']['directories']),
+        '{:,} directories; {:,} of the files in src/recovered/unidentified/, {:,} elsewhere'.format(
+            result['address_named']['files'], result['address_named']['directories'],
+            result['address_named']['unidentified'],
+            result['address_named']['files'] - result['address_named']['unidentified']),
     ])
 
 
