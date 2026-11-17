@@ -6088,5 +6088,75 @@
    }
   ],
   "references": {}
+ },
+ "blowfish": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/blowfish.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00435580",
+   "00435690"
+  ],
+  "mischa85": "tibsun: functions compiled from src/blowfish.cpp, matched, without gaps; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00435580",
+    "body": 110,
+    "padding": 2,
+    "symbol": "??0BlowfishEngine@@QAE@XZ",
+    "main_symbol": "??0BlowfishEngine@@QAE@XZ",
+    "main_source": "src/recovered/blowfish.cpp"
+   },
+   {
+    "entry": "004355f0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "??1BlowfishEngine@@QAE@XZ",
+    "main_symbol": "??1BlowfishEngine@@QAE@XZ",
+    "main_source": "src/recovered/blowfish.cpp"
+   },
+   {
+    "entry": "00435600",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Submit_Key@BlowfishEngine@@QAEXPBXH@Z",
+    "main_symbol": "?Submit_Key@BlowfishEngine@@QAEXPBXH@Z",
+    "main_source": "src/recovered/blowfish.cpp"
+   },
+   {
+    "entry": "00435630",
+    "body": 47,
+    "padding": 1,
+    "symbol": "?Encrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+    "main_symbol": "?Encrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+    "main_source": "src/recovered/blowfish.cpp"
+   },
+   {
+    "entry": "00435660",
+    "body": 47,
+    "padding": 1,
+    "symbol": "?Decrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+    "main_symbol": "?Decrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+    "main_source": "src/recovered/blowfish.cpp"
+   }
+  ],
+  "references": {}
  }
 }
