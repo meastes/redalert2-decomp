@@ -66750,5 +66750,71 @@
   "references": {
    "_RECT_NONE": "0084e998"
   }
+ },
+ "rle": {
+  "core": [
+   "0063d150",
+   "0063d2d0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/rle.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0063d150",
+   "0063d2d0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/rle.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0063d150",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?Compress@RLEEngine@@QBEHPBXPAXH@Z",
+    "main_symbol": "?Compress@RLEEngine@@QBEHPBXPAXH@Z",
+    "main_source": "src/recovered/rle.cpp"
+   },
+   {
+    "entry": "0063d1b0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?Line_Compress@RLEEngine@@QBEHPBXPAXH@Z",
+    "main_symbol": "?Line_Compress@RLEEngine@@QBEHPBXPAXH@Z",
+    "main_source": "src/recovered/rle.cpp"
+   },
+   {
+    "entry": "0063d1f0",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?Decompress@RLEEngine@@QBEHPBXPAXH@Z",
+    "main_symbol": "?Decompress@RLEEngine@@QBEHPBXPAXH@Z",
+    "main_source": "src/recovered/rle.cpp"
+   },
+   {
+    "entry": "0063d260",
+    "body": 101,
+    "padding": 11,
+    "symbol": "?Line_Decompress@RLEEngine@@QBEHPBXPAX@Z",
+    "main_symbol": "?Line_Decompress@RLEEngine@@QBEHPBXPAX@Z",
+    "main_source": "src/recovered/rle.cpp"
+   }
+  ],
+  "references": {}
  }
 }
