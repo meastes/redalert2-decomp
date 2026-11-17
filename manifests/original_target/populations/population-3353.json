@@ -4,8 +4,8 @@
     "id": "population-3353",
     "inventory_sha256": "53ebe2c7616532f7152f650f3d518a892bf4a883ba00b4166abeac9f94f0fbd6",
     "gaps_sha256": "4e582a9109c45a1716db32b83dc3092d2f0dc5ed80df02a4a97f53dbbfed92d0",
-    "historical_population_sha256": "b55e3347040f11863a78842850038e2c924871d5c276e672a5228a289589a259",
-    "historical_acceptance_sha256": "d02f27900732bdba6fd6297df89db06723f6d27760a5ac7fcd67252f07094d8b",
+    "historical_population_sha256": "2d082b55cce987c8cfd75ab94afc3e225ccd78748c848c05f36c806c3b3be38b",
+    "historical_acceptance_sha256": "d40a3d977d6e95548b7ab6231b6ed5ed2b05bd0138b46fd0e77c17e0affdfede",
     "separate_units": true
   },
   "references": {
@@ -7128,7 +7128,8 @@
     "??_E?$DynamicVectorClass@PAVLightSourceClass@@@@UAEPAXI@Z": 5472944,
     "??_E?$DynamicVectorClass@PAVPendingCellClass@LightSourceClass@@@@UAEPAXI@Z": 5473104,
     "??_E?$DynamicVectorClass@PAVFileEntryClass@@@@UAEPAXI@Z": 5492096,
-    "??_E?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z": 5205952
+    "??_E?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z": 5205952,
+    "??_EINIClass@@UAEPAXI@Z": 5107440
   },
   "regions": [
     {
@@ -7826,7 +7827,7 @@
       "full_extent_sha256": "07ab02ce8ac356a877554193b9ae02de8cb9000d057fbe01acbf8762833a22b4",
       "relocations": [],
       "source_sha256": "67e52950abbda9246b70646a1cd0372d08ad4270adc4cf20556462afa73af6e3",
-      "source": "src/recovered/unowned/unknown_add_ref_member_0069ed20.cpp",
+      "source": "src/recovered/awaiting_join/nested_class_members/unknown_add_ref_member_0069ed20.cpp",
       "population": "population-3353",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -8023,7 +8024,7 @@
         }
       ],
       "source_sha256": "cccaf26ea936562b656a44408dd1216e6556b67b037da2a40f68939c5b569e70",
-      "source": "src/recovered/unowned/unknown_set_name_007320b0.cpp",
+      "source": "src/recovered/awaiting_join/nested_class_members/unknown_set_name_007320b0.cpp",
       "population": "population-3353",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",

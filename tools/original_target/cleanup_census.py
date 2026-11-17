@@ -51,7 +51,9 @@ header_statics/<address>/ counts like a file named <address>.cpp. The tree line 
 counts every tracked file under src/ that is address-named and every folder under src/ whose own
 name is, which is what a reader of the tree sees. Files under src/recovered/unidentified/
 (accepted sources with no evidenced name, each group's reason in its README; lane CN2) are shown
-separately: the end point allows them there and nowhere else.
+separately, and so are files under src/recovered/awaiting_join/ (accepted views with an evidenced
+name that waits on a join, a layout or a population policy; reason per group in its README): the
+end point allows address-named files in those two folders and nowhere else.
 
 The five lines:
   1. Counterpart units reading as ordinary source: done = no decompiler-style token, no placeholder
@@ -107,6 +109,7 @@ ASM = re.compile(r'\b_?_asm\b\s*(?:\{[^}]*\}|[^\n]*)')
 COMPILER_NUMBERED = re.compile(r'^_?\$[ES]\d+$')
 HEADER_STATICS = 'src/recovered/header_statics/'
 UNIDENTIFIED = 'src/recovered/unidentified/'
+AWAITING_JOIN = 'src/recovered/awaiting_join/'
 from rename_files import ADDRESS_TOKEN
 
 
@@ -389,6 +392,7 @@ def census(inputs, read, stems, file_backed_non_code=None, ra2decomp=None):
         drafts=dict(count=len(inputs['drafts']), bytes=sum(int(d['bytes']) for d in inputs['drafts'])),
         address_named=dict(files=len(named_tree['files']), directories=len(named_tree['directories']),
                            unidentified=sum(p.startswith(UNIDENTIFIED) for p in named_tree['files']),
+                           awaiting_join=sum(p.startswith(AWAITING_JOIN) for p in named_tree['files']),
                            file_list=named_tree['files'], directory_list=named_tree['directories']),
     )
 
@@ -423,10 +427,12 @@ def block(result):
             d['generated']),
         '5. Non-exact drafts: {:,} functions, {:,} bytes'.format(n['count'], n['bytes']),
         'Address-named paths under src/ (an address token in a file stem or a folder name): {:,} files, '
-        '{:,} directories; {:,} of the files in src/recovered/unidentified/, {:,} elsewhere'.format(
+        '{:,} directories; {:,} of the files in src/recovered/unidentified/, {:,} in src/recovered/awaiting_join/, '
+        '{:,} elsewhere'.format(
             result['address_named']['files'], result['address_named']['directories'],
-            result['address_named']['unidentified'],
-            result['address_named']['files'] - result['address_named']['unidentified']),
+            result['address_named']['unidentified'], result['address_named']['awaiting_join'],
+            result['address_named']['files'] - result['address_named']['unidentified']
+            - result['address_named']['awaiting_join']),
     ])
 
 
