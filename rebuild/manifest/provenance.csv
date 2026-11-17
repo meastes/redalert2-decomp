@@ -21,6 +21,10 @@ audlists,004073a0,?ListNodeNext@@YIPAUListNode@@PAU1@@Z,14,a,mischa85,yes,0.188,
 audlists,004073b0,?ListNodePrev@@YIPAUListNode@@PAU1@@Z,15,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 audlists,004073c0,?ListNodeLoopNext@@YIPAUListNode@@PAU1@@Z,17,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
 audlists,004073e0,?ListNodeLoopPrev@@YIPAUListNode@@PAU1@@Z,19,a,mischa85,yes,0.188,No address-suffixed names; calibration not used
+audtimer,00409280,?InitAudioTimer@@YIXXZ,79,a,mischa85,yes,0.750,No address-suffixed names; calibration not used
+audtimer,004092d0,?AudioGetTime@@YI_KXZ,16,a,mischa85,yes,0.750,No address-suffixed names; calibration not used
+audtimer,004092e0,?highResGetTime@@YI_KXZ,47,a,mischa85,yes,0.750,No address-suffixed names; calibration not used
+audtimer,00409310,?failsafeGetTime@@YI_KXZ,123,a,mischa85,yes,0.750,No address-suffixed names; calibration not used
 ccini,004694c0,_$E2,40,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,004694f0,_$E5,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h
 ccini,00469510,_$E8,19,a,mischa85,edit,5,header-static initializer; geometry.h before rect.h

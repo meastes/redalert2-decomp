@@ -5472,5 +5472,86 @@
    }
   ],
   "references": {}
+ },
+ "audtimer": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/audtimer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00409280",
+   "00409390"
+  ],
+  "mischa85": "source: functions compiled from src/audtimer.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00409280",
+    "body": 79,
+    "padding": 1,
+    "symbol": "?InitAudioTimer@@YIXXZ",
+    "main_symbol": "?Audio_Timer_Init@@YAXXZ",
+    "main_source": "src/recovered/audtimer.cpp"
+   },
+   {
+    "entry": "004092d0",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?AudioGetTime@@YI_KXZ",
+    "main_symbol": "?Audio_Now@@YI_JXZ",
+    "main_source": "src/recovered/audtimer.cpp"
+   },
+   {
+    "entry": "004092e0",
+    "body": 47,
+    "padding": 1,
+    "symbol": "?highResGetTime@@YI_KXZ",
+    "main_symbol": "?Audio_Counter_Clock@@YA_JXZ",
+    "main_source": "src/recovered/audtimer.cpp"
+   },
+   {
+    "entry": "00409310",
+    "body": 123,
+    "padding": 5,
+    "symbol": "?failsafeGetTime@@YI_KXZ",
+    "main_symbol": "?Audio_System_Clock@@YA_JXZ",
+    "main_source": "src/recovered/audtimer/Audio_System_Clock.cpp"
+   }
+  ],
+  "references": {
+   "__imp__QueryPerformanceFrequency@4": "0079a1cc",
+   "__alldiv": "007824d0",
+   "_timerMilliSecScale": "00831538",
+   "_timerFunc": "00831558",
+   "?highResGetTime@@YI_KXZ": "004092e0",
+   "?failsafeGetTime@@YI_KXZ": "00409310",
+   "__imp__QueryPerformanceCounter@4": "0079a1c8",
+   "_?calls@?1??failsafeGetTime@@YI_KXZ@4IC": "0083155c",
+   "_?ph@?1??failsafeGetTime@@YI_KXZ@4QAIA": "0079a754",
+   "_?pl@?1??failsafeGetTime@@YI_KXZ@4QAIA": "0079a750",
+   "__imp__timeGetTime@0": "0079a524",
+   "_?time@?1??failsafeGetTime@@YI_KXZ@4_KC": "007ccde8"
+  }
  }
 }
