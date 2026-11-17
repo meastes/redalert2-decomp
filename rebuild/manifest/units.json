@@ -66145,5 +66145,71 @@
    }
   ],
   "references": {}
+ },
+ "mstimer": {
+  "core": [
+   "005b6a00",
+   "005b6a40"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/mstimer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "005b6a00",
+   "005b6a40"
+  ],
+  "mischa85": "tibsun: functions compiled from src/mstimer.cpp, matched, without gaps; two placed by definition and alphabetical order; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "005b6a00",
+    "body": 15,
+    "padding": 1,
+    "symbol": "??0MillisecondSystemTimerClass@@QAE@XZ",
+    "main_symbol": "??0MSTimerClass@@QAE@XZ",
+    "main_source": "src/recovered/mstimer.cpp"
+   },
+   {
+    "entry": "005b6a10",
+    "body": 9,
+    "padding": 7,
+    "symbol": "??1MillisecondSystemTimerClass@@QAE@XZ",
+    "main_symbol": "??1MSTimerClass@@QAE@XZ",
+    "main_source": "src/recovered/mstimer.cpp"
+   },
+   {
+    "entry": "005b6a20",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??RMillisecondSystemTimerClass@@QBEHXZ",
+    "main_symbol": "??BMSTimerClass@@QBEJXZ",
+    "main_source": "src/recovered/mstimer.cpp"
+   },
+   {
+    "entry": "005b6a30",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??BMillisecondSystemTimerClass@@QBEHXZ",
+    "main_symbol": "??RMSTimerClass@@QBEJXZ",
+    "main_source": "src/recovered/mstimer.cpp"
+   }
+  ],
+  "references": {}
  }
 }
