@@ -6246,5 +6246,217 @@
    }
   ],
   "references": {}
+ },
+ "audchanl": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/audchanl.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00402040",
+   "00402860"
+  ],
+  "mischa85": "source: functions compiled from src/audchanl.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00402040",
+    "body": 302,
+    "padding": 2,
+    "symbol": "?audioChannelCreate@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Channel_Create@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402170",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?audioChannelDestroy@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?audioChannelDestroy@@YIXPAUUnknownComHolder_00402170@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402190",
+    "body": 137,
+    "padding": 7,
+    "symbol": "?audioChannelMakeStandard@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?get@Leaf_402190@@QAEIXZ",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402220",
+    "body": 155,
+    "padding": 5,
+    "symbol": "?audioChannelRecalcAttribs@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Update_Settings@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl/Audio_Channel_Update_Settings.cpp"
+   },
+   {
+    "entry": "004022c0",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?audioChannelNextFrame@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Next_Piece@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl/Audio_Channel_Next_Piece.cpp"
+   },
+   {
+    "entry": "00402330",
+    "body": 178,
+    "padding": 14,
+    "symbol": "?audioChannelNextSample@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Source_Ended@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl/Audio_Channel_Source_Ended.cpp"
+   },
+   {
+    "entry": "004023f0",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?audioChannelSampleDone@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Finished@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl/Audio_Channel_Finished.cpp"
+   },
+   {
+    "entry": "00402430",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?AudioChannelTaken@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?AudioChannelTaken@@YIIH@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402440",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?AudioChannelReserve@@YIXPAUAudioChannel@@H@Z",
+    "main_symbol": "?Audio_Channel_Release@@YIXPAUAudioChannel@@H@Z",
+    "main_source": "src/recovered/audchanl/Audio_Channel_Release.cpp"
+   },
+   {
+    "entry": "004024a0",
+    "body": 165,
+    "padding": 11,
+    "symbol": "?AudioChannelRelease@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Reuse@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402550",
+    "body": 96,
+    "padding": 0,
+    "symbol": "?AudioChannelDestroy@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Destroy@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "004025b0",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?AudioChannelStop@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Stop@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402600",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?AudioChannelPause@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Pause@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402650",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?AudioChannelResume@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Resume@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "004026a0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?AudioChannelLock@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Lock@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "004026b0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?AudioChannelUnlock@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Unlock@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "004026c0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?AudioChannelUse@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Set_Flag_10@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "004026f0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?AudioChannelNoUse@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Clear_Flag_10@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402720",
+    "body": 110,
+    "padding": 2,
+    "symbol": "?AudioChannelStart@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Start@@YIJPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402790",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?AudioChannelSetSample@@YIXPAUAudioChannel@@PAUAudioSample@@@Z",
+    "main_symbol": "?Audio_Channel_Set_Source@@YIXPAUAudioChannel@@PAUAudioSource@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402800",
+    "body": 72,
+    "padding": 8,
+    "symbol": "?AudioChannelSetFormat@@YIHPAUAudioChannel@@PAUAudioFormat@@@Z",
+    "main_symbol": "?Audio_Channel_Set_Format@@YIHPAUAudioChannel@@PBUAudioFormat@@@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   },
+   {
+    "entry": "00402850",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?AudioControlInit@@YIXPAUAudioControl@@@Z",
+    "main_symbol": "?AudioControlInit@@YIXH@Z",
+    "main_source": "src/recovered/audchanl.cpp"
+   }
+  ],
+  "references": {}
  }
 }
