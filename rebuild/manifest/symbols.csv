@@ -260,6 +260,8 @@ symbol,address,evidence
 ??_EAnimClass@@UAEPAXI@Z,0x00423ED0,slot +24 of ??_7AnimClass@@6BIPersistStream@@@ at 0079c080; main row ??_GAnimClass@@UAEPAXI@Z
 ??_EBSurface@@UAEPAXI@Z,0x004113D0,slot +04 of ??_7BSurface@@6B@ at 0079aef4; main row ??_GBSurface@@UAEPAXI@Z
 ??_EBlitter@@UAEPAXI@Z,0x0048C7B0,slot +04 of ??_7Blitter@@6B@ at 0079e528; main row ??_GBlitter@@UAEPAXI@Z
+??_EBlowPipe@@UAEPAXI@Z,0x0060FD70,slot +04 of ??_7BlowPipe@@6B@ at 007a819c; main row ??_GBlowPipe@@UAEPAXI@Z
+??_EBlowStraw@@UAEPAXI@Z,0x00595BF0,slot +04 of ??_7BlowStraw@@6B@ at 007a645c; main row ??_GBlowStraw@@UAEPAXI@Z
 ??_EBombClass@@UAEPAXI@Z,0x004369F0,slot +24 of ??_7BombClass@@6BIPersistStream@@@ at 0079ca04; main row ??_GBombClass@@UAEPAXI@Z
 ??_EBufferIOFileClass@@UAEPAXI@Z,0x0042FDF0,slot +04 of ??_7BufferIOFileClass@@6B@ at 0079c738; main row ??_GBufferIOFileClass@@UAEPAXI@Z
 ??_EBufferPipe@@UAEPAXI@Z,0x0049EDD0,slot +00 of ??_7BufferPipe@@6B@ at 0079ea08; main row ??_GBufferPipe@@UAEPAXI@Z
@@ -297,6 +299,8 @@ symbol,address,evidence
 ??_EInitializerBase@MultiplayerGameMode@@UAEPAXI@Z,0x005B8EC0,slot +00 of ??_7InitializerBase@MultiplayerGameMode@@6B@ at 007a72b0; main row ?MultiplayerGameMode_InitializerBase_Scalar_Deleting_Destructor_005b8ec0@Owner_005b8ec0@seed_005b8ec0@@QAEPAIE@Z
 ??_EIsometricTileTypeClass@@UAEPAXI@Z,0x0052E6B0,slot +24 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ??_GIsometricTileTypeClass@@UAEPAXI@Z
 ??_EJumpjetLocomotionClass@@UAEPAXI@Z,0x00531330,slot +24 of ??_7JumpjetLocomotionClass@@6BIPersistStream@@@ at 007a5368; main row ??_GJumpjetLocomotionClass@@UAEPAXI@Z
+??_ELCWPipe@@UAEPAXI@Z,0x00535280,slot +04 of ??_7LCWPipe@@6B@ at 007a5460; main row ??_GLCWPipe@@UAEPAXI@Z
+??_ELCWStraw@@UAEPAXI@Z,0x005354E0,slot +04 of ??_7LCWStraw@@6B@ at 007a5478; main row ??_GLCWStraw@@UAEPAXI@Z
 ??_ELZOPipe@@UAEPAXI@Z,0x0053EF60,slot +04 of ??_7LZOPipe@@6B@ at 007a58b0; main row ??_GLZOPipe@@UAEPAXI@Z
 ??_ELZOStraw@@UAEPAXI@Z,0x0053F220,slot +04 of ??_7LZOStraw@@6B@ at 007a58c8; main row ??_GLZOStraw@@UAEPAXI@Z
 ??_ELayerClass@@UAEPAXI@Z,0x0049EC80,slot +04 of ??_7LayerClass@@6B@ at 0079e864; main row ??_GLayerClass@@UAEPAXI@Z
@@ -307,6 +311,8 @@ symbol,address,evidence
 ??_EMissionClass@@UAEPAXI@Z,0x00595130,slot +24 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ??_GMissionClass@@UAEPAXI@Z
 ??_EMultiplayerGameMode@@UAEPAXI@Z,0x005B8E10,slot +00 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ??_GMultiplayerGameMode@@UAEPAXI@Z
 ??_ENullModemConnClass@@UAEPAXI@Z,0x005CDCD0,slot +04 of ??_7NullModemConnClass@@6B@ at 007a73c4; main row ??_GNullModemConnClass@@UAEPAXI@Z
+??_EPKPipe@@UAEPAXI@Z,0x0060FDD0,slot +04 of ??_7PKPipe@@6B@ at 007a8180; main row ??_GPKPipe@@UAEPAXI@Z
+??_EPKStraw@@UAEPAXI@Z,0x00610150,slot +04 of ??_7PKStraw@@6B@ at 007a81b4; main row ??_GPKStraw@@UAEPAXI@Z
 ??_EParticleClass@@UAEPAXI@Z,0x0060A7E0,slot +24 of ??_7ParticleClass@@6BIPersistStream@@@ at 007a7d58; main row ??_GParticleClass@@UAEPAXI@Z
 ??_EParticleSystemClass@@UAEPAXI@Z,0x0060D030,slot +24 of ??_7ParticleSystemClass@@6BIPersistStream@@@ at 007a7f88; main row ??_GParticleSystemClass@@UAEPAXI@Z
 ??_EPipe@@UAEPAXI@Z,0x0049EDB0,slot +04 of ??_7Pipe@@6B@ at 0079ea1c; main row ??_GPipe@@UAEPAXI@Z
