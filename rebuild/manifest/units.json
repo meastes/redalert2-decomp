@@ -5934,5 +5934,67 @@
    }
   ],
   "references": {}
+ },
+ "sha": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/sha.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00674bf0",
+   "00675000"
+  ],
+  "mischa85": "tibsun: functions compiled from src/sha.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00674bf0",
+    "body": 147,
+    "padding": 13,
+    "symbol": "?Process_Partial@SHAEngine@@AAEXAAPBXAAH@Z",
+    "main_symbol": "?Process_Partial@SHAEngine@@AAEXAAPBXAAJ@Z",
+    "main_source": "src/recovered/sha.cpp"
+   },
+   {
+    "entry": "00674c90",
+    "body": 121,
+    "padding": 7,
+    "symbol": "?Hash@SHAEngine@@QAEXPBXH@Z",
+    "main_symbol": "?Hash@SHAEngine@@QAEXPBXJ@Z",
+    "main_source": "src/recovered/sha.cpp"
+   },
+   {
+    "entry": "00674d10",
+    "body": 333,
+    "padding": 3,
+    "symbol": "?Result@SHAEngine@@QBEHPAX@Z",
+    "main_symbol": "?Result@SHAEngine@@QBEHPAX@Z",
+    "main_source": "src/recovered/sha.cpp"
+   },
+   {
+    "entry": "00674e60",
+    "body": 405,
+    "padding": 11,
+    "symbol": "?Process_Block@SHAEngine@@ABEXPBXAATSHADigest@1@@Z",
+    "main_symbol": "?Process_Block@SHAEngine@@ABEXPBXAATSHADigest@1@@Z",
+    "main_source": "src/recovered/sha.cpp"
+   }
+  ],
+  "references": {}
  }
 }
