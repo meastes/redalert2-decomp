@@ -300,8 +300,8 @@ void SpawnManagerClass::AI(void)
 				if (SpawnedNodes[index]->Status == 2) {
 					if (SpawnedNodes[index]->Unit->Class->MissileSpawn) {
 						reset = true;
-						KamikazeTracker.Add(SpawnedNodes[index]->Unit, Destination);
-						KamikazeTracker.UpdateTimer = 2;
+						Kamikazes.Add(SpawnedNodes[index]->Unit, Destination);
+						Kamikazes.UpdateTimer = 2;
 						if (SpawnedNodes[index]->IsMissile == 1) {
 							SpawnedNodes[index]->Status = 1;
 							if (SpawnType == Rule->V3Rocket.Type) {
@@ -361,14 +361,14 @@ void SpawnManagerClass::KillNodes(void)
 				SpawnedNodes[index]->Unit = NULL;
 				SpawnedNodes[index]->Timer = RegenRate;
 			} else if (status == 1) {
-				KamikazeTracker.Detach(SpawnedNodes[index]->Unit);
+				Kamikazes.Remove(SpawnedNodes[index]->Unit);
 				SpawnedNodes[index]->Status = 7;
 				SpawnedNodes[index]->Unit->Delete_Me();
 				SpawnedNodes[index]->Unit = NULL;
 				SpawnedNodes[index]->Timer = RegenRate;
 			} else {
 				SpawnedNodes[index]->Status = 7;
-				KamikazeTracker.Add(SpawnedNodes[index]->Unit, Destination);
+				Kamikazes.Add(SpawnedNodes[index]->Unit, Destination);
 				SpawnedNodes[index]->Unit = NULL;
 				SpawnedNodes[index]->Timer = RegenRate;
 			}
@@ -396,8 +396,8 @@ void SpawnManagerClass::ResetTarget(void)
 	for (int index = 0; index < SpawnedNodes.Count(); index++) {
 		SpawnControl * node = SpawnedNodes[index];
 		if (node->Status == 2 && node->Unit->Class->MissileSpawn) {
-			KamikazeTracker.Add(node->Unit, Destination);
-			KamikazeTracker.UpdateTimer = 2;
+			Kamikazes.Add(node->Unit, Destination);
+			Kamikazes.UpdateTimer = 2;
 			UnlinkPointer(SpawnedNodes[index]->Unit);
 		}
 	}

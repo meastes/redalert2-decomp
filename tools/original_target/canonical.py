@@ -579,6 +579,9 @@ def validate_includes(data, headers, name=None, sdk=None):
             if match is not None and tree.REBUILD and name and '/' in name and \
                     name.rpartition('/')[0] + '/' + spelled in headers:
                 spelled = name.rpartition('/')[0] + '/' + spelled     # beside the including header first
+            if match is not None and tree.REBUILD and spelled not in headers and \
+                    sdk_resolve(spelled, sdk_pin() if sdk is None else sdk) is not None:
+                continue    # a quoted include of a pinned system header (found through /I, as VC6 does)
             require(match is not None and spelled in headers, 'Untracked/noncanonical include dependency' +
                     (': "%s"' % match[1] if match is not None and tree.REBUILD else ''))
             includes.add(spelled)
@@ -642,7 +645,16 @@ def validate_catalog(repository, catalog, modules=True):
         # The switch is per unit (line 1 of a converted unit), never set by a shared header.
         require(re.search(r'^\s*#\s*define\s+%s\b' % SDK_SWITCH, data.decode(errors='replace'), flags=re.M) is None,
                 '%s defined in a shared header' % SDK_SWITCH)
-        require(not inline_asm_blocks(data.decode(errors='replace')), 'Inline assembly (__asm) in a shared header')
+        blocks = inline_asm_blocks(data.decode(errors='replace'))
+        if blocks and tree.REBUILD:
+            # Rebuild tree: a header adopted from the TibSun archive may keep the author's own __asm
+            # when every block is in the archive's same-named file (evidenced inline assembly).
+            archive = repository / TIBSUN_ARCHIVE / Path(name).name
+            evidence = [b for _, b in inline_asm_blocks(archive.read_text(errors='replace'))] if archive.exists() else []
+            require(all(b in evidence for _, b in blocks),
+                    'Inline assembly (__asm) in a shared header not in the TibSun archive: ' + name)
+            continue
+        require(not blocks, 'Inline assembly (__asm) in a shared header')
     ids = [p['id'] for p in catalog['populations']]
     require(len(ids) == len(set(ids)), 'Duplicate populations')
     entries, paths, orders = set(), {}, set()

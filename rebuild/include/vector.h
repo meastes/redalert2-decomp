@@ -501,6 +501,7 @@ class DynamicVectorClass : public VectorClass<T>
 		bool Add_Head(T const & object);
 		bool Insert(int index, T const & object);
 		bool Insert_After(int index, T const & object);
+		bool Insert_After(T const & object, int index); // RA2: the object-first order (its growth reads Length())
 
 		// Delete object just like this from vector.
 		bool Delete(T const & object);
@@ -785,12 +786,37 @@ bool DynamicVectorClass<T>::Insert(int index, T const & object)
 }
 
 
+/// <summary>
+/// RA2: inserts an object after the element at the index, the object given first. Unlike the
+/// index-first overload, its growth test reads the length through Length().
+/// </summary>
 template<class T>
-bool DynamicVectorClass<T>::Insert_After(int index, T const & object)
+bool DynamicVectorClass<T>::Insert_After(T const & object, int index)
 {
 	if (ActiveCount >= Length()) {
 		if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
 			if (!Resize(Length() + GrowthStep)) {
+				return(false);
+			}
+		} else {
+			return(false);
+		}
+	}
+	if (index < ActiveCount - 1) {
+		memmove(&(*this)[index + 2], &(*this)[index + 1], (ActiveCount - (index + 1)) * sizeof(T));
+	}
+	(*this)[index + 1] = object;
+	ActiveCount++;
+	return(true);
+}
+
+
+template<class T>
+bool DynamicVectorClass<T>::Insert_After(int index, T const & object)
+{
+	if (ActiveCount >= VectorMax) {
+		if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
+			if (!Resize(VectorMax + GrowthStep)) {
 
 				/*
 				**	Failure to increase the size of the vector is an error condition.

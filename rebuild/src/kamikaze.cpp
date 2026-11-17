@@ -23,10 +23,10 @@
 #include "_map.h"
 
 
-KamikazeTrackerClass KamikazeTracker;
+KamikazeClass Kamikazes;
 
 
-KamikazeTrackerClass::KamikazeTrackerClass(void)
+KamikazeClass::KamikazeClass(void)
 {
 	UpdateTimer = 100;
 }
@@ -36,7 +36,7 @@ KamikazeTrackerClass::KamikazeTrackerClass(void)
 **	Takes a missile into the tracker, aimed at the target's cell, or at the cell ahead of the
 **	missile when there is no target. A missile type that does not spawn crashes at once.
 */
-void KamikazeTrackerClass::Add(AircraftClass * missile, AbstractClass * target)
+void KamikazeClass::Add(AircraftClass * missile, AbstractClass * target)
 {
 	if (!missile->Class->MissileSpawn) {
 		missile->Crash(NULL);
@@ -60,7 +60,7 @@ void KamikazeTrackerClass::Add(AircraftClass * missile, AbstractClass * target)
 **	Every thirty frames each missile is aimed at its cell again.
 */
 #ifdef RA2_NON_MATCHING // not exact: 50 of 187 bytes differ (the null-cell branch should push its own argument)
-void KamikazeTrackerClass::AI(void)
+void KamikazeClass::Update(void)
 {
 	if (UpdateTimer != 0) return;
 	UpdateTimer = 30;
@@ -81,7 +81,7 @@ void KamikazeTrackerClass::AI(void)
 **	An object is going away: a missile leaves the tracker; a missile aimed at it is aimed at
 **	the object's cell instead.
 */
-void KamikazeTrackerClass::Detach(AbstractClass * target)
+void KamikazeClass::Remove(AbstractClass * target)
 {
 	for (int index = Nodes.Count() - 1; index >= 0; index--) {
 		KamikazeControl * node = Nodes[index];
@@ -101,7 +101,7 @@ void KamikazeTrackerClass::Detach(AbstractClass * target)
 }
 
 
-KamikazeTrackerClass::~KamikazeTrackerClass(void)
+KamikazeClass::~KamikazeClass(void)
 {
 	for (int index = Nodes.Count() - 1; index >= 0; index--) {
 		delete Nodes[index];
@@ -110,7 +110,7 @@ KamikazeTrackerClass::~KamikazeTrackerClass(void)
 }
 
 
-void KamikazeTrackerClass::Clear(void)
+void KamikazeClass::Clear(void)
 {
 	for (int index = Nodes.Count() - 1; index >= 0; index--) {
 		delete Nodes[index];
@@ -123,7 +123,7 @@ void KamikazeTrackerClass::Clear(void)
 /*
 **	The record count, then each record as it is in memory.
 */
-HRESULT KamikazeTrackerClass::Save(IStream * stream)
+HRESULT KamikazeClass::Save(IStream * stream)
 {
 	int count = Nodes.Count();
 	HRESULT hr = stream->Write(&count, sizeof(count), NULL);
@@ -140,7 +140,7 @@ HRESULT KamikazeTrackerClass::Save(IStream * stream)
 /*
 **	Reads the records Save wrote; their pointers are swizzled.
 */
-HRESULT KamikazeTrackerClass::Load(IStream * stream)
+HRESULT KamikazeClass::Load(IStream * stream)
 {
 	int count;
 	HRESULT hr = stream->Read(&count, sizeof(count), NULL);
