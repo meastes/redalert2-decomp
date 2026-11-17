@@ -84,3 +84,6 @@ __ZNK9CellClass9On_GroundEv	__ZNK9CellClass17Is_Tile_Not_WaterEv
 # FUN_004C3E30 (the main menu's Credits, init.cpp) is Show_Who_Was_Responsible (lane Y12: gamemd.exe's Do_Win 0x006859EE calls 0x004C3E30
 # after a campaign's final movie; glue/egos_native.inc).
 __Z12FUN_004C3E30v	__Z24Show_Who_Was_Responsiblev
+# Submit_Radar_Event (revent.h; TAction RADAR_EVENT, TechnoClass::Update_Radar_Position) is RadarEventClass::Create, gamemd.exe 0x0065FA70
+# (lane Y12: the tree defines it as the static member and declares the free function too).
+__Z18Submit_Radar_Event14RadarEventType4Cell	__ZN15RadarEventClass6CreateE14RadarEventType4Cell
