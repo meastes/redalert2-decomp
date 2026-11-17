@@ -837,3 +837,107 @@ int BuildingClass::Do_MISSION_DECONSTRUCTION(void)
 	}
 	return(1);
 }
+
+// ---------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y11b): BuildingClass::Drop_Debris, gamemd.exe 0x00442D90 (1,651 bytes),
+// unmatched in the YR tree (a link-closure trap whenever a building is destroyed). TibSun's text
+// (TibSun archive code/building.cpp, BuildingClass::Drop_Debris; attribution as above) with Yuri's
+// Revenge's changes read from gamemd.exe's code: a building that absorbs units or infantry (UnitAbsorb,
+// InfantryAbsorb: the bio reactor, the tank bunker) first lets out what it holds at its own position,
+// facing the building's way (each one steps the foundation list on), scattering and a computer house's set to Hunt (each
+// counted as the house's infantry again); a survivor that cannot be placed is deleted; the survivors
+// then follow TibSun's rules (a technician from a building with buildup data, an attack on the
+// destroyer unless the house can overpower it, else Move for a human house or Hunt); the scorch or crater mark is placed within half a cell of each clear cell's centre.
+// Behaviour code for the native build; never part of an exact build.
+// ---------------------------------------------------------------------------------------------
+void BuildingClass::Drop_Debris(AbstractClass * source)
+{
+	Cell cell = Get_Cell();
+	Cell const * offset = Occupy_List();
+	int odds = (WhomToRepay != NULL) ? 1 : 2;
+	if (IsCaptured) {
+		odds += 6;
+	}
+	int count = How_Many_Survivors();
+
+	if (Class->UnitAbsorb || Class->InfantryAbsorb) {
+		for (FootClass * foot = Cargo.Detach_Object(); foot != NULL; foot = Cargo.Detach_Object()) {
+			offset++;		// gamemd.exe works out a spot in the next foundation cell, then places the unit at the building's own position
+			ScenarioInit++;
+			foot->IsOnBridge = IsOnBridge;
+			Coord coord = Position;
+			coord.Z = Get_Cell_Ptr()->Center_Coord().Z;
+			bool placed = false;
+			if (!IsSurvivorless) {
+				DirType facing = PrimaryFacing.Current();
+				if (foot->Unlimbo(coord, (Dir256)((((unsigned)facing.Raw >> 7) + 1) >> 1 & 0xFF))) {
+					placed = true;
+					if (!foot->CountedAsOwnedSpecial) {
+						foot->House->CurInfantry++;
+						foot->CountedAsOwnedSpecial = true;
+					}
+					foot->Absorbed = false;
+					foot->Scatter(COORD_NONE, true, false);
+					if (!House->FUN_0050B730()) {
+						foot->QueueMission(MISSION_HUNT, false);
+					}
+				}
+			}
+			if (!placed) {
+				foot->RegisterDestruction((source != NULL && (source->AbstractFlags & 1)) ? (TechnoClass *)source : NULL);
+				foot->Delete_Me();
+			}
+			ScenarioInit--;
+		}
+	}
+
+	if (count == 0) {
+		return;
+	}
+	while (*offset != REFRESH_EOL) {
+		Cell newcell = cell + *offset++;
+		CellClass * cellptr = &Map[newcell];
+
+		if (!House->IsToDie && count > 0 && Scen->RandomNumber(0, odds) == 1) {
+			InfantryTypeClass const * type = Crew_Type();
+			InfantryClass * infantry = (type != NULL) ? new InfantryClass(type, House) : NULL;
+			if (infantry != NULL) {
+				if (HasBuildupData && infantry->Class->IsNominal) {
+					infantry->IsTechnician = true;
+				}
+				ScenarioInit++;
+				Coord newcoord(newcell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2, newcell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2 + 36, 0);
+				newcoord = Map[newcoord].Closest_Free_Spot(newcoord, false, false, false);
+				if (newcoord != COORD_NONE && infantry->Unlimbo(newcoord, DIR_N)) {
+					count--;
+					infantry->Strength = Scen->RandomNumber(5, infantry->Class->MaxStrength);
+					infantry->Scatter(COORD_NONE, true, false);
+					if (source != NULL && !House->CanOverpower(source)) {
+						infantry->QueueMission(MISSION_ATTACK, false);
+						infantry->Assign_Target(source);
+					} else if (House->FUN_0050B730()) {
+						infantry->QueueMission(MISSION_MOVE, false);
+					} else {
+						infantry->QueueMission(MISSION_HUNT, false);
+					}
+				} else {
+					delete infantry;
+				}
+				ScenarioInit--;
+			}
+		}
+
+		if (cellptr->Is_Clear_To_Move(SPEED_TRACK, true, true, -1, MZONE_NORMAL, -1, true)) {
+			Coord center = newcell.As_Coord();
+			center.Z = 0;
+			Coord spot = Coord_Scatter(center, CELL_LEPTON_W / 2, false);
+			Coord mark = spot.As_Cell().As_Coord();
+			mark.Z = 0;
+			if (Scen->RandomNumber(0, 99) < 50) {
+				SmudgeTypeClass::Scorch_The_Ground(mark, 100, 100, false);
+			} else {
+				SmudgeTypeClass::Crater_The_Ground(mark, 100, 100, false);
+			}
+		}
+	}
+}
