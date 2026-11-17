@@ -133,6 +133,7 @@ void Show_Who_Was_Responsible(void)
 		}
 	}
 
+	fprintf(stderr, "credits: %d lines\n", EgoList.Count());   // NATIVE: the run log's note
 	Theme.Stop();
 	HiddenSurface->Fill(0);
 	Update_Visible_Surface(true, HiddenSurface);

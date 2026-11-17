@@ -596,6 +596,11 @@
    "why": "OwnerDraw::ComboBoxHandler (0x00617250) and the ComboDropWin procedure FUN_0060D540 (0x0060D540), unmatched in the YR tree; native drafts from the RA2 tree's rewrite and matched twin with gamemd.exe's globals (lane Y3)."
   },
   {
+   "file": "src/ownrdraw.cpp",
+   "append": "ownrdraw_list_native.inc",
+   "why": "OwnerDraw::ListBoxHandler (0x00618D40, the campaign dialog's and the load dialog's lists) is unmatched in the YR tree; a native draft from the RA2 tree's list rewrite, drawn as the YR combo's drop list (lane Y12), appended after the combo draft whose helpers it uses."
+  },
+  {
    "file": "src/srfcache.cpp",
    "append": "srfcache_native.inc",
    "why": "SurfaceCacheClass::Draw (0x006BA3E0) and DrawMasked, unmatched in the YR tree; TibSun's text, adopted with attribution (lane Y3)."
@@ -1350,6 +1355,36 @@
    "file": "src/egos.cpp",
    "append": "egos_native.inc",
    "why": "Show_Who_Was_Responsible (0x004C3E30, the credits: the main menu's Credits and the end of a campaign) is unmatched in the YR tree; a native draft from the RA2 draft's text and gamemd.exe's code (lane Y12), appended to the egos unit."
+  },
+  {
+   "file": "hdr/progress.h",
+   "old": "void Set_Graphic_Data(char const * progbar, char const * background, int string);",
+   "new": "void Set_Graphic_Data(char const * progbar, char const * background, intptr_t string);",
+   "why": "Native: ProgressScreenClass::Set_Graphic_Data's third argument and Field74 carry the load bar's drawer (Start_Scenario passes FUN_0072B380()'s ConvertClass pointer; Draw_Bar draws through it); as int they cut the pointer to 32 bits and the campaign's load bar faulted in Draw_Shape (lane Y12). Pointer-wide here; gamemd.exe's 32-bit ints are the same width as its pointers."
+  },
+  {
+   "file": "hdr/progress.h",
+   "old": "\t\tint Field74;",
+   "new": "\t\tintptr_t Field74;",
+   "why": "Native: ProgressScreenClass::Set_Graphic_Data's third argument and Field74 carry the load bar's drawer (Start_Scenario passes FUN_0072B380()'s ConvertClass pointer; Draw_Bar draws through it); as int they cut the pointer to 32 bits and the campaign's load bar faulted in Draw_Shape (lane Y12). Pointer-wide here; gamemd.exe's 32-bit ints are the same width as its pointers."
+  },
+  {
+   "file": "src/progress.cpp",
+   "old": "void ProgressScreenClass::Set_Graphic_Data(char const * progbar, char const * background, int string)",
+   "new": "void ProgressScreenClass::Set_Graphic_Data(char const * progbar, char const * background, intptr_t string)",
+   "why": "Native: ProgressScreenClass::Set_Graphic_Data's third argument and Field74 carry the load bar's drawer (Start_Scenario passes FUN_0072B380()'s ConvertClass pointer; Draw_Bar draws through it); as int they cut the pointer to 32 bits and the campaign's load bar faulted in Draw_Shape (lane Y12). Pointer-wide here; gamemd.exe's 32-bit ints are the same width as its pointers."
+  },
+  {
+   "file": "src/scenario.cpp",
+   "old": "Progress.Set_Graphic_Data(\"SPLDBR.SHP\", NULL, FUN_0072B380());",
+   "new": "Progress.Set_Graphic_Data(\"SPLDBR.SHP\", NULL, (intptr_t)FUN_0072B380());",
+   "why": "Native: ProgressScreenClass::Set_Graphic_Data's third argument and Field74 carry the load bar's drawer (Start_Scenario passes FUN_0072B380()'s ConvertClass pointer; Draw_Bar draws through it); as int they cut the pointer to 32 bits and the campaign's load bar faulted in Draw_Shape (lane Y12). Pointer-wide here; gamemd.exe's 32-bit ints are the same width as its pointers."
+  },
+  {
+   "file": "src/scenario.cpp",
+   "old": "int __fastcall FUN_0072B380(void);",
+   "new": "class ConvertClass;\nConvertClass * FUN_0072B380(void);",
+   "why": "Native: scenario.cpp declares FUN_0072B380 (txtlabel2.cpp, the load bar's drawer) as returning int; the ConvertClass pointer it returns was cut to 32 bits before Set_Graphic_Data kept it, and the campaign's load bar faulted in Draw_Shape (lane Y12). Declared as txtlabel2.cpp defines it."
   }
  ]
 }
