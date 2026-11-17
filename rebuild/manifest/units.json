@@ -7,7 +7,7 @@
    "/G5",
    "/Gy"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004bbf00",
    "004bbf20"
@@ -42,7 +42,7 @@
    "/Gy",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004b89d0",
    "004b8eb0"
@@ -176,7 +176,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004e13f0",
    "004f8f00"
@@ -2978,7 +2978,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004694c0",
    "0046ddd0"
@@ -4372,7 +4372,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00531360",
    "00531f30"
@@ -4714,7 +4714,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "006894a0",
    "0068b130"
@@ -5236,5 +5236,67 @@
    "_RECT_NONE": "00abcfc0"
   },
   "partial_ok": true
+ },
+ "pipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/pipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0060ea60",
+   "0060eb20"
+  ],
+  "mischa85": "tibsun: functions compiled from src/pipe.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0060ea60",
+    "body": 50,
+    "padding": 14,
+    "symbol": "??1Pipe@@UAE@XZ",
+    "main_symbol": "??1Pipe@@UAE@XZ",
+    "main_source": "src/recovered/pipe.cpp"
+   },
+   {
+    "entry": "0060eaa0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Put_To@Pipe@@UAEXPAV1@@Z",
+    "main_symbol": "?Put_To@Pipe@@UAEXPAV1@@Z",
+    "main_source": "src/recovered/pipe.cpp"
+   },
+   {
+    "entry": "0060eaf0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?Put@Pipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@Pipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/pipe.cpp"
+   },
+   {
+    "entry": "0060eb10",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?Flush@Pipe@@UAEHXZ",
+    "main_symbol": "?Flush@Pipe@@UAEHXZ",
+    "main_source": "src/recovered/pipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
