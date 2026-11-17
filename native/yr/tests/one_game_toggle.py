@@ -58,7 +58,7 @@ def run(a, name, scripts, game, seconds, run_to='never'):
         paths.append(p)
     env = dict(os.environ, RA2_NATIVE_SETTINGS=os.path.join(a.work, 'settings'), RA2_GAME_EXE=a.game_exe,
                RA2_NATIVE_WINDOW_DUMP=os.path.join(work, 'shots', 'w'), RA2_NATIVE_WINDOW_DUMP_MS='1000',
-               RA2_NATIVE_IGNORE_FOCUS='1', RA2_NATIVE_DIALOG_LOG='1')
+               RA2_NATIVE_IGNORE_FOCUS='1', RA2_NATIVE_DIALOG_LOG='1', RA2_NATIVE_TEST_TOGGLE_WATCH='1')
     env.pop('RA2_GAMEMD_EXE', None)
     env.pop('RA2_NATIVE_INPUT_SCRIPT', None)
     cmd = [a.binary] + (['--game=' + game] if game else []) + [
@@ -109,6 +109,16 @@ def toggle_look(text, work, name, failures):
         m = re.match(r'^host: window dump (\d+)', line)
         if m and engine is not None:
             shots.setdefault(engine, []).append(int(m.group(1)))
+    # Every present of the screen while the toggle waits (the port's watch, RA2_NATIVE_TEST_TOGGLE_WATCH):
+    # a steady toggle changes once, its first picture; lane C23's first version, drawn after each
+    # movie frame, changed on about every other present.
+    watches = [(int(a), int(b)) for a, b in re.findall(r'^port: game toggle watch: (\d+) presents, its picture changed (\d+) times', text, re.M)]
+    for k, (presents, changes) in enumerate(watches[:2]):
+        print('%s: engine %d: toggle steady over %d presents (%d changes)' % (name, k, presents, changes))
+        if presents < 20 or changes > 2:
+            failures.append('%s: engine %d: the toggle flickers: its picture changed %d times in %d presents' % (name, k, changes, presents))
+    if len(watches) < 2:
+        failures.append('%s: the toggle watch reported %d presses (wanted 2)' % (name, len(watches)))
     for e in (0, 1):
         if e not in placed or len(shots.get(e, [])) < IDLE_DUMPS + 1:
             failures.append('%s: engine %d: no toggle placement or too few dumps around its press (%s, %s)'
