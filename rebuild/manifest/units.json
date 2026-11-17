@@ -5546,5 +5546,73 @@
    }
   ],
   "references": {}
+ },
+ "xpipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/xpipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00773730",
+   "00773840"
+  ],
+  "mischa85": "tibsun: functions compiled from src/xpipe.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00773730",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?Put@BufferPipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@BufferPipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/classes/BufferPipe/Put.cpp"
+   },
+   {
+    "entry": "00773790",
+    "body": 48,
+    "padding": 0,
+    "symbol": "??1FilePipe@@UAE@XZ",
+    "main_symbol": "??1FilePipe@@UAE@XZ",
+    "main_source": "src/recovered/xpipe.cpp"
+   },
+   {
+    "entry": "007737c0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?End@FilePipe@@UAEHXZ",
+    "main_symbol": "?End@FilePipe@@UAEHXZ",
+    "main_source": "src/recovered/xpipe.cpp"
+   },
+   {
+    "entry": "007737f0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Put@FilePipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@FilePipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/xpipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
