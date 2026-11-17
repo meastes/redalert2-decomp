@@ -558,7 +558,13 @@ def validate_includes(data, headers, name=None, sdk=None):
         elif kind.startswith('include'):
             angle = re.fullmatch(r'\s*#\s*include\s*<([^<>"\n]+)>\s*', line)
             if angle is not None and tree.REBUILD:
-                # Rebuild tree: every unit compiles with the pinned system headers after its own.
+                # Rebuild tree: every unit compiles with the pinned system headers after its own;
+                # an angle include may also name a tracked header (searched first, as /I is).
+                if angle[1].replace('\\', '/') in headers:
+                    includes.add(angle[1].replace('\\', '/'))
+                    continue
+                if switch and sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is None:
+                    continue    # inside a conditional block (a configuration the build never selects)
                 require(sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is not None,
                         'SDK include does not resolve to a pinned header: <%s>' % angle[1])
                 continue
@@ -570,6 +576,9 @@ def validate_includes(data, headers, name=None, sdk=None):
                 continue
             match = re.fullmatch(r'\s*#\s*include\s+"([^"\n]+)"\s*', line)
             spelled = match[1].replace('\\', '/') if match is not None and tree.REBUILD else match and match[1]
+            if match is not None and tree.REBUILD and name and '/' in name and \
+                    name.rpartition('/')[0] + '/' + spelled in headers:
+                spelled = name.rpartition('/')[0] + '/' + spelled     # beside the including header first
             require(match is not None and spelled in headers, 'Untracked/noncanonical include dependency' +
                     (': "%s"' % match[1] if match is not None and tree.REBUILD else ''))
             includes.add(spelled)
