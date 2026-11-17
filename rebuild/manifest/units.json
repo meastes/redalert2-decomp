@@ -6936,5 +6936,109 @@
    }
   ],
   "references": {}
+ },
+ "control": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/control.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00483410",
+   "00483590"
+  ],
+  "mischa85": "tibsun: functions compiled from src/control.cpp, matched, without gaps; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00483410",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483430",
+    "body": 66,
+    "padding": 14,
+    "symbol": "??0ControlClass@@QAE@IHHHHI_N@Z",
+    "main_symbol": "??0ControlClass@@QAE@IHHHHI_N@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483480",
+    "body": 39,
+    "padding": 9,
+    "symbol": "??0ControlClass@@QAE@ABV0@@Z",
+    "main_symbol": "??0ControlClass@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "004834b0",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?Action@ControlClass@@MAEHIAAW4KeyNumType@@@Z",
+    "main_symbol": "?Action@ControlClass@@UAEHIAAI@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483510",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?Make_Peer@ControlClass@@UAEXAAVGadgetClass@@@Z",
+    "main_symbol": "?Make_Peer@ControlClass@@UAEXAAVGadgetClass@@@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483520",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Get_ID@ControlClass@@MBEIXZ",
+    "main_symbol": "?Get_ID@ControlClass@@UBEIXZ",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483530",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?Draw_Me@ControlClass@@UAEHH@Z",
+    "main_symbol": "?Draw_Me@ControlClass@@UAEHH@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483560",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Peer_To_Peer@GadgetClass@@UAEXIAAW4KeyNumType@@AAVControlClass@@@Z",
+    "main_symbol": "?Peer_To_Peer@GadgetClass@@UAEXIAAIAAVControlClass@@@Z",
+    "main_source": "src/recovered/control.cpp"
+   },
+   {
+    "entry": "00483570",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GControlClass@@UAEPAXI@Z",
+    "main_symbol": "??_GControlClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/control.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "00851130"
+  }
  }
 }
