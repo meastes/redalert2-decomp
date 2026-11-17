@@ -2899,7 +2899,9 @@
     "population-269",
     "population-3749",
     "rebuild-alphashp",
-    "population-3423"
+    "population-3423",
+    "rebuild-quat",
+    "population-4254"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3017,6 +3019,7 @@
     ["rebuild-pkstraw", 6],
     ["rebuild-polygon", 2],
     ["rebuild-progress", 48],
+    ["rebuild-quat", 15],
     ["rebuild-random", 9],
     ["rebuild-rc-ptr-base", 5],
     ["rebuild-readline", 2],
@@ -3238,6 +3241,7 @@
     "population-4241": "6ebec826fc617ed6ad46a3e90beeff7b05e67db4bee026f08248de2b63b6a827",
     "population-4244": "f450a8f6029bace0893464f02e6cf13b8278d5b19b94439c55308a89fdea52a3",
     "population-4246": "c664606e62adf681cac0beeff7d08bb74ae2b9cc0fc30a90187719bc5b786ffb",
+    "population-4254": "6fd3080c40fe8b957061fc5cec81cf11232aaa9aad37447055f91ba5653d521b",
     "population-4272": "30c0e208a98493e673bc4ea306409c37159fecc512ce577a0b3e4b4dbc970111",
     "population-4275": "779d658eb67930075dcba3d7a60d5725bec92472ca7951d66bd4d39996d99fa4",
     "population-4277": "51de7657b1888357edd6689f934eaf0a19a33081172584007ec046bac6d84494",
@@ -3406,6 +3410,7 @@
     "rebuild-pkstraw": "f642219f78c2fd4889d0cf9653bcf8551880728df9fda5963b5ecb9b526aeca6",
     "rebuild-polygon": "cfbec028d052920a9a1ecbfe016ae7955ccfb5f556e44668c59e38c558c7adf3",
     "rebuild-progress": "abbef2dc830f3e815834d90dc238315c765f4bb654dc89bdccf714785701dcb9",
+    "rebuild-quat": "a1f50966755771c90f31007d649d683a5f8d6829d0cc801ffcc1f745ed0b3ef3",
     "rebuild-random": "28476b063c636817de15a748ce22a77db3bedf92e2761600ecd0aacd90b8f370",
     "rebuild-rc-ptr-base": "6625d1b9d8fd1be0c50487aef3073740db57769d24e9d28cc014a7648fcc0669",
     "rebuild-readline": "10eaf78077c6098a71c039542ca22ff1a75222478cb8d91631f7a89b044886fb",

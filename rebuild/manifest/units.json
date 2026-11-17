@@ -67915,5 +67915,159 @@
    "_RAD_90": "0083c5f8",
    "_RECT_NONE": "0083c600"
   }
+ },
+ "quat": {
+  "core": [
+   "00622180",
+   "00622fb0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/quat.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00622180",
+   "00622fb0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/quat.cpp, without gaps; matched except ?Make_Closest@Quaternion@@QAEAAV1@ABV1@@Z; two placed by the gap; ??0Quaternion@@QAE@MMMM@Z not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00622180",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Set@Quaternion@@QAEXMMMM@Z",
+    "main_symbol": "?Set@Quaternion@@QAEXMMMM@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "006221a0",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?Normalize@Quaternion@@QAEXXZ",
+    "main_symbol": "?Normalize@Quaternion@@QAEXXZ",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622200",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?Scale@Quaternion@@QAEXM@Z",
+    "main_symbol": "?Scale@Quaternion@@QAEXM@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622230",
+    "body": 10,
+    "padding": 6,
+    "symbol": "??AQuaternion@@QAEAAMH@Z",
+    "main_symbol": "??AQuaternion@@QAEAAMH@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622240",
+    "body": 10,
+    "padding": 6,
+    "symbol": "??AQuaternion@@QBE?BMH@Z",
+    "main_symbol": "??AQuaternion@@QBEMH@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622250",
+    "body": 59,
+    "padding": 5,
+    "symbol": "??4Quaternion@@QAE?AV0@ABV0@@Z",
+    "main_symbol": "??4Quaternion@@QAE?AV0@ABV0@@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622400",
+    "body": 367,
+    "padding": 1,
+    "symbol": "??D@YI?AVQuaternion@@ABV0@0@Z",
+    "main_symbol": "??D@YI?AVQuaternion@@ABV0@0@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622570",
+    "body": 122,
+    "padding": 6,
+    "symbol": "??K@YI?AVQuaternion@@ABV0@0@Z",
+    "main_symbol": "??K@YI?AVQuaternion@@ABV0@0@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "006225f0",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?Inverse@@YI?AVQuaternion@@ABV1@@Z",
+    "main_symbol": "?Conjugate@@YI?AVQuaternion@@ABV1@@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622640",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?Conjugate@@YI?AVQuaternion@@ABV1@@Z",
+    "main_symbol": "?Inverse@@YI?AVQuaternion@@ABV1@@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622690",
+    "body": 785,
+    "padding": 15,
+    "symbol": "?Trackball@@YI?AVQuaternion@@MMMMM@Z",
+    "main_symbol": "?Trackball@@YI?AVQuaternion@@MMMMM@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "006229b0",
+    "body": 266,
+    "padding": 6,
+    "symbol": "?Axis_To_Quat@@YI?AVQuaternion@@ABVVector3@@M@Z",
+    "main_symbol": "?Axis_To_Quat@@YI?AVQuaternion@@ABUVector3@@M@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622ac0",
+    "body": 409,
+    "padding": 7,
+    "symbol": "?Slerp@@YI?AVQuaternion@@ABV1@0M@Z",
+    "main_symbol": "?Slerp@@YI?AVQuaternion@@ABV1@0M@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622c60",
+    "body": 581,
+    "padding": 11,
+    "symbol": "?Build_Quaternion@@YI?AVQuaternion@@ABVMatrix3D@@@Z",
+    "main_symbol": "?Build_Quaternion@@YI?AVQuaternion@@ABVMatrix3D@@@Z",
+    "main_source": "src/recovered/quat.cpp"
+   },
+   {
+    "entry": "00622eb0",
+    "body": 245,
+    "padding": 11,
+    "symbol": "?Build_Matrix3D@@YI?AVMatrix3D@@ABVQuaternion@@@Z",
+    "main_symbol": "?Build_Matrix3D@@YI?AVMatrix3D@@ABVQuaternion@@@Z",
+    "main_source": "src/recovered/quat.cpp"
+   }
+  ],
+  "references": {}
  }
 }
