@@ -693,15 +693,15 @@ redraws its command bar only once the mouse passes over it.
   out), BuildingClass::Drop_Debris (glue/building_native.inc, 0x00442D90: TibSun's text with YR's
   release of absorbed units) and ParticleClass::Spark_Behavior_AI (glue/particle_native.inc,
   0x0062C6E0). Two 20-minute games (three hard opponents on map 30, one on The Alamo) reached no trap.
-* **The menus' size** (user decision 2026-11-17): Yuri's Revenge runs its shell in a separate display
-  mode, GameOptionsClass::ShellWidth x ShellHeight (800x600 from its constructor, read from no INI;
-  gamemd.exe WinMain 0x006BDB7E-0x006BDB90 passes Options+0x2C/+0x30 to Set_Video_Mode, and
-  ScenarioClass returns to it after a game, ra2-decomp src/scenario.cpp:605); Red Alert 2 runs its shell
-  at the game resolution with the 800x600 menu centred (game.exe 0x005115F0). The host now shows Yuri's
-  Revenge's menus at the game resolution's scale (glue/yr_app_hooks.cpp ra2_game_play_size), so both
-  games show the menu at its original size, centred; Menu fill's new choice Scale to fit shows the
-  800x600 menu as large as the screen holds in both games (off in the Original preset; the Enhanced
-  preset keeps Blurred backdrop). one-game-menu-backdrop checks both looks at 1024x768.
+* **The menus' size** (user rule 2026-11-17: the original by default, filling as an enhancement):
+  Yuri's Revenge runs its menus in a separate display mode, GameOptionsClass::ShellWidth x ShellHeight
+  (800x600 from its constructor, read from no INI; gamemd.exe WinMain 0x006BDB7E-0x006BDB90 passes
+  Options+0x2C/+0x30 to Set_Video_Mode, and ScenarioClass returns to it after a game, ra2-decomp
+  src/scenario.cpp:605), so its menu fills the screen; Red Alert 2 runs its menus at the game
+  resolution with the 800x600 menu centred (game.exe 0x005115F0). Both stay so by default. Menu fill's
+  new choice Scale to fit shows the 800x600 menu as large as the screen holds in both games (Red Alert
+  2's then fills as Yuri's Revenge's does; off in the Original preset; the Enhanced preset keeps Blurred
+  backdrop). one-game-menu-backdrop checks both looks at 1024x768.
 * More traps off the play paths: HouseClass::Is_Build_Limited (a second unit queued in a factory),
   MindControlBuildings and RelinquishBuildings are the tree's FUN_0050B370, FUN_0050D290 and
   FUN_0050D2D0 (data/name_aliases.tsv, from gamemd.exe's callers); the TibSun-text drafts called

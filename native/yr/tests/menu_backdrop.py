@@ -13,8 +13,8 @@ a window dump after each step settles. Checks on the backdrop region (the left p
 controls, where only the backdrop shows): on Options and Enhancements it is drawn (not black: some
 of it lit) and it is the backdrop's dark-red art, not noise (lit pixels mostly red); the main menu's
 region looks the same before and after. Then, at a 1024x768 game resolution, each game's shell
-menu is shown at the same size and place (the original look), and both fill the window with
-Menu fill = Scale to fit (see main). No trap, no fault.
+menu is shown as its original shows it (Yuri's Revenge's filling the screen, Red Alert 2's centred),
+and both fill the window with Menu fill = Scale to fit (see main). No trap, no fault.
 
   menu_backdrop.py --binary <ra2yr-native> --data-dir <game folder> --game-exe <game.exe> --work <dir>
 """
@@ -144,13 +144,12 @@ def main():
             failures.append('%s: the main menu\'s region changed after Options (%.0f%% lit, then %.0f%%)'
                             % (game, stats[0][0] * 100, stats[4][0] * 100))
     # The menus' size at a larger game resolution (1024x768 here; the phone's play size in the app; lane
-    # Y11b, user decision 2026-11-17): by default each game's 800x600 menu at the scale the game's
-    # resolution gets, centred, so both games show it alike (Red Alert 2 runs its shell at the game's
-    # resolution with the menu centred, game.exe 0x005115F0; Yuri's Revenge runs its shell in a separate
-    # 800x600 mode, GameOptionsClass::ShellWidth x ShellHeight, gamemd.exe WinMain 0x006BDB7E-0x006BDB90,
-    # which the host shows at the game resolution's scale). Menu fill = Scale to fit shows the menu as
-    # large as the window holds in both games. Measured: the menu's rectangle in the window from the host's
-    # layout line, as fractions of the window.
+    # Y11b, user rule 2026-11-17: the original by default, filling as an enhancement). By default each
+    # game as its original: Red Alert 2 runs its menus at the game resolution with the 800x600 menu
+    # centred (game.exe 0x005115F0); Yuri's Revenge runs them in a separate 800x600 display mode,
+    # GameOptionsClass::ShellWidth x ShellHeight (gamemd.exe WinMain 0x006BDB7E-0x006BDB90), so its menu
+    # fills the screen. Menu fill = Scale to fit fills the window in both games. Measured: the menu's
+    # rectangle in the window from the host's layout line, as fractions of the window.
     big = '[Video]\nScreenWidth=1024\nScreenHeight=768\nAllowHiResModes=yes\n'
     boxes = {}
     for fill in ('off', 'fit'):
@@ -172,10 +171,10 @@ def main():
         return p is not None and q is not None and all(abs(x - y) <= tol for x, y in zip(p, q))
     off_yr, off_ra2 = boxes.get(('yr', 'off')), boxes.get(('ra2', 'off'))
     fit_yr, fit_ra2 = boxes.get(('yr', 'fit')), boxes.get(('ra2', 'fit'))
-    if not near(off_yr, off_ra2):
-        failures.append('the two games\' main menus differ in size or place with the original look (%s, %s)' % (off_yr, off_ra2))
-    elif off_yr[2] - off_yr[0] > 0.9:
-        failures.append('the original look fills the window (%s); the 800x600 menu belongs at 1024x768\'s scale' % (off_yr,))
+    if off_yr is None or max(off_yr[2] - off_yr[0], off_yr[3] - off_yr[1]) < 0.95:
+        failures.append('yr: the original look (its own 800x600 shell mode) does not fill the window (%s)' % (off_yr,))
+    if not near(off_ra2, (112 / 1024.0, 84 / 768.0, 912 / 1024.0, 684 / 768.0)):
+        failures.append('ra2: the original look is not the 800x600 menu centred at 1024x768 (%s)' % (off_ra2,))
     for game, box in (('yr', fit_yr), ('ra2', fit_ra2)):
         if box is None or max(box[2] - box[0], box[3] - box[1]) < 0.95:
             failures.append('%s: Scale to fit does not fill the window (%s)' % (game, box))
