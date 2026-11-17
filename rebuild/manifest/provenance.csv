@@ -1937,6 +1937,19 @@ netdlg,005bb9d0,?Compute_Name_CRC@@YIIPAD@Z,122,a,mischa85,yes,,
 netdlg,005bba50,?Compute_Name_CRC@@YIIPBG@Z,116,a,mischa85,yes,,
 netdlg,005bbad0,?Clear_Listbox@@YIXPAVListClass@@@Z,74,a,mischa85,yes,,
 obscure,005d8390,?Obfuscate@@YIHPBD@Z,578,a,mischa85,yes,,
+packet,00602a60,??1PacketClass@@QAE@XZ,41,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602a90,?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z,16,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602aa0,??0PacketClass@@QAE@PAD@Z,270,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602bb0,?Create_Comms_Packet@PacketClass@@QAEPADAAH@Z,278,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602cd0,?Find_Field@PacketClass@@QAEPAVFieldClass@@PBD@Z,50,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602d10,?Get_Field@PacketClass@@QAE_NPBDAAD@Z,75,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602d60,?Get_Field@PacketClass@@QAE_NPBDAAE@Z,75,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602db0,?Get_Field@PacketClass@@QAE_NPBDAAF@Z,77,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602e00,?Get_Field@PacketClass@@QAE_NPBDAAG@Z,77,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602e50,?Get_Field@PacketClass@@QAE_NPBDAAH@Z,75,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602ea0,?Get_Field@PacketClass@@QAE_NPBDPAD@Z,98,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602f10,?Get_Field@PacketClass@@QAE_NPBDAAI@Z,75,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+packet,00602f60,?Get_Field@PacketClass@@QAE_NPBDPAXAAH@Z,111,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
 phoneed,0060d780,_$E2,23,a,mischa85,yes,,
 phoneed,0060d7a0,_$E5,40,a,mischa85,yes,,
 phoneed,0060d7d0,_$E8,19,a,mischa85,yes,,

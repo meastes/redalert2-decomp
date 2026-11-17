@@ -66398,5 +66398,143 @@
     "note": "Not attempted: original/reference body requires inline assembly, forbidden by rebuild worker rule 3; retained outside delivery in read-only references"
    }
   ]
+ },
+ "packet": {
+  "core": [
+   "00602a60",
+   "00602fd0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/packet.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00602a60",
+   "00602fd0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/packet.cpp, matched, without gaps; six placed by definition order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00602a60",
+    "body": 41,
+    "padding": 7,
+    "symbol": "??1PacketClass@@QAE@XZ",
+    "main_symbol": "??1PacketClass@@QAE@XZ",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602a90",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
+    "main_symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602aa0",
+    "body": 270,
+    "padding": 2,
+    "symbol": "??0PacketClass@@QAE@PAD@Z",
+    "main_symbol": "??0PacketClass@@QAE@PAD@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602bb0",
+    "body": 278,
+    "padding": 10,
+    "symbol": "?Create_Comms_Packet@PacketClass@@QAEPADAAH@Z",
+    "main_symbol": "?Create_Comms_Packet@PacketClass@@QAEPADAAH@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602cd0",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?Find_Field@PacketClass@@QAEPAVFieldClass@@PBD@Z",
+    "main_symbol": "?Find_Field@PacketClass@@QAEPAVFieldClass@@PBD@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602d10",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDAAD@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDAAD@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602d60",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDAAE@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDAAE@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602db0",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDAAF@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDAAF@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602e00",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDAAG@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDAAG@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602e50",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDAAH@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDAAH@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602ea0",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDPAD@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDPAD@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602f10",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDAAI@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDAAI@Z",
+    "main_source": "src/recovered/packet.cpp"
+   },
+   {
+    "entry": "00602f60",
+    "body": 111,
+    "padding": 1,
+    "symbol": "?Get_Field@PacketClass@@QAE_NPBDPAXAAH@Z",
+    "main_symbol": "?Get_Field@PacketClass@@QAE_NPBDPAXAAH@Z",
+    "main_source": "src/recovered/packet.cpp"
+   }
+  ],
+  "references": {}
  }
 }
