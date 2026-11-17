@@ -6030,5 +6030,75 @@
     "note": "Seed/layout only; byte layout and register lifetimes differ; calibration not used"
    }
   ]
+ },
+ "vqalib_unvq": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_unvq.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0077cbd0",
+   "0077d940"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_unvq.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0077cbd0",
+    "body": 918,
+    "padding": 10,
+    "symbol": "?UnVQ2_C1_4x4@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C1_4x4@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvq.cpp"
+   },
+   {
+    "entry": "0077cf70",
+    "body": 326,
+    "padding": 10,
+    "symbol": "?UnVQ1_C4_4x4@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ1_C4_4x4@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvq.cpp"
+   },
+   {
+    "entry": "0077d0c0",
+    "body": 929,
+    "padding": 15,
+    "symbol": "?UnVQ2_C4_4x4@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C4_4x4@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvq.cpp"
+   },
+   {
+    "entry": "0077d470",
+    "body": 317,
+    "padding": 3,
+    "symbol": "?UnVQ1_C4_4x2@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ1_C4_4x2@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvq.cpp"
+   },
+   {
+    "entry": "0077d5b0",
+    "body": 901,
+    "padding": 11,
+    "symbol": "?UnVQ2_C4_4x2@@YAXPAE00KKK@Z",
+    "main_symbol": "?UnVQ2_C4_4x2@@YAXPAE00KKK@Z",
+    "main_source": "src/recovered/vqalib_unvq.cpp"
+   }
+  ],
+  "references": {}
  }
 }
