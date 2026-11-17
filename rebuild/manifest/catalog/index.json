@@ -540,7 +540,7 @@
       },
       {
         "path": "rebuild/include/isun.h",
-        "sha256": "b12ce5ae72afa3a50c48c262aaa655f3fafd14a3a1f5219f555fa0b7b467ef91"
+        "sha256": "ee04cf04d6f21111ea8896632420e54407bea8b1343b9ca3441a4ec789aa7a25"
       },
       {
         "path": "rebuild/include/iswizzle.h",
@@ -548,7 +548,7 @@
       },
       {
         "path": "rebuild/include/kamikaze.h",
-        "sha256": "eed261078f2398f6d73eb9aaa5d55a7ec94afbaac5be619283eea9f2f6604c9d"
+        "sha256": "ee1ca30cc6594302b170603830feb8a416d2757e42cb841cdd42169b0a3b2823"
       },
       {
         "path": "rebuild/include/keyboard.h",
@@ -861,6 +861,10 @@
       {
         "path": "rebuild/include/source.hh",
         "sha256": "9d8fe5fdaa677e17196a10c7c455e20a9e64e1cae1fe2348d29eeb5cc27d92ba"
+      },
+      {
+        "path": "rebuild/include/spawnmanager.h",
+        "sha256": "698cbce2bdc812ace650bc589d1298f10698f00c62f64f9b5ed236151ba59cb7"
       },
       {
         "path": "rebuild/include/special.h",
@@ -1230,6 +1234,7 @@
     "rebuild-flasher",
     "rebuild-house",
     "rebuild-kamikaze",
+    "rebuild-spawnmanager",
     "population-02",
     "population-10",
     "population-123",
@@ -1238,12 +1243,14 @@
     "population-1597",
     "population-16",
     "population-1621",
+    "population-1622",
     "population-19",
     "population-1918",
     "population-2016",
     "population-2017",
     "population-2168",
     "population-22",
+    "population-2714",
     "population-29",
     "population-3656",
     "population-3722",
@@ -1265,7 +1272,8 @@
     ["rebuild-facing", 12],
     ["rebuild-flasher", 1],
     ["rebuild-house", 312],
-    ["rebuild-kamikaze", 35]
+    ["rebuild-kamikaze", 35],
+    ["rebuild-spawnmanager", 59]
   ],
   "shards": {
     "population-02": "51b13f07c7cdc88e029eca563d9e9ce1d63bf2c00633b0b5f7a3f94a90a572d2",
@@ -1276,12 +1284,14 @@
     "population-1597": "413642e527cb39d35bd562c4684b6b92745d455e0a71d4431ffe66ac5a7510c6",
     "population-16": "32bda855f7bd335c0f5eeefd6bd1f7feb0ddf07713cb776b15d1158c7f118d6e",
     "population-1621": "fc8d383d3da932066fae839ae6ebf86d22f5ffbc603c9cd926dc24c8b39e8c5b",
+    "population-1622": "f95f7ccd6a66ab86e529792d0f4e602d3b4e78eda6c6ab8421d6da523224c1d3",
     "population-19": "6ddcd69ec63258a1bb3cb135b0f441cffbdd9bb91b49e574386de7d4eb4881db",
     "population-1918": "27683905f1b1412f56cca2ec5746e90739d36def4d2b7bcc76b883c6f75472e5",
     "population-2016": "231a3f72c884d54998bc32b51353c386b0f8ab0477b27206d8b99041922b676d",
     "population-2017": "7c4028a0e5bfe870e2857de83b10b7595fb547d2914d3c02ff46b043a2cbe820",
     "population-2168": "be6d38c9ee3c6493c1c8d99a9397195cd17ede3360186c23aa1d2999f6226ed3",
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
+    "population-2714": "b437f5da644eaeb7940ad0d04b9c8e7df2e2469072f9e18ff0bd560d4c109ec9",
     "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
     "population-3656": "76e6ef96ab2866e9533049b5c60613ab55f382e0e4fab65e5a211bb9c46f9596",
     "population-3722": "c474dc7ad9f2ab89b56630a552546eb1057ebb4ad388e431ce4db18538535fd1",
@@ -1297,10 +1307,11 @@
     "population-67": "0c6bf7e8d39e5e0b1cbf6f386841f5e082aaf6803a0921b3c19e7c2f214df2f7",
     "population-70": "abd6dfaa154239ad1f6be6ef71efce9caf87cba5fb8c7013412102ddd1a92606",
     "population-71": "9f6f0d6975ed1f534c9eb19eadac319b4d6da0cc818cf2de6e43de7dee2a5a50",
-    "rebuild-ccini": "869f1c28f018a63e24d4752bc6544d05e43b053812988e0d0e759e7231811964",
+    "rebuild-ccini": "ee005f8039238662dc1b467e096adb1b7c3d8ff0683835d4c8ff18ea738c62cf",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
-    "rebuild-house": "b93a1f66036bcaca5fadefa45a489909fc8a137a83d39011445a4cd1f27bc1ac",
-    "rebuild-kamikaze": "4933ce761b38f0362d8212019084099a452d61e58dd6d3018c4f91b7882ea03c"
+    "rebuild-house": "cbcae337af25b36765903e5f5af3ca98266c9fd962ac5f29f654925ca491a637",
+    "rebuild-kamikaze": "0ea138ee41ed423e12e5c5ca129017b63ab071bc317c19852dcda2901b6cf9a3",
+    "rebuild-spawnmanager": "b8677be6ce7eab958bf472bcaf4acd74e54313a0b151de26e66d6dcb40a81251"
   }
 }

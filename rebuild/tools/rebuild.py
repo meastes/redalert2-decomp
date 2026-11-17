@@ -330,8 +330,14 @@ def problems_names(problems):
 def disasm_diff(audit, actual_bytes, entry, body):
     import capstone, difflib
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-    a = ['%s %s' % (i.mnemonic, i.op_str) for i in md.disasm(bytes(actual_bytes), entry)]
-    b = ['%s %s' % (i.mnemonic, i.op_str) for i in md.disasm(audit.original(entry, body), entry)]
+    import re
+    def norm(i, lo, hi):
+        text = '%s %s' % (i.mnemonic, i.op_str)
+        if i.mnemonic.startswith('j'):     # local branch targets differ whenever lengths differ
+            text = re.sub(r'0x[0-9a-f]+', lambda m: 'L' if lo <= int(m.group(0), 16) < hi else m.group(0), text)
+        return text
+    a = [norm(i, entry, entry + len(actual_bytes)) for i in md.disasm(bytes(actual_bytes), entry)]
+    b = [norm(i, entry, entry + body) for i in md.disasm(audit.original(entry, body), entry)]
     return '\n'.join(difflib.unified_diff(b, a, 'original', 'rebuild', n=2, lineterm=''))
 
 

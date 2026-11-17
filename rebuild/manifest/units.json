@@ -4702,5 +4702,539 @@
    "_RECT_NONE": "00a6e450"
   },
   "partial_ok": true
+ },
+ "spawnmanager": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/spawnmanager.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006894a0",
+   "0068b130"
+  ],
+  "mischa85": "source: functions compiled from src/spawnmanager.cpp, matched, without gaps; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006894a0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "006894d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "006894f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689510",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689530",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689550",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689570",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "006895b0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "006895e0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689610",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689640",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689650",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689670",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689690",
+    "body": 61,
+    "padding": 3,
+    "symbol": "_$E149",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "006896d0",
+    "body": 59,
+    "padding": 5,
+    "symbol": "_$E147",
+    "main_symbol": "_$E41",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689710",
+    "body": 508,
+    "padding": 4,
+    "symbol": "??0SpawnManagerClass@@QAE@PAVTechnoClass@@PAVAircraftTypeClass@@HHH@Z",
+    "main_symbol": "??0SpawnManagerClass@@QAE@PAVTechnoClass@@PAVAircraftTypeClass@@HHH@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689910",
+    "body": 241,
+    "padding": 15,
+    "symbol": "??0SpawnManagerClass@@QAE@XZ",
+    "main_symbol": "??0SpawnManagerClass@@QAE@XZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689a10",
+    "body": 102,
+    "padding": 10,
+    "symbol": "??0SpawnManagerClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0SpawnManagerClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689a80",
+    "body": 231,
+    "padding": 9,
+    "symbol": "??1SpawnManagerClass@@UAE@XZ",
+    "main_symbol": "??1SpawnManagerClass@@UAE@XZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689b70",
+    "body": 279,
+    "padding": 9,
+    "symbol": "?KillNodes@SpawnManagerClass@@QAEXXZ",
+    "main_symbol": "?Kill_Nodes@SpawnManagerClass@@QAEXXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "00689c90",
+    "body": 2040,
+    "padding": 8,
+    "symbol": "?AI@SpawnManagerClass@@UAEXXZ",
+    "main_symbol": "?AI@SpawnManagerClass@@UAEXXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a490",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?SetTarget@SpawnManagerClass@@QAEXPAVAbstractClass@@@Z",
+    "main_symbol": "?Set_Target@SpawnManagerClass@@QAEXPAVAbstractClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a4b0",
+    "body": 133,
+    "padding": 11,
+    "symbol": "?ResetTarget@SpawnManagerClass@@QAEXXZ",
+    "main_symbol": "?Abandon_Target@SpawnManagerClass@@QAEXXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a540",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?UpdateTarget@SpawnManagerClass@@QAE_NXZ",
+    "main_symbol": "?Next_Target@SpawnManagerClass@@QAE_NXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a560",
+    "body": 206,
+    "padding": 2,
+    "symbol": "?UnlinkPointer@SpawnManagerClass@@QAEXPAVAbstractClass@@@Z",
+    "main_symbol": "?Unlink@SpawnManagerClass@@QAEXPAVAbstractClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a630",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?CountAliveSpawns@SpawnManagerClass@@QAEHXZ",
+    "main_symbol": "?Alive_Count@SpawnManagerClass@@QBEHXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a650",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?CountDockedSpawns@SpawnManagerClass@@QAEHXZ",
+    "main_symbol": "?Docked_Count@SpawnManagerClass@@QBEHXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a680",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?CountLaunchingSpawns@SpawnManagerClass@@QAEHXZ",
+    "main_symbol": "?Launching_Count@SpawnManagerClass@@QBEHXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a6a0",
+    "body": 226,
+    "padding": 14,
+    "symbol": "?Compute_CRC@SpawnManagerClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@SpawnManagerClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a790",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@SpawnManagerClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@SpawnManagerClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a7d0",
+    "body": 412,
+    "padding": 4,
+    "symbol": "?Load@SpawnManagerClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@SpawnManagerClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a970",
+    "body": 99,
+    "padding": 13,
+    "symbol": "?Save@SpawnManagerClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@SpawnManagerClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a9e0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@SpawnManagerClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@SpawnManagerClass@@UBEHXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068a9f0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@SpawnManagerClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@SpawnManagerClass@@UBEHXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aa00",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GSpawnManagerClass@@UAEPAXI@Z",
+    "main_symbol": "??_GSpawnManagerClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aa20",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAUSpawnControl@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVSpawnControl@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/Clear.cpp"
+   },
+   {
+    "entry": "0068aa50",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAUSpawnControl@@@@UAEHPBQAUSpawnControl@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVSpawnControl@@@@UAEHPBQAVSpawnControl@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0068aa70",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAUSpawnControl@@@@UBEPAUSpawnControl@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVSpawnControl@@@@UBEPAVSpawnControl@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Fetch.cpp"
+   },
+   {
+    "entry": "0068aa80",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEXXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aab0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEHPBQAVSpawnManagerClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEHPBQAVSpawnManagerClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aad0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVSpawnManagerClass@@@@UBEPAVSpawnManagerClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVSpawnManagerClass@@@@UBEPAVSpawnManagerClass@@H@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aae0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAUSpawnControl@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVSpawnControl@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SpawnControl_ptr/operator_equal.cpp"
+   },
+   {
+    "entry": "0068ab20",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAUSpawnControl@@@@UAE_NHPBQAUSpawnControl@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVSpawnControl@@@@UAE_NHPBQAVSpawnControl@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Resize.cpp"
+   },
+   {
+    "entry": "0068abd0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAUSpawnControl@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVSpawnControl@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Clear.cpp"
+   },
+   {
+    "entry": "0068ac00",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAUSpawnControl@@@@UAEHABQAUSpawnControl@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVSpawnControl@@@@UAEHABQAVSpawnControl@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SpawnControl_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0068ac40",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAUSpawnControl@@@@UAEHPBQAUSpawnControl@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVSpawnControl@@@@UAEHPBQAVSpawnControl@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_SpawnControl_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0068ac60",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAUSpawnControl@@@@UAE_NHPBQAUSpawnControl@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVSpawnControl@@@@UAE_NHPBQAVSpawnControl@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/Resize.cpp"
+   },
+   {
+    "entry": "0068ad10",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAUSpawnControl@@@@UAEHABQAUSpawnControl@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVSpawnControl@@@@UAEHABQAVSpawnControl@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0068ad40",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVSpawnManagerClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVSpawnManagerClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068ad80",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVSpawnManagerClass@@@@UAE_NHPBQAVSpawnManagerClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVSpawnManagerClass@@@@UAE_NHPBQAVSpawnManagerClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068ae30",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVSpawnManagerClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVSpawnManagerClass@@@@UAEXXZ",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068ae60",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVSpawnManagerClass@@@@UAEHABQAVSpawnManagerClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVSpawnManagerClass@@@@UAEHABQAVSpawnManagerClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aea0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVSpawnManagerClass@@@@UAEHPBQAVSpawnManagerClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVSpawnManagerClass@@@@UAEHPBQAVSpawnManagerClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aec0",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAE_NHPBQAVSpawnManagerClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAE_NHPBQAVSpawnManagerClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068af70",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEHABQAVSpawnManagerClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEHABQAVSpawnManagerClass@@@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068afa0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAUSpawnControl@@@@UAEPAXI@Z",
+    "main_symbol": "?get@Leaf_68afa0@@QAEPAXI@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068aff0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAUSpawnControl@@@@UAEPAXI@Z",
+    "main_symbol": "?get@Leaf_68aff0@@QAEPAXI@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068b040",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z",
+    "main_symbol": "?get@Leaf_68b040@@QAEPAXI@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068b090",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVSpawnManagerClass@@@@UAEPAXI@Z",
+    "main_symbol": "?get@Leaf_68b090@@QAEPAXI@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   },
+   {
+    "entry": "0068b0e0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAUSpawnControl@@@@QAE@HPBQAUSpawnControl@@@Z",
+    "main_symbol": "?get@Storage_68b0e0@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/spawnmanager.cpp"
+   }
+  ],
+  "references": {
+   "_$E70": "006896d0",
+   "_BRIDGE_LEPTON_HEIGHT": "00abd018",
+   "_CELL_DIAG_SLOPE_ANGLE": "00abd000",
+   "_CELL_LEPTON_DIAG": "00abcfd8",
+   "_CELL_NONE": "00abcfd0",
+   "_CELL_SLOPE_ANGLE": "00abcfe8",
+   "_COORD_NONE": "00abcff0",
+   "_ISO_TILE_SIZE": "007ab848",
+   "_LEPTONS_PER_PIXEL": "00abd020",
+   "_LEVEL_LEPTON_H": "00abd040",
+   "_ONE_RAD": "007ab850",
+   "_PIXELS_PER_LEPTON": "00abd010",
+   "_RAD_45": "00abd008",
+   "_RAD_60": "00abcfe0",
+   "_RAD_90": "00abcfb8",
+   "_RECT_NONE": "00abcfc0"
+  },
+  "partial_ok": true
  }
 }

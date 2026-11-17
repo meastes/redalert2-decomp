@@ -43,9 +43,9 @@ class KamikazeTrackerClass
 		HRESULT Save(IStream * stream);
 		HRESULT Load(IStream * stream);
 
-	private:
 		/*
-		**	The missiles are steered again whenever this runs out.
+		**	The missiles are steered again whenever this runs out (the spawn manager
+		**	shortens it when it lets its missiles go).
 		*/
 		CDTimerClass<FrameTimerClass> UpdateTimer;
 
