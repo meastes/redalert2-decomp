@@ -8235,7 +8235,7 @@ bool __fastcall unknown_control_test_601260(HWND window)
 // Referenced from 3 sites (unconditional call).
 // Ghidra prototype: void __thiscall Set_Wide_Text_00600510(int param_1,short *param_2)
 // Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/libcmt/operator_delete.cpp
 //   Wide_Length_00783605 -> src/recovered/00783605.cpp
 //
 // Types and names are Ghidra placeholders;
@@ -8297,7 +8297,7 @@ unsigned int Leaf_601410::get() { unsigned int r0 = ((Call_601410_0*)(((unsigned
 // Referenced from 4 sites (unconditional call).
 // Ghidra prototype: undefined4 __thiscall scalar_deleting_destructor_00601430(undefined4 param_1,byte param_2)
 // Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/libcmt/operator_delete.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.

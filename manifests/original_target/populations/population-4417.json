@@ -4,8 +4,8 @@
     "id": "population-4417",
     "inventory_sha256": "adcc046aabb2a1e955e9e54751fdaa99ba3007c115757c838813bf0317feb91d",
     "gaps_sha256": "44cb728f46c22ba4c70a960a24cab09755916233cc710934d56b9c6f244aadcc",
-    "historical_population_sha256": "60eb352d43211bfc7731a02968c07cd9941a81741e29d9fb4deb530f8c287bf9",
-    "historical_acceptance_sha256": "d1292ee057c64703719e1dd3ecf71160975bb003b3ab0f7ecdf1f222f65764a8"
+    "historical_population_sha256": "4ef3bde90c04ed8312d54c3afd78bbcf4b837ba18c8f04c28a05f3975560d16f",
+    "historical_acceptance_sha256": "a4721d723cd77e71e6525b2b2fdd6516f4bc55bc716da4ceaea893c806317aea"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -17045,12 +17045,12 @@
       "full_extent_sha256": "939c9ff36e77a8015a5dfed0b0aa9e0b09def222bf50f83779e594ac4adbafec",
       "relocations": [],
       "source_sha256": "41a41514bbefbba7e4561ab09114ddf6e10089b15f8c6f24e656ca3505a241f3",
-      "source": "src/recovered/unowned/vector_constructor_iterator_0040aed0.cpp",
+      "source": "src/recovered/unowned/vector_constructor_iterator.cpp",
       "population": "population-4417",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "vector_constructor_iterator_0040aed0",
+      "semantic_name": "vector_constructor_iterator",
       "source_order": 235745
     },
     {
