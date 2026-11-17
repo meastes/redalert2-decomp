@@ -1,4 +1,25 @@
 unit,entry,symbol,body_bytes,class,text_source,first_try,minutes,note
+abstype,004103b0,_$E2,40,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,004103e0,_$E5,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410400,_$E8,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410420,_$E11,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410440,_$E14,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410460,_$E17,19,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410480,_$E20,49,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,004104c0,_$E23,33,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,004104f0,_$E26,44,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410520,_$E29,39,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410550,_$E32,15,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410560,_$E35,18,a,landed geometry.h,edit,0.19,Added existing geometry declarations before abstype.h; no header edits
+abstype,00410580,??0AbstractTypeClass@@QAE@PBD@Z,340,a,mischa85,yes,0.19,
+abstype,004106e0,??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z,86,b,main src/recovered/abstype.cpp load constructor reshaped to landed TStringID,edit,0.19,Preserves UINameLabel using NoInit and refetches UIName; C-string first-byte read matches old FixedString conversion
+abstype,00410740,??1AbstractTypeClass@@UAE@XZ,114,a,mischa85,yes,0.19,
+abstype,004107c0,??8AbstractTypeClass@@QBE_NPBD@Z,25,a,mischa85,yes,0.19,
+abstype,004107e0,?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z,292,a,mischa85,yes,0.19,
+abstype,00410910,?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z,71,a,mischa85,yes,0.19,
+abstype,00410960,?Compute_CRC@AbstractTypeClass@@UBEXAAVCRCEngine@@@Z,52,a,mischa85,yes,0.19,
+abstype,004109a0,?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z,3,a,mischa85,yes,0.19,Mapped the landed Init_Theater(TheaterType) method to frozen original row; enum and int argument are both 32 bits; exact complete body
+abstype,004109b0,??_GAbstractTypeClass@@UAEPAXI@Z,134,a,mischa85,yes,0.19,
 b64pipe,0042b670,?Put@Base64Pipe@@UAEHPBXH@Z,386,a,mischa85,yes,0.6,
 b64pipe,0042b800,?Flush@Base64Pipe@@UAEHXZ,80,a,mischa85,yes,0.6,
 b64straw,0042b850,?Get@Base64Straw@@UAEHPAXH@Z,245,a,mischa85,yes,1.1,

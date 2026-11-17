@@ -8078,5 +8078,220 @@
   "references": {
    "_IID_IUnknown": "007afce0"
   }
+ },
+ "abstype": {
+  "symbol_overrides": {
+   "004109a0": "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z"
+  },
+  "source": "rebuild/src/abstype.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004103b0",
+   "00410a40"
+  ],
+  "mischa85": "tibsun: functions compiled from src/abstype.cpp, without gaps; matched except ??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z; ??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z placed at their function starts",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004103b0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004103e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410400",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410420",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410440",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410460",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410480",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004104c0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004104f0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410520",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410550",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410560",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410580",
+    "body": 340,
+    "padding": 12,
+    "symbol": "??0AbstractTypeClass@@QAE@PBD@Z",
+    "main_symbol": "??0AbstractTypeClass@@QAE@PBD@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004106e0",
+    "body": 86,
+    "padding": 10,
+    "symbol": "??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0AbstractTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410740",
+    "body": 114,
+    "padding": 14,
+    "symbol": "??1AbstractTypeClass@@UAE@XZ",
+    "main_symbol": "??1AbstractTypeClass@@UAE@XZ",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004107c0",
+    "body": 25,
+    "padding": 7,
+    "symbol": "??8AbstractTypeClass@@QBE_NPBD@Z",
+    "main_symbol": "??8AbstractTypeClass@@QBE_NPBD@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004107e0",
+    "body": 292,
+    "padding": 12,
+    "symbol": "?Read_INI@AbstractTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@AbstractTypeClass@@UAE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410910",
+    "body": 71,
+    "padding": 9,
+    "symbol": "?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z",
+    "main_symbol": "?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "00410960",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?Compute_CRC@AbstractTypeClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@AbstractTypeClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004109a0",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z",
+    "main_symbol": "?Init_Theater@AbstractTypeClass@@UAEXH@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   },
+   {
+    "entry": "004109b0",
+    "body": 134,
+    "padding": 10,
+    "symbol": "??_GAbstractTypeClass@@UAEPAXI@Z",
+    "main_symbol": "??_GAbstractTypeClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/abstype.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00839d38",
+   "_CELL_DIAG_SLOPE_ANGLE": "00839d20",
+   "_CELL_LEPTON_DIAG": "00839cf8",
+   "_CELL_NONE": "00839cf0",
+   "_CELL_SLOPE_ANGLE": "00839d08",
+   "_COORD_NONE": "00839d10",
+   "_ISO_TILE_SIZE": "0079ae48",
+   "_LEPTONS_PER_PIXEL": "00839d40",
+   "_LEVEL_LEPTON_H": "00839d48",
+   "_ONE_RAD": "0079ae50",
+   "_PIXELS_PER_LEPTON": "00839d30",
+   "_RAD_45": "00839d28",
+   "_RAD_60": "00839d00",
+   "_RAD_90": "00839ce8"
+  }
  }
 }
