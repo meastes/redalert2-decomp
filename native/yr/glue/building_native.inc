@@ -1205,3 +1205,21 @@ bool BuildingClass::Captured(HouseClass * newowner, bool announce)
 	newowner->IsRecalcNeeded = true;
 	return(true);
 }
+
+// ---------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y12): BuildingClass::Fire_Direction, gamemd.exe 0x0044D7D0 (161 bytes,
+// BuildingClass vtable 0x007E3EBC slot 194; unmatched in the YR tree, a link-closure trap the first Soviet
+// mission reached). TibSun's text (TibSun archive code/building.cpp:6151; same licence notice as the drafts
+// above), which gamemd.exe follows: no target, the body's facing rounded to 256 directions; a turret not
+// drawn as a voxel animation, its facing rounded to 32; otherwise the aim at the target (Aim_Direction).
+// ---------------------------------------------------------------------------------------------
+DirType BuildingClass::Fire_Direction(void) const
+{
+	if (TarCom == NULL) {
+		return(DirType((Dir256)PrimaryFacing.Current().Round_To_256()));
+	}
+	if (Is_Turret_Equipped() && !Class->IsTurretAnimAVoxel) {
+		return(DirType(PrimaryFacing.Current().As_Dir32()));
+	}
+	return(Aim_Direction(TarCom));
+}
