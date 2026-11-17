@@ -2877,7 +2877,9 @@
     "rebuild-mpu",
     "population-4334",
     "rebuild-packet",
-    "population-3745"
+    "population-3745",
+    "rebuild-field",
+    "population-1567"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2935,6 +2937,7 @@
     ["rebuild-facing", 12],
     ["rebuild-factory", 40],
     ["rebuild-fastmath", 25],
+    ["rebuild-field", 11],
     ["rebuild-findpath", 14],
     ["rebuild-flasher", 1],
     ["rebuild-gamedlg", 17],
@@ -3048,6 +3051,7 @@
     "population-148": "4e4e218497f812c6fec0706d6af07bd73fe954cbdef2df4df01dc9e3f58a12bc",
     "population-15": "202969073ba7cd94485979b8bf4a73c9900f4015a1d00d7a491f1fe6381201f6",
     "population-1565": "e2340252e3da39926f8eda15045190c1310a68ccd2a5bb32ccd68881b9496d97",
+    "population-1567": "da60a71345c1b28456c8e0d8c729c122ca247433cbe79d1b2b3906d5af26825b",
     "population-1569": "ced3cdef431746cc9a4710a89f1fec19df53234368e1d227afa2ed56ab64952c",
     "population-1596": "51ea9dbbebaa4bd49cf2500e0e04a0f8692d5ea6da7c252af83c3c5623d1ff71",
     "population-1597": "413642e527cb39d35bd562c4684b6b92745d455e0a71d4431ffe66ac5a7510c6",
@@ -3302,6 +3306,7 @@
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
     "rebuild-factory": "eef6b55cac8e93f91c941be62020402df0334ce4c832cae811f4248fe23a12a6",
     "rebuild-fastmath": "891fc3a6801ac0019bc4bcac3607301e9986e677a795e98e66d9e65705e486bc",
+    "rebuild-field": "0cbec4b7f49c1fdfa6fe5198cf08f8f415b8ad2805c00eeb1d2faa769bd5b751",
     "rebuild-findpath": "91a709c66b24776ecd1d725f0d43e9cb9338aa042c22993088d0f5ee3ac622ff",
     "rebuild-firewall": "f223186428c35a12d2e99f76efd0f9bde4e397aee3ec217712751c5ea5bd6af4",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
