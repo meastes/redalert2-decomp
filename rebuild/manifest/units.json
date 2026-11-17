@@ -6562,5 +6562,75 @@
    }
   ],
   "references": {}
+ },
+ "lzopipe": {
+  "symbol_overrides": {},
+  "source": "rebuild/src/lzopipe.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0053eb40",
+   "0053efb0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/lzopipe.cpp, matched, without gaps; one placed by alphabetical order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0053eb40",
+    "body": 87,
+    "padding": 9,
+    "symbol": "??0LZOPipe@@QAE@W4CompControl@0@H@Z",
+    "main_symbol": "??0LZOPipe@@QAE@W4CompControl@0@H@Z",
+    "main_source": "src/recovered/lzopipe.cpp"
+   },
+   {
+    "entry": "0053eba0",
+    "body": 53,
+    "padding": 11,
+    "symbol": "??1LZOPipe@@UAE@XZ",
+    "main_symbol": "??1LZOPipe@@UAE@XZ",
+    "main_source": "src/recovered/lzopipe.cpp"
+   },
+   {
+    "entry": "0053ebe0",
+    "body": 651,
+    "padding": 5,
+    "symbol": "?Put@LZOPipe@@UAEHPBXH@Z",
+    "main_symbol": "?Put@LZOPipe@@UAEHPBXH@Z",
+    "main_source": "src/recovered/lzopipe.cpp"
+   },
+   {
+    "entry": "0053ee70",
+    "body": 233,
+    "padding": 7,
+    "symbol": "?Flush@LZOPipe@@UAEHXZ",
+    "main_symbol": "?Flush@LZOPipe@@UAEHXZ",
+    "main_source": "src/recovered/lzopipe.cpp"
+   },
+   {
+    "entry": "0053ef60",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GLZOPipe@@UAEPAXI@Z",
+    "main_symbol": "??_GLZOPipe@@UAEPAXI@Z",
+    "main_source": "src/recovered/lzopipe.cpp"
+   }
+  ],
+  "references": {}
  }
 }
