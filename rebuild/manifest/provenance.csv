@@ -173,6 +173,8 @@ ccini,0046dc90,??0?$VectorClass@VRGBClass@@@@QAE@HPBVRGBClass@@@Z,136,a,mischa85
 ccini,0046dd20,??4?$VectorClass@VRGBClass@@@@QAEAAV0@ABV0@@Z,163,a,mischa85,yes,,
 crcpipe,00494210,?Put@CRCPipe@@UAEHPBXH@Z,38,a,mischa85,yes,0.6,
 crcpipe,00494240,?Result@CRCPipe@@QBEHXZ,68,a,mischa85,yes,0.6,
+crcstraw,00494290,?Get@CRCStraw@@UAEHPAXH@Z,56,a,mischa85,yes,0.43,
+crcstraw,004942d0,?Result@CRCStraw@@QBEHXZ,68,a,mischa85,yes,0.43,
 cstraw,00494760,?Get@CacheStraw@@UAEHPAXH@Z,147,a,mischa85,yes,1.1,
 facing,004b89d0,??0FacingClass@@QAE@XZ,28,a,mischa85,yes,,
 facing,004b89f0,??0FacingClass@@QAE@H@Z,52,a,mischa85,yes,,
