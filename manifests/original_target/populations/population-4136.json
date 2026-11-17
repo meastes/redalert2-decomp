@@ -4,8 +4,8 @@
     "id": "population-4136",
     "inventory_sha256": "13cf0ffeec18693fc2cf1b8401ea36f0290b5b722628721d64b8b2a819fa88db",
     "gaps_sha256": "ef726fa32fef57074fb033a40e10b26da6c1a3d19675814c79e01f2466d8b4d5",
-    "historical_population_sha256": "785f4e283c7c16efee7cbb575ada0b6ee3a21aae967fcd78121e5bc788a140bb",
-    "historical_acceptance_sha256": "0ae882df83f5851c9f99e4c4f083f4cd73b6f2f11c8d8c36aca27c37f47e490c"
+    "historical_population_sha256": "c2dbbd26a6aea4821fe0da9d42b6df1a909897ba4af8e07ba9a66dc8fd35d02e",
+    "historical_acceptance_sha256": "15a5a4220afc6035951cacaeb641f89a6cb59e0a777cc377b9b70ef41da5eef7"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -10945,7 +10945,7 @@
     "?Unknown_00681740@SidebarClass@@QAE_NHHPAVUnknownFactory@@@Z": 6821696,
     "?SidebarClass_GetObjectTabIdx@@YIHHHH@Z": 6822096,
     "?Unknown_0049E5E0@DisplayClass@@QAEXXZ": 4842976,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Init_IO@TabClass@@UAEXXZ": 6949968,
     "?Unknown_0049CB70@DisplayClass@@QAE?AUCoordStruct@@ABU2@_N@Z": 4836208,
     "?Cell_Threat@MapClass@@QAEHABVCell@@PAVHouseClass@@@Z": 5563296,
@@ -11165,7 +11165,7 @@
     "?Flash_Money@TabClass@@QAEXXZ": 6952816,
     "?Open_Thumb@TabClass@@QAEXXZ": 6954688,
     "?Close_Thumb@TabClass@@QAEXXZ": 6954768,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?unknown_level_height_a41130@@3HA": 10752304,
     "?Good_Fire_Location@AircraftClass@@QAEPAVAbstractClass@@PAV2@@Z": 4296464,
     "?Next_Waypoint@WaypointPathClass@@QAEPAVWaypointClass@@PBV2@@Z": 7491456,

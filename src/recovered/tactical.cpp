@@ -3030,7 +3030,7 @@ void Tactical::Detach(AbstractClass *target, bool all)
         }
     }
     if (target == Map.CopyPendingObjectPtr) {
-        Map.Set_Cursor_Shape(0);
+        Map.Set_Copy_Cursor_Shape(0);
         Map.CopyPendingObjectPtr = 0;
         Map.CopyPendingObject = 0;
         Map.CopyPendingHouse = -1;

@@ -4,8 +4,8 @@
     "id": "population-4443",
     "inventory_sha256": "2c742ecb1dc3d6064401f2604c8eb537265139a39fa185b8da5621468ac0980d",
     "gaps_sha256": "d547a7060b9c421b15a98390a7a4e0b37c0594421b892943b8c3d47cc17aeafb",
-    "historical_population_sha256": "a0bef97463cef9c8de7736b9f324dcd559844ed9cb4f05c23500b1ed3b369f9c",
-    "historical_acceptance_sha256": "de2fd4abf9affe652d255cfe5f55c17850cf89c57a7905a6ad74ad2f7ee8312c"
+    "historical_population_sha256": "a7de112aec85e7e62110d8e009f2e468854d5678a889a76dc7bd91d9b446fd45",
+    "historical_acceptance_sha256": "4889094e9e3e035d1cd6b31220bbb293770dccaf379029a1ffbc5721d4147f66"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -9967,7 +9967,7 @@
     "?Unknown_0049E5E0@DisplayClass@@QAEXXZ": 4842976,
     "?Reset_Radar@RadarClass@@QAEXXZ": 6495552,
     "??0IsometricTileClass@@QAE@HABVCell@@@Z": 5406416,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Init_IO@TabClass@@UAEXXZ": 6949968,
     "??_7IsometricTileClass@@6BIPersistStream@@@": 8013776,
     "??_7IsometricTileClass@@6BIRTTITypeInfo@@@": 8013748,
@@ -10177,7 +10177,7 @@
     "?Zone_Connection_Index@MapClass@@QAEHABVCell@@HH@Z": 5570768,
     "?Compute_Zone_Connections@MapClass@@QAEXXZ": 5569952,
     "??0SubzoneTrackingStruct@@QAE@XZ": 5683632,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVObjectClass@@@Z": 5660336,
     "?Get_Bridge_Zone_Connection_Cell@MapClass@@QAE?AVCell@@PAVCellClass@@_N@Z": 5656432,
     "?Find_Bridge_End_Cell_For_Subzone@MapClass@@QAE?AVCell@@ABV2@HI@Z": 5658128,

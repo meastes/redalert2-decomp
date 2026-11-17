@@ -4,8 +4,8 @@
     "id": "population-4248",
     "inventory_sha256": "756ed369d2d6372466a6e95d150f1c4dbabe49f7d504b7801b76e4360a95fb52",
     "gaps_sha256": "7141d33b1d4a10fec7c68601749a101c0e291bf8c5f048c84a3f9f0d37258256",
-    "historical_population_sha256": "a6437a969561bb7d7b6d92ca3dbd85aed7573baebf3135b3fc81c4919bf3de98",
-    "historical_acceptance_sha256": "7445177cc3e9ec831970c83a8e9bac23f012e529cc44933055648d1508becfb1"
+    "historical_population_sha256": "c0d91a31c54d8a93200c9af4d590650dd44d99d55889a15c155bf7b19243733c",
+    "historical_acceptance_sha256": "5996f3f382aeee5d3a47841cee57e2a31084c090aeeb719b42d1840e02b812e2"
   },
   "references": {
     "?OnServerTime@CChatEventSink@@UAGJJJ@Z": 7756112,
@@ -10560,7 +10560,7 @@
     "?Is_Player_Names@RadarClass@@QAE_NXZ": 6500768,
     "?Update_Cell_Zone@MapClass@@QAEXABVCell@@@Z": 5569312,
     "?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z": 5661504,
-    "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
+    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Override_Mouse_Shape@MouseClass@@UAE_NH_N@Z": 5894736,
     "?Mouse_Small@MouseClass@@UAEX_N@Z": 5894288,
     "?Init_IO@TabClass@@UAEXXZ": 6949968,
@@ -11550,7 +11550,7 @@
     "?Wonline_Waiting_Dialog_0075c350@@YGHPAUHWND__@@IIJ@Z": 7717712,
     "?player_statistics_00a3d584@@3PAUUnknownNetworkPlayerStatistics@@A": 10737028,
     "__imp__GetComputerNameA": 7971212,
-    "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
+    "?Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4821104,
     "?Set_Scenario_Name_0065e730@ScenarioClass@@QAEXPBD@Z": 6678320,
     "?Start_Test_Network_Game_007516c0@@YIXXZ": 7673536,
     "?Parse_Online_Command_00746240@@YIHPBG@Z": 7627328,
