@@ -655,6 +655,10 @@
         "sha256": "c89de042f331079e897bd851a08e3751105d069c6de1c16325d4f154015f66d3"
       },
       {
+        "path": "rebuild/include/creategamecontrol.h",
+        "sha256": "a3f7267c33e282acc826c433f41b312e29d141b0f911e8ec18a070ff1d4657e7"
+      },
+      {
         "path": "rebuild/include/credits.h",
         "sha256": "663db8106acb5c898a1e7534ffa6f68d67bbe8d335778c28e5be1fc548b260b5"
       },
@@ -2468,7 +2472,7 @@
       },
       {
         "path": "rebuild/include/wolapi.h",
-        "sha256": "7a3ad560bac39e1f4b0b54ab59aa4ca66128834745fcf82f5a33ec904e9cce0d"
+        "sha256": "dce500269d4a11297126e5250c4a186b161d9611013265bd47a056d415188832"
       },
       {
         "path": "rebuild/include/wolopt.h",
@@ -2476,11 +2480,15 @@
       },
       {
         "path": "rebuild/include/wonline.h",
-        "sha256": "d642fe7e8058b9aed03a8fc2ed7f0ae1aed244e22f90af10cb759fcbf6ea8432"
+        "sha256": "5e2b726e5ee050df8ba56234b3e43a4058ed3609de8fc20e4d2c34db95b765f9"
       },
       {
         "path": "rebuild/include/wonlinecontrol.h",
         "sha256": "fa94b4768b06a8a4e57ff6e2e6c7d42cd2da9c640f7fa1f57c6c89d05d2ca702"
+      },
+      {
+        "path": "rebuild/include/wonlinestringcontrol.h",
+        "sha256": "c41ab61dd5c5219e08df0010f17e7bf11c47c62507c4693140bcf3b81a6b8313"
       },
       {
         "path": "rebuild/include/worlddom.h",
@@ -3906,7 +3914,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 36],
     ["rebuild-wolstart", 14],
-    ["rebuild-wonline", 157],
+    ["rebuild-wonline", 175],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -4711,7 +4719,7 @@
     "rebuild-motlib": "27eba88969c647607290eb70612554ef91a8b3c894c2789661906a932e352dc2",
     "rebuild-movie": "edc94bb1ba7cb4cd31905ac9952df872d29c1bbec55a1f21463ecb6fcb240014",
     "rebuild-movies": "f75a60f413aff769f4aeb1c3ea1debf9f4982a1a9b44f7ae4949c4300b9c2ef7",
-    "rebuild-mpcoop": "2f77c0364253aab1a3c2f8be951bc5936d9720fbcd40366790e075cf49671e90",
+    "rebuild-mpcoop": "41eaebd65187f0eddab59766787b2eaad11340b4d5e7b1fc9934258a5b00797a",
     "rebuild-mpfreeforall": "b4310059a8d6ea7c84f4957e5d3846199524acba3a9d3dfab86f6356342fb7f5",
     "rebuild-mplayer": "2efbd1405365299f10ebf32623e5eadf54037dae053bf61df805b5c568fbe995",
     "rebuild-mpmanbattle": "8165fa8e2d6db2ff00363c40012b6afebc3689d06c58f192dc6b1ff96b570dee",
@@ -4894,7 +4902,7 @@
     "rebuild-winstub": "f388be34b1fbb9d56fcbcd9fc9356e47797299826a1d5eb209cecd79b4965634",
     "rebuild-wolpersonainformation": "8e3c165164307d82045aaa782a515db303a8b0f838b152b3f2cc70ea7351d731",
     "rebuild-wolstart": "0a752754b7b7c00895ac869e3141221cbd24d77fd1daaccd6bf79dcc4d96d941",
-    "rebuild-wonline": "a66da51d7048eb8fc7cea99744e4bd9e6d86dd215eef254c6ff9bcbe246187ea",
+    "rebuild-wonline": "005fd3f4c2119b694c55ab024b0cc79fead3648b6c350b39eb8bb7e3eb1a6de0",
     "rebuild-worlddom": "769143cb9ecd485907845bf4bedcd31414398c0fa8553d738380f08fa6273afb",
     "rebuild-writepcx": "bb502f4a93e2bc386cb02d8aa64d0831044fe5d9f1847cd64b81f2cf0809209f",
     "rebuild-wspipx": "aba10eb69e7ae7f3247dfb97de8eb305ecfd89ae6a3efe76f132eac38f0ad683",
