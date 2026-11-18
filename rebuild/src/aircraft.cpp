@@ -1146,6 +1146,7 @@ int AircraftClass::Paradrop_Cargo(void)
 /// <param name="which">Which of the weapons to fire.</param>
 /// <returns>Returns with a pointer to the projectile created, or NULL if the aircraft
 /// did not fire.</returns>
+#ifdef RA2_NON_MATCHING // not exact: 1155 bytes differ (adopted text)
 BulletClass * AircraftClass::Fire_At(AbstractClass * target, int which)
 {
 	/*
@@ -1207,6 +1208,7 @@ BulletClass * AircraftClass::Fire_At(AbstractClass * target, int which)
 	}
 	return(bullet);
 }
+#endif
 
 
 

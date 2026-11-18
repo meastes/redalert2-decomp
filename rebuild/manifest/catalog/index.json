@@ -868,7 +868,7 @@
       },
       {
         "path": "rebuild/include/foot.h",
-        "sha256": "1d645ce57f1e9457572a97fde77a334262914726628edd9e2a3e4b37e9ccabc0"
+        "sha256": "af45e7f8eb27c6907d6bcb53c57af4d8efbb8b3cae5dd0c6ca983cdd2a6485f0"
       },
       {
         "path": "rebuild/include/fpscounter.h",
@@ -1400,7 +1400,7 @@
       },
       {
         "path": "rebuild/include/mpscore.h",
-        "sha256": "8558125430d8dbaf166152588b83e13a073b8dff11f988da5ce8319e339d6b6a"
+        "sha256": "b7be0d2d7ee62ca3b48eca56dccb33c69d748b3cade83bb020d092aabdd08797"
       },
       {
         "path": "rebuild/include/mpsiege.h",
@@ -2536,6 +2536,7 @@
     "rebuild-abuffer",
     "rebuild-ahtoi",
     "rebuild-atracker",
+    "rebuild-aircraft",
     "rebuild-alphashp",
     "rebuild-b64pipe",
     "rebuild-b64straw",
@@ -3075,6 +3076,7 @@
     ["rebuild-abuffer", 10],
     ["rebuild-ahtoi", 1],
     ["rebuild-atracker", 29],
+    ["rebuild-aircraft", 124],
     ["rebuild-alphashp", 41],
     ["rebuild-b64pipe", 2],
     ["rebuild-b64straw", 1],
@@ -3603,6 +3605,7 @@
     "rebuild-abstype": "bdf2ccfabb149ff3dda87be8dfbce3c5312495738a21ee33ad979ccdbd7bc3e9",
     "rebuild-abuffer": "556c49a0f76201227a6695c30dafe54d2a270efba6a04d5a2dae1696236e98a0",
     "rebuild-ahtoi": "67e4eb47deaed54a7b4db2466b56ea24fde0eb6482daf9ea671b196007dac2e3",
+    "rebuild-aircraft": "e87315fe39686de1a91e1bec894934485db623ca44144b274f0597206bc61a62",
     "rebuild-alphashp": "2052b634f17b11a0e31aae36078baab6b5852f95cd602ae1ad29868a70d41811",
     "rebuild-atracker": "aec592f61f0666429ac71c80c1d62786f50944992d4d8527426cf9b72e4f1cb9",
     "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
@@ -3724,7 +3727,7 @@
     "rebuild-motlib": "60ea5269df990beaef9153184648145f45fec984eb94eca56f69ee8e2b716835",
     "rebuild-mpcoop": "2f4665974f7a27459e8ca64d90fd41877061f94e30be54317baecc243d8779b5",
     "rebuild-mplayer": "2efbd1405365299f10ebf32623e5eadf54037dae053bf61df805b5c568fbe995",
-    "rebuild-mpscore": "6f8b946c9823953b6e14e9d66ebdea7174c3fad60662350f4d5a6af988ea9c58",
+    "rebuild-mpscore": "5ea5111bf713f746fc9a1cab39142b7e1a9b9a2bb4775e2a3392fc9755c700c3",
     "rebuild-mpu": "de57c83d93ca78416d3dc61da0f873bcdac033709b562d2156ea8d36cc855744",
     "rebuild-msglist": "97119683a0c5c011e41f943a4b2ebfb9845ca02c43da666c99d12b917dec7693",
     "rebuild-msgloop": "43e0a99a59263922dafcb5f71edf31bae4cb4a7fb875d1ecd6c3e75f2d1f2383",

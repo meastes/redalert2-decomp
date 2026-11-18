@@ -28658,7 +28658,7 @@
     "entry": "005aaa40",
     "body": 148,
     "padding": 12,
-    "symbol": "?Presentation_005AAA40@MPScoreScreen@@QAEXXZ",
+    "symbol": "?Presentation@MPScoreScreen@@QAEXXZ",
     "main_symbol": "?Presentation_005AAA40@UnknownScore_005AAA20@@QAEXXZ",
     "main_source": "src/recovered/mpscore.cpp"
    },
@@ -77082,7 +77082,7 @@
   },
   "partial_ok": true,
   "build_refused": {
-   "source_sha256": "4c2c88d65543281bf1907949c8b34938280030cb0da2b16d9441ff6def3433ad",
+   "source_sha256": "f8718884b00827ed8f993cfd84fdea8d97f32d822e0e8d62fb1c4319e3e64587",
    "reason": "Unsupported allocatable data section .rdata #3 in accepted.obj (['.rdata', '_?_approach_angles@?FG@??Approach_Target@FootClass@@UAEXXZ@4QBHB', '_?_simple_mzone@?1??Basic_Path@FootClass@@QAE_NVCell@@HH"
   }
  },
@@ -79269,7 +79269,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00413800",
    "0041b750"

@@ -905,7 +905,6 @@ symbol,address,evidence
 ?Get_Z_Adjust@FootClass@@UBEHXZ,0x004C9930,slot +2c4 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot176@FootClass@@UAEHXZ
 ?Get_Z_Gradient@FootClass@@UBE?AW4ZGradientType@@XZ,0x004C9A10,slot +2c8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot177@FootClass@@UAEHXZ
 ?Get_Z_Gradient@TechnoClass@@UBE?AW4ZGradientType@@XZ,0x00453B70,slot +2c8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453b70@@QAEIXZ
-?GotHijacked@TechnoClass@@UAEXXZ,0x004528C0,slot +2b8 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot173@BuildingClass@@UAEXXZ
 ?Greatest_Threat@FootClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x004C8420,slot +370 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ?unknown_slot219@FootClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
 ?Group_Box_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005FC020,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Has_Finished@MSAnim@@UBE_NXZ,0x005AFC80,slot +1c of ??_7MSFrameAnim@@6B@ at 007af1bc; main row ?Has_Finished@MSAnim@@UAE_NXZ
