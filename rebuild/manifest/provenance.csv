@@ -9159,3 +9159,4 @@ fly,004bcd50,?Movement_AI@FlyLocomotionClass@@QAEXXZ,3783,b,old tree,edit,14,"ma
 uicmnds,006f5c50,?Command_Cheer@@YAXXZ,177,a,mischa85,yes,1,"mischa85's text, exact once unguarded (the #if 0 left by the unit's adoption is no longer needed)"
 capmgr,00467ff0,?Capture@CaptureManagerClass@@QAE_NPAVTechnoClass@@@Z,299,b,old tree,edit,3,main's form: the capture test kept in a bool (capture) before the early return
 kamikaze,005317c0,?Update@KamikazeClass@@QAEXXZ,187,b,old tree,edit,4,"main's form: the missing target cell handled in its own branch (facing, the cell under the missile and its neighbour named), each branch assigning the target and queueing the attack"
+tunnel,006f0730,?Process_Tunneling@TunnelLocomotionClass@@QAEXXZ,871,b,old tree,edit,6,"main's forms: the move helper takes the point before the radians, and the heading is taken into a DirType before the move (main's separate direction helper)"
