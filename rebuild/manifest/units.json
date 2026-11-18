@@ -55858,7 +55858,10 @@
    "004bffd0",
    "004c25b0"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "004bff00": "_$E160",
+   "004bff90": "_$E166"
+  },
   "source": "rebuild/src/fog.cpp",
   "options": [
    "/O2",
@@ -56006,7 +56009,7 @@
     "entry": "004bff00",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E45",
+    "symbol": "_$E160",
     "main_symbol": "_$E45",
     "main_source": "src/recovered/fog.cpp"
    },
@@ -56022,7 +56025,7 @@
     "entry": "004bff90",
     "body": 64,
     "padding": 0,
-    "symbol": "_$E51",
+    "symbol": "_$E166",
     "main_symbol": "_$E51",
     "main_source": "src/recovered/fog.cpp"
    },
@@ -56324,9 +56327,12 @@
    "_RAD_45": "00865ec0",
    "_RAD_60": "00865e80",
    "_RAD_90": "00865e58",
-   "_RECT_NONE": "00865e60"
+   "_RECT_NONE": "00865e60",
+   "_$S161": "00865e54",
+   "_$S167": "00865e38"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "holder": "codex1"
  },
  "mainloop": {
   "core": [
