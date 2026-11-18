@@ -4629,7 +4629,16 @@ static inline bool Unit_Type_Has_Dock(UnitTypeClass const * type, BuildingTypeCl
     return false;
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 2349 bytes differ (class-b carry)
+#ifdef RA2_NON_MATCHING // not exact: 2222 bytes differ (class-b carry)
+template<class Target> static inline HRESULT Unit_Query_Interface(Target &owner, ILocomotionPtr const &locomotor)
+{
+    typename Target::Interface *queried;
+    HRESULT result=locomotor->QueryInterface(Target::GetIID(),(void **)&queried);
+    if (FAILED(result)) owner.Attach(NULL);
+    else owner.Attach(queried);
+    return result;
+}
+
 void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 {
 	/*
@@ -4883,7 +4892,8 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	if (target != 0 && !Locomotion->Is_Moving()) {
 		IPersistPtr persist;
         if(Locomotion) {
-            persist = Locomotion;
+            HRESULT result=Unit_Query_Interface(persist,Locomotion);
+                    if(FAILED(result)&&result!=E_NOINTERFACE) _com_issue_error(result);
         }
 		GUID clsid;
 		persist->GetClassID(&clsid);
@@ -4911,7 +4921,8 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 			if (doswap) {
 				IPiggybackPtr piggy;
                 if(Locomotion) {
-                    piggy = Locomotion;
+                    HRESULT result=Unit_Query_Interface(piggy,Locomotion);
+                    if(FAILED(result)&&result!=E_NOINTERFACE) _com_issue_error(result);
                 }
 				if (piggy != 0 && piggy->Is_Piggybacking()) {
 					piggy->End_Piggyback(&Locomotion);
@@ -4921,7 +4932,8 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 				{
                 IPiggybackPtr walk_piggy;
                 if(walk) {
-                    walk_piggy = walk;
+                    HRESULT result=Unit_Query_Interface(walk_piggy,walk);
+                    if(FAILED(result)&&result!=E_NOINTERFACE) _com_issue_error(result);
                 }
                 piggy=(IPiggyback *)walk_piggy;
                 }
@@ -5026,6 +5038,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	FootClass::Assign_Destination(target, immediate);
 }
 #endif
+
 
 
 
