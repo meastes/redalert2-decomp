@@ -141,6 +141,7 @@
 #include "color.hh"
 #include "tube.hh"
 
+void Queue_Speech(char const * name, int priority, int expire); // RA2: 0x715B40, an EVA line by name
 
 
 DynamicVectorClass<FootClass *> Feet;
@@ -394,7 +395,7 @@ bool FootClass::Is_In_Same_Zone(Coord const & coord) const
 bool FootClass::Basic_Path(Cell cell, int path_offset, int avoidance)
 {
 	/// simplifies movement zone types
-	static const MZoneType _simple_mzone[] = {
+	static const MZoneType _simple_mzone[MZONE_COUNT] = {
 		MZONE_NORMAL,
 		MZONE_NORMAL,
 		MZONE_NORMAL,
@@ -405,8 +406,6 @@ bool FootClass::Basic_Path(Cell cell, int path_offset, int avoidance)
 		MZONE_INFANTRY,
 		MZONE_INFANTRY,
 		MZONE_FLYER,
-		MZONE_WATER,
-		MZONE_WATER_BEACH,
 	};
 
 	PathStruct		* path;			// Pointer to path control structure.
