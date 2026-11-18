@@ -679,6 +679,12 @@
    "why": "DAT_00886FA8 is TacticalRect.Width (gamemd.exe's TacticalRect at 0x00886FA0): natively the name reads the unit's TacticalRect, not a separate zero-filled store the link closure would make (lane Y4)."
   },
   {
+   "file": "src/gscreen.cpp",
+   "old": "extern bool DAT_00884D2E;",
+   "new": "#define DAT_00884D2E (Map.unknown_byte_5546)\t// NATIVE (lane Y14)",
+   "why": "DAT_00884D2E is Map's TabClass::unknown_byte_5546 (0x0087F7E8 + 0x5546 = 0x00884D2E): TabClass::Draw_It sets it after drawing the command bar on the composite surface, and Update_Visible_Surface (0x004F4A26) then copies the bar's 32 rows to the screen. Natively the name was a separate global that stayed false, so the bar's rows were never copied (the user's report: no bottom bar in Yuri's Revenge); it reads the member, as gamemd.exe does."
+  },
+  {
    "file": "src/tab.cpp",
    "old": "extern int DAT_00886FA8;",
    "new": "extern Rect TacticalRect;\n#define DAT_00886FA8 (TacticalRect.Width)",
