@@ -220,7 +220,6 @@ void TemporalClass::Detach_Techno(AbstractClass const * target)
 **	Lets go of the target: the chain closes up behind this beam, or (the last beam) the target
 **	is free again and a building is powered.
 */
-#ifdef RA2_NON_MATCHING // not exact: 174 bytes differ (the original loads both chain links first)
 void TemporalClass::LetGo(void)
 {
 	if (NextTemporal == NULL) {
@@ -244,9 +243,11 @@ void TemporalClass::LetGo(void)
 	} else {
 		if (PrevTemporal != NULL) {
 			PrevTemporal->NextTemporal = NextTemporal;
-		}
-		if (NextTemporal != NULL) {
-			NextTemporal->PrevTemporal = PrevTemporal;
+			if (NextTemporal != NULL) {
+				NextTemporal->PrevTemporal = PrevTemporal;
+			}
+		} else {
+			NextTemporal->PrevTemporal = NULL;
 		}
 	}
 	Target = NULL;
@@ -255,7 +256,6 @@ void TemporalClass::LetGo(void)
 	SourceSW = NULL;
 	Unused_38 = NULL;
 }
-#endif
 
 
 #ifdef RA2_NON_MATCHING // not exact: 1 byte differs (an encoding or length difference not resolved)
