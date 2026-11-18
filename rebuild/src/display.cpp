@@ -3737,14 +3737,14 @@ void DisplayClass::Constrained_Look(Coord const & center, LEPTON distance)
  *   08/22/1995 JLB : Created.                                                                 *
  *   09/16/1996 JLB : Takes coordinate to center about (as override).                          *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 22 bytes differ (adopted text)
 void DisplayClass::Center_Map(void)
 {
 	int index;
 
 	if (CurrentObject.Count() > 0) {
 
-		Coord center(0,0,0);
+		Coord center;
+		center.Z = center.Y = center.X = 0;
 		for (index = 0; index < CurrentObject.Count(); index++) {
 			center += CurrentObject[index]->PositionCoord;
 		}
@@ -3771,7 +3771,6 @@ void DisplayClass::Center_Map(void)
 		TacticalMap->Set_Tactical_Position(center);
 	}
 }
-#endif
 
 
 /// <summary>
