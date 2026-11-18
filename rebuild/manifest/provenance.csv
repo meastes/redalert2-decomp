@@ -2873,6 +2873,41 @@ team,006be6e0,?Has_Ammo@TeamClass@@ABE_NXZ,61,a,mischa85,yes,,
 team,006be720,?Fetch_Object_Size@TeamClass@@UBEHXZ,6,a,mischa85,yes,,
 team,006be730,?Fetch_RTTI@TeamClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,yes,,
 team,006be740,??_GTeamClass@@UAEPAXI@Z,30,a,mischa85,yes,,
+teamtype,006be760,_$E2,40,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be790,_$E5,19,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be7b0,_$E8,19,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be7d0,_$E11,19,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be7f0,_$E14,19,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be810,_$E17,19,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be830,_$E20,49,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be870,_$E23,33,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be8a0,_$E26,44,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be8d0,_$E29,39,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be900,_$E32,15,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be910,_$E35,18,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be930,_$E48,23,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be950,?_ahtoi@@YIHPBD@Z,89,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006be9b0,??0TeamTypeClass@@QAE@PBD@Z,512,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bebb0,??1TeamTypeClass@@UAE@XZ,194,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bec80,?Create_One_Of@TeamTypeClass@@QBEPAVTeamClass@@PAVHouseClass@@@Z,138,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bed10,?Destroy_All_Of@TeamTypeClass@@QBEXXZ,53,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bf260,?From_Name@TeamTypeClass@@SIPAV1@PBD@Z,97,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bf2d0,?Detach@TeamTypeClass@@UAEXPBVAbstractClass@@_N@Z,90,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bf330,?Read_INI@TeamTypeClass@@UAE_NABVCCINIClass@@@Z,1086,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bf770,?Write_INI@TeamTypeClass@@UBE_NAAVCCINIClass@@@Z,740,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfa60,?Get_Group@TeamTypeClass@@QBEHXZ,33,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfa90,?Get_Origin@TeamTypeClass@@QBE?AVCell@@XZ,57,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfad0,?Get_Transport_Origin@TeamTypeClass@@QBE?AVCell@@XZ,57,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfb10,?Find_Or_Make@TeamTypeClass@@SIPAV1@PBD@Z,131,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfba0,?Read_All@TeamTypeClass@@SIXABVCCINIClass@@W4INIScopeType@@@Z,249,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfca0,?Write_All@TeamTypeClass@@SIXAAVCCINIClass@@W4INIScopeType@@@Z,212,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfd80,?Save@TeamTypeClass@@UAGJPAUIStream@@H@Z,29,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfda0,?Load@TeamTypeClass@@UAGJPAUIStream@@@Z,137,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfe30,?GetClassID@TeamTypeClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006bfe70,?Compute_CRC@TeamTypeClass@@UBEXAAVCRCEngine@@@Z,406,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006c0010,?Can_Recruit@TeamTypeClass@@QBE_NPAVFootClass@@PAVHouseClass@@@Z,251,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006c0110,?Flash@TeamTypeClass@@QAEXH@Z,55,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teamtype,006c0150,?Find_First_Of_Type@TeamTypeClass@@QAEPAVTeamClass@@XZ,40,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
 temporal,006e1c80,_$E2,40,a,mischa85,yes,,
 temporal,006e1cb0,_$E5,19,a,mischa85,yes,,
 temporal,006e1cd0,_$E8,19,a,mischa85,yes,,
