@@ -99877,12 +99877,15 @@
   "parked_rows": [
    {
     "entry": "00777c90",
-    "status": "non_exact",
-    "best_differing": 887,
-    "draft": "build/class-work/codex2/parked-vqalib_drawer/drawer.cpp",
-    "result": "build/class-work/codex2/parked-vqalib_drawer/drawer.json",
-    "guard": "#if 0",
-    "note": "Seed/layout only; byte layout and register lifetimes differ; calibration not used"
+    "symbol": "?Select_Frame@@YIJPAU_VQAHandleP@@@Z",
+    "body": 921,
+    "best_differing": 874,
+    "note": "Guarded non-exact draft; no credit; original bytes remain",
+    "class": "c",
+    "text_source": "seed/layout only",
+    "draft": "build/class-work/codex2/drawer-access-probes/config_direct.cpp",
+    "result": "build/class-work/codex2/drawer-access-probes/config_direct.json",
+    "guard": "#if 0"
    }
   ]
  },
