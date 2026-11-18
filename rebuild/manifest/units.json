@@ -121760,5 +121760,321 @@
    }
   ],
   "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged."
+ },
+ "findpath2": {
+  "core": [
+   "004bb890",
+   "004bbee0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/findpath2.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "004bb6a0",
+   "004bbf00"
+  ],
+  "mischa85": "source: functions compiled from src/findpath2.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004bb6a0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_empty_rect_init.cpp"
+   },
+   {
+    "entry": "004bb6c0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E27",
+    "main_symbol": "_$E27",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_diagonal_init.cpp"
+   },
+   {
+    "entry": "004bb6f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E30",
+    "main_symbol": "_$E30",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_b_init.cpp"
+   },
+   {
+    "entry": "004bb710",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E33",
+    "main_symbol": "_$E33",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_c_init.cpp"
+   },
+   {
+    "entry": "004bb730",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E36",
+    "main_symbol": "_$E36",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_angle45_init.cpp"
+   },
+   {
+    "entry": "004bb750",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E39",
+    "main_symbol": "_$E39",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_angle60_init.cpp"
+   },
+   {
+    "entry": "004bb770",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E42",
+    "main_symbol": "_$E42",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_angle90_init.cpp"
+   },
+   {
+    "entry": "004bb790",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E45",
+    "main_symbol": "_$E45",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_g_init.cpp"
+   },
+   {
+    "entry": "004bb7d0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E48",
+    "main_symbol": "_$E48",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_h_init.cpp"
+   },
+   {
+    "entry": "004bb800",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E51",
+    "main_symbol": "_$E51",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_i_init.cpp"
+   },
+   {
+    "entry": "004bb830",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E54",
+    "main_symbol": "_$E54",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_j_init.cpp"
+   },
+   {
+    "entry": "004bb860",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E57",
+    "main_symbol": "_$E57",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_k_init.cpp"
+   },
+   {
+    "entry": "004bb870",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E60",
+    "main_symbol": "_$E60",
+    "main_source": "src/recovered/header_statics/findpath2/HeaderStatics_l_init.cpp"
+   },
+   {
+    "entry": "004bb890",
+    "body": 526,
+    "padding": 2,
+    "symbol": "?FindFirstObstacle@TrajectoryHelper@@SIPAVCellClass@@ABVCoord@@0PBVBulletTypeClass@@PBVHouseClass@@@Z",
+    "main_symbol": "?Find_First_Obstacle_004bb890@@YIPAVCellClass@@ABUCoordStruct@@0PBVBulletTypeClass@@PBVHouseClass@@@Z",
+    "main_source": "src/recovered/findpath2.cpp"
+   },
+   {
+    "entry": "004bbaa0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?FindFirstImpenetrableObstacle@TrajectoryHelper@@SIPAVCellClass@@ABVCoord@@0PBVWeaponTypeClass@@PBVHouseClass@@@Z",
+    "main_symbol": "?Find_First_Impenetrable_Obstacle_004bbaa0@@YIPAVCellClass@@ABUCoordStruct@@0PBVWeaponTypeClass@@PBVHouseClass@@@Z",
+    "main_source": "src/recovered/findpath2.cpp"
+   },
+   {
+    "entry": "004bbaf0",
+    "body": 788,
+    "padding": 12,
+    "symbol": "?GetObstacle@TrajectoryHelper@@SIPAVCellClass@@PBV2@00VCoord@@PBVBulletTypeClass@@PBVHouseClass@@@Z",
+    "main_symbol": "?Get_Obstacle_004bbaf0@@YIPAVCellClass@@PAV1@00UCoordStruct@@PBVBulletTypeClass@@PBVHouseClass@@@Z",
+    "main_source": "src/recovered/findpath2.cpp"
+   },
+   {
+    "entry": "004bbe10",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?IsCliffHit@TrajectoryHelper@@SI_NPBVCellClass@@00@Z",
+    "main_symbol": "?Cell_Height_Transition_004bbe10@@YIHPBVCellClass@@00@Z",
+    "main_source": "src/recovered/findpath2.cpp"
+   },
+   {
+    "entry": "004bbe60",
+    "body": 121,
+    "padding": 7,
+    "symbol": "?IsWallHit@TrajectoryHelper@@SI_NPBVCellClass@@00PBVHouseClass@@@Z",
+    "main_symbol": "?Cell_Wall_Transition_004bbe60@@YI_NPBVCellClass@@00PBVHouseClass@@@Z",
+    "main_source": "src/recovered/findpath2.cpp"
+   },
+   {
+    "entry": "004bbee0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?get@Leaf_4bbee0@@QAEXXZ",
+    "main_symbol": "?get@Leaf_4bbee0@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/004bbee0.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "00865d40"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "004bb6c0",
+    "symbol": "_$E27",
+    "body": 40,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb6f0",
+    "symbol": "_$E30",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb710",
+    "symbol": "_$E33",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb730",
+    "symbol": "_$E36",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb750",
+    "symbol": "_$E39",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb770",
+    "symbol": "_$E42",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb790",
+    "symbol": "_$E45",
+    "body": 49,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb7d0",
+    "symbol": "_$E48",
+    "body": 33,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb800",
+    "symbol": "_$E51",
+    "body": 44,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb830",
+    "symbol": "_$E54",
+    "body": 39,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb860",
+    "symbol": "_$E57",
+    "body": 15,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bb870",
+    "symbol": "_$E60",
+    "body": 18,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   },
+   {
+    "entry": "004bbee0",
+    "symbol": "?get@Leaf_4bbee0@@QAEXXZ",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing genuine header initializer closure (13 object vs14 original); no synthetic Leaf stand-in; draft guarded, no credit"
+   }
+  ],
+  "note": "Five genuine TrajectoryHelper members and one header initializer exact. Original initializer registration table14 vs object13; missing true header closure remains R3-owned. No synthetic Leaf definition, headers or frozen bounds changed; pending catalog acceptance."
  }
 }
