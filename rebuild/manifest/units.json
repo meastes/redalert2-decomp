@@ -103375,5 +103375,360 @@
     "note": "Guarded non-exact draft; no credit; original bytes remain"
    }
   ]
+ },
+ "teamtype": {
+  "core": [
+   "006be950",
+   "006c0180"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/teamtype.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006be760",
+   "006c0180"
+  ],
+  "mischa85": "tibsun: functions compiled from src/teamtype.cpp, without gaps; matched except ?Suggested_New_Team@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z; two placed by the gap; ?Suggested_New_Team@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z placed at their function starts",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006be760",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be790",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be7b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be7d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be7f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be810",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be830",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be870",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be8a0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be8d0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be900",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be910",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be930",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E48",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be950",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?_ahtoi@@YIHPBD@Z",
+    "main_symbol": "?_ahtoi@@YIHPBD@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006be9b0",
+    "body": 512,
+    "padding": 0,
+    "symbol": "??0TeamTypeClass@@QAE@PBD@Z",
+    "main_symbol": "??0TeamTypeClass@@QAE@PBD@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bebb0",
+    "body": 194,
+    "padding": 14,
+    "symbol": "??1TeamTypeClass@@UAE@XZ",
+    "main_symbol": "??1TeamTypeClass@@UAE@XZ",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bec80",
+    "body": 138,
+    "padding": 6,
+    "symbol": "?Create_One_Of@TeamTypeClass@@QBEPAVTeamClass@@PAVHouseClass@@@Z",
+    "main_symbol": "?Create_One_Of@TeamTypeClass@@QAEPAVTeamClass@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bed10",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Destroy_All_Of@TeamTypeClass@@QBEXXZ",
+    "main_symbol": "?Destroy_All_Of@TeamTypeClass@@QBEXXZ",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bed50",
+    "body": 1282,
+    "padding": 14,
+    "symbol": "?Suggested_New_Team@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z",
+    "main_symbol": "?Suggested_New_Teams@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bf260",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?From_Name@TeamTypeClass@@SIPAV1@PBD@Z",
+    "main_symbol": "?Find_By_ID_Or_Name@TeamTypeClass@@SIPAV1@PBD@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bf2d0",
+    "body": 90,
+    "padding": 6,
+    "symbol": "?Detach@TeamTypeClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@TeamTypeClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bf330",
+    "body": 1086,
+    "padding": 2,
+    "symbol": "?Read_INI@TeamTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@TeamTypeClass@@UAE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bf770",
+    "body": 740,
+    "padding": 12,
+    "symbol": "?Write_INI@TeamTypeClass@@UBE_NAAVCCINIClass@@@Z",
+    "main_symbol": "?Write_INI@TeamTypeClass@@UBE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfa60",
+    "body": 33,
+    "padding": 15,
+    "symbol": "?Get_Group@TeamTypeClass@@QBEHXZ",
+    "main_symbol": "?Get_Group@TeamTypeClass@@QBEHXZ",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfa90",
+    "body": 57,
+    "padding": 7,
+    "symbol": "?Get_Origin@TeamTypeClass@@QBE?AVCell@@XZ",
+    "main_symbol": "?Waypoint_Location@TeamTypeClass@@QBE?AVCell@@XZ",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfad0",
+    "body": 57,
+    "padding": 7,
+    "symbol": "?Get_Transport_Origin@TeamTypeClass@@QBE?AVCell@@XZ",
+    "main_symbol": "?Transport_Waypoint_Location@TeamTypeClass@@QBE?AVCell@@XZ",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfb10",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?Find_Or_Make@TeamTypeClass@@SIPAV1@PBD@Z",
+    "main_symbol": "?Find_Or_Make@TeamTypeClass@@SIPAV1@PBD@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfba0",
+    "body": 249,
+    "padding": 7,
+    "symbol": "?Read_All@TeamTypeClass@@SIXABVCCINIClass@@W4INIScopeType@@@Z",
+    "main_symbol": "?Read_Scenario_INI@TeamTypeClass@@SIXAAVCCINIClass@@H@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfca0",
+    "body": 212,
+    "padding": 12,
+    "symbol": "?Write_All@TeamTypeClass@@SIXAAVCCINIClass@@W4INIScopeType@@@Z",
+    "main_symbol": "?Write_Scenario_INI@TeamTypeClass@@SIXAAVCCINIClass@@H@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfd80",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Save@TeamTypeClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@TeamTypeClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfda0",
+    "body": 137,
+    "padding": 7,
+    "symbol": "?Load@TeamTypeClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@TeamTypeClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfe30",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@TeamTypeClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@TeamTypeClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006bfe70",
+    "body": 406,
+    "padding": 10,
+    "symbol": "?Compute_CRC@TeamTypeClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@TeamTypeClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006c0010",
+    "body": 251,
+    "padding": 5,
+    "symbol": "?Can_Recruit@TeamTypeClass@@QBE_NPAVFootClass@@PAVHouseClass@@@Z",
+    "main_symbol": "?Can_Recruit@TeamTypeClass@@QAE_NPAVFootClass@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006c0110",
+    "body": 55,
+    "padding": 9,
+    "symbol": "?Flash@TeamTypeClass@@QAEXH@Z",
+    "main_symbol": "?Flash@TeamTypeClass@@QBEXH@Z",
+    "main_source": "src/recovered/teamtype.cpp"
+   },
+   {
+    "entry": "006c0150",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Find_First_Of_Type@TeamTypeClass@@QAEPAVTeamClass@@XZ",
+    "main_symbol": "?Find_Team@TeamTypeClass@@QBEPAVTeamClass@@XZ",
+    "main_source": "src/recovered/teamtype.cpp"
+   }
+  ],
+  "references": {
+   "?GetClassID@TeamTypeClass@@UAGJPAU_GUID@@@Z": "006bfe30",
+   "?Load@TeamTypeClass@@UAGJPAUIStream@@@Z": "006bfda0",
+   "?Save@TeamTypeClass@@UAGJPAUIStream@@H@Z": "006bfd80",
+   "?Detach@TeamTypeClass@@UAEXPBVAbstractClass@@_N@Z": "006bf2d0",
+   "?Compute_CRC@TeamTypeClass@@UBEXAAVCRCEngine@@@Z": "006bfe70",
+   "?Read_INI@TeamTypeClass@@UAE_NABVCCINIClass@@@Z": "006bf330",
+   "?Write_INI@TeamTypeClass@@UBE_NAAVCCINIClass@@@Z": "006bf770",
+   "_BRIDGE_LEPTON_HEIGHT": "00ac0110",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ac00f8",
+   "_CELL_LEPTON_DIAG": "00ac00d0",
+   "_CELL_NONE": "00ac00c8",
+   "_CELL_SLOPE_ANGLE": "00ac00e0",
+   "_COORD_NONE": "00ac00e8",
+   "_ISO_TILE_SIZE": "007ac9b0",
+   "_LEPTONS_PER_PIXEL": "00ac0118",
+   "_LEVEL_LEPTON_H": "00ac0120",
+   "_ONE_RAD": "007ac9b8",
+   "_PIXELS_PER_LEPTON": "00ac0108",
+   "_RAD_45": "00ac0100",
+   "_RAD_60": "00ac00d8",
+   "_RAD_90": "00ac00b0",
+   "_RECT_NONE": "00ac00b8"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "006bed50",
+    "symbol": "?Suggested_New_Team@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z",
+    "body": 1282,
+    "best_differing": 912,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
  }
 }
