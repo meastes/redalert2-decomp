@@ -3066,7 +3066,8 @@
     "rebuild-logic",
     "rebuild-skirmish",
     "rebuild-event",
-    "rebuild-uicmnds"
+    "rebuild-uicmnds",
+    "rebuild-audsrc"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3077,6 +3078,7 @@
     ["rebuild-audlevel", 7],
     ["rebuild-audlists", 16],
     ["rebuild-audmpool", 5],
+    ["rebuild-audsrc", 12],
     ["rebuild-audstrm", 32],
     ["rebuild-audtimer", 4],
     ["rebuild--rtti", 17],
@@ -3631,6 +3633,7 @@
     "rebuild-audlevel": "2839ddebdbf7b9e8cd29c97e21f31070223866fd2ccac8e11f61836d1e635ee4",
     "rebuild-audlists": "e65f52a47cf3c92e87e35d8b789631484a3dbd6ecedca9176f0e8d1e78e6b830",
     "rebuild-audmpool": "82ac6e484c727721487d12180f3c1bb7783928189fb997b2281750d18e16b6ca",
+    "rebuild-audsrc": "01c17036f1cd84eb411c8cd26538570c75235b8e1b383882cc316f58dcd29b00",
     "rebuild-audstrm": "fff7a1676d4e2cb1648442426dface898f28612b3b5d96d9c5db474394924fa4",
     "rebuild-audtimer": "fd1c3887f0a4575bcdc4ff6e9bb3341dd34be507f5eceb8dd3175895adbb0d25",
     "rebuild-b64pipe": "9a3d45065840fe74ab6185fd276253a7764b536dcb5d5ebc40e9ae78f0dc6895",
