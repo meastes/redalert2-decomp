@@ -2864,3 +2864,6 @@ symbol,address,evidence
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
+?remove@?$ArrayList@VWstring@@@@QAEDH@Z,0x007661F0,wonline's copy equals the image's 208 bytes at 0x7661F0 with its relocations resolved; WOL_Wait_Callback (0x73E100) calls it there
+?g_StartGameReceived@@3_NA,0x00B2AC45,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
+?g_StartGameRunning@@3_NA,0x00B2AC44,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
