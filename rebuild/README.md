@@ -185,3 +185,7 @@ when the unit's lines are rewritten. The census reports the flagged rows and the
   compares it again); first used for auddev's `_audioDataStruct` (codex2 landing, 2026-11-18).
   `tools/keptcopy.py` also binds a select-any template copy when the image holds several copies byte-identical
   to ours (every relocation bound and agreeing), in the unit's own table with the count in `kept_copies`.
+  `tools/tblbind.py UNIT` binds data tables made only of pointers to string literals (which databind cannot
+  place): each literal where its own bytes occur exactly once, then the table filled with those addresses where
+  it occurs exactly once; anything not unique is refused (owner ruling, 2026-11-18). First used for mainopt's
+  label tables and options' HotkeyName (codex2 landing).
