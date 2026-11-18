@@ -102751,5 +102751,66 @@
    }
   ],
   "references": {}
+ },
+ "combuf2": {
+  "core": [
+   "00480b20",
+   "00480c30"
+  ],
+  "symbol_overrides": {
+   "00480b20": "?Command_Allows_Modified_Key@@YI_NABVCommandClass@@I@Z",
+   "00480b40": "?Command_Allows_Key@@YI_NI@Z"
+  },
+  "source": "rebuild/src/combuf2.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00480b20",
+   "00480c30"
+  ],
+  "mischa85": "No source/module-map row; assigned class c. Bounds from main frozen combuf2 module map, cross-checked against frozen catalog.",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00480b20",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?Command_Allows_Modified_Key@@YI_NABVCommandClass@@I@Z",
+    "main_symbol": "?Command_Allows_Modified_Key_00480b20@@YI_NABVCommandClass@@I@Z",
+    "main_source": "src/recovered/combuf2.cpp"
+   },
+   {
+    "entry": "00480b40",
+    "body": 192,
+    "padding": 0,
+    "symbol": "?Command_Allows_Key@@YI_NI@Z",
+    "main_symbol": "?Command_Allows_Key_00480b40@@YI_NI@Z",
+    "main_source": "src/recovered/combuf2.cpp"
+   },
+   {
+    "entry": "00480c00",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?search_compfunc@?$IndexClass@HPBVCommandClass@@@@CAHPBX0@Z",
+    "main_symbol": "?search_compfunc@?$IndexClass@HPAVCommandClass@@@@CAHPBX0@Z",
+    "main_source": "src/recovered/combuf2.cpp"
+   }
+  ],
+  "references": {}
  }
 }
