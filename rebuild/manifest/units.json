@@ -84760,7 +84760,8 @@
   "build_refused": {
    "source_sha256": "52739bd85375745ab5f73e64a48602b5f3d6a7ffee8da0773f83338a01862410",
    "reason": "Unaccounted emitted code section bytes"
-  }
+  },
+  "held_manual": true
  },
  "dsurface": {
   "core": [
@@ -137662,7 +137663,8 @@
   },
   "partial_ok": true,
   "held_reason": "mismatch",
-  "held_note": "range widened to 0x602A60 (main files 0x5F4BA0-0x602A60 under ownrdraw.cpp, the same /O2 /GR options; mischa85's ownrdraw.cpp holds those functions as not placed): 177/248 rows, 67 rows of that tail not yet written. Blocker: _$E173 (0x5DEE00, Control_Table's atexit destructor) inlines WideWstring's scalar deleting destructor where the original calls ??_GWideWstring out of line (0x601430, this unit's own copy). Probably an effect of the missing tail; guarding Restore_Child flips Restore_Window, so no guards added"
+  "held_note": "range widened to 0x602A60 (main files 0x5F4BA0-0x602A60 under ownrdraw.cpp, the same /O2 /GR options; mischa85's ownrdraw.cpp holds those functions as not placed): 177/248 rows, 67 rows of that tail not yet written. Blocker: _$E173 (0x5DEE00, Control_Table's atexit destructor) inlines WideWstring's scalar deleting destructor where the original calls ??_GWideWstring out of line (0x601430, this unit's own copy). Probably an effect of the missing tail; guarding Restore_Child flips Restore_Window, so no guards added",
+  "held_manual": true
  },
  "mpobserver": {
   "core": [
