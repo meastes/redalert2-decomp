@@ -9145,7 +9145,7 @@ mpsiege,005ab580,_$E38,23,a,mischa85,yes,,
 mpsiege,005ab5a0,??0MultiplayerSiege@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z,52,c,seed,yes,3,constructor
 mpsiege,005ab5e0,??1MultiplayerSiege@@UAE@XZ,11,c,seed,yes,1,destructor
 mpsiege,005ab5f0,?AssignTeams@MultiplayerSiege@@UAE_NXZ,79,c,seed,edit,6,teams: first player defends
-mpsiege,005ab640,?CheckStartConditions@MultiplayerSiege@@UAE_NPAVWideWstring@@@Z,242,c,seed,yes,4,one defender, at least one attacker
+mpsiege,005ab640,?CheckStartConditions@MultiplayerSiege@@UAE_NPAVWideWstring@@@Z,242,c,seed,yes,4,"one defender, at least one attacker"
 mpsiege,005ab740,?AssignTeamsAtStart@MultiplayerSiege@@UAE_NXZ,5,c,seed,yes,1,base call
 mpsiege,005ab750,?IsAIAllowed@MultiplayerSiege@@UAE_NXZ,3,c,seed,yes,1,no AI
 mpsiege,005ab760,?UnfixAlliances@MultiplayerSiege@@UAE_NXZ,5,c,seed,yes,1,base call
@@ -9155,3 +9155,4 @@ mpsiege,005aba80,?SpawnBaseUnits@MultiplayerSiege@@UAE_NPAVHouseClass@@I@Z,278,c
 mpsiege,005abba0,??_GMultiplayerSiege@@UAEPAXI@Z,36,c,seed,yes,0,compiler-generated deleting destructor
 map,00549c50,?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z,1208,b,old tree,edit,2,"main's clamp (sightrange >= 11 || > 10, as ra2-decomp's twin) and the height shift / -30 (main and ra2-decomp)"
 map,0054a110,?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z,1088,b,old tree,edit,4,"main's clamp and / -30, and main's else arm: RevealFogShroud(newcell, house, increase) unconditionally (the adopted test and Map_Cell were not the original's)"
+fly,004bcd50,?Movement_AI@FlyLocomotionClass@@QAEXXZ,3783,b,old tree,edit,14,"main's forms: the off-map cell named before Cell_To_LocalRect, the pitch clamp as MIN(TClass->PitchAngle, factor * TClass->PitchAngle), the direction to the cell centre taken into a DirType before Move_Coord"
