@@ -4551,3 +4551,17 @@ vqalib_loader,0077ac00,?VQA_GetCodebookFrameRange@@YIJPAU_VQAHandleP@@JPAJ1@Z,12
 vqalib_loader,0077ac80,?Load_CINF@@YIJPAU_VQAHandleP@@@Z,353,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 vqalib_loader,0077adf0,?Load_PINF@@YIJPAU_VQAHandleP@@@Z,338,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 vqalib_loader,0077af50,?Load_FINF@@YIJPAU_VQAHandleP@@K@Z,65,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077be70,?VQA_Close@@YIXPAU_VQAHandle@@@Z,154,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c480,?VQA_Set_DrawBuffer@@YIJPAU_VQAHandle@@PAEKKJJ@Z,440,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c640,?VQA_SetLoop@@YIJPAU_VQAHandle@@HHH@Z,114,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c6c0,?VQA_SetLoop_Internal@@YIJPAU_VQAHandle@@HHHH@Z,255,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c7c0,?VQA_GetLoopCount@@YIHPAU_VQAHandleP@@@Z,10,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c880,?VQA_ResetCache@@YIXPAU_VQAHandleP@@@Z,22,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c8a0,?VQA_SetStop@@YIJPAU_VQAHandle@@J@Z,41,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c8d0,?VQA_Version@@YIPADXZ,6,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c8e0,?VQA_GetClipping@@YIJPAU_VQAHandleP@@AAHAAJ@Z,56,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c920,?VQA_GetBlockInfo@@YIJPAU_VQAHandle@@AAJ11@Z,44,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c950,?VQA_IDString@@YIPADXZ,6,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077ca30,?VQA_NumFramesWithPalettes@@YIJPAU_VQAHandleP@@@Z,31,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077ca50,?VQA_GetXYPos@@YIJPAU_VQAHandleP@@AAHAAJ@Z,32,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077ca70,?VQA_LargestLoop@@YIJPAU_VQAHandleP@@J@Z,169,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
