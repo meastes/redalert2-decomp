@@ -6160,9 +6160,9 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
-   "0040f020",
+   "0040f0a0",
    "0040f720"
   ],
   "mischa85": "tibsun: functions compiled from src/_warhead.cpp, matched, without gaps; _$E6 and _$E4 not placed",
@@ -6183,58 +6183,10 @@
   ],
   "rows": [
    {
-    "entry": "0040f020",
-    "body": 23,
-    "padding": 9,
-    "symbol": "?get@Leaf_40f020@@QAEXXZ",
-    "main_symbol": "?get@Leaf_40f020@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/0040f020.cpp"
-   },
-   {
-    "entry": "0040f040",
-    "body": 1,
-    "padding": 15,
-    "symbol": "?get@Leaf_40f040@@QAEXXZ",
-    "main_symbol": "?get@Leaf_40f040@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/0040f040.cpp"
-   },
-   {
-    "entry": "0040f050",
-    "body": 1,
-    "padding": 15,
-    "symbol": "?get@Leaf_40f050@@QAEXXZ",
-    "main_symbol": "?get@Leaf_40f050@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/0040f050.cpp"
-   },
-   {
-    "entry": "0040f060",
-    "body": 1,
-    "padding": 15,
-    "symbol": "?get@Leaf_40f060@@QAEXXZ",
-    "main_symbol": "?get@Leaf_40f060@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/0040f060.cpp"
-   },
-   {
-    "entry": "0040f070",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E2",
-    "main_symbol": "_$E4",
-    "main_source": "src/recovered/globals/VoxelStaticBuffer_init.cpp"
-   },
-   {
-    "entry": "0040f090",
-    "body": 10,
-    "padding": 6,
-    "symbol": "_$E2",
-    "main_symbol": "_$E2",
-    "main_source": "src/recovered/globals/VoxelStaticBuffer_destroy.cpp"
-   },
-   {
     "entry": "0040f0a0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E5",
+    "symbol": "_$E2",
     "main_symbol": "_$E2",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_diagonal_init.cpp"
    },
@@ -6242,7 +6194,7 @@
     "entry": "0040f0d0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E8",
+    "symbol": "_$E5",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_b_init.cpp"
    },
@@ -6250,7 +6202,7 @@
     "entry": "0040f0f0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E11",
+    "symbol": "_$E8",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_c_init.cpp"
    },
@@ -6258,7 +6210,7 @@
     "entry": "0040f110",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E14",
+    "symbol": "_$E11",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_angle45_init.cpp"
    },
@@ -6266,7 +6218,7 @@
     "entry": "0040f130",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E17",
+    "symbol": "_$E14",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_angle60_init.cpp"
    },
@@ -6274,7 +6226,7 @@
     "entry": "0040f150",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E20",
+    "symbol": "_$E17",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_angle90_init.cpp"
    },
@@ -6282,7 +6234,7 @@
     "entry": "0040f170",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E23",
+    "symbol": "_$E20",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_g_init.cpp"
    },
@@ -6290,7 +6242,7 @@
     "entry": "0040f1b0",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E26",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_h_init.cpp"
    },
@@ -6298,7 +6250,7 @@
     "entry": "0040f1e0",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E29",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_i_init.cpp"
    },
@@ -6306,7 +6258,7 @@
     "entry": "0040f210",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E32",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_j_init.cpp"
    },
@@ -6314,7 +6266,7 @@
     "entry": "0040f240",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E35",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_k_init.cpp"
    },
@@ -6322,7 +6274,7 @@
     "entry": "0040f250",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E38",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/header_statics/_warhead/HeaderStatics_l_init.cpp"
    },
@@ -6330,7 +6282,7 @@
     "entry": "0040f270",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E45",
+    "symbol": "_$E42",
     "main_symbol": "_$E40",
     "main_source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_init.cpp"
    },
@@ -6338,7 +6290,7 @@
     "entry": "0040f2b0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E43",
+    "symbol": "_$E40",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_atexit_destructor.cpp"
    },
@@ -6470,9 +6422,7 @@
    "_RAD_45": "00839b18",
    "_RAD_60": "00839ad8",
    "_RAD_90": "00839ac0"
-  },
-  "held_reason": "binding",
-  "held_note": "initializers not exact rows: _$E2"
+  }
  },
  "getcd": {
   "symbol_overrides": {},
@@ -28205,7 +28155,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005a0060",
    "005a0b50"
@@ -28447,9 +28397,7 @@
    "_COORD_NONE": "00a70fe0",
    "_LEVEL_LEPTON_H": "00a71018",
    "_RECT_NONE": "00a70fb0"
-  },
-  "held_reason": "header",
-  "held_note": "geoconst2 now after geoconst1 and rect.h in place of geozero.h: every row exact; two empty initializers (a ret each, _$E41/_$E44, after COORD_NONE) the original lacks, from a header not yet found"
+  }
  },
  "tagtype": {
   "core": [
@@ -44188,9 +44136,11 @@
     "entry": "00411400",
     "body": 23,
     "padding": 0,
-    "symbol": "?get@Leaf_411400@@QAEXXZ",
+    "symbol": "_$E2",
     "main_symbol": "?get@Leaf_411400@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/00411400.cpp"
+    "main_source": "src/recovered/unidentified/seed_views/00411400.cpp",
+    "gap_padding": 9,
+    "gap_population": "population-106"
    },
    {
     "entry": "00411420",
@@ -44297,10 +44247,12 @@
     "main_source": "src/recovered/ahandle.cpp"
    }
   ],
-  "references": {},
+  "references": {
+   "_RECT_NONE": "00839d60"
+  },
   "partial_ok": true,
-  "held_reason": "header",
-  "held_note": "stray GeoZero and RECT_NONE initializers (goptions.h > gadget.h > keyboard.h > xmouse.h > rect.h)"
+  "held_reason": "owner",
+  "held_note": "rows 14/14 exact (geozero.h replaced by rect.h; one RECT_NONE initializer as in the original); left: TibSun's _restore_primary and _restore_format, which no RA2 code refers to. The unit's bss gaps 0x839D70-0x839D84 (20 bytes) and 0x839D8C-0x839D90 (4) fit them (WAVEFORMATEX only in the first), so placing them is the unplaced-unreferenced case (owner decision each use) or deleting them is a source ruling: listed for the owner"
  },
  "winfix": {
   "core": [
@@ -44573,7 +44525,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0071fef0",
    "007211b0"
@@ -44828,9 +44780,7 @@
    "?Fetch_Object_Size@WarheadTypeClass@@UBEHXZ": "00721070",
    "?Compute_CRC@WarheadTypeClass@@UBEXAAVCRCEngine@@@Z": "00720bd0",
    "?Read_INI@WarheadTypeClass@@UAE_NABVCCINIClass@@@Z": "007204e0"
-  },
-  "held_reason": "header",
-  "held_note": "stray RECT_NONE initializer: rect.h through animtype/objtype, object.h, base.h and xmouse.h"
+  }
  },
  "trigtype": {
   "core": [
@@ -45833,7 +45783,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005a0b50",
    "005a2320"
@@ -45957,7 +45907,7 @@
     "entry": "005a0d40",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E149",
+    "symbol": "_$E140",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/movies.cpp"
    },
@@ -45965,7 +45915,7 @@
     "entry": "005a0d80",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E147",
+    "symbol": "_$E138",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/movies.cpp"
    },
@@ -46474,9 +46424,7 @@
    "_LEVEL_LEPTON_H": "00a710a8",
    "_RECT_NONE": "00a71028",
    "_$E147": "005a0d80"
-  },
-  "held_reason": "header",
-  "held_note": "as movie (geoconst2 moved; still geozero.h): every row exact; empty _$E41/_$E44 and a stray RECT_NONE _$E47; rect.h in place of geozero.h loses the Movies vector initializer row"
+  }
  },
  "weapon": {
   "core": [
@@ -47727,7 +47675,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0071c320",
    "0071d790"
@@ -47747,7 +47695,7 @@
     "entry": "0071c320",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E7",
+    "symbol": "_$E6",
     "main_symbol": "_$E7",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47755,7 +47703,7 @@
     "entry": "0071c340",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E10",
+    "symbol": "_$E9",
     "main_symbol": "_$E10",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47763,7 +47711,7 @@
     "entry": "0071c370",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E13",
+    "symbol": "_$E12",
     "main_symbol": "_$E13",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47771,7 +47719,7 @@
     "entry": "0071c390",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E16",
+    "symbol": "_$E15",
     "main_symbol": "_$E16",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47779,7 +47727,7 @@
     "entry": "0071c3b0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E19",
+    "symbol": "_$E18",
     "main_symbol": "_$E19",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47787,7 +47735,7 @@
     "entry": "0071c3d0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E22",
+    "symbol": "_$E21",
     "main_symbol": "_$E22",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47795,7 +47743,7 @@
     "entry": "0071c3f0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E25",
+    "symbol": "_$E24",
     "main_symbol": "_$E25",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47803,7 +47751,7 @@
     "entry": "0071c410",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E28",
+    "symbol": "_$E27",
     "main_symbol": "_$E28",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47811,7 +47759,7 @@
     "entry": "0071c450",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E31",
+    "symbol": "_$E30",
     "main_symbol": "_$E31",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47819,7 +47767,7 @@
     "entry": "0071c480",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E34",
+    "symbol": "_$E33",
     "main_symbol": "_$E34",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47827,7 +47775,7 @@
     "entry": "0071c4b0",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E37",
+    "symbol": "_$E36",
     "main_symbol": "_$E37",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47835,7 +47783,7 @@
     "entry": "0071c4e0",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E40",
+    "symbol": "_$E39",
     "main_symbol": "_$E40",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47843,7 +47791,7 @@
     "entry": "0071c4f0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E43",
+    "symbol": "_$E42",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47851,7 +47799,7 @@
     "entry": "0071c510",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E83",
+    "symbol": "_$E74",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47859,7 +47807,7 @@
     "entry": "0071c550",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E81",
+    "symbol": "_$E72",
     "main_symbol": "_$E46",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -48155,11 +48103,24 @@
   "references": {
    "_?_state@?1??Advance_Frame@VQAClass@@QAE_NAA_N@Z@4_NA": "00af901c",
    "_ASM_UnVQ1_C1_TABLE": "0077fd80",
-   "_ASM_UnVQ1_C1_TABLE_ALT": "0077fe89"
+   "_ASM_UnVQ1_C1_TABLE_ALT": "0077fe89",
+   "_BRIDGE_LEPTON_HEIGHT": "00af9008",
+   "_CELL_DIAG_SLOPE_ANGLE": "00af8ff0",
+   "_CELL_LEPTON_DIAG": "00af8fb0",
+   "_CELL_NONE": "00af8fa8",
+   "_CELL_SLOPE_ANGLE": "00af8fc0",
+   "_COORD_NONE": "00af8fc8",
+   "_ISO_TILE_SIZE": "007aea50",
+   "_LEPTONS_PER_PIXEL": "00af9010",
+   "_LEVEL_LEPTON_H": "00af9018",
+   "_ONE_RAD": "007aea58",
+   "_PIXELS_PER_LEPTON": "00af9000",
+   "_RAD_45": "00af8ff8",
+   "_RAD_60": "00af8fb8",
+   "_RAD_90": "00af8f90",
+   "_RECT_NONE": "00af8f98"
   },
-  "partial_ok": true,
-  "held_reason": "header",
-  "held_note": "emits geoconst1 statics the original lacks"
+  "partial_ok": true
  },
  "revent": {
   "core": [
@@ -51451,7 +51412,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "007135a0",
    "00715090"
@@ -51581,7 +51542,7 @@
     "entry": "00713790",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E140",
+    "symbol": "_$E131",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/voc.cpp"
    },
@@ -51589,7 +51550,7 @@
     "entry": "007137d0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E138",
+    "symbol": "_$E129",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/voc.cpp"
    },
@@ -51928,9 +51889,7 @@
    "_RECT_NONE": "00ad07b0",
    "_$E138": "007137d0"
   },
-  "partial_ok": true,
-  "held_reason": "header",
-  "held_note": "as movies: empty _$E47/_$E50 and a stray RECT_NONE _$E55 (rect.h for geozero.h loses a row)"
+  "partial_ok": true
  },
  "serialed": {
   "core": [
@@ -84803,12 +84762,12 @@
    "__real@8@3ff9ccccccccccccd000": "0079d2e8"
   },
   "partial_ok": true,
+  "held_reason": "tooling",
+  "held_note": "whole-file build: Unaccounted emitted code section bytes on all 69 rows; every exact row's section equals body+padding and every bound other function compares exact at its address, so the uncovered section is one the audit maps neither as a row nor as kept elsewhere (to find with the build's kept intermediates)",
   "build_refused": {
    "source_sha256": "52739bd85375745ab5f73e64a48602b5f3d6a7ffee8da0773f83338a01862410",
    "reason": "Unaccounted emitted code section bytes"
-  },
-  "held_reason": "tooling",
-  "held_note": "whole-file build refused: Unaccounted emitted code section bytes"
+  }
  },
  "dsurface": {
   "core": [
@@ -136957,12 +136916,8 @@
    "_$E163": "005dea60"
   },
   "partial_ok": true,
-  "build_refused": {
-   "source_sha256": "cb7c63fe702ec5214c89645e8cb8c230b7fc818e9afd4e0eaae0b24f34d1bccd",
-   "reason": "Unaccounted emitted code section bytes"
-  },
   "held_reason": "tooling",
-  "held_note": "whole-file build refused: Unaccounted emitted code section bytes"
+  "held_note": "external functions compiled but not exact rows (the audit would omit them as kept copies; guard them): ?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z ?Restore_Child@Owne (the stored whole-file refusal was cleared: the catalog now refuses it first)"
  },
  "mpobserver": {
   "core": [
@@ -138751,5 +138706,87 @@
    }
   ],
   "references": {}
+ },
+ "_voxel": {
+  "core": [
+   "0040f020",
+   "0040f0a0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/_voxel.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0040f020",
+   "0040f0a0"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040f020",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "?get@Leaf_40f020@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/0040f020.cpp"
+   },
+   {
+    "entry": "0040f040",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E5",
+    "main_symbol": "?get@Leaf_40f040@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/0040f040.cpp"
+   },
+   {
+    "entry": "0040f050",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E8",
+    "main_symbol": "?get@Leaf_40f050@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/0040f050.cpp"
+   },
+   {
+    "entry": "0040f060",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E11",
+    "main_symbol": "?get@Leaf_40f060@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/0040f060.cpp"
+   },
+   {
+    "entry": "0040f070",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E16",
+    "main_symbol": "_$E4",
+    "main_source": "src/recovered/globals/VoxelStaticBuffer_init.cpp"
+   },
+   {
+    "entry": "0040f090",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E14",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/globals/VoxelStaticBuffer_destroy.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "00839a48"
+  }
  }
 }

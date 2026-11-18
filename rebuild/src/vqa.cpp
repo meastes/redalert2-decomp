@@ -6,7 +6,7 @@
 #include "always.h"
 #include "vqa.h"
 
-#include "geozero.h"
+#include "rect.h"
 #include "geoconst1.h"
 #include "coord.h"
 #include "geoconst2.h"
@@ -889,6 +889,3 @@ void vqanoop3(void)
 	return;
 }
 #endif
-
-
-template class DynamicVectorClass<MovieHandle *>;
