@@ -88661,7 +88661,7 @@
     "entry": "0045f310",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E168",
+    "symbol": "_$E170",
     "main_symbol": "_$E53",
     "main_source": "src/recovered/bullet.cpp"
    },
@@ -88951,7 +88951,10 @@
    "_RAD_45": "00850328",
    "_RAD_60": "008502e8",
    "_RAD_90": "008502b8",
-   "_RECT_NONE": "008502c8"
+   "_RECT_NONE": "008502c8",
+   "_$E168": "0045f350",
+   "_$E173": "0045f6e0",
+   "_?$S172@?1??Occupy_List@BulletClass@@UBEPBVCell@@_N@Z@4EA": "008502c0"
   },
   "partial_ok": true,
   "build_refused": {
