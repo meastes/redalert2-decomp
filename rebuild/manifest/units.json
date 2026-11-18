@@ -75302,7 +75302,11 @@
    "?Stop_Movement_Animation@FootClass@@UAEXXZ": "004ca330",
    "?Is_LZ_Clear@FootClass@@UBE_NPAVAbstractClass@@@Z": "004cc4d0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "70f70ab0d17f4691a9e5856cec457c307593919148c98ce022cca222a466da40",
+   "reason": "Unsupported allocatable data section .rdata #3 in accepted.obj (['.rdata', '_?_approach_angles@?FG@??Approach_Target@FootClass@@UAEXXZ@4QBHB', '_?_simple_mzone@?1??Basic_Path@FootClass@@QAE_NVCell@@HH"
+  }
  },
  "netshare": {
   "core": [
