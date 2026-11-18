@@ -1508,6 +1508,26 @@
    "old": "extern char const * DAT_00823FD4[];",
    "new": "extern char const * DAT_00823FD4[4];",
    "why": "gamemd.exe's table at 0x00823FD4 holds 4 pointers followed by the strings they point to (TXT_WORST_CONNECTION .. TXT_BEST_CONNECTION). Declared without a bound, yr_data.py gave it the extent to the next known global and loaded those strings as pointer slots too, so the elements pointing at the strings reached the converted (doubled) pointer storage instead of the text: the network options' connection label. The bound is the table's own (lane Y15)."
+  },
+  {
+   "file": "src/mech.cpp",
+   "append": "mech_native.inc",
+   "why": "Unmatched routines on play paths, drafted from gamemd.exe and Red Alert 2's text (lane Y15)."
+  },
+  {
+   "file": "src/wave.cpp",
+   "append": "wave_native.inc",
+   "why": "Unmatched routines on play paths, drafted from gamemd.exe and Red Alert 2's text (lane Y15)."
+  },
+  {
+   "file": "src/dsurface.cpp",
+   "append": "dsurface_native.inc",
+   "why": "Unmatched routines on play paths, drafted from gamemd.exe and Red Alert 2's text (lane Y15)."
+  },
+  {
+   "file": "src/radbeam.cpp",
+   "append": "radbeam_native.inc",
+   "why": "Unmatched routines on play paths, drafted from gamemd.exe and Red Alert 2's text (lane Y15)."
   }
  ]
 }
