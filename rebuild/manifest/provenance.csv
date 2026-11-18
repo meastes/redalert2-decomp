@@ -3296,6 +3296,39 @@ voxdrsys,00717b90,?Clear_Buffer@VoxelDrawSystem@@YIXAAUSurfaceRegion@@@Z,123,a,m
 voxdrsys,00717c10,?Clear_Z_Buffer@VoxelDrawSystem@@YIXXZ,17,a,mischa85,yes,,
 voxdrsys,00717c30,?Clear_Z_Buffer@VoxelDrawSystem@@YIXHHHH@Z,71,a,mischa85,yes,,
 voxdrsys,00717c80,?Clear_Z_Buffer@VoxelDrawSystem@@YIXAAUSurfaceRegion@@@Z,76,a,mischa85,yes,,
+voxel,00717ce0,_$E2,40,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717d10,_$E5,19,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717d30,_$E8,19,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717d50,_$E11,19,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717d70,_$E14,19,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717d90,_$E17,19,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717db0,_$E20,49,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717df0,_$E23,33,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717e20,_$E26,44,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717e50,_$E29,39,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717e80,_$E32,15,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717e90,_$E35,18,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717eb0,_$E38,23,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717ed0,_$E52,1,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717ee0,_$E55,1,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717ef0,_$E58,39,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717f20,_$E61,39,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717f50,_$E64,1,b,old tree,yes,0.364,Address-suffixed names 0; calibration not used
+voxel,00717f60,_$E67,1,b,old tree,yes,0.364,Address-suffixed names 0; calibration not used
+voxel,00717f70,_$E70,1,b,old tree,yes,0.364,Address-suffixed names 0; calibration not used
+voxel,00717f80,_$E73,1,b,old tree,yes,0.364,Address-suffixed names 0; calibration not used
+voxel,00717f90,?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ,21,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00717fb0,?Set_Voxel_Light_Angle@@YIXM@Z,167,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718d40,?Get_Screen_Slope_Matrix@@YIXHAAVMatrix3D@@@Z,26,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718d60,?Get_Slope_Matrix@@YI?AVMatrix3D@@H@Z,28,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718d80,?Get_Screen_Slope_Transition_Matrix@@YIXHHAAVMatrix3D@@N@Z,111,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718df0,?Get_Slope_Transition_Matrix@@YI?AVMatrix3D@@HHN@Z,116,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718e70,?Get_Some_Voxel_Number@@YIHH@Z,8,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718e80,?_Direction256@@YIEABVCoord@@0@Z,87,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718ee0,?Apply_Light_Transform@@YIXAAVMatrix3D@@HH@Z,180,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00718fa0,?Get_Light_Vector@@YI?AVVector3@@W4Dir256@@H@Z,86,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00719000,?Clear_Voxel_Indexes@@YIXXZ,5,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
+voxel,00719010,?Get_Bounce_Matrix@@YI?AVMatrix3D@@W4FacingType@@@Z,36,a,mischa85,edit,0.364,Address-suffixed names 0; calibration not used
 voxpal,0071bd00,??0VoxelPaletteLibrary@@QAE@PAURGBStruct@@PAX@Z,99,a,mischa85,yes,,
 voxpal,0071bd70,??1VoxelPaletteLibrary@@QAE@XZ,43,a,mischa85,yes,,
 voxpal,0071bda0,?Read_Colors@VoxelPaletteLibrary@@QAEHAAVFileClass@@@Z,63,a,mischa85,yes,,

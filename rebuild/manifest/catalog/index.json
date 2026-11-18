@@ -2938,7 +2938,9 @@
     "rebuild-teamtype",
     "population-3586",
     "rebuild-teleport",
-    "population-4454"
+    "population-4454",
+    "rebuild-voxel",
+    "population-3512"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3103,6 +3105,7 @@
     ["rebuild-volinfo", 1],
     ["rebuild-vox", 66],
     ["rebuild-voxdrsys", 28],
+    ["rebuild-voxel", 33],
     ["rebuild-voxpal", 8],
     ["rebuild-vqoption", 5],
     ["rebuild-walk", 43],
@@ -3234,6 +3237,7 @@
     "population-3470": "0c1b7d466f4ad062a060dfa25da2480cabbb931d0df6a4a395c58cec983daee4",
     "population-3481": "d7a45eb3cab16e35c42b25f87de124b55986909bbd0937a72a92a932e69b6ebe",
     "population-3508": "c6dc4ef89b7f2b28d0822217265adb28f9452cdeb2e191758daabe753b11237c",
+    "population-3512": "80d5ce029a7ac390a53a3af85da4bde67ad8a2f8ac28c6fb8fb5beb33214c784",
     "population-3514": "ed1004bc7d64044736eb0ec2dbb7f5753c0fd4a258cba48b62208a3fe8749256",
     "population-3516": "6db160793854547b8a0334c73ee565085c6ac301398592342f87e7a45e496957",
     "population-3531": "8bf2d5a65621f3d1d7d3b4e2be3f7431a57652a9674ed1675d0daad2bf057a93",
@@ -3531,6 +3535,7 @@
     "rebuild-volinfo": "38e6f5cd995c2b54218a15161ac2732c38e9fa7e6cb2644baae66aab6f5f139a",
     "rebuild-vox": "0e38fc5809306584e9695c020ff7f7c4fd7fbb429b383cb35d48b50b761f2664",
     "rebuild-voxdrsys": "c10a75786f51a203336436e19f27f7436d7a6e3e334439f55b722c900929c70e",
+    "rebuild-voxel": "5eade8a194dfec4eff5dd31bb603f2ff7972497b09684f09eb98d224457dff93",
     "rebuild-voxpal": "b8c46e1508118e4db24dc19447ac017ede6dcc1edb0d43b00c1a8e0decd980c4",
     "rebuild-vqalib-audio": "b247fd75befacd58b606aea347fe2859822ea0b1356f878571af201f7b1ad6d2",
     "rebuild-vqalib-drawer": "ce197f32cf1d1efd23b3f024ec99d9b9ff135dbfd44ba3d57e93452503705da2",

@@ -104132,5 +104132,337 @@
     "note": "Guarded non-exact draft; no credit; original bytes remain"
    }
   ]
+ },
+ "voxel": {
+  "core": [
+   "00717f90",
+   "00719040"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/voxel.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00717ce0",
+   "00719040"
+  ],
+  "mischa85": "tibsun: functions compiled from src/voxel.cpp, without gaps; matched except ?Init_Voxel_Matrices@@YIXXZ; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00717ce0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d10",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d30",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d50",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d70",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d90",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717db0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717df0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e20",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e50",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e80",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e90",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717eb0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717ed0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E52",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717ee0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E55",
+    "main_symbol": "_$E46",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717ef0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E58",
+    "main_symbol": "_$E49",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f20",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E61",
+    "main_symbol": "_$E52",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f50",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E64",
+    "main_symbol": "_$E55",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f60",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E67",
+    "main_symbol": "_$E58",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f70",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E70",
+    "main_symbol": "_$E61",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f80",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E73",
+    "main_symbol": "_$E64",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f90",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+    "main_symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717fb0",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?Set_Voxel_Light_Angle@@YIXM@Z",
+    "main_symbol": "?Set_Voxel_Light_Angle@@YGXM@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718060",
+    "body": 3290,
+    "padding": 6,
+    "symbol": "?Init_Voxel_Matrices@@YIXXZ",
+    "main_symbol": "?Unknown_00718060@@YIXXZ",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718d40",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Get_Screen_Slope_Matrix@@YIXHAAVMatrix3D@@@Z",
+    "main_symbol": "?Get_Screen_Slope_Matrix@@YIXHPAVMatrix3D@@@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718d60",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?Get_Slope_Matrix@@YI?AVMatrix3D@@H@Z",
+    "main_symbol": "?Get_Slope_Matrix@@YIPAVMatrix3D@@PAV1@H@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718d80",
+    "body": 111,
+    "padding": 1,
+    "symbol": "?Get_Screen_Slope_Transition_Matrix@@YIXHHAAVMatrix3D@@N@Z",
+    "main_symbol": "?Get_Screen_Slope_Transition_Matrix@@YIXHHPAVMatrix3D@@N@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718df0",
+    "body": 116,
+    "padding": 12,
+    "symbol": "?Get_Slope_Transition_Matrix@@YI?AVMatrix3D@@HHN@Z",
+    "main_symbol": "?Get_Slope_Transition_Matrix@@YIPAVMatrix3D@@PAV1@HHN@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718e70",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Get_Some_Voxel_Number@@YIHH@Z",
+    "main_symbol": "?unknown_table_entry_7f9d9c@@YIHH@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718e80",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?_Direction256@@YIEABVCoord@@0@Z",
+    "main_symbol": "?_Direction256@@YIDABUCoordStruct@@0@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718ee0",
+    "body": 180,
+    "padding": 12,
+    "symbol": "?Apply_Light_Transform@@YIXAAVMatrix3D@@HH@Z",
+    "main_symbol": "?Apply_Light_Transform@@YIXPAVMatrix3D@@HH@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718fa0",
+    "body": 86,
+    "padding": 10,
+    "symbol": "?Get_Light_Vector@@YI?AVVector3@@W4Dir256@@H@Z",
+    "main_symbol": "?unknown_scaled_vector@@YI?AUVector3@@HH@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00719000",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Clear_Voxel_Indexes@@YIXXZ",
+    "main_symbol": "?Unknown_00719000@@YAXXZ",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00719010",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?Get_Bounce_Matrix@@YI?AVMatrix3D@@W4FacingType@@@Z",
+    "main_symbol": "?Get_Bounce_Matrix@@YIPAVMatrix3D@@PAV1@H@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00af85f8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00af77a0",
+   "_CELL_LEPTON_DIAG": "00af7388",
+   "_CELL_NONE": "00af7380",
+   "_CELL_SLOPE_ANGLE": "00af7398",
+   "_COORD_NONE": "00af7790",
+   "_ISO_TILE_SIZE": "007aea20",
+   "_LEPTONS_PER_PIXEL": "00af8600",
+   "_LEVEL_LEPTON_H": "00af89f8",
+   "_ONE_RAD": "007aea28",
+   "_PIXELS_PER_LEPTON": "00af8530",
+   "_RAD_45": "00af7928",
+   "_RAD_60": "00af7390",
+   "_RAD_90": "00af7368",
+   "_RECT_NONE": "00af7370"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00718060",
+    "symbol": "?Init_Voxel_Matrices@@YIXXZ",
+    "body": 3290,
+    "best_differing": 25,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
  }
 }
