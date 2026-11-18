@@ -9,7 +9,8 @@ Skirmish -> Start Game -> the loading screen -> a short play with taps (select, 
 fault in either game; on Options and Enhancements the backdrop region is drawn and is not noise
 (menu_backdrop.py's measure); the touch Skip button is not left showing on the start-up loading screen
 (lane Y14, the user's report: Yuri's Revenge keeps its intro movie open through the load, so the button
-stayed until the main menu: a "movie" touch-controls state must give way before the first "menu"); in
+stayed until the main menu: in Yuri's Revenge a "movie" touch-controls state must give way before the
+first "menu"; Red Alert 2 loads before its intro and goes from the movie straight to its menu); in
 Yuri's Revenge the command bar is laid out under the tactical view and drawn on the screen (lane Y14, the
 user's "missing bottom bar"; the harness's `rects` at frame 600). Not a ctest (it needs the Simulator). Only "RA2 Duo Validation" is
 used; booted when shut down and shut down again afterwards.
@@ -136,7 +137,9 @@ def main():
                     elif red < 0.6:
                         failures.append('%s: %s: the backdrop is noise' % (game, step))
             states = re.findall(r'^host: touch controls: (\w+)', text, re.M)
-            if 'menu' in states and 'movie' in states[:states.index('menu')]:
+            # Red Alert 2 loads before its intro and goes from the movie straight to the menu; Yuri's
+            # Revenge loads after its intro, behind its loading screen.
+            if game == 'yr' and 'menu' in states and 'movie' in states[:states.index('menu')]:
                 before = states[:states.index('menu')]
                 if before[-1] == 'movie':
                     failures.append('%s: the Skip button stayed on until the main menu (start-up loading screen)' % game)

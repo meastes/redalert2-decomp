@@ -93,3 +93,11 @@ __Z12FUN_00622B50P6HWND__jyx	__ZN2UI15StandardWndProcEP6HWND__jyx
 __Z12FUN_005BF3906VQTypeb	__Z17Play_Ingame_Movie6VQTypeb
 # FUN_0041C610 (init.cpp Delete_All_Objects: the qsort compare of the object index) is IndexClass<int, AbstractClass *>::search_compfunc, gamemd.exe 0x0041C610 (lane Y12).
 __Z12FUN_0041C610PKvS0_	__ZN10IndexClassIiP13AbstractClassE15search_compfuncEPKvS4_
+# TechnoClass::GotHijacked is TechnoClass vtable slot 0x2E0, which gamemd.exe fills with 0x0070D980, the tree's (empty)
+# TechnoClass::Scatter_Incoming_Infantry; BuildingClass's override 0x004576F0 scatters the infantry heading into it (lane Y14).
+__ZN11TechnoClass11GotHijackedEv	__ZNK11TechnoClass25Scatter_Incoming_InfantryEv
+# BuildingClass::Spied_By (the TibSun-text Per_Cell_Process draft's spy entry) is gamemd.exe's BuildingClass::Infiltrate,
+# 0x004571E0, which InfantryClass::Per_Cell_Process (0x00519630) calls there (lane Y14).
+__ZN13BuildingClass8Spied_ByEP10HouseClass	__ZN13BuildingClass10InfiltrateEP10HouseClass
+# BuildingClass::Power_Off (called by Turn_Off, 0x00452360) is gamemd.exe 0x00452480, the tree's BuildingClass::DisableStuff (lane Y14).
+__ZN13BuildingClass9Power_OffEv	__ZN13BuildingClass12DisableStuffEv
