@@ -23200,7 +23200,9 @@
    "00602fd0",
    "00603750"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "00605da0": "??0?$VectorClass@VHSVClass@@@@QAE@HPBVHSVClass@@@Z"
+  },
   "source": "rebuild/src/palette.cpp",
   "options": [
    "/O2",
@@ -23210,10 +23212,10 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00602fd0",
-   "00603750"
+   "00605f30"
   ],
   "mischa85": "tibsun: functions compiled from src/palette.cpp, matched, without gaps; two placed by the gap; ?SchemeLibrary_Free@@YIXXZ not placed; ?SchemeLibrary_Add@@YIXPBDABVHSVClass@@@Z not placed; ?Scheme_List_Count@@YIHXZ not placed; ?Palette_Scheme_Count@@YIHXZ not placed; ?Find@SchemeTable@@QAEPAPAVSchemeNode@@ABVHashString@@@Z not placed; ?Next@SchemeTable@@QAEPAVHashString@@PAUHashIterator@@@Z not placed",
   "main_options": [
@@ -23358,6 +23360,478 @@
     "padding": 15,
     "symbol": "?Next@SchemeListIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ",
     "main_symbol": "?Next@UnknownSchemeListIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00603950",
+    "body": 268,
+    "padding": 4,
+    "symbol": "?SchemeLibrary_Free@@YIXXZ",
+    "main_symbol": "?Unknown_00603950@@YAXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00603a60",
+    "body": 430,
+    "padding": 2,
+    "symbol": "?SchemeLibrary_Add@@YIXPBDABVHSVClass@@@Z",
+    "main_symbol": "?unknown_add_color_603a60@@YIXPBDABVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00603c10",
+    "body": 311,
+    "padding": 9,
+    "symbol": "?Scheme_List_Count@@YIHXZ",
+    "main_symbol": "?SchemeLibrary_Count@@YAHXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00603d50",
+    "body": 592,
+    "padding": 0,
+    "symbol": "?Unknown_00603D50@@YAHXZ",
+    "main_symbol": "?Unknown_00603D50@@YAHXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00603fa0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Unknown_00603FA0@@YAXXZ",
+    "main_symbol": "?Unknown_00603FA0@@YAXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00603fd0",
+    "body": 330,
+    "padding": 6,
+    "symbol": "?Unknown_00603FD0@@YAXXZ",
+    "main_symbol": "?Unknown_00603FD0@@YAXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604120",
+    "body": 293,
+    "padding": 11,
+    "symbol": "??0SchemeTable@@QAE@XZ",
+    "main_symbol": "??0SchemeTable@@QAE@XZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604250",
+    "body": 582,
+    "padding": 10,
+    "symbol": "??1SchemeTable@@QAE@XZ",
+    "main_symbol": "??1SchemeTable@@QAE@XZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006044a0",
+    "body": 160,
+    "padding": 0,
+    "symbol": "?Find_Schemes@SchemeTable@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
+    "main_symbol": "?Find_Schemes@SchemeTable@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604540",
+    "body": 808,
+    "padding": 8,
+    "symbol": "?Generate@SchemeLibrary@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
+    "main_symbol": "?Build_Schemes@SchemeTable@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604870",
+    "body": 321,
+    "padding": 15,
+    "symbol": "?Add_Node@SchemeTable@@QAEXPBD@Z",
+    "main_symbol": "?Add_Node@SchemeTable@@QAEXPBD@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006049c0",
+    "body": 272,
+    "padding": 0,
+    "symbol": "?Rebuild_Node@SchemeTable@@QAEXPBD@Z",
+    "main_symbol": "?Rebuild_Node@SchemeTable@@QAEXPBD@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604ad0",
+    "body": 511,
+    "padding": 1,
+    "symbol": "?Set_Theater@SchemeTable@@QAEXH@Z",
+    "main_symbol": "?Set_Theater@SchemeTable@@QAEXH@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604cd0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVColorScheme@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVColorScheme@@@@UAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604d00",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVColorScheme@@@@UAEHPBQAVColorScheme@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVColorScheme@@@@UAEHPBQAVColorScheme@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604d20",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?Fetch@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604d30",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@VHSVClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@VHSVClass@@@@UAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604d60",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?ID@?$DynamicVectorClass@VHSVClass@@@@UAEHPBVHSVClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@VHSVClass@@@@UAEHPBVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604d90",
+    "body": 37,
+    "padding": 11,
+    "symbol": "?GetItem@?$VectorClass@VHSVClass@@@@UBE?AVHSVClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@VHSVClass@@@@UBE?AVHSVClass@@H@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604dc0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVColorScheme@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVColorScheme@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604e00",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVColorScheme@@@@UAE_NHPBQAVColorScheme@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVColorScheme@@@@UAE_NHPBQAVColorScheme@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604eb0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVColorScheme@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVColorScheme@@@@UAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604ee0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVColorScheme@@@@UAEHABQAVColorScheme@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVColorScheme@@@@UAEHABQAVColorScheme@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604f20",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVColorScheme@@@@UAEHPBQAVColorScheme@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVColorScheme@@@@UAEHPBQAVColorScheme@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604f40",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVColorScheme@@@@UAE_NHPBQAVColorScheme@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVColorScheme@@@@UAE_NHPBQAVColorScheme@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00604ff0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVColorScheme@@@@UAEHABQAVColorScheme@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVColorScheme@@@@UAEHABQAVColorScheme@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605020",
+    "body": 157,
+    "padding": 3,
+    "symbol": "??0?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAE@HHP6IHABVHashString@@@Z@Z",
+    "main_symbol": "??0?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAE@HHP6IHABVHashString@@@Z@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006050c0",
+    "body": 96,
+    "padding": 0,
+    "symbol": "?Find@SchemeTable@@QAEPAPAVSchemeNode@@ABVHashString@@@Z",
+    "main_symbol": "?Find@?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAEPAPAVSchemeNode@@ABVHashString@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605120",
+    "body": 128,
+    "padding": 0,
+    "symbol": "?Next@SchemeTable@@QAEPAVHashString@@PAUHashIterator@@@Z",
+    "main_symbol": "?Next@?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAEPAVHashString@@AAUUnknownSchemeListIterator@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006051a0",
+    "body": 77,
+    "padding": 3,
+    "symbol": "??8?$VectorClass@VHSVClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@VHSVClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006051f0",
+    "body": 148,
+    "padding": 12,
+    "symbol": "??0?$DynamicVectorClass@VHSVClass@@@@QAE@IPBVHSVClass@@@Z",
+    "main_symbol": "??0ArrayStorageExtension_006051f0@@QAE@HPAUArrayElementExtension_006051f0@@@Z",
+    "main_source": "src/recovered/awaiting_join/constructor_views/ConstructArrayStorageExtension_006051f0.cpp"
+   },
+   {
+    "entry": "00605290",
+    "body": 242,
+    "padding": 14,
+    "symbol": "?Resize@?$VectorClass@VHSVClass@@@@UAE_NHPBVHSVClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@VHSVClass@@@@UAE_NHPBVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605390",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@VHSVClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@VHSVClass@@@@UAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006053c0",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@VHSVClass@@@@UAEHABVHSVClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@VHSVClass@@@@UAEHABVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605420",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@VHSVClass@@@@UAEHPBVHSVClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@VHSVClass@@@@UAEHPBVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605450",
+    "body": 248,
+    "padding": 8,
+    "symbol": "?Resize@?$DynamicVectorClass@VHSVClass@@@@UAE_NHPBVHSVClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@VHSVClass@@@@UAE_NHPBVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605550",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?ID@?$DynamicVectorClass@VHSVClass@@@@UAEHABVHSVClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@VHSVClass@@@@UAEHABVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006055a0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVColorScheme@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVColorScheme@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006055f0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVColorScheme@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVColorScheme@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605640",
+    "body": 163,
+    "padding": 13,
+    "symbol": "??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z",
+    "main_symbol": "??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006056f0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??_F?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAEXXZ",
+    "main_symbol": "??_F?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605710",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@VHSVClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@VHSVClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605760",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@VHSVClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@VHSVClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006057b0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006057e0",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605810",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?GetItem@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UBE?AU?$HashObject@VHashString@@PAVSchemeNode@@@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UBE?AU?$HashObject@VHashString@@PAVSchemeNode@@@@H@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605850",
+    "body": 79,
+    "padding": 1,
+    "symbol": "??8?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006058a0",
+    "body": 332,
+    "padding": 4,
+    "symbol": "?Resize@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "006059f0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEXXZ",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605a20",
+    "body": 86,
+    "padding": 10,
+    "symbol": "?ID@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?ID@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605a80",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?ID@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?ID@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605ab0",
+    "body": 172,
+    "padding": 4,
+    "symbol": "??0?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@IPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "??0?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@IPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605b60",
+    "body": 339,
+    "padding": 13,
+    "symbol": "?Resize@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605cc0",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?Add@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE_NABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?Add@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE_NABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605d30",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605d80",
+    "body": 31,
+    "padding": 1,
+    "symbol": "??0?$HashObject@VHashString@@PAVSchemeNode@@@@QAE@ABVHashString@@ABQAVSchemeNode@@@Z",
+    "main_symbol": "?get@Leaf_605d80@@QAEIII@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605da0",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$VectorClass@VHSVClass@@@@QAE@HPBVHSVClass@@@Z",
+    "main_symbol": "??0?$VectorClass@VHSVClass@@@@QAE@IPBVHSVClass@@@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605e30",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/palette.cpp"
+   },
+   {
+    "entry": "00605e80",
+    "body": 173,
+    "padding": 3,
+    "symbol": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@IPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "main_symbol": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@IPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
     "main_source": "src/recovered/palette.cpp"
    }
   ],
@@ -124475,7 +124949,10 @@
    "004fef70",
    "004ff170"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "004ff1e0": "??8@YI_NAAVHSVClass@@ABV0@@Z",
+   "004ff1f0": "??9@YI_NAAVHSVClass@@0@Z"
+  },
   "source": "rebuild/src/hsv.cpp",
   "options": [
    "/O2",
@@ -124488,15 +124965,28 @@
   "status": "catalogued",
   "range": [
    "004fef50",
-   "004ff170"
+   "004ff200"
   ],
   "mischa85": "tibsun: functions compiled from src/hsv.cpp, matched, without gaps; _$E3 not placed",
   "main_options": [
+   [
+    "/O1",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
    [
     "/O2",
     "/Ob2",
     "/G5",
     "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
    ]
   ],
   "rows": [
@@ -124531,10 +125021,43 @@
     "symbol": "??BHSVClass@@QBE?AVRGBClass@@XZ",
     "main_symbol": "?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ",
     "main_source": "src/recovered/classes/HSVClass/To_RGB.cpp"
+   },
+   {
+    "entry": "004ff170",
+    "body": 46,
+    "padding": 2,
+    "symbol": "??8HSVClass@@QBE_NABV0@@Z",
+    "main_symbol": "??8HSVClass@@QBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/HSVClass/operator_equal.cpp"
+   },
+   {
+    "entry": "004ff1a0",
+    "body": 64,
+    "padding": 0,
+    "symbol": "??9HSVClass@@QBE_NABV0@@Z",
+    "main_symbol": "??9HSVClass@@QBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/HSVClass/operator_not_equal.cpp"
+   },
+   {
+    "entry": "004ff1e0",
+    "body": 2,
+    "padding": 0,
+    "symbol": "??8@YI_NAAVHSVClass@@ABV0@@Z",
+    "main_symbol": "?unknown_endless_loop_004ff1e0@@YAXXZ",
+    "main_source": "src/recovered/hsv/unknown_endless_loop.cpp",
+    "gap_padding": 14,
+    "gap_population": "population-106"
+   },
+   {
+    "entry": "004ff1f0",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??9@YI_NAAVHSVClass@@0@Z",
+    "main_symbol": "?unknown_endless_loop_check_004ff1f0@@YA_NXZ",
+    "main_source": "src/recovered/hsv.cpp"
    }
   ],
-  "references": {},
-  "holder": "codex2"
+  "references": {}
  },
  "auddev": {
   "core": [
