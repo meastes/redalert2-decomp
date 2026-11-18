@@ -3029,6 +3029,34 @@ utracker,0070c530,?Get_All_Totals@UnitTrackerClass@@QAEPAHXZ,3,a,mischa85,yes,0.
 utracker,0070c540,?Clear_Unit_Total@UnitTrackerClass@@QAEXXZ,37,a,mischa85,yes,0.8,
 utracker,0070c570,?To_Network_Format@UnitTrackerClass@@QAEXXZ,80,a,mischa85,yes,0.8,
 utracker,0070c5c0,?To_PC_Format@UnitTrackerClass@@QAEXXZ,75,a,mischa85,yes,0.8,
+vanim,0070c610,_$E2,40,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c640,_$E5,19,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c660,_$E8,19,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c680,_$E11,19,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c6a0,_$E14,19,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c6c0,_$E17,19,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c6e0,_$E20,49,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c720,_$E23,33,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c750,_$E26,44,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c780,_$E29,39,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c7b0,_$E32,15,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c7c0,_$E35,18,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070c7e0,_$E38,23,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070cd20,??0VoxelAnimClass@@QAE@XZ,275,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070ce40,??1VoxelAnimClass@@UAE@XZ,292,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070cf70,?Render@VoxelAnimClass@@UBE_NAAV?$TRect@H@@_N1@Z,68,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070cfc0,?Draw_It@VoxelAnimClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,898,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070d350,?Init_Clear@VoxelAnimClass@@SIXXZ,37,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070dda0,?In_Which_Layer@VoxelAnimClass@@UBE?AW4LayerType@@XZ,6,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070ddb0,?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z,146,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070de50,?Save@VoxelAnimClass@@UAGJPAUIStream@@H@Z,23,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070de70,?Compute_CRC@VoxelAnimClass@@UBEXAAVCRCEngine@@@Z,149,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070df10,?GetClassID@VoxelAnimClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070df50,?Fetch_Object_Size@VoxelAnimClass@@UBEHXZ,6,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070df60,?Fetch_RTTI@VoxelAnimClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070df70,?Class_Of@VoxelAnimClass@@UBEPBVObjectTypeClass@@XZ,7,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070df80,?Occupy_List@VoxelAnimClass@@UBEPBVCell@@_N@Z,5,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
+vanim,0070df90,??_GVoxelAnimClass@@UAEPAXI@Z,30,a,mischa85,edit,0.214,Address-suffixed names 0; calibration not used
 vanimtype,0070dfb0,_$E2,40,a,mischa85,yes,,
 vanimtype,0070dfe0,_$E5,19,a,mischa85,yes,,
 vanimtype,0070e000,_$E8,19,a,mischa85,yes,,
