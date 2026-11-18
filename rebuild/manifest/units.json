@@ -6470,7 +6470,9 @@
    "_RAD_45": "00839b18",
    "_RAD_60": "00839ad8",
    "_RAD_90": "00839ac0"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "initializers not exact rows: _$E2"
  },
  "getcd": {
   "symbol_overrides": {},
@@ -7104,7 +7106,9 @@
   "build_refused": {
    "source_sha256": "993b8622b12cf04f1d80aa7b6441ba3e91fe131ad18434d54c88f2388163b6e9",
    "reason": "Unsupported allocatable data section .rdata #47 in accepted.obj (['.rdata', '??_7MultiplayerSiegeDefenderTeam@@6B@']): +04 ?IsTeamIncluded@MultiplayerTeam@@UAE_NH@Z bound 005b9b60, original 005abe20"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .rdata #47 in accepted.obj (['.rdata', '??_7MultiplayerSiegeDef"
  },
  "multiplayerteam": {
   "core": [
@@ -7730,7 +7734,9 @@
    "_RAD_45": "008559a8",
    "_RAD_60": "00855980",
    "_RAD_90": "00855948"
-  }
+  },
+  "held_reason": "header",
+  "held_note": "emits a RECT_NONE initializer the original lacks: rect.h reaches it only through objtype.h > _voxel.h > stbuffer.h; splitting TRect from RECT_NONE (stbuffer.h without rect.h) frees emember, psystype and ptype but flips Reposition_Sidebar (4 bytes), so not landed"
  },
  "wdthistory": {
   "core": [
@@ -11952,7 +11958,9 @@
    "_RAD_90": "00852a60",
    "_RECT_NONE": "00852a88"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "emitted functions with no row or binding: ??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@HPBQAUButtonFadeEffect@@@Z ??0?$VectorClass@PAUCrossDiss"
  },
  "stbuffer": {
   "core": [
@@ -16393,7 +16401,9 @@
    "_RAD_60": "0084ec30",
    "_RAD_90": "0084ec08",
    "_RECT_NONE": "0084ec10"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "emitted functions with no row or binding: __real@8@bff39d495182a9930800 __real@8@bff2d1b71758e2196800"
  },
  "link2": {
   "core": [
@@ -24460,7 +24470,9 @@
    "_RECT_NONE": "00a70a70",
    "?Process_Idle@MapSelect@@EAEXXZ": "0058fcc0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "initializers not exact rows: _$E11 _$E17 _$E20 _$E23 _$E26 _$E29 _$E32 _$E35 _$E38 _$E41 _$E8"
  },
  "version": {
   "core": [
@@ -25406,7 +25418,9 @@
    "_RAD_60": "00b25688",
    "_RAD_90": "00b25660",
    "_RECT_NONE": "00b25668"
-  }
+  },
+  "held_reason": "mismatch",
+  "held_note": "1 of 16 own rows not exact"
  },
  "zbuffer": {
   "core": [
@@ -27461,7 +27475,9 @@
    "?Fetch_Object_Size@ParticleSystemTypeClass@@UBEHXZ": "00620e80",
    "?Compute_CRC@ParticleSystemTypeClass@@UBEXAAVCRCEngine@@@Z": "00620c60",
    "?Read_INI@ParticleSystemTypeClass@@UAE_NABVCCINIClass@@@Z": "00620830"
-  }
+  },
+  "held_reason": "header",
+  "held_note": "as emember: stray RECT_NONE initializer through stbuffer.h > rect.h"
  },
  "suprtype": {
   "core": [
@@ -27759,7 +27775,9 @@
    "source_sha256": "28bf6c712ac5bd8e9febd05cba6947ee20b12f0a01c5e80b14e7c52a54eeabd2",
    "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_names@?1??Special_From_Name@@YI?AW4SuperWeaponType@@PBD@Z@4PAPBDA'])"
   },
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_names@?1??Special"
  },
  "cstream": {
   "core": [
@@ -28426,7 +28444,9 @@
    "_RAD_45": "00a70ff8",
    "_RAD_60": "00a70fd0",
    "_RAD_90": "00a70fa8"
-  }
+  },
+  "held_reason": "header",
+  "held_note": "emits the geoconst2 statics (CELL_SLOPE_ANGLE and the rest after LEVEL_LEPTON_H) that the original object lacks"
  },
  "tagtype": {
   "core": [
@@ -32233,7 +32253,9 @@
    "source_sha256": "e1414013e51ee4334f8d248468a983536410852587beffaf16d3e1b6e0c0fabb",
    "reason": "Unsupported allocatable data section .rdata #112 in accepted.obj (['.rdata', '??_7ScriptTypeClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007a93b8 ??_7ScriptTypeClass@@6B@; +28 "
   },
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #112 in accepted.obj (['.rdata', '??_7ScriptTypeCl"
  },
  "bittext": {
   "core": [
@@ -37986,7 +38008,9 @@
    "?Read_INI@ParticleTypeClass@@UAE_NABVCCINIClass@@@Z": "00621490",
    "?Create_And_Place@ParticleTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "00621e60",
    "?Create_One_Of@ParticleTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": "00621e70"
-  }
+  },
+  "held_reason": "header",
+  "held_note": "as emember: stray RECT_NONE initializer through stbuffer.h > rect.h"
  },
  "wsproto": {
   "core": [
@@ -43615,7 +43639,9 @@
    "_RECT_NONE": "00a70f28",
    "_$S209": "00a70f18"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: ??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ"
  },
  "worlddom": {
   "core": [
@@ -44116,7 +44142,9 @@
    "_RAD_60": "00b2ad10",
    "_RAD_90": "00b2acd8",
    "_RECT_NONE": "00b2ace8"
-  }
+  },
+  "held_reason": "mismatch",
+  "held_note": "3 of 33 own rows not exact"
  },
  "ahandle": {
   "core": [
@@ -44269,7 +44297,9 @@
    }
   ],
   "references": {},
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "header",
+  "held_note": "stray GeoZero and RECT_NONE initializers (goptions.h > gadget.h > keyboard.h > xmouse.h > rect.h)"
  },
  "winfix": {
   "core": [
@@ -44797,7 +44827,9 @@
    "?Fetch_Object_Size@WarheadTypeClass@@UBEHXZ": "00721070",
    "?Compute_CRC@WarheadTypeClass@@UBEXAAVCRCEngine@@@Z": "00720bd0",
    "?Read_INI@WarheadTypeClass@@UAE_NABVCCINIClass@@@Z": "007204e0"
-  }
+  },
+  "held_reason": "header",
+  "held_note": "stray RECT_NONE initializer: rect.h through animtype/objtype, object.h, base.h and xmouse.h"
  },
  "trigtype": {
   "core": [
@@ -46433,7 +46465,9 @@
    "?InitSubtitles@BinkMovieHandle@@UAEXP6IXPAX@Z@Z": "005a1b30",
    "?Timing@BinkMovieHandle@@UAEHXZ": "005a1b50",
    "?Blit@BinkMovieHandle@@UAEXXZ": "005a1b60"
-  }
+  },
+  "held_reason": "header",
+  "held_note": "as movie: stray geoconst2 statics"
  },
  "weapon": {
   "core": [
@@ -48114,7 +48148,9 @@
    "_ASM_UnVQ1_C1_TABLE": "0077fd80",
    "_ASM_UnVQ1_C1_TABLE_ALT": "0077fe89"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "header",
+  "held_note": "emits geoconst1 statics the original lacks"
  },
  "revent": {
   "core": [
@@ -48628,7 +48664,9 @@
    "__real@4@3ff9a3d70a0000000000": "007a8ea8",
    "__real@8@3ffeb504f333f9de6800": "007a8eb0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: initializers not exact rows: _$E148 _$E154 _$E32"
  },
  "cdcntrl": {
   "core": [
@@ -51873,7 +51911,9 @@
    "?ID@?$VectorClass@PAVVocClass@@@@UAEHABQAVVocClass@@@Z": "00714eb0",
    "?ID@?$VectorClass@PAVVocClass@@@@UAEHPBQAVVocClass@@@Z": "00714ef0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "header",
+  "held_note": "as movie: stray geoconst2 statics"
  },
  "serialed": {
   "core": [
@@ -52704,7 +52744,9 @@
   "build_refused": {
    "source_sha256": "d05025ba16b8dc7c43d77a75337264f50bc43a16c33f579e2cb40bd7b79dc131",
    "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_mouse@?GA@??Scroll_Coast@ScrollClass@@IAEXABVPoint2D@@@Z@4PAW4MouseType@@A', '_?_facing@?BM@??Scroll_Coast@ScrollClass@@IAE"
-  }
+  },
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_mouse@?GA@??Scrol"
  },
  "beacon": {
   "core": [
@@ -55973,7 +56015,9 @@
    "_RECT_NONE": "00a51898",
    "_$S191": "00a51869",
    "_$S197": "00a51868"
-  }
+  },
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: initializers not exact rows: _$E187"
  },
  "convert": {
   "core": [
@@ -56620,7 +56664,9 @@
    "_RECT_NONE": "00851140",
    "_$S24": "00851168"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "emitted functions with no row or binding: ?BlitForward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00HH@Z"
  },
  "coopcamp": {
   "core": [
@@ -63083,7 +63129,13 @@
    "__ramp_corners1": "007f4034",
    "__ramp_corners0": "00abce9c"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "b5ec730b1b5acc9055b67e66ee7ef9990d95e8cbfc6678e7858f1635a27937ef",
+   "reason": "Unsupported allocatable data section .data #45 in accepted.obj (['.data', '??_R0?AV?$VectorClass@UDeformUndoStruct@@@@@8'])"
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .data #45 in accepted.obj (['.data', '??_R0?AV?$VectorClass@UDe"
  },
  "tab": {
   "core": [
@@ -63591,7 +63643,9 @@
    "_RECT_NONE": "00abe280",
    "_$S129": "00abd904"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: unguarded drafts: ?Show_Buttons@TabClass@@QAEXXZ"
  },
  "vein": {
   "core": [
@@ -71729,7 +71783,9 @@
    "__real@8@4002f000000000000000": "007a5ce8",
    "_$S270": "00a6fd40"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "initializers not exact rows: _$E285"
  },
  "building": {
   "core": [
@@ -71746,7 +71802,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00438500",
    "00453de0"
@@ -73710,7 +73766,13 @@
    "_?$S304@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
    "_?max_dist@?1??Find_Unit_Repair_Facility@@YIPAVBuildingClass@@PAVHouseClass@@PAVTechnoClass@@@Z@4HA": "0084ecec"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "92e13cf74849dc7e8ffa89d45db20c58e260eedf3ea3e3f72f290c9dbc500405",
+   "reason": "Unsupported allocatable data section .rdata #94 in accepted.obj (['.rdata', '??_7BuildingClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 0079cbbc ??_7BuildingClass@@6B@; +2b4 ?Got"
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .rdata #94 in accepted.obj (['.rdata', '??_7BuildingClass@@6BIP"
  },
  "techno": {
   "core": [
@@ -75828,7 +75890,9 @@
    "_RECT_NONE": "00ac0138",
    "_$S299": "00ac0128"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "emitted functions with no row or binding: ?Draw_Health_Bar@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@_N@Z ?Techno_Render_Voxel_Object@TechnoC"
  },
  "rules": {
   "core": [
@@ -77778,7 +77842,9 @@
    "?As_Coord@CellClass@@UBE?AVCoord@@XZ": "0047baa0"
   },
   "partial_ok": true,
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: emitted functions with no row or binding: _?fog_shapes@?1??Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRec"
  },
  "foot": {
   "core": [
@@ -79068,7 +79134,9 @@
   "build_refused": {
    "source_sha256": "f8718884b00827ed8f993cfd84fdea8d97f32d822e0e8d62fb1c4319e3e64587",
    "reason": "Unsupported allocatable data section .rdata #3 in accepted.obj (['.rdata', '_?_approach_angles@?FG@??Approach_Target@FootClass@@UAEXXZ@4QBHB', '_?_simple_mzone@?1??Basic_Path@FootClass@@QAE_NVCell@@HH"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .rdata #3 in accepted.obj (['.rdata', '_?_approach_angles@?FG@?"
  },
  "netshare": {
   "core": [
@@ -80234,7 +80302,9 @@
    "?ColorPrivAction@@3KB": "007a736c",
    "?ColorPriv@@3KB": "007a7368"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: unguarded drafts: ?Hide_Slot_Controls@@YIXPAUHWND__@@H@Z ?Is_Observer_Slot_Occupied@@YI_NXZ ?Set_Slot_Names@@YIXPBG@Z"
  },
  "infantry": {
   "core": [
@@ -81241,7 +81311,9 @@
   "build_refused": {
    "source_sha256": "92bf1db567dacb0e5c448002359f4b917a7f4687601f7c62a98f56cae3ab4c57",
    "reason": "Unsupported allocatable data section .rdata #2 in accepted.obj (['.rdata', '?MasterDoControls@InfantryClass@@0QBUDoStruct@@B', '?INI_Name@InfantryClass@@0QBDB', '?HumanShape@InfantryClass@@2QBHB'])"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .rdata #2 in accepted.obj (['.rdata', '?MasterDoControls@Infant"
  },
  "aircraft": {
   "core": [
@@ -83092,7 +83164,9 @@
    "_RAD_90": "00ab6e70",
    "_RECT_NONE": "00ab6e78"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: _?_backgrounds@?1??Pick_Load_Background_Name@@YIPBDAAVPoint2D@@@Z@4PAY0N@DA"
  },
  "team": {
   "core": [
@@ -84710,7 +84784,9 @@
   "build_refused": {
    "source_sha256": "52739bd85375745ab5f73e64a48602b5f3d6a7ffee8da0773f83338a01862410",
    "reason": "Unaccounted emitted code section bytes"
-  }
+  },
+  "held_reason": "tooling",
+  "held_note": "whole-file build refused: Unaccounted emitted code section bytes"
  },
  "dsurface": {
   "core": [
@@ -86500,7 +86576,9 @@
    "_RECT_NONE": "00ab6320"
   },
   "partial_ok": true,
-  "holder": "codex2"
+  "holder": "codex2",
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: initializers not exact rows: _$E193"
  },
  "display": {
   "core": [
@@ -87265,7 +87343,9 @@
    "_$S266": "008525f2",
    "_$S272": "008525f1"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: ?ShadowShapes@DisplayClass@@0PBXB"
  },
  "session": {
   "core": [
@@ -88201,7 +88281,9 @@
    "?ID@?$DynamicVectorClass@W4DiskID@@@@UAEHABW4DiskID@@@Z": "00673c70",
    "?ID@?$DynamicVectorClass@W4DiskID@@@@UAEHPBW4DiskID@@@Z": "00673800"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: unguarded drafts: ??0MultiMission@@QAE@PBDPBG0_N0HH@Z"
  },
  "techtype": {
   "core": [
@@ -88564,7 +88646,9 @@
    "?GetRefund@TechnoTypeClass@@UBEHPAVHouseClass@@_N@Z": "006dad80",
    "?Flight_Level@TechnoTypeClass@@UBEHXZ": "006df600"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "emitted functions with no row or binding: ?WakeShapes@TechnoTypeClass@@2PBXB"
  },
  "isotype": {
   "core": [
@@ -89080,7 +89164,9 @@
    "_RECT_NONE": "00a52e90",
    "_$S231": "00a52c6c"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "initializers not exact rows: _$E239"
  },
  "drive": {
   "core": [
@@ -90688,7 +90774,9 @@
    "source_sha256": "1da6ba7774e0ebfaa033680b3991bfc62e2bf15bc8eceee9aea8435ac6f97abd",
    "reason": "Unaccounted emitted code section bytes"
   },
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unaccounted emitted code section bytes"
  },
  "astar": {
   "core": [
@@ -92899,7 +92987,9 @@
   "build_refused": {
    "source_sha256": "7a4c0a0d7b3e36217455c3bb37301de35a8ed883c3cf27f0cb261354ff440870",
    "reason": "Unsupported allocatable data section .bss #82 in accepted.obj (['.bss', '??_C@_11A@?$AA?$AA@'])"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .bss #82 in accepted.obj (['.bss', '??_C@_11A@?$AA?$AA@'])"
  },
  "txtlabel2": {
   "core": [
@@ -95468,7 +95558,9 @@
    "_RAD_90": "00ab6df8",
    "_RECT_NONE": "00ab6e00"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: unguarded drafts: ?Get_All@@YI_NPAUIStream@@_N@Z ?Put_All@@YI_NPAUIStream@@H@Z ?Save_Game@@YI_NPBDPBG_N@Z"
  },
  "wave": {
   "core": [
@@ -96154,7 +96246,9 @@
   ],
   "references": {
    "_RECT_NONE": "00af8a00"
-  }
+  },
+  "held_reason": "mismatch",
+  "held_note": "1 of 28 own rows not exact"
  },
  "wdtsel": {
   "core": [
@@ -100482,7 +100576,9 @@
    "source_sha256": "10ecf1c3f5b049c349cb1a9dd1656dabdac19941519a610717396953451aa87b",
    "reason": "Unsupported allocatable data section .rdata #61 in accepted.obj (['.rdata', '??_7JumpjetLocomotionClass@@6BILocomotion@@@']): +0c ?Link_To_Object@LocomotionClass@@UAGJPAX@Z bound 0053d010, original 00"
   },
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #61 in accepted.obj (['.rdata', '??_7JumpjetLocomo"
  },
  "abstype": {
   "symbol_overrides": {
@@ -109245,7 +109341,9 @@
   "build_refused": {
    "source_sha256": "9f2518c28b24cdb4a0ee53a9061529fc262aff4cce36d47d17d83d3edce652b9",
    "reason": "Unsupported allocatable data section .bss #4 in accepted.obj (['.bss', '?FrameRedrawDraws@@3_NA', '?FrameAdvanceDraws@@3_NA', '_RECT_NONE'])"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .bss #4 in accepted.obj (['.bss', '?FrameRedrawDraws@@3_NA', '?"
  },
  "strtable": {
   "core": [
@@ -109593,7 +109691,9 @@
    "??_C@_01IJJ@c?$AA@": "007f8da4",
    "_RECT_NONE": "00ac1358"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: ?ReversedText@@3PADA ?LabelBuffer@@3PADA ?TextBuffer@@3PADA ?TextFile@@3PAU_io"
  },
  "rocket": {
   "core": [
@@ -109886,7 +109986,9 @@
    "?GetClassID@RocketLocomotionClass@@UAGJPAU_GUID@@@Z": "0063eb60",
    "?Load@RocketLocomotionClass@@UAGJPAUIStream@@@Z": "0063eba0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "binding",
+  "held_note": "emitted functions with no row or binding: ?RocketTrailAnimName@@3PBDB ?RocketTakeoffAnimName@@3PBDB"
  },
  "laser": {
   "core": [
@@ -112300,7 +112402,9 @@
    "_RAD_90": "00852ff0",
    "_RECT_NONE": "00852ff8"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: _$S76"
  },
  "radsite": {
   "core": [
@@ -112915,7 +113019,9 @@
   "build_refused": {
    "source_sha256": "ed0628d848eafa00e1369374dcd773385c89f2a20eca6ffef3eea49af9f57b57",
    "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '__defaultconfig'])"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .data #2 in accepted.obj (['.data', '__defaultconfig'])"
  },
  "combuf2": {
   "core": [
@@ -115955,7 +116061,9 @@
    "_RAD_90": "00a76668"
   },
   "partial_ok": true,
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: initializers not exact rows: _$E175 _$E181 _$E187 _$E193 _$E198 _$E203 _$E39"
  },
  "taction": {
   "core": [
@@ -117940,7 +118048,9 @@
    "_RAD_90": "00a76c80",
    "_RECT_NONE": "00a780a8"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: initializers not exact rows: _$E229 _$E237 _$E243"
  },
  "unit": {
   "core": [
@@ -118936,7 +119046,9 @@
   "build_refused": {
    "source_sha256": "e14a4a8c523ee008c8a34125e989b79fefc0d43ef9b15e87a1cfe456d5e96deb",
    "reason": "Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007addf8 ??_7UnitClass@@6B@; +324 ?IsUnderEMP@"
-  }
+  },
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6B"
  },
  "radbeam": {
   "core": [
@@ -128773,7 +128885,9 @@
   "build_refused": {
    "source_sha256": "25b5beee22ab04884aa14875c9527e8fad14d6c8f7c339e832ba6f0957308d09",
    "reason": "Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3PAUIDirectSoundBuffer@@A', '?AUD_sound_object@@3PAUIDirectSound@@A'])"
-  }
+  },
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3"
  },
  "srfcache": {
   "core": [
@@ -130786,7 +130900,9 @@
     "note": "Dependent txtlabel2/OwnerDraw external APIs lack landed declarations; draft guarded, no credit"
    }
   ],
-  "note": "Source extern declarations and RA2_GEOMETRY_H switch omitted; use existing headers with rect then geometry original initializer order13. Missing API callers and Draw helpers guarded; bounds unchanged."
+  "note": "Source extern declarations and RA2_GEOMETRY_H switch omitted; use existing headers with rect then geometry original initializer order13. Missing API callers and Draw helpers guarded; bounds unchanged.",
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: ?Suffix800@@3PBDB ?Suffix640@@3PBDB ?ObserverShapeName@@3PBDB ?USShapeName@@3P"
  },
  "startup": {
   "core": [
@@ -136766,7 +136882,9 @@
   "build_refused": {
    "source_sha256": "cb7c63fe702ec5214c89645e8cb8c230b7fc818e9afd4e0eaae0b24f34d1bccd",
    "reason": "Unaccounted emitted code section bytes"
-  }
+  },
+  "held_reason": "tooling",
+  "held_note": "whole-file build refused: Unaccounted emitted code section bytes"
  },
  "mpobserver": {
   "core": [
