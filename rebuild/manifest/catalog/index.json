@@ -3067,7 +3067,8 @@
     "rebuild-skirmish",
     "rebuild-event",
     "rebuild-uicmnds",
-    "rebuild-audsrc"
+    "rebuild-audsrc",
+    "rebuild-vqalib-loader"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3304,6 +3305,7 @@
     ["rebuild-vqalib-buffer-", 4],
     ["rebuild-vqalib-drawer", 12],
     ["rebuild-vqalib-dstream", 2],
+    ["rebuild-vqalib-loader", 13],
     ["rebuild-vqalib-timer", 4],
     ["rebuild-vqalib-unvq", 5],
     ["rebuild-vqalib-unvqtran", 5]
@@ -3838,6 +3840,7 @@
     "rebuild-vqalib-buffer-": "c08f0bd05c38a23d4d2df5732bda18b4c25a6f73f336e6364e968edcf0b10d4a",
     "rebuild-vqalib-drawer": "ef2ee0965ad8870ec4b65227d4642f1f0e0a9f00e579f78884dc07e3f1413c50",
     "rebuild-vqalib-dstream": "ab8aaf0fa8072b06d54afe5a6231a1d40f64d98691b96fb55b7d6c9c64300fb1",
+    "rebuild-vqalib-loader": "35ece36bfdfc4db41f47c1174633928974fd927715b94f56f850ca6ea067cbf0",
     "rebuild-vqalib-timer": "9764c922ef4f6074a27ffe21f67b56b26daf91cddc821cb9047e5f6a8c257651",
     "rebuild-vqalib-unvq": "db4c0fef68b3357501504d1c269cc228e6763c097e067806db531053b16d1fd8",
     "rebuild-vqalib-unvqtran": "91bc9f22f88b85aeea41067ff6cdbb370ff7615f37d3e6b790755c52bf475cc2",
