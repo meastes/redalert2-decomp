@@ -104842,5 +104842,326 @@
     "note": "Guarded non-exact draft; no credit; original bytes remain"
    }
   ]
+ },
+ "audio": {
+  "core": [
+   "00406ad0",
+   "00407030"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/audio.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00406900",
+   "00407030"
+  ],
+  "mischa85": "source: functions compiled from src/audio.cpp, matched, without gaps; six placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00406900",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_diagonal_init.cpp"
+   },
+   {
+    "entry": "00406930",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_b_init.cpp"
+   },
+   {
+    "entry": "00406950",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_c_init.cpp"
+   },
+   {
+    "entry": "00406970",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_angle45_init.cpp"
+   },
+   {
+    "entry": "00406990",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_angle60_init.cpp"
+   },
+   {
+    "entry": "004069b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_angle90_init.cpp"
+   },
+   {
+    "entry": "004069d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_g_init.cpp"
+   },
+   {
+    "entry": "00406a10",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_h_init.cpp"
+   },
+   {
+    "entry": "00406a40",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_i_init.cpp"
+   },
+   {
+    "entry": "00406a70",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_j_init.cpp"
+   },
+   {
+    "entry": "00406aa0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_k_init.cpp"
+   },
+   {
+    "entry": "00406ab0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_l_init.cpp"
+   },
+   {
+    "entry": "00406ad0",
+    "body": 426,
+    "padding": 6,
+    "symbol": "?Audio_Init@@YIHH@Z",
+    "main_symbol": "?Audio_Init@@YIHH@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406c80",
+    "body": 145,
+    "padding": 15,
+    "symbol": "?Audio_Shutdown@@YIXXZ",
+    "main_symbol": "?Audio_Shutdown@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406d20",
+    "body": 122,
+    "padding": 6,
+    "symbol": "?Audio_Open_Device@@YIHXZ",
+    "main_symbol": "?Audio_Open_Main_Device@@YAHXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406da0",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Audio_Close_Device@@YIXXZ",
+    "main_symbol": "?Audio_Close_Main_Device@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406dc0",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Audio_Stop_Events@@YIXXZ",
+    "main_symbol": "?Audio_Stop@@YIXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406de0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Audio_Pause_Channels@@YIXXZ",
+    "main_symbol": "?Audio_Pause@@YIXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e00",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Audio_Resume_Channels@@YIXXZ",
+    "main_symbol": "?Audio_Resume@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e20",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Audio_Stop_All@@YIXXZ",
+    "main_symbol": "?Audio_Stop_All@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e40",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Audio_Pause_All@@YIXXZ",
+    "main_symbol": "?Audio_Pause_All@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e70",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?Audio_Resume_All@@YIXXZ",
+    "main_symbol": "?Audio_Resume_All@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406ea0",
+    "body": 129,
+    "padding": 15,
+    "symbol": "?Audio_Service@@YIXXZ",
+    "main_symbol": "?Audio_Update@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f30",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?AudioDeviceAvailable@@YIHXZ",
+    "main_symbol": "?AudioDeviceAvailable@@YAHXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f40",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?AudioGetDevice@@YIPAUAudioDevice@@XZ",
+    "main_symbol": "?Audio_Get_Device@@YAPAUAudioDevice@@XZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f50",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Audio_Focus_Lose@@YIXXZ",
+    "main_symbol": "?Audio_Focus_Lose@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f70",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Audio_Focus_Regain@@YIXXZ",
+    "main_symbol": "?Audio_Focus_Regain@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f90",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?AudioLevelFull@@YIXPAUAudioLevel@@@Z",
+    "main_symbol": "?Audio_Level_Fade_To_Full@@YIXPAUAudioLevel@@@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fa0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioLevelMute@@YIXPAUAudioLevel@@@Z",
+    "main_symbol": "?Audio_Level_Fade_To_Zero@@YIXPAUAudioLevel@@@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fb0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "main_symbol": "?Audio_Level_Fade_To@@YIXPAUAudioLevel@@H@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fc0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?AudioLevelIsFading@@YIHPAUAudioLevel@@@Z",
+    "main_symbol": "?AudioLevelIsFading@@YIHH@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fe0",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?AudioLevelWaitFade@@YIXPAUAudioLevel@@@Z",
+    "main_symbol": "?Audio_Wait_Drain@@YIXPAUAudioLevel@@@Z",
+    "main_source": "src/recovered/audio.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "008313a0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00831288",
+   "_CELL_LEPTON_DIAG": "00831160",
+   "_CELL_NONE": "00831158",
+   "_CELL_SLOPE_ANGLE": "008311f0",
+   "_COORD_NONE": "00831278",
+   "_ISO_TILE_SIZE": "0079a740",
+   "_LEPTONS_PER_PIXEL": "008313a8",
+   "_LEVEL_LEPTON_H": "00831430",
+   "_ONE_RAD": "0079a748",
+   "_PIXELS_PER_LEPTON": "00831398",
+   "_RAD_45": "00831390",
+   "_RAD_60": "008311e8",
+   "_RAD_90": "00830fd0"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00406ea0",
+    "symbol": "?Audio_Service@@YIXXZ",
+    "body": 129,
+    "best_differing": 0,
+    "note": "Exact draft guarded pending Process_Mouse_Unthreaded declaration without extra RECT_NONE initializer; excluded, no credit; full source in parked-audio-closed"
+   }
+  ]
  }
 }
