@@ -2796,3 +2796,5 @@ symbol,address,evidence
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
+?Speed@?$TVelocity2D@N@@QBENXZ,0x0041B830,"aircraft emission order: TVelocity2D::Set_Yaw in AircraftClass::Fire_At calls Nonzero_Check (0x41B860) then this copy, emitted just before it as the 3D pair is (Speed 0x41B7C0, Nonzero_Check 0x41B7F0); main names the byte-identical copies the other way round (its own header), so its population binding is not ours"
+?Horizontal_Speed@?$TVelocity3D@N@@QBENXZ,0x0041B750,"aircraft emission order: TVelocity3D::Get_Pitch (0x41B6E0) calls this copy, emitted right after it; see TVelocity2D::Speed"
