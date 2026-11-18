@@ -58,6 +58,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
+#include "geometry.h" // RA2: the header statics, in the order of the unit's initializer table
 
 #include "scenario.h"
 
@@ -268,6 +269,7 @@ ScenarioClass::ScenarioClass(void)
 /// This constructor is used by the load process, which is about to overwrite the object
 /// with the data it reads from the save game stream.
 /// </summary>
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0065b780 has no row)
 ScenarioClass::ScenarioClass(NoInitClass const & x) :
 	ElapsedTimer(x), // RA2: the elapsed timer is left alone (no system timer read for it)
 	MissionTimer(x),
@@ -285,6 +287,7 @@ ScenarioClass::ScenarioClass(NoInitClass const & x) :
 		MissionTimerTextCSF = L""; // RA2: as above
 	}
 }
+#endif
 
 
 /// <summary>
