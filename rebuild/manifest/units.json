@@ -52718,7 +52718,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0042d770",
    "0042f0a0"
@@ -53072,7 +53072,21 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "0084e8a0"
+   "_RECT_NONE": "0084e8a0",
+   "_BRIDGE_LEPTON_HEIGHT": "0084e978",
+   "_CELL_DIAG_SLOPE_ANGLE": "0084e960",
+   "_CELL_LEPTON_DIAG": "0084e8b8",
+   "_CELL_NONE": "0084e8b0",
+   "_CELL_SLOPE_ANGLE": "0084e8c8",
+   "_COORD_NONE": "0084e950",
+   "_ISO_TILE_SIZE": "0079c728",
+   "_LEPTONS_PER_PIXEL": "0084e980",
+   "_LEVEL_LEPTON_H": "0084e988",
+   "_ONE_RAD": "0079c730",
+   "_PIXELS_PER_LEPTON": "0084e970",
+   "_RAD_45": "0084e968",
+   "_RAD_60": "0084e8c0",
+   "_RAD_90": "0084e898"
   },
   "partial_ok": true
  },
@@ -55495,7 +55509,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0051ef10",
    "00520fa0"
@@ -55955,8 +55969,19 @@
    "_RAD_90": "00a51870",
    "_RECT_NONE": "00a51898",
    "_$S191": "00a51869",
-   "_$S197": "00a51868"
-  }
+   "_$S197": "00a51868",
+   "??8?$VectorClass@PAVAnimClass@@@@UBE_NABV0@@Z": "00520ca0",
+   "?Resize@?$DynamicVectorClass@PAVAnimClass@@@@UAE_NHPBQAVAnimClass@@@Z": "00520e20",
+   "?Clear@?$DynamicVectorClass@PAVAnimClass@@@@UAEXXZ": "00520c40",
+   "?ID@?$DynamicVectorClass@PAVAnimClass@@@@UAEHABQAVAnimClass@@@Z": "00520ed0",
+   "?ID@?$DynamicVectorClass@PAVAnimClass@@@@UAEHPBQAVAnimClass@@@Z": "00520c70",
+   "?GetItem@?$VectorClass@PAVAnimClass@@@@UBEPAVAnimClass@@H@Z": "00520c90",
+   "?Resize@?$VectorClass@PAVAnimClass@@@@UAE_NHPBQAVAnimClass@@@Z": "00520ce0",
+   "?Clear@?$VectorClass@PAVAnimClass@@@@UAEXXZ": "00520d90",
+   "?ID@?$VectorClass@PAVAnimClass@@@@UAEHABQAVAnimClass@@@Z": "00520dc0",
+   "?ID@?$VectorClass@PAVAnimClass@@@@UAEHPBQAVAnimClass@@@Z": "00520e00"
+  },
+  "partial_ok": true
  },
  "convert": {
   "core": [
@@ -109715,7 +109740,7 @@
   "status": "catalogued",
   "range": [
    "00532e80",
-   "00534340"
+   "005346b0"
   ],
   "mischa85": "tibsun: functions compiled from src/laser.cpp, without gaps; matched except ?Draw_It@LaserDrawClass@@QAEXXZ; three placed by the gap",
   "main_options": [
@@ -109828,7 +109853,7 @@
     "entry": "00533050",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E39",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/laser.cpp"
    },
@@ -109919,6 +109944,110 @@
     "symbol": "?Draw_House_Color@LaserDrawClass@@QAEXXZ",
     "main_symbol": "?Draw_House_Color@LaserDrawClass@@QAEXXZ",
     "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534340",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E146",
+    "main_symbol": "?unknown_empty_00534340@@YAXXZ",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534350",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEXXZ",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534380",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "005343a0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVLaserDrawClass@@@@UBEPAVLaserDrawClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVLaserDrawClass@@@@UBEPAVLaserDrawClass@@H@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "005343b0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVLaserDrawClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVLaserDrawClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "005343f0",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVLaserDrawClass@@@@UAE_NHPBQAVLaserDrawClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVLaserDrawClass@@@@UAE_NHPBQAVLaserDrawClass@@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "005344a0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVLaserDrawClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVLaserDrawClass@@@@UAEXXZ",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "005344d0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534510",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534530",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAE_NHPBQAVLaserDrawClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAE_NHPBQAVLaserDrawClass@@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "005345e0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534610",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/laser.cpp"
+   },
+   {
+    "entry": "00534660",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/laser.cpp"
    }
   ],
   "references": {
@@ -109941,7 +110070,17 @@
    "_RAD_60": "00a6e5e8",
    "_RAD_90": "00a6e540",
    "_$S141": "00a6e538",
-   "_RECT_NONE": "00a6e548"
+   "_RECT_NONE": "00a6e548",
+   "??8?$VectorClass@PAVLaserDrawClass@@@@UBE_NABV0@@Z": "005343b0",
+   "?Resize@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAE_NHPBQAVLaserDrawClass@@@Z": "00534530",
+   "?Clear@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEXXZ": "00534350",
+   "?ID@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z": "005345e0",
+   "?ID@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z": "00534380",
+   "?GetItem@?$VectorClass@PAVLaserDrawClass@@@@UBEPAVLaserDrawClass@@H@Z": "005343a0",
+   "?Resize@?$VectorClass@PAVLaserDrawClass@@@@UAE_NHPBQAVLaserDrawClass@@@Z": "005343f0",
+   "?Clear@?$VectorClass@PAVLaserDrawClass@@@@UAEXXZ": "005344a0",
+   "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z": "005344d0",
+   "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z": "00534510"
   },
   "partial_ok": true
  },
@@ -111364,7 +111503,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00520fa0",
    "00522557"
@@ -111494,7 +111633,7 @@
     "entry": "00521190",
     "body": 31,
     "padding": 1,
-    "symbol": "_$E42",
+    "symbol": "_$E163",
     "main_symbol": "_$E42",
     "main_source": "src/recovered/ionblast.cpp"
    },
@@ -111502,7 +111641,7 @@
     "entry": "005211b0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E45",
+    "symbol": "_$E166",
     "main_symbol": "_$E45",
     "main_source": "src/recovered/ionblast.cpp"
    },
@@ -111510,7 +111649,7 @@
     "entry": "005211d0",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E51",
+    "symbol": "_$E172",
     "main_symbol": "_$E51",
     "main_source": "src/recovered/ionblast.cpp"
    },
@@ -111518,7 +111657,7 @@
     "entry": "00521210",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E48",
+    "symbol": "_$E169",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/ionblast.cpp"
    },
@@ -111730,7 +111869,18 @@
    "_RAD_45": "00a51f78",
    "_RAD_60": "00a51e08",
    "_RAD_90": "00a51950",
-   "_RECT_NONE": "00a51de0"
+   "_RECT_NONE": "00a51de0",
+   "_$S170": "00a51948",
+   "??8?$VectorClass@PAVIonBlastClass@@@@UBE_NABV0@@Z": "00522200",
+   "?Resize@?$DynamicVectorClass@PAVIonBlastClass@@@@UAE_NHPBQAVIonBlastClass@@@Z": "00522380",
+   "?Clear@?$DynamicVectorClass@PAVIonBlastClass@@@@UAEXXZ": "005221a0",
+   "?ID@?$DynamicVectorClass@PAVIonBlastClass@@@@UAEHABQAVIonBlastClass@@@Z": "00522430",
+   "?ID@?$DynamicVectorClass@PAVIonBlastClass@@@@UAEHPBQAVIonBlastClass@@@Z": "005221d0",
+   "?GetItem@?$VectorClass@PAVIonBlastClass@@@@UBEPAVIonBlastClass@@H@Z": "005221f0",
+   "?Resize@?$VectorClass@PAVIonBlastClass@@@@UAE_NHPBQAVIonBlastClass@@@Z": "00522240",
+   "?Clear@?$VectorClass@PAVIonBlastClass@@@@UAEXXZ": "005222f0",
+   "?ID@?$VectorClass@PAVIonBlastClass@@@@UAEHABQAVIonBlastClass@@@Z": "00522320",
+   "?ID@?$VectorClass@PAVIonBlastClass@@@@UAEHPBQAVIonBlastClass@@@Z": "00522360"
   },
   "partial_ok": true
  },
