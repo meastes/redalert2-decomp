@@ -103055,5 +103055,325 @@
     "note": "Guarded non-exact draft; no credit; original bytes remain"
    }
   ]
+ },
+ "blight": {
+  "core": [
+   "00432fc0",
+   "00434820"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/blight.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00432dd0",
+   "00434820"
+  ],
+  "mischa85": "tibsun: functions compiled from src/blight.cpp, without gaps; matched except ?AI@BuildingLightClass@@UAEXXZ; four placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00432dd0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432e00",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432e20",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432e40",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432e60",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432e80",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432ea0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432ee0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432f10",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432f40",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432f70",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432f80",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432fa0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00432fc0",
+    "body": 816,
+    "padding": 0,
+    "symbol": "??0BuildingLightClass@@QAE@PAVTechnoClass@@@Z",
+    "main_symbol": "??0BuildingLightClass@@QAE@PAVTechnoClass@@@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004332f0",
+    "body": 134,
+    "padding": 10,
+    "symbol": "??1BuildingLightClass@@UAE@XZ",
+    "main_symbol": "??1BuildingLightClass@@UAE@XZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00433380",
+    "body": 1510,
+    "padding": 10,
+    "symbol": "?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00433970",
+    "body": 1818,
+    "padding": 6,
+    "symbol": "?AI@BuildingLightClass@@UAEXXZ",
+    "main_symbol": "?AI@BuildingLightClass@@UAEXXZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434090",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@BuildingLightClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@BuildingLightClass@@UBEHXZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004340a0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@BuildingLightClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004340e0",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434150",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434170",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ",
+    "main_symbol": "?Class_Of@BuildingLightClass@@UBEPAVObjectTypeClass@@XZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434180",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ",
+    "main_symbol": "?In_Which_Layer@BuildingLightClass@@UBEHXZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434190",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@BuildingLightClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004341d0",
+    "body": 405,
+    "padding": 11,
+    "symbol": "?Init_Rotation_Arc@BuildingLightClass@@QAEXPAVTechnoClass@@@Z",
+    "main_symbol": "?Init_Rotation_Arc@BuildingLightClass@@QAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434370",
+    "body": 433,
+    "padding": 15,
+    "symbol": "?Set_Behavior_Type@BuildingLightClass@@QAEXW4LightBehaviorType@@@Z",
+    "main_symbol": "?Set_Behavior@BuildingLightClass@@QAEXH@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434530",
+    "body": 221,
+    "padding": 3,
+    "symbol": "?Detection_Radius@BuildingLightClass@@QBEHXZ",
+    "main_symbol": "?Detection_Radius@BuildingLightClass@@QBEHXZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "00434610",
+    "body": 189,
+    "padding": 3,
+    "symbol": "?Sweep_Stage@BuildingLightClass@@QBEHXZ",
+    "main_symbol": "?Sweep_Stage@BuildingLightClass@@QBEHXZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004346d0",
+    "body": 229,
+    "padding": 11,
+    "symbol": "?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@BuildingLightClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004347c0",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Limbo@BuildingLightClass@@UAE_NXZ",
+    "main_symbol": "?Limbo@BuildingLightClass@@UAE_NXZ",
+    "main_source": "src/recovered/blight.cpp"
+   },
+   {
+    "entry": "004347e0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z",
+    "main_symbol": "?Unlimbo@BuildingLightClass@@UAE_NPBUCoordStruct@@H@Z",
+    "main_source": "src/recovered/blight.cpp"
+   }
+  ],
+  "references": {
+   "?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z": "004340a0",
+   "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z": "004340e0",
+   "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z": "00434150",
+   "?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z": "00434190",
+   "?Fetch_Object_Size@BuildingLightClass@@UBEHXZ": "00434090",
+   "?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z": "004346d0",
+   "?AI@BuildingLightClass@@UAEXXZ": "00433970",
+   "?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ": "00434180",
+   "?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ": "00434170",
+   "?Limbo@BuildingLightClass@@UAE_NXZ": "004347c0",
+   "?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z": "004347e0",
+   "?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "00433380",
+   "_BRIDGE_LEPTON_HEIGHT": "0084ea50",
+   "_CELL_DIAG_SLOPE_ANGLE": "0084ea38",
+   "_CELL_LEPTON_DIAG": "0084ea10",
+   "_CELL_NONE": "0084ea08",
+   "_CELL_SLOPE_ANGLE": "0084ea20",
+   "_COORD_NONE": "0084ea28",
+   "_ISO_TILE_SIZE": "0079c798",
+   "_LEPTONS_PER_PIXEL": "0084ea58",
+   "_LEVEL_LEPTON_H": "0084ea60",
+   "_ONE_RAD": "0079c7a0",
+   "_PIXELS_PER_LEPTON": "0084ea48",
+   "_RAD_45": "0084ea40",
+   "_RAD_60": "0084ea18",
+   "_RAD_90": "0084e9f0",
+   "_RECT_NONE": "0084e9f8"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00433970",
+    "symbol": "?AI@BuildingLightClass@@UAEXXZ",
+    "body": 1818,
+    "best_differing": 1666,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
  }
 }

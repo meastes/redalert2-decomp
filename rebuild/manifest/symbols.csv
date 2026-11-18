@@ -269,6 +269,7 @@ symbol,address,evidence
 ??_EBufferPipe@@UAEPAXI@Z,0x0049EDD0,slot +00 of ??_7BufferPipe@@6B@ at 0079ea08; main row ??_GBufferPipe@@UAEPAXI@Z
 ??_EBufferStraw@@UAEPAXI@Z,0x0049ED60,slot +00 of ??_7BufferStraw@@6B@ at 0079e9e8; main row ??_GBufferStraw@@UAEPAXI@Z
 ??_EBuildingClass@@UAEPAXI@Z,0x00453CA0,slot +24 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ??_GBuildingClass@@UAEPAXI@Z
+??_EBuildingLightClass@@UAEPAXI@Z,0x00434850,slot +24 of ??_7BuildingLightClass@@6BIPersistStream@@@ at 0079c7dc; main row ??_GBuildingLightClass@@UAEPAXI@Z
 ??_EBuildingTypeClass@@UAEPAXI@Z,0x0045ED30,slot +20 of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ??_GBuildingTypeClass@@UAEPAXI@Z
 ??_EBulletClass@@UAEPAXI@Z,0x00463F00,slot +24 of ??_7BulletClass@@6BIPersistStream@@@ at 0079d370; main row ??_GBulletClass@@UAEPAXI@Z
 ??_ECCFileClass@@UAEPAXI@Z,0x004019A0,slot +00 of ??_7CCFileClass@@6B@ at 0079a6a0; main row ??_GCCFileClass@@UAEPAXI@Z
@@ -670,6 +671,7 @@ symbol,address,evidence
 ?Fetch_Object_Size@IsometricTileTypeClass@@UBEHXZ,0x0052E690,slot +34 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Size_Of@IsometricTileTypeClass@@UBEHXZ
 ?Fetch_Object_Size@JumpjetLocomotionClass@@UBEHXZ,0x00531320,slot +28 of ??_7JumpjetLocomotionClass@@6BIPersistStream@@@ at 007a5368; main row ?Size@JumpjetLocomotionClass@@UAEHXZ
 ?Fetch_Object_Size@ShipLocomotionClass@@UBEHXZ,0x0067AB80,slot +28 of ??_7ShipLocomotionClass@@6BIPersistStream@@@ at 007ab200; main row ?Size@ShipLocomotionClass@@UAEHXZ
+?Fetch_RTTI@BuildingLightClass@@UBE?AW4RTTIType@@XZ,0x00434840,slot +30 of ??_7BuildingLightClass@@6BIPersistStream@@@ at 0079c7dc; main row ?Kind_Of@BuildingLightClass@@UBEHXZ
 ?Fetch_RTTI@IsometricTileTypeClass@@UBE?AW4RTTIType@@XZ,0x0052E680,slot +30 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Kind_Of@IsometricTileTypeClass@@UBEHXZ
 ?Fetch_RTTI@ParticleSystemClass@@UBE?AW4RTTIType@@XZ,0x0060D010,slot +30 of ??_7ParticleSystemClass@@6BIPersistStream@@@ at 007a7f88; main row ?Kind_Of@ParticleSystemClass@@UBEHXZ
 ?File_Name@RawFileClass@@UBEPBDXZ,0x00401940,slot +08 of ??_7CDFileClass@@6B@ at 0079a654; main row ?get@Leaf_401940@@QAEIXZ

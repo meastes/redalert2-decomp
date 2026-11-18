@@ -2932,7 +2932,9 @@
     "population-995",
     "population-998",
     "rebuild-vanim",
-    "population-3961"
+    "population-3961",
+    "rebuild-blight",
+    "population-4342"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -2955,6 +2957,7 @@
     ["rebuild-base64", 2],
     ["rebuild-bench", 7],
     ["rebuild-bfiofile", 17],
+    ["rebuild-blight", 30],
     ["rebuild-blowfish", 5],
     ["rebuild-blowpipe", 3],
     ["rebuild-blwstraw", 2],
@@ -3310,6 +3313,7 @@
     "population-4303": "ecebe1137d32129a5a50f14063ba5708b518e49b955211ff5beb46fca0a86edf",
     "population-4304": "e8bce5ba5d60cc9d98b67cbe6f749a1160a97c33e07de0c761570f429f34d8c9",
     "population-4334": "72c68c9206a1996485505dc973c1f46741fd8ce9660564eb49703e33ab99207d",
+    "population-4342": "9b853ec4174313c5abbe748f04ce895220d62601a3470e46e69dd9d5686fc907",
     "population-4351": "6ddecfc4cccf0a9730f7359b33201cec6a2bab3f22ebebab9f4e0bd4473413e9",
     "population-4352": "e864d71526afe91cd38d11e26308cd3e99ba1338d5ae86fbd24a7adda964520d",
     "population-4362": "dcf84e4fd0bf12f0e7eb622e3ecb827fbb9bad0cfe714742719067bbc0f9f4f0",
@@ -3377,6 +3381,7 @@
     "rebuild-base64": "2b38343894235378c6b53fef10b4d9113ad976da1c0d493e64ab285f4952a721",
     "rebuild-bench": "1a0870978065c849a8123c4096b1e834f44168d60e014b094f33125179b87f78",
     "rebuild-bfiofile": "d4e53b1d334022c85ba4430336a6eb7fe631de38c2339573f033e1d94a3b491e",
+    "rebuild-blight": "7e86a0cf2c11bd9cd43eefb409a22f7d6523b82fb8e1529b03f62599347ce6b1",
     "rebuild-blowfish": "11a3a542751a71c7757c9424daa42de510fdc25d974691c9fea584ad8f102f70",
     "rebuild-blowpipe": "537b1d58dd70023b23d7d58a36881e6621f6fcffe485a6ef78ec5086d8877aba",
     "rebuild-blwstraw": "1571d59022c6299122f1b0b8b1196e065774f3676c1f8a3d155d3a9c5e970cec",

@@ -243,6 +243,36 @@ bfiofile,0042fc90,?Seek@BufferIOFileClass@@UAEHHH@Z,234,a,mischa85,yes,,
 bfiofile,0042fd80,?Size@BufferIOFileClass@@UAEHXZ,23,a,mischa85,yes,,
 bfiofile,0042fda0,?Close@BufferIOFileClass@@UAEXXZ,78,a,mischa85,yes,,
 bfiofile,0042fdf0,??_GBufferIOFileClass@@UAEPAXI@Z,84,a,mischa85,yes,,
+blight,00432dd0,_$E2,40,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432e00,_$E5,19,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432e20,_$E8,19,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432e40,_$E11,19,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432e60,_$E14,19,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432e80,_$E17,19,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432ea0,_$E20,49,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432ee0,_$E23,33,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432f10,_$E26,44,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432f40,_$E29,39,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432f70,_$E32,15,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432f80,_$E35,18,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432fa0,_$E38,23,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00432fc0,??0BuildingLightClass@@QAE@PAVTechnoClass@@@Z,816,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004332f0,??1BuildingLightClass@@UAE@XZ,134,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00433380,?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,1510,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434090,?Fetch_Object_Size@BuildingLightClass@@UBEHXZ,6,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004340a0,?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004340e0,?Load@BuildingLightClass@@UAGJPAUIStream@@@Z,107,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434150,?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z,23,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434170,?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ,3,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434180,?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ,6,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434190,?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z,56,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004341d0,?Init_Rotation_Arc@BuildingLightClass@@QAEXPAVTechnoClass@@@Z,405,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434370,?Set_Behavior_Type@BuildingLightClass@@QAEXW4LightBehaviorType@@@Z,433,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434530,?Detection_Radius@BuildingLightClass@@QBEHXZ,221,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,00434610,?Sweep_Stage@BuildingLightClass@@QBEHXZ,189,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004346d0,?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z,229,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004347c0,?Limbo@BuildingLightClass@@UAE_NXZ,31,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
+blight,004347e0,?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z,49,a,mischa85,edit,0.300,Address-suffixed names 0; calibration not used
 blowfish,00435580,??0BlowfishEngine@@QAE@XZ,110,a,mischa85,yes,0.2,
 blowfish,004355f0,??1BlowfishEngine@@QAE@XZ,13,a,mischa85,yes,0.2,
 blowfish,00435600,?Submit_Key@BlowfishEngine@@QAEXPBXH@Z,40,a,mischa85,yes,0.2,
