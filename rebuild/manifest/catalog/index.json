@@ -3058,7 +3058,8 @@
     "population-993",
     "population-995",
     "population-998",
-    "rebuild-hsv"
+    "rebuild-hsv",
+    "rebuild-stimer"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3237,6 +3238,7 @@
     ["rebuild-special", 19],
     ["rebuild-sprite", 2],
     ["rebuild-stbuffer", 5],
+    ["rebuild-stimer", 2],
     ["rebuild-storage", 23],
     ["rebuild-straw", 7],
     ["rebuild-subtitle", 9],
@@ -3777,6 +3779,7 @@
     "rebuild-special": "9bf9ecb5971a882993e83368384b2a2677c249925334b6397a979880210bcb9a",
     "rebuild-sprite": "be55bd1ac43feadfeb8a3b5d5fd8026329881c92769fc3f813e05fc93a14e7e3",
     "rebuild-stbuffer": "ab7b7a3b8ab495b70622b0334490df69411deebc9275993cf1d80632ac267922",
+    "rebuild-stimer": "8c4cd7fd04beb929694d991e1cefe1242a07541c53230d51105a5b3e5eacdfad",
     "rebuild-storage": "cdd0328fe846be7a8ea3a7f251f9eedad79ec16191476b4042393e80e502202c",
     "rebuild-straw": "11b8527a0de4ec8e935696969737ac9da443af2ca98ce6f41e7ca94dd4fa638c",
     "rebuild-subtitle": "647a19b0de4845d698addc2988c4537f124a38414183160a4986f3dfa3ef618f",
