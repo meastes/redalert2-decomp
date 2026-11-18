@@ -116211,5 +116211,56 @@
   ],
   "references": {},
   "holder": "codex2"
+ },
+ "stimer": {
+  "core": [
+   "0069a430",
+   "0069a450"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/stimer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0069a430",
+   "0069a450"
+  ],
+  "mischa85": "tibsun: functions compiled from src/stimer.cpp, matched, without gaps; two placed by definition order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0069a430",
+    "body": 10,
+    "padding": 6,
+    "symbol": "??RSystemTimerClass@@QBEHXZ",
+    "main_symbol": "??BSystemTimerClass@@QBEJXZ",
+    "main_source": "src/recovered/stimer.cpp"
+   },
+   {
+    "entry": "0069a440",
+    "body": 10,
+    "padding": 6,
+    "symbol": "??BSystemTimerClass@@QBEHXZ",
+    "main_symbol": "??BUnknownTimeSource_0069a440@@QBEJXZ",
+    "main_source": "src/recovered/stimer.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2"
  }
 }
