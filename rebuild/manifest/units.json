@@ -122779,5 +122779,833 @@
    }
   ],
   "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "audevent": {
+  "core": [
+   "00403eb0",
+   "004068f0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/audevent.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00403ce0",
+   "00406900"
+  ],
+  "mischa85": "source: functions compiled from src/audevent.cpp, matched, without gaps; five placed by the gap; ?DebugString@@YAXPBDZZ not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00403ce0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403d10",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403d30",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403d50",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403d70",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403d90",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403db0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403df0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403e20",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403e50",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403e80",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403e90",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403eb0",
+    "body": 202,
+    "padding": 6,
+    "symbol": "?AudioEventSetUp@@YIHPAUAudioDevice@@PAVAudioIDXData@@@Z",
+    "main_symbol": "?Audio_Events_Init@@YIHPAUAudioDevice@@PAUAudioBag@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00403f80",
+    "body": 401,
+    "padding": 15,
+    "symbol": "?AudioEventCloseDown@@YIXXZ",
+    "main_symbol": "?Audio_Events_Shutdown@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404120",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?eventReleaseChannel@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Detach@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004041b0",
+    "body": 1316,
+    "padding": 12,
+    "symbol": "?AudioServiceAllEvents@@YIXXZ",
+    "main_symbol": "?Audio_Events_Update@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004046e0",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?eventFirstSample@@YIPAUAudioSample@@PAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Start_Pass@@YIPAUAudioSource@@PAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404790",
+    "body": 251,
+    "padding": 5,
+    "symbol": "?eventNextSample@@YIPAUAudioSample@@PAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Next_Sample@@YIPAUAudioSource@@PAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404890",
+    "body": 753,
+    "padding": 15,
+    "symbol": "?eventLoadAndLockSamples@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Load_Samples@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404b90",
+    "body": 456,
+    "padding": 8,
+    "symbol": "?eventLoadSchedule@@YIHPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Next_Piece@@YIHPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404d60",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?eventUnlockSamples@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Release_Samples@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404db0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?audioEventDestroy@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Free@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404e00",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?bucketGetWeaker@@YIPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Find_Listed@@YIPAXH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404e50",
+    "body": 338,
+    "padding": 14,
+    "symbol": "?AudioKillAllEvents@@YIXXZ",
+    "main_symbol": "?Audio_Events_Clear@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00404fb0",
+    "body": 102,
+    "padding": 10,
+    "symbol": "?AudioPauseAllEvents@@YIXXZ",
+    "main_symbol": "?Audio_Events_Pause@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405020",
+    "body": 126,
+    "padding": 2,
+    "symbol": "?AudioResumeAllEvents@@YIXXZ",
+    "main_symbol": "?Audio_Events_Resume@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004050a0",
+    "body": 101,
+    "padding": 11,
+    "symbol": "?AudioFlushAllDeadEvents@@YIXXZ",
+    "main_symbol": "?Audio_Events_Free_Stopped@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405110",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?AudioEventTypeRange@@YIHPAVAudioEventType@@@Z",
+    "main_symbol": "?Audio_Event_Type_Range_00405110@@YIIH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405120",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?AudioEventTypeMinVolume@@YIMPAVAudioEventType@@@Z",
+    "main_symbol": "?Audio_Event_Type_Get_Rate@@YIMPAUAudioEventType@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405140",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?AudioEventTypeGetType@@YIIPAVAudioEventType@@@Z",
+    "main_symbol": "?Audio_Event_Type_Flags_00405140@@YIIH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405150",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?AudioEventTypeName@@YIPBDPAVAudioEventType@@@Z",
+    "main_symbol": "?Audio_Event_Type_Name@@YIPADPAUAudioEventType@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405170",
+    "body": 383,
+    "padding": 1,
+    "symbol": "?AudioEventCreate@@YIPAVAudioEvent@@PAVAudioEventType@@@Z",
+    "main_symbol": "?Audio_Event_Create@@YIPAUAudioEvent@@PAUAudioEventType@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004052f0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?AudioEventSetFlag8@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Set_Flag_8_004052f0@@YIXH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405300",
+    "body": 225,
+    "padding": 15,
+    "symbol": "?AudioEventStop@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Stop@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004053f0",
+    "body": 71,
+    "padding": 9,
+    "symbol": "?AudioEventPause@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Pause@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405440",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?AudioEventResume@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Resume@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004054a0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioEventIsPaused@@YIHPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Is_Paused@@YIHPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004054b0",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?audioEventStart@@YIHPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Begin@@YIHPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405590",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?AudioEventEnd@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Finish@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004055d0",
+    "body": 1060,
+    "padding": 12,
+    "symbol": "?AudioEventService@@YIXPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Update@@YIXPAUAudioEvent@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405a00",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?audioEventStop@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Event_Channel_End_00405a00@@YIIH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405a10",
+    "body": 184,
+    "padding": 8,
+    "symbol": "?audioEventSampleDone@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Event_Channel_Done@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405ad0",
+    "body": 132,
+    "padding": 12,
+    "symbol": "?audioEventNextSample@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Event_Channel_Next@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405b60",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?audioPrepareChannel@@YIPAUAudioChannel@@HH@Z",
+    "main_symbol": "?Audio_Event_Start_Channel@@YIPAUAudioChannel@@HI@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405bf0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?Init@AudioController@@QAEXXZ",
+    "main_symbol": "?Init@AudioEventHandle@@QAEXXZ",
+    "main_source": "src/recovered/classes/AudioEventHandle/Init.cpp"
+   },
+   {
+    "entry": "00405c10",
+    "body": 315,
+    "padding": 5,
+    "symbol": "?Release@AudioController@@QAEXXZ",
+    "main_symbol": "?Audio_Event_Handle_Stop_Clear@@YIXPAUAudioEventHandle@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405d50",
+    "body": 312,
+    "padding": 8,
+    "symbol": "?Stop@AudioController@@QAEXXZ",
+    "main_symbol": "?Audio_Event_Handle_Stop@@YIXPAUAudioEventHandle@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405e90",
+    "body": 331,
+    "padding": 5,
+    "symbol": "?AudioControllerStopLooping@@YIXPAUAudioController@@@Z",
+    "main_symbol": "?Audio_Event_Handle_Stop_Loop@@YIXPAUAudioEventHandle@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00405fe0",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?End@AudioController@@QAEXXZ",
+    "main_symbol": "?Audio_Event_Handle_Finish@@YIXPAUAudioEventHandle@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406070",
+    "body": 142,
+    "padding": 2,
+    "symbol": "?EndLooping@AudioController@@QAEXXZ",
+    "main_symbol": "?Audio_Event_Handle_Finish_Loop@@YIXPAUAudioEventHandle@@@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406100",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?SetEvent@AudioController@@QAIXPAVAudioEvent@@PAVVocClass@@@Z",
+    "main_symbol": "?Audio_Event_Handle_Set_00406100@@YIXPAHHH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406140",
+    "body": 57,
+    "padding": 7,
+    "symbol": "?AudioControllerGetEvent@@YIPAVAudioEvent@@PAUAudioController@@@Z",
+    "main_symbol": "?Audio_Event_Handle_Event_00406140@seed_00406140@@YIHPAH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406180",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?AudioControllerGetType@@YIPAVAudioEventType@@PAUAudioController@@@Z",
+    "main_symbol": "?Audio_Event_Handle_Type_00406180@seed_00406180@@YIIH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004061a0",
+    "body": 60,
+    "padding": 4,
+    "symbol": "?AudioEventJumpVolume@@YIXPAVAudioEvent@@H@Z",
+    "main_symbol": "?Audio_Event_Jump_Volume@@YIXPAUAudioEvent@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004061e0",
+    "body": 115,
+    "padding": 13,
+    "symbol": "?AudioEventSetVolume@@YIXPAVAudioEvent@@H@Z",
+    "main_symbol": "?Audio_Event_Set_Volume@@YIXPAUAudioEvent@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406260",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?AudioEventJumpPan@@YIXPAVAudioEvent@@H@Z",
+    "main_symbol": "?Audio_Event_Jump_Pan@@YIXPAUAudioEvent@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406280",
+    "body": 72,
+    "padding": 8,
+    "symbol": "?AudioEventSetPan@@YIXPAVAudioEvent@@H@Z",
+    "main_symbol": "?Audio_Event_Set_Pan@@YIXPAUAudioEvent@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004062d0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?AudioEventSetAdjustDuration@@YIXPAVAudioEvent@@_K@Z",
+    "main_symbol": "?Audio_Event_Set_Level_Rates@@YIXPAUAudioEvent@@_J@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406320",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioEventGetType@@YIPAVAudioEventType@@PAVAudioEvent@@@Z",
+    "main_symbol": "?get@Leaf_406320@@QAEIXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406330",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?AudioEventNeverEnds@@YIHPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Loops_Forever_00406330@@YIIH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406350",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?AudioEventName@@YIPBDPAVAudioEvent@@@Z",
+    "main_symbol": "?Audio_Event_Name_00406350@seed_00406350@@YIPADH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406370",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?AudioEventClassFind@@YIPAVAudioEventType@@PBD@Z",
+    "main_symbol": "?Audio_Event_Type_Lookup@@YIPAUAudioEventType@@PBD@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004063c0",
+    "body": 226,
+    "padding": 14,
+    "symbol": "?AudioEventTypeFind@@YIPAVAudioEventType@@PBD@Z",
+    "main_symbol": "?Audio_Event_Type_Find@@YIPAUAudioEventType@@PBD@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004064b0",
+    "body": 127,
+    "padding": 1,
+    "symbol": "?AudioEventTypeAddSample@@YIHPAVAudioEventType@@PBD@Z",
+    "main_symbol": "?Audio_Event_Type_Add_Sample@@YIHPAUAudioEventType@@PBD@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406530",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioEventTypeSetAttack@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Intro@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406540",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioEventTypeSetDecay@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Outro@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406550",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioEventTypeSetPriority@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Priority@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406560",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?AudioEventTypeSetVolume@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Volume@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406580",
+    "body": 76,
+    "padding": 4,
+    "symbol": "?AudioEventTypeSetControl@@YIXPAVAudioEventType@@I@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Flags@@YIXPAUAudioEventType@@I@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004065d0",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioEventTypeSetType@@YIXPAVAudioEventType@@I@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Type@@YIXPAUAudioEventType@@I@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004065e0",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioEventTypeSetLimit@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Limit@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004065f0",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioEventTypeSetRange@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Range@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406600",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?AudioEventTypeSetMinVolume@@YIXPAVAudioEventType@@M@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Min_Volume@@YIXPAUAudioEventType@@M@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406610",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?AudioEventTypeSetDelay@@YIXPAVAudioEventType@@HH@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Delay@@YIXPAUAudioEventType@@HH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406620",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?AudioEventTypeSetFShift@@YIXPAVAudioEventType@@HH@Z",
+    "main_symbol": "?Audio_Event_Type_Set_FShift@@YIXPAUAudioEventType@@HH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406630",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?AudioEventTypeSetVShift@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Percent@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406650",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?AudioEventTypeSetLoop@@YIXPAVAudioEventType@@H@Z",
+    "main_symbol": "?Audio_Event_Type_Set_Loop@@YIXPAUAudioEventType@@H@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406660",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?AudioEventTypeLoopsForever@@YIHPAVAudioEventType@@@Z",
+    "main_symbol": "?Audio_Event_Type_Loops_Forever_00406660@@YIIH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406680",
+    "body": 181,
+    "padding": 11,
+    "symbol": "?Play_Named_Sound@@YIXPBDH@Z",
+    "main_symbol": "?Audio_Event_Play_Named@@YIXPBDH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406740",
+    "body": 11,
+    "padding": 5,
+    "symbol": "?AudioEventTurnOff@@YIXXZ",
+    "main_symbol": "?Audio_Disable_00406740@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406750",
+    "body": 11,
+    "padding": 5,
+    "symbol": "?AudioEventTurnOn@@YIXXZ",
+    "main_symbol": "?Audio_Enable_00406750@@YAXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406760",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?AudioEventOn@@YIHXZ",
+    "main_symbol": "?Audio_Is_Enabled_00406760@@YAIXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406770",
+    "body": 100,
+    "padding": 12,
+    "symbol": "?AudioEventsDump@@YIXP6IXPBD@Z@Z",
+    "main_symbol": "?Audio_Report_Usage@@YIXP6IXPAD@Z@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004067e0",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?AudioPriorityFromName@@YI_NPBDPAH@Z",
+    "main_symbol": "?Audio_Priority_From_Name@@YI_NPBDPAH@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406830",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?AudioControlApplyKeyword@@YI_NPAIPBD@Z",
+    "main_symbol": "?Audio_Control_Apply_Keyword@@YI_NPAIPBD@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "00406880",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?AudioTypeApplyKeyword@@YIHPAIPBD@Z",
+    "main_symbol": "?Audio_Event_Apply_Keyword@@YIHPAIPBD@Z",
+    "main_source": "src/recovered/audevent.cpp"
+   },
+   {
+    "entry": "004068f0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?DebugString@@YAXPBDZZ",
+    "main_symbol": "?get@Leaf_4068f0@@QAEXXZ",
+    "main_source": "src/recovered/audevent.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00830f90",
+   "_CELL_DIAG_SLOPE_ANGLE": "00830f68",
+   "_CELL_LEPTON_DIAG": "00830ec0",
+   "_CELL_NONE": "00830eb8",
+   "_CELL_SLOPE_ANGLE": "00830ed0",
+   "_COORD_NONE": "00830f58",
+   "_ISO_TILE_SIZE": "0079a6e8",
+   "_LEPTONS_PER_PIXEL": "00830f98",
+   "_LEVEL_LEPTON_H": "00830fa0",
+   "_ONE_RAD": "0079a6f0",
+   "_PIXELS_PER_LEPTON": "00830f88",
+   "_RAD_45": "00830f80",
+   "_RAD_60": "00830ec8",
+   "_RAD_90": "00830eb0"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "004041b0",
+    "symbol": "?AudioServiceAllEvents@@YIXXZ",
+    "body": 1316,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00404e00",
+    "symbol": "?bucketGetWeaker@@YIPAVAudioEventType@@H@Z",
+    "body": 75,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "004055d0",
+    "symbol": "?AudioEventService@@YIXPAVAudioEvent@@@Z",
+    "body": 1060,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00405b60",
+    "symbol": "?audioPrepareChannel@@YIPAUAudioChannel@@HH@Z",
+    "body": 131,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00406770",
+    "symbol": "?AudioEventsDump@@YIXP6IXPBD@Z@Z",
+    "body": 100,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "004067e0",
+    "symbol": "?AudioPriorityFromName@@YI_NPBDPAH@Z",
+    "body": 69,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00406830",
+    "symbol": "?AudioControlApplyKeyword@@YI_NPAIPBD@Z",
+    "body": 73,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00406880",
+    "symbol": "?AudioTypeApplyKeyword@@YIHPAIPBD@Z",
+    "body": 98,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }

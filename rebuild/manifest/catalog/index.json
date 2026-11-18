@@ -3069,13 +3069,15 @@
     "rebuild-uicmnds",
     "rebuild-audsrc",
     "rebuild-vqalib-loader",
-    "rebuild-vqalib-task"
+    "rebuild-vqalib-task",
+    "rebuild-audevent"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
     ["rebuild-audbag", 15],
     ["rebuild-audcache", 12],
     ["rebuild-audchanl", 22],
+    ["rebuild-audevent", 79],
     ["rebuild-audio", 31],
     ["rebuild-audlevel", 7],
     ["rebuild-audlists", 16],
@@ -3633,6 +3635,7 @@
     "rebuild-audbag": "0bf21ae166c9d7f136270d23e39e003bb39cfb8d0c4372a68fe658c7f5cafbf9",
     "rebuild-audcache": "a48202c42ddc4b93b158ace79e65d200f87a9fcc39bb0536822828a68faa151f",
     "rebuild-audchanl": "1a427d2df0602c0f787b7164eeb7815e9472eb3dae4824e134ecd24bc28985e6",
+    "rebuild-audevent": "1b0aac9e329b3c0c134d3104024a45dfcbc96a5c4085150496981d1319216ec3",
     "rebuild-audio": "579842542a2edf1a9bef97fc80a0ddb2aef92acfb912e7e5ac1b56fd9bf3dd3b",
     "rebuild-audlevel": "2839ddebdbf7b9e8cd29c97e21f31070223866fd2ccac8e11f61836d1e635ee4",
     "rebuild-audlists": "e65f52a47cf3c92e87e35d8b789631484a3dbd6ecedca9176f0e8d1e78e6b830",
