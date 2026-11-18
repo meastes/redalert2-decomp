@@ -116936,5 +116936,292 @@
    }
   ],
   "note": "MSBitmap source-private layout omitted; CacheBMP needs landed header and lacks independent main row. Draw/DrawTrans/DrawMasked/DrawNullsub have no bounded row in this unit and remain guarded. GetSurface destructor _$E symbol proven at original direct atexit call; original full bounds unchanged."
+ },
+ "logic": {
+  "core": [
+   "0053d820",
+   "0053e3d0"
+  ],
+  "symbol_overrides": {
+   "0053e180": "?AI_Submitted_Objects@@YIXXZ"
+  },
+  "source": "rebuild/src/logic.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0053d630",
+   "0053e420"
+  ],
+  "mischa85": "tibsun: functions compiled from src/logic.cpp, without gaps; matched except ?AI@LogicClass@@QAEXXZ; one placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0053d630",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d650",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d680",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d6a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d6c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d6e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d700",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d720",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d760",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d790",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d7c0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d7f0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d800",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d820",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Set_Frame_Rate_Limit@@YIXH@Z",
+    "main_symbol": "?get@Leaf_53d820@@QAEXXZ",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d830",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Set_Buffer_Zone_Width@@YIXH@Z",
+    "main_symbol": "?get@Leaf_53d830@@QAEXXZ",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d840",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?GetMinFrameRate@Detail@@YIIXZ",
+    "main_symbol": "?GetMinFrameRate@@YAIXZ",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053d890",
+    "body": 1823,
+    "padding": 1,
+    "symbol": "?AI@LogicClass@@QAEXXZ",
+    "main_symbol": "?AI@LogicClass@@QAEXXZ",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053dfb0",
+    "body": 350,
+    "padding": 2,
+    "symbol": "?Environment_AI@LogicClass@@QAEXXZ",
+    "main_symbol": "?Environment_AI@LogicClass@@QAEXXZ",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053e110",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Detach@LogicClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@LogicClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053e180",
+    "body": 432,
+    "padding": 0,
+    "symbol": "?AI_Submitted_Objects@@YIXXZ",
+    "main_symbol": "?AI_Submitted_Objects@@YAXXZ",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053e330",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?Submit@LogicClass@@UAE_NPBVObjectClass@@_N@Z",
+    "main_symbol": "?Submit@LogicClass@@UAE_NPAVObjectClass@@_N@Z",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053e370",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?Remove@LogicClass@@QAEXPAVObjectClass@@@Z",
+    "main_symbol": "?Remove@LogicClass@@QAEXPAVObjectClass@@@Z",
+    "main_source": "src/recovered/logic.cpp"
+   },
+   {
+    "entry": "0053e3d0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVTeamClass@@@@QAE@HPBQAVTeamClass@@@Z",
+    "main_symbol": "??0?$VectorClass@PAVTeamClass@@@@QAE@IPBQAVTeamClass@@@Z",
+    "main_source": "src/recovered/logic.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00a6eb00",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a6eae8",
+   "_CELL_LEPTON_DIAG": "00a6eac0",
+   "_CELL_NONE": "00a6eab8",
+   "_CELL_SLOPE_ANGLE": "00a6ead0",
+   "_COORD_NONE": "00a6ead8",
+   "_ISO_TILE_SIZE": "007a58a0",
+   "_LEPTONS_PER_PIXEL": "00a6eb08",
+   "_LEVEL_LEPTON_H": "00a6eb10",
+   "_ONE_RAD": "007a58a8",
+   "_PIXELS_PER_LEPTON": "00a6eaf8",
+   "_RAD_45": "00a6eaf0",
+   "_RAD_60": "00a6eac8",
+   "_RAD_90": "00a6eaa0",
+   "_RECT_NONE": "00a6eaa8",
+   "?CurrentFrameRate@FPSCounter@@3IA": "00a6eb1c"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0053d820",
+    "symbol": "?Set_Frame_Rate_Limit@@YIXH@Z",
+    "body": 7,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Needs landed Detail/FPSCounter declarations; no credit"
+   },
+   {
+    "entry": "0053d830",
+    "symbol": "?Set_Buffer_Zone_Width@@YIXH@Z",
+    "body": 7,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Needs landed Detail/FPSCounter declarations; no credit"
+   },
+   {
+    "entry": "0053d840",
+    "symbol": "?GetMinFrameRate@Detail@@YIIXZ",
+    "body": 73,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Needs landed Detail/FPSCounter declarations; no credit"
+   },
+   {
+    "entry": "0053d890",
+    "symbol": "?AI@LogicClass@@QAEXXZ",
+    "body": 1823,
+    "best_differing": 1066,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Logic AI guarded; best1066 differs with map-method/vector-constructor header closure; no credit"
+   },
+   {
+    "entry": "0053e3d0",
+    "symbol": "??0?$VectorClass@PAVTeamClass@@@@QAE@HPBQAVTeamClass@@@Z",
+    "body": 74,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Dependent VectorClass<TeamClass*> constructor is not emitted while AI is guarded; no artificial instantiation; no credit"
+   }
+  ],
+  "note": "Source namespace extern declarations omitted; dependent helpers guarded. Per-object iteration renamed to evidenced main name AI_Submitted_Objects, no new address-suffixed names. Original initializer table complete; function bounds unchanged. Source definition of TibSun LastFramesPerSecond renamed to RA2 FPSCounter::CurrentFrameRate: matched reference mainloop.cpp waits on fps_timer, stores FramesThisSecond into this counter and adds it to TotalFrames; main frozen logic/mainloop references and src/shared/frame_rate.hpp bind the measured frame-rate counter to 00a6eb1c. Single real global, no alias/dummy definition. Header logic.h old unused extern name remains for R2 cleanup."
  }
 }
