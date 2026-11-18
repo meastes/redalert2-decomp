@@ -47,5 +47,6 @@ _DAT_00A8D5FC	DAT_00A8D5FC	0x00A8D5FC	_Session	Session	globals.cpp	9156	9212	921
 _DAT_00A8D600	DAT_00A8D600	0x00A8D600	_Session	Session	globals.cpp	9160	9216	9216	BridgeNet	object
 _DAT_00B0E844	DAT_00B0E844	0x00B0E844	_TargetTracker	TargetTracker	target.cpp	4	8	8	IndexCount	exact
 _DAT_00B0E84C	DAT_00B0E84C	0x00B0E84C	_TargetTracker	TargetTracker	target.cpp	12	16	16	IsSorted	exact
+_DAT_00B0E850	DAT_00B0E850	0x00B0E850	_TargetTracker	TargetTracker	target.cpp	16	24	24	Archive	exact
 _DAT_00B1D4B0	DAT_00B1D4B0	0x00B1D4B0	_VoxArray	VoxArray	vox.cpp	16	24	24	ActiveCount	exact
 _DAT_00887625	DAT_00887625	0x00887625	_WinVersion	WinVersion	_winfix.cpp	141	141	141	IsWinNT	exact
