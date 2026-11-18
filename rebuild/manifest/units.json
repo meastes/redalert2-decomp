@@ -95335,7 +95335,7 @@
     "entry": "007241f0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E44",
+    "symbol": "_$E163",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/wave.cpp"
    },
@@ -95391,7 +95391,10 @@
    "?Class_Of@WaveClass@@UBEPBVObjectTypeClass@@XZ": "00722400",
    "?Limbo@WaveClass@@UAE_NXZ": "007224d0",
    "?Unlimbo@WaveClass@@UAE_NABVCoord@@W4Dir256@@@Z": "00722410",
-   "?Draw_It@WaveClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "00722530"
+   "?Draw_It@WaveClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "00722530",
+   "_?$S162@?1??Build_Wave_Shape@WaveClass@@AAEXABVCoord@@0@Z@4EA": "00af9140",
+   "_?WaveSize@?1??Build_Wave_Shape@WaveClass@@AAEXABVCoord@@0@Z@4PAY03VVector3@@A": "00af9148",
+   "_WaveLengthFactor": "007aec8c"
   },
   "partial_ok": true
  },
