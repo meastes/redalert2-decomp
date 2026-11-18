@@ -63060,7 +63060,28 @@
    "_RAD_60": "00abce50",
    "_RAD_90": "00abce10",
    "_RECT_NONE": "00abce30",
-   "??_7?$VectorClass@UDeformUndoStruct@@@@6B@": "007ab52c"
+   "??_7?$VectorClass@UDeformUndoStruct@@@@6B@": "007ab52c",
+   "__ramp_corners20": "007f4164",
+   "__ramp_corners19": "007f4154",
+   "__ramp_corners18": "007f4144",
+   "__ramp_corners17": "007f4134",
+   "__ramp_corners16": "007f4124",
+   "__ramp_corners15": "007f4114",
+   "__ramp_corners14": "007f4104",
+   "__ramp_corners13": "007f40f4",
+   "__ramp_corners12": "007f40e4",
+   "__ramp_corners11": "007f40d4",
+   "__ramp_corners10": "007f40c4",
+   "__ramp_corners9": "007f40b4",
+   "__ramp_corners8": "007f40a4",
+   "__ramp_corners7": "007f4094",
+   "__ramp_corners6": "007f4084",
+   "__ramp_corners5": "007f4074",
+   "__ramp_corners4": "007f4064",
+   "__ramp_corners3": "007f4054",
+   "__ramp_corners2": "007f4044",
+   "__ramp_corners1": "007f4034",
+   "__ramp_corners0": "00abce9c"
   },
   "partial_ok": true
  },
@@ -63587,7 +63608,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0070f590",
    "00712b20"
@@ -64131,7 +64152,8 @@
    "_RECT_NONE": "00ad0718",
    "__real@8@3ff783126e978d4fe000": "007ae718",
    "__real@8@3ffbccccccccccccd000": "007ae720",
-   "_$S219": "00ad0708"
+   "_$S219": "00ad0708",
+   "_?_unused_bools@?1??AI@VeinholeMonsterClass@@UAEXXZ@4PA_NA": "007f9624"
   },
   "partial_ok": true
  },
@@ -71724,7 +71746,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00438500",
    "00453de0"
@@ -75822,7 +75844,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00640270",
    "00652810"
@@ -89075,7 +89097,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0049f450",
    "004a4c80"
@@ -89643,7 +89665,20 @@
    "_RAD_45": "008529b0",
    "_RAD_60": "00852988",
    "_RAD_90": "00852960",
-   "_RECT_NONE": "00852968"
+   "_RECT_NONE": "00852968",
+   "?Track1@DriveLocomotionClass@@0QBUTrackType@1@B": "0079ea60",
+   "?Track2@DriveLocomotionClass@@0QBUTrackType@1@B": "0079eb80",
+   "?Track3@DriveLocomotionClass@@0QBUTrackType@1@B": "0079ed00",
+   "?Track4@DriveLocomotionClass@@0QBUTrackType@1@B": "0079ef98",
+   "?Track5@DriveLocomotionClass@@0QBUTrackType@1@B": "0079f170",
+   "?Track6@DriveLocomotionClass@@0QBUTrackType@1@B": "0079f458",
+   "?Track7@DriveLocomotionClass@@0QBUTrackType@1@B": "0079f708",
+   "?Track8@DriveLocomotionClass@@0QBUTrackType@1@B": "0079f858",
+   "?Track9@DriveLocomotionClass@@0QBUTrackType@1@B": "0079f960",
+   "?Track10@DriveLocomotionClass@@0QBUTrackType@1@B": "0079fad8",
+   "?Track11@DriveLocomotionClass@@0QBUTrackType@1@B": "0079fc28",
+   "?Track12@DriveLocomotionClass@@0QBUTrackType@1@B": "0079fcd0",
+   "?Track13@DriveLocomotionClass@@0QBUTrackType@1@B": "0079fd70"
   },
   "partial_ok": true
  },
@@ -89662,7 +89697,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00675410",
    "0067ab40"
@@ -90197,7 +90232,20 @@
    "?QueryInterface@ShipLocomotionClass@@UAGJABU_GUID@@PAPAX@Z": "006757e0",
    "?GetClassID@ShipLocomotionClass@@UAGJPAU_GUID@@@Z": "0067a740",
    "?Load@ShipLocomotionClass@@UAGJPAUIStream@@@Z": "00675840",
-   "?Save@ShipLocomotionClass@@UAGJPAUIStream@@H@Z": "006758c0"
+   "?Save@ShipLocomotionClass@@UAGJPAUIStream@@H@Z": "006758c0",
+   "?Track1@ShipLocomotionClass@@0QBUTrackType@1@B": "007a96d0",
+   "?Track2@ShipLocomotionClass@@0QBUTrackType@1@B": "007a97f0",
+   "?Track3@ShipLocomotionClass@@0QBUTrackType@1@B": "007a9970",
+   "?Track4@ShipLocomotionClass@@0QBUTrackType@1@B": "007a9c08",
+   "?Track5@ShipLocomotionClass@@0QBUTrackType@1@B": "007a9de0",
+   "?Track6@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa0c8",
+   "?Track7@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa378",
+   "?Track8@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa4c8",
+   "?Track9@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa5d0",
+   "?Track10@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa748",
+   "?Track11@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa898",
+   "?Track12@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa940",
+   "?Track13@ShipLocomotionClass@@0QBUTrackType@1@B": "007aa9e0"
   },
   "partial_ok": true
  },
@@ -97305,7 +97353,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0069c3b0",
    "0069ed20"
@@ -110216,7 +110264,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004f8f00",
    "004fb6b0"
