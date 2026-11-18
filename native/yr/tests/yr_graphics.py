@@ -14,8 +14,8 @@ Construction Yard's build-up) and a Grizzly makes its first move (`move MTNK 3 3
 The command bar (the user's report "we're also missing the bottom bar in YR"): TabClass::Draw_It draws it on
 the composite surface and sets Map's unknown_byte_5546 (gamemd.exe's DAT_00884D2E), which tells
 Update_Visible_Surface to copy its 32 rows; natively the flag was a separate global, so the bar never reached
-the screen. The last window dump's bottom 32 rows left of the sidebar must be drawn (not black), and the
-harness's `rects` must show the tactical view ending where the bar starts.
+the screen. The harness's `rects` (frame 600) must show the tactical view ending where the bar starts and
+the bar's rows on the screen (VisibleSurface) drawn: at least 10% not black (the bar is dark; 0% without it).
 
 Checks: both orders found their unit; the Construction Yard (GACNST) exists afterwards; no frame had more
 than 60 noise pixels (the broken draw gave 75-210 a frame, a clean scene 0-20); no link-closure trap or
@@ -28,7 +28,6 @@ import importlib
 import os
 import re
 import shutil
-import struct
 import subprocess
 import sys
 
@@ -38,27 +37,7 @@ import game_process  # noqa: E402  (native/tests: the game's process group, lane
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 combat = importlib.import_module('yr_combat')
 SCRIPT, SETTINGS, BAD = combat.SCRIPT, combat.SETTINGS, combat.BAD
-ORDERS = '60 rects; 60 noise 900; 80 deploy AMCV; 400 where GACNST; 420 move MTNK 3 3'
-
-
-def bar_drawn(path):
-    """The share of non-black pixels in the bottom 32 rows of an 800x600-scaled dump, left of the sidebar."""
-    d = open(path, 'rb').read()
-    off = struct.unpack_from('<I', d, 10)[0]
-    w, h = struct.unpack_from('<ii', d, 18)
-    bp = struct.unpack_from('<H', d, 28)[0] // 8
-    flip = h > 0
-    h = abs(h)
-    stride = (w * bp + 3) & ~3
-    y0, y1, x1 = h - h * 30 // 600, h - h * 4 // 600, w * 620 // 800
-    lit = total = 0
-    for y in range(y0, y1):
-        row = off + ((h - 1 - y) if flip else y) * stride
-        for x in range(0, x1, 2):
-            p = d[row + x * bp:row + x * bp + 3]
-            total += 1
-            lit += max(p) > 24
-    return lit / total if total else 0.0
+ORDERS = '60 noise 900; 80 deploy AMCV; 400 where GACNST; 420 move MTNK 3 3; 600 rects'
 
 
 def main():
@@ -79,8 +58,7 @@ def main():
     with open(script, 'w') as f:
         f.write(SCRIPT)
     env = dict(os.environ, RA2_NATIVE_MOVIE_SKIP='1', RA2_NATIVE_IGNORE_FOCUS='1', RA2_NATIVE_MSG_LOG='0',
-               RA2_NATIVE_ORDERS=ORDERS, RA2_NATIVE_WINDOW_DUMP=os.path.join(a.work, 'win'),
-               RA2_NATIVE_WINDOW_DUMP_MS='5000')
+               RA2_NATIVE_ORDERS=ORDERS)
     env.pop('RA2_NATIVE_FORCE_END', None)
     cmd = [a.binary, '--data-dir', a.data_dir, '--run-to=never', '--run-seconds=%d' % a.seconds,
            '--write-dir=' + os.path.join(a.work, 'w'), '--input-script=' + script, '--game-args=-noaudio -CD.']
@@ -106,12 +84,12 @@ def main():
         ty, th, vw, vh, by, bh = (int(rects.group(i)) for i in (2, 4, 5, 6, 8, 10))
         if bh != 32 or by != vh - 32 or ty + th != by:
             failures.append('layout: tactical %s, command bar %s' % (rects.group(0).split(' visible')[0], rects.group(0).split('commandbar ')[1]))
-    dumps = sorted((f for f in os.listdir(a.work) if re.match(r'win\.\d+\.bmp$', f)), key=lambda f: int(f.split('.')[1]))
-    drawn = bar_drawn(os.path.join(a.work, dumps[-1])) if dumps else None
+    shown = re.search(r'^harness-rects commandbar on screen (-?\d+)% drawn', text, re.M)
+    drawn = int(shown.group(1)) if shown else None
     if drawn is None:
-        failures.append('no window dump to check the command bar')
-    elif drawn < 0.1:
-        failures.append('the command bar is not drawn (%.0f%% of its rows not black in %s)' % (100 * drawn, dumps[-1]))
+        failures.append('no command bar measure (harness rects)')
+    elif drawn < 10:
+        failures.append('the command bar is not drawn (%d%% of its rows not black)' % drawn)
     bad = sorted(set(l for l in text.splitlines() if BAD.search(l)))
     if bad:
         failures.append('traps or faults: %s' % '; '.join(bad[:5]))
@@ -119,7 +97,7 @@ def main():
         print('FAIL: ' + f)
     print('%s: MCV deploy and first Grizzly move, noise peak %s over %s frames; command bar %s (%s)' % (
         'FAIL' if failures else 'OK', peak.group(1) if peak else '?', peak.group(2) if peak else '?',
-        'drawn' if drawn is not None and drawn >= 0.1 else 'missing', a.work))
+        '%s%% drawn' % drawn, a.work))
     return 1 if failures else 0
 
 
