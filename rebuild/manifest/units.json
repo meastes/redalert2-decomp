@@ -103054,8 +103054,13 @@
     "entry": "0070d380",
     "symbol": "?AI@VoxelAnimClass@@UAEXXZ",
     "body": 2590,
-    "best_differing": 678,
-    "note": "Guarded non-exact draft; no credit; original bytes remain"
+    "best_differing": 94,
+    "note": "Guarded non-exact draft; no credit; original bytes remain",
+    "class": "a",
+    "text_source": "mischa85",
+    "draft": "build/class-work/codex2/vanim-accessor-probes/cell_accessor_copy.cpp",
+    "result": "build/class-work/codex2/vanim-accessor-probes/cell_accessor_copy.json",
+    "guard": "#if 0"
    }
   ]
  },
