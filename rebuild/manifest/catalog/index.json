@@ -2936,7 +2936,9 @@
     "rebuild-blight",
     "population-4342",
     "rebuild-teamtype",
-    "population-3586"
+    "population-3586",
+    "rebuild-teleport",
+    "population-4454"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3085,6 +3087,7 @@
     ["rebuild-target", 39],
     ["rebuild-team", 109],
     ["rebuild-teamtype", 35],
+    ["rebuild-teleport", 39],
     ["rebuild-temporal", 45],
     ["rebuild-theme", 43],
     ["rebuild-tmission", 16],
@@ -3338,6 +3341,7 @@
     "population-4446": "7fb3ad3516af2b9928c1299650b029d0d8dc08988f593a6f6bd6bb56524d0884",
     "population-4447": "3de3957bb29d0600e83728a1bb4816487ab4df7945b550bcf0b7c544db72daf5",
     "population-4449": "436208433247bfe4c9e304675036e68f2ce5115320db9073b07b4f171018b954",
+    "population-4454": "dc4d2dc344ae6b3883286f290437868e45b5539cf90898924d56fd426ca262a5",
     "population-4460": "9dafc6e5c480b9310a7740197423275aa2fa7995f7918a3f76f28192afbd0431",
     "population-4479": "9f7089e31db31e7dc1d63461e9b71447cf2d8a73fadfc5440278ffa08c3c2c79",
     "population-4487": "e8d845d66a4bfae2f68632a358ad0bff8e000d1034c903d31fd6dd1bd9f0a5d2",
@@ -3511,6 +3515,7 @@
     "rebuild-target": "24506ebe51266989e890e6445a20f2e06e3adb6bfefe8bd6ad2eb67675f3b9dd",
     "rebuild-team": "39046900ce3de488c7c8ce7db3c1a7aa9d00f0dfc4dd488e79b59fa23ce880a2",
     "rebuild-teamtype": "63582a8019d8f84f08dbe8395e5385e74947b2cc19e0874942127311bcf96086",
+    "rebuild-teleport": "32367309694d8a1ed7c64d7f08642047d77b2bf17be24125ec9ec88f865da341",
     "rebuild-temporal": "df215d9a0fd658b2fb9f0b7bd478dca9fc9590a6d4a650074863f68c539e7ee1",
     "rebuild-theme": "fc389484cd1d37993c135903acc1b75c162d1abd4704821870c7988589bc5ce3",
     "rebuild-tmission": "5e28a04c8d73110f173d6941a1f408844f40e13093549fe393e4af7772864306",

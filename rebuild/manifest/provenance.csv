@@ -2908,6 +2908,45 @@ teamtype,006bfe70,?Compute_CRC@TeamTypeClass@@UBEXAAVCRCEngine@@@Z,406,a,mischa8
 teamtype,006c0010,?Can_Recruit@TeamTypeClass@@QBE_NPAVFootClass@@PAVHouseClass@@@Z,251,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
 teamtype,006c0110,?Flash@TeamTypeClass@@QAEXH@Z,55,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
 teamtype,006c0150,?Find_First_Of_Type@TeamTypeClass@@QAEPAVTeamClass@@XZ,40,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
+teleport,006dfab0,_$E2,40,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfae0,_$E5,19,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfb00,_$E8,19,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfb20,_$E11,19,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfb40,_$E14,19,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfb60,_$E17,19,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfb80,_$E20,49,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfbc0,_$E23,33,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfbf0,_$E26,44,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfc20,_$E29,39,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfc50,_$E32,15,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfc60,_$E35,18,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfc80,_$E38,23,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfca0,??0TeleportLocomotionClass@@QAE@XZ,118,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfd20,?Is_Moving@TeleportLocomotionClass@@UAGEXZ,14,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfd30,?Is_Stationary@TeleportLocomotionClass@@UAEEXZ,15,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfd40,?Destination@TeleportLocomotionClass@@UAG?AUCoordStruct@@XZ,82,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfda0,?Move_To@TeleportLocomotionClass@@UAGXUCoordStruct@@@Z,291,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006dfed0,?Stop_Moving@TeleportLocomotionClass@@UAGXXZ,45,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e0430,?Check_Landing@TeleportLocomotionClass@@QAEXVCoord@@@Z,627,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e06b0,?Pick_Arrival@TeleportLocomotionClass@@QAE_NABVCoord@@@Z,1837,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e0de0,?Do_Turn@TeleportLocomotionClass@@UAGXUDirStruct@@@Z,34,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e0e10,?Process@TeleportLocomotionClass@@UAGEXZ,2267,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e16f0,?Process_Delay@TeleportLocomotionClass@@UAGXXZ,59,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1730,?GetClassID@TeleportLocomotionClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1770,?Load@TeleportLocomotionClass@@UAGJPAUIStream@@@Z,155,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1810,?Save@TeleportLocomotionClass@@UAGJPAUIStream@@H@Z,223,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e18f0,?In_Which_Layer@TeleportLocomotionClass@@UAG?AW4LayerType@@XZ,8,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1900,?QueryInterface@TeleportLocomotionClass@@UAGJABU_GUID@@PAPAX@Z,93,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1960,?Begin_Piggyback@TeleportLocomotionClass@@UAGJPAUILocomotion@@@Z,67,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e19b0,?End_Piggyback@TeleportLocomotionClass@@UAGJPAPAUILocomotion@@@Z,49,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e19f0,?Is_Ok_To_End@TeleportLocomotionClass@@UAGEXZ,65,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1a40,?Piggyback_CLSID@TeleportLocomotionClass@@UAGJPAU_GUID@@@Z,267,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1b50,?Mark_All_Occupation_Bits@TeleportLocomotionClass@@UAGXH@Z,70,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1ba0,?AddRef@TeleportLocomotionClass@@UAGKXZ,13,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1bb0,?Release@TeleportLocomotionClass@@UAGKXZ,13,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1bc0,?Is_Piggybacking@TeleportLocomotionClass@@UAGEXZ,17,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1be0,?Fetch_Object_Size@TeleportLocomotionClass@@UBEHXZ,6,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
+teleport,006e1bf0,??_GTeleportLocomotionClass@@UAEPAXI@Z,45,a,mischa85,edit,0.231,Address-suffixed names 0; calibration not used
 temporal,006e1c80,_$E2,40,a,mischa85,yes,,
 temporal,006e1cb0,_$E5,19,a,mischa85,yes,,
 temporal,006e1cd0,_$E8,19,a,mischa85,yes,,

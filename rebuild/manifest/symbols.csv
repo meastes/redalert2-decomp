@@ -345,6 +345,7 @@ symbol,address,evidence
 ??_ETeamTypeClass@@UAEPAXI@Z,0x006C0280,slot +24 of ??_7TeamTypeClass@@6BIPersistStream@@@ at 007ac9ec; main row ??_GTeamTypeClass@@UAEPAXI@Z
 ??_ETechnoClass@@UAEPAXI@Z,0x006D9750,slot +24 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ??_GTechnoClass@@UAEPAXI@Z
 ??_ETechnoTypeClass@@UAEPAXI@Z,0x006DF7A0,slot +20 of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ??_GTechnoTypeClass@@UAEPAXI@Z
+??_ETeleportLocomotionClass@@UAEPAXI@Z,0x006E1BF0,slot +24 of ??_7TeleportLocomotionClass@@6BIPersistStream@@@ at 007ad26c; main row ??_GTeleportLocomotionClass@@UAEPAXI@Z
 ??_ETemporalClass@@UAEPAXI@Z,0x006E2A20,slot +20 of ??_7TemporalClass@@6BIPersistStream@@@ at 007ad320; main row ??_GTemporalClass@@UAEPAXI@Z
 ??_EToggleClass@@UAEPAXI@Z,0x004A57C0,slot +04 of ??_7ToggleClass@@6B@ at 007a072c; main row ??_GToggleClass@@UAEPAXI@Z
 ??_ETriColorGaugeClass@@UAEPAXI@Z,0x004D0CD0,slot +04 of ??_7TriColorGaugeClass@@6B@ at 007a199c; main row ??_GTriColorGaugeClass@@UAEPAXI@Z
@@ -376,6 +377,8 @@ symbol,address,evidence
 ?AddRef@ShipLocomotionClass@@UAGKXZ,0x0067AB40,slot +08 of ??_7ShipLocomotionClass@@6BIPersistStream@@@ at 007ab200; main row ?AddRef@ShipLocomotionClass@@UAGKXZ
 ?AddRef@ShipLocomotionClass@@W3AGKXZ,0x0067ABF0,slot +08 of ??_7ShipLocomotionClass@@6BILocomotion@@@ at 007ab138; main row ?AddRef@ShipLocomotionClass@@W3AGKXZ
 ?AddRef@ShipLocomotionClass@@WBI@AGKXZ,0x0067AC20,slot +08 of ??_7ShipLocomotionClass@@6B@ at 007ab114; main row ?AddRef@ShipLocomotionClass@@WBI@AGKXZ
+?AddRef@TeleportLocomotionClass@@W3AGKXZ,0x006E1C30,slot +08 of ??_7TeleportLocomotionClass@@6BILocomotion@@@ at 007ad1a4; main row ?AddRef@TeleportLocomotionClass@@W3AGKXZ
+?AddRef@TeleportLocomotionClass@@WBI@AGKXZ,0x006E1C60,slot +08 of ??_7TeleportLocomotionClass@@6B@ at 007ad180; main row ?AddRef@TeleportLocomotionClass@@WBI@AGKXZ
 ?AddRef@WalkLocomotionClass@@W3AGKXZ,0x0071FEA0,slot +08 of ??_7WalkLocomotionClass@@6BILocomotion@@@ at 007aead4; main row ?AddRef@WalkLocomotionClass@@W3AGKXZ
 ?AddRef@WalkLocomotionClass@@WBI@AGKXZ,0x0071FED0,slot +08 of ??_7WalkLocomotionClass@@6B@ at 007aeab0; main row ?AddRef@WalkLocomotionClass@@WBI@AGKXZ
 ?AddSensorsAt@FootClass@@UAEXVCell@@@Z,0x004CD0C0,slot +478 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot285@FootClass@@UAEXVCell@@@Z
@@ -1244,6 +1247,8 @@ symbol,address,evidence
 ?QueryInterface@LocomotionClass@@W3AGJABU_GUID@@PAPAX@Z,0x004BFCA0,slot +04 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?QueryInterface@LocomotionClass@@W3AGJABUGUID@@PAPAX@Z
 ?QueryInterface@ShipLocomotionClass@@W3AGJABU_GUID@@PAPAX@Z,0x0067ABE0,slot +04 of ??_7ShipLocomotionClass@@6BILocomotion@@@ at 007ab138; main row ?QueryInterface@ShipLocomotionClass@@W3AGJABUGUID@@PAPAX@Z
 ?QueryInterface@ShipLocomotionClass@@WBI@AGJABU_GUID@@PAPAX@Z,0x0067AC10,slot +04 of ??_7ShipLocomotionClass@@6B@ at 007ab114; main row ?QueryInterface@ShipLocomotionClass@@WBI@AGJABUGUID@@PAPAX@Z
+?QueryInterface@TeleportLocomotionClass@@W3AGJABU_GUID@@PAPAX@Z,0x006E1C20,slot +04 of ??_7TeleportLocomotionClass@@6BILocomotion@@@ at 007ad1a4; main row ?QueryInterface@TeleportLocomotionClass@@W3AGJABUGUID@@PAPAX@Z
+?QueryInterface@TeleportLocomotionClass@@WBI@AGJABU_GUID@@PAPAX@Z,0x006E1C50,slot +04 of ??_7TeleportLocomotionClass@@6B@ at 007ad180; main row ?QueryInterface@TeleportLocomotionClass@@WBI@AGJABUGUID@@PAPAX@Z
 ?QueryInterface@WalkLocomotionClass@@W3AGJABU_GUID@@PAPAX@Z,0x0071FE90,slot +04 of ??_7WalkLocomotionClass@@6BILocomotion@@@ at 007aead4; main row ?QueryInterface@WalkLocomotionClass@@W3AGJABUGUID@@PAPAX@Z
 ?QueryInterface@WalkLocomotionClass@@WBI@AGJABU_GUID@@PAPAX@Z,0x0071FEC0,slot +04 of ??_7WalkLocomotionClass@@6B@ at 007aeab0; main row ?QueryInterface@WalkLocomotionClass@@WBI@AGJABUGUID@@PAPAX@Z
 ?QueueMission@MissionClass@@UAEXW4MissionType@@_N@Z,0x00594CB0,slot +1d4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?QueueMission@MissionClass@@UAEXH_N@Z
@@ -1285,6 +1290,8 @@ symbol,address,evidence
 ?Release@ShipLocomotionClass@@UAGKXZ,0x0067AB50,slot +0c of ??_7ShipLocomotionClass@@6BIPersistStream@@@ at 007ab200; main row ?Release@ShipLocomotionClass@@UAGKXZ
 ?Release@ShipLocomotionClass@@W3AGKXZ,0x0067AC00,slot +0c of ??_7ShipLocomotionClass@@6BILocomotion@@@ at 007ab138; main row ?Release@ShipLocomotionClass@@W3AGKXZ
 ?Release@ShipLocomotionClass@@WBI@AGKXZ,0x0067AC30,slot +0c of ??_7ShipLocomotionClass@@6B@ at 007ab114; main row ?Release@ShipLocomotionClass@@WBI@AGKXZ
+?Release@TeleportLocomotionClass@@W3AGKXZ,0x006E1C40,slot +0c of ??_7TeleportLocomotionClass@@6BILocomotion@@@ at 007ad1a4; main row ?Release@TeleportLocomotionClass@@W3AGKXZ
+?Release@TeleportLocomotionClass@@WBI@AGKXZ,0x006E1C70,slot +0c of ??_7TeleportLocomotionClass@@6B@ at 007ad180; main row ?Release@TeleportLocomotionClass@@WBI@AGKXZ
 ?Release@WalkLocomotionClass@@W3AGKXZ,0x0071FEB0,slot +0c of ??_7WalkLocomotionClass@@6BILocomotion@@@ at 007aead4; main row ?Release@WalkLocomotionClass@@W3AGKXZ
 ?Release@WalkLocomotionClass@@WBI@AGKXZ,0x0071FEE0,slot +0c of ??_7WalkLocomotionClass@@6B@ at 007aeab0; main row ?Release@WalkLocomotionClass@@WBI@AGKXZ
 ?Reload@TechnoClass@@UAEXXZ,0x006C8290,slot +3c0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Reload@TechnoClass@@UAEXXZ

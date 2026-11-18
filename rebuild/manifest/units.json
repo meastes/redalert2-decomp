@@ -103730,5 +103730,407 @@
     "note": "Guarded non-exact draft; no credit; original bytes remain"
    }
   ]
+ },
+ "teleport": {
+  "core": [
+   "006dfca0",
+   "006e1bf0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/teleport.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "006dfab0",
+   "006e1c20"
+  ],
+  "mischa85": "tibsun: functions compiled from src/teleport.cpp, without gaps; matched except ?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z; ?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z placed at their function starts; inline ?AddRef@TeleportLocomotionClass@@UAGKXZ at 0x006E1BA0; inline ?AddRef@TeleportLocomotionClass@@UAGKXZ at 0x006E1BB0; inline ?Is_Piggybacking@TeleportLocomotionClass@@UAGEXZ at 0x006E1BC0",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006dfab0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_diagonal_init.cpp"
+   },
+   {
+    "entry": "006dfae0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_b_init.cpp"
+   },
+   {
+    "entry": "006dfb00",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_c_init.cpp"
+   },
+   {
+    "entry": "006dfb20",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_angle45_init.cpp"
+   },
+   {
+    "entry": "006dfb40",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_angle60_init.cpp"
+   },
+   {
+    "entry": "006dfb60",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_angle90_init.cpp"
+   },
+   {
+    "entry": "006dfb80",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_g_init.cpp"
+   },
+   {
+    "entry": "006dfbc0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_h_init.cpp"
+   },
+   {
+    "entry": "006dfbf0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_i_init.cpp"
+   },
+   {
+    "entry": "006dfc20",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_j_init.cpp"
+   },
+   {
+    "entry": "006dfc50",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_k_init.cpp"
+   },
+   {
+    "entry": "006dfc60",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_l_init.cpp"
+   },
+   {
+    "entry": "006dfc80",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/header_statics/teleport/HeaderStatics_static_rect_init.cpp"
+   },
+   {
+    "entry": "006dfca0",
+    "body": 118,
+    "padding": 10,
+    "symbol": "??0TeleportLocomotionClass@@QAE@XZ",
+    "main_symbol": "??0TeleportLocomotionClass@@QAE@XZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006dfd20",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?Is_Moving@TeleportLocomotionClass@@UAGEXZ",
+    "main_symbol": "?Is_Moving@TeleportLocomotionClass@@UAG_NXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006dfd30",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?Is_Stationary@TeleportLocomotionClass@@UAEEXZ",
+    "main_symbol": "?Is_Stationary@TeleportLocomotionClass@@UAE_NXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006dfd40",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?Destination@TeleportLocomotionClass@@UAG?AUCoordStruct@@XZ",
+    "main_symbol": "?Destination@TeleportLocomotionClass@@UAG?AUCoordStruct@@XZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006dfda0",
+    "body": 291,
+    "padding": 13,
+    "symbol": "?Move_To@TeleportLocomotionClass@@UAGXUCoordStruct@@@Z",
+    "main_symbol": "?Move_To@TeleportLocomotionClass@@UAGXUCoordStruct@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006dfed0",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?Stop_Moving@TeleportLocomotionClass@@UAGXXZ",
+    "main_symbol": "?Stop_Moving@TeleportLocomotionClass@@UAGXXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006dff00",
+    "body": 1325,
+    "padding": 3,
+    "symbol": "?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z",
+    "main_symbol": "?unknown_6dff00@TeleportLocomotionClass@@QAE_NUCoordStruct@@_N@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e0430",
+    "body": 627,
+    "padding": 13,
+    "symbol": "?Check_Landing@TeleportLocomotionClass@@QAEXVCoord@@@Z",
+    "main_symbol": "?Check_Landing@TeleportLocomotionClass@@QAEXUCoordStruct@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e06b0",
+    "body": 1837,
+    "padding": 3,
+    "symbol": "?Pick_Arrival@TeleportLocomotionClass@@QAE_NABVCoord@@@Z",
+    "main_symbol": "?Pick_Arrival@TeleportLocomotionClass@@QAE_NABUCoordStruct@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e0de0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Do_Turn@TeleportLocomotionClass@@UAGXUDirStruct@@@Z",
+    "main_symbol": "?Do_Turn@TeleportLocomotionClass@@UAGXUUnknownFacingDir@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e0e10",
+    "body": 2267,
+    "padding": 5,
+    "symbol": "?Process@TeleportLocomotionClass@@UAGEXZ",
+    "main_symbol": "?Process@TeleportLocomotionClass@@UAG_NXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e16f0",
+    "body": 59,
+    "padding": 5,
+    "symbol": "?Process_Delay@TeleportLocomotionClass@@UAGXXZ",
+    "main_symbol": "?Process_Delay@TeleportLocomotionClass@@UAGXXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1730",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@TeleportLocomotionClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@TeleportLocomotionClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1770",
+    "body": 155,
+    "padding": 5,
+    "symbol": "?Load@TeleportLocomotionClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@TeleportLocomotionClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1810",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?Save@TeleportLocomotionClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@TeleportLocomotionClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e18f0",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?In_Which_Layer@TeleportLocomotionClass@@UAG?AW4LayerType@@XZ",
+    "main_symbol": "?Layer@TeleportLocomotionClass@@UAGHXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1900",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?QueryInterface@TeleportLocomotionClass@@UAGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@TeleportLocomotionClass@@UAGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1960",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Begin_Piggyback@TeleportLocomotionClass@@UAGJPAUILocomotion@@@Z",
+    "main_symbol": "?Begin_Piggyback@TeleportLocomotionClass@@UAGJPAUILocomotion@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e19b0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?End_Piggyback@TeleportLocomotionClass@@UAGJPAPAUILocomotion@@@Z",
+    "main_symbol": "?End_Piggyback@TeleportLocomotionClass@@UAGJPAPAUILocomotion@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e19f0",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?Is_Ok_To_End@TeleportLocomotionClass@@UAGEXZ",
+    "main_symbol": "?Is_Ok_To_End@TeleportLocomotionClass@@UAG_NXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1a40",
+    "body": 267,
+    "padding": 5,
+    "symbol": "?Piggyback_CLSID@TeleportLocomotionClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?Piggyback_CLSID@TeleportLocomotionClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1b50",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?Mark_All_Occupation_Bits@TeleportLocomotionClass@@UAGXH@Z",
+    "main_symbol": "?Mark_All_Occupation_Bits@TeleportLocomotionClass@@UAGXH@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1ba0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?AddRef@TeleportLocomotionClass@@UAGKXZ",
+    "main_symbol": "?AddRef@TeleportLocomotionClass@@UAGKXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1bb0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?Release@TeleportLocomotionClass@@UAGKXZ",
+    "main_symbol": "?Release@TeleportLocomotionClass@@UAGKXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1bc0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?Is_Piggybacking@TeleportLocomotionClass@@UAGEXZ",
+    "main_symbol": "?Is_Piggybacking@TeleportLocomotionClass@@UAG_NXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1be0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@TeleportLocomotionClass@@UBEHXZ",
+    "main_symbol": "?Size@TeleportLocomotionClass@@UAEHXZ",
+    "main_source": "src/recovered/teleport.cpp"
+   },
+   {
+    "entry": "006e1bf0",
+    "body": 45,
+    "padding": 3,
+    "symbol": "??_GTeleportLocomotionClass@@UAEPAXI@Z",
+    "main_symbol": "??_GTeleportLocomotionClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/teleport.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00ac02a8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ac0290",
+   "_CELL_LEPTON_DIAG": "00ac0268",
+   "_CELL_NONE": "00ac0260",
+   "_CELL_SLOPE_ANGLE": "00ac0278",
+   "_COORD_NONE": "00ac0280",
+   "_ISO_TILE_SIZE": "007ad170",
+   "_LEPTONS_PER_PIXEL": "00ac02b0",
+   "_LEVEL_LEPTON_H": "00ac02b8",
+   "_ONE_RAD": "007ad178",
+   "_PIXELS_PER_LEPTON": "00ac02a0",
+   "_RAD_45": "00ac0298",
+   "_RAD_60": "00ac0270",
+   "_RAD_90": "00ac0248",
+   "_RECT_NONE": "00ac0250",
+   "?Begin_Piggyback@TeleportLocomotionClass@@UAGJPAUILocomotion@@@Z": "006e1960",
+   "?End_Piggyback@TeleportLocomotionClass@@UAGJPAPAUILocomotion@@@Z": "006e19b0",
+   "?Is_Ok_To_End@TeleportLocomotionClass@@UAGEXZ": "006e19f0",
+   "?Piggyback_CLSID@TeleportLocomotionClass@@UAGJPAU_GUID@@@Z": "006e1a40",
+   "?Is_Piggybacking@TeleportLocomotionClass@@UAGEXZ": "006e1bc0",
+   "?Is_Moving@TeleportLocomotionClass@@UAGEXZ": "006dfd20",
+   "?Destination@TeleportLocomotionClass@@UAG?AUCoordStruct@@XZ": "006dfd40",
+   "?Process@TeleportLocomotionClass@@UAGEXZ": "006e0e10",
+   "?Move_To@TeleportLocomotionClass@@UAGXUCoordStruct@@@Z": "006dfda0",
+   "?Stop_Moving@TeleportLocomotionClass@@UAGXXZ": "006dfed0",
+   "?Do_Turn@TeleportLocomotionClass@@UAGXUDirStruct@@@Z": "006e0de0",
+   "?In_Which_Layer@TeleportLocomotionClass@@UAG?AW4LayerType@@XZ": "006e18f0",
+   "?Mark_All_Occupation_Bits@TeleportLocomotionClass@@UAGXH@Z": "006e1b50",
+   "?QueryInterface@TeleportLocomotionClass@@UAGJABU_GUID@@PAPAX@Z": "006e1900",
+   "?AddRef@TeleportLocomotionClass@@UAGKXZ": "006e1ba0",
+   "?Release@TeleportLocomotionClass@@UAGKXZ": "006e1bb0",
+   "?GetClassID@TeleportLocomotionClass@@UAGJPAU_GUID@@@Z": "006e1730",
+   "?Load@TeleportLocomotionClass@@UAGJPAUIStream@@@Z": "006e1770",
+   "?Save@TeleportLocomotionClass@@UAGJPAUIStream@@H@Z": "006e1810",
+   "?Fetch_Object_Size@TeleportLocomotionClass@@UBEHXZ": "006e1be0",
+   "?Process_Delay@TeleportLocomotionClass@@UAGXXZ": "006e16f0",
+   "?Is_Stationary@TeleportLocomotionClass@@UAEEXZ": "006dfd30"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "006dff00",
+    "symbol": "?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z",
+    "body": 1325,
+    "best_differing": 272,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
  }
 }
