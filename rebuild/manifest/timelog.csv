@@ -64,3 +64,4 @@ start_utc,end_utc,class,activity
 11:27,11:36,c,mpsiege written fresh (MultiplayerSiege, 11 functions, 1.8 KB with initializers): three variants; unit lands 24/24 (b_log_r10.csv)
 11:37,11:43,b,map: Sight_From and RevealArea1 exact from main's form (+2 rows); Pick_Random_Tile_Variant and ownrdraw's registry destructor tried and parked (b_log_r10.csv)
 11:44,11:53,tooling,review items: process chatter out of 14 files, census placeholder/inherited budgets, GEOMETRY_H dropped in 5 sources, conio.h in except, tab pass over unvqtblc and voxel; all objects identical, whole-file exact (wf03)
+11:55,11:58,b,TPoint3D constructor out-of-line experiment (point.h) for Fire_AI: not kept (b_log_r10.csv)
