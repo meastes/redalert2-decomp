@@ -62,3 +62,4 @@ start_utc,end_utc,class,activity
 11:05,11:15,b,shared-header blockers: Coord::operator+, Random_Pick via Scen->Random(), Vector3 initializer lists: none changes its target function's code; not kept (b_log_r10.csv)
 11:15,11:27,b,near-miss sweep of 40 parked functions in landed non-worker units; Region_Threat, Destroy_Low_Bridge_Near, Suggested_New_Team, Process_Landing tried and parked (b_log_r10.csv)
 11:27,11:36,c,mpsiege written fresh (MultiplayerSiege, 11 functions, 1.8 KB with initializers): three variants; unit lands 24/24 (b_log_r10.csv)
+11:37,11:43,b,map: Sight_From and RevealArea1 exact from main's form (+2 rows); Pick_Random_Tile_Variant and ownrdraw's registry destructor tried and parked (b_log_r10.csv)

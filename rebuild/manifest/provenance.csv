@@ -9150,3 +9150,5 @@ mpsiege,005ab770,?StartingPositionsToHouseBaseCells@MultiplayerSiege@@UAE_ND@Z,4
 mpsiege,005ab970,?CreateMPTeams@MultiplayerSiege@@UAEXPAV?$DynamicVectorClass@PAVMultiplayerTeam@@@@@Z,269,c,seed,yes,2,three teams
 mpsiege,005aba80,?SpawnBaseUnits@MultiplayerSiege@@UAE_NPAVHouseClass@@I@Z,278,c,seed,edit,6,construction yard for the defender
 mpsiege,005abba0,??_GMultiplayerSiege@@UAEPAXI@Z,36,c,seed,yes,0,compiler-generated deleting destructor
+map,00549c50,?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z,1208,b,old tree,edit,2,"main's clamp (sightrange >= 11 || > 10, as ra2-decomp's twin) and the height shift / -30 (main and ra2-decomp)"
+map,0054a110,?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z,1088,b,old tree,edit,4,"main's clamp and / -30, and main's else arm: RevealFogShroud(newcell, house, increase) unconditionally (the adopted test and Map_Cell were not the original's)"
