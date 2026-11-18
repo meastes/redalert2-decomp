@@ -144,6 +144,37 @@ audchanl,00402720,?AudioChannelStart@@YIHPAUAudioChannel@@@Z,110,a,mischa85,yes,
 audchanl,00402790,?AudioChannelSetSample@@YIXPAUAudioChannel@@PAUAudioSample@@@Z,98,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audchanl,00402800,?AudioChannelSetFormat@@YIHPAUAudioChannel@@PAUAudioFormat@@@Z,72,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audchanl,00402850,?AudioControlInit@@YIXPAUAudioControl@@@Z,9,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+audio,00406900,_$E2,40,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406930,_$E5,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406950,_$E8,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406970,_$E11,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406990,_$E14,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,004069b0,_$E17,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,004069d0,_$E20,49,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406a10,_$E23,33,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406a40,_$E26,44,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406a70,_$E29,39,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406aa0,_$E32,15,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406ab0,_$E35,18,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406ad0,?Audio_Init@@YIHH@Z,426,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406c80,?Audio_Shutdown@@YIXXZ,145,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406d20,?Audio_Open_Device@@YIHXZ,122,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406da0,?Audio_Close_Device@@YIXXZ,26,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406dc0,?Audio_Stop_Events@@YIXXZ,25,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406de0,?Audio_Pause_Channels@@YIXXZ,30,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406e00,?Audio_Resume_Channels@@YIXXZ,31,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406e20,?Audio_Stop_All@@YIXXZ,30,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406e40,?Audio_Pause_All@@YIXXZ,40,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406e70,?Audio_Resume_All@@YIXXZ,41,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406f30,?AudioDeviceAvailable@@YIHXZ,14,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406f40,?AudioGetDevice@@YIPAUAudioDevice@@XZ,6,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406f50,?Audio_Focus_Lose@@YIXXZ,21,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406f70,?Audio_Focus_Regain@@YIXXZ,23,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406f90,?AudioLevelFull@@YIXPAUAudioLevel@@@Z,10,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406fa0,?AudioLevelMute@@YIXPAUAudioLevel@@@Z,7,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406fb0,?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z,5,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406fc0,?AudioLevelIsFading@@YIHPAUAudioLevel@@@Z,18,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
+audio,00406fe0,?AudioLevelWaitFade@@YIXPAUAudioLevel@@@Z,68,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
 audlevel,00407030,?AudioLevelInit@@YIXPAUAudioLevel@@H@Z,66,a,mischa85,yes,,
 audlevel,00407080,?AudioLevelSet@@YIXPAUAudioLevel@@H@Z,13,a,mischa85,yes,,
 audlevel,00407090,?AudioLevelForce@@YIXPAUAudioLevel@@@Z,7,a,mischa85,yes,,
