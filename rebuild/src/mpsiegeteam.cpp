@@ -3,10 +3,10 @@
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
 
+#define GEOMETRY_H // geometry.h follows the includes
 #include "always.h"
 #include <math.h>
 #include "rect.h"
-#include "geometry.h"
 
 #include "mpsiege.h"
 #include "session.h"
@@ -27,7 +27,7 @@ MultiplayerSiegeDefenderTeam::~MultiplayerSiegeDefenderTeam(void)
 {
 }
 
-
+// RA2: true when no player other than self is on the defender team
 bool __stdcall Is_Last_Defender(int self)
 {
 	for (int i = 0; i < Session.Players.Count(); i++) {
@@ -43,7 +43,9 @@ MultiplayerSiegeAttackerTeam::MultiplayerSiegeAttackerTeam(void) :
 {
 }
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 MultiplayerSiegeAttackerTeam::~MultiplayerSiegeAttackerTeam(void)
 {
 }
+#endif
 

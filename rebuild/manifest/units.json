@@ -6935,7 +6935,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005abbd0",
    "005abeb0"
@@ -6969,7 +6969,7 @@
     "entry": "005abbf0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E5",
+    "symbol": "_$E29",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6977,7 +6977,7 @@
     "entry": "005abc20",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E8",
+    "symbol": "_$E32",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6985,7 +6985,7 @@
     "entry": "005abc40",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E11",
+    "symbol": "_$E35",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6993,7 +6993,7 @@
     "entry": "005abc60",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E14",
+    "symbol": "_$E38",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7001,7 +7001,7 @@
     "entry": "005abc80",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E17",
+    "symbol": "_$E41",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7009,7 +7009,7 @@
     "entry": "005abca0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E20",
+    "symbol": "_$E44",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7017,7 +7017,7 @@
     "entry": "005abcc0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E23",
+    "symbol": "_$E47",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7025,7 +7025,7 @@
     "entry": "005abd00",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E26",
+    "symbol": "_$E50",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7033,7 +7033,7 @@
     "entry": "005abd30",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E29",
+    "symbol": "_$E53",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7041,7 +7041,7 @@
     "entry": "005abd60",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E32",
+    "symbol": "_$E56",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7049,7 +7049,7 @@
     "entry": "005abd90",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E35",
+    "symbol": "_$E59",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7057,7 +7057,7 @@
     "entry": "005abda0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E38",
+    "symbol": "_$E62",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7092,48 +7092,13 @@
     "symbol": "??0MultiplayerSiegeAttackerTeam@@QAE@XZ",
     "main_symbol": "??0MultiplayerSiegeAttackerTeam@@QAE@XZ",
     "main_source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/Constructor.cpp"
-   },
-   {
-    "entry": "005abeb0",
-    "body": 11,
-    "padding": 5,
-    "symbol": "??1MultiplayerSiegeAttackerTeam@@UAE@XZ",
-    "main_symbol": "?MultiplayerSiegeAttackerTeam_Destructor_005abeb0@seed_005abeb0@@YIXPAI@Z",
-    "main_source": "src/recovered/mpsiegeteam.cpp"
-   },
-   {
-    "entry": "005abec0",
-    "body": 36,
-    "padding": 12,
-    "symbol": "??_GMultiplayerSiegeDefenderTeam@@UAEPAXI@Z",
-    "main_symbol": "?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z",
-    "main_source": "src/recovered/mpsiegeteam.cpp"
-   },
-   {
-    "entry": "005abef0",
-    "body": 36,
-    "padding": 12,
-    "symbol": "??_GMultiplayerSiegeAttackerTeam@@UAEPAXI@Z",
-    "main_symbol": "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z",
-    "main_source": "src/recovered/mpsiegeteam.cpp"
    }
   ],
   "references": {
    "_LEPTONS_PER_PIXEL": "00a71770",
    "_LEVEL_LEPTON_H": "00a71778",
    "_PIXELS_PER_LEPTON": "00a71760",
-   "_RECT_NONE": "00a71710",
-   "_BRIDGE_LEPTON_HEIGHT": "00a71768",
-   "_CELL_DIAG_SLOPE_ANGLE": "00a71750",
-   "_CELL_LEPTON_DIAG": "00a71728",
-   "_CELL_NONE": "00a71720",
-   "_CELL_SLOPE_ANGLE": "00a71738",
-   "_COORD_NONE": "00a71740",
-   "_ISO_TILE_SIZE": "007a6c40",
-   "_ONE_RAD": "007a6c48",
-   "_RAD_45": "00a71758",
-   "_RAD_60": "00a71730",
-   "_RAD_90": "00a71708"
+   "_RECT_NONE": "00a71710"
   },
   "partial_ok": true,
   "build_refused": {
