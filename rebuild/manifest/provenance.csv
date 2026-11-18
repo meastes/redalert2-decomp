@@ -487,6 +487,128 @@ audchanl,00402720,?AudioChannelStart@@YIHPAUAudioChannel@@@Z,110,a,mischa85,yes,
 audchanl,00402790,?AudioChannelSetSample@@YIXPAUAudioChannel@@PAUAudioSample@@@Z,98,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audchanl,00402800,?AudioChannelSetFormat@@YIHPAUAudioChannel@@PAUAudioFormat@@@Z,72,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audchanl,00402850,?AudioControlInit@@YIXPAUAudioControl@@@Z,9,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
+auddev,00402860,?audioAddChannel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z,75,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004028b0,?audioRemoveChannel@@YIXPAUAudioChannel@@@Z,78,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402900,?AudioServiceAllDevices@@YIXXZ,56,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402940,?AudioSetUp@@YIHXZ,70,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402990,?AudioCloseDown@@YIXXZ,347,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402af0,?AudioLoadSystem@@YIPAUAudioSystem@@PAUAudioSystemMaster@@@Z,142,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402b80,?AudioUnloadSystem@@YIXPAUAudioSystem@@@Z,44,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402bb0,?AudioUnloadAllSystems@@YIXXZ,80,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c00,?AudioFirstSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z,18,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c20,?AudioNextSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c40,?AudioNumberOfDevices@@YIHXZ,40,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c70,?AudioOpenDevice@@YIPAUAudioDevice@@HPAUAudioFormat@@@Z,632,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402ef0,?audioDestroyDevice@@YIXPAUAudioDevice@@@Z,108,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402f60,?audioDeviceHandler@@YIHPAUAudioDevice@@@Z,585,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004031b0,?AudioDeviceSetDefaultFormat@@YIXPAUAudioDevice@@PAUAudioFormat@@@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004031d0,?AudioFirstDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004031f0,?AudioNextDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403210,?AudioDestroyAllDevices@@YIXXZ,251,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403310,?AudioDeviceClose@@YIXPAUAudioDevice@@@Z,174,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004033c0,?AudioDeviceDestroy@@YIXPAUAudioDevice@@@Z,157,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403460,?AudioDeviceSetFormat@@YIHPAUAudioDevice@@PAUAudioFormat@@@Z,6,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403470,?AudioDeviceSetVolume@@YIXPAUAudioDevice@@H@Z,8,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403480,?AudioDeviceAdjustVolume@@YIXPAUAudioDevice@@H@Z,8,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403490,?AudioDeviceMaxChannels@@YIHPAUAudioDevice@@@Z,7,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004034a0,?AudioDeviceChannels@@YIHPAUAudioDevice@@@Z,7,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004034b0,?AudioDeviceCreateChannel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z,115,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403530,?AudioDeviceCreateChannels@@YIHPAUAudioDevice@@H@Z,118,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004035b0,?AudioDeviceFirstChannel@@YIPAUAudioChannel@@PAUAudioDevice@@PAUAudioSearch@@@Z,18,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004035d0,?AudioDeviceNextChannel@@YIPAUAudioChannel@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004035f0,?AudioDeviceGetChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z,202,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004036c0,?AudioDeviceReserveChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z,34,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004036f0,?AudioDeviceDestroyAllChannels@@YIHPAUAudioDevice@@H@Z,62,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403730,?AudioDeviceStopAllChannels@@YIXPAUAudioDevice@@H@Z,60,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403770,?AudioDevicePauseAllChannels@@YIXPAUAudioDevice@@H@Z,67,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004037c0,?AudioDeviceResumeAllChannels@@YIXPAUAudioDevice@@H@Z,67,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403820,?AudioServiceInfoInit@@YIXPAUAudioServiceInfo@@@Z,66,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403870,?AudioServiceSetInterval@@YIXPAUAudioServiceInfo@@_K@Z,48,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004038a0,?AudioServiceSetMustServiceInterval@@YIXPAUAudioServiceInfo@@_K@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004038c0,?AudioServiceSetResetInterval@@YIXPAUAudioServiceInfo@@_K@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004038e0,?AudioServiceNeeded@@YIHPAUAudioServiceInfo@@_K@Z,52,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403920,?AudioServicePerform@@YIXPAUAudioServiceInfo@@_K@Z,149,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004039c0,?AudioServiceInfoDump@@YIXPAUAudioServiceInfo@@PAD@Z,177,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403a80,?AudioDeviceDump@@YIXPAUAudioDevice@@P6IXPBD@ZH@Z,606,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403ce0,_$E2,40,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403d10,_$E5,19,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403d30,_$E8,19,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403d50,_$E11,19,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403d70,_$E14,19,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403d90,_$E17,19,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403db0,_$E20,49,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403df0,_$E23,33,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403e20,_$E26,44,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403e50,_$E29,39,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403e80,_$E32,15,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403e90,_$E35,18,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403eb0,?AudioEventSetUp@@YIHPAUAudioDevice@@PAVAudioIDXData@@@Z,202,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00403f80,?AudioEventCloseDown@@YIXXZ,401,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404120,?eventReleaseChannel@@YIXPAVAudioEvent@@@Z,139,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004046e0,?eventFirstSample@@YIPAUAudioSample@@PAVAudioEvent@@@Z,162,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404790,?eventNextSample@@YIPAUAudioSample@@PAVAudioEvent@@@Z,251,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404890,?eventLoadAndLockSamples@@YIXPAVAudioEvent@@@Z,753,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404b90,?eventLoadSchedule@@YIHPAVAudioEvent@@@Z,456,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404d60,?eventUnlockSamples@@YIXPAVAudioEvent@@@Z,74,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404db0,?audioEventDestroy@@YIXPAVAudioEvent@@@Z,73,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404e50,?AudioKillAllEvents@@YIXXZ,338,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00404fb0,?AudioPauseAllEvents@@YIXXZ,102,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405020,?AudioResumeAllEvents@@YIXXZ,126,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004050a0,?AudioFlushAllDeadEvents@@YIXXZ,101,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405110,?AudioEventTypeRange@@YIHPAVAudioEventType@@@Z,16,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405120,?AudioEventTypeMinVolume@@YIMPAVAudioEventType@@@Z,20,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405140,?AudioEventTypeGetType@@YIIPAVAudioEventType@@@Z,16,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405150,?AudioEventTypeName@@YIPBDPAVAudioEventType@@@Z,18,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405170,?AudioEventCreate@@YIPAVAudioEvent@@PAVAudioEventType@@@Z,383,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004052f0,?AudioEventSetFlag8@@YIXPAVAudioEvent@@@Z,9,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405300,?AudioEventStop@@YIXPAVAudioEvent@@@Z,225,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004053f0,?AudioEventPause@@YIXPAVAudioEvent@@@Z,71,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405440,?AudioEventResume@@YIXPAVAudioEvent@@@Z,95,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004054a0,?AudioEventIsPaused@@YIHPAVAudioEvent@@@Z,7,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004054b0,?audioEventStart@@YIHPAVAudioEvent@@@Z,223,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405590,?AudioEventEnd@@YIXPAVAudioEvent@@@Z,63,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405a00,?audioEventStop@@YIHPAUAudioChannel@@@Z,16,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405a10,?audioEventSampleDone@@YIHPAUAudioChannel@@@Z,184,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405ad0,?audioEventNextSample@@YIHPAUAudioChannel@@@Z,132,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405bf0,?Init@AudioController@@QAEXXZ,18,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405c10,?Release@AudioController@@QAEXXZ,315,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405d50,?Stop@AudioController@@QAEXXZ,312,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405e90,?AudioControllerStopLooping@@YIXPAUAudioController@@@Z,331,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00405fe0,?End@AudioController@@QAEXXZ,131,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406070,?EndLooping@AudioController@@QAEXXZ,142,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406100,?SetEvent@AudioController@@QAIXPAVAudioEvent@@PAVVocClass@@@Z,52,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406140,?AudioControllerGetEvent@@YIPAVAudioEvent@@PAUAudioController@@@Z,57,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406180,?AudioControllerGetType@@YIPAVAudioEventType@@PAUAudioController@@@Z,25,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004061a0,?AudioEventJumpVolume@@YIXPAVAudioEvent@@H@Z,60,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004061e0,?AudioEventSetVolume@@YIXPAVAudioEvent@@H@Z,115,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406260,?AudioEventJumpPan@@YIXPAVAudioEvent@@H@Z,32,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406280,?AudioEventSetPan@@YIXPAVAudioEvent@@H@Z,72,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004062d0,?AudioEventSetAdjustDuration@@YIXPAVAudioEvent@@_K@Z,73,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406320,?AudioEventGetType@@YIPAVAudioEventType@@PAVAudioEvent@@@Z,4,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406330,?AudioEventNeverEnds@@YIHPAVAudioEvent@@@Z,25,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406350,?AudioEventName@@YIPBDPAVAudioEvent@@@Z,32,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406370,?AudioEventClassFind@@YIPAVAudioEventType@@PBD@Z,69,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004063c0,?AudioEventTypeFind@@YIPAVAudioEventType@@PBD@Z,226,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004064b0,?AudioEventTypeAddSample@@YIHPAVAudioEventType@@PBD@Z,127,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406530,?AudioEventTypeSetAttack@@YIXPAVAudioEventType@@H@Z,7,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406540,?AudioEventTypeSetDecay@@YIXPAVAudioEventType@@H@Z,7,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406550,?AudioEventTypeSetPriority@@YIXPAVAudioEventType@@H@Z,4,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406560,?AudioEventTypeSetVolume@@YIXPAVAudioEventType@@H@Z,19,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406580,?AudioEventTypeSetControl@@YIXPAVAudioEventType@@I@Z,76,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004065d0,?AudioEventTypeSetType@@YIXPAVAudioEventType@@I@Z,4,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004065e0,?AudioEventTypeSetLimit@@YIXPAVAudioEventType@@H@Z,4,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004065f0,?AudioEventTypeSetRange@@YIXPAVAudioEventType@@H@Z,4,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406600,?AudioEventTypeSetMinVolume@@YIXPAVAudioEventType@@M@Z,10,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406610,?AudioEventTypeSetDelay@@YIXPAVAudioEventType@@HH@Z,13,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406620,?AudioEventTypeSetFShift@@YIXPAVAudioEventType@@HH@Z,13,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406630,?AudioEventTypeSetVShift@@YIXPAVAudioEventType@@H@Z,28,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406650,?AudioEventTypeSetLoop@@YIXPAVAudioEventType@@H@Z,4,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406660,?AudioEventTypeLoopsForever@@YIHPAVAudioEventType@@@Z,22,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406680,?Play_Named_Sound@@YIXPBDH@Z,181,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406740,?AudioEventTurnOff@@YIXXZ,11,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406750,?AudioEventTurnOn@@YIXXZ,11,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,00406760,?AudioEventOn@@YIHXZ,6,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audevent,004068f0,?DebugString@@YAXPBDZZ,1,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 audfile,00522540,_$E2,23,a,mischa85,yes,,released by lane R4 tooling
 audfile,00522560,?Audio_File_Init@@YIHHH@Z,609,a,mischa85,yes,,released by lane R4 tooling
 audfile,005227d0,?Audio_File_Thread@@YGKPAX@Z,344,a,mischa85,yes,,released by lane R4 tooling
@@ -563,6 +685,18 @@ audmpool,00407440,?MemoryPoolDestroy@@YIXPAUAudioMemoryPool@@@Z,8,a,mischa85,yes
 audmpool,00407450,?MemoryPoolGetItem@@YIPAXPAUAudioMemoryPool@@@Z,15,a,mischa85,yes,,
 audmpool,00407460,?MemoryPoolReturnItem@@YIXPAUAudioMemoryPool@@PAX@Z,10,a,mischa85,yes,,
 audmpool,00407470,?MemoryPoolCount@@YIHPAUAudioMemoryPool@@@Z,16,a,mischa85,yes,,
+audsrc,00408380,?AudioCreateSample@@YIPAUAudioSample@@I@Z,92,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,004083e0,?AudioSampleDestroy@@YIXPAUAudioSample@@@Z,29,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408400,?AudioSampleInit@@YIXPAUAudioSample@@@Z,21,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408420,?AudioSampleAddFrame@@YIXPAUAudioSample@@PAUAudioFrame@@@Z,31,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408440,?AudioSampleFirstFrame@@YIPAUAudioFrame@@PAUAudioSample@@@Z,8,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408450,?AudioSampleDeinit@@YIXPAUAudioSample@@@Z,1,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408460,?AudioFormatBytes@@YIHPAUAudioFormat@@_K@Z,30,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408480,?AudioFormatTime@@YI_KPAUAudioFormat@@H@Z,51,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,004084c0,?AudioFormatInit@@YIXPAUAudioFormat@@@Z,14,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,004084d0,?AudioFormatUpdate@@YIXPAUAudioFormat@@@Z,34,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408500,?AudioFrameInit@@YIXPAUAudioFrame@@PAXH@Z,29,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408520,?AudioFrameDeinit@@YIXPAUAudioFrame@@@Z,8,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 audstrm,00408710,?STM_StreamCreate@@YIPAUSTM_STREAM@@XZ,77,a,mischa85,yes,0.062,Address-suffixed names 0; calibration not used
 audstrm,00408760,?STM_StreamDestroy@@YIXPAUSTM_STREAM@@@Z,228,a,mischa85,yes,0.062,Address-suffixed names 0; calibration not used
 audstrm,00408850,?STM_access_return_to_start@@YIXPAUSTM_ACCESS@@@Z,56,a,mischa85,yes,0.062,Address-suffixed names 0; calibration not used
@@ -1527,6 +1661,10 @@ dialog,00497ce0,?Conquer_Clip_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRec
 dialog,00497e80,?Conquer_Clip_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@HPBH@Z,192,a,mischa85,yes,,
 dialog,00497f40,?Plain_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@IIW4TextPrintType@@HH@Z,267,a,mischa85,yes,,
 dialog,00498050,?Plain_Text_Print@@YI?AVPoint2D@@PBGPAVSurface@@PBV?$TRect@H@@PBV1@IIW4TextPrintType@@HH@Z,267,a,mischa85,yes,,
+dib,004981c0,??0DIB8Class@@QAE@PAUHWND__@@HHAAVPaletteClass@@@Z,430,b,old tree,rematch,2.000,Real computed pitch value with evidenced early and orientation-adjusted stores from main; no self-assignment; address-suffixed names added0; calibration:no
+dib,00498370,??1DIB8Class@@QAE@XZ,48,a,mischa85,yes,2.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+dib,004983a0,?Clear@DIB8Class@@QAEXE@Z,58,a,mischa85,yes,2.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+display,0049e3b0,?Center_Map@DisplayClass@@QAEXXZ,436,b,old tree reshaped,rematch,12,Main accepted Center_Map inspected/carried; real coordinate zero initialization reshaped; other57 inherited rows protected; no calibration
 dllver,0049ee00,?GetDllVersion@@YIKPBD@Z,116,a,mischa85,yes,,
 draw,0049ee80,_$E2,23,a,mischa85,yes,,
 draw,0049eea0,?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z,1275,a,mischa85,yes,,
@@ -1593,6 +1731,14 @@ droppod,004a6630,?Release@DropPodLocomotionClass@@UAGKXZ,13,a,mischa85,yes,,rele
 droppod,004a6640,?Is_Piggybacking@DropPodLocomotionClass@@UAGEXZ,17,a,mischa85,yes,,released by lane R4 tooling
 droppod,004a6660,?Fetch_Object_Size@DropPodLocomotionClass@@UBEHXZ,6,a,mischa85,yes,,released by lane R4 tooling
 droppod,004a6670,??_GDropPodLocomotionClass@@UAEPAXI@Z,65,a,mischa85,yes,,released by lane R4 tooling
+drv_dsnd,0040a6c0,?GetDirectSoundObject@@YIPAXXZ,6,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a6d0,?GetPrimaryBuffer@@YIPAXXZ,6,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a6e0,?AudioSetPrimaryFormat@@YIXHHH@Z,133,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a770,?AudioSetDeviceFormat@@YIXXZ,171,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a820,?AudioGetLogVolume@@YIHH@Z,53,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a860,?AudioLoseFocus@@YIXXZ,16,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a870,?AudioRegainFocus@@YIXXZ,65,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a8c0,?AUD_service_attribs@@YIXPAUAudioDevice@@@Z,196,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 effects,004b2f50,_$E2,40,a,mischa85,yes,,
 effects,004b2f80,_$E5,19,a,mischa85,yes,,
 effects,004b2fa0,_$E8,19,a,mischa85,yes,,
@@ -1632,6 +1778,35 @@ enviro,004b5ab0,?Store@EnvironmentClass@@QAEXXZ,130,a,mischa85,yes,,
 enviro,004b5b40,?Restore@EnvironmentClass@@QAEXXZ,265,a,mischa85,yes,,
 enviro,004b5c50,?Load@EnvironmentClass@@QAEJPAUIStream@@@Z,18,a,mischa85,yes,,
 enviro,004b5c70,?Save@EnvironmentClass@@QAEJPAUIStream@@@Z,18,a,mischa85,yes,,
+event,004b5c90,_$E2,40,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5cc0,_$E5,19,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5ce0,_$E8,19,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5d00,_$E11,19,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5d20,_$E14,19,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5d40,_$E17,19,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5d60,_$E20,49,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5da0,_$E23,33,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5dd0,_$E26,44,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5e00,_$E29,39,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5e30,_$E32,15,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5e40,_$E35,18,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5e60,_$E38,23,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5eb0,??0EventClass@@QAE@HVSpecialClass@@@Z,54,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5ef0,??0EventClass@@QAE@HEVTargetClass@@@Z,103,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5f60,??0EventClass@@QAE@HEABVCell@@@Z,107,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b5fd0,??0EventClass@@QAE@HE@Z,87,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6030,??0EventClass@@QAE@HEH@Z,94,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6090,??0EventClass@@QAE@HEVTargetClass@@0@Z,120,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6110,??0EventClass@@QAE@HW4AnimType@@W4HousesType@@ABVCoord@@@Z,96,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6170,??0EventClass@@QAE@HVTargetClass@@W4MissionType@@000@Z,125,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b61f0,??0EventClass@@QAE@HVTargetClass@@W4MissionType@@00W4SpeedType@@W4MPHType@@@Z,136,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6280,??0EventClass@@QAE@HEW4RTTIType@@HH@Z,108,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b62f0,??0EventClass@@QAE@HEW4RTTIType@@ABVCell@@@Z,127,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6370,??0EventClass@@QAE@HEW4RTTIType@@HABVCell@@@Z,127,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b63f0,??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z,128,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6470,??0EventClass@@QAE@HEHABVCell@@@Z,113,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b64f0,??0EventClass@@QAE@HEW4RTTIType@@H@Z,102,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+event,004b6560,??0EventClass@@QAE@HAAVIPXAddressClass@@C@Z,96,a,mischa85,yes,0.207,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 except,004b7a00,_$E2,23,a,mischa85,yes,,
 except,004b7a20,_$E5,40,a,mischa85,yes,,
 except,004b7a50,_$E8,19,a,mischa85,yes,,
@@ -1752,6 +1927,12 @@ findpath,004bb2f0,_$E32,39,a,mischa85,yes,,
 findpath,004bb320,_$E35,15,a,mischa85,yes,,
 findpath,004bb330,_$E38,18,a,mischa85,yes,,
 findpath,004bb350,?Find_Path@FootClass@@AAEPAUPathStruct@@ABVCell@@PAW4FacingType@@HW4MoveType@@HH@Z,158,a,mischa85,yes,,
+findpath2,004bb6a0,_$E2,23,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+findpath2,004bb890,?FindFirstObstacle@TrajectoryHelper@@SIPAVCellClass@@ABVCoord@@0PBVBulletTypeClass@@PBVHouseClass@@@Z,526,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+findpath2,004bbaa0,?FindFirstImpenetrableObstacle@TrajectoryHelper@@SIPAVCellClass@@ABVCoord@@0PBVWeaponTypeClass@@PBVHouseClass@@@Z,74,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+findpath2,004bbaf0,?GetObstacle@TrajectoryHelper@@SIPAVCellClass@@PBV2@00VCoord@@PBVBulletTypeClass@@PBVHouseClass@@@Z,788,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+findpath2,004bbe10,?IsCliffHit@TrajectoryHelper@@SI_NPBVCellClass@@00@Z,73,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+findpath2,004bbe60,?IsWallHit@TrajectoryHelper@@SI_NPBVCellClass@@00PBVHouseClass@@@Z,121,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 firewall,005b9c50,_$E2,40,a,mischa85,yes,,
 firewall,005b9c80,_$E5,19,a,mischa85,yes,,
 firewall,005b9ca0,_$E8,19,a,mischa85,yes,,
@@ -1934,6 +2115,22 @@ goptions,004dd7a0,_$E35,15,a,mischa85,yes,,released by lane R4 tooling
 goptions,004dd7b0,_$E38,18,a,mischa85,yes,,released by lane R4 tooling
 goptions,004ddf20,?Abort_Dialog@@YIHXZ,103,a,mischa85,yes,,released by lane R4 tooling
 goptions,004ddf90,?Abort_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,490,a,mischa85,yes,,released by lane R4 tooling
+grphmenu,004de240,_$E2,23,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de260,?Do_Graphic_Menu@@YIPAVGraphicMenu@@ABVWstring@@0@Z,278,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de820,??0GraphicMenu@@QAE@XZ,82,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de880,??1GraphicMenu@@UAE@XZ,210,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de960,?Set_Item_Enabled@GraphicMenu@@QAEXH_N@Z,115,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004ded20,?Set_Animation@GraphicMenu@@QAEXPAVMSAnim@@@Z,49,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004ded60,?Set_Theme_Name@GraphicMenu@@QAEXABVWstring@@@Z,16,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004ded70,?Add_Item@GraphicMenu@@QAEXPAVGraphicMenuItem@@@Z,71,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004dedc0,?Get_Item_Under_Mouse@GraphicMenu@@QAEPAVGraphicMenuItem@@ABVPoint2D@@@Z,139,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004dee50,?Get_Item_For_Key@GraphicMenu@@QAEPAVGraphicMenuItem@@W4KeyNumType@@@Z,139,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004deee0,?Set_Background_Name@GraphicMenu@@QAEXABVWstring@@@Z,16,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004deef0,??_GINIClass@@UAEPAXI@Z,30,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def10,??_GGraphicMenu@@UAEPAXI@Z,30,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def30,?Clear@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEXXZ,42,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def60,?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z,27,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def80,?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z,13,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 grphmenu2,004df330,_$E2,23,a,mischa85,yes,,
 grphmenu2,004df350,?GM_Read_Anim_Item@@YIPAVGraphicMenuItem@@ABVWstring@@ABVINIClass@@AAVMSEngine@@AAVPoint2D@@@Z,669,a,mischa85,yes,,
 grphmenu2,004df5f0,??0GraphicMenuAnimItem@@QAE@HAAVMSEngine@@ABVPoint2D@@ABV?$TRect@H@@ABVWstring@@3H_N@Z,333,a,mischa85,yes,,
@@ -2361,6 +2558,10 @@ hover,004fec80,?GetClassID@HoverLocomotionClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,
 hover,004fecc0,?Load@HoverLocomotionClass@@UAGJPAUIStream@@@Z,68,a,mischa85,yes,,
 hover,004fed10,?In_Which_Layer@HoverLocomotionClass@@UAG?AW4LayerType@@XZ,8,a,mischa85,yes,,
 hover,004fed20,?Start@HoverLocomotionClass@@AAEXXZ,169,a,mischa85,yes,,
+hsv,004fef50,_$E3,18,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+hsv,004fef70,?Adjust@HSVClass@@QAEXHABV1@@Z,134,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+hsv,004ff000,?Difference@HSVClass@@QBEHABV1@@Z,78,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+hsv,004ff050,??BHSVClass@@QBE?AVRGBClass@@XZ,277,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 ini,0050b8b0,_$E7,23,a,mischa85,yes,,released by lane R4 tooling
 ini,0050b8d0,??1INIClass@@UAE@XZ,200,a,mischa85,yes,,released by lane R4 tooling
 ini,0050b9a0,?Clear@INIClass@@QAE_NPBD0@Z,573,a,mischa85,yes,,released by lane R4 tooling
@@ -2689,6 +2890,26 @@ lcwstraw,00535340,??1LCWStraw@@UAE@XZ,53,a,mischa85,yes,0.500,Address-suffixed n
 lcwstraw,00535380,?Get@LCWStraw@@UAEHPAXH@Z,346,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 lcwstraw,005354e0,??_GLCWStraw@@UAEPAXI@Z,73,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 lcwuncmp,00535530,_LCW_Uncompress,482,a,mischa85,yes,,
+ldprgmgr,00535720,_$E2,23,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535740,_$E5,40,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535770,_$E8,19,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535790,_$E11,19,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005357b0,_$E14,19,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005357d0,_$E17,19,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005357f0,_$E20,19,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535810,_$E23,49,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535850,_$E26,33,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535880,_$E29,44,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005358b0,_$E32,39,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005358e0,_$E35,15,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005358f0,_$E38,18,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535910,?Create@LoadProgressManager@@SIPAV1@XZ,87,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535970,?Destroy@LoadProgressManager@@SIXXZ,40,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005359a0,??0LoadProgressManager@@QAE@XZ,50,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,005359e0,?Compute_Rects@LoadProgressManager@@QAEXXZ,194,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00535b60,?Get_Row_Width@LoadProgressManager@@QAEHXZ,39,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00536e00,?Copy_Surface@LoadProgressManager@@QAEXPAVSurface@@@Z,24,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+ldprgmgr,00536ea0,?Unknown_Virtual_0@LoadProgressManager@@UAE_NHH@Z,45,a,mischa85,yes,0.300,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 lightcon,00538670,_$E2,23,a,mischa85,yes,,
 lightcon,00538690,_$E5,40,a,mischa85,yes,,
 lightcon,005386c0,_$E8,19,a,mischa85,yes,,
@@ -4274,6 +4495,22 @@ rc_ptr_base,00639560,??0rc_ptr_base@@QAE@ABV0@@Z,30,a,mischa85,yes,,
 rc_ptr_base,00639580,??_Grc_ptr_base@@UAEPAXI@Z,50,a,mischa85,yes,,
 readline,006395c0,?Read_Line@@YIHAAVFileClass@@PADHAA_N@Z,176,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
 readline,00639670,?Read_Line@@YIHAAVStraw@@PADHAA_N@Z,152,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
+reinf,00639770,_$E2,23,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639790,_$E5,40,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,006397c0,_$E8,19,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,006397e0,_$E11,19,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639800,_$E14,19,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639820,_$E17,19,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639840,_$E20,19,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639860,_$E23,49,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,006398a0,_$E26,33,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,006398d0,_$E29,44,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639900,_$E32,39,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639930,_$E35,15,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,00639940,_$E38,18,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,0063a050,?Create_Reinforcement@@YI_NPBVTeamTypeClass@@PAVFootClass@@ABVCell@@_N@Z,1571,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,0063a680,?Reinforcement_Refused@@YG_NHHH@Z,5,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+reinf,0063a690,?Create_Air_Reinforcement@@YIHPAVHouseClass@@W4AircraftType@@HW4MissionType@@PAVAbstractClass@@3W4InfantryType@@H@Z,481,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 restate,0063aea0,_$E2,23,a,mischa85,yes,,
 restate,0063aec0,_$E5,40,a,mischa85,yes,,
 restate,0063aef0,_$E8,19,a,mischa85,yes,,
@@ -4310,6 +4547,7 @@ rndstraw,0063d680,?Seed_Long@RandomStraw@@QAEXH@Z,259,a,mischa85,yes,0.12,
 rndstraw,0063d790,?Scramble_Seed@RandomStraw@@AAEXXZ,151,a,mischa85,yes,0.12,
 rndstraw,0063d830,?Get@RandomStraw@@UAEHPAXH@Z,88,a,mischa85,yes,0.12,
 rndstraw,0063d890,??_GRandomStraw@@UAEPAXI@Z,58,a,mischa85,yes,0.12,
+scenario,0065d7f0,?Do_Win@@YIXXZ,1729,b,old tree reshaped,rematch,10,Main accepted Do_Win inspected/carried; next-round decision scoped within multiplayer branch; inherited46 exact rows protected; no calibration
 scheme,00663610,_$E6,61,a,mischa85,yes,,
 scheme,00663650,_$E4,59,a,mischa85,yes,,
 scheme,00663690,?Build_Light_Converter@@YIPAVConvertClass@@AAVHSVClass@@ABVPaletteClass@@1PAV3@ABVSurface@@HHHHPA_N@Z,331,a,mischa85,yes,,
@@ -4411,6 +4649,25 @@ side,0067b160,?Save@SideClass@@UAGJPAUIStream@@H@Z,97,a,mischa85,yes,0.18,
 side,0067b1d0,?Fetch_Object_Size@SideClass@@UBEHXZ,6,a,mischa85,yes,0.18,Tiny method identity verified from original SideClass IPersistStream vtable slot; proof in side-tiny-vtable-proof.json
 side,0067b1e0,?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,yes,0.18,Tiny method identity verified from original SideClass IPersistStream vtable slot; proof in side-tiny-vtable-proof.json
 side,0067b1f0,??_GSideClass@@UAEPAXI@Z,207,a,mischa85,yes,0.18,
+skirmish,00682600,_$E2,23,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682620,_$E5,40,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682650,_$E8,19,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682670,_$E11,19,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682690,_$E14,19,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006826b0,_$E17,19,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006826d0,_$E20,19,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006826f0,_$E23,49,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682730,_$E26,33,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682760,_$E29,44,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682790,_$E32,39,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006827c0,_$E35,15,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006827d0,_$E38,18,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006827f0,?Skirmish_Player_Combo_ID@@YIHH@Z,85,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682850,?Skirmish_Player_Index@@YIHH@Z,92,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006828b0,?Skirmish_Player_Type_Name@@YIPBGH@Z,114,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00682930,?Skirmish_Has_Computer_After@@YI_NH@Z,187,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,006836b0,?Skirmish_Is_Computer@@YIHPAUHWND__@@H@Z,64,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+skirmish,00683bf0,?Skirmish_Mode_Dialog@@YI_NXZ,279,a,mischa85,yes,0.316,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 slider,006846c0,_$E2,23,a,mischa85,yes,,
 slider,006846e0,??0SliderClass@@QAE@IHHHHH@Z,467,a,mischa85,yes,,
 slider,006848c0,??1SliderClass@@UAE@XZ,58,a,mischa85,yes,,
@@ -4559,6 +4816,40 @@ special,0068b430,?Write_INI@SpecialClass@@QBEXAAVCCINIClass@@@Z,368,a,mischa85,y
 special,0068b5a0,?Read_INI@SpecialClass@@QAEXABVCCINIClass@@@Z,567,a,mischa85,yes,,
 sprite,0068b7e0,_$E2,23,a,mischa85,yes,,
 sprite,0068b800,?Scale_Rotate@@YIXAAVSurface@@AAVBitmapClass@@ABVPoint2D@@HE@Z,1100,a,mischa85,yes,,
+srfcache,0068bc50,_$E2,23,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bc70,?SurfaceCacheConvertPixel@@YIHHHH@Z,112,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bce0,?SurfaceCacheConvertPalette@@YIXPAE@Z,101,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bd50,??0SurfaceCacheClass@@QAE@XZ,137,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bde0,?SurfaceCache_Wstring_Hash@@YIIAAVWstring@@@Z,68,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068be30,??1SurfaceCacheClass@@QAE@XZ,526,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068ca20,?CachePalettedPCX@SurfaceCacheClass@@QAE_NPBD@Z,17,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068ca40,?GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z,213,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068cb20,_$E24,1,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068cb30,?Remove@SurfaceCacheClass@@QAEXPBD@Z,423,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068d950,_$E2,23,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068d970,_$E5,40,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068d9a0,_$E8,19,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068d9c0,_$E11,19,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068d9e0,_$E14,19,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068da00,_$E17,19,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068da20,_$E20,19,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068da40,_$E23,49,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068da80,_$E26,33,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068dab0,_$E29,44,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068dae0,_$E32,39,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068db10,_$E35,15,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068db20,_$E38,18,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068db40,_$E326,61,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068db80,_$E324,59,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068dbc0,?SetRegKeyValue@@YI_NQBD00@Z,164,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068dc70,?RegisterServer@@YIJXZ,961,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068e040,?UnregisterServer@@YIJXZ,378,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068e1c0,?Reset_Surfaces@@YIXXZ,175,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,0068e270,?Top_Level_Exception_Filter@@YIJPAU_EXCEPTION_POINTERS@@@Z,11,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,00691310,?Exit_Process@@YIXH@Z,6,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,006913f0,?Clear@?$DynamicVectorClass@K@@UAEXXZ,42,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,00691420,?ID@?$DynamicVectorClass@K@@UAEHPBK@Z,27,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+startup,00691440,?GetItem@?$VectorClass@K@@UBEKH@Z,13,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 statbtn,00698740,_$E2,23,a,mischa85,yes,,released by lane R4 tooling
 statbtn,00698760,??0StaticButtonClass@@QAE@IPBGW4TextPrintType@@HHHH@Z,144,a,mischa85,yes,,released by lane R4 tooling
 statbtn,006987f0,??0StaticButtonClass@@QAE@XZ,56,a,mischa85,yes,,released by lane R4 tooling
@@ -4573,6 +4864,8 @@ stbuffer,0069a1a0,??0StaticBufferClass@@QAE@H@Z,30,a,mischa85,yes,,
 stbuffer,0069a1c0,??1StaticBufferClass@@QAE@XZ,15,a,mischa85,yes,,
 stbuffer,0069a1d0,?Add@StaticBufferClass@@QAEPAUEntry@1@AAVSurface@@ABUSurfaceRegion@@@Z,304,a,mischa85,yes,,
 stbuffer,0069a300,?Add@StaticBufferClass@@QAEPAUEntry@1@AAVSurface@@ABV?$TRect@H@@FF@Z,304,a,mischa85,yes,,
+stimer,0069a430,??RSystemTimerClass@@QBEHXZ,10,a,mischa85,yes,1.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+stimer,0069a440,??BSystemTimerClass@@QBEHXZ,10,a,mischa85,yes,1.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 storage,0069abd0,_$E2,40,a,mischa85,yes,,released by lane R4 tooling
 storage,0069ac00,_$E5,19,a,mischa85,yes,,released by lane R4 tooling
 storage,0069ac20,_$E8,19,a,mischa85,yes,,released by lane R4 tooling
@@ -5507,6 +5800,61 @@ txtlabel2,006f5400,?Free_Sidebar_Rects@@YIXXZ,290,a,mischa85,yes,,released by la
 txtlabel2,006f5530,?Reload_Sidebar_Shapes@@YIXXZ,10,a,mischa85,yes,,released by lane R4 tooling
 txtlabel2,006f5540,?Reload_Sidebar_Palettes@@YIXXZ,139,a,mischa85,yes,,released by lane R4 tooling
 txtlabel2,006f55d0,?Relayout_Sidebar_Art@@YIXHH@Z,22,a,mischa85,yes,,released by lane R4 tooling
+uicmnds,006f55f0,_$E2,23,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5610,_$E5,40,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5640,_$E8,19,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5660,_$E11,19,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5680,_$E14,19,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f56a0,_$E17,19,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f56c0,_$E20,19,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f56e0,_$E23,49,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5720,_$E26,33,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5750,_$E29,44,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5780,_$E32,39,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f57b0,_$E35,15,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f57c0,_$E38,18,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f57e0,?Free_Type_Select_List@@YIXXZ,27,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5800,?Group_Is_All_Selected@@YI_NH@Z,108,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5870,?Group_Count@@YIHH@Z,110,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f58e0,?Show_Player_Message@@YIXPBGH@Z,58,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5920,?Message_Style@@YIHXZ,6,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5930,?Message_Delay@@YIHXZ,6,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5940,?Command_Deploy@@YAXXZ,464,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5bc0,?Command_Stop@@YAXXZ,129,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5d10,?Command_Scatter@@YAXXZ,116,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5d90,?Group_Assign@@YIXH@Z,115,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5e10,?Group_Clear@@YIXH@Z,102,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5e80,?Group_Is_Selection@@YI_NH@Z,121,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f5f00,?Group_Select@@YIXH@Z,453,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f60d0,?Group_Reselect@@YIXH@Z,276,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f61f0,?Group_Select_Members@@YIXH@Z,210,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f62d0,?Send_Ally_Event@@YIXK@Z,166,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6380,?Command_Ally@@YAXXZ,263,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6510,?Is_Planning_Mode_On@@YI_NXZ,5,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6520,?Selection_Can_Attack_Move@@YI_NXZ,68,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6570,?Command_Attack_Move@@YAXXZ,229,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6660,?Cancel_Attack_Move@@YAXXZ,8,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6670,?Can_Force_Order@@YI_NXZ,185,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6730,?Cursor_Type_71@@YI?AW4MouseType@@XZ,6,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6740,?Cursor_Area_Guard@@YI?AW4MouseType@@XZ,6,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6750,?Cursor_Start_Frame_77@@YIHXZ,15,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6760,?Cursor_Start_Frame_76@@YIHXZ,15,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6770,?Clear_Attack_Move_Flag@@YAXXZ,8,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6780,?Set_Type_Select_Mode@@YIXI@Z,14,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6790,?Get_Selection_Scope_Text@@YIXPAG@Z,123,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6810,?Get_Selection_Info_Text@@YIXPAGPBG@Z,280,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6930,?Collect_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z,187,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f69f0,?Collect_Visible_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z,214,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6ad0,?Collect_Selected_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ,181,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6b90,?For_Each_Techno@@YIXPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6IXPAVTechnoClass@@H@ZH@Z,41,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6bc0,?For_Each_Techno_If@@YIXPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZP6IX1H@ZHH@Z,67,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6c10,?All_Technos_Pass@@YI_NPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z,56,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6c50,?Any_Techno_Passes@@YI_NPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z,56,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6c90,?Find_Name_Index@@YIHABV?$DynamicVectorClass@PBD@@PBD@Z,98,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f6fe0,?Is_Owned_Active@@YIHPAVTechnoClass@@H@Z,58,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f7020,?Unselect_Type@@YIXPBD@Z,353,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f7190,?Is_Player_Alive_Unit_Of@@YIHPAVTechnoClass@@PBD@Z,80,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+uicmnds,006f71e0,?Select_Type@@YIXPBD@Z,371,a,mischa85,yes,0.109,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 unit,006fa1e0,_$E2,40,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fa210,_$E5,19,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fa230,_$E8,19,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
@@ -5522,12 +5870,14 @@ unit,006fa390,_$E35,18,a,inherited adopted text,yes,0,Inherited exact baseline r
 unit,006fa3b0,_$E38,23,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fa3d0,_$E298,45,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fa400,??0UnitClass@@QAE@PBVUnitTypeClass@@PAVHouseClass@@@Z,948,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
+unit,006fa7c0,??1UnitClass@@UAE@XZ,616,b,old tree,edit,5,"Class-b carry from accepted main: explicit ObjectClass passenger delete, qualified FootClass Limbo and virtual ObjectClass Get_Cell; comparator independently exact34body+14padding; no helper credit"
 unit,006fb100,?AI@UnitClass@@UAEXXZ,1924,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fb890,?Rotation_AI@UnitClass@@QAEXXZ,544,b,old tree,yes,2,Class-b carry: landed TechnoClass::Is_Weapon_Valid member; no source-local ABI declaration
 unit,006fbab0,?Edge_Of_World_AI@UnitClass@@QAE_NXZ,129,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fbb40,?Reload@UnitClass@@UAEXXZ,169,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fbbf0,?Deploy_To_Fire@UnitClass@@UBE_NXZ,160,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fbc90,?Firing_AI@UnitClass@@QAEXXZ,688,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
+unit,006fbf40,?Visceroid_AI@UnitClass@@QAEXXZ,679,b,old tree,rematch,4,Accepted-main visceroid through landed members; neighboring Cell const-reference lifetime exact; member placed after static definitions preserves compiler symbol identities with no binding change; all100prior exact protected; no aliases/header edits/calibration
 unit,006fc1f0,?Receive_Message@UnitClass@@UAE?AW4RadioMessageType@@PAVRadioClass@@W42@AAH@Z,1858,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fc940,?Unlimbo@UnitClass@@UAE_NABVCoord@@W4Dir256@@@Z,232,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fca30,?Take_Damage@UnitClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,2410,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
@@ -5541,6 +5891,8 @@ unit,006ff350,?Render@UnitClass@@UBE_NAAV?$TRect@H@@_N1@Z,140,a,inherited adopte
 unit,006ff3e0,?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z,688,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00700e70,?Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,1326,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,007013a0,?Harvesting@UnitClass@@QAE_NXZ,477,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
+unit,00701580,?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ,4124,b,old tree,rematch,5,Accepted-main unload through landed members; const-reference near-cell lifetime and normal far-cell value reproduce original adjacent arithmetic; direction reads actual Raw width; all99prior exact protected; no alias helpers/header edits/calibration
+unit,007025a0,?Do_MISSION_HARVEST@UnitClass@@UAEHXZ,2492,b,old tree,rematch,10,Class-b accepted main math carried: real refinery queue distance YZX loads/XZY sum; chrono refinery distance direct converted fields ZYX sum. No aliases/views/header edits/calibration
 unit,00702f60,?Do_MISSION_HUNT@UnitClass@@UAEHXZ,212,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00703040,?Can_Enter_Cell@UnitClass@@UBE?AW4MoveType@@PBVCellClass@@W4FacingType@@H0_N@Z,2952,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00703bd0,?What_Action@UnitClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z,1559,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
@@ -5568,6 +5920,7 @@ unit,00706ae0,?Read_INI@UnitClass@@SIXABVCCINIClass@@@Z,1147,b,old tree,rematch,
 unit,00706f60,?Write_INI@UnitClass@@SIXAAVCCINIClass@@@Z,450,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00707130,?Credit_Load@UnitClass@@QBEHXZ,50,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00707170,?Should_Crush_It@UnitClass@@QBE_NPBVTechnoClass@@@Z,347,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
+unit,007072d0,?Scatter@UnitClass@@UAEXABVCoord@@_N1@Z,1559,b,old tree,edit,4,Class-b accepted main Scatter: real local Coord copy and direct fastmath atan2 through landed DirType constructor; no wrapper classes/header edits/calibration
 unit,007078f0,?Limbo@UnitClass@@UAE_NXZ,80,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00707940,?Do_MISSION_GUARD_AREA@UnitClass@@UAEHXZ,5,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00707950,?Is_Ready_To_Move@UnitClass@@UBE_NXZ,48,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
@@ -5580,6 +5933,7 @@ unit,00707df0,?Compute_CRC@UnitClass@@UBEXAAVCRCEngine@@@Z,159,a,inherited adopt
 unit,00707e90,?Detach@UnitClass@@UAEXPBVAbstractClass@@_N@Z,56,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00707ed0,?Record_The_Kill@UnitClass@@UAEXPAVTechnoClass@@@Z,122,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00707f50,?Do_MISSION_ATTACK@UnitClass@@UAEHXZ,5,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
+unit,00707f60,?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z,6185,b,old tree,rematch,8,"Accepted-main route through landed members; map vector index pop uses Delete_Index(0), not pointer-value Delete(0); exact6185body; all101prior exact protected; no header/options/bounds/binding change; Calibration:no"
 unit,00709790,?Is_Route_Broken@UnitClass@@QBE_NABVCell@@0@Z,254,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,00709890,?Unknown_Virtual_0@UnitClass@@UAE_NHH@Z,258,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,007099a0,?Captured@UnitClass@@UAE_NPAVHouseClass@@_N@Z,83,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
@@ -5884,6 +6238,33 @@ vqalib_drawer,00778430,?UnVQ_Nop@@YAXPAE00KKK@Z,1,c,seed,yes,0.417,Address-suffi
 vqalib_drawer,00778440,?PageFlip_Nop@@YIJPAU_VQAHandle@@@Z,4,c,seed,yes,0.417,Address-suffixed names 0; calibration not used
 vqalib_dstream,00778450,?Disk_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,344,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
 vqalib_dstream,007785b0,?Memory_VQA_Stream_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,208,a,mischa85,yes,1.000,Address-suffixed names 0; calibration not used
+vqalib_loader,007796a0,?PrimeBuffers@@YIJPAU_VQAHandle@@@Z,65,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,007796f0,?VQA_IsFrameStartOfLoop@@YI_NPAU_VQAHandleP@@J@Z,71,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,00779740,?VQA_ReloadPalette@@YIJPAU_VQAHandleP@@JH@Z,377,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,007798c0,?VQA_GetPaletteFrameRange@@YIJPAU_VQAHandleP@@JPAJ1@Z,139,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,00779950,?VQA_SeekGroup@@YIJPAU_VQAHandleP@@JJ_N1AA_N@Z,1337,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077a340,?Load_CLIP@@YIJPAU_VQAHandleP@@K@Z,29,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077a360,?Load_LINF@@YIJPAU_VQAHandleP@@@Z,339,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077a4c0,?Load_MFCI@@YIJPAU_VQAHandleP@@@Z,1152,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077a940,?Load_MSCI@@YIJPAU_VQAHandleP@@@Z,697,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077ac00,?VQA_GetCodebookFrameRange@@YIJPAU_VQAHandleP@@JPAJ1@Z,125,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077ac80,?Load_CINF@@YIJPAU_VQAHandleP@@@Z,353,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077adf0,?Load_PINF@@YIJPAU_VQAHandleP@@@Z,338,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_loader,0077af50,?Load_FINF@@YIJPAU_VQAHandleP@@K@Z,65,a,mischa85,yes,0.385,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077be70,?VQA_Close@@YIXPAU_VQAHandle@@@Z,154,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c480,?VQA_Set_DrawBuffer@@YIJPAU_VQAHandle@@PAEKKJJ@Z,440,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c640,?VQA_SetLoop@@YIJPAU_VQAHandle@@HHH@Z,114,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c6c0,?VQA_SetLoop_Internal@@YIJPAU_VQAHandle@@HHHH@Z,255,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c7c0,?VQA_GetLoopCount@@YIHPAU_VQAHandleP@@@Z,10,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c880,?VQA_ResetCache@@YIXPAU_VQAHandleP@@@Z,22,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c8a0,?VQA_SetStop@@YIJPAU_VQAHandle@@J@Z,41,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c8d0,?VQA_Version@@YIPADXZ,6,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c8e0,?VQA_GetClipping@@YIJPAU_VQAHandleP@@AAHAAJ@Z,56,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c920,?VQA_GetBlockInfo@@YIJPAU_VQAHandle@@AAJ11@Z,44,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077c950,?VQA_IDString@@YIPADXZ,6,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077ca30,?VQA_NumFramesWithPalettes@@YIJPAU_VQAHandleP@@@Z,31,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077ca50,?VQA_GetXYPos@@YIJPAU_VQAHandleP@@AAHAAJ@Z,32,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+vqalib_task,0077ca70,?VQA_LargestLoop@@YIJPAU_VQAHandleP@@J@Z,169,a,mischa85,yes,0.286,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 vqalib_timer,0077cb20,?VQA_SetTimer@@YIXPAU_VQAHandleP@@J@Z,56,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb60,?VQA_StepTimer@@YIXPAU_VQAHandleP@@J@Z,7,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
 vqalib_timer,0077cb70,?VQA_GetTime@@YIKPAU_VQAHandleP@@@Z,36,a,mischa85,yes,0.500,Address-suffixed names 0; calibration not used
@@ -6253,6 +6634,18 @@ wolpersonainformation,00739a50,?WOL_Unknown_Stats_Text@@YIXPAUHWND__@@_N@Z,279,a
 wolpersonainformation,00739b70,?PopulateDialog@PlayerProfile@@QAEXPAUHWND__@@PBVWstring@@_N@Z,1309,a,mischa85,yes,,
 wolpersonainformation,0073a090,??_GPlayerProfile@@UAEPAXI@Z,46,a,mischa85,yes,,
 wolpersonainformation,0073a0c0,??_G?$rc_ptr@VPlayerProfile@@@@UAEPAXI@Z,36,a,mischa85,yes,,
+wonline,0073c040,?Spaces_To_Underscores@@YIXPAD@Z,34,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c120,?Wait_Callback_Thunk@@YI_NXZ,5,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c130,?User_To_IPX_Address@@YI?AVIPXAddressClass@@PBUUser@@@Z,113,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c1b0,?Set_Lobby_Music@@YIX_N@Z,119,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c2a0,?Open_Tournament_Page@@YIXXZ,12,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c3e0,?Is_Channel_Flag_11@@YI_NPBUChannel@@@Z,22,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c400,?Is_Channel_Flag_12@@YI_NPBUChannel@@@Z,22,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c580,?ViewHTML@@YIXPBDH@Z,569,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073d070,?Parse_Channel_ExInfo@@YIXPADPAH1111PAVWstring@@@Z,217,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073f1c0,?Get_Locale_Name@@YI?AVWideWstring@@H@Z,132,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073f550,?Get_Mission_Description@@YI?AVWideWstring@@ABVWstring@@@Z,157,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,007416d0,?Compare_Users@@YIHPAUUser@@0@Z,113,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 writepcx,007698a0,_$E2,23,a,mischa85,yes,,
 writepcx,007698c0,?Write_PCX_File@@YI_NAAVFileClass@@AAVSurface@@PAVPaletteClass@@@Z,1343,a,mischa85,yes,,
 writepcx,00769e00,?Write_Pcx_ScanLine_Buf@@YIHHPAD0@Z,149,a,mischa85,yes,,
@@ -6444,9 +6837,3 @@ zbuffer,00776160,?Fill@ZBuffer@@QAE_NG@Z,57,a,mischa85,yes,,
 zbuffer,007761a0,?Fill@ZBuffer@@QAE_NGV?$TRect@H@@@Z,27,a,mischa85,yes,,
 zbuffer,007761c0,?Update@ZBuffer@@QAEXV?$TRect@H@@@Z,371,a,mischa85,yes,,
 zbuffer,00776340,?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z,52,a,mischa85,yes,,
-unit,006fa7c0,??1UnitClass@@UAE@XZ,616,b,old tree,edit,5,"Class-b carry from accepted main: explicit ObjectClass passenger delete, qualified FootClass Limbo and virtual ObjectClass Get_Cell; comparator independently exact34body+14padding; no helper credit"
-unit,007072d0,?Scatter@UnitClass@@UAEXABVCoord@@_N1@Z,1559,b,old tree,edit,4,Class-b accepted main Scatter: real local Coord copy and direct fastmath atan2 through landed DirType constructor; no wrapper classes/header edits/calibration
-unit,007025a0,?Do_MISSION_HARVEST@UnitClass@@UAEHXZ,2492,b,old tree,rematch,10,Class-b accepted main math carried: real refinery queue distance YZX loads/XZY sum; chrono refinery distance direct converted fields ZYX sum. No aliases/views/header edits/calibration
-unit,00701580,?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ,4124,b,old tree,rematch,5,Accepted-main unload through landed members; const-reference near-cell lifetime and normal far-cell value reproduce original adjacent arithmetic; direction reads actual Raw width; all99prior exact protected; no alias helpers/header edits/calibration
-unit,006fbf40,?Visceroid_AI@UnitClass@@QAEXXZ,679,b,old tree,rematch,4,Accepted-main visceroid through landed members; neighboring Cell const-reference lifetime exact; member placed after static definitions preserves compiler symbol identities with no binding change; all100prior exact protected; no aliases/header edits/calibration
-unit,00707f60,?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z,6185,b,old tree,rematch,8,"Accepted-main route through landed members; map vector index pop uses Delete_Index(0), not pointer-value Delete(0); exact6185body; all101prior exact protected; no header/options/bounds/binding change; Calibration:no"
