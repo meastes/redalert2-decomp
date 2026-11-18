@@ -116524,7 +116524,11 @@
    "?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z": "006ff3e0"
   },
   "partial_ok": true,
-  "holder": "codex1"
+  "holder": "codex1",
+  "build_refused": {
+   "source_sha256": "e14a4a8c523ee008c8a34125e989b79fefc0d43ef9b15e87a1cfe456d5e96deb",
+   "reason": "Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007addf8 ??_7UnitClass@@6B@; +324 ?IsUnderEMP@"
+  }
  },
  "radbeam": {
   "core": [
@@ -118868,7 +118872,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00409390",
    "0040ac80"
@@ -119334,7 +119338,11 @@
     "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
    }
   ],
-  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged.",
+  "build_refused": {
+   "source_sha256": "25b5beee22ab04884aa14875c9527e8fad14d6c8f7c339e832ba6f0957308d09",
+   "reason": "Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3PAUIDirectSoundBuffer@@A', '?AUD_sound_object@@3PAUIDirectSound@@A'])"
+  }
  },
  "vqalib_task": {
   "core": [
@@ -124429,7 +124437,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004b5c90",
    "004b65c0"
@@ -124726,7 +124734,11 @@
     "note": "Event_Sequence needs shared declarations for frame/sequence globals; Execute lacks independent main row and shared planning/house/spawn API closure; draft guarded, no credit"
    }
   ],
-  "note": "Event_Sequence needs shared declarations for frame/sequence globals; Execute lacks independent main row and shared planning/house/spawn API closure; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+  "note": "Event_Sequence needs shared declarations for frame/sequence globals; Execute lacks independent main row and shared planning/house/spawn API closure; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged.",
+  "build_refused": {
+   "source_sha256": "05051f6047d5595ab7a595c6e10e0fffa6e3c9cd02c104091ea8e8fa5864e932",
+   "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '?EventNames@EventClass@@2PAPBDA', '?EventLength@EventClass@@2PAEA'])"
+  }
  },
  "audsrc": {
   "core": [
