@@ -107428,5 +107428,995 @@
     "note": "Exact draft guarded pending Process_Mouse_Unthreaded declaration without extra RECT_NONE initializer; excluded, no credit; full source in parked-audio-closed"
    }
   ]
+ },
+ "unit": {
+  "core": [
+   "006fa400",
+   "0070a330"
+  ],
+  "symbol_overrides": {
+   "00707f60": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z"
+  },
+  "source": "rebuild/src/unit.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "006fa1e0",
+   "0070a350"
+  ],
+  "mischa85": "tibsun: functions compiled from src/unit.cpp, without gaps; matched except ??1UnitClass@@UAE@XZ and ?Tunnel_AI@UnitClass@@QAEXXZ and ?Rotation_AI@UnitClass@@QAEXXZ and ?Visceroid_AI@UnitClass@@QAEXXZ and ?Per_Cell_Process@UnitClass@@UAEXW4PCPType@@@Z and ?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z and ?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ and ?Do_MISSION_HARVEST@UnitClass@@UAEHXZ and ?Assign_Destination@UnitClass@@UAEXPAVAbstractClass@@_N@Z and ?Read_INI@UnitClass@@SIXABVCCINIClass@@@Z and ?Scatter@UnitClass@@UAEXABVCoord@@_N1@Z and ?Plan_Route@UnitClass@@QBEPAVAbstractClass@@ABV2@@Z; two placed by the gap; ??1UnitClass@@UAE@XZ and ?Assign_Destination@UnitClass@@UAEXPAVAbstractClass@@_N@Z and ?Do_MISSION_HARVEST@UnitClass@@UAEHXZ and ?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ and ?Plan_Route@UnitClass@@QBEPAVAbstractClass@@ABV2@@Z and ?Read_INI@UnitClass@@SIXABVCCINIClass@@@Z and ?Rotation_AI@UnitClass@@QAEXXZ and ?Scatter@UnitClass@@UAEXABVCoord@@_N1@Z and ?Tunnel_AI@UnitClass@@QAEXXZ and ?Visceroid_AI@UnitClass@@QAEXXZ placed at their function starts; ?Unit_Draw_Voxel@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z not placed; ?Weed_Load@UnitClass@@QBENXZ not placed; ?Get_Max_Speed@UnitClass@@UBEHXZ not placed; ?EMPulse_Blast@UnitClass@@QAEXXZ not placed; ?Reload_AI@UnitClass@@QAEXXZ not placed; ?Jellyfish_AI@UnitClass@@QAEXXZ not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006fa1e0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa210",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa230",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa250",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa270",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa290",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa2b0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa2f0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa320",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa350",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa380",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa390",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa3b0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa3d0",
+    "body": 45,
+    "padding": 3,
+    "symbol": "_$E298",
+    "main_symbol": "_$E45",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa400",
+    "body": 948,
+    "padding": 12,
+    "symbol": "??0UnitClass@@QAE@PBVUnitTypeClass@@PAVHouseClass@@@Z",
+    "main_symbol": "??0UnitClass@@QAE@PAVUnitTypeClass@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fa7c0",
+    "body": 616,
+    "padding": 8,
+    "symbol": "??1UnitClass@@UAE@XZ",
+    "main_symbol": "??1UnitClass@@UAE@XZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fb100",
+    "body": 1924,
+    "padding": 12,
+    "symbol": "?AI@UnitClass@@UAEXXZ",
+    "main_symbol": "?AI@UnitClass@@UAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fb890",
+    "body": 544,
+    "padding": 0,
+    "symbol": "?Rotation_AI@UnitClass@@QAEXXZ",
+    "main_symbol": "?unknown_6fb890@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fbab0",
+    "body": 129,
+    "padding": 15,
+    "symbol": "?Edge_Of_World_AI@UnitClass@@QAE_NXZ",
+    "main_symbol": "?Edge_Of_World_AI@UnitClass@@QAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fbb40",
+    "body": 169,
+    "padding": 7,
+    "symbol": "?Reload@UnitClass@@UAEXXZ",
+    "main_symbol": "?Reload@UnitClass@@UAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fbbf0",
+    "body": 160,
+    "padding": 0,
+    "symbol": "?Deploy_To_Fire@UnitClass@@UBE_NXZ",
+    "main_symbol": "?Deploy_To_Fire@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fbc90",
+    "body": 688,
+    "padding": 0,
+    "symbol": "?Firing_AI@UnitClass@@QAEXXZ",
+    "main_symbol": "?unknown_6fbc90@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fbf40",
+    "body": 679,
+    "padding": 9,
+    "symbol": "?Visceroid_AI@UnitClass@@QAEXXZ",
+    "main_symbol": "?unknown_6fbf40@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fc1f0",
+    "body": 1858,
+    "padding": 14,
+    "symbol": "?Receive_Message@UnitClass@@UAE?AW4RadioMessageType@@PAVRadioClass@@W42@AAH@Z",
+    "main_symbol": "?Receive_Message@UnitClass@@UAEHPAVRadioClass@@HAAPAVAbstractClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fc940",
+    "body": 232,
+    "padding": 8,
+    "symbol": "?Unlimbo@UnitClass@@UAE_NABVCoord@@W4Dir256@@@Z",
+    "main_symbol": "?Unlimbo@UnitClass@@UAE_NPBUCoordStruct@@H@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fca30",
+    "body": 2410,
+    "padding": 6,
+    "symbol": "?Take_Damage@UnitClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z",
+    "main_symbol": "?Take_Damage@UnitClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fd3a0",
+    "body": 512,
+    "padding": 0,
+    "symbol": "?Explode@UnitClass@@QAEXXZ",
+    "main_symbol": "?Explode@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fd5a0",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?Active_Click_With@UnitClass@@UAE_NW4ActionType@@PAVObjectClass@@_N@Z",
+    "main_symbol": "?unknown_slot78@UnitClass@@UAE_NHPAVObjectClass@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fd610",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?Active_Click_With@UnitClass@@UAE_NW4ActionType@@ABVCell@@1_N@Z",
+    "main_symbol": "?unknown_slot77@UnitClass@@UAE_NHPBVCell@@0_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fd630",
+    "body": 761,
+    "padding": 7,
+    "symbol": "?Enter_Idle_Mode@UnitClass@@UAE_N_N0@Z",
+    "main_symbol": "?unknown_slot261@UnitClass@@UAE_N_N0@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fd930",
+    "body": 1650,
+    "padding": 14,
+    "symbol": "?Goto_Clear_Spot@UnitClass@@QAE_NXZ",
+    "main_symbol": "?unknown_6fd930@UnitClass@@QAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fdfb0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E48",
+    "main_symbol": "_$E48",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fdfc0",
+    "body": 1584,
+    "padding": 0,
+    "symbol": "?Try_To_Deploy@UnitClass@@QAE_NXZ",
+    "main_symbol": "?unknown_6fdfc0@UnitClass@@QAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fe5f0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?unknown_empty_006fe5f0@@YAXXZ",
+    "main_symbol": "?unknown_empty_006fe5f0@@YAXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fe600",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?unknown_empty_006fe600@@YAXXZ",
+    "main_symbol": "?unknown_empty_006fe600@@YAXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006fe610",
+    "body": 3385,
+    "padding": 7,
+    "symbol": "?Per_Cell_Process@UnitClass@@UAEXW4PCPType@@@Z",
+    "main_symbol": "?unknown_slot93@UnitClass@@UAEXH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006ff350",
+    "body": 140,
+    "padding": 4,
+    "symbol": "?Render@UnitClass@@UBE_NAAV?$TRect@H@@_N1@Z",
+    "main_symbol": "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "006ff3e0",
+    "body": 688,
+    "padding": 0,
+    "symbol": "?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z",
+    "main_symbol": "?unknown_slot312@UnitClass@@UAEXAAVSurface@@UPoint2D@@VRect@@H@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007005b0",
+    "body": 2236,
+    "padding": 4,
+    "symbol": "?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z",
+    "main_symbol": "?unknown_slot311@UnitClass@@UAEXUPoint2D@@VRect@@H@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00700e70",
+    "body": 1326,
+    "padding": 2,
+    "symbol": "?Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007013a0",
+    "body": 477,
+    "padding": 3,
+    "symbol": "?Harvesting@UnitClass@@QAE_NXZ",
+    "main_symbol": "?Harvesting@UnitClass@@QAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00701580",
+    "body": 4124,
+    "padding": 4,
+    "symbol": "?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007025a0",
+    "body": 2492,
+    "padding": 4,
+    "symbol": "?Do_MISSION_HARVEST@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_HARVEST@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00702f60",
+    "body": 212,
+    "padding": 12,
+    "symbol": "?Do_MISSION_HUNT@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_HUNT@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00703040",
+    "body": 2952,
+    "padding": 8,
+    "symbol": "?Can_Enter_Cell@UnitClass@@UBE?AW4MoveType@@PBVCellClass@@W4FacingType@@H0_N@Z",
+    "main_symbol": "?Can_Enter_Cell@UnitClass@@UAEHPAVCellClass@@HH0_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00703bd0",
+    "body": 1559,
+    "padding": 9,
+    "symbol": "?What_Action@UnitClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z",
+    "main_symbol": "?unknown_slot28@UnitClass@@UAEHPAVObjectClass@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007041f0",
+    "body": 581,
+    "padding": 11,
+    "symbol": "?What_Action@UnitClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z",
+    "main_symbol": "?What_Action@UnitClass@@UAEHPBVCell@@_N1@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704440",
+    "body": 576,
+    "padding": 0,
+    "symbol": "?Do_MISSION_GUARD@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_GUARD@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704680",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?Do_MISSION_MOVE@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_MOVE@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007046e0",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?Do_MISSION_PATROL@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_PATROL@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704730",
+    "body": 656,
+    "padding": 0,
+    "symbol": "?Desired_Load_Dir@UnitClass@@UBE?AW4FacingType@@PAVObjectClass@@AAVCell@@@Z",
+    "main_symbol": "?Desired_Load_Dir@UnitClass@@UAEHPAVAbstractClass@@PAVCell@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007049c0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "?Flag_Attach@UnitClass@@QAE_NW4HousesType@@@Z",
+    "main_symbol": "?Flag_Attach@UnitClass@@QAE_NH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007049f0",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?Flag_Remove@UnitClass@@QAE_NXZ",
+    "main_symbol": "?Flag_Remove@UnitClass@@QAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704a20",
+    "body": 92,
+    "padding": 4,
+    "symbol": "?Pip_Count@UnitClass@@UBEHXZ",
+    "main_symbol": "?unknown_slot166@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704a80",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?APC_Close_Door@UnitClass@@QAEXXZ",
+    "main_symbol": "?APC_Close_Door@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704aa0",
+    "body": 82,
+    "padding": 14,
+    "symbol": "?APC_Open_Door@UnitClass@@QAEXXZ",
+    "main_symbol": "?APC_Open_Door@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704b00",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Crew_Type@UnitClass@@UBEPBVInfantryTypeClass@@XZ",
+    "main_symbol": "?Crew_Type@UnitClass@@UAEPAVInfantryTypeClass@@XZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704b10",
+    "body": 156,
+    "padding": 4,
+    "symbol": "?Do_MISSION_REPAIR@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_REPAIR@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704bb0",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Fire_Direction@UnitClass@@UBE?AVDirType@@XZ",
+    "main_symbol": "?Fire_Direction@UnitClass@@UAE?AUUnknownFacingDir@@XZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704c00",
+    "body": 707,
+    "padding": 13,
+    "symbol": "?Can_Fire@UnitClass@@UBE?AW4FireErrorType@@PAVAbstractClass@@H_N@Z",
+    "main_symbol": "?unknown_slot218@UnitClass@@UAEHPAVAbstractClass@@H_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00704ed0",
+    "body": 331,
+    "padding": 5,
+    "symbol": "?Fire_At@UnitClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z",
+    "main_symbol": "?Fire_At@UnitClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00705020",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Class_Of@UnitClass@@UBEPBVObjectTypeClass@@XZ",
+    "main_symbol": "?Class_Of@UnitClass@@UBEPAVObjectTypeClass@@XZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00705030",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?Tiberium_Load@UnitClass@@UBENXZ",
+    "main_symbol": "?unknown_slot165@UnitClass@@UAENXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00705070",
+    "body": 233,
+    "padding": 7,
+    "symbol": "?Approach_Target@UnitClass@@UAEXXZ",
+    "main_symbol": "?unknown_slot304@UnitClass@@UAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00705160",
+    "body": 648,
+    "padding": 8,
+    "symbol": "?Overrun_Square@UnitClass@@UAEXABVCell@@_N@Z",
+    "main_symbol": "?Overrun_Square@UnitClass@@UAEXABVCell@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007053f0",
+    "body": 5651,
+    "padding": 13,
+    "symbol": "?Assign_Destination@UnitClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_symbol": "?Assign_Destination@UnitClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00706a10",
+    "body": 194,
+    "padding": 14,
+    "symbol": "?Greatest_Threat@UnitClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z",
+    "main_symbol": "?unknown_slot219@UnitClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00706ae0",
+    "body": 1147,
+    "padding": 5,
+    "symbol": "?Read_INI@UnitClass@@SIXABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@UnitClass@@SIXAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00706f60",
+    "body": 450,
+    "padding": 14,
+    "symbol": "?Write_INI@UnitClass@@SIXAAVCCINIClass@@@Z",
+    "main_symbol": "?Write_INI@UnitClass@@SIXAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707130",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?Credit_Load@UnitClass@@QBEHXZ",
+    "main_symbol": "?unknown_707130@UnitClass@@QAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707170",
+    "body": 347,
+    "padding": 5,
+    "symbol": "?Should_Crush_It@UnitClass@@QBE_NPBVTechnoClass@@@Z",
+    "main_symbol": "?unknown_707170@UnitClass@@QAE_NPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007072d0",
+    "body": 1559,
+    "padding": 9,
+    "symbol": "?Scatter@UnitClass@@UAEXABVCoord@@_N1@Z",
+    "main_symbol": "?Scatter@UnitClass@@UAEXABUCoordStruct@@_N1@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007078f0",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?Limbo@UnitClass@@UAE_NXZ",
+    "main_symbol": "?Limbo@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707940",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Do_MISSION_GUARD_AREA@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_GUARD_AREA@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707950",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?Is_Ready_To_Move@UnitClass@@UBE_NXZ",
+    "main_symbol": "?Is_Ready_To_Move@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707980",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?Set_Occupy_Bit@UnitClass@@UAEXABVCoord@@@Z",
+    "main_symbol": "?Set_Occupy_Bit@UnitClass@@UAEXABUCoordStruct@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007079e0",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?Clear_Occupy_Bit@UnitClass@@UAEXABVCoord@@@Z",
+    "main_symbol": "?Clear_Occupy_Bit@UnitClass@@UAEXABUCoordStruct@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707a40",
+    "body": 479,
+    "padding": 1,
+    "symbol": "?Ready_To_Commence@UnitClass@@UAE_NXZ",
+    "main_symbol": "?Ready_To_Commence@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707c20",
+    "body": 391,
+    "padding": 9,
+    "symbol": "?Load@UnitClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@UnitClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707db0",
+    "body": 50,
+    "padding": 14,
+    "symbol": "?Save@UnitClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@UnitClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707df0",
+    "body": 159,
+    "padding": 1,
+    "symbol": "?Compute_CRC@UnitClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@UnitClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707e90",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Detach@UnitClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@UnitClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707ed0",
+    "body": 122,
+    "padding": 6,
+    "symbol": "?Record_The_Kill@UnitClass@@UAEXPAVTechnoClass@@@Z",
+    "main_symbol": "?Record_The_Kill@UnitClass@@UAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707f50",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Do_MISSION_ATTACK@UnitClass@@UAEHXZ",
+    "main_symbol": "?Do_MISSION_ATTACK@UnitClass@@UAEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00707f60",
+    "body": 6185,
+    "padding": 7,
+    "symbol": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
+    "main_symbol": "?Plan_Route_00707f60@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709790",
+    "body": 254,
+    "padding": 2,
+    "symbol": "?Is_Route_Broken@UnitClass@@QBE_NABVCell@@0@Z",
+    "main_symbol": "?AStarAttempt@UnitClass@@QAE_NPBVCell@@0@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709890",
+    "body": 258,
+    "padding": 14,
+    "symbol": "?Unknown_Virtual_0@UnitClass@@UAE_NHH@Z",
+    "main_symbol": "?INoticeSink_Unknown@UnitClass@@UAE_NHH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "007099a0",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?Captured@UnitClass@@UAE_NPAVHouseClass@@_N@Z",
+    "main_symbol": "?Captured@UnitClass@@UAE_NPAVHouseClass@@H@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709a00",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Considered_Vehicle@UnitClass@@UBE_NXZ",
+    "main_symbol": "?Considered_Vehicle@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709a20",
+    "body": 188,
+    "padding": 4,
+    "symbol": "?ReceiveGunner@UnitClass@@UAEXPAVFootClass@@@Z",
+    "main_symbol": "?ReceiveGunner@UnitClass@@UAEXH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709ae0",
+    "body": 196,
+    "padding": 12,
+    "symbol": "?RemoveGunner@UnitClass@@UAEXPAVFootClass@@@Z",
+    "main_symbol": "?RemoveGunner@UnitClass@@UAEXH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709bb0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?GetDisguise@UnitClass@@UBEPAVObjectTypeClass@@_N@Z",
+    "main_symbol": "?GetDisguise@UnitClass@@UAEPAVObjectTypeClass@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709bf0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?GetDisguiseHouse@UnitClass@@UBEPAVHouseClass@@_N@Z",
+    "main_symbol": "?GetDisguiseHouse@UnitClass@@UAEPAVHouseClass@@_N@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709c30",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Disguise_As_Type@UnitClass@@QAEXPAVObjectTypeClass@@@Z",
+    "main_symbol": "?Disguise_As_Type@UnitClass@@QAEXPAVObjectTypeClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709c70",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?DisguiseAs@UnitClass@@UAEIPAVAbstractClass@@@Z",
+    "main_symbol": "?DisguiseAs@UnitClass@@UAEXPAVTechnoClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709d20",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?ClearDisguise@UnitClass@@UAEXXZ",
+    "main_symbol": "?ClearDisguise@UnitClass@@UAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709d50",
+    "body": 185,
+    "padding": 7,
+    "symbol": "?IsDisguisedAs@UnitClass@@UBE_NPAVHouseClass@@@Z",
+    "main_symbol": "?IsDisguisedAs@UnitClass@@UAE_NPAVHouseClass@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709e10",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?Init@UnitClass@@UAEXXZ",
+    "main_symbol": "?Init@UnitClass@@UAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "00709ec0",
+    "body": 537,
+    "padding": 7,
+    "symbol": "?UpdateDisguise@UnitClass@@QAEXXZ",
+    "main_symbol": "?UpdateDisguise@UnitClass@@QAEXXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a0e0",
+    "body": 346,
+    "padding": 6,
+    "symbol": "?Full_Name@UnitClass@@UBEPBGXZ",
+    "main_symbol": "?unknown_slot35@UnitClass@@UAEPBGXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a240",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?Is_Immobilized@UnitClass@@QBE_NXZ",
+    "main_symbol": "?UnitClass_Is_Immobilized@@YIIH@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a260",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?CanUseWaypoint@UnitClass@@UBE_NXZ",
+    "main_symbol": "?CanUseWaypoint@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a270",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?CanAttackOnTheMove@UnitClass@@UBE_NXZ",
+    "main_symbol": "?CanAttackOnTheMove@UnitClass@@UAE_NXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a280",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@UnitClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@UnitClass@@UBEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a290",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@UnitClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@UnitClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a2d0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@UnitClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@UnitClass@@UBEHXZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a2e0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?Turret_Facing@UnitClass@@UBE?AVDirType@@XZ",
+    "main_symbol": "?Turret_Facing@UnitClass@@UAE?AUUnknownFacingDir@@XZ",
+    "main_source": "src/recovered/unit.cpp"
+   },
+   {
+    "entry": "0070a330",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GUnitClass@@UAEPAXI@Z",
+    "main_symbol": "??_GUnitClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/unit.cpp"
+   }
+  ],
+  "references": {
+   "??_C@_05MLML@Units?$AA@": "007f8f6c",
+   "_$E301": "006fdfb0",
+   "_?$S300@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
+   "_?$S302@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
+   "_?_offsets@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4PAVCell@@A": "00ad04e8",
+   "_?harvesting_shape@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4PBVShapeSet@@B": "00ad0468",
+   "_BRIDGE_LEPTON_HEIGHT": "00ad057c",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ad04d0",
+   "_CELL_LEPTON_DIAG": "00ad04a0",
+   "_CELL_NONE": "00ad0488",
+   "_CELL_SLOPE_ANGLE": "00ad04b0",
+   "_COORD_NONE": "00ad04c0",
+   "_ISO_TILE_SIZE": "007addb0",
+   "_LEPTONS_PER_PIXEL": "00ad0580",
+   "_LEVEL_LEPTON_H": "00ad0588",
+   "_ONE_RAD": "007addb8",
+   "_PIXELS_PER_LEPTON": "00ad04e0",
+   "_RAD_45": "00ad04d8",
+   "_RAD_60": "00ad04a8",
+   "_RAD_90": "00ad0470",
+   "_RECT_NONE": "00ad0478",
+   "?Unknown_Virtual_0@UnitClass@@UAE_NHH@Z": "00709890",
+   "?GetClassID@UnitClass@@UAGJPAU_GUID@@@Z": "0070a290",
+   "?Load@UnitClass@@UAGJPAUIStream@@@Z": "00707c20",
+   "?Save@UnitClass@@UAGJPAUIStream@@H@Z": "00707db0",
+   "?Init@UnitClass@@UAEXXZ": "00709e10",
+   "?Detach@UnitClass@@UAEXPBVAbstractClass@@_N@Z": "00707e90",
+   "?Fetch_RTTI@UnitClass@@UBE?AW4RTTIType@@XZ": "0070a2d0",
+   "?Fetch_Object_Size@UnitClass@@UBEHXZ": "0070a280",
+   "?Compute_CRC@UnitClass@@UBEXAAVCRCEngine@@@Z": "00707df0",
+   "?AI@UnitClass@@UAEXXZ": "006fb100",
+   "?What_Action@UnitClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z": "007041f0",
+   "?What_Action@UnitClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z": "00703bd0",
+   "?Considered_Vehicle@UnitClass@@UBE_NXZ": "00709a00",
+   "?Class_Of@UnitClass@@UBEPBVObjectTypeClass@@XZ": "00705020",
+   "?Full_Name@UnitClass@@UBEPBGXZ": "0070a0e0",
+   "?IsDisguisedAs@UnitClass@@UBE_NPAVHouseClass@@@Z": "00709d50",
+   "?GetDisguise@UnitClass@@UBEPAVObjectTypeClass@@_N@Z": "00709bb0",
+   "?GetDisguiseHouse@UnitClass@@UBEPAVHouseClass@@_N@Z": "00709bf0",
+   "?Limbo@UnitClass@@UAE_NXZ": "007078f0",
+   "?Unlimbo@UnitClass@@UAE_NABVCoord@@W4Dir256@@@Z": "006fc940",
+   "?Record_The_Kill@UnitClass@@UAEXPAVTechnoClass@@@Z": "00707ed0",
+   "?Set_Occupy_Bit@UnitClass@@UAEXABVCoord@@@Z": "00707980",
+   "?Clear_Occupy_Bit@UnitClass@@UAEXABVCoord@@@Z": "007079e0",
+   "?Render@UnitClass@@UBE_NAAV?$TRect@H@@_N1@Z": "006ff350",
+   "?Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "00700e70",
+   "?Active_Click_With@UnitClass@@UAE_NW4ActionType@@ABVCell@@1_N@Z": "006fd610",
+   "?Active_Click_With@UnitClass@@UAE_NW4ActionType@@PAVObjectClass@@_N@Z": "006fd5a0",
+   "?Take_Damage@UnitClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z": "006fca30",
+   "?Scatter@UnitClass@@UAEXABVCoord@@_N1@Z": "007072d0",
+   "?Per_Cell_Process@UnitClass@@UAEXW4PCPType@@@Z": "006fe610",
+   "?Receive_Message@UnitClass@@UAE?AW4RadioMessageType@@PAVRadioClass@@W42@AAH@Z": "006fc1f0",
+   "?Can_Enter_Cell@UnitClass@@UBE?AW4MoveType@@PBVCellClass@@W4FacingType@@H0_N@Z": "00703040",
+   "?Ready_To_Commence@UnitClass@@UAE_NXZ": "00707a40",
+   "?Do_MISSION_ATTACK@UnitClass@@UAEHXZ": "00707f50",
+   "?Do_MISSION_GUARD@UnitClass@@UAEHXZ": "00704440",
+   "?Do_MISSION_GUARD_AREA@UnitClass@@UAEHXZ": "00707940",
+   "?Do_MISSION_HARVEST@UnitClass@@UAEHXZ": "007025a0",
+   "?Do_MISSION_HUNT@UnitClass@@UAEHXZ": "00702f60",
+   "?Do_MISSION_MOVE@UnitClass@@UAEHXZ": "00704680",
+   "?Do_MISSION_UNLOAD@UnitClass@@UAEHXZ": "00701580",
+   "?Do_MISSION_REPAIR@UnitClass@@UAEHXZ": "00704b10",
+   "?Do_MISSION_PATROL@UnitClass@@UAEHXZ": "007046e0",
+   "?Is_Ready_To_Move@UnitClass@@UBE_NXZ": "00707950",
+   "?Turret_Facing@UnitClass@@UBE?AVDirType@@XZ": "0070a2e0",
+   "?Tiberium_Load@UnitClass@@UBENXZ": "00705030",
+   "?Pip_Count@UnitClass@@UBEHXZ": "00704a20",
+   "?Desired_Load_Dir@UnitClass@@UBE?AW4FacingType@@PAVObjectClass@@AAVCell@@@Z": "00704730",
+   "?Fire_Direction@UnitClass@@UBE?AVDirType@@XZ": "00704bb0",
+   "?Crew_Type@UnitClass@@UBEPBVInfantryTypeClass@@XZ": "00704b00",
+   "?Can_Fire@UnitClass@@UBE?AW4FireErrorType@@PAVAbstractClass@@H_N@Z": "00704c00",
+   "?Greatest_Threat@UnitClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z": "00706a10",
+   "?Fire_At@UnitClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z": "00704ed0",
+   "?Captured@UnitClass@@UAE_NPAVHouseClass@@_N@Z": "007099a0",
+   "?Reload@UnitClass@@UAEXXZ": "006fbb40",
+   "?DisguiseAs@UnitClass@@UAEIPAVAbstractClass@@@Z": "00709c70",
+   "?ClearDisguise@UnitClass@@UAEXXZ": "00709d20",
+   "?Assign_Destination@UnitClass@@UAEXPAVAbstractClass@@_N@Z": "007053f0",
+   "?Enter_Idle_Mode@UnitClass@@UAE_N_N0@Z": "006fd630",
+   "?CanUseWaypoint@UnitClass@@UBE_NXZ": "0070a260",
+   "?CanAttackOnTheMove@UnitClass@@UBE_NXZ": "0070a270",
+   "?ReceiveGunner@UnitClass@@UAEXPAVFootClass@@@Z": "00709a20",
+   "?RemoveGunner@UnitClass@@UAEXPAVFootClass@@@Z": "00709ae0",
+   "?Deploy_To_Fire@UnitClass@@UBE_NXZ": "006fbbf0",
+   "?Overrun_Square@UnitClass@@UAEXABVCell@@_N@Z": "00705160",
+   "?Approach_Target@UnitClass@@UAEXXZ": "00705070",
+   "?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z": "007005b0",
+   "?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z": "006ff3e0"
+  },
+  "partial_ok": true
  }
 }
