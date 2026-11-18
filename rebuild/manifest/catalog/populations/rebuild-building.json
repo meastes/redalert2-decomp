@@ -24555,6 +24555,88 @@
       "source_order": 4537808,
       "source_quality_family": "rebuild",
       "bound_population": "population-4442"
+    },
+    {
+      "entry": 4537920,
+      "method": "00453e40",
+      "body_bytes": 33,
+      "body_sha256": "66e0385ce100537a4bd270702e37a13128bc4545ffc20fb0b72b7086fbc8a1e2",
+      "padding_bytes": 15,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "78acda24af1a1ccf13cd525c2ad25fdc6994a8aa555e6eec5d0558ea1fe0ff1b",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "??0?$TRect@H@@QAE@ABV?$TPoint2D@H@@HH@Z",
+      "symbol_prefix": "??0?$TRect@H@@QAE@ABV?$TPoint2D@H@@HH@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [],
+      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4537920,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4352"
+    },
+    {
+      "entry": 4537968,
+      "method": "00453e70",
+      "body_bytes": 43,
+      "body_sha256": "7bd86aaf26c94f8f3549f2d1dc8bba8fedceb9a79b2ad2bbbf1d7925a18818a7",
+      "padding_bytes": 5,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "41af1f857529919253917151d0c7b1245a6ef7c6ea2666c59b8f5474c2fed812",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "??4?$_com_ptr_t@V?$_com_IIID@UIPiggyback@@$1?_GUID_92fea800_a184_11d1_b70a_00a024ddafd1@@3U__s_GUID@@A@@@@QAEAAV0@PAUIPiggyback@@@Z",
+      "symbol_prefix": "??4?$_com_ptr_t@V?$_com_IIID@UIPiggyback@@$1?_GUID_92fea800_a184_11d1_b70a_00a024ddafd1@@3U__s_GUID@@A@@@@QAEAAV0@PAUIPiggyback@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [],
+      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4537968,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4538016,
+      "method": "00453ea0",
+      "body_bytes": 13,
+      "body_sha256": "0310496e9b6d6517e26630c4417fbb7034f19d8d4ccaae6a45fa39a8ccbf41ae",
+      "padding_bytes": 3,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "07ab02ce8ac356a877554193b9ae02de8cb9000d057fbe01acbf8762833a22b4",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?_AddRef@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ",
+      "symbol_prefix": "?_AddRef@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [],
+      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4538016,
+      "source_quality_family": "rebuild"
     }
   ]
 }
