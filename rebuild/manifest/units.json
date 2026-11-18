@@ -122228,5 +122228,320 @@
    }
   ],
   "note": "Wave reader requires landed WaveFormat/RiffHeader/RiffChunk; private definitions removed and reader guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "vqalib_loader": {
+  "core": [
+   "00778680",
+   "0077b7a0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_loader.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00778680",
+   "0077b7a0"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_loader.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00778680",
+    "body": 706,
+    "padding": 14,
+    "symbol": "?VQA_LoadFrame@@YIJPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_LoadFrame@@YIJPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "00778950",
+    "body": 3397,
+    "padding": 11,
+    "symbol": "?VQA_LoadFrame_Internal@@YIJPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_LoadFrame_Internal@@YIJPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "007796a0",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?PrimeBuffers@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?PrimeBuffers@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "007796f0",
+    "body": 71,
+    "padding": 9,
+    "symbol": "?VQA_IsFrameStartOfLoop@@YI_NPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_IsFrameStartOfLoop@@YI_NPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "00779740",
+    "body": 377,
+    "padding": 7,
+    "symbol": "?VQA_ReloadPalette@@YIJPAU_VQAHandleP@@JH@Z",
+    "main_symbol": "?VQA_ReloadPalette@@YIJPAUVQAHandleP@@JH@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "007798c0",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?VQA_GetPaletteFrameRange@@YIJPAU_VQAHandleP@@JPAJ1@Z",
+    "main_symbol": "?VQA_GetPaletteFrameRange@@YIJPAUVQAHandleP@@JPAJ1@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "00779950",
+    "body": 1337,
+    "padding": 7,
+    "symbol": "?VQA_SeekGroup@@YIJPAU_VQAHandleP@@JJ_N1AA_N@Z",
+    "main_symbol": "?VQA_SeekGroup@@YIJPAUVQAHandleP@@JJ_N1AA_N@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "00779e90",
+    "body": 1196,
+    "padding": 4,
+    "symbol": "?Load_VQF@@YIJPAU_VQAHandleP@@KD@Z",
+    "main_symbol": "?Load_VQF@@YIJPAUVQAHandleP@@KD@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077a340",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Load_CLIP@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_CLIP@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077a360",
+    "body": 339,
+    "padding": 13,
+    "symbol": "?Load_LINF@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Load_LINF@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077a4c0",
+    "body": 1152,
+    "padding": 0,
+    "symbol": "?Load_MFCI@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Load_MFCI@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077a940",
+    "body": 697,
+    "padding": 7,
+    "symbol": "?Load_MSCI@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Load_MSCI@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077ac00",
+    "body": 125,
+    "padding": 3,
+    "symbol": "?VQA_GetCodebookFrameRange@@YIJPAU_VQAHandleP@@JPAJ1@Z",
+    "main_symbol": "?VQA_GetCodebookFrameRange@@YIJPAUVQAHandleP@@JPAJ1@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077ac80",
+    "body": 353,
+    "padding": 15,
+    "symbol": "?Load_CINF@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Load_CINF@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077adf0",
+    "body": 338,
+    "padding": 14,
+    "symbol": "?Load_PINF@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?Load_PINF@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077af50",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?Load_FINF@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_FINF@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077afa0",
+    "body": 124,
+    "padding": 4,
+    "symbol": "?Load_CBFZ@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_CBFZ@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077b020",
+    "body": 279,
+    "padding": 9,
+    "symbol": "?Load_CBP0@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_CBP0@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077b140",
+    "body": 384,
+    "padding": 0,
+    "symbol": "?Load_CBPZ@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_CBPZ@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077b2c0",
+    "body": 197,
+    "padding": 11,
+    "symbol": "?Load_CPLZ@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_CPLZ@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077b390",
+    "body": 205,
+    "padding": 3,
+    "symbol": "?Load_SND0@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_SND0@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077b460",
+    "body": 443,
+    "padding": 5,
+    "symbol": "?Load_SND1@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_SND1@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   },
+   {
+    "entry": "0077b620",
+    "body": 373,
+    "padding": 11,
+    "symbol": "?Load_SND2@@YIJPAU_VQAHandleP@@K@Z",
+    "main_symbol": "?Load_SND2@@YIJPAUVQAHandleP@@K@Z",
+    "main_source": "src/recovered/vqalib_loader.cpp"
+   }
+  ],
+  "references": {
+   "_?iffsize@?1??VQA_LoadFrame_Internal@@YIJPAU_VQAHandleP@@J@Z@4KA": "00b2af90"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00778680",
+    "symbol": "?VQA_LoadFrame@@YIJPAU_VQAHandleP@@J@Z",
+    "body": 706,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "00778950",
+    "symbol": "?VQA_LoadFrame_Internal@@YIJPAU_VQAHandleP@@J@Z",
+    "body": 3397,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "00779e90",
+    "symbol": "?Load_VQF@@YIJPAU_VQAHandleP@@KD@Z",
+    "body": 1196,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077afa0",
+    "symbol": "?Load_CBFZ@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 124,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077b020",
+    "symbol": "?Load_CBP0@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 279,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077b140",
+    "symbol": "?Load_CBPZ@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 384,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077b2c0",
+    "symbol": "?Load_CPLZ@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 197,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077b390",
+    "symbol": "?Load_SND0@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 205,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077b460",
+    "symbol": "?Load_SND1@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 443,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   },
+   {
+    "entry": "0077b620",
+    "symbol": "?Load_SND2@@YIJPAU_VQAHandleP@@K@Z",
+    "body": 373,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; draft guarded, no credit"
+   }
+  ],
+  "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }
