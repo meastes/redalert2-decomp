@@ -27495,7 +27495,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0069edd0",
    "0069f950"
@@ -27769,16 +27769,29 @@
    "_RAD_45": "00abd840",
    "_RAD_60": "00abd818",
    "_RAD_90": "00abd7f0",
-   "_RECT_NONE": "00abd7f8"
+   "_RECT_NONE": "00abd7f8",
+   "??_C@_0M@HIBF@IronCurtain?$AA@": "007d1d68",
+   "??_C@_0P@KEDH@LightningStorm?$AA@": "007d1d58",
+   "??_C@_0N@HHJP@ChronoSphere?$AA@": "007d1d48",
+   "??_C@_0L@BHAL@ChronoWarp?$AA@": "007d1d3c",
+   "??_C@_08KGMC@ParaDrop?$AA@": "007d1d30",
+   "??_C@_0N@JEEB@AmerParaDrop?$AA@": "007d1bd0",
+   "?GetClassID@SuperWeaponTypeClass@@UAGJPAU_GUID@@@Z": "0069f1f0",
+   "?Load@SuperWeaponTypeClass@@UAGJPAUIStream@@@Z": "0069f230",
+   "?Save@SuperWeaponTypeClass@@UAGJPAUIStream@@H@Z": "0069f300",
+   "?Fetch_RTTI@SuperWeaponTypeClass@@UBE?AW4RTTIType@@XZ": "0069f320",
+   "?Fetch_Object_Size@SuperWeaponTypeClass@@UBEHXZ": "0069f330",
+   "?Compute_CRC@SuperWeaponTypeClass@@UBEXAAVCRCEngine@@@Z": "0069f340",
+   "?Fetch_Heap_ID@SuperWeaponTypeClass@@UBEHXZ": "0069f440",
+   "?Read_INI@SuperWeaponTypeClass@@UAE_NABVCCINIClass@@@Z": "0069f450",
+   "?What_Action@SuperWeaponTypeClass@@UAE?AW4ActionType@@ABVCell@@PAVObjectClass@@@Z": "0069f8b0"
   },
   "partial_ok": true,
   "build_refused": {
    "source_sha256": "28bf6c712ac5bd8e9febd05cba6947ee20b12f0a01c5e80b14e7c52a54eeabd2",
    "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_names@?1??Special_From_Name@@YI?AW4SuperWeaponType@@PBD@Z@4PAPBDA'])"
   },
-  "holder": "codex1",
-  "held_reason": "worker",
-  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_names@?1??Special"
+  "holder": "codex1"
  },
  "cstream": {
   "core": [
