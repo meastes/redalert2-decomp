@@ -104134,17 +104134,7 @@
    "?Fetch_Object_Size@TeleportLocomotionClass@@UBEHXZ": "006e1be0",
    "?Process_Delay@TeleportLocomotionClass@@UAGXXZ": "006e16f0",
    "?Is_Stationary@TeleportLocomotionClass@@UAEEXZ": "006dfd30"
-  },
-  "partial_ok": true,
-  "parked_rows": [
-   {
-    "entry": "006dff00",
-    "symbol": "?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z",
-    "body": 1325,
-    "best_differing": 272,
-    "note": "Guarded non-exact draft; no credit; original bytes remain"
-   }
-  ]
+  }
  },
  "voxel": {
   "core": [

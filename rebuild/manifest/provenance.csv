@@ -3806,3 +3806,4 @@ zbuffer,00776160,?Fill@ZBuffer@@QAE_NG@Z,57,a,mischa85,yes,,
 zbuffer,007761a0,?Fill@ZBuffer@@QAE_NGV?$TRect@H@@@Z,27,a,mischa85,yes,,
 zbuffer,007761c0,?Update@ZBuffer@@QAEXV?$TRect@H@@@Z,371,a,mischa85,yes,,
 zbuffer,00776340,?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z,52,a,mischa85,yes,,
+teleport,006dff00,?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z,1325,a,mischa85,edit,5,Explicit coordinate value from landed Get_Coord passed to occupancy APIs; no new headers or address-suffixed names; calibration not used
