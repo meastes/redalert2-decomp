@@ -19,10 +19,6 @@
     "baseline_manifest_sha256": "429cc0e10efac56a089c0ba31234c0d9f917768a2fd9c26c138b162b05939d01",
     "headers": [
       {
-        "path": "rebuild/include/_WSProto.h",
-        "sha256": "a56702f5ddc963bf9f2d1df87401ce474bd5321be57084ba765dab5777c4e565"
-      },
-      {
         "path": "rebuild/include/_alpha.h",
         "sha256": "8a9ff08b4e5722b1af0941b561825e1a537ec9bf0dd01baafbc123c4a91b4f6c"
       },
@@ -161,6 +157,10 @@
       {
         "path": "rebuild/include/_winfix.h",
         "sha256": "e7fa32941367e8819ac8d630ec3e10386c783d2aa72318794a7724c2b68d5259"
+      },
+      {
+        "path": "rebuild/include/_WSProto.h",
+        "sha256": "a56702f5ddc963bf9f2d1df87401ce474bd5321be57084ba765dab5777c4e565"
       },
       {
         "path": "rebuild/include/_xmouse.h",
@@ -2930,7 +2930,9 @@
     "population-99",
     "population-993",
     "population-995",
-    "population-998"
+    "population-998",
+    "rebuild-vanim",
+    "population-3961"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3086,6 +3088,7 @@
     ["rebuild-tube", 27],
     ["rebuild-unvqtblc", 5],
     ["rebuild-utracker", 10],
+    ["rebuild-vanim", 28],
     ["rebuild-vanimtype", 24],
     ["rebuild-vector", 16],
     ["rebuild-volinfo", 1],
@@ -3280,6 +3283,7 @@
     "population-3871": "ab05b2fcabc3782bcf512f77a03070b24ffafdbc4280374c25a4454c3067ad08",
     "population-3898": "e8f1627ccd7c2c95761e59e837010c283dd4dadd056df7361a4e02d98b003ebc",
     "population-3954": "b7a888ba16bbddb4cfc9cde6eee97ad7e63f3a6faa771b1af58e49da3949848b",
+    "population-3961": "266177e290b969d39b8c9cb309aae0d8aa49dd9db6a6c15156920a456b1cd1cb",
     "population-3962": "66fcc9fdc05c3a6e4d3071bb35fecaae9b64a3a502b4fc17cb41391c4c10707f",
     "population-4047": "95491aca14f3f2340cb4704889c492b5264f2be6b61e8908c5f6a618092dac66",
     "population-4061": "ad20650d043294c7f953c47c10949712bff85275c7cc5e861deb2187dc1ee808",
@@ -3470,8 +3474,8 @@
     "rebuild-pipe": "e26d7311dba2cdd2a64ba8dfd3b3f00a8b2d52a90df0856dbd15106c0531edc8",
     "rebuild-pixelfx": "7aeca381f7381fcd6f2191aa24df175a439e9d889bfa473935ab53fdf241f5a6",
     "rebuild-pk": "73dc2deb0e6ce68dea5695d2a5a03df10695747a56d6c82a52f7b3378cb1e64d",
-    "rebuild-pkpipe": "e3d55d576ee86a397691860b57de10426acc84b7c1749cfe8c5bf11eab3b6891",
-    "rebuild-pkstraw": "355b7731cc51d12c8c7197eb818faa61fe8e4be083c6f48667709b3b6a7a5378",
+    "rebuild-pkpipe": "7f5073088de5bb35888e1d43a44cff7bce4691055535872def3fd92956eab63c",
+    "rebuild-pkstraw": "f642219f78c2fd4889d0cf9653bcf8551880728df9fda5963b5ecb9b526aeca6",
     "rebuild-polygon": "cfbec028d052920a9a1ecbfe016ae7955ccfb5f556e44668c59e38c558c7adf3",
     "rebuild-power": "a20abec321b93c97af62e196d577eea750b8c514a5ad64c9758bbbef49f999f7",
     "rebuild-progress": "abbef2dc830f3e815834d90dc238315c765f4bb654dc89bdccf714785701dcb9",
@@ -3506,6 +3510,7 @@
     "rebuild-tube": "e26f83259187242870e8de1c6ff87256e1b99a0de9c3306dff5c4837b529b5ff",
     "rebuild-unvqtblc": "f2520c63291686984af0e0714bd0d685e4a422ea8e0fc86f506a20e318b95483",
     "rebuild-utracker": "2b29d211f2cd41eeacd0aff43fd9957a9b04c2055fba6f2c66106e1d23f78767",
+    "rebuild-vanim": "31fdddaf0d57a55d5dbccfb5f5c451a79b8726d6cba4491bd370c6bcde78a46e",
     "rebuild-vanimtype": "4be79f10c1aca1f97e1f7fae98e3d7c8548549b6ab8f8df01043939b48cc831c",
     "rebuild-vector": "4cbcd18ecbc91b5b913214723ff3d6a4822dd6f40befaf1c44bf375d01649239",
     "rebuild-volinfo": "38e6f5cd995c2b54218a15161ac2732c38e9fa7e6cb2644baae66aab6f5f139a",

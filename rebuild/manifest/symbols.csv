@@ -106,6 +106,7 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@PAVHouseClass@@@@UAEPAXI@Z,0x004DC730,slot +00 of ??_7?$DynamicVectorClass@PAVHouseClass@@@@6B@ at 007a2424; main row ?get@Leaf_4dc730@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVInfantryClass@@@@UAEPAXI@Z,0x00454800,slot +04 of ??_7?$DynamicVectorClass@PAVInfantryClass@@@@6B@ at 0079d050; main row ??_G?$DynamicVectorClass@PAVInfantryClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVInfantryTypeClass@@@@UAEPAXI@Z,0x004DD130,slot +00 of ??_7?$DynamicVectorClass@PAVInfantryTypeClass@@@@6B@ at 007a2864; main row ?get@Leaf_4dd130@@QAEPAXI@Z
+??_E?$DynamicVectorClass@PAVIonBlastClass@@@@UAEPAXI@Z,0x005224B0,slot +04 of ??_7?$DynamicVectorClass@PAVIonBlastClass@@@@6B@ at 007a45d0; main row ??_G?$DynamicVectorClass@PAVIonBlastClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,0x00531E90,slot +00 of ??_7?$DynamicVectorClass@PAVKamikazeControl@@@@6B@ at 007a53b4; main row ?get@Leaf_531e90@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVLineTrail@@@@UAEPAXI@Z,0x00539B80,slot +04 of ??_7?$DynamicVectorClass@PAVLineTrail@@@@6B@ at 007a5600; main row ?get@Leaf_539b80@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVMSAnim@@@@UAEPAXI@Z,0x005B3E30,slot +04 of ??_7?$DynamicVectorClass@PAVMSAnim@@@@6B@ at 007a7054; main row ??_G?$DynamicVectorClass@PAVMSAnim@@@@UAEPAXI@Z
@@ -193,6 +194,7 @@ symbol,address,evidence
 ??_E?$VectorClass@PAVHouseClass@@@@UAEPAXI@Z,0x004DC6E0,slot +00 of ??_7?$VectorClass@PAVHouseClass@@@@6B@ at 007a2444; main row ?get@Leaf_4dc6e0@@QAEPAXI@Z
 ??_E?$VectorClass@PAVInfantryClass@@@@UAEPAXI@Z,0x004547B0,slot +04 of ??_7?$VectorClass@PAVInfantryClass@@@@6B@ at 0079d070; main row ??_G?$VectorClass@PAVInfantryClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVInfantryTypeClass@@@@UAEPAXI@Z,0x004DD0E0,slot +00 of ??_7?$VectorClass@PAVInfantryTypeClass@@@@6B@ at 007a2884; main row ?get@Leaf_4dd0e0@@QAEPAXI@Z
+??_E?$VectorClass@PAVIonBlastClass@@@@UAEPAXI@Z,0x00522460,slot +04 of ??_7?$VectorClass@PAVIonBlastClass@@@@6B@ at 007a45f0; main row ??_G?$VectorClass@PAVIonBlastClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z,0x00531E40,slot +00 of ??_7?$VectorClass@PAVKamikazeControl@@@@6B@ at 007a53d4; main row ?get@Leaf_531e40@@QAEPAXI@Z
 ??_E?$VectorClass@PAVLineTrail@@@@UAEPAXI@Z,0x00539B30,slot +04 of ??_7?$VectorClass@PAVLineTrail@@@@6B@ at 007a5620; main row ?get@Leaf_539b30@@QAEPAXI@Z
 ??_E?$VectorClass@PAVMSAnim@@@@UAEPAXI@Z,0x005B3DE0,slot +04 of ??_7?$VectorClass@PAVMSAnim@@@@6B@ at 007a7074; main row ??_G?$VectorClass@PAVMSAnim@@@@UAEPAXI@Z
@@ -340,6 +342,8 @@ symbol,address,evidence
 ??_EToggleClass@@UAEPAXI@Z,0x004A57C0,slot +04 of ??_7ToggleClass@@6B@ at 007a072c; main row ??_GToggleClass@@UAEPAXI@Z
 ??_ETriColorGaugeClass@@UAEPAXI@Z,0x004D0CD0,slot +04 of ??_7TriColorGaugeClass@@6B@ at 007a199c; main row ??_GTriColorGaugeClass@@UAEPAXI@Z
 ??_EUnitClass@@UAEPAXI@Z,0x0070A330,slot +24 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ??_GUnitClass@@UAEPAXI@Z
+??_EUnitTypeClass@@UAEPAXI@Z,0x0070B600,slot +24 of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ??_GUnitTypeClass@@UAEPAXI@Z
+??_EVoxelAnimClass@@UAEPAXI@Z,0x0070DF90,slot +24 of ??_7VoxelAnimClass@@6BIPersistStream@@@ at 007ae424; main row ??_GVoxelAnimClass@@UAEPAXI@Z
 ??_EWalkLocomotionClass@@UAEPAXI@Z,0x0071FE40,slot +24 of ??_7WalkLocomotionClass@@6BIPersistStream@@@ at 007aeb9c; main row ??_GWalkLocomotionClass@@UAEPAXI@Z
 ??_EWaveClass@@UAEPAXI@Z,0x00724600,slot +24 of ??_7WaveClass@@6BIPersistStream@@@ at 007aeccc; main row ??_GWaveClass@@UAEPAXI@Z
 ??_EXSurface@@UAEPAXI@Z,0x00411320,slot +04 of ??_7XSurface@@6B@ at 0079af88; main row ??_GXSurface@@UAEPAXI@Z
@@ -547,6 +551,7 @@ symbol,address,evidence
 ?ContinueMegaMission@TechnoClass@@UAE_NXZ,0x006D8FA0,slot +458 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_6d8fa0@@QAE_NXZ
 ?Coord_Fixup@ObjectTypeClass@@UBE?BVCoord@@ABV2@@Z,0x0041C2E0,slot +6c of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Coord_Fixup@ObjectTypeClass@@UBE?AUCoordStruct@@ABU2@@Z
 ?Cost_Of@ObjectTypeClass@@UBEHPAVHouseClass@@@Z,0x005D5D60,slot +88 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Cost_Of@ObjectTypeClass@@UBEHPAVHouseClass@@@Z
+?Cost_Of@TechnoTypeClass@@UBEHPAVHouseClass@@@Z,0x006DAD30,slot +88 of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ?Cost_Of@TechnoTypeClass@@UBEHPAVHouseClass@@@Z
 ?Crash@FootClass@@UAE_NPAVObjectClass@@@Z,0x004CD4B0,slot +384 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot224@FootClass@@UAE_NH@Z
 ?Crash@TechnoClass@@UAE_NPAVObjectClass@@@Z,0x00453BD0,slot +384 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_return_false_00453bd0@@YGEH@Z
 ?Create@RawFileClass@@UAEHXZ,0x00639200,slot +10 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Create@RawFileClass@@UAEHXZ
@@ -1117,6 +1122,7 @@ symbol,address,evidence
 ?Is_Weapon_Equipped@TechnoClass@@UBE_NXZ,0x006CD670,slot +290 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot163@TechnoClass@@UAE_NXZ
 ?Is_Weapon_Valid@TechnoClass@@QBE_NPBUWeaponDataStruct@@@Z,0x006D8640,inferred: building rows 00451930 differ only at its sites
 ?JumpJet_To_Walk@FootClass@@UAE_NXZ,0x0041B480,slot +488 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b480@@QAE_NXZ
+?Legal_Placement@TechnoTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z,0x006DE0E0,slot +ac of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ?Legal_Placement@TechnoTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z
 ?Lepton_Dimensions@ObjectTypeClass@@UBE?AV?$TPoint3D@H@@XZ,0x005D5D30,slot +7c of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Lepton_Dimensions@ObjectTypeClass@@UBE?AUCoordStruct@@XZ
 ?Likely_Coord@FootClass@@UBE?AVCoord@@XZ,0x004C8AC0,slot +480 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot287@FootClass@@UAE?AUCoordStruct@@XZ
 ?Limbo@FootClass@@UAE_NXZ,0x004C9BD0,slot +d4 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ?Limbo@FootClass@@UAE_NXZ
@@ -1140,6 +1146,7 @@ symbol,address,evidence
 ?Mark_All_Occupation_Bits@LocomotionClass@@UAGXH@Z,0x004A65A0,slot +a0 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Mark_All_Occupation_Bits@LocomotionClass@@UAGXH@Z
 ?Mark_For_Redraw@ObjectClass@@EAEXXZ,0x005D36E0,slot +130 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Mark_For_Redraw@ObjectClass@@UAEXXZ
 ?Max_Pips@ObjectTypeClass@@UBEHXZ,0x005D5D00,slot +78 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Max_Pips@ObjectTypeClass@@UBEHXZ
+?Max_Pips@TechnoTypeClass@@UBEHXZ,0x006DE220,slot +78 of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ?Max_Pips@TechnoTypeClass@@UBEHXZ
 ?MegaMissionIsAttackMove@FootClass@@UBE_NXZ,0x004CDBD0,slot +454 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?FootClass_MegaMissionIsAttackMove@@YI_NH@Z
 ?MegaMissionIsAttackMove@TechnoClass@@UBE_NXZ,0x006D8F90,slot +454 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_6d8f90@@QAE_NXZ
 ?Mouse_Enter@GadgetClass@@UAEXXZ,0x004CF200,slot +70 of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Mouse_Enter@GadgetClass@@UAEXXZ
@@ -1221,6 +1228,7 @@ symbol,address,evidence
 ?Radar_Track@TechnoClass@@UAEXXZ,0x006D74D0,slot +424 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot264@TechnoClass@@UAEXXZ
 ?Radar_Untrack@TechnoClass@@UAEXXZ,0x006D7500,slot +428 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot265@TechnoClass@@UAEXXZ
 ?Random_Animate@TechnoClass@@UAE_NXZ,0x0041B440,slot +40c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_41b440@@QAE_NXZ
+?Raw_Cost@TechnoTypeClass@@UBEHXZ,0x006DACE0,slot +b0 of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ?Raw_Cost@TechnoTypeClass@@UBEHXZ
 ?Reacquire_Target@TechnoClass@@UAEXXZ,0x0041B400,slot +3c4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_41b400@@QAEXXZ
 ?Read@BufferIOFileClass@@UAEHPAXH@Z,0x0042FA80,slot +28 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Read@BufferIOFileClass@@UAEJPAXJ@Z
 ?Read@CCFileClass@@UAEHPAXH@Z,0x00469060,slot +28 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Read@CCFileClass@@UAEJPAXJ@Z

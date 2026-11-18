@@ -102751,5 +102751,309 @@
    }
   ],
   "references": {}
+ },
+ "vanim": {
+  "core": [
+   "0070c800",
+   "0070df90"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/vanim.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0070c610",
+   "0070dfb0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/vanim.cpp, without gaps; matched except ??0VoxelAnimClass@@QAE@PBVVoxelAnimTypeClass@@ABVCoord@@PAVHouseClass@@@Z and ?AI@VoxelAnimClass@@UAEXXZ",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0070c610",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c640",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c660",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c680",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c6a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c6c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c6e0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c720",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c750",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c780",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c7b0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c7c0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c7e0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070cd20",
+    "body": 275,
+    "padding": 13,
+    "symbol": "??0VoxelAnimClass@@QAE@XZ",
+    "main_symbol": "??0VoxelAnimClass@@QAE@XZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070ce40",
+    "body": 292,
+    "padding": 12,
+    "symbol": "??1VoxelAnimClass@@UAE@XZ",
+    "main_symbol": "??1VoxelAnimClass@@UAE@XZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070cf70",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?Render@VoxelAnimClass@@UBE_NAAV?$TRect@H@@_N1@Z",
+    "main_symbol": "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070cfc0",
+    "body": 898,
+    "padding": 14,
+    "symbol": "?Draw_It@VoxelAnimClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "?Draw_It@VoxelAnimClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070d350",
+    "body": 37,
+    "padding": 11,
+    "symbol": "?Init_Clear@VoxelAnimClass@@SIXXZ",
+    "main_symbol": "?Clear_All@VoxelAnimClass@@SAXXZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070d380",
+    "body": 2590,
+    "padding": 2,
+    "symbol": "?AI@VoxelAnimClass@@UAEXXZ",
+    "main_symbol": "?AI@VoxelAnimClass@@UAEXXZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070dda0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?In_Which_Layer@VoxelAnimClass@@UBE?AW4LayerType@@XZ",
+    "main_symbol": "?In_Which_Layer@VoxelAnimClass@@UBEHXZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070ddb0",
+    "body": 146,
+    "padding": 14,
+    "symbol": "?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070de50",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Save@VoxelAnimClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@VoxelAnimClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070de70",
+    "body": 149,
+    "padding": 11,
+    "symbol": "?Compute_CRC@VoxelAnimClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@VoxelAnimClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070df10",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@VoxelAnimClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@VoxelAnimClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070df50",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@VoxelAnimClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@VoxelAnimClass@@UBEHXZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070df60",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@VoxelAnimClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@VoxelAnimClass@@UBEHXZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070df70",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Class_Of@VoxelAnimClass@@UBEPBVObjectTypeClass@@XZ",
+    "main_symbol": "?Class_Of@VoxelAnimClass@@UBEPAVObjectTypeClass@@XZ",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070df80",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Occupy_List@VoxelAnimClass@@UBEPBVCell@@_N@Z",
+    "main_symbol": "?Occupy_List@VoxelAnimClass@@UAEPBVCell@@H@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070df90",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GVoxelAnimClass@@UAEPAXI@Z",
+    "main_symbol": "??_GVoxelAnimClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/vanim.cpp"
+   }
+  ],
+  "references": {
+   "?GetClassID@VoxelAnimClass@@UAGJPAU_GUID@@@Z": "0070df10",
+   "?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z": "0070ddb0",
+   "?Save@VoxelAnimClass@@UAGJPAUIStream@@H@Z": "0070de50",
+   "?Fetch_RTTI@VoxelAnimClass@@UBE?AW4RTTIType@@XZ": "0070df60",
+   "?Fetch_Object_Size@VoxelAnimClass@@UBEHXZ": "0070df50",
+   "?Compute_CRC@VoxelAnimClass@@UBEXAAVCRCEngine@@@Z": "0070de70",
+   "?AI@VoxelAnimClass@@UAEXXZ": "0070d380",
+   "?In_Which_Layer@VoxelAnimClass@@UBE?AW4LayerType@@XZ": "0070dda0",
+   "?Class_Of@VoxelAnimClass@@UBEPBVObjectTypeClass@@XZ": "0070df70",
+   "?Render@VoxelAnimClass@@UBE_NAAV?$TRect@H@@_N1@Z": "0070cf70",
+   "?Occupy_List@VoxelAnimClass@@UBEPBVCell@@_N@Z": "0070df80",
+   "?Draw_It@VoxelAnimClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "0070cfc0",
+   "_BRIDGE_LEPTON_HEIGHT": "00ad0678",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ad0660",
+   "_CELL_LEPTON_DIAG": "00ad0638",
+   "_CELL_NONE": "00ad0630",
+   "_CELL_SLOPE_ANGLE": "00ad0648",
+   "_COORD_NONE": "00ad0650",
+   "_ISO_TILE_SIZE": "007ae3e8",
+   "_LEPTONS_PER_PIXEL": "00ad0680",
+   "_LEVEL_LEPTON_H": "00ad0688",
+   "_ONE_RAD": "007ae3f0",
+   "_PIXELS_PER_LEPTON": "00ad0670",
+   "_RAD_45": "00ad0668",
+   "_RAD_60": "00ad0640",
+   "_RAD_90": "00ad0618",
+   "_RECT_NONE": "00ad0620"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0070d380",
+    "symbol": "?AI@VoxelAnimClass@@UAEXXZ",
+    "body": 2590,
+    "best_differing": 678,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
  }
 }
