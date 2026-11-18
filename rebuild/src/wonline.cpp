@@ -1186,6 +1186,7 @@ inline bool Is_Tournament_Session_Inline(void)
 	return(Online_Session_State == 2 || Online_Session_State == 1);
 }
 
+#ifdef RA2_NON_MATCHING // not exact: differs from the original at 0x0073E100 (main has no row for it, so no independent bound)
 bool WOL_Wait_Callback(void)
 {
 	Title_Screen_Restore(false);
@@ -1361,6 +1362,7 @@ bool WOL_Wait_Callback(void)
 	Handle_Preview_Download();
 	return(false);
 }
+#endif
 
 void Reset_WOL_Globals(void)
 {

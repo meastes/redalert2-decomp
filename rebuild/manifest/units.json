@@ -122165,7 +122165,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0073a6f0",
    "007424c0"
@@ -124857,7 +124857,17 @@
     "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
    }
   ],
-  "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged."
+  "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged.",
+  "data_bound_by": {
+   "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+  },
+  "data_bound_by_rows": {
+   "?g_OLEInitializer@@3VOLEInitializer@@A": [
+    "0073a8e0",
+    "0073a900"
+   ]
+  },
+  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use."
  },
  "skirmish": {
   "core": [
@@ -136704,5 +136714,61 @@
    "?CELL_NONE@@3VCell@@B": "00b258e8",
    "?COORD_NONE@@3VCoord@@B": "00b25908"
   }
+ },
+ "mpmanbattle": {
+  "core": [
+   "005a74b0",
+   "005a7530"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/mpmanbattle.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "catalogued",
+  "range": [
+   "005a74b0",
+   "005a7530"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "005a74b0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "??0MultiplayerManBattle@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
+    "main_symbol": "??0MultiplayerManBattle@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z",
+    "main_source": "src/recovered/classes/MultiplayerManBattle/Constructor.cpp"
+   },
+   {
+    "entry": "005a74f0",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??1MultiplayerManBattle@@UAE@XZ",
+    "main_symbol": "?MultiplayerManBattle_Destructor_005a74f0@seed_005a74f0@@YIXPAI@Z",
+    "main_source": "src/recovered/classes/MultiplayerManBattle/MultiplayerManBattle_Destructor.cpp"
+   },
+   {
+    "entry": "005a7500",
+    "body": 36,
+    "padding": 12,
+    "symbol": "??_GMultiplayerManBattle@@UAEPAXI@Z",
+    "main_symbol": "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z",
+    "main_source": "src/recovered/classes/MultiplayerManBattle/MultiplayerManBattle_Scalar_Deleting_Destructor.cpp"
+   }
+  ],
+  "references": {}
  }
 }
