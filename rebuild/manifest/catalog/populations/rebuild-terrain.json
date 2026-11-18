@@ -50,15 +50,26 @@
     "_qsort": 7871814,
     "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPAVAbstractClass@@@@PAU12@HABU12@@Z": 5282016,
     "??1ObjectClass@@UAE@XZ": 6104368,
-    "??0ObjectClass@@QAE@XZ": 6103776,
+    "?Take_Damage@ObjectClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z": 6110496,
+    "??2@YAPAXI@Z": 7872535,
+    "?Map@@3VMouseClass@@A": 8594656,
+    "??AMapClass@@QBEAAVCellClass@@ABVCoord@@@Z": 5537792,
+    "?Get_Explosion_Z@@YIHVCoord@@@Z": 4717760,
+    "?Rule@@3PAVRulesClass@@A": 8624200,
+    "?Combat_Anim@@YIPBVAnimTypeClass@@HPBVWarheadTypeClass@@W4LandType@@ABVCoord@@@Z": 4715728,
+    "??0AnimClass@@QAE@PBVAnimTypeClass@@ABVCoord@@HHW4ShapeFlags_Type@@H@Z": 4325648,
+    "?Explosion_Damage@@YIHABVCoord@@HPAVTechnoClass@@PBVWarheadTypeClass@@_N@Z": 4711104,
+    "?Chain_Reaction_Damage@@YIXABVCell@@@Z": 4711088,
+    "?Shorten_Attached_Anims@@YIXPAVObjectClass@@@Z": 4328752,
     "?Frame@@3HA": 10751276,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
+    "?Register_Dirty_Area@Tactical@@QAEXV?$TRect@H@@_N@Z": 6959136,
+    "??0ObjectClass@@QAE@XZ": 6103776,
     "?Create_ID@AbstractClass@@UAGXXZ": 4259792,
     "?Unlimbo@TerrainClass@@UAE_NABVCoord@@W4Dir256@@@Z": 7227344,
     "?Delete_Me@ObjectClass@@UAEXXZ": 6114960,
-    "??2@YAPAXI@Z": 7872535,
     "??3@YAXPAX@Z": 7871803,
     "?Mark@ObjectClass@@UAE_NW4MarkType@@@Z": 6111584,
-    "?Map@@3VMouseClass@@A": 8594656,
     "?Place_Down@MapClass@@QAEXABVCell@@PAVObjectClass@@@Z": 5548912,
     "?Pick_Up@MapClass@@QAEXABVCell@@PAVObjectClass@@@Z": 5549936,
     "?Scen@@3PAVScenarioClass@@A": 10736272,
@@ -71,13 +82,10 @@
     "?DrawShapeShadows@@3_NA": 8227029,
     "?Is_Clear_To_Build@CellClass@@QBE_NW4SpeedType@@PAVBuildingTypeClass@@PAVHouseClass@@@Z": 4659376,
     "??RRandom2Class@@QAEHXZ": 6522944,
-    "?Rule@@3PAVRulesClass@@A": 8624200,
-    "??0AnimClass@@QAE@PBVAnimTypeClass@@ABVCoord@@HHW4ShapeFlags_Type@@H@Z": 4325648,
     "?Attach_To@AnimClass@@QAEXPAVObjectClass@@@Z": 4334912,
     "?AI@ObjectClass@@UAEXXZ": 6105072,
     "__real@8@3feb8637bd05af6c6800": 8027424,
     "??B?$CDTimerClass@VFrameTimerClass@@@@QBEHXZ": 4538032,
-    "??AMapClass@@QBEAAVCellClass@@ABVCoord@@@Z": 5537792,
     "?Spread_Tiberium@CellClass@@QAE_N_N@Z": 4688448,
     "?AdjacentCell@@3QBVCell@@B": 8723056,
     "?Limbo@ObjectClass@@UAE_NXZ": 6108928,
@@ -103,7 +111,6 @@
     "?MainWindow@@3PAUHWND__@@A": 11690968,
     "?TacticalRect@@3V?$TRect@H@@A": 8623664,
     "?Intersect@@YI?BV?$TRect@H@@ABV1@0PAH1@Z": 4324848,
-    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Coord_To_Pixel@Tactical@@QAE_NABVCoord@@AAVPoint2D@@@Z": 6957520,
     "?Load@ObjectClass@@UAGJPAUIStream@@@Z": 6113120,
     "??0ObjectClass@@QAE@ABVNoInitClass@@@Z": 6104320,
@@ -154,7 +161,6 @@
     "?Get_Mission@ObjectClass@@UBE?AW4MissionType@@XZ": 6106416,
     "?Value@ObjectClass@@UBEHXZ": 6106400,
     "?Scatter@ObjectClass@@UAEXABVCoord@@_N1@Z": 6106352,
-    "?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z": 7221616,
     "?Weapon_Range@ObjectClass@@UBEHH@Z": 6106336,
     "?In_Range@ObjectClass@@UBE_NABVCoord@@H@Z": 6106320,
     "?Unselect@ObjectClass@@UAEXXZ": 6106608,
@@ -231,6 +237,7 @@
     "?IsWarpingSomethingOut@ObjectClass@@UBE_NXZ": 4341312,
     "?IsNotWarping@ObjectClass@@UBE_NXZ": 4341328,
     "?GetRemapColour@ObjectClass@@UBEPAXXZ": 4341344,
+    "?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z": 7221616,
     "??0TerrainClass@@QAE@XZ": 7222816,
     "?Mark@TerrainClass@@UAE_NW4MarkType@@@Z": 7223264,
     "?Clear_Occupy_Bit@TerrainClass@@UAEXABVCoord@@@Z": 7223376,
@@ -330,7 +337,7 @@
           "resolved": 11273072
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220752,
@@ -381,7 +388,7 @@
           "resolved": 11273144
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220800,
@@ -432,7 +439,7 @@
           "resolved": 11273128
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220832,
@@ -483,7 +490,7 @@
           "resolved": 11273120
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220864,
@@ -534,7 +541,7 @@
           "resolved": 11273080
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220896,
@@ -585,7 +592,7 @@
           "resolved": 11273040
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220928,
@@ -668,7 +675,7 @@
           "resolved": 11273152
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7220960,
@@ -727,7 +734,7 @@
           "resolved": 11273088
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221024,
@@ -786,7 +793,7 @@
           "resolved": 11273112
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221072,
@@ -845,7 +852,7 @@
           "resolved": 11273136
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221120,
@@ -888,7 +895,7 @@
           "resolved": 11273066
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221168,
@@ -939,7 +946,7 @@
           "resolved": 11273104
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221184,
@@ -998,7 +1005,7 @@
           "resolved": 11273060
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221216,
@@ -1297,10 +1304,157 @@
           "resolved": 4293850067
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7221248,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7221616,
+      "method": "006e3170",
+      "body_bytes": 606,
+      "body_sha256": "3a808bfce6931db902b4feb31af435d723983f4b4fce0548d0aaa80a117c6f6c",
+      "padding_bytes": 2,
+      "full_extent_bytes": 608,
+      "full_extent_sha256": "4a98f7bfe3c75f37c654e67ee20b06aedba81e2b6ee669459ff914ae90121bc2",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z",
+      "symbol_prefix": "?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr"
+      ],
+      "relocations": [
+        {
+          "offset": 98,
+          "kind": 20,
+          "symbol": "?Take_Damage@ObjectClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z",
+          "target": 6110496,
+          "addend": 0,
+          "resolved": 4293856074
+        },
+        {
+          "offset": 156,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 650759
+        },
+        {
+          "offset": 257,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 266,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCoord@@@Z",
+          "target": 5537792,
+          "addend": 0,
+          "resolved": 4293283202
+        },
+        {
+          "offset": 294,
+          "kind": 20,
+          "symbol": "?Get_Explosion_Z@@YIHVCoord@@@Z",
+          "target": 4717760,
+          "addend": 0,
+          "resolved": 4292463142
+        },
+        {
+          "offset": 318,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 340,
+          "kind": 20,
+          "symbol": "?Combat_Anim@@YIPBVAnimTypeClass@@HPBVWarheadTypeClass@@W4LandType@@ABVCoord@@@Z",
+          "target": 4715728,
+          "addend": 0,
+          "resolved": 4292461064
+        },
+        {
+          "offset": 350,
+          "kind": 20,
+          "symbol": "??0AnimClass@@QAE@PBVAnimTypeClass@@ABVCoord@@HHW4ShapeFlags_Type@@H@Z",
+          "target": 4325648,
+          "addend": 0,
+          "resolved": 4292070974
+        },
+        {
+          "offset": 370,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 407,
+          "kind": 20,
+          "symbol": "?Explosion_Damage@@YIHABVCoord@@HPAVTechnoClass@@PBVWarheadTypeClass@@_N@Z",
+          "target": 4711104,
+          "addend": 0,
+          "resolved": 4292456373
+        },
+        {
+          "offset": 429,
+          "kind": 20,
+          "symbol": "?Chain_Reaction_Damage@@YIXABVCell@@@Z",
+          "target": 4711088,
+          "addend": 0,
+          "resolved": 4292456335
+        },
+        {
+          "offset": 448,
+          "kind": 20,
+          "symbol": "?Shorten_Attached_Anims@@YIXPAVObjectClass@@@Z",
+          "target": 4328752,
+          "addend": 0,
+          "resolved": 4292073980
+        },
+        {
+          "offset": 472,
+          "kind": 6,
+          "symbol": "?Frame@@3HA",
+          "target": 10751276,
+          "addend": 0,
+          "resolved": 10751276
+        },
+        {
+          "offset": 561,
+          "kind": 6,
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 566,
+          "kind": 20,
+          "symbol": "?Register_Dirty_Area@Tactical@@QAEXV?$TRect@H@@_N@Z",
+          "target": 6959136,
+          "addend": 0,
+          "resolved": 4294704246
+        }
+      ],
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
+      "source": "rebuild/src/terrain.cpp",
+      "population": "rebuild-terrain",
+      "source_order": 7221616,
       "source_quality_family": "rebuild"
     },
     {
@@ -1652,7 +1806,7 @@
           "resolved": 11272028
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7222224,
@@ -1959,7 +2113,7 @@
           "resolved": 11272028
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7222816,
@@ -2026,7 +2180,7 @@
           "resolved": 4293293873
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7223264,
@@ -2077,7 +2231,7 @@
           "resolved": 4293281717
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7223376,
@@ -2128,7 +2282,7 @@
           "resolved": 4293281557
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7223536,
@@ -2235,7 +2389,7 @@
           "resolved": 4292588399
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7223696,
@@ -2342,7 +2496,7 @@
           "resolved": 4292588031
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7224128,
@@ -2393,7 +2547,7 @@
           "resolved": 4292402039
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7224496,
@@ -2468,7 +2622,7 @@
           "resolved": 4292077288
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7224720,
@@ -2503,7 +2657,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7224976,
@@ -2618,7 +2772,7 @@
           "resolved": 4292430213
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7225104,
@@ -2653,7 +2807,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7225552,
@@ -2824,7 +2978,7 @@
           "resolved": 4294234910
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7225632,
@@ -2955,7 +3109,7 @@
           "resolved": 4294963316
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7225952,
@@ -3054,7 +3208,7 @@
           "resolved": 10750288
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7226240,
@@ -3161,7 +3315,7 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7226416,
@@ -3492,7 +3646,7 @@
           "resolved": 4294685741
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7226736,
@@ -3527,7 +3681,7 @@
           "resolved": 4292000172
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7227136,
@@ -3610,7 +3764,7 @@
           "resolved": 4292540320
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7227168,
@@ -3645,7 +3799,7 @@
           "resolved": 4293850141
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7227296,
@@ -3768,7 +3922,7 @@
           "resolved": 4293277477
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7227344,
@@ -3794,7 +3948,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7227648,
@@ -3925,7 +4079,7 @@
           "resolved": 11273052
         }
       ],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7227664,
@@ -3951,7 +4105,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7228144,
@@ -3977,7 +4131,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "c301339cec0da476a974bf34e9fbbdea13a5ebef30e36d35c909c998b358156d",
+      "source_sha256": "2409d22b98abac736d580ab209eb1d6c5ec2603cef9eed4377fd26b09c226892",
       "source": "rebuild/src/terrain.cpp",
       "population": "rebuild-terrain",
       "source_order": 7228160,
