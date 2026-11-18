@@ -47,6 +47,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+extern Rect TacticalRect;
+extern Rect VisibleRect;
+extern Rect * DAT_00B0FC58;	// the command bar's area (FUN_0072FC60)
+extern bool DAT_00B0FC0C;	// the command bar laid out
+class ShapeSet;
+extern ShapeSet const * DAT_00B0FA3C;	// the command bar's background
+extern ShapeSet const * DAT_00B0FA90;
+extern bool DAT_00884D2E;
+
 namespace {
 
 struct Order { int frame; char text[64]; };
@@ -180,6 +189,15 @@ int Run_Order(int frame, char const * text)
 			++count;
 		}
 		return(count);
+	}
+	if (!strcmp(word[0], "rects")) {
+		Rect bar = DAT_00B0FC58 != NULL ? *DAT_00B0FC58 : Rect(0, 0, 0, 0);
+		fprintf(stderr, "harness-rects tactical %d,%d %dx%d visible %dx%d commandbar %d,%d %dx%d (%s) composite %dx%d\n",
+			TacticalRect.X, TacticalRect.Y, TacticalRect.Width, TacticalRect.Height, VisibleRect.Width, VisibleRect.Height,
+			bar.X, bar.Y, bar.Width, bar.Height, DAT_00B0FC0C ? "laid out" : "not laid out",
+			CompositeSurface ? CompositeSurface->Get_Width() : 0, CompositeSurface ? CompositeSurface->Get_Height() : 0);
+		fprintf(stderr, "harness-rects bar shapes %p %p flag %d\n", (void const *)DAT_00B0FA3C, (void const *)DAT_00B0FA90, (int)DAT_00884D2E);
+		return(1);
 	}
 	if (!strcmp(word[0], "noise") && words >= 2) {
 		noise_frames = noise_total = atoi(word[1]);
