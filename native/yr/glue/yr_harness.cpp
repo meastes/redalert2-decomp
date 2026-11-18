@@ -33,7 +33,7 @@
 //                   MISSION_MOVE event each in one frame: a group's move click; lane Y16);
 //   groups <ID>     logs `harness-groups <ID> <g>[*] ...`: the team (-1 none, 0 Team 1) of each of the player's
 //                   units of type ID in order, * when selected (lane Y15).
-//   spawn <ID> [enemy|<dx> <dy>]  a techno of type ID (a vehicle, infantry or a building) for the player, or with
+//   spawn <ID> [enemy] [<dx> <dy>]  a techno of type ID (a vehicle, infantry or a building) for the player, or with
 //                   `enemy` for the strongest house that is not the player's ally (most buildings, not the civilians), placed on the first
 //                   free cell near the player's first building (2 cells and further off, or dx,dy); logs
 //                   `harness-spawn <ID> h<house> @x,y &<addr>` (lane Y16: the stand-ins' tests);
@@ -297,8 +297,9 @@ int Run_Order(int frame, char const * text)
 	}
 	if (!strcmp(word[0], "spawn") && words >= 2) {
 		bool enemy = words >= 3 && !strcmp(word[2], "enemy");
-		bool offset = words >= 4;
-		return(Spawn(word[1], enemy, offset ? atoi(word[2]) : 0, offset ? atoi(word[3]) : 0, offset));
+		int first = enemy ? 3 : 2;		// `spawn <ID> enemy <dx> <dy>`: the enemy's, placed at the offset (lane P1)
+		bool offset = words >= first + 2;
+		return(Spawn(word[1], enemy, offset ? atoi(word[first]) : 0, offset ? atoi(word[first + 1]) : 0, offset));
 	}
 	if ((!strcmp(word[0], "fire") || !strcmp(word[0], "enter")) && words >= 3) {
 		TechnoClass * unit = First_Of(word[1], PlayerPtr);
