@@ -3064,7 +3064,8 @@
     "rebuild-reinf",
     "rebuild-srfcache",
     "rebuild-logic",
-    "rebuild-skirmish"
+    "rebuild-skirmish",
+    "rebuild-event"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3133,6 +3134,7 @@
     ["rebuild-drop", 19],
     ["rebuild-effects", 19],
     ["rebuild-enviro", 20],
+    ["rebuild-event", 29],
     ["rebuild-except", 17],
     ["rebuild-expand", 1],
     ["rebuild-facing", 12],
@@ -3679,6 +3681,7 @@
     "rebuild-drop": "683ef3b2fddf947c6d50e8fb0682dcac70f00a6d23e8d4a40d2b6e0f27a3a638",
     "rebuild-effects": "26b37a0f52397651e70caa9508f22731e2ff6023ea965ec594501de45a9d7487",
     "rebuild-enviro": "b355fde32513876ac75dd3d51f6ea087e3319f0c6b8b5bde100abd4296f3f6be",
+    "rebuild-event": "a3d6a2346de046c97517b767f8094915b75af6965fd47a1457e5e6d4f3aea35c",
     "rebuild-except": "f54c73985f7b38c2e37bb5d2b45f6ce7ea84fb11cf0b69135d80294029832a8d",
     "rebuild-expand": "4ad162e9978edc439a2013d1dbb1756a0b1df4b4a56fc27422d00ce51339177c",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",

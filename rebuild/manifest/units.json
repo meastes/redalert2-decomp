@@ -117849,5 +117849,319 @@
    }
   ],
   "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "event": {
+  "core": [
+   "004b5eb0",
+   "004b65c0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/event.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004b5c90",
+   "004b65c0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/event.cpp, without gaps; matched except ?Execute@EventClass@@QAEXXZ; ?Execute@EventClass@@QAEXXZ not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004b5c90",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5cc0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5ce0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d00",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d20",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d40",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d60",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5da0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5dd0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e00",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e30",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e40",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e60",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e80",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?Event_Sequence@@YAEXZ",
+    "main_symbol": "?Event_Sequence@@YAEXZ",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5eb0",
+    "body": 54,
+    "padding": 10,
+    "symbol": "??0EventClass@@QAE@HVSpecialClass@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HVSpecialClass@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5ef0",
+    "body": 103,
+    "padding": 9,
+    "symbol": "??0EventClass@@QAE@HEVTargetClass@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHVTargetClass@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5f60",
+    "body": 107,
+    "padding": 5,
+    "symbol": "??0EventClass@@QAE@HEABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HEABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5fd0",
+    "body": 87,
+    "padding": 9,
+    "symbol": "??0EventClass@@QAE@HE@Z",
+    "main_symbol": "??0EventClass@@QAE@HE@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6030",
+    "body": 94,
+    "padding": 2,
+    "symbol": "??0EventClass@@QAE@HEH@Z",
+    "main_symbol": "??0EventClass@@QAE@HHK@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6090",
+    "body": 120,
+    "padding": 8,
+    "symbol": "??0EventClass@@QAE@HEVTargetClass@@0@Z",
+    "main_symbol": "??0EventClass@@QAE@HHVTargetClass@@0@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6110",
+    "body": 96,
+    "padding": 0,
+    "symbol": "??0EventClass@@QAE@HW4AnimType@@W4HousesType@@ABVCoord@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHABUCoordStruct@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6170",
+    "body": 125,
+    "padding": 3,
+    "symbol": "??0EventClass@@QAE@HVTargetClass@@W4MissionType@@000@Z",
+    "main_symbol": "??0EventClass@@QAE@HVTargetClass@@E000@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b61f0",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0EventClass@@QAE@HVTargetClass@@W4MissionType@@00W4SpeedType@@W4MPHType@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HVTargetClass@@E00JJ@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6280",
+    "body": 108,
+    "padding": 4,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HH@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHHH@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b62f0",
+    "body": 127,
+    "padding": 1,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@ABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHJABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6370",
+    "body": 127,
+    "padding": 1,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHHABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b63f0",
+    "body": 128,
+    "padding": 0,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHHHABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6470",
+    "body": 113,
+    "padding": 15,
+    "symbol": "??0EventClass@@QAE@HEHABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HEHABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b64f0",
+    "body": 102,
+    "padding": 10,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@H@Z",
+    "main_symbol": "??0EventClass@@QAE@HEHH@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6560",
+    "body": 96,
+    "padding": 0,
+    "symbol": "??0EventClass@@QAE@HAAVIPXAddressClass@@C@Z",
+    "main_symbol": "??0EventClass@@QAE@HPAVIPXAddressClass@@E@Z",
+    "main_source": "src/recovered/event.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00855b88",
+   "_CELL_DIAG_SLOPE_ANGLE": "00855b70",
+   "_CELL_LEPTON_DIAG": "00855b48",
+   "_CELL_NONE": "00855b40",
+   "_CELL_SLOPE_ANGLE": "00855b58",
+   "_COORD_NONE": "00855b60",
+   "_ISO_TILE_SIZE": "007a0e28",
+   "_LEPTONS_PER_PIXEL": "00855b90",
+   "_LEVEL_LEPTON_H": "00855b98",
+   "_ONE_RAD": "007a0e30",
+   "_PIXELS_PER_LEPTON": "00855b80",
+   "_RAD_45": "00855b78",
+   "_RAD_60": "00855b50",
+   "_RAD_90": "00855b28",
+   "_RECT_NONE": "00855b30",
+   "??_C@_05CLBC@EMPTY?$AA@": "007d6888",
+   "??_C@_07JOHN@POWERON?$AA@": "007d6880",
+   "??_C@_08FHI@POWEROFF?$AA@": "007d6874",
+   "??_C@_04JLFG@ALLY?$AA@": "007d686c",
+   "??_C@_0M@MOCK@MEGAMISSION?$AA@": "007d6860",
+   "??_C@_0O@EMLO@MEGAMISSION_F?$AA@": "007d6850",
+   "??_C@_04HGOH@IDLE?$AA@": "007d6848",
+   "??_C@_07IHFJ@SCATTER?$AA@": "007d6840",
+   "??_C@_08NPPB@DESTRUCT?$AA@": "007d6834",
+   "??_C@_06MHLH@DEPLOY?$AA@": "007d682c"
+  },
+  "partial_ok": true,
+  "holder": "codex2",
+  "parked_rows": [
+   {
+    "entry": "004b5e80",
+    "symbol": "?Event_Sequence@@YAEXZ",
+    "body": 45,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Event_Sequence needs shared declarations for frame/sequence globals; Execute lacks independent main row and shared planning/house/spawn API closure; draft guarded, no credit"
+   }
+  ],
+  "note": "Event_Sequence needs shared declarations for frame/sequence globals; Execute lacks independent main row and shared planning/house/spawn API closure; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }
