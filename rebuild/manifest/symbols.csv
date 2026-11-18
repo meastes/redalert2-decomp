@@ -115,6 +115,7 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@PAVMultiplayerGameMode@@@@UAEPAXI@Z,0x005B97F0,slot +00 of ??_7?$DynamicVectorClass@PAVMultiplayerGameMode@@@@6B@ at 007a7178; main row ??_G?$DynamicVectorClass@PAVMultiplayerGameMode@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVMultiplayerTeam@@@@UAEPAXI@Z,0x005B9750,slot +00 of ??_7?$DynamicVectorClass@PAVMultiplayerTeam@@@@6B@ at 007a7270; main row ??_G?$DynamicVectorClass@PAVMultiplayerTeam@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVObjectClass@@@@UAEPAXI@Z,0x0047D090,slot +04 of ??_7?$DynamicVectorClass@PAVObjectClass@@@@6B@ at 0079db78; main row ??_G?$DynamicVectorClass@PAVObjectClass@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAVParasiteClass@@@@UAEPAXI@Z,0x00608200,slot +04 of ??_7?$DynamicVectorClass@PAVParasiteClass@@@@6B@ at 007a7c28; main row ??_G?$DynamicVectorClass@PAVParasiteClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVParticleClass@@@@UAEPAXI@Z,0x004DBF60,slot +04 of ??_7?$DynamicVectorClass@PAVParticleClass@@@@6B@ at 007a22a0; main row ?get@Leaf_4dbf60@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z,0x00674A50,slot +00 of ??_7?$DynamicVectorClass@PAVPhoneEntryClass@@@@6B@ at 007a9564; main row ??_G?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVPlanningBranchClass@@@@UAEPAXI@Z,0x0061BB00,slot +04 of ??_7?$DynamicVectorClass@PAVPlanningBranchClass@@@@6B@ at 007a8298; main row ??_G?$DynamicVectorClass@PAVPlanningBranchClass@@@@UAEPAXI@Z
@@ -202,6 +203,7 @@ symbol,address,evidence
 ??_E?$VectorClass@PAVMultiplayerGameMode@@@@UAEPAXI@Z,0x005B97A0,slot +00 of ??_7?$VectorClass@PAVMultiplayerGameMode@@@@6B@ at 007a7198; main row ??_G?$VectorClass@PAVMultiplayerGameMode@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVMultiplayerTeam@@@@UAEPAXI@Z,0x005B9700,slot +00 of ??_7?$VectorClass@PAVMultiplayerTeam@@@@6B@ at 007a7290; main row ??_G?$VectorClass@PAVMultiplayerTeam@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVObjectClass@@@@UAEPAXI@Z,0x0040CE20,slot +04 of ??_7?$VectorClass@PAVObjectClass@@@@6B@ at 0079a918; main row ?get@Leaf_40ce20@@QAEPAXI@Z
+??_E?$VectorClass@PAVParasiteClass@@@@UAEPAXI@Z,0x006081B0,slot +04 of ??_7?$VectorClass@PAVParasiteClass@@@@6B@ at 007a7c48; main row ??_G?$VectorClass@PAVParasiteClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVParticleClass@@@@UAEPAXI@Z,0x004DBF10,slot +04 of ??_7?$VectorClass@PAVParticleClass@@@@6B@ at 007a22c0; main row ?get@Leaf_4dbf10@@QAEPAXI@Z
 ??_E?$VectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z,0x00674A00,slot +00 of ??_7?$VectorClass@PAVPhoneEntryClass@@@@6B@ at 007a9604; main row ??_G?$VectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVPlanningBranchClass@@@@UAEPAXI@Z,0x0061BAB0,slot +04 of ??_7?$VectorClass@PAVPlanningBranchClass@@@@6B@ at 007a82f8; main row ??_G?$VectorClass@PAVPlanningBranchClass@@@@UAEPAXI@Z
@@ -313,6 +315,7 @@ symbol,address,evidence
 ??_ENullModemConnClass@@UAEPAXI@Z,0x005CDCD0,slot +04 of ??_7NullModemConnClass@@6B@ at 007a73c4; main row ??_GNullModemConnClass@@UAEPAXI@Z
 ??_EPKPipe@@UAEPAXI@Z,0x0060FDD0,slot +04 of ??_7PKPipe@@6B@ at 007a8180; main row ??_GPKPipe@@UAEPAXI@Z
 ??_EPKStraw@@UAEPAXI@Z,0x00610150,slot +04 of ??_7PKStraw@@6B@ at 007a81b4; main row ??_GPKStraw@@UAEPAXI@Z
+??_EParasiteClass@@UAEPAXI@Z,0x00607DF0,slot +24 of ??_7ParasiteClass@@6BIPersistStream@@@ at 007a7c94; main row ??_GParasiteClass@@UAEPAXI@Z
 ??_EParticleClass@@UAEPAXI@Z,0x0060A7E0,slot +24 of ??_7ParticleClass@@6BIPersistStream@@@ at 007a7d58; main row ??_GParticleClass@@UAEPAXI@Z
 ??_EParticleSystemClass@@UAEPAXI@Z,0x0060D030,slot +24 of ??_7ParticleSystemClass@@6BIPersistStream@@@ at 007a7f88; main row ??_GParticleSystemClass@@UAEPAXI@Z
 ??_EPipe@@UAEPAXI@Z,0x0049EDB0,slot +04 of ??_7Pipe@@6B@ at 0079ea1c; main row ??_GPipe@@UAEPAXI@Z
@@ -1520,3 +1523,4 @@ symbol,address,evidence
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
+??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,0x0040B230,Original SubzoneConnectionStruct VectorClass vtable destructor at0079a76c points0040b230; alias of landed ??_E; frozen population-12 body73 padding7 exact. Avoid unrelated unsigned-short vector row0042b470 collision.
