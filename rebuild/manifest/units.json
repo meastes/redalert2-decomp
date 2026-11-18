@@ -11112,7 +11112,11 @@
    "_?$S142@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4EA": "00a40de4",
    "_?GameConnectionQualityNames@?1??Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4PAPBDA": "007d9bb4",
    "_?LatencyTimer@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": "00a40de8",
-   "_?SpeedTimer@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": "00a40dd8"
+   "_?SpeedTimer@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": "00a40dd8",
+   "??_C@_0BF@MEIE@TXT_WORST_CONNECTION?$AA@": "007d9c00",
+   "??_C@_0BE@KIHO@TXT_POOR_CONNECTION?$AA@": "007d9bec",
+   "??_C@_0BE@HNMN@TXT_GOOD_CONNECTION?$AA@": "007d9bd8",
+   "??_C@_0BE@PBGL@TXT_BEST_CONNECTION?$AA@": "007d9bc4"
   },
   "partial_ok": true
  },
