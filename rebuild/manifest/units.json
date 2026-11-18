@@ -43402,7 +43402,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0059ede0",
    "0059ffe0"
@@ -43701,9 +43701,22 @@
    "_RAD_60": "00a70f48",
    "_RAD_90": "00a70f20",
    "_RECT_NONE": "00a70f28",
-   "_$S209": "00a70f18"
+   "_$S209": "00a70f18",
+   "?One_Time@MouseClass@@UAEXXZ": "0059f4f0",
+   "?Init_Clear@MouseClass@@UAEXXZ": "0059f510",
+   "?AI@MouseClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": "0059f390",
+   "?Set_Default_Mouse@MouseClass@@UAEXW4MouseType@@_N@Z": "0059f060",
+   "?Override_Mouse_Shape@MouseClass@@UAE_NW4MouseType@@_N@Z": "0059f250",
+   "?Revert_Mouse_Shape@MouseClass@@UAEXXZ": "0059f080",
+   "?Mouse_Small@MouseClass@@UAEX_N@Z": "0059f090",
+   "?Load@MouseClass@@UAEJPAUIStream@@@Z": "0059f530",
+   "?Save@MouseClass@@UAEJPAUIStream@@@Z": "0059fc80",
+   "??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ": "00401bd0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "kept_copies": {
+   "??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ": "kept copy: 931 byte-identical copies in the image (first 00401bd0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first"
+  }
  },
  "worlddom": {
   "core": [
