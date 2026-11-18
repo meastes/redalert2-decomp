@@ -580,7 +580,7 @@ void ParticleSystemClass::Smoke_AI(void)
 /// accompanying laser beam if the type calls for one. After that the system merely
 /// ages its particles until the last of them has faded.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 311 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 23 bytes differ (the particle position sum adds the interpolated point first in the original)
 void ParticleSystemClass::Railgun_AI(void)
 {
 	int i;
@@ -635,7 +635,7 @@ void ParticleSystemClass::Railgun_AI(void)
 				double cosine = fastmath::cos(angle);
 				Vector3 spiral(0.0f, cosine, sine);
 				spiral = mat * spiral;
-				Vector3 scaled = spiral * Class->SpiralRadius; // RA2: the radius is used as it is
+				Vector3 scaled = Class->SpiralRadius * spiral; // RA2: the radius is used as it is
 				Vector3 tmp = Vector3(Random_Double(-0.5, 0.5) * Class->PositionPerturbationCoefficient, Random_Double(-0.5, 0.5) * Class->PositionPerturbationCoefficient, Random_Double(-0.5, 0.5) * Class->PositionPerturbationCoefficient);
 
 				scaled += tmp;
