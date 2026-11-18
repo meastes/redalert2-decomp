@@ -44110,7 +44110,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00411400",
    "00412370"
@@ -44250,9 +44250,7 @@
   "references": {
    "_RECT_NONE": "00839d60"
   },
-  "partial_ok": true,
-  "held_reason": "owner",
-  "held_note": "rows 14/14 exact (geozero.h replaced by rect.h; one RECT_NONE initializer as in the original); left: TibSun's _restore_primary and _restore_format, which no RA2 code refers to. The unit's bss gaps 0x839D70-0x839D84 (20 bytes) and 0x839D8C-0x839D90 (4) fit them (WAVEFORMATEX only in the first), so placing them is the unplaced-unreferenced case (owner decision each use) or deleting them is a source ruling: listed for the owner"
+  "partial_ok": true
  },
  "winfix": {
   "core": [
@@ -84757,8 +84755,8 @@
    "__real@8@3ff9ccccccccccccd000": "0079d2e8"
   },
   "partial_ok": true,
-  "held_reason": "tooling",
-  "held_note": "whole-file build: Unaccounted emitted code section bytes on all 69 rows; every exact row's section equals body+padding and every bound other function compares exact at its address, so the uncovered section is one the audit maps neither as a row nor as kept elsewhere (to find with the build's kept intermediates)",
+  "held_reason": "mismatch",
+  "held_note": "not tooling: the uncovered section is _$E230 (0x454EF0, OccupyLists' dynamic initializer, 4,389 bytes), which differs (842 bytes) and an initializer cannot be guarded. Ours stops inlining one Cell expansion early: at BSIZE row 18's tail it calls the vector constructor iterator for Cell() and constructs from 0x84F6D4 out of line, where the original zero-fills with rep stosd and inlines one more Cell(x,y). Cell(void) without its base initializer changes nothing. VC6 inline-budget calibration of a 4 KB initializer; 4 other rows parked",
   "build_refused": {
    "source_sha256": "52739bd85375745ab5f73e64a48602b5f3d6a7ffee8da0773f83338a01862410",
    "reason": "Unaccounted emitted code section bytes"
@@ -135615,7 +135613,7 @@
  "ownrdraw": {
   "core": [
    "005de880",
-   "005f4ba0"
+   "00602a60"
   ],
   "symbol_overrides": {},
   "source": "rebuild/src/ownrdraw.cpp",
@@ -135630,7 +135628,7 @@
   "status": "pending",
   "range": [
    "005de660",
-   "005f4ba0"
+   "00602a60"
   ],
   "mischa85": "tibsun: functions compiled from src/ownrdraw.cpp, without gaps; matched except ?Is_Tested_Control@@YI_NIPAUHWND__@@@Z and ?Enable_Animated_Control@OwnerDraw@@YGHPAUHWND__@@J@Z and ?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z and ?Adjust_Control_Position@OwnerDraw@@YIXPAUHWND__@@@Z and ?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Restore_Child@OwnerDraw@@YGHPAUHWND__@@J@Z and ?Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Owner_Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and _$E104 and ?New_Edit_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Static_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z; six placed by the gap; ?Adjust_Control_Position@OwnerDraw@@YIXPAUHWND__@@@Z and ?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Enable_Animated_Control@OwnerDraw@@YGHPAUHWND__@@J@Z and ?Init_Control_Animation@OwnerDraw@@YGHPAUHWND__@@J@Z and ?Is_Tested_Control@@YI_NIPAUHWND__@@@Z and ?New_Edit_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Owner_Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Restore_Child@OwnerDraw@@YGHPAUHWND__@@J@Z and ?Static_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z and ?Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z placed at their function starts; ?Scroll_Bar_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z not placed; ?Progress_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z not placed; ?Trackbar_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z not placed; ?Group_Box_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z not placed; ?Hotkey_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z not placed; ?Hotkey_Text@OwnerDraw@@YIXGPAG@Z not placed; ?Init_Color_Masks@OwnerDraw@@YIXXZ not placed; ?Load_Dialog_Images@OwnerDraw@@YIXXZ not placed; ?Draw_Edge_Glow@OwnerDraw@@YI_NPAVSurface@@ABVPoint2D@@1HH@Z not placed; ?Draw_Edge_Glows@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HHHHHH@Z not placed; ?Draw_Arrow@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HH_N@Z not placed; ?Color_To_Pixel@OwnerDraw@@YIHK@Z not placed; ?Pixel_To_Color@OwnerDraw@@YIKG@Z not placed; ?Draw_Frame@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HH@Z not placed; ?Draw_Button_Frame@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@H@Z not placed; ?Draw_Text_In_Rect@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KH@Z not placed; ?Draw_Text_In_Rect_Ex@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KHHHHH@Z not placed; ?Glow_Factor@OwnerDraw@@YIMH@Z not placed; ?OD_Draw_Text@@YIHIPAVBitFont@@ABV?$TRect@H@@PBGHHHPAVSurface@@H@Z not placed; ?Dialog_On_WM_DRAWITEM@@YIXJ@Z not placed; ?Draw_Dimmed_Back@OwnerDraw@@YIXABV?$TRect@H@@PAUHWND__@@H@Z not placed; ?Draw_Progress_Fill@OwnerDraw@@YIXABV?$TRect@H@@PAVSurface@@HH@Z not placed; ?Shade_Edges@OwnerDraw@@YIXABV?$TRect@H@@AAVSurface@@HH@Z not placed; ?Blend_Rect@@YIXPAV?$TRect@H@@PAVSurface@@HH@Z not placed; ?Draw_Bits@OwnerDraw@@YIXPBV?$TRect@H@@PAVSurface@@@Z not placed; ?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z not placed; ?Free_Control_Surface@OwnerDraw@@YIXI@Z not placed; ?Redraw_Window@@YGHPAUHWND__@@PAUtagRECT@@@Z not placed; ?Add_Window@OwnerDraw@@YGHPAUHWND__@@PAVWindowList@1@@Z not placed; ?Release_Mouse_For_Dialog@OwnerDraw@@YIHXZ not placed; ?Capture_Mouse_After_Dialog@OwnerDraw@@YIHXZ not placed; ?Begin_Dialog@OwnerDraw@@YIPAUHWND__@@HP6GHPAU2@IIJ@ZJ@Z not placed; ?End_Dialog@OwnerDraw@@YIXPAUHWND__@@@Z not placed; ?Display_Dialog@OwnerDraw@@YIXPAUHWND__@@@Z not placed; ?Show_Dialog@@YIXPAUHWND__@@H@Z not placed; ?Default_Dialog_Proc@OwnerDraw@@YIHPAUHWND__@@IIJ@Z not placed; ?Dialog_Message_Handler@OwnerDraw@@YI_NXZ not placed; ?Move_Window@@YIXPAUHWND__@@HH@Z not placed; ?Custom_Message_Box@OwnerDraw@@YIPAUHWND__@@PBG0PA_N@Z not placed; ?Cancel_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z not placed; ??0WinData@OwnerDraw@@QAE@XZ not placed; ?Set_Custom_Message_Box_Text@OwnerDraw@@YIXPAUHWND__@@PBG@Z not placed; ?Set_Text@WinData@OwnerDraw@@QAEXPBD@Z not placed; ?Copy@WinData@OwnerDraw@@QAEAAU12@ABU12@@Z not placed; ?Clear_ComboBox@@YIHPAUHWND__@@@Z not placed; ?Draw_Edit_Text@OwnerDraw@@YIXPAVSurface@@AAV?$TRect@H@@PBGHPAVBitFont@@IPAHHHHH@Z not placed; ?Prompt_Dialog@@YI_NPBG@Z not placed; ?Choice_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z not placed; ?Clear_List_Box@@YIHPAUHWND__@@@Z not placed; ?Get_Control_Text@@YIJPAUHWND__@@AAVWstring@@@Z not placed; ?Get_Control_Wide_Text@@YIJPAUHWND__@@AAVWideWstring@@@Z not placed; ?Get_List_Item_Text@@YIJPAUHWND__@@IAAVWstring@@@Z not placed; ?Get_List_Item_Wide_Text@@YIJPAUHWND__@@IAAVWideWstring@@@Z not placed; ?Get_Combo_Item_Text@@YIJPAUHWND__@@IAAVWstring@@@Z not placed; ?Get_Combo_Item_Wide_Text@@YIJPAUHWND__@@IAAVWideWstring@@@Z not placed; ??0DialogControl@OwnerDraw@@QAE@XZ not placed; ?Controlled_Dialog@OwnerDraw@@YIHHP6GHPAUHWND__@@IIJ@ZPAVDialogControl@1@@Z not placed; ?Control_Test@OwnerDraw@@YI_NPAUHWND__@@@Z not placed; ?Set_Wide_Text@WinData@OwnerDraw@@QAEXPBG@Z not placed; ?Add_Node@NodeList@@QAEPAUTextNode@@H@Z not placed",
   "main_options": [
@@ -136723,7 +136721,7 @@
     "entry": "005edd30",
     "body": 548,
     "padding": 12,
-    "symbol": "?unknown_restore_child_5edd30@OwnerDraw@@YGHPAUHWND__@@J@Z",
+    "symbol": "?Restore_Child@OwnerDraw@@YGHPAUHWND__@@J@Z",
     "main_symbol": "?unknown_restore_child_5edd30@OwnerDraw@@YGHPAUHWND__@@J@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -136832,6 +136830,814 @@
     "symbol": "?Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_button_proc_5f42d0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005f9fb0",
+    "body": 4152,
+    "padding": 8,
+    "symbol": "?unknown_scroll_bar_proc_5f9fb0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_scroll_bar_proc_5f9fb0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005faff0",
+    "body": 638,
+    "padding": 2,
+    "symbol": "?unknown_progress_proc_5faff0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_progress_proc_5faff0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fb270",
+    "body": 3489,
+    "padding": 15,
+    "symbol": "?Trackbar_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_trackbar_proc_5fb270@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fc020",
+    "body": 775,
+    "padding": 9,
+    "symbol": "?Group_Box_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_group_box_proc_5fc020@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fc330",
+    "body": 716,
+    "padding": 4,
+    "symbol": "?unknown_hotkey_proc_5fc330@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_hotkey_proc_5fc330@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fc600",
+    "body": 535,
+    "padding": 9,
+    "symbol": "?Get_Keyboard_Key_String@OwnerDraw@@YIXGPAG@Z",
+    "main_symbol": "?GetKeyboardKeyString@OwnerDraw@@YIXGPAG@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fc820",
+    "body": 118,
+    "padding": 10,
+    "symbol": "?unknown_5fc820@OwnerDraw@@YAXXZ",
+    "main_symbol": "?unknown_5fc820@OwnerDraw@@YAXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fc8a0",
+    "body": 2544,
+    "padding": 0,
+    "symbol": "?Load_Dialog_Images@OwnerDraw@@YIXXZ",
+    "main_symbol": "?Load_Dialog_Images_5fc8a0@OwnerDraw@@YIXXZ",
+    "main_source": "src/recovered/ownrdraw/OwnerDraw_Load_Dialog_Images.cpp"
+   },
+   {
+    "entry": "005fd290",
+    "body": 1397,
+    "padding": 11,
+    "symbol": "?unknown_draw_edge_glow_5fd290@OwnerDraw@@YI_NPAVSurface@@ABUPoint2D@@1HH@Z",
+    "main_symbol": "?unknown_draw_edge_glow_5fd290@OwnerDraw@@YI_NPAVSurface@@ABUPoint2D@@1HH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fd810",
+    "body": 336,
+    "padding": 0,
+    "symbol": "?unknown_draw_edge_glows_5fd810@OwnerDraw@@YIXPAVSurface@@ABVRect@@HHHHHH@Z",
+    "main_symbol": "?unknown_draw_edge_glows_5fd810@OwnerDraw@@YIXPAVSurface@@ABVRect@@HHHHHH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fd960",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?unknown_draw_arrow_5fd960@OwnerDraw@@YIXPAVSurface@@ABVRect@@HH_N@Z",
+    "main_symbol": "?unknown_draw_arrow_5fd960@OwnerDraw@@YIXPAVSurface@@ABVRect@@HH_N@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fda40",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?unknown_5fda40@OwnerDraw@@YIHK@Z",
+    "main_symbol": "?unknown_5fda40@OwnerDraw@@YIHK@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fdaa0",
+    "body": 121,
+    "padding": 7,
+    "symbol": "?unknown_5fdaa0@OwnerDraw@@YIKG@Z",
+    "main_symbol": "?unknown_5fdaa0@OwnerDraw@@YIKG@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fdb20",
+    "body": 398,
+    "padding": 2,
+    "symbol": "?Draw_Frame@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HH@Z",
+    "main_symbol": "?unknown_5fdb20@OwnerDraw@@YIXPAVSurface@@ABVRect@@HH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fdcb0",
+    "body": 646,
+    "padding": 10,
+    "symbol": "?unknown_draw_button_frame_5fdcb0@OwnerDraw@@YIXPAVSurface@@ABVRect@@H@Z",
+    "main_symbol": "?unknown_draw_button_frame_5fdcb0@OwnerDraw@@YIXPAVSurface@@ABVRect@@H@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fdf40",
+    "body": 223,
+    "padding": 1,
+    "symbol": "?unknown_draw_text_5fdf40@OwnerDraw@@YIHPAVSurface@@PBGPAURECT@@PAVBitFontClass@@KH@Z",
+    "main_symbol": "?unknown_draw_text_5fdf40@OwnerDraw@@YIHPAVSurface@@PBGPAURECT@@PAVBitFontClass@@KH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe020",
+    "body": 272,
+    "padding": 0,
+    "symbol": "?Draw_Text_In_Rect_Ex@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KHHHHH@Z",
+    "main_symbol": "?unknown_draw_text_5fe020@OwnerDraw@@YIHPAVSurface@@PBGPAURECT@@PAVBitFontClass@@KHHHHH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe130",
+    "body": 126,
+    "padding": 2,
+    "symbol": "?unknown_5fe130@OwnerDraw@@YIMH@Z",
+    "main_symbol": "?unknown_5fe130@OwnerDraw@@YIMH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe1b0",
+    "body": 453,
+    "padding": 11,
+    "symbol": "?OD_Draw_Text@@YIHIPAVBitFont@@ABV?$TRect@H@@PBGHHHPAVSurface@@H@Z",
+    "main_symbol": "?unknown_text_draw_005fe1b0@@YIHIPAVBitFontClass@@ABVRect@@PBGHHHPAVSurface@@H@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe380",
+    "body": 266,
+    "padding": 6,
+    "symbol": "?Dialog_On_WM_DRAWITEM@@YIXJ@Z",
+    "main_symbol": "?Unknown_005FE380@@YIXJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe490",
+    "body": 806,
+    "padding": 10,
+    "symbol": "?Draw_Dimmed_Back@OwnerDraw@@YIXABV?$TRect@H@@PAUHWND__@@H@Z",
+    "main_symbol": "?unknown_draw_dimmed_back_5fe490@OwnerDraw@@YIXABVRect@@PAUHWND__@@H@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe7c0",
+    "body": 489,
+    "padding": 7,
+    "symbol": "?unknown_5fe7c0@OwnerDraw@@YIXABVRect@@PAVSurface@@HH@Z",
+    "main_symbol": "?unknown_5fe7c0@OwnerDraw@@YIXABVRect@@PAVSurface@@HH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fe9b0",
+    "body": 420,
+    "padding": 12,
+    "symbol": "?Shade_Edges@OwnerDraw@@YIXABV?$TRect@H@@AAVSurface@@HH@Z",
+    "main_symbol": "?unknown_5fe9b0@OwnerDraw@@YIXABVRect@@AAVSurface@@HH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005feb60",
+    "body": 425,
+    "padding": 7,
+    "symbol": "?Blend_Rect@@YIXPAV?$TRect@H@@PAVSurface@@HH@Z",
+    "main_symbol": "?Unknown_005feb60@@YIXPAVRect@@PAVSurface@@HH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fed10",
+    "body": 341,
+    "padding": 11,
+    "symbol": "?unknown_draw_bits_5fed10@OwnerDraw@@YIXPBVRect@@PAVSurface@@@Z",
+    "main_symbol": "?unknown_draw_bits_5fed10@OwnerDraw@@YIXPBVRect@@PAVSurface@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005fee70",
+    "body": 1281,
+    "padding": 15,
+    "symbol": "?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z",
+    "main_symbol": "?unknown_draw_dialog_back_5fee70@OwnerDraw@@YIXPAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff380",
+    "body": 119,
+    "padding": 9,
+    "symbol": "?On_WM_NCDESTROY@@YIXPAUHWND__@@@Z",
+    "main_symbol": "?unknown_5ff380@OwnerDraw@@YIXI@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff400",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?Redraw_Window_005ff400@seed_005ff400@@YGIPAXPAUtagRECT@@@Z",
+    "main_symbol": "?Redraw_Window_005ff400@seed_005ff400@@YGIPAXPAUtagRECT@@@Z",
+    "main_source": "src/recovered/ownrdraw/Redraw_Window.cpp"
+   },
+   {
+    "entry": "005ff430",
+    "body": 365,
+    "padding": 3,
+    "symbol": "?unknown_add_window_5ff430@OwnerDraw@@YGHPAUHWND__@@PAVUnknownWindowList@1@@Z",
+    "main_symbol": "?unknown_add_window_5ff430@OwnerDraw@@YGHPAUHWND__@@PAVUnknownWindowList@1@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff5a0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?unknown_5ff5a0@OwnerDraw@@YAHXZ",
+    "main_symbol": "?unknown_5ff5a0@OwnerDraw@@YAHXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff5d0",
+    "body": 55,
+    "padding": 9,
+    "symbol": "?unknown_5ff5d0@OwnerDraw@@YAHXZ",
+    "main_symbol": "?unknown_5ff5d0@OwnerDraw@@YAHXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff610",
+    "body": 193,
+    "padding": 15,
+    "symbol": "?Begin_Dialog@OwnerDraw@@YIPAUHWND__@@HP6GHPAU2@IIJ@ZJ@Z",
+    "main_symbol": "?OwnerDraw_Begin_Dialog@@YIPAUHWND__@@HP6GHPAU1@IIJ@ZH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff6e0",
+    "body": 224,
+    "padding": 0,
+    "symbol": "?End_Dialog@OwnerDraw@@YIXPAUHWND__@@@Z",
+    "main_symbol": "?OwnerDraw_End_Dialog@@YIXPAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff7c0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?Display_Dialog@OwnerDraw@@YIXPAUHWND__@@@Z",
+    "main_symbol": "?Display_Dialog@@YIXPAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ff7e0",
+    "body": 796,
+    "padding": 4,
+    "symbol": "?Show_Dialog@@YIXPAUHWND__@@H@Z",
+    "main_symbol": "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006000d0",
+    "body": 66,
+    "padding": 14,
+    "symbol": "?Dialog_Message_Handler@OwnerDraw@@YI_NXZ",
+    "main_symbol": "?OwnerDraw_Dialog_Message_Handler@@YA_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600120",
+    "body": 186,
+    "padding": 6,
+    "symbol": "?unknown_move_window_600120@@YIXPAUHWND__@@HH@Z",
+    "main_symbol": "?unknown_move_window_600120@@YIXPAUHWND__@@HH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006001e0",
+    "body": 128,
+    "padding": 0,
+    "symbol": "?Custom_Message_Box@OwnerDraw@@YIPAUHWND__@@PBG0PA_N@Z",
+    "main_symbol": "?Custom_Message_Box@@YIPAUHWND__@@PBG0PA_N@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600260",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?unknown_cancel_dialog_proc_600260@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_cancel_dialog_proc_600260@@YGHPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006002c0",
+    "body": 43,
+    "padding": 5,
+    "symbol": "?Set_Custom_Message_Box_Text@OwnerDraw@@YIXPAUHWND__@@PBG@Z",
+    "main_symbol": "?unknown_set_dialog_item_5b0@@YIXPAUHWND__@@J@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_set_dialog_item_5b0.cpp"
+   },
+   {
+    "entry": "006002f0",
+    "body": 81,
+    "padding": 15,
+    "symbol": "??0WinData@OwnerDraw@@QAE@XZ",
+    "main_symbol": "??0WinData@OwnerDraw@@QAE@XZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600350",
+    "body": 115,
+    "padding": 13,
+    "symbol": "??1WinData@OwnerDraw@@QAE@XZ",
+    "main_symbol": "?Release_00600350@UnknownListOwner_00600350@@QAEXXZ",
+    "main_source": "src/recovered/awaiting_join/nested_class_members/UnknownListOwner_Release_00600350.cpp"
+   },
+   {
+    "entry": "006003d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?unknown_add_node@NodeList@@QAEPAUTextNode@@H@Z",
+    "main_symbol": "?unknown_add_node@NodeList@@QAEPAUTextNode@@H@Z",
+    "main_source": "src/recovered/ownrdraw/NodeList_unknown_add_node.cpp"
+   },
+   {
+    "entry": "00600410",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?Remove_Node@NodeList@@QAEXPAUTextNode@@@Z",
+    "main_symbol": "?Remove_Node@NodeList@@QAEXPAUTextNode@@@Z",
+    "main_source": "src/recovered/ownrdraw/NodeList_Remove_Node.cpp"
+   },
+   {
+    "entry": "00600460",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?Copy_List@WinData@OwnerDraw@@QAEXPBUTextNode@@@Z",
+    "main_symbol": "?Copy_List_600460@WinData@OwnerDraw@@QAEXPBUTextNode@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600510",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Set_Wide_Text@WinData@OwnerDraw@@QAEXPBG@Z",
+    "main_symbol": "?Set_Wide_Text_00600510@Owner_00600510@seed_00600510@@QAEXPAF@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600560",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?Set_Text_600560@WinData@OwnerDraw@@QAEXPBD@Z",
+    "main_symbol": "?Set_Text_600560@WinData@OwnerDraw@@QAEXPBD@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006005c0",
+    "body": 277,
+    "padding": 11,
+    "symbol": "??4WinData@OwnerDraw@@QAEAAU01@ABU01@@Z",
+    "main_symbol": "??4WinData@OwnerDraw@@QAEAAU01@ABU01@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006006e0",
+    "body": 257,
+    "padding": 15,
+    "symbol": "?unknown_copy_6006e0@WinData@OwnerDraw@@QAEAAU12@ABU12@@Z",
+    "main_symbol": "?unknown_copy_6006e0@WinData@OwnerDraw@@QAEAAU12@ABU12@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006007f0",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?Clear_ComboBox@@YIHPAUHWND__@@@Z",
+    "main_symbol": "?unknown_clear_combo@@YIHPAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_clear_combo.cpp"
+   },
+   {
+    "entry": "00600830",
+    "body": 1094,
+    "padding": 10,
+    "symbol": "?Draw_Edit_Text@OwnerDraw@@YIXPAVSurface@@AAV?$TRect@H@@PBGHPAVBitFont@@IPAHHHHH@Z",
+    "main_symbol": "?Draw_Edit_Text@OwnerDraw@@YIXPAVSurface@@AAVRect@@PBGHPAVBitFontClass@@IPAHHHHH@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600c80",
+    "body": 205,
+    "padding": 3,
+    "symbol": "?Prompt_Dialog@@YI_NPBG@Z",
+    "main_symbol": "?Prompt_Dialog@@YI_NPBG@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600d50",
+    "body": 83,
+    "padding": 13,
+    "symbol": "?unknown_choice_dialog_proc_600d50@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?unknown_choice_dialog_proc_600d50@@YGHPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00600db0",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?Clear_Listbox@@YIXPAUHWND__@@@Z",
+    "main_symbol": "?unknown_clear_listbox@@YIHPAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_clear_listbox.cpp"
+   },
+   {
+    "entry": "00600df0",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?unknown_get_window_text@@YIJPAUHWND__@@AAVWstring@@@Z",
+    "main_symbol": "?unknown_get_window_text@@YIJPAUHWND__@@AAVWstring@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_get_window_text.cpp"
+   },
+   {
+    "entry": "00600e50",
+    "body": 96,
+    "padding": 0,
+    "symbol": "?Get_Window_Wide_Text@@YIXPAUHWND__@@AAVWideWstring@@@Z",
+    "main_symbol": "?unknown_get_window_wide_text@@YIJPAUHWND__@@AAVWideString@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_get_window_wide_text.cpp"
+   },
+   {
+    "entry": "00600eb0",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?Get_Window_Item_Text@@YIXPAUHWND__@@HAAVWstring@@@Z",
+    "main_symbol": "?unknown_get_window_item_text@@YIJPAUHWND__@@IAAVWstring@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_get_window_item_text.cpp"
+   },
+   {
+    "entry": "00600f10",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?Get_List_Item_Wide_Text@@YIJPAUHWND__@@IAAVWideWstring@@@Z",
+    "main_symbol": "?unknown_get_list_item_wide_text@@YIJPAUHWND__@@IAAVWideString@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_get_list_item_wide_text.cpp"
+   },
+   {
+    "entry": "00600f70",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?unknown_get_combo_item_text@@YIJPAUHWND__@@IAAVWstring@@@Z",
+    "main_symbol": "?unknown_get_combo_item_text@@YIJPAUHWND__@@IAAVWstring@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_get_combo_item_text.cpp"
+   },
+   {
+    "entry": "00600fd0",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?unknown_get_combo_item_wide_text@@YIJPAUHWND__@@IAAVWideString@@@Z",
+    "main_symbol": "?unknown_get_combo_item_wide_text@@YIJPAUHWND__@@IAAVWideString@@@Z",
+    "main_source": "src/recovered/ownrdraw/unknown_get_combo_item_wide_text.cpp"
+   },
+   {
+    "entry": "00601030",
+    "body": 9,
+    "padding": 7,
+    "symbol": "??0DialogControl@OwnerDraw@@QAE@XZ",
+    "main_symbol": "??0DialogControl@OwnerDraw@@QAE@XZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601040",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?DialogControl_dtor_00601040@@YIXPAI@Z",
+    "main_symbol": "?DialogControl_dtor_00601040@@YIXPAI@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601050",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Unknown_Mark_Registered_00601050@OwnerDraw@@YGXIPAUHWND__@@@Z",
+    "main_symbol": "?Unknown_Mark_Registered_00601050@OwnerDraw@@YGXIPAUHWND__@@@Z",
+    "main_source": "src/recovered/classes/OwnerDraw__DialogControl/OwnerDraw_Unknown_Mark_Registered.cpp"
+   },
+   {
+    "entry": "006010c0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "??0SimpleDialogControl@OwnerDraw@@QAE@XZ",
+    "main_symbol": "??0SimpleDialogControl@OwnerDraw@@QAE@XZ",
+    "main_source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Constructor.cpp"
+   },
+   {
+    "entry": "006010e0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "??1SimpleDialogControl@OwnerDraw@@UAE@XZ",
+    "main_symbol": "??1DialogControl@OwnerDraw@@UAE@XZ",
+    "main_source": "src/recovered/classes/OwnerDraw__DialogControl/Destructor.cpp"
+   },
+   {
+    "entry": "006010f0",
+    "body": 128,
+    "padding": 0,
+    "symbol": "?Set_Window_006010f0@SimpleDialogControl@OwnerDraw@@UAEXIPAUHWND__@@@Z",
+    "main_symbol": "?Set_Window_006010f0@SimpleDialogControl@OwnerDraw@@UAEXIPAUHWND__@@@Z",
+    "main_source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Set_Window.cpp"
+   },
+   {
+    "entry": "00601170",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Is_Done@SimpleDialogControl@OwnerDraw@@UAE_NXZ",
+    "main_symbol": "?unknown_slot2@SimpleDialogControl@OwnerDraw@@UAE_NXZ",
+    "main_source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/unknown_slot2.cpp"
+   },
+   {
+    "entry": "00601180",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Get_Window@SimpleDialogControl@OwnerDraw@@UAEPAUHWND__@@XZ",
+    "main_symbol": "?Get_Window_00601180@SimpleDialogControl@OwnerDraw@@UAEPAUHWND__@@XZ",
+    "main_source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Get_Window.cpp"
+   },
+   {
+    "entry": "00601190",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?unknown_slot4@SimpleDialogControl@OwnerDraw@@UAE_NXZ",
+    "main_symbol": "?unknown_slot4@SimpleDialogControl@OwnerDraw@@UAE_NXZ",
+    "main_source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/unknown_slot4.cpp"
+   },
+   {
+    "entry": "006011a0",
+    "body": 182,
+    "padding": 10,
+    "symbol": "?Controlled_Dialog@OwnerDraw@@YIHHP6GHPAUHWND__@@IIJ@ZPAVDialogControl@1@@Z",
+    "main_symbol": "?unknown_controlled_dialog_6011a0@OwnerDraw@@YIHHP6GHPAUHWND__@@IIJ@ZPAVDialogControl@1@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601260",
+    "body": 427,
+    "padding": 5,
+    "symbol": "?unknown_control_test_601260@OwnerDraw@@YI_NPAUHWND__@@@Z",
+    "main_symbol": "?unknown_control_test_601260@OwnerDraw@@YI_NPAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601410",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?get@Leaf_601410@@QAEIXZ",
+    "main_symbol": "?get@Leaf_601410@@QAEIXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601430",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GWideWstring@@QAEPAXI@Z",
+    "main_symbol": "??_GWideString@@QAEPAXI@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601450",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??_GDialogControl@OwnerDraw@@UAEPAXI@Z",
+    "main_symbol": "??_GDialogControl@OwnerDraw@@UAEPAXI@Z",
+    "main_source": "src/recovered/classes/OwnerDraw__DialogControl/Scalar_Deleting_Destructor.cpp"
+   },
+   {
+    "entry": "00601470",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??_GSimpleDialogControl@OwnerDraw@@UAEPAXI@Z",
+    "main_symbol": "??_GSimpleDialogControl@OwnerDraw@@UAEPAXI@Z",
+    "main_source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Scalar_Deleting_Destructor.cpp"
+   },
+   {
+    "entry": "00601490",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?Clear_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAEXXZ",
+    "main_symbol": "?Clear_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006014e0",
+    "body": 546,
+    "padding": 14,
+    "symbol": "?add@?$Dictionary@IUWinData@OwnerDraw@@@@QAEDABIAAUWinData@OwnerDraw@@@Z",
+    "main_symbol": "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601710",
+    "body": 106,
+    "padding": 6,
+    "symbol": "?getPointer@?$Dictionary@IUWinData@OwnerDraw@@@@QAEDABIPAPAUWinData@OwnerDraw@@@Z",
+    "main_symbol": "?Get_Pointer@?$WolDictionary@IUWinData@OwnerDraw@@@@QBE_NABIPAPAUWinData@OwnerDraw@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601780",
+    "body": 61,
+    "padding": 3,
+    "symbol": "??0UnknownListEntry_6017c0@@QAE@ABU0@@Z",
+    "main_symbol": "??0UnknownListEntry_6017c0@@QAE@ABU0@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006017c0",
+    "body": 135,
+    "padding": 9,
+    "symbol": "?Grow_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAE_NXZ",
+    "main_symbol": "?Grow_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601850",
+    "body": 136,
+    "padding": 8,
+    "symbol": "?Shrink_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAE_NXZ",
+    "main_symbol": "?Shrink_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006018e0",
+    "body": 103,
+    "padding": 9,
+    "symbol": "?getPointer@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QAEDABQAUHWND__@@PAPAP6GJPAU2@IIJ@Z@Z",
+    "main_symbol": "?Get_Pointer@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QBE_NABQAUHWND__@@PAPAP6GJPAU2@IIJ@Z@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601950",
+    "body": 575,
+    "padding": 1,
+    "symbol": "?remove@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QAEDABQAUHWND__@@AAP6GJPAU2@IIJ@Z@Z",
+    "main_symbol": "?Remove_Entry@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QAE_NABQAUHWND__@@PAP6GJPAU2@IIJ@Z@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601b90",
+    "body": 156,
+    "padding": 4,
+    "symbol": "?expand@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEXXZ",
+    "main_symbol": "?Grow_Table@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601c30",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Key_Hash@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QBEIABQAUHWND__@@@Z",
+    "main_symbol": "?Key_Hash@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QBEIABQAUHWND__@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601c50",
+    "body": 794,
+    "padding": 6,
+    "symbol": "?remove@?$Dictionary@IUWinData@OwnerDraw@@@@QAEDABIAAUWinData@OwnerDraw@@@Z",
+    "main_symbol": "?Remove_Entry@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIPAUWinData@OwnerDraw@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00601f70",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?expand@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ",
+    "main_symbol": "?Grow_Table@?$WolDictionary@IUWinData@OwnerDraw@@@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602020",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?keyHash@?$Dictionary@IUWinData@OwnerDraw@@@@AAEIABI@Z",
+    "main_symbol": "?Key_Hash@?$WolDictionary@IUWinData@OwnerDraw@@@@QBEIABI@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602040",
+    "body": 607,
+    "padding": 1,
+    "symbol": "?Remove_Entry@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QAE_NABUUnknownPairKey@OwnerDraw@@PA_N@Z",
+    "main_symbol": "?Remove_Entry@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QAE_NABUUnknownPairKey@OwnerDraw@@PA_N@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006022a0",
+    "body": 156,
+    "padding": 4,
+    "symbol": "?Grow_Table@?$WolDictionary@UUnknownPairKey@OwnerDraw@@H@@QAEXXZ",
+    "main_symbol": "?Grow_Table@?$WolDictionary@UUnknownPairKey@OwnerDraw@@H@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602340",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Key_Hash@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QBEIABUUnknownPairKey@OwnerDraw@@@Z",
+    "main_symbol": "?Key_Hash@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QBEIABUUnknownPairKey@OwnerDraw@@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602360",
+    "body": 143,
+    "padding": 1,
+    "symbol": "?Grow_Vector@?$WolArrayList@H@@QAE_NXZ",
+    "main_symbol": "?Grow_Vector@?$WolArrayList@H@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006023f0",
+    "body": 134,
+    "padding": 10,
+    "symbol": "?Shrink_Vector@?$WolArrayList@H@@QAE_NXZ",
+    "main_symbol": "?Shrink_Vector@?$WolArrayList@H@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602480",
+    "body": 136,
+    "padding": 8,
+    "symbol": "?Shrink_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_NXZ",
+    "main_symbol": "?Shrink_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602510",
+    "body": 138,
+    "padding": 6,
+    "symbol": "?Release_00602510@UnknownListOwner_00602510@@QAEHE@Z",
+    "main_symbol": "?Release_00602510@UnknownListOwner_00602510@@QAEHE@Z",
+    "main_source": "src/recovered/awaiting_join/nested_class_members/UnknownListOwner_Release_00602510.cpp"
+   },
+   {
+    "entry": "006025a0",
+    "body": 388,
+    "padding": 12,
+    "symbol": "??0UnknownListState_6025a0@@QAE@ABU0@@Z",
+    "main_symbol": "??0UnknownListState_6025a0@@QAE@ABU0@@Z",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602730",
+    "body": 168,
+    "padding": 8,
+    "symbol": "?shrink@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEXXZ",
+    "main_symbol": "?Shrink_Table@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006027e0",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ",
+    "main_symbol": "?Shrink_Table@?$WolDictionary@IUWinData@OwnerDraw@@@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602890",
+    "body": 168,
+    "padding": 8,
+    "symbol": "?Shrink_Table@?$WolDictionary@UUnknownPairKey@OwnerDraw@@H@@QAEXXZ",
+    "main_symbol": "?Shrink_Table@?$WolDictionary@UUnknownPairKey@OwnerDraw@@H@@QAEXXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "00602940",
+    "body": 143,
+    "padding": 1,
+    "symbol": "?Grow_Vector@?$WolArrayList@PAUHWND__@@@@QAE_NXZ",
+    "main_symbol": "?Grow_Vector@?$WolArrayList@PAUHWND__@@@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "006029d0",
+    "body": 135,
+    "padding": 9,
+    "symbol": "?Grow_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_NXZ",
+    "main_symbol": "?Grow_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_NXZ",
+    "main_source": "src/recovered/ownrdraw.cpp"
    }
   ],
   "references": {
@@ -136855,8 +137661,8 @@
    "_$E163": "005dea60"
   },
   "partial_ok": true,
-  "held_reason": "tooling",
-  "held_note": "external functions compiled but not exact rows (the audit would omit them as kept copies; guard them): ?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z ?Restore_Child@Owne (the stored whole-file refusal was cleared: the catalog now refuses it first)"
+  "held_reason": "mismatch",
+  "held_note": "range widened to 0x602A60 (main files 0x5F4BA0-0x602A60 under ownrdraw.cpp, the same /O2 /GR options; mischa85's ownrdraw.cpp holds those functions as not placed): 177/248 rows, 67 rows of that tail not yet written. Blocker: _$E173 (0x5DEE00, Control_Table's atexit destructor) inlines WideWstring's scalar deleting destructor where the original calls ??_GWideWstring out of line (0x601430, this unit's own copy). Probably an effect of the missing tail; guarding Restore_Child flips Restore_Window, so no guards added"
  },
  "mpobserver": {
   "core": [
