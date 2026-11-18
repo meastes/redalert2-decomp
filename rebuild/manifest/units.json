@@ -9126,7 +9126,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b3580",
    "004b4690"
@@ -9314,7 +9314,8 @@
    "?Resize@?$VectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z": "004b43d0",
    "?Clear@?$VectorClass@PAVEgoClass@@@@UAEXXZ": "004b4480",
    "?ID@?$VectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z": "004b44b0",
-   "?ID@?$VectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z": "004b44f0"
+   "?ID@?$VectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z": "004b44f0",
+   "?CreditsText@@3PAGA": "0085311c"
   },
   "partial_ok": true
  },
@@ -10349,9 +10350,9 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
-   "00713360",
+   "00713300",
    "007135a0"
   ],
   "mischa85": "tibsun: functions compiled from src/veteran.cpp, matched, without gaps; three placed by the gap; ?Ability_From_Name@@YI?AW4AbilityType@@PBD@Z not placed; ??0VeterancyClass@@QAE@XZ not placed; ??1VeterancyClass@@QAE@XZ not placed",
@@ -10365,6 +10366,30 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "00713300",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Ability_From_Name@@YI?AW4AbilityType@@PBD@Z",
+    "main_symbol": "?unknown_upgrade_from_name@@YIHPBD@Z",
+    "main_source": "src/recovered/version/unknown_upgrade_from_name.cpp"
+   },
+   {
+    "entry": "00713340",
+    "body": 16,
+    "padding": 0,
+    "symbol": "??0VeterancyClass@@QAE@XZ",
+    "main_symbol": "??0VeterancyClass@@QAE@XZ",
+    "main_source": "src/recovered/classes/VeterancyClass/Constructor.cpp"
+   },
+   {
+    "entry": "00713350",
+    "body": 1,
+    "padding": 15,
+    "symbol": "??1VeterancyClass@@QAE@XZ",
+    "main_symbol": "??1VeterancyClass@@QAE@XZ",
+    "main_source": "src/recovered/classes/VeterancyClass/Destructor.cpp"
+   },
    {
     "entry": "00713360",
     "body": 61,
@@ -10470,7 +10495,27 @@
     "main_source": "src/recovered/veteran.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_AbilityName": "007f9978",
+   "??_C@_06IBEL@FASTER?$AA@": "007f9a64",
+   "??_C@_08PDJN@STRONGER?$AA@": "007f9a58",
+   "??_C@_09INEE@FIREPOWER?$AA@": "007f9a4c",
+   "??_C@_07IHFJ@SCATTER?$AA@": "007d6840",
+   "??_C@_05DCPP@SIGHT?$AA@": "007f9a44",
+   "??_C@_05BLNG@CLOAK?$AA@": "007f9a3c",
+   "??_C@_0P@BOKL@TIBERIUM_PROOF?$AA@": "007f9a2c",
+   "??_C@_0L@PJBM@VEIN_PROOF?$AA@": "007f9a20",
+   "??_C@_09IBDD@SELF_HEAL?$AA@": "007f9a14",
+   "??_C@_08LNLJ@EXPLODES?$AA@": "007f9a08",
+   "??_C@_0BA@ILAK@RADAR_INVISIBLE?$AA@": "007f99f8",
+   "??_C@_07IHHI@SENSORS?$AA@": "007f99f0",
+   "??_C@_08EAEK@FEARLESS?$AA@": "007f99e4",
+   "??_C@_0O@MEIO@TIBERIUM_HEAL?$AA@": "007f99d4",
+   "??_C@_0L@LMDO@GUARD_AREA?$AA@": "007f99c8",
+   "??_C@_07CAFK@CRUSHER?$AA@": "007f99c0",
+   "??_C@_03CEPL@ROF?$AA@": "007dae30",
+   "??_C@_02MAJG@C4?$AA@": "007db294"
+  }
  },
  "credits": {
   "core": [
