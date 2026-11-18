@@ -69,7 +69,7 @@ class TerrainClass : public ObjectClass, public StageClass
 		**	Terrain specific support functions.
 		*/
 		void Start_To_Crumble(void);
-		bool Is_Animating(void) const {return(Class->IsAnimated || IsCrumbling);} // RA2: in the class, as ra2-decomp has it (the image has no copy of it)
+		bool Is_Animating(void) const;
 
 		/*
 		**	Query functions.
