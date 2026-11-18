@@ -140,6 +140,13 @@ and a new guarded draft is a legitimate parked attempt, so a merge that adds gua
 refused for it. The census reports the guard count on its own line beside the parked tail (rows not
 exact and their body bytes).
 
+Judgment calls are flagged as main flags them (AGENTS.md Decision policy; owner ruling, 2026-11-18): a real
+computed or looked-up value kept in the form that matches carries a `judgment` note in
+`manifest/provenance.csv` naming its evidence (a twin's text or main's accepted form); a new flagged form
+without such evidence is not landed. `tools/provenance.py --judgment=ENTRY:NOTE` sets the flag and keeps it
+when the unit's lines are rewritten. The census reports the flagged rows and their body bytes on the
+"Judgment calls" line, and the progress line carries them.
+
 ## Layout
 
 - `src/`: one file per original unit.
