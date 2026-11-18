@@ -4298,3 +4298,6 @@ hsv,004ff000,?Difference@HSVClass@@QBEHABV1@@Z,78,a,mischa85,yes,1.250,Adopted s
 hsv,004ff050,??BHSVClass@@QBE?AVRGBClass@@XZ,277,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 stimer,0069a430,??RSystemTimerClass@@QBEHXZ,10,a,mischa85,yes,1.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 stimer,0069a440,??BSystemTimerClass@@QBEHXZ,10,a,mischa85,yes,1.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+dib,004981c0,??0DIB8Class@@QAE@PAUHWND__@@HHAAVPaletteClass@@@Z,430,b,old tree,rematch,2.000,Real computed pitch value with evidenced early and orientation-adjusted stores from main; no self-assignment; address-suffixed names added0; calibration:no
+dib,00498370,??1DIB8Class@@QAE@XZ,48,a,mischa85,yes,2.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+dib,004983a0,?Clear@DIB8Class@@QAEXE@Z,58,a,mischa85,yes,2.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
