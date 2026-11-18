@@ -19829,7 +19829,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0041baa0",
    "0041c2e0"
@@ -36170,7 +36170,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0042bcf0",
    "0042d520"
@@ -55943,7 +55943,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004bfcd0",
    "004c26c0"
@@ -58653,7 +58653,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005d5560",
    "005d8070"
@@ -63845,7 +63845,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0041c3d0",
    "0041e270"
@@ -89474,7 +89474,7 @@
   },
   "partial_ok": true,
   "build_refused": {
-   "source_sha256": "1d524307da446f00f2316a89f0dabacbf1510e60d3b1167821c5f394d93e240b",
+   "source_sha256": "1da6ba7774e0ebfaa033680b3991bfc62e2bf15bc8eceee9aea8435ac6f97abd",
    "reason": "Unaccounted emitted code section bytes"
   },
   "holder": "codex1"
