@@ -84798,12 +84798,12 @@
    "__real@8@3ff9ccccccccccccd000": "0079d2e8"
   },
   "partial_ok": true,
+  "held_reason": "tooling",
+  "held_note": "whole-file build: Unaccounted emitted code section bytes on all 69 rows; every exact row's section equals body+padding and every bound other function compares exact at its address, so the uncovered section is one the audit maps neither as a row nor as kept elsewhere (to find with the build's kept intermediates)",
   "build_refused": {
    "source_sha256": "52739bd85375745ab5f73e64a48602b5f3d6a7ffee8da0773f83338a01862410",
    "reason": "Unaccounted emitted code section bytes"
-  },
-  "held_reason": "tooling",
-  "held_note": "whole-file build refused: Unaccounted emitted code section bytes"
+  }
  },
  "dsurface": {
   "core": [
@@ -136896,12 +136896,8 @@
    "_$E163": "005dea60"
   },
   "partial_ok": true,
-  "build_refused": {
-   "source_sha256": "cb7c63fe702ec5214c89645e8cb8c230b7fc818e9afd4e0eaae0b24f34d1bccd",
-   "reason": "Unaccounted emitted code section bytes"
-  },
   "held_reason": "tooling",
-  "held_note": "whole-file build refused: Unaccounted emitted code section bytes"
+  "held_note": "external functions compiled but not exact rows (the audit would omit them as kept copies; guard them): ?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z ?Restore_Child@Owne (the stored whole-file refusal was cleared: the catalog now refuses it first)"
  },
  "mpobserver": {
   "core": [
