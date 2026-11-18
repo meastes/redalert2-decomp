@@ -5417,6 +5417,8 @@ BOOL __stdcall Restore_Child(HWND window, LPARAM lparam) // RA2: as above
 }
 
 
+OwnerDraw::Tooltip ODTooltip; // RA2: 0x00A737F0, the dialogs' one tooltip (its initializer comes after the dictionaries')
+
 namespace OwnerDraw { // RA2: as above
 
 OwnerDraw::Tooltip::Tooltip() // RA2: as above
