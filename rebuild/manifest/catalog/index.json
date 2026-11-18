@@ -292,7 +292,7 @@
       },
       {
         "path": "rebuild/include/auddev.h",
-        "sha256": "5a0208852c1cd377a9feff8dc9843b6d9fef09c93801e7e535cd99578f607a24"
+        "sha256": "5fa72d9b4b843024a66da91da40b3db853cfc49215b429af0b732bd3efb25f36"
       },
       {
         "path": "rebuild/include/auddsnd.h",
@@ -2333,6 +2333,10 @@
       {
         "path": "rebuild/include/vqalib/cmp.h",
         "sha256": "d447abc550ef68a264ef3b6d8860b7fe2606b5706e3fa36d2831d03ba756b855"
+      },
+      {
+        "path": "rebuild/include/vqalib/iff.h",
+        "sha256": "f79ad4f053f1914c23a60b52df6e2e7db049e40e59a2c0cbb78cef5efa3286f8"
       },
       {
         "path": "rebuild/include/vqalib/unvq.h",

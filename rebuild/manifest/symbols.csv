@@ -1301,6 +1301,7 @@ symbol,address,evidence
 ?Occupy_List@ObjectTypeClass@@UBEPBVCell@@_N@Z,0x005D5D90,slot +90 of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Occupy_List@ObjectTypeClass@@UBEPBVCell@@H@Z
 ?Offload_Tiberium_Bail@FootClass@@UAEHXZ,0x004C86D0,slot +4ac of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot298@FootClass@@UAEHXZ
 ?On_Ground@AbstractClass@@UBE_NXZ,0x004102C0,slot +54 of ??_7TeamClass@@6BIPersistStream@@@ at 007ac94c; main row ?On_Ground@AbstractClass@@UBE_NXZ
+?On_Ground@FootClass@@UBE_NXZ,0x005D53E0,inferred: aircraft rows 0041b0b0 differ only at its sites
 ?On_Ground@ObjectClass@@UBE_NXZ,0x005D53E0,slot +54 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?On_Ground@ObjectClass@@UBE_NXZ
 ?On_Movement_Blocked@FootClass@@UAEXXZ,0x004CA880,slot +484 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?On_Movement_Blocked@FootClass@@UAEXXZ
 ?One_Time@DisplayClass@@UAEXXZ,0x00498B70,slot +18 of ??_7DisplayClass@@6B@ at 0079e918; main row ?One_Time@DisplayClass@@UAEXXZ
