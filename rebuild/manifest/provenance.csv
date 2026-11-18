@@ -742,6 +742,64 @@ bar,0042b9c0,?Is_Horizontal@ProgressBarClass@@ABE_NXZ,12,a,mischa85,yes,,
 bar,0042b9d0,?Update@ProgressBarClass@@QAE_NN@Z,56,a,mischa85,yes,,
 bar,0042ba10,?Outline@ProgressBarClass@@ABEXXZ,100,a,mischa85,yes,,
 bar,0042ba80,?Redraw@ProgressBarClass@@QBEXXZ,591,a,mischa85,yes,,
+base,0042bcf0,_$E2,40,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bd20,_$E5,19,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bd40,_$E8,19,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bd60,_$E11,19,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bd80,_$E14,19,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bda0,_$E17,19,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bdc0,_$E20,49,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042be00,_$E23,33,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042be30,_$E26,44,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042be60,_$E29,39,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042be90,_$E32,15,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bea0,_$E35,18,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bec0,_$E38,23,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bee0,??8BaseNodeClass@@QAE_NABV0@@Z,47,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bf10,??9BaseNodeClass@@QAE_NABV0@@Z,65,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bf60,??OBaseNodeClass@@QAE_NABV0@@Z,5,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042bf70,??0BaseClass@@QAE@XZ,141,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c000,?Is_Built@BaseClass@@QBE_NH@Z,123,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c080,?Is_Placed@BaseClass@@QBE_NH@Z,17,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c0a0,?Get_Building@BaseClass@@QBEPAVBuildingClass@@H@Z,368,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c210,?Is_Node@BaseClass@@QAE_NPBVBuildingClass@@@Z,148,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c2b0,?Get_Node@BaseClass@@QAEPAVBaseNodeClass@@PBVBuildingClass@@@Z,145,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c350,?Get_Node@BaseClass@@QAEPAVBaseNodeClass@@ABVCell@@@Z,72,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c3a0,?Next_Buildable@BaseClass@@QAEPAVBaseNodeClass@@W4StructType@@@Z,36,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c3d0,?Next_Buildable_Index@BaseClass@@QAEHW4StructType@@@Z,142,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c460,?Read_INI@BaseClass@@QAEXABVCCINIClass@@PBD@Z,353,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c5d0,?Write_INI@BaseClass@@QAEXAAVCCINIClass@@PBD@Z,201,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c6a0,?Load@BaseClass@@UAGJPAUIStream@@@Z,561,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c8e0,?Save@BaseClass@@UAGJPAUIStream@@@Z,257,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042c9f0,?Compute_CRC@BaseClass@@UBEXAAVCRCEngine@@@Z,96,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042ca50,??0BaseClass@@QAE@ABVNoInitClass@@@Z,119,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cad0,?Mark_Node_Placed@BaseClass@@QAEXPAVBuildingClass@@@Z,147,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cb70,?Failed_To_Place_Node@BaseClass@@QAEHPAVBaseNodeClass@@@Z,23,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cb90,?Clear@?$DynamicVectorClass@VBaseNodeClass@@@@UAEXXZ,42,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cbc0,?ID@?$DynamicVectorClass@VBaseNodeClass@@@@UAEHPBVBaseNodeClass@@@Z,27,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cbe0,?GetItem@?$VectorClass@VBaseNodeClass@@@@UBE?AVBaseNodeClass@@H@Z,41,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cc10,?Clear@?$DynamicVectorClass@VCell@@@@UAEXXZ,42,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cc40,?ID@?$DynamicVectorClass@VCell@@@@UAEHPBVCell@@@Z,27,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cc60,?GetItem@?$VectorClass@VCell@@@@UBE?AVCell@@H@Z,19,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cc80,??8?$VectorClass@VBaseNodeClass@@@@UBE_NABV0@@Z,92,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cce0,?Resize@?$DynamicVectorClass@VBaseNodeClass@@@@UAE_NHPBVBaseNodeClass@@@Z,235,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cdd0,?ID@?$DynamicVectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z,62,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042ce10,??8?$VectorClass@VCell@@@@UBE_NABV0@@Z,79,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cee0,?Resize@?$VectorClass@VCell@@@@UAE_NHPBVCell@@@Z,196,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cfb0,?Clear@?$VectorClass@VCell@@@@UAEXXZ,39,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042cfe0,?ID@?$VectorClass@VCell@@@@UAEHABVCell@@@Z,69,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d030,?ID@?$VectorClass@VCell@@@@UAEHPBVCell@@@Z,27,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d050,?Resize@?$DynamicVectorClass@VCell@@@@UAE_NHPBVCell@@@Z,202,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d120,?ID@?$DynamicVectorClass@VCell@@@@UAEHABVCell@@@Z,54,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d160,??_G?$DynamicVectorClass@VBaseNodeClass@@@@UAEPAXI@Z,73,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d1b0,?Resize@?$VectorClass@VBaseNodeClass@@@@UAE_NHPBVBaseNodeClass@@@Z,226,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d2a0,?Clear@?$VectorClass@VBaseNodeClass@@@@UAEXXZ,39,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d2d0,?ID@?$VectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z,77,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d320,?ID@?$VectorClass@VBaseNodeClass@@@@UAEHPBVBaseNodeClass@@@Z,27,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d340,??_G?$VectorClass@VBaseNodeClass@@@@UAEPAXI@Z,73,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d390,??_G?$VectorClass@VCell@@@@UAEPAXI@Z,73,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d3e0,??_G?$DynamicVectorClass@VCell@@@@UAEPAXI@Z,73,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
+base,0042d4a0,??0?$VectorClass@VCell@@@@QAE@HPBVCell@@@Z,114,a,mischa85,yes,0.1,Standing bind: removed unused private name data definition; function bodies unchanged; CRT13/13; all11 auxiliaries exact; no calibration
 base64,0042d520,?Base64_Encode@@YIHPBXHPAXH@Z,285,a,mischa85,yes,0.6,
 base64,0042d640,?Base64_Decode@@YIHPBXHPAXH@Z,304,a,mischa85,yes,0.6,
 bench,0042f0a0,_$E2,23,a,mischa85,edit,0.571,Address-suffixed names 0; calibration not used
