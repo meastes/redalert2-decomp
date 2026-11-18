@@ -119049,7 +119049,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b5c90",
    "004b65c0"
@@ -119331,7 +119331,43 @@
    "??_C@_04HGOH@IDLE?$AA@": "007d6848",
    "??_C@_07IHFJ@SCATTER?$AA@": "007d6840",
    "??_C@_08NPPB@DESTRUCT?$AA@": "007d6834",
-   "??_C@_06MHLH@DEPLOY?$AA@": "007d682c"
+   "??_C@_06MHLH@DEPLOY?$AA@": "007d682c",
+   "??_C@_08FPFD@DETONATE?$AA@": "007d6820",
+   "??_C@_05DLB@PLACE?$AA@": "007d6818",
+   "??_C@_07MKIM@OPTIONS?$AA@": "007d6810",
+   "??_C@_09OMEC@GAMESPEED?$AA@": "007d6804",
+   "??_C@_07HGON@PRODUCE?$AA@": "007d67fc",
+   "??_C@_07NMBJ@SUSPEND?$AA@": "007d67f4",
+   "??_C@_07HNGC@ABANDON?$AA@": "007d67ec",
+   "??_C@_07PLFH@PRIMARY?$AA@": "007d67e4",
+   "??_C@_0O@IHEM@SPECIAL_PLACE?$AA@": "007d67d4",
+   "??_C@_04HPFN@EXIT?$AA@": "007d67cc",
+   "??_C@_09FJDH@ANIMATION?$AA@": "007d67c0",
+   "??_C@_06LGHC@REPAIR?$AA@": "007d67b8",
+   "??_C@_04OPML@SELL?$AA@": "007d67b0",
+   "??_C@_08MBBN@SELLCELL?$AA@": "007d67a4",
+   "??_C@_07LPDC@SPECIAL?$AA@": "007d679c",
+   "??_C@_09JINN@FRAMESYNC?$AA@": "007d6790",
+   "??_C@_07NCFE@MESSAGE?$AA@": "007d6788",
+   "??_C@_0O@JJFJ@RESPONSE_TIME?$AA@": "007d6778",
+   "??_C@_09HJHD@FRAMEINFO?$AA@": "007d676c",
+   "??_C@_08DDJA@SAVEGAME?$AA@": "007d6760",
+   "??_C@_07FAGJ@ARCHIVE?$AA@": "007d6758",
+   "??_C@_09HGAN@ADDPLAYER?$AA@": "007d674c",
+   "??_C@_06NNPN@TIMING?$AA@": "007d6744",
+   "??_C@_0N@BAJM@PROCESS_TIME?$AA@": "007d6734",
+   "??_C@_08PHEC@PAGEUSER?$AA@": "007d6728",
+   "??_C@_0N@HHAI@REMOVEPLAYER?$AA@": "007d6718",
+   "??_C@_0N@HMIK@LATENCYFUDGE?$AA@": "007d6708",
+   "??_C@_0O@FEFA@MEGAFRAMEINFO?$AA@": "007d66f8",
+   "??_C@_0N@DJK@PACKETTIMING?$AA@": "007d66e8",
+   "??_C@_0M@NDF@ABOUTTOEXIT?$AA@": "007d66dc",
+   "??_C@_0N@MBMJ@FALLBACKHOST?$AA@": "007d66cc",
+   "??_C@_0O@NCOA@ADDRESSCHANGE?$AA@": "007d66bc",
+   "??_C@_0M@CKEG@PLANCONNECT?$AA@": "007d66b0",
+   "??_C@_0L@CAGJ@PLANCOMMIT?$AA@": "007d66a4",
+   "??_C@_0P@DMHI@PLANNODEDELETE?$AA@": "007d6694",
+   "??_C@_08MGD@ALLCHEER?$AA@": "007d6688"
   },
   "partial_ok": true,
   "holder": "codex2",
@@ -119505,7 +119541,7 @@
     "entry": "005441e0",
     "body": 8102,
     "padding": 10,
-    "symbol": "_$E47",
+    "symbol": "_$E248",
     "main_symbol": "_$E47",
     "main_source": "src/recovered/map.cpp"
    },
@@ -119521,7 +119557,7 @@
     "entry": "005461a0",
     "body": 6028,
     "padding": 4,
-    "symbol": "_$E50",
+    "symbol": "_$E251",
     "main_symbol": "_$E50",
     "main_source": "src/recovered/map.cpp"
    },
@@ -119993,7 +120029,7 @@
     "entry": "0054ebc0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E66",
+    "symbol": "_$E267",
     "main_symbol": "_$E66",
     "main_source": "src/recovered/map.cpp"
    },
@@ -120627,7 +120663,7 @@
     "entry": "0055b520",
     "body": 762,
     "padding": 6,
-    "symbol": "_$E260",
+    "symbol": "_$E272",
     "main_symbol": "_$E71",
     "main_source": "src/recovered/map.cpp"
    },
@@ -120683,7 +120719,7 @@
     "entry": "0055cbc0",
     "body": 809,
     "padding": 7,
-    "symbol": "_$E275",
+    "symbol": "_$E276",
     "main_symbol": "_$E75",
     "main_source": "src/recovered/map.cpp"
    },
@@ -121257,9 +121293,6 @@
    }
   ],
   "references": {
-   "_$E248": "005441e0",
-   "_$E251": "005461a0",
-   "_$E270": "0054ebc0",
    "_?$S269@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4EA": "00a6f9f0",
    "_?_offsets@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4PAVCell@@A": "00a6f1ec",
    "_BRIDGE_LEPTON_HEIGHT": "00a6fb40",
@@ -121285,9 +121318,19 @@
    "?Init_Cells@MapClass@@UAEXXZ": "00548490",
    "?Detach@MapClass@@UAEXPBVAbstractClass@@_N@Z": "00559d80",
    "?Logic@MapClass@@UAEXXZ": "0054e300",
-   "?Set_Local_Dimensions@MapClass@@UAEXABV?$TRect@H@@@Z": "00549ae0"
+   "?Set_Local_Dimensions@MapClass@@UAEXABV?$TRect@H@@@Z": "00549ae0",
+   "_?$S266@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4EA": "00a6f9f0",
+   "?BridgeSideFacings@@3PAW4FacingType@@A": "007e0454",
+   "?ShorePieceGroups@@3PAHA": "007e0304",
+   "?ShorePieceFacings@@3PAHA": "007e03ac",
+   "?FromRegionQuadrants@@3PAY01HA": "007e0494",
+   "?ToRegionQuadrants@@3PAY01HA": "007e04d4"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "26a133ad7787350b9e47d402081441edc0a1805e35cd6d966f07682b8d76e91a",
+   "reason": "Unaccounted emitted code section bytes"
+  }
  },
  "wonline": {
   "core": [
