@@ -50321,7 +50321,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00698ae0",
    "0069a180"
@@ -50525,7 +50525,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005cdd10",
    "005cfdd0"
@@ -129052,7 +129052,7 @@
   "status": "catalogued",
   "range": [
    "004de240",
-   "004def90"
+   "004df2e0"
   ],
   "mischa85": "tibsun: functions compiled from src/grphmenu.cpp, without gaps; matched except ?_Graphic_Menu@@YIPAVGraphicMenu@@AAVINIClass@@ABVWstring@@@Z and ?Presentation@GraphicMenu@@QAEHXZ",
   "main_options": [
@@ -129208,36 +129208,129 @@
     "symbol": "?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z",
     "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004def90",
+    "body": 14,
+    "padding": 2,
+    "symbol": "??B?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UBE_NXZ",
+    "main_symbol": "?VectorCursor_GraphicMenuItem_Boolean_Conversion_004def90@@YI_NH@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004defa0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??_G?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEPAXI@Z",
+    "main_symbol": "?VectorCursor_GraphicMenuItemPtr_Scalar_Deleting_Destructor_004defa0@Owner_004defa0@seed_004defa0@@QAEPAIE@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004defc0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVGraphicMenuItem@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVGraphicMenuItem@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df000",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVGraphicMenuItem@@@@UAE_NHPBQAVGraphicMenuItem@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVGraphicMenuItem@@@@UAE_NHPBQAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df0b0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVGraphicMenuItem@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVGraphicMenuItem@@@@UAEXXZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df0e0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHABQAVGraphicMenuItem@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHABQAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df120",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df140",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAE_NHPBQAVGraphicMenuItem@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAE_NHPBQAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df1f0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHABQAVGraphicMenuItem@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHABQAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df220",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??E?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ",
+    "main_symbol": "?get@Leaf_4df220@@QAEIXZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df230",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??F?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ",
+    "main_symbol": "?get@Leaf_4df230@@QAEIXZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df240",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVGraphicMenuItem@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVGraphicMenuItem@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004df290",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
    }
   ],
   "references": {
    "_RECT_NONE": "00a40e28",
    "?Clear@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEXXZ": "004def30",
    "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z": "004def60",
-   "?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z": "004def80"
+   "?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z": "004def80",
+   "??8?$VectorClass@PAVGraphicMenuItem@@@@UBE_NABV0@@Z": "004defc0",
+   "?Resize@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAE_NHPBQAVGraphicMenuItem@@@Z": "004df140",
+   "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHABQAVGraphicMenuItem@@@Z": "004df1f0",
+   "?Resize@?$VectorClass@PAVGraphicMenuItem@@@@UAE_NHPBQAVGraphicMenuItem@@@Z": "004df000",
+   "?Clear@?$VectorClass@PAVGraphicMenuItem@@@@UAEXXZ": "004df0b0",
+   "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHABQAVGraphicMenuItem@@@Z": "004df0e0",
+   "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z": "004df120",
+   "??B?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UBE_NXZ": "004def90",
+   "??E?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ": "004df220",
+   "??F?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ": "004df230"
   },
-  "holder": "codex2",
-  "partial_ok": true,
-  "parked_rows": [
-   {
-    "entry": "004de380",
-    "symbol": "?_Graphic_Menu@@YIPAVGraphicMenu@@AAVINIClass@@ABVWstring@@@Z",
-    "body": 1173,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed GM_Create_Item_From_INI declaration; source draft guarded, no credit"
-   },
-   {
-    "entry": "004de9e0",
-    "symbol": "?Presentation@GraphicMenu@@QAEHXZ",
-    "body": 826,
-    "best_differing": 667,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Adopted Presentation guarded; vector-cursor frame and OwnerDraw::Release_Mouse declaration/binding mismatch; no credit"
-   }
-  ]
+  "partial_ok": true
  },
  "uicmnds": {
   "core": [
@@ -129257,7 +129350,7 @@
   "status": "catalogued",
   "range": [
    "006f55f0",
-   "006f7360"
+   "006f8a80"
   ],
   "mischa85": "source: functions compiled from src/uicmnds.cpp, without gaps; matched except ?Select_All_Combatants@@YIX_N@Z; four placed by the gap; ?Matches_Any_Name@@YI_NPAVTechnoClass@@ABV?$DynamicVectorClass@PBD@@@Z not placed; ?Type_Select_Key_Down@@YIXXZ not placed; ?Is_Type_Select_Key_Held@@YI_NXZ not placed; ?Collect_Selected_Type_Names@@YIPAV?$DynamicVectorClass@PBD@@XZ not placed; ?For_Each_Of_Type@@YIXPBDP6IXPAVTechnoClass@@H@ZH@Z not placed; ?Detach_From_Command_List@@YIXPAVAbstractClass@@@Z not placed; ?Refresh_Type_Select_List@@YAXXZ not placed; ?Is_Selectable_Player_Techno@@YIHPAVTechnoClass@@H@Z not placed; ?Health_Message@@YIPBGH@Z not placed; ?Next_Health_Kind@@YIHH@Z not placed; ?Rank_Message@@YIPBGH@Z not placed; ?Next_Rank_Kind@@YIHH@Z not placed; ?Collect_Type_Names@@YIPAV?$DynamicVectorClass@PBD@@ABV?$DynamicVectorClass@PAVTechnoClass@@@@@Z not placed; ?Pick_Type_By_Cost@@YIPADABV?$DynamicVectorClass@PAVTechnoClass@@@@PBDHPAH@Z not placed; ?Reset_Group_Select@@YIXXZ not placed; ?Set_Tab_Building@@YIXPAVBuildingClass@@@Z not placed; ?Clear_Sidebar_Tab_Object@@YIXPAVTechnoClass@@@Z not placed; ?Get_Structure_Tab_Object@@YIPAVTechnoClass@@XZ not placed; ?Get_Defense_Tab_Object@@YIPAVTechnoClass@@XZ not placed; ?Is_Techno@AbstractClass@@QBE_NXZ not placed",
   "main_options": [
@@ -129771,6 +129864,198 @@
     "symbol": "?Select_Type@@YIXPBD@Z",
     "main_symbol": "?Unknown_006F71E0@@YIXPBD@Z",
     "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7610",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?unknown_matches_any_name@@YI_NPAUUnknownObject_006f7610@@ABUUnknownNameList_006f7610@@@Z",
+    "main_symbol": "?unknown_matches_any_name@@YI_NPAUUnknownObject_006f7610@@ABUUnknownNameList_006f7610@@@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7650",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?Unknown_Stopwatch_Start_006F7650@@YAXXZ",
+    "main_symbol": "?Unknown_Stopwatch_Start_006F7650@@YAXXZ",
+    "main_source": "src/recovered/uicmnds/Unknown_Stopwatch_Start.cpp"
+   },
+   {
+    "entry": "006f7670",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Unknown_006F7670@@YIXXZ",
+    "main_symbol": "?Unknown_006F7670@@YIXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f76b0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Is_Type_Select_Key_Held@@YI_NXZ",
+    "main_symbol": "?Unknown_006F76B0@@YA_NXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f76c0",
+    "body": 307,
+    "padding": 13,
+    "symbol": "?Unknown_006F76C0@@YAPAV?$DynamicVectorClass@PBD@@XZ",
+    "main_symbol": "?Unknown_006F76C0@@YAPAV?$DynamicVectorClass@PBD@@XZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7800",
+    "body": 365,
+    "padding": 3,
+    "symbol": "?Unknown_006F7800@@YIXPBDP6IXPAXH@ZH@Z",
+    "main_symbol": "?Unknown_006F7800@@YIXPBDP6IXPAXH@ZH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7970",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?Detach_From_Command_List@@YIXPAVAbstractClass@@@Z",
+    "main_symbol": "?Detach_From_Command_List@@YIXPAX@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f79c0",
+    "body": 447,
+    "padding": 1,
+    "symbol": "?Unknown_006F79C0@@YAXXZ",
+    "main_symbol": "?Unknown_006F79C0@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7b80",
+    "body": 614,
+    "padding": 10,
+    "symbol": "?Unknown_006F7B80@@YIX_N@Z",
+    "main_symbol": "?Unknown_006F7B80@@YIX_N@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7df0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Unknown_006F7DF0@@YIHPAVTechnoClass@@H@Z",
+    "main_symbol": "?Unknown_006F7DF0@@YIHPAVTechnoClass@@H@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7e40",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?Unknown_Health_Message_006F7E40@@YIPBGH@Z",
+    "main_symbol": "?Unknown_Health_Message_006F7E40@@YIPBGH@Z",
+    "main_source": "src/recovered/uicmnds/Unknown_Health_Message.cpp"
+   },
+   {
+    "entry": "006f7ea0",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?unknown_health_state_index_6f7ea0@@YIHH@Z",
+    "main_symbol": "?unknown_health_state_index_6f7ea0@@YIHH@Z",
+    "main_source": "src/recovered/uicmnds/unknown_health_state_index.cpp"
+   },
+   {
+    "entry": "006f7ec0",
+    "body": 624,
+    "padding": 0,
+    "symbol": "?Unknown_006F7EC0@@YIX_N@Z",
+    "main_symbol": "?Unknown_006F7EC0@@YIX_N@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f8130",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?Unknown_Veterancy_Message_006F8130@@YIPBGH@Z",
+    "main_symbol": "?Unknown_Veterancy_Message_006F8130@@YIPBGH@Z",
+    "main_source": "src/recovered/uicmnds/Unknown_Veterancy_Message.cpp"
+   },
+   {
+    "entry": "006f8190",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?unknown_veterancy_rank_index_6f8190@@YIHH@Z",
+    "main_symbol": "?unknown_veterancy_rank_index_6f8190@@YIHH@Z",
+    "main_source": "src/recovered/uicmnds/unknown_veterancy_rank_index.cpp"
+   },
+   {
+    "entry": "006f84a0",
+    "body": 307,
+    "padding": 13,
+    "symbol": "?Unknown_Type_Names_006F84A0@@YIPAV?$DynamicVectorClass@PBD@@ABV?$DynamicVectorClass@PAVObjectClass@@@@@Z",
+    "main_symbol": "?Unknown_Type_Names_006F84A0@@YIPAV?$DynamicVectorClass@PBD@@ABV?$DynamicVectorClass@PAVObjectClass@@@@@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f85e0",
+    "body": 776,
+    "padding": 8,
+    "symbol": "?Unknown_006F85E0@@YIPADABV?$DynamicVectorClass@PAVTechnoClass@@@@PBDHPAH@Z",
+    "main_symbol": "?Unknown_006F85E0@@YIPADABV?$DynamicVectorClass@PAVTechnoClass@@@@PBDHPAH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f88f0",
+    "body": 232,
+    "padding": 8,
+    "symbol": "?Unknown_006F88F0@@YAXXZ",
+    "main_symbol": "?Unknown_006F88F0@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f89e0",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Reset_Group_Select@@YIXXZ",
+    "main_symbol": "?Unknown_006F89E0@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f8a00",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Set_Tab_Building@@YIXPAVBuildingClass@@@Z",
+    "main_symbol": "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f8a20",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?Clear_Sidebar_Tab_Object@@YIXPAVTechnoClass@@@Z",
+    "main_symbol": "?Unknown_006F8A20@@YIXPAVBuildingClass@@@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f8a50",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?get@Leaf_6f8a50@@QAEIXZ",
+    "main_symbol": "?get@Leaf_6f8a50@@QAEIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f8a60",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?get@Leaf_6f8a60@@QAEIXZ",
+    "main_symbol": "?get@Leaf_6f8a60@@QAEIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f8a70",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?Is_Techno@AbstractClass@@QBE_NXZ",
+    "main_symbol": "?Is_Techno@AbstractClass@@QBE_NXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
    }
   ],
   "references": {
@@ -129791,74 +130076,7 @@
    "_RECT_NONE": "00ac12c0",
    "?TypeSelectKeyTime@@3KA": "00ac1340"
   },
-  "holder": "codex2",
-  "partial_ok": true,
-  "parked_rows": [
-   {
-    "entry": "006f5b10",
-    "symbol": "?Command_Guard@@YIXXZ",
-    "body": 176,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   },
-   {
-    "entry": "006f5c50",
-    "symbol": "?Command_Cheer@@YAXXZ",
-    "body": 177,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   },
-   {
-    "entry": "006f6490",
-    "symbol": "?Command_Delete_Plan_Or_Beacon@@YAXXZ",
-    "body": 31,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   },
-   {
-    "entry": "006f64b0",
-    "symbol": "?Command_Beacon@@YAXXZ",
-    "body": 22,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   },
-   {
-    "entry": "006f64d0",
-    "symbol": "?Command_Planning_Mode_On@@YIX_N@Z",
-    "body": 28,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   },
-   {
-    "entry": "006f64f0",
-    "symbol": "?Command_Planning_Mode_Off@@YIX_N@Z",
-    "body": 28,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   },
-   {
-    "entry": "006f6d00",
-    "symbol": "?Unknown_006F6D00@@YIX_N@Z",
-    "body": 725,
-    "best_differing": null,
-    "class": "a",
-    "text_source": "mischa85",
-    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
-   }
-  ],
-  "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged. Four additional unbound free helpers with template signatures guarded after standard guard.py skipped their names; no exact row lost; total14 unbound helper guards. No acceptance tools changed. TypeSelectKeyTime is the reference timeGetTime timestamp at00ac1340; binding matches main frozen module reference unknown_time_ac1340. Single real timestamp definition, no alias or synthesized constant. Four additional unbound free helpers with template signatures guarded after standard guard.py skipped their names; no exact row lost; total14 unbound helper guards. No acceptance tools changed."
+  "partial_ok": true
  },
  "ldprgmgr": {
   "core": [
