@@ -3059,7 +3059,8 @@
     "population-995",
     "population-998",
     "rebuild-hsv",
-    "rebuild-stimer"
+    "rebuild-stimer",
+    "rebuild-grphmenu"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3144,6 +3145,7 @@
     ["rebuild-gdlgsupp", 40],
     ["rebuild-getcd", 2],
     ["rebuild-getcpu", 1],
+    ["rebuild-grphmenu", 16],
     ["rebuild-grphmenu2", 6],
     ["rebuild-grphmimg", 9],
     ["rebuild-grphmitm", 12],
@@ -3686,6 +3688,7 @@
     "rebuild-gdlgsupp": "7013ebfe6cd183361219553d83645aeb95fb7afe018e9c4031dbc91d463322bc",
     "rebuild-getcd": "e6cb483e2ed5e1a8cac3b08a1ddd9dfb4ceab75981c484b8c0b521f7842deaa9",
     "rebuild-getcpu": "81b0a3c71bd3b4f8bc3534d1b1489fec94618134ad640bc708ffdb82384b00f5",
+    "rebuild-grphmenu": "f67f3e041836f7db5141b930d4e07c1b64e8b60c158377e8244af29c93df9960",
     "rebuild-grphmenu2": "f30e74e80be0fa28a83ea761dd46b99d9a8c4d989a34aa9c304beab9775afdba",
     "rebuild-grphmimg": "c0e72bbe8a9da9b847cef98e98b82dd89cdc70c9dbcaff24a2f39b06ce116154",
     "rebuild-grphmitm": "9e3f858c5a5bdb280bdee1d1fd92ec3a91497569886e5acd2e21df8e48dc7319",
