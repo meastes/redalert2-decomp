@@ -121,9 +121,15 @@ address-suffixed names.
 
 Budgets that may only fall (review session, 2026-11-18; the census prints them on two `Gate` lines):
 process chatter in rebuild/src and rebuild/include (lane, worker, manifest or tool mentions: zero),
-`Unknown*` names, `vt_entry_NN` slots, `field_NN` and `FUN_` names in headers, `RA2_NON_MATCHING`
-draft guards (shown with the parked body bytes), and the inherited constructs still to be evidenced:
-`#define GEOMETRY_H` in sources, `#pragma auto_inline(off)` and hand-written `extern "C"` blocks in sources.
+`Unknown*` names (distinct identifiers that begin with `Unknown` or `unknown`, outside comments, in src
+and include; COM names such as `IUnknown` are not counted), `vt_entry_NN` slots, `field_NN` and `FUN_`
+names in headers, and the inherited constructs still to be evidenced: `#define GEOMETRY_H` in sources,
+`#pragma auto_inline(off)` and hand-written `extern "C"` blocks in sources.
+
+`RA2_NON_MATCHING` draft guards are not a budget (owner ruling, 2026-11-18): they are the parked tail,
+and a new guarded draft is a legitimate parked attempt, so a merge that adds guarded drafts is never
+refused for it. The census reports the guard count on its own line beside the parked tail (rows not
+exact and their body bytes).
 
 ## Layout
 
