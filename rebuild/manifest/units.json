@@ -27276,7 +27276,8 @@
   "build_refused": {
    "source_sha256": "28bf6c712ac5bd8e9febd05cba6947ee20b12f0a01c5e80b14e7c52a54eeabd2",
    "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_names@?1??Special_From_Name@@YI?AW4SuperWeaponType@@PBD@Z@4PAPBDA'])"
-  }
+  },
+  "holder": "codex1"
  },
  "cstream": {
   "core": [
