@@ -1442,6 +1442,7 @@ cdfile,00470250,?Open@CDFileClass@@UAEHPBDH@Z,89,a,mischa85,yes,,
 cdfile,004702b0,?Find_First_File@CDFileClass@@SI_NPAD@Z,331,a,mischa85,yes,,
 cdfile,00470400,?Find_Next_File@CDFileClass@@SI_NPAD@Z,100,a,mischa85,yes,,
 cdfile,00470470,?Find_Close@CDFileClass@@SIXXZ,28,a,mischa85,yes,,
+cell,00474eb0,?Overlay_Render_Rect@CellClass@@QBE?AV?$TRect@H@@XZ,584,b,main accepted body reshaped through landed class members,yes,2,Overlay_Render_Rect uses original early empty return and returned frame-rectangle plus point-difference expression; redundant Queue_Speech prototype removed; guarded partial; all inherited exact protected; Mac/all-output pending; no calibration
 checkbox,0047d130,_$E2,23,a,mischa85,yes,,released by lane R4 tooling
 checkbox,0047d150,?Draw_Me@CheckBoxClass@@UAEHH@Z,285,a,mischa85,yes,,released by lane R4 tooling
 checkbox,0047d270,?Action@CheckBoxClass@@UAEHIAAW4KeyNumType@@@Z,66,a,mischa85,yes,,released by lane R4 tooling
