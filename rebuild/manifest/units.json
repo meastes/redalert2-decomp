@@ -115733,5 +115733,417 @@
    }
   ],
   "references": {}
+ },
+ "auddev": {
+  "core": [
+   "00402860",
+   "00403ce0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/auddev.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "00402860",
+   "00403ce0"
+  ],
+  "mischa85": "source: functions compiled from src/auddev.cpp, matched, without gaps; six placed by the gap",
+  "main_options": [
+   [
+    "/O1",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00402860",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?audioAddChannel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Device_Add_Channel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004028b0",
+    "body": 78,
+    "padding": 2,
+    "symbol": "?audioRemoveChannel@@YIXPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Channel_Detach@@YIXPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00402900",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?AudioServiceAllDevices@@YIXXZ",
+    "main_symbol": "?Audio_Update_Devices@@YAXXZ",
+    "main_source": "src/recovered/auddev/Audio_Update_Devices.cpp"
+   },
+   {
+    "entry": "00402940",
+    "body": 70,
+    "padding": 10,
+    "symbol": "?AudioSetUp@@YIHXZ",
+    "main_symbol": "?get@Leaf_402940@@QAEIXZ",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00402990",
+    "body": 347,
+    "padding": 5,
+    "symbol": "?AudioCloseDown@@YIXXZ",
+    "main_symbol": "?Audio_System_Shutdown@@YIXXZ",
+    "main_source": "src/recovered/auddev/Audio_System_Shutdown.cpp"
+   },
+   {
+    "entry": "00402af0",
+    "body": 142,
+    "padding": 2,
+    "symbol": "?AudioLoadSystem@@YIPAUAudioSystem@@PAUAudioSystemMaster@@@Z",
+    "main_symbol": "?Audio_Create_Driver@@YIPAUAudioDriver@@PAUAudioDriverInfo@@@Z",
+    "main_source": "src/recovered/auddev/Audio_Create_Driver.cpp"
+   },
+   {
+    "entry": "00402b80",
+    "body": 44,
+    "padding": 4,
+    "symbol": "?AudioUnloadSystem@@YIXPAUAudioSystem@@@Z",
+    "main_symbol": "?Audio_Destroy_Driver@@YIXPAUAudioDriver@@@Z",
+    "main_source": "src/recovered/auddev/Audio_Destroy_Driver.cpp"
+   },
+   {
+    "entry": "00402bb0",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?AudioUnloadAllSystems@@YIXXZ",
+    "main_symbol": "?Audio_Destroy_Drivers@@YAXXZ",
+    "main_source": "src/recovered/auddev/Audio_Destroy_Drivers.cpp"
+   },
+   {
+    "entry": "00402c00",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?AudioFirstSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z",
+    "main_symbol": "?get@Leaf_402c00@@QAEIXZ",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00402c20",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?AudioNextSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z",
+    "main_symbol": "?Audio_List_Cursor_Next@@YIPAUAudioListNode@@PAUAudioListCursor@@@Z",
+    "main_source": "src/recovered/auddev/Audio_List_Cursor_Next.cpp"
+   },
+   {
+    "entry": "00402c40",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?AudioNumberOfDevices@@YIHXZ",
+    "main_symbol": "?Audio_Ready_Driver_Count@@YAHXZ",
+    "main_source": "src/recovered/auddev/Audio_Ready_Driver_Count.cpp"
+   },
+   {
+    "entry": "00402c70",
+    "body": 632,
+    "padding": 8,
+    "symbol": "?AudioOpenDevice@@YIPAUAudioDevice@@HPAUAudioFormat@@@Z",
+    "main_symbol": "?Audio_Create_Device@@YIPAUAudioDevice@@HPBUAudioFormat@@@Z",
+    "main_source": "src/recovered/auddev/Audio_Create_Device.cpp"
+   },
+   {
+    "entry": "00402ef0",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?audioDestroyDevice@@YIXPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Device_Destroy@@YIXPAUAudioDevice@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00402f60",
+    "body": 585,
+    "padding": 7,
+    "symbol": "?audioDeviceHandler@@YIHPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Device_Update@@YIHPAUAudioDevice@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004031b0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?AudioDeviceSetDefaultFormat@@YIXPAUAudioDevice@@PAUAudioFormat@@@Z",
+    "main_symbol": "?Audio_Device_Set_Format@@YIXPAUAudioDevice@@PBUAudioFormat@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004031d0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?AudioFirstDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z",
+    "main_symbol": "?Audio_First_Device@@YIXPAUAudioListCursor@@@Z",
+    "main_source": "src/recovered/auddev/Audio_First_Device.cpp"
+   },
+   {
+    "entry": "004031f0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?AudioNextDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z",
+    "main_symbol": "?Audio_Cursor_Advance@@YIPAUAudioListNode@@PAUAudioListCursor@@@Z",
+    "main_source": "src/recovered/auddev/Audio_Cursor_Advance.cpp"
+   },
+   {
+    "entry": "00403210",
+    "body": 251,
+    "padding": 5,
+    "symbol": "?AudioDestroyAllDevices@@YIXXZ",
+    "main_symbol": "?Audio_Destroy_Devices_00403210@@YIXXZ",
+    "main_source": "src/recovered/auddev/Audio_Destroy_Devices.cpp"
+   },
+   {
+    "entry": "00403310",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?AudioDeviceClose@@YIXPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Device_Release@@YIXPAUAudioDevice@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004033c0",
+    "body": 157,
+    "padding": 3,
+    "symbol": "?AudioDeviceDestroy@@YIXPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Device_Remove@@YIXPAUAudioDevice@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403460",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?AudioDeviceSetFormat@@YIHPAUAudioDevice@@PAUAudioFormat@@@Z",
+    "main_symbol": "?AudioDeviceSetFormat@@YAIXZ",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403470",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AudioDeviceSetVolume@@YIXPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Set_Volume@@YIXPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403480",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AudioDeviceAdjustVolume@@YIXPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Fade_Volume@@YIXPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403490",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioDeviceMaxChannels@@YIHPAUAudioDevice@@@Z",
+    "main_symbol": "?AudioDeviceMaxChannels@@YIIH@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004034a0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioDeviceChannels@@YIHPAUAudioDevice@@@Z",
+    "main_symbol": "?AudioDeviceChannels@@YIIH@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004034b0",
+    "body": 115,
+    "padding": 13,
+    "symbol": "?AudioDeviceCreateChannel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Device_New_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403530",
+    "body": 118,
+    "padding": 10,
+    "symbol": "?AudioDeviceCreateChannels@@YIHPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_New_Channels@@YIHPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004035b0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?AudioDeviceFirstChannel@@YIPAUAudioChannel@@PAUAudioDevice@@PAUAudioSearch@@@Z",
+    "main_symbol": "?Audio_Device_First_Channel@@YIPAUAudioListNode@@PAUAudioDevice@@PAUAudioListIterator@@@Z",
+    "main_source": "src/recovered/auddev/Audio_Device_First_Channel.cpp"
+   },
+   {
+    "entry": "004035d0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?AudioDeviceNextChannel@@YIPAUAudioChannel@@PAUAudioSearch@@@Z",
+    "main_symbol": "?Next@AudioListIterator@@QAEPAUAudioListNode@@XZ",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004035f0",
+    "body": 202,
+    "padding": 6,
+    "symbol": "?AudioDeviceGetChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Find_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004036c0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?AudioDeviceReserveChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Create_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004036f0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?AudioDeviceDestroyAllChannels@@YIHPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Destroy_Channels@@YIHPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403730",
+    "body": 60,
+    "padding": 4,
+    "symbol": "?AudioDeviceStopAllChannels@@YIXPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Stop_Channels@@YIXPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403770",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?AudioDevicePauseAllChannels@@YIXPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Pause_Channels@@YIXPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004037c0",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?AudioDeviceResumeAllChannels@@YIXPAUAudioDevice@@H@Z",
+    "main_symbol": "?Audio_Device_Resume_Channels@@YIXPAUAudioDevice@@H@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403810",
+    "body": 6,
+    "padding": 0,
+    "symbol": "?AudioDeviceService@@YIHPAUAudioDevice@@@Z",
+    "main_symbol": "?AudioDeviceService_00403810@@YIXH@Z",
+    "main_source": "src/recovered/auddev/AudioDeviceService.cpp"
+   },
+   {
+    "entry": "00403820",
+    "body": 66,
+    "padding": 14,
+    "symbol": "?AudioServiceInfoInit@@YIXPAUAudioServiceInfo@@@Z",
+    "main_symbol": "?Reset@AudioTimeSpan@@QAEXXZ",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403870",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?AudioServiceSetInterval@@YIXPAUAudioServiceInfo@@_K@Z",
+    "main_symbol": "?Set@AudioTimeSpan@@QAEX_J@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004038a0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?AudioServiceSetMustServiceInterval@@YIXPAUAudioServiceInfo@@_K@Z",
+    "main_symbol": "?Set_08@AudioTimeSpan@@QAEX_J@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004038c0",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?AudioServiceSetResetInterval@@YIXPAUAudioServiceInfo@@_K@Z",
+    "main_symbol": "?Set_20@AudioTimeSpan@@QAEX_J@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004038e0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?AudioServiceNeeded@@YIHPAUAudioServiceInfo@@_K@Z",
+    "main_symbol": "?Is_Due@AudioTimeSpan@@QAEH_J@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403920",
+    "body": 149,
+    "padding": 11,
+    "symbol": "?AudioServicePerform@@YIXPAUAudioServiceInfo@@_K@Z",
+    "main_symbol": "?Tick@AudioTimeSpan@@QAEX_J@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "004039c0",
+    "body": 177,
+    "padding": 15,
+    "symbol": "?AudioServiceInfoDump@@YIXPAUAudioServiceInfo@@PAD@Z",
+    "main_symbol": "?Format@AudioTimeSpan@@QAIXPAD@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   },
+   {
+    "entry": "00403a80",
+    "body": 606,
+    "padding": 2,
+    "symbol": "?AudioDeviceDump@@YIXPAUAudioDevice@@P6IXPBD@ZH@Z",
+    "main_symbol": "?Audio_Device_Dump@@YIXPAUAudioDevice@@P6IXPBD@ZH@Z",
+    "main_source": "src/recovered/auddev.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00403810",
+    "symbol": "?AudioDeviceService@@YIHPAUAudioDevice@@@Z",
+    "body": 6,
+    "best_differing": 10,
+    "class": "a",
+    "text_source": "mischa85",
+    "draft": "build/class-work/codex2/parked-auddev/auddev.cpp",
+    "note": "Real indirect jump6 exact but object adds10alignment nops outside frozen6-byte region; guarded zero credit; bounds unchanged"
+   }
+  ]
  }
 }
