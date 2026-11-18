@@ -20,3 +20,4 @@ start_utc,end_utc,class,activity
 22:41,23:45,a,large mischa85 units: extern mover with type-aware homes, per-unit inline-virtual binding from vtable slots, initializer runs filed under the unit in main, draft guards with refinement; 50 units through the pipeline, 11 land whole (143 units whole-file exact); build-refused units held
 23:45,00:00,support,worker merges (codex1 r2060-r2067, codex2 r2876-r2888) gated, sync to the Windows mirror
 00:00,00:28,a,last 40 staged units through the pipeline (worker-claimed units dropped), guard fixes (comment semicolons, file statics, take-back), build-refused holds; 190 units whole-file exact
+00:28,00:45,support,guard.py also guards functions no original row matches (unplaced); re-guard of techno, unit, infantry, aircraft, rules, netshare, foot; foot held by the build (a function-local static table unbound); assessment

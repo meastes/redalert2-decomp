@@ -64,6 +64,8 @@ def main(unit, dry):
         a, label = resolve(n)
         if a is not None and lo <= a < hi and a in rows and results.get('%08x' % a, {}).get('status') != 'exact':
             targets[n] = 'no exact match yet (row %08x)' % a
+        elif a is None and '?$' not in n and not n.startswith('??_'):
+            targets[n] = 'no row of the original matches it yet (unplaced)'
     src = R.ROOT / info['source']
     text = src.read_text(encoding='latin-1')
     edits, left = [], []
