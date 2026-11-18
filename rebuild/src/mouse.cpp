@@ -39,7 +39,8 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
-#include "geometry.h" // RA2: the header statics, in the order of the unit's initializer table
+#include "geometry.h"
+#include "rect.h"
 
 #include "mouse.h"
 
@@ -77,7 +78,7 @@ ShapeSet const * MouseClass::MouseShapes;
 */
 CDTimerClass<SystemTimerClass> MouseClass::Timer = 0;
 
-bool MouseShapesLoaded; // RA2: set when the mouse shapes were loaded rather than retrieved
+bool MouseShapesLoaded;
 
 
 /***********************************************************************************************
@@ -168,12 +169,12 @@ void MouseClass::Mouse_Small(bool wsmall)
 		return;
 	}
 
-	IsSmall	= wsmall; // RA2: the control pointer is gone (no unused load of MouseControl)
+	IsSmall	= wsmall;
 
-	int frame = Get_Mouse_Start_Frame(CurrentMouseShape, wsmall); // RA2: 0x59F090 calls the start frame (0x59F170) and adds Frame below
+	int frame = Get_Mouse_Start_Frame(CurrentMouseShape, wsmall);
 	Point2D hotspot = Get_Mouse_Hotspot(CurrentMouseShape);
 
-	MouseCursor->Set_Cursor(hotspot, MouseShapes, frame + Frame); // RA2: as above
+	MouseCursor->Set_Cursor(hotspot, MouseShapes, frame + Frame);
 }
 
 
@@ -181,7 +182,7 @@ void MouseClass::Mouse_Small(bool wsmall)
 /// <summary>
 /// Fetches the first frame of the given mouse shape, in its small form if asked for and it has one.
 /// </summary>
-int MouseClass::Get_Mouse_Start_Frame(MouseType mouse, bool wsmall) const // RA2: not in TibSun, at 0x59F170
+int MouseClass::Get_Mouse_Start_Frame(MouseType mouse, bool wsmall) const
 {
 	MouseStruct const * control = &MouseControl[mouse];
 
@@ -207,7 +208,7 @@ int MouseClass::Get_Mouse_Start_Frame(MouseType mouse, bool wsmall) const // RA2
 /// <returns>Returns with the shape frame number to display.</returns>
 int MouseClass::Get_Mouse_Current_Frame(MouseType mouse, bool wsmall) const
 {
-	return(Frame + Get_Mouse_Start_Frame(mouse, wsmall)); // RA2: 0x59F1A0 is Frame plus the start frame (0x59F170)
+	return(Frame + Get_Mouse_Start_Frame(mouse, wsmall));
 }
 
 
@@ -326,8 +327,8 @@ void MouseClass::AI(KeyNumType &input, Point2D const & xy)
 		Frame %= control->FrameCount;
 		Timer = control->FrameRate;
 
-		int start = Get_Mouse_Start_Frame(CurrentMouseShape, IsSmall); // RA2: start frame plus Frame (meastes 0x59F390)
-		MouseCursor->Set_Cursor(Get_Mouse_Hotspot(CurrentMouseShape), MouseShapes, start + Frame); // RA2: as above
+		int start = Get_Mouse_Start_Frame(CurrentMouseShape, IsSmall);
+		MouseCursor->Set_Cursor(Get_Mouse_Hotspot(CurrentMouseShape), MouseShapes, start + Frame);
 	}
 
 	BASECLASS::AI(input, xy);
@@ -354,7 +355,7 @@ void MouseClass::One_Time(void)
 {
 	BASECLASS::One_Time();
 
-	MouseShapes = (ShapeSet const *)Load_Alloc_Data("MOUSE.SHP", MouseShapesLoaded); // RA2: 0x59F4F0 loads MOUSE.SHP with the allocated flag at 0xA70FA4 (no RawFileClass override, no MFCD::Retrieve)
+	MouseShapes = (ShapeSet const *)Load_Alloc_Data("MOUSE.SHP", MouseShapesLoaded);
 }
 
 
@@ -404,9 +405,9 @@ HRESULT MouseClass::Load(IStream * stream)
 	int i;
 
 	TaggedCells.Clear();
-	PendingBridgeCells.Clear(); // RA2: no DirtyIceCells, Clear, CrackedIce (TibSun's use does not compile against RA2's declaration)
+	PendingBridgeCells.Clear();
 
-	HRESULT result = BASECLASS::Load(stream); // RA2: no int size = sizeof(*this); (not in RA2's layout)
+	HRESULT result = BASECLASS::Load(stream);
 	if (SUCCEEDED(result)) {
 		int theater;
 		result = stream->Read(&theater, sizeof(theater), NULL);
@@ -432,15 +433,15 @@ HRESULT MouseClass::Load(IStream * stream)
 			SubzoneTracking[i].Clear();
 		}
 
-		for (i = 0; i < MZONE_CRUSHER_ALL; i++) { // RA2: 12 zone layers (Zones[MZONE_CRUSHER_ALL] at +0x18), the loop ends at 12
+		for (i = 0; i < MZONE_CRUSHER_ALL; i++) {
 			delete Zones[i];
 			Zones[i] = NULL;
 		}
 
 		for (i = 0; i < SUBZONE_COUNT; i++) {
-			if (SubzoneConnectionHashTable[i] != NULL) { // RA2: YR's Load (unplaced; TibSun's does not compile against RA2's MapClass: no DirtyIceCells/CrackedIce)
-				delete SubzoneConnectionHashTable[i]; // RA2: as above
-				SubzoneConnectionHashTable[i] = NULL; // RA2: as above
+			if (SubzoneConnectionHashTable[i] != NULL) {
+				delete SubzoneConnectionHashTable[i];
+				SubzoneConnectionHashTable[i] = NULL;
 			}
 		}
 
@@ -453,7 +454,7 @@ HRESULT MouseClass::Load(IStream * stream)
 
 		new (this) MouseClass(NoInitClass());
 
-		for (i = 0; i < SidebarClass::STRIPS; i++) { // RA2: as above (SidebarClass::STRIPS)
+		for (i = 0; i < SidebarClass::STRIPS; i++) {
 			for (int j = 0; j < SidebarClass::StripClass::MAX_BUILDABLES; j++) {
 				Swizzle_Pointer(&Column[i].Buildables[j].Factory);
 			}
@@ -495,8 +496,8 @@ HRESULT MouseClass::Load(IStream * stream)
 			int v = (1 << (i + 1));
 			SubzoneTracking[i].Clear();
 			SubzoneTracking[i].Set_Growth_Step((4 * PlayRect.Width * PlayRect.Height) / (v * v));
-			SUBZONE_CONNECTION_HASH_SET * connections = new SUBZONE_CONNECTION_HASH_SET(20, 256, SubzoneHash); // RA2: as above
-			SubzoneConnectionHashTable[i] = connections; // RA2: as above
+			SUBZONE_CONNECTION_HASH_SET * connections = new SUBZONE_CONNECTION_HASH_SET(20, 256, SubzoneHash);
+			SubzoneConnectionHashTable[i] = connections;
 		}
 
 		result = stream->Read(CellZones, sizeof(*CellZones) * CellZoneCount, NULL);
@@ -504,7 +505,7 @@ HRESULT MouseClass::Load(IStream * stream)
 			return(result);
 		}
 
-		for (i = 0; i < MZONE_CRUSHER_ALL; i++) { // RA2: as above
+		for (i = 0; i < MZONE_CRUSHER_ALL; i++) {
 			Zones[i] = new unsigned short[ZoneCount];
 			result = stream->Read(Zones[i], sizeof(unsigned short) * ZoneCount, NULL);
 			if (FAILED(result)) {
@@ -528,9 +529,9 @@ HRESULT MouseClass::Load(IStream * stream)
 		}
 
 		for (i = 0; i < Array.Length(); i++) {
-			if (Array[i] != NULL) { // RA2: as above
-				delete Array[i]; // RA2: as above
-				Array[i] = NULL; // RA2: as above
+			if (Array[i] != NULL) {
+				delete Array[i];
+				Array[i] = NULL;
 			}
 		}
 		int count;
@@ -549,7 +550,7 @@ HRESULT MouseClass::Load(IStream * stream)
 		}
 		for (i = 0; i < count; i++) {
 			Cell cell;
-			result = Read_Cell(stream, cell); // RA2: as above
+			result = Read_Cell(stream, cell);
 			if (FAILED(result)) {
 				return(result);
 			}
@@ -562,7 +563,7 @@ HRESULT MouseClass::Load(IStream * stream)
 		}
 		for (i = 0; i < count; i++) {
 			Cell cell;
-			result = Read_Cell(stream, cell); // RA2: as above
+			result = Read_Cell(stream, cell);
 			if (FAILED(result)) {
 				return(result);
 			}
@@ -619,7 +620,7 @@ HRESULT MouseClass::Save(IStream * stream)
 			return(result);
 		}
 
-		for (i = 0; i < MZONE_CRUSHER_ALL; i++) { // RA2: as above
+		for (i = 0; i < MZONE_CRUSHER_ALL; i++) {
 			result = stream->Write(Zones[i], sizeof(unsigned short) * ZoneCount, NULL);
 			if (FAILED(result)) {
 				return(result);
@@ -680,7 +681,7 @@ HRESULT MouseClass::Save(IStream * stream)
 			}
 		}
 
-		count = PendingBridgeCells.Count(); // RA2: no DirtyIceCells, Count, Write and 2 more (TibSun's use does not compile against RA2's declaration)
+		count = PendingBridgeCells.Count();
 		result = stream->Write(&count, sizeof(count), NULL);
 		if (FAILED(result)) {
 			return(result);
@@ -707,7 +708,7 @@ HRESULT MouseClass::Save(IStream * stream)
 /// shape file.
 /// </summary>
 /// <returns>Returns with the starting frame number of the mouse shape specified.</returns>
-void Free_Mouse_Shapes(void) // RA2: not in TibSun, at 0x59FEF0
+void Free_Mouse_Shapes(void)
 {
 	if (MouseShapesLoaded) {
 		delete (void *)MouseClass::MouseShapes;
