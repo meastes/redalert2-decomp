@@ -139,7 +139,6 @@ void STDMETHODCALLTYPE TeleportLocomotionClass::Stop_Moving(void)
 /// instead (ChronoDestCoords keeps the offset within it; false). Arriving moves the occupation bits to
 /// ChronoDestCoords, on the bridge when there is one.
 /// </summary>
-#if 0
 bool TeleportLocomotionClass::Clear_Arrival(Coord to, bool arrive)
 {
 	if (!arrive) {
@@ -196,7 +195,7 @@ bool TeleportLocomotionClass::Clear_Arrival(Coord to, bool arrive)
 		if (LastCoords != COORD_NONE) {
 			LinkedTo->Clear_Occupy_Bit(LastCoords);
 		} else {
-			LinkedTo->Clear_Occupy_Bit(LinkedTo->PositionCoord);
+			LinkedTo->Clear_Occupy_Bit(Coord(LinkedTo->Get_Coord()));
 		}
 		LastCoords = LinkedTo->ChronoDestCoords;
 		LastCoords.Z = Map.Get_Height_GL(LastCoords);
@@ -211,11 +210,10 @@ bool TeleportLocomotionClass::Clear_Arrival(Coord to, bool arrive)
 	if (LastCoords != COORD_NONE) {
 		LinkedTo->Set_Occupy_Bit(LastCoords);
 	} else {
-		LinkedTo->Set_Occupy_Bit(LinkedTo->PositionCoord);
+		LinkedTo->Set_Occupy_Bit(Coord(LinkedTo->Get_Coord()));
 	}
 	return(true);
 }
-#endif
 
 
 
