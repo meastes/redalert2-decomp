@@ -3062,7 +3062,8 @@
     "rebuild-stimer",
     "rebuild-grphmenu",
     "rebuild-reinf",
-    "rebuild-srfcache"
+    "rebuild-srfcache",
+    "rebuild-logic"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3176,6 +3177,7 @@
     ["rebuild-load", 1],
     ["rebuild-loaddlg", 34],
     ["rebuild-loco", 52],
+    ["rebuild-logic", 18],
     ["rebuild-lzo1x-c", 2],
     ["rebuild-lzo1x-d", 1],
     ["rebuild-lzopipe", 5],
@@ -3721,6 +3723,7 @@
     "rebuild-load": "759aa7c603759769a393b5b2545b0a2e5fb620f665260a616b1b9c9098daf941",
     "rebuild-loaddlg": "f6fd8ebdcb8113325d10b02703b8a77c230e8ca33d749da4018caee0e77003ff",
     "rebuild-loco": "1c345e8a5b4048c0d96622585f6dd1cc73943e3309fc1d0bb7fc262714b3e689",
+    "rebuild-logic": "05a2ff226e57ce985041cdb4cf769f82618aab0f4493b29c696428d8469b8eeb",
     "rebuild-lzo1x-c": "ffb0da0307ba0bcbaf225ae6b7a53cd88ac141e76f42e3536bfaedc4e29f246a",
     "rebuild-lzo1x-d": "704c4b0469b53f6b6e67b3df88588a5921e53c27787d617b4922111315e78150",
     "rebuild-lzopipe": "c803ab28806295bfe89451cf7eccc3904b893d3f85c199984611089c2bd69e5c",
