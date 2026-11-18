@@ -5994,7 +5994,7 @@
   "status": "catalogued",
   "range": [
    "004bb160",
-   "004bb3f0"
+   "004bb6a0"
   ],
   "mischa85": "tibsun: functions compiled from src/findpath.cpp, matched, without gaps; ?Safety_Point@FootClass@@QAE?AVCell@@ABV2@0HH@Z not placed",
   "main_options": [
@@ -6117,6 +6117,14 @@
     "symbol": "?Find_Path@FootClass@@AAEPAUPathStruct@@ABVCell@@PAW4FacingType@@HW4MoveType@@HH@Z",
     "main_symbol": "?Find_Path_004bb350@FootClass@@QAEPAUPathStruct@@PAVCell@@PAHHHHH@Z",
     "main_source": "src/recovered/classes/FootClass/Find_Path.cpp"
+   },
+   {
+    "entry": "004bb3f0",
+    "body": 677,
+    "padding": 11,
+    "symbol": "?Safety_Point@FootClass@@QAE?AVCell@@ABV2@0HH@Z",
+    "main_symbol": "?Safety_Point_004bb3f0@FootClass@@QAE?AVCell@@ABV2@0HH@Z",
+    "main_source": "src/recovered/classes/FootClass/Safety_Point.cpp"
    }
   ],
   "references": {
@@ -6135,7 +6143,8 @@
    "_RAD_60": "00865ce8",
    "_RAD_90": "00865cc0",
    "_RECT_NONE": "00865cc8"
-  }
+  },
+  "partial_ok": true
  },
  "_warhead": {
   "core": [
@@ -42461,7 +42470,7 @@
   "status": "catalogued",
   "range": [
    "006e5b70",
-   "006e6cd0"
+   "006e6ec0"
   ],
   "mischa85": "tibsun: functions compiled from src/tevent.cpp, matched, without gaps; one placed by the gap; ?Save@TEventClass@@UAGJPAUIStream@@H@Z not placed; ?Is_Time_Based@TEventClass@@QBE_NXZ not placed; ?Is_To_Flag_As_Tripped@TEventClass@@QBE_NXZ not placed",
   "main_options": [
@@ -42680,6 +42689,62 @@
     "padding": 15,
     "symbol": "?Load@TEventClass@@UAGJPAUIStream@@@Z",
     "main_symbol": "?Load@TEventClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6cd0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Save@TEventClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@TEventClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6cf0",
+    "body": 96,
+    "padding": 0,
+    "symbol": "?Is_Time_Based@TEventClass@@QBE_NXZ",
+    "main_symbol": "?Is_Time_Based@TEventClass@@QBE_NXZ",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6d50",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Is_To_Flag_As_Tripped@TEventClass@@QBE_NXZ",
+    "main_symbol": "?Is_To_Flag_As_Tripped@TEventClass@@QBE_NXZ",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6d70",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Size_Of@TEventClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@TEventClass@@UBEHXZ",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6d80",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Kind_Of@TEventClass@@UBEHXZ",
+    "main_symbol": "?Kind_Of@TEventClass@@UBEHXZ",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6d90",
+    "body": 4,
+    "padding": 12,
+    "symbol": "?Fetch_Heap_ID@TEventClass@@UBEHXZ",
+    "main_symbol": "?Fetch_Heap_ID@TEventClass@@UBEHXZ",
+    "main_source": "src/recovered/tevent.cpp"
+   },
+   {
+    "entry": "006e6da0",
+    "body": 287,
+    "padding": 1,
+    "symbol": "??_GTEventClass@@UAEPAXI@Z",
+    "main_symbol": "??_GTEventClass@@UAEPAXI@Z",
     "main_source": "src/recovered/tevent.cpp"
    }
   ],
@@ -99289,7 +99354,8 @@
    "?Load@WalkLocomotionClass@@UAGJPAUIStream@@@Z": "0071f940",
    "?Save@WalkLocomotionClass@@UAGJPAUIStream@@H@Z": "0071f9c0",
    "?Fetch_Object_Size@WalkLocomotionClass@@UBEHXZ": "0071fe30"
-  }
+  },
+  "partial_ok": true
  },
  "jumpjet": {
   "core": [
@@ -105565,7 +105631,8 @@
    "?Is_Moving_Now@MechLocomotionClass@@UAGEXZ": "005931a0",
    "?GetClassID@MechLocomotionClass@@UAGJPAU_GUID@@@Z": "00593120",
    "?Load@MechLocomotionClass@@UAGJPAUIStream@@@Z": "00593160"
-  }
+  },
+  "partial_ok": true
  },
  "combat": {
   "core": [
@@ -106697,7 +106764,8 @@
    "_RAD_60": "008660b0",
    "_RAD_90": "00866088",
    "_RECT_NONE": "00866090"
-  }
+  },
+  "partial_ok": true
  },
  "blight": {
   "core": [
@@ -120592,7 +120660,7 @@
     "entry": "0054ebc0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E267",
+    "symbol": "_$E265",
     "main_symbol": "_$E66",
     "main_source": "src/recovered/map.cpp"
    },
@@ -121226,7 +121294,7 @@
     "entry": "0055b520",
     "body": 762,
     "padding": 6,
-    "symbol": "_$E272",
+    "symbol": "_$E270",
     "main_symbol": "_$E71",
     "main_source": "src/recovered/map.cpp"
    },
@@ -121282,7 +121350,7 @@
     "entry": "0055cbc0",
     "body": 809,
     "padding": 7,
-    "symbol": "_$E276",
+    "symbol": "_$E274",
     "main_symbol": "_$E75",
     "main_source": "src/recovered/map.cpp"
    },
@@ -121658,7 +121726,7 @@
     "entry": "00567cc0",
     "body": 89,
     "padding": 7,
-    "symbol": "_$E279",
+    "symbol": "_$E277",
     "main_symbol": "_$E80",
     "main_source": "src/recovered/map.cpp"
    },
@@ -121887,7 +121955,9 @@
    "?ShorePieceGroups@@3PAHA": "007e0304",
    "?ShorePieceFacings@@3PAHA": "007e03ac",
    "?FromRegionQuadrants@@3PAY01HA": "007e0494",
-   "?ToRegionQuadrants@@3PAY01HA": "007e04d4"
+   "?ToRegionQuadrants@@3PAY01HA": "007e04d4",
+   "_$E265": "0054ebc0",
+   "_?$S264@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4EA": "00a6f9f0"
   },
   "partial_ok": true,
   "build_refused": {

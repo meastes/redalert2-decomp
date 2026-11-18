@@ -6963,6 +6963,11 @@ tevent,006e6ba0,?Detach@TEventClass@@UAEXPBVAbstractClass@@_N@Z,32,a,mischa85,ye
 tevent,006e6bc0,?Compute_CRC@TEventClass@@UBEXAAVCRCEngine@@@Z,91,a,mischa85,yes,,released by lane R4 tooling
 tevent,006e6c20,?GetClassID@TEventClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,yes,,released by lane R4 tooling
 tevent,006e6c60,?Load@TEventClass@@UAGJPAUIStream@@@Z,97,a,mischa85,yes,,released by lane R4 tooling
+tevent,006e6cd0,?Save@TEventClass@@UAGJPAUIStream@@H@Z,29,a,mischa85,yes,,lane R7: unit extended over its tail (main files 0x6E6CD0-0x6E6EC0 under tevent.cpp); Is_Time_Based was omitted as a kept copy before; calibration no
+tevent,006e6cf0,?Is_Time_Based@TEventClass@@QBE_NXZ,96,a,mischa85,yes,,lane R7: unit extended over its tail (main files 0x6E6CD0-0x6E6EC0 under tevent.cpp); Is_Time_Based was omitted as a kept copy before; calibration no
+tevent,006e6d50,?Is_To_Flag_As_Tripped@TEventClass@@QBE_NXZ,22,a,mischa85,yes,,lane R7: unit extended over its tail (main files 0x6E6CD0-0x6E6EC0 under tevent.cpp); Is_Time_Based was omitted as a kept copy before; calibration no
+tevent,006e6d90,?Fetch_Heap_ID@TEventClass@@UBEHXZ,4,a,mischa85,yes,,lane R7: unit extended over its tail (main files 0x6E6CD0-0x6E6EC0 under tevent.cpp); Is_Time_Based was omitted as a kept copy before; calibration no
+tevent,006e6da0,??_GTEventClass@@UAEPAXI@Z,287,a,mischa85,yes,,lane R7: unit extended over its tail (main files 0x6E6CD0-0x6E6EC0 under tevent.cpp); Is_Time_Based was omitted as a kept copy before; calibration no
 textbtn,006e7220,_$E2,23,a,mischa85,yes,,released by lane R4 tooling
 textbtn,006e7240,??0TextButtonClass@@QAE@IPBGW4TextPrintType@@HHHH_N2@Z,136,a,mischa85,yes,,released by lane R4 tooling
 textbtn,006e72d0,??0TextButtonClass@@QAE@XZ,46,a,mischa85,yes,,released by lane R4 tooling
