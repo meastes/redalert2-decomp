@@ -61588,7 +61588,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005d85e0",
    "005da5e0"
@@ -61944,8 +61944,11 @@
    "_RAD_45": "00a73048",
    "_RAD_60": "00a73020",
    "_RAD_90": "00a72ff8",
-   "_RECT_NONE": "00a73000"
-  }
+   "_RECT_NONE": "00a73000",
+   "??_C@_0L@OBFG@WinHotkeys?$AA@": "007e8418",
+   "?HotkeyName@OptionsClass@@0QBDB": "007a77a8"
+  },
+  "partial_ok": true
  },
  "overlay": {
   "core": [
@@ -105842,7 +105845,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00541f60",
    "00543cf0"
@@ -106050,7 +106053,23 @@
    "_RAD_45": "00a6ece8",
    "_RAD_60": "00a6ec10",
    "_RAD_90": "00a6ebe8",
-   "_RECT_NONE": "00a6ebf0"
+   "_RECT_NONE": "00a6ebf0",
+   "??_C@_07EJME@TXT_LOW?$AA@": "007d8440",
+   "??_C@_0L@BLEB@TXT_MEDIUM?$AA@": "007d846c",
+   "??_C@_08JMKH@TXT_HIGH?$AA@": "007d8434",
+   "??_C@_08KFHM@TXT_EASY?$AA@": "007d8428",
+   "??_C@_0L@LMMC@TXT_NORMAL?$AA@": "007d841c",
+   "??_C@_08NEFP@TXT_HARD?$AA@": "007d8410",
+   "??_C@_0M@KBKM@TXT_SLOWEST?$AA@": "007d8490",
+   "??_C@_0L@OKMH@TXT_SLOWER?$AA@": "007d8484",
+   "??_C@_08ILNF@TXT_SLOW?$AA@": "007d8478",
+   "??_C@_08JOPJ@TXT_FAST?$AA@": "007d8460",
+   "??_C@_0L@EOLN@TXT_FASTER?$AA@": "007d8454",
+   "??_C@_0M@FOAI@TXT_FASTEST?$AA@": "007d8448",
+   "_DetailLabels": "007dfd80",
+   "_DifficultyLabels": "007dfd8c",
+   "_ScrollLabels": "007dfd98",
+   "_InitialResolution": "007dfdb4"
   },
   "partial_ok": true
  },
