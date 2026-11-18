@@ -5757,7 +5757,6 @@ int UnitClass::Do_MISSION_ATTACK(void)
 /// </summary>
 /// <param name="target">The desired final movement target.</param>
 /// <returns>The first leg of the planned route, or NULL if no route is possible.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 5497 bytes differ (class-b carry)
 AbstractClass *UnitClass::Plan_Route(AbstractClass *target)
 {
 
@@ -5940,10 +5939,10 @@ AbstractClass *UnitClass::Plan_Route(AbstractClass *target)
     }
     RouteQueue.Add(target);
     AbstractClass *next=RouteQueue[0];
-    RouteQueue.Delete(0);
+    RouteQueue.Delete_Index(0);
     return next;
 }
-#endif
+
 
 
 
