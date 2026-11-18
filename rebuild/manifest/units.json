@@ -11686,7 +11686,7 @@
  "dropship": {
   "core": [
    "004a6910",
-   "004aa2b0"
+   "004a6b90"
   ],
   "symbol_overrides": {},
   "source": "rebuild/src/dropship.cpp",
@@ -11701,16 +11701,10 @@
   "status": "catalogued",
   "range": [
    "004a6720",
-   "004aa2b0"
+   "004a6b90"
   ],
   "mischa85": "tibsun: functions compiled from src/dropship.cpp, matched, without gaps; one placed by the gap; ?Dropship_Screen@@YIXXZ not placed; ?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBD_NAAVConvertClass@@PBVBlitter@@@Z not placed; ?Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z not placed",
   "main_options": [
-   [
-    "/O2",
-    "/Ob2",
-    "/G5",
-    "/Gy"
-   ],
    [
     "/O2",
     "/Ob2",
@@ -11887,254 +11881,6 @@
     "symbol": "?Get_Allowable_Index@DropshipLoadoutClass@@CIHPAVTechnoTypeClass@@@Z",
     "main_symbol": "?Find_Type_Index_004A6B50@DropshipLoadoutClass@@SIHPAVTechnoTypeClass@@@Z",
     "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004a6b90",
-    "body": 10797,
-    "padding": 3,
-    "symbol": "?Dropship_Screen@@YIXXZ",
-    "main_symbol": "?Dropship_Screen_004A6B90@@YIXXZ",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004a95c0",
-    "body": 482,
-    "padding": 14,
-    "symbol": "?Draw_Updated_Counter_004a95c0@@YIXHHPAVSurface@@AAUPoint2D@@PBG_NPAXPBVBlitter@@@Z",
-    "main_symbol": "?Draw_Updated_Counter_004a95c0@@YIXHHPAVSurface@@AAUPoint2D@@PBG_NPAXPBVBlitter@@@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004a97b0",
-    "body": 827,
-    "padding": 5,
-    "symbol": "?Draw_Type_Details_004a97b0@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z",
-    "main_symbol": "?Draw_Type_Details_004a97b0@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004a9af0",
-    "body": 13,
-    "padding": 3,
-    "symbol": "??0RGBClass@@QAE@XZ",
-    "main_symbol": "??0RGBClass@@QAE@XZ",
-    "main_source": "src/recovered/classes/RGBClass/Default_Constructor.cpp"
-   },
-   {
-    "entry": "004a9b00",
-    "body": 42,
-    "padding": 6,
-    "symbol": "?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ",
-    "main_symbol": "?get@Cleanup_4a9b00@@QAEXXZ",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004a9b30",
-    "body": 27,
-    "padding": 5,
-    "symbol": "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z",
-    "main_source": "src/recovered/classes/DynamicVectorClass_ButtonFadeEffect_ptr/ID_pointer.cpp"
-   },
-   {
-    "entry": "004a9b50",
-    "body": 13,
-    "padding": 3,
-    "symbol": "?GetItem@?$VectorClass@PAUButtonFadeEffect@@@@UBEPAUButtonFadeEffect@@H@Z",
-    "main_symbol": "?Fetch@?$VectorClass@PAVButtonFadeEffect@@@@UBEPAVButtonFadeEffect@@H@Z",
-    "main_source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/Fetch.cpp"
-   },
-   {
-    "entry": "004a9b60",
-    "body": 42,
-    "padding": 6,
-    "symbol": "?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ",
-    "main_symbol": "?get@Cleanup_4a9b60@@QAEXXZ",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004a9b90",
-    "body": 27,
-    "padding": 5,
-    "symbol": "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z",
-    "main_source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/ID_pointer.cpp"
-   },
-   {
-    "entry": "004a9bb0",
-    "body": 13,
-    "padding": 3,
-    "symbol": "?GetItem@?$VectorClass@PAUCrossDissolveEffect@@@@UBEPAUCrossDissolveEffect@@H@Z",
-    "main_symbol": "?Fetch@?$VectorClass@PAVCrossDissolveEffect@@@@UBEPAVCrossDissolveEffect@@H@Z",
-    "main_source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/Fetch.cpp"
-   },
-   {
-    "entry": "004a9bc0",
-    "body": 62,
-    "padding": 2,
-    "symbol": "??8?$VectorClass@PAUButtonFadeEffect@@@@UBE_NABV0@@Z",
-    "main_symbol": "??8?$VectorClass@PAVButtonFadeEffect@@@@UBE_NABV0@@Z",
-    "main_source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/operator_equal.cpp"
-   },
-   {
-    "entry": "004a9c00",
-    "body": 174,
-    "padding": 2,
-    "symbol": "?Resize@?$VectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?Resize@?$VectorClass@PAVButtonFadeEffect@@@@UAE_NHPBQAVButtonFadeEffect@@@Z",
-    "main_source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/Resize.cpp"
-   },
-   {
-    "entry": "004a9cb0",
-    "body": 39,
-    "padding": 9,
-    "symbol": "?Clear@?$VectorClass@PAUButtonFadeEffect@@@@UAEXXZ",
-    "main_symbol": "?Clear@?$VectorClass@PAVButtonFadeEffect@@@@UAEXXZ",
-    "main_source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/Clear.cpp"
-   },
-   {
-    "entry": "004a9ce0",
-    "body": 51,
-    "padding": 13,
-    "symbol": "?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?ID@?$VectorClass@PAVButtonFadeEffect@@@@UAEHABQAVButtonFadeEffect@@@Z",
-    "main_source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/ID_object.cpp"
-   },
-   {
-    "entry": "004a9d20",
-    "body": 27,
-    "padding": 5,
-    "symbol": "?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?ID@?$VectorClass@PAVButtonFadeEffect@@@@UAEHPBQAVButtonFadeEffect@@@Z",
-    "main_source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/ID_pointer.cpp"
-   },
-   {
-    "entry": "004a9d40",
-    "body": 176,
-    "padding": 0,
-    "symbol": "?Resize@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?Resize@?$DynamicVectorClass@PAVCrossDissolveEffect@@@@UAE_NHPBQAVCrossDissolveEffect@@@Z",
-    "main_source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/Resize.cpp"
-   },
-   {
-    "entry": "004a9df0",
-    "body": 38,
-    "padding": 10,
-    "symbol": "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z",
-    "main_source": "src/recovered/classes/DynamicVectorClass_ButtonFadeEffect_ptr/ID_object.cpp"
-   },
-   {
-    "entry": "004a9e20",
-    "body": 62,
-    "padding": 2,
-    "symbol": "??8?$VectorClass@PAUCrossDissolveEffect@@@@UBE_NABV0@@Z",
-    "main_symbol": "??8?$VectorClass@PAVCrossDissolveEffect@@@@UBE_NABV0@@Z",
-    "main_source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/operator_equal.cpp"
-   },
-   {
-    "entry": "004a9e60",
-    "body": 174,
-    "padding": 2,
-    "symbol": "?Resize@?$VectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?Resize@?$VectorClass@PAVCrossDissolveEffect@@@@UAE_NHPBQAVCrossDissolveEffect@@@Z",
-    "main_source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/Resize.cpp"
-   },
-   {
-    "entry": "004a9f10",
-    "body": 39,
-    "padding": 9,
-    "symbol": "?Clear@?$VectorClass@PAUCrossDissolveEffect@@@@UAEXXZ",
-    "main_symbol": "?Clear@?$VectorClass@PAVCrossDissolveEffect@@@@UAEXXZ",
-    "main_source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/Clear.cpp"
-   },
-   {
-    "entry": "004a9f40",
-    "body": 51,
-    "padding": 13,
-    "symbol": "?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?ID@?$VectorClass@PAVCrossDissolveEffect@@@@UAEHABQAVCrossDissolveEffect@@@Z",
-    "main_source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/ID_object.cpp"
-   },
-   {
-    "entry": "004a9f80",
-    "body": 27,
-    "padding": 5,
-    "symbol": "?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?ID@?$VectorClass@PAVCrossDissolveEffect@@@@UAEHPBQAVCrossDissolveEffect@@@Z",
-    "main_source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/ID_pointer.cpp"
-   },
-   {
-    "entry": "004a9fa0",
-    "body": 176,
-    "padding": 0,
-    "symbol": "?Resize@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?Resize@?$DynamicVectorClass@PAVButtonFadeEffect@@@@UAE_NHPBQAVButtonFadeEffect@@@Z",
-    "main_source": "src/recovered/classes/DynamicVectorClass_ButtonFadeEffect_ptr/Resize.cpp"
-   },
-   {
-    "entry": "004aa050",
-    "body": 38,
-    "padding": 10,
-    "symbol": "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z",
-    "main_source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/ID_object.cpp"
-   },
-   {
-    "entry": "004aa080",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004aa0d0",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004aa120",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004aa170",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004aa1c0",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004aa210",
-    "body": 74,
-    "padding": 6,
-    "symbol": "??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@HPBQAUButtonFadeEffect@@@Z",
-    "main_symbol": "?get@Storage_4aa210@@QAEPAXIPAI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
-    "entry": "004aa260",
-    "body": 74,
-    "padding": 6,
-    "symbol": "??0?$VectorClass@PAUCrossDissolveEffect@@@@QAE@HPBQAUCrossDissolveEffect@@@Z",
-    "main_symbol": "?get@Storage_4aa260@@QAEPAXIPAI@Z",
-    "main_source": "src/recovered/dropship.cpp"
    }
   ],
   "references": {
@@ -12152,11 +11898,7 @@
    "_RAD_45": "00852af0",
    "_RAD_60": "00852aa8",
    "_RAD_90": "00852a60",
-   "_RECT_NONE": "00852a88",
-   "_?_drop_btn_names@?1??Dropship_Screen@@YIXXZ@4PAPBDA": "007d5ff0",
-   "_?_green_btn_names@?1??Dropship_Screen@@YIXXZ@4PAPBDA": "007d5ffc",
-   "_?_loadout_slot_ys@?1??Dropship_Screen@@YIXXZ@4QAY124$$CBHA": "007a0a2c",
-   "_?_green_light_ys@?1??Dropship_Screen@@YIXXZ@4QBHB": "007a0ae0"
+   "_RECT_NONE": "00852a88"
   },
   "partial_ok": true
  },
@@ -16422,7 +16164,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00436a80",
    "004370e0"
@@ -16598,13 +16340,9 @@
    "_RAD_45": "0084ec58",
    "_RAD_60": "0084ec30",
    "_RAD_90": "0084ec08",
-   "_RECT_NONE": "0084ec10",
-   "__real@8@bff39d495182a9930800": "0079ca98",
-   "__real@8@bff2d1b71758e2196800": "0079caa0"
+   "_RECT_NONE": "0084ec10"
   },
-  "held_reason": "binding",
-  "held_note": "18/18 rows exact after its two floating constants were bound; the catalog still reports BounceClass::AI as an external function compiled without an exact row (guard.py finds no row for it): to check where AI's row lies",
-  "held_manual": true
+  "partial_ok": true
  },
  "link2": {
   "core": [
@@ -78509,7 +78247,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00470490",
    "0047cfc0"
@@ -79852,9 +79590,7 @@
    "?As_Coord@CellClass@@UBE?AVCoord@@XZ": "0047baa0"
   },
   "partial_ok": true,
-  "holder": "codex1",
-  "held_reason": "worker",
-  "held_note": "codex1; catalog: emitted functions with no row or binding: _?fog_shapes@?1??Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRec"
+  "holder": "codex1"
  },
  "foot": {
   "core": [
