@@ -242,8 +242,9 @@ long Select_Frame(VQAHandleP * vqap)
                 }
             }
             if (vqap->Config.DrawerCallback && vqap->Config.DrawerCallback(0, frame->FrameNum)) return VQAERR_EOF;
-            frame->PrevFlags = frame->Flags;
+            unsigned long previous_flags = frame->Flags;
             frame->Flags = 0;
+            frame->PrevFlags = previous_flags;
             frame = frame->Next;
             drawer->CurFrame = frame;
             vqap->SkippedFrames++;
@@ -262,6 +263,7 @@ long Select_Frame(VQAHandleP * vqap)
     return VQAERR_NONE;
 }
 #endif
+
 
 
 long VQA_ComputeDesiredFrame(VQAHandleP * vqap, VQAConfig * config, VQADrawer * drawer, VQAFrameNode * frame, unsigned long time)
