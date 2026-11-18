@@ -131819,7 +131819,7 @@
   "status": "catalogued",
   "range": [
    "004b5c90",
-   "004b65c0"
+   "004b7a00"
   ],
   "mischa85": "tibsun: functions compiled from src/event.cpp, without gaps; matched except ?Execute@EventClass@@QAEXXZ; ?Execute@EventClass@@QAEXXZ not placed",
   "main_options": [
@@ -132071,6 +132071,14 @@
     "symbol": "??0EventClass@@QAE@HAAVIPXAddressClass@@C@Z",
     "main_symbol": "??0EventClass@@QAE@HPAVIPXAddressClass@@E@Z",
     "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b65c0",
+    "body": 5176,
+    "padding": 8,
+    "symbol": "?Execute@EventClass@@QAEXXZ",
+    "main_symbol": "?Execute@EventClass@@QAEXXZ",
+    "main_source": "src/recovered/classes/EventClass/Execute.cpp"
    }
   ],
   "references": {
