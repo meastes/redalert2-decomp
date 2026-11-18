@@ -43,7 +43,8 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
-#include "geometry.h" // RA2: the header statics, in the order of the unit's initializer table
+#include "geometry.h"
+#include "rect.h"
 
 #include "event.h"
 #include "ipxaddr.h" // RA2
@@ -72,7 +73,6 @@
 #include "rules.h"
 #include "saveload.h"
 #include "scenario.h"
-#include "spawnmanager.h" // RA2
 #include "session.h"
 #include "stringtable.h" // RA2
 #include "surface.h"
@@ -82,17 +82,13 @@
 #include "wonline.h"
 
 
-// RA2: house.h is header-count sensitive, so the two production calls that take the object id and the ship flag are declared on a file-local data-free class
-struct EventHouse : public HouseClass { // RA2: as above
-	ProdFailType Suspend_Production(RTTIType type, int id, bool naval); // RA2: 0x004E63F0 (house.cpp keeps TibSun's one-argument body, held)
-	bool Place_Object(RTTIType type, int id, bool naval, Cell const & cell); // RA2: 0x004E6950 (house.cpp keeps TibSun's body, held)
-};
+
+
 
 #include "color.hh"
 #include "house.hh"
 #include "ramp.hh"
 #include "special.hh"
-#include "planmgr.h"
 
 
 
@@ -295,7 +291,7 @@ EventClass::EventClass(int index, unsigned char type)
 		ID = -1;
 		Type = EMPTY;
 	}
-	Frame = ::Frame; // RA2: one store after the branches (expanded in Execute, the stores are not merged otherwise)
+	Frame = ::Frame;
 }
 
 
@@ -404,7 +400,7 @@ EventClass::EventClass(int index, AnimType anim, HousesType owner, Coord const &
 /// <summary>
 /// RA2
 /// </summary>
-EventClass::EventClass(int index, TargetClass src, MissionType mission, TargetClass target, TargetClass destination, TargetClass follow) // RA2: the follow target
+EventClass::EventClass(int index, TargetClass src, MissionType mission, TargetClass target, TargetClass destination, TargetClass follow)
 {
 	if (index >= 0) {
 		ID = index;
@@ -495,7 +491,7 @@ EventClass::EventClass(int index, TargetClass src, MissionType mission, TargetCl
 }
 
 
-EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, BOOL naval) // RA2: YR's, at 0x4B6280
+EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, BOOL naval)
 {
 	DebugString("Adding event %s\n", EventNames[type]);
 	if (index >= 0) {
@@ -563,8 +559,8 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, Cell cons
 		ID = index;
 		Type = type;
 		Data.Place.Type = object;
-		Data.Place.ID = -1; // RA2: as in YR; 0x4B62F0 matches only so
-		Data.Place.IsNaval = 0; // RA2: as above
+		Data.Place.ID = -1;
+		Data.Place.IsNaval = 0;
 		Data.Place.Where = cell;
 		Frame = ::Frame;
 	} else {
@@ -575,7 +571,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, Cell cons
 }
 
 
-EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, Cell const & cell) // RA2: YR's, at 0x4B6370
+EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, Cell const & cell)
 {
 	DebugString("Adding event %s\n", EventNames[type]);
 	if (index >= 0) {
@@ -594,7 +590,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, C
 }
 
 
-EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, BOOL naval, Cell const & cell) // RA2: YR's, at 0x4B63F0
+EventClass::EventClass(int index, unsigned char type, RTTIType object, int id, BOOL naval, Cell const & cell)
 {
 	DebugString("Adding event %s\n", EventNames[type]);
 	if (index >= 0) {
@@ -676,7 +672,7 @@ EventClass::EventClass(int index, unsigned char type, RTTIType object, int id)
 }
 
 
-EventClass::EventClass(int index, IPXAddressClass & addr, signed char value) // RA2: YR's, at 0x4B6560
+EventClass::EventClass(int index, IPXAddressClass & addr, signed char value)
 {
 	NetNumType net;
 	NetNodeType node;
@@ -711,6 +707,7 @@ EventClass::EventClass(int index, IPXAddressClass & addr, signed char value) // 
  * HISTORY:                                                                                    *
  *   12/27/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
+#if 0
 void EventClass::Execute(void)
 {
 	TechnoClass * techno = NULL;
@@ -718,10 +715,10 @@ void EventClass::Execute(void)
 	AnimClass * anim = NULL;
 	HouseClass * house = Houses[ID];
 	HouseClass * hptr = NULL;
-	wchar_t const * str = NULL; // RA2: wide strings
+	wchar_t const * str = NULL;
 //	Cell cell;
 //	Coord coord;
-	wchar_t txt[80]; // RA2: wide
+	wchar_t txt[80];
 //	bool formation = false;
 	int i;
 	int index;
@@ -734,15 +731,15 @@ void EventClass::Execute(void)
 
 	switch (Type) {
 
-		case PLAN_CONNECT: // RA2: the planning events go to the planning manager
-		case PLAN_COMMIT: // RA2: as above
-		case PLAN_NODE_DELETE: // RA2: as above
-			Planning_Execute(this); // RA2: as above
-			return; // RA2: as above
+		case PLAN_CONNECT:
+		case PLAN_COMMIT:
+		case PLAN_NODE_DELETE:
+			Planning_Execute(this);
+			return;
 
 		case POWERON:
 			building = Data.Target.Whom.As_Building();
-			Planning_Clear_Techno(building, NULL); // RA2: lets go of the planning token first
+			Planning_Clear_Techno(building, NULL);
 			if (building && building->IsActive && !building->IsInLimbo && !building->Class->IsFirestormWall) {
 				building->Turn_On();
 			}
@@ -750,7 +747,7 @@ void EventClass::Execute(void)
 
 		case POWEROFF:
 			building = Data.Target.Whom.As_Building();
-			Planning_Clear_Techno(building, NULL); // RA2: as above
+			Planning_Clear_Techno(building, NULL);
 			if (building && building->IsActive && !building->IsInLimbo && !building->Class->IsFirestormWall) {
 				building->Turn_Off();
 			}
@@ -761,9 +758,9 @@ void EventClass::Execute(void)
 		*/
 		case ARCHIVE:
 			techno = Data.NavCom.Whom.As_Techno();
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
+			Planning_Clear_Techno(techno, NULL);
 			if (techno && techno->IsActive) {
-				techno->Assign_Archive_Target(Data.NavCom.Where.As_Abstract()); // RA2: a call
+				techno->Assign_Archive_Target(Data.NavCom.Where.As_Abstract());
 			}
 			break;
 
@@ -773,9 +770,9 @@ void EventClass::Execute(void)
 		case ALLY:
 			hptr = Houses[Data.General.Value];
 			if (house->Is_Ally(hptr)) {
-				house->Make_Enemy((HousesType)Data.General.Value, true); // RA2: the flag
+				house->Make_Enemy((HousesType)Data.General.Value, true);
 			} else {
-				house->Make_Ally((HousesType)Data.General.Value, true); // RA2: as above
+				house->Make_Ally((HousesType)Data.General.Value, true);
 			}
 			break;
 
@@ -783,8 +780,8 @@ void EventClass::Execute(void)
 		**	The player's infantry cheer.
 		*/
 		case ALL_CHEER: // RA2
-			if (house != NULL) { // RA2: as above
-				house->Cheer(); // RA2: the house cheers (ALL_CHEER, a new event)
+			if (house != NULL) {
+				house->Cheer();
 			}
 			break;
 
@@ -798,9 +795,9 @@ void EventClass::Execute(void)
 				Special = Data.Options.Data;
 				Scen->Special = Data.Options.Data;
 
-				swprintf(txt, StringTable::LoadString("TXT_SPECIAL_WARNING", NULL, "D:\\Ra2\\Event.CPP", 950), house->UIName); // RA2: the warning goes into the message list
-				Session.Messages.Add_Message(NULL, 0, txt, house->Scheme, TextPrintType(0x4046), 1200, false); // RA2: as above
-				Map.Flag_To_Redraw(GScreenRedrawFlags(0)); // RA2: no redraw flags
+				swprintf(txt, StringTable::LoadString("TXT_SPECIAL_WARNING", NULL, "D:\\Ra2\\Event.CPP", 950), house->UIName);
+				Session.Messages.Add_Message(NULL, 0, txt, house->Scheme, TextPrintType(0x4046), 1200, false);
+				Map.Flag_To_Redraw(GScreenRedrawFlags(0));
 			}
 			break;
 
@@ -810,7 +807,7 @@ void EventClass::Execute(void)
 		*/
 		case REPAIR:
 			techno = Data.Target.Whom.As_Techno();
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
+			Planning_Clear_Techno(techno, NULL);
 			if (techno && techno->IsActive) {
 				techno->Repair(-1);
 			}
@@ -822,7 +819,7 @@ void EventClass::Execute(void)
 		*/
 		case SELL:
 			techno = Data.Target.Whom.As_Techno();
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
+			Planning_Clear_Techno(techno, NULL);
 			if (techno && techno->IsActive && techno->House->HeapID == ID) {
 				if (techno->RTTI == RTTI_BUILDING || ((techno->RTTI == RTTI_UNIT || techno->RTTI == RTTI_AIRCRAFT) && Map[techno->Center_Coord()].Cell_Building() != NULL)) {
 					techno->Sell_Back(-1);
@@ -850,9 +847,9 @@ void EventClass::Execute(void)
 				coord.Z += BRIDGE_LEPTON_HEIGHT;
 			}
 			if (Data.Anim.What == ANIM_NONE) {
-				anim = new AnimClass(Rule->MoveFlash, coord, 0, 1, ShapeFlags_Type(0x600), 0); // RA2: the arguments are written out
+				anim = new AnimClass(Rule->MoveFlash, coord, 0, 1, ShapeFlags_Type(0x600), 0);
 			} else {
-				anim = new AnimClass(AnimTypes[Data.Anim.What], coord, 0, 1, ShapeFlags_Type(0x600), 0); // RA2: as above
+				anim = new AnimClass(AnimTypes[Data.Anim.What], coord, 0, 1, ShapeFlags_Type(0x600), 0);
 			}
 			if (anim) {
 				if (Data.Anim.Owner != HOUSE_NONE && !Houses[Data.Anim.Owner]->Is_Player_Control()) {
@@ -869,7 +866,7 @@ void EventClass::Execute(void)
 		**	exact factory and real object pointer to use.
 		*/
 		case PLACE:
-			((EventHouse *)house)->Place_Object(Data.Place.Type, Data.Place.ID, Data.Place.IsNaval != 0, Cell(Data.Place.Where.X, Data.Place.Where.Y)); // RA2: the object id and the ship flag
+			((EventHouse *)house)->Place_Object(Data.Place.Type, Data.Place.ID, Data.Place.IsNaval != 0, Cell(Data.Place.Where.X, Data.Place.Where.Y));
 			break;
 
 		/*
@@ -878,15 +875,15 @@ void EventClass::Execute(void)
 		**	what factory to use.
 		*/
 		case PRODUCE:
-			house->Begin_Production(Data.Specific.Type, Data.Specific.ID, Data.Specific.IsNaval != 0, false); // RA2: the object id and the ship flag
-			break; // RA2: as above
+			house->Begin_Production(Data.Specific.Type, Data.Specific.ID, Data.Specific.IsNaval != 0, false);
+			break;
 
 		/*
 		**	This event is generated when the player puts production on hold. From the
 		**	object type, the factory can be inferred.
 		*/
 		case SUSPEND:
-			((EventHouse *)house)->Suspend_Production(Data.Specific.Type, Data.Specific.ID, Data.Specific.IsNaval != 0); // RA2: the object id and the ship flag
+			((EventHouse *)house)->Suspend_Production(Data.Specific.Type, Data.Specific.ID, Data.Specific.IsNaval != 0);
 			break;
 
 		/*
@@ -894,7 +891,7 @@ void EventClass::Execute(void)
 		**	object type. From the object type, the exact factory can be inferred.
 		*/
 		case ABANDON:
-			house->Abandon_Production(Data.Specific.Type, Data.Specific.ID, Data.Specific.IsNaval != 0); // RA2: the ship flag
+			house->Abandon_Production(Data.Specific.Type, Data.Specific.ID, Data.Specific.IsNaval != 0);
 			break;
 
 		/*
@@ -903,7 +900,7 @@ void EventClass::Execute(void)
 		case PRIMARY:
 			{
 				BuildingClass * building = Data.Target.Whom.As_Building();
-				Planning_Clear_Techno(building, NULL); // RA2: as above
+				Planning_Clear_Techno(building, NULL);
 				if (building && building->IsActive) {
 					building->Toggle_Primary();
 				}
@@ -920,11 +917,11 @@ void EventClass::Execute(void)
 
 		case MEGAMISSION:
 			techno = Data.MegaMission.Whom.As_Techno();
-			if (Data.MegaMission.IsPlanningEvent == 1) { // RA2: a planning event goes to the planning manager
-				Planning_Execute(this); // RA2: as above
-				break; // RA2: as above
+			if (Data.MegaMission.IsPlanningEvent == 1) {
+				Planning_Execute(this);
+				break;
 			}
-			Planning_Clear_Techno(techno, this); // RA2: lets go of the planning token first
+			Planning_Clear_Techno(techno, this);
 			if (techno != NULL && techno->IsActive && techno->Strength > 0 && !techno->IsInLimbo) {
 
 				/*
@@ -952,7 +949,7 @@ void EventClass::Execute(void)
 
 				if (Data.MegaMission.Mission == MISSION_ENTER && techno->CurrentMission == MISSION_ENTER && techno->Is_Foot()) {
 					AbstractClass * target = Data.MegaMission.Destination.As_Abstract();
-					if (target != NULL && target->RTTI == RTTI_BUILDING && techno->Radio_Link(0) == target) { // RA2: Radio_Link, not Contact_With_Whom
+					if (target != NULL && target->RTTI == RTTI_BUILDING && techno->Radio_Link(0) == target) {
 						break;
 					}
 				}
@@ -963,24 +960,24 @@ void EventClass::Execute(void)
 				if (!techno->IsTethered) {
 					techno->Transmit_Message(RADIO_OVER_OUT);
 				} else {
-					TechnoClass * radio = techno->Radio_Link(0); // RA2: as above
-					if (radio != NULL && radio->IsActive && radio->RTTI == RTTI_BUILDING && ((BuildingClass *)radio)->Class->IsDockUnload) { // RA2: a building that takes docked units
-						techno->Transmit_Message(RADIO_OVER_OUT); // RA2: as above
-						techno->IsTethered = false; // RA2: as above
+					TechnoClass * radio = techno->Radio_Link(0);
+					if (radio != NULL && radio->IsActive && radio->RTTI == RTTI_BUILDING && ((BuildingClass *)radio)->Class->IsDockUnload) {
+						techno->Transmit_Message(RADIO_OVER_OUT);
+						techno->IsTethered = false;
 					}
 				}
-				if (techno->QueueUpToEnter != NULL) { // RA2: QueueUpToEnter
-					techno->QueueUpToEnter = NULL; // RA2: QueueUpToEnter
+				if (techno->QueueUpToEnter != NULL) {
+					techno->QueueUpToEnter = NULL;
 				}
 				if (techno->Is_Foot()) {
 					if (((FootClass *)techno)->Team && Data.MegaMission.Mission != MISSION_UNLOAD) {
-						((FootClass *)techno)->Team->Remove((FootClass *)techno, -1, true); // RA2: the third argument
+						((FootClass *)techno)->Team->Remove((FootClass *)techno, -1, true);
 					}
 				}
 
 				if (object != NULL) {
 					if (PlayerPtr->Is_Ally(techno)) {
-						object->Clicked_As_Target(7); // RA2: Clicked_As_Target takes the click kind, 7
+						object->Clicked_As_Target(7);
 					}
 				}
 
@@ -988,14 +985,14 @@ void EventClass::Execute(void)
 				**	Test to see if the navigation target should really be queued rather
 				**	than assigned to the object.
 				*/
-				int mission = techno->RespondMegaEventMission(this); // RA2: the mission comes from the event
-				techno->QueueMission((MissionType)mission, false); // RA2: as above
+				int mission = techno->RespondMegaEventMission(this);
+				techno->QueueMission((MissionType)mission, false);
 
-				FootClass * foot; // RA2: the flag test, not a dynamic cast
-				if (techno->AbstractFlags & 4) { // RA2: as above
-					foot = (FootClass *)techno; // RA2: as above
+				FootClass * foot;
+				if (techno->AbstractFlags & 4) {
+					foot = (FootClass *)techno;
 				} else {
-					foot = NULL; // RA2: as above
+					foot = NULL;
 				}
 				if (foot != NULL) {
 					foot->SuspendedNavCom = NULL;
@@ -1009,17 +1006,17 @@ void EventClass::Execute(void)
 				*/
 				if (Data.MegaMission.Mission == MISSION_GUARD_AREA && techno->Is_Foot()) {
 					techno->Assign_Target(NULL);
-					techno->Assign_Destination(Data.MegaMission.Target.As_Abstract(), true); // RA2: the flag
-					techno->Assign_Archive_Target(Data.MegaMission.Target.As_Abstract()); // RA2: a call
+					techno->Assign_Destination(Data.MegaMission.Target.As_Abstract(), true);
+					techno->Assign_Archive_Target(Data.MegaMission.Target.As_Abstract());
 				} else {
 					if (foot != NULL) {
-						foot->Assign_Archive_Target(NULL); // RA2: a call
-						foot->Clear_Navigation_List(); // RA2: as above
+						foot->Assign_Archive_Target(NULL);
+						foot->Clear_Navigation_List();
 					}
-					techno->Assign_Target(Data.MegaMission.Target.As_Abstract()); // RA2: as above
-					techno->Assign_Destination(Data.MegaMission.Destination.As_Abstract(), true); // RA2: the flag
-					if (Data.MegaMission.Follow.Is_Valid()) { // RA2: the follow target
-						techno->Set_Follow_Target(Data.MegaMission.Follow.As_Abstract()); // RA2: as above
+					techno->Assign_Target(Data.MegaMission.Target.As_Abstract());
+					techno->Assign_Destination(Data.MegaMission.Destination.As_Abstract(), true);
+					if (Data.MegaMission.Follow.Is_Valid()) {
+						techno->Set_Follow_Target(Data.MegaMission.Follow.As_Abstract());
 					}
 				}
 			}
@@ -1030,10 +1027,10 @@ void EventClass::Execute(void)
 		*/
 		case IDLE:
 			techno = Data.Target.Whom.As_Techno();
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
-			if (techno != NULL && techno->IsActive && !techno->IsInLimbo && !techno->IsTethered && techno->CurrentMission != MISSION_CONSTRUCTION && techno->CurrentMission != MISSION_DECONSTRUCTION) { // RA2: no construction/deconstruction break inside, they are tested here
+			Planning_Clear_Techno(techno, NULL);
+			if (techno != NULL && techno->IsActive && !techno->IsInLimbo && !techno->IsTethered && techno->CurrentMission != MISSION_CONSTRUCTION && techno->CurrentMission != MISSION_DECONSTRUCTION) {
 
-				if (!techno->IsOnBridge && Map[Coord(techno->Position)].Ramp == RAMP_NONE && techno->Is_On_Elevation()) { // RA2: the ramp test builds a Coord copy
+				if (!techno->IsOnBridge && Map[Coord(techno->Position)].Ramp == RAMP_NONE && techno->Is_On_Elevation()) {
 					break;
 				}
 
@@ -1045,14 +1042,14 @@ void EventClass::Execute(void)
 					((FootClass *)techno)->WaypointOffsetCell = Cell(0, 0);
 					((FootClass *)techno)->WaypointTargetCell = Cell(0, 0);
 				}
-				techno->SendToEachLink(RADIO_OVER_OUT); // RA2: to every link
-				techno->Assign_Destination(NULL, true); // RA2: the flag
+				techno->SendToEachLink(RADIO_OVER_OUT);
+				techno->Assign_Destination(NULL, true);
 				techno->Assign_Target(NULL);
-				if (techno->SpawnManager) { // RA2: spawned objects let go of their target
-					techno->SpawnManager->ResetTarget(); // RA2: as above
+				if (techno->SpawnManager) {
+					techno->SpawnManager->ResetTarget();
 				}
-				if (techno->RTTI == RTTI_UNIT && ((UnitClass *)techno)->Class->IsToHarvest && (techno->CurrentMission == MISSION_HARVEST || techno->CurrentMission == MISSION_RETURN)) { // RA2: also while returning
-					techno->QueueMission(MISSION_GUARD, false); // RA2: MISSION_GUARD is queued, not assigned
+				if (techno->RTTI == RTTI_UNIT && ((UnitClass *)techno)->Class->IsToHarvest && (techno->CurrentMission == MISSION_HARVEST || techno->CurrentMission == MISSION_RETURN)) {
+					techno->QueueMission(MISSION_GUARD, false);
 					techno->Commence();
 				}
 			}
@@ -1060,27 +1057,27 @@ void EventClass::Execute(void)
 
 		case DEPLOY:
 			techno = Data.Target.Whom.As_Techno();
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
+			Planning_Clear_Techno(techno, NULL);
 			if (techno != NULL && techno->IsActive && !techno->IsInLimbo && !techno->IsTethered && techno->StunDuration == 0) {
 
 				if (!techno->IsOnBridge) {
-					if (!Map[Coord(techno->Position)].Ramp != 0 && techno->Is_On_Elevation()) { // RA2: the exe reads the object position
+					if (!Map[Coord(techno->Position)].Ramp != 0 && techno->Is_On_Elevation()) {
 						break;
 					}
 				}
 
-				if (techno->CurrentMission != MISSION_CONSTRUCTION && techno->CurrentMission != MISSION_DECONSTRUCTION && techno->RTTI != RTTI_AIRCRAFT) { // RA2: the three tests are one condition
-					Cell cell = techno->Get_Cell(); // RA2: the cell of the object
-					if (cell != CELL_NONE) { // RA2: as above
-						building = Map[cell].Cell_Building(); // RA2: as above
-						if (building && building->Class->IsWeaponsFactory) { // RA2: as above
-							break; // RA2: as above
+				if (techno->CurrentMission != MISSION_CONSTRUCTION && techno->CurrentMission != MISSION_DECONSTRUCTION && techno->RTTI != RTTI_AIRCRAFT) {
+					Cell cell = techno->Get_Cell();
+					if (cell != CELL_NONE) {
+						building = Map[cell].Cell_Building();
+						if (building && building->Class->IsWeaponsFactory) {
+							break;
 						}
 					}
 					techno->Transmit_Message(RADIO_OVER_OUT);
-					techno->Assign_Destination(NULL, true); // RA2: the flag
+					techno->Assign_Destination(NULL, true);
 					techno->Assign_Target(NULL);
-					techno->QueueMission(MISSION_UNLOAD, false); // RA2: MISSION_UNLOAD is queued
+					techno->QueueMission(MISSION_UNLOAD, false);
 				}
 			}
 			break;
@@ -1088,20 +1085,20 @@ void EventClass::Execute(void)
 		/*
 		**	Detonate the bomb attached to the object. RA2
 		*/
-		case DETONATE: // RA2: DETONATE is a new event: the bomb attached to the object goes off
-			techno = Data.Target.Whom.As_Techno(); // RA2: as above
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
-			if (techno && techno->AttachedBomb) { // RA2: as above
-				techno->AttachedBomb->Detonate(); // RA2: as above
+		case DETONATE:
+			techno = Data.Target.Whom.As_Techno();
+			Planning_Clear_Techno(techno, NULL);
+			if (techno && techno->AttachedBomb) {
+				techno->AttachedBomb->Detonate();
 			}
-			break; // RA2: as above
+			break;
 
 		/*
 		**	Request that the unit/infantry/aircraft scatter from its current location.
 		*/
 		case SCATTER:
 			techno = Data.Target.Whom.As_Techno();
-			Planning_Clear_Techno(techno, NULL); // RA2: as above
+			Planning_Clear_Techno(techno, NULL);
 			if (techno != NULL && techno->Is_Foot() && techno->IsActive && !techno->IsInLimbo && !techno->IsTethered) {
 				((FootClass *)techno)->IsScattering = true;
 				techno->Scatter(COORD_NONE, true, false);
@@ -1121,7 +1118,7 @@ void EventClass::Execute(void)
 		**	Give parting message while palette is fading to black.
 		*/
 		case EXIT:
-			DebugString("Processing EXIT event on frame %d\n", ::Frame); // RA2: logs the frame
+			DebugString("Processing EXIT event on frame %d\n", ::Frame);
 			PlayerAborts = true;
 			break;
 
@@ -1142,11 +1139,11 @@ void EventClass::Execute(void)
 
 			house = Houses[ID];
 			if (house != PlayerPtr && house != NULL) {
-				str = StringTable::LoadString("TXT_PLAYER_CHANGED_SPEED", NULL, "D:\\Ra2\\Event.CPP", 1401); // RA2: wide
-				if (str != NULL && wcslen(str) != 0) { // RA2: the executable measures the text with wcslen
-					wchar_t buffer[256]; // RA2: the buffer is a local wide string
-					swprintf(buffer, str, house->UIName); // RA2: as above
-					Session.Messages.Add_Message(NULL, 0, buffer, house->Scheme, TextPrintType(0x4046), int(Rule->MessageDelay * TICKS_PER_MINUTE), false); // RA2: the message is shown
+				str = StringTable::LoadString("TXT_PLAYER_CHANGED_SPEED", NULL, "D:\\Ra2\\Event.CPP", 1401);
+				if (str != NULL && wcslen(str) != 0) {
+					wchar_t buffer[256];
+					swprintf(buffer, str, house->UIName);
+					Session.Messages.Add_Message(NULL, 0, buffer, house->Scheme, TextPrintType(0x4046), int(Rule->MessageDelay * TICKS_PER_MINUTE), false);
 				}
 			}
 			break;
@@ -1170,10 +1167,10 @@ void EventClass::Execute(void)
 				CDTimerClass<SystemTimerClass> timer;
 				timer = TICKS_PER_SECOND * 4;
 
-				WWMessageBox().Process(StringTable::LoadString("TXT_SAVING_GAME", NULL, "D:\\Ra2\\Event.CPP", 1434), StringTable::LoadString("TXT_NONE", NULL, "D:\\Ra2\\Event.CPP", 1434), NULL, NULL, false); // RA2: wide text
-				Save_Game("SAVEGAME.NET", StringTable::LoadString("TXT_MULTIPLAYER_GAME", NULL, "D:\\Ra2\\Event.CPP", 1436), false); // RA2: the game is saved
+				WWMessageBox().Process(StringTable::LoadString("TXT_SAVING_GAME", NULL, "D:\\Ra2\\Event.CPP", 1434), StringTable::LoadString("TXT_NONE", NULL, "D:\\Ra2\\Event.CPP", 1434), NULL, NULL, false);
+				Save_Game("SAVEGAME.NET", StringTable::LoadString("TXT_MULTIPLAYER_GAME", NULL, "D:\\Ra2\\Event.CPP", 1436), false);
 
-				while (timer > 0) { // RA2: as above
+				while (timer > 0) {
 					Call_Back();
 				}
 
@@ -1182,7 +1179,7 @@ void EventClass::Execute(void)
 				Map.Render();
 			}
 			else {
-				Save_Game("SAVEGAME.NET", StringTable::LoadString("TXT_MULTIPLAYER_GAME", NULL, "D:\\Ra2\\Event.CPP", 1447), false); // RA2: as above
+				Save_Game("SAVEGAME.NET", StringTable::LoadString("TXT_MULTIPLAYER_GAME", NULL, "D:\\Ra2\\Event.CPP", 1447), false);
 			}
 			break;
 
@@ -1204,98 +1201,98 @@ void EventClass::Execute(void)
 			index = Data.General.Value;
 
 			house = Houses[index];
-			if (Session.Type == GAME_INTERNET && Session.ViaPacketRouter) { // RA2: a game through the packet router
+			if (Session.Type == GAME_INTERNET && Session.ViaPacketRouter) {
 				if (house->Is_Human_Player()) {
-					OwnerTalk.Send_Remove_Player(index); // RA2: tells the packet router
+					OwnerTalk.Send_Remove_Player(index);
 				}
 			}
-			if ((Session.Type == GAME_INTERNET && WestwoodOnline_Tournament) || house->Is_Human_Player()) { // RA2: as above
-				house->Flag_To_Die(); // RA2: as above
+			if ((Session.Type == GAME_INTERNET && WestwoodOnline_Tournament) || house->Is_Human_Player()) {
+				house->Flag_To_Die();
 			}
-			break; // RA2: as above
+			break;
 
 		/*
 		**	Special self destruct action requested. This is active in the multiplayer mode.
 		*/
-		case DESTRUCT: // RA2: as above
-			house->Flag_To_Die(); // RA2: as above
-			break; // RA2: as above
+		case DESTRUCT:
+			house->Flag_To_Die();
+			break;
 
 		case FALLBACK_HOST: // RA2
-			DebugString("Received FALLBACKHOST event\n"); // RA2: FALLBACK_HOST is a new event: the host that answers the timing
-			Session.LastTimingID = Data.General.Value; // RA2: as above
-			break; // RA2: as above
+			DebugString("Received FALLBACKHOST event\n");
+			Session.LastTimingID = Data.General.Value;
+			break;
 
 		case ADDRESS_CHANGE: // RA2
 			{
-				DebugString("Executing ADDRESSCHANGE event for player %d\n", Data.Address.Value); // RA2: ADDRESS_CHANGE is a new event: the address of a player changes
-				unsigned char node[6]; // RA2: as above
-				unsigned char network[4]; // RA2: as above
-				memset(node, 0, sizeof(node)); // RA2: as above
-				memset(network, 0, sizeof(network)); // RA2: as above
-				*(long *)node = Data.Address.Node; // RA2: as above
-				IPXAddressClass address(network, node, 0); // RA2: as above
-				DebugString("New address is %s\n", address.As_String(&address)); // RA2: as above
-				Ipx.Set_Connection_Address(Data.Address.Value, &address); // RA2: as above
-				OwnerTalk.Set_Address(Data.Address.Value, &address); // RA2: as above
-				int count = Session.Players.Count(); // RA2: as above
-				for (i = 0; i < count; i++) { // RA2: as above
-					if (Session.Players[i]->Player.ID == Data.Address.Value) { // RA2: as above
-						break; // RA2: as above
+				DebugString("Executing ADDRESSCHANGE event for player %d\n", Data.Address.Value);
+				unsigned char node[6];
+				unsigned char network[4];
+				memset(node, 0, sizeof(node));
+				memset(network, 0, sizeof(network));
+				*(long *)node = Data.Address.Node;
+				IPXAddressClass address(network, node, 0);
+				DebugString("New address is %s\n", address.As_String(&address));
+				Ipx.Set_Connection_Address(Data.Address.Value, &address);
+				OwnerTalk.Set_Address(Data.Address.Value, &address);
+				int count = Session.Players.Count();
+				for (i = 0; i < count; i++) {
+					if (Session.Players[i]->Player.ID == Data.Address.Value) {
+						break;
 					}
 				}
-				if (i < count) { // RA2: as above
-					Session.Players[i]->Address = address; // RA2: as above
+				if (i < count) {
+					Session.Players[i]->Address = address;
 				}
 			}
 			break;
 
 		case ABOUT_TO_EXIT: // RA2
 			{
-				DebugString("Processing ABOUTTOEXIT event on frame %d\n", ::Frame); // RA2: ABOUT_TO_EXIT is a new event: the host leaves, the next one takes over
-				if (Session.Am_I_Master(NULL)) { // RA2: as above
-					OutList.Add(EventClass(PlayerPtr->HeapID, EXIT)); // RA2: as above
-					Session.RouterProbeActive = true; // RA2: the byte at Session +0x3020
+				DebugString("Processing ABOUTTOEXIT event on frame %d\n", ::Frame);
+				if (Session.Am_I_Master(NULL)) {
+					OutList.Add(EventClass(PlayerPtr->HeapID, EXIT));
+					Session.RouterProbeActive = true;
 				}
-				Session.AboutToExitActive = true; // RA2: the byte at Session +0x3040, set while the event is processed
-				int host = OwnerTalk.Update_Master(); // RA2: as above
-				if (host != -1) { // RA2: as above
-					HouseClass * hostp = Houses[host]; // RA2: as above
-					if (hostp) { // RA2: as above
-						if (Session.Players.Count() > 2) { // RA2: as above
-							IPXAddressClass * address = NULL; // RA2: as above
-							for (i = 0; i < Session.Players.Count(); i++) { // RA2: as above
-								if (Session.Players[i]->Player.ID == host) { // RA2: as above
-									address = &Session.Players[i]->Address; // RA2: as above
-									Session.PacketRouterPort = Session.PlayerPorts[i]; // RA2: as above
-									break; // RA2: as above
+				Session.AboutToExitActive = true;
+				int host = OwnerTalk.Update_Master();
+				if (host != -1) {
+					HouseClass * hostp = Houses[host];
+					if (hostp) {
+						if (Session.Players.Count() > 2) {
+							IPXAddressClass * address = NULL;
+							for (i = 0; i < Session.Players.Count(); i++) {
+								if (Session.Players[i]->Player.ID == host) {
+									address = &Session.Players[i]->Address;
+									Session.PacketRouterPort = Session.PlayerPorts[i];
+									break;
 								}
 							}
-							unsigned char network[4]; // RA2: as above
-							unsigned char node[6]; // RA2: as above
-							address->Get_Address(network, node); // RA2: as above
-							Session.PacketRouterAddress.Set_Address(network, node, 0); // RA2: as above
-							DebugString("Session.PacketRouterAddress = %s\n", Session.PacketRouterAddress.As_String(NULL)); // RA2: as above
-							DebugString("Session.PacketRouterPort = %d\n", Session.PacketRouterPort); // RA2: as above
-							if (!Session.Am_I_Master(NULL)) { // RA2: as above
-								Ipx.Set_Lobby_Address(&Session.PacketRouterAddress); // RA2: as above
+							unsigned char network[4];
+							unsigned char node[6];
+							address->Get_Address(network, node);
+							Session.PacketRouterAddress.Set_Address(network, node, 0);
+							DebugString("Session.PacketRouterAddress = %s\n", Session.PacketRouterAddress.As_String(NULL));
+							DebugString("Session.PacketRouterPort = %d\n", Session.PacketRouterPort);
+							if (!Session.Am_I_Master(NULL)) {
+								Ipx.Set_Lobby_Address(&Session.PacketRouterAddress);
 							}
 						}
-						wcscpy(Session.MasterPlayerName, hostp->UIName); // RA2: as above
-						DebugString("New game host is %ls\n", Session.MasterPlayerName); // RA2: as above
-						Session.MasterPlayerID = host; // RA2: as above
-						if (Session.Am_I_Master(NULL)) { // RA2: as above
-							OwnerTalk.Send_Player_List(); // RA2: as above
+						wcscpy(Session.MasterPlayerName, hostp->UIName);
+						DebugString("New game host is %ls\n", Session.MasterPlayerName);
+						Session.MasterPlayerID = host;
+						if (Session.Am_I_Master(NULL)) {
+							OwnerTalk.Send_Player_List();
 						}
 					}
-					Session.ExitEventPending = ::Frame; // RA2: as above
-					Session.ExitEventPlayer = host; // RA2: as above
-					Session.ExitEventFrame = ((Session.MaxAhead + ::Frame + 10) / 10) * 10; // RA2: as above
-					Session.LastTimingID = -1; // RA2: as above
+					Session.ExitEventPending = ::Frame;
+					Session.ExitEventPlayer = host;
+					Session.ExitEventFrame = ((Session.MaxAhead + ::Frame + 10) / 10) * 10;
+					Session.LastTimingID = -1;
 				}
-				Session.AboutToExitActive = false; // RA2: as above
+				Session.AboutToExitActive = false;
 			}
-			break; // RA2: as above
+			break;
 
 		case LATENCYFUDGE:
 			DebugString("Executing LATENCYFUDGE event. Frame is %d\n", ::Frame);
@@ -1304,11 +1301,11 @@ void EventClass::Execute(void)
 
 			house = Houses[ID];
 			if (house != PlayerPtr && house != NULL) {
-				str = StringTable::LoadString("TXT_PLAYER_CHANGED_LATENCY", NULL, "D:\\Ra2\\Event.CPP", 1718); // RA2: wide
-				if (str != NULL && wcslen(str) != 0) { // RA2: the executable measures the text with wcslen
-					wchar_t buffer[256]; // RA2: as above
-					swprintf(buffer, str, house->UIName); // RA2: as above
-					Session.Messages.Add_Message(NULL, 0, buffer, house->Scheme, TextPrintType(0x4046), int(Rule->MessageDelay * TICKS_PER_MINUTE), false); // RA2: as above
+				str = StringTable::LoadString("TXT_PLAYER_CHANGED_LATENCY", NULL, "D:\\Ra2\\Event.CPP", 1718);
+				if (str != NULL && wcslen(str) != 0) {
+					wchar_t buffer[256];
+					swprintf(buffer, str, house->UIName);
+					Session.Messages.Add_Message(NULL, 0, buffer, house->Scheme, TextPrintType(0x4046), int(Rule->MessageDelay * TICKS_PER_MINUTE), false);
 				}
 			}
 			break;
@@ -1319,7 +1316,7 @@ void EventClass::Execute(void)
 		// COMM_MULTI_E_COMP protocol.
 		//
 		case TIMING:
-			Data.Timing.MaxAhead -= (Scen->Special.IsFogOfWar) ? 10 : 0; // RA2: the fog of war special takes 10 from the delay
+			Data.Timing.MaxAhead -= (Scen->Special.IsFogOfWar) ? 10 : 0;
 
 			if (Data.Timing.MaxAhead > Session.MaxAhead || Data.Timing.FrameSendRate > Session.FrameSendRate) {
 				NewMaxAheadFrame1 = Frame;
@@ -1332,7 +1329,7 @@ void EventClass::Execute(void)
 			Session.DesiredFrameRate = Data.Timing.DesiredFrameRate;
 			Session.MaxAhead = Data.Timing.MaxAhead;
 
-			if ((unsigned int)Session.MaxMaxAhead <= Session.MaxAhead) { // RA2: an unsigned compare
+			if ((unsigned int)Session.MaxMaxAhead <= Session.MaxAhead) {
 				Session.MaxMaxAhead = Session.MaxAhead;
 			}
 
@@ -1372,4 +1369,6 @@ void EventClass::Execute(void)
 	//}
 
 }
+#endif
+
 

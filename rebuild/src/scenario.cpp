@@ -1459,7 +1459,6 @@ void Clear_Scenario(void)
  *   08/05/1992 JLB : Created.                                                                 *
  *   01/01/1995 JLB : Carries money forward into next scenario.                                *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 485 bytes differ (adopted text)
 void Do_Win(void)
 {
 	if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session.Play) { // RA2: the queue is drained and the connections closed
@@ -1501,8 +1500,8 @@ void Do_Win(void)
 	/*
 	**	Stop here if this is a multiplayer game.
 	*/
-	bool next = false; // RA2: the game mode may ask for another round
 	if (Session.Type != GAME_NORMAL) {
+		bool next = false;
 		/*
 		**	If this is a multiplayer game, clear the game's name so we won't respond
 		**	to game queries any more (in Call_Back)
@@ -1671,7 +1670,6 @@ void Do_Win(void)
 	Map.Render();
 	Set_Palette(GamePalette, FADE_PALETTE_FAST, Call_Back);
 }
-#endif
 
 
 
