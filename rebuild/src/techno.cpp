@@ -3732,6 +3732,7 @@ void TechnoClass::Start_Reload_Timer(void) // RA2: not in TibSun, at 0x6C8300
 /// Starts this gap generator: shrouds the cells within its radius for everyone but the player's side and
 /// counts the gap on each of them.
 /// </summary>
+#ifdef RA2_NON_MATCHING // not exact: 433 bytes differ (adopted text)
 void TechnoClass::CreateGap(void) // RA2: not in TibSun; does not match (RA2 sums the cell's X before its Y)
 {
 	if (PlayerPtr != NULL && !GeneratingGap && IsPowerOnline()) {
@@ -3771,11 +3772,13 @@ void TechnoClass::CreateGap(void) // RA2: not in TibSun; does not match (RA2 sum
 		Map.Flag_To_Redraw(GS_REDRAW_ALL);
 	}
 }
+#endif
 
 /// <summary>
 /// Stops this gap generator: takes its count off the cells within its radius and reveals the ones no gap
 /// covers any more when the player's spy satellite is up.
 /// </summary>
+#ifdef RA2_NON_MATCHING // not exact: 419 bytes differ (adopted text)
 void TechnoClass::DestroyGap(void) // RA2: not in TibSun; does not match (RA2 sums the cell's X before its Y)
 {
 	if (PlayerPtr != NULL && GeneratingGap) {
@@ -3815,6 +3818,7 @@ void TechnoClass::DestroyGap(void) // RA2: not in TibSun; does not match (RA2 su
 		Map.Flag_To_Redraw(GS_REDRAW_ALL);
 	}
 }
+#endif
 
 /// <summary>
 /// RA2
