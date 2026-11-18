@@ -3118,6 +3118,42 @@ tube,006ef8b0,?Fetch_Object_Size@TubeClass@@UBEHXZ,6,a,mischa85,yes,,
 tube,006ef8c0,?Fetch_RTTI@TubeClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,yes,,
 tube,006ef8d0,?GetClassID@TubeClass@@EAGJPAU_GUID@@@Z,56,a,mischa85,yes,,
 tube,006ef910,??_GTubeClass@@UAEPAXI@Z,214,a,mischa85,yes,,
+unittype,0070a410,_$E2,23,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a430,_$E5,40,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a460,_$E8,19,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a480,_$E11,19,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a4a0,_$E14,19,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a4c0,_$E17,19,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a4e0,_$E20,19,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a500,_$E23,49,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a540,_$E26,33,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a570,_$E29,44,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a5a0,_$E32,39,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a5d0,_$E35,15,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a5e0,_$E38,18,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a600,??0UnitTypeClass@@QAE@PBD@Z,468,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a7e0,??0UnitTypeClass@@QAE@ABVNoInitClass@@@Z,46,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a810,??1UnitTypeClass@@UAE@XZ,121,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a890,?From_Name@UnitTypeClass@@SI?AW4UnitType@@PBD@Z,65,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a8e0,?CanUseWaypoint@UnitTypeClass@@UBE_NXZ,5,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a8f0,?CanAttackMove@UnitTypeClass@@UBE_NXZ,5,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a900,?One_Time@UnitTypeClass@@SIXXZ,200,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070a9d0,?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z,173,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070aa80,?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z,43,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070aab0,?Pixel_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ,64,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070aaf0,?Lepton_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ,36,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070ab20,?Turret_Adjust@UnitTypeClass@@QBE?AV?$TPoint2D@H@@W4Dir256@@ABV2@@Z,21,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b320,?Coord_Fixup@UnitTypeClass@@UBE?BVCoord@@ABV2@@Z,97,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b390,?Repair_Step@UnitTypeClass@@UBEHXZ,12,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b3a0,?GetClassID@UnitTypeClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b3e0,?Compute_CRC@UnitTypeClass@@UBEXAAVCRCEngine@@@Z,159,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b480,?Load@UnitTypeClass@@UAGJPAUIStream@@@Z,152,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b520,?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z,29,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b540,?Find_Or_Make@UnitTypeClass@@SIPAV1@PBD@Z,131,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b5d0,?Fetch_Object_Size@UnitTypeClass@@UBEHXZ,6,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b5e0,?Fetch_RTTI@UnitTypeClass@@UBE?AW4RTTIType@@XZ,6,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b5f0,?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ,7,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
+unittype,0070b600,??_GUnitTypeClass@@UAEPAXI@Z,141,a,mischa85,edit,0.278,Address-suffixed names 0; calibration not used
 unvqtblc,0070b690,?Hicolor_Init_Table@@YI_NH@Z,320,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used
 unvqtblc,0070b7d0,?Hicolor_Clear_Table@@YIXXZ,29,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used
 unvqtblc,0070b7f0,?Hicolor_Translate@@YIXPAXH@Z,34,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used

@@ -104464,5 +104464,380 @@
     "note": "Guarded non-exact draft; no credit; original bytes remain"
    }
   ]
+ },
+ "unittype": {
+  "core": [
+   "0070a600",
+   "0070b600"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/unittype.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0070a410",
+   "0070b690"
+  ],
+  "mischa85": "tibsun: functions compiled from src/unittype.cpp, without gaps; matched except ?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z; one placed by the gap; ?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z placed at their function starts",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0070a410",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a430",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a460",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a480",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a4a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a4c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a4e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a500",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a540",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a570",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a5a0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a5d0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a5e0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a600",
+    "body": 468,
+    "padding": 12,
+    "symbol": "??0UnitTypeClass@@QAE@PBD@Z",
+    "main_symbol": "??0UnitTypeClass@@QAE@PBD@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a7e0",
+    "body": 46,
+    "padding": 2,
+    "symbol": "??0UnitTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0UnitTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a810",
+    "body": 121,
+    "padding": 7,
+    "symbol": "??1UnitTypeClass@@UAE@XZ",
+    "main_symbol": "??1UnitTypeClass@@UAE@XZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a890",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?From_Name@UnitTypeClass@@SI?AW4UnitType@@PBD@Z",
+    "main_symbol": "?From_Name@UnitTypeClass@@SIHPBD@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a8e0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?CanUseWaypoint@UnitTypeClass@@UBE_NXZ",
+    "main_symbol": "?CanUseWaypoint@UnitTypeClass@@UBE_NXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a8f0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?CanAttackMove@UnitTypeClass@@UBE_NXZ",
+    "main_symbol": "?CanAttackMove@UnitTypeClass@@UBE_NXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a900",
+    "body": 200,
+    "padding": 8,
+    "symbol": "?One_Time@UnitTypeClass@@SIXXZ",
+    "main_symbol": "?One_Time@UnitTypeClass@@SAXXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a9d0",
+    "body": 173,
+    "padding": 3,
+    "symbol": "?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
+    "main_symbol": "?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070aa80",
+    "body": 43,
+    "padding": 5,
+    "symbol": "?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z",
+    "main_symbol": "?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070aab0",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Pixel_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ",
+    "main_symbol": "?Pixel_Dimensions@UnitTypeClass@@UBE?AUCoordStruct@@XZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070aaf0",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?Lepton_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ",
+    "main_symbol": "?Lepton_Dimensions@UnitTypeClass@@UBE?AUCoordStruct@@XZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070ab20",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Turret_Adjust@UnitTypeClass@@QBE?AV?$TPoint2D@H@@W4Dir256@@ABV2@@Z",
+    "main_symbol": "?Turret_Adjust@UnitTypeClass@@QBE?AUPoint2D@@HABU2@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070ab40",
+    "body": 2013,
+    "padding": 3,
+    "symbol": "?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@UnitTypeClass@@UAE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b320",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Coord_Fixup@UnitTypeClass@@UBE?BVCoord@@ABV2@@Z",
+    "main_symbol": "?Coord_Fixup@UnitTypeClass@@UBE?AUCoordStruct@@ABU2@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b390",
+    "body": 12,
+    "padding": 4,
+    "symbol": "?Repair_Step@UnitTypeClass@@UBEHXZ",
+    "main_symbol": "?Repair_Step@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b3a0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@UnitTypeClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@UnitTypeClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b3e0",
+    "body": 159,
+    "padding": 1,
+    "symbol": "?Compute_CRC@UnitTypeClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@UnitTypeClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b480",
+    "body": 152,
+    "padding": 8,
+    "symbol": "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b520",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b540",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?Find_Or_Make@UnitTypeClass@@SIPAV1@PBD@Z",
+    "main_symbol": "?Find_Or_Make@UnitTypeClass@@SIPAV1@PBD@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b5d0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@UnitTypeClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b5e0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@UnitTypeClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b5f0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ",
+    "main_symbol": "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b600",
+    "body": 141,
+    "padding": 3,
+    "symbol": "??_GUnitTypeClass@@UAEPAXI@Z",
+    "main_symbol": "??_GUnitTypeClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   }
+  ],
+  "references": {
+   "_LEVEL_LEPTON_H": "00ad0600",
+   "_RECT_NONE": "00ad0598",
+   "?GetClassID@UnitTypeClass@@UAGJPAU_GUID@@@Z": "0070b3a0",
+   "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z": "0070b480",
+   "?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z": "0070b520",
+   "?Fetch_RTTI@UnitTypeClass@@UBE?AW4RTTIType@@XZ": "0070b5e0",
+   "?Fetch_Object_Size@UnitTypeClass@@UBEHXZ": "0070b5d0",
+   "?Compute_CRC@UnitTypeClass@@UBEXAAVCRCEngine@@@Z": "0070b3e0",
+   "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ": "0070b5f0",
+   "?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z": "0070ab40",
+   "?Coord_Fixup@UnitTypeClass@@UBE?BVCoord@@ABV2@@Z": "0070b320",
+   "?Pixel_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ": "0070aab0",
+   "?Lepton_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ": "0070aaf0",
+   "?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "0070a9d0",
+   "?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": "0070aa80",
+   "?CanUseWaypoint@UnitTypeClass@@UBE_NXZ": "0070a8e0",
+   "?CanAttackMove@UnitTypeClass@@UBE_NXZ": "0070a8f0",
+   "?Repair_Step@UnitTypeClass@@UBEHXZ": "0070b390",
+   "_BRIDGE_LEPTON_HEIGHT": "00ad05f0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ad05d8",
+   "_CELL_LEPTON_DIAG": "00ad05b0",
+   "_CELL_NONE": "00ad05a8",
+   "_CELL_SLOPE_ANGLE": "00ad05c0",
+   "_COORD_NONE": "00ad05c8",
+   "_ISO_TILE_SIZE": "007ae2e8",
+   "_LEPTONS_PER_PIXEL": "00ad05f8",
+   "_ONE_RAD": "007ae2f0",
+   "_PIXELS_PER_LEPTON": "00ad05e8",
+   "_RAD_45": "00ad05e0",
+   "_RAD_60": "00ad05b8",
+   "_RAD_90": "00ad0590",
+   "?CanUseWaypoint@TechnoTypeClass@@UBE_NXZ": "006dacb0",
+   "?CanAttackMove@TechnoTypeClass@@UBE_NXZ": "006dacc0"
+  },
+  "base_call_binding_evidence": "Direct base calls in original UnitType CanUseWaypoint/CanAttackMove rows target TechnoType 006dacb0/006dacc0; confirmed mischa85 names.csv. Global symbols.csv inferred inherited base names from BuildingType slots 0045e740/0045e750 (different implementations); unit direct call bindings override those slots.",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0070ab40",
+    "symbol": "?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "body": 2013,
+    "best_differing": 1911,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
  }
 }
