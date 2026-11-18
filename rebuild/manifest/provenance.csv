@@ -650,6 +650,9 @@ cheklist,0047d4b0,?Check_Item@CheckListClass@@QAEXH_N@Z,42,a,mischa85,yes,,
 cheklist,0047d4e0,?Is_Checked@CheckListClass@@QBE_NH@Z,25,a,mischa85,yes,,
 cheklist,0047d500,?Action@CheckListClass@@MAEHIAAW4KeyNumType@@@Z,116,a,mischa85,yes,,
 cheklist,0047d580,?Draw_Entry@CheckListClass@@MAEXHHHHH@Z,359,a,mischa85,yes,,
+combuf2,00480b20,?Command_Allows_Modified_Key@@YI_NABVCommandClass@@I@Z,27,c,Ghidra seeds and landed command.h/index.h/_command.h only,edit,5.33,Class c; no old/reference unit body consulted; no calibration or address-suffixed names. All three frozen main-module rows retained; init --auto lacks mischa85 module entry.
+combuf2,00480b40,?Command_Allows_Key@@YI_NI@Z,192,c,Ghidra seeds and landed command.h/index.h/_command.h only,edit,5.33,Class c; no old/reference unit body consulted; no calibration or address-suffixed names. All three frozen main-module rows retained; init --auto lacks mischa85 module entry.
+combuf2,00480c00,?search_compfunc@?$IndexClass@HPBVCommandClass@@@@CAHPBX0@Z,34,c,Ghidra seeds and landed command.h/index.h/_command.h only,edit,5.33,Class c; no old/reference unit body consulted; no calibration or address-suffixed names. All three frozen main-module rows retained; init --auto lacks mischa85 module entry. No Ghidra export for comparator; real landed IndexClass template instantiation.
 connect,00480c30,_$E2,23,a,mischa85,yes,,
 connect,00480c50,_$E5,40,a,mischa85,yes,,
 connect,00480c80,_$E8,19,a,mischa85,yes,,
