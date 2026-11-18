@@ -116553,5 +116553,239 @@
     "note": "Adopted Presentation guarded; vector-cursor frame and OwnerDraw::Release_Mouse declaration/binding mismatch; no credit"
    }
   ]
+ },
+ "reinf": {
+  "core": [
+   "00639970",
+   "0063a880"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/reinf.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00639770",
+   "0063a880"
+  ],
+  "mischa85": "tibsun: functions compiled from src/reinf.cpp, without gaps; matched except ?Do_Reinforcements@@YI_NPBVTeamTypeClass@@H@Z and ?_Create_Group@@YIPAVFootClass@@PBVTeamTypeClass@@@Z and ?Do_Chrono_Reinforcements@@YI_NPBVTeamTypeClass@@H@Z; ?_Create_Group@@YIPAVFootClass@@PBVTeamTypeClass@@@Z placed at their function starts; ?Create_Special_Reinforcement@@YI_NPAVHouseClass@@PBVTechnoTypeClass@@1W4TeamMissionType@@H@Z not placed; ?_Need_To_Take@@YI_NPBVAircraftClass@@@Z not placed; ?Do_Chrono_Reinforcements@@YI_NPBVTeamTypeClass@@H@Z not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00639770",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639790",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "006397c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "006397e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639800",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639820",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639840",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639860",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "006398a0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "006398d0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639900",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639930",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639940",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639960",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?unknown_return_false_00639960@seed_00639960@@YAEXZ",
+    "main_symbol": "?unknown_return_false_00639960@seed_00639960@@YAEXZ",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639970",
+    "body": 1069,
+    "padding": 3,
+    "symbol": "?Do_Reinforcements@@YI_NPBVTeamTypeClass@@H@Z",
+    "main_symbol": "?Do_Reinforcements@@YI_NPAVTeamTypeClass@@H@Z",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "00639da0",
+    "body": 682,
+    "padding": 6,
+    "symbol": "?_Create_Group@@YIPAVFootClass@@PAVTeamTypeClass@@@Z",
+    "main_symbol": "?_Create_Group@@YIPAVFootClass@@PAVTeamTypeClass@@@Z",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "0063a050",
+    "body": 1571,
+    "padding": 13,
+    "symbol": "?Create_Reinforcement@@YI_NPBVTeamTypeClass@@PAVFootClass@@ABVCell@@_N@Z",
+    "main_symbol": "?Create_Reinforcement@@YI_NPAVTeamTypeClass@@PAVFootClass@@ABVCell@@_N@Z",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "0063a680",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Reinforcement_Refused@@YG_NHHH@Z",
+    "main_symbol": "?unknown_return_false_0063a680@seed_0063a680@@YGEHHH@Z",
+    "main_source": "src/recovered/reinf.cpp"
+   },
+   {
+    "entry": "0063a690",
+    "body": 481,
+    "padding": 15,
+    "symbol": "?Create_Air_Reinforcement@@YIHPAVHouseClass@@W4AircraftType@@HW4MissionType@@PAVAbstractClass@@3W4InfantryType@@H@Z",
+    "main_symbol": "?Create_Air_Reinforcement@@YIHPAVHouseClass@@HHHPAVAbstractClass@@1HH@Z",
+    "main_source": "src/recovered/Reinf/Create_Air_Reinforcement.cpp"
+   }
+  ],
+  "references": {
+   "_CELL_NONE": "00ab6688",
+   "_BRIDGE_LEPTON_HEIGHT": "00ab66d0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ab66b8",
+   "_CELL_LEPTON_DIAG": "00ab6690",
+   "_CELL_SLOPE_ANGLE": "00ab66a0",
+   "_COORD_NONE": "00ab66a8",
+   "_ISO_TILE_SIZE": "007a8d20",
+   "_LEPTONS_PER_PIXEL": "00ab66d8",
+   "_LEVEL_LEPTON_H": "00ab66e0",
+   "_ONE_RAD": "007a8d28",
+   "_PIXELS_PER_LEPTON": "00ab66c8",
+   "_RAD_45": "00ab66c0",
+   "_RAD_60": "00ab6698",
+   "_RAD_90": "00ab6670",
+   "_RECT_NONE": "00ab6678"
+  },
+  "partial_ok": true,
+  "holder": "codex2",
+  "parked_rows": [
+   {
+    "entry": "00639960",
+    "symbol": "?unknown_return_false_00639960@seed_00639960@@YAEXZ",
+    "body": 3,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85/landed headers",
+    "note": "Unidentified original 3-byte function before the module start; no stand-in authored"
+   },
+   {
+    "entry": "00639970",
+    "symbol": "?Do_Reinforcements@@YI_NPBVTeamTypeClass@@H@Z",
+    "body": 1069,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85/landed headers",
+    "note": "Missing landed Record_Event_Cell declaration; Do_Reinforcements guarded"
+   },
+   {
+    "entry": "00639da0",
+    "symbol": "?_Create_Group@@YIPAVFootClass@@PAVTeamTypeClass@@@Z",
+    "body": 682,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85/landed headers",
+    "note": "Real file-local _Create_Group draft is not emitted while its callers are guarded; no linkage steering"
+   }
+  ],
+  "note": "Initializer prelude 00639770 from main frozen module manifest; init --auto --start 00639770; 13/13 original XCU slots; no other unit range overlaps; function extents unchanged"
  }
 }

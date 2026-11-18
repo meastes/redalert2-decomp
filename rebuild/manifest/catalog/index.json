@@ -3060,7 +3060,8 @@
     "population-998",
     "rebuild-hsv",
     "rebuild-stimer",
-    "rebuild-grphmenu"
+    "rebuild-grphmenu",
+    "rebuild-reinf"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3223,6 +3224,7 @@
     ["rebuild-random", 9],
     ["rebuild-rc-ptr-base", 5],
     ["rebuild-readline", 2],
+    ["rebuild-reinf", 16],
     ["rebuild-restate", 15],
     ["rebuild-rgb", 6],
     ["rebuild-rle", 4],
@@ -3765,6 +3767,7 @@
     "rebuild-random": "28476b063c636817de15a748ce22a77db3bedf92e2761600ecd0aacd90b8f370",
     "rebuild-rc-ptr-base": "6625d1b9d8fd1be0c50487aef3073740db57769d24e9d28cc014a7648fcc0669",
     "rebuild-readline": "10eaf78077c6098a71c039542ca22ff1a75222478cb8d91631f7a89b044886fb",
+    "rebuild-reinf": "f6905fa359bd4e1fbd3aa17493e14ed3574cead30bf869fcbbcdc75e6fd2909b",
     "rebuild-restate": "38989de366c947f17e05e89f1accea8878b069313eebd8992889ada4484c5aac",
     "rebuild-rgb": "eddea3f536d225e535b136cb1d6ce899bfdd601cbe85cf2078bdefa9e8fc7466",
     "rebuild-rle": "c20bd7eea82f499a7d46df145858be2dfa873a9ac893f66d269f3ec9d2c02d5a",
