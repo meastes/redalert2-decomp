@@ -122076,5 +122076,157 @@
    }
   ],
   "note": "Five genuine TrajectoryHelper members and one header initializer exact. Original initializer registration table14 vs object13; missing true header closure remains R3-owned. No synthetic Leaf definition, headers or frozen bounds changed; pending catalog acceptance."
+ },
+ "audsrc": {
+  "core": [
+   "00408380",
+   "00408710"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/audsrc.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00408380",
+   "00408710"
+  ],
+  "mischa85": "source: functions compiled from src/audsrc.cpp, matched, without gaps; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00408380",
+    "body": 92,
+    "padding": 4,
+    "symbol": "?AudioCreateSample@@YIPAUAudioSample@@I@Z",
+    "main_symbol": "?Audio_Source_Create@@YIPAUAudioSource@@H@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "004083e0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?AudioSampleDestroy@@YIXPAUAudioSample@@@Z",
+    "main_symbol": "?Audio_Source_Destroy@@YIXPAUAudioSource@@@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408400",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?AudioSampleInit@@YIXPAUAudioSample@@@Z",
+    "main_symbol": "?Audio_Source_Reset@@YIXPAUAudioSource@@@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408420",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?AudioSampleAddFrame@@YIXPAUAudioSample@@PAUAudioFrame@@@Z",
+    "main_symbol": "?Audio_Source_Add_Piece@@YIXPAUAudioSource@@PAUAudioSourceInfo@@@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408440",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AudioSampleFirstFrame@@YIPAUAudioFrame@@PAUAudioSample@@@Z",
+    "main_symbol": "?Info@AudioSource@@QAEPAUAudioSourceInfo@@XZ",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408450",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?AudioSampleDeinit@@YIXPAUAudioSample@@@Z",
+    "main_symbol": "?get@Leaf_408450@@QAEXXZ",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408460",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?AudioFormatBytes@@YIHPAUAudioFormat@@_K@Z",
+    "main_symbol": "?Bytes_For_Time@AudioFormat@@QAEH_J@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408480",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?AudioFormatTime@@YI_KPAUAudioFormat@@H@Z",
+    "main_symbol": "?Time_For_Bytes@AudioFormat@@QAI_KH@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "004084c0",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?AudioFormatInit@@YIXPAUAudioFormat@@@Z",
+    "main_symbol": "?Audio_Format_Init@@YIXPAUAudioFormat@@@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "004084d0",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?AudioFormatUpdate@@YIXPAUAudioFormat@@@Z",
+    "main_symbol": "?Update_Rate@AudioFormat@@QAEXXZ",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408500",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?AudioFrameInit@@YIXPAUAudioFrame@@PAXH@Z",
+    "main_symbol": "?Init@AudioSourceInfo@@QAIXPAXH@Z",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408520",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AudioFrameDeinit@@YIXPAUAudioFrame@@@Z",
+    "main_symbol": "?Detach@AudioSourceInfo@@QAEXXZ",
+    "main_source": "src/recovered/audsrc.cpp"
+   },
+   {
+    "entry": "00408530",
+    "body": 468,
+    "padding": 12,
+    "symbol": "?AudioFormatReadWaveFile@@YIHPAVFileClass@@PAUAudioFormat@@PAH@Z",
+    "main_symbol": "?Audio_Format_Read_Wave@@YIHPAVFileClass@@PAUAudioFormat@@PAH@Z",
+    "main_source": "src/recovered/_alpha/Audio_Format_Read_Wave.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00408530",
+    "symbol": "?AudioFormatReadWaveFile@@YIHPAVFileClass@@PAUAudioFormat@@PAH@Z",
+    "body": 468,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Wave reader requires landed WaveFormat/RiffHeader/RiffChunk; private definitions removed and reader guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "Wave reader requires landed WaveFormat/RiffHeader/RiffChunk; private definitions removed and reader guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }

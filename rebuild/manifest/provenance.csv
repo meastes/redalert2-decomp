@@ -4526,3 +4526,15 @@ findpath2,004bbaa0,?FindFirstImpenetrableObstacle@TrajectoryHelper@@SIPAVCellCla
 findpath2,004bbaf0,?GetObstacle@TrajectoryHelper@@SIPAVCellClass@@PBV2@00VCoord@@PBVBulletTypeClass@@PBVHouseClass@@@Z,788,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 findpath2,004bbe10,?IsCliffHit@TrajectoryHelper@@SI_NPBVCellClass@@00@Z,73,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 findpath2,004bbe60,?IsWallHit@TrajectoryHelper@@SI_NPBVCellClass@@00PBVHouseClass@@@Z,121,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408380,?AudioCreateSample@@YIPAUAudioSample@@I@Z,92,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,004083e0,?AudioSampleDestroy@@YIXPAUAudioSample@@@Z,29,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408400,?AudioSampleInit@@YIXPAUAudioSample@@@Z,21,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408420,?AudioSampleAddFrame@@YIXPAUAudioSample@@PAUAudioFrame@@@Z,31,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408440,?AudioSampleFirstFrame@@YIPAUAudioFrame@@PAUAudioSample@@@Z,8,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408450,?AudioSampleDeinit@@YIXPAUAudioSample@@@Z,1,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408460,?AudioFormatBytes@@YIHPAUAudioFormat@@_K@Z,30,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408480,?AudioFormatTime@@YI_KPAUAudioFormat@@H@Z,51,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,004084c0,?AudioFormatInit@@YIXPAUAudioFormat@@@Z,14,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,004084d0,?AudioFormatUpdate@@YIXPAUAudioFormat@@@Z,34,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408500,?AudioFrameInit@@YIXPAUAudioFrame@@PAXH@Z,29,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+audsrc,00408520,?AudioFrameDeinit@@YIXPAUAudioFrame@@@Z,8,a,mischa85,yes,0.333,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
