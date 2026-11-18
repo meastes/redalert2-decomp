@@ -304,6 +304,19 @@ add_test(NAME yr-native-lan-pair COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CUR
          --binary $<TARGET_FILE:yr-native> --data-dir "${RA2_NATIVE_YR_DATA_DIR}"
          --work "${CMAKE_CURRENT_BINARY_DIR}/yr-lan-pair" --frames 3000)
 set_tests_properties(yr-native-lan-pair PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 1200 RUN_SERIAL TRUE)
+if(NOT RA2_NATIVE_WINE)
+  # The Mac build's Wine for the guest (as cmake/windows.cmake looks for it): RA2_NATIVE_WINE, else `wine` on
+  # PATH, else the Wine bundle kept under the main checkout's private/tools.
+  find_program(yr_wine_found wine)
+  get_filename_component(yr_checkout "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+  string(REGEX REPLACE "/\\.claude/worktrees/[^/]+$" "" yr_main_checkout "${yr_checkout}")
+  set(yr_wine_bundle "${yr_main_checkout}/private/tools/wine-11.18/Wine Devel.app/Contents/Resources/wine/bin/wine")
+  if(yr_wine_found)
+    set(RA2_NATIVE_WINE "${yr_wine_found}")
+  elseif(EXISTS "${yr_wine_bundle}")
+    set(RA2_NATIVE_WINE "${yr_wine_bundle}")
+  endif()
+endif()
 set(RA2_NATIVE_YR_WINDOWS_EXE "" CACHE FILEPATH "The Windows build's yr-native.exe for yr-native-lan-pair-wine (optional)")
 add_test(NAME yr-native-lan-pair-wine COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/yr/tests/yr_lan_pair.py"
          --binary $<TARGET_FILE:yr-native> --binary-b "${RA2_NATIVE_YR_WINDOWS_EXE}" --data-dir "${RA2_NATIVE_YR_DATA_DIR}"
