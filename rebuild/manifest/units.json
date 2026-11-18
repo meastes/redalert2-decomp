@@ -25272,7 +25272,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b4970",
    "004b5600"
@@ -25410,7 +25410,7 @@
     "entry": "004b4ba0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E44",
+    "symbol": "_$E162",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/empulse.cpp"
    },
@@ -25601,7 +25601,8 @@
    "?Save@EMPulseClass@@UAGJPAUIStream@@H@Z": "004b53d0",
    "?Fetch_RTTI@EMPulseClass@@UBE?AW4RTTIType@@XZ": "004b5400",
    "?Fetch_Object_Size@EMPulseClass@@UBEHXZ": "004b53f0",
-   "?Compute_CRC@EMPulseClass@@UBEXAAVCRCEngine@@@Z": "004b52f0"
+   "?Compute_CRC@EMPulseClass@@UBEXAAVCRCEngine@@@Z": "004b52f0",
+   "_$S163": "008559d0"
   },
   "partial_ok": true
  },
@@ -29868,7 +29869,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00536f30",
    "00537d40"
@@ -30016,7 +30017,7 @@
     "entry": "005371e0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E54",
+    "symbol": "_$E207",
     "main_symbol": "_$E54",
     "main_source": "src/recovered/light.cpp"
    },
@@ -30203,7 +30204,8 @@
    "_RAD_45": "00a6e838",
    "_RAD_60": "00a6e7f8",
    "_RAD_90": "00a6e7d0",
-   "_RECT_NONE": "00a6e7d8"
+   "_RECT_NONE": "00a6e7d8",
+   "_$S208": "00a6e7c8"
   },
   "partial_ok": true
  },
@@ -42374,7 +42376,7 @@
     "entry": "0059f000",
     "body": 21,
     "padding": 11,
-    "symbol": "_$E84",
+    "symbol": "_$E208",
     "main_symbol": "_$E84",
     "main_source": "src/recovered/mouse.cpp"
    },
@@ -42541,7 +42543,8 @@
    "_RAD_45": "00a70f80",
    "_RAD_60": "00a70f48",
    "_RAD_90": "00a70f20",
-   "_RECT_NONE": "00a70f28"
+   "_RECT_NONE": "00a70f28",
+   "_$S209": "00a70f18"
   },
   "partial_ok": true
  },
@@ -48993,7 +48996,7 @@
     "entry": "0050a060",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E43",
+    "symbol": "_$E147",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/infatype.cpp"
    },
@@ -49457,7 +49460,7 @@
     "entry": "00698cf0",
     "body": 1,
     "padding": 15,
-    "symbol": "?unknown_exit_game_timer_00698cf0@seed_00698cf0@@YAXXZ",
+    "symbol": "_$E106",
     "main_symbol": "?unknown_exit_game_timer_00698cf0@seed_00698cf0@@YAXXZ",
     "main_source": "src/recovered/stats.cpp"
    },
@@ -51463,7 +51466,7 @@
     "entry": "006695c0",
     "body": 21,
     "padding": 11,
-    "symbol": "_$E89",
+    "symbol": "_$E156",
     "main_symbol": "_$E89",
     "main_source": "src/recovered/scroll.cpp"
    },
@@ -51511,7 +51514,7 @@
     "entry": "0066a280",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E95",
+    "symbol": "_$E162",
     "main_symbol": "_$E95",
     "main_source": "src/recovered/scroll.cpp"
    },
@@ -51605,9 +51608,14 @@
    "_RAD_45": "00ab70a8",
    "_RAD_60": "00ab7078",
    "_RAD_90": "00ab7040",
-   "_RECT_NONE": "00ab7058"
+   "_RECT_NONE": "00ab7058",
+   "_$S157": "00ab7038"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "d05025ba16b8dc7c43d77a75337264f50bc43a16c33f579e2cb40bd7b79dc131",
+   "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_mouse@?GA@??Scroll_Coast@ScrollClass@@IAEXABVPoint2D@@@Z@4PAW4MouseType@@A', '_?_facing@?BM@??Scroll_Coast@ScrollClass@@IAE"
+  }
  },
  "beacon": {
   "core": [
@@ -54541,7 +54549,7 @@
     "entry": "0051f150",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E47",
+    "symbol": "_$E190",
     "main_symbol": "_$E47",
     "main_source": "src/recovered/ion.cpp"
    },
@@ -54557,7 +54565,7 @@
     "entry": "0051f1f0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E53",
+    "symbol": "_$E196",
     "main_symbol": "_$E53",
     "main_source": "src/recovered/ion.cpp"
    },
@@ -54573,7 +54581,7 @@
     "entry": "0051f290",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E59",
+    "symbol": "_$E202",
     "main_symbol": "_$E59",
     "main_source": "src/recovered/ion.cpp"
    },
@@ -54860,7 +54868,9 @@
    "_RAD_45": "00a518f8",
    "_RAD_60": "00a518b8",
    "_RAD_90": "00a51870",
-   "_RECT_NONE": "00a51898"
+   "_RECT_NONE": "00a51898",
+   "_$S191": "00a51869",
+   "_$S197": "00a51868"
   }
  },
  "convert": {
@@ -54920,7 +54930,7 @@
     "entry": "004835f0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E6",
+    "symbol": "_$E23",
     "main_symbol": "_$E6",
     "main_source": "src/recovered/convert.cpp"
    },
@@ -55505,7 +55515,8 @@
    "_$E23": "004835f0",
    "_?z_read_flags@?1??Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z@4W44@A": "007d3a74",
    "_?z_read_flags@?1??RLEBlitter_From_Flags@ConvertClass@@QBEPBVRLEBlitter@@W4ShapeFlags_Type@@@Z@4W44@A": "007d3a78",
-   "_RECT_NONE": "00851140"
+   "_RECT_NONE": "00851140",
+   "_$S24": "00851168"
   },
   "partial_ok": true
  },
@@ -58358,7 +58369,7 @@
     "entry": "00667410",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E65",
+    "symbol": "_$E91",
     "main_symbol": "_$E65",
     "main_source": "src/recovered/score.cpp"
    },
@@ -61722,7 +61733,7 @@
     "entry": "00684f80",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E41",
+    "symbol": "_$E228",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/smartdeform.cpp"
    },
@@ -61914,7 +61925,7 @@
     "entry": "00687330",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$VectorClass@UUndoInfoStruct@@@@UAEPAXI@Z",
+    "symbol": "??_G?$VectorClass@UDeformUndoStruct@@@@UAEPAXI@Z",
     "main_symbol": "??_G?$VectorClass@UUndoInfoStruct@@@@UAEPAXI@Z",
     "main_source": "src/recovered/smartdeform.cpp"
    },
@@ -61922,7 +61933,7 @@
     "entry": "00687380",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@UUndoInfoStruct@@@@UAEPAXI@Z",
+    "symbol": "??_G?$DynamicVectorClass@UDeformUndoStruct@@@@UAEPAXI@Z",
     "main_symbol": "??_G?$DynamicVectorClass@UUndoInfoStruct@@@@UAEPAXI@Z",
     "main_source": "src/recovered/smartdeform.cpp"
    }
@@ -61944,7 +61955,8 @@
    "_RAD_45": "00abce78",
    "_RAD_60": "00abce50",
    "_RAD_90": "00abce10",
-   "_RECT_NONE": "00abce30"
+   "_RECT_NONE": "00abce30",
+   "??_7?$VectorClass@UDeformUndoStruct@@@@6B@": "007ab52c"
   },
   "partial_ok": true
  },
@@ -62098,7 +62110,7 @@
     "entry": "006a0490",
     "body": 48,
     "padding": 0,
-    "symbol": "_$E81",
+    "symbol": "_$E128",
     "main_symbol": "_$E81",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -62114,7 +62126,7 @@
     "entry": "006a04e0",
     "body": 31,
     "padding": 1,
-    "symbol": "_$E87",
+    "symbol": "_$E134",
     "main_symbol": "_$E87",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -62130,7 +62142,7 @@
     "entry": "006a0520",
     "body": 31,
     "padding": 1,
-    "symbol": "_$E92",
+    "symbol": "_$E139",
     "main_symbol": "_$E92",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -62451,7 +62463,8 @@
    "_RAD_45": "00abe3f0",
    "_RAD_60": "00abe2b0",
    "_RAD_90": "00abd908",
-   "_RECT_NONE": "00abe280"
+   "_RECT_NONE": "00abe280",
+   "_$S129": "00abd904"
   },
   "partial_ok": true
  },
@@ -62608,7 +62621,7 @@
     "entry": "0070f7c0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E44",
+    "symbol": "_$E218",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/vein.cpp"
    },
@@ -63013,7 +63026,8 @@
    "_RAD_90": "00ad0710",
    "_RECT_NONE": "00ad0718",
    "__real@8@3ff783126e978d4fe000": "007ae718",
-   "__real@8@3ffbccccccccccccd000": "007ae720"
+   "__real@8@3ffbccccccccccccd000": "007ae720",
+   "_$S219": "00ad0708"
   },
   "partial_ok": true
  },
@@ -65149,7 +65163,7 @@
     "entry": "005ae460",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E12",
+    "symbol": "_$E22",
     "main_symbol": "_$E12",
     "main_source": "src/recovered/msanim.cpp"
    },
@@ -68852,7 +68866,7 @@
     "entry": "0056d570",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E102",
+    "symbol": "_$E269",
     "main_symbol": "_$E102",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -70586,7 +70600,8 @@
    "__real@8@3ff883126e978d4fe000": "007a5f38",
    "__real@8@3ffeb333333333333000": "007a5d70",
    "__real@8@4000a000000000000000": "007a5be0",
-   "__real@8@4002f000000000000000": "007a5ce8"
+   "__real@8@4002f000000000000000": "007a5ce8",
+   "_$S270": "00a6fd40"
   },
   "partial_ok": true
  },
@@ -72111,7 +72126,7 @@
     "entry": "00451be0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E84",
+    "symbol": "_$E305",
     "main_symbol": "_$E84",
     "main_source": "src/recovered/building.cpp"
    },
@@ -72730,7 +72745,7 @@
     "entry": "006c0c60",
     "body": 21,
     "padding": 11,
-    "symbol": "_$E80",
+    "symbol": "_$E298",
     "main_symbol": "_$E80",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -72746,7 +72761,7 @@
     "entry": "006c0cb0",
     "body": 21,
     "padding": 11,
-    "symbol": "_$E86",
+    "symbol": "_$E304",
     "main_symbol": "_$E86",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -74684,7 +74699,8 @@
    "_RAD_45": "00ac01a0",
    "_RAD_60": "00ac0158",
    "_RAD_90": "00ac0130",
-   "_RECT_NONE": "00ac0138"
+   "_RECT_NONE": "00ac0138",
+   "_$S299": "00ac0128"
   },
   "partial_ok": true
  },
@@ -81442,7 +81458,7 @@
     "entry": "0065b4e0",
     "body": 1,
     "padding": 15,
-    "symbol": "?unknown_timer_atexit_0065b4e0@seed_0065b4e0@@YAXXZ",
+    "symbol": "_$E306",
     "main_symbol": "?unknown_timer_atexit_0065b4e0@seed_0065b4e0@@YAXXZ",
     "main_source": "src/recovered/scenario.cpp"
    },
@@ -83060,7 +83076,7 @@
     "entry": "00454ef0",
     "body": 4389,
     "padding": 11,
-    "symbol": "_$E49",
+    "symbol": "_$E230",
     "main_symbol": "_$E49",
     "main_source": "src/recovered/builtype.cpp"
    },
@@ -83204,7 +83220,7 @@
     "entry": "00458920",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E100",
+    "symbol": "_$E281",
     "main_symbol": "_$E100",
     "main_source": "src/recovered/builtype.cpp"
    },
@@ -85473,7 +85489,7 @@
     "entry": "004989a0",
     "body": 81,
     "padding": 15,
-    "symbol": "_$E61",
+    "symbol": "_$E265",
     "main_symbol": "_$E61",
     "main_source": "src/recovered/display.cpp"
    },
@@ -85489,7 +85505,7 @@
     "entry": "00498a30",
     "body": 31,
     "padding": 1,
-    "symbol": "_$E67",
+    "symbol": "_$E271",
     "main_symbol": "_$E67",
     "main_source": "src/recovered/display.cpp"
    },
@@ -86079,7 +86095,9 @@
    "_RAD_60": "00852620",
    "_RAD_90": "008525f8",
    "_RECT_NONE": "00852600",
-   "?Action@TacticalClass@DisplayClass@@MAEHIAAW4KeyNumType@@@Z": "0049ae70"
+   "?Action@TacticalClass@DisplayClass@@MAEHIAAW4KeyNumType@@@Z": "0049ae70",
+   "_$S266": "008525f2",
+   "_$S272": "008525f1"
   },
   "partial_ok": true
  },
@@ -87537,7 +87555,7 @@
     "entry": "005285d0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E48",
+    "symbol": "_$E230",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/isotype.cpp"
    },
@@ -87633,7 +87651,7 @@
     "entry": "00529510",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E60",
+    "symbol": "_$E242",
     "main_symbol": "_$E60",
     "main_source": "src/recovered/isotype.cpp"
    },
@@ -87753,7 +87771,7 @@
     "entry": "0052c220",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E73",
+    "symbol": "_$E244",
     "main_symbol": "_$E73",
     "main_source": "src/recovered/isotype.cpp"
    },
@@ -87893,7 +87911,8 @@
    "_RAD_45": "00a6e020",
    "_RAD_60": "00a52f78",
    "_RAD_90": "00a52c78",
-   "_RECT_NONE": "00a52e90"
+   "_RECT_NONE": "00a52e90",
+   "_$S231": "00a52c6c"
   },
   "partial_ok": true
  },
@@ -91275,7 +91294,7 @@
     "entry": "00421570",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E44",
+    "symbol": "_$E165",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/anim.cpp"
    },
@@ -108568,7 +108587,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00532e80",
    "00534340"
@@ -108684,7 +108703,7 @@
     "entry": "00533050",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E39",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/laser.cpp"
    },
@@ -108700,7 +108719,7 @@
     "entry": "005330b0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E42",
+    "symbol": "_$E140",
     "main_symbol": "_$E42",
     "main_source": "src/recovered/laser.cpp"
    },
@@ -108795,7 +108814,9 @@
    "_PIXELS_PER_LEPTON": "00a6e6b8",
    "_RAD_45": "00a6e6b0",
    "_RAD_60": "00a6e5e8",
-   "_RAD_90": "00a6e540"
+   "_RAD_90": "00a6e540",
+   "_$S141": "00a6e538",
+   "_RECT_NONE": "00a6e548"
   },
   "partial_ok": true
  },
@@ -110743,7 +110764,7 @@
     "entry": "004b17b0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E44",
+    "symbol": "_$E75",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/ebolt.cpp"
    },
@@ -116083,7 +116104,7 @@
     "entry": "00624840",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E81",
+    "symbol": "_$E251",
     "main_symbol": "_$E81",
     "main_source": "src/recovered/queue.cpp"
    },
