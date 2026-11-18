@@ -152,6 +152,7 @@ aircraft,0041a1c0,?Assign_Destination@AircraftClass@@UAEXPAVAbstractClass@@_N@Z,
 aircraft,0041a500,?In_Which_Layer@AircraftClass@@UBE?AW4LayerType@@XZ,37,a,mischa85,yes,,released by lane R4 tooling
 aircraft,0041a530,?Look@AircraftClass@@UAEX_N0@Z,398,a,mischa85,yes,,released by lane R4 tooling
 aircraft,0041a6c0,?Write_INI@AircraftClass@@SIXAAVCCINIClass@@@Z,381,a,mischa85,yes,,released by lane R4 tooling
+aircraft,0041a840,?Read_INI@AircraftClass@@SIXABVCCINIClass@@@Z,830,a,ra2-decomp,edit,2,ra2-decomp's strength line (src/aircraft.cpp:2344): the conversion through a double local puts fild before the type load
 aircraft,0041ab80,?Load@AircraftClass@@UAGJPAUIStream@@@Z,395,a,mischa85,yes,,released by lane R4 tooling
 aircraft,0041ad10,?Save@AircraftClass@@UAGJPAUIStream@@H@Z,23,a,mischa85,yes,,released by lane R4 tooling
 aircraft,0041ad30,?Ready_To_Commence@AircraftClass@@UAE_NXZ,41,a,mischa85,yes,,released by lane R4 tooling
@@ -8683,6 +8684,28 @@ wdtnet,0072cbd0,?Resize@?$VectorClass@V?$rc_ptr@VWDTTerritory@@@@@@UAE_NHPBV?$rc
 wdtnet,0072ccf0,?Clear@?$VectorClass@V?$rc_ptr@VWDTTerritory@@@@@@UAEXXZ,40,a,mischa85,yes,,released by lane R4 tooling
 wdtnet,0072cd20,?ID@?$VectorClass@V?$rc_ptr@VWDTTerritory@@@@@@UAEHABV?$rc_ptr@VWDTTerritory@@@@@Z,55,a,mischa85,yes,,released by lane R4 tooling
 wdtnet,0072cd60,?ID@?$VectorClass@V?$rc_ptr@VWDTTerritory@@@@@@UAEHPBV?$rc_ptr@VWDTTerritory@@@@@Z,27,a,mischa85,yes,,released by lane R4 tooling
+wdtprops,0072cf90,_$E2,23,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072cfb0,_$E5,40,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072cfe0,_$E8,19,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d000,_$E11,19,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d020,_$E14,19,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d040,_$E17,19,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d060,_$E20,19,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d080,_$E23,49,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d0c0,_$E26,33,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d0f0,_$E29,44,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d120,_$E32,39,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d150,_$E35,15,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d160,_$E38,18,a,mischa85,yes,,the unit's header-static initializers (geometry constants of the adopted headers)
+wdtprops,0072d180,?Create@CampaignProperties@WorldDominationTour@@SI?AV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@ABV?$rc_ptr@VWDTState@@@@@Z,60,c,seed,yes,,
+wdtprops,0072d1c0,??1CampaignProperties@WorldDominationTour@@UAE@XZ,48,c,seed,yes,,
+wdtprops,0072d1f0,??0CampaignProperties@WorldDominationTour@@QAE@ABV?$rc_ptr@VWDTState@@@@@Z,147,c,seed,edit,7,"edit: each description a conditional between two LoadString calls of the same line, not one call on a conditional label"
+wdtprops,0072d290,?Get_Cycle_ID@CampaignProperties@WorldDominationTour@@QBEHXZ,14,c,seed,yes,,
+wdtprops,0072d2a0,?Get_Layout@CampaignProperties@WorldDominationTour@@QBEHXZ,6,c,seed,yes,,
+wdtprops,0072d2b0,?Get_Map_ID@CampaignProperties@WorldDominationTour@@QBEHXZ,21,c,seed,yes,,
+wdtprops,0072d2d0,?Get_Current_Tick@CampaignProperties@WorldDominationTour@@QBEHXZ,15,c,seed,yes,,
+wdtprops,0072d2e0,?Get_Web_URL@CampaignProperties@WorldDominationTour@@QBE?AVWstring@@XZ,53,c,seed,edit,,"edit: one Wstring built from a conditional, not two returns"
+wdtprops,0072d320,??_GCampaignProperties@WorldDominationTour@@UAEPAXI@Z,68,c,seed,yes,,compiler-emitted with the class
 wdtstate,00730510,_$E2,23,a,mischa85,edit,,lane R8
 wdtstate,00730530,_$E5,40,a,mischa85,edit,,lane R8
 wdtstate,00730560,_$E8,19,a,mischa85,edit,,lane R8
