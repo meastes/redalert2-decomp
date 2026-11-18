@@ -1280,7 +1280,7 @@
       },
       {
         "path": "rebuild/include/map.h",
-        "sha256": "d47a84a90d556f2230c2032eda096c3006979afc8badb4c4fdcb06e1f6345d27"
+        "sha256": "c0722e03acd0622e606bc51d4cd8158e43344d44ffb664890a42e2faff3b30e6"
       },
       {
         "path": "rebuild/include/mapedit.h",
@@ -2610,6 +2610,7 @@
     "rebuild-edit",
     "rebuild-effects",
     "rebuild-enviro",
+    "rebuild-event",
     "rebuild-except",
     "rebuild-expand",
     "rebuild-facing",
@@ -3087,6 +3088,7 @@
     "population-39",
     "population-3943",
     "population-3950",
+    "population-3951",
     "population-3954",
     "population-3960",
     "population-3961",
@@ -3307,6 +3309,7 @@
     ["rebuild-edit", 10],
     ["rebuild-effects", 19],
     ["rebuild-enviro", 20],
+    ["rebuild-event", 29],
     ["rebuild-except", 17],
     ["rebuild-expand", 1],
     ["rebuild-facing", 12],
@@ -3786,6 +3789,7 @@
     "population-39": "4868fcd6eb3498cfc2eaa2a7bcc8c7e77df064bcb5e34bbd1e3864ff50281e67",
     "population-3943": "2d320f5507d4b0635149f92f66b707f604a23546b6a080405eab51c13edc1d96",
     "population-3950": "42e1310f8b80918c634c6df69e2bc476041f4417f006bda24e71ddcd5c5c0159",
+    "population-3951": "144a905d5b88672734e7ad8fea61fb070287d70527a98d0f2c96956b2e2f565f",
     "population-3954": "b7a888ba16bbddb4cfc9cde6eee97ad7e63f3a6faa771b1af58e49da3949848b",
     "population-3960": "d582689611cf44a76fd9e8d3a546bc24f12f810f18a63df2bd8e9e67a3e32ce8",
     "population-3961": "266177e290b969d39b8c9cb309aae0d8aa49dd9db6a6c15156920a456b1cd1cb",
@@ -3929,7 +3933,7 @@
     "rebuild-animfile": "2ae4c014295ab2eac0ed0e131bd3e697659abc532ef2b70b6f8fcdaaa9f6a22f",
     "rebuild-animtype": "f05c42b7ef5d0c17eb9fed8984bfc6727461b1614aacaf45f4e2bf62a550fcc3",
     "rebuild-app": "9d22986228555879fcd361df5eab1f62a46952683f6db86fa8c6823a404928d2",
-    "rebuild-astar": "f95026df0bbdb4a31334384ef86fe77eb0e60959da081a915a6da3a1530c052f",
+    "rebuild-astar": "e9b7f361c42710cbce5427fd4dd0dc64e18c15a5673fece71526a121ec42388f",
     "rebuild-atracker": "aec592f61f0666429ac71c80c1d62786f50944992d4d8527426cf9b72e4f1cb9",
     "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
     "rebuild-audbag": "0bf21ae166c9d7f136270d23e39e003bb39cfb8d0c4372a68fe658c7f5cafbf9",
@@ -4005,6 +4009,7 @@
     "rebuild-edit": "f883e1dba56298aa7f1ba44f23bb91fa233658f7fd940d0585f700ef9e365c41",
     "rebuild-effects": "26b37a0f52397651e70caa9508f22731e2ff6023ea965ec594501de45a9d7487",
     "rebuild-enviro": "b355fde32513876ac75dd3d51f6ea087e3319f0c6b8b5bde100abd4296f3f6be",
+    "rebuild-event": "13cc2fc42fee7ab87d40c0ee7aaad12846ee428a970cd5e22c949389075e7ab4",
     "rebuild-except": "f54c73985f7b38c2e37bb5d2b45f6ce7ea84fb11cf0b69135d80294029832a8d",
     "rebuild-expand": "4ad162e9978edc439a2013d1dbb1756a0b1df4b4a56fc27422d00ce51339177c",
     "rebuild-facing": "0f4e9f10a2b7dfcd08ad152f6d5f879893c9dfa744fd3a5b6d964181a33fd022",
