@@ -7304,7 +7304,7 @@
   ],
   "status": "catalogued",
   "range": [
-   "0040d770",
+   "0040d950",
    "0040dc70"
   ],
   "mischa85": "tibsun: functions compiled from src/_rtti.cpp, matched, without gaps; two placed by definition order; one placed by the gap",
@@ -7318,118 +7318,6 @@
    ]
   ],
   "rows": [
-   {
-    "entry": "0040d770",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E8",
-    "main_symbol": "_$E8",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d790",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E11",
-    "main_symbol": "_$E11",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d7b0",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E14",
-    "main_symbol": "_$E14",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d7d0",
-    "body": 32,
-    "padding": 0,
-    "symbol": "_$E17",
-    "main_symbol": "_$E17",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d7f0",
-    "body": 32,
-    "padding": 0,
-    "symbol": "_$E20",
-    "main_symbol": "_$E20",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d810",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E23",
-    "main_symbol": "_$E23",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d830",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E26",
-    "main_symbol": "_$E26",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d850",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E29",
-    "main_symbol": "_$E29",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d870",
-    "body": 27,
-    "padding": 5,
-    "symbol": "_$E32",
-    "main_symbol": "_$E32",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d890",
-    "body": 39,
-    "padding": 9,
-    "symbol": "_$E35",
-    "main_symbol": "_$E35",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d8c0",
-    "body": 13,
-    "padding": 3,
-    "symbol": "_$E38",
-    "main_symbol": "_$E38",
-    "main_source": "src/recovered/_palette.cpp"
-   },
-   {
-    "entry": "0040d8d0",
-    "body": 23,
-    "padding": 9,
-    "symbol": "_$E41",
-    "main_symbol": "_$E41",
-    "main_source": "src/recovered/globals/unknown_rect_init.cpp"
-   },
-   {
-    "entry": "0040d8f0",
-    "body": 33,
-    "padding": 15,
-    "symbol": "_$E44",
-    "main_symbol": "_$E44",
-    "main_source": "src/recovered/_rect.cpp"
-   },
-   {
-    "entry": "0040d920",
-    "body": 33,
-    "padding": 15,
-    "symbol": "_$E47",
-    "main_symbol": "_$E47",
-    "main_source": "src/recovered/_rect.cpp"
-   },
    {
     "entry": "0040d950",
     "body": 23,
@@ -23257,7 +23145,18 @@
    "00603750"
   ],
   "symbol_overrides": {
-   "00605da0": "??0?$VectorClass@VHSVClass@@@@QAE@HPBVHSVClass@@@Z"
+   "00605da0": "??0?$VectorClass@VHSVClass@@@@QAE@HPBVHSVClass@@@Z",
+   "00603d50": "?Palette_Scheme_Count@@YIHXZ",
+   "00603fa0": "?SchemeLibrary_Destroy@@YIXXZ",
+   "00603fd0": "?SchemeLibrary_Create@@YIXXZ",
+   "00604120": "??0SchemeLibrary@@QAE@XZ",
+   "00604250": "??1SchemeLibrary@@QAE@XZ",
+   "006044a0": "?Lookup@SchemeLibrary@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
+   "00604870": "?Add@SchemeLibrary@@QAEXPBD@Z",
+   "006049c0": "?Replace@SchemeLibrary@@QAEXPBD@Z",
+   "00604ad0": "?Set_Mode@SchemeLibrary@@QAEXH@Z",
+   "00604d20": "?GetItem@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
+   "00605e80": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@HPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z"
   },
   "source": "rebuild/src/palette.cpp",
   "options": [
@@ -23446,7 +23345,7 @@
     "entry": "00603d50",
     "body": 592,
     "padding": 0,
-    "symbol": "?Unknown_00603D50@@YAHXZ",
+    "symbol": "?Palette_Scheme_Count@@YIHXZ",
     "main_symbol": "?Unknown_00603D50@@YAHXZ",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23454,7 +23353,7 @@
     "entry": "00603fa0",
     "body": 39,
     "padding": 9,
-    "symbol": "?Unknown_00603FA0@@YAXXZ",
+    "symbol": "?SchemeLibrary_Destroy@@YIXXZ",
     "main_symbol": "?Unknown_00603FA0@@YAXXZ",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23462,7 +23361,7 @@
     "entry": "00603fd0",
     "body": 330,
     "padding": 6,
-    "symbol": "?Unknown_00603FD0@@YAXXZ",
+    "symbol": "?SchemeLibrary_Create@@YIXXZ",
     "main_symbol": "?Unknown_00603FD0@@YAXXZ",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23470,7 +23369,7 @@
     "entry": "00604120",
     "body": 293,
     "padding": 11,
-    "symbol": "??0SchemeTable@@QAE@XZ",
+    "symbol": "??0SchemeLibrary@@QAE@XZ",
     "main_symbol": "??0SchemeTable@@QAE@XZ",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23478,7 +23377,7 @@
     "entry": "00604250",
     "body": 582,
     "padding": 10,
-    "symbol": "??1SchemeTable@@QAE@XZ",
+    "symbol": "??1SchemeLibrary@@QAE@XZ",
     "main_symbol": "??1SchemeTable@@QAE@XZ",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23486,7 +23385,7 @@
     "entry": "006044a0",
     "body": 160,
     "padding": 0,
-    "symbol": "?Find_Schemes@SchemeTable@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
+    "symbol": "?Lookup@SchemeLibrary@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
     "main_symbol": "?Find_Schemes@SchemeTable@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23502,7 +23401,7 @@
     "entry": "00604870",
     "body": 321,
     "padding": 15,
-    "symbol": "?Add_Node@SchemeTable@@QAEXPBD@Z",
+    "symbol": "?Add@SchemeLibrary@@QAEXPBD@Z",
     "main_symbol": "?Add_Node@SchemeTable@@QAEXPBD@Z",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23510,7 +23409,7 @@
     "entry": "006049c0",
     "body": 272,
     "padding": 0,
-    "symbol": "?Rebuild_Node@SchemeTable@@QAEXPBD@Z",
+    "symbol": "?Replace@SchemeLibrary@@QAEXPBD@Z",
     "main_symbol": "?Rebuild_Node@SchemeTable@@QAEXPBD@Z",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23518,7 +23417,7 @@
     "entry": "00604ad0",
     "body": 511,
     "padding": 1,
-    "symbol": "?Set_Theater@SchemeTable@@QAEXH@Z",
+    "symbol": "?Set_Mode@SchemeLibrary@@QAEXH@Z",
     "main_symbol": "?Set_Theater@SchemeTable@@QAEXH@Z",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23542,7 +23441,7 @@
     "entry": "00604d20",
     "body": 13,
     "padding": 3,
-    "symbol": "?Fetch@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
     "main_source": "src/recovered/palette.cpp"
    },
@@ -23886,7 +23785,7 @@
     "entry": "00605e80",
     "body": 173,
     "padding": 3,
-    "symbol": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@IPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
+    "symbol": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@HPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
     "main_symbol": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@IPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z",
     "main_source": "src/recovered/palette.cpp"
    }
@@ -119022,7 +118921,9 @@
    "0067b6e0",
    "006802d0"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "006809f0": "?Action@SelectClass@StripClass@SidebarClass@@MAEHIAAW4KeyNumType@@@Z"
+  },
   "source": "rebuild/src/sidebar.cpp",
   "options": [
    "/O2",
@@ -119720,7 +119621,7 @@
     "entry": "006809f0",
     "body": 3083,
     "padding": 5,
-    "symbol": "?Action@SelectClass@StripClass@SidebarClass@@UAEHIAAI@Z",
+    "symbol": "?Action@SelectClass@StripClass@SidebarClass@@MAEHIAAW4KeyNumType@@@Z",
     "main_symbol": "?Action@SelectClass@StripClass@SidebarClass@@UAEHIAAI@Z",
     "main_source": "src/recovered/sidebar.cpp"
    },
@@ -136934,6 +136835,636 @@
     "symbol": "??_GMultiplayerManBattle@@UAEPAXI@Z",
     "main_symbol": "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z",
     "main_source": "src/recovered/classes/MultiplayerManBattle/MultiplayerManBattle_Scalar_Deleting_Destructor.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "_palette": {
+  "core": [
+   "0040d770",
+   "0040d890"
+  ],
+  "symbol_overrides": {
+   "0040d770": "_$E2",
+   "0040d790": "_$E5",
+   "0040d7b0": "_$E8",
+   "0040d7d0": "_$E11",
+   "0040d7f0": "_$E14",
+   "0040d810": "_$E17",
+   "0040d830": "_$E20",
+   "0040d850": "_$E23",
+   "0040d870": "_$E26"
+  },
+  "source": "rebuild/src/_palette.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0040d770",
+   "0040d890"
+  ],
+  "mischa85": "none: no mischa85 module (its unk_0040D7D0 holds two of the palette initializers as TibSun text); range from main's unit map and TibSun's file layout (_palette.cpp, _pk.cpp, _rand.cpp, _rect.cpp, linked in name order before _rtti.cpp; each initializer stores to that file's globals)",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040d770",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E2",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d790",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E5",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d7b0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E8",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d7d0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "_$E11",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d7f0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "_$E14",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d810",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E17",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d830",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E20",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d850",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E23",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/_palette.cpp"
+   },
+   {
+    "entry": "0040d870",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E26",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/_palette.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "_pk": {
+  "core": [
+   "0040d890",
+   "0040d8c0"
+  ],
+  "symbol_overrides": {
+   "0040d890": "_$E6"
+  },
+  "source": "rebuild/src/_pk.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0040d890",
+   "0040d8c0"
+  ],
+  "mischa85": "none: no mischa85 module (its unk_0040D7D0 holds two of the palette initializers as TibSun text); range from main's unit map and TibSun's file layout (_palette.cpp, _pk.cpp, _rand.cpp, _rect.cpp, linked in name order before _rtti.cpp; each initializer stores to that file's globals)",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040d890",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E6",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/_palette.cpp"
+   }
+  ],
+  "references": {
+   "?Keys@@3QBDB": "0079aa70"
+  }
+ },
+ "_rand": {
+  "core": [
+   "0040d8c0",
+   "0040d8d0"
+  ],
+  "symbol_overrides": {
+   "0040d8c0": "_$E4"
+  },
+  "source": "rebuild/src/_rand.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0040d8c0",
+   "0040d8d0"
+  ],
+  "mischa85": "none: no mischa85 module (its unk_0040D7D0 holds two of the palette initializers as TibSun text); range from main's unit map and TibSun's file layout (_palette.cpp, _pk.cpp, _rand.cpp, _rect.cpp, linked in name order before _rtti.cpp; each initializer stores to that file's globals)",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040d8c0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "_$E4",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/_palette.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "_rect": {
+  "core": [
+   "0040d8d0",
+   "0040d950"
+  ],
+  "symbol_overrides": {
+   "0040d8d0": "_$E2",
+   "0040d8f0": "_$E5",
+   "0040d920": "_$E8"
+  },
+  "source": "rebuild/src/_rect.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0040d8d0",
+   "0040d950"
+  ],
+  "mischa85": "none: no mischa85 module (its unk_0040D7D0 holds two of the palette initializers as TibSun text); range from main's unit map and TibSun's file layout (_palette.cpp, _pk.cpp, _rand.cpp, _rect.cpp, linked in name order before _rtti.cpp; each initializer stores to that file's globals)",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040d8d0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E41",
+    "main_source": "src/recovered/globals/unknown_rect_init.cpp"
+   },
+   {
+    "entry": "0040d8f0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E5",
+    "main_symbol": "_$E44",
+    "main_source": "src/recovered/_rect.cpp"
+   },
+   {
+    "entry": "0040d920",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E8",
+    "main_symbol": "_$E47",
+    "main_source": "src/recovered/_rect.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "00839610"
+  }
+ },
+ "audplay": {
+  "core": [
+   "00407480",
+   "00408380"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/audplay.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "pending",
+  "range": [
+   "00407480",
+   "00408380"
+  ],
+  "mischa85": "source: functions compiled from src/audplay.cpp, matched, without gaps; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00407480",
+    "body": 302,
+    "padding": 2,
+    "symbol": "?AudioStreamerInit@@YIHXZ",
+    "main_symbol": "?Audio_Streamer_Init@@YIHXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004075b0",
+    "body": 254,
+    "padding": 2,
+    "symbol": "?streamerThread@@YGKPAX@Z",
+    "main_symbol": "?Audio_Streamer_Proc@@YGKPAX@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004076b0",
+    "body": 218,
+    "padding": 6,
+    "symbol": "?AudioStreamerDeinit@@YIXXZ",
+    "main_symbol": "?Audio_Streamer_Shutdown@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407790",
+    "body": 347,
+    "padding": 5,
+    "symbol": "?AudioStreamerCreate@@YIPAUAudioStreamer@@PAUAudioDevice@@_K@Z",
+    "main_symbol": "?Audio_Stream_Create@@YIPAUAudioStreamPlayer@@PAUAudioDevice@@_J@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004078f0",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?streamNextFrame@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Stream_Next_Block@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407960",
+    "body": 46,
+    "padding": 2,
+    "symbol": "?streamSampleDone@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Stream_Channel_Done@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407990",
+    "body": 46,
+    "padding": 2,
+    "symbol": "?streamStop@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_Stream_Channel_End@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004079c0",
+    "body": 170,
+    "padding": 6,
+    "symbol": "?AudioStreamerDestroy@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Destroy@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407a70",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?AudioStreamerSetAttribs@@YIXPAUAudioStreamer@@PAUAudioAttribs@@@Z",
+    "main_symbol": "?Audio_Stream_Set_Levels_94@@YIXPAUAudioStreamPlayer@@PAUAudioLevelSet@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407a80",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?AudioStreamerSetFadeAttribs@@YIXPAUAudioStreamer@@PAUAudioAttribs@@@Z",
+    "main_symbol": "?Audio_Stream_Set_Levels_9c@@YIXPAUAudioStreamPlayer@@PAUAudioLevelSet@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407a90",
+    "body": 975,
+    "padding": 1,
+    "symbol": "?AudioStreamerPlayWAV@@YIHPAUAudioStreamer@@PBDH@Z",
+    "main_symbol": "?Audio_Stream_Open@@YIHPAUAudioStreamPlayer@@PBDH@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407e60",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?AudioStreamerStop@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Stop@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407ea0",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?AudioStreamerLock@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Hold@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407eb0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?AudioStreamerUnlock@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Release@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407ed0",
+    "body": 79,
+    "padding": 1,
+    "symbol": "?AudioStreamerPause@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Pause@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407f20",
+    "body": 103,
+    "padding": 9,
+    "symbol": "?AudioStreamerResume@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Resume@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407f90",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioStreamerIsPlaying@@YIHPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Is_Playing@@YIHPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407fa0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?AudioStreamerSetName@@YIXPAUAudioStreamer@@PBD@Z",
+    "main_symbol": "?Audio_Stream_Set_Name@@YIXPAUAudioStreamPlayer@@PBD@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407fc0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioStreamerName@@YIPBDPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Name@@YIPADPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407fd0",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?AudioStreamerFadeIn@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Fade_In@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407fe0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?AudioStreamerFadeOut@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Fade_Out@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00407ff0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?AudioStreamerIsFading@@YIHPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Is_Fading@@YIHPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408010",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?AudioStreamerWaitForFade@@YIXPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Wait@@YIXPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408060",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioStreamerEndTimeStamp@@YI_KPAUAudioStreamer@@@Z",
+    "main_symbol": "?Audio_Stream_Stop_Time@@YI_JPAUAudioStreamPlayer@@@Z",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408070",
+    "body": 72,
+    "padding": 8,
+    "symbol": "?AudioStreamerStarve@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Stop_Filling@@YIXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004080c0",
+    "body": 96,
+    "padding": 0,
+    "symbol": "?AudioStreamerStopAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Stop@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408120",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?AudioStreamerLockAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Hold@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408150",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?AudioStreamerUnlockAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Release@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408190",
+    "body": 123,
+    "padding": 5,
+    "symbol": "?AudioStreamerPauseAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Pause@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408210",
+    "body": 151,
+    "padding": 9,
+    "symbol": "?AudioStreamerResumeAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Resume@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004082b0",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?AudioStreamerFadeOutAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Fade_Out@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "004082f0",
+    "body": 57,
+    "padding": 7,
+    "symbol": "?AudioStreamerFadeInAllStreams@@YIXXZ",
+    "main_symbol": "?Audio_Streams_Fade_In@@YAXXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   },
+   {
+    "entry": "00408330",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?AudioStreamerAllFaded@@YIHXZ",
+    "main_symbol": "?Audio_Streams_Done_Fading@@YAHXZ",
+    "main_source": "src/recovered/audplay.cpp"
+   }
+  ],
+  "references": {}
+ },
+ "category": {
+  "core": [
+   "00468ea0",
+   "00468f30"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/category.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "pending",
+  "range": [
+   "00468ea0",
+   "00468f30"
+  ],
+  "mischa85": "tibsun: functions compiled from src/category.cpp, matched, without gaps; two placed by definition order",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00468ea0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?Description_From_Category@@YIPBDW4CategoryType@@@Z",
+    "main_symbol": "?Description_From_Category@@YIPBDW4CategoryType@@@Z",
+    "main_source": "src/recovered/category.cpp"
+   },
+   {
+    "entry": "00468ec0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "?Name_From_Category@@YIPBDW4CategoryType@@@Z",
+    "main_symbol": "?Name_From_Category@@YIPBDW4CategoryType@@@Z",
+    "main_source": "src/recovered/category.cpp"
+   },
+   {
+    "entry": "00468ee0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?Category_From_Name@@YI?AW4CategoryType@@PBD@Z",
+    "main_symbol": "?Category_From_Name@@YI?AW4CategoryType@@PBD@Z",
+    "main_source": "src/recovered/category.cpp"
    }
   ],
   "references": {}
