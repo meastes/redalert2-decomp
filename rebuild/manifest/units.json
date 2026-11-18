@@ -118163,5 +118163,625 @@
    }
   ],
   "note": "Event_Sequence needs shared declarations for frame/sequence globals; Execute lacks independent main row and shared planning/house/spawn API closure; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "uicmnds": {
+  "core": [
+   "006f57e0",
+   "006f7360"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/uicmnds.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "006f55f0",
+   "006f7360"
+  ],
+  "mischa85": "source: functions compiled from src/uicmnds.cpp, without gaps; matched except ?Select_All_Combatants@@YIX_N@Z; four placed by the gap; ?Matches_Any_Name@@YI_NPAVTechnoClass@@ABV?$DynamicVectorClass@PBD@@@Z not placed; ?Type_Select_Key_Down@@YIXXZ not placed; ?Is_Type_Select_Key_Held@@YI_NXZ not placed; ?Collect_Selected_Type_Names@@YIPAV?$DynamicVectorClass@PBD@@XZ not placed; ?For_Each_Of_Type@@YIXPBDP6IXPAVTechnoClass@@H@ZH@Z not placed; ?Detach_From_Command_List@@YIXPAVAbstractClass@@@Z not placed; ?Refresh_Type_Select_List@@YAXXZ not placed; ?Is_Selectable_Player_Techno@@YIHPAVTechnoClass@@H@Z not placed; ?Health_Message@@YIPBGH@Z not placed; ?Next_Health_Kind@@YIHH@Z not placed; ?Rank_Message@@YIPBGH@Z not placed; ?Next_Rank_Kind@@YIHH@Z not placed; ?Collect_Type_Names@@YIPAV?$DynamicVectorClass@PBD@@ABV?$DynamicVectorClass@PAVTechnoClass@@@@@Z not placed; ?Pick_Type_By_Cost@@YIPADABV?$DynamicVectorClass@PAVTechnoClass@@@@PBDHPAH@Z not placed; ?Reset_Group_Select@@YIXXZ not placed; ?Set_Tab_Building@@YIXPAVBuildingClass@@@Z not placed; ?Clear_Sidebar_Tab_Object@@YIXPAVTechnoClass@@@Z not placed; ?Get_Structure_Tab_Object@@YIPAVTechnoClass@@XZ not placed; ?Get_Defense_Tab_Object@@YIPAVTechnoClass@@XZ not placed; ?Is_Techno@AbstractClass@@QBE_NXZ not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "006f55f0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5610",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5640",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5660",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5680",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f56a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f56c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f56e0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5720",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5750",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5780",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f57b0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f57c0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f57e0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?Free_Type_Select_List@@YIXXZ",
+    "main_symbol": "?Unknown_006F57E0@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5800",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?Group_Is_All_Selected@@YI_NH@Z",
+    "main_symbol": "?Group_Is_All_Selected@@YI_NH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5870",
+    "body": 110,
+    "padding": 2,
+    "symbol": "?Group_Count@@YIHH@Z",
+    "main_symbol": "?Group_Count@@YIHH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f58e0",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Show_Player_Message@@YIXPBGH@Z",
+    "main_symbol": "?unknown_show_message_006f58e0@@YIXPBGH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5920",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Message_Style@@YIHXZ",
+    "main_symbol": "?unknown_message_style_006f5920@@YAIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5930",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Message_Delay@@YIHXZ",
+    "main_symbol": "?unknown_message_delay_006f5930@@YAIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5940",
+    "body": 464,
+    "padding": 0,
+    "symbol": "?Command_Deploy@@YAXXZ",
+    "main_symbol": "?Command_Deploy@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5b10",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Command_Guard@@YIXXZ",
+    "main_symbol": "?Command_Guard@@YIXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5bc0",
+    "body": 129,
+    "padding": 15,
+    "symbol": "?Command_Stop@@YAXXZ",
+    "main_symbol": "?Command_Stop@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5c50",
+    "body": 177,
+    "padding": 15,
+    "symbol": "?Command_Cheer@@YAXXZ",
+    "main_symbol": "?Command_Cheer@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5d10",
+    "body": 116,
+    "padding": 12,
+    "symbol": "?Command_Scatter@@YAXXZ",
+    "main_symbol": "?Unknown_006F5D10@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5d90",
+    "body": 115,
+    "padding": 13,
+    "symbol": "?Group_Assign@@YIXH@Z",
+    "main_symbol": "?Group_Assign@@YIXH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5e10",
+    "body": 102,
+    "padding": 10,
+    "symbol": "?Group_Clear@@YIXH@Z",
+    "main_symbol": "?Group_Clear@@YIXH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5e80",
+    "body": 121,
+    "padding": 7,
+    "symbol": "?Group_Is_Selection@@YI_NH@Z",
+    "main_symbol": "?Unknown_006F5E80@@YI_NH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f5f00",
+    "body": 453,
+    "padding": 11,
+    "symbol": "?Group_Select@@YIXH@Z",
+    "main_symbol": "?Group_Select@@YIXH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f60d0",
+    "body": 276,
+    "padding": 12,
+    "symbol": "?Group_Reselect@@YIXH@Z",
+    "main_symbol": "?Group_Reselect@@YIXH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f61f0",
+    "body": 210,
+    "padding": 14,
+    "symbol": "?Group_Select_Members@@YIXH@Z",
+    "main_symbol": "?Unknown_006F61F0@@YIXH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f62d0",
+    "body": 166,
+    "padding": 10,
+    "symbol": "?Send_Ally_Event@@YIXK@Z",
+    "main_symbol": "?Unknown_006F62D0@@YIXK@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6380",
+    "body": 263,
+    "padding": 9,
+    "symbol": "?Command_Ally@@YAXXZ",
+    "main_symbol": "?Unknown_006F6380@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6490",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Command_Delete_Plan_Or_Beacon@@YAXXZ",
+    "main_symbol": "?unknown_dispatch@@YAXXZ",
+    "main_source": "src/recovered/uicmnds/unknown_dispatch.cpp"
+   },
+   {
+    "entry": "006f64b0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Command_Beacon@@YAXXZ",
+    "main_symbol": "?unknown_beacon_key_006f64b0@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f64d0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?Command_Planning_Mode_On@@YIX_N@Z",
+    "main_symbol": "?Command_Planning_Mode_On@@YIX_N@Z",
+    "main_source": "src/recovered/uicmnds/Command_Planning_Mode_On.cpp"
+   },
+   {
+    "entry": "006f64f0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?Command_Planning_Mode_Off@@YIX_N@Z",
+    "main_symbol": "?Command_Planning_Mode_Off@@YIX_N@Z",
+    "main_source": "src/recovered/uicmnds/Command_Planning_Mode_Off.cpp"
+   },
+   {
+    "entry": "006f6510",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Is_Planning_Mode_On@@YI_NXZ",
+    "main_symbol": "?Planning_Mode_Active_6f6510@@YA_NXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6520",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?Selection_Can_Attack_Move@@YI_NXZ",
+    "main_symbol": "?Unknown_006F6520@@YA_NXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6570",
+    "body": 229,
+    "padding": 11,
+    "symbol": "?Command_Attack_Move@@YAXXZ",
+    "main_symbol": "?Command_Attack_Move@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6660",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Cancel_Attack_Move@@YAXXZ",
+    "main_symbol": "?unknown_clear_flag_ac1330@@YAXXZ",
+    "main_source": "src/recovered/uicmnds/unknown_clear_flag.cpp"
+   },
+   {
+    "entry": "006f6670",
+    "body": 185,
+    "padding": 7,
+    "symbol": "?Can_Force_Order@@YI_NXZ",
+    "main_symbol": "?Unknown_Can_Force_Order_006F6670@@YA_NXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6730",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Cursor_Type_71@@YI?AW4MouseType@@XZ",
+    "main_symbol": "?get@Leaf_6f6730@@QAEIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6740",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Cursor_Area_Guard@@YI?AW4MouseType@@XZ",
+    "main_symbol": "?get@Leaf_6f6740@@QAEIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6750",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?Cursor_Start_Frame_77@@YIHXZ",
+    "main_symbol": "?get@Leaf_6f6750@@QAEIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6760",
+    "body": 15,
+    "padding": 1,
+    "symbol": "?Cursor_Start_Frame_76@@YIHXZ",
+    "main_symbol": "?get@Leaf_6f6760@@QAEIXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6770",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Clear_Attack_Move_Flag@@YAXXZ",
+    "main_symbol": "?Unknown_Click_End_006F6770@@YAXXZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6780",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?Set_Type_Select_Mode@@YIXI@Z",
+    "main_symbol": "?Set_Type_Select_Mode@@YIXI@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6790",
+    "body": 123,
+    "padding": 5,
+    "symbol": "?Get_Selection_Scope_Text@@YIXPAG@Z",
+    "main_symbol": "?Unknown_006F6790@@YIXPAG@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6810",
+    "body": 280,
+    "padding": 8,
+    "symbol": "?Get_Selection_Info_Text@@YIXPAGPBG@Z",
+    "main_symbol": "?Unknown_006F6810@@YIXPAGPBG@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6930",
+    "body": 187,
+    "padding": 5,
+    "symbol": "?Collect_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z",
+    "main_symbol": "?Unknown_006F6930@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAXH@ZH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f69f0",
+    "body": 214,
+    "padding": 10,
+    "symbol": "?Collect_Visible_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z",
+    "main_symbol": "?Unknown_006F69F0@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAXH@ZH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6ad0",
+    "body": 181,
+    "padding": 11,
+    "symbol": "?Collect_Selected_Technos@@YIPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ",
+    "main_symbol": "?Unknown_006F6AD0@@YAPAV?$DynamicVectorClass@PAVTechnoClass@@@@XZ",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6b90",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?For_Each_Techno@@YIXPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6IXPAVTechnoClass@@H@ZH@Z",
+    "main_symbol": "?Unknown_006F6B90@@YIXPAUUnknownPointerList@@P6IXPAXH@ZH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6bc0",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?For_Each_Techno_If@@YIXPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZP6IX1H@ZHH@Z",
+    "main_symbol": "?Unknown_006F6BC0@@YIXPAUUnknownPointerList@@P6I_NPAXH@ZP6IX1H@ZHH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6c10",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?All_Technos_Pass@@YI_NPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z",
+    "main_symbol": "?Unknown_006F6C10@@YI_NPAUUnknownPointerList@@P6I_NPAXH@ZH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6c50",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?Any_Techno_Passes@@YI_NPAV?$DynamicVectorClass@PAVTechnoClass@@@@P6I_NPAVTechnoClass@@H@ZH@Z",
+    "main_symbol": "?Unknown_006F6C50@@YI_NPAUUnknownPointerList@@P6I_NPAXH@ZH@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6c90",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?Find_Name_Index@@YIHABV?$DynamicVectorClass@PBD@@PBD@Z",
+    "main_symbol": "?unknown_find_name_index@@YIHABV?$DynamicVectorClass@PBD@@PBD@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6d00",
+    "body": 725,
+    "padding": 11,
+    "symbol": "?Unknown_006F6D00@@YIX_N@Z",
+    "main_symbol": "?Unknown_006F6D00@@YIX_N@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f6fe0",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?Is_Owned_Active@@YIHPAVTechnoClass@@H@Z",
+    "main_symbol": "?Unknown_006F6FE0@@YIHPAVTechnoClass@@H@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7020",
+    "body": 353,
+    "padding": 15,
+    "symbol": "?Unselect_Type@@YIXPBD@Z",
+    "main_symbol": "?Unknown_006F7020@@YIXPBD@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f7190",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?Is_Player_Alive_Unit_Of@@YIHPAVTechnoClass@@PBD@Z",
+    "main_symbol": "?Unknown_006F7190@@YIHPAVTechnoClass@@PBD@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   },
+   {
+    "entry": "006f71e0",
+    "body": 371,
+    "padding": 13,
+    "symbol": "?Select_Type@@YIXPBD@Z",
+    "main_symbol": "?Unknown_006F71E0@@YIXPBD@Z",
+    "main_source": "src/recovered/uicmnds.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00ac1318",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ac1300",
+   "_CELL_LEPTON_DIAG": "00ac12d8",
+   "_CELL_NONE": "00ac12d0",
+   "_CELL_SLOPE_ANGLE": "00ac12e8",
+   "_COORD_NONE": "00ac12f0",
+   "_ISO_TILE_SIZE": "007add90",
+   "_LEPTONS_PER_PIXEL": "00ac1320",
+   "_LEVEL_LEPTON_H": "00ac1328",
+   "_ONE_RAD": "007add98",
+   "_PIXELS_PER_LEPTON": "00ac1310",
+   "_RAD_45": "00ac1308",
+   "_RAD_60": "00ac12e0",
+   "_RAD_90": "00ac12b8",
+   "_RECT_NONE": "00ac12c0"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "006f5b10",
+    "symbol": "?Command_Guard@@YIXXZ",
+    "body": 176,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006f5c50",
+    "symbol": "?Command_Cheer@@YAXXZ",
+    "body": 177,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006f6490",
+    "symbol": "?Command_Delete_Plan_Or_Beacon@@YAXXZ",
+    "body": 31,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006f64b0",
+    "symbol": "?Command_Beacon@@YAXXZ",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006f64d0",
+    "symbol": "?Command_Planning_Mode_On@@YIX_N@Z",
+    "body": 28,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006f64f0",
+    "symbol": "?Command_Planning_Mode_Off@@YIX_N@Z",
+    "body": 28,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006f6d00",
+    "symbol": "?Unknown_006F6D00@@YIX_N@Z",
+    "body": 725,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }
