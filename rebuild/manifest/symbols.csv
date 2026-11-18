@@ -446,6 +446,7 @@ symbol,address,evidence
 ?BRIDGE_LEPTON_HEIGHT@@3HB,0x00A71768,inferred: mpsiegeteam rows 005abd60 differ only at its sites
 ?Barrel_Pitch@TechnoClass@@UBE?AVDirType@@PAVAbstractClass@@@Z,0x006CA540,slot +2ac of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot170@TechnoClass@@UAE?AUUnknownFacingDir@@PAVAbstractClass@@@Z
 ?Berzerk@FootClass@@UAEXXZ,0x0041B4F0,slot +49c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b4f0@@QAEXXZ
+?BlackColor@HSVClass@@0V1@B,0x00A410BC,inferred: hsv rows 004fef50 004fef50 004fef50 differ only at its sites
 ?Blit_Display@GScreenClass@@UAEXXZ,0x004E0C50,slot +44 of ??_7RadarClass@@6B@ at 007a871c; main row ?Blit_Display@GScreenClass@@UAEXXZ
 ?Blit_From@DSurface@@UAE_NABVSurface@@_N1@Z,0x004B14C0,slot +08 of ??_7DSurface@@6B@ at 007a0be0; main row ?Copy_From@DSurface@@UAE_NAAVSurface@@_N1@Z
 ?Blit_From@XSurface@@UAE_NABV?$TRect@H@@0ABVSurface@@00_N2@Z,0x00775060,slot +10 of ??_7BSurface@@6B@ at 0079aef4; main row ?Copy_From@XSurface@@UAE_NABVRect@@0AAVSurface@@00_N2@Z

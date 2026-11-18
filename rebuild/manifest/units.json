@@ -116145,5 +116145,71 @@
     "note": "Real indirect jump6 exact but object adds10alignment nops outside frozen6-byte region; guarded zero credit; bounds unchanged"
    }
   ]
+ },
+ "hsv": {
+  "core": [
+   "004fef70",
+   "004ff170"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/hsv.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004fef50",
+   "004ff170"
+  ],
+  "mischa85": "tibsun: functions compiled from src/hsv.cpp, matched, without gaps; _$E3 not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004fef50",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E3",
+    "main_symbol": "_$E3",
+    "main_source": "src/recovered/classes/HSVClass/HSVClass_BlackColor_init.cpp"
+   },
+   {
+    "entry": "004fef70",
+    "body": 134,
+    "padding": 10,
+    "symbol": "?Adjust@HSVClass@@QAEXHABV1@@Z",
+    "main_symbol": "?Adjust@HSVClass@@QAEXHABV1@@Z",
+    "main_source": "src/recovered/classes/HSVClass/Adjust.cpp"
+   },
+   {
+    "entry": "004ff000",
+    "body": 78,
+    "padding": 2,
+    "symbol": "?Difference@HSVClass@@QBEHABV1@@Z",
+    "main_symbol": "?Difference@HSVClass@@QBEHABV1@@Z",
+    "main_source": "src/recovered/classes/HSVClass/Difference.cpp"
+   },
+   {
+    "entry": "004ff050",
+    "body": 277,
+    "padding": 11,
+    "symbol": "??BHSVClass@@QBE?AVRGBClass@@XZ",
+    "main_symbol": "?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ",
+    "main_source": "src/recovered/classes/HSVClass/To_RGB.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2"
  }
 }

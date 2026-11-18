@@ -3057,7 +3057,8 @@
     "population-99",
     "population-993",
     "population-995",
-    "population-998"
+    "population-998",
+    "rebuild-hsv"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3149,6 +3150,7 @@
     ["rebuild-hicolor", 5],
     ["rebuild-house", 316],
     ["rebuild-hover", 41],
+    ["rebuild-hsv", 4],
     ["rebuild-ini", 73],
     ["rebuild-intro", 14],
     ["rebuild-ipxaddr", 18],
@@ -3689,6 +3691,7 @@
     "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
     "rebuild-house": "c641dad92061a2ba58ec7268e121b6010f4beb91da75399d0a728979ebd682c1",
     "rebuild-hover": "333842c73cedc6375cadc3a1b0a805b96f70d29c13f6c209c03eb1a4f7b289ea",
+    "rebuild-hsv": "16fc32953b1fcec1b5f502ddaf47fd2e1cf68e3399e569f69ef7a8f4d50be77a",
     "rebuild-ini": "b1acef0e909b66097168f10d81863feeb5ecbee3e5b2a58d2b7e5d34c1a37624",
     "rebuild-intro": "1d822f350bcb9e26415ed7b831a4760e2ffaeab2fd37970a8c39578d7f292073",
     "rebuild-ipxaddr": "1755bbae0e7d5ef837eade6eda2cbe6f70ea7a1bf3a5968cb378543bf42655b1",
