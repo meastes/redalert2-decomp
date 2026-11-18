@@ -9126,3 +9126,27 @@ zbuffer,00776160,?Fill@ZBuffer@@QAE_NG@Z,57,a,mischa85,yes,,
 zbuffer,007761a0,?Fill@ZBuffer@@QAE_NGV?$TRect@H@@@Z,27,a,mischa85,yes,,
 zbuffer,007761c0,?Update@ZBuffer@@QAEXV?$TRect@H@@@Z,371,a,mischa85,yes,,
 zbuffer,00776340,?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z,52,a,mischa85,yes,,
+mpsiege,005ab3b0,_$E2,40,a,mischa85,yes,,
+mpsiege,005ab3e0,_$E5,19,a,mischa85,yes,,
+mpsiege,005ab400,_$E8,19,a,mischa85,yes,,
+mpsiege,005ab420,_$E11,19,a,mischa85,yes,,
+mpsiege,005ab440,_$E14,19,a,mischa85,yes,,
+mpsiege,005ab460,_$E17,19,a,mischa85,yes,,
+mpsiege,005ab480,_$E20,49,a,mischa85,yes,,
+mpsiege,005ab4c0,_$E23,33,a,mischa85,yes,,
+mpsiege,005ab4f0,_$E26,44,a,mischa85,yes,,
+mpsiege,005ab520,_$E29,39,a,mischa85,yes,,
+mpsiege,005ab550,_$E32,15,a,mischa85,yes,,
+mpsiege,005ab560,_$E35,18,a,mischa85,yes,,
+mpsiege,005ab580,_$E38,23,a,mischa85,yes,,
+mpsiege,005ab5a0,??0MultiplayerSiege@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z,52,c,seed,yes,3,constructor
+mpsiege,005ab5e0,??1MultiplayerSiege@@UAE@XZ,11,c,seed,yes,1,destructor
+mpsiege,005ab5f0,?AssignTeams@MultiplayerSiege@@UAE_NXZ,79,c,seed,edit,6,teams: first player defends
+mpsiege,005ab640,?CheckStartConditions@MultiplayerSiege@@UAE_NPAVWideWstring@@@Z,242,c,seed,yes,4,one defender, at least one attacker
+mpsiege,005ab740,?AssignTeamsAtStart@MultiplayerSiege@@UAE_NXZ,5,c,seed,yes,1,base call
+mpsiege,005ab750,?IsAIAllowed@MultiplayerSiege@@UAE_NXZ,3,c,seed,yes,1,no AI
+mpsiege,005ab760,?UnfixAlliances@MultiplayerSiege@@UAE_NXZ,5,c,seed,yes,1,base call
+mpsiege,005ab770,?StartingPositionsToHouseBaseCells@MultiplayerSiege@@UAE_ND@Z,499,c,seed,edit,6,defender on the first waypoint
+mpsiege,005ab970,?CreateMPTeams@MultiplayerSiege@@UAEXPAV?$DynamicVectorClass@PAVMultiplayerTeam@@@@@Z,269,c,seed,yes,2,three teams
+mpsiege,005aba80,?SpawnBaseUnits@MultiplayerSiege@@UAE_NPAVHouseClass@@I@Z,278,c,seed,edit,6,construction yard for the defender
+mpsiege,005abba0,??_GMultiplayerSiege@@UAEPAXI@Z,36,c,seed,yes,0,compiler-generated deleting destructor
