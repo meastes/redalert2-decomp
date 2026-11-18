@@ -2219,6 +2219,10 @@
         "sha256": "30414eeb89a83734d3dedaf2e9546745c9ccd8cc1b2215e60a0e5cfa66d8bf73"
       },
       {
+        "path": "rebuild/include/unholyalliance.h",
+        "sha256": "1ffe72300dcd8fefceaf222e32f21b65866793e44e700126f3ccc45fac0d23b2"
+      },
+      {
         "path": "rebuild/include/unit.h",
         "sha256": "121f21f66d2e2c43ddf55c060c2665aa7286dd7c2e810bee82a88c94581d359c"
       },
@@ -2708,6 +2712,7 @@
     "rebuild-mpobserver",
     "rebuild-mpscore",
     "rebuild-mpu",
+    "rebuild-mpunholyalliance",
     "rebuild-msanim",
     "rebuild-mschoice",
     "rebuild-msengine",
@@ -2999,6 +3004,7 @@
     "population-2855",
     "population-286",
     "population-2860",
+    "population-2867",
     "population-2888",
     "population-29",
     "population-2907",
@@ -3480,6 +3486,7 @@
     ["rebuild-mpobserver", 20],
     ["rebuild-mpscore", 21],
     ["rebuild-mpu", 1],
+    ["rebuild-mpunholyalliance", 20],
     ["rebuild-msanim", 79],
     ["rebuild-mschoice", 17],
     ["rebuild-msengine", 17],
@@ -3773,6 +3780,7 @@
     "population-2855": "4a623b3f409f9857f1d5b9a11a6fabba45a17379d6a84771924fcd07e23b60e8",
     "population-286": "80b4b87b157745b01f20936d3e84ca61449a567b2e452dcb9ec7031b9cb761f5",
     "population-2860": "accf4ae1679ac25f10cc70ae3872f578ba6606d00f0f4a0d70e71fedfd3add82",
+    "population-2867": "6615fe7fecaad30a5f488db927d79ae5e7a60d0be655248398252602c7210769",
     "population-2888": "11bfeaa36681d0567654850740774f68759c5d9f673139dea848dcd7550630a6",
     "population-29": "b6f153e30e1cd8aaccf897fe29e18182fdf1391088c5195b21fc63012a8d3f16",
     "population-2907": "bd457101a53d634c37a9bf2076d6483795cd5e88ce7cfd3c5b017da6edee7cf0",
@@ -4253,6 +4261,7 @@
     "rebuild-mpobserver": "fc95d43daa5cc9db6371f36d175580a272f7832f92e7a6d6b9d3e269313db3dd",
     "rebuild-mpscore": "5ea5111bf713f746fc9a1cab39142b7e1a9b9a2bb4775e2a3392fc9755c700c3",
     "rebuild-mpu": "de57c83d93ca78416d3dc61da0f873bcdac033709b562d2156ea8d36cc855744",
+    "rebuild-mpunholyalliance": "e96b03b44b41911843ecf6197202a897ccc0e7b6e1af8d55dad571eada8a5099",
     "rebuild-msanim": "c51cbbc37da4feaba6edc81409a2837c6254834a1381cf724414be380e5e672b",
     "rebuild-mschoice": "95ec00dd04b4736e7501ad43433c59dcfd75a4c2565d38269634ee4f5ecf3226",
     "rebuild-msengine": "08f8d904855c464146d5571b3fe74a5c96488a169b72ade74268c936b907b71d",
@@ -4261,7 +4270,7 @@
     "rebuild-msglist": "8fd03fd5d700533b2da89da8d54332783d5da92b6357390e867f4c500cd9e8fe",
     "rebuild-msgloop": "48ed39927ffd83e2a3a9d5d96ff91ff029c223d23c98b6668e95acc4b6e9b71b",
     "rebuild-mstimer": "873013d59c253d7b5373e369a0fd8e5cd8dc8e5a601a8eeb2b8aaf9054d8ae36",
-    "rebuild-multiplayer": "cb3aef2a710befa12c2b9fa34550daf8ce59d29d7ab3cd20e6a923eb93585ed1",
+    "rebuild-multiplayer": "f0187d54d73dedf1b63810b4ce28c1c79d7dcb162e40a01d3935e477144dd228",
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
     "rebuild-netdlg2": "561a886e0fe9be19cf689c95968dd32a5108864738bd7b6a17659cff8c74e11d",
