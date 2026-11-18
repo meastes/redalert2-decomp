@@ -5610,6 +5610,7 @@ temporal,006e2c90,?Resize@?$DynamicVectorClass@PAVTemporalClass@@@@UAE_NHPBQAVTe
 temporal,006e2d40,?ID@?$DynamicVectorClass@PAVTemporalClass@@@@UAEHABQAVTemporalClass@@@Z,38,a,mischa85,yes,,
 temporal,006e2d70,??_G?$VectorClass@PAVTemporalClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
 temporal,006e2dc0,??_G?$DynamicVectorClass@PAVTemporalClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,
+terrain,006e3170,?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,606,b,main accepted body reshaped through landed class members,yes,12,"Take_Damage removes obsolete spark ignition, retaining original RA2 destruction behavior through landed members; auxiliary Full_Name and Is_Animating remain pending; guarded partial; all inherited exact protected; Mac/all-output pending; no calibration"
 terrtype,006e4b70,_$E2,23,a,mischa85,yes,,released by lane R4 tooling
 terrtype,006e4b90,_$E5,40,a,mischa85,yes,,released by lane R4 tooling
 terrtype,006e4bc0,_$E8,19,a,mischa85,yes,,released by lane R4 tooling
