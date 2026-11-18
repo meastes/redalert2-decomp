@@ -19798,7 +19798,9 @@
    "0041bc90",
    "0041c2e0"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "0041bf80": "_$E71"
+  },
   "source": "rebuild/src/airctype.cpp",
   "options": [
    "/O2",
@@ -20004,7 +20006,7 @@
     "entry": "0041bf80",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E49",
+    "symbol": "_$E71",
     "main_symbol": "_$E49",
     "main_source": "src/recovered/airctype.cpp"
    },
@@ -20092,7 +20094,8 @@
    "_RAD_60": "0083c500",
    "_RAD_90": "0083c4d8",
    "_RECT_NONE": "0083c4e0"
-  }
+  },
+  "holder": "codex1"
  },
  "brain": {
   "core": [
