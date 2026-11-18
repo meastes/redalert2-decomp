@@ -692,6 +692,7 @@ symbol,address,evidence
 ?Do_Turn@LocomotionClass@@UAGXUDirStruct@@@Z,0x0053D530,slot +50 of ??_7LocomotionClass@@6BILocomotion@@@ at 007a32e8; main row ?Do_Turn@LocomotionClass@@UAGXUUnknownFacingDir@@@Z
 ?Do_Uncloak@TechnoClass@@UAEX_N@Z,0x006CF250,slot +3f4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot252@TechnoClass@@UAEX_N@Z
 ?Docking_Coord@ObjectClass@@UBE?AVCoord@@PAVTechnoClass@@@Z,0x005D54F0,slot +a8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot41@ObjectClass@@UBE?AUCoordStruct@@H@Z
+?Draw@LoadProgressManager@@QAEXXZ,0x00535BF0,inferred: scenario rows 0065eb40 differ only at its sites
 ?DrawVeterancyPips@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,0x006D5440,slot +3ec of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot250@TechnoClass@@UAEXABUPoint2D@@ABVRect@@@Z
 ?Draw_Action_Line@FootClass@@UBEX_NH@Z,0x004CA8B0,slot +3d0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot243@FootClass@@UAEX_NH@Z
 ?Draw_Action_Line@TechnoClass@@UBEX_NH@Z,0x00453BE0,slot +3d0 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453be0@@QAEXII@Z
