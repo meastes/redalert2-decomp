@@ -3070,7 +3070,8 @@
     "rebuild-audsrc",
     "rebuild-vqalib-loader",
     "rebuild-vqalib-task",
-    "rebuild-audevent"
+    "rebuild-audevent",
+    "rebuild-drv-dsnd"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3085,6 +3086,7 @@
     ["rebuild-audsrc", 12],
     ["rebuild-audstrm", 32],
     ["rebuild-audtimer", 4],
+    ["rebuild-drv-dsnd", 8],
     ["rebuild--rtti", 17],
     ["rebuild-abstype", 21],
     ["rebuild-abuffer", 10],
@@ -3691,6 +3693,7 @@
     "rebuild-dllver": "093ce47cea5ac1d8823ca10116ab5b228c640f9fd20acc1ddd9a33303188c9db",
     "rebuild-draw": "181d2fa9100eb3fc7f2d062c6fbb8c9f303ef6d27cd06ce346c8a9780a1b599e",
     "rebuild-drop": "683ef3b2fddf947c6d50e8fb0682dcac70f00a6d23e8d4a40d2b6e0f27a3a638",
+    "rebuild-drv-dsnd": "5b45c32a91294bca9913652ed2f7a2aa198567a332aded63472eaf158e8d2cb9",
     "rebuild-effects": "26b37a0f52397651e70caa9508f22731e2ff6023ea965ec594501de45a9d7487",
     "rebuild-enviro": "b355fde32513876ac75dd3d51f6ea087e3319f0c6b8b5bde100abd4296f3f6be",
     "rebuild-event": "a3d6a2346de046c97517b767f8094915b75af6965fd47a1457e5e6d4f3aea35c",
