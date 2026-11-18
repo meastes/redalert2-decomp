@@ -280,6 +280,8 @@ struct CrossDissolveEffect
 /// </summary>
 /// <remarks>The alpha and depth buffers are re-created around this screen, so anything
 /// held in them beforehand is lost.</remarks>
+void Dropship_Screen(void); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 5925 bytes differ (adopted text)
 void Dropship_Screen(void)
 {
 	int i;
@@ -1068,6 +1070,7 @@ void Dropship_Screen(void)
 
 	Show_Mouse();
 }
+#endif
 
 
 /// <summary>
