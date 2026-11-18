@@ -4505,6 +4505,60 @@ mplayer,005a73c0,_$E38,18,a,mischa85,yes,,
 mplayer,005a73e0,?Select_MPlayer_Game_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,67,a,mischa85,yes,,
 mplayer,005a7430,?Surrender_Dialog@@YIHPBG@Z,74,a,mischa85,yes,,
 mplayer,005a7480,?Clear_Vector@@YIXPAV?$DynamicVectorClass@PAUNodeNameType@@@@@Z,46,a,mischa85,yes,,
+mpmath,005a7530,?XMP_Fetch_Prime_Table@@YIPBGXZ,6,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7540,?XMP_Fetch_Prime_Size@@YIHXZ,6,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7550,?XMP_Test_Eq_Int@@YI_NPBIHH@Z,50,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7590,?XMP_DER_Length_Encode@@YIHIPAE@Z,116,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7610,?XMP_DER_Encode@@YIHPBIPAEH@Z,180,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a76d0,?XMP_DER_Decode@@YIXPAIPBEH@Z,126,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7750,?XMP_Encode@@YIIPAEIPBIH@Z,147,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a77f0,?XMP_Encode@@YIIPAEPBIH@Z,107,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7860,?XMP_Signed_Decode@@YIXPAIPBEHH@Z,68,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a78b0,?XMP_Unsigned_Decode@@YIXPAIPBEHH@Z,54,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a78f0,?XMP_Significance@@YIHPBIH@Z,28,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7910,?XMP_Inc@@YIXPAIH@Z,21,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7930,?XMP_Dec@@YIXPAIH@Z,27,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7950,?XMP_Neg@@YIXPAIH@Z,48,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7980,?XMP_Abs@@YIXPAIH@Z,56,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a79c0,?XMP_Shift_Right_Bits@@YIXPAIHH@Z,306,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7b00,?XMP_Shift_Left_Bits@@YIXPAIHH@Z,306,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7c40,?XMP_Rotate_Left@@YI_NPAI_NH@Z,50,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7c80,?XMP_Not@@YIXPAIH@Z,20,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7ca0,?XMP_Init@@YIXPAIIH@Z,21,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7cc0,?XMP_Count_Bits@@YIIPBIH@Z,60,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7d00,?XMP_Count_Bytes@@YIHPBIH@Z,26,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7d20,?XMP_Move@@YIXPAIPBIH@Z,17,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7d40,?XMP_Compare@@YIHPBI0H@Z,70,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7d90,?XMP_Add@@YI_NPAIPBI1_NH@Z,106,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7e00,?XMP_Add_Int@@YI_NPAIPBII_NH@Z,92,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7e60,?XMP_Sub@@YI_NPAIPBI1_NH@Z,86,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7ec0,?XMP_Sub_Int@@YI_NPAIPBIG_NH@Z,84,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a7f20,?XMP_Unsigned_Mult@@YIHPAIPBI1H@Z,461,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a80f0,?XMP_Unsigned_Mult_Int@@YIHPAIPBIFH@Z,64,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8130,?XMP_Signed_Mult_Int@@YIHPAIPBIFH@Z,519,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8340,?XMP_Signed_Mult@@YIHPAIPBI1H@Z,507,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8540,?XMP_Unsigned_Div_Int@@YIGPAIPBIGH@Z,293,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8670,?XMP_Unsigned_Div@@YIHPAI0PBI1H@Z,528,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8880,?XMP_Signed_Div@@YIXPAI0PBI1H@Z,539,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8aa0,?XMP_Inverse_A_Mod_B@@YIXPAIPBI1H@Z,585,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8cf0,?XMP_Reciprocal@@YIHPAIPBIH@Z,518,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a8f00,?XMP_Decode_ASCII@@YIXPBDPAIH@Z,518,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9110,?XMP_Hybrid_Mul@@YIXPAG0GH@Z,76,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9160,?XMP_Double_Mul@@YIXPAIPBI1H@Z,177,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9220,?XMP_Prepare_Modulus@@YIHPBIH@Z,475,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9400,?XMP_Mod_Mult@@YIHPAIPBI1H@Z,785,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9720,?XMP_Mod_Mult_Clear@@YIXH@Z,162,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a97d0,?mp_quo_digit@@YIGPAG@Z,143,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9860,?xmp_exponent_mod@@YIHPAIPBI11H@Z,879,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9bd0,?memrev@@YIXPADI@Z,25,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9bf0,?pfunc@@YIHPBX0@Z,20,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9c10,?XMP_Is_Small_Prime@@YI_NPBIH@Z,119,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9c90,?XMP_Small_Divisors_Test@@YI_NPBIH@Z,74,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9ce0,?XMP_Fermat_Test@@YI_NPBIIH@Z,304,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005a9e10,?XMP_Rabin_Miller_Test@@YI_NAAVStraw@@PBIHH@Z,794,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005aa130,?XMP_Randomize@@YIXPAIAAVStraw@@HH@Z,103,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005aa1a0,?XMP_Randomize@@YIXPAIAAVStraw@@PBI2H@Z,471,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpmath,005aa380,?XMP_Is_Prime@@YI_NPBIH@Z,427,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
 mpscore,005aa830,_$E2,23,a,mischa85,yes,,
 mpscore,005aa850,_$E5,40,a,mischa85,yes,,
 mpscore,005aa880,_$E8,19,a,mischa85,yes,,
