@@ -6711,10 +6711,10 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005a6e70",
-   "005a71b0"
+   "005a71c0"
   ],
   "mischa85": "source: functions compiled from src/mpfreeforall.cpp, matched, without gaps; ??0FreeForAll@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z not placed; ??1FreeForAll@@UAE@XZ not placed; ?AssignTeams@FreeForAll@@UAE_NXZ not placed; ?IsSkirmishAllowed@FreeForAll@@UAE_NXZ not placed",
   "main_options": [
@@ -6739,7 +6739,7 @@
     "entry": "005a6e90",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E29",
+    "symbol": "_$E5",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6747,7 +6747,7 @@
     "entry": "005a6ec0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E32",
+    "symbol": "_$E8",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6755,7 +6755,7 @@
     "entry": "005a6ee0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E35",
+    "symbol": "_$E11",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6763,7 +6763,7 @@
     "entry": "005a6f00",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E38",
+    "symbol": "_$E14",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6771,7 +6771,7 @@
     "entry": "005a6f20",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E41",
+    "symbol": "_$E17",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6779,7 +6779,7 @@
     "entry": "005a6f40",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E44",
+    "symbol": "_$E20",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6787,7 +6787,7 @@
     "entry": "005a6f60",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E47",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6795,7 +6795,7 @@
     "entry": "005a6fa0",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E50",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6803,7 +6803,7 @@
     "entry": "005a6fd0",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E53",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6811,7 +6811,7 @@
     "entry": "005a7000",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E56",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6819,7 +6819,7 @@
     "entry": "005a7030",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E59",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6827,7 +6827,7 @@
     "entry": "005a7040",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E62",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/mpfreeforall.cpp"
    },
@@ -6878,6 +6878,22 @@
     "symbol": "?PopulateTeamDropdownForPlayer@FreeForAll@@UAEXPAUHWND__@@H@Z",
     "main_symbol": "?PopulateTeamDropdownForPlayer@FreeForAll@@UAEXPAUHWND__@@H@Z",
     "main_source": "src/recovered/mpfreeforall.cpp"
+   },
+   {
+    "entry": "005a71b0",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?IsSkirmishAllowed@FreeForAll@@UAE_NXZ",
+    "main_symbol": "?unknown_slot12@FreeForAll@@UAE_NXZ",
+    "main_source": "src/recovered/mpfreeforall.cpp"
+   },
+   {
+    "entry": "005a71c0",
+    "body": 36,
+    "padding": 12,
+    "symbol": "??_GFreeForAll@@UAEPAXI@Z",
+    "main_symbol": "??_GFreeForAll@@UAEPAXI@Z",
+    "main_source": "src/recovered/mpfreeforall.cpp"
    }
   ],
   "references": {
@@ -6887,7 +6903,20 @@
    "?AssignTeams@FreeForAll@@UAE_NXZ": "005a70b0",
    "?CheckStartConditions@FreeForAll@@UAE_NPAVWideWstring@@@Z": "005a70c0",
    "?AssignTeamsAtStart@FreeForAll@@UAE_NXZ": "005a7110",
-   "?PopulateTeamDropdownForPlayer@FreeForAll@@UAEXPAUHWND__@@H@Z": "005a7150"
+   "?PopulateTeamDropdownForPlayer@FreeForAll@@UAEXPAUHWND__@@H@Z": "005a7150",
+   "_BRIDGE_LEPTON_HEIGHT": "00a711b0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71198",
+   "_CELL_LEPTON_DIAG": "00a71170",
+   "_CELL_NONE": "00a71168",
+   "_CELL_SLOPE_ANGLE": "00a71180",
+   "_COORD_NONE": "00a71188",
+   "_ISO_TILE_SIZE": "007a6900",
+   "_LEVEL_LEPTON_H": "00a711c0",
+   "_ONE_RAD": "007a6908",
+   "_RAD_45": "00a711a0",
+   "_RAD_60": "00a71178",
+   "_RAD_90": "00a71150",
+   "?IsSkirmishAllowed@FreeForAll@@UAE_NXZ": "005a71b0"
   },
   "partial_ok": true
  },
@@ -14055,7 +14084,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0073a0f0",
    "0073a680"
@@ -14083,7 +14112,7 @@
     "entry": "0073a110",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E29",
+    "symbol": "_$E5",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14091,7 +14120,7 @@
     "entry": "0073a140",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E32",
+    "symbol": "_$E8",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14099,7 +14128,7 @@
     "entry": "0073a160",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E35",
+    "symbol": "_$E11",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14107,7 +14136,7 @@
     "entry": "0073a180",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E38",
+    "symbol": "_$E14",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14115,7 +14144,7 @@
     "entry": "0073a1a0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E41",
+    "symbol": "_$E17",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14123,7 +14152,7 @@
     "entry": "0073a1c0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E44",
+    "symbol": "_$E20",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14131,7 +14160,7 @@
     "entry": "0073a1e0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E47",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14139,7 +14168,7 @@
     "entry": "0073a220",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E50",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14147,7 +14176,7 @@
     "entry": "0073a250",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E53",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14155,7 +14184,7 @@
     "entry": "0073a280",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E56",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14163,7 +14192,7 @@
     "entry": "0073a2b0",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E59",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14171,7 +14200,7 @@
     "entry": "0073a2c0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E62",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/wolpersonainformation2.cpp"
    },
@@ -14195,8 +14224,21 @@
   "references": {
    "_LEPTONS_PER_PIXEL": "00b264e0",
    "_PIXELS_PER_LEPTON": "00b264d0",
-   "_RECT_NONE": "00b26480"
-  }
+   "_RECT_NONE": "00b26480",
+   "_BRIDGE_LEPTON_HEIGHT": "00b264d8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b264c0",
+   "_CELL_LEPTON_DIAG": "00b26498",
+   "_CELL_NONE": "00b26490",
+   "_CELL_SLOPE_ANGLE": "00b264a8",
+   "_COORD_NONE": "00b264b0",
+   "_ISO_TILE_SIZE": "007af560",
+   "_LEVEL_LEPTON_H": "00b264e8",
+   "_ONE_RAD": "007af568",
+   "_RAD_45": "00b264c8",
+   "_RAD_60": "00b264a0",
+   "_RAD_90": "00b26478"
+  },
+  "partial_ok": true
  },
  "side": {
   "symbol_overrides": {
@@ -37956,7 +37998,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0076aa90",
    "0076b9e0"
@@ -38226,6 +38268,142 @@
     "symbol": "?Get_Host_Name@WinsockInterfaceClass@@UAE_NPADH@Z",
     "main_symbol": "?Get_Host_Name@WinsockInterfaceClass@@UAE_NPADH@Z",
     "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076ba00",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Get_Protocol@WinsockInterfaceClass@@UAE?AW4ProtocolEnum@@XZ",
+    "main_symbol": "?Get_Protocol@WinsockInterfaceClass@@UAEHXZ",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076ba10",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Protocol_Event_Message@WinsockInterfaceClass@@UAEHI@Z",
+    "main_symbol": "?Protocol_Event_Message@WinsockInterfaceClass@@UAEIH@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076ba20",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Open_Socket@WinsockInterfaceClass@@UAE_NI@Z",
+    "main_symbol": "?Open_Socket@WinsockInterfaceClass@@UAE_NH@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076ba30",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Message_Handler@WinsockInterfaceClass@@UAEHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Message_Handler@WinsockInterfaceClass@@UAEHHHHH@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076ba40",
+    "body": 181,
+    "padding": 11,
+    "symbol": "??_GWinsockInterfaceClass@@UAEPAXI@Z",
+    "main_symbol": "??_GWinsockInterfaceClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bb00",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bb30",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0076bb50",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UBEPAUWinsockBufferType@WinsockInterfaceClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UBEPAVWinsockBufferType@WinsockInterfaceClass@@H@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bb60",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bba0",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bc50",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bc80",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAUWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAVWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bcc0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bce0",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076bd90",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAUWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAVWinsockBufferType@WinsockInterfaceClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0076bdc0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076be10",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/wsproto.cpp"
    }
   ],
   "references": {
@@ -38258,7 +38436,21 @@
    "?Set_Socket_Options@WinsockInterfaceClass@@UAE_NI@Z": "0076b8f0",
    "?Get_Host_Name@WinsockInterfaceClass@@UAE_NPADH@Z": "0076b990",
    "?Build_Packet_CRC@WinsockInterfaceClass@@MAEXPAUWinsockBufferType@1@@Z": "0076b290",
-   "?Passes_CRC_Check@WinsockInterfaceClass@@MAE_NPAUWinsockBufferType@1@@Z": "0076b310"
+   "?Passes_CRC_Check@WinsockInterfaceClass@@MAE_NPAUWinsockBufferType@1@@Z": "0076b310",
+   "?Get_Protocol@WinsockInterfaceClass@@UAE?AW4ProtocolEnum@@XZ": "0076ba00",
+   "?Protocol_Event_Message@WinsockInterfaceClass@@UAEHI@Z": "0076ba10",
+   "?Open_Socket@WinsockInterfaceClass@@UAE_NI@Z": "0076ba20",
+   "?Message_Handler@WinsockInterfaceClass@@UAEHPAUHWND__@@IIJ@Z": "0076ba30",
+   "??8?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UBE_NABV0@@Z": "0076bb60",
+   "?Resize@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z": "0076bce0",
+   "?Clear@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ": "0076bb00",
+   "?ID@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAUWinsockBufferType@WinsockInterfaceClass@@@Z": "0076bd90",
+   "?ID@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z": "0076bb30",
+   "?GetItem@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UBEPAUWinsockBufferType@WinsockInterfaceClass@@H@Z": "0076bb50",
+   "?Resize@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z": "0076bba0",
+   "?Clear@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ": "0076bc50",
+   "?ID@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHABQAUWinsockBufferType@WinsockInterfaceClass@@@Z": "0076bc80",
+   "?ID@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z": "0076bcc0"
   },
   "build_refused": {
    "source_sha256": "953841b9fef61d2d1f16136580f1078f8f3c08becc0d40b09eddd85e14bdf6a2",
@@ -59048,7 +59240,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00663df0",
    "00668540"
@@ -59547,7 +59739,11 @@
    "_RAD_45": "00ab6f78",
    "_RAD_60": "00ab6f40",
    "_RAD_90": "00ab6f10",
-   "_RECT_NONE": "00ab6f20"
+   "_RECT_NONE": "00ab6f20",
+   "?Stop@ScoreAnimClass@@UAEXXZ": "00668300",
+   "?Start@ScoreAnimClass@@UAEXXZ": "00668350",
+   "?Update@ScorePrintClass@@UAE_NPAVSurface@@@Z": "006680f0",
+   "?Update@ScoreTimeClass@@UAE_NPAVSurface@@@Z": "00667f90"
   },
   "partial_ok": true
  },

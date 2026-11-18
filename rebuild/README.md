@@ -176,3 +176,8 @@ when the unit's lines are rewritten. The census reports the flagged rows and the
   adoption index, progress, time log and worker rows.
 - `tools/`: adopt, check, catalog and census tools. They need this repository's private inputs (the
   original executable and the compiler), which are not published.
+  `tools/ptrbind.py UNIT` binds an unbound data symbol of the unit (.bss/.data) that a bound data section of
+  the same object points to, from the original pointer at that field (every pointer must agree; the audit
+  compares it again); first used for auddev's `_audioDataStruct` (codex2 landing, 2026-11-18).
+  `tools/keptcopy.py` also binds a select-any template copy when the image holds several copies byte-identical
+  to ours (every relocation bound and agreeing), in the unit's own table with the count in `kept_copies`.
