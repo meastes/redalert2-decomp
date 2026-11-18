@@ -2745,8 +2745,6 @@ symbol,address,evidence
 ?Who_Can_Build_Me@ObjectClass@@UBEPAVBuildingClass@@_N0@Z,0x005D4500,slot +17c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Who_Can_Build_Me@ObjectClass@@UAEPAVBuildingClass@@_N0@Z
 ?Who_Can_Build_Me@ObjectTypeClass@@UBEPAVBuildingClass@@_N00PAVHouseClass@@@Z,0x005D5FC0,slot +94 of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?Who_Can_Build_Me@ObjectTypeClass@@UBEPAVBuildingClass@@_N00PAVHouseClass@@@Z
 ?Will_Jump_Tracks@LocomotionClass@@UAGEXZ,0x004A65C0,slot +a8 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Will_Jump_Tracks@LocomotionClass@@UAG_NXZ
-?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A,0x00A73400,inferred: ownrdraw rows 005deb90 005deb90 005deb90 005deb90 differ only at its sites
-?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A,0x00A73640,inferred: ownrdraw rows 005ded60 005ded60 005ded60 005ded60 differ only at its sites
 ?Write@BufferIOFileClass@@UAEHPBXH@Z,0x0042F830,slot +34 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Write@BufferIOFileClass@@UAEJPBXJ@Z
 ?Write@CCFileClass@@UAEHPBXH@Z,0x00469030,slot +34 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Write@CCFileClass@@UAEJPBXJ@Z
 ?Write@RawFileClass@@UAEHPBXH@Z,0x00638E80,slot +34 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Write@RawFileClass@@UAEJPBXJ@Z
