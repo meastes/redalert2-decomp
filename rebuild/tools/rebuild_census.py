@@ -113,6 +113,17 @@ def parked_tail():
     return rows, total
 
 
+def judgment_calls(regions):
+    """(rows, body bytes) of the accepted rows flagged as judgment calls in provenance.csv (AGENTS.md
+    Decision policy: real computed or looked-up values kept and flagged, each with its evidence)."""
+    import csv
+    accepted = {'%08x' % r['entry'] for r in regions}
+    path = R.MANIFEST / 'provenance.csv'
+    flagged = [r for r in csv.DictReader(open(path)) if (r.get('judgment') or '').strip() and r['entry'] in accepted] \
+        if path.exists() else []
+    return len(flagged), sum(int(r['body_bytes']) for r in flagged)
+
+
 def unit_faults(unit, source_text):
     """Per-unit structure faults over the unit's budget: (externs, budget), (suffixed, budget)."""
     budget = json.loads(BUDGET.read_text()) if BUDGET.exists() else {}
@@ -158,6 +169,7 @@ def main(quiet=False):
                                    several_functions=0, no_row=len(outside))
     measures = structure_measures(tree, read, result)
     measures.update(placeholder_measures(tree, read))
+    measures['judgment_rows'], measures['judgment_bytes'] = judgment_calls(cat['regions'])
     if quiet:
         return measures
     print(C.structure_block(result).replace('under src/', 'under rebuild/').replace('src/recovered/', 'rebuild/src/'))
@@ -182,6 +194,8 @@ def main(quiet=False):
                                   measures['field_names_headers'], measures['fun_names_headers']))
     print('Parked tail (reported, not gated): RA2_NON_MATCHING guards %d; %d rows not exact, %d body bytes' % (
         (measures['draft_guards'],) + parked_tail()))
+    print('Judgment calls (reported, not gated): %d rows, %d body bytes' % (
+        measures['judgment_rows'], measures['judgment_bytes']))
     print('Gate (inherited, to be evidenced): #define GEOMETRY_H in sources %d; #pragma auto_inline(off) %d; '
           'extern "C" in sources %d' % (measures['inherited_geometry_define'], measures['inherited_auto_inline_off'],
                                          measures['extern_c_in_sources']))
