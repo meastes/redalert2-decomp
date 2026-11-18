@@ -30,6 +30,22 @@
 //   select <ID> <n> the selection becomes the player's n-th unit of type ID (0 the first; lane Y15);
 //   groups <ID>     logs `harness-groups <ID> <g>[*] ...`: the team (-1 none, 0 Team 1) of each of the player's
 //                   units of type ID in order, * when selected (lane Y15).
+//   spawn <ID> [enemy|<dx> <dy>]  a techno of type ID (a vehicle, infantry or a building) for the player, or with
+//                   `enemy` for the strongest house that is not the player's ally (most buildings, not the civilians), placed on the first
+//                   free cell near the player's first building (2 cells and further off, or dx,dy); logs
+//                   `harness-spawn <ID> h<house> @x,y &<addr>` (lane Y16: the stand-ins' tests);
+//   fire <ID> <TARGET>  the player's first unit of type ID attacks the nearest techno of type TARGET (the enemy's,
+//                   else any house's) (MISSION_ATTACK: a force-fire click's order); logs `harness-fire ...`;
+//   enter <ID> <TARGET> [capture|enter]  the player's first unit of type ID is sent into the nearest techno of type
+//                   TARGET not the player's (MISSION_CAPTURE, a hijacker's or spy's click; or MISSION_ENTER);
+//   owner <ID>      logs `harness-owner <ID> h<house> p|e &<addr>` for each techno of type ID (p: the player's);
+//   waves           logs `harness-waves <n> lasers <n>`: the waves (WaveClass::Array) and lasers being drawn;
+//   super <name> enemy  the player's superweapon whose type ID starts with name is granted, charged and placed at
+//                   the cell of the enemy house's first building (SuperClass::Discharged, the map click's event);
+//                   logs `harness-super <ID> @x,y`;
+//   wave <type>     a wave of that type (0 sonic, 3 magnetron) from the player's first vehicle to its first building
+//                   (else the enemy's first techno);
+//   money           logs `harness-money <credits>` (the player's);
 // RA2_NATIVE_FORCE_END=<f1>[,<f2>...][,lose]: at the first loop frame at or past each entry the game
 // ends as the house AI ends it on a win or defeat (PlayerWins / PlayerLoses, read by the main loop);
 // logs `force-end: win|loss at frame <f> in <scenario>`, so a campaign goes on mission by mission.
@@ -48,6 +64,14 @@
 #include "surface.h"
 #include "tactical.h"
 #include "conquer.h"
+#include "houstype.h"
+#include "_map.h"
+#include "building.h"
+#include "super.h"
+#include "suprtype.h"
+#include "wave.h"
+#include "laser.h"
+#include "objtype.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -126,6 +150,67 @@ int Bar_Drawn(Rect const & bar)
 	return(total ? lit * 100 / total : -1);
 }
 
+// The house the stand-ins' tests fight: not the player's, not allied, not defeated, the most buildings.
+HouseClass * Enemy_House(void)
+{
+	HouseClass * best = NULL;
+	for (int i = 0; i < Houses.Count(); ++i) {
+		HouseClass * house = Houses[i];
+		if (house == NULL || house == PlayerPtr || house->IsDefeated || (PlayerPtr && PlayerPtr->Is_Ally(house))) continue;
+		if (house->Class && house->Class->IsMultiplayPassive) continue;	// the civilians
+		if (best == NULL || house->Buildings.Count() > best->Buildings.Count()) best = house;
+	}
+	return(best);
+}
+
+TechnoClass * First_Of(char const * id, HouseClass * house, bool not_house = false)
+{
+	for (int i = 0; i < Technos.Count(); ++i) {
+		TechnoClass * techno = Technos[i];
+		if (techno == NULL || techno->IsInLimbo || strcmp(Type_Name(techno), id)) continue;
+		if (house != NULL && (not_house ? techno->House == house : techno->House != house)) continue;
+		return(techno);
+	}
+	return(NULL);
+}
+
+// spawn: the first free cell in rings around the player's first building (or first techno).
+int Spawn(char const * id, bool enemy, int dx, int dy, bool offset)
+{
+	ObjectTypeClass const * type = ObjectTypeClass::From_Name(id);
+	HouseClass * house = enemy ? Enemy_House() : PlayerPtr;
+	if (type == NULL || house == NULL || PlayerPtr == NULL) {
+		fprintf(stderr, "harness-spawn: no type %s or no house\n", id);
+		return(-1);
+	}
+	Coord home;
+	if (PlayerPtr->Buildings.Count() > 0) home = PlayerPtr->Buildings[0]->Center_Coord();
+	else {
+		TechnoClass * any = First_Of(Type_Name(Technos[0]), PlayerPtr);
+		for (int i = 0; i < Technos.Count() && any == NULL; ++i) if (Technos[i] && Technos[i]->House == PlayerPtr) any = Technos[i];
+		if (any == NULL) return(-1);
+		home = any->Center_Coord();
+	}
+	ObjectClass * object = type->Create_One_Of(house);
+	if (object == NULL) return(-1);
+	for (int ring = offset ? 0 : 2; ring <= 12; ++ring) {
+		for (int k = 0; k < 8 * (ring ? ring : 1); ++k) {
+			int x = ring ? (k % (2 * ring)) - ring : 0, y = ring ? (k < 4 * ring ? -ring : ring) : 0;
+			if (ring && (k / (2 * ring)) % 2) { int t = x; x = (k < 4 * ring ? ring : -ring); y = t; }
+			Cell cell(home.X / 256 + (offset ? dx : 0) + x, home.Y / 256 + (offset ? dy : 0) + y);
+			Coord at(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
+			at.Z = Map.Get_Height_GL(at);
+			if (object->Unlimbo(at, DIR_N)) {
+				fprintf(stderr, "harness-spawn %s h%d @%d,%d &%p\n", id, house->HeapID, cell.X, cell.Y, (void *)object);
+				return(1);
+			}
+		}
+	}
+	fprintf(stderr, "harness-spawn: no room for %s\n", id);
+	delete object;
+	return(-1);
+}
+
 int Run_Order(int frame, char const * text)
 {
 	char word[4][32];
@@ -192,6 +277,99 @@ int Run_Order(int frame, char const * text)
 		shoot_target = second;
 		snprintf(shoot_type, sizeof shoot_type, "%s", Type_Name(second));
 		fprintf(stderr, "harness-shoot %s &%p &%p s%d\n", shoot_type, (void *)first, (void *)second, second->Strength);
+		return(1);
+	}
+	if (!strcmp(word[0], "spawn") && words >= 2) {
+		bool enemy = words >= 3 && !strcmp(word[2], "enemy");
+		bool offset = words >= 4;
+		return(Spawn(word[1], enemy, offset ? atoi(word[2]) : 0, offset ? atoi(word[3]) : 0, offset));
+	}
+	if ((!strcmp(word[0], "fire") || !strcmp(word[0], "enter")) && words >= 3) {
+		TechnoClass * unit = First_Of(word[1], PlayerPtr);
+		bool enter = word[0][0] == 'e';
+		// the nearest techno of type TARGET: the enemy's, else any not the player's, else (fire) the player's own
+		TechnoClass * target = NULL;
+		HouseClass * enemy = Enemy_House();
+		for (int pass = 0; pass < 3 && target == NULL && unit != NULL; ++pass) {
+			int best = 0;
+			for (int i = 0; i < Technos.Count(); ++i) {
+				TechnoClass * techno = Technos[i];
+				if (techno == NULL || techno == unit || techno->IsInLimbo || strcmp(Type_Name(techno), word[2])) continue;
+				if (pass == 0 ? techno->House != enemy : pass == 1 ? techno->House == PlayerPtr : enter) continue;
+				Coord a = techno->Center_Coord(), b = unit->Center_Coord();
+				int d = abs(a.X - b.X) + abs(a.Y - b.Y);
+				if (target == NULL || d < best) target = techno, best = d;
+			}
+		}
+		if (unit == NULL || target == NULL || unit == target) {
+			fprintf(stderr, "harness-%s: no %s or no target %s\n", word[0], word[1], word[2]);
+			return(-1);
+		}
+		MissionType mission = !enter ? MISSION_ATTACK : (words >= 4 && !strcmp(word[3], "enter")) ? MISSION_ENTER : MISSION_CAPTURE;
+		TargetClass who(unit);
+		TargetClass tarcom(target);
+		TargetClass navcom = enter ? TargetClass(target) : TargetClass();
+		Queue_Mission(who, mission, tarcom, navcom);
+		fprintf(stderr, "harness-%s %s &%p -> %s h%d &%p\n", word[0], word[1], (void *)unit, word[2],
+			target->House ? target->House->HeapID : -1, (void *)target);
+		return(1);
+	}
+	if (!strcmp(word[0], "owner") && words >= 2) {
+		int n = 0;
+		for (int i = 0; i < Technos.Count(); ++i) {
+			TechnoClass * techno = Technos[i];
+			if (techno == NULL || strcmp(Type_Name(techno), word[1])) continue;
+			fprintf(stderr, "harness-owner %s h%d %s%s &%p\n", word[1], techno->House ? techno->House->HeapID : -1,
+				techno->House == PlayerPtr ? "p" : "e", techno->IsInLimbo ? " limbo" : "", (void *)techno);
+			++n;
+		}
+		if (!n) fprintf(stderr, "harness-owner %s none\n", word[1]);
+		return(n ? n : 1);
+	}
+	if (!strcmp(word[0], "waves")) {
+		fprintf(stderr, "harness-waves %d lasers %d\n", WaveClass::Array.Count(), LaserDrawClass::LaserDraws.Count());
+		return(1);
+	}
+	if (!strcmp(word[0], "wave") && words >= 2) {
+		// a wave of the given type (0 sonic, 1 big laser, 2 laser, 3 magnetron) from the player's first vehicle
+		// to its first building (else the enemy's first techno), the vehicle's target set to the building as a firing unit's is
+		HouseClass * enemy = Enemy_House();
+		TechnoClass * building = PlayerPtr && PlayerPtr->Buildings.Count() ? (TechnoClass *)PlayerPtr->Buildings[0] : NULL;
+		for (int i = 0; i < Technos.Count() && building == NULL; ++i) {
+			if (Technos[i] && Technos[i]->House == enemy && !Technos[i]->IsInLimbo) building = Technos[i];
+		}
+		if (PlayerPtr == NULL || building == NULL) return(-1);
+		TechnoClass * unit = NULL;
+		for (int i = 0; i < Technos.Count() && unit == NULL; ++i) {
+			if (Technos[i] && Technos[i]->House == PlayerPtr && !Technos[i]->IsInLimbo && Technos[i]->Fetch_RTTI() == RTTI_UNIT) unit = Technos[i];
+		}
+		if (unit == NULL) return(-1);
+		unit->TarCom = building;
+		new WaveClass(unit->Center_Coord(), building->Center_Coord(), unit, (WaveType)atoi(word[1]), building);
+		fprintf(stderr, "harness-wave %d %s -> %s\n", atoi(word[1]), Type_Name(unit), Type_Name(building));
+		return(1);
+	}
+	if (!strcmp(word[0], "money")) {
+		fprintf(stderr, "harness-money %d\n", PlayerPtr ? PlayerPtr->Available_Money() : -1);
+		return(1);
+	}
+	if (!strcmp(word[0], "super") && words >= 3) {
+		HouseClass * enemy = Enemy_House();
+		if (PlayerPtr == NULL || enemy == NULL || enemy->Buildings.Count() == 0) return(-1);
+		SuperClass * super = NULL;
+		for (int i = 0; i < PlayerPtr->SuperWeapon.Count() && super == NULL; ++i) {
+			SuperClass * candidate = PlayerPtr->SuperWeapon[i];
+			if (candidate && candidate->Class && !strncmp(candidate->Class->Name(), word[1], strlen(word[1]))) super = candidate;
+		}
+		if (super == NULL) {
+			fprintf(stderr, "harness-super: the player has no %s\n", word[1]);
+			return(-1);
+		}
+		super->Grant(true, false, false);
+		super->Forced_Charge(true);
+		Cell cell = enemy->Buildings[0]->Center_Coord().As_Cell();
+		super->Discharged(true, cell);
+		fprintf(stderr, "harness-super %s @%d,%d\n", super->Class->Name(), cell.X, cell.Y);
 		return(1);
 	}
 	if (!strcmp(word[0], "watch")) {
