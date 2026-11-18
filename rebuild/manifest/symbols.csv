@@ -127,6 +127,7 @@ symbol,address,evidence
 ??F?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ,0x0072B8E0,slot +0c of ??_7?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@6B@ at 007af284; main row ?get@Leaf_72b8e0@@QAEIXZ
 ??F?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEAAV0@XZ,0x00726F00,slot +10 of ??_7?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@6B@ at 007af050; main row ?get@Leaf_726f00@@QAEIXZ
 ??F?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ,0x00730440,slot +10 of ??_7?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@6B@ at 007af38c; main row ?get@Leaf_730440@@QAEIXZ
+??_C@_1BA@MEGH@?$AAN?$AAo?$AA?5?$AAn?$AAa?$AAm?$AAe?$AA?$AA@,0x007CECB0,"the literal L""No name"" ObjectClass::Full_Name returns; its one copy (0x423D40, kept in anim) loads it from there"
 ??_E?$BlitPlain@E@@UAEPAXI@Z,0x007759B0,slot +04 of ??_7?$BlitPlain@E@@6B@ at 007afc90; main row ??_G?$BlitPlain@E@@UAEPAXI@Z
 ??_E?$BlitPlain@G@@UAEPAXI@Z,0x007759D0,slot +04 of ??_7?$BlitPlain@G@@6B@ at 007afc80; main row ??_G?$BlitPlain@G@@UAEPAXI@Z
 ??_E?$BlitPlainXlat@E@@UAEPAXI@Z,0x0048C7D0,slot +04 of ??_7?$BlitPlainXlat@E@@6B@ at 0079e518; main row ??_G?$BlitPlainXlat@E@@UAEPAXI@Z
@@ -291,12 +292,12 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAEPAXI@Z,0x0056C620,slot +00 of ??_7?$DynamicVectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@6B@ at 007a5a58; main row ??_E?$DynamicVectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z,0x00605640,slot +04 of ??_7?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@6B@ at 007a7b74; main row ??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z,0x004F8580,slot +00 of ??_7?$DynamicVectorClass@UAngerStruct@@@@6B@ at 007a2e64; main row ??_G?$DynamicVectorClass@UAngerStruct@@@@UAEPAXI@Z
-??_E?$DynamicVectorClass@UDeformUndoStruct@@@@UAEPAXI@Z,0x00687380,slot +04 of ??_7?$DynamicVectorClass@UDeformUndoStruct@@@@6B@ at 007ab508; main row ??_G?$DynamicVectorClass@UUndoInfoStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@UDirtyAreaStruct@@@@UAEPAXI@Z,0x006AD010,slot +04 of ??_7?$DynamicVectorClass@UDirtyAreaStruct@@@@6B@ at 007ac4c0; main row ??_G?$DynamicVectorClass@UDirtyAreaStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEPAXI@Z,0x004C24D0,slot +04 of ??_7?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@6B@ at 007a11ac; main row ??_G?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z,0x004F8620,slot +00 of ??_7?$DynamicVectorClass@UScoutStruct@@@@6B@ at 007a2e44; main row ??_G?$DynamicVectorClass@UScoutStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,0x0056AE90,slot +04 of ??_7?$DynamicVectorClass@USubzoneConnectionStruct@@@@6B@ at 007a5ad4; main row ??_G?$DynamicVectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@USubzoneTrackingStruct@@@@UAEPAXI@Z,0x0056C390,slot +04 of ??_7?$DynamicVectorClass@USubzoneTrackingStruct@@@@6B@ at 007a59d4; main row ??_G?$DynamicVectorClass@USubzoneTrackingStruct@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@UUndoInfoStruct@@@@UAEPAXI@Z,0x00687380,slot +04 of ??_7?$DynamicVectorClass@UUndoInfoStruct@@@@6B@ at 007ab508; main row ??_G?$DynamicVectorClass@UUndoInfoStruct@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@UZoneConnectionClass@@@@UAEPAXI@Z,0x0056C200,slot +04 of ??_7?$DynamicVectorClass@UZoneConnectionClass@@@@6B@ at 007a59f4; main row ??_G?$DynamicVectorClass@UZoneConnectionClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEPAXI@Z,0x006C08D0,slot +04 of ??_7?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@6B@ at 007aca7c; main row ??_G?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEPAXI@Z,0x004CEB30,slot +04 of ??_7?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@ at 007a17f8; main row ??_G?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEPAXI@Z
@@ -1657,7 +1658,6 @@ symbol,address,evidence
 ?Get_Z_Adjust@TechnoClass@@UBEHXZ,0x006CFEA0,slot +2c4 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot176@TechnoClass@@UAEHXZ
 ?Get_Z_Gradient@FootClass@@UBE?AW4ZGradientType@@XZ,0x004C9A10,slot +2c8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot177@FootClass@@UAEHXZ
 ?Get_Z_Gradient@TechnoClass@@UBE?AW4ZGradientType@@XZ,0x00453B70,slot +2c8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453b70@@QAEIXZ
-?GotHijacked@TechnoClass@@UAEXXZ,0x006D8110,slot +2b8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot173@TechnoClass@@UAEXXZ
 ?Greatest_Threat@FootClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x004C8420,slot +370 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ?unknown_slot219@FootClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
 ?Greatest_Threat@TechnoClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x006C6530,slot +370 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot219@TechnoClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
 ?Group_Box_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005FC020,inferred: ownrdraw rows 005ed180 differ only at its sites
@@ -2878,4 +2878,5 @@ symbol,address,evidence
 ?vt_entry_98@MultiplayerGameMode@@UAEXXZ,0x005A24C0,slot +98 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot38@MultiplayerGameMode@@UAEXXZ
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
+__GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7 populations refer to the __uuidof(IPiggyback) copy there (writable data, the select-any GUID); IID_IPiggyback is the .rdata copy at 0x007A2050"
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
