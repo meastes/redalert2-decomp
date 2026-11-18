@@ -195,8 +195,8 @@ void BuildingLightClass::AI(void)
 			mtx.Rotate_Z(Speed);
 
 			Vector3 v(RotationTarget.X - RotationPivot.X, RotationTarget.Y - RotationPivot.Y, RotationTarget.Z - RotationPivot.Z);
-			Vector3 vec = mtx * v;
-			coord = Coord(RotationPivot.X + vec.X, RotationPivot.Y + vec.Y, RotationPivot.Z + vec.Z);
+			v = mtx * v;
+			coord = Coord(RotationPivot.X + v.X, RotationPivot.Y + v.Y, RotationPivot.Z + v.Z);
 		}
 		break;
 		case LIGHT_BEHAVIOR_CIRCLE: {
@@ -212,8 +212,8 @@ void BuildingLightClass::AI(void)
 			mtx.Rotate_Z(Speed);
 
 			Vector3 v(RotationTarget.X - owner_coord.X, RotationTarget.Y - owner_coord.Y, RotationTarget.Z - owner_coord.Z);
-			Vector3 vec = mtx * v;
-			coord = Coord(owner_coord.X + vec.X, owner_coord.Y + vec.Y, owner_coord.Z + vec.Z);
+			v = mtx * v;
+			coord = Coord(owner_coord.X + v.X, owner_coord.Y + v.Y, owner_coord.Z + v.Z);
 		}
 		break;
 
@@ -264,6 +264,7 @@ void BuildingLightClass::AI(void)
 	}
 }
 #endif
+
 
 
 int BuildingLightClass::Fetch_Object_Size(void) const

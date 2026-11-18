@@ -103374,8 +103374,13 @@
     "entry": "00433970",
     "symbol": "?AI@BuildingLightClass@@UAEXXZ",
     "body": 1818,
-    "best_differing": 1666,
-    "note": "Guarded non-exact draft; no credit; original bytes remain"
+    "best_differing": 1026,
+    "note": "Guarded non-exact draft; no credit; original bytes remain",
+    "class": "b",
+    "text_source": "old tree reshaped",
+    "draft": "build/class-work/codex2/blight-answer-probes/reuse_rotation_vector.cpp",
+    "result": "build/class-work/codex2/blight-answer-probes/reuse_rotation_vector.json",
+    "guard": "#if 0"
    }
   ]
  },
