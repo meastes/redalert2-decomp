@@ -8,7 +8,7 @@
  ******************************************************************************/
 
 #include "always.h"
-#include "geometry.h"
+#include "geometry.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "rect.h"
 
 #include "revent.h"
@@ -23,20 +23,57 @@
 #include "rules.h"
 #include "vector.h"
 
+Cell EmptyRadarEventCell(0,0); // RA2: at 0x00AB67A8, the empty cell the ring is filled with and compared against (static initializer 0x0063B4A0)
 
 DynamicVectorClass<RadarEventClass *> RadarEventClass::RadarEvents;
 
 Cell LastRadarEventCell(0,0);
 
+/*
+**	RA2: the cells of the last eight radar events form a ring (0x00AB6788), with the index of the
+**	newest cell (0x00AB67C8) and the cell the "previous event" hotkey is on (0x00AB6818).
+*/
+Cell RecentRadarEventCells[8]; // RA2: at 0x00AB6788
+int RecentRadarEventNewest; // RA2: at 0x00AB67C8
+int RecentRadarEventCurrent; // RA2: at 0x00AB6818
 
-Cell RecentRadarEventCells[8];
-int RecentRadarEventNewest;
-int RecentRadarEventCurrent;
+/*
+**	RA2: the radar event kinds' parameters are a static table in the executable at 0x007A8D58
+**	(16 bytes per kind, 15 kinds), not rules.ini lists as in Tiberian Sun.
+*/
+struct RadarEventTypeStruct { // RA2: one row of the table at 0x007A8D58
+	int SuppressionDistance; // RA2: +0, read by the function at 0x0063C630
+	int VisibilityDuration; // RA2: +4, read by the function at 0x0063C610
+	int Duration; // RA2: +8, read by the function at 0x0063C620
+	bool CanSuppress; // RA2: +12, read inline by the suppression test
+};
 
-void Record_Event_Cell(Cell const & cell);
+RadarEventTypeStruct RadarEventTypes[15] = { // RA2: initial values as stored in the executable
+	{8, 200, 400, true}, // RA2: as above
+	{8, 200, 400, false}, // RA2: as above
+	{8, 200, 400, false}, // RA2: as above
+	{8, 200, 600, true}, // RA2: as above
+	{8, 200, 400, true}, // RA2: as above
+	{6, 200, 400, true}, // RA2: as above
+	{2, 0, 200, true}, // RA2: as above
+	{8, 0, 200, true}, // RA2: as above
+	{2, 0, 400, true}, // RA2: as above
+	{5, 0, 400, false}, // RA2: as above
+	{8, 0, 100, false}, // RA2: as above
+	{8, 200, 200, true}, // RA2: as above
+	{8, 200, 400, false}, // RA2: as above
+	{8, 0, 5, false}, // RA2: as above
+	{8, 0, 200, true} // RA2: as above
+};
 
-
-
+const char * RadarEventNames[RADAREVENT_COUNT] = {
+	"Combat Event",
+	"Noncombat Event",
+	"DropZone Event",
+	"Base Attacked Event",
+	"Harvester Attacked Event",
+	"Enemy Sensed Event"
+};
 
 
 /// <summary>
@@ -48,8 +85,7 @@ void Record_Event_Cell(Cell const & cell);
 /// <param name="event">The kind of event to raise.</param>
 /// <param name="cell">The cell that the event should draw attention to.</param>
 /// <returns>bool; Was an event actually created?</returns>
-#if 0
-bool Submit_Radar_Event(RadarEventType event, Cell cell)
+bool Submit_Radar_Event(RadarEventType event, Cell cell) // RA2: at 0x0063B5B0
 {
 	if (Can_Suppress_Radar_Event(event)) {
 		for (int index = 0; index < RadarEventClass::RadarEvents.Count(); index++) {
@@ -63,7 +99,6 @@ bool Submit_Radar_Event(RadarEventType event, Cell cell)
 	new RadarEventClass(event, cell);
 	return(true);
 }
-#endif
 
 
 /// <summary>
@@ -84,13 +119,10 @@ void Plot_Radar_Event_Point(Point2D const & point)
 /// battle does not litter the radar. Anything the player must not miss is always shown.
 /// </summary>
 /// <returns>bool; May a nearby event of this kind be discarded?</returns>
-#if 0
 bool Can_Suppress_Radar_Event(RadarEventType event)
 {
-	return(RadarEventTypes[event].CanSuppress);
+	return(RadarEventTypes[event].CanSuppress); // RA2: reads the table's flag instead of testing kinds
 }
-#endif
-
 
 
 /// <summary>
@@ -115,7 +147,7 @@ RadarEventClass::RadarEventClass(RadarEventType type, Cell cell):
 {
 	Offset = Map.Cell_To_Radar_Pixel(cell).TopLeft - Map.RadarRect.TopLeft;
 	Radius = MAX(Offset.X, MAX(Offset.Y, MAX(Map.RadarRect.Width - Offset.X, Map.RadarRect.Height - Offset.Y)));
-	Record_Event_Cell(cell);
+	Record_Event_Cell(cell); // RA2: records the cell in the ring instead of LastRadarEventCell
 	RadarEvents.Add(this);
 }
 
@@ -163,7 +195,6 @@ void Process_Radar_Events(void)
 /// has settled square it merely pulses in place until its time runs out. The event
 /// plots itself on the radar as part of this update.
 /// </summary>
-#if 0
 void RadarEventClass::Process(void)
 {
 	if (IsVisible) {
@@ -179,6 +210,7 @@ void RadarEventClass::Process(void)
 				if (normalized_angle < RotationSpeed) {
 					RotationAngle = normalized_angle + RotationAngle;
 					IsRotating = false;
+					RotationAngle = RotationAngle;
 					VisibilityTimer = Get_Visibility_Duration();
 					DurationTimer = Get_Duration();
 				} else {
@@ -204,7 +236,6 @@ void RadarEventClass::Process(void)
 		}
 	}
 }
-#endif
 
 
 /// <summary>
@@ -245,8 +276,8 @@ void RadarEventClass::Draw(void)
 {
 	RGBClass color1 = Get_Max_Color();
 	RGBClass color2 = Get_Min_Color();
-	if (color1 == RGBClass(0, 0, 0)) {
-		return;
+	if (color1 == RGBClass(0, 0, 0)) { // RA2: RA2's form
+		return; // RA2: as above
 	}
 
 	Point2D event_rect[4];
@@ -266,7 +297,7 @@ void RadarEventClass::Draw(void)
 	float rate = (Radius * 2) * M_SQRT_2 / (float)maxdist * ColorSpeed;
 
 	for (i = 0; i < ARRAY_SIZE(event_rect); i++) {
-		((DSurface *)Map.RadarSurface)->Draw_Ping_Pong_Gradient_Line(Map.RadarSurface->Get_Rect(), event_rect[i], event_rect[(i + 1) % 4], color1, color2, rate, color_factor);
+		((DSurface *)Map.RadarSurface)->Draw_Ping_Pong_Gradient_Line(Map.RadarSurface->Get_Rect(), event_rect[i], event_rect[(i + 1) % 4], color1, color2, rate, color_factor); // RA2: as above
 	}
 
 	for (i = 0; i < ARRAY_SIZE(event_rect); i++) {
@@ -305,7 +336,6 @@ void RadarEventClass::Remove_Finished(void)
 /// showing that the player would learn nothing from a second ping.
 /// </summary>
 /// <returns>bool; Should the proposed event be thrown away?</returns>
-#if 0
 bool Try_Suppress_Radar_Event(RadarEventType event, int, Cell cell)
 {
 	if (Can_Suppress_Radar_Event(event)) {
@@ -319,7 +349,6 @@ bool Try_Suppress_Radar_Event(RadarEventType event, int, Cell cell)
 	}
 	return(false);
 }
-#endif
 
 
 /// <summary>
@@ -466,19 +495,19 @@ bool RadarEventClass::Load(IStream * stream)
 RGBClass RadarEventClass::Get_Max_Color(void) const
 {
 	switch (Type) {
-		case 0:
-		case 3:
-		case 4:
-			return RGBClass(255, 0, 255);
-		case 1:
-		case 2:
-		case 11:
-		case 12:
-			return RGBClass(255, 255, 0);
-		case 5:
-			return RGBClass(0, 255, 255);
+		case 0: // RA2: RA2's form
+		case 3: // RA2: as above
+		case 4: // RA2: as above
+			return RGBClass(255, 0, 255); // RA2: as above
+		case 1: // RA2: as above
+		case 2: // RA2: as above
+		case 11: // RA2: as above
+		case 12: // RA2: as above
+			return RGBClass(255, 255, 0); // RA2: as above
+		case 5: // RA2: as above
+			return RGBClass(0, 255, 255); // RA2: as above
 		default:
-			return RGBClass(0, 0, 0);
+			return RGBClass(0, 0, 0); // RA2: as above
 	}
 }
 
@@ -493,19 +522,19 @@ RGBClass RadarEventClass::Get_Max_Color(void) const
 RGBClass RadarEventClass::Get_Min_Color(void) const
 {
 	switch (Type) {
-		case 0:
-		case 3:
-		case 4:
-			return RGBClass(128, 0, 128);
-		case 1:
-		case 2:
-		case 11:
-		case 12:
-			return RGBClass(128, 128, 0);
-		case 5:
-			return RGBClass(0, 128, 128);
+		case 0: // RA2: RA2's form
+		case 3: // RA2: as above
+		case 4: // RA2: as above
+			return RGBClass(128, 0, 128); // RA2: as above
+		case 1: // RA2: as above
+		case 2: // RA2: as above
+		case 11: // RA2: as above
+		case 12: // RA2: as above
+			return RGBClass(128, 128, 0); // RA2: as above
+		case 5: // RA2: as above
+			return RGBClass(0, 128, 128); // RA2: as above
 		default:
-			return RGBClass(0, 0, 0);
+			return RGBClass(0, 0, 0); // RA2: as above
 	}
 }
 
@@ -517,13 +546,10 @@ RGBClass RadarEventClass::Get_Min_Color(void) const
 /// long before it stops being drawn.
 /// </summary>
 /// <returns>Returns with the number of game frames the settled event remains drawn.</returns>
-#if 0
 int RadarEventClass::Get_Visibility_Duration(void)
 {
-	return(RadarEventTypes[Type].VisibilityDuration);
+	return(RadarEventTypes[Type].VisibilityDuration); // RA2: from the static table
 }
-#endif
-
 
 
 /// <summary>
@@ -532,13 +558,10 @@ int RadarEventClass::Get_Visibility_Duration(void)
 /// dropzone marker.
 /// </summary>
 /// <returns>Returns with the number of game frames this event should survive.</returns>
-#if 0
 int RadarEventClass::Get_Duration(void)
 {
-	return(RadarEventTypes[Type].Duration);
+	return(RadarEventTypes[Type].Duration); // RA2: from the static table
 }
-#endif
-
 
 
 /// <summary>
@@ -547,19 +570,16 @@ int RadarEventClass::Get_Duration(void)
 /// swallowed rather than added to the radar.
 /// </summary>
 /// <returns>Returns with the suppression distance, in cells.</returns>
-#if 0
 int RadarEventClass::Get_Suppression_Distance(void)
 {
-	return(RadarEventTypes[Type].SuppressionDistance);
+	return(RadarEventTypes[Type].SuppressionDistance); // RA2: from the static table
 }
-#endif
-
 
 
 /// <summary>
 /// Deletes every radar event.
 /// </summary>
-void Clear_Radar_Events(void)
+void Clear_Radar_Events(void) // RA2: not in TibSun, at 0x0063C640
 {
 	for (int i = RadarEventClass::RadarEvents.Count() - 1; i >= 0; i--) {
 		delete RadarEventClass::RadarEvents[i];
@@ -570,11 +590,11 @@ void Clear_Radar_Events(void)
 /// <summary>
 /// Remembers the cell of a radar event in the ring of recent event cells.
 /// </summary>
-void Record_Event_Cell(Cell const & cell)
+void Record_Event_Cell(Cell const & cell) // RA2: not in TibSun, at 0x0063C6C0
 {
-	RecentRadarEventNewest = (RecentRadarEventNewest + 1) % 8;
-	RecentRadarEventCells[RecentRadarEventNewest] = cell;
-	RecentRadarEventCurrent = RecentRadarEventNewest;
+	RecentRadarEventNewest = (RecentRadarEventNewest + 1) % 8; // RA2: as above
+	RecentRadarEventCells[RecentRadarEventNewest] = cell; // RA2: as above
+	RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
 }
 
 
@@ -582,13 +602,13 @@ void Record_Event_Cell(Cell const & cell)
 /// Fetches the newest cell of the ring of recent event cells.
 /// Hands back the empty cell when no event has been recorded yet.
 /// </summary>
-Cell Recall_Radar_Event_Cell(void)
+Cell Recall_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C6F0
 {
-	if (RecentRadarEventNewest == -1) {
-		return CELL_NONE;
+	if (RecentRadarEventNewest == -1) { // RA2: as above
+		return EmptyRadarEventCell; // RA2: as above
 	}
-	RecentRadarEventCurrent = RecentRadarEventNewest;
-	return RecentRadarEventCells[RecentRadarEventNewest];
+	RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
+	return RecentRadarEventCells[RecentRadarEventNewest]; // RA2: as above
 }
 
 
@@ -596,34 +616,34 @@ Cell Recall_Radar_Event_Cell(void)
 /// Steps back through the ring of recent event cells.
 /// Each call yields the cell recorded before the previous one; when the ring runs dry it starts again at the newest.
 /// </summary>
-Cell Recall_Previous_Radar_Event_Cell(void)
+Cell Recall_Previous_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C720
 {
-	if (RecentRadarEventNewest == -1) {
-		return CELL_NONE;
+	if (RecentRadarEventNewest == -1) { // RA2: as above
+		return EmptyRadarEventCell; // RA2: as above
 	}
-	int previous = RecentRadarEventCurrent - 1;
-	if (previous < 0) {
-		previous += 8;
+	int previous = RecentRadarEventCurrent - 1; // RA2: as above
+	if (previous < 0) { // RA2: as above
+		previous += 8; // RA2: as above
 	}
-	if (RecentRadarEventCells[previous] == CELL_NONE) {
-		Cell result = RecentRadarEventCells[RecentRadarEventNewest];
-		RecentRadarEventCurrent = RecentRadarEventNewest;
-		return result;
+	if (RecentRadarEventCells[previous] == EmptyRadarEventCell) { // RA2: as above
+		Cell result = RecentRadarEventCells[RecentRadarEventNewest]; // RA2: as above
+		RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
+		return result; // RA2: as above
 	}
-	Cell result = RecentRadarEventCells[previous];
-	RecentRadarEventCurrent = previous;
-	return result;
+	Cell result = RecentRadarEventCells[previous]; // RA2: as above
+	RecentRadarEventCurrent = previous; // RA2: as above
+	return result; // RA2: as above
 }
 
 
 /// <summary>
 /// Empties the ring of recent event cells.
 /// </summary>
-void Reset_Radar_Event_Cells(void)
+void Reset_Radar_Event_Cells(void) // RA2: not in TibSun, at 0x0063C790
 {
-	RecentRadarEventNewest = -1;
-	RecentRadarEventCurrent = -1;
-	for (int i = 0; i < 8; i++) {
-		RecentRadarEventCells[i] = CELL_NONE;
+	RecentRadarEventNewest = -1; // RA2: as above
+	RecentRadarEventCurrent = -1; // RA2: as above
+	for (int i = 0; i < 8; i++) { // RA2: as above
+		RecentRadarEventCells[i] = EmptyRadarEventCell; // RA2: as above
 	}
 }
