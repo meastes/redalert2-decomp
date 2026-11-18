@@ -28443,7 +28443,14 @@
    "_PIXELS_PER_LEPTON": "00a71000",
    "_RAD_45": "00a70ff8",
    "_RAD_60": "00a70fd0",
-   "_RAD_90": "00a70fa8"
+   "_RAD_90": "00a70fa8",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71008",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a70ff0",
+   "_CELL_NONE": "00a70fc0",
+   "_CELL_SLOPE_ANGLE": "00a70fd8",
+   "_COORD_NONE": "00a70fe0",
+   "_LEVEL_LEPTON_H": "00a71018",
+   "_RECT_NONE": "00a70fb0"
   },
   "held_reason": "header",
   "held_note": "emits the geoconst2 statics (CELL_SLOPE_ANGLE and the rest after LEVEL_LEPTON_H) that the original object lacks"
@@ -45956,7 +45963,7 @@
     "entry": "005a0d40",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E143",
+    "symbol": "_$E149",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/movies.cpp"
    },
@@ -45964,7 +45971,7 @@
     "entry": "005a0d80",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E141",
+    "symbol": "_$E147",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/movies.cpp"
    },
@@ -46464,7 +46471,15 @@
    "?SeekToFrame@BinkMovieHandle@@UAEXH@Z": "005a1b40",
    "?InitSubtitles@BinkMovieHandle@@UAEXP6IXPAX@Z@Z": "005a1b30",
    "?Timing@BinkMovieHandle@@UAEHXZ": "005a1b50",
-   "?Blit@BinkMovieHandle@@UAEXXZ": "005a1b60"
+   "?Blit@BinkMovieHandle@@UAEXXZ": "005a1b60",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71098",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71080",
+   "_CELL_NONE": "00a71038",
+   "_CELL_SLOPE_ANGLE": "00a71068",
+   "_COORD_NONE": "00a71070",
+   "_LEVEL_LEPTON_H": "00a710a8",
+   "_RECT_NONE": "00a71028",
+   "_$E147": "005a0d80"
   },
   "held_reason": "header",
   "held_note": "as movie: stray geoconst2 statics"
@@ -47842,7 +47857,7 @@
     "entry": "0071c510",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E77",
+    "symbol": "_$E83",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47850,7 +47865,7 @@
     "entry": "0071c550",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E75",
+    "symbol": "_$E81",
     "main_symbol": "_$E46",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -50056,7 +50071,7 @@
     "entry": "00509b00",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E50",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/infatype.cpp"
    },
@@ -51572,7 +51587,7 @@
     "entry": "00713790",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E134",
+    "symbol": "_$E140",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/voc.cpp"
    },
@@ -51580,7 +51595,7 @@
     "entry": "007137d0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E132",
+    "symbol": "_$E138",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/voc.cpp"
    },
@@ -51909,7 +51924,15 @@
    "?Resize@?$VectorClass@PAVVocClass@@@@UAE_NHPBQAVVocClass@@@Z": "00714dd0",
    "?Clear@?$VectorClass@PAVVocClass@@@@UAEXXZ": "00714e80",
    "?ID@?$VectorClass@PAVVocClass@@@@UAEHABQAVVocClass@@@Z": "00714eb0",
-   "?ID@?$VectorClass@PAVVocClass@@@@UAEHPBQAVVocClass@@@Z": "00714ef0"
+   "?ID@?$VectorClass@PAVVocClass@@@@UAEHPBQAVVocClass@@@Z": "00714ef0",
+   "_BRIDGE_LEPTON_HEIGHT": "00ad0830",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ad0800",
+   "_CELL_NONE": "00ad07c0",
+   "_CELL_SLOPE_ANGLE": "00ad07e8",
+   "_COORD_NONE": "00ad07f0",
+   "_LEVEL_LEPTON_H": "00ad0840",
+   "_RECT_NONE": "00ad07b0",
+   "_$E138": "007137d0"
   },
   "partial_ok": true,
   "held_reason": "header",
@@ -59931,7 +59954,7 @@
     "entry": "005d5730",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E47",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/objtype.cpp"
    },
@@ -71608,7 +71631,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E284",
+    "symbol": "_$E282",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -71924,7 +71947,7 @@
     "entry": "004386d0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E57",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/building.cpp"
    },
@@ -84260,7 +84283,7 @@
     "entry": "00454ec0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E57",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/builtype.cpp"
    },
@@ -105637,7 +105660,7 @@
     "entry": "00606100",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E47",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/parasite.cpp"
    },
