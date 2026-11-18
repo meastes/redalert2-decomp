@@ -130,10 +130,10 @@ platform layer. It earns no exact-match credit.
   ctest `yr-native-standins` (lane Y16) has a Magnetron, a Prism Tank and a Mirage Tank fire on
   enemy Apocalypse tanks, makes sonic and magnetron waves, sends a spy into a power plant and
   fires the Psychic Dominator and the Lightning Storm through the map click's path: no fault, the
-  tanks destroyed, the spy inside. Not covered by a test yet: a hijacker (no unit in Yuri's Revenge's
-  rules is a vehicle thief; with the flag set by the test harness the thief does not take the vehicle,
-  an open fault in a path the shipped rules never use, lane P1), bridge repair, the War Factory's unload
-  through the harness (the AI's factories run it in every long skirmish).
+  tanks destroyed, the spy inside. Since lane P1 the same test hijacks a vehicle: no unit in Yuri's
+  Revenge's rules is a vehicle thief, so the harness makes a civilian one and sends it at an enemy
+  truck, which becomes the player's (3 of 3 runs). Not covered by a test yet: bridge repair, the War
+  Factory's unload through the harness (the AI's factories run it in every long skirmish).
 - Need a user check on the device: the unit animation fixes from lane Y13 (walk frames and
   idle animations), the lane Y14 fixes above, the team-button hold, and the on-screen keyboard
   in Yuri's Revenge's text fields.
@@ -144,8 +144,7 @@ platform layer. It earns no exact-match credit.
 ## Not done or not supported
 
 - Internet play: held. The Internet button is disabled.
-- Open faults: Yuri's Revenge's hijack path with a vehicle thief made by the test harness (above; no
-  shipped unit uses it); otherwise none known beyond the untested items above; the
+- Open faults: none known in Red Alert 2 or Yuri's Revenge beyond the untested items above; the
   start crash seen once in the simulator (1 of 10 runs, lane Y7) has not recurred in 12 later
   starts (lane Y12).
 - Unchecked code: 124 rewritten functions are not reached by any test or play so far (lane C21). Lane N1

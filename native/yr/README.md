@@ -701,16 +701,17 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   only system DLLs, the UCRT and SDL3.dll imported). `one-game-toggle-wine` passed on that build (374 s).
   `native/build.sh mac-one` (lane N1) already produced the owner's hand-made RA2YR.app: the same layout, SDL paths
   and ad-hoc signature (identifier local.ra2native.ra2yr); both engines reach the main menu from the bundle.
-* **The hijacker**: no infantry in Yuri's Revenge's rules (RULESMD.INI in ra2md.mix and the patch's expandmd01.mix,
-  read in place) sets `VehicleThief=` or `Thief=`; only the comment block describing the keys names them. So there is
-  no rules ID to spawn. Harness orders added for a test: `thief <ID>` (sets IsThief and IsVehicleThief on an
-  infantry type) and `enter <ID> <TARGET> hijack` (MISSION_CAPTURE with the vehicle as destination only, as
-  FootClass::Active_Click_With's capture click). Tried with CIV1 (and ENGINEER, E1) against an enemy SMCV: no hijack.
-  The thief takes MISSION_CAPTURE with NavCom set for one frame (`m5 q8 nav <SMCV>`), then runs MISSION_CAPTURE
-  with NavCom null; when the SMCV drives over it, UnitClass::Overrun_Square's thief branch (NavCom == this) fails
-  and it is crushed (lldb: Delete_Me from Overrun_Square +692, the crush branch). Not found in the time box: what
-  clears NavCom as the capture mission starts (InfantryClass::Assign_Destination's entry logic or
-  Do_MISSION_CAPTURE are the next places to read against gamemd.exe). Not in a ctest yet.
+* **The hijacker** (ctest `yr-native-standins`, now also a hijack): no infantry in Yuri's Revenge's rules
+  (RULESMD.INI in ra2md.mix and the patch's expandmd01.mix, read in place) sets `VehicleThief=` or `Thief=`; only the
+  comment block describing the keys names them, so there is no rules ID to spawn. New harness orders: `thief <ID>`
+  (sets IsThief, which InfantryClass::Theft_AI tests, and IsVehicleThief, which movement and the click's action test),
+  `enter <ID> <TARGET> hijack` (MISSION_CAPTURE with the vehicle as the destination only, as
+  FootClass::Active_Click_With's capture click) and `spawn <ID> enemy <dx> <dy>`. The test makes a civilian (CIV1) a
+  thief nine cells from the base and sends it at an enemy truck (TRUCKA) thirteen cells out: by frame 1250 the truck
+  is the player's and the thief has gone into it (3 of 3 runs). Found on the way: a thief spawned on the vehicle's
+  own cell never hijacks (WalkLocomotionClass::Movement_AI's no-path branch clears its destination, and the vehicle
+  then drives over it); a walking thief is the normal case. An enemy MCV as the target was flaky (the AI deploys or
+  loses it).
 * **Bridge repair**: not started. Many multiplayer maps carry a CABHUT (multimd.mix); a test needs a harness order
   that breaks the bridge next to the hut and the skirmish map index of such a map.
 
@@ -1023,8 +1024,8 @@ redraws its command bar only once the mouse passes over it.
 ## Next
 
 0. The Windows builds on a real PC (RA2YRNative.exe with its two DLLs and SDL3.dll is on the user's PC, lane P1;
-   YRNative.exe alone is not); the stand-ins not yet seen at work (a hijacker: the thief loses its NavCom as the
-   capture mission starts, lane P1; bridge repair; the War Factory's unload through the harness); the -MPDEBUG sync
+   YRNative.exe alone is not); the stand-ins not yet seen at work (bridge repair; the War Factory's unload through
+   the harness; the hijacker is in yr-native-standins since lane P1); the -MPDEBUG sync
    record's object lists.
 
 1. The buttons' targets (input not yet exercised; the runs are unattended): each submenu
