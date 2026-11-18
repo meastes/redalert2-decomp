@@ -4248,3 +4248,4 @@ zbuffer,007761a0,?Fill@ZBuffer@@QAE_NGV?$TRect@H@@@Z,27,a,mischa85,yes,,
 zbuffer,007761c0,?Update@ZBuffer@@QAEXV?$TRect@H@@@Z,371,a,mischa85,yes,,
 zbuffer,00776340,?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z,52,a,mischa85,yes,,
 display,0049e3b0,?Center_Map@DisplayClass@@QAEXXZ,436,b,old tree reshaped,rematch,12,Main accepted Center_Map inspected/carried; real coordinate zero initialization reshaped; other57 inherited rows protected; no calibration
+scenario,0065d7f0,?Do_Win@@YIXXZ,1729,b,old tree reshaped,rematch,10,Main accepted Do_Win inspected/carried; next-round decision scoped within multiplayer branch; inherited46 exact rows protected; no calibration
