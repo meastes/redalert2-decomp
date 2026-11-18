@@ -1096,15 +1096,4 @@ void TerrainClass::Debug_Dump(MonoClass * mono) const
 
 
 
-/// <summary>
-/// Is this terrain object animating?
-/// A terrain type flagged as animated always is, and so is any object that has begun to
-/// crumble. The draw routines consult this to decide whether the object is allowed to
-/// write into the Z buffer.
-/// </summary>
-/// <returns>bool; Is the terrain object animating?</returns>
-bool TerrainClass::Is_Animating(void) const // RA2: defined last, after Fetch_RTTI
-{
-	return(Class->IsAnimated || IsCrumbling);
-}
 

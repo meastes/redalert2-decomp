@@ -220,7 +220,7 @@
       },
       {
         "path": "rebuild/include/alphalighting.h",
-        "sha256": "867fdd63d460093404e6a8017a7c2dc07c99eb70137ad0cc9541e62380e1caed"
+        "sha256": "66dbc71aacf23ef2dfd9b4ab70fbba793866cbdbce4b473ccb606c3a09734052"
       },
       {
         "path": "rebuild/include/alphashp.h",
@@ -2092,7 +2092,7 @@
       },
       {
         "path": "rebuild/include/terrain.h",
-        "sha256": "b5d6be8add5549628b1755025be448802d9be7ac672c6563d1a197060761041d"
+        "sha256": "de40403bba58942a724020c3514ba41f2c4d286dd2b9b9b721e29422dacfecc1"
       },
       {
         "path": "rebuild/include/terrain.hh",
@@ -2544,6 +2544,7 @@
     "rebuild-ahtoi",
     "rebuild-atracker",
     "rebuild-aircraft",
+    "rebuild-alphalighting",
     "rebuild-alphashp",
     "rebuild-animfile",
     "rebuild-animtype",
@@ -2768,6 +2769,7 @@
     "rebuild-teamtype",
     "rebuild-teleport",
     "rebuild-temporal",
+    "rebuild-terrain",
     "rebuild-terrtype",
     "rebuild-tevent",
     "rebuild-textbtn",
@@ -3016,6 +3018,7 @@
     "population-3560",
     "population-3576",
     "population-3582",
+    "population-3585",
     "population-3586",
     "population-3587",
     "population-3591",
@@ -3051,6 +3054,7 @@
     "population-3682",
     "population-369",
     "population-3690",
+    "population-3691",
     "population-3693",
     "population-370",
     "population-3700",
@@ -3247,6 +3251,7 @@
     ["rebuild-ahtoi", 1],
     ["rebuild-atracker", 29],
     ["rebuild-aircraft", 125],
+    ["rebuild-alphalighting", 7],
     ["rebuild-alphashp", 41],
     ["rebuild-animfile", 21],
     ["rebuild-animtype", 30],
@@ -3471,6 +3476,7 @@
     ["rebuild-teamtype", 35],
     ["rebuild-teleport", 40],
     ["rebuild-temporal", 45],
+    ["rebuild-terrain", 39],
     ["rebuild-terrtype", 31],
     ["rebuild-tevent", 26],
     ["rebuild-textbtn", 8],
@@ -3721,6 +3727,7 @@
     "population-3560": "378b0bd0ab2b8944d79c714ed4585d637e1ef484500f934bd8d9229961547ba5",
     "population-3576": "82f936b24ab1c31c623f67290b75b854190635f6a5855a6a8f27c5a21c74f6e7",
     "population-3582": "8d5024fc89eefb8f698ff5f33a503f7d5bf451cfdc50f2ba643638ebdbb1a7af",
+    "population-3585": "2c095189cd08aa0baa97845950ad3781a128f794d07857a6bf80050a1045d55e",
     "population-3586": "bfda1b66910f025f01b2de7dee6b417143c3e288b0e61bdc06ff95d50f404c49",
     "population-3587": "d7dab1b39f4326f9559a44015c9a24211622ceeee92a9f2e1b83ef57dc301d99",
     "population-3591": "bad3f5f8c454c5d23eb2faa1ffc84407f7a9ec836a6b7984f2ece8f255d23192",
@@ -3756,6 +3763,7 @@
     "population-3682": "454d1a40c6013f3724a5ff444306afbd1f0339007fe436a4f9ac7d168a6a3c99",
     "population-369": "241b22d652140644666d4e29d275957d43591c6a245324aed77816de575a49b7",
     "population-3690": "bbf2f2b2bc1e70a0101e74a16e1b76c87ee34f90106e5ba69dbd0e8e45543a3d",
+    "population-3691": "92c585f6b7d843defc1bf87ccd0b049e6d7d2f1c4c25771a20f3e8ec1e05130d",
     "population-3693": "5cb4ae36f62b7163fc79578bb920df7c1346b49a8d398511299338fb696660e5",
     "population-370": "32961ab965d871d2143ffc649fab689e8623f4659c2e5f0ac2b603f5bb5f7d04",
     "population-3700": "0b82b35098c3f9c6d0de83f36b74404a83e8abfef2eb6d3614d97ef52e9bead4",
@@ -3937,6 +3945,7 @@
     "rebuild-abuffer": "556c49a0f76201227a6695c30dafe54d2a270efba6a04d5a2dae1696236e98a0",
     "rebuild-ahtoi": "67e4eb47deaed54a7b4db2466b56ea24fde0eb6482daf9ea671b196007dac2e3",
     "rebuild-aircraft": "ea3d284c31b3902e5e07ac898f6be7d606bbf1c72a1d5db4b05585a2e65410df",
+    "rebuild-alphalighting": "1762aa61e43b927d80e5acabd32052d99018df4c62d5f33256a4cc4d015698ce",
     "rebuild-alphashp": "2052b634f17b11a0e31aae36078baab6b5852f95cd602ae1ad29868a70d41811",
     "rebuild-animfile": "2ae4c014295ab2eac0ed0e131bd3e697659abc532ef2b70b6f8fcdaaa9f6a22f",
     "rebuild-animtype": "2e598f8512f109fe7c7b8d8aa1aa3f6a5a952b9937542e7a35dc34d48fbb73c4",
@@ -4174,6 +4183,7 @@
     "rebuild-teamtype": "e82fd1beba5121c1fbc4f2e7ab237af41e3d91fc6d2d7ff8643f9ccea851c258",
     "rebuild-teleport": "578f38816dbf50f40b22bf53afcfcba801d7fe15277bd56d5f70dbe6212020e2",
     "rebuild-temporal": "df215d9a0fd658b2fb9f0b7bd478dca9fc9590a6d4a650074863f68c539e7ee1",
+    "rebuild-terrain": "9c4a413598718b7c8a0448b12129535e98ebdaa8dcb95aa4c909dd51bbfaff52",
     "rebuild-terrtype": "4eb9ff2fabce27b1a42ed97f4687ff3d9f165fc372debd113f715ea1e7418220",
     "rebuild-tevent": "24de38031401c15bf4f5d37be24cc56ee0e2f61724ba14650e15544cb55fc04a",
     "rebuild-textbtn": "2ce7e70a910bfc690aa72c31bee2ecfff8ed522983c08b6062e68655d5930e06",
