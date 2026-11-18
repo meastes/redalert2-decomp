@@ -20,6 +20,8 @@
 //   where <ID>      logs `harness-where <ID> px<x>,<y> &<addr>`: the player's first techno of type ID on the
 //                   tactical view (window pixels of the 800x600 view, TacticalClass::Coord_To_Pixel), or
 //                   `off` when not on the view;
+//   rects           logs the layout (`harness-rects tactical ... commandbar ...`) and how much of the command
+//                   bar's rows on the screen are drawn (`harness-rects commandbar on screen <n>% drawn`);
 //   noise <frames>  for that many frames, counts in the composed tactical view (CompositeSurface, RGB565)
 //                   the pixels coloured as a broken draw's noise (saturated magenta, pure green: 16-bit
 //                   pixels written into the eight-bit compositing surface show as random palette entries);
@@ -51,10 +53,6 @@ extern Rect TacticalRect;
 extern Rect VisibleRect;
 extern Rect * DAT_00B0FC58;	// the command bar's area (FUN_0072FC60)
 extern bool DAT_00B0FC0C;	// the command bar laid out
-class ShapeSet;
-extern ShapeSet const * DAT_00B0FA3C;	// the command bar's background
-extern ShapeSet const * DAT_00B0FA90;
-extern bool DAT_00884D2E;
 
 namespace {
 
@@ -102,6 +100,26 @@ bool Is_Live(TechnoClass * techno)
 		if (Technos[i] == techno) return(true);
 	}
 	return(false);
+}
+
+// The share (percent) of the command bar's rows on the screen (VisibleSurface) that are not black.
+int Bar_Drawn(Rect const & bar)
+{
+	Surface * surface = VisibleSurface;
+	if (surface == NULL || surface->Bytes_Per_Pixel() != 2 || bar.Height < 8) return(-1);
+	unsigned char * base = (unsigned char *)surface->Lock();
+	if (base == NULL) return(-1);
+	int lit = 0, total = 0;
+	for (int y = bar.Y + 2; y < bar.Y + bar.Height - 2 && y < surface->Get_Height(); ++y) {
+		unsigned short const * row = (unsigned short const *)(base + (size_t)y * surface->Stride());
+		for (int x = bar.X; x < bar.X + bar.Width && x < surface->Get_Width(); x += 2) {
+			int r = (row[x] >> 11) << 3, g = ((row[x] >> 5) & 63) << 2, b = (row[x] & 31) << 3;
+			++total;
+			if (r > 24 || g > 24 || b > 24) ++lit;
+		}
+	}
+	surface->Unlock();
+	return(total ? lit * 100 / total : -1);
 }
 
 int Run_Order(int frame, char const * text)
@@ -196,7 +214,7 @@ int Run_Order(int frame, char const * text)
 			TacticalRect.X, TacticalRect.Y, TacticalRect.Width, TacticalRect.Height, VisibleRect.Width, VisibleRect.Height,
 			bar.X, bar.Y, bar.Width, bar.Height, DAT_00B0FC0C ? "laid out" : "not laid out",
 			CompositeSurface ? CompositeSurface->Get_Width() : 0, CompositeSurface ? CompositeSurface->Get_Height() : 0);
-		fprintf(stderr, "harness-rects bar shapes %p %p flag %d\n", (void const *)DAT_00B0FA3C, (void const *)DAT_00B0FA90, (int)DAT_00884D2E);
+		fprintf(stderr, "harness-rects commandbar on screen %d%% drawn\n", Bar_Drawn(bar));
 		return(1);
 	}
 	if (!strcmp(word[0], "noise") && words >= 2) {
