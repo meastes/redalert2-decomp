@@ -3059,6 +3059,21 @@ static inline int Unit_Distance_ZYX(ObjectClass const * from, ObjectClass const 
 }
 
 
+static inline int Unit_Chrono_Refinery_Distance(ObjectClass const *from, ObjectClass const *to)
+{
+    Coord delta = Unit_Coord_Delta(from->Center_Coord(), to->Center_Coord());
+    return (int)fastmath::sqrt((double)delta.Z * delta.Z + (double)delta.Y * delta.Y + (double)delta.X * delta.X);
+}
+
+static inline int Unit_Refinery_Queue_Distance(ObjectClass const *from, ObjectClass const *to)
+{
+    Coord delta = Unit_Coord_Delta(from->Center_Coord(), to->Center_Coord());
+    double y = delta.Y;
+    double z = delta.Z;
+    double x = delta.X;
+    return (int)fastmath::sqrt(x * x + z * z + y * y);
+}
+
 /***********************************************************************************************
  * UnitClass::Mission_Harvest -- Handles the harvesting process used by harvesters.            *
  *                                                                                             *
@@ -3077,7 +3092,6 @@ static inline int Unit_Distance_ZYX(ObjectClass const * from, ObjectClass const 
  *   06/21/1995 JLB : Force guard mode if no Tiberium found.                                   *
  *   09/28/1995 JLB : Aborts harvesting if there are no more refineries.                       *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (adopted text)
 int UnitClass::Do_MISSION_HARVEST(void)
 {
 	int i;
@@ -3248,14 +3262,14 @@ int UnitClass::Do_MISSION_HARVEST(void)
 				**	Since the refinery said it was ok to load, establish radio
 				**	contact with the refinery and then await docking orders.
 				*/
-				if (((!teleporter && nearest != NULL && Unit_Distance_ZYX(this, nearest) <= Rule->HarvesterTooFarDistance * 256) || (teleporter && nearest != NULL && Unit_Distance_ZYX(this, nearest) <= Rule->ChronoHarvTooFarDistance * 256)) && Transmit_Message(RADIO_HELLO, nearest) == RADIO_ROGER) { // RA2: a refinery within the harvester's own limit is asked first
+				if (((!teleporter && nearest != NULL && Unit_Chrono_Refinery_Distance(this, nearest) <= Rule->HarvesterTooFarDistance * 256) || (teleporter && nearest != NULL && Unit_Chrono_Refinery_Distance(this, nearest) <= Rule->ChronoHarvTooFarDistance * 256)) && Transmit_Message(RADIO_HELLO, nearest) == RADIO_ROGER) { // RA2: a refinery within the harvester's own limit is asked first
 					Status = HEADINGHOME;
 				} else {
 					ScenarioInit++;
 					nearest = TryNearestDockBuilding((TypeList<BuildingTypeClass *> *)&Class->Dock, 0, 1); // RA2: as above
 					ScenarioInit--;
 					if (nearest != NULL) {
-						if (Distance_To(nearest) > 3 * CELL_LEPTON_W || teleporter) { // RA2: a chrono harvester always goes to the queueing spot
+						if (Unit_Refinery_Queue_Distance(this, nearest) > 3 * CELL_LEPTON_W || teleporter) { // RA2: a chrono harvester always goes to the queueing spot
 							Cell cell = Cell(nearest->Get_Coord()); // RA2: as above
 							Cell queue = cell; // RA2: the queueing spot is the building's cell plus the type's queueing offset
 							queue.X = nearest->Class->QueueingCell.X + cell.X; // RA2: as above
@@ -3307,7 +3321,7 @@ int UnitClass::Do_MISSION_HARVEST(void)
 	}
 	return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2));
 }
-#endif
+
 
 
 
