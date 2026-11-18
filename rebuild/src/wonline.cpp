@@ -1362,8 +1362,6 @@ bool WOL_Wait_Callback(void)
 	return(false);
 }
 
-void Reset_WOL_Globals(void); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 234 bytes differ (adopted text)
 void Reset_WOL_Globals(void)
 {
 	g_PlayerProfile = PlayerProfile::Load_Default();
@@ -1458,8 +1456,8 @@ void Reset_WOL_Globals(void)
 
 	g_SquadInfoRequests = 0;
 	g_RequestingOwnSquadInfo = 0;
-	g_OwnSquadID = 0;
 	memset(g_OwnSquadName, 0, 41);
+	g_OwnSquadID = 0;
 
 	g_ChannelCount = 0;
 
@@ -1467,7 +1465,7 @@ void Reset_WOL_Globals(void)
 
 	g_JoinLobbyNow = 0;
 
-	g_ChanListQueue.setEmpty();
+	g_ChanListQueue.clear();
 
 	WolOptionsLocked = 0;
 
@@ -1481,7 +1479,6 @@ void Reset_WOL_Globals(void)
 
 	ManglerIndex = 0;
 }
-#endif
 
 void Refresh_Lobby_List(void)
 {

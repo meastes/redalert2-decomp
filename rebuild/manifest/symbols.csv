@@ -802,6 +802,8 @@ symbol,address,evidence
 ??_EWinsockInterfaceClass@@UAEPAXI@Z,0x0076BA40,slot +00 of ??_7WinsockInterfaceClass@@6B@ at 007afa7c; main row ??_GWinsockInterfaceClass@@UAEPAXI@Z
 ??_EXSurface@@UAEPAXI@Z,0x00411320,slot +04 of ??_7XSurface@@6B@ at 0079af88; main row ??_GXSurface@@UAEPAXI@Z
 ??_Erc_ptr_base@@UAEPAXI@Z,0x00639580,slot +04 of ??_7rc_ptr_base@@6B@ at 007a8d08; main row ??_Grc_ptr_base@@UAEPAXI@Z
+??_G?$DNode@VWstring@@UChannel@@@@QAEPAXI@Z,0x007667E0,inferred: wonline rows 0073e8d0 differ only at its sites
+??_G?$DNode@VWstring@@ULadder@@@@QAEPAXI@Z,0x00766780,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
 ??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,0x0040B230,Original SubzoneConnectionStruct VectorClass vtable destructor at0079a76c points0040b230; alias of landed ??_E; frozen population-12 body73 padding7 exact. Avoid unrelated unsigned-short vector row0042b470 collision.
 ?AI@AbstractClass@@UAEXXZ,0x00410310,slot +60 of ??_7CellClass@@6BIPersistStream@@@ at 0079db00; main row ?AI@AbstractClass@@UAEXXZ
 ?AI@AnimClass@@UAEXXZ,0x00421710,slot +60 of ??_7AnimClass@@6BIPersistStream@@@ at 0079c080; main row ?AI@AnimClass@@UAEXXZ
@@ -2755,6 +2757,7 @@ symbol,address,evidence
 ?VoxelZSurface@@3VBSurface@@A,0x00AE0C80,inferred: voxdrsys rows 00716e20 00716e20 00716e20 00716e20 differ only at its sites
 ?WDT_Get_Tech_Level@WorldDominationTour@@YIHPBVWDTTerritory@@@Z,0x00727B80,inferred: wdtconflict rows 00727480 differ only at its sites
 ?WDT_Get_Unit_Count@WorldDominationTour@@YIHPBVWDTTerritory@@@Z,0x00727B70,inferred: wdtconflict rows 00727480 differ only at its sites
+?WDT_TERRITORY_LOBBY_INDEXES@@3PAHA,0x00B26540,inferred: wonline rows 0073e8d0 differ only at its sites
 ?WOL_Find_Page_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x007485D0,inferred: wonline rows 0073c230 differ only at its sites
 ?Weapon_Range@ObjectClass@@UBEHH@Z,0x005D2CE0,slot +158 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Weapon_Range@ObjectClass@@UAEHH@Z
 ?Weapon_Range@TechnoClass@@UBEHH@Z,0x006CD810,slot +158 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Weapon_Range@TechnoClass@@UAEHH@Z
@@ -2795,17 +2798,36 @@ symbol,address,evidence
 ?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A,0x00B29838,inferred: wonline rows 0073b7b0 0073b7b0 0073b7b0 differ only at its sites
 ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A,0x00B29848,inferred: wonline rows 0073b8d0 0073b8d0 0073b8d0 0073b8d0 differ only at its sites
 ?g_BuddyStatusWidth@@3HA,0x00B26CB4,inferred: wonline rows 0073bca0 differ only at its sites
+?g_GameServer@@3UServer@@A,0x00B28CD0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
+?g_InstalledLadderSKU@@3HA,0x00B2A7F0,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
 ?g_JoinLobbyNow@@3HA,0x00B2ABF0,inferred: wonline rows 00741750 differ only at its sites
+?g_LadderPos@@3HA,0x00B29CE8,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_LastChannelLocaleRequestTime@@3IA,0x00B28FF4,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_LastChatListTime@@3HA,0x00B2ABD0,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_LastGameListTime@@3HA,0x00B2ABD4,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_LastWDTUserTeamRequestTime@@3IA,0x00B28FF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
 ?g_MessageOfTheDay@@3VWstring@@A,0x00B26954,inferred: wonline rows 0073a910 differ only at its sites
+?g_NextWDTStatePollTime@@3HA,0x00B292DC,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_OwnSquadID@@3HA,0x00B2ABFC,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_OwnSquadName@@3PADA,0x00B2A8B0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_PageTimer@@3V?$CDTimerClass@VSystemTimerClass@@@@A,0x00B292E8,inferred: wonline rows 0073bfc0 0073bfc0 0073bfc0 differ only at its sites
 ?g_PingQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29980,inferred: wonline rows 0073bcc0 0073bcc0 0073bcc0 differ only at its sites
 ?g_PingsPending@@3V?$ArrayList@VWstring@@@@A,0x00B29828,inferred: wonline rows 0073bd20 0073bd20 0073bd20 differ only at its sites
 ?g_PlayerPings@@3PAHA,0x00B292AC,inferred: wonline rows 00741750 00741750 differ only at its sites
+?g_RequestingOwnSquadInfo@@3HA,0x00B2ABF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_SelectedBuddy@@3VWstring@@A,0x00B29CD4,inferred: wonline rows 0073b8a0 differ only at its sites
+?g_SelectedLadderSKU@@3HA,0x00B26564,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
+?g_ServerType@@3HA,0x007FD300,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_ShowMOTD@@3_NA,0x007FD2FC,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_SquadInfoRequests@@3HA,0x00B2ABF4,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_TargetServerIndex@@3HA,0x00B2A7F4,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_UserAge@@3HA,0x00B2AC6C,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_UserConsent@@3HA,0x00B2AC70,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_UserLocaleLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29468,inferred: wonline rows 0073b3f0 0073b3f0 0073b3f0 differ only at its sites
 ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B26970,inferred: wonline rows 0073ac50 0073ac50 0073ac50 0073ac50 differ only at its sites
+?g_WDTServer@@3UServer@@A,0x00B29880,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_WDTTeamLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B2A648,inferred: wonline rows 0073b1c0 0073b1c0 0073b1c0 differ only at its sites
 ?g_WDT_GDILoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A,0x00B29380,inferred: wonline rows 0073b570 0073b570 0073b570 differ only at its sites
 ?g_WDT_GDITerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A,0x00B29000,inferred: wonline rows 0073b6f0 0073b6f0 0073b6f0 differ only at its sites
