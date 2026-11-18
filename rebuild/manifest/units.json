@@ -122543,5 +122543,241 @@
    }
   ],
   "note": "VQA_LoadFrame guarded for missing Memory_VQA_Stream_Handler; private static callees naturally not emitted without root; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "vqalib_task": {
+  "core": [
+   "0077b7a0",
+   "0077cb20"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_task.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0077b7a0",
+   "0077cb20"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_task.cpp, without gaps; matched except ?VQA_Reset@@YIXPAU_VQAHandle@@@Z; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0077b7a0",
+    "body": 1735,
+    "padding": 9,
+    "symbol": "?VQA_Open@@YIJPBDPAU_VQAConfig@@PAPAU_VQAHandle@@@Z",
+    "main_symbol": "?VQA_Open@@YIHPBDPAUVQAConfig@@PAPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077be70",
+    "body": 154,
+    "padding": 6,
+    "symbol": "?VQA_Close@@YIXPAU_VQAHandle@@@Z",
+    "main_symbol": "?VQA_Close@@YIXPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077bf10",
+    "body": 962,
+    "padding": 14,
+    "symbol": "?VQA_Play@@YIJPAU_VQAHandle@@JH@Z",
+    "main_symbol": "?VQA_Play@@YIHPAUVQAHandle@@HH@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c2e0",
+    "body": 349,
+    "padding": 3,
+    "symbol": "?VQA_SeekFrame@@YIJPAU_VQAHandle@@JJ@Z",
+    "main_symbol": "?VQA_SeekFrame@@YIHPAUVQAHandle@@HH@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c440",
+    "body": 58,
+    "padding": 6,
+    "symbol": "?VQA_SetUnVQ@@YIJPAU_VQAHandle@@P6AXPAE11KKK@Z2@Z",
+    "main_symbol": "?VQA_SetUnVQ@@YIHPAUVQAHandle@@P6AXPAE11KKK@Z2@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c480",
+    "body": 440,
+    "padding": 8,
+    "symbol": "?VQA_Set_DrawBuffer@@YIJPAU_VQAHandle@@PAEKKJJ@Z",
+    "main_symbol": "?VQA_Set_DrawBuffer@@YIHPAUVQAHandle@@HHHHH@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c640",
+    "body": 114,
+    "padding": 14,
+    "symbol": "?VQA_SetLoop@@YIJPAU_VQAHandle@@HHH@Z",
+    "main_symbol": "?VQA_SetLoop@@YIHPAUVQAHandle@@HHH@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c6c0",
+    "body": 255,
+    "padding": 1,
+    "symbol": "?VQA_SetLoop_Internal@@YIJPAU_VQAHandle@@HHHH@Z",
+    "main_symbol": "?VQA_SetLoop_Internal@@YIHPAUVQAHandle@@HHHH@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c7c0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?VQA_GetLoopCount@@YIHPAU_VQAHandleP@@@Z",
+    "main_symbol": "?VQA_GetLoopCount@@YIHPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c880",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?VQA_ResetCache@@YIXPAU_VQAHandleP@@@Z",
+    "main_symbol": "?VQA_ResetCache@@YIXPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c8a0",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?VQA_SetStop@@YIJPAU_VQAHandle@@J@Z",
+    "main_symbol": "?VQA_SetStop@@YIHPAUVQAHandle@@H@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c8d0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?VQA_Version@@YIPADXZ",
+    "main_symbol": "?VQA_Version@@YIPADXZ",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c8e0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?VQA_GetClipping@@YIJPAU_VQAHandleP@@AAHAAJ@Z",
+    "main_symbol": "?VQA_GetClipping@@YIHPAUVQAHandleP@@AAHAAJ@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c920",
+    "body": 44,
+    "padding": 4,
+    "symbol": "?VQA_GetBlockInfo@@YIJPAU_VQAHandle@@AAJ11@Z",
+    "main_symbol": "?VQA_GetBlockInfo@@YIHPAUVQAHandle@@PAH11@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c950",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?VQA_IDString@@YIPADXZ",
+    "main_symbol": "?VQA_IDString@@YIPADXZ",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077c960",
+    "body": 208,
+    "padding": 0,
+    "symbol": "?User_Update@@YIJPAU_VQAHandle@@@Z",
+    "main_symbol": "?User_Update@@YIJPAUVQAHandle@@@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077ca30",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?VQA_NumFramesWithPalettes@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?VQA_NumFramesWithPalettes@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077ca50",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?VQA_GetXYPos@@YIJPAU_VQAHandleP@@AAHAAJ@Z",
+    "main_symbol": "?VQA_GetXYPos@@YIHPAUVQAHandleP@@AAHAAJ@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   },
+   {
+    "entry": "0077ca70",
+    "body": 169,
+    "padding": 7,
+    "symbol": "?VQA_LargestLoop@@YIJPAU_VQAHandleP@@J@Z",
+    "main_symbol": "?VQA_LargestLoop@@YIJPAUVQAHandleP@@J@Z",
+    "main_source": "src/recovered/vqalib_task.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0077b7a0",
+    "symbol": "?VQA_Open@@YIJPBDPAU_VQAConfig@@PAPAU_VQAHandle@@@Z",
+    "body": 1735,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0077bf10",
+    "symbol": "?VQA_Play@@YIJPAU_VQAHandle@@JH@Z",
+    "body": 962,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0077c2e0",
+    "symbol": "?VQA_SeekFrame@@YIJPAU_VQAHandle@@JJ@Z",
+    "body": 349,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0077c440",
+    "symbol": "?VQA_SetUnVQ@@YIJPAU_VQAHandle@@P6AXPAE11KKK@Z2@Z",
+    "body": 58,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0077c960",
+    "symbol": "?User_Update@@YIJPAU_VQAHandle@@@Z",
+    "body": 208,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "Missing landed VQA dispatch/configure/seek/memory APIs; dependent functions guarded; unbounded Reset guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }
