@@ -1097,7 +1097,7 @@ void TerrainClass::Debug_Dump(MonoClass * mono) const
 /// write into the Z buffer.
 /// </summary>
 /// <returns>bool; Is the terrain object animating?</returns>
-bool TerrainClass::Is_Animating(void) const // RA2: defined last, after Fetch_RTTI
+inline bool TerrainClass::Is_Animating(void) const // RA2: defined last, after Fetch_RTTI
 {
 	return(Class->IsAnimated || IsCrumbling);
 }
