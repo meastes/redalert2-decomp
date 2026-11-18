@@ -8410,7 +8410,7 @@
     "entry": "005cdcb0",
     "body": 6,
     "padding": 10,
-    "symbol": "?Packet_Overhead_Size@NullModemConnClass@@SAHXZ",
+    "symbol": "?Packet_Overhead_Size@NullModemConnClass@@SIHXZ",
     "main_symbol": "?Packet_Overhead_Size@NullModemConnClass@@SAHXZ",
     "main_source": "src/recovered/nullconn.cpp"
    }
@@ -10995,7 +10995,7 @@
     "entry": "004dd8a0",
     "body": 1336,
     "padding": 8,
-    "symbol": "?Options_Menu_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "symbol": "?Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_symbol": "?Options_Menu_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/goptions.cpp"
    },
@@ -11003,7 +11003,7 @@
     "entry": "004ddde0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E45",
+    "symbol": "_$E144",
     "main_symbol": "_$E45",
     "main_source": "src/recovered/goptions.cpp"
    },
@@ -11011,7 +11011,7 @@
     "entry": "004dddf0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E44",
+    "symbol": "_$E143",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/goptions.cpp"
    },
@@ -11019,7 +11019,7 @@
     "entry": "004dde00",
     "body": 284,
     "padding": 4,
-    "symbol": "?Options_Menu_Init@@YIXPAUHWND__@@@Z",
+    "symbol": "?Game_Options_On_INITDIALOG@@YIXPAUHWND__@@@Z",
     "main_symbol": "?Options_Menu_Init@@YIXPAUHWND__@@@Z",
     "main_source": "src/recovered/goptions.cpp"
    },
@@ -11051,7 +11051,7 @@
     "entry": "004de1e0",
     "body": 26,
     "padding": 6,
-    "symbol": "?get@Leaf_4de1e0@@QAEII@Z",
+    "symbol": "??0?$CDTimerClass@VSystemTimerClass@@@@QAE@H@Z",
     "main_symbol": "?get@Leaf_4de1e0@@QAEII@Z",
     "main_source": "src/recovered/goptions.cpp"
    },
@@ -11059,7 +11059,7 @@
     "entry": "004de200",
     "body": 49,
     "padding": 15,
-    "symbol": "?Value@?$CDTimerClass@VSystemTimerClass@@@@QBEHXZ",
+    "symbol": "??B?$CDTimerClass@VSystemTimerClass@@@@QBEHXZ",
     "main_symbol": "?Value@?$CDTimerClass@VSystemTimerClass@@@@QBEJXZ",
     "main_source": "src/recovered/classes/CDTimerClass_SystemTimerClass/Value.cpp"
    }
@@ -11079,7 +11079,11 @@
    "_RAD_45": "00a40df8",
    "_RAD_60": "00a40db0",
    "_RAD_90": "00a40d88",
-   "_RECT_NONE": "00a40d90"
+   "_RECT_NONE": "00a40d90",
+   "_?$S142@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4EA": "00a40de4",
+   "_?GameConnectionQualityNames@?1??Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4PAPBDA": "007d9bb4",
+   "_?LatencyTimer@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": "00a40de8",
+   "_?SpeedTimer@?1??Game_Options_On_COMMAND@@YIHPAUHWND__@@I@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": "00a40dd8"
   },
   "partial_ok": true
  },
@@ -12795,7 +12799,7 @@
   ],
   "status": "catalogued",
   "range": [
-   "00637fb0",
+   "00638310",
    "006386b0"
   ],
   "mischa85": "tibsun: functions compiled from src/ramfile.cpp, matched, without gaps; two placed by definition order; two placed by the gap; six copies the compiler emitted after the last function",
@@ -12815,102 +12819,6 @@
    ]
   ],
   "rows": [
-   {
-    "entry": "00637fb0",
-    "body": 42,
-    "padding": 6,
-    "symbol": "?Clear_00637fb0@seed_00637fb0@@YIXH@Z",
-    "main_symbol": "?Clear_00637fb0@seed_00637fb0@@YIXH@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00637fe0",
-    "body": 27,
-    "padding": 5,
-    "symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
-    "main_symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638000",
-    "body": 13,
-    "padding": 3,
-    "symbol": "?Fetch@?$VectorClass@PAVRadSiteClass@@@@UBEPAVRadSiteClass@@H@Z",
-    "main_symbol": "?Fetch@?$VectorClass@PAVRadSiteClass@@@@UBEPAVRadSiteClass@@H@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638010",
-    "body": 62,
-    "padding": 2,
-    "symbol": "??8?$VectorClass@PAVRadSiteClass@@@@UBE_NABV0@@Z",
-    "main_symbol": "??8?$VectorClass@PAVRadSiteClass@@@@UBE_NABV0@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638050",
-    "body": 174,
-    "padding": 2,
-    "symbol": "?Resize@?$VectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
-    "main_symbol": "?Resize@?$VectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638100",
-    "body": 39,
-    "padding": 9,
-    "symbol": "?Clear@?$VectorClass@PAVRadSiteClass@@@@UAEXXZ",
-    "main_symbol": "?Clear@?$VectorClass@PAVRadSiteClass@@@@UAEXXZ",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638130",
-    "body": 51,
-    "padding": 13,
-    "symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
-    "main_symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638170",
-    "body": 27,
-    "padding": 5,
-    "symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
-    "main_symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638190",
-    "body": 176,
-    "padding": 0,
-    "symbol": "?Resize@?$DynamicVectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
-    "main_symbol": "?Resize@?$DynamicVectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638240",
-    "body": 38,
-    "padding": 10,
-    "symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
-    "main_symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "00638270",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$VectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$VectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
-   {
-    "entry": "006382c0",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$DynamicVectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/ramfile.cpp"
-   },
    {
     "entry": "00638310",
     "body": 74,
@@ -23980,7 +23888,7 @@
     "entry": "004a5550",
     "body": 4,
     "padding": 12,
-    "symbol": "?get@Leaf_4a5550@@QAEIXZ",
+    "symbol": "?Get_Text@EditClass@@UAEPAGXZ",
     "main_symbol": "?get@Leaf_4a5550@@QAEIXZ",
     "main_source": "src/recovered/drop.cpp"
    }
@@ -43145,7 +43053,7 @@
     "entry": "006e6d70",
     "body": 6,
     "padding": 10,
-    "symbol": "?Size_Of@TEventClass@@UBEHXZ",
+    "symbol": "?Fetch_Object_Size@TEventClass@@UBEHXZ",
     "main_symbol": "?Size_Of@TEventClass@@UBEHXZ",
     "main_source": "src/recovered/tevent.cpp"
    },
@@ -43153,7 +43061,7 @@
     "entry": "006e6d80",
     "body": 6,
     "padding": 10,
-    "symbol": "?Kind_Of@TEventClass@@UBEHXZ",
+    "symbol": "?Fetch_RTTI@TEventClass@@UBE?AW4RTTIType@@XZ",
     "main_symbol": "?Kind_Of@TEventClass@@UBEHXZ",
     "main_source": "src/recovered/tevent.cpp"
    },
@@ -91803,7 +91711,7 @@
     "entry": "007701d0",
     "body": 84,
     "padding": 12,
-    "symbol": "?Trim_Leading@WideString@@QAEXABV1@@Z",
+    "symbol": "?trimLeading@WideWstring@@QAEXABV1@@Z",
     "main_symbol": "?Trim_Leading@WideString@@QAEXABV1@@Z",
     "main_source": "src/recovered/wstring.cpp"
    },
@@ -97711,7 +97619,7 @@
     "entry": "005b70b0",
     "body": 304,
     "padding": 0,
-    "symbol": "?unknown_fill_combo_5b70b0@MultiplayerGameMode@@SIXPAUHWND__@@H@Z",
+    "symbol": "?Fill_Game_Mode_Combo@@YIXPAUHWND__@@H@Z",
     "main_symbol": "?unknown_fill_combo_5b70b0@MultiplayerGameMode@@SIXPAUHWND__@@H@Z",
     "main_source": "src/recovered/multiplayer.cpp"
    },
@@ -97719,7 +97627,7 @@
     "entry": "005b71e0",
     "body": 365,
     "padding": 3,
-    "symbol": "?unknown_fill_list_5b71e0@MultiplayerGameMode@@SIXPAUHWND__@@H@Z",
+    "symbol": "?Fill_Game_Mode_List@@YIXPAUHWND__@@H@Z",
     "main_symbol": "?unknown_fill_list_5b71e0@MultiplayerGameMode@@SIXPAUHWND__@@H@Z",
     "main_source": "src/recovered/multiplayer.cpp"
    },
@@ -112042,7 +111950,7 @@
   "status": "catalogued",
   "range": [
    "00637030",
-   "00637fb0"
+   "00638310"
   ],
   "mischa85": "source: functions compiled from src/radsite.cpp, matched, without gaps; four placed by the gap",
   "main_options": [
@@ -112357,6 +112265,102 @@
     "padding": 2,
     "symbol": "??_GRadSiteClass@@UAEPAXI@Z",
     "main_symbol": "??_GRadSiteClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00637fb0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEXXZ",
+    "main_symbol": "?Clear_00637fb0@seed_00637fb0@@YIXH@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00637fe0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638000",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVRadSiteClass@@@@UBEPAVRadSiteClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVRadSiteClass@@@@UBEPAVRadSiteClass@@H@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638010",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVRadSiteClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVRadSiteClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638050",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638100",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVRadSiteClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVRadSiteClass@@@@UAEXXZ",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638130",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638170",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVRadSiteClass@@@@UAEHPBQAVRadSiteClass@@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638190",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVRadSiteClass@@@@UAE_NHPBQAVRadSiteClass@@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638240",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVRadSiteClass@@@@UAEHABQAVRadSiteClass@@@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "00638270",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/ramfile.cpp"
+   },
+   {
+    "entry": "006382c0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVRadSiteClass@@@@UAEPAXI@Z",
     "main_source": "src/recovered/ramfile.cpp"
    }
   ],
@@ -120420,7 +120424,7 @@
     "entry": "004b5e80",
     "body": 45,
     "padding": 3,
-    "symbol": "?Event_Sequence@@YAEXZ",
+    "symbol": "?Event_Sequence@@YIEXZ",
     "main_symbol": "?Event_Sequence@@YAEXZ",
     "main_source": "src/recovered/event.cpp"
    },
@@ -120614,7 +120618,9 @@
    "??_C@_0M@CKEG@PLANCONNECT?$AA@": "007d66b0",
    "??_C@_0L@CAGJ@PLANCOMMIT?$AA@": "007d66a4",
    "??_C@_0P@DMHI@PLANNODEDELETE?$AA@": "007d6694",
-   "??_C@_08MGD@ALLCHEER?$AA@": "007d6688"
+   "??_C@_08MGD@ALLCHEER?$AA@": "007d6688",
+   "_?frame@?1??Event_Sequence@@YIEXZ@4HA": "007d6684",
+   "_?sequence@?1??Event_Sequence@@YIEXZ@4EA": "00855b9c"
   },
   "partial_ok": true,
   "holder": "codex2",
@@ -127546,7 +127552,7 @@
     "entry": "00639da0",
     "body": 682,
     "padding": 6,
-    "symbol": "?_Create_Group@@YIPAVFootClass@@PAVTeamTypeClass@@@Z",
+    "symbol": "?_Create_Group@@YIPAVFootClass@@PBVTeamTypeClass@@@Z",
     "main_symbol": "?_Create_Group@@YIPAVFootClass@@PAVTeamTypeClass@@@Z",
     "main_source": "src/recovered/reinf.cpp"
    },
