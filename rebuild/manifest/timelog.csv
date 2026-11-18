@@ -76,3 +76,5 @@ start_utc,end_utc,class,activity
 13:30,13:36,tooling,held non-worker units: ownrdraw and wonline blockers listed, none cheap (b_log_r12.csv)
 13:36,13:43,c,wdtprops written fresh (CampaignProperties, 22/22 rows) (b_log_r12.csv)
 13:43,13:46,tooling,catalog 332 units / 8,959 rows; whole-file exact (wf01)
+13:46,13:59,b,parked sweep in non-worker units: Start_Pass, JustLetGo, Reposition_Sidebar exact (class b), Zoom_Mode_Control (class c); Draw_Pulse 17 -> 9, Build_Wave_Shape 253 -> 94; campscor, Update_All, SidebarClass(NoInitClass), Start_Of_Move parked (b_log_r12.csv)
+13:59,14:03,tooling,catalog 332 units / 8,963 rows; whole-file exact (wf02)
