@@ -5,10 +5,6 @@
 **	One player defends (team 1) and starts with a construction yard on the first start
 **	waypoint; every other player attacks (team 2) from the waypoints the houses are given
 **	after it.
-**
-**	Lane R10 (rebuild), the function bodies written without adopted text and without the old
-**	tree's or any other project's body for them: from the executable's instructions. See
-**	rebuild/manifest/provenance.csv, class c.
 */
 
 #include "always.h"
