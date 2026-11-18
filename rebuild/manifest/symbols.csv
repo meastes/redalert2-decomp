@@ -2167,6 +2167,7 @@ symbol,address,evidence
 ?Is_Voxel_Loaded@TechnoClass@@UBE_NXZ,0x006C7480,slot +27c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot158@TechnoClass@@UAE_NXZ
 ?Is_Weapon_Equipped@TechnoClass@@UBE_NXZ,0x006CD670,slot +290 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot163@TechnoClass@@UAE_NXZ
 ?Is_Weapon_Valid@TechnoClass@@QBE_NPBUWeaponDataStruct@@@Z,0x006D8640,inferred: building rows 00451930 differ only at its sites
+?Join_Selected_Lobby@@YIH_N@Z,0x00744930,inferred: wonline rows 00741750 00741750 differ only at its sites
 ?JumpJet_To_Walk@FootClass@@UAE_NXZ,0x0041B480,slot +488 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b480@@QAE_NXZ
 ?Jump_To_Radar_Event@@YIXXZ,0x006F88F0,inferred: init rows 0051c640 differ only at its sites
 ?LastAdjacentZone@@3HA,0x00A6FC34,main: the accepted map.cpp rows name this global unknown_zone_a6fc34 (0x00A6FC34) (lane R5)
@@ -2687,6 +2688,7 @@ symbol,address,evidence
 ?Stop_Moving@DriveLocomotionClass@@UAGXXZ,0x0049FEF0,slot +4c of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Stop_Moving@DriveLocomotionClass@@UAGXXZ
 ?Stop_Moving@JumpjetLocomotionClass@@UAGXXZ,0x0052F960,slot +4c of ??_7JumpjetLocomotionClass@@6BILocomotion@@@ at 007a52a0; main row ?Stop_Moving@JumpjetLocomotionClass@@UAGXXZ
 ?Stop_Moving@LocomotionClass@@UAGXXZ,0x0053D540,slot +4c of ??_7LocomotionClass@@6BILocomotion@@@ at 007a32e8; main row ?Stop_Moving@LocomotionClass@@UAGXXZ
+?Store_User_Ping@@YIXPBDH@Z,0x0075B110,inferred: wonline rows 00741750 differ only at its sites
 ?Stride@BSurface@@UBEHXZ,0x004113C0,slot +78 of ??_7BSurface@@6B@ at 0079aef4; main row ?Stride@BSurface@@UAEHXZ
 ?Structure_Tab_Building@@YIPAVBuildingClass@@XZ,0x006F8A50,inferred: init rows 0051b030 differ only at its sites
 ?Stun@FootClass@@UAEXXZ,0x004C4C00,slot +34c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot210@FootClass@@UAEXXZ
@@ -2763,6 +2765,7 @@ symbol,address,evidence
 ?Who_Can_Build_Me@ObjectClass@@UBEPAVBuildingClass@@_N0@Z,0x005D4500,slot +17c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Who_Can_Build_Me@ObjectClass@@UAEPAVBuildingClass@@_N0@Z
 ?Who_Can_Build_Me@ObjectTypeClass@@UBEPAVBuildingClass@@_N00PAVHouseClass@@@Z,0x005D5FC0,slot +94 of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?Who_Can_Build_Me@ObjectTypeClass@@UBEPAVBuildingClass@@_N00PAVHouseClass@@@Z
 ?Will_Jump_Tracks@LocomotionClass@@UAGEXZ,0x004A65C0,slot +a8 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Will_Jump_Tracks@LocomotionClass@@UAG_NXZ
+?WolOptionsLocked@@3HA,0x00B2AC40,inferred: wonline rows 00741750 00741750 00741750 differ only at its sites
 ?Write@BufferIOFileClass@@UAEHPBXH@Z,0x0042F830,slot +34 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Write@BufferIOFileClass@@UAEJPBXJ@Z
 ?Write@CCFileClass@@UAEHPBXH@Z,0x00469030,slot +34 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Write@CCFileClass@@UAEJPBXJ@Z
 ?Write@RawFileClass@@UAEHPBXH@Z,0x00638E80,slot +34 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Write@RawFileClass@@UAEJPBXJ@Z
@@ -2793,11 +2796,13 @@ symbol,address,evidence
 ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A,0x00B29848,inferred: wonline rows 0073b8d0 0073b8d0 0073b8d0 0073b8d0 differ only at its sites
 ?g_BuddyStatusWidth@@3HA,0x00B26CB4,inferred: wonline rows 0073bca0 differ only at its sites
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
+?g_JoinLobbyNow@@3HA,0x00B2ABF0,inferred: wonline rows 00741750 differ only at its sites
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
 ?g_MessageOfTheDay@@3VWstring@@A,0x00B26954,inferred: wonline rows 0073a910 differ only at its sites
 ?g_PageTimer@@3V?$CDTimerClass@VSystemTimerClass@@@@A,0x00B292E8,inferred: wonline rows 0073bfc0 0073bfc0 0073bfc0 differ only at its sites
 ?g_PingQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29980,inferred: wonline rows 0073bcc0 0073bcc0 0073bcc0 differ only at its sites
 ?g_PingsPending@@3V?$ArrayList@VWstring@@@@A,0x00B29828,inferred: wonline rows 0073bd20 0073bd20 0073bd20 differ only at its sites
+?g_PlayerPings@@3PAHA,0x00B292AC,inferred: wonline rows 00741750 00741750 differ only at its sites
 ?g_SelectedBuddy@@3VWstring@@A,0x00B29CD4,inferred: wonline rows 0073b8a0 differ only at its sites
 ?g_UserLocaleLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29468,inferred: wonline rows 0073b3f0 0073b3f0 0073b3f0 differ only at its sites
 ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B26970,inferred: wonline rows 0073ac50 0073ac50 0073ac50 0073ac50 differ only at its sites

@@ -2251,8 +2251,6 @@ int g_PlayerPings[8];
 /// game-options acceptance state before refreshing the user list display.
 /// </summary>
 /// <param name="user">The user who left the channel.</param>
-void Handle_User_Leave(User & user); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 50 bytes differ (adopted text)
 void Handle_User_Leave(User & user)
 {
 	stricmp(g_NickName.get(), (char *)user.name);
@@ -2283,18 +2281,7 @@ void Handle_User_Leave(User & user)
 		memset(g_UserInfo, 0, sizeof(ChannelUserInfo) * 16);
 		g_UserList.clear();
 		g_IsChannelCreator = 0;
-		HWND wait_dlg = WS_Find_Dialog(0xC4);
-		if (wait_dlg) {
-			g_ActiveWaitFlags &= ~0x40;
-			if (g_ActiveWaitFlags == 0) {
-				WS_Destroy_Dialog(wait_dlg, 0);
-			}
-		}
-		HWND top = WS_Top_Window();
-		HWND control = GetDlgItem(top, 0x540);
-		if (control) {
-			SetFocus(control);
-		}
+		Close_Wait_Window(0x40);
 
 		++Session.Suspended;
 		Session.Options.ScenarioDescription[0] = 0;
@@ -2434,7 +2421,6 @@ void Handle_User_Leave(User & user)
 	}
 	Draw_Player_List(0, false);
 }
-#endif
 
 bool g_WOLInitialized;
 void __fastcall Free_Lobby_Entries(void);
