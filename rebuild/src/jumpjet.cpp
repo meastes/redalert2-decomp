@@ -36,7 +36,6 @@
 /// The unit starts out sitting on the ground with no destination, turning at the rate the
 /// rules call for.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 159 bytes differ (adopted text)
 JumpjetLocomotionClass::JumpjetLocomotionClass(void) :
 	BASECLASS(),
 	HeadToCoord(COORD_NONE),
@@ -49,9 +48,10 @@ JumpjetLocomotionClass::JumpjetLocomotionClass(void) :
 	CurrentWobble(0.0),
 	IsLanding(false)
 {
-
+	Facing.Set_Desired(DirType(DIR_E));
+	Facing.Set(DirType(DIR_E));
 }
-#endif
+
 
 
 /// <summary>
