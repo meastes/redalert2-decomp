@@ -59241,7 +59241,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00663df0",
    "00668540"
@@ -59740,7 +59740,11 @@
    "_RAD_45": "00ab6f78",
    "_RAD_60": "00ab6f40",
    "_RAD_90": "00ab6f10",
-   "_RECT_NONE": "00ab6f20"
+   "_RECT_NONE": "00ab6f20",
+   "?Stop@ScoreAnimClass@@UAEXXZ": "00668300",
+   "?Start@ScoreAnimClass@@UAEXXZ": "00668350",
+   "?Update@ScorePrintClass@@UAE_NPAVSurface@@@Z": "006680f0",
+   "?Update@ScoreTimeClass@@UAE_NPAVSurface@@@Z": "00667f90"
   },
   "partial_ok": true
  },
