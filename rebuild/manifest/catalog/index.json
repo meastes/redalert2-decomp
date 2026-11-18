@@ -2940,7 +2940,9 @@
     "rebuild-teleport",
     "population-4454",
     "rebuild-voxel",
-    "population-3512"
+    "population-3512",
+    "rebuild-unittype",
+    "population-4124"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3097,6 +3099,7 @@
     ["rebuild-tracker", 34],
     ["rebuild-trim", 1],
     ["rebuild-tube", 27],
+    ["rebuild-unittype", 36],
     ["rebuild-unvqtblc", 5],
     ["rebuild-utracker", 10],
     ["rebuild-vanim", 28],
@@ -3305,6 +3308,7 @@
     "population-4071": "6cbb8e02c78b323ac43b33b44fbceffb85d87c3362314b427c46fc3aff236244",
     "population-4088": "bcc44a05cb6de9e7168a2605ef35c1b6ba6706f23e38f82e3f61d05f7532331d",
     "population-4111": "48dbe53e6f503705e1706a74373f72fc2d9fdd454b4af5eb34903200440e2c07",
+    "population-4124": "e340052a42d112298263edf3d69cc42516fcb91b4985c9fb39e566cfd7e3d24e",
     "population-42": "d77583ea65c6e6fa450908f22a59f324eec5aad0efda07356a1f9f4e85d601a4",
     "population-4226": "43cd362ebee9f239da404b37080d20c20125aec69922449d75e60bb390171cbd",
     "population-4229": "c335ec37aeeb490d643b606bd62656380aced48d2fa9e0d98ca326668435107d",
@@ -3527,6 +3531,7 @@
     "rebuild-tracker": "c26cf760a6b02c639ed1fd26771c22729019973b0db7066a9ba8473c2d9b71a7",
     "rebuild-trim": "3270e2615864364fe82cc89f050013096065818e0b11384299aadb25279a61e1",
     "rebuild-tube": "e26f83259187242870e8de1c6ff87256e1b99a0de9c3306dff5c4837b529b5ff",
+    "rebuild-unittype": "866804697a0176b2ed4efac5888c0a6993bfa5a694a7c184b6fd8e9e7ded7432",
     "rebuild-unvqtblc": "f2520c63291686984af0e0714bd0d685e4a422ea8e0fc86f506a20e318b95483",
     "rebuild-utracker": "2b29d211f2cd41eeacd0aff43fd9957a9b04c2055fba6f2c66106e1d23f78767",
     "rebuild-vanim": "31fdddaf0d57a55d5dbccfb5f5c451a79b8726d6cba4491bd370c6bcde78a46e",
