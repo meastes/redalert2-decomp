@@ -13,7 +13,7 @@
 
 #include "always.h"
 
-#include "geozero.h"
+#include "rect.h"
 #include "geoconst1.h" // RA2: this module holds its own copy of the geometry constants
 #include "coord.h"
 #include "geoconst2.h" // RA2: as above; CELL_NONE
