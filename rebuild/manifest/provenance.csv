@@ -2903,6 +2903,10 @@ hsv,004fef50,_$E3,18,a,mischa85,yes,1.250,Adopted source conformed to single lan
 hsv,004fef70,?Adjust@HSVClass@@QAEXHABV1@@Z,134,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 hsv,004ff000,?Difference@HSVClass@@QBEHABV1@@Z,78,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 hsv,004ff050,??BHSVClass@@QBE?AVRGBClass@@XZ,277,a,mischa85,yes,1.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+hsv,004ff170,??8HSVClass@@QBE_NABV0@@Z,46,a,mischa85,edit,10,"lane R7: TibSun's HSVClass comparisons out of line in hsv.cpp, as the original calls them; calibration no"
+hsv,004ff1a0,??9HSVClass@@QBE_NABV0@@Z,64,a,mischa85,edit,10,"lane R7: TibSun's HSVClass comparisons out of line in hsv.cpp, as the original calls them; calibration no"
+hsv,004ff1e0,??8@YI_NAAVHSVClass@@ABV0@@Z,2,b,old tree,rematch,15,"lane R7: RA2's free HSVClass operators (the free == calls itself), from the instructions; a main hsv.cpp line naming 0x4FF1E0 was seen, so class b; calibration no"
+hsv,004ff1f0,??9@YI_NAAVHSVClass@@0@Z,11,b,old tree,rematch,15,"lane R7: RA2's free HSVClass operators (the free == calls itself), from the instructions; a main hsv.cpp line naming 0x4FF1E0 was seen, so class b; calibration no"
 ini,0050b8b0,_$E7,23,a,mischa85,yes,,released by lane R4 tooling
 ini,0050b8d0,??1INIClass@@UAE@XZ,200,a,mischa85,yes,,released by lane R4 tooling
 ini,0050b9a0,?Clear@INIClass@@QAE_NPBD0@Z,573,a,mischa85,yes,,released by lane R4 tooling
@@ -5134,6 +5138,54 @@ packet,00602e50,?Get_Field@PacketClass@@QAE_NPBDAAH@Z,75,a,mischa85,yes,0.154,Ad
 packet,00602ea0,?Get_Field@PacketClass@@QAE_NPBDPAD@Z,98,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
 packet,00602f10,?Get_Field@PacketClass@@QAE_NPBDAAI@Z,75,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
 packet,00602f60,?Get_Field@PacketClass@@QAE_NPBDPAXAAH@Z,111,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used
+palette,00602fd0,??0PaletteClass@@QAE@ABVRGBClass@@@Z,70,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603020,??0PaletteClass@@QAE@PAE@Z,48,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603050,??8PaletteClass@@QBE_NABV0@@Z,36,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603080,??4PaletteClass@@QAEAAV0@ABV0@@Z,26,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006030a0,?Adjust@PaletteClass@@QAEXH@Z,39,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006030d0,?Adjust@PaletteClass@@QAEXHABV1@@Z,65,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603120,?Partial_Adjust@PaletteClass@@QAEXHPAD@Z,54,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603160,?Partial_Adjust@PaletteClass@@QAEXHABV1@PAD@Z,75,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006031b0,?Closest_Color@PaletteClass@@QBEHABVRGBClass@@@Z,69,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603200,??0SchemeNode@@QAE@PBDPAV?$DynamicVectorClass@PAVColorScheme@@@@@Z,54,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603240,??1SchemeNode@@QAE@XZ,93,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006032a0,?Replace@SchemeNode@@QAEXPAV?$DynamicVectorClass@PAVColorScheme@@@@@Z,119,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603320,?Release@SchemeNode@@QAEXXZ,93,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603380,?Generate_Palette@@YIPAV?$DynamicVectorClass@PAVColorScheme@@@@PBD@Z,650,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603610,?SchemeHash@@YIHABVHashString@@@Z,40,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603640,?Next@SchemeListIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ,257,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603950,?SchemeLibrary_Free@@YIXXZ,268,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603a60,?SchemeLibrary_Add@@YIXPBDABVHSVClass@@@Z,430,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00603c10,?Scheme_List_Count@@YIHXZ,311,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00604d30,?Clear@?$DynamicVectorClass@VHSVClass@@@@UAEXXZ,42,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00604d60,?ID@?$DynamicVectorClass@VHSVClass@@@@UAEHPBVHSVClass@@@Z,35,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00604d90,?GetItem@?$VectorClass@VHSVClass@@@@UBE?AVHSVClass@@H@Z,37,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605020,??0?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAE@HHP6IHABVHashString@@@Z@Z,157,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006050c0,?Find@SchemeTable@@QAEPAPAVSchemeNode@@ABVHashString@@@Z,96,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605120,?Next@SchemeTable@@QAEPAVHashString@@PAUHashIterator@@@Z,128,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006051a0,??8?$VectorClass@VHSVClass@@@@UBE_NABV0@@Z,77,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006051f0,??0?$DynamicVectorClass@VHSVClass@@@@QAE@IPBVHSVClass@@@Z,148,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605290,?Resize@?$VectorClass@VHSVClass@@@@UAE_NHPBVHSVClass@@@Z,242,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605390,?Clear@?$VectorClass@VHSVClass@@@@UAEXXZ,39,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006053c0,?ID@?$VectorClass@VHSVClass@@@@UAEHABVHSVClass@@@Z,83,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605420,?ID@?$VectorClass@VHSVClass@@@@UAEHPBVHSVClass@@@Z,35,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605450,?Resize@?$DynamicVectorClass@VHSVClass@@@@UAE_NHPBVHSVClass@@@Z,248,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605550,?ID@?$DynamicVectorClass@VHSVClass@@@@UAEHABVHSVClass@@@Z,67,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605640,??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z,163,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006056f0,??_F?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAEXXZ,32,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605710,??_G?$VectorClass@VHSVClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605760,??_G?$DynamicVectorClass@VHSVClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006057b0,?Clear@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEXXZ,42,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006057e0,?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,36,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605810,?GetItem@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UBE?AU?$HashObject@VHashString@@PAVSchemeNode@@@@H@Z,50,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006058a0,?Resize@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,332,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,006059f0,?Clear@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEXXZ,39,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605a80,?ID@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,36,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605b60,?Resize@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,339,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605cc0,?Add@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE_NABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,107,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605d80,??0?$HashObject@VHashString@@PAVSchemeNode@@@@QAE@ABVHashString@@ABQAVSchemeNode@@@Z,31,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605da0,??0?$VectorClass@VHSVClass@@@@QAE@HPBVHSVClass@@@Z,136,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
+palette,00605e30,??_G?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z,73,a,mischa85,yes,,lane R7: unit extended over its object tail (main files 0x603950-0x605E80 under palette.cpp); calibration no
 parasite,00605f30,_$E2,40,a,mischa85,yes,,
 parasite,00605f60,_$E5,19,a,mischa85,yes,,
 parasite,00605f80,_$E8,19,a,mischa85,yes,,
