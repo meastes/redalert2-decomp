@@ -99165,7 +99165,8 @@
   "build_refused": {
    "source_sha256": "0c2ec8c930530a5e16e8fa3b5105f1cb41ebde6ca19d677cdefc06d77fae83d3",
    "reason": "Unsupported allocatable data section .rdata #61 in accepted.obj (['.rdata', '??_7JumpjetLocomotionClass@@6BILocomotion@@@']): +0c ?Link_To_Object@LocomotionClass@@UAGJPAX@Z bound 0053d010, original 00"
-  }
+  },
+  "holder": "codex1"
  },
  "abstype": {
   "symbol_overrides": {
