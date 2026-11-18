@@ -116398,7 +116398,8 @@
    "0070a330"
   ],
   "symbol_overrides": {
-   "00707f60": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z"
+   "00707f60": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
+   "006fdfb0": "_$E301"
   },
   "source": "rebuild/src/unit.cpp",
   "options": [
@@ -116677,7 +116678,7 @@
     "entry": "006fdfb0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E48",
+    "symbol": "_$E301",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/unit.cpp"
    },
