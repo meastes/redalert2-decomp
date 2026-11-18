@@ -4629,7 +4629,7 @@ static inline bool Unit_Type_Has_Dock(UnitTypeClass const * type, BuildingTypeCl
     return false;
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 4872 bytes differ (class-b carry)
+#ifdef RA2_NON_MATCHING // not exact: 2349 bytes differ (class-b carry)
 void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 {
 	/*
@@ -4689,7 +4689,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 		**	wait until radio contact can be established.
 		*/
 		if (!HasAnyLink()) {
-			TechnoClass *destination_techno=target->As_TechnoClass();
+			TechnoClass *destination_techno=Dynamic_Cast<TechnoClass *>(target);
             if(destination_techno && destination_techno->Fetch_RTTI()==1) {
                 QueueUpToEnter=Unit_As_Unit(target);
                 Assign_Archive_Target(0);target=0;
