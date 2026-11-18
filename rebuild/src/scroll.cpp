@@ -34,7 +34,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
-#include "rect.h"
+#include "rect.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "geometry.h"
 
 #include "scroll.h"
@@ -278,7 +278,7 @@ ActionType ScrollClass::What_Action(Cell const & cell, ObjectClass * object, boo
 
 		if (Map.IsPowerMode) {
 			action = ACTION_NO_TOGGLE_POWER;
-			if (object != NULL && object->Owner_HouseClass() != NULL && object->Owner_HouseClass()->Is_Player_Control() && object->RTTI == RTTI_BUILDING && object->CanBeSelected() && !object->Considered_Vehicle()) {
+			if (object != NULL && object->Owner_HouseClass() != NULL && object->Owner_HouseClass()->Is_Player_Control() && object->RTTI == RTTI_BUILDING && object->CanBeSelected() && !object->Considered_Vehicle()) { // RA2: CanBeSelected
 				BuildingTypeClass * bclass = ((BuildingClass *)object)->Class;
 				if (bclass->IsCanTogglePower && (bclass->Drain > 0 || bclass->IsPowered)) {
 					action = ACTION_TOGGLE_POWER;
@@ -397,7 +397,7 @@ void ScrollClass::Scroll_Edge(Point2D const & point)
 			int w = (CompositeSurface->Get_Width()+SidebarSurface->Get_Width()) - 1;
 			int h = CompositeSurface->Get_Height() - 1;
 
-		bool at_screen_edge = (y <= 0 || x <= 0 || x >= w || y >= h);
+		bool at_screen_edge = (y <= 0 || x <= 0 || x >= w || y >= h); // RA2: x <= 0
 
 			bool player_scrolled=false;
 
@@ -527,7 +527,7 @@ void ScrollClass::Scroll_AI(void)
 		Point2D mouse = MouseCursor->Get_Mouse_Point();
 		Point2D point = mouse - tacti;
 
-		if (Planning_Mouse_AI(point.X, point.Y)) {
+		if (Planning_Mouse_AI(point.X, point.Y)) { // RA2: planning mode takes the mouse
 			return;
 		}
 		if (IsMouseDown == true) {
@@ -601,7 +601,7 @@ void ScrollClass::Message_Handler(HWND hwnd, UINT & message, UINT & wParam, LONG
 		return;
 	}
 
-	if (IgnoreInput && message != WM_CAPTURECHANGED) {
+	if (IgnoreInput && message != WM_CAPTURECHANGED) { // RA2: no special dialog check
 		return;
 	}
 
@@ -620,7 +620,7 @@ void ScrollClass::Message_Handler(HWND hwnd, UINT & message, UINT & wParam, LONG
 			point.Y = pts.y - TacticalRect.Y;
 
 			if (Resolve_Point(point, cell, coord, object, fog, shadow)) {
-				if (!Planning_Left_Press(point.X, point.Y) && IsMouseDown == false) {
+				if (!Planning_Left_Press(point.X, point.Y) && IsMouseDown == false) { // RA2: planning mode first
 					Map.Mouse_Left_Up(cell, shadow, object, What_Action(cell, object, true));
 					Map.Mouse_Left_Press(point);
 					SetCapture(MainWindow);
@@ -635,7 +635,7 @@ void ScrollClass::Message_Handler(HWND hwnd, UINT & message, UINT & wParam, LONG
 			point.X = pts.x - TacticalRect.X;
 			point.Y = pts.y - TacticalRect.Y;
 
-			if (!Planning_Left_Release(point) && IsMouseDown) {
+			if (!Planning_Left_Release(point) && IsMouseDown) { // RA2: planning mode first
 				Resolve_Point(point, cell, coord, object, fog, shadow);
 				Map.Mouse_Left_Release(coord, cell, object, What_Action(cell, object, false));
 				IsMouseDown = false;
