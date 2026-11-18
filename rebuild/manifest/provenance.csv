@@ -4508,3 +4508,15 @@ startup,00691310,?Exit_Process@@YIXH@Z,6,a,mischa85,yes,0.250,Adopted source con
 startup,006913f0,?Clear@?$DynamicVectorClass@K@@UAEXXZ,42,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 startup,00691420,?ID@?$DynamicVectorClass@K@@UAEHPBK@Z,27,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 startup,00691440,?GetItem@?$VectorClass@K@@UBEKH@Z,13,a,mischa85,yes,0.250,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c040,?Spaces_To_Underscores@@YIXPAD@Z,34,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c120,?Wait_Callback_Thunk@@YI_NXZ,5,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c130,?User_To_IPX_Address@@YI?AVIPXAddressClass@@PBUUser@@@Z,113,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c1b0,?Set_Lobby_Music@@YIX_N@Z,119,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c2a0,?Open_Tournament_Page@@YIXXZ,12,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c3e0,?Is_Channel_Flag_11@@YI_NPBUChannel@@@Z,22,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c400,?Is_Channel_Flag_12@@YI_NPBUChannel@@@Z,22,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073c580,?ViewHTML@@YIXPBDH@Z,569,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073d070,?Parse_Channel_ExInfo@@YIXPADPAH1111PAVWstring@@@Z,217,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073f1c0,?Get_Locale_Name@@YI?AVWideWstring@@H@Z,132,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,0073f550,?Get_Mission_Description@@YI?AVWideWstring@@ABVWstring@@@Z,157,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+wonline,007416d0,?Compare_Users@@YIHPAUUser@@0@Z,113,a,mischa85,yes,0.833,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
