@@ -215,6 +215,45 @@ aircraft,0041b600,?Class_Of@AircraftClass@@UBEPBVObjectTypeClass@@XZ,7,a,mischa8
 aircraft,0041b610,??_GAircraftClass@@UAEPAXI@Z,30,a,mischa85,yes,,released by lane R4 tooling
 aircraft,0041b630,??0?$TPoint3D@H@@QAE@HHH@Z,25,a,mischa85,yes,,released by lane R4 tooling
 aircraft,0041b650,?CreateInstance@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@QAEJABU_GUID@@PAUIUnknown@@K@Z,136,a,mischa85,yes,,released by lane R4 tooling
+aitrig,0041c3d0,_$E2,23,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c3f0,_$E5,40,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c420,_$E8,19,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c440,_$E11,19,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c460,_$E14,19,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c480,_$E17,19,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c4a0,_$E20,19,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c4c0,_$E23,49,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c500,_$E26,33,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c530,_$E29,44,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c560,_$E32,39,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c590,_$E35,15,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c5a0,_$E38,18,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c5c0,??0AITriggerTypeClass@@QAE@PBD@Z,296,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c6f0,??1AITriggerTypeClass@@UAE@XZ,114,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c770,?GetClassID@AITriggerTypeClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c7b0,?Load@AITriggerTypeClass@@UAGJPAUIStream@@@Z,120,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c830,?Save@AITriggerTypeClass@@UAGJPAUIStream@@H@Z,29,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c850,?Compute_CRC@AITriggerTypeClass@@UBEXAAVCRCEngine@@@Z,316,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041c990,?Process@AITriggerTypeClass@@QAE_NPAVHouseClass@@0_N@Z,952,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041cd50,?Check_Enemy_Owns@AITriggerTypeClass@@AAE_NPAVHouseClass@@0@Z,408,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041cef0,?CivilianHouseOwns@AITriggerTypeClass@@ABE_NPAVHouseClass@@0@Z,508,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d0f0,?Check_House_Owns@AITriggerTypeClass@@AAE_NPAVHouseClass@@0@Z,408,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d290,?Check_Enemy_Yellow_Power@AITriggerTypeClass@@AAE_NPAVHouseClass@@0@Z,65,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d2e0,?Check_Enemy_Red_Power@AITriggerTypeClass@@AAE_NPAVHouseClass@@0@Z,65,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d330,?IronCurtainCharged@AITriggerTypeClass@@ABE_NPAVHouseClass@@0@Z,161,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d3e0,?ChronoSphereCharged@AITriggerTypeClass@@ABE_NPAVHouseClass@@0@Z,161,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d490,?Check_Enemy_Money@AITriggerTypeClass@@ABE_NPAVHouseClass@@0@Z,172,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d540,?Read_All@AITriggerTypeClass@@SIXABVCCINIClass@@W4INIScopeType@@@Z,424,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d6f0,?Write_All@AITriggerTypeClass@@SIXAAVCCINIClass@@W4INIScopeType@@@Z,229,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041d7e0,?Read_INI@AITriggerTypeClass@@UAE_NABVCCINIClass@@@Z,1397,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041dd60,?Write_INI@AITriggerTypeClass@@UBE_NAAVCCINIClass@@@Z,391,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041def0,?Find_Or_Make@AITriggerTypeClass@@SIPAV1@PBD@Z,131,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041df80,?Set_Condition_Object@AITriggerTypeClass@@QAEXPAVTechnoTypeClass@@@Z,13,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041df90,?Set_First_TeamType@AITriggerTypeClass@@QAEXPAVTeamTypeClass@@@Z,13,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041dfa0,?Set_Second_TeamType@AITriggerTypeClass@@QAEXPAVTeamTypeClass@@@Z,13,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041dfb0,?Record_Success@AITriggerTypeClass@@QAEXXZ,191,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041e070,?Record_Failure@AITriggerTypeClass@@QAEXXZ,187,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
+aitrig,0041e130,?Can_Reach_Enemy@AITriggerTypeClass@@ABE_NPAVTeamTypeClass@@PAVHouseClass@@1@Z,305,a,mischa85,yes,0.103,Standing bind: Removed unreferenced difficulty-name array; bodies unchanged; full initializer and auxiliary proofs; no calibration
 alphashp,0041e970,_$E2,23,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
 alphashp,0041e990,_$E5,40,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
 alphashp,0041e9c0,_$E8,19,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used
