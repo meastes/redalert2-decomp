@@ -77714,9 +77714,9 @@
    "__real@4@3ff8a3d70a0000000000": "007a5df0",
    "__real@8@3fdf8000000000000000": "007a5dd0",
    "__real@8@3ff883126e978d4fe000": "007a5f38",
-   "__real@8@3ffeb333333333333000": "007a5d70",
+   "__real@8@3ffeb333333333333000": "007a6000",
    "__real@8@4000a000000000000000": "007a5be0",
-   "__real@8@4002f000000000000000": "007a5ce8",
+   "__real@8@4002f000000000000000": "007a5398",
    "_$S270": "00a6fd40",
    "_Road_N_1Way": "007e0d08",
    "_Road_N_2Way": "007e0d14",
@@ -77743,11 +77743,13 @@
    "_Road_NW_2Way": "007e0f98",
    "_Road_NW_3Way": "007e0fd4",
    "_?RampHeights@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a64",
-   "_?RampShapes@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a78"
+   "_?RampShapes@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a78",
+   "_?_offset_chance@?4??Find_Dirt_Road_Tile@MapGeneratorClass@@SI_NW4FacingType@@ABVCell@@HAAW4IsometricTileType@@AAV4@AAH@Z@4NB": "007a5d70",
+   "_?_distance_scale@?CG@??Create_Tiberium@MapGeneratorClass@@QAEXXZ@4NB": "007a5ce8"
   },
   "partial_ok": true,
   "held_reason": "binding",
-  "held_note": "initializers exact, 201/217 (Build_North_Ramp exact; its statics fill the 60-byte hole). The .data matches the original through 0x7E0B93 (_theater_names added; TibSun's ConditionRed/YellowChances deleted, not in the image). Still open: 0x7E0B94, 20 bytes (five 100s) between _access_max and _urban_max that no code reads and no reference names; 0x7E0BE4, Read_RMG_INI's static section pointer (its draft has no row); the eight _Road_*_4Way tables (in place, 4 bytes each, too short for databind). Generate_Vegetation/Generate_Arctic_Vegetation differ only in their 0.7 (0x7A6000) where Find_Dirt_Road_Tile binds the literal to 0x7A5D70",
+  "held_note": "initializers exact, 203/217 (Generate_Vegetation and Generate_Arctic_Vegetation exact: the literal 0.7 is the pool copy at 0x7A6000 and the literal 15.0 the copy kept from an earlier object at 0x7A5398, while Find_Dirt_Road_Tile (0x7A5D70) and Create_Tiberium (0x7A5CE8) read named function constants among the statics; Seed_River draft likewise 0x7A5CB0). The .data matches the original through 0x7E0B93. Still open: 0x7E0B94, 20 bytes (five 100s) between _access_max and _urban_max that no code reads and no reference names; 0x7E0BE4, Read_RMG_INI static section pointer (its draft has no row); the eight _Road_*_4Way tables (in place, 4 bytes each, too short for databind)",
   "held_manual": true
  },
  "building": {
