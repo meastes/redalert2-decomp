@@ -36,19 +36,19 @@ The percentage this tree reproduces is mostly adopted work (class a). Read it to
 below.
 
 <!-- numbers: updated at each gated landing -->
-**At the last gated landing (2026-11-18 02:25Z):** 228 units, 5,399 functions exact; 20.80% of `.text`
-built from source, 23.62% reproduced with the linked library and assembled bytes.
+**At the last gated landing (2026-11-18 02:46Z):** 228 units, 5,401 functions exact; 20.84% of `.text`
+built from source, 23.66% reproduced with the linked library and assembled bytes.
 
 | Class | Functions | Bytes |
 | --- | ---: | ---: |
-| a, adopted | 4,637 | 686,364 |
-| b, reshaped from main | 8 | 11,120 |
+| a, adopted | 4,638 | 686,684 |
+| b, reshaped from main | 9 | 12,368 |
 | c, fresh | 81 | 8,576 |
 | Windows workers (mostly adopted) | 673 | 78,144 |
 
 Structure: 0 duplicate class definitions, 0 stray externs in landed sources (11 in held units), 4 address-suffixed names
-(budgeted: an increase fails the gate), 155 units held, 711 functions not yet exact (437,785 bytes; 114 functions of
-1 KB or more, 352,770 bytes).
+(budgeted: an increase fails the gate), 155 units held, 709 functions not yet exact (436,231 bytes; 113 functions of
+1 KB or more, 351,522 bytes).
 
 "Not yet exact" (parked) counts the functions that are not exact inside processed units: units whose
 current text has a check here. Units with no text yet, or a worker's unit not merged, are not counted.

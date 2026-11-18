@@ -733,6 +733,7 @@ symbol,address,evidence
 ?Exit_Coord@ObjectClass@@UBE?AVCoord@@H@Z,0x0041B2A0,slot +b4 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot44@ObjectClass@@UAE?AUCoordStruct@@H@Z
 ?Exit_Object@ObjectClass@@UAEHPAVTechnoClass@@@Z,0x005D2C70,slot +fc of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Exit_Object@ObjectClass@@UAEHPAVTechnoClass@@@Z
 ?Exit_Object@TechnoClass@@UAEHPAV1@@Z,0x006D4880,slot +fc of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_6d4880@@QAEII@Z
+?Explosion_Damage@@YIHABVCoord@@HPAVTechnoClass@@PBVWarheadTypeClass@@_N@Z,0x0047E2C0,inferred: combat rows 0047f6e0 differ only at its sites
 ?Extract_Gadget@GadgetClass@@UAEPAVControlClass@@I@Z,0x004CF560,slot +34 of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Extract_Gadget@GadgetClass@@UAEPAVControlClass@@I@Z
 ?Fall_From_Height@ObjectClass@@UAEXXZ,0x005D2AC0,slot +e8 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Fall_From_Height@ObjectClass@@UAEXXZ
 ?Fetch_Heap_ID@AbstractClass@@UBEHXZ,0x00410250,slot +44 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Fetch_Heap_ID@AbstractClass@@UBEHXZ
