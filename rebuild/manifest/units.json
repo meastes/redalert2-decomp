@@ -32294,7 +32294,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0069b680",
    "0069c3b0"
@@ -49525,7 +49525,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00509930",
    "0050b480"
@@ -50005,7 +50005,26 @@
    "_RAD_45": "00a41190",
    "_RAD_60": "00a41160",
    "_RAD_90": "00a41138",
-   "_RECT_NONE": "00a41140"
+   "_RECT_NONE": "00a41140",
+   "??_C@_05IDME@Tread?$AA@": "007db0d0",
+   "??_C@_04EJHM@Swim?$AA@": "007db0c8",
+   "??_C@_08PMKB@WetIdle1?$AA@": "007db0bc",
+   "??_C@_08DBI@WetIdle2?$AA@": "007db0b0",
+   "??_C@_07LDCI@WetDie1?$AA@": "007db0a8",
+   "??_C@_07EMJB@WetDie2?$AA@": "007db0a0",
+   "??_C@_09HKDL@WetAttack?$AA@": "007db094",
+   "??_C@_03FJKL@Fly?$AA@": "007d1ac0",
+   "??_C@_06CLGN@Tumble?$AA@": "007db08c",
+   "??_C@_07POCO@FireFly?$AA@": "007db084",
+   "??_C@_08KGJK@Deployed?$AA@": "007db070",
+   "??_C@_0N@OLEG@DeployedFire?$AA@": "007db060",
+   "??_C@_0N@BJJD@DeployedIdle?$AA@": "007db050",
+   "??_C@_08BNOI@Undeploy?$AA@": "007db044",
+   "??_C@_08MIA@Paradrop?$AA@": "007db030",
+   "??_C@_0O@GG@AirDeathStart?$AA@": "007db020",
+   "??_C@_0BA@IJHO@AirDeathFalling?$AA@": "007db010",
+   "??_C@_0P@OHOK@AirDeathFinish?$AA@": "007db000",
+   "??_C@_05LPLJ@Panic?$AA@": "007daff8"
   },
   "partial_ok": true,
   "build_refused": {
@@ -61846,7 +61865,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00659240",
    "0065b2c0"
@@ -120171,7 +120190,7 @@
   "status": "catalogued",
   "range": [
    "00543fe0",
-   "0056a9f0"
+   "0056aa70"
   ],
   "mischa85": "tibsun: functions compiled from src/map.cpp, without gaps; matched except ?Set_Map_Dimensions@MapClass@@UAEXABV?$TRect@H@@_NH1@Z and ?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Zone_Reset@MapClass@@QAEHXZ and ?Zone_Span@MapClass@@QAEHPAUCellZoneStruct@@HAAH@Z and ?Compute_Zone_Connections@MapClass@@QAEXXZ and ?Repair_Train_Bridge@MapClass@@QAEXABVCell@@@Z and ?Damage_Train_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Repair_Bridge@MapClass@@QAEXABVCell@@@Z and ?Destroy_Bridge2_Near@MapClass@@QAEXABVCell@@@Z and ?Destroy_Low_Bridge_Near@MapClass@@QAEXABVCell@@@Z and ?Damage_High_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Pick_Random_Tile_Variant@MapClass@@QAE_NW4IsometricTileType@@HHHAA_N_N@Z and ?Damage_Low_Bridge_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge_NS@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_NS@MapClass@@AAE_NABVCell@@@Z and ?Collapse_Cliff@MapClass@@QAEXPAVCellClass@@@Z and ?Subzone_Span@MapClass@@QAEHPAUCellSubzoneStruct@@HHABV?$TRect@H@@ABVCell@@@Z and ?Register_Zone_Connection_Entries@MapClass@@QAEXPAUZoneConnectionClass@@H@Z and ?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z and ?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z and ?Unregister_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Register_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z and ?Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z; one placed by the gap; ?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z and ?Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z and ?Collapse_Cliff@MapClass@@QAEXPAVCellClass@@@Z and ?Compute_Zone_Connections@MapClass@@QAEXXZ and ?Damage_High_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_NS@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge_NS@MapClass@@AAE_NABVCell@@@Z and ?Damage_Train_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Destroy_Bridge2_Near@MapClass@@QAEXABVCell@@@Z and ?Destroy_Low_Bridge_Near@MapClass@@QAEXABVCell@@@Z and ?Pick_Random_Tile_Variant@MapClass@@QAE_NW4IsometricTileType@@HHHAA_N_N@Z and ?Register_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Register_Zone_Connection_Entries@MapClass@@QAEXPAUZoneConnectionClass@@H@Z and ?Repair_Bridge@MapClass@@QAEXABVCell@@@Z and ?Repair_Train_Bridge@MapClass@@QAEXABVCell@@@Z and ?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Set_Map_Dimensions@MapClass@@UAEXABV?$TRect@H@@_NH1@Z and ?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Unregister_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z and ?Zone_Reset@MapClass@@QAEHXZ and ?Zone_Span@MapClass@@QAEHPAUCellZoneStruct@@HAAH@Z placed at their function starts; ??4SubzoneTrackingStruct@@QAEAAU0@ABU0@@Z not placed; ?Validate@MapClass@@QAEHXZ not placed; ?Deform_Terrain@MapClass@@QAE_NABVCell@@_N@Z not placed; ?Terrain_Deformation_AI@MapClass@@QAEXXZ not placed; ?Smoothen_Ice@MapClass@@QAEXABVCell@@_N@Z not placed; ?Smoothen_Full_Ice@MapClass@@QAEXABVCell@@_N@Z not placed; ?Smoothen_Ice_Shore@MapClass@@QAEXABVCell@@@Z not placed; ?Smoothen_Ice_Edge@MapClass@@QAEXABVCell@@@Z not placed; ?Crack_Ice@MapClass@@QAE_NPAVCellClass@@PAVFootClass@@@Z not placed; ?Is_Tile_Water_Ice@MapClass@@SI_NW4IsometricTileType@@@Z not placed; ?Break_Ice@MapClass@@QAE_NPAVCellClass@@PAVFootClass@@@Z not placed; ?Ice_Growth_AI@MapClass@@QAE_NXZ not placed; ?Ice_Solidification_AI@MapClass@@QAEXXZ not placed; ?Reset_Subzone@MapClass@@QAEXH@Z not placed; ?Recalc_Ice_Cells@MapClass@@QAEXXZ not placed; ??0MapClass@@QAE@XZ not placed; _$E2 not placed; _$E213 not placed; _$E212 not placed; _$E216 not placed; _$E215 not placed; _$E221 not placed; _$E219 not placed; _$E224 not placed; _$E248 not placed; inline ?Validate@MapClass@@QAEHXZ at 0x0054E8C0",
   "main_options": [
@@ -122054,6 +122073,30 @@
     "padding": 2,
     "symbol": "??_GMapClass@@UAEPAXI@Z",
     "main_symbol": "??_GMapClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a9f0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "??4AbstractClass@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "??4AbstractClass@@QAEAAV0@ABV0@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056aa20",
+    "body": 23,
+    "padding": 9,
+    "symbol": "??Y?$TPoint2D@F@@QAEABV0@ABV0@@Z",
+    "main_symbol": "??Y?$TPoint2D@F@@QAEABV0@ABV0@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056aa40",
+    "body": 41,
+    "padding": 7,
+    "symbol": "??G?$TPoint2D@F@@QBE?BV0@ABV0@@Z",
+    "main_symbol": "??G?$TPoint2D@F@@QBE?BV0@ABV0@@Z",
     "main_source": "src/recovered/map.cpp"
    }
   ],
