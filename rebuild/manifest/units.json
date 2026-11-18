@@ -105168,5 +105168,71 @@
     "note": "Exact draft guarded pending Process_Mouse_Unthreaded declaration without extra RECT_NONE initializer; excluded, no credit; full source in parked-audio-closed"
    }
   ]
+ },
+ "vqalib_buffer_": {
+  "core": [
+   "007768a0",
+   "00777850"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/vqalib_buffer_.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "007768a0",
+   "00777850"
+  ],
+  "mischa85": "source: functions compiled from src/vqalib_buffer_.cpp, matched, without gaps",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "007768a0",
+    "body": 2274,
+    "padding": 14,
+    "symbol": "?AllocBuffers@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?AllocBuffers@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_buffer_.cpp"
+   },
+   {
+    "entry": "00777190",
+    "body": 1309,
+    "padding": 3,
+    "symbol": "?FreeBuffers@@YIXPAU_VQAHandleP@@@Z",
+    "main_symbol": "?FreeBuffers@@YIXPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_buffer_.cpp"
+   },
+   {
+    "entry": "007776b0",
+    "body": 300,
+    "padding": 4,
+    "symbol": "?VQA_Configure_Buffer@@YIJPAU_VQAHandleP@@@Z",
+    "main_symbol": "?VQA_Configure_Buffer@@YIJPAUVQAHandleP@@@Z",
+    "main_source": "src/recovered/vqalib_buffer_.cpp"
+   },
+   {
+    "entry": "007777e0",
+    "body": 100,
+    "padding": 12,
+    "symbol": "?VQA_Memory_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z",
+    "main_symbol": "?VQA_Memory_Handler@@YAHPAUVQAHandle@@HHH@Z",
+    "main_source": "src/recovered/vqalib_buffer_.cpp"
+   }
+  ],
+  "references": {}
  }
 }
