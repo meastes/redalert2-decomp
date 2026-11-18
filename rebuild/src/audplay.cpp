@@ -21,6 +21,7 @@
 #include "auddev.h"
 #include "conquer.h"
 #include "dbgprint.h"
+#include "globals.h"
 
 #define AS_PLAYING 0x01
 #define AS_PAUSED 0x02
@@ -74,7 +75,6 @@ struct StreamThread
 
 
 
-extern bool IsReadingAudioFile; // RA2: set while the streamer reads from a file
 
 static DWORD WINAPI streamerThread(void * data);
 static int __fastcall streamNextFrame(AudioChannel * channel);
