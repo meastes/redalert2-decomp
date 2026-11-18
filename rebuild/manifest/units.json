@@ -58571,7 +58571,10 @@
    "005d57f0",
    "005d7ff0"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "005d5790": "_$E85",
+   "005d5df0": "_$E91"
+  },
   "source": "rebuild/src/objtype.cpp",
   "options": [
    "/O2",
@@ -58713,7 +58716,7 @@
     "entry": "005d5790",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E51",
+    "symbol": "_$E85",
     "main_symbol": "_$E51",
     "main_source": "src/recovered/objtype.cpp"
    },
@@ -58801,7 +58804,7 @@
     "entry": "005d5df0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E57",
+    "symbol": "_$E91",
     "main_symbol": "_$E57",
     "main_source": "src/recovered/objtype.cpp"
    },
@@ -58993,9 +58996,11 @@
    "_RAD_45": "00a72fb8",
    "_RAD_60": "00a72f70",
    "_RAD_90": "00a72f48",
-   "_RECT_NONE": "00a72f50"
+   "_RECT_NONE": "00a72f50",
+   "_$S86": "00a72fd9"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "holder": "codex1"
  },
  "object": {
   "core": [
