@@ -117557,5 +117557,297 @@
    }
   ],
   "note": "Source extern declarations and RA2_GEOMETRY_H switch omitted; use existing headers with rect then geometry original initializer order13. Missing API callers and Draw helpers guarded; bounds unchanged."
+ },
+ "skirmish": {
+  "core": [
+   "006827f0",
+   "006846c0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/skirmish.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00682600",
+   "006846c0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/skirmish.cpp, without gaps; matched except ?Skirmish_On_WM_COMMAND@@YIXPAUHWND__@@H0H@Z",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00682600",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682620",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682650",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682670",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682690",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006826b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006826d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006826f0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682730",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682760",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682790",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006827c0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006827d0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006827f0",
+    "body": 85,
+    "padding": 11,
+    "symbol": "?Skirmish_Player_Combo_ID@@YIHH@Z",
+    "main_symbol": "?Skirmish_Player_Combo_ID@@YIHH@Z",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682850",
+    "body": 92,
+    "padding": 4,
+    "symbol": "?Skirmish_Player_Index@@YIHH@Z",
+    "main_symbol": "?Skirmish_Player_Index@@YIHH@Z",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006828b0",
+    "body": 114,
+    "padding": 14,
+    "symbol": "?Skirmish_Player_Type_Name@@YIPBGH@Z",
+    "main_symbol": "?Skirmish_Player_Type_Name@@YIPBGH@Z",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "00682930",
+    "body": 187,
+    "padding": 5,
+    "symbol": "?Skirmish_Has_Computer_After@@YI_NH@Z",
+    "main_symbol": "?Skirmish_Has_Computer_After@@YI_NH@Z",
+    "main_source": "src/recovered/skirmish.cpp"
+   },
+   {
+    "entry": "006829f0",
+    "body": 3264,
+    "padding": 0,
+    "symbol": "?Skirmish_On_WM_COMMAND@@YIXPAUHWND__@@H0H@Z",
+    "main_symbol": "?Skirmish_Command@@YIXPAUHWND__@@H0H@Z",
+    "main_source": "src/recovered/skirmish/Skirmish_Command.cpp"
+   },
+   {
+    "entry": "006836b0",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Skirmish_Is_Computer@@YIHPAUHWND__@@H@Z",
+    "main_symbol": "?Skirmish_Is_Computer@@YIHPAUHWND__@@H@Z",
+    "main_source": "src/recovered/skirmish/Skirmish_Is_Computer.cpp"
+   },
+   {
+    "entry": "006836f0",
+    "body": 556,
+    "padding": 4,
+    "symbol": "?Skirmish_Show_Players@@YIXPAUHWND__@@HH@Z",
+    "main_symbol": "?Skirmish_Show_Players@@YIXPAUHWND__@@HH@Z",
+    "main_source": "src/recovered/skirmish/Skirmish_Show_Players.cpp"
+   },
+   {
+    "entry": "00683920",
+    "body": 712,
+    "padding": 8,
+    "symbol": "?Skirmish_Hide_Players@@YIXPAUHWND__@@H@Z",
+    "main_symbol": "?Skirmish_Hide_Players@@YIXPAUHWND__@@H@Z",
+    "main_source": "src/recovered/skirmish/Skirmish_Hide_Players.cpp"
+   },
+   {
+    "entry": "00683bf0",
+    "body": 279,
+    "padding": 9,
+    "symbol": "?Skirmish_Mode_Dialog@@YI_NXZ",
+    "main_symbol": "?Skirmish_Dialog@@YI_NXZ",
+    "main_source": "src/recovered/skirmish/Skirmish_Dialog.cpp"
+   },
+   {
+    "entry": "00683d10",
+    "body": 678,
+    "padding": 10,
+    "symbol": "?Skirmish_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Skirmish_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/skirmish/Skirmish_Dialog_Proc.cpp"
+   },
+   {
+    "entry": "00683fc0",
+    "body": 1792,
+    "padding": 0,
+    "symbol": "?Skirmish_On_WM_INITDIALOG@@YIHPAUHWND__@@IJ@Z",
+    "main_symbol": "?Skirmish_Message_497@@YIHPAUHWND__@@IJ@Z",
+    "main_source": "src/recovered/unowned/Skirmish_Message_497.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00abcde8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00abcdd0",
+   "_CELL_LEPTON_DIAG": "00abcda8",
+   "_CELL_NONE": "00abcda0",
+   "_CELL_SLOPE_ANGLE": "00abcdb8",
+   "_COORD_NONE": "00abcdc0",
+   "_ISO_TILE_SIZE": "007ab4e8",
+   "_LEPTONS_PER_PIXEL": "00abcdf0",
+   "_LEVEL_LEPTON_H": "00abcdf8",
+   "_ONE_RAD": "007ab4f0",
+   "_PIXELS_PER_LEPTON": "00abcde0",
+   "_RAD_45": "00abcdd8",
+   "_RAD_60": "00abcdb0",
+   "_RAD_90": "00abcd88",
+   "_RECT_NONE": "00abcd90"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "006829f0",
+    "symbol": "?Skirmish_On_WM_COMMAND@@YIXPAUHWND__@@H0H@Z",
+    "body": 3264,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; draft guarded, no credit"
+   },
+   {
+    "entry": "006836f0",
+    "symbol": "?Skirmish_Show_Players@@YIXPAUHWND__@@HH@Z",
+    "body": 556,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; draft guarded, no credit"
+   },
+   {
+    "entry": "00683920",
+    "symbol": "?Skirmish_Hide_Players@@YIXPAUHWND__@@H@Z",
+    "body": 712,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; draft guarded, no credit"
+   },
+   {
+    "entry": "00683d10",
+    "symbol": "?Skirmish_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "body": 678,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; draft guarded, no credit"
+   },
+   {
+    "entry": "00683fc0",
+    "symbol": "?Skirmish_On_WM_INITDIALOG@@YIHPAUHWND__@@IJ@Z",
+    "body": 1792,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; draft guarded, no credit"
+   }
+  ],
+  "note": "Missing landed netshare shared API declarations and ToolTipTextRequest layout; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }
