@@ -135770,5 +135770,219 @@
    "?OnGameStart@Megawealth@@UAE_NXZ": "005aa770",
    "?IsTeamIncluded@MultiplayerObserverTeam@@UAE_NH@Z": "005aa800"
   }
+ },
+ "mpunholyalliance": {
+  "core": [
+   "005ac140",
+   "005ac540"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/mpunholyalliance.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "005ac140",
+   "005ac540"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "005ac140",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac170",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac190",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac1b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac1d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac1f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac210",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac250",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac280",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac2b0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac2e0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac2f0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac310",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac330",
+    "body": 52,
+    "padding": 12,
+    "symbol": "??0UnholyAlliance@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z",
+    "main_symbol": "??0UnholyAlliance@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac370",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??1UnholyAlliance@@UAE@XZ",
+    "main_symbol": "??1UnholyAlliance@@UAE@XZ",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac380",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AssignTeams@UnholyAlliance@@UAE_NXZ",
+    "main_symbol": "?AssignTeams@UnholyAlliance@@UAE_NXZ",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac390",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?CheckStartConditions@UnholyAlliance@@UAE_NPAVWideWstring@@@Z",
+    "main_symbol": "?CheckStartConditions@@YGII@Z",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac3c0",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?AssignTeamsAtStart@UnholyAlliance@@UAE_NXZ",
+    "main_symbol": "?AssignTeamsAtStart@UnholyAlliance@@UAE_NXZ",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac3d0",
+    "body": 307,
+    "padding": 13,
+    "symbol": "?SpawnBaseUnits@UnholyAlliance@@UAE_NPAVHouseClass@@I@Z",
+    "main_symbol": "?SpawnBaseUnits@UnholyAlliance@@UAE_NPAVHouseClass@@PAH@Z",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   },
+   {
+    "entry": "005ac510",
+    "body": 36,
+    "padding": 12,
+    "symbol": "??_GUnholyAlliance@@UAEPAXI@Z",
+    "main_symbol": "??_GUnholyAlliance@@UAEPAXI@Z",
+    "main_source": "src/recovered/mpunholyalliance.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00a717e8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a717d0",
+   "_CELL_LEPTON_DIAG": "00a717a8",
+   "_CELL_NONE": "00a717a0",
+   "_CELL_SLOPE_ANGLE": "00a717b8",
+   "_COORD_NONE": "00a717c0",
+   "_ISO_TILE_SIZE": "007a6c70",
+   "_LEPTONS_PER_PIXEL": "00a717f0",
+   "_LEVEL_LEPTON_H": "00a717f8",
+   "_ONE_RAD": "007a6c78",
+   "_PIXELS_PER_LEPTON": "00a717e0",
+   "_RAD_45": "00a717d8",
+   "_RAD_60": "00a717b0",
+   "_RAD_90": "00a71788",
+   "_RECT_NONE": "00a71790",
+   "?AssignTeams@UnholyAlliance@@UAE_NXZ": "005ac380",
+   "?CheckStartConditions@UnholyAlliance@@UAE_NPAVWideWstring@@@Z": "005ac390",
+   "?AssignTeamsAtStart@UnholyAlliance@@UAE_NXZ": "005ac3c0",
+   "?SpawnBaseUnits@UnholyAlliance@@UAE_NPAVHouseClass@@I@Z": "005ac3d0"
+  }
  }
 }

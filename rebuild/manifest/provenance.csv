@@ -4748,6 +4748,26 @@ mpscore,005aadd0,?MP_Score_Sort@@YIXXZ,62,a,mischa85,yes,,
 mpscore,005aae10,?MP_Score_Compare@@YAHPBX0@Z,40,a,mischa85,yes,,
 mpscore,005aae40,?MP_Score_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,1392,a,mischa85,yes,,
 mpu,005abf20,?Get_CPU_Rate@@YIIAAI@Z,49,a,mischa85,edit,3.000,Address-suffixed names 0; calibration not used
+mpunholyalliance,005ac140,_$E2,40,a,mischa85,yes,,
+mpunholyalliance,005ac170,_$E5,19,a,mischa85,yes,,
+mpunholyalliance,005ac190,_$E8,19,a,mischa85,yes,,
+mpunholyalliance,005ac1b0,_$E11,19,a,mischa85,yes,,
+mpunholyalliance,005ac1d0,_$E14,19,a,mischa85,yes,,
+mpunholyalliance,005ac1f0,_$E17,19,a,mischa85,yes,,
+mpunholyalliance,005ac210,_$E20,49,a,mischa85,yes,,
+mpunholyalliance,005ac250,_$E23,33,a,mischa85,yes,,
+mpunholyalliance,005ac280,_$E26,44,a,mischa85,yes,,
+mpunholyalliance,005ac2b0,_$E29,39,a,mischa85,yes,,
+mpunholyalliance,005ac2e0,_$E32,15,a,mischa85,yes,,
+mpunholyalliance,005ac2f0,_$E35,18,a,mischa85,yes,,
+mpunholyalliance,005ac310,_$E38,23,a,mischa85,yes,,
+mpunholyalliance,005ac330,??0UnholyAlliance@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z,52,c,seed,yes,3,constructor
+mpunholyalliance,005ac370,??1UnholyAlliance@@UAE@XZ,11,c,seed,yes,1,destructor
+mpunholyalliance,005ac380,?AssignTeams@UnholyAlliance@@UAE_NXZ,8,c,seed,yes,1,bases-on
+mpunholyalliance,005ac390,?CheckStartConditions@UnholyAlliance@@UAE_NPAVWideWstring@@@Z,36,c,seed,edit,3,logical-and-result
+mpunholyalliance,005ac3c0,?AssignTeamsAtStart@UnholyAlliance@@UAE_NXZ,8,c,seed,yes,1,bases-on
+mpunholyalliance,005ac3d0,?SpawnBaseUnits@UnholyAlliance@@UAE_NPAVHouseClass@@I@Z,307,c,seed,edit,12,then-first-failure-blocks
+mpunholyalliance,005ac510,??_GUnholyAlliance@@UAEPAXI@Z,36,c,seed,yes,0,deleting-destructor
 msanim,005ac540,_$E2,23,a,mischa85,edit,,lane R8
 msanim,005ac560,?Create_Drawer@@YIPAVConvertClass@@ABVWstring@@@Z,292,a,mischa85,edit,,lane R8
 msanim,005ac690,??1MSAnim@@UAE@XZ,7,a,mischa85,edit,,lane R8
