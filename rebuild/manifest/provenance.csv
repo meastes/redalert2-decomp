@@ -3756,6 +3756,10 @@ vqalib_audio,007764c0,?VQA_StopAudio@@YIXPAU_VQAHandleP@@@Z,32,a,mischa85,yes,0.
 vqalib_audio,007764e0,?CopyAudio@@YIJPAU_VQAHandleP@@@Z,406,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
 vqalib_audio,00776680,?VQA_AudioFillCallback@@YAJPAU_VQAHandleP@@@Z,330,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
 vqalib_audio,007767d0,?VQA_AudioDoneCallback@@YAJPAU_VQAHandleP@@K@Z,197,a,mischa85,yes,0.250,Address-suffixed names 0; calibration not used
+vqalib_buffer_,007768a0,?AllocBuffers@@YIJPAU_VQAHandleP@@@Z,2274,a,mischa85,edit,1.500,Address-suffixed names 0; calibration not used
+vqalib_buffer_,00777190,?FreeBuffers@@YIXPAU_VQAHandleP@@@Z,1309,a,mischa85,edit,1.500,Address-suffixed names 0; calibration not used
+vqalib_buffer_,007776b0,?VQA_Configure_Buffer@@YIJPAU_VQAHandleP@@@Z,300,a,mischa85,edit,1.500,Address-suffixed names 0; calibration not used
+vqalib_buffer_,007777e0,?VQA_Memory_Handler@@YAJPAU_VQAHandle@@JPAXJ@Z,100,a,mischa85,edit,1.500,Address-suffixed names 0; calibration not used
 vqalib_drawer,00777870,?VQA_ResetLastFrameNum@@YIJPAU_VQAHandle@@@Z,10,c,seed,yes,0.417,Address-suffixed names 0; calibration not used
 vqalib_drawer,00777880,?VQA_Configure_Drawer@@YIJPAU_VQAHandleP@@@Z,447,c,seed,rematch,0.417,Address-suffixed names 0; calibration not used
 vqalib_drawer,00777a40,?VQA_DispatchFrameChunks@@YIXPAU_VQAHandleP@@J@Z,269,c,seed,rematch,0.417,Address-suffixed names 0; calibration not used
@@ -4146,3 +4150,4 @@ zbuffer,00776160,?Fill@ZBuffer@@QAE_NG@Z,57,a,mischa85,yes,,
 zbuffer,007761a0,?Fill@ZBuffer@@QAE_NGV?$TRect@H@@@Z,27,a,mischa85,yes,,
 zbuffer,007761c0,?Update@ZBuffer@@QAEXV?$TRect@H@@@Z,371,a,mischa85,yes,,
 zbuffer,00776340,?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z,52,a,mischa85,yes,,
+teleport,006dff00,?Clear_Arrival@TeleportLocomotionClass@@QAE_NVCoord@@_N@Z,1325,a,mischa85,edit,5,Explicit coordinate value from landed Get_Coord passed to occupancy APIs; no new headers or address-suffixed names; calibration not used
