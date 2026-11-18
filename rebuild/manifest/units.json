@@ -118784,5 +118784,314 @@
    }
   ],
   "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged. Four additional unbound free helpers with template signatures guarded after standard guard.py skipped their names; no exact row lost; total14 unbound helper guards. No acceptance tools changed. TypeSelectKeyTime is the reference timeGetTime timestamp at00ac1340; binding matches main frozen module reference unknown_time_ac1340. Single real timestamp definition, no alias or synthesized constant. Four additional unbound free helpers with template signatures guarded after standard guard.py skipped their names; no exact row lost; total14 unbound helper guards. No acceptance tools changed."
+ },
+ "startup": {
+  "core": [
+   "0068dbc0",
+   "006913f0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/startup.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0068d950",
+   "00691450"
+  ],
+  "mischa85": "tibsun: functions compiled from src/startup.cpp, without gaps; matched except ?Prog_End@@YAXXZ and _WinMain@16; ?Prog_End@@YAXXZ and _WinMain@16 placed at their function starts",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0068d950",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068d970",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068d9a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068d9c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068d9e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068da00",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068da20",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068da40",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068da80",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068dab0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068dae0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068db10",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068db20",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068db40",
+    "body": 61,
+    "padding": 3,
+    "symbol": "_$E326",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068db80",
+    "body": 59,
+    "padding": 5,
+    "symbol": "_$E324",
+    "main_symbol": "_$E41",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068dbc0",
+    "body": 164,
+    "padding": 12,
+    "symbol": "?SetRegKeyValue@@YI_NQBD00@Z",
+    "main_symbol": "?Set_Class_Root_Key@@YI_NPBD00@Z",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068dc70",
+    "body": 961,
+    "padding": 15,
+    "symbol": "?RegisterServer@@YIJXZ",
+    "main_symbol": "?Register_Com_Server@@YIHXZ",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068e040",
+    "body": 378,
+    "padding": 6,
+    "symbol": "?UnregisterServer@@YIJXZ",
+    "main_symbol": "?Unregister_Com_Server@@YIHXZ",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "0068e1c0",
+    "body": 175,
+    "padding": 1,
+    "symbol": "?Reset_Surfaces@@YIXXZ",
+    "main_symbol": "?Unknown_Free_Screen_Surfaces_0068E1C0@@YAXXZ",
+    "main_source": "src/recovered/startup/Unknown_Free_Screen_Surfaces.cpp"
+   },
+   {
+    "entry": "0068e270",
+    "body": 11,
+    "padding": 5,
+    "symbol": "?Top_Level_Exception_Filter@@YIJPAU_EXCEPTION_POINTERS@@@Z",
+    "main_symbol": "?Top_Level_Exception_Filter_0068e270@@YIHPAU_EXCEPTION_POINTERS@@@Z",
+    "main_source": "src/recovered/startup/Top_Level_Exception_Filter.cpp"
+   },
+   {
+    "entry": "0068e280",
+    "body": 10076,
+    "padding": 4,
+    "symbol": "_WinMain@16",
+    "main_symbol": "_WinMain@16",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "006909e0",
+    "body": 2345,
+    "padding": 7,
+    "symbol": "?Prog_End@@YAXXZ",
+    "main_symbol": "?Prog_End@@YAXXZ",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "00691310",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Exit_Process@@YIXH@Z",
+    "main_symbol": "?Emergency_Exit@@YIXH@Z",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "00691320",
+    "body": 198,
+    "padding": 10,
+    "symbol": "?Emergency_Exit@@YIXXZ",
+    "main_symbol": "?Emergency_Exit@@YAXXZ",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "006913f0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@K@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@K@@UAEXXZ",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "00691420",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@K@@UAEHPBK@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@K@@UAEHPBK@Z",
+    "main_source": "src/recovered/startup.cpp"
+   },
+   {
+    "entry": "00691440",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@K@@UBEKH@Z",
+    "main_symbol": "?Fetch@?$VectorClass@K@@UBEKH@Z",
+    "main_source": "src/recovered/startup.cpp"
+   }
+  ],
+  "references": {
+   "_?surfaces_reset@?1??Reset_Surfaces@@YIXXZ@4_NA": "00abd48d",
+   "_BRIDGE_LEPTON_HEIGHT": "00abd468",
+   "_CELL_DIAG_SLOPE_ANGLE": "00abd450",
+   "_CELL_LEPTON_DIAG": "00abd410",
+   "_CELL_NONE": "00abd408",
+   "_CELL_SLOPE_ANGLE": "00abd420",
+   "_COORD_NONE": "00abd440",
+   "_ISO_TILE_SIZE": "007ab978",
+   "_LEPTONS_PER_PIXEL": "00abd470",
+   "_LEVEL_LEPTON_H": "00abd478",
+   "_ONE_RAD": "007ab980",
+   "_PIXELS_PER_LEPTON": "00abd460",
+   "_RAD_45": "00abd458",
+   "_RAD_60": "00abd418",
+   "_RAD_90": "00abd3f0",
+   "_RECT_NONE": "00abd3f8",
+   "_$E324": "0068db80",
+   "?Clear@?$DynamicVectorClass@K@@UAEXXZ": "006913f0",
+   "?ID@?$DynamicVectorClass@K@@UAEHPBK@Z": "00691420",
+   "?GetItem@?$VectorClass@K@@UBEKH@Z": "00691440"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0068e280",
+    "symbol": "_WinMain@16",
+    "body": 10076,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "RegStruct/set_control_word/LanguageResources/MouseShapes declarations need landed headers; dependent startup/shutdown routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "006909e0",
+    "symbol": "?Prog_End@@YAXXZ",
+    "body": 2345,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "RegStruct/set_control_word/LanguageResources/MouseShapes declarations need landed headers; dependent startup/shutdown routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00691320",
+    "symbol": "?Emergency_Exit@@YIXXZ",
+    "body": 198,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "RegStruct/set_control_word/LanguageResources/MouseShapes declarations need landed headers; dependent startup/shutdown routines guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "RegStruct/set_control_word/LanguageResources/MouseShapes declarations need landed headers; dependent startup/shutdown routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }

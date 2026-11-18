@@ -1729,3 +1729,13 @@ __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb
 ?ID@?$VectorClass@PBD@@UAEHPBQBD@Z,0x005A2180,slot +18 of ??_7?$VectorClass@PBD@@6B@ at 007a6600; main row ?ID@?$VectorClass@PBD@@UAEHPBQBD@Z
 ?Resize@?$DynamicVectorClass@PBD@@UAE_NHPBQBD@Z,0x005A21A0,slot +0c of ??_7?$DynamicVectorClass@PBD@@6B@ at 007a65e0; main row ?Resize@?$DynamicVectorClass@PBD@@UAE_NHPBQBD@Z
 ?Resize@?$VectorClass@PBD@@UAE_NHPBQBD@Z,0x005A2060,slot +0c of ??_7?$VectorClass@PBD@@6B@ at 007a6600; main row ?Resize@?$VectorClass@PBD@@UAE_NHPBQBD@Z
+??8?$VectorClass@K@@UBE_NABV0@@Z,0x006983F0,slot +08 of ??_7?$DynamicVectorClass@K@@6B@ at 007ab99c; main row ??8?$VectorClass@K@@UBE_NABV0@@Z
+??_E?$DynamicVectorClass@K@@UAEPAXI@Z,0x006986F0,slot +04 of ??_7?$DynamicVectorClass@K@@6B@ at 007ab99c; main row ??_G?$DynamicVectorClass@K@@UAEPAXI@Z
+??_E?$VectorClass@K@@UAEPAXI@Z,0x006986A0,slot +04 of ??_7?$VectorClass@K@@6B@ at 007ab9bc; main row ??_G?$VectorClass@K@@UAEPAXI@Z
+?Clear@?$VectorClass@K@@UAEXXZ,0x006984E0,slot +10 of ??_7?$VectorClass@K@@6B@ at 007ab9bc; main row ?Clear@?$VectorClass@K@@UAEXXZ
+?ID@?$DynamicVectorClass@K@@UAEHABK@Z,0x00698670,slot +14 of ??_7?$DynamicVectorClass@K@@6B@ at 007ab99c; main row ?ID@?$DynamicVectorClass@K@@UAEHABK@Z
+?ID@?$VectorClass@K@@UAEHABK@Z,0x00698510,slot +14 of ??_7?$VectorClass@K@@6B@ at 007ab9bc; main row ?ID@?$VectorClass@K@@UAEHABK@Z
+?ID@?$VectorClass@K@@UAEHPBK@Z,0x00698550,slot +18 of ??_7?$VectorClass@K@@6B@ at 007ab9bc; main row ?ID@?$VectorClass@K@@UAEHPBK@Z
+?RegisteredClasses@@3V?$DynamicVectorClass@K@@A,0x00ABD428,inferred: startup rows 0068db40 0068db40 0068db40 0068db40 differ only at its sites
+?Resize@?$DynamicVectorClass@K@@UAE_NHPBK@Z,0x00698570,slot +0c of ??_7?$DynamicVectorClass@K@@6B@ at 007ab99c; main row ?Resize@?$DynamicVectorClass@K@@UAE_NHPBK@Z
+?Resize@?$VectorClass@K@@UAE_NHPBK@Z,0x00698430,slot +0c of ??_7?$VectorClass@K@@6B@ at 007ab9bc; main row ?Resize@?$VectorClass@K@@UAE_NHPBK@Z
