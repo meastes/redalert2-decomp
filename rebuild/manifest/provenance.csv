@@ -3639,6 +3639,8 @@ jshell,0052ee40,?Set_Bit@@YIXPAXHH@Z,78,a,mischa85,yes,,released by lane R4 tool
 jshell,0052ee90,?Get_Bit@@YIHPBXH@Z,50,a,mischa85,yes,,released by lane R4 tooling
 jshell,0052eed0,?First_True_Bit@@YIHPBX@Z,73,a,mischa85,yes,,released by lane R4 tooling
 jshell,0052ef20,?First_False_Bit@@YIHPBX@Z,73,a,mischa85,yes,,released by lane R4 tooling
+jumpjet,0052f160,??0JumpjetLocomotionClass@@QAE@XZ,163,b,main accepted constructor initial east facing setup through landed FacingClass members,yes,2,All36inherited exact protected;28auxiliaries exact;CRT13/13;structure passed;preexisting missing Link_To_Object vtable override leave Mac all-output gate pending;no calibration
+jumpjet,00530550,?Process_Descent@JumpjetLocomotionClass@@QAEXXZ,998,b,main accepted descent early-return structure reshaped through landed class members,yes,6,All35inherited exact protected;28auxiliaries exact;CRT13/13;structure passed;preexisting missing Link_To_Object vtable override/guarded ctor leave Mac all-output gate pending;no calibration
 kamikaze,00531360,_$E2,40,a,mischa85,yes,,
 kamikaze,00531390,_$E5,19,a,mischa85,yes,,
 kamikaze,005313b0,_$E8,19,a,mischa85,yes,,
@@ -7941,6 +7943,7 @@ unit,006fd5a0,?Active_Click_With@UnitClass@@UAE_NW4ActionType@@PAVObjectClass@@_
 unit,006fd610,?Active_Click_With@UnitClass@@UAE_NW4ActionType@@ABVCell@@1_N@Z,28,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fd630,?Enter_Idle_Mode@UnitClass@@UAE_N_N0@Z,761,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006fd930,?Goto_Clear_Spot@UnitClass@@QAE_NXZ,1650,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
+unit,006fdfb0,_$E301,1,a,compiler initializer emitted from inherited adopted unit text,yes,5,Existing unit-owned initializer reference; renamed compiler symbol bound after owner header sync; entire frozen body and padding exact; 102 prior exact protected; no body edit or calibration
 unit,006fdfc0,?Try_To_Deploy@UnitClass@@QAE_NXZ,1584,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006ff350,?Render@UnitClass@@UBE_NAAV?$TRect@H@@_N1@Z,140,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
 unit,006ff3e0,?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z,688,a,inherited adopted text,yes,0,Inherited exact baseline reverified; ZERO NEW CREDIT
