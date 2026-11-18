@@ -3063,7 +3063,8 @@
     "rebuild-grphmenu",
     "rebuild-reinf",
     "rebuild-srfcache",
-    "rebuild-logic"
+    "rebuild-logic",
+    "rebuild-skirmish"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3240,6 +3241,7 @@
     ["rebuild-shapipe", 2],
     ["rebuild-shastraw", 2],
     ["rebuild-side", 22],
+    ["rebuild-skirmish", 19],
     ["rebuild-slider", 13],
     ["rebuild-spawnmanager", 59],
     ["rebuild-special", 19],
@@ -3785,6 +3787,7 @@
     "rebuild-shapipe": "ed12a8bc00fde0e34ba5dcdbc5dfe1aa4218419c96b96c1981468b8cb59f55c8",
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-side": "01f2bb4dcd055d568c01b82a9cfe0bf1bc4fb99dac25bee65b5ab8cdc70ff2c5",
+    "rebuild-skirmish": "daba0969312fef8e86ddda4718481dcc4e13fca35b225daf25707e15d3ffbf0b",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-spawnmanager": "e98259ed0cb47c26b9ccf4b767e9ac5b09c48fa24fb2c42e36a4cb1379f7deb0",
     "rebuild-special": "9bf9ecb5971a882993e83368384b2a2677c249925334b6397a979880210bcb9a",
