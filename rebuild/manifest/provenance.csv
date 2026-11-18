@@ -4706,6 +4706,26 @@ mpmath,005a9e10,?XMP_Rabin_Miller_Test@@YI_NAAVStraw@@PBIHH@Z,794,a,mischa85,edi
 mpmath,005aa130,?XMP_Randomize@@YIXPAIAAVStraw@@HH@Z,103,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
 mpmath,005aa1a0,?XMP_Randomize@@YIXPAIAAVStraw@@PBI2H@Z,471,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
 mpmath,005aa380,?XMP_Is_Prime@@YI_NPBIH@Z,427,a,mischa85,edit,5,lane R7: the unit lacked /Gr (its rows are fastcall); with it every adopted draft matches and the 50 guards come off; calibration no
+mpobserver,005aa530,_$E2,23,a,mischa85,yes,,
+mpobserver,005aa550,_$E5,40,a,mischa85,yes,,
+mpobserver,005aa580,_$E8,19,a,mischa85,yes,,
+mpobserver,005aa5a0,_$E11,19,a,mischa85,yes,,
+mpobserver,005aa5c0,_$E14,19,a,mischa85,yes,,
+mpobserver,005aa5e0,_$E17,19,a,mischa85,yes,,
+mpobserver,005aa600,_$E20,19,a,mischa85,yes,,
+mpobserver,005aa620,_$E23,49,a,mischa85,yes,,
+mpobserver,005aa660,_$E26,33,a,mischa85,yes,,
+mpobserver,005aa690,_$E29,44,a,mischa85,yes,,
+mpobserver,005aa6c0,_$E32,39,a,mischa85,yes,,
+mpobserver,005aa6f0,_$E35,15,a,mischa85,yes,,
+mpobserver,005aa700,_$E38,18,a,mischa85,yes,,
+mpobserver,005aa720,??0Megawealth@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z,52,c,seed,yes,4,constructor
+mpobserver,005aa760,??1Megawealth@@UAE@XZ,11,c,seed,yes,1,destructor
+mpobserver,005aa770,?OnGameStart@Megawealth@@UAE_NXZ,13,c,seed,yes,2,Reveal_The_Map
+mpobserver,005aa780,??_GMegawealth@@UAEPAXI@Z,36,c,seed,yes,0,deleting-destructor
+mpobserver,005aa7b0,??0MultiplayerObserverTeam@@QAE@XZ,67,c,seed,yes,4,string-table-title
+mpobserver,005aa800,?IsTeamIncluded@MultiplayerObserverTeam@@UAE_NH@Z,13,c,seed,yes,2,base-call
+mpobserver,005aa810,??_GMultiplayerObserverTeam@@UAEPAXI@Z,30,c,seed,yes,0,deleting-destructor
 mpscore,005aa830,_$E2,23,a,mischa85,yes,,
 mpscore,005aa850,_$E5,40,a,mischa85,yes,,
 mpscore,005aa880,_$E8,19,a,mischa85,yes,,
