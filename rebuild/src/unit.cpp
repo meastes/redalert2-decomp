@@ -328,7 +328,6 @@ UnitClass::UnitClass(UnitTypeClass const * type, HouseClass * house) :
  * HISTORY:                                                                                    *
  *   08/15/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 645 bytes differ (class-b carry)
 UnitClass::~UnitClass(void)
 {
 	if (ElectricBolt != NULL) { // RA2: a live electric bolt is destroyed first
@@ -358,13 +357,15 @@ UnitClass::~UnitClass(void)
 		*/
 		if (ScenarioInit == 0) { // RA2: the cargo is only deleted outside scenario loading
 			while (Cargo.Is_Something_Attached()) {
-				delete Cargo.Detach_Object();
+				ObjectClass *passenger = Cargo.Detach_Object();
+				if (passenger != NULL) delete passenger;
 			}
 		}
 
-		if (Limbo()) { // RA2: a unit still carrying a flag hands it back to its house at this cell
+		if (FootClass::Limbo()) { // RA2: a unit still carrying a flag hands it back to its house at this cell
 			if (Flagged != HOUSE_NONE) { // RA2: as above
-				Houses[Flagged]->Flag_Attach(Get_Cell(), false); // RA2: as above
+				ObjectClass *object = this;
+				Houses[Flagged]->Flag_Attach(object->Get_Cell(), false); // RA2: as above
 				Flagged = HOUSE_NONE; // RA2: as above
 			}
 		}
@@ -375,7 +376,7 @@ UnitClass::~UnitClass(void)
 	TargetTracker.Remove_Index(Fetch_ID());
 	IsActive = false;
 }
-#endif
+
 
 
 
