@@ -6405,6 +6405,7 @@ spawnmanager,00689910,??0SpawnManagerClass@@QAE@XZ,241,c,seed,edit,3,"body assig
 spawnmanager,00689a10,??0SpawnManagerClass@@QAE@ABVNoInitClass@@@Z,102,c,seed,yes,3,written from the instructions; layout from the executable
 spawnmanager,00689a80,??1SpawnManagerClass@@UAE@XZ,231,c,seed,yes,3,written from the instructions; layout from the executable
 spawnmanager,00689b70,?KillNodes@SpawnManagerClass@@QAEXXZ,279,c,seed,edit,6,"an if/else chain, not a switch"
+spawnmanager,00689c90,?AI@SpawnManagerClass@@UAEXXZ,2040,b,old tree,edit,15,"main's branch order (null destination first in states 2 and 3), burst set before BurstIndex, one QueueMission after the launch branch"
 spawnmanager,0068a490,?SetTarget@SpawnManagerClass@@QAEXPAVAbstractClass@@@Z,17,c,seed,yes,3,written from the instructions; layout from the executable
 spawnmanager,0068a4b0,?ResetTarget@SpawnManagerClass@@QAEXXZ,133,c,seed,yes,3,written from the instructions; layout from the executable
 spawnmanager,0068a540,?UpdateTarget@SpawnManagerClass@@QAE_NXZ,23,c,seed,yes,3,written from the instructions; layout from the executable
