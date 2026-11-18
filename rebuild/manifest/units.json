@@ -7581,7 +7581,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b4690",
    "004b4970"
@@ -7734,9 +7734,7 @@
    "_RAD_45": "008559a8",
    "_RAD_60": "00855980",
    "_RAD_90": "00855948"
-  },
-  "held_reason": "header",
-  "held_note": "emits a RECT_NONE initializer the original lacks: rect.h reaches it only through objtype.h > _voxel.h > stbuffer.h; splitting TRect from RECT_NONE (stbuffer.h without rect.h) frees emember, psystype and ptype but flips Reposition_Sidebar (4 bytes), so not landed"
+  }
  },
  "wdthistory": {
   "core": [
@@ -27224,7 +27222,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00620430",
    "00620ea0"
@@ -27475,9 +27473,7 @@
    "?Fetch_Object_Size@ParticleSystemTypeClass@@UBEHXZ": "00620e80",
    "?Compute_CRC@ParticleSystemTypeClass@@UBEXAAVCRCEngine@@@Z": "00620c60",
    "?Read_INI@ParticleSystemTypeClass@@UAE_NABVCCINIClass@@@Z": "00620830"
-  },
-  "held_reason": "header",
-  "held_note": "as emember: stray RECT_NONE initializer through stbuffer.h > rect.h"
+  }
  },
  "suprtype": {
   "core": [
@@ -28453,7 +28449,7 @@
    "_RECT_NONE": "00a70fb0"
   },
   "held_reason": "header",
-  "held_note": "emits the geoconst2 statics (CELL_SLOPE_ANGLE and the rest after LEVEL_LEPTON_H) that the original object lacks"
+  "held_note": "geoconst2 now after geoconst1 and rect.h in place of geozero.h: every row exact; two empty initializers (a ret each, _$E41/_$E44, after COORD_NONE) the original lacks, from a header not yet found"
  },
  "tagtype": {
   "core": [
@@ -37729,7 +37725,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00620f50",
    "00621fa0"
@@ -38015,9 +38011,7 @@
    "?Read_INI@ParticleTypeClass@@UAE_NABVCCINIClass@@@Z": "00621490",
    "?Create_And_Place@ParticleTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "00621e60",
    "?Create_One_Of@ParticleTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": "00621e70"
-  },
-  "held_reason": "header",
-  "held_note": "as emember: stray RECT_NONE initializer through stbuffer.h > rect.h"
+  }
  },
  "wsproto": {
   "core": [
@@ -46482,7 +46476,7 @@
    "_$E147": "005a0d80"
   },
   "held_reason": "header",
-  "held_note": "as movie: stray geoconst2 statics"
+  "held_note": "as movie (geoconst2 moved; still geozero.h): every row exact; empty _$E41/_$E44 and a stray RECT_NONE _$E47; rect.h in place of geozero.h loses the Movies vector initializer row"
  },
  "weapon": {
   "core": [
@@ -51936,7 +51930,7 @@
   },
   "partial_ok": true,
   "held_reason": "header",
-  "held_note": "as movie: stray geoconst2 statics"
+  "held_note": "as movies: empty _$E47/_$E50 and a stray RECT_NONE _$E55 (rect.h for geozero.h loses a row)"
  },
  "serialed": {
   "core": [

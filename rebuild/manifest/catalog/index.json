@@ -1744,7 +1744,7 @@
       },
       {
         "path": "rebuild/include/rect.h",
-        "sha256": "80d01397dd7196a141c302f6859a1bdd91441c9aa72901fd5bf015ed50499849"
+        "sha256": "6e1c0a6437d64b0f0bd6418ed873f9a0af6e8d91a9105d69782bad483919ca93"
       },
       {
         "path": "rebuild/include/refcount.h",
@@ -1976,7 +1976,7 @@
       },
       {
         "path": "rebuild/include/stbuffer.h",
-        "sha256": "ddb861560a9676ab48e733dc522a49aef280a461dceaf7a905c9a00de642cee4"
+        "sha256": "c2fa29b895ad482ed871c424d4e48d130263aebf081198e8f250426dd6044c67"
       },
       {
         "path": "rebuild/include/stimer.h",
@@ -2189,6 +2189,10 @@
       {
         "path": "rebuild/include/trajhelp.h",
         "sha256": "435672b82bf14d2406967eab96c65280fcac6bd0bdf7c371689607ae366cdce9"
+      },
+      {
+        "path": "rebuild/include/trect.h",
+        "sha256": "2972f400267887cb0993b0119e519dcc45ac90a67521cfee4bbf933a66b5ad8e"
       },
       {
         "path": "rebuild/include/trigger.h",
@@ -2656,6 +2660,7 @@
     "rebuild-edit",
     "rebuild-effects",
     "rebuild-egos",
+    "rebuild-emember",
     "rebuild-empulse",
     "rebuild-enviro",
     "rebuild-event",
@@ -2786,6 +2791,8 @@
     "rebuild-power",
     "rebuild-preview",
     "rebuild-progress",
+    "rebuild-psystype",
+    "rebuild-ptype",
     "rebuild-quarry",
     "rebuild-quat",
     "rebuild-radbeam",
@@ -3021,7 +3028,10 @@
     "population-2395",
     "population-2398",
     "population-2419",
+    "population-2424",
+    "population-2426",
     "population-2437",
+    "population-2442",
     "population-2446",
     "population-2468",
     "population-2478",
@@ -3533,6 +3543,7 @@
     ["rebuild-edit", 10],
     ["rebuild-effects", 19],
     ["rebuild-egos", 20],
+    ["rebuild-emember", 15],
     ["rebuild-empulse", 42],
     ["rebuild-enviro", 21],
     ["rebuild-event", 30],
@@ -3663,6 +3674,8 @@
     ["rebuild-power", 30],
     ["rebuild-preview", 25],
     ["rebuild-progress", 48],
+    ["rebuild-psystype", 26],
+    ["rebuild-ptype", 30],
     ["rebuild-quarry", 1],
     ["rebuild-quat", 15],
     ["rebuild-radbeam", 46],
@@ -3900,7 +3913,10 @@
     "population-2395": "360d8ff4590ec7b3a58ed24742ca098bbde1e623d7dabf3b3a083abc3d60575b",
     "population-2398": "4e2f18b7171a0399dbfb00c45032d19aa6d43f200b50ec6acb522c8ce9ca574e",
     "population-2419": "d59ba32070abea0a7220b7dbb960d561c0d530bccc73713010bca23d578ba92f",
+    "population-2424": "15a3084f917827ba12c9b48e985445afedcfccf542ade7295f0fc13774151551",
+    "population-2426": "3a1c243ad4bdd68765834d72ee298d5ba5ba3526e6b068eb8ea2d4d62f0a04d0",
     "population-2437": "372bcb4ae5b68943eacdcd276e1abda81a0a54fc2cc829d5a6f3c632cc177f8e",
+    "population-2442": "f8598d836d268a97ed608feaf975ae82f23afcee4d4f9861e34cb486696e07ef",
     "population-2446": "99293ea6e1ce5eabbbc2e9d890f3db15e33ccbda1578d650e92afb64639b578e",
     "population-2468": "d99c398ff6cfbd3f6ba9a03daba565becc2db6490f43c01ed30d6c8b40b6c532",
     "population-2478": "6cc2f06456c236e95df218b95059551198d24a07bdd5a23bc8b14c448ed62124",
@@ -4411,6 +4427,7 @@
     "rebuild-edit": "f883e1dba56298aa7f1ba44f23bb91fa233658f7fd940d0585f700ef9e365c41",
     "rebuild-effects": "26b37a0f52397651e70caa9508f22731e2ff6023ea965ec594501de45a9d7487",
     "rebuild-egos": "64f499f546562464b99b1d39338f92bd1766306ed0266ebcfc2e22948a771b07",
+    "rebuild-emember": "6dfb49f771349791ace4c1d46e05ddb4b2b05f8cf15ad2bfdd1d847d34890bc8",
     "rebuild-empulse": "1417a0a11846f79e7f18eb179e3e03e65938e04d2a6d9976ccfb0531f2b0e53a",
     "rebuild-enviro": "c6bae9948c7907f24b03eb81da1c542283065393460cc56ef11aa6d7c4694db4",
     "rebuild-event": "14af46f6db21f330e0a8075b20efc184cdcba8ad195eba78cbf90e6cae74e985",
@@ -4446,7 +4463,7 @@
     "rebuild-houstype": "3cba62e5b94007a1119682e0ea41832bcbaeb20c0398e80208868e582d1fe35e",
     "rebuild-hover": "cd9bbdca77079017f2ab7d2d13689907a70a60ca99a2330a07d296cc6efa8be0",
     "rebuild-hsv": "c90630f460928d15e36c3c63ed921ad417877404cda91f51f87c95d0d910af1c",
-    "rebuild-infatype": "ea013794349d17323fbecd64d3df6bec16afa415c5848e09788577cba22315fd",
+    "rebuild-infatype": "afdc2eb172018ea7d18d3317c87f66de839996c643dcdd9e92faaf9868554877",
     "rebuild-ini": "b1acef0e909b66097168f10d81863feeb5ecbee3e5b2a58d2b7e5d34c1a37624",
     "rebuild-init": "93944efaaefcf5cccb12bb9a514a93c31f57f9d8f3c1c60218cd03b2a001ba76",
     "rebuild-interpal": "cc2cd9e89c4279bca66b5ca347262eb6ea12d619018ca5ff9e6dbf340d454ce4",
@@ -4519,7 +4536,7 @@
     "rebuild-nulldlg": "9c89a847c262930af4e84b3a312e906df3c1efa167c254078912292c8b1db1f1",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
     "rebuild-object": "d0330c44f3a40e57c0b8f7d95072e46ae27e98d0629f45a0eb0fd7561c87c481",
-    "rebuild-objtype": "cbf04cb1c3de29bacbb4997922ebe86e7bed8ce78736a9fab4c9efb8704c1db2",
+    "rebuild-objtype": "8ae8d0ce175be1f0fd05bc27f052635e4f1bfb0d6f696d60c63b12b9ea8ac626",
     "rebuild-obscure": "263d1ecb29d59da2e646f484116f7d7bd886e6d5f0f9fa961e74417affd7bf3e",
     "rebuild-options": "c6a85287b77723e6c73859c9308c8bef82efcb65cfbbfe6c13593914c506ecda",
     "rebuild-overlay": "ca7645d924379d95a765ac8bbe14a8f49af15765f25bf26395d50228fb765a2b",
@@ -4528,7 +4545,7 @@
     "rebuild-ownertalk": "bd7b249813a73aecfada59f646f97926c057c50cd228fb006cf37a3700d38670",
     "rebuild-packet": "f3317c513a29308a53943ff9df787b15971697e88b58a7fdae965f88dbcd591a",
     "rebuild-palette": "5930b5eba195a7165de49058671d12239dc7b9b774ee0a6067cbdde96d2b2e40",
-    "rebuild-parasite": "0641660ba7312dc4ce67bd6ab67a2735de228a11c101b1ee1a32390335621605",
+    "rebuild-parasite": "f86cd4646651afef9d2c4c61e610ba83dcf39009e4a91985974ddfcd49fd6134",
     "rebuild-particle": "ab9e4a6c3ab9c89c965ab8f8bdb7a2ca9cbe759374936e1a75f228e3d5b970e0",
     "rebuild-partsys": "7d738151dfcfed57653979aae2dd0065278a237a6150e8e61dbfa6343cc3c824",
     "rebuild-phoneed": "4475e936ed3159cfea87ebf7fddb0cec689e24c155b6696c9eb66500dbfdf45f",
@@ -4541,6 +4558,8 @@
     "rebuild-power": "22639887e33dfebdf363bcb04ed3bce33fa7a2b5b2b96fb32717ae169c588eb4",
     "rebuild-preview": "04efe6d910ad1ad9dcc00fe690cb3c8fcf2a2fefcb43bfbc9f248cfcee3b2efd",
     "rebuild-progress": "abbef2dc830f3e815834d90dc238315c765f4bb654dc89bdccf714785701dcb9",
+    "rebuild-psystype": "3cbf163ffae9f3ef5f58f5164226bd7331f51128399fc18c2413390566186e96",
+    "rebuild-ptype": "78a0b0401355bade287b8d6573dbadeba6cb3b645c192819d3346117cf541dcb",
     "rebuild-quarry": "7cbed7168a2862140a14ddd80832754f3bc233d765499ef3c03e2591d4e885ca",
     "rebuild-quat": "a1f50966755771c90f31007d649d683a5f8d6829d0cc801ffcc1f745ed0b3ef3",
     "rebuild-radbeam": "e3f20676a8f80b5354d14f01dce5c64a9bf8fd09e5513f78079920079a1b0008",
@@ -4568,7 +4587,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "e1f27f5905f80a89b44888c71caddb0fbbb6781ab94c0e54491496e79047290b",
     "rebuild-side": "01f2bb4dcd055d568c01b82a9cfe0bf1bc4fb99dac25bee65b5ab8cdc70ff2c5",
-    "rebuild-sidebar": "00fb908387e99f8659672ff346e8e75c63312401b2e33112a0360fb9c83dbeb5",
+    "rebuild-sidebar": "ba16084e3c1108d551b1215dfbf48bcc0a65a175f57a0c42ae3edcf006aa0cfe",
     "rebuild-skirmish": "29d163fbf349042ed5b7d40b8792c2d6f0a74771aaaee4254c8489792cd96e9e",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smudge": "4112d110ec8d3cfa544bb620b0c183b44b9dd60a400693faaa0f0d51e324726b",
