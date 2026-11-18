@@ -673,6 +673,7 @@ symbol,address,evidence
 ??_EMovieHandle@@UAEPAXI@Z,0x004B8960,slot +04 of ??_7MovieHandle@@6B@ at 007a6650; main row ?get@Leaf_4b8960@@QAEHXZ
 ??_EMultiplayerDebugCommandClass@@UAEPAXI@Z,0x0051DA40,slot +00 of ??_7MultiplayerDebugCommandClass@@6B@ at 007a43c4; main row ??_GMultiplayerDebugCommandClass@@UAEPAXI@Z
 ??_EMultiplayerGameMode@@UAEPAXI@Z,0x005B8E10,slot +00 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ??_GMultiplayerGameMode@@UAEPAXI@Z
+??_EMultiplayerManBattle@@UAEPAXI@Z,0x005A7500,slot +00 of ??_7MultiplayerManBattle@@6B@ at 007a69dc; main row ?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z
 ??_EMultiplayerObserverTeam@@UAEPAXI@Z,0x005AA810,slot +04 of ??_7MultiplayerObserverTeam@@6B@ at 007a6b58; main row ?scalar_deleting_destructor_005aa810@Owner_005aa810@seed_005aa810@@QAEIE@Z
 ??_EMultiplayerSiegeAttackerTeam@@UAEPAXI@Z,0x005ABEF0,slot +04 of ??_7MultiplayerSiegeAttackerTeam@@6B@ at 007a6c60; main row ?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z
 ??_EMultiplayerSiegeDefenderTeam@@UAEPAXI@Z,0x005ABEC0,slot +04 of ??_7MultiplayerSiegeDefenderTeam@@6B@ at 007a6c50; main row ?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z
@@ -2822,6 +2823,8 @@ symbol,address,evidence
 ?g_ServerType@@3HA,0x007FD300,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_ShowMOTD@@3_NA,0x007FD2FC,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_SquadInfoRequests@@3HA,0x00B2ABF4,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_StartGameReceived@@3_NA,0x00B2AC45,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
+?g_StartGameRunning@@3_NA,0x00B2AC44,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
 ?g_TargetServerIndex@@3HA,0x00B2A7F4,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_UserAge@@3HA,0x00B2AC6C,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_UserConsent@@3HA,0x00B2AC70,inferred: wonline rows 0073e8d0 differ only at its sites
@@ -2837,6 +2840,7 @@ symbol,address,evidence
 ?g_WDT_NodTerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26580,inferred: wonline rows 0073b690 0073b690 0073b690 differ only at its sites
 ?g_WDT_NodTerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26960,inferred: wonline rows 0073b5d0 0073b5d0 0073b5d0 differ only at its sites
 ?g_WDT_NodWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26A50,inferred: wonline rows 0073b450 0073b450 0073b450 differ only at its sites
+?remove@?$ArrayList@VWstring@@@@QAEDH@Z,0x007661F0,wonline's copy equals the image's 208 bytes at 0x7661F0 with its relocations resolved; WOL_Wait_Callback (0x73E100) calls it there
 ?search_compfunc@?$IndexClass@HPAVAbstractClass@@@@CAHPBX0@Z,0x0041BA10,unit destructor qsort target; comparator independently exact against main aircraft frozen34body+14padding; int/long signed32
 ?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ,0x006027E0,"main row ?Shrink_Table@?$WolDictionary@IUWinData@OwnerDraw@@@@QAEXXZ (population-4450): the same template instance, wlib Dictionary::shrink for the control registry"
 ?vt_entry_04@MultiplayerGameMode@@UAE_NXZ,0x005A2380,slot +04 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot1@MultiplayerGameMode@@UAE_NXZ
@@ -2864,6 +2868,3 @@ symbol,address,evidence
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
-?remove@?$ArrayList@VWstring@@@@QAEDH@Z,0x007661F0,wonline's copy equals the image's 208 bytes at 0x7661F0 with its relocations resolved; WOL_Wait_Callback (0x73E100) calls it there
-?g_StartGameReceived@@3_NA,0x00B2AC45,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
-?g_StartGameRunning@@3_NA,0x00B2AC44,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address

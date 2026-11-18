@@ -127,6 +127,20 @@ gated landing (column `tree`; older rows from worker branches are marked as such
   declared in globals.h are not redeclared. The chat event sinks, Startup_Chat and Shutdown_Chat need the ATL
   headers, which this tree does not pin (DECISIONS row 22), and stay guarded.
 
+- **wonline's g_OLEInitializer stays unplaced** (user decision 2026-11-18, `docs/DECISIONS.md` on main, last
+  row; lane R14). TibSun's empty OLE object exists in the original: its initializer 0x73A8E0 (OleInitialize,
+  atexit) and destructor 0x73A900 (OleUninitialize) are exact rows. Nothing in the image refers to the
+  1-byte object, and VC6's hash-ordered .bss gives no unique slot for it among wonline's unreferenced gaps.
+  The unit declares it `data_bound_by: unplaced-unreferenced` with the evidencing rows
+  (`data_bound_by_rows` in `units.json`, copied to the catalog rows); the audit
+  (`tools/original_target/data_bindings.py`, `unplaced`) refuses unless no relocation targets it, the rows
+  are accepted rows of the source, it lies in .bss, and the unit's unclaimed, unreferenced bss gaps
+  (recomputed at every build) hold all such symbols jointly. It earns nothing; the census and the progress
+  line count it. Each further use needs the owner.
+- **`TVelocity3D(T x, T y, T z)` builds its base from x and y directly** (lane R14; ra2-decomp's
+  include/velocity.h:74). TibSun's form, through a `TVelocity2D<T>(x, y)` temporary, leaves
+  `AircraftClass::Fire_At` (0x415790) 8 bytes of frame short; every other row of the tree is unchanged.
+
 ## Structure gate
 
 `tools/rebuild.py catalog` refuses to land a tree that breaks the structure budget in
