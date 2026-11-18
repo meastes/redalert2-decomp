@@ -694,6 +694,26 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   whose three picks were all in another movement zone (cliff tops, water: the path finder refuses them, the scout
   never moves) failed. Destinations are now in the scout's own zone (MapClass::Zone with its MovementZone).
 
+### Lane P1 (2026-11-18): packages for a real PC, build commands, the hijacker
+
+* **Builds**: `native/build.sh windows-one` (new) builds the both-games Windows app and gathers what a PC needs in
+  `build/release-win-one/RA2YRNative/` (RA2YRNative.exe, ra2-engine.dll, yr-engine.dll, SDL3.dll, SDL's licence;
+  only system DLLs, the UCRT and SDL3.dll imported). `one-game-toggle-wine` passed on that build (374 s).
+  `native/build.sh mac-one` (lane N1) already produced the owner's hand-made RA2YR.app: the same layout, SDL paths
+  and ad-hoc signature (identifier local.ra2native.ra2yr); both engines reach the main menu from the bundle.
+* **The hijacker**: no infantry in Yuri's Revenge's rules (RULESMD.INI in ra2md.mix and the patch's expandmd01.mix,
+  read in place) sets `VehicleThief=` or `Thief=`; only the comment block describing the keys names them. So there is
+  no rules ID to spawn. Harness orders added for a test: `thief <ID>` (sets IsThief and IsVehicleThief on an
+  infantry type) and `enter <ID> <TARGET> hijack` (MISSION_CAPTURE with the vehicle as destination only, as
+  FootClass::Active_Click_With's capture click). Tried with CIV1 (and ENGINEER, E1) against an enemy SMCV: no hijack.
+  The thief takes MISSION_CAPTURE with NavCom set for one frame (`m5 q8 nav <SMCV>`), then runs MISSION_CAPTURE
+  with NavCom null; when the SMCV drives over it, UnitClass::Overrun_Square's thief branch (NavCom == this) fails
+  and it is crushed (lldb: Delete_Me from Overrun_Square +692, the crush branch). Not found in the time box: what
+  clears NavCom as the capture mission starts (InfantryClass::Assign_Destination's entry logic or
+  Do_MISSION_CAPTURE are the next places to read against gamemd.exe). Not in a ctest yet.
+* **Bridge repair**: not started. Many multiplayer maps carry a CABHUT (multimd.mix); a test needs a harness order
+  that breaks the bridge next to the hut and the skirmish map index of such a map.
+
 ## Next: iOS and Windows
 
 * **iOS.** No `dlopen` of app-supplied code on a device (and no loose bundles in an app): both
@@ -1002,8 +1022,9 @@ redraws its command bar only once the mouse passes over it.
 
 ## Next
 
-0. The Windows builds on a real PC (YRNative.exe, RA2YRNative.exe with its two DLLs and SDL3.dll); the stand-ins
-   not yet seen at work (a hijacker, bridge repair, the War Factory's unload through the harness); the -MPDEBUG sync
+0. The Windows builds on a real PC (RA2YRNative.exe with its two DLLs and SDL3.dll is on the user's PC, lane P1;
+   YRNative.exe alone is not); the stand-ins not yet seen at work (a hijacker: the thief loses its NavCom as the
+   capture mission starts, lane P1; bridge repair; the War Factory's unload through the harness); the -MPDEBUG sync
    record's object lists.
 
 1. The buttons' targets (input not yet exercised; the runs are unattended): each submenu
