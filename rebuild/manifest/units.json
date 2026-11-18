@@ -12397,7 +12397,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004918f0",
    "00491c00"
@@ -62684,7 +62684,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0069b010",
    "0069b170"
@@ -99881,12 +99881,15 @@
   "parked_rows": [
    {
     "entry": "00777c90",
-    "status": "non_exact",
-    "best_differing": 887,
-    "draft": "build/class-work/codex2/parked-vqalib_drawer/drawer.cpp",
-    "result": "build/class-work/codex2/parked-vqalib_drawer/drawer.json",
-    "guard": "#if 0",
-    "note": "Seed/layout only; byte layout and register lifetimes differ; calibration not used"
+    "symbol": "?Select_Frame@@YIJPAU_VQAHandleP@@@Z",
+    "body": 921,
+    "best_differing": 764,
+    "note": "Guarded non-exact draft; no credit; original bytes remain",
+    "class": "c",
+    "text_source": "seed/layout only",
+    "draft": "build/class-work/codex2/drawer-flow-probes/previous_flags_value.cpp",
+    "result": "build/class-work/codex2/drawer-flow-probes/previous_flags_value.json",
+    "guard": "#if 0"
    }
   ]
  },
@@ -105929,7 +105932,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00432dd0",
    "00434820"
@@ -106195,6 +106198,18 @@
    }
   ],
   "references": {
+   "?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z": "004340a0",
+   "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z": "004340e0",
+   "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z": "00434150",
+   "?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z": "00434190",
+   "?Fetch_Object_Size@BuildingLightClass@@UBEHXZ": "00434090",
+   "?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z": "004346d0",
+   "?AI@BuildingLightClass@@UAEXXZ": "00433970",
+   "?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ": "00434180",
+   "?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ": "00434170",
+   "?Limbo@BuildingLightClass@@UAE_NXZ": "004347c0",
+   "?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z": "004347e0",
+   "?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "00433380",
    "_BRIDGE_LEPTON_HEIGHT": "0084ea50",
    "_CELL_DIAG_SLOPE_ANGLE": "0084ea38",
    "_CELL_LEPTON_DIAG": "0084ea10",
@@ -106209,21 +106224,23 @@
    "_RAD_45": "0084ea40",
    "_RAD_60": "0084ea18",
    "_RAD_90": "0084e9f0",
-   "_RECT_NONE": "0084e9f8",
-   "?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z": "004340a0",
-   "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z": "004340e0",
-   "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z": "00434150",
-   "?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z": "00434190",
-   "?Fetch_Object_Size@BuildingLightClass@@UBEHXZ": "00434090",
-   "?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z": "004346d0",
-   "?AI@BuildingLightClass@@UAEXXZ": "00433970",
-   "?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ": "00434180",
-   "?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ": "00434170",
-   "?Limbo@BuildingLightClass@@UAE_NXZ": "004347c0",
-   "?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z": "004347e0",
-   "?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "00433380"
+   "_RECT_NONE": "0084e9f8"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00433970",
+    "symbol": "?AI@BuildingLightClass@@UAEXXZ",
+    "body": 1818,
+    "best_differing": 1026,
+    "note": "Guarded non-exact draft; no credit; original bytes remain",
+    "class": "b",
+    "text_source": "old tree reshaped",
+    "draft": "build/class-work/codex2/blight-answer-probes/reuse_rotation_vector.cpp",
+    "result": "build/class-work/codex2/blight-answer-probes/reuse_rotation_vector.json",
+    "guard": "#if 0"
+   }
+  ]
  },
  "teamtype": {
   "core": [
@@ -110986,5 +111003,1033 @@
    }
   ],
   "references": {}
+ },
+ "voxel": {
+  "core": [
+   "00717f90",
+   "00719040"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/voxel.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00717ce0",
+   "00719040"
+  ],
+  "mischa85": "tibsun: functions compiled from src/voxel.cpp, without gaps; matched except ?Init_Voxel_Matrices@@YIXXZ; two placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00717ce0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d10",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d30",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d50",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d70",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717d90",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717db0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717df0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e20",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e50",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e80",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717e90",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717eb0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717ed0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E52",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717ee0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E55",
+    "main_symbol": "_$E46",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717ef0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E58",
+    "main_symbol": "_$E49",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f20",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E61",
+    "main_symbol": "_$E52",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f50",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E64",
+    "main_symbol": "_$E55",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f60",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E67",
+    "main_symbol": "_$E58",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f70",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E70",
+    "main_symbol": "_$E61",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f80",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E73",
+    "main_symbol": "_$E64",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717f90",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+    "main_symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00717fb0",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?Set_Voxel_Light_Angle@@YIXM@Z",
+    "main_symbol": "?Set_Voxel_Light_Angle@@YGXM@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718060",
+    "body": 3290,
+    "padding": 6,
+    "symbol": "?Init_Voxel_Matrices@@YIXXZ",
+    "main_symbol": "?Unknown_00718060@@YIXXZ",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718d40",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Get_Screen_Slope_Matrix@@YIXHAAVMatrix3D@@@Z",
+    "main_symbol": "?Get_Screen_Slope_Matrix@@YIXHPAVMatrix3D@@@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718d60",
+    "body": 28,
+    "padding": 4,
+    "symbol": "?Get_Slope_Matrix@@YI?AVMatrix3D@@H@Z",
+    "main_symbol": "?Get_Slope_Matrix@@YIPAVMatrix3D@@PAV1@H@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718d80",
+    "body": 111,
+    "padding": 1,
+    "symbol": "?Get_Screen_Slope_Transition_Matrix@@YIXHHAAVMatrix3D@@N@Z",
+    "main_symbol": "?Get_Screen_Slope_Transition_Matrix@@YIXHHPAVMatrix3D@@N@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718df0",
+    "body": 116,
+    "padding": 12,
+    "symbol": "?Get_Slope_Transition_Matrix@@YI?AVMatrix3D@@HHN@Z",
+    "main_symbol": "?Get_Slope_Transition_Matrix@@YIPAVMatrix3D@@PAV1@HHN@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718e70",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Get_Some_Voxel_Number@@YIHH@Z",
+    "main_symbol": "?unknown_table_entry_7f9d9c@@YIHH@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718e80",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?_Direction256@@YIEABVCoord@@0@Z",
+    "main_symbol": "?_Direction256@@YIDABUCoordStruct@@0@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718ee0",
+    "body": 180,
+    "padding": 12,
+    "symbol": "?Apply_Light_Transform@@YIXAAVMatrix3D@@HH@Z",
+    "main_symbol": "?Apply_Light_Transform@@YIXPAVMatrix3D@@HH@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00718fa0",
+    "body": 86,
+    "padding": 10,
+    "symbol": "?Get_Light_Vector@@YI?AVVector3@@W4Dir256@@H@Z",
+    "main_symbol": "?unknown_scaled_vector@@YI?AUVector3@@HH@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00719000",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Clear_Voxel_Indexes@@YIXXZ",
+    "main_symbol": "?Unknown_00719000@@YAXXZ",
+    "main_source": "src/recovered/voxel.cpp"
+   },
+   {
+    "entry": "00719010",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?Get_Bounce_Matrix@@YI?AVMatrix3D@@W4FacingType@@@Z",
+    "main_symbol": "?Get_Bounce_Matrix@@YIPAVMatrix3D@@PAV1@H@Z",
+    "main_source": "src/recovered/voxel.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00af85f8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00af77a0",
+   "_CELL_LEPTON_DIAG": "00af7388",
+   "_CELL_NONE": "00af7380",
+   "_CELL_SLOPE_ANGLE": "00af7398",
+   "_COORD_NONE": "00af7790",
+   "_ISO_TILE_SIZE": "007aea20",
+   "_LEPTONS_PER_PIXEL": "00af8600",
+   "_LEVEL_LEPTON_H": "00af89f8",
+   "_ONE_RAD": "007aea28",
+   "_PIXELS_PER_LEPTON": "00af8530",
+   "_RAD_45": "00af7928",
+   "_RAD_60": "00af7390",
+   "_RAD_90": "00af7368",
+   "_RECT_NONE": "00af7370"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00718060",
+    "symbol": "?Init_Voxel_Matrices@@YIXXZ",
+    "body": 3290,
+    "best_differing": 25,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
+ },
+ "unittype": {
+  "core": [
+   "0070a600",
+   "0070b600"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/unittype.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0070a410",
+   "0070b690"
+  ],
+  "mischa85": "tibsun: functions compiled from src/unittype.cpp, without gaps; matched except ?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z; one placed by the gap; ?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z placed at their function starts",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0070a410",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a430",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a460",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a480",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a4a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a4c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a4e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a500",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a540",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a570",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a5a0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a5d0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a5e0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a600",
+    "body": 468,
+    "padding": 12,
+    "symbol": "??0UnitTypeClass@@QAE@PBD@Z",
+    "main_symbol": "??0UnitTypeClass@@QAE@PBD@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a7e0",
+    "body": 46,
+    "padding": 2,
+    "symbol": "??0UnitTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0UnitTypeClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a810",
+    "body": 121,
+    "padding": 7,
+    "symbol": "??1UnitTypeClass@@UAE@XZ",
+    "main_symbol": "??1UnitTypeClass@@UAE@XZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a890",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?From_Name@UnitTypeClass@@SI?AW4UnitType@@PBD@Z",
+    "main_symbol": "?From_Name@UnitTypeClass@@SIHPBD@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a8e0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?CanUseWaypoint@UnitTypeClass@@UBE_NXZ",
+    "main_symbol": "?CanUseWaypoint@UnitTypeClass@@UBE_NXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a8f0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?CanAttackMove@UnitTypeClass@@UBE_NXZ",
+    "main_symbol": "?CanAttackMove@UnitTypeClass@@UBE_NXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a900",
+    "body": 200,
+    "padding": 8,
+    "symbol": "?One_Time@UnitTypeClass@@SIXXZ",
+    "main_symbol": "?One_Time@UnitTypeClass@@SAXXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070a9d0",
+    "body": 173,
+    "padding": 3,
+    "symbol": "?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
+    "main_symbol": "?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070aa80",
+    "body": 43,
+    "padding": 5,
+    "symbol": "?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z",
+    "main_symbol": "?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070aab0",
+    "body": 64,
+    "padding": 0,
+    "symbol": "?Pixel_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ",
+    "main_symbol": "?Pixel_Dimensions@UnitTypeClass@@UBE?AUCoordStruct@@XZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070aaf0",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?Lepton_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ",
+    "main_symbol": "?Lepton_Dimensions@UnitTypeClass@@UBE?AUCoordStruct@@XZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070ab20",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Turret_Adjust@UnitTypeClass@@QBE?AV?$TPoint2D@H@@W4Dir256@@ABV2@@Z",
+    "main_symbol": "?Turret_Adjust@UnitTypeClass@@QBE?AUPoint2D@@HABU2@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070ab40",
+    "body": 2013,
+    "padding": 3,
+    "symbol": "?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "main_symbol": "?Read_INI@UnitTypeClass@@UAE_NAAVCCINIClass@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b320",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Coord_Fixup@UnitTypeClass@@UBE?BVCoord@@ABV2@@Z",
+    "main_symbol": "?Coord_Fixup@UnitTypeClass@@UBE?AUCoordStruct@@ABU2@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b390",
+    "body": 12,
+    "padding": 4,
+    "symbol": "?Repair_Step@UnitTypeClass@@UBEHXZ",
+    "main_symbol": "?Repair_Step@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b3a0",
+    "body": 56,
+    "padding": 8,
+    "symbol": "?GetClassID@UnitTypeClass@@UAGJPAU_GUID@@@Z",
+    "main_symbol": "?GetClassID@UnitTypeClass@@UAGJPAUGUID@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b3e0",
+    "body": 159,
+    "padding": 1,
+    "symbol": "?Compute_CRC@UnitTypeClass@@UBEXAAVCRCEngine@@@Z",
+    "main_symbol": "?Compute_CRC@UnitTypeClass@@UBEXAAVWWCRCEngine@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b480",
+    "body": 152,
+    "padding": 8,
+    "symbol": "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z",
+    "main_symbol": "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b520",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z",
+    "main_symbol": "?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b540",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?Find_Or_Make@UnitTypeClass@@SIPAV1@PBD@Z",
+    "main_symbol": "?Find_Or_Make@UnitTypeClass@@SIPAV1@PBD@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b5d0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_Object_Size@UnitTypeClass@@UBEHXZ",
+    "main_symbol": "?Size_Of@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b5e0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Fetch_RTTI@UnitTypeClass@@UBE?AW4RTTIType@@XZ",
+    "main_symbol": "?Kind_Of@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b5f0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ",
+    "main_symbol": "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ",
+    "main_source": "src/recovered/unittype.cpp"
+   },
+   {
+    "entry": "0070b600",
+    "body": 141,
+    "padding": 3,
+    "symbol": "??_GUnitTypeClass@@UAEPAXI@Z",
+    "main_symbol": "??_GUnitTypeClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/unittype.cpp"
+   }
+  ],
+  "references": {
+   "_LEVEL_LEPTON_H": "00ad0600",
+   "_RECT_NONE": "00ad0598",
+   "?GetClassID@UnitTypeClass@@UAGJPAU_GUID@@@Z": "0070b3a0",
+   "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z": "0070b480",
+   "?Save@UnitTypeClass@@UAGJPAUIStream@@H@Z": "0070b520",
+   "?Fetch_RTTI@UnitTypeClass@@UBE?AW4RTTIType@@XZ": "0070b5e0",
+   "?Fetch_Object_Size@UnitTypeClass@@UBEHXZ": "0070b5d0",
+   "?Compute_CRC@UnitTypeClass@@UBEXAAVCRCEngine@@@Z": "0070b3e0",
+   "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ": "0070b5f0",
+   "?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z": "0070ab40",
+   "?Coord_Fixup@UnitTypeClass@@UBE?BVCoord@@ABV2@@Z": "0070b320",
+   "?Pixel_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ": "0070aab0",
+   "?Lepton_Dimensions@UnitTypeClass@@UBE?AV?$TPoint3D@H@@XZ": "0070aaf0",
+   "?Create_And_Place@UnitTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "0070a9d0",
+   "?Create_One_Of@UnitTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": "0070aa80",
+   "?CanUseWaypoint@UnitTypeClass@@UBE_NXZ": "0070a8e0",
+   "?CanAttackMove@UnitTypeClass@@UBE_NXZ": "0070a8f0",
+   "?Repair_Step@UnitTypeClass@@UBEHXZ": "0070b390",
+   "_BRIDGE_LEPTON_HEIGHT": "00ad05f0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ad05d8",
+   "_CELL_LEPTON_DIAG": "00ad05b0",
+   "_CELL_NONE": "00ad05a8",
+   "_CELL_SLOPE_ANGLE": "00ad05c0",
+   "_COORD_NONE": "00ad05c8",
+   "_ISO_TILE_SIZE": "007ae2e8",
+   "_LEPTONS_PER_PIXEL": "00ad05f8",
+   "_ONE_RAD": "007ae2f0",
+   "_PIXELS_PER_LEPTON": "00ad05e8",
+   "_RAD_45": "00ad05e0",
+   "_RAD_60": "00ad05b8",
+   "_RAD_90": "00ad0590",
+   "?CanUseWaypoint@TechnoTypeClass@@UBE_NXZ": "006dacb0",
+   "?CanAttackMove@TechnoTypeClass@@UBE_NXZ": "006dacc0"
+  },
+  "base_call_binding_evidence": "Direct base calls in original UnitType CanUseWaypoint/CanAttackMove rows target TechnoType 006dacb0/006dacc0; confirmed mischa85 names.csv. Global symbols.csv inferred inherited base names from BuildingType slots 0045e740/0045e750 (different implementations); unit direct call bindings override those slots.",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0070ab40",
+    "symbol": "?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z",
+    "body": 2013,
+    "best_differing": 1911,
+    "note": "Guarded non-exact draft; no credit; original bytes remain"
+   }
+  ]
+ },
+ "audio": {
+  "core": [
+   "00406ad0",
+   "00407030"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/audio.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00406900",
+   "00407030"
+  ],
+  "mischa85": "source: functions compiled from src/audio.cpp, matched, without gaps; six placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00406900",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_diagonal_init.cpp"
+   },
+   {
+    "entry": "00406930",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_b_init.cpp"
+   },
+   {
+    "entry": "00406950",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_c_init.cpp"
+   },
+   {
+    "entry": "00406970",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_angle45_init.cpp"
+   },
+   {
+    "entry": "00406990",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_angle60_init.cpp"
+   },
+   {
+    "entry": "004069b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_angle90_init.cpp"
+   },
+   {
+    "entry": "004069d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_g_init.cpp"
+   },
+   {
+    "entry": "00406a10",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_h_init.cpp"
+   },
+   {
+    "entry": "00406a40",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_i_init.cpp"
+   },
+   {
+    "entry": "00406a70",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_j_init.cpp"
+   },
+   {
+    "entry": "00406aa0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_k_init.cpp"
+   },
+   {
+    "entry": "00406ab0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/header_statics/_alpha/HeaderStatics_l_init.cpp"
+   },
+   {
+    "entry": "00406ad0",
+    "body": 426,
+    "padding": 6,
+    "symbol": "?Audio_Init@@YIHH@Z",
+    "main_symbol": "?Audio_Init@@YIHH@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406c80",
+    "body": 145,
+    "padding": 15,
+    "symbol": "?Audio_Shutdown@@YIXXZ",
+    "main_symbol": "?Audio_Shutdown@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406d20",
+    "body": 122,
+    "padding": 6,
+    "symbol": "?Audio_Open_Device@@YIHXZ",
+    "main_symbol": "?Audio_Open_Main_Device@@YAHXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406da0",
+    "body": 26,
+    "padding": 6,
+    "symbol": "?Audio_Close_Device@@YIXXZ",
+    "main_symbol": "?Audio_Close_Main_Device@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406dc0",
+    "body": 25,
+    "padding": 7,
+    "symbol": "?Audio_Stop_Events@@YIXXZ",
+    "main_symbol": "?Audio_Stop@@YIXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406de0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Audio_Pause_Channels@@YIXXZ",
+    "main_symbol": "?Audio_Pause@@YIXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e00",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?Audio_Resume_Channels@@YIXXZ",
+    "main_symbol": "?Audio_Resume@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e20",
+    "body": 30,
+    "padding": 2,
+    "symbol": "?Audio_Stop_All@@YIXXZ",
+    "main_symbol": "?Audio_Stop_All@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e40",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?Audio_Pause_All@@YIXXZ",
+    "main_symbol": "?Audio_Pause_All@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406e70",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?Audio_Resume_All@@YIXXZ",
+    "main_symbol": "?Audio_Resume_All@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406ea0",
+    "body": 129,
+    "padding": 15,
+    "symbol": "?Audio_Service@@YIXXZ",
+    "main_symbol": "?Audio_Update@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f30",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?AudioDeviceAvailable@@YIHXZ",
+    "main_symbol": "?AudioDeviceAvailable@@YAHXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f40",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?AudioGetDevice@@YIPAUAudioDevice@@XZ",
+    "main_symbol": "?Audio_Get_Device@@YAPAUAudioDevice@@XZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f50",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Audio_Focus_Lose@@YIXXZ",
+    "main_symbol": "?Audio_Focus_Lose@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f70",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Audio_Focus_Regain@@YIXXZ",
+    "main_symbol": "?Audio_Focus_Regain@@YAXXZ",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406f90",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?AudioLevelFull@@YIXPAUAudioLevel@@@Z",
+    "main_symbol": "?Audio_Level_Fade_To_Full@@YIXPAUAudioLevel@@@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fa0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?AudioLevelMute@@YIXPAUAudioLevel@@@Z",
+    "main_symbol": "?Audio_Level_Fade_To_Zero@@YIXPAUAudioLevel@@@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fb0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?AudioLevelFadeTo@@YIXPAUAudioLevel@@H@Z",
+    "main_symbol": "?Audio_Level_Fade_To@@YIXPAUAudioLevel@@H@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fc0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?AudioLevelIsFading@@YIHPAUAudioLevel@@@Z",
+    "main_symbol": "?AudioLevelIsFading@@YIHH@Z",
+    "main_source": "src/recovered/audio.cpp"
+   },
+   {
+    "entry": "00406fe0",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?AudioLevelWaitFade@@YIXPAUAudioLevel@@@Z",
+    "main_symbol": "?Audio_Wait_Drain@@YIXPAUAudioLevel@@@Z",
+    "main_source": "src/recovered/audio.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "008313a0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00831288",
+   "_CELL_LEPTON_DIAG": "00831160",
+   "_CELL_NONE": "00831158",
+   "_CELL_SLOPE_ANGLE": "008311f0",
+   "_COORD_NONE": "00831278",
+   "_ISO_TILE_SIZE": "0079a740",
+   "_LEPTONS_PER_PIXEL": "008313a8",
+   "_LEVEL_LEPTON_H": "00831430",
+   "_ONE_RAD": "0079a748",
+   "_PIXELS_PER_LEPTON": "00831398",
+   "_RAD_45": "00831390",
+   "_RAD_60": "008311e8",
+   "_RAD_90": "00830fd0"
+  },
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00406ea0",
+    "symbol": "?Audio_Service@@YIXXZ",
+    "body": 129,
+    "best_differing": 0,
+    "note": "Exact draft guarded pending Process_Mouse_Unthreaded declaration without extra RECT_NONE initializer; excluded, no credit; full source in parked-audio-closed"
+   }
+  ]
  }
 }
