@@ -1012,57 +1012,9 @@ void UnitClass::Firing_AI(void)
 
 
 
-/// <summary>
-/// Handles the per frame logic for a visceroid.
-/// This routine drives the creature's aimless wandering, sends a small visceroid off to
-/// merge with any neighbor it stumbles across, and steers a wounded one onto Tiberium so
-/// that it can heal.
-/// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 26 bytes differ (class-b carry)
-void UnitClass::Visceroid_AI()
-{
-    Cell position = Get_Cell();
-    if (Fetch_Stage() >= 90) {
-        if (Fetch_Stage() % 5 != 4) return;
-        Set_Stage(Random_Pick(0, 2) * 30);
-        StageClass::Set_Rate(1);
-        return;
-    }
-    if (Fetch_Stage() % 30 == 29) {
-        Set_Stage(Random_Pick(0, 2) * 30);
-    }
-    StageClass::Set_Rate(1);
-    if (Locomotion->Is_Moving()) return;
-    if (Class->IsSmallVisceroid) {
-        int direction = 7;
-        for (int index = 0; index < 8; index++) {
-            direction = (direction + 1) & 7;
-            ObjectClass *object = Map[Adjacent_Cell_By_Value(position, direction)].Cell_Occupier();
-            if (object && object->Fetch_RTTI() == 1 && ((UnitClass *)object)->Class->IsSmallVisceroid) {
-                UnitClass *other = (UnitClass *)object;
-                if (other->NavCom || other->TarCom) return;
-                other->Assign_Destination(this, true);
-                VisceroidFacing = FACING_NONE;
-                return;
-            }
-        }
-    }
-    if (NavCom || TarCom) return;
-    int direction;
-    if (VisceroidFacing == -1 || Random_Pick(0, 2) == 0) {
-        direction = Random_Pick(0, 7);
-        VisceroidFacing = (FacingType)direction;
-    } else {
-        direction = VisceroidFacing;
-    }
-    CellClass *destination = &Map[Adjacent_Cell_By_Value(position, direction)];
-    if (Can_Enter_Cell(destination, (FacingType)direction, Get_Cell_Height(), &Map[position], 1) == 0) {
-        Assign_Destination(destination, true);
-        return;
-    }
-    VisceroidFacing = FACING_NONE;
-}
-#endif
+
+
+
 
 
 
@@ -6863,3 +6815,55 @@ void UnitClass::EMPulse_Blast(void)
 } // RA2: no MaxCharge, ProjectileRange (not in RA2's layout)
 #endif
 
+
+
+/// <summary>
+/// Handles the per frame logic for a visceroid.
+/// This routine drives the creature's aimless wandering, sends a small visceroid off to
+/// merge with any neighbor it stumbles across, and steers a wounded one onto Tiberium so
+/// that it can heal.
+/// </summary>
+void UnitClass::Visceroid_AI()
+{
+    Cell position = Get_Cell();
+    if (Fetch_Stage() >= 90) {
+        if (Fetch_Stage() % 5 != 4) return;
+        Set_Stage(Random_Pick(0, 2) * 30);
+        StageClass::Set_Rate(1);
+        return;
+    }
+    if (Fetch_Stage() % 30 == 29) {
+        Set_Stage(Random_Pick(0, 2) * 30);
+    }
+    StageClass::Set_Rate(1);
+    if (Locomotion->Is_Moving()) return;
+    if (Class->IsSmallVisceroid) {
+        int direction = 7;
+        for (int index = 0; index < 8; index++) {
+            direction = (direction + 1) & 7;
+            Cell const &neighbor = Adjacent_Cell(position, (FacingType)direction);
+            ObjectClass *object = Map[neighbor].Cell_Occupier();
+            if (object && object->Fetch_RTTI() == 1 && ((UnitClass *)object)->Class->IsSmallVisceroid) {
+                UnitClass *other = (UnitClass *)object;
+                if (other->NavCom || other->TarCom) return;
+                other->Assign_Destination(this, true);
+                VisceroidFacing = FACING_NONE;
+                return;
+            }
+        }
+    }
+    if (NavCom || TarCom) return;
+    int direction;
+    if (VisceroidFacing == -1 || Random_Pick(0, 2) == 0) {
+        direction = Random_Pick(0, 7);
+        VisceroidFacing = (FacingType)direction;
+    } else {
+        direction = VisceroidFacing;
+    }
+    CellClass *destination = &Map[Adjacent_Cell_By_Value(position, direction)];
+    if (Can_Enter_Cell(destination, (FacingType)direction, Get_Cell_Height(), &Map[position], 1) == 0) {
+        Assign_Destination(destination, true);
+        return;
+    }
+    VisceroidFacing = FACING_NONE;
+}
