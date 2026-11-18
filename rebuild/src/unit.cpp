@@ -5517,7 +5517,6 @@ bool UnitClass::Should_Crush_It(TechnoClass const * it) const
  * HISTORY:                                                                                    *
  *   10/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 843 bytes differ (class-b carry)
 void UnitClass::Scatter(Coord const &threat, bool forced, bool nokidding)
 {
     if (!Can_Scatter()) {
@@ -5555,7 +5554,8 @@ void UnitClass::Scatter(Coord const &threat, bool forced, bool nokidding)
             && (TarCom == 0 || forced || Random_Pick(1, 4) == 1)) {
             int facing;
             if (threat != COORD_NONE) {
-                DirType direction = ::Direction(threat, PositionCoord);
+                Coord here = PositionCoord;
+                DirType direction(fastmath::atan2((double)threat.Y - here.Y, (double)here.X - threat.X));
                 facing = (direction.As_Dir8() + Random_Pick(0, 2) - 1) & 7;
             } else {
                 facing = (PrimaryFacing.Current().As_Dir8() + Random_Pick(0, 2) - 1) & 7;
@@ -5599,7 +5599,7 @@ void UnitClass::Scatter(Coord const &threat, bool forced, bool nokidding)
         }
     }
 }
-#endif
+
 
 
 
