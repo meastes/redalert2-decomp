@@ -116348,5 +116348,210 @@
     "note": "Original synthetic Leaf row has no source-body counterpart; real header _$E2 initializer/XCU closure reservedR3, no stand-in authored"
    }
   ]
+ },
+ "grphmenu": {
+  "core": [
+   "004de260",
+   "004deef0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/grphmenu.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004de240",
+   "004def90"
+  ],
+  "mischa85": "tibsun: functions compiled from src/grphmenu.cpp, without gaps; matched except ?_Graphic_Menu@@YIPAVGraphicMenu@@AAVINIClass@@ABVWstring@@@Z and ?Presentation@GraphicMenu@@QAEHXZ",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004de240",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004de260",
+    "body": 278,
+    "padding": 10,
+    "symbol": "?Do_Graphic_Menu@@YIPAVGraphicMenu@@ABVWstring@@0@Z",
+    "main_symbol": "?Load@GraphicMenu@@SIPAV1@ABVWstring@@0@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004de380",
+    "body": 1173,
+    "padding": 11,
+    "symbol": "?_Graphic_Menu@@YIPAVGraphicMenu@@AAVINIClass@@ABVWstring@@@Z",
+    "main_symbol": "?Load@GraphicMenu@@SIPAV1@AAVINIClass@@ABVWstring@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004de820",
+    "body": 82,
+    "padding": 14,
+    "symbol": "??0GraphicMenu@@QAE@XZ",
+    "main_symbol": "??0GraphicMenu@@QAE@XZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004de880",
+    "body": 210,
+    "padding": 14,
+    "symbol": "??1GraphicMenu@@UAE@XZ",
+    "main_symbol": "??1GraphicMenu@@UAE@XZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004de960",
+    "body": 115,
+    "padding": 13,
+    "symbol": "?Set_Item_Enabled@GraphicMenu@@QAEXH_N@Z",
+    "main_symbol": "?Set_Item_Visible@GraphicMenu@@QAEXH_N@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004de9e0",
+    "body": 826,
+    "padding": 6,
+    "symbol": "?Presentation@GraphicMenu@@QAEHXZ",
+    "main_symbol": "?Run@GraphicMenu@@QAEHXZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004ded20",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Set_Animation@GraphicMenu@@QAEXPAVMSAnim@@@Z",
+    "main_symbol": "?Set_Anim@GraphicMenu@@QAEXPAVMSAnim@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004ded60",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?Set_Theme_Name@GraphicMenu@@QAEXABVWstring@@@Z",
+    "main_symbol": "?Set_Theme@GraphicMenu@@QAEXABVWstring@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004ded70",
+    "body": 71,
+    "padding": 9,
+    "symbol": "?Add_Item@GraphicMenu@@QAEXPAVGraphicMenuItem@@@Z",
+    "main_symbol": "?Add_Item@GraphicMenu@@QAEXPAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004dedc0",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?Get_Item_Under_Mouse@GraphicMenu@@QAEPAVGraphicMenuItem@@ABVPoint2D@@@Z",
+    "main_symbol": "?Item_At@GraphicMenu@@QAEPAVGraphicMenuItem@@ABUPoint2D@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004dee50",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?Get_Item_For_Key@GraphicMenu@@QAEPAVGraphicMenuItem@@W4KeyNumType@@@Z",
+    "main_symbol": "?Item_For@GraphicMenu@@QAEPAVGraphicMenuItem@@H@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004deee0",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?Set_Background_Name@GraphicMenu@@QAEXABVWstring@@@Z",
+    "main_symbol": "?Set_Background@GraphicMenu@@QAEXABVWstring@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004deef0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GINIClass@@UAEPAXI@Z",
+    "main_symbol": "??_GINIClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004def10",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GGraphicMenu@@UAEPAXI@Z",
+    "main_symbol": "??_GGraphicMenu@@UAEPAXI@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004def30",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEXXZ",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004def60",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   },
+   {
+    "entry": "004def80",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z",
+    "main_source": "src/recovered/grphmenu.cpp"
+   }
+  ],
+  "references": {
+   "_RECT_NONE": "00a40e28",
+   "?Clear@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEXXZ": "004def30",
+   "?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z": "004def60",
+   "?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z": "004def80"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "004de380",
+    "symbol": "?_Graphic_Menu@@YIPAVGraphicMenu@@AAVINIClass@@ABVWstring@@@Z",
+    "body": 1173,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed GM_Create_Item_From_INI declaration; source draft guarded, no credit"
+   },
+   {
+    "entry": "004de9e0",
+    "symbol": "?Presentation@GraphicMenu@@QAEHXZ",
+    "body": 826,
+    "best_differing": 667,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Adopted Presentation guarded; vector-cursor frame and OwnerDraw::Release_Mouse declaration/binding mismatch; no credit"
+   }
+  ]
  }
 }

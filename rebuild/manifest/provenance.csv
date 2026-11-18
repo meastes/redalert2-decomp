@@ -4301,3 +4301,19 @@ stimer,0069a440,??BSystemTimerClass@@QBEHXZ,10,a,mischa85,yes,1.000,Adopted sour
 dib,004981c0,??0DIB8Class@@QAE@PAUHWND__@@HHAAVPaletteClass@@@Z,430,b,old tree,rematch,2.000,Real computed pitch value with evidenced early and orientation-adjusted stores from main; no self-assignment; address-suffixed names added0; calibration:no
 dib,00498370,??1DIB8Class@@QAE@XZ,48,a,mischa85,yes,2.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 dib,004983a0,?Clear@DIB8Class@@QAEXE@Z,58,a,mischa85,yes,2.000,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de240,_$E2,23,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de260,?Do_Graphic_Menu@@YIPAVGraphicMenu@@ABVWstring@@0@Z,278,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de820,??0GraphicMenu@@QAE@XZ,82,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de880,??1GraphicMenu@@UAE@XZ,210,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004de960,?Set_Item_Enabled@GraphicMenu@@QAEXH_N@Z,115,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004ded20,?Set_Animation@GraphicMenu@@QAEXPAVMSAnim@@@Z,49,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004ded60,?Set_Theme_Name@GraphicMenu@@QAEXABVWstring@@@Z,16,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004ded70,?Add_Item@GraphicMenu@@QAEXPAVGraphicMenuItem@@@Z,71,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004dedc0,?Get_Item_Under_Mouse@GraphicMenu@@QAEPAVGraphicMenuItem@@ABVPoint2D@@@Z,139,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004dee50,?Get_Item_For_Key@GraphicMenu@@QAEPAVGraphicMenuItem@@W4KeyNumType@@@Z,139,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004deee0,?Set_Background_Name@GraphicMenu@@QAEXABVWstring@@@Z,16,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004deef0,??_GINIClass@@UAEPAXI@Z,30,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def10,??_GGraphicMenu@@UAEPAXI@Z,30,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def30,?Clear@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEXXZ,42,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def60,?ID@?$DynamicVectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z,27,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+grphmenu,004def80,?GetItem@?$VectorClass@PAVGraphicMenuItem@@@@UBEPAVGraphicMenuItem@@H@Z,13,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
