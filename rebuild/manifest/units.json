@@ -6935,7 +6935,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005abbd0",
    "005abeb0"
@@ -6969,7 +6969,7 @@
     "entry": "005abbf0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E29",
+    "symbol": "_$E5",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6977,7 +6977,7 @@
     "entry": "005abc20",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E32",
+    "symbol": "_$E8",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6985,7 +6985,7 @@
     "entry": "005abc40",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E35",
+    "symbol": "_$E11",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6993,7 +6993,7 @@
     "entry": "005abc60",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E38",
+    "symbol": "_$E14",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7001,7 +7001,7 @@
     "entry": "005abc80",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E41",
+    "symbol": "_$E17",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7009,7 +7009,7 @@
     "entry": "005abca0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E44",
+    "symbol": "_$E20",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7017,7 +7017,7 @@
     "entry": "005abcc0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E47",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7025,7 +7025,7 @@
     "entry": "005abd00",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E50",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7033,7 +7033,7 @@
     "entry": "005abd30",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E53",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7041,7 +7041,7 @@
     "entry": "005abd60",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E56",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7049,7 +7049,7 @@
     "entry": "005abd90",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E59",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7057,7 +7057,7 @@
     "entry": "005abda0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E62",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7092,13 +7092,48 @@
     "symbol": "??0MultiplayerSiegeAttackerTeam@@QAE@XZ",
     "main_symbol": "??0MultiplayerSiegeAttackerTeam@@QAE@XZ",
     "main_source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/Constructor.cpp"
+   },
+   {
+    "entry": "005abeb0",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??1MultiplayerSiegeAttackerTeam@@UAE@XZ",
+    "main_symbol": "?MultiplayerSiegeAttackerTeam_Destructor_005abeb0@seed_005abeb0@@YIXPAI@Z",
+    "main_source": "src/recovered/mpsiegeteam.cpp"
+   },
+   {
+    "entry": "005abec0",
+    "body": 36,
+    "padding": 12,
+    "symbol": "??_GMultiplayerSiegeDefenderTeam@@UAEPAXI@Z",
+    "main_symbol": "?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z",
+    "main_source": "src/recovered/mpsiegeteam.cpp"
+   },
+   {
+    "entry": "005abef0",
+    "body": 36,
+    "padding": 12,
+    "symbol": "??_GMultiplayerSiegeAttackerTeam@@UAEPAXI@Z",
+    "main_symbol": "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z",
+    "main_source": "src/recovered/mpsiegeteam.cpp"
    }
   ],
   "references": {
    "_LEPTONS_PER_PIXEL": "00a71770",
    "_LEVEL_LEPTON_H": "00a71778",
    "_PIXELS_PER_LEPTON": "00a71760",
-   "_RECT_NONE": "00a71710"
+   "_RECT_NONE": "00a71710",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71768",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71750",
+   "_CELL_LEPTON_DIAG": "00a71728",
+   "_CELL_NONE": "00a71720",
+   "_CELL_SLOPE_ANGLE": "00a71738",
+   "_COORD_NONE": "00a71740",
+   "_ISO_TILE_SIZE": "007a6c40",
+   "_ONE_RAD": "007a6c48",
+   "_RAD_45": "00a71758",
+   "_RAD_60": "00a71730",
+   "_RAD_90": "00a71708"
   },
   "partial_ok": true,
   "build_refused": {
@@ -96208,7 +96243,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0072d370",
    "00730310"
@@ -96607,6 +96642,102 @@
     "symbol": "??0?$rc_ptr@VTerritory@WorldDominationTour@@@@QAE@ABV0@@Z",
     "main_symbol": "??0?$rc_ptr@VTerritory@WorldDominationTour@@@@QAE@ABV0@@Z",
     "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730310",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??1?$rc_ptr@VTerritory@WorldDominationTour@@@@UAE@XZ",
+    "main_symbol": "?rc_ptr_dtor_00730310@seed_00730310@@YIXPAI@Z",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730320",
+    "body": 4,
+    "padding": 12,
+    "symbol": "??C?$rc_ptr@VTerritory@WorldDominationTour@@@@QBEPAVTerritory@WorldDominationTour@@XZ",
+    "main_symbol": "?get@Leaf_730320@@QAEIXZ",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730330",
+    "body": 4,
+    "padding": 12,
+    "symbol": "??C?$rc_ptr@VMap@WorldDominationTour@@@@QBEPAVMap@WorldDominationTour@@XZ",
+    "main_symbol": "?get@Leaf_730330@@QAEIXZ",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730360",
+    "body": 14,
+    "padding": 2,
+    "symbol": "??B?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UBE_NXZ",
+    "main_symbol": "?unknown_in_range_00730360@seed_00730360@@YI_NH@Z",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730370",
+    "body": 25,
+    "padding": 7,
+    "symbol": "??0?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@QAE@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@H@Z",
+    "main_symbol": "??0?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@QAE@AAV?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@I@Z",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730390",
+    "body": 14,
+    "padding": 2,
+    "symbol": "??B?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UBE_NXZ",
+    "main_symbol": "?unknown_in_range_00730390@seed_00730390@@YI_NH@Z",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "007303b0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??_G?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "007303d0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??_G?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730410",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??E?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UAEAAV0@XZ",
+    "main_symbol": "?get@Leaf_730410@@QAEIXZ",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730420",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??F?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UAEAAV0@XZ",
+    "main_symbol": "?get@Leaf_730420@@QAEIXZ",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730430",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??E?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
+    "main_symbol": "?get@Leaf_730430@@QAEIXZ",
+    "main_source": "src/recovered/wdtsel.cpp"
+   },
+   {
+    "entry": "00730440",
+    "body": 6,
+    "padding": 10,
+    "symbol": "??F?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ",
+    "main_symbol": "?get@Leaf_730440@@QAEIXZ",
+    "main_source": "src/recovered/wdtsel.cpp"
    }
   ],
   "references": {
@@ -96624,8 +96755,15 @@
    "_RAD_45": "00b25998",
    "_RAD_60": "00b25970",
    "_RAD_90": "00b25948",
-   "_RECT_NONE": "00b25950"
-  }
+   "_RECT_NONE": "00b25950",
+   "??B?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UBE_NXZ": "00730360",
+   "??E?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UAEAAV0@XZ": "00730410",
+   "??F?$VectorCursor@PAVMSSfxEntry@@V?$DynamicVectorClass@PAVMSSfxEntry@@@@@@UAEAAV0@XZ": "00730420",
+   "??B?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UBE_NXZ": "00730390",
+   "??E?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ": "00730430",
+   "??F?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ": "00730440"
+  },
+  "partial_ok": true
  },
  "ipxmgr": {
   "core": [
