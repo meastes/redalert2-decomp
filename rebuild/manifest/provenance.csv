@@ -144,49 +144,6 @@ audchanl,00402720,?AudioChannelStart@@YIHPAUAudioChannel@@@Z,110,a,mischa85,yes,
 audchanl,00402790,?AudioChannelSetSample@@YIXPAUAudioChannel@@PAUAudioSample@@@Z,98,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audchanl,00402800,?AudioChannelSetFormat@@YIHPAUAudioChannel@@PAUAudioFormat@@@Z,72,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
 audchanl,00402850,?AudioControlInit@@YIXPAUAudioControl@@@Z,9,a,mischa85,yes,0.091,Address-suffixed names 0; calibration not used
-auddev,00402860,?audioAddChannel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z,75,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004028b0,?audioRemoveChannel@@YIXPAUAudioChannel@@@Z,78,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402900,?AudioServiceAllDevices@@YIXXZ,56,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402940,?AudioSetUp@@YIHXZ,70,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402990,?AudioCloseDown@@YIXXZ,347,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402af0,?AudioLoadSystem@@YIPAUAudioSystem@@PAUAudioSystemMaster@@@Z,142,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402b80,?AudioUnloadSystem@@YIXPAUAudioSystem@@@Z,44,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402bb0,?AudioUnloadAllSystems@@YIXXZ,80,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402c00,?AudioFirstSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z,18,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402c20,?AudioNextSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402c40,?AudioNumberOfDevices@@YIHXZ,40,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402c70,?AudioOpenDevice@@YIPAUAudioDevice@@HPAUAudioFormat@@@Z,632,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402ef0,?audioDestroyDevice@@YIXPAUAudioDevice@@@Z,108,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00402f60,?audioDeviceHandler@@YIHPAUAudioDevice@@@Z,585,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004031b0,?AudioDeviceSetDefaultFormat@@YIXPAUAudioDevice@@PAUAudioFormat@@@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004031d0,?AudioFirstDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004031f0,?AudioNextDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403210,?AudioDestroyAllDevices@@YIXXZ,251,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403310,?AudioDeviceClose@@YIXPAUAudioDevice@@@Z,174,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004033c0,?AudioDeviceDestroy@@YIXPAUAudioDevice@@@Z,157,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403460,?AudioDeviceSetFormat@@YIHPAUAudioDevice@@PAUAudioFormat@@@Z,6,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403470,?AudioDeviceSetVolume@@YIXPAUAudioDevice@@H@Z,8,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403480,?AudioDeviceAdjustVolume@@YIXPAUAudioDevice@@H@Z,8,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403490,?AudioDeviceMaxChannels@@YIHPAUAudioDevice@@@Z,7,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004034a0,?AudioDeviceChannels@@YIHPAUAudioDevice@@@Z,7,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004034b0,?AudioDeviceCreateChannel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z,115,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403530,?AudioDeviceCreateChannels@@YIHPAUAudioDevice@@H@Z,118,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004035b0,?AudioDeviceFirstChannel@@YIPAUAudioChannel@@PAUAudioDevice@@PAUAudioSearch@@@Z,18,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004035d0,?AudioDeviceNextChannel@@YIPAUAudioChannel@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004035f0,?AudioDeviceGetChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z,202,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004036c0,?AudioDeviceReserveChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z,34,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004036f0,?AudioDeviceDestroyAllChannels@@YIHPAUAudioDevice@@H@Z,62,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403730,?AudioDeviceStopAllChannels@@YIXPAUAudioDevice@@H@Z,60,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403770,?AudioDevicePauseAllChannels@@YIXPAUAudioDevice@@H@Z,67,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004037c0,?AudioDeviceResumeAllChannels@@YIXPAUAudioDevice@@H@Z,67,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403820,?AudioServiceInfoInit@@YIXPAUAudioServiceInfo@@@Z,66,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403870,?AudioServiceSetInterval@@YIXPAUAudioServiceInfo@@_K@Z,48,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004038a0,?AudioServiceSetMustServiceInterval@@YIXPAUAudioServiceInfo@@_K@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004038c0,?AudioServiceSetResetInterval@@YIXPAUAudioServiceInfo@@_K@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004038e0,?AudioServiceNeeded@@YIHPAUAudioServiceInfo@@_K@Z,52,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403920,?AudioServicePerform@@YIXPAUAudioServiceInfo@@_K@Z,149,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,004039c0,?AudioServiceInfoDump@@YIXPAUAudioServiceInfo@@PAD@Z,177,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
-auddev,00403a80,?AudioDeviceDump@@YIXPAUAudioDevice@@P6IXPBD@ZH@Z,606,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 audio,00406900,_$E2,40,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
 audio,00406930,_$E5,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
 audio,00406950,_$E8,19,a,mischa85,edit,0.323,Address-suffixed names 0; calibration not used
@@ -1085,7 +1042,6 @@ dialog,00497ce0,?Conquer_Clip_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRec
 dialog,00497e80,?Conquer_Clip_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@HPBH@Z,192,a,mischa85,yes,,
 dialog,00497f40,?Plain_Text_Print@@YI?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@IIW4TextPrintType@@HH@Z,267,a,mischa85,yes,,
 dialog,00498050,?Plain_Text_Print@@YI?AVPoint2D@@PBGPAVSurface@@PBV?$TRect@H@@PBV1@IIW4TextPrintType@@HH@Z,267,a,mischa85,yes,,
-display,0049e3b0,?Center_Map@DisplayClass@@QAEXXZ,436,b,old tree reshaped,rematch,12,Main accepted Center_Map inspected/carried; real coordinate zero initialization reshaped; other57 inherited rows protected; no calibration
 dllver,0049ee00,?GetDllVersion@@YIKPBD@Z,116,a,mischa85,yes,,
 draw,0049ee80,_$E2,23,a,mischa85,yes,,
 draw,0049eea0,?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z,1275,a,mischa85,yes,,
@@ -2892,7 +2848,6 @@ rndstraw,0063d680,?Seed_Long@RandomStraw@@QAEXH@Z,259,a,mischa85,yes,0.12,
 rndstraw,0063d790,?Scramble_Seed@RandomStraw@@AAEXXZ,151,a,mischa85,yes,0.12,
 rndstraw,0063d830,?Get@RandomStraw@@UAEHPAXH@Z,88,a,mischa85,yes,0.12,
 rndstraw,0063d890,??_GRandomStraw@@UAEPAXI@Z,58,a,mischa85,yes,0.12,
-scenario,0065d7f0,?Do_Win@@YIXXZ,1729,b,old tree reshaped,rematch,10,Main accepted Do_Win inspected/carried; next-round decision scoped within multiplayer branch; inherited46 exact rows protected; no calibration
 scheme,00663610,_$E6,61,a,mischa85,yes,,
 scheme,00663650,_$E4,59,a,mischa85,yes,,
 scheme,00663690,?Build_Light_Converter@@YIPAVConvertClass@@AAVHSVClass@@ABVPaletteClass@@1PAV3@ABVSurface@@HHHHPA_N@Z,331,a,mischa85,yes,,
@@ -4292,3 +4247,48 @@ zbuffer,00776160,?Fill@ZBuffer@@QAE_NG@Z,57,a,mischa85,yes,,
 zbuffer,007761a0,?Fill@ZBuffer@@QAE_NGV?$TRect@H@@@Z,27,a,mischa85,yes,,
 zbuffer,007761c0,?Update@ZBuffer@@QAEXV?$TRect@H@@@Z,371,a,mischa85,yes,,
 zbuffer,00776340,?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z,52,a,mischa85,yes,,
+display,0049e3b0,?Center_Map@DisplayClass@@QAEXXZ,436,b,old tree reshaped,rematch,12,Main accepted Center_Map inspected/carried; real coordinate zero initialization reshaped; other57 inherited rows protected; no calibration
+scenario,0065d7f0,?Do_Win@@YIXXZ,1729,b,old tree reshaped,rematch,10,Main accepted Do_Win inspected/carried; next-round decision scoped within multiplayer branch; inherited46 exact rows protected; no calibration
+auddev,00402860,?audioAddChannel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z,75,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004028b0,?audioRemoveChannel@@YIXPAUAudioChannel@@@Z,78,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402900,?AudioServiceAllDevices@@YIXXZ,56,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402940,?AudioSetUp@@YIHXZ,70,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402990,?AudioCloseDown@@YIXXZ,347,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402af0,?AudioLoadSystem@@YIPAUAudioSystem@@PAUAudioSystemMaster@@@Z,142,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402b80,?AudioUnloadSystem@@YIXPAUAudioSystem@@@Z,44,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402bb0,?AudioUnloadAllSystems@@YIXXZ,80,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c00,?AudioFirstSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z,18,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c20,?AudioNextSystem@@YIPAUAudioSystem@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c40,?AudioNumberOfDevices@@YIHXZ,40,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402c70,?AudioOpenDevice@@YIPAUAudioDevice@@HPAUAudioFormat@@@Z,632,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402ef0,?audioDestroyDevice@@YIXPAUAudioDevice@@@Z,108,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00402f60,?audioDeviceHandler@@YIHPAUAudioDevice@@@Z,585,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004031b0,?AudioDeviceSetDefaultFormat@@YIXPAUAudioDevice@@PAUAudioFormat@@@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004031d0,?AudioFirstDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004031f0,?AudioNextDevice@@YIPAUAudioDevice@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403210,?AudioDestroyAllDevices@@YIXXZ,251,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403310,?AudioDeviceClose@@YIXPAUAudioDevice@@@Z,174,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004033c0,?AudioDeviceDestroy@@YIXPAUAudioDevice@@@Z,157,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403460,?AudioDeviceSetFormat@@YIHPAUAudioDevice@@PAUAudioFormat@@@Z,6,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403470,?AudioDeviceSetVolume@@YIXPAUAudioDevice@@H@Z,8,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403480,?AudioDeviceAdjustVolume@@YIXPAUAudioDevice@@H@Z,8,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403490,?AudioDeviceMaxChannels@@YIHPAUAudioDevice@@@Z,7,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004034a0,?AudioDeviceChannels@@YIHPAUAudioDevice@@@Z,7,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004034b0,?AudioDeviceCreateChannel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z,115,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403530,?AudioDeviceCreateChannels@@YIHPAUAudioDevice@@H@Z,118,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004035b0,?AudioDeviceFirstChannel@@YIPAUAudioChannel@@PAUAudioDevice@@PAUAudioSearch@@@Z,18,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004035d0,?AudioDeviceNextChannel@@YIPAUAudioChannel@@PAUAudioSearch@@@Z,20,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004035f0,?AudioDeviceGetChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z,202,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004036c0,?AudioDeviceReserveChannel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z,34,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004036f0,?AudioDeviceDestroyAllChannels@@YIHPAUAudioDevice@@H@Z,62,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403730,?AudioDeviceStopAllChannels@@YIXPAUAudioDevice@@H@Z,60,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403770,?AudioDevicePauseAllChannels@@YIXPAUAudioDevice@@H@Z,67,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004037c0,?AudioDeviceResumeAllChannels@@YIXPAUAudioDevice@@H@Z,67,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403820,?AudioServiceInfoInit@@YIXPAUAudioServiceInfo@@@Z,66,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403870,?AudioServiceSetInterval@@YIXPAUAudioServiceInfo@@_K@Z,48,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004038a0,?AudioServiceSetMustServiceInterval@@YIXPAUAudioServiceInfo@@_K@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004038c0,?AudioServiceSetResetInterval@@YIXPAUAudioServiceInfo@@_K@Z,17,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004038e0,?AudioServiceNeeded@@YIHPAUAudioServiceInfo@@_K@Z,52,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403920,?AudioServicePerform@@YIXPAUAudioServiceInfo@@_K@Z,149,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,004039c0,?AudioServiceInfoDump@@YIXPAUAudioServiceInfo@@PAD@Z,177,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+auddev,00403a80,?AudioDeviceDump@@YIXPAUAudioDevice@@P6IXPBD@ZH@Z,606,a,mischa85,edit,0.279,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
