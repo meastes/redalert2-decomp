@@ -55509,7 +55509,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "0051ef10",
    "00520fa0"
@@ -55969,19 +55969,8 @@
    "_RAD_90": "00a51870",
    "_RECT_NONE": "00a51898",
    "_$S191": "00a51869",
-   "_$S197": "00a51868",
-   "??8?$VectorClass@PAVAnimClass@@@@UBE_NABV0@@Z": "00520ca0",
-   "?Resize@?$DynamicVectorClass@PAVAnimClass@@@@UAE_NHPBQAVAnimClass@@@Z": "00520e20",
-   "?Clear@?$DynamicVectorClass@PAVAnimClass@@@@UAEXXZ": "00520c40",
-   "?ID@?$DynamicVectorClass@PAVAnimClass@@@@UAEHABQAVAnimClass@@@Z": "00520ed0",
-   "?ID@?$DynamicVectorClass@PAVAnimClass@@@@UAEHPBQAVAnimClass@@@Z": "00520c70",
-   "?GetItem@?$VectorClass@PAVAnimClass@@@@UBEPAVAnimClass@@H@Z": "00520c90",
-   "?Resize@?$VectorClass@PAVAnimClass@@@@UAE_NHPBQAVAnimClass@@@Z": "00520ce0",
-   "?Clear@?$VectorClass@PAVAnimClass@@@@UAEXXZ": "00520d90",
-   "?ID@?$VectorClass@PAVAnimClass@@@@UAEHABQAVAnimClass@@@Z": "00520dc0",
-   "?ID@?$VectorClass@PAVAnimClass@@@@UAEHPBQAVAnimClass@@@Z": "00520e00"
-  },
-  "partial_ok": true
+   "_$S197": "00a51868"
+  }
  },
  "convert": {
   "core": [
