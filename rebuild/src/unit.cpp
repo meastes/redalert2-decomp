@@ -2693,346 +2693,236 @@ bool UnitClass::Harvesting(void)
  * HISTORY:                                                                                    *
  *   07/18/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 3346 bytes differ (adopted text)
-int UnitClass::Do_MISSION_UNLOAD(void)
+int UnitClass::Do_MISSION_UNLOAD()
 {
-	enum {
-		INITIAL_CHECK,
-		MANEUVERING,
-		OPENING_DOOR,
-		UNLOADING,
-		CLOSING_DOOR
-	};
-	Cell cell; // RA2: as above
+    Cell cell;
+    if (Class->MaxPassengers>0) {
+        switch (Status) {
+            case 0: {
+                if (Locomotion->Is_Moving()) return 10;
+                Cell current=Get_Cell();
+                CellClass &current_cell=Map[current];
+                if (!NavCom && current_cell.Land_Type()==2) {
+                    Cell destination=Map.Nearby_Location(Get_Cell(),SPEED_WHEEL,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                    Assign_Destination(&Map[destination],true);
+                    return 10;
+                }
+                int passengers=Cargo.How_Many();
+                int facing=Desired_Load_Dir(0,cell);
+                if (passengers && cell!=CELL_NONE) {
+                    if (Has_Turret_Weapons()) {
+                        if (passengers==1) NonPassengerCount=0;
+                        else NonPassengerCount=1;
+                    }
+                    DirType direction((unsigned short)(facing<<13));
+                    Locomotion->Do_Turn((DirStruct &)direction);
+                    Status=1;
+                    return 1;
+                }
+                QueueMission((MissionType)5,false);
+                break;
+            }
+            case 1:
+            if (!IsRotating) { Status=3;return 1; }
+            break;
+            case 3:
+            if (Cargo.How_Many()>NonPassengerCount) {
+                FootClass *passenger=Unload_Passenger();
+                if (passenger) {
+                    DirType opposite((unsigned short)(PrimaryFacing.Current().Raw+0x7fff));
+                    int attempt=0;
+                    int start=(((unsigned)opposite.Raw>>12)+1)>>1;
+                    bool prefer_far=true;
+                    bool placed=false;
+                    for (;attempt<8;++attempt) {
+                        int facing=(start+attempt)&7;
+                        Cell const &near_cell=Adjacent_Cell(Get_Cell(),(FacingType)facing);
+                        Cell far_cell=Adjacent_Cell(near_cell,(FacingType)facing);
+                        bool far_allowed=passenger->Can_Enter_Cell(&Map[far_cell],(FacingType)facing,Get_Cell_Height(),0,1)==0;
+                        bool near_allowed=passenger->Can_Enter_Cell(&Map[near_cell],(FacingType)facing,Get_Cell_Height(),0,1)==0;
+                        if (!near_allowed || (!far_allowed && prefer_far)) {
+                            if (prefer_far && attempt+1==8) { attempt=0;prefer_far=false; }
+                            continue;
+                        }
+                        if (Map[near_cell].IsUnderBridge) continue;
+                        ++ScenarioInit;
+                        Coord position=near_cell.As_Coord();
+                        position=Map.Closest_Free_Spot(position,false);
+                        DirType direction((unsigned short)(facing<<13));
+                        placed=passenger->Unlimbo(position,direction.As_Dir256());
+                        --ScenarioInit;
+                        if (placed) {
+                            passenger->QueueMission((MissionType)2,false);
+                            if (prefer_far) passenger->Assign_Destination(&Map[far_cell],true);
+                            else passenger->Assign_Destination(&Map[near_cell],true);
+                            if (Team) Team->Add(passenger);
+                        }
+                        break;
+                    }
+                    if (!placed) { Cargo.Attach(passenger);passenger->Hidden(); }
+                }
+            } else Status=4;
+            break;
+            case 4:
+            QueueMission((MissionType)5,false);
+            IsMissionUnloadStandby=true;
+            break;
+        }
+        int delay=Current_Mission_Control().Normal_Delay();
+        return delay+Random_Pick(0,2);
+    }
+    if (!Class->IsToHarvest && !Class->IsToVeinHarvest) {
+        if (Class->DeploysInto) {
+            switch (Status) {
+                case 2:
+                if (!IsDeploying) {
+                    Enter_Idle_Mode(false,true);
+                    Commence();
+                } else if (!Try_To_Deploy() && NavCom) IsDeploying=false;
+                break;
+                case 0:
+                Transmit_Message((RadioMessageType)3);
+                Path[0]=FACING_NONE;
+                Status=1;
+                // Initial setup falls through into the movement check.
+                case 1:
+                if (!Locomotion->Is_Moving()) {
+                    Try_To_Deploy();
+                    if (IsActive) {
+                        if (IsDeploying) Status=2;
+                        else if (!House->Is_Human_Player() && Session.Type) QueueMission((MissionType)15,false);
+                        else QueueMission((MissionType)5,false);
+                    }
+                } else if (MissionQueue!=-1 && MissionQueue!=16) Commence();
+                break;
+                default: break;
+            }
+        } else {
+            if (Class->IsSimpleDeployer) {
+                QueueMission((MissionType)5,false);
+                Commence();
+            }
+            return FootClass::Do_MISSION_UNLOAD();
+        }
+        int delay=Current_Mission_Control().Normal_Delay();
+        return delay+Random_Pick(0,2);
+    }
+    if (!HasAnyLink()) {
+        Enter_Idle_Mode(false,true);
+        IsDumping=false;
+        if (Locomotion->Is_Moving()) Stop_Driver();
+        if (Ready_To_Commence()) Commence();
+        return 1;
+    }
+    int current_dir=PrimaryFacing.Current().As_Dir256();
+    if (current_dir!=64) {
+        if (!IsRotating) { DirType direction(0x4000); Locomotion->Do_Turn((DirStruct &)direction); }
+        return 5;
+    }
+    if (!IsDumping) {
+        IsDumping=true;
+        Set_Stage(0);
+        Set_Rate(1);
+        if (Class->IsToHarvest) {
+            BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
+            if (building) building->Begin_Anim((BAnimType)7,building->HealthRatio<=Rule->ConditionYellow,false,0);
+        }
+        Status=3;
+    } else {
+        switch (Status) {
+            case 4: {
+                if (Class->IsToVeinHarvest) {
+                    IsDumping=false;
+                    if (NavCom && MissionQueue!=-1 && MissionQueue!=10) {
+                        if (Locomotion->Is_Moving()) Stop_Driver();
+                        if (Ready_To_Commence()) Commence();
+                    } else {
+                        QueueMission((MissionType)10,false);
+                        if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message((RadioMessageType)3);Commence(); }
+                    }
+                } else {
+                    BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
+                    bool active=false;
+                    if (building && building->Class->IsRefinery) active=building->Anims[8]!=0;
+                    if (active) return 1;
+                    IsDumping=false;
+                    if (NavCom && MissionQueue!=-1 && MissionQueue!=10) {
+                        if (Locomotion->Is_Moving()) Stop_Driver();
+                        if (Ready_To_Commence()) Commence();
+                    } else {
+                        QueueMission((MissionType)10,false);
+                        if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message((RadioMessageType)3);Commence(); }
+                    }
+                }
+                break;
+            }
+            case 3: {
+                BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
+                if (!building) {
+                    if (HasAnyLink()) Transmit_Message((RadioMessageType)3);
+                    QueueMission((MissionType)10,true);
+                    int delay=Current_Mission_Control().Normal_Delay();
+                    return delay+Random_Pick(0,2);
+                } else {
+                    if (Fetch_Stage()>=Rule->HarvesterDumpRate*900.0) {
+                        DynamicVectorClass<ParticleSystemTypeClass const *> smoke;
+                        for (int n=building->Techno_Type_Class()->DamageParticleSystems.Count()-1;n>=0;--n) {
+                            if (building->Techno_Type_Class()->DamageParticleSystems[n]->BehavesLike==PSYS_BEHAVIOR_SMOKE) smoke.Add(building->Techno_Type_Class()->DamageParticleSystems[n]);
+                        }
+                        if (!building->ParticleSystems[5] && smoke.Count()>0 && Get_Height_AGL()>-10) {
+                            TechnoTypeClass const *type=building->Techno_Type_Class();
+                            TPoint3D<int> const &o=type->RefinerySmokeOffsetOne; Coord offset=o;
+                            building->ParticleSystems[5]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0,smoke.Count()-1)]),building->Get_Coord()+offset,0,building,COORD_NONE);
+                        }
+                        if (!building->ParticleSystems[6] && smoke.Count()>0 && Get_Height_AGL()>-10) {
+                            TechnoTypeClass const *type=building->Techno_Type_Class();
+                            TPoint3D<int> const &o=type->RefinerySmokeOffsetTwo; Coord offset=o;
+                            building->ParticleSystems[6]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0,smoke.Count()-1)]),building->Get_Coord()+offset,0,building,COORD_NONE);
+                        }
+                        if (!building->Anims[10]) building->Begin_Anim((BAnimType)10,building->HealthRatio<=Rule->ConditionYellow,false,0);
+                        int slot=Storage.First_Used_Slot();
+                        HouseClass *owner=building->Owner_HouseClass();
+                        int purifiers=owner->NumOrePurifiers;
+                        if (owner->Power_Fraction()<1.0) purifiers=0;
+                        if (!owner->IsHuman && Session.Type!=0) purifiers+=Rule->AIVirtualPurifiers[owner->Difficulty];
+                        float amount=slot!=-1 ? Storage.Get_Amount(slot) : 0.0f;
+                        float bonus=(float)purifiers*Rule->PurifierBonus*amount;
+                        float removed;
+                        if (slot!=-1 && (removed=Storage.Decrease_Amount(amount,slot))>0.0f) {
+                            if (Class->IsToVeinHarvest) {
+                                House->Harvested_Weed((int)removed,slot);
+                                Set_Stage(0);
+                            } else {
+                                owner->Give_Tiberium(removed,slot);
+                                if (bonus>0.0f) owner->Give_Tiberium(bonus,slot);
+                                Set_Stage(0);
+                            }
+                        } else {
+                            if (building->Class->IsRefinery) building->Begin_Anim((BAnimType)8,building->HealthRatio<=Rule->ConditionYellow,false,0);
+                            Status=4;
+                            if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
+                            if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
+                            if (building->Anims[10]) building->End_Anim((BAnimType)10);
+                        }
+                    }
+                    if (NavCom && MissionQueue!=-1 && MissionQueue!=10) {
+                        if (building->Class->IsRefinery) building->Begin_Anim((BAnimType)8,building->HealthRatio<=Rule->ConditionYellow,false,0);
+                        Status=4;
+                        if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
+                        if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
+                        if (building->Anims[10]) building->End_Anim((BAnimType)10);
+                    }
+                    return 1;
+                }
 
-	if (Class->Max_Passengers() > 0) {
-		/// derives from RA's UNIT_TRUCK
-		switch (Status) {
-			case INITIAL_CHECK: { // RA2: as above
-				if (Locomotion->Is_Moving()) {
-					return(10);
-				}
-				Cell current = Get_Cell(); // RA2: a transport standing in water first moves to the nearest land
-				CellClass & current_cell = Map[current]; // RA2: as above
-				if (NavCom == NULL && current_cell.Land_Type() == LAND_WATER) { // RA2: as above
-					Cell destination = Map.Nearby_Location(Get_Cell(), SPEED_WHEEL, -1, MZONE_NORMAL, false, Point2D(1, 1), false, false, false, true, Cell(0, 0), false); // RA2: as above
-					Assign_Destination(&Map[destination], true); // RA2: as above
-					return(10); // RA2: as above
-				}
-				int passengers = Cargo.How_Many(); // RA2: the passenger count is read before the facing
-				int facing = Desired_Load_Dir(NULL, cell); // RA2: as above
-				if (passengers && cell != CELL_NONE) { // RA2: as above
-					if (Has_Turret_Weapons()) { // RA2: a turreted transport keeps its last passenger aboard
-						if (passengers == 1) { // RA2: as above
-							NonPassengerCount = 0; // RA2: as above
-						} else {
-							NonPassengerCount = 1; // RA2: as above
-						}
-					}
-					DirType direction((unsigned short)(facing << 13)); // RA2: the load direction in 16 bit steps
-					Locomotion->Do_Turn((DirStruct &)direction); // RA2: as above
-					Status = MANEUVERING;
-					return(1);
-				}
-				QueueMission(MISSION_GUARD, false); // RA2: queued, not assigned
-				break;
-			}
-
-			case MANEUVERING:
-				if (!IsRotating) {
-					Status = UNLOADING;
-					return(1);
-				}
-				break;
-
-			case UNLOADING:
-				if (Cargo.How_Many() > NonPassengerCount) { // RA2: the last passenger of a turreted transport stays
-					FootClass * passenger = Unload_Passenger(); // RA2: the first passenger leaves (FootClass 0x4CCFC0)
-					if (passenger != NULL) {
-						DirType opposite((unsigned short)(PrimaryFacing.Current().Raw + 0x7fff)); // RA2: the passenger leaves backwards, the eight directions are tried from that one
-						int attempt = 0; // RA2: as above
-						int start = (((unsigned)opposite.Raw >> 12) + 1) >> 1; // RA2: as above
-						bool prefer_far = true; // RA2: first a cell whose far neighbor is free as well
-						bool placed = false;
-						for (; attempt < 8; ++attempt) { // RA2: as above
-							int facing = (start + attempt) & 7; // RA2: as above
-							Cell near_cell = Adjacent_Cell(Get_Cell(), (FacingType)facing); // RA2: as above
-							Cell far_cell = Adjacent_Cell(near_cell, (FacingType)facing); // RA2: as above
-							bool far_allowed = passenger->Can_Enter_Cell(&Map[far_cell], (FacingType)facing, Get_Cell_Height(), NULL, true) == MOVE_OK; // RA2: as above
-							bool near_allowed = passenger->Can_Enter_Cell(&Map[near_cell], (FacingType)facing, Get_Cell_Height(), NULL, true) == MOVE_OK; // RA2: as above
-							if (!near_allowed || (!far_allowed && prefer_far)) { // RA2: as above
-								if (prefer_far && attempt + 1 == 8) { // RA2: the second round accepts a free near cell only
-									attempt = 0; // RA2: as above
-									prefer_far = false; // RA2: as above
-								}
-								continue; // RA2: as above
-							}
-							if (Map[near_cell].IsUnderBridge) { // RA2: as above
-								continue; // RA2: as above
-							}
-							ScenarioInit++; // RA2: as above
-							Coord coord = near_cell.As_Coord(); // RA2: as above
-							coord = Map.Closest_Free_Spot(coord, false); // RA2: as above
-							DirType direction((unsigned short)(facing << 13)); // RA2: as above
-							placed = passenger->Unlimbo(coord, direction.As_Dir256()); // RA2: as above
-							ScenarioInit--; // RA2: as above
-							if (placed) { // RA2: as above
-								passenger->QueueMission(MISSION_MOVE, false); // RA2: queued, not assigned
-								if (prefer_far) { // RA2: as above
-									passenger->Assign_Destination(&Map[far_cell], true); // RA2: as above
-								} else {
-									passenger->Assign_Destination(&Map[near_cell], true); // RA2: as above
-								}
-								if (Team != NULL) { // RA2: as above
-									Team->Add(passenger); // RA2: as above
-								}
-							}
-							break; // RA2: as above
-						}
-						if (!placed) { // RA2: a passenger that finds no place goes back aboard
-							Cargo.Attach(passenger); // RA2: as above
-							passenger->Hidden(); // RA2: as above
-						}
-					}
-				} else {
-					Status = CLOSING_DOOR;
-				}
-				break;
-
-			case CLOSING_DOOR:
-				QueueMission(MISSION_GUARD, false); // RA2: queued, not assigned
-				IsMissionUnloadStandby = true;
-				break;
-		}
-		return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2));
-	}
-
-	if (!Class->IsToHarvest && !Class->IsToVeinHarvest) { // RA2: the deploying types come before the harvesters
-		if (Class->DeploysInto != NULL) { // RA2: as above
-			/// derives from RA's UNIT_MCV
-			switch (Status) { // RA2: as above
-				case 2: // RA2: as above
-					if (!IsDeploying) { // RA2: as above
-						Enter_Idle_Mode(false, true); // RA2: as above
-						Commence(); // RA2: as above
-					} else if (!Try_To_Deploy() && NavCom != NULL) { // RA2: as above
-						IsDeploying = false; // RA2: as above
-					}
-					break; // RA2: as above
-
-				case 0: // RA2: as above
-					Transmit_Message(RADIO_OVER_OUT); // RA2: as above
-					Path[0] = FACING_NONE; // RA2: as above
-					Status = 1; // RA2: as above
-					// fall through
-				case 1: // RA2: as above
-					if (!Locomotion->Is_Moving()) { // RA2: as above
-						Try_To_Deploy(); // RA2: as above
-						if (IsActive) { // RA2: as above
-							if (IsDeploying) { // RA2: as above
-								Status = 2; // RA2: as above
-							} else if (!House->Is_Human_Player() && Session.Type != GAME_NORMAL) { // RA2: as above
-								QueueMission(MISSION_HUNT, false); // RA2: queued, not assigned
-							} else {
-								QueueMission(MISSION_GUARD, false); // RA2: as above
-							}
-						}
-					} else if (MissionQueue != MISSION_NONE && MissionQueue != MISSION_UNLOAD) { // RA2: as above
-						Commence(); // RA2: as above
-					}
-					break; // RA2: as above
-
-				default: // RA2: as above
-					break; // RA2: as above
-			}
-		} else {
-			if (Class->IsSimpleDeployer) { // RA2: a simple deployer only guards and starts at once
-				QueueMission(MISSION_GUARD, false); // RA2: as above
-				Commence(); // RA2: as above
-			}
-			return(FootClass::Do_MISSION_UNLOAD()); // RA2: everything else is the base mission
-		}
-		return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2)); // RA2: as above
-	}
-
-	/// derives from RA's UNIT_HARVESTER
-	if (!HasAnyLink()) { // RA2: as above
-		Enter_Idle_Mode(false, true); // RA2: as above
-		IsDumping = false; // RA2: as above
-		if (Locomotion->Is_Moving()) { // RA2: as above
-			Stop_Driver(); // RA2: as above
-		}
-		if (Ready_To_Commence()) { // RA2: as above
-			Commence(); // RA2: as above
-		}
-		return(1); // RA2: as above
-	}
-
-	if (PrimaryFacing.Current().As_Dir256() != DIR_E) { // RA2: as above
-		if (!IsRotating) { // RA2: as above
-			Locomotion->Do_Turn((DirStruct &)DirType(DIR_E)); // RA2: as above
-		}
-		return(5); // RA2: as above
-	}
-
-	if (!IsDumping) { // RA2: as above
-		IsDumping = true; // RA2: as above
-		Set_Stage(0); // RA2: as above
-		Set_Rate(1); // RA2: as above
-		if (Class->IsToHarvest) { // RA2: as above
-			BuildingClass * building = Map[Get_Cell() + AdjacentCell[6]].Cell_Building(); // RA2: the refinery is west of the unit
-			if (building != NULL) { // RA2: as above
-				building->Begin_Anim(BANIM_PRE_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0); // RA2: as above
-			}
-		}
-		Status = 3; // RA2: as above
-	} else {
-		switch (Status) { // RA2: as above
-			case 4: { // RA2: as above
-				if (Class->IsToVeinHarvest) { // RA2: as above
-					IsDumping = false; // RA2: as above
-					if (NavCom != NULL && MissionQueue != MISSION_NONE && MissionQueue != MISSION_HARVEST) { // RA2: as above
-						if (Locomotion->Is_Moving()) { // RA2: as above
-							Stop_Driver(); // RA2: as above
-						}
-						if (Ready_To_Commence()) { // RA2: as above
-							Commence(); // RA2: as above
-						}
-					} else {
-						QueueMission(MISSION_HARVEST, false); // RA2: queued, not assigned
-						if (Ready_To_Commence()) { // RA2: as above
-							if (HasAnyLink()) { // RA2: as above
-								Transmit_Message(RADIO_OVER_OUT); // RA2: as above
-							}
-							Commence(); // RA2: as above
-						}
-					}
-				} else {
-					BuildingClass * building = Map[Get_Cell() + AdjacentCell[6]].Cell_Building(); // RA2: as above
-					bool active = false; // RA2: as above
-					if (building != NULL && building->Class->IsRefinery) { // RA2: as above
-						active = building->Anim_Active(BANIM_PRODUCTION); // RA2: as above
-					}
-					if (active) { // RA2: as above
-						return(1); // RA2: as above
-					}
-					IsDumping = false; // RA2: as above
-					if (NavCom != NULL && MissionQueue != MISSION_NONE && MissionQueue != MISSION_HARVEST) { // RA2: as above
-						if (Locomotion->Is_Moving()) { // RA2: as above
-							Stop_Driver(); // RA2: as above
-						}
-						if (Ready_To_Commence()) { // RA2: as above
-							Commence(); // RA2: as above
-						}
-					} else {
-						QueueMission(MISSION_HARVEST, false); // RA2: as above
-						if (Ready_To_Commence()) { // RA2: as above
-							if (HasAnyLink()) { // RA2: as above
-								Transmit_Message(RADIO_OVER_OUT); // RA2: as above
-							}
-							Commence(); // RA2: as above
-						}
-					}
-				}
-				break; // RA2: as above
-			}
-
-			case 3: { // RA2: as above
-				BuildingClass * building = Map[Get_Cell() + AdjacentCell[6]].Cell_Building(); // RA2: as above
-				if (building == NULL) { // RA2: the refinery is gone
-					if (HasAnyLink()) { // RA2: as above
-						Transmit_Message(RADIO_OVER_OUT); // RA2: as above
-					}
-					QueueMission(MISSION_HARVEST, true); // RA2: as above
-					return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2)); // RA2: as above
-				} else {
-					if (Fetch_Stage() >= Rule->HarvesterDumpRate * TICKS_PER_MINUTE) {
-						DynamicVectorClass<ParticleSystemTypeClass const *> smoke; // RA2: the refinery's smoke systems are picked from its damage particle systems
-						for (int n = building->Techno_Type_Class()->DamageParticleSystems.Count() - 1; n >= 0; --n) { // RA2: as above
-							if (building->Techno_Type_Class()->DamageParticleSystems[n]->BehavesLike == PSYS_BEHAVIOR_SMOKE) { // RA2: as above
-								smoke.Add(building->Techno_Type_Class()->DamageParticleSystems[n]); // RA2: as above
-							}
-						}
-						if (building->ParticleSystems[5] == NULL && smoke.Count() > 0 && HeightAGL > -10) { // RA2: as above
-							TechnoTypeClass const * type = building->Techno_Type_Class(); // RA2: as above
-							Coord const & o = type->RefinerySmokeOffsetOne; // RA2: as above
-							Coord offset = o; // RA2: as above
-							building->ParticleSystems[5] = new ParticleSystemClass((ParticleSystemTypeClass *)smoke[Random_Pick(0, smoke.Count() - 1)], building->Get_Coord() + offset, NULL, building, COORD_NONE); // RA2: as above
-						}
-						if (building->ParticleSystems[6] == NULL && smoke.Count() > 0 && HeightAGL > -10) { // RA2: as above
-							TechnoTypeClass const * type = building->Techno_Type_Class(); // RA2: as above
-							Coord const & o = type->RefinerySmokeOffsetTwo; // RA2: as above
-							Coord offset = o; // RA2: as above
-							building->ParticleSystems[6] = new ParticleSystemClass((ParticleSystemTypeClass *)smoke[Random_Pick(0, smoke.Count() - 1)], building->Get_Coord() + offset, NULL, building, COORD_NONE); // RA2: as above
-						}
-						if (building->Anims[10] == NULL) { // RA2: as above
-							building->Begin_Anim(BANIM_ACTIVE_TWO, building->HealthRatio <= Rule->ConditionYellow, false, 0); // RA2: as above
-						}
-						int slot = Storage.First_Used_Slot();
-						HouseClass * owner = building->Owner_HouseClass(); // RA2: the refinery's owner is paid
-						int purifiers = owner->NumOrePurifiers; // RA2: as above
-						if (owner->Power_Fraction() < 1.0) { // RA2: as above
-							purifiers = 0; // RA2: as above
-						}
-						if (!owner->IsHuman && Session.Type != GAME_NORMAL) { // RA2: as above
-							purifiers += Rule->AIVirtualPurifiers[owner->Difficulty]; // RA2: as above
-						}
-						float amount = slot != -1 ? Storage.Get_Amount(slot) : 0.0f; // RA2: as above
-						float bonus = (float)purifiers * Rule->PurifierBonus * amount; // RA2: as above
-						float removed; // RA2: as above
-						if (slot != -1 && (removed = Storage.Decrease_Amount(amount, slot)) > 0.0f) { // RA2: the whole load is paid at once
-							if (Class->IsToVeinHarvest) { // RA2: as above
-								House->Harvested_Weed((int)removed, slot); // RA2: as above
-								Set_Stage(0); // RA2: as above
-							} else {
-								owner->Give_Tiberium(removed, slot); // RA2: as above
-								if (bonus > 0.0f) { // RA2: as above
-									owner->Give_Tiberium(bonus, slot); // RA2: as above
-								}
-								Set_Stage(0);
-							}
-						} else {
-							if (building->Class->IsRefinery) { // RA2: as above
-								building->Begin_Anim(BANIM_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0); // RA2: as above
-							}
-							Status = 4;
-							if (building->ParticleSystems[5] != NULL) { // RA2: as above
-								building->ParticleSystems[5]->Delete_Me(); // RA2: as above
-							}
-							if (building->ParticleSystems[6] != NULL) { // RA2: as above
-								building->ParticleSystems[6]->Delete_Me(); // RA2: as above
-							}
-							if (building->Anims[10] != NULL) { // RA2: as above
-								building->End_Anim(BANIM_ACTIVE_TWO); // RA2: as above
-							}
-						}
-					}
-					if (NavCom != NULL && MissionQueue != MISSION_NONE && MissionQueue != MISSION_HARVEST) { // RA2: as above
-						if (building->Class->IsRefinery) { // RA2: as above
-							building->Begin_Anim(BANIM_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0); // RA2: as above
-						}
-						Status = 4; // RA2: as above
-						if (building->ParticleSystems[5] != NULL) { // RA2: as above
-							building->ParticleSystems[5]->Delete_Me(); // RA2: as above
-						}
-						if (building->ParticleSystems[6] != NULL) { // RA2: as above
-							building->ParticleSystems[6]->Delete_Me(); // RA2: as above
-						}
-						if (building->Anims[10] != NULL) { // RA2: as above
-							building->End_Anim(BANIM_ACTIVE_TWO); // RA2: as above
-						}
-					}
-					return(1); // RA2: as above
-				}
-			}
-
-			default: // RA2: as above
-				break;
-		}
-	}
-	return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2));
+                break;
+            }
+            default: break;
+        }
+    }
+    int delay=Current_Mission_Control().Normal_Delay();
+    return delay+Random_Pick(0,2);
 }
-#endif
 
 
 
