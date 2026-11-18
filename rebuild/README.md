@@ -54,6 +54,10 @@ Structure: 0 duplicate class definitions, 0 stray externs in landed sources (11 
 current text has a check here. Units with no text yet, or a worker's unit not merged, are not counted.
 The newest numbers are always the last `rebuild-trial` line of `manifest/progress.csv`, written only at a
 gated landing (column `tree`; older rows from worker branches are marked as such).
+Series break: before 2026-11-18T16:07Z `bytes_exact` counted only the lane's catalogued rows, while
+`source_share_of_text` and `reproduced_text` already used every catalogued row (workers included); from that
+row on, `bytes_exact` counts every catalogued row and divides out to the share. The two percentages are
+comparable across the whole series; `bytes_exact` is comparable only from 16:07Z.
 
 ## Rulings
 
