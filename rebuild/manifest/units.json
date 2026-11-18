@@ -103560,7 +103560,7 @@
     "entry": "0047e2c0",
     "body": 4611,
     "padding": 13,
-    "symbol": "?Explosion_Damage@@YIXABVCoord@@HPAVTechnoClass@@PBVWarheadTypeClass@@_N@Z",
+    "symbol": "?Explosion_Damage@@YIHABVCoord@@HPAVTechnoClass@@PBVWarheadTypeClass@@_N@Z",
     "main_symbol": "?Explosion_Damage@@YIHABUCoordStruct@@HPAVTechnoClass@@PAVWarheadTypeClass@@_N@Z",
     "main_source": "src/recovered/combat.cpp"
    },
@@ -103664,7 +103664,7 @@
     "entry": "0047fd40",
     "body": 13,
     "padding": 3,
-    "symbol": "?Fetch@?$VectorClass@PAUDamageGroup@@@@UBEPAUDamageGroup@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@PAUDamageGroup@@@@UBEPAUDamageGroup@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAUDamageGroup@@@@UBEPAUDamageGroup@@H@Z",
     "main_source": "src/recovered/combat.cpp"
    },
@@ -103744,7 +103744,7 @@
     "entry": "00480050",
     "body": 74,
     "padding": 6,
-    "symbol": "??0?$VectorClass@PAUDamageGroup@@@@QAE@IPBQAUDamageGroup@@@Z",
+    "symbol": "??0?$VectorClass@PAUDamageGroup@@@@QAE@HPBQAUDamageGroup@@@Z",
     "main_symbol": "??0?$VectorClass@PAUDamageGroup@@@@QAE@IPBQAUDamageGroup@@@Z",
     "main_source": "src/recovered/combat.cpp"
    }
