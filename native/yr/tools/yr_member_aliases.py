@@ -179,10 +179,16 @@ def main():
         short = name.split('::')[-1]
         lines = [l for l in unit.read_text(encoding='latin-1').splitlines() if short in l and ';' in l]
         decl = original_data.declaration(short, lines)
+        if decl is None:
+            # A template type (`DynamicVectorClass<ColorScheme *> ColorSchemes;`), which the reader skips.
+            m = next((re.match(r'^\s*(?:extern\s+)?([A-Za-z_][\w:]*\s*<[^;=()]*>)\s*%s\s*;' % re.escape(short), l)
+                      for l in lines if re.match(r'^\s*(?:extern\s+)?[A-Za-z_][\w:]*\s*<[^;=()]*>\s*%s\s*;' % re.escape(short), l)), None)
+            if m:
+                decl = (m.group(1), 0, False)
         if not decl or decl[1] or decl[2]:
             continue
         base = ' '.join(w for w in decl[0].split() if w not in ('const', 'volatile', 'static', 'extern'))
-        if base in original_data.SCALARS or not re.match(r'[A-Za-z_][\w:<>, ]*$', base):
+        if base in original_data.SCALARS or not re.match(r'[A-Za-z_][\w:<>, *]*$', base) or base.endswith('*'):
             continue
         owners.append(dict(symbol=sym, name=name, address=addresses[name], unit=unit, type=OL.canonical(base)))
     owners.sort(key=lambda o: o['address'])
