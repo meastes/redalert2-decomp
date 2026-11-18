@@ -4787,7 +4787,7 @@ static inline bool Unit_Type_Has_Dock(UnitTypeClass const * type, BuildingTypeCl
     return false;
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 4873 bytes differ (class-b carry)
+#ifdef RA2_NON_MATCHING // not exact: 4872 bytes differ (class-b carry)
 void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 {
 	/*
@@ -4832,7 +4832,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
         if(refinery && Class->IsToHarvest) {
             if(refinery->ParticleSystems[5]) refinery->ParticleSystems[5]->Delete_Me();
             if(refinery->ParticleSystems[6]) refinery->ParticleSystems[6]->Delete_Me();
-            if(refinery->Anims[10]) refinery->End_Anim(BANIM_ACTIVE_TWO);
+            if(refinery->Anims[10]) refinery->End_Anim(BANIM_SPECIAL_ONE);
         }
     }
 
@@ -5184,6 +5184,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	FootClass::Assign_Destination(target, immediate);
 }
 #endif
+
 
 
 
@@ -5912,290 +5913,196 @@ int UnitClass::Do_MISSION_ATTACK(void)
 /// connection cells, nearest reachable cells) are queued in RouteQueue ahead of the
 /// target itself. The first leg is then popped and returned as the immediate destination.
 /// </summary>
-/// <param name="object">The desired final movement target.</param>
+/// <param name="target">The desired final movement target.</param>
 /// <returns>The first leg of the planned route, or NULL if no route is possible.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 5775 bytes differ (class-b carry)
-AbstractClass * UnitClass::Plan_Route(AbstractClass * object)
+#ifdef RA2_NON_MATCHING // not exact: 5497 bytes differ (class-b carry)
+AbstractClass *UnitClass::Plan_Route(AbstractClass *target)
 {
-	DynamicVectorClass<AbstractClass *> & route = RouteQueue;
-	route.Clear();
 
-	bool onbridge = Is_Moving_Onto_Bridge();
-
-	Cell from = Destination_Coord().As_Cell();
-
-	bool canburrowfrom = Map[from].Can_Burrow_Here() || Get_Height_AGL() < 0;
-
-	AbstractClass * dest = object;
-	Cell to = dest->Center_Coord().As_Cell();
-
-	CellClass * toptr = &Map[to];
-	bool isunderbridgeto = toptr->IsUnderBridge;
-	bool canburrowto = toptr->Can_Burrow_Here();
-
-	if (onbridge) {
-		if (isunderbridgeto) {
-			Cell frombridge = Map.Get_Zone_Connection_Destination(from, to);
-			Cell tobridge = Map.Get_Zone_Connection_Destination(to, to);
-
-			if (Is_Route_Broken(frombridge, tobridge)) {
-				Cell fromspot = Map.Nearby_Location(frombridge, SPEED_TRACK, Map.Get_Cell_Zone(frombridge), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-				Cell tospot = Map.Nearby_Location(tobridge, SPEED_TRACK, Map.Get_Cell_Zone(frombridge), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-				if (fromspot != CELL_NONE && tospot != CELL_NONE) {
-					route.Add(&Map[fromspot]);
-					route.Add(&Map[tospot]);
-
-				} else if (Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, true, true, false)) {
-					if (frombridge != from) {
-						route.Add(&Map[frombridge]);
-					}
-					route.Add(&Map[tobridge]);
-
-				} else if (fromspot != CELL_NONE) {
-					tospot = Map.Nearby_Location(to, SPEED_TRACK, -1, MZONE_NORMAL, true, Point2D(1, 1), false, false, true);
-					if (tospot != CELL_NONE && fromspot != tospot) {
-						route.Add(&Map[fromspot]);
-						dest = &Map[tospot];
-					} else {
-						Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from, MZONE_NORMAL, true), MZONE_NORMAL, true, Point2D(1, 1), false, true, false);
-						if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-							return(NULL);
-						}
-						dest = &Map[fallback];
-					}
-
-				} else {
-					Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from, MZONE_NORMAL, true), MZONE_NORMAL, true, Point2D(1, 1), false, true, false);
-					if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-						return(NULL);
-					}
-					dest = &Map[fallback];
-				}
-
-			} else {
-				if (frombridge != from) {
-					route.Add(&Map[frombridge]);
-				}
-				route.Add(&Map[tobridge]);
-			}
-
-		} else if (canburrowto) {
-			Cell frombridge = Map.Get_Zone_Connection_Destination(from, to);
-
-			if (Is_Route_Broken(frombridge, to)) {
-				Cell fromspot = Map.Nearby_Location(frombridge, SPEED_TRACK, Map.Get_Cell_Zone(frombridge), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-				if (fromspot != CELL_NONE) {
-					route.Add(&Map[fromspot]);
-
-				} else if (Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, true, false, false)) {
-					if (frombridge != from) {
-						route.Add(&Map[frombridge]);
-					}
-
-				} else {
-					Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from, MZONE_NORMAL, true), MZONE_NORMAL, true, Point2D(1, 1), false, true, false);
-					if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-						return(NULL);
-					}
-					dest = &Map[fallback];
-				}
-
-			} else if (frombridge != from) {
-				route.Add(&Map[frombridge]);
-			}
-
-		} else {
-			Cell frombridge = Map.Get_Zone_Connection_Destination(from, to);
-
-			if (Is_Route_Broken(frombridge, to)) {
-				Cell fromspot = Map.Nearby_Location(frombridge, SPEED_TRACK, Map.Get_Cell_Zone(frombridge), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-				Cell tospot = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(to), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-				if (fromspot != CELL_NONE && tospot != CELL_NONE) {
-					route.Add(&Map[fromspot]);
-					route.Add(&Map[tospot]);
-
-				} else if (Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, true, false, false)) {
-					if (frombridge != from) {
-						route.Add(&Map[frombridge]);
-					}
-
-				} else if (fromspot != CELL_NONE) {
-					Cell altdest = Map.Nearby_Location(to, SPEED_TRACK, -1, MZONE_NORMAL, true, Point2D(1, 1), false, true, true);
-					if (altdest != CELL_NONE && altdest != fromspot) {
-						route.Add(&Map[fromspot]);
-						dest = &Map[altdest];
-					} else {
-						Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from, MZONE_NORMAL, true), MZONE_NORMAL, true, Point2D(1, 1), false, true, false);
-						if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-							return(NULL);
-						}
-						dest = &Map[fallback];
-					}
-
-				} else {
-					Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from, MZONE_NORMAL, true), MZONE_NORMAL, true, Point2D(1, 1), false, true, false);
-					if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-						return(NULL);
-					}
-					dest = &Map[fallback];
-				}
-
-			} else if (frombridge != from) {
-				route.Add(&Map[frombridge]);
-			}
-		}
-
-	} else if (canburrowfrom) {
-		if (isunderbridgeto) {
-			Cell tobridge = Map.Get_Zone_Connection_Destination(to, to);
-
-			if (Is_Route_Broken(from, tobridge)) {
-				Cell tospot = Map.Nearby_Location(tobridge, SPEED_TRACK, Map.Get_Cell_Zone(tobridge), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-				if (tospot != CELL_NONE) {
-					route.Add(&Map[tospot]);
-
-				} else if (Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, false, true, false)) {
-					if (tobridge != from) {
-						route.Add(&Map[tobridge]);
-					}
-
-				} else {
-					Cell altdest = Map.Nearby_Location(to, SPEED_TRACK, -1, MZONE_NORMAL, false, Point2D(1, 1), false, false, true);
-					if (altdest != CELL_NONE) {
-						dest = &Map[altdest];
-					} else {
-						Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, true, false);
-						if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-							return(NULL);
-						}
-						dest = &Map[fallback];
-					}
-				}
-
-			} else if (tobridge != from) {
-				route.Add(&Map[tobridge]);
-			}
-
-		} else if (!canburrowto && Is_Route_Broken(from, to)) {
-			Cell tospot = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(to), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-			if (tospot != CELL_NONE) {
-				route.Add(&Map[tospot]);
-
-			} else if (!Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, true, true, false)) {
-				Cell altdest = Map.Nearby_Location(to, SPEED_TRACK, -1, MZONE_NORMAL, false, Point2D(1, 1), false, false, true);
-				if (altdest != CELL_NONE) {
-					dest = &Map[altdest];
-				} else {
-					Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, false, false);
-					if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-						return(NULL);
-					}
-					dest = &Map[fallback];
-				}
-			}
-		}
-
-	} else if (isunderbridgeto) {
-		Cell tobridge = Map.Get_Zone_Connection_Destination(to, to);
-
-		if (Is_Route_Broken(from, tobridge)) {
-			Cell fromspot = Map.Nearby_Location(from, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-			Cell tospot = Map.Nearby_Location(tobridge, SPEED_TRACK, Map.Get_Cell_Zone(tobridge), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-			if (fromspot != CELL_NONE && tospot != CELL_NONE) {
-				route.Add(&Map[fromspot]);
-				route.Add(&Map[tospot]);
-
-			} else if (Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, false, true, false)) {
-				if (tobridge != from) {
-					route.Add(&Map[tobridge]);
-				}
-
-			} else if (fromspot != CELL_NONE) {
-				Cell altdest = Map.Nearby_Location(to, SPEED_TRACK, -1, MZONE_NORMAL, false, Point2D(1, 1), false, false, true);
-				if (altdest != CELL_NONE && fromspot != altdest) {
-					route.Add(&Map[fromspot]);
-					dest = &Map[altdest];
-				} else {
-					Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, false, false);
-					if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-						return(NULL);
-					}
-					dest = &Map[fallback];
-				}
-
-			} else {
-				Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, false, false);
-				if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-					return(NULL);
-				}
-				dest = &Map[fallback];
-			}
-
-		} else if (tobridge != from) {
-			route.Add(&Map[tobridge]);
-		}
-
-	} else if (canburrowto) {
-		if (Is_Route_Broken(from, to)) {
-			Cell fromspot = Map.Nearby_Location(from, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-			if (fromspot != CELL_NONE) {
-				route.Add(&Map[fromspot]);
-
-			} else if (!Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, false, false, false)) {
-				Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, false, false);
-				if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-					return(NULL);
-				}
-				dest = &Map[fallback];
-			}
-		}
-
-	} else {
-		if (Is_Route_Broken(from, to)) {
-			Cell fromspot = Map.Nearby_Location(from, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-			Cell tospot = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(to), MZONE_NORMAL, false, Point2D(1, 1), false, true, true);
-
-			if (fromspot != CELL_NONE && tospot != CELL_NONE) {
-				route.Add(&Map[fromspot]);
-				route.Add(&Map[tospot]);
-
-			} else if (!Map.Is_Same_Cell_Zone(from, to, MZONE_NORMAL, true, true, false)) {
-				if (fromspot != CELL_NONE) {
-					Cell altdest = Map.Nearby_Location(to, SPEED_TRACK, -1, MZONE_NORMAL, false, Point2D(1, 1), false, false, true);
-					if (altdest != CELL_NONE && fromspot != altdest) {
-						route.Add(&Map[fromspot]);
-						dest = &Map[altdest];
-					} else {
-						Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, false, false);
-						if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-							return(NULL);
-						}
-						dest = &Map[fallback];
-					}
-				} else {
-					Cell fallback = Map.Nearby_Location(to, SPEED_TRACK, Map.Get_Cell_Zone(from), MZONE_NORMAL, false, Point2D(1, 1), false, false, false);
-					if (fallback == CELL_NONE || Get_Height_AGL() < 0) {
-						return(NULL);
-					}
-					dest = &Map[fallback];
-				}
-			}
-		}
-	}
-
-	route.Add(dest);
-	AbstractClass * next = RouteQueue[0];
-	route.Delete_Index(0);
-	return(next);
+    RouteQueue.Clear();
+    bool leaving_bridge=Is_Moving_Onto_Bridge();
+    Cell origin=Destination_Coord().As_Cell();
+    bool origin_burrow=Map[origin].Can_Burrow_Here() || Get_Height_AGL()<0;
+    Cell goal=target->Center_Coord().As_Cell();
+    CellClass *goal_cell=&Map[goal];
+    bool goal_bridge=goal_cell->IsUnderBridge;
+    bool goal_burrow=goal_cell->Can_Burrow_Here();
+    if (leaving_bridge) {
+        if (goal_bridge) {
+            Cell departure=Map.Get_Zone_Connection_Destination(origin,goal);
+            Cell arrival=Map.Get_Zone_Connection_Destination(goal,goal);
+            if (Is_Route_Broken(departure,arrival)) {
+                Cell first=Map.Nearby_Location(departure,SPEED_TRACK,Map.Get_Cell_Zone(departure,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                Cell last=Map.Nearby_Location(arrival,SPEED_TRACK,Map.Get_Cell_Zone(departure,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                if (first!=CELL_NONE && last!=CELL_NONE) {
+                    RouteQueue.Add(&Map[first]);
+                    RouteQueue.Add(&Map[last]);
+                } else if (Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,true,true,false)) {
+                    if (departure!=origin) RouteQueue.Add(&Map[departure]);
+                    RouteQueue.Add(&Map[arrival]);
+                } else if (first!=CELL_NONE) {
+                    last=Map.Nearby_Location(goal,SPEED_TRACK,-1,MZONE_NORMAL,true,Point2D(1,1),0,0,1,1,Cell(0,0),0);
+                    if (last!=CELL_NONE && first!=last) {
+                        RouteQueue.Add(&Map[first]);
+                        target=&Map[last];
+                    } else {
+                        Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,true),MZONE_NORMAL,true,Point2D(1,1),0,1,0,1,Cell(0,0),0);
+                        if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                        target=&Map[alternative];
+                    }
+                } else {
+                    Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,true),MZONE_NORMAL,true,Point2D(1,1),0,1,0,1,Cell(0,0),0);
+                    if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                    target=&Map[alternative];
+                }
+            } else {
+                if (departure!=origin) RouteQueue.Add(&Map[departure]);
+                RouteQueue.Add(&Map[arrival]);
+            }
+        } else if (goal_burrow) {
+            Cell departure=Map.Get_Zone_Connection_Destination(origin,goal);
+            if (Is_Route_Broken(departure,goal)) {
+                Cell first=Map.Nearby_Location(departure,SPEED_TRACK,Map.Get_Cell_Zone(departure,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                if (first!=CELL_NONE) {
+                    RouteQueue.Add(&Map[first]);
+                } else if (Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,true,false,false)) {
+                    if (departure!=origin) RouteQueue.Add(&Map[departure]);
+                } else {
+                    Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,true),MZONE_NORMAL,true,Point2D(1,1),0,1,0,1,Cell(0,0),0);
+                    if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                    target=&Map[alternative];
+                }
+            } else if (departure!=origin) RouteQueue.Add(&Map[departure]);
+        } else {
+            Cell departure=Map.Get_Zone_Connection_Destination(origin,goal);
+            if (Is_Route_Broken(departure,goal)) {
+                Cell first=Map.Nearby_Location(departure,SPEED_TRACK,Map.Get_Cell_Zone(departure,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                Cell last=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(goal,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                if (first!=CELL_NONE && last!=CELL_NONE) {
+                    RouteQueue.Add(&Map[first]);
+                    RouteQueue.Add(&Map[last]);
+                } else if (Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,true,false,false)) {
+                    if (departure!=origin) RouteQueue.Add(&Map[departure]);
+                } else if (first!=CELL_NONE) {
+                    last=Map.Nearby_Location(goal,SPEED_TRACK,-1,MZONE_NORMAL,true,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                    if (last!=CELL_NONE && last!=first) {
+                        RouteQueue.Add(&Map[first]);
+                        target=&Map[last];
+                    } else {
+                        Cell replacement=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,true),MZONE_NORMAL,true,Point2D(1,1),0,1,0,1,Cell(0,0),0);
+                        if (replacement==CELL_NONE || Get_Height_AGL()<0) return 0;
+                        target=&Map[replacement];
+                    }
+                } else {
+                    Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,true),MZONE_NORMAL,true,Point2D(1,1),0,1,0,1,Cell(0,0),0);
+                    if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                    target=&Map[alternative];
+                }
+            } else if (departure!=origin) RouteQueue.Add(&Map[departure]);
+        }
+    } else if (origin_burrow) {
+        if (goal_bridge) {
+            Cell arrival=Map.Get_Zone_Connection_Destination(goal,goal);
+            if (Is_Route_Broken(origin,arrival)) {
+                Cell last=Map.Nearby_Location(arrival,SPEED_TRACK,Map.Get_Cell_Zone(arrival,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+                if (last!=CELL_NONE) {
+                    RouteQueue.Add(&Map[last]);
+                } else if (Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,false,true,false)) {
+                    if (arrival!=origin) RouteQueue.Add(&Map[arrival]);
+                } else {
+                    last=Map.Nearby_Location(goal,SPEED_TRACK,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,1,1,Cell(0,0),0);
+                    if (last!=CELL_NONE) {
+                        target=&Map[last];
+                    } else {
+                        Cell replacement=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,0,1,Cell(0,0),0);
+                        if (replacement==CELL_NONE || Get_Height_AGL()<0) return 0;
+                        target=&Map[replacement];
+                    }
+                }
+            } else if (arrival!=origin) RouteQueue.Add(&Map[arrival]);
+        } else if (!goal_burrow && Is_Route_Broken(origin,goal)) {
+            Cell last=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(goal,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+            if (last!=CELL_NONE) {
+                RouteQueue.Add(&Map[last]);
+            } else if (!Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,true,true,false)) {
+                last=Map.Nearby_Location(goal,SPEED_TRACK,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,1,1,Cell(0,0),0);
+                if (last!=CELL_NONE) {
+                    target=&Map[last];
+                } else {
+                    Cell replacement=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                    if (replacement==CELL_NONE || Get_Height_AGL()<0) return 0;
+                    target=&Map[replacement];
+                }
+            }
+        }
+    } else if (goal_bridge) {
+        Cell arrival=Map.Get_Zone_Connection_Destination(goal,goal);
+        if (Is_Route_Broken(origin,arrival)) {
+            Cell first=Map.Nearby_Location(origin,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+            Cell last=Map.Nearby_Location(arrival,SPEED_TRACK,Map.Get_Cell_Zone(arrival,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+            if (first!=CELL_NONE && last!=CELL_NONE) {
+                RouteQueue.Add(&Map[first]);
+                RouteQueue.Add(&Map[last]);
+            } else if (Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,false,true,false)) {
+                if (arrival!=origin) RouteQueue.Add(&Map[arrival]);
+            } else if (first!=CELL_NONE) {
+                last=Map.Nearby_Location(goal,SPEED_TRACK,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,1,1,Cell(0,0),0);
+                if (last!=CELL_NONE && first!=last) {
+                    RouteQueue.Add(&Map[first]);
+                    target=&Map[last];
+                } else {
+                    Cell replacement=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                    if (replacement==CELL_NONE || Get_Height_AGL()<0) return 0;
+                    target=&Map[replacement];
+                }
+            } else {
+                Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                target=&Map[alternative];
+            }
+        } else if (arrival!=origin) RouteQueue.Add(&Map[arrival]);
+    } else if (goal_burrow) {
+        if (Is_Route_Broken(origin,goal)) {
+            Cell first=Map.Nearby_Location(origin,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+            if (first!=CELL_NONE) {
+                RouteQueue.Add(&Map[first]);
+            } else if (!Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,false,false,false)) {
+                Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                target=&Map[alternative];
+            }
+        }
+    } else if (Is_Route_Broken(origin,goal)) {
+        Cell first=Map.Nearby_Location(origin,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+        Cell last=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(goal,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,1,1,1,Cell(0,0),0);
+        if (first!=CELL_NONE && last!=CELL_NONE) {
+            RouteQueue.Add(&Map[first]);
+            RouteQueue.Add(&Map[last]);
+        } else if (!Map.Is_Same_Cell_Zone(origin,goal,MZONE_NORMAL,true,true,false)) {
+            if (first!=CELL_NONE) {
+                last=Map.Nearby_Location(goal,SPEED_TRACK,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,1,1,Cell(0,0),0);
+                if (last!=CELL_NONE && first!=last) {
+                    RouteQueue.Add(&Map[first]);
+                    target=&Map[last];
+                } else {
+                    Cell replacement=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                    if (replacement==CELL_NONE || Get_Height_AGL()<0) return 0;
+                    target=&Map[replacement];
+                }
+            } else {
+                Cell alternative=Map.Nearby_Location(goal,SPEED_TRACK,Map.Get_Cell_Zone(origin,MZONE_NORMAL,false),MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
+                if (alternative==CELL_NONE || Get_Height_AGL()<0) return 0;
+                target=&Map[alternative];
+            }
+        }
+    }
+    RouteQueue.Add(target);
+    AbstractClass *next=RouteQueue[0];
+    RouteQueue.Delete(0);
+    return next;
 }
 #endif
+
 
 
 /// <summary>
