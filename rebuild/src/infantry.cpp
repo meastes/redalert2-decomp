@@ -699,18 +699,18 @@ DoStruct const InfantryClass::MasterDoControls[DO_COUNT] = {
 	{true,	true,	true,	1},	// DO_CRAWL
 	{false,	false,	false,	1},	// DO_GET_UP
 	{true,	false,	false,	1},	// DO_FIRE_PRONE
-	{true,	false,	false,	1},	// DO_IDLE1
-	{true,	false,	false,	1},	// DO_IDLE2
+	{true,	false,	false,	3},	// DO_IDLE1
+	{true,	false,	false,	3},	// DO_IDLE2
 	{false,	false,	false,	1},	// DO_GUN_DEATH
 	{false,	false,	false,	1},	// DO_EXPLOSION_DEATH
 	{false,	false,	false,	1},	// DO_EXPLOSION2_DEATH
 	{false,	false,	false,	1},	// DO_GRENADE_DEATH
 	{false,	false,	false,	1},	// DO_FIRE_DEATH
-	{true,	true,	false,	1},	/// DO_HOVER
-	{true,	true,	false,	1},	/// DO_FLY
-	{true,	true,	false,	1},	/// DO_TUMBLE
-	{true,	true,	false,	1},	/// DO_FIREFLY
-	{false,	false,	true,	3},	/// DO_STRUGGLE
+	{true,	false,	false,	3},	/// DO_HOVER
+	{true,	true,	true,	1},	/// DO_FLY
+	{true,	false,	false,	3},	/// DO_TUMBLE
+	{true,	false,	false,	3},	/// DO_FIREFLY
+	{false,	false,	false,	1},	/// DO_STRUGGLE
 };
 
 

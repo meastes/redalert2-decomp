@@ -185,15 +185,11 @@
 #include "color.hh"
 #include "ftimer.h"
 
-void Record_Event_Cell(Cell const & cell); // RA2: 0x63C6C0, the ring of recent event cells
 #include "side.h" // RA2: SideClass::From_Name for the garrison owner
 #include "bomb.h" // RA2: Active_Click_With reads the attached bomb's owner
 
-void Queue_Speech(char const * name, int priority, int expire); // RA2: 0x715B40, an EVA line by name
 void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr); // RA2: defined after its first caller
 
-namespace Unsorted { extern int MuteSWLaunches; extern bool ArmageddonMode; }
-namespace Unsorted { extern bool ArmageddonMode; }
 
 
 
@@ -3829,7 +3825,6 @@ AbstractClass * BuildingClass::Greatest_Threat(ThreatType threat, Coord const & 
 
 
 
-extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announcements are muted
 
 /***********************************************************************************************
  * BuildingClass::Grand_Opening -- Handles construction completed special operations.          *
@@ -4632,11 +4627,6 @@ bool BuildingClass::Toggle_Primary(void)
 
 
 
-struct ReestablishRecord { // RA2: the 8-byte record Captured allocates per captured contact (contact, was-tethered flag)
-	TechnoClass * Contact; // RA2: as above
-	bool WasTethered; // RA2: as above
-	ReestablishRecord(TechnoClass * contact, bool tethered) : Contact(contact), WasTethered(tethered) {} // RA2: as above
-};
 
 /***********************************************************************************************
  * BuildingClass::Captured -- Captures the building.                                           *
