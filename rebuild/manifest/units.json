@@ -52481,7 +52481,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006693a0",
    "0066acb0"
@@ -52755,7 +52755,12 @@
    "_RAD_60": "00ab7078",
    "_RAD_90": "00ab7040",
    "_RECT_NONE": "00ab7058",
-   "_$S157": "00ab7038"
+   "_$S157": "00ab7038",
+   "?AI@ScrollClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": "00669630",
+   "?Is_Scrolling@ScrollClass@@UBE_NXZ": "0066a3c0",
+   "?Abort_Drag_Select@ScrollClass@@UAEXXZ": "0066ac20",
+   "?Mouse_Right_Press@ScrollClass@@MAEXABVPoint2D@@@Z": "0066abe0",
+   "?Mouse_Right_Release@ScrollClass@@MAEXABVPoint2D@@@Z": "0066aba0"
   },
   "partial_ok": true,
   "build_refused": {
@@ -87378,7 +87383,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0066e0a0",
    "006742a0"
@@ -88240,6 +88245,62 @@
     "symbol": "?Resize@?$DynamicVectorClass@PAVMultiMission@@@@UAE_NHPBQAVMultiMission@@@Z",
     "main_symbol": "?Resize@?$DynamicVectorClass@PAVMultiMission@@@@UAE_NHPBQAVMultiMission@@@Z",
     "main_source": "src/recovered/unidentified/multimission_instances/DynamicVectorClass_MultiMission_ptr_Resize_006741f0.cpp"
+   },
+   {
+    "entry": "00674790",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@W4DiskID@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@W4DiskID@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/session.cpp"
+   },
+   {
+    "entry": "006747e0",
+    "body": 111,
+    "padding": 1,
+    "symbol": "??_G?$VectorClass@VWstring@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@VWstring@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/session.cpp"
+   },
+   {
+    "entry": "006748c0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVMultiMission@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVMultiMission@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/session.cpp"
+   },
+   {
+    "entry": "00674910",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVMultiMission@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVMultiMission@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/session.cpp"
+   },
+   {
+    "entry": "00674a00",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/session.cpp"
+   },
+   {
+    "entry": "00674a50",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/session.cpp"
+   },
+   {
+    "entry": "00674ba0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PAVHouseClass@@@@QAE@HPBQAVHouseClass@@@Z",
+    "main_symbol": "?get@Storage_674ba0@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/session.cpp"
    }
   ],
   "references": {
