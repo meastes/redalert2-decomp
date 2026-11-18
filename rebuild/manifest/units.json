@@ -114231,7 +114231,9 @@
    "006fa400",
    "0070a330"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "00707f60": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z"
+  },
   "source": "rebuild/src/unit.cpp",
   "options": [
    "/O2",
@@ -114933,7 +114935,7 @@
     "entry": "00707f60",
     "body": 6185,
     "padding": 7,
-    "symbol": "?Plan_Route_00707f60@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
+    "symbol": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
     "main_symbol": "?Plan_Route_00707f60@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
     "main_source": "src/recovered/unit.cpp"
    },
