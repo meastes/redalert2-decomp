@@ -4333,3 +4333,13 @@ reinf,00639940,_$E38,18,a,mischa85,yes,0.500,Adopted source conformed to single 
 reinf,0063a050,?Create_Reinforcement@@YI_NPBVTeamTypeClass@@PAVFootClass@@ABVCell@@_N@Z,1571,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 reinf,0063a680,?Reinforcement_Refused@@YG_NHHH@Z,5,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 reinf,0063a690,?Create_Air_Reinforcement@@YIHPAVHouseClass@@W4AircraftType@@HW4MissionType@@PAVAbstractClass@@3W4InfantryType@@H@Z,481,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bc50,_$E2,23,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bc70,?SurfaceCacheConvertPixel@@YIHHHH@Z,112,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bce0,?SurfaceCacheConvertPalette@@YIXPAE@Z,101,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bd50,??0SurfaceCacheClass@@QAE@XZ,137,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068bde0,?SurfaceCache_Wstring_Hash@@YIIAAVWstring@@@Z,68,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068be30,??1SurfaceCacheClass@@QAE@XZ,526,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068ca20,?CachePalettedPCX@SurfaceCacheClass@@QAE_NPBD@Z,17,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068ca40,?GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z,213,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068cb20,_$E24,1,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+srfcache,0068cb30,?Remove@SurfaceCacheClass@@QAEXPBD@Z,423,a,mischa85,yes,0.700,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no

@@ -3061,7 +3061,8 @@
     "rebuild-hsv",
     "rebuild-stimer",
     "rebuild-grphmenu",
-    "rebuild-reinf"
+    "rebuild-reinf",
+    "rebuild-srfcache"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3241,6 +3242,7 @@
     ["rebuild-spawnmanager", 59],
     ["rebuild-special", 19],
     ["rebuild-sprite", 2],
+    ["rebuild-srfcache", 10],
     ["rebuild-stbuffer", 5],
     ["rebuild-stimer", 2],
     ["rebuild-storage", 23],
@@ -3784,6 +3786,7 @@
     "rebuild-spawnmanager": "e98259ed0cb47c26b9ccf4b767e9ac5b09c48fa24fb2c42e36a4cb1379f7deb0",
     "rebuild-special": "9bf9ecb5971a882993e83368384b2a2677c249925334b6397a979880210bcb9a",
     "rebuild-sprite": "be55bd1ac43feadfeb8a3b5d5fd8026329881c92769fc3f813e05fc93a14e7e3",
+    "rebuild-srfcache": "bd8da761b36ffca37cdb7703958f865a746917236293d34298c5fb481a2c7f84",
     "rebuild-stbuffer": "ab7b7a3b8ab495b70622b0334490df69411deebc9275993cf1d80632ac267922",
     "rebuild-stimer": "8c4cd7fd04beb929694d991e1cefe1242a07541c53230d51105a5b3e5eacdfad",
     "rebuild-storage": "cdd0328fe846be7a8ea3a7f251f9eedad79ec16191476b4042393e80e502202c",

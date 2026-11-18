@@ -116787,5 +116787,154 @@
    }
   ],
   "note": "Initializer prelude 00639770 from main frozen module manifest; init --auto --start 00639770; 13/13 original XCU slots; no other unit range overlaps; function extents unchanged"
+ },
+ "srfcache": {
+  "core": [
+   "0068bc70",
+   "0068cce0"
+  ],
+  "symbol_overrides": {
+   "0068cb20": "_$E24"
+  },
+  "source": "rebuild/src/srfcache.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0068bc50",
+   "0068cce0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/srfcache.cpp, without gaps; matched except ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z; one placed by the gap; ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z placed at their function starts; ?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z not placed; ?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z not placed; ?DrawTrans@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1F@Z not placed; ?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAX_NHH@Z not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0068bc50",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068bc70",
+    "body": 112,
+    "padding": 0,
+    "symbol": "?SurfaceCacheConvertPixel@@YIHHHH@Z",
+    "main_symbol": "?SurfaceCacheConvertPixel@@YIIHHH@Z",
+    "main_source": "src/recovered/srfcache/Unknown_Pack_Color.cpp"
+   },
+   {
+    "entry": "0068bce0",
+    "body": 101,
+    "padding": 11,
+    "symbol": "?SurfaceCacheConvertPalette@@YIXPAE@Z",
+    "main_symbol": "?SurfaceCacheConvertPalette@@YIXPAE@Z",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068bd50",
+    "body": 137,
+    "padding": 7,
+    "symbol": "??0SurfaceCacheClass@@QAE@XZ",
+    "main_symbol": "??0SurfaceCacheClass@@QAE@XZ",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068bde0",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?SurfaceCache_Wstring_Hash@@YIIAAVWstring@@@Z",
+    "main_symbol": "?Hash_Image_Name_0068bde0@@YIIABVWstring@@@Z",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068be30",
+    "body": 526,
+    "padding": 2,
+    "symbol": "??1SurfaceCacheClass@@QAE@XZ",
+    "main_symbol": "??1SurfaceCacheClass@@QAE@XZ",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068c600",
+    "body": 1046,
+    "padding": 10,
+    "symbol": "?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z",
+    "main_symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068ca20",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?CachePalettedPCX@SurfaceCacheClass@@QAE_NPBD@Z",
+    "main_symbol": "?Load_Image_0068ca20@SurfaceCacheClass@@QAEXPBD@Z",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068ca40",
+    "body": 213,
+    "padding": 11,
+    "symbol": "?GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z",
+    "main_symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068cb20",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E24",
+    "main_symbol": "_$E10",
+    "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068cb30",
+    "body": 423,
+    "padding": 9,
+    "symbol": "?Remove@SurfaceCacheClass@@QAEXPBD@Z",
+    "main_symbol": "?Unload_Image_0068cb30@SurfaceCacheClass@@QAEXPBD@Z",
+    "main_source": "src/recovered/srfcache.cpp"
+   }
+  ],
+  "references": {
+   "_$E24": "0068cb20",
+   "_?$S23@?1??GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z@4EA": "00abd0e0",
+   "_?_x@?1??GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z@4USurfaceCacheEntry@@A": "00abd0e8",
+   "_RECT_NONE": "00abd0d0"
+  },
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0068c600",
+    "symbol": "?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z",
+    "body": 1046,
+    "best_differing": 1252,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "CachePCX guarded; dictionary/DNode template closure differs; no credit"
+   }
+  ],
+  "note": "MSBitmap source-private layout omitted; CacheBMP needs landed header and lacks independent main row. Draw/DrawTrans/DrawMasked/DrawNullsub have no bounded row in this unit and remain guarded. GetSurface destructor _$E symbol proven at original direct atexit call; original full bounds unchanged."
  }
 }
