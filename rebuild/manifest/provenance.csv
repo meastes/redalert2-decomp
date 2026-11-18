@@ -4644,3 +4644,11 @@ audevent,00406740,?AudioEventTurnOff@@YIXXZ,11,a,mischa85,yes,0.101,Adopted sour
 audevent,00406750,?AudioEventTurnOn@@YIXXZ,11,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 audevent,00406760,?AudioEventOn@@YIHXZ,6,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
 audevent,004068f0,?DebugString@@YAXPBDZZ,1,a,mischa85,yes,0.101,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a6c0,?GetDirectSoundObject@@YIPAXXZ,6,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a6d0,?GetPrimaryBuffer@@YIPAXXZ,6,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a6e0,?AudioSetPrimaryFormat@@YIXHHH@Z,133,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a770,?AudioSetDeviceFormat@@YIXXZ,171,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a820,?AudioGetLogVolume@@YIHH@Z,53,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a860,?AudioLoseFocus@@YIXXZ,16,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a870,?AudioRegainFocus@@YIXXZ,65,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no
+drv_dsnd,0040a8c0,?AUD_service_attribs@@YIXPAUAudioDevice@@@Z,196,a,mischa85,yes,0.500,Adopted source conformed to single landed class definitions; address-suffixed names added0; calibration:no

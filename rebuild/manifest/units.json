@@ -123607,5 +123607,488 @@
    }
   ],
   "note": "Missing EClassBucket/EventKeyword and external audio group/static sound declarations; dependent functions guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "drv_dsnd": {
+  "core": [
+   "00409390",
+   "0040ac80"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/drv_dsnd.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00409390",
+   "0040ac80"
+  ],
+  "mischa85": "source: functions compiled from src/drv_dsnd.cpp, matched, without gaps; five placed by the gap",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00409390",
+    "body": 310,
+    "padding": 10,
+    "symbol": "?audioLoad@@YIHPAUAudioSystem@@@Z",
+    "main_symbol": "?Audio_DS_Init@@YIJPAUAudioDriver@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "004094d0",
+    "body": 709,
+    "padding": 11,
+    "symbol": "?AUD_service_thread@@YGKPAUAudioThread@@@Z",
+    "main_symbol": "?Audio_Thread_Proc@@YGKPAX@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "004097a0",
+    "body": 954,
+    "padding": 6,
+    "symbol": "?AUD_fill_buffer@@YIHPAUAudioDriverChannel@@H@Z",
+    "main_symbol": "?Audio_DS_Fill@@YIHPAUAudioChannelBuffer@@H@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "00409b60",
+    "body": 330,
+    "padding": 6,
+    "symbol": "?AUD_new_buffer_src@@YIXPAUAudioDriverChannel@@@Z",
+    "main_symbol": "?Audio_DS_Setup_Decoder@@YIXPAUAudioChannelBuffer@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "00409cb0",
+    "body": 76,
+    "padding": 4,
+    "symbol": "?PCM_transfer@@YIHPAUAudioDriverChannel@@PAEPAH12@Z",
+    "main_symbol": "?Audio_Copy_Block@@YIHPAUAudioChannelBuffer@@PAXPAHPBX2@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "00409d00",
+    "body": 524,
+    "padding": 4,
+    "symbol": "?ADPCM_transfer@@YIHPAUAudioDriverChannel@@PAEPAH12@Z",
+    "main_symbol": "?Audio_DS_Decode_Blocks@@YIHPAUAudioChannelBuffer@@PAXPAHPBX2@Z",
+    "main_source": "src/recovered/drv_dsnd/Audio_DS_Decode_Blocks.cpp"
+   },
+   {
+    "entry": "00409f10",
+    "body": 148,
+    "padding": 12,
+    "symbol": "?audioUnload@@YIXPAUAudioSystem@@@Z",
+    "main_symbol": "?Audio_DS_Release@@YAXXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "00409fb0",
+    "body": 372,
+    "padding": 12,
+    "symbol": "?audioOpen@@YIHPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_DS_Open@@YIJPAUAudioDevice@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a130",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?audioClose@@YIXPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_DS_Close@@YIXXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a180",
+    "body": 112,
+    "padding": 0,
+    "symbol": "?audioOpenChannel@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Open@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a1f0",
+    "body": 110,
+    "padding": 2,
+    "symbol": "?audioCloseChannel@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Close@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a260",
+    "body": 714,
+    "padding": 6,
+    "symbol": "?audioStart@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Start@@YIJPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a530",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?audioStop@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Stop@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a570",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?audioPause@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Pause@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a590",
+    "body": 36,
+    "padding": 12,
+    "symbol": "?audioResume@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Resume@@YIJPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a5c0",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?audioCheck@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Is_Playing@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a5f0",
+    "body": 153,
+    "padding": 7,
+    "symbol": "?audioUpdate@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?Audio_DS_Channel_Apply_Settings@@YIHPAUAudioChannel@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a690",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?audioQueueIt@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?get@Leaf_40a690@@QAEIXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a6a0",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?audioLock@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?audioLock_0040a6a0@@YAIXZ",
+    "main_source": "src/recovered/drv_dsnd/audioLock.cpp"
+   },
+   {
+    "entry": "0040a6b0",
+    "body": 14,
+    "padding": 2,
+    "symbol": "?audioUnlock@@YIHPAUAudioChannel@@@Z",
+    "main_symbol": "?audioUnlock_0040a6b0@@YAIXZ",
+    "main_source": "src/recovered/drv_dsnd/audioUnlock.cpp"
+   },
+   {
+    "entry": "0040a6c0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?GetDirectSoundObject@@YIPAXXZ",
+    "main_symbol": "?get@Leaf_40a6c0@@QAEIXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a6d0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?GetPrimaryBuffer@@YIPAXXZ",
+    "main_symbol": "?GetPrimaryBuffer@@YAIXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a6e0",
+    "body": 133,
+    "padding": 11,
+    "symbol": "?AudioSetPrimaryFormat@@YIXHHH@Z",
+    "main_symbol": "?Audio_DS_Set_Primary_Format@@YIXHHH@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a770",
+    "body": 171,
+    "padding": 5,
+    "symbol": "?AudioSetDeviceFormat@@YIXXZ",
+    "main_symbol": "?Audio_DS_Apply_Primary_Format@@YIXXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a820",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?AudioGetLogVolume@@YIHH@Z",
+    "main_symbol": "?Audio_DS_Volume_Attenuation@@YIJH@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a860",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?AudioLoseFocus@@YIXXZ",
+    "main_symbol": "?Audio_DS_Stop_Primary@@YAXXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a870",
+    "body": 65,
+    "padding": 15,
+    "symbol": "?AudioRegainFocus@@YIXXZ",
+    "main_symbol": "?Audio_DS_Restart_Primary@@YAXXZ",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a8c0",
+    "body": 196,
+    "padding": 12,
+    "symbol": "?AUD_service_attribs@@YIXPAUAudioDevice@@@Z",
+    "main_symbol": "?Audio_Run_With_Levels_Updated@@YIXPAUAudioDevice@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   },
+   {
+    "entry": "0040a990",
+    "body": 606,
+    "padding": 2,
+    "symbol": "?IMA_decode_block@@YIHPAUAudioDriverChannel@@@Z",
+    "main_symbol": "?Audio_DS_Decode_Adpcm_Block@@YIHPAUAudioChannelBuffer@@@Z",
+    "main_source": "src/recovered/drv_dsnd/Audio_DS_Decode_Adpcm_Block.cpp"
+   },
+   {
+    "entry": "0040abf0",
+    "body": 142,
+    "padding": 2,
+    "symbol": "?ImaAdpcmDecode@@YIFEPAUIMA_DATA@@@Z",
+    "main_symbol": "?Audio_Adpcm_Decode@@YIFEPAUAudioAdpcmState@@@Z",
+    "main_source": "src/recovered/drv_dsnd.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "00409390",
+    "symbol": "?audioLoad@@YIHPAUAudioSystem@@@Z",
+    "body": 310,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "004094d0",
+    "symbol": "?AUD_service_thread@@YGKPAUAudioThread@@@Z",
+    "body": 709,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "004097a0",
+    "symbol": "?AUD_fill_buffer@@YIHPAUAudioDriverChannel@@H@Z",
+    "body": 954,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00409b60",
+    "symbol": "?AUD_new_buffer_src@@YIXPAUAudioDriverChannel@@@Z",
+    "body": 330,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00409cb0",
+    "symbol": "?PCM_transfer@@YIHPAUAudioDriverChannel@@PAEPAH12@Z",
+    "body": 76,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00409d00",
+    "symbol": "?ADPCM_transfer@@YIHPAUAudioDriverChannel@@PAEPAH12@Z",
+    "body": 524,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00409f10",
+    "symbol": "?audioUnload@@YIXPAUAudioSystem@@@Z",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00409fb0",
+    "symbol": "?audioOpen@@YIHPAUAudioDevice@@@Z",
+    "body": 372,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a130",
+    "symbol": "?audioClose@@YIXPAUAudioDevice@@@Z",
+    "body": 69,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a180",
+    "symbol": "?audioOpenChannel@@YIHPAUAudioChannel@@@Z",
+    "body": 112,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a1f0",
+    "symbol": "?audioCloseChannel@@YIHPAUAudioChannel@@@Z",
+    "body": 110,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a260",
+    "symbol": "?audioStart@@YIHPAUAudioChannel@@@Z",
+    "body": 714,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a530",
+    "symbol": "?audioStop@@YIHPAUAudioChannel@@@Z",
+    "body": 49,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a570",
+    "symbol": "?audioPause@@YIHPAUAudioChannel@@@Z",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a590",
+    "symbol": "?audioResume@@YIHPAUAudioChannel@@@Z",
+    "body": 36,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a5c0",
+    "symbol": "?audioCheck@@YIHPAUAudioChannel@@@Z",
+    "body": 42,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a5f0",
+    "symbol": "?audioUpdate@@YIHPAUAudioChannel@@@Z",
+    "body": 153,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a690",
+    "symbol": "?audioQueueIt@@YIHPAUAudioChannel@@@Z",
+    "body": 6,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a6a0",
+    "symbol": "?audioLock@@YIHPAUAudioChannel@@@Z",
+    "body": 14,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a6b0",
+    "symbol": "?audioUnlock@@YIHPAUAudioChannel@@@Z",
+    "body": 14,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040a990",
+    "symbol": "?IMA_decode_block@@YIHPAUAudioDriverChannel@@@Z",
+    "body": 606,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0040abf0",
+    "symbol": "?ImaAdpcmDecode@@YIFEPAUIMA_DATA@@@Z",
+    "body": 142,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  }
 }
