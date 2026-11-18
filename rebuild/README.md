@@ -120,6 +120,13 @@ gated landing (column `tree`; older rows from worker branches are marked as such
   them the other way round (its own header); `manifest/symbols.csv` binds them by this order. No exact row
   elsewhere calls either.
 
+- **A unit defines its own globals** (lane R13). wonline's text declared about ninety globals `extern` that
+  the original keeps in wonline's own data (TibSun's wonline.cpp defines the same names); they are defined in
+  wonline.cpp, with TibSun's initial values, and the dynamic-initialized ones in the order of the unit's
+  initializer table (ra2-decomp's wonline.cpp gives the order, main's population confirms it). Names already
+  declared in globals.h are not redeclared. The chat event sinks, Startup_Chat and Shutdown_Chat need the ATL
+  headers, which this tree does not pin (DECISIONS row 22), and stay guarded.
+
 ## Structure gate
 
 `tools/rebuild.py catalog` refuses to land a tree that breaks the structure budget in
