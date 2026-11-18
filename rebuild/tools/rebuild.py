@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild trial tool (lane R, 2026-11-17): unit files checked against main's frozen bounds.
+"""Rebuild tool (the standing rebuild effort; lane R, 2026-11-17): unit files checked against main's frozen bounds.
 
     rebuild.py init UNIT [--source NAME] [--options N]   add UNIT to rebuild/manifest/units.json from
                                                          mischa85's module range and main's frozen rows

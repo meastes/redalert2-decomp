@@ -8004,7 +8004,6 @@
    "_GeoZero": "00b25770",
    "_ISO_TILE_SIZE": "007af180",
    "_LEPTONS_PER_PIXEL": "00b257d0",
-   "_LEVEL_LEPTON_H": "00b257d8",
    "_ONE_RAD": "007af188",
    "_PIXELS_PER_LEPTON": "00b257c0",
    "_RAD_45": "00b257b8",
@@ -9145,7 +9144,7 @@
     "entry": "004b35a0",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E7",
+    "symbol": "_$E35",
     "main_symbol": "_$E7",
     "main_source": "src/recovered/classes/DynamicVectorClass_EgoClass_ptr/unknown_EgoClass_list_init.cpp"
    },
@@ -9153,7 +9152,7 @@
     "entry": "004b35e0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E5",
+    "symbol": "_$E33",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/header_statics/egos/EgoClass_list_atexit_destructor.cpp"
    },
@@ -9295,7 +9294,18 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00855920"
+   "_RECT_NONE": "00855920",
+   "_$E33": "004b35e0",
+   "??8?$VectorClass@PAVEgoClass@@@@UBE_NABV0@@Z": "004b4390",
+   "?Resize@?$DynamicVectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z": "004b4510",
+   "?Clear@?$DynamicVectorClass@PAVEgoClass@@@@UAEXXZ": "004b4330",
+   "?ID@?$DynamicVectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z": "004b45c0",
+   "?ID@?$DynamicVectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z": "004b4360",
+   "?GetItem@?$VectorClass@PAVEgoClass@@@@UBEPAVEgoClass@@H@Z": "004b4380",
+   "?Resize@?$VectorClass@PAVEgoClass@@@@UAE_NHPBQAVEgoClass@@@Z": "004b43d0",
+   "?Clear@?$VectorClass@PAVEgoClass@@@@UAEXXZ": "004b4480",
+   "?ID@?$VectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z": "004b44b0",
+   "?ID@?$VectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z": "004b44f0"
   },
   "partial_ok": true
  },
@@ -10881,7 +10891,6 @@
    "_GeoZero": "00b259c8",
    "_ISO_TILE_SIZE": "007af3b8",
    "_LEPTONS_PER_PIXEL": "00b25a28",
-   "_LEVEL_LEPTON_H": "00b25a30",
    "_ONE_RAD": "007af3c0",
    "_PIXELS_PER_LEPTON": "00b25a18",
    "_RAD_45": "00b25a10",
@@ -12249,7 +12258,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005383a0",
    "00538670"
@@ -12269,7 +12278,7 @@
     "entry": "005383a0",
     "body": 23,
     "padding": 9,
-    "symbol": "?get@Leaf_5383a0@@QAEXXZ",
+    "symbol": "_$E2",
     "main_symbol": "?get@Leaf_5383a0@@QAEXXZ",
     "main_source": "src/recovered/lightcalc.cpp"
    },
@@ -12290,7 +12299,9 @@
     "main_source": "src/recovered/lightcalc.cpp"
    }
   ],
-  "references": {},
+  "references": {
+   "_RECT_NONE": "00a6e888"
+  },
   "partial_ok": true
  },
  "textbtn": {
@@ -13230,7 +13241,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005b4690",
    "005b49e0"
@@ -13958,7 +13969,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004983e0",
    "00498750"
@@ -18811,7 +18822,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0046e4a0",
    "0046ea40"
@@ -18831,7 +18842,7 @@
     "entry": "0046e4a0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E10",
+    "symbol": "_$E4",
     "main_symbol": "_$E10",
     "main_source": "src/recovered/cd.cpp"
    },
@@ -18876,7 +18887,9 @@
     "main_source": "src/recovered/cd.cpp"
    }
   ],
-  "references": {},
+  "references": {
+   "_RECT_NONE": "00850818"
+  },
   "partial_ok": true
  },
  "wdtgameoptions": {
@@ -19146,7 +19159,6 @@
    "_GeoZero": "00b256f8",
    "_ISO_TILE_SIZE": "007af130",
    "_LEPTONS_PER_PIXEL": "00b25758",
-   "_LEVEL_LEPTON_H": "00b25760",
    "_ONE_RAD": "007af138",
    "_PIXELS_PER_LEPTON": "00b25748",
    "_RAD_45": "00b25740",
@@ -19229,7 +19241,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b2950",
    "004b2f50"
@@ -19614,7 +19626,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00496d10",
    "00497320"
@@ -19640,9 +19652,11 @@
     "entry": "00496d10",
     "body": 23,
     "padding": 0,
-    "symbol": "?get@Leaf_496d10@@QAEXXZ",
+    "symbol": "_$E2",
     "main_symbol": "?get@Leaf_496d10@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/00496d10.cpp"
+    "main_source": "src/recovered/unidentified/seed_views/00496d10.cpp",
+    "gap_padding": 9,
+    "gap_population": "population-106"
    },
    {
     "entry": "00496d30",
@@ -19688,7 +19702,8 @@
   "references": {
    "_?is_sel@?1??Action@Dial8Class@@MAEHIAAW4KeyNumType@@@Z@4HA": "00852478",
    "?Draw_Me@Dial8Class@@UAEHH@Z": "00497130",
-   "?Action@Dial8Class@@MAEHIAAW4KeyNumType@@@Z": "00496fe0"
+   "?Action@Dial8Class@@MAEHIAAW4KeyNumType@@@Z": "00496fe0",
+   "_RECT_NONE": "00852468"
   },
   "partial_ok": true
  },
@@ -21215,7 +21230,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004cefa0",
    "004cf730"
@@ -22060,7 +22075,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005b3f20",
    "005b4690"
@@ -23066,7 +23081,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0047d7a0",
    "0047dfd0"
@@ -23554,7 +23569,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00688cb0",
    "006894a0"
@@ -24187,6 +24202,10 @@
   ],
   "references": {
    "_AbilityName": "007f991c"
+  },
+  "build_refused": {
+   "source_sha256": "813f6634dbdd62fa48b365bc7c29c395aba6184eee6b83216c5571277322db94",
+   "reason": "structure: Version_Name is free where TibSun and ra2-decomp make it VersionClass::Version_Name (free-vs-member budget 0)"
   }
  },
  "connect": {
@@ -27293,7 +27312,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00494800",
    "004951d0"
@@ -27512,7 +27531,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00595170",
    "00595e20"
@@ -27531,7 +27550,7 @@
     "entry": "00595170",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E10",
+    "symbol": "_$E2",
     "main_symbol": "?get@Leaf_595170@@QAEXXZ",
     "main_source": "src/recovered/mixfile.cpp"
    },
@@ -27688,7 +27707,10 @@
     "main_source": "src/recovered/mixfile.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_$S20": "00a70cf0",
+   "_RECT_NONE": "00a70ce0"
+  }
  },
  "movie": {
   "core": [
@@ -27935,7 +27957,6 @@
    "_GeoZero": "00a70fb0",
    "_ISO_TILE_SIZE": "007a65c0",
    "_LEPTONS_PER_PIXEL": "00a71010",
-   "_LEVEL_LEPTON_H": "00a71018",
    "_ONE_RAD": "007a65c8",
    "_PIXELS_PER_LEPTON": "00a71000",
    "_RAD_45": "00a70ff8",
@@ -29439,7 +29460,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00638ac0",
    "006394d0"
@@ -32641,9 +32662,7 @@
     "padding": 0,
     "symbol": "_$E10",
     "main_symbol": "?get@Leaf_736210@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/00736210.cpp",
-    "gap_padding": 9,
-    "gap_population": "population-106"
+    "main_source": "src/recovered/unidentified/seed_views/00736210.cpp"
    }
   ],
   "references": {
@@ -34404,7 +34423,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006eb2c0",
    "006ec3a0"
@@ -34429,9 +34448,11 @@
     "entry": "006eb2c0",
     "body": 23,
     "padding": 0,
-    "symbol": "?get@Leaf_6eb2c0@@QAEXXZ",
+    "symbol": "_$E2",
     "main_symbol": "?get@Leaf_6eb2c0@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/006eb2c0.cpp"
+    "main_source": "src/recovered/unidentified/seed_views/006eb2c0.cpp",
+    "gap_padding": 9,
+    "gap_population": "population-106"
    },
    {
     "entry": "006eb2e0",
@@ -34777,7 +34798,8 @@
    "?Resize@?$VectorClass@PBVToolTip@@@@UAE_NHPBQBVToolTip@@@Z": "006ebfb0",
    "?Clear@?$VectorClass@PBVToolTip@@@@UAEXXZ": "006ec060",
    "?ID@?$VectorClass@PBVToolTip@@@@UAEHABQBVToolTip@@@Z": "006ec090",
-   "?ID@?$VectorClass@PBVToolTip@@@@UAEHPBQBVToolTip@@@Z": "006ec0d0"
+   "?ID@?$VectorClass@PBVToolTip@@@@UAEHPBQBVToolTip@@@Z": "006ec0d0",
+   "_RECT_NONE": "00ac0be8"
   },
   "partial_ok": true
  },
@@ -35432,7 +35454,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005b2bc0",
    "005b3830"
@@ -43152,7 +43174,8 @@
     "main_source": "src/recovered/ahandle.cpp"
    }
   ],
-  "references": {}
+  "references": {},
+  "partial_ok": true
  },
  "winfix": {
   "core": [
@@ -44396,7 +44419,6 @@
    "_GeoZero": "00b25f48",
    "_ISO_TILE_SIZE": "007af508",
    "_LEPTONS_PER_PIXEL": "00b263c0",
-   "_LEVEL_LEPTON_H": "00b263c8",
    "_ONE_RAD": "007af510",
    "_PIXELS_PER_LEPTON": "00b263b0",
    "_RAD_45": "00b261a0",
@@ -45280,37 +45302,7 @@
    "_PIXELS_PER_LEPTON": "00a71090",
    "_RAD_45": "00a71088",
    "_RAD_60": "00a71048",
-   "_RAD_90": "00a71020",
-   "??8?$VectorClass@PBD@@UBE_NABV0@@Z": "005a2020",
-   "?Resize@?$DynamicVectorClass@PBD@@UAE_NHPBQBD@Z": "005a21a0",
-   "?Clear@?$DynamicVectorClass@PBD@@UAEXXZ": "005a1fc0",
-   "?ID@?$DynamicVectorClass@PBD@@UAEHABQBD@Z": "005a2250",
-   "?ID@?$DynamicVectorClass@PBD@@UAEHPBQBD@Z": "005a1ff0",
-   "?GetItem@?$VectorClass@PBD@@UBEPBDH@Z": "005a2010",
-   "?Resize@?$VectorClass@PBD@@UAE_NHPBQBD@Z": "005a2060",
-   "?Clear@?$VectorClass@PBD@@UAEXXZ": "005a2110",
-   "?ID@?$VectorClass@PBD@@UAEHABQBD@Z": "005a2140",
-   "?ID@?$VectorClass@PBD@@UAEHPBQBD@Z": "005a2180",
-   "?AdvanceFrame@VQMovieHandle@@UAE_NXZ": "005a1860",
-   "?Waiting@VQMovieHandle@@UAEXXZ": "005a18a0",
-   "?Pause@VQMovieHandle@@UAEX_N@Z": "005a17f0",
-   "?Stop@VQMovieHandle@@UAEXXZ": "005a1830",
-   "?FramesLeft@VQMovieHandle@@UAE_NXZ": "005a1850",
-   "?SetPosition@VQMovieHandle@@UAEXHH@Z": "005a18b0",
-   "?SeekToFrame@VQMovieHandle@@UAEXH@Z": "005a1910",
-   "?InitSubtitles@VQMovieHandle@@UAEXP6IXPAX@Z@Z": "005a18f0",
-   "?Timing@VQMovieHandle@@UAEHXZ": "005a1930",
-   "?Blit@VQMovieHandle@@UAEXXZ": "005a1940",
-   "?AdvanceFrame@BinkMovieHandle@@UAE_NXZ": "005a1af0",
-   "?Waiting@BinkMovieHandle@@UAEXXZ": "005a1b00",
-   "?Pause@BinkMovieHandle@@UAEX_N@Z": "005a1ab0",
-   "?Stop@BinkMovieHandle@@UAEXXZ": "005a1ac0",
-   "?FramesLeft@BinkMovieHandle@@UAE_NXZ": "005a1ae0",
-   "?SetPosition@BinkMovieHandle@@UAEXHH@Z": "005a1b10",
-   "?SeekToFrame@BinkMovieHandle@@UAEXH@Z": "005a1b40",
-   "?InitSubtitles@BinkMovieHandle@@UAEXP6IXPAX@Z@Z": "005a1b30",
-   "?Timing@BinkMovieHandle@@UAEHXZ": "005a1b50",
-   "?Blit@BinkMovieHandle@@UAEXXZ": "005a1b60"
+   "_RAD_90": "00a71020"
   }
  },
  "weapon": {
@@ -45608,7 +45600,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0042fe50",
    "00431040"
@@ -45881,7 +45873,8 @@
   ],
   "references": {
    "_RECT_NONE": "0084e9b0"
-  }
+  },
+  "partial_ok": true
  },
  "bitfont": {
   "core": [
@@ -49240,10 +49233,29 @@
    "??_C@_04KGCK@Die4?$AA@": "007db0e0",
    "??_C@_04MLN@Die5?$AA@": "007db0d8",
    "??_7?$DynamicVectorClass@PBVAnimTypeClass@@@@6B@": "007a3b7c",
-   "_$E114": "0050a060",
-   "_?$S113@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a411a0",
+   "_$E147": "0050a060",
+   "_?$S146@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a411a0",
    "_?_list@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@_N@Z@4QBV3@B": "00a4117c",
-   "_LEVEL_LEPTON_H": "00a411b0"
+   "_BRIDGE_LEPTON_HEIGHT": "00a411a4",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a41188",
+   "_CELL_LEPTON_DIAG": "00a41158",
+   "_CELL_NONE": "00a41150",
+   "_CELL_SLOPE_ANGLE": "00a41168",
+   "_COORD_NONE": "00a41170",
+   "_ISO_TILE_SIZE": "007a3a38",
+   "_LEPTONS_PER_PIXEL": "00a411a8",
+   "_LEVEL_LEPTON_H": "00a411b0",
+   "_ONE_RAD": "007a3a40",
+   "_PIXELS_PER_LEPTON": "00a41198",
+   "_RAD_45": "00a41190",
+   "_RAD_60": "00a41160",
+   "_RAD_90": "00a41138",
+   "_RECT_NONE": "00a41140"
+  },
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "fd8b066f527f193847bb886a5b6c41c9808cac5393152f6faf73018d5ba2a9bb",
+   "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '?SequenceName@@3PAPBDA'])"
   }
  },
  "stats": {
@@ -50005,7 +50017,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00734100",
    "00735690"
@@ -50230,7 +50242,8 @@
   ],
   "references": {
    "_RECT_NONE": "00b25ba0"
-  }
+  },
+  "partial_ok": true
  },
  "voc": {
   "core": [
@@ -53163,7 +53176,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005afef0",
    "005b16c0"
@@ -65404,8 +65417,8 @@
    }
   ],
   "references": {
-   "_$E25": "005ae460",
-   "_?$S24@?1??Get_Rect@MSVQAnim@@UBE?AV?$TRect@H@@XZ@4EA": "00a71800",
+   "_$E22": "005ae460",
+   "_?$S21@?1??Get_Rect@MSVQAnim@@UBE?AV?$TRect@H@@XZ@4EA": "00a71800",
    "_?_rect_none@?1??Get_Rect@MSVQAnim@@UBE?AV?$TRect@H@@XZ@4V3@A": "00a71818",
    "_RECT_NONE": "00a71808"
   },
@@ -81225,7 +81238,7 @@
   ],
   "status": "pending",
   "range": [
-   "0065b830",
+   "0065b2c0",
    "00663490"
   ],
   "mischa85": "tibsun: functions compiled from src/scenario.cpp, without gaps; matched except ?Scan_Place_Object@@YIHPAVObjectClass@@ABVCell@@H@Z and ?Wait_For_Players_To_Load@@YI_NXZ and ?Do_Win@@YIXXZ; ??0ScenarioClass@@QAE@XZ not placed; ??0ScenarioClass@@QAE@ABVNoInitClass@@@Z not placed",
@@ -81238,6 +81251,134 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "0065b2c0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b2f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b310",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b330",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b350",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b370",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b390",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b3d0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b400",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b430",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b460",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b470",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b490",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E40",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b4b0",
+    "body": 37,
+    "padding": 11,
+    "symbol": "_$E308",
+    "main_symbol": "?unknown_timer_init_0065b4b0@seed_0065b4b0@@YAXXZ",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b4e0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?unknown_timer_atexit_0065b4e0@seed_0065b4e0@@YAXXZ",
+    "main_symbol": "?unknown_timer_atexit_0065b4e0@seed_0065b4e0@@YAXXZ",
+    "main_source": "src/recovered/scenario.cpp"
+   },
+   {
+    "entry": "0065b4f0",
+    "body": 641,
+    "padding": 15,
+    "symbol": "??0ScenarioClass@@QAE@XZ",
+    "main_symbol": "??0ScenarioClass@@QAE@XZ",
+    "main_source": "src/recovered/scenario.cpp"
+   },
    {
     "entry": "0065b830",
     "body": 1087,
@@ -81712,14 +81853,29 @@
    }
   ],
   "references": {
+   "_$E306": "0065b4e0",
    "_?BASIC@?1??Write_INI@ScenarioClass@@QBE_NAAVCCINIClass@@_N@Z@4PBDB": "007a9204",
    "_?P_SIX_TWEAK@?1??Adjust_To_CPU_Timing@@YIHH@Z@4NB": "007a9208",
    "_?SECTION@?1??Write_Local_INI@ScenarioClass@@QBE_NAAVCCINIClass@@@Z@4QBDB": "007a9200",
    "_?TIME_SCALE@?1??Adjust_To_CPU_Timing@@YIHH@Z@4NB": "007a9210",
-   "_?VARIABLE_NAMES@?1??Write_INI@ScenarioClass@@QBE_NAAVCCINIClass@@_N@Z@4PBDB": "007a9200"
+   "_?VARIABLE_NAMES@?1??Write_INI@ScenarioClass@@QBE_NAAVCCINIClass@@_N@Z@4PBDB": "007a9200",
+   "_BRIDGE_LEPTON_HEIGHT": "00ab6ee0",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ab6ec8",
+   "_CELL_LEPTON_DIAG": "00ab6e90",
+   "_CELL_NONE": "00ab6e88",
+   "_CELL_SLOPE_ANGLE": "00ab6ea0",
+   "_COORD_NONE": "00ab6eb8",
+   "_ISO_TILE_SIZE": "007a91f0",
+   "_LEPTONS_PER_PIXEL": "00ab6ee8",
+   "_LEVEL_LEPTON_H": "00ab6ef0",
+   "_ONE_RAD": "007a91f8",
+   "_PIXELS_PER_LEPTON": "00ab6ed8",
+   "_RAD_45": "00ab6ed0",
+   "_RAD_60": "00ab6e98",
+   "_RAD_90": "00ab6e70",
+   "_RECT_NONE": "00ab6e78"
   },
-  "partial_ok": true,
-  "holder": "codex2"
+  "partial_ok": true
  },
  "team": {
   "core": [
@@ -85106,7 +85262,7 @@
   ],
   "status": "pending",
   "range": [
-   "00498be0",
+   "00498760",
    "0049ecd0"
   ],
   "mischa85": "tibsun: functions compiled from src/display.cpp, without gaps; matched except ?Center_Map@DisplayClass@@QAEXXZ and ?Set_Cursor_Pos@DisplayClass@@QAE?AVCell@@ABV2@@Z and ?Mouse_Left_Up@DisplayClass@@MAEXABVCell@@_NPAVObjectClass@@W4ActionType@@1@Z; two placed by the gap; ?Center_Map@DisplayClass@@QAEXXZ and ?Mouse_Left_Up@DisplayClass@@MAEXABVCell@@_NPAVObjectClass@@W4ActionType@@1@Z and ?Set_Cursor_Pos@DisplayClass@@QAE?AVCell@@ABV2@@Z placed at their function starts; ??0DisplayClass@@QAE@XZ not placed; ?One_Time@DisplayClass@@UAEXXZ not placed",
@@ -85126,6 +85282,158 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "00498760",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498780",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "004987b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "004987d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "004987f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498810",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498830",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498850",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498890",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "004988c0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "004988f0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498920",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498930",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498950",
+    "body": 73,
+    "padding": 7,
+    "symbol": "_$E268",
+    "main_symbol": "_$E64",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "004989a0",
+    "body": 81,
+    "padding": 15,
+    "symbol": "_$E61",
+    "main_symbol": "_$E61",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498a00",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E274",
+    "main_symbol": "_$E70",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498a30",
+    "body": 31,
+    "padding": 1,
+    "symbol": "_$E67",
+    "main_symbol": "_$E67",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498a50",
+    "body": 281,
+    "padding": 7,
+    "symbol": "??0DisplayClass@@QAE@XZ",
+    "main_symbol": "??0DisplayClass@@QAE@XZ",
+    "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "00498b70",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?One_Time@DisplayClass@@UAEXXZ",
+    "main_symbol": "?One_Time@DisplayClass@@UAEXXZ",
+    "main_source": "src/recovered/display.cpp"
+   },
    {
     "entry": "00498be0",
     "body": 98,
@@ -85664,6 +85972,8 @@
    }
   ],
   "references": {
+   "_$E265": "004989a0",
+   "_$E271": "00498a30",
    "_?CELLTRIG@?1??Write_INI@DisplayClass@@QAEXAAVCCINIClass@@@Z@4QBDB": "0079e848",
    "_?ISOMAPPACK1@?CB@??Read_INI@DisplayClass@@UAEXABVCCINIClass@@@Z@4QBDB": "0079e830",
    "_?ISOMAPPACK2@?CE@??Read_INI@DisplayClass@@UAEXABVCCINIClass@@@Z@4QBDB": "0079e834",
@@ -85679,10 +85989,23 @@
    "_?_buffer@?1??Help_Text@DisplayClass@@UAEPBDH@Z@4PAGA": "00852848",
    "_?_layers@?4??Next_Object@DisplayClass@@QBEPAVObjectClass@@PAV3@@Z@4PAW4LayerType@@A": "007d5cdc",
    "_?_layers@?4??Prev_Object@DisplayClass@@QBEPAVObjectClass@@PAV3@@Z@4PAW4LayerType@@A": "007d5ce8",
-   "_LEVEL_LEPTON_H": "00852948"
+   "_BRIDGE_LEPTON_HEIGHT": "00852938",
+   "_CELL_DIAG_SLOPE_ANGLE": "00852828",
+   "_CELL_LEPTON_DIAG": "00852618",
+   "_CELL_NONE": "00852610",
+   "_CELL_SLOPE_ANGLE": "00852628",
+   "_COORD_NONE": "00852818",
+   "_ISO_TILE_SIZE": "0079e820",
+   "_LEPTONS_PER_PIXEL": "00852940",
+   "_LEVEL_LEPTON_H": "00852948",
+   "_ONE_RAD": "0079e828",
+   "_PIXELS_PER_LEPTON": "00852840",
+   "_RAD_45": "00852830",
+   "_RAD_60": "00852620",
+   "_RAD_90": "008525f8",
+   "_RECT_NONE": "00852600"
   },
-  "partial_ok": true,
-  "holder": "codex2"
+  "partial_ok": true
  },
  "session": {
   "core": [
@@ -87515,7 +87838,7 @@
   ],
   "status": "pending",
   "range": [
-   "0049f710",
+   "0049f450",
    "004a4c80"
   ],
   "mischa85": "tibsun: functions compiled from src/drive.cpp, without gaps; matched except ?While_Moving@DriveLocomotionClass@@AAE_N_N@Z and ?Start_Of_Move@DriveLocomotionClass@@AAE_NAA_N_N1@Z and ?Draw_Matrix@DriveLocomotionClass@@UAG?AUMatrix3DStruct@@PAH@Z; ?Draw_Matrix@DriveLocomotionClass@@UAG?AUMatrix3DStruct@@PAH@Z and ?Start_Of_Move@DriveLocomotionClass@@AAE_NAA_N_N1@Z and ?While_Moving@DriveLocomotionClass@@AAE_N_N@Z placed at their function starts; ??0DriveLocomotionClass@@QAE@XZ not placed; ??1DriveLocomotionClass@@UAE@XZ not placed; inline ?IsDirty@LocomotionClass@@UAGJXZ at 0x004A4BF0; inline ?Is_Really_Moving_Now@LocomotionClass@@UAGEXZ at 0x004A4C10; inline ?Get_Status@LocomotionClass@@UAGHXZ at 0x004A4C20; inline ?Acquire_Hunter_Seeker_Target@LocomotionClass@@UAGXXZ at 0x004A4C30; inline ?Is_Surfacing@LocomotionClass@@UAGEXZ at 0x004A4C40; inline ?Acquire_Hunter_Seeker_Target@LocomotionClass@@UAGXXZ at 0x004A4C50",
@@ -87529,6 +87852,126 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "0049f450",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f480",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f4a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f4c0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f4e0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f500",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f520",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f560",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f590",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f5c0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f5f0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f600",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f620",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E53",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f640",
+    "body": 154,
+    "padding": 6,
+    "symbol": "??0DriveLocomotionClass@@QAE@XZ",
+    "main_symbol": "??0DriveLocomotionClass@@QAE@XZ",
+    "main_source": "src/recovered/drive.cpp"
+   },
+   {
+    "entry": "0049f6e0",
+    "body": 45,
+    "padding": 3,
+    "symbol": "??1DriveLocomotionClass@@UAE@XZ",
+    "main_symbol": "??1DriveLocomotionClass@@UAE@XZ",
+    "main_source": "src/recovered/drive.cpp"
+   },
    {
     "entry": "0049f710",
     "body": 267,
@@ -87946,9 +88389,24 @@
     "main_source": "src/recovered/drive.cpp"
    }
   ],
-  "references": {},
-  "partial_ok": true,
-  "holder": "codex2"
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "008529c0",
+   "_CELL_DIAG_SLOPE_ANGLE": "008529a8",
+   "_CELL_LEPTON_DIAG": "00852980",
+   "_CELL_NONE": "00852978",
+   "_CELL_SLOPE_ANGLE": "00852990",
+   "_COORD_NONE": "00852998",
+   "_ISO_TILE_SIZE": "0079ea38",
+   "_LEPTONS_PER_PIXEL": "008529c8",
+   "_LEVEL_LEPTON_H": "008529d0",
+   "_ONE_RAD": "0079ea40",
+   "_PIXELS_PER_LEPTON": "008529b8",
+   "_RAD_45": "008529b0",
+   "_RAD_60": "00852988",
+   "_RAD_90": "00852960",
+   "_RECT_NONE": "00852968"
+  },
+  "partial_ok": true
  },
  "ship": {
   "core": [
@@ -103259,7 +103717,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "007717a0",
    "00773690"
@@ -113883,9 +114341,9 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
-   "006ad4f0",
+   "006ad100",
    "006b3600"
   ],
   "mischa85": "tibsun: functions compiled from src/taction.cpp, without gaps; matched except ??RTActionClass@@QAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z; 16 placed by the gap; ??RTActionClass@@QAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z placed at their function starts; ??0TActionClass@@QAE@XZ not placed; ten copies the compiler emitted after the last function",
@@ -113899,6 +114357,134 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "006ad100",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad130",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad150",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad170",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad190",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad1b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad1d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad210",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad240",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad270",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad2a0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad2b0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad2d0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad2f0",
+    "body": 61,
+    "padding": 3,
+    "symbol": "_$E194",
+    "main_symbol": "_$E45",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad330",
+    "body": 59,
+    "padding": 5,
+    "symbol": "_$E192",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/taction.cpp"
+   },
+   {
+    "entry": "006ad370",
+    "body": 373,
+    "padding": 11,
+    "symbol": "??0TActionClass@@QAE@XZ",
+    "main_symbol": "??0TActionClass@@QAE@XZ",
+    "main_source": "src/recovered/taction.cpp"
+   },
    {
     "entry": "006ad4f0",
     "body": 271,
@@ -115101,29 +115687,23 @@
    }
   ],
   "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00abfdf8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00abfde0",
+   "_CELL_LEPTON_DIAG": "00abfdb8",
+   "_CELL_NONE": "00abfdb0",
+   "_CELL_SLOPE_ANGLE": "00abfdc8",
+   "_COORD_NONE": "00abfdd0",
+   "_ISO_TILE_SIZE": "007ac5d8",
+   "_LEPTONS_PER_PIXEL": "00abfe00",
    "_LEVEL_LEPTON_H": "00abfe08",
-   "_?_counts@?1??TAction_METEOR_SHOWER@TActionClass@@AAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z@4PAHA": "007f6ad8",
-   "??8?$VectorClass@PAVTActionClass@@@@UBE_NABV0@@Z": "006b3300",
-   "?Resize@?$DynamicVectorClass@PAVTActionClass@@@@UAE_NHPBQAVTActionClass@@@Z": "006b3480",
-   "?Clear@?$DynamicVectorClass@PAVTActionClass@@@@UAEXXZ": "006b3260",
-   "?ID@?$DynamicVectorClass@PAVTActionClass@@@@UAEHABQAVTActionClass@@@Z": "006b3530",
-   "?ID@?$DynamicVectorClass@PAVTActionClass@@@@UAEHPBQAVTActionClass@@@Z": "006b3290",
-   "?GetItem@?$VectorClass@PAVTActionClass@@@@UBEPAVTActionClass@@H@Z": "006b32b0",
-   "?Resize@?$VectorClass@PAVTActionClass@@@@UAE_NHPBQAVTActionClass@@@Z": "006b3340",
-   "?Clear@?$VectorClass@PAVTActionClass@@@@UAEXXZ": "006b33f0",
-   "?ID@?$VectorClass@PAVTActionClass@@@@UAEHABQAVTActionClass@@@Z": "006b3420",
-   "?ID@?$VectorClass@PAVTActionClass@@@@UAEHPBQAVTActionClass@@@Z": "006b3460",
-   "?GetClassID@TActionClass@@UAGJPAU_GUID@@@Z": "006b2c80",
-   "?Load@TActionClass@@UAGJPAUIStream@@@Z": "006b2cc0",
-   "?Save@TActionClass@@UAGJPAUIStream@@H@Z": "006b2d40",
-   "?Detach@TActionClass@@UAEXPBVAbstractClass@@_N@Z": "006ad600",
-   "?Fetch_RTTI@TActionClass@@UBE?AW4RTTIType@@XZ": "006b30b0",
-   "?Fetch_Object_Size@TActionClass@@UBEHXZ": "006b30a0",
-   "?Compute_CRC@TActionClass@@UBEXAAVCRCEngine@@@Z": "006b2d60",
-   "?Fetch_Heap_ID@TActionClass@@UBEHXZ": "006b30c0"
+   "_ONE_RAD": "007ac5e0",
+   "_PIXELS_PER_LEPTON": "00abfdf0",
+   "_RAD_45": "00abfde8",
+   "_RAD_60": "00abfdc0",
+   "_RAD_90": "00abfd80",
+   "_RECT_NONE": "00abfda0"
   },
-  "partial_ok": true,
-  "holder": "codex1"
+  "partial_ok": true
  },
  "queue": {
   "core": [
@@ -115142,7 +115722,7 @@
   ],
   "status": "pending",
   "range": [
-   "00623320",
+   "00622fb0",
    "0062ead0"
   ],
   "mischa85": "tibsun: functions compiled from src/queue.cpp, without gaps; matched except ?Draw_Sync_Bars@@YIXPAUHWND__@@@Z and ?Extract_Compressed_Events@@YIHPAXH@Z and ?Spread_Units_Around_Cell@@YIXHH@Z and ?Execute_DoList@@YIHHW4HousesType@@PAVConnManClass@@PAV?$CDTimerClass@VFrameTimerClass@@@@PAUFrameSyncStruct@@@Z and ?Print_CRCs@@YIXPAVEventClass@@@Z; ?Execute_DoList@@YIHHW4HousesType@@PAVConnManClass@@PAV?$CDTimerClass@VFrameTimerClass@@@@PAUFrameSyncStruct@@@Z and ?Print_CRCs@@YIXPAVEventClass@@@Z placed at their function starts; ??0FrameSyncStruct@@QAE@XZ not placed; ?Queue_Ipx_Set@@YIXXZ not placed; ?Queue_Ipx_Clear@@YIXXZ not placed",
@@ -115163,10 +115743,194 @@
   ],
   "rows": [
    {
+    "entry": "00622fb0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00622fe0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623000",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623020",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623040",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623060",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623080",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006230c0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006230f0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623120",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623150",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623160",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623180",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006231a0",
+    "body": 69,
+    "padding": 11,
+    "symbol": "??0UnknownState_006231a0@@QAE@XZ",
+    "main_symbol": "??0UnknownState_006231a0@@QAE@XZ",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006231f0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?unknown_free_buffer_334_006231f0@seed_006231f0@@YIXH@Z",
+    "main_symbol": "?unknown_free_buffer_334_006231f0@seed_006231f0@@YIXH@Z",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623210",
+    "body": 26,
+    "padding": 6,
+    "symbol": "??0FrameSyncStruct@@QAE@XZ",
+    "main_symbol": "??0FrameSyncStruct@@QAE@XZ",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623230",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E232",
+    "main_symbol": "_$E65",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623260",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?Queue_Ipx_Set@@YIXXZ",
+    "main_symbol": "?Unknown_00623260@@YIXXZ",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623280",
+    "body": 20,
+    "padding": 12,
+    "symbol": "?Queue_Ipx_Clear@@YIXXZ",
+    "main_symbol": "?Unknown_00623280@@YIXXZ",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006232a0",
+    "body": 27,
+    "padding": 5,
+    "symbol": "_$E70",
+    "main_symbol": "_$E70",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006232c0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E68",
+    "main_symbol": "_$E68",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "006232d0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E240",
+    "main_symbol": "_$E73",
+    "main_source": "src/recovered/queue.cpp"
+   },
+   {
+    "entry": "00623300",
+    "body": 21,
+    "padding": 11,
+    "symbol": "?Stamp_Their_Timing@@YIXH@Z",
+    "main_symbol": "?unknown_stamp_timed_slot_00623300@@YIXH@Z",
+    "main_source": "src/recovered/queue/unknown_stamp_timed_slot.cpp"
+   },
+   {
     "entry": "00623320",
     "body": 78,
     "padding": 2,
-    "symbol": "_$E215",
+    "symbol": "_$E248",
     "main_symbol": "_$E78",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -115174,7 +115938,7 @@
     "entry": "00623370",
     "body": 43,
     "padding": 5,
-    "symbol": "_$E213",
+    "symbol": "_$E246",
     "main_symbol": "_$E76",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -115529,11 +116293,23 @@
    "_?_timings@?3??Queue_AI_Multiplayer@@YIXXZ@4PAU__unnamed@@A": "007ec438",
    "_?mx@?1??Queue_Playback@@YIXXZ@4HA": "00a76b70",
    "_?my@?1??Queue_Playback@@YIXXZ@4HA": "00a76c78",
-   "_$E218": "00624840",
-   "_?$S217@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0"
+   "_BRIDGE_LEPTON_HEIGHT": "00aabec4",
+   "_CELL_DIAG_SLOPE_ANGLE": "00aabda8",
+   "_CELL_LEPTON_DIAG": "00a780c8",
+   "_CELL_NONE": "00a780b8",
+   "_CELL_SLOPE_ANGLE": "00aabce8",
+   "_COORD_NONE": "00aabd98",
+   "_ISO_TILE_SIZE": "007a8668",
+   "_LEPTONS_PER_PIXEL": "00aabec8",
+   "_LEVEL_LEPTON_H": "00ab5ed4",
+   "_ONE_RAD": "007a8670",
+   "_PIXELS_PER_LEPTON": "00aabe88",
+   "_RAD_45": "00aabe80",
+   "_RAD_60": "00aabcd8",
+   "_RAD_90": "00a76c80",
+   "_RECT_NONE": "00a780a8"
   },
-  "partial_ok": true,
-  "holder": "codex1"
+  "partial_ok": true
  },
  "unit": {
   "core": [
@@ -117272,5 +118048,2957 @@
    "_RAD_90": "00a6eaa0",
    "_RECT_NONE": "00a6eaa8"
   }
+ },
+ "sidebar": {
+  "core": [
+   "0067b6e0",
+   "006802d0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/sidebar.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "pending",
+  "range": [
+   "0067b2c0",
+   "006802d0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/sidebar.cpp, without gaps; matched except ??0SidebarClass@@QAE@ABVNoInitClass@@@Z and ?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z and ?Activate@SidebarClass@@UAE_NH@Z and ?Draw_It@StripClass@SidebarClass@@QAEX_N@Z; ??0SidebarClass@@QAE@ABVNoInitClass@@@Z and ?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z and ?Activate@SidebarClass@@UAE_NH@Z placed at their function starts; _$E7 not placed; _$E153 not placed; _$E150 not placed; _$E159 not placed; _$E156 not placed; _$E164 not placed; _$E162 not placed; _$E169 not placed; _$E167 not placed; _$E174 not placed; _$E172 not placed; _$E179 not placed; _$E177 not placed; _$E184 not placed; _$E182 not placed; ?Recalc@StripClass@SidebarClass@@QAE_NXZ not placed; ??0SelectClass@StripClass@SidebarClass@@QAE@XZ not placed; ?Set_Owner@SelectClass@StripClass@SidebarClass@@QAEXAAV23@H@Z not placed; ?Action@SelectClass@StripClass@SidebarClass@@MAEHIAAW4KeyNumType@@@Z not placed; ?Action@SBGadgetClass@SidebarClass@@MAEHIAAW4KeyNumType@@@Z not placed; ?Factory_Link@StripClass@SidebarClass@@QAE_NPAVFactoryClass@@W4RTTIType@@H@Z not placed; ?Has_Buildables@StripClass@SidebarClass@@QBE_NXZ not placed; ?Abandon_Production@SidebarClass@@QAE_NW4RTTIType@@PAVFactoryClass@@@Z not placed; ?Abandon_Production@StripClass@SidebarClass@@QAE_NPBVFactoryClass@@@Z not placed; ?Zoom_Mode_Control@SidebarClass@@QAEXXZ not placed; ?First_Used_Column@SidebarClass@@QAEHXZ not placed; ?Reposition_Sidebar@SidebarClass@@UAEXXZ not placed; ?Help_Text@SidebarClass@@UAEPBDH@Z not placed; ?Get_Row_Count@SidebarClass@@QAEHXZ not placed; ?Get_Doubled_Row_Count@SidebarClass@@QAEHXZ not placed; ?Print_Cameo_Text@@YIXPBGABVPoint2D@@ABV?$TRect@H@@H@Z not placed; ?Load@SidebarClass@@UAEJPAUIStream@@@Z not placed; ?Save@SidebarClass@@UAEJPAUIStream@@@Z not placed; ?Set_Flash@StripClass@SidebarClass@@QAEXHH@Z not placed; ?Reload_Sidebar@SidebarClass@@QAEXXZ not placed; ?Which_Column@SidebarClass@@AAEHW4RTTIType@@@Z not placed; ?Activate_Upgrade@SidebarClass@@AAE_NH@Z not placed; ?Abandon_Production@SidebarClass@@QAE_NW4RTTIType@@HPAVFactoryClass@@@Z not placed; ?Sidebar_Which_Tab_By_Category@@YIHW4RTTIType@@H_N@Z not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0067b2c0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b2e0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b310",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b330",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b350",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b370",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b390",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b3b0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b3f0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b420",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b450",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b480",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b490",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b4b0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E189",
+    "main_symbol": "_$E110",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b4e0",
+    "body": 31,
+    "padding": 1,
+    "symbol": "_$E107",
+    "main_symbol": "_$E107",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b500",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E195",
+    "main_symbol": "_$E116",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b520",
+    "body": 31,
+    "padding": 1,
+    "symbol": "_$E113",
+    "main_symbol": "_$E113",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b540",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E200",
+    "main_symbol": "_$E121",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b560",
+    "body": 31,
+    "padding": 1,
+    "symbol": "_$E119",
+    "main_symbol": "_$E119",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b580",
+    "body": 41,
+    "padding": 7,
+    "symbol": "_$E205",
+    "main_symbol": "_$E126",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b5b0",
+    "body": 48,
+    "padding": 0,
+    "symbol": "_$E124",
+    "main_symbol": "_$E124",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b5e0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E210",
+    "main_symbol": "_$E131",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b600",
+    "body": 31,
+    "padding": 1,
+    "symbol": "_$E129",
+    "main_symbol": "_$E129",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b620",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E215",
+    "main_symbol": "_$E136",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b640",
+    "body": 31,
+    "padding": 1,
+    "symbol": "_$E134",
+    "main_symbol": "_$E134",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b660",
+    "body": 67,
+    "padding": 13,
+    "symbol": "_$E220",
+    "main_symbol": "_$E141",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b6b0",
+    "body": 48,
+    "padding": 0,
+    "symbol": "_$E139",
+    "main_symbol": "_$E139",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b6e0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??0SBGadgetClass@SidebarClass@@QAE@XZ",
+    "main_symbol": "??0SBGadgetClass@SidebarClass@@QAE@XZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b700",
+    "body": 174,
+    "padding": 2,
+    "symbol": "??0SidebarClass@@QAE@XZ",
+    "main_symbol": "??0SidebarClass@@QAE@XZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b7b0",
+    "body": 205,
+    "padding": 3,
+    "symbol": "??0SidebarClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0SidebarClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b880",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Set_Cameo_Text@SidebarClass@@QAEX_N@Z",
+    "main_symbol": "?Toggle_Cameo_Text@SidebarClass@@QAEX_N@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b890",
+    "body": 31,
+    "padding": 1,
+    "symbol": "?One_Time@SidebarClass@@UAEXXZ",
+    "main_symbol": "?One_Time@SidebarClass@@UAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b8b0",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?Init_Clear@SidebarClass@@UAEXXZ",
+    "main_symbol": "?Init_Clear@SidebarClass@@UAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067b910",
+    "body": 324,
+    "padding": 12,
+    "symbol": "?Recalc_Layout@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067B910@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ba60",
+    "body": 110,
+    "padding": 2,
+    "symbol": "?Recalc_Horizontal_Layout@SidebarClass@@SIXXZ",
+    "main_symbol": "?Unknown_0067BA60@SidebarClass@@SAXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067bad0",
+    "body": 693,
+    "padding": 11,
+    "symbol": "?Init_IO@SidebarClass@@UAEXXZ",
+    "main_symbol": "?Init_IO@SidebarClass@@UAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067bd90",
+    "body": 546,
+    "padding": 14,
+    "symbol": "?Init_For_House@SidebarClass@@UAEXXZ",
+    "main_symbol": "?Init_For_House@SidebarClass@@UAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067bfc0",
+    "body": 305,
+    "padding": 15,
+    "symbol": "?DisposeOfArt@SidebarClass@@UAEXXZ",
+    "main_symbol": "?DisposeOfArt@SidebarClass@@UAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c100",
+    "body": 78,
+    "padding": 2,
+    "symbol": "?Request_Redraw@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067C100@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c150",
+    "body": 372,
+    "padding": 12,
+    "symbol": "?Notice_Object_Change@SidebarClass@@QAEXPAVObjectClass@@@Z",
+    "main_symbol": "?Unknown_0067C150@SidebarClass@@QAEXPAVObjectClass@@@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c2d0",
+    "body": 60,
+    "padding": 4,
+    "symbol": "?Flag_Tab_To_Redraw@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Flag_Tab_To_Redraw@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c310",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?Request_Column_Redraw@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Unknown_0067C310@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c370",
+    "body": 217,
+    "padding": 7,
+    "symbol": "?Factory_Link@SidebarClass@@QAE_NPAVFactoryClass@@W4RTTIType@@H@Z",
+    "main_symbol": "?Unknown_0067C370@SidebarClass@@QAE_NPAVFactoryClass@@HH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c450",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Activate_Repair@SidebarClass@@AAE_NH@Z",
+    "main_symbol": "?Unknown_0067C450@SidebarClass@@QAE_NH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c4c0",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Activate_Demolish@SidebarClass@@AAE_NH@Z",
+    "main_symbol": "?Unknown_0067C4C0@SidebarClass@@QAE_NH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c530",
+    "body": 788,
+    "padding": 12,
+    "symbol": "?Add@SidebarClass@@QAE_NW4RTTIType@@H@Z",
+    "main_symbol": "?Unknown_0067C530@SidebarClass@@QAE_NHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c850",
+    "body": 192,
+    "padding": 0,
+    "symbol": "?Update_Build_Buttons@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067C850@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067c910",
+    "body": 310,
+    "padding": 10,
+    "symbol": "?Enable_Column_Button@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Unknown_0067C910@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ca50",
+    "body": 884,
+    "padding": 12,
+    "symbol": "?Update_Column_Availability@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Unknown_0067CA50@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067cdd0",
+    "body": 192,
+    "padding": 0,
+    "symbol": "?Scroll@SidebarClass@@QAE_N_NH@Z",
+    "main_symbol": "?Scroll@SidebarClass@@QAE_N_NH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ce90",
+    "body": 239,
+    "padding": 1,
+    "symbol": "?Page@SidebarClass@@QAE_N_NH@Z",
+    "main_symbol": "?Scroll_Page@SidebarClass@@QAE_N_NH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067cf80",
+    "body": 1177,
+    "padding": 7,
+    "symbol": "?Draw_It@SidebarClass@@UAEX_N@Z",
+    "main_symbol": "?Draw_It@SidebarClass@@UAEX_N@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067d420",
+    "body": 952,
+    "padding": 8,
+    "symbol": "?Blit_Sidebar@SidebarClass@@QAEX_N@Z",
+    "main_symbol": "?Blit_Sidebar@SidebarClass@@QAEX_N@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067d7e0",
+    "body": 418,
+    "padding": 14,
+    "symbol": "?Activate_Tab@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Activate_Tab@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067d990",
+    "body": 619,
+    "padding": 5,
+    "symbol": "?Select_Tab@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Select_Tab@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067dc00",
+    "body": 103,
+    "padding": 9,
+    "symbol": "?Start_Tab_Flash@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Unknown_0067DC00@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067dc70",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?Stop_Tab_Flash@SidebarClass@@QAE_NH@Z",
+    "main_symbol": "?Unknown_0067DC70@SidebarClass@@QAE_NH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067dc90",
+    "body": 1315,
+    "padding": 13,
+    "symbol": "?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z",
+    "main_symbol": "?AI@SidebarClass@@UAEXAAHABUPoint2D@@@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e1c0",
+    "body": 79,
+    "padding": 1,
+    "symbol": "?Recalc@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067E1C0@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e640",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?Cameos_Width@SidebarClass@@SIHH@Z",
+    "main_symbol": "?Unknown_0067E640@SidebarClass@@SIHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e650",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?Cameos_Height@SidebarClass@@SIHH@Z",
+    "main_symbol": "?Unknown_0067E650@SidebarClass@@SIHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e660",
+    "body": 178,
+    "padding": 14,
+    "symbol": "??0StripClass@SidebarClass@@QAE@ABVInitClass@@@Z",
+    "main_symbol": "??0StripClass@SidebarClass@@QAE@ABVInitClass@@@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e720",
+    "body": 18,
+    "padding": 14,
+    "symbol": "?One_Time@StripClass@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?One_Time@StripClass@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e740",
+    "body": 37,
+    "padding": 11,
+    "symbol": "?Get_Special_Cameo@StripClass@SidebarClass@@QAEPBVShapeSet@@W4SuperWeaponType@@@Z",
+    "main_symbol": "?Unknown_0067E740@StripClass@SidebarClass@@QAEPBXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e770",
+    "body": 98,
+    "padding": 14,
+    "symbol": "?Clear_Buildables@StripClass@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067E770@StripClass@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e7e0",
+    "body": 270,
+    "padding": 2,
+    "symbol": "?Init_Buttons@StripClass@SidebarClass@@QAEXH@Z",
+    "main_symbol": "?Unknown_0067E7E0@StripClass@SidebarClass@@QAEXH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e8f0",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?Add_Buttons@StripClass@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067E8F0@StripClass@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067e9a0",
+    "body": 127,
+    "padding": 1,
+    "symbol": "?Remove_Buttons@StripClass@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Deactivate@StripClass@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ea20",
+    "body": 748,
+    "padding": 4,
+    "symbol": "?Is_Before@StripClass@SidebarClass@@QAE_NW4RTTIType@@H0H@Z",
+    "main_symbol": "?Unknown_0067EA20@StripClass@SidebarClass@@QAE_NHHHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ed10",
+    "body": 213,
+    "padding": 11,
+    "symbol": "?Insert_Buildable@StripClass@SidebarClass@@QAEXW4RTTIType@@H@Z",
+    "main_symbol": "?Unknown_0067ED10@StripClass@SidebarClass@@QAEXHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067edf0",
+    "body": 109,
+    "padding": 3,
+    "symbol": "?Add@StripClass@SidebarClass@@QAE_NW4RTTIType@@H@Z",
+    "main_symbol": "?Unknown_0067EDF0@StripClass@SidebarClass@@QAE_NHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ee60",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?Scroll@StripClass@SidebarClass@@QAE_N_NH@Z",
+    "main_symbol": "?Scroll@StripClass@SidebarClass@@QAE_N_NH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067eef0",
+    "body": 128,
+    "padding": 0,
+    "symbol": "?Step@StripClass@SidebarClass@@QAE_N_N@Z",
+    "main_symbol": "?Step@StripClass@SidebarClass@@QAE_N_N@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067ef70",
+    "body": 190,
+    "padding": 2,
+    "symbol": "?Page@StripClass@SidebarClass@@QAE_N_N@Z",
+    "main_symbol": "?Page@StripClass@SidebarClass@@QAE_N_N@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f030",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?Flag_To_Redraw@StripClass@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Flag_To_Redraw@StripClass@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f050",
+    "body": 1328,
+    "padding": 0,
+    "symbol": "?AI@StripClass@SidebarClass@@QAE_NAAW4KeyNumType@@ABVPoint2D@@@Z",
+    "main_symbol": "?AI@StripClass@SidebarClass@@QAE_NAAHABUPoint2D@@@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f580",
+    "body": 253,
+    "padding": 3,
+    "symbol": "?Help_Text@StripClass@SidebarClass@@QAEPBGH@Z",
+    "main_symbol": "?Help_Text@StripClass@SidebarClass@@QAEPBGH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f680",
+    "body": 173,
+    "padding": 3,
+    "symbol": "?Activate@StripClass@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Activate@StripClass@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f730",
+    "body": 131,
+    "padding": 13,
+    "symbol": "?Deactivate@StripClass@SidebarClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0067F730@StripClass@SidebarClass@@QAEXXZ",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f7c0",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Get_Progress@StripClass@SidebarClass@@QAEHH@Z",
+    "main_symbol": "?Unknown_0067F7C0@StripClass@SidebarClass@@QAEHH@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "0067f800",
+    "body": 2760,
+    "padding": 8,
+    "symbol": "?Draw_It@StripClass@SidebarClass@@QAEX_N@Z",
+    "main_symbol": "?Unknown_0067F800@StripClass@SidebarClass@@QAEX_N@Z",
+    "main_source": "src/recovered/sidebar.cpp"
+   }
+  ],
+  "references": {
+   "_$E186": "0067b4e0",
+   "_$E192": "0067b520",
+   "_$E198": "0067b560",
+   "_$E203": "0067b5b0",
+   "_$E208": "0067b600",
+   "_$E213": "0067b640",
+   "_BRIDGE_LEPTON_HEIGHT": "00abcc48",
+   "_CELL_DIAG_SLOPE_ANGLE": "00abcbd0",
+   "_CELL_LEPTON_DIAG": "00ab96a0",
+   "_CELL_NONE": "00ab9698",
+   "_CELL_SLOPE_ANGLE": "00ab96b0",
+   "_COORD_NONE": "00abcbc0",
+   "_ISO_TILE_SIZE": "007ab2e0",
+   "_LEPTONS_PER_PIXEL": "00abcc50",
+   "_LEVEL_LEPTON_H": "00abccb8",
+   "_ONE_RAD": "007ab2e8",
+   "_PIXELS_PER_LEPTON": "00abcbe0",
+   "_RAD_45": "00abcbd8",
+   "_RAD_60": "00ab96a8",
+   "_RAD_90": "00ab9478",
+   "_RECT_NONE": "00ab9688",
+   "?One_Time@SidebarClass@@UAEXXZ": "0067b890",
+   "?Init_Clear@SidebarClass@@UAEXXZ": "0067b8b0",
+   "?Init_IO@SidebarClass@@UAEXXZ": "0067bad0",
+   "?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": "0067dc90",
+   "?Draw_It@SidebarClass@@UAEX_N@Z": "0067cf80",
+   "?DisposeOfArt@SidebarClass@@UAEXXZ": "0067bfc0",
+   "?Init_For_House@SidebarClass@@UAEXXZ": "0067bd90"
+  },
+  "partial_ok": true
+ },
+ "event": {
+  "core": [
+   "004b5eb0",
+   "004b65c0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/event.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "004b5c90",
+   "004b65c0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/event.cpp, without gaps; matched except ?Execute@EventClass@@QAEXXZ; ?Execute@EventClass@@QAEXXZ not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004b5c90",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5cc0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5ce0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d00",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d20",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d40",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5d60",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5da0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5dd0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e00",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e30",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e40",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e60",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E40",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5e80",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?Event_Sequence@@YAEXZ",
+    "main_symbol": "?Event_Sequence@@YAEXZ",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5eb0",
+    "body": 54,
+    "padding": 10,
+    "symbol": "??0EventClass@@QAE@HVSpecialClass@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HVSpecialClass@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5ef0",
+    "body": 103,
+    "padding": 9,
+    "symbol": "??0EventClass@@QAE@HEVTargetClass@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHVTargetClass@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5f60",
+    "body": 107,
+    "padding": 5,
+    "symbol": "??0EventClass@@QAE@HEABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HEABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b5fd0",
+    "body": 87,
+    "padding": 9,
+    "symbol": "??0EventClass@@QAE@HE@Z",
+    "main_symbol": "??0EventClass@@QAE@HE@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6030",
+    "body": 94,
+    "padding": 2,
+    "symbol": "??0EventClass@@QAE@HEH@Z",
+    "main_symbol": "??0EventClass@@QAE@HHK@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6090",
+    "body": 120,
+    "padding": 8,
+    "symbol": "??0EventClass@@QAE@HEVTargetClass@@0@Z",
+    "main_symbol": "??0EventClass@@QAE@HHVTargetClass@@0@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6110",
+    "body": 96,
+    "padding": 0,
+    "symbol": "??0EventClass@@QAE@HW4AnimType@@W4HousesType@@ABVCoord@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHABUCoordStruct@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6170",
+    "body": 125,
+    "padding": 3,
+    "symbol": "??0EventClass@@QAE@HVTargetClass@@W4MissionType@@000@Z",
+    "main_symbol": "??0EventClass@@QAE@HVTargetClass@@E000@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b61f0",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0EventClass@@QAE@HVTargetClass@@W4MissionType@@00W4SpeedType@@W4MPHType@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HVTargetClass@@E00JJ@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6280",
+    "body": 108,
+    "padding": 4,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HH@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHHH@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b62f0",
+    "body": 127,
+    "padding": 1,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@ABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHJABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6370",
+    "body": 127,
+    "padding": 1,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHHABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b63f0",
+    "body": 128,
+    "padding": 0,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@HHABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HHHHHABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6470",
+    "body": 113,
+    "padding": 15,
+    "symbol": "??0EventClass@@QAE@HEHABVCell@@@Z",
+    "main_symbol": "??0EventClass@@QAE@HEHABVCell@@@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b64f0",
+    "body": 102,
+    "padding": 10,
+    "symbol": "??0EventClass@@QAE@HEW4RTTIType@@H@Z",
+    "main_symbol": "??0EventClass@@QAE@HEHH@Z",
+    "main_source": "src/recovered/event.cpp"
+   },
+   {
+    "entry": "004b6560",
+    "body": 96,
+    "padding": 0,
+    "symbol": "??0EventClass@@QAE@HAAVIPXAddressClass@@C@Z",
+    "main_symbol": "??0EventClass@@QAE@HPAVIPXAddressClass@@E@Z",
+    "main_source": "src/recovered/event.cpp"
+   }
+  ],
+  "references": {
+   "??_C@_05CLBC@EMPTY?$AA@": "007d6888",
+   "??_C@_07JOHN@POWERON?$AA@": "007d6880",
+   "??_C@_08FHI@POWEROFF?$AA@": "007d6874",
+   "??_C@_04JLFG@ALLY?$AA@": "007d686c",
+   "??_C@_0M@MOCK@MEGAMISSION?$AA@": "007d6860",
+   "??_C@_0O@EMLO@MEGAMISSION_F?$AA@": "007d6850",
+   "??_C@_04HGOH@IDLE?$AA@": "007d6848",
+   "??_C@_07IHFJ@SCATTER?$AA@": "007d6840",
+   "??_C@_08NPPB@DESTRUCT?$AA@": "007d6834",
+   "??_C@_06MHLH@DEPLOY?$AA@": "007d682c",
+   "_BRIDGE_LEPTON_HEIGHT": "00855b88",
+   "_CELL_DIAG_SLOPE_ANGLE": "00855b70",
+   "_CELL_LEPTON_DIAG": "00855b48",
+   "_CELL_NONE": "00855b40",
+   "_CELL_SLOPE_ANGLE": "00855b58",
+   "_COORD_NONE": "00855b60",
+   "_ISO_TILE_SIZE": "007a0e28",
+   "_LEPTONS_PER_PIXEL": "00855b90",
+   "_LEVEL_LEPTON_H": "00855b98",
+   "_ONE_RAD": "007a0e30",
+   "_PIXELS_PER_LEPTON": "00855b80",
+   "_RAD_45": "00855b78",
+   "_RAD_60": "00855b50",
+   "_RAD_90": "00855b28",
+   "_RECT_NONE": "00855b30"
+  },
+  "partial_ok": true,
+  "build_refused": {
+   "source_sha256": "22647808b5da3b54fa1e0e13c3518fbb960261c2770239ec1ad7bc8bf34a2e80",
+   "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '?EventNames@EventClass@@2PAPBDA', '?EventLength@EventClass@@2PAEA'])"
+  }
+ },
+ "map": {
+  "core": [
+   "00547a60",
+   "0056a9d0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/map.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "00543fe0",
+   "0056a9f0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/map.cpp, without gaps; matched except ?Set_Map_Dimensions@MapClass@@UAEXABV?$TRect@H@@_NH1@Z and ?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Zone_Reset@MapClass@@QAEHXZ and ?Zone_Span@MapClass@@QAEHPAUCellZoneStruct@@HAAH@Z and ?Compute_Zone_Connections@MapClass@@QAEXXZ and ?Repair_Train_Bridge@MapClass@@QAEXABVCell@@@Z and ?Damage_Train_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Repair_Bridge@MapClass@@QAEXABVCell@@@Z and ?Destroy_Bridge2_Near@MapClass@@QAEXABVCell@@@Z and ?Destroy_Low_Bridge_Near@MapClass@@QAEXABVCell@@@Z and ?Damage_High_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Pick_Random_Tile_Variant@MapClass@@QAE_NW4IsometricTileType@@HHHAA_N_N@Z and ?Damage_Low_Bridge_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge_NS@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_NS@MapClass@@AAE_NABVCell@@@Z and ?Collapse_Cliff@MapClass@@QAEXPAVCellClass@@@Z and ?Subzone_Span@MapClass@@QAEHPAUCellSubzoneStruct@@HHABV?$TRect@H@@ABVCell@@@Z and ?Register_Zone_Connection_Entries@MapClass@@QAEXPAUZoneConnectionClass@@H@Z and ?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z and ?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z and ?Unregister_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Register_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z and ?Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z; one placed by the gap; ?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z and ?Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z and ?Collapse_Cliff@MapClass@@QAEXPAVCellClass@@@Z and ?Compute_Zone_Connections@MapClass@@QAEXXZ and ?Damage_High_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge2_NS@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge_EW@MapClass@@AAE_NABVCell@@@Z and ?Damage_Low_Bridge_NS@MapClass@@AAE_NABVCell@@@Z and ?Damage_Train_Bridge@MapClass@@AAE_NABVCell@@@Z and ?Destroy_Bridge2_Near@MapClass@@QAEXABVCell@@@Z and ?Destroy_Low_Bridge_Near@MapClass@@QAEXABVCell@@@Z and ?Pick_Random_Tile_Variant@MapClass@@QAE_NW4IsometricTileType@@HHHAA_N_N@Z and ?Register_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Register_Zone_Connection_Entries@MapClass@@QAEXPAUZoneConnectionClass@@H@Z and ?Repair_Bridge@MapClass@@QAEXABVCell@@@Z and ?Repair_Train_Bridge@MapClass@@QAEXABVCell@@@Z and ?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Set_Map_Dimensions@MapClass@@UAEXABV?$TRect@H@@_NH1@Z and ?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z and ?Unregister_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z and ?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z and ?Zone_Reset@MapClass@@QAEHXZ and ?Zone_Span@MapClass@@QAEHPAUCellZoneStruct@@HAAH@Z placed at their function starts; ??4SubzoneTrackingStruct@@QAEAAU0@ABU0@@Z not placed; ?Validate@MapClass@@QAEHXZ not placed; ?Deform_Terrain@MapClass@@QAE_NABVCell@@_N@Z not placed; ?Terrain_Deformation_AI@MapClass@@QAEXXZ not placed; ?Smoothen_Ice@MapClass@@QAEXABVCell@@_N@Z not placed; ?Smoothen_Full_Ice@MapClass@@QAEXABVCell@@_N@Z not placed; ?Smoothen_Ice_Shore@MapClass@@QAEXABVCell@@@Z not placed; ?Smoothen_Ice_Edge@MapClass@@QAEXABVCell@@@Z not placed; ?Crack_Ice@MapClass@@QAE_NPAVCellClass@@PAVFootClass@@@Z not placed; ?Is_Tile_Water_Ice@MapClass@@SI_NW4IsometricTileType@@@Z not placed; ?Break_Ice@MapClass@@QAE_NPAVCellClass@@PAVFootClass@@@Z not placed; ?Ice_Growth_AI@MapClass@@QAE_NXZ not placed; ?Ice_Solidification_AI@MapClass@@QAEXXZ not placed; ?Reset_Subzone@MapClass@@QAEXH@Z not placed; ?Recalc_Ice_Cells@MapClass@@QAEXXZ not placed; ??0MapClass@@QAE@XZ not placed; _$E2 not placed; _$E213 not placed; _$E212 not placed; _$E216 not placed; _$E215 not placed; _$E221 not placed; _$E219 not placed; _$E224 not placed; _$E248 not placed; inline ?Validate@MapClass@@QAEHXZ at 0x0054E8C0",
+  "main_options": [
+   [
+    "/O1",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00543fe0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544000",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544030",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544050",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544070",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544090",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005440b0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005440d0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544110",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544140",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00544170",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005441a0",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005441b0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005441d0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "_$E249",
+    "main_symbol": "_$E48",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005441e0",
+    "body": 8102,
+    "padding": 10,
+    "symbol": "_$E47",
+    "main_symbol": "_$E47",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00546190",
+    "body": 5,
+    "padding": 11,
+    "symbol": "_$E252",
+    "main_symbol": "_$E51",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005461a0",
+    "body": 6028,
+    "padding": 4,
+    "symbol": "_$E50",
+    "main_symbol": "_$E50",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547930",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E257",
+    "main_symbol": "_$E56",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547950",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E255",
+    "main_symbol": "_$E54",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547960",
+    "body": 244,
+    "padding": 12,
+    "symbol": "??0MapClass@@QAE@XZ",
+    "main_symbol": "??0MapClass@@QAE@XZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547a60",
+    "body": 289,
+    "padding": 15,
+    "symbol": "??0MapClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "??0MapClass@@QAE@ABVNoInitClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547b90",
+    "body": 426,
+    "padding": 6,
+    "symbol": "??1MapClass@@UAE@XZ",
+    "main_symbol": "??1MapClass@@UAE@XZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547d40",
+    "body": 46,
+    "padding": 2,
+    "symbol": "?PlayRect_To_Cell_Point@MapClass@@QBE?AVPoint2D@@ABV2@@Z",
+    "main_symbol": "?PlayRect_To_Cell_Point@MapClass@@QAE?AUPoint2D@@ABU2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547d70",
+    "body": 60,
+    "padding": 4,
+    "symbol": "?LocalRect_To_Cell_Point@MapClass@@QBE?AVPoint2D@@ABV2@@Z",
+    "main_symbol": "?LocalRect_To_Cell_Point@MapClass@@QAE?AUPoint2D@@ABU2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547db0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?Cell_To_PlayRect_Point@MapClass@@QBE?AVPoint2D@@ABV2@@Z",
+    "main_symbol": "?Cell_To_PlayRect_Point@MapClass@@QAE?AUPoint2D@@ABU2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547df0",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?Cell_To_LocalRect_Point@MapClass@@QBE?AVPoint2D@@ABV2@@Z",
+    "main_symbol": "?Cell_To_LocalRect_Point@MapClass@@QAE?AUPoint2D@@ABU2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547e50",
+    "body": 57,
+    "padding": 7,
+    "symbol": "?PlayRect_To_Cell@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "?PlayRect_To_Cell@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547e90",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?LocalRect_To_Cell@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "?LocalRect_To_Cell@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547ee0",
+    "body": 75,
+    "padding": 5,
+    "symbol": "?Cell_To_PlayRect@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "?Cell_To_PlayRect@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547f30",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?Cell_To_LocalRect@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "?Cell_To_LocalRect@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00547fa0",
+    "body": 88,
+    "padding": 8,
+    "symbol": "?Is_Visible@MapClass@@UAGJUCellStruct@@@Z",
+    "main_symbol": "?Is_Visible@MapClass@@UAGJVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00548000",
+    "body": 104,
+    "padding": 8,
+    "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCoord@@@Z",
+    "main_symbol": "??AMapClass@@QAEAAVCellClass@@ABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00548070",
+    "body": 56,
+    "padding": 8,
+    "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+    "main_symbol": "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005480b0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "?Is_Valid@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Has_Cell@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005480d0",
+    "body": 490,
+    "padding": 6,
+    "symbol": "?One_Time@MapClass@@UAEXXZ",
+    "main_symbol": "?One_Time@MapClass@@UAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005482c0",
+    "body": 170,
+    "padding": 6,
+    "symbol": "?Init_Clear@MapClass@@UAEXXZ",
+    "main_symbol": "?Init_Clear@MapClass@@UAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00548370",
+    "body": 94,
+    "padding": 2,
+    "symbol": "?Alloc_Cells@MapClass@@UAEXXZ",
+    "main_symbol": "?unknown_slot22@MapClass@@UAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005483d0",
+    "body": 179,
+    "padding": 13,
+    "symbol": "?Free_Cells@MapClass@@UAEXXZ",
+    "main_symbol": "?unknown_slot23@MapClass@@UAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00548490",
+    "body": 67,
+    "padding": 13,
+    "symbol": "?Init_Cells@MapClass@@UAEXXZ",
+    "main_symbol": "?unknown_slot24@MapClass@@UAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005499c0",
+    "body": 280,
+    "padding": 8,
+    "symbol": "?Fresh_Map@MapClass@@QAEXXZ",
+    "main_symbol": "?Fresh_Map@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00549ae0",
+    "body": 309,
+    "padding": 11,
+    "symbol": "?Set_Local_Dimensions@MapClass@@UAEXABV?$TRect@H@@@Z",
+    "main_symbol": "?Set_Local_Dimensions@MapClass@@UAEXABVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00549c20",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?RevealArea0@MapClass@@QAEXHHABVCoord@@HPAVHouseClass@@_N222@Z",
+    "main_symbol": "?RevealArea0@MapClass@@QAEXHHABUCoordStruct@@HPAVHouseClass@@_N222@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00549c50",
+    "body": 1208,
+    "padding": 8,
+    "symbol": "?RevealArea1@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z",
+    "main_symbol": "?RevealArea1@MapClass@@QAEXABUCoordStruct@@HPAVHouseClass@@_N2222@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054a110",
+    "body": 1088,
+    "padding": 0,
+    "symbol": "?Sight_From@MapClass@@QAEXABVCoord@@HPAVHouseClass@@_N2222@Z",
+    "main_symbol": "?Sight_From@MapClass@@QAEXABUCoordStruct@@HPAVHouseClass@@_N2222@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054a550",
+    "body": 452,
+    "padding": 12,
+    "symbol": "?RevealArea3@MapClass@@QAEXABVCoord@@HHH@Z",
+    "main_symbol": "?Unknown_0054A550@MapClass@@QAEXABUCoordStruct@@HHH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054a720",
+    "body": 464,
+    "padding": 0,
+    "symbol": "?Shroud_Gap_Area@MapClass@@QAEXABVCoord@@H@Z",
+    "main_symbol": "?Shroud_Gap_Area@MapClass@@QAEXABUCoordStruct@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054a8f0",
+    "body": 446,
+    "padding": 2,
+    "symbol": "?Unshroud_Gap_Area@MapClass@@QAEXABVCoord@@H@Z",
+    "main_symbol": "?Unshroud_Gap_Area@MapClass@@QAEXABUCoordStruct@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054aab0",
+    "body": 69,
+    "padding": 11,
+    "symbol": "?In_Radar@MapClass@@QBE_NABVCell@@@Z",
+    "main_symbol": "?In_Radar@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054ab00",
+    "body": 99,
+    "padding": 13,
+    "symbol": "?In_Radar@MapClass@@QBE_NABVCoord@@@Z",
+    "main_symbol": "?Unknown_0054AB00@MapClass@@QAE_NABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054ab70",
+    "body": 1012,
+    "padding": 12,
+    "symbol": "?Place_Down@MapClass@@QAEXABVCell@@PAVObjectClass@@@Z",
+    "main_symbol": "?Place_Down@MapClass@@QAEXABVCell@@PAVObjectClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054af70",
+    "body": 871,
+    "padding": 9,
+    "symbol": "?Pick_Up@MapClass@@QAEXABVCell@@PAVObjectClass@@@Z",
+    "main_symbol": "?Pick_Up@MapClass@@QAEXABVCell@@PAVObjectClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054b2e0",
+    "body": 630,
+    "padding": 10,
+    "symbol": "?Overpass@MapClass@@QAEHXZ",
+    "main_symbol": "?Overpass@MapClass@@QAEHXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054b560",
+    "body": 2322,
+    "padding": 14,
+    "symbol": "?Repair_High_Bridge_Span@MapClass@@AAEXPAVCellClass@@W4FacingType@@PAV?$TRect@H@@@Z",
+    "main_symbol": "?Repair_High_Bridge_Span_0054b560@MapClass@@QAEXPAVCellClass@@W4FacingType@@PAVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054be80",
+    "body": 2328,
+    "padding": 8,
+    "symbol": "?Repair_Train_Bridge_Span@MapClass@@AAEXPAVCellClass@@W4FacingType@@PAV?$TRect@H@@@Z",
+    "main_symbol": "?Repair_Train_Bridge_Span_0054be80@MapClass@@QAEXPAVCellClass@@W4FacingType@@PAVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054c7a0",
+    "body": 1081,
+    "padding": 7,
+    "symbol": "?Repair_All_High_Bridges@MapClass@@AAEXXZ",
+    "main_symbol": "?Repair_All_High_Bridges_0054c7a0@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054cbe0",
+    "body": 1201,
+    "padding": 15,
+    "symbol": "?Repair_High_Bridge_From_Cell@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_High_Bridge_From_Cell_0054cbe0@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054d0a0",
+    "body": 1201,
+    "padding": 15,
+    "symbol": "?Repair_Train_Bridge_From_Cell@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Train_Bridge_From_Cell_0054d0a0@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054d560",
+    "body": 243,
+    "padding": 13,
+    "symbol": "?Write_Binary_1@MapClass@@QAEHAAVPipe@@@Z",
+    "main_symbol": "?Write_Binary_1@MapClass@@QAEHAAVPipe@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054d660",
+    "body": 423,
+    "padding": 9,
+    "symbol": "?Write_Binary_2@MapClass@@QAEHAAVPipe@@@Z",
+    "main_symbol": "?Write_Binary_2@MapClass@@QAEHAAVPipe@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054d810",
+    "body": 337,
+    "padding": 15,
+    "symbol": "?Write_Binary_3@MapClass@@QAEHAAVPipe@@@Z",
+    "main_symbol": "?Write_Binary_3@MapClass@@QAEHAAVPipe@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054d970",
+    "body": 401,
+    "padding": 15,
+    "symbol": "?Write_Binary_4@MapClass@@QAEHAAVPipe@@@Z",
+    "main_symbol": "?Write_Binary_4@MapClass@@QAEHAAVPipe@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054db10",
+    "body": 420,
+    "padding": 12,
+    "symbol": "?Write_Binary_5@MapClass@@QAEHAAVPipe@@@Z",
+    "main_symbol": "?Write_Binary_5@MapClass@@QAEHAAVPipe@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054dcc0",
+    "body": 470,
+    "padding": 10,
+    "symbol": "?Read_Binary_1@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_symbol": "?Read_Binary_1@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054dea0",
+    "body": 276,
+    "padding": 12,
+    "symbol": "?Read_Binary_2@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_symbol": "?Unknown_0054DEA0@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054dfc0",
+    "body": 250,
+    "padding": 6,
+    "symbol": "?Read_Binary_3@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_symbol": "?Read_Binary_3@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e0c0",
+    "body": 276,
+    "padding": 12,
+    "symbol": "?Read_Binary_4@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_symbol": "?Unknown_0054E0C0@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e1e0",
+    "body": 288,
+    "padding": 0,
+    "symbol": "?Read_Binary_5@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_symbol": "?Read_Binary_5@MapClass@@QAE_NAAVStraw@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e300",
+    "body": 111,
+    "padding": 1,
+    "symbol": "?Logic@MapClass@@UAEXXZ",
+    "main_symbol": "?unknown_slot27@MapClass@@UAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e370",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?Cell_Region@MapClass@@QAEHABVCell@@@Z",
+    "main_symbol": "?Cell_Region@MapClass@@QAEHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e3a0",
+    "body": 109,
+    "padding": 3,
+    "symbol": "?Cell_Threat@MapClass@@QAEHABVCell@@ABVHouseClass@@@Z",
+    "main_symbol": "?Cell_Threat@MapClass@@QAEHABVCell@@PAVHouseClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e410",
+    "body": 368,
+    "padding": 0,
+    "symbol": "?Place_Random_Crate@MapClass@@QAE_NXZ",
+    "main_symbol": "?Place_Random_Crate@MapClass@@QAE_NXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e580",
+    "body": 339,
+    "padding": 13,
+    "symbol": "?Place_Crate@MapClass@@QAE_NVCell@@W4CrateType@@@Z",
+    "main_symbol": "?Place_Crate@MapClass@@QAE_NVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e6e0",
+    "body": 466,
+    "padding": 14,
+    "symbol": "?Remove_Crate@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Remove_Crate@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e8c0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?unknown_return_one_0054e8c0@@YAIXZ",
+    "main_symbol": "?unknown_return_one_0054e8c0@@YAIXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054e8d0",
+    "body": 744,
+    "padding": 8,
+    "symbol": "?Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z",
+    "main_symbol": "?Close_Object@MapClass@@QAEPAVObjectClass@@ABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054ebc0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E66",
+    "main_symbol": "_$E66",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054f240",
+    "body": 16,
+    "padding": 0,
+    "symbol": "?SubzoneHash@@YIHABI@Z",
+    "main_symbol": "?SubzoneHash@@YIIPAI@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054f250",
+    "body": 1386,
+    "padding": 6,
+    "symbol": "?Unknown_0054F250@MapClass@@QAEHPAUUnknownMapElem4@@HAAH@Z",
+    "main_symbol": "?Unknown_0054F250@MapClass@@QAEHPAUUnknownMapElem4@@HAAH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054f7c0",
+    "body": 290,
+    "padding": 14,
+    "symbol": "?Is_Same_Cell_Zone@MapClass@@QAE_NABVCell@@0W4MZoneType@@_N22@Z",
+    "main_symbol": "?Unknown_0054F7C0@MapClass@@QAE_NABVCell@@0H_N11@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054f8f0",
+    "body": 364,
+    "padding": 4,
+    "symbol": "?Get_Cell_Zone@MapClass@@QAEHABVCell@@W4MZoneType@@_N@Z",
+    "main_symbol": "?Zone@MapClass@@QAEHABVCell@@H_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054fa60",
+    "body": 78,
+    "padding": 2,
+    "symbol": "?Get_Cell_Zone_ID@MapClass@@QAEHABVCell@@@Z",
+    "main_symbol": "?Get_Cell_Zone_ID@MapClass@@QAEHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054fab0",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?Get_Cell_Zone_Index@MapClass@@QAEHABVCell@@@Z",
+    "main_symbol": "?Get_Cell_Zone_Index@MapClass@@QAEHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054faf0",
+    "body": 35,
+    "padding": 13,
+    "symbol": "?Get_Cell_Subzone_Index@MapClass@@QAEHABVCell@@@Z",
+    "main_symbol": "?Get_Cell_Subzone_Index@MapClass@@QAEHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054fb20",
+    "body": 315,
+    "padding": 5,
+    "symbol": "?Update_Cell_Zone@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Update_Cell_Zone@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0054fc60",
+    "body": 306,
+    "padding": 14,
+    "symbol": "?Update_Cell_Zone_Constructively@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Update_Cell_Zone_Constructively@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005500d0",
+    "body": 196,
+    "padding": 12,
+    "symbol": "?Zone_Connection_Index@MapClass@@QAEHABVCell@@HH@Z",
+    "main_symbol": "?Zone_Connection_Index@MapClass@@QAEHABVCell@@HH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005501a0",
+    "body": 139,
+    "padding": 5,
+    "symbol": "?Unregister_Subzone_Connections@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Unregister_Subzone_Connections@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00550230",
+    "body": 172,
+    "padding": 4,
+    "symbol": "?Register_Subzone_Connections@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Register_Subzone_Connections@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005502e0",
+    "body": 2570,
+    "padding": 6,
+    "symbol": "?Nearby_Location@MapClass@@QBE?AVCell@@ABV2@W4SpeedType@@HW4MZoneType@@_NVPoint2D@@333303@Z",
+    "main_symbol": "?Nearby_Location@MapClass@@QAE?AVCell@@ABV2@HHH_NUPoint2D@@11110H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00550cf0",
+    "body": 206,
+    "padding": 2,
+    "symbol": "?Is_Clear_To_Move@MapClass@@QAE_NABVCell@@HHW4SpeedType@@HW4MZoneType@@H_N3@Z",
+    "main_symbol": "?Unknown_00550CF0@MapClass@@QAE_NABVCell@@HHHHHH_N1@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00550dc0",
+    "body": 235,
+    "padding": 5,
+    "symbol": "?Base_Region@MapClass@@QBE_NABVCell@@AAW4HousesType@@AAW4ZoneType@@@Z",
+    "main_symbol": "?Base_Region@MapClass@@QAE_NABVCell@@AAH1@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00550eb0",
+    "body": 483,
+    "padding": 13,
+    "symbol": "?Set_Bridge_End_State@MapClass@@AAEXABVCell@@_N1@Z",
+    "main_symbol": "?Set_Bridge_End_State@MapClass@@QAEXABVCell@@_N1@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005510a0",
+    "body": 435,
+    "padding": 13,
+    "symbol": "?Set_Bridge_Middle_State@MapClass@@AAEXABVCell@@W4IsometricTileType@@1H_N@Z",
+    "main_symbol": "?Set_Bridge_Middle_State@MapClass@@QAEXABVCell@@HHH_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551260",
+    "body": 256,
+    "padding": 0,
+    "symbol": "?Internal_Damage_Train_Bridge_EW_BottomRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_Train_Bridge_EW_BottomRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551360",
+    "body": 258,
+    "padding": 14,
+    "symbol": "?Internal_Damage_Train_Bridge_EW_TopLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_Train_Bridge_EW_TopLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551470",
+    "body": 917,
+    "padding": 11,
+    "symbol": "?Internal_Destroy_Train_Bridge_EW_BottomRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_Train_Bridge_EW_BottomRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551810",
+    "body": 917,
+    "padding": 11,
+    "symbol": "?Internal_Destroy_Train_Bridge_EW_TopLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_Train_Bridge_EW_TopLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551bb0",
+    "body": 261,
+    "padding": 11,
+    "symbol": "?Internal_Damage_Train_Bridge_NS_BottomLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_Train_Bridge_NS_BottomLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551cc0",
+    "body": 263,
+    "padding": 9,
+    "symbol": "?Internal_Damage_Train_Bridge_NS_TopRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_Train_Bridge_NS_TopRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00551dd0",
+    "body": 964,
+    "padding": 12,
+    "symbol": "?Internal_Destroy_Train_Bridge_NS_BottomLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_Train_Bridge_NS_BottomLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005521a0",
+    "body": 964,
+    "padding": 12,
+    "symbol": "?Internal_Destroy_Train_Bridge_NS_TopRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_Train_Bridge_NS_TopRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00552570",
+    "body": 2692,
+    "padding": 12,
+    "symbol": "?Unknown_00552570@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Unknown_00552570@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00553000",
+    "body": 1381,
+    "padding": 11,
+    "symbol": "?Destroy_Train_Bridge_Span@MapClass@@AAE_NABVCell@@W4FacingType@@PAV?$TRect@H@@@Z",
+    "main_symbol": "?Destroy_Train_Bridge_Span_00553000@MapClass@@QAE_NABVCell@@W4FacingType@@PAVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00553570",
+    "body": 1088,
+    "padding": 0,
+    "symbol": "?Destroy_Train_Bridge_Connections@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Train_Bridge_Connections_00553570@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005539b0",
+    "body": 3474,
+    "padding": 14,
+    "symbol": "?Damage_Train_Bridge@MapClass@@AAE_NABVCell@@@Z",
+    "main_symbol": "?Unknown_005539B0@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00554750",
+    "body": 256,
+    "padding": 0,
+    "symbol": "?Internal_Damage_High_Bridge_EW_BottomRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_High_Bridge_EW_BottomRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00554850",
+    "body": 258,
+    "padding": 14,
+    "symbol": "?Internal_Damage_High_Bridge_EW_TopLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_High_Bridge_EW_TopLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00554960",
+    "body": 917,
+    "padding": 11,
+    "symbol": "?Internal_Destroy_High_Bridge_EW_BottomRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_High_Bridge_EW_BottomRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00554d00",
+    "body": 917,
+    "padding": 11,
+    "symbol": "?Internal_Destroy_High_Bridge_EW_TopLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_High_Bridge_EW_TopLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005550a0",
+    "body": 261,
+    "padding": 11,
+    "symbol": "?Internal_Damage_High_Bridge_NS_BottomLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_High_Bridge_NS_BottomLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005551b0",
+    "body": 263,
+    "padding": 9,
+    "symbol": "?Internal_Damage_High_Bridge_NS_TopRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Damage_High_Bridge_NS_TopRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005552c0",
+    "body": 964,
+    "padding": 12,
+    "symbol": "?Internal_Destroy_High_Bridge_NS_BottomLeft@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_High_Bridge_NS_BottomLeft@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00555690",
+    "body": 964,
+    "padding": 12,
+    "symbol": "?Internal_Destroy_High_Bridge_NS_TopRight@MapClass@@AAEXABVCell@@W4FacingType@@@Z",
+    "main_symbol": "?Internal_Destroy_High_Bridge_NS_TopRight@MapClass@@QAEXABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00555a60",
+    "body": 2743,
+    "padding": 9,
+    "symbol": "?Unknown_00555A60@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Unknown_00555A60@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00556520",
+    "body": 1546,
+    "padding": 6,
+    "symbol": "?Destroy_Bridge2_Near@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Unknown_00556520@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00556b30",
+    "body": 187,
+    "padding": 5,
+    "symbol": "?Is_Bridge_Span_End@@YI_NHHPBVCellClass@@@Z",
+    "main_symbol": "?Is_Bridge_Span_End@@YI_NHHPBVCellClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00556bf0",
+    "body": 572,
+    "padding": 4,
+    "symbol": "?Destroy_Low_Bridge_Span@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Low_Bridge_Span@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00556e30",
+    "body": 608,
+    "padding": 0,
+    "symbol": "?Destroy_Low_Bridge2_Span@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Low_Bridge2_Span@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00557090",
+    "body": 1542,
+    "padding": 10,
+    "symbol": "?Destroy_Low_Bridge_Near@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Unknown_00557090@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005576a0",
+    "body": 798,
+    "padding": 2,
+    "symbol": "?Destroy_Low_Bridge_EW@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Low_Bridge_EW@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005579c0",
+    "body": 800,
+    "padding": 0,
+    "symbol": "?Destroy_Low_Bridge_NS@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Low_Bridge_NS@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00557ce0",
+    "body": 813,
+    "padding": 3,
+    "symbol": "?Destroy_Low_Bridge2_EW@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Low_Bridge2_EW@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00558010",
+    "body": 815,
+    "padding": 1,
+    "symbol": "?Destroy_Low_Bridge2_NS@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_Low_Bridge2_NS@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00558340",
+    "body": 793,
+    "padding": 7,
+    "symbol": "?Spring_Bridge_Destruction_Triggers@MapClass@@AAEXVCell@@0@Z",
+    "main_symbol": "?Spring_Bridge_Destruction_Triggers@MapClass@@QAEXVCell@@0@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00558660",
+    "body": 1381,
+    "padding": 11,
+    "symbol": "?Destroy_High_Bridge_Span@MapClass@@AAE_NABVCell@@W4FacingType@@PAV?$TRect@H@@@Z",
+    "main_symbol": "?Destroy_High_Bridge_Span_00558660@MapClass@@QAE_NABVCell@@W4FacingType@@PAVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00558bd0",
+    "body": 1066,
+    "padding": 6,
+    "symbol": "?Destroy_High_Bridge_Connections@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Destroy_High_Bridge_Connections_00558BD0@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00559000",
+    "body": 3454,
+    "padding": 2,
+    "symbol": "?Damage_High_Bridge@MapClass@@AAE_NABVCell@@@Z",
+    "main_symbol": "?Unknown_00559000@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00559d80",
+    "body": 303,
+    "padding": 1,
+    "symbol": "?Detach@MapClass@@UAEXPBVAbstractClass@@_N@Z",
+    "main_symbol": "?Detach@MapClass@@UAEXPAVAbstractClass@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00559eb0",
+    "body": 96,
+    "padding": 0,
+    "symbol": "?Pick_Random_Location@MapClass@@QBE?AVCell@@XZ",
+    "main_symbol": "?Pick_Random_Location@MapClass@@QBE?AVCell@@XZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00559f10",
+    "body": 187,
+    "padding": 5,
+    "symbol": "?Spy_Satellite_Hide@MapClass@@QAEXXZ",
+    "main_symbol": "?Spy_Satellite_Hide@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00559fd0",
+    "body": 153,
+    "padding": 7,
+    "symbol": "?Shroud_The_Map@MapClass@@QAEXXZ",
+    "main_symbol": "?Shroud_The_Map@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a070",
+    "body": 175,
+    "padding": 1,
+    "symbol": "?Reset_Shroud_All@MapClass@@QAEXXZ",
+    "main_symbol": "?Unknown_0055A070@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a120",
+    "body": 198,
+    "padding": 10,
+    "symbol": "?Spy_Satellite_Reveal@MapClass@@QAEXXZ",
+    "main_symbol": "?Spy_Satellite_Reveal@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a1f0",
+    "body": 141,
+    "padding": 3,
+    "symbol": "?Reveal_The_Map@MapClass@@QAEXXZ",
+    "main_symbol": "?Reveal_The_Map@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a280",
+    "body": 121,
+    "padding": 7,
+    "symbol": "?Get_Height_GL@MapClass@@QAEHABVCoord@@@Z",
+    "main_symbol": "?Get_Height_GL@MapClass@@QAEHABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a300",
+    "body": 395,
+    "padding": 5,
+    "symbol": "?Refresh_Shroud@MapClass@@QAEXXZ",
+    "main_symbol": "?Refresh_Shroud@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a490",
+    "body": 178,
+    "padding": 14,
+    "symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
+    "main_symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a550",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?Reset_Iterator@MapClass@@QAEXXZ",
+    "main_symbol": "?Reset_Iterator@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a590",
+    "body": 205,
+    "padding": 3,
+    "symbol": "?In_Local_Radar@MapClass@@QBE_NABV?$TRect@H@@_N@Z",
+    "main_symbol": "?Unknown_0055A590@MapClass@@QAE_NABVRect@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a660",
+    "body": 215,
+    "padding": 9,
+    "symbol": "?In_Local_Radar@MapClass@@QBE_NABVCell@@_N@Z",
+    "main_symbol": "?In_Local_Radar@MapClass@@QAE_NABVCell@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a740",
+    "body": 175,
+    "padding": 1,
+    "symbol": "?In_Local_Radar@MapClass@@QBE_NPBVCellClass@@_N@Z",
+    "main_symbol": "?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a7f0",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?In_Local_Radar@MapClass@@QBE_NABVCoord@@@Z",
+    "main_symbol": "?Unknown_0055A7F0@MapClass@@QAE_NABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a840",
+    "body": 201,
+    "padding": 7,
+    "symbol": "?In_Area_Radar@MapClass@@QBE_NABV?$TRect@H@@ABVCell@@_N@Z",
+    "main_symbol": "?In_Area_Radar@MapClass@@QAE_NABVRect@@ABVCell@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055a910",
+    "body": 317,
+    "padding": 3,
+    "symbol": "?Local_Iterate@MapClass@@QAEPAVCellClass@@XZ",
+    "main_symbol": "?Unknown_0055A910@MapClass@@QAEPAVCellClass@@XZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055aa50",
+    "body": 41,
+    "padding": 0,
+    "symbol": "?Reset_Local_Iterator@MapClass@@QAEXXZ",
+    "main_symbol": "?MapClass_Reset_Local_Iterator@@YIXH@Z",
+    "main_source": "src/recovered/map/MapClass_Reset_Local_Iterator.cpp",
+    "gap_padding": 7,
+    "gap_population": "population-106"
+   },
+   {
+    "entry": "0055aa80",
+    "body": 561,
+    "padding": 15,
+    "symbol": "?Get_Local_Grid_Cell@MapClass@@QAEPAVCellClass@@ABVCell@@H_N@Z",
+    "main_symbol": "?Get_Local_Grid_Cell@MapClass@@QAEPAVCellClass@@ABVCell@@H_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055acc0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Increment_Redraw_Counter@MapClass@@QAEXXZ",
+    "main_symbol": "?get@Leaf_55acc0@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055acd0",
+    "body": 149,
+    "padding": 11,
+    "symbol": "?Try_Open_Gate@MapClass@@QAE_NPAVFootClass@@ABVCell@@@Z",
+    "main_symbol": "?Try_Open_Gate@MapClass@@QAE_NPAVObjectClass@@ABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055ad70",
+    "body": 216,
+    "padding": 8,
+    "symbol": "?Cell_To_Local_Sector_Index@MapClass@@QAEHABVCell@@@Z",
+    "main_symbol": "?Cell_To_Local_Sector_Index@MapClass@@QAEHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055ae50",
+    "body": 260,
+    "padding": 12,
+    "symbol": "?Local_Sector_Index_To_Cell@MapClass@@QAE?AVCell@@H@Z",
+    "main_symbol": "?Local_Sector_Index_To_Cell@MapClass@@QAE?AVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055af60",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Is_Tile_Shore@MapClass@@SI_NW4IsometricTileType@@@Z",
+    "main_symbol": "?Unknown_0055AF60@@YI_NH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055af80",
+    "body": 219,
+    "padding": 5,
+    "symbol": "?Is_Tile_Cliff@MapClass@@SI_NW4IsometricTileType@@H@Z",
+    "main_symbol": "?MapClass_Is_Tile_Cliff@@YI_NHH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055b060",
+    "body": 428,
+    "padding": 4,
+    "symbol": "?Build_All_Cliffs@MapClass@@QAE_NHH@Z",
+    "main_symbol": "?Build_All_Cliffs@MapClass@@QAE_NHH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055b210",
+    "body": 771,
+    "padding": 13,
+    "symbol": "?Expand_High_Ground@MapClass@@QAE_NPAVCellClass@@H@Z",
+    "main_symbol": "?Expand_High_Ground@MapClass@@QAE_NPAVCellClass@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055b520",
+    "body": 762,
+    "padding": 6,
+    "symbol": "_$E260",
+    "main_symbol": "_$E71",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055b820",
+    "body": 1352,
+    "padding": 8,
+    "symbol": "?Place_Cliff@MapClass@@QAE_NPAVCellClass@@H@Z",
+    "main_symbol": "?Place_Cliff@MapClass@@QAE_NPAVCellClass@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055bd70",
+    "body": 1353,
+    "padding": 7,
+    "symbol": "?Get_High_Ground_Mask@MapClass@@QAEHPAVCellClass@@@Z",
+    "main_symbol": "?Get_High_Ground_Mask@MapClass@@QAEIPAVCellClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055c2c0",
+    "body": 595,
+    "padding": 13,
+    "symbol": "?Build_All_Shores@MapClass@@QAE_NH_N@Z",
+    "main_symbol": "?Build_All_Shores@MapClass@@QAE_NH_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055c520",
+    "body": 264,
+    "padding": 8,
+    "symbol": "?Prune_Water@MapClass@@QAEXPAVCellClass@@H_N@Z",
+    "main_symbol": "?Unknown_0055C520@MapClass@@QAEXPAVCellClass@@H_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055c630",
+    "body": 1220,
+    "padding": 12,
+    "symbol": "?Expand_Water@MapClass@@QAE_NPAVCellClass@@H_N@Z",
+    "main_symbol": "?Expand_Water@MapClass@@QAE_NPAVCellClass@@H_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055cb00",
+    "body": 178,
+    "padding": 14,
+    "symbol": "?Straight_Shore_Length@MapClass@@SIHPAVCellClass@@W4FacingType@@@Z",
+    "main_symbol": "?Straight_Shore_Length@@YIHPAVCellClass@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055cbc0",
+    "body": 809,
+    "padding": 7,
+    "symbol": "_$E275",
+    "main_symbol": "_$E75",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055cef0",
+    "body": 1304,
+    "padding": 8,
+    "symbol": "?Place_Shore@MapClass@@QAE_NPAVCellClass@@HH_N@Z",
+    "main_symbol": "?Place_Shore@MapClass@@QAE_NPAVCellClass@@HH_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055d410",
+    "body": 549,
+    "padding": 11,
+    "symbol": "?Get_Water_Mask@MapClass@@QAEHPAVCellClass@@H@Z",
+    "main_symbol": "?Unknown_0055D410@MapClass@@QAEHPAVCellClass@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055d640",
+    "body": 848,
+    "padding": 0,
+    "symbol": "?Pick_Random_Tile_Variant@MapClass@@QAE_NW4IsometricTileType@@HHHAA_N_N@Z",
+    "main_symbol": "?Pick_Random_Tile_Variant@MapClass@@QAE_NHHHHAA_N_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055d990",
+    "body": 211,
+    "padding": 13,
+    "symbol": "?Area_Reduce_Tiberium@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "?Area_Reduce_Tiberium@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055da70",
+    "body": 282,
+    "padding": 6,
+    "symbol": "?Get_Low_Bridge_EW_Neighbor_Mask@MapClass@@CIHABVCell@@@Z",
+    "main_symbol": "?MapClass_Get_Low_Bridge_EW_Neighbor_Mask@@YIHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055db90",
+    "body": 262,
+    "padding": 10,
+    "symbol": "?Get_Low_Bridge_NS_Neighbor_Mask@MapClass@@CIHABVCell@@@Z",
+    "main_symbol": "?MapClass_Get_Low_Bridge_NS_Neighbor_Mask@@YIHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055dca0",
+    "body": 582,
+    "padding": 10,
+    "symbol": "?Damage_Low_Bridge@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Damage_Low_Bridge@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055e930",
+    "body": 287,
+    "padding": 1,
+    "symbol": "?Spring_Low_Bridge_Destroyed_NS@MapClass@@AAEXVCell@@@Z",
+    "main_symbol": "?Spring_Low_Bridge_Destroyed_NS@MapClass@@QAEXVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055ea50",
+    "body": 287,
+    "padding": 1,
+    "symbol": "?Spring_Low_Bridge_Destroyed_EW@MapClass@@AAEXVCell@@@Z",
+    "main_symbol": "?Spring_Low_Bridge_Destroyed_EW@MapClass@@QAEXVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055eb70",
+    "body": 290,
+    "padding": 14,
+    "symbol": "?Get_Low_Bridge2_EW_Neighbor_Mask@MapClass@@CIHABVCell@@@Z",
+    "main_symbol": "?MapClass_Get_Low_Bridge2_EW_Neighbor_Mask@@YIHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055eca0",
+    "body": 266,
+    "padding": 6,
+    "symbol": "?Get_Low_Bridge2_NS_Neighbor_Mask@MapClass@@CIHABVCell@@@Z",
+    "main_symbol": "?MapClass_Get_Low_Bridge2_NS_Neighbor_Mask@@YIHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055edb0",
+    "body": 618,
+    "padding": 6,
+    "symbol": "?Damage_Low_Bridge2@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Unknown_0055EDB0@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055fa60",
+    "body": 295,
+    "padding": 9,
+    "symbol": "?Spring_Low_Bridge2_Destroyed_NS@MapClass@@AAEXVCell@@@Z",
+    "main_symbol": "?Unknown_0055FA60@MapClass@@QAEXVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055fb90",
+    "body": 295,
+    "padding": 9,
+    "symbol": "?Spring_Low_Bridge2_Destroyed_EW@MapClass@@AAEXVCell@@@Z",
+    "main_symbol": "?Unknown_0055FB90@MapClass@@QAEXVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0055fcc0",
+    "body": 1325,
+    "padding": 3,
+    "symbol": "?Damage_Low_Bridge_Piece_EW@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Damage_Low_Bridge_Piece_EW_0055FCC0@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005601f0",
+    "body": 1239,
+    "padding": 9,
+    "symbol": "?Damage_Low_Bridge_Piece_NS@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Damage_Low_Bridge_Piece_NS_005601F0@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005606d0",
+    "body": 1338,
+    "padding": 6,
+    "symbol": "?Damage_Low_Bridge2_Piece_EW@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Damage_Low_Bridge2_Piece_EW_005606D0@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00560c10",
+    "body": 1252,
+    "padding": 12,
+    "symbol": "?Damage_Low_Bridge2_Piece_NS@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Damage_Low_Bridge2_Piece_NS_00560C10@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00561100",
+    "body": 572,
+    "padding": 4,
+    "symbol": "?Repair_Low_Bridge_Span@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Low_Bridge_Span@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00561340",
+    "body": 608,
+    "padding": 0,
+    "symbol": "?Repair_Low_Bridge2_Span@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Low_Bridge2_Span@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005615a0",
+    "body": 1243,
+    "padding": 5,
+    "symbol": "?Repair_Low_Bridge_EW@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Low_Bridge_EW@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00561a80",
+    "body": 1235,
+    "padding": 13,
+    "symbol": "?Repair_Low_Bridge_NS@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Low_Bridge_NS@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00561f60",
+    "body": 1255,
+    "padding": 9,
+    "symbol": "?Repair_Low_Bridge2_EW@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Low_Bridge2_EW@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00562450",
+    "body": 1247,
+    "padding": 1,
+    "symbol": "?Repair_Low_Bridge2_NS@MapClass@@AAEXABVCell@@@Z",
+    "main_symbol": "?Repair_Low_Bridge2_NS@MapClass@@QAEXABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00562930",
+    "body": 68,
+    "padding": 12,
+    "symbol": "?Is_Low_Bridge@MapClass@@CI_NABVCell@@@Z",
+    "main_symbol": "?MapClass_Is_Low_Bridge@@YIHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00562980",
+    "body": 72,
+    "padding": 8,
+    "symbol": "?Is_Low_Bridge2@MapClass@@CI_NABVCell@@@Z",
+    "main_symbol": "?MapClass_Is_Low_Bridge2@@YIHABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005629d0",
+    "body": 1221,
+    "padding": 11,
+    "symbol": "?Find_Nearby_Shroud@MapClass@@QAEPAVCellClass@@PAVFootClass@@@Z",
+    "main_symbol": "?Find_Nearby_Shroud@MapClass@@QAEPAVCellClass@@PAVAbstractClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00562ea0",
+    "body": 163,
+    "padding": 13,
+    "symbol": "?Shutdown@MapClass@@QAEXXZ",
+    "main_symbol": "?Unknown_00562EA0@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00562f50",
+    "body": 3562,
+    "padding": 6,
+    "symbol": "?Collapse_Cliff@MapClass@@QAEXPAVCellClass@@@Z",
+    "main_symbol": "?Unknown_00562F50@MapClass@@QAEXPAVCellClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00563d40",
+    "body": 53,
+    "padding": 11,
+    "symbol": "?Reset_All_Subzones@MapClass@@QAEXXZ",
+    "main_symbol": "?Reset_All_Subzones@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00564b20",
+    "body": 62,
+    "padding": 2,
+    "symbol": "?Register_Subzone_Zone_Connections@MapClass@@QAEXH@Z",
+    "main_symbol": "?Unknown_00564B20@MapClass@@QAEXH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00564b60",
+    "body": 1025,
+    "padding": 15,
+    "symbol": "?Register_Zone_Connection_Entries@MapClass@@QAEXPAUZoneConnectionClass@@H@Z",
+    "main_symbol": "?Unknown_00564B60@MapClass@@QAEXPAUZoneConnectionClass@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00564f70",
+    "body": 620,
+    "padding": 4,
+    "symbol": "?Get_Bridge_Zone_Connection_Cell@MapClass@@QAE?AVCell@@PAVCellClass@@_N@Z",
+    "main_symbol": "?Get_Bridge_Zone_Connection_Cell@MapClass@@QAE?AVCell@@PAVCellClass@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005651e0",
+    "body": 476,
+    "padding": 4,
+    "symbol": "?Get_Zone_Connection_Destination@MapClass@@QAE?AVCell@@ABV2@0@Z",
+    "main_symbol": "?Unknown_005651E0@MapClass@@QAE?AVCell@@ABV2@0@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005653c0",
+    "body": 581,
+    "padding": 11,
+    "symbol": "?Find_Bridge_Span_End_Cell@MapClass@@QAE?AVCell@@ABV2@0@Z",
+    "main_symbol": "?Unknown_005653C0@MapClass@@QAE?AVCell@@ABV2@0@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00565610",
+    "body": 680,
+    "padding": 8,
+    "symbol": "?Find_Bridge_End_Cell_For_Subzone@MapClass@@QAE?AVCell@@ABV2@HH@Z",
+    "main_symbol": "?Find_Bridge_End_Cell_For_Subzone@MapClass@@QAE?AVCell@@ABV2@HI@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005658c0",
+    "body": 392,
+    "padding": 8,
+    "symbol": "?Largest_Water_Zone@MapClass@@QAEHAAH@Z",
+    "main_symbol": "?Unknown_005658C0@MapClass@@QAEHAAH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00565a50",
+    "body": 974,
+    "padding": 2,
+    "symbol": "?Find_Naval_Yard_Cells@MapClass@@QAEXABVCell@@HHHHAAV?$DynamicVectorClass@VCell@@@@HH@Z",
+    "main_symbol": "?Unknown_00565A50@MapClass@@QAEXABVCell@@HHHHAAV?$DynamicVectorClass@VCell@@@@HH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00565e20",
+    "body": 144,
+    "padding": 0,
+    "symbol": "?Is_Naval_Yard_Area_Clear@MapClass@@QAE_NABV?$TRect@H@@@Z",
+    "main_symbol": "?Unknown_00565E20@MapClass@@QAE_NABVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00565eb0",
+    "body": 1166,
+    "padding": 2,
+    "symbol": "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z",
+    "main_symbol": "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVObjectClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00566c30",
+    "body": 863,
+    "padding": 1,
+    "symbol": "?Unregister_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z",
+    "main_symbol": "?Unregister_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00566f90",
+    "body": 993,
+    "padding": 15,
+    "symbol": "?Register_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z",
+    "main_symbol": "?Register_Subzone_Connection@MapClass@@QAEXPAUZoneConnectionClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00567380",
+    "body": 263,
+    "padding": 9,
+    "symbol": "?Initialize_Wall_Ownership@MapClass@@QAEXXZ",
+    "main_symbol": "?Unknown_00567380@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00567490",
+    "body": 628,
+    "padding": 12,
+    "symbol": "?Rebuild_Shores_At@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Rebuild_Shores_At@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00567710",
+    "body": 969,
+    "padding": 7,
+    "symbol": "?Mark_Fill_Area@MapClass@@QAEXABVCell@@_N@Z",
+    "main_symbol": "?Mark_Fill_Area@MapClass@@QAEXABVCell@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00567ae0",
+    "body": 477,
+    "padding": 3,
+    "symbol": "?Rebuild_Cliffs_At@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Rebuild_Cliffs_At@MapClass@@QAE_NABVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00567cc0",
+    "body": 89,
+    "padding": 7,
+    "symbol": "_$E279",
+    "main_symbol": "_$E80",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00567d20",
+    "body": 885,
+    "padding": 11,
+    "symbol": "?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z",
+    "main_symbol": "?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005680a0",
+    "body": 145,
+    "padding": 15,
+    "symbol": "?Is_Something_Nearby@MapClass@@QAE_NABVCell@@H@Z",
+    "main_symbol": "?Is_Something_Nearby@MapClass@@QAE_NABVCell@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568140",
+    "body": 309,
+    "padding": 11,
+    "symbol": "?Is_Shrouded@MapClass@@QAE_NABVCoord@@@Z",
+    "main_symbol": "?Is_Shrouded@MapClass@@QAE_NABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568280",
+    "body": 309,
+    "padding": 11,
+    "symbol": "?Is_Under_Fog@MapClass@@QAE_NABVCoord@@@Z",
+    "main_symbol": "?Is_Under_Fog@MapClass@@QAE_NABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005683c0",
+    "body": 344,
+    "padding": 8,
+    "symbol": "?Is_Fogged@MapClass@@QAE_NABVCoord@@@Z",
+    "main_symbol": "?Is_Fogged@MapClass@@QAE_NABUCoordStruct@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568520",
+    "body": 202,
+    "padding": 6,
+    "symbol": "?Reveal_Nearby_Technos@MapClass@@QAEXPAVCellClass@@PAVHouseClass@@_N@Z",
+    "main_symbol": "?Reveal_Nearby_Technos@MapClass@@QAEXPAVCellClass@@PAVHouseClass@@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005685f0",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Init_Fog_System@MapClass@@QAEXXZ",
+    "main_symbol": "?Unknown_005685F0@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568650",
+    "body": 84,
+    "padding": 12,
+    "symbol": "?Deinit_Fog_System@MapClass@@QAEXXZ",
+    "main_symbol": "?Unknown_00568650@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005686b0",
+    "body": 250,
+    "padding": 6,
+    "symbol": "?Is_Area_Available@MapClass@@QAE_NABV?$TRect@H@@H@Z",
+    "main_symbol": "?Unknown_005686B0@MapClass@@QAE_NABVRect@@H@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005687b0",
+    "body": 240,
+    "padding": 0,
+    "symbol": "?Recalc_Cells_In_Rect@MapClass@@QAEXABV?$TRect@H@@@Z",
+    "main_symbol": "?Unknown_005687B0@MapClass@@QAEXABVRect@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005688a0",
+    "body": 289,
+    "padding": 15,
+    "symbol": "?Recalc_Cells_In_List@MapClass@@QAEXABV?$DynamicVectorClass@VCell@@@@@Z",
+    "main_symbol": "?Recalc_Cells_In_List@MapClass@@QAEXAAV?$DynamicVectorClass@VCell@@@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "005689d0",
+    "body": 292,
+    "padding": 12,
+    "symbol": "?Closest_Edge_Cell@MapClass@@QAE?AVCell@@ABV2@_N@Z",
+    "main_symbol": "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568b00",
+    "body": 604,
+    "padding": 4,
+    "symbol": "?Set_WasUnderBridge_Flags@MapClass@@QAEXXZ",
+    "main_symbol": "?Set_WasUnderBridge_Flags@MapClass@@QAEXXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568d60",
+    "body": 361,
+    "padding": 7,
+    "symbol": "?Clip_To_Map@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "?Clip_To_Map@MapClass@@QAE?AVCell@@ABV2@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00568ed0",
+    "body": 438,
+    "padding": 10,
+    "symbol": "?Closest_Passable_Cell@MapClass@@QAE?AVCell@@ABV2@0@Z",
+    "main_symbol": "?Unknown_00568ED0@MapClass@@QAE?AVCell@@ABV2@0@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00569090",
+    "body": 655,
+    "padding": 1,
+    "symbol": "?Damage_Bridge@MapClass@@QAE_NABVCell@@@Z",
+    "main_symbol": "?Damage_Bridge@MapClass@@QAE_NPAVCell@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00569b60",
+    "body": 1097,
+    "padding": 7,
+    "symbol": "?Check_Map_Integrity@MapClass@@QAE_NXZ",
+    "main_symbol": "?Check_Map@MapClass@@QAE_NXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00569fb0",
+    "body": 1217,
+    "padding": 15,
+    "symbol": "?Firestorm_On_Path@MapClass@@QAE?AVCoord@@ABV2@0PAVHouseClass@@@Z",
+    "main_symbol": "?Unknown_00569FB0@MapClass@@QAE?AUCoordStruct@@ABU2@0PAVHouseClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a480",
+    "body": 478,
+    "padding": 2,
+    "symbol": "?Place_Firestorm_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PAVBuildingTypeClass@@@Z",
+    "main_symbol": "?Unknown_0056A480@MapClass@@QAEXABVCell@@PAVHouseClass@@PAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a660",
+    "body": 515,
+    "padding": 13,
+    "symbol": "?Place_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PAVBuildingTypeClass@@@Z",
+    "main_symbol": "?Unknown_0056A660@MapClass@@QAEXABVCell@@PAVHouseClass@@PAVBuildingTypeClass@@@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a870",
+    "body": 41,
+    "padding": 7,
+    "symbol": "?Lower_Max_Level@MapClass@@QAEXH@Z",
+    "main_symbol": "?Lower_Max_Level@MapClass@@QAEXH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a8a0",
+    "body": 93,
+    "padding": 3,
+    "symbol": "?Get_Max_Level@MapClass@@QAEHXZ",
+    "main_symbol": "?Get_Max_Level@MapClass@@QAEHXZ",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a900",
+    "body": 203,
+    "padding": 5,
+    "symbol": "?Find_Compatible_Passability_Row@@YIHHH@Z",
+    "main_symbol": "?Unknown_0056A900@@YIHHH@Z",
+    "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "0056a9d0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??_GMapClass@@UAEPAXI@Z",
+    "main_symbol": "??_GMapClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/map.cpp"
+   }
+  ],
+  "references": {
+   "_$E248": "005441e0",
+   "_$E251": "005461a0",
+   "_$E270": "0054ebc0",
+   "_?$S269@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4EA": "00a6f9f0",
+   "_?_offsets@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4PAVCell@@A": "00a6f1ec",
+   "_BRIDGE_LEPTON_HEIGHT": "00a6fb40",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a6f9d8",
+   "_CELL_LEPTON_DIAG": "00a6f240",
+   "_CELL_NONE": "00a6f238",
+   "_CELL_SLOPE_ANGLE": "00a6f818",
+   "_COORD_NONE": "00a6f9c8",
+   "_ISO_TILE_SIZE": "007a58f8",
+   "_LEPTONS_PER_PIXEL": "00a6fb48",
+   "_LEVEL_LEPTON_H": "00a6fc30",
+   "_ONE_RAD": "007a5900",
+   "_PIXELS_PER_LEPTON": "00a6f9e8",
+   "_RAD_45": "00a6f9e0",
+   "_RAD_60": "00a6f810",
+   "_RAD_90": "00a6f210",
+   "_RECT_NONE": "00a6f228",
+   "?Is_Visible@MapClass@@UAGJUCellStruct@@@Z": "00547fa0",
+   "?One_Time@MapClass@@UAEXXZ": "005480d0",
+   "?Init_Clear@MapClass@@UAEXXZ": "005482c0",
+   "?Alloc_Cells@MapClass@@UAEXXZ": "00548370",
+   "?Free_Cells@MapClass@@UAEXXZ": "005483d0",
+   "?Init_Cells@MapClass@@UAEXXZ": "00548490",
+   "?Detach@MapClass@@UAEXPBVAbstractClass@@_N@Z": "00559d80",
+   "?Logic@MapClass@@UAEXXZ": "0054e300",
+   "?Set_Local_Dimensions@MapClass@@UAEXABV?$TRect@H@@@Z": "00549ae0"
+  },
+  "partial_ok": true
  }
 }
