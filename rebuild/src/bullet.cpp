@@ -121,29 +121,37 @@ DynamicVectorClass<BulletClass *> ScalableBullets; // RA2: 0x008502F8 (YR name),
  *   12/23/1994 JLB : Fixed scatter algorithm for non-homing projectiles.                      *
  *   12/31/1994 JLB : Removed range parameter (not needed).                                    *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 240 bytes differ (adopted text)
-BulletClass::BulletClass(void) :
-	BASECLASS(),
-	Class(NULL),
-	Payback(NULL),
-	IsInaccurate(false),
-	Fuse(),
-	IsBright(false),
-	SmoothedClosure(0),
-	field_A4(true),
-	IsLaunching(true),
-	BounceCount(0),
-	TarCom(NULL),
-	MaxSpeed(0),
-	ClosureSamples(0),
-	Warhead(NULL),
-	AnimFrame(0),
-	AnimRate(0)
+BulletClass::BulletClass() :
+    Class(0),
+    Payback(0),
+    IsInaccurate(false),
+    IsBright(false),
+    BounceCount(0),
+    field_A4(true),
+    IsLaunching(true),
+    CourseLockCounter(0),
+    TarCom(0),
+    MaxSpeed(0),
+    InheritedColor(-1),
+    ClosureSamples(0),
+    SmoothedClosure(0),
+    Warhead(0),
+    AnimFrame(0),
+    AnimRate(0),
+    WeaponType(0),
+    LastMapCoords(-1, -1),
+    NextAnim(0),
+    SpawnNextAnim(false)
 {
-	Create_ID();
-	Bullets.Add(this);
+    Create_ID();
+    SourceCoords.X = 0;
+    SourceCoords.Y = 0;
+    SourceCoords.Z = 0;
+    TargetCoords.X = 0;
+    TargetCoords.Y = 0;
+    TargetCoords.Z = 0;
+    Bullets.Add(this);
 }
-#endif
 
 
 /// <summary>
@@ -1024,85 +1032,66 @@ void BulletClass::Detach(AbstractClass const * target, bool all)
  * HISTORY:                                                                                    *
  *   01/10/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 1086 bytes differ (adopted text)
-bool BulletClass::Unlimbo(Coord const & coord, TVelocity3D<double> const & velocity)
+inline float Projectile_Launch_Distance(Coord const & source, Coord const & target)
 {
-	/*
-	**	Try to unlimbo the bullet as far as the base class is concerned. Use the already
-	**	set direction and strength if the "punt" values were passed in. This allows a bullet
-	**	to be setup prior to being launched.
-	*/
-	if (BASECLASS::Unlimbo(coord)) {
-		Velocity = velocity;
-		SourceCoords = coord; // RA2: remembers where the bullet started ...
-		LastMapCoords = SourceCoords.As_Cell(); // RA2: ... and its cell
-		Map.Remove(this);
-
-		Coord tcoord = TarCom->As_Coord();
-		TargetCoords = tcoord; // RA2: remembers where it is going
-
-		/*
-		**	RA2: a flak bullet that is invisible is scattered around the target the farther it flies, up to
-		**	the ballistic scatter of the rules.
-		*/
-		if (Class->FlakScatter && Class->IsInvisible) { // RA2: as above
-			float dx = (float)(coord.X - tcoord.X); // RA2: as above
-			float dy = (float)(coord.Y - tcoord.Y); // RA2: as above
-			double dz = (double)(coord.Z - tcoord.Z); // RA2: as above
-			float distance = (float)fastmath::sqrt(dx * dx + dy * dy + dz * dz); // RA2: the distance to fly
-			int scatter = Scen->RandomNumber(0, Rule->BallisticScatter * 2); // RA2: as above
-			int radius = (scatter * (int)distance) / WeaponType->Range; // RA2: as above
-			double angle = (short)((Scen->RandomNumber(0, 0x7FFFFFFE) * 4.656612877414201e-10 * 6.283185307179586 - 1.5707963267948966) * -10430.060040584269); // RA2: as above
-			angle = (angle - 0x3FFF) * -9.587672516830327e-05; // RA2: as above
-			int z = tcoord.Z; // RA2: as above
-			int y = (int)(tcoord.Y - fastmath::sin(angle) * radius); // RA2: as above
-			int x = (int)(fastmath::cos(angle) * radius + tcoord.X); // RA2: as above
-			tcoord = Coord(x, y, z); // RA2: as above
-		}
-
-		/*
-		**	For very fast and invisible projectiles, just make the projectile exist at the target
-		**	location and dispense with the actual flight.
-		*/
-		if (Class->IsInvisible) {
-			HouseClass * house = Payback != NULL ? Payback->House : NULL; // RA2: as above
-			Coord firestorm_coord = Map.Firestorm_On_Path(coord, tcoord, house);
-			if (firestorm_coord != COORD_NONE) { // RA2: a firestorm on the way takes the bullet there
-				firestorm_coord.Z = Map.Get_Height_GL(firestorm_coord);
-				Set_Coord(firestorm_coord);
-				BuildingClass * bptr = Map[firestorm_coord].Cell_Building();
-				bptr->Crossing_Firestorm(this, false);
-				Delete_Me();
-			} else {
-				CellClass * blocking = TrajectoryHelper::FindFirstObstacle(coord, tcoord, Class, house); // RA2: a bullet that is stopped by an obstacle on the way lands there
-				if (blocking != NULL) { // RA2: as above
-					Set_Coord(blocking->Center_Coord()); // RA2: as above
-				} else {
-					Set_Coord(tcoord); // RA2: as above
-				}
-				Set_Coord(tcoord); // RA2: as above
-				MaxSpeed = 0;
-				Velocity.Set_Speed(0);
-			}
-		}
-
-		/*
-		**	Arm the fuse.
-		*/
-		Fuse.Arm_Fuse(PositionCoord, tcoord, (TarCom != NULL && TarCom->Fetch_RTTI() == RTTI_AIRCRAFT) ? 0 : Class->Arming); // RA2: as above
-
-		if (Class->ROT > 0) { // RA2: a homing bullet
-			Velocity.Set_Speed(1);
-		}
-
-		if (IsActive) {
-			Map.Submit(this);
-		}
-		return(true);
-	}
-	return(false);
+    Vector3 delta((float)(source.X-target.X), (float)(target.Y-source.Y), (float)(source.Z-target.Z));
+    float distance=fastmath::sqrt((double)delta.X*delta.X+(double)delta.Y*delta.Y+(double)delta.Z*delta.Z);
+    return distance;
 }
-#endif
+
+bool BulletClass::Unlimbo(Coord const &source, TVelocity3D<double> const &velocity)
+{
+    if (ObjectClass::Unlimbo(source, DIR_N)) {
+        Velocity = velocity;
+        SourceCoords = source;
+        LastMapCoords = SourceCoords.As_Cell();
+        Map.Remove(this);
+        Coord target = TarCom->As_Coord();
+        TargetCoords = target;
+        if (Class->FlakScatter && Class->IsInvisible) {
+            float distance=Projectile_Launch_Distance(source,target);
+            int maximum=Rule->BallisticScatter*2;
+            int scatter=Scen->RandomNumber(0,maximum);
+            int product = (int)((unsigned int)scatter * (unsigned int)(int)distance); // original32-bit IMUL before signed IDIV
+            int radius = product / WeaponType->Range;
+            int random_direction = Scen->RandomNumber(0, 0x7ffffffe);
+            double random_angle = random_direction * 4.656612877414201e-10;
+            random_angle *= 6.283185307179586;
+            short raw_direction = (short)(int)((random_angle - 1.5707963267948966) * -10430.060040584269);
+            int z=target.Z;
+            double angle = ((int)raw_direction - 0x3fff) * -9.587672516830327e-05;
+            int y = (int)((double)target.Y - fastmath::sin(angle) * (double)radius);
+            int x = (int)(fastmath::cos(angle) * (double)radius + target.X);
+            target = Coord(x, y, z);
+        }
+        if (Class->IsInvisible) {
+            HouseClass *house = Payback != 0 ? Payback->House : 0;
+            Coord collision = Map.Firestorm_On_Path(source, target, house);
+            if (collision != COORD_NONE) {
+                collision.Z = Map.Get_Height_GL(collision);
+                Set_Coord(collision);
+                BuildingClass *building = static_cast<BuildingClass *>(Map[collision].Cell_Building());
+                building->Crossing_Firestorm(this, false);
+                Delete_Me();
+            } else {
+                CellClass *blocking = TrajectoryHelper::FindFirstObstacle(source, target, Class, house);
+                if (blocking != 0) Set_Coord(blocking->Center_Coord());
+                else Set_Coord(target);
+                Set_Coord(target);
+                MaxSpeed = 0;
+                Velocity.Set_Speed(0.0);
+            }
+        }
+        int arm = TarCom != 0 && TarCom->Fetch_RTTI() == 2 ? 0 : Class->Arming;
+        Fuse.Arm_Fuse(Coord(PositionCoord), target, arm, 0x7fffffff);
+        if (Class->ROT > 0) {
+            Velocity.Set_Speed(1.0);
+        }
+        if (IsActive) Map.Submit(this);
+        return true;
+    }
+    return false;
+}
 
 
 
