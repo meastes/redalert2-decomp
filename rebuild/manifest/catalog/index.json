@@ -3065,7 +3065,8 @@
     "rebuild-srfcache",
     "rebuild-logic",
     "rebuild-skirmish",
-    "rebuild-event"
+    "rebuild-event",
+    "rebuild-uicmnds"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3270,6 +3271,7 @@
     ["rebuild-tunnel", 38],
     ["rebuild-txtlabel", 15],
     ["rebuild-txtlabel2", 125],
+    ["rebuild-uicmnds", 55],
     ["rebuild-unittype", 36],
     ["rebuild-unvqtblc", 5],
     ["rebuild-utracker", 10],
@@ -3817,6 +3819,7 @@
     "rebuild-tunnel": "42cde77d9dcb0e9dd8641c1161cb366744988947a613f875298aceb4a38b319d",
     "rebuild-txtlabel": "cff6c4c262727d166cfa5870f1d031617e19bf6c98f9ce526a5f06d10d8f6be8",
     "rebuild-txtlabel2": "9afa508d4a7d260eb877edde795fdda3e4bd3e0b54df1df30a06a87c2ca3fd33",
+    "rebuild-uicmnds": "902bd271ad92ea4ffac683cf65c30e6afcab163e11a59c333e71ab0c643f384f",
     "rebuild-unittype": "e1c5f18c9ace2e752748e89b9609c9edb621dab6fea3254f1c39f97567b7c2b2",
     "rebuild-unvqtblc": "f2520c63291686984af0e0714bd0d685e4a422ea8e0fc86f506a20e318b95483",
     "rebuild-utracker": "2b29d211f2cd41eeacd0aff43fd9957a9b04c2055fba6f2c66106e1d23f78767",

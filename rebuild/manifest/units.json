@@ -118179,7 +118179,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006f55f0",
    "006f7360"
@@ -118713,7 +118713,8 @@
    "_RAD_45": "00ac1308",
    "_RAD_60": "00ac12e0",
    "_RAD_90": "00ac12b8",
-   "_RECT_NONE": "00ac12c0"
+   "_RECT_NONE": "00ac12c0",
+   "?TypeSelectKeyTime@@3KA": "00ac1340"
   },
   "holder": "codex2",
   "partial_ok": true,
@@ -118782,6 +118783,6 @@
     "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; draft guarded, no credit"
    }
   ],
-  "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+  "note": "Missing landed MuteSWLaunches and Planning_Selected_Node/Planning_Show_Help/Planning_Refuse_Area_Guard declarations; ten helpers with no original binding guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged. Four additional unbound free helpers with template signatures guarded after standard guard.py skipped their names; no exact row lost; total14 unbound helper guards. No acceptance tools changed. TypeSelectKeyTime is the reference timeGetTime timestamp at00ac1340; binding matches main frozen module reference unknown_time_ac1340. Single real timestamp definition, no alias or synthesized constant. Four additional unbound free helpers with template signatures guarded after standard guard.py skipped their names; no exact row lost; total14 unbound helper guards. No acceptance tools changed."
  }
 }
