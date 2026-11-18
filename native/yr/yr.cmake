@@ -193,6 +193,7 @@ if(WIN32)
            --work "${CMAKE_CURRENT_BINARY_DIR}/yr-combat"
            --wine-prefix "${CMAKE_CURRENT_BINARY_DIR}/wine/yr-combat" --wine "${RA2_NATIVE_WINE}")
   set_tests_properties(yr-native-combat PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
+  include("${CMAKE_CURRENT_SOURCE_DIR}/yr/combined.cmake")   # lane Y16: RA2YRNative.exe and the engine DLLs
   return()   # the other ctests below run the Mac build
 endif()
 target_link_options(yr-native PRIVATE "LINKER:-alias_list,${RA2_NATIVE_YR_GEN}/alias_list.txt")

@@ -27,7 +27,10 @@
 //                   pixels written into the eight-bit compositing surface show as random palette entries);
 //                   logs `harness-noise <n> at frame <f>` for each frame over 60 and at the end
 //                   `harness-noise-max <n> over <frames> frames` (lane Y14).
-//   select <ID> <n> the selection becomes the player's n-th unit of type ID (0 the first; lane Y15);
+//   select <ID> <n> the selection becomes the player's n-th unit of type ID (0 the first; lane Y15); <n> `all`
+//                   adds every one of them, ID `*` the player's fighting vehicles (lane Y16);
+//   go <dx> <dy>    every selected techno of the player's moves to the cell dx,dy from the first one's (one
+//                   MISSION_MOVE event each in one frame: a group's move click; lane Y16);
 //   groups <ID>     logs `harness-groups <ID> <g>[*] ...`: the team (-1 none, 0 Team 1) of each of the player's
 //                   units of type ID in order, * when selected (lane Y15).
 //   spawn <ID> [enemy|<dx> <dy>]  a techno of type ID (a vehicle, infantry or a building) for the player, or with
@@ -85,7 +88,7 @@ extern bool DAT_00B0FC0C;	// the command bar laid out
 namespace {
 
 struct Order { int frame; char text[64]; };
-Order orders[32];
+Order orders[128];
 int order_count = -1;
 int order_done = 0;
 
@@ -101,7 +104,7 @@ void Read_Orders(void)
 {
 	order_count = 0;
 	char const * env = getenv("RA2_NATIVE_ORDERS");
-	for (char const * p = env; p && *p && order_count < 32;) {
+	for (char const * p = env; p && *p && order_count < 128;) {
 		while (*p == ' ' || *p == ';') ++p;
 		if (!*p) break;
 		Order & o = orders[order_count];
@@ -148,6 +151,14 @@ int Bar_Drawn(Rect const & bar)
 	}
 	surface->Unlock();
 	return(total ? lit * 100 / total : -1);
+}
+
+// `*` in select: the player's vehicles that fight (not an MCV, a harvester or a miner).
+bool Is_Fighting_Vehicle(TechnoClass * techno)
+{
+	if (techno->Fetch_RTTI() != RTTI_UNIT) return(false);
+	char const * name = Type_Name(techno);
+	return(!strstr(name, "MCV") && !strstr(name, "HARV") && !strstr(name, "CMIN") && !strstr(name, "SMIN") && !strstr(name, "PCV"));
 }
 
 // The house the stand-ins' tests fight: not the player's, not allied, not defeated, the most buildings.
@@ -349,6 +360,25 @@ int Run_Order(int frame, char const * text)
 		fprintf(stderr, "harness-wave %d %s -> %s\n", atoi(word[1]), Type_Name(unit), Type_Name(building));
 		return(1);
 	}
+	if (!strcmp(word[0], "go") && words >= 3) {
+		// every selected techno of the player's moves to the cell dx,dy from the first one's (MISSION_MOVE, one
+		// event each in the same frame: a group's move click)
+		TechnoClass * lead = NULL;
+		int count = 0;
+		for (int i = 0; i < CurrentObject.Count(); ++i) {
+			ObjectClass * object = CurrentObject[i];
+			if (object == NULL || !object->Is_Techno() || ((TechnoClass *)object)->House != PlayerPtr) continue;
+			TechnoClass * techno = (TechnoClass *)object;
+			if (lead == NULL) lead = techno;
+			Coord coord = lead->Center_Coord();
+			Cell cell(coord.X / 256 + atoi(word[1]), coord.Y / 256 + atoi(word[2]));
+			TargetClass who(techno), none, dest(cell);
+			Queue_Mission(who, MISSION_MOVE, none, dest);
+			++count;
+		}
+		fprintf(stderr, "harness-go %d units %s,%s\n", count, word[1], word[2]);
+		return(count ? count : -1);
+	}
 	if (!strcmp(word[0], "money")) {
 		fprintf(stderr, "harness-money %d\n", PlayerPtr ? PlayerPtr->Available_Money() : -1);
 		return(1);
@@ -406,13 +436,20 @@ int Run_Order(int frame, char const * text)
 	}
 	if ((!strcmp(word[0], "select") && words >= 3) || (!strcmp(word[0], "groups") && words >= 2)) {
 		bool select = word[0][0] == 's';
+		bool every = select && !strcmp(word[2], "all");
 		int wanted = select ? atoi(word[2]) : -1, n = 0;
 		char line[512];
 		int at = snprintf(line, sizeof(line), "harness-groups %s", word[1]);
 		if (select) Unselect_All();
 		for (int i = 0; i < Technos.Count(); ++i) {
 			TechnoClass * techno = Technos[i];
-			if (techno == NULL || techno->House != PlayerPtr || techno->IsInLimbo || strcmp(Type_Name(techno), word[1])) continue;
+			if (techno == NULL || techno->House != PlayerPtr || techno->IsInLimbo) continue;
+			if (!strcmp(word[1], "*") ? !Is_Fighting_Vehicle(techno) : strcmp(Type_Name(techno), word[1]) != 0) continue;
+			if (every) {
+				techno->Select();
+				++n;
+				continue;
+			}
 			if (select && n == wanted) {
 				techno->Select();
 				fprintf(stderr, "harness-select %s %d &%p\n", word[1], wanted, (void *)techno);
@@ -420,6 +457,10 @@ int Run_Order(int frame, char const * text)
 			}
 			if (!select && at < (int)sizeof(line) - 16) at += snprintf(line + at, sizeof(line) - at, " %d%s", techno->Group, techno->IsSelected ? "*" : "");
 			++n;
+		}
+		if (every && n) {
+			fprintf(stderr, "harness-select %s all: %d\n", word[1], n);
+			return(n);
 		}
 		if (select) {
 			fprintf(stderr, "harness-select: no unit %d of type %s\n", wanted, word[1]);
