@@ -44,7 +44,7 @@
 
 #define INCLUDE_COM
 #include "always.h"
-#include "rect.h"
+#include "rect.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "geometry.h"
 
 #include "saveload.h"
@@ -61,16 +61,16 @@
 #include "aircraft.h"
 #include "airctype.h"
 #include "aitrig.h"
-#include "bomb.h"
-#include "bomblist.h"
-#include "capmgr.h"
-#include "kamikaze.h"
-#include "parasite.h"
-#include "radsite.h"
-#include "spawnmanager.h"
-#include "temporal.h"
-#include "theme.h"
-#include "tracker.h"
+#include "bomb.h" // RA2: as above
+#include "bomblist.h" // RA2: as above
+#include "capmgr.h" // RA2: as above
+#include "kamikaze.h" // RA2: as above
+#include "parasite.h" // RA2: as above
+#include "radsite.h" // RA2: as above
+#include "spawnmanager.h" // RA2: as above
+#include "temporal.h" // RA2: as above
+#include "theme.h" // RA2: as above
+#include "tracker.h" // RA2: as above
 #include "alphashp.h"
 #include "anim.h"
 #include "animtype.h"
@@ -100,7 +100,7 @@
 #include "ovrlight.h"
 #include "particle.h"
 #include "partsys.h"
-#include "progress.h"
+#include "progress.h" // RA2: Progress.Initialize in Load_Game
 #include "psystype.h"
 #include "ptype.h"
 #include "revent.h"
@@ -174,20 +174,23 @@ _COM_SMARTPTR_TYPEDEF(ILinkStream, __uuidof(ILinkStream));
 /// RA2
 /// </summary>
 /// <returns>Returns with S_OK, or the failure code of the read that went wrong.</returns>
-static bool Put_All(IStream *stream, int save_net);
+void __fastcall Free_Interface_Art(void); // RA2: 0x006F30F0, defined in txtlabel2.cpp
+HRESULT __fastcall Static_Sounds_Save(IStream * stream); // RA2: 0x00714A90, defined in voc.cpp
+HRESULT __fastcall Static_Sounds_Load(IStream * stream); // RA2: 0x00714B80, defined in voc.cpp
+static bool Put_All(IStream *stream, int save_net); // RA2: defined after its caller
 
-static bool Get_All(IStream *stream, bool save_net);
+static bool Get_All(IStream *stream, bool save_net); // RA2: defined after its caller
 
-HRESULT Load_Vector(IStream * stream)
+HRESULT Load_Vector(IStream * stream) // RA2: Load_Vector at 0x654C40 matches only so
 {
 	int count;
 	int index;
 	LPVOID obj;
 
 	HRESULT result = stream->Read(&count, sizeof(count), NULL);
-	if (FAILED(result)) return(result);
+	if (FAILED(result)) return(result); // RA2: as above
 	for (index = 0; index < count; index++) {
-		if (FAILED(result = OleLoadFromStream(stream, IID_IUnknown, &obj))) return(result);
+		if (FAILED(result = OleLoadFromStream(stream, IID_IUnknown, &obj))) return(result); // RA2: as above
 	}
 	return(S_OK);
 }
@@ -204,7 +207,7 @@ HRESULT Load_Vector(IStream * stream)
 /// <returns>Returns with S_OK, or the failure code of the first object that refused to
 /// save.</returns>
 template<class T>
-inline HRESULT Save_Vector(IStream * stream, const DynamicVectorClass<T> &list)
+inline HRESULT Save_Vector(IStream * stream, const DynamicVectorClass<T> &list) // RA2: as above
 {
 	int count = list.Count();
 	HRESULT result = stream->Write(&count, sizeof(count), NULL);
@@ -360,16 +363,15 @@ CRCEngine Object_CRCs(void)
  *   12/28/1994 BR : Created.                                              *
  *   02/27/1996 JLB : Uses simpler game control value save operation.      *
  *=========================================================================*/
-#if 0
-bool Save_Game(const char *file_name, wchar_t const * descr, bool )
+bool Save_Game(const char *file_name, wchar_t const * descr, bool ) // RA2: wide description
 {
 	WCHAR name[64];
 
-
+	// RA2: the other failure and progress messages are not compiled in
 
 	DebugString("\nSAVING GAME [%s - %s]\n", file_name, descr);
 
-	IStoragePtr storage;
+	IStoragePtr storage; // RA2: declared before the name is converted
 
 	MultiByteToWideChar(0,0, file_name, -1, name, sizeof(name)/sizeof(WCHAR));
 
@@ -394,7 +396,7 @@ bool Save_Game(const char *file_name, wchar_t const * descr, bool )
 	info.Set_Internal_Version(ExpectedGameVersion);
 	info.Set_Scenario_Description(descr);
 	info.Set_Version(1);
-	info.Set_Player_House(PlayerPtr->Class->UIName);
+	info.Set_Player_House(PlayerPtr->Class->UIName); // RA2: the house's wide UIName
 	info.Set_Campaign_Number(Scen->Campaign);
 	info.Set_Scenario_Number(Scen->Scenario);
 	info.Set_Executable_Name("SUN.EXE");
@@ -408,7 +410,7 @@ bool Save_Game(const char *file_name, wchar_t const * descr, bool )
 	/*
 	**	Save the save-game version, for loading verification
 	*/
-	info.Save(storage);
+	info.Save(storage); // RA2: the result of saving the version information is not checked
 
 	IStreamPtr content;
 	if (FAILED(storage->CreateStream(L"CONTENTS", STGM_CREATE|STGM_SHARE_EXCLUSIVE|STGM_READWRITE, 0, 0, &content))) {
@@ -418,7 +420,7 @@ bool Save_Game(const char *file_name, wchar_t const * descr, bool )
 	ILinkStreamPtr link;
 	link.CreateInstance(CLSID_CompressStream, NULL, CLSCTX_INPROC|CLSCTX_LOCAL_SERVER);
 	if (FAILED(link->Link_Stream(content))) {
-		DebugString("\t***** FAILED!\n");
+		DebugString("\t***** FAILED!\n"); // RA2: the only failure message, after linking the stream
 		return(false);
 	}
 	IStreamPtr stream(link);
@@ -430,7 +432,7 @@ bool Save_Game(const char *file_name, wchar_t const * descr, bool )
 	*/
 	bool res = Put_All(stream,0);
 
-	if (FAILED(link->Unlink_Stream(NULL))) {
+	if (FAILED(link->Unlink_Stream(NULL))) { // RA2: no debug messages around unlinking, releasing and committing
 		return(false);
 	}
 
@@ -443,8 +445,6 @@ bool Save_Game(const char *file_name, wchar_t const * descr, bool )
 	DebugString("SAVING GAME [%s] - Complete\n\n", file_name, descr);
 	return(res);
 }
-#endif
-
 
 
 
@@ -579,10 +579,9 @@ static int Reconcile_Players(void)
 }
 
 
-#if 0
 static bool Put_All(IStream *stream, int save_net)
 {
-
+	// RA2: no "Saving ..." or failure messages are compiled in (only the two skirmish ones remain)
 	/*
 	**	Save the scenario global information.
 	*/
@@ -683,8 +682,8 @@ static bool Put_All(IStream *stream, int save_net)
 	if (FAILED(Save_Vector(stream, Triggers))) {
 		return(false);
 	}
-	Save_Vector(stream, AITriggerTypes);
-	Save_Vector(stream, Actions);
+	Save_Vector(stream, AITriggerTypes); // RA2: the result is not tested
+	Save_Vector(stream, Actions); // RA2: as above
 	if (FAILED(Save_Vector(stream, Events))) {
 		return(false);
 	}
@@ -751,20 +750,20 @@ static bool Put_All(IStream *stream, int save_net)
 	if (FAILED(Save_Vector(stream, SuperWeapons))) {
 		return(false);
 	}
-	{
-		int count = TimedSuperWeapons.Count();
-		HRESULT result = stream->Write(&count, sizeof(count), NULL);
-		if (SUCCEEDED(result)) {
-			for (int index = 0; index < count; index++) {
-				SuperClass * super = TimedSuperWeapons[index];
-				result = stream->Write(&super, sizeof(super), NULL);
-				if (FAILED(result)) {
-					break;
+	{ // RA2: the timed super weapons are written as their raw pointers, after the count
+		int count = TimedSuperWeapons.Count(); // RA2: as above
+		HRESULT result = stream->Write(&count, sizeof(count), NULL); // RA2: as above
+		if (SUCCEEDED(result)) { // RA2: as above
+			for (int index = 0; index < count; index++) { // RA2: as above
+				SuperClass * super = TimedSuperWeapons[index]; // RA2: as above
+				result = stream->Write(&super, sizeof(super), NULL); // RA2: as above
+				if (FAILED(result)) { // RA2: as above
+					break; // RA2: as above
 				}
 			}
 		}
-		if (FAILED(result)) {
-			return(false);
+		if (FAILED(result)) { // RA2: as above
+			return(false); // RA2: as above
 		}
 	}
 	if (FAILED(Save_Vector(stream, TerrainTypes))) {
@@ -786,33 +785,33 @@ static bool Put_All(IStream *stream, int save_net)
 		return(false);
 	}
 	if (!RadarEventClass::Save(stream)) {
-		return(false);
+		return(false); // RA2: as above
 	}
-	if (FAILED(Save_Vector(stream, CaptureManagerArray))) {
-		return(false);
+	if (FAILED(Save_Vector(stream, CaptureManagerArray))) { // RA2: the next ten steps are not in TibSun
+		return(false); // RA2: as above
 	}
-	if (FAILED(Save_Vector(stream, Parasites))) {
-		return(false);
+	if (FAILED(Save_Vector(stream, Parasites))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Save_Vector(stream, Temporals))) {
-		return(false);
+	if (FAILED(Save_Vector(stream, Temporals))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Save_Vector(stream, SpawnManagers))) {
-		return(false);
+	if (FAILED(Save_Vector(stream, SpawnManagers))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(AircraftTracker.Save(stream))) {
-		return(false);
+	if (FAILED(AircraftTracker.Save(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Kamikazes.Save(stream))) {
-		return(false);
+	if (FAILED(Kamikazes.Save(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(BombList.Save(stream))) {
-		return(false);
+	if (FAILED(BombList.Save(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Save_Vector(stream, Bombs))) {
-		return(false);
+	if (FAILED(Save_Vector(stream, Bombs))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Save_Vector(stream, RadSites))) {
+	if (FAILED(Save_Vector(stream, RadSites))) { // RA2: as above
 		return(false);
 	}
 
@@ -823,19 +822,17 @@ static bool Put_All(IStream *stream, int save_net)
 		}
 	}
 
-	if (FAILED(Static_Sounds_Save(stream))) {
-		return(false);
+	if (FAILED(Static_Sounds_Save(stream))) { // RA2: the sounds, the speech and the theme close the save
+		return(false); // RA2: as above
 	}
-	if (FAILED(Speech_Save(stream))) {
-		return(false);
+	if (FAILED(Speech_Save(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Theme.Save(stream))) {
-		return(false);
+	if (FAILED(Theme.Save(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
 	return(true);
 }
-#endif
-
 
 
 /// <summary>
@@ -907,7 +904,6 @@ static bool Put_All(IStream *stream, int save_net)
  *   12/28/1994 BR : Created.                                              *
  *   1/20/97  V.Grippi Added expansion CD check                            *
  *=========================================================================*/
-#if 0
 bool Load_Game(const char *file_name)
 {
 	WCHAR name[64];
@@ -948,7 +944,7 @@ bool Load_Game(const char *file_name)
 	}
 	IStreamPtr stream(link);
 
-	Progress.Initialize(100.0, 0, NULL);
+	Progress.Initialize(100.0, 0, NULL); // RA2: the progress screen is set up before the load, with no dialog window
 	bool res = Get_All(stream, false);
 
 	link->Unlink_Stream(NULL);
@@ -969,33 +965,30 @@ bool Load_Game(const char *file_name)
 	Map.Complete_Radar_Refresh();
 	ScenarioActive = true;
 	TacticalActive = true;
-	Free_Interface_Art();
+	Free_Interface_Art(); // RA2: the interface art is freed once the game is up (0x006F30F0)
 	DebugString("LOADING GAME [%s] - Complete\n\n", file_name);
 	return(true);
 }
-#endif
 
 
 
-
-#if 0
 static bool Get_All(IStream *stream, bool save_net)
 {
 	Clear_Scenario();
 	Scen->Load(stream);
 
-	if (!Prep_For_Side(Scen->IsGDI ? SIDE_GDI : SIDE_NOD)) {
+	if (!Prep_For_Side(Scen->IsGDI ? SIDE_GDI : SIDE_NOD)) { // RA2: no required-addon check (RequiredAddOn is not in RA2's ScenarioClass)
 		return(false);
 	}
 
-	Rect temp;
-	temp = Get_Title_Screen_Area();
+	Rect temp; // RA2: as above
+	temp = Get_Title_Screen_Area(); // RA2: the area comes from the title screen's layout, not from VisibleRect and the sidebar's width
 
-	{
-		Rect sidebar(0, 0, SidebarWidth, VisibleRect.Height);
-		Rect tile(0, 0, temp.Width, VisibleRect.Height);
-		Rect composite(0, 0, temp.Width, VisibleRect.Height);
-		Allocate_Surfaces(VisibleRect, composite, tile, sidebar, false);
+	{ // RA2: the surface rectangles live in their own block
+		Rect sidebar(0, 0, SidebarWidth, VisibleRect.Height); // RA2: the surfaces are sized from SidebarWidth
+		Rect tile(0, 0, temp.Width, VisibleRect.Height); // RA2: as above
+		Rect composite(0, 0, temp.Width, VisibleRect.Height); // RA2: as above
+		Allocate_Surfaces(VisibleRect, composite, tile, sidebar, false); // RA2: the arguments are built beforehand, in this order
 	}
 
 	Map.Set_View_Dimensions(temp);
@@ -1004,7 +997,7 @@ static bool Get_All(IStream *stream, bool save_net)
 
 	Init_Theater(Scen->Theater);
 
-	Rule->Load(stream);
+	Rule->Load(stream); // RA2: no art INI loading and no per-side speech preparation (SpeechSide is not in RA2's ScenarioClass)
 
 	if (FAILED(Load_Vector(stream))) {	/// AnimTypes
 		return(false);
@@ -1164,26 +1157,26 @@ static bool Get_All(IStream *stream, bool save_net)
 	if (FAILED(Load_Vector(stream))) {	/// SuperWeapons
 		return(false);
 	}
-	TimedSuperWeapons.Clear();
+	TimedSuperWeapons.Clear(); // RA2: the timed super weapons are read back as raw pointers and swizzled
 	{
-		int count;
-		SuperClass * super;
-		HRESULT result = stream->Read(&count, sizeof(count), NULL);
-		if (SUCCEEDED(result) && count > 0) {
-			int index;
-			for (index = 0; index < count; index++) {
-				result = stream->Read(&super, sizeof(super), NULL);
-				if (FAILED(result)) {
-					break;
+		int count; // RA2: as above
+		SuperClass * super; // RA2: as above
+		HRESULT result = stream->Read(&count, sizeof(count), NULL); // RA2: as above
+		if (SUCCEEDED(result) && count > 0) { // RA2: as above
+			int index; // RA2: as above
+			for (index = 0; index < count; index++) { // RA2: as above
+				result = stream->Read(&super, sizeof(super), NULL); // RA2: as above
+				if (FAILED(result)) { // RA2: as above
+					break; // RA2: as above
 				}
-				TimedSuperWeapons.Add(super);
+				TimedSuperWeapons.Add(super); // RA2: as above
 			}
-			for (index = 0; index < count; index++) {
-				Swizzler.Swizzle((void **)&TimedSuperWeapons[index]);
+			for (index = 0; index < count; index++) { // RA2: as above
+				Swizzler.Swizzle((void **)&TimedSuperWeapons[index]); // RA2: as above
 			}
 		}
-		if (FAILED(result)) {
-			return(false);
+		if (FAILED(result)) { // RA2: as above
+			return(false); // RA2: as above
 		}
 	}
 	if (FAILED(Load_Vector(stream))) {	/// TerrainTypes
@@ -1207,35 +1200,35 @@ static bool Get_All(IStream *stream, bool save_net)
 	if (!RadarEventClass::Load(stream)) {
 		return(false);
 	}
-	if (FAILED(Load_Vector(stream))) {	/// CaptureManagerArray
-		return(false);
+	if (FAILED(Load_Vector(stream))) {	/// CaptureManagerArray // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Load_Vector(stream))) {	/// Parasites
-		return(false);
+	if (FAILED(Load_Vector(stream))) {	/// Parasites // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Load_Vector(stream))) {	/// Temporals
-		return(false);
+	if (FAILED(Load_Vector(stream))) {	/// Temporals // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Load_Vector(stream))) {	/// SpawnManagers
-		return(false);
+	if (FAILED(Load_Vector(stream))) {	/// SpawnManagers // RA2: as above
+		return(false); // RA2: as above
 	}
-	AircraftTracker.Clear();
-	if (FAILED(AircraftTracker.Load(stream))) {
-		return(false);
+	AircraftTracker.Clear(); // RA2: as above
+	if (FAILED(AircraftTracker.Load(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	Kamikazes.Clear();
-	if (FAILED(Kamikazes.Load(stream))) {
-		return(false);
+	Kamikazes.Clear(); // RA2: as above
+	if (FAILED(Kamikazes.Load(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	BombList.Clear();
-	if (FAILED(BombList.Load(stream))) {
-		return(false);
+	BombList.Clear(); // RA2: as above
+	if (FAILED(BombList.Load(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Load_Vector(stream))) {	/// Bombs
-		return(false);
+	if (FAILED(Load_Vector(stream))) {	/// Bombs // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Load_Vector(stream))) {	/// RadSites
-		return(false);
+	if (FAILED(Load_Vector(stream))) {	/// RadSites // RA2: as above
+		return(false); // RA2: as above
 	}
 
 	if (Session.Type == GAME_SKIRMISH) {
@@ -1246,26 +1239,24 @@ static bool Get_All(IStream *stream, bool save_net)
 		}
 	}
 
-	if (FAILED(Static_Sounds_Load(stream))) {
-		return(false);
+	if (FAILED(Static_Sounds_Load(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Speech_Load(stream))) {
-		return(false);
+	if (FAILED(Speech_Load(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
-	if (FAILED(Theme.Load(stream))) {
-		return(false);
+	if (FAILED(Theme.Load(stream))) { // RA2: as above
+		return(false); // RA2: as above
 	}
 
 	Map.Flag_To_Redraw(GS_REDRAW_ALL);
 
-	if (Session.Type == GAME_NORMAL) {
-		ScenarioSaveNameSet = true;
+	if (Session.Type == GAME_NORMAL) { // RA2: as above
+		ScenarioSaveNameSet = true; // RA2: as above
 	}
 
 	return(true);
 }
-#endif
-
 
 
 
@@ -1384,7 +1375,7 @@ int Save_Misc_Values(IStream * stream)
 		return(res);
 	}
 
-	res = stream->Write(&CrateWater, sizeof(CrateWater), NULL);
+	res = stream->Write(&CrateWater, sizeof(CrateWater), NULL); // RA2: the crate water flags are saved after the crate data
 	if (FAILED(res)) {
 		return(res);
 	}
@@ -1394,7 +1385,7 @@ int Save_Misc_Values(IStream * stream)
 		return(res);
 	}
 
-	res = stream->Write(&UnlockInputFrame, sizeof(UnlockInputFrame), NULL);
+	res = stream->Write(&UnlockInputFrame, sizeof(UnlockInputFrame), NULL); // RA2: the input unlock frame replaces the speech state
 	if (FAILED(res)) {
 		return(res);
 	}
@@ -1471,7 +1462,7 @@ int Load_Misc_Values(IStream * stream)
 	}
 
 
-	res = stream->Read(&Ground, sizeof(Ground), NULL);
+	res = stream->Read(&Ground, sizeof(Ground), NULL); // RA2: the ground table is read in one piece, there is no old save game format
 	if (FAILED(res)) {
 		return(res);
 	}
@@ -1525,7 +1516,7 @@ int Load_Misc_Values(IStream * stream)
 		return(res);
 	}
 
-	res = stream->Read(&CrateWater, sizeof(CrateWater), NULL);
+	res = stream->Read(&CrateWater, sizeof(CrateWater), NULL); // RA2: the crate water flags follow the crate data
 	if (FAILED(res)) {
 		return(res);
 	}
@@ -1535,7 +1526,7 @@ int Load_Misc_Values(IStream * stream)
 		return(res);
 	}
 
-	res = stream->Read(&UnlockInputFrame, sizeof(UnlockInputFrame), NULL);
+	res = stream->Read(&UnlockInputFrame, sizeof(UnlockInputFrame), NULL); // RA2: the input unlock frame replaces the speech state
 	if (FAILED(res)) {
 		return(res);
 	}
@@ -1620,7 +1611,7 @@ bool Get_Savefile_Info(char const * name, SaveVersionInfo * info)
 /// <summary>
 /// RA2
 /// </summary>
-void Unused_Saveload_Stub(void)
+void Unused_Saveload_Stub(void) // RA2: at 0x658040, empty and unreferenced (name chosen here)
 {
 }
 
@@ -1640,10 +1631,8 @@ void Unused_Saveload_Stub(void)
  * HISTORY:                                                                *
  *   10/30/1995 BRR : Created.                                             *
  *=========================================================================*/
-#if 0
 void MPlayer_Save_Message(void)
 {
 	//char *txt = Text_String(
 }
-#endif
 

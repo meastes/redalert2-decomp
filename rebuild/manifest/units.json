@@ -48131,7 +48131,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "0063b300",
    "0063cb60"
@@ -48237,7 +48237,7 @@
     "entry": "0063b4a0",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E32",
+    "symbol": "_$E142",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/header_statics/revent/HeaderStatics_k_init.cpp"
    },
@@ -48261,7 +48261,7 @@
     "entry": "0063b4f0",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E145",
+    "symbol": "_$E45",
     "main_symbol": "_$E45",
     "main_source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_init.cpp"
    },
@@ -48269,7 +48269,7 @@
     "entry": "0063b530",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E142",
+    "symbol": "_$E42",
     "main_symbol": "_$E42",
     "main_source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_atexit_destructor.cpp"
    },
@@ -48277,7 +48277,7 @@
     "entry": "0063b590",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E148",
+    "symbol": "_$E151",
     "main_symbol": "_unknown_init_globals_63b590",
     "main_source": "src/recovered/revent/unknown_init_globals.cpp"
    },
@@ -48285,7 +48285,7 @@
     "entry": "0063b5a0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E151",
+    "symbol": "?get@Leaf_63b5a0@@QAEXXZ",
     "main_symbol": "?get@Leaf_63b5a0@@QAEXXZ",
     "main_source": "src/recovered/revent.cpp"
    },
@@ -48626,20 +48626,7 @@
    "_RAD_90": "00ab6770",
    "_RECT_NONE": "00ab6778",
    "__real@4@3ff9a3d70a0000000000": "007a8ea8",
-   "__real@8@3ffeb504f333f9de6800": "007a8eb0",
-   "_CELL_NONE": "00ab67a8",
-   "_$E142": "0063b530",
-   "_$S143": "00ab6768",
-   "??8?$VectorClass@PAVRadarEventClass@@@@UBE_NABV0@@Z": "0063c820",
-   "?Resize@?$DynamicVectorClass@PAVRadarEventClass@@@@UAE_NHPBQAVRadarEventClass@@@Z": "0063c9a0",
-   "?Clear@?$DynamicVectorClass@PAVRadarEventClass@@@@UAEXXZ": "0063c7c0",
-   "?ID@?$DynamicVectorClass@PAVRadarEventClass@@@@UAEHABQAVRadarEventClass@@@Z": "0063ca90",
-   "?ID@?$DynamicVectorClass@PAVRadarEventClass@@@@UAEHPBQAVRadarEventClass@@@Z": "0063c7f0",
-   "?GetItem@?$VectorClass@PAVRadarEventClass@@@@UBEPAVRadarEventClass@@H@Z": "0063c810",
-   "?Resize@?$VectorClass@PAVRadarEventClass@@@@UAE_NHPBQAVRadarEventClass@@@Z": "0063c860",
-   "?Clear@?$VectorClass@PAVRadarEventClass@@@@UAEXXZ": "0063c910",
-   "?ID@?$VectorClass@PAVRadarEventClass@@@@UAEHABQAVRadarEventClass@@@Z": "0063c940",
-   "?ID@?$VectorClass@PAVRadarEventClass@@@@UAEHPBQAVRadarEventClass@@@Z": "0063c980"
+   "__real@8@3ffeb504f333f9de6800": "007a8eb0"
   },
   "partial_ok": true
  },
@@ -94910,7 +94897,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00654a50",
    "00659240"
