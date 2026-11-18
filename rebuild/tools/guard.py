@@ -72,8 +72,10 @@ def main(unit, dry):
         if not name:
             left.append((sym, 'not demangled')); continue
         pat = re.compile(r'^(?![ \t#/])[^\n;{}]*?(?<![\w:])%s\s*\(' % re.escape(name), re.M)
-        hits = [m for m in pat.finditer(text) if body_end(text, text.find('{', m.start())) > 0 and
-                text.find(';', m.start(), text.find('{', m.start())) < 0]
+        def no_semicolon(m):
+            seg = text[m.start():text.find('{', m.start())]
+            return ';' not in re.sub(r'//[^\n]*', '', seg)
+        hits = [m for m in pat.finditer(text) if body_end(text, text.find('{', m.start())) > 0 and no_semicolon(m)]
         hits = [m for m in hits if not text[:m.start()].rstrip().endswith('#ifdef RA2_NON_MATCHING') and
                 not re.search(r'#ifdef RA2_NON_MATCHING[^\n]*\n$', text[:m.start()])]
         if len(hits) > 1:
