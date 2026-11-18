@@ -119093,5 +119093,2672 @@
    }
   ],
   "note": "RegStruct/set_control_word/LanguageResources/MouseShapes declarations need landed headers; dependent startup/shutdown routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+ },
+ "wonline": {
+  "core": [
+   "0073c040",
+   "007424c0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/wonline.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "pending",
+  "range": [
+   "0073a6f0",
+   "007424c0"
+  ],
+  "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0073a6f0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E7",
+    "main_symbol": "_$E7",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a720",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E10",
+    "main_symbol": "_$E10",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a740",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E13",
+    "main_symbol": "_$E13",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a760",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E16",
+    "main_symbol": "_$E16",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a780",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E19",
+    "main_symbol": "_$E19",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a7a0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E22",
+    "main_symbol": "_$E22",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a7c0",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E25",
+    "main_symbol": "_$E25",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a800",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E28",
+    "main_symbol": "_$E28",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a830",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E31",
+    "main_symbol": "_$E31",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a860",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E34",
+    "main_symbol": "_$E34",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a890",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E37",
+    "main_symbol": "_$E37",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a8a0",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E40",
+    "main_symbol": "_$E40",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a8c0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E43",
+    "main_symbol": "_$E43",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a8e0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "_$E50",
+    "main_symbol": "_$E50",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a900",
+    "body": 6,
+    "padding": 10,
+    "symbol": "_$E48",
+    "main_symbol": "_$E48",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a910",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E55",
+    "main_symbol": "_$E55",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a930",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E53",
+    "main_symbol": "_$E53",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a940",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E60",
+    "main_symbol": "_$E60",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a960",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E58",
+    "main_symbol": "_$E58",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a980",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E65",
+    "main_symbol": "_$E65",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a9a0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E63",
+    "main_symbol": "_$E63",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a9c0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E70",
+    "main_symbol": "_$E70",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073a9e0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E68",
+    "main_symbol": "_$E68",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aa00",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E75",
+    "main_symbol": "_$E75",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aa20",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E73",
+    "main_symbol": "_$E73",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aa40",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E80",
+    "main_symbol": "_$E80",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aa60",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E78",
+    "main_symbol": "_$E78",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aa80",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E85",
+    "main_symbol": "_$E85",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073ab20",
+    "body": 302,
+    "padding": 2,
+    "symbol": "_$E83",
+    "main_symbol": "_$E83",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073ac50",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E90",
+    "main_symbol": "_$E90",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073acf0",
+    "body": 302,
+    "padding": 2,
+    "symbol": "_$E88",
+    "main_symbol": "_$E88",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073ae20",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E95",
+    "main_symbol": "_$E95",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aec0",
+    "body": 302,
+    "padding": 2,
+    "symbol": "_$E93",
+    "main_symbol": "_$E93",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073aff0",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E100",
+    "main_symbol": "_$E100",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b090",
+    "body": 302,
+    "padding": 2,
+    "symbol": "_$E98",
+    "main_symbol": "_$E98",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b1c0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E105",
+    "main_symbol": "_$E105",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b1e0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E103",
+    "main_symbol": "_$E103",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b220",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E110",
+    "main_symbol": "_$E110",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b2c0",
+    "body": 302,
+    "padding": 2,
+    "symbol": "_$E108",
+    "main_symbol": "_$E108",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b3f0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E115",
+    "main_symbol": "_$E115",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b410",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E113",
+    "main_symbol": "_$E113",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b450",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E120",
+    "main_symbol": "_$E120",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b470",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E118",
+    "main_symbol": "_$E118",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b4b0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E125",
+    "main_symbol": "_$E125",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b4d0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E123",
+    "main_symbol": "_$E123",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b510",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E130",
+    "main_symbol": "_$E130",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b530",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E128",
+    "main_symbol": "_$E128",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b570",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E135",
+    "main_symbol": "_$E135",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b590",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E133",
+    "main_symbol": "_$E133",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b5d0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E140",
+    "main_symbol": "_$E140",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b5f0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E138",
+    "main_symbol": "_$E138",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b630",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E145",
+    "main_symbol": "_$E145",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b650",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E143",
+    "main_symbol": "_$E143",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b690",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E150",
+    "main_symbol": "_$E150",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b6b0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E148",
+    "main_symbol": "_$E148",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b6f0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E155",
+    "main_symbol": "_$E155",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b710",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E153",
+    "main_symbol": "_$E153",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b750",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E160",
+    "main_symbol": "_$E160",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b770",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E158",
+    "main_symbol": "_$E158",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b7b0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E165",
+    "main_symbol": "_$E165",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b7d0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E163",
+    "main_symbol": "_$E163",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b810",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E170",
+    "main_symbol": "_$E170",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b830",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E168",
+    "main_symbol": "_$E168",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b870",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E175",
+    "main_symbol": "_$E175",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b890",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E173",
+    "main_symbol": "_$E173",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b8a0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E180",
+    "main_symbol": "_$E180",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b8c0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E178",
+    "main_symbol": "_$E178",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b8d0",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E185",
+    "main_symbol": "_$E185",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073b970",
+    "body": 302,
+    "padding": 2,
+    "symbol": "_$E183",
+    "main_symbol": "_$E183",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073baa0",
+    "body": 148,
+    "padding": 12,
+    "symbol": "_$E190",
+    "main_symbol": "_$E190",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bb40",
+    "body": 311,
+    "padding": 9,
+    "symbol": "_$E188",
+    "main_symbol": "_$E188",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bc80",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E193",
+    "main_symbol": "_$E193",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bca0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E196",
+    "main_symbol": "_$E196",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bcc0",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E201",
+    "main_symbol": "_$E201",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bce0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E199",
+    "main_symbol": "_$E199",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bd20",
+    "body": 29,
+    "padding": 3,
+    "symbol": "_$E206",
+    "main_symbol": "_$E206",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bd40",
+    "body": 62,
+    "padding": 2,
+    "symbol": "_$E204",
+    "main_symbol": "_$E204",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bd80",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E211",
+    "main_symbol": "_$E211",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bda0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E209",
+    "main_symbol": "_$E209",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bdb0",
+    "body": 24,
+    "padding": 8,
+    "symbol": "?unknown_mode_1_or_2_0073bdb0@seed_0073bdb0@@YAIXZ",
+    "main_symbol": "?unknown_mode_1_or_2_0073bdb0@seed_0073bdb0@@YAIXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bdd0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E216",
+    "main_symbol": "_$E216",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bdf0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E214",
+    "main_symbol": "_$E214",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be00",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E221",
+    "main_symbol": "_$E221",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be20",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E219",
+    "main_symbol": "_$E219",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be30",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E226",
+    "main_symbol": "_$E226",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be50",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E224",
+    "main_symbol": "_$E224",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be60",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E231",
+    "main_symbol": "_$E231",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be80",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E229",
+    "main_symbol": "_$E229",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073be90",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E236",
+    "main_symbol": "_$E236",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073beb0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E234",
+    "main_symbol": "_$E234",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bec0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E241",
+    "main_symbol": "_$E241",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bee0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E239",
+    "main_symbol": "_$E239",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bef0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E246",
+    "main_symbol": "_$E246",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bf10",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E244",
+    "main_symbol": "_$E244",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bf20",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E251",
+    "main_symbol": "_$E251",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bf40",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E249",
+    "main_symbol": "_$E249",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bf50",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E256",
+    "main_symbol": "_$E256",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bf70",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E254",
+    "main_symbol": "_$E254",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bf80",
+    "body": 32,
+    "padding": 0,
+    "symbol": "_$E261",
+    "main_symbol": "_$E261",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bfa0",
+    "body": 20,
+    "padding": 12,
+    "symbol": "_$E259",
+    "main_symbol": "_$E259",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bfc0",
+    "body": 37,
+    "padding": 11,
+    "symbol": "_$E266",
+    "main_symbol": "_$E266",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073bff0",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E264",
+    "main_symbol": "_$E264",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c000",
+    "body": 18,
+    "padding": 14,
+    "symbol": "??0SimpleWonlineDialogControl@@QAE@XZ",
+    "main_symbol": "??0SimpleWonlineDialogControl@@QAE@XZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c020",
+    "body": 11,
+    "padding": 5,
+    "symbol": "??1SimpleWonlineDialogControl@@UAE@XZ",
+    "main_symbol": "??1SimpleWonlineDialogControl@@UAE@XZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c030",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?unknown_slot4@SimpleWonlineDialogControl@@UAE_NXZ",
+    "main_symbol": "?unknown_slot4@SimpleWonlineDialogControl@@UAE_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c040",
+    "body": 34,
+    "padding": 14,
+    "symbol": "?Spaces_To_Underscores@@YIXPAD@Z",
+    "main_symbol": "?unknown_spaces_to_underscores_0073c040@seed_0073c040@@YIXI@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c070",
+    "body": 63,
+    "padding": 1,
+    "symbol": "?Is_User_Message_Shown@@YI_NPBUUser@@@Z",
+    "main_symbol": "?Unknown_0073c070@@YI_NPBUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c0b0",
+    "body": 97,
+    "padding": 15,
+    "symbol": "?Is_Text_Shown@@YI_NPBEABVWideWstring@@@Z",
+    "main_symbol": "?unknown_can_send_chat@@YI_NPBUUnknownFlags_0073c0b0@@ABVWideString@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c120",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Wait_Callback_Thunk@@YI_NXZ",
+    "main_symbol": "?Unknown_0073c120@@YA_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c130",
+    "body": 113,
+    "padding": 15,
+    "symbol": "?User_To_IPX_Address@@YI?AVIPXAddressClass@@PBUUser@@@Z",
+    "main_symbol": "?Unknown_0073c130@@YI?AVIPXAddressClass@@PBUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c1b0",
+    "body": 119,
+    "padding": 9,
+    "symbol": "?Set_Lobby_Music@@YIX_N@Z",
+    "main_symbol": "?Unknown_0073c1b0@@YIX_N@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c230",
+    "body": 107,
+    "padding": 5,
+    "symbol": "?DoFindPage@@YIXXZ",
+    "main_symbol": "?Unknown_0073c230@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c2a0",
+    "body": 12,
+    "padding": 4,
+    "symbol": "?Open_Tournament_Page@@YIXXZ",
+    "main_symbol": "?unknown_open_tournament_page@@YAXXZ",
+    "main_source": "src/recovered/wonline/unknown_open_tournament_page.cpp"
+   },
+   {
+    "entry": "0073c2b0",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?Open_Registration_Page@@YIXXZ",
+    "main_symbol": "?Unknown_0073c2b0@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c2e0",
+    "body": 89,
+    "padding": 7,
+    "symbol": "?Player_Name_To_Index@@YIHABVWstring@@@Z",
+    "main_symbol": "?Unknown_0073c2e0@@YIHABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c340",
+    "body": 46,
+    "padding": 2,
+    "symbol": "?Is_Channel_Tournament@@YI_NPBUChannel@@@Z",
+    "main_symbol": "?Unknown_0073c340@@YI_NPBUChannel@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c370",
+    "body": 47,
+    "padding": 1,
+    "symbol": "?Is_Current_Channel_Tournament@@YI_NXZ",
+    "main_symbol": "?Unknown_0073c370@@YA_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c3a0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "?Is_Current_Channel_Flag_8@@YI_NXZ",
+    "main_symbol": "?Unknown_0073c3a0@@YA_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c3c0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Is_Channel_Flag_8@@YI_NPBUChannel@@@Z",
+    "main_symbol": "?Unknown_0073c3c0@@YI_NPBUChannel@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c3e0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Is_Channel_Flag_11@@YI_NPBUChannel@@@Z",
+    "main_symbol": "?Unknown_0073c3e0@@YI_NPBUChannel@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c400",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?Is_Channel_Flag_12@@YI_NPBUChannel@@@Z",
+    "main_symbol": "?Unknown_0073c400@@YI_NPBUChannel@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c420",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E271",
+    "main_symbol": "_$E271",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c440",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E269",
+    "main_symbol": "_$E269",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c450",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E276",
+    "main_symbol": "_$E276",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c470",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E274",
+    "main_symbol": "_$E274",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c480",
+    "body": 253,
+    "padding": 3,
+    "symbol": "?Send_Player_List@@YIXXZ",
+    "main_symbol": "?Unknown_0073c480@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c580",
+    "body": 569,
+    "padding": 7,
+    "symbol": "?ViewHTML@@YIXPBDH@Z",
+    "main_symbol": "?View_HTML_0073c580@@YIXPBDH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073c7c0",
+    "body": 194,
+    "padding": 14,
+    "symbol": "?Read_WOL_Settings@@YIXXZ",
+    "main_symbol": "?Unknown_WOL_Load_Settings_0073C7C0@@YIXXZ",
+    "main_source": "src/recovered/wonline/Unknown_WOL_Load_Settings.cpp"
+   },
+   {
+    "entry": "0073c890",
+    "body": 252,
+    "padding": 4,
+    "symbol": "?Write_WOL_Settings@@YIXXZ",
+    "main_symbol": "?Unknown_WOL_Save_Settings_0073C890@@YIXXZ",
+    "main_source": "src/recovered/wonline/Unknown_WOL_Save_Settings.cpp"
+   },
+   {
+    "entry": "0073c990",
+    "body": 184,
+    "padding": 8,
+    "symbol": "?Apply_WOL_Settings@@YIXXZ",
+    "main_symbol": "?Apply_WOL_Settings_0073c990@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073ca50",
+    "body": 296,
+    "padding": 8,
+    "symbol": "?Send_Chat_Message@@YIHABVWideWstring@@@Z",
+    "main_symbol": "?Unknown_0073ca50@@YIHABVWideString@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073cb80",
+    "body": 296,
+    "padding": 8,
+    "symbol": "?Send_Chat_Action@@YIHABVWideWstring@@@Z",
+    "main_symbol": "?Unknown_0073cb80@@YIHABVWideString@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073ccb0",
+    "body": 797,
+    "padding": 3,
+    "symbol": "?Encode_Game_Options@@YIXPAD@Z",
+    "main_symbol": "?Encode_Game_Options_0073ccb0@@YIXPAD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073cfd0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?GetINIHash@@YIHXZ",
+    "main_symbol": "?Unknown_0073cfd0@@YAIXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073cff0",
+    "body": 114,
+    "padding": 14,
+    "symbol": "?Encode_Channel_ExInfo@@YIXPAD@Z",
+    "main_symbol": "?Format_User_Options_0073cff0@@YIXPAD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073d070",
+    "body": 217,
+    "padding": 7,
+    "symbol": "?Parse_Channel_ExInfo@@YIXPADPAH1111PAVWstring@@@Z",
+    "main_symbol": "?Parse_Channel_Info_0073d070@@YIXPADPAH1111PAVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073d150",
+    "body": 661,
+    "padding": 11,
+    "symbol": "?SetPlayerAccepted@@YIXABVWstring@@H@Z",
+    "main_symbol": "?Unknown_0073d150@@YIXABVWstring@@H@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073d3f0",
+    "body": 350,
+    "padding": 2,
+    "symbol": "?GetPlayerAccepted@@YIHABVWstring@@@Z",
+    "main_symbol": "?Unknown_0073d3f0@@YIHABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073d550",
+    "body": 527,
+    "padding": 1,
+    "symbol": "?Assign_House_And_Color@@YIHABVWstring@@HH@Z",
+    "main_symbol": "?Set_Channel_Player_Options_0073d550@@YIHABVWstring@@HH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073d760",
+    "body": 399,
+    "padding": 1,
+    "symbol": "?Request_Channel_List@@YI_NHE@Z",
+    "main_symbol": "?Request_Channel_List_0073d760@@YI_NHE@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073d8f0",
+    "body": 555,
+    "padding": 5,
+    "symbol": "?Wait_Channel_List@@YI_NXZ",
+    "main_symbol": "?Get_Channel_List_0073d8f0@@YI_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073db20",
+    "body": 507,
+    "padding": 5,
+    "symbol": "?Queue_Channel_List_Request@@YI_NHE_N@Z",
+    "main_symbol": "?Queue_Channel_List_Request_0073db20@@YI_NHE_N@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073dd20",
+    "body": 481,
+    "padding": 15,
+    "symbol": "?Request_Chat_Channel_List@@YI_N_N@Z",
+    "main_symbol": "?Request_Chat_Channel_List_0073dd20@@YI_N_N@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073df10",
+    "body": 492,
+    "padding": 4,
+    "symbol": "?Request_Game_Channel_List@@YI_NE_N@Z",
+    "main_symbol": "?Request_Game_Channel_List_0073df10@@YI_NE_N@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073e8d0",
+    "body": 1455,
+    "padding": 1,
+    "symbol": "?Reset_WOL_Globals@@YIXXZ",
+    "main_symbol": "?Reset_WOL_Globals_0073e8d0@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073ee80",
+    "body": 832,
+    "padding": 0,
+    "symbol": "?Refresh_Lobby_List@@YIXXZ",
+    "main_symbol": "?Refresh_Lobby_List_0073ee80@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073f1c0",
+    "body": 132,
+    "padding": 12,
+    "symbol": "?Get_Locale_Name@@YI?AVWideWstring@@H@Z",
+    "main_symbol": "?Locale_Name_0073f1c0@@YI?AVWideString@@H@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073f250",
+    "body": 758,
+    "padding": 10,
+    "symbol": "?User_Tooltip@@YI?AVWideWstring@@ABUUser@@@Z",
+    "main_symbol": "?User_Tooltip_0073f250@@YI?AVWideString@@ABUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073f550",
+    "body": 157,
+    "padding": 3,
+    "symbol": "?Get_Mission_Description@@YI?AVWideWstring@@ABVWstring@@@Z",
+    "main_symbol": "?Unknown_0073f550@@YI?AVWideString@@ABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073f5f0",
+    "body": 598,
+    "padding": 10,
+    "symbol": "?Game_List_Tooltip@@YI?AVWideWstring@@PAUHWND__@@H@Z",
+    "main_symbol": "?Game_List_Row_Text_0073f5f0@@YI?AVWideString@@PAUHWND__@@H@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073f850",
+    "body": 153,
+    "padding": 7,
+    "symbol": "?User_List_Tooltip@@YI?AVWideWstring@@PAUHWND__@@H@Z",
+    "main_symbol": "?User_List_Row_Text_0073f850@@YI?AVWideString@@PAUHWND__@@H@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073f8f0",
+    "body": 1505,
+    "padding": 15,
+    "symbol": "?Refresh_Game_List@@YIXXZ",
+    "main_symbol": "?Refresh_Game_List_0073f8f0@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0073fee0",
+    "body": 5132,
+    "padding": 4,
+    "symbol": "?Draw_Player_List@@YIXH_N@Z",
+    "main_symbol": "?Unknown_0073FEE0@@YIXH_N@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007412f0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?Redraw_Player_List@@YIXXZ",
+    "main_symbol": "?unknown_call_73fee0_default@@YAXXZ",
+    "main_source": "src/recovered/wonline/unknown_call_default.cpp"
+   },
+   {
+    "entry": "00741300",
+    "body": 976,
+    "padding": 0,
+    "symbol": "?Startup_Chat@@YIHPAUHINSTANCE__@@@Z",
+    "main_symbol": "?Startup_Chat_00741300@@YIHPAX@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007416d0",
+    "body": 113,
+    "padding": 15,
+    "symbol": "?Compare_Users@@YIHPAUUser@@0@Z",
+    "main_symbol": "?Compare_Channel_Users_007416d0@@YIHPBUUser@WOL@@0@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00741750",
+    "body": 1858,
+    "padding": 14,
+    "symbol": "?Handle_User_Leave_00741750@@YIXPAUUser@WOL@@@Z",
+    "main_symbol": "?Handle_User_Leave_00741750@@YIXPAUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline/Handle_User_Leave.cpp"
+   },
+   {
+    "entry": "00741ea0",
+    "body": 471,
+    "padding": 9,
+    "symbol": "?Logout_WOnline@@YIXXZ",
+    "main_symbol": "?Logout_Wonline_00741ea0@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00742080",
+    "body": 496,
+    "padding": 0,
+    "symbol": "?Shutdown_Chat@@YIXXZ",
+    "main_symbol": "?Shutdown_Wonline_00742080@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00742270",
+    "body": 278,
+    "padding": 10,
+    "symbol": "?Get_WDT_State_Silent@@YI_NXZ",
+    "main_symbol": "?Unknown_00742270@@YI_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00742390",
+    "body": 300,
+    "padding": 4,
+    "symbol": "?Init_Wonline@@YIHXZ",
+    "main_symbol": "?Unknown_00742390@@YIHXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   }
+  ],
+  "references": {},
+  "holder": "codex2",
+  "partial_ok": true,
+  "parked_rows": [
+   {
+    "entry": "0073a6f0",
+    "symbol": "_$E7",
+    "body": 40,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a720",
+    "symbol": "_$E10",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a740",
+    "symbol": "_$E13",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a760",
+    "symbol": "_$E16",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a780",
+    "symbol": "_$E19",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a7a0",
+    "symbol": "_$E22",
+    "body": 19,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a7c0",
+    "symbol": "_$E25",
+    "body": 49,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a800",
+    "symbol": "_$E28",
+    "body": 33,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a830",
+    "symbol": "_$E31",
+    "body": 44,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a860",
+    "symbol": "_$E34",
+    "body": 39,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a890",
+    "symbol": "_$E37",
+    "body": 15,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a8a0",
+    "symbol": "_$E40",
+    "body": 18,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a8c0",
+    "symbol": "_$E43",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a8e0",
+    "symbol": "_$E50",
+    "body": 20,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a900",
+    "symbol": "_$E48",
+    "body": 6,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a910",
+    "symbol": "_$E55",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a930",
+    "symbol": "_$E53",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a940",
+    "symbol": "_$E60",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a960",
+    "symbol": "_$E58",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a980",
+    "symbol": "_$E65",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a9a0",
+    "symbol": "_$E63",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a9c0",
+    "symbol": "_$E70",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073a9e0",
+    "symbol": "_$E68",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aa00",
+    "symbol": "_$E75",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aa20",
+    "symbol": "_$E73",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aa40",
+    "symbol": "_$E80",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aa60",
+    "symbol": "_$E78",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aa80",
+    "symbol": "_$E85",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073ab20",
+    "symbol": "_$E83",
+    "body": 302,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073ac50",
+    "symbol": "_$E90",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073acf0",
+    "symbol": "_$E88",
+    "body": 302,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073ae20",
+    "symbol": "_$E95",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aec0",
+    "symbol": "_$E93",
+    "body": 302,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073aff0",
+    "symbol": "_$E100",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b090",
+    "symbol": "_$E98",
+    "body": 302,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b1c0",
+    "symbol": "_$E105",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b1e0",
+    "symbol": "_$E103",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b220",
+    "symbol": "_$E110",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b2c0",
+    "symbol": "_$E108",
+    "body": 302,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b3f0",
+    "symbol": "_$E115",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b410",
+    "symbol": "_$E113",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b450",
+    "symbol": "_$E120",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b470",
+    "symbol": "_$E118",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b4b0",
+    "symbol": "_$E125",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b4d0",
+    "symbol": "_$E123",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b510",
+    "symbol": "_$E130",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b530",
+    "symbol": "_$E128",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b570",
+    "symbol": "_$E135",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b590",
+    "symbol": "_$E133",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b5d0",
+    "symbol": "_$E140",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b5f0",
+    "symbol": "_$E138",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b630",
+    "symbol": "_$E145",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b650",
+    "symbol": "_$E143",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b690",
+    "symbol": "_$E150",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b6b0",
+    "symbol": "_$E148",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b6f0",
+    "symbol": "_$E155",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b710",
+    "symbol": "_$E153",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b750",
+    "symbol": "_$E160",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b770",
+    "symbol": "_$E158",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b7b0",
+    "symbol": "_$E165",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b7d0",
+    "symbol": "_$E163",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b810",
+    "symbol": "_$E170",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b830",
+    "symbol": "_$E168",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b870",
+    "symbol": "_$E175",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b890",
+    "symbol": "_$E173",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b8a0",
+    "symbol": "_$E180",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b8c0",
+    "symbol": "_$E178",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b8d0",
+    "symbol": "_$E185",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073b970",
+    "symbol": "_$E183",
+    "body": 302,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073baa0",
+    "symbol": "_$E190",
+    "body": 148,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bb40",
+    "symbol": "_$E188",
+    "body": 311,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bc80",
+    "symbol": "_$E193",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bca0",
+    "symbol": "_$E196",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bcc0",
+    "symbol": "_$E201",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bce0",
+    "symbol": "_$E199",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bd20",
+    "symbol": "_$E206",
+    "body": 29,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bd40",
+    "symbol": "_$E204",
+    "body": 62,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bd80",
+    "symbol": "_$E211",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bda0",
+    "symbol": "_$E209",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bdb0",
+    "symbol": "?unknown_mode_1_or_2_0073bdb0@seed_0073bdb0@@YAIXZ",
+    "body": 24,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bdd0",
+    "symbol": "_$E216",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bdf0",
+    "symbol": "_$E214",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be00",
+    "symbol": "_$E221",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be20",
+    "symbol": "_$E219",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be30",
+    "symbol": "_$E226",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be50",
+    "symbol": "_$E224",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be60",
+    "symbol": "_$E231",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be80",
+    "symbol": "_$E229",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073be90",
+    "symbol": "_$E236",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073beb0",
+    "symbol": "_$E234",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bec0",
+    "symbol": "_$E241",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bee0",
+    "symbol": "_$E239",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bef0",
+    "symbol": "_$E246",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bf10",
+    "symbol": "_$E244",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bf20",
+    "symbol": "_$E251",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bf40",
+    "symbol": "_$E249",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bf50",
+    "symbol": "_$E256",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bf70",
+    "symbol": "_$E254",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bf80",
+    "symbol": "_$E261",
+    "body": 32,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bfa0",
+    "symbol": "_$E259",
+    "body": 20,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bfc0",
+    "symbol": "_$E266",
+    "body": 37,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073bff0",
+    "symbol": "_$E264",
+    "body": 1,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c000",
+    "symbol": "??0SimpleWonlineDialogControl@@QAE@XZ",
+    "body": 18,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c020",
+    "symbol": "??1SimpleWonlineDialogControl@@UAE@XZ",
+    "body": 11,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c030",
+    "symbol": "?unknown_slot4@SimpleWonlineDialogControl@@UAE_NXZ",
+    "body": 5,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c070",
+    "symbol": "?Is_User_Message_Shown@@YI_NPBUUser@@@Z",
+    "body": 63,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c0b0",
+    "symbol": "?Is_Text_Shown@@YI_NPBEABVWideWstring@@@Z",
+    "body": 97,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c230",
+    "symbol": "?DoFindPage@@YIXXZ",
+    "body": 107,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c2b0",
+    "symbol": "?Open_Registration_Page@@YIXXZ",
+    "body": 48,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c2e0",
+    "symbol": "?Player_Name_To_Index@@YIHABVWstring@@@Z",
+    "body": 89,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c340",
+    "symbol": "?Is_Channel_Tournament@@YI_NPBUChannel@@@Z",
+    "body": 46,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c370",
+    "symbol": "?Is_Current_Channel_Tournament@@YI_NXZ",
+    "body": 47,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c3a0",
+    "symbol": "?Is_Current_Channel_Flag_8@@YI_NXZ",
+    "body": 23,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c3c0",
+    "symbol": "?Is_Channel_Flag_8@@YI_NPBUChannel@@@Z",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c420",
+    "symbol": "_$E271",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c440",
+    "symbol": "_$E269",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c450",
+    "symbol": "_$E276",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c470",
+    "symbol": "_$E274",
+    "body": 10,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c480",
+    "symbol": "?Send_Player_List@@YIXXZ",
+    "body": 253,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c7c0",
+    "symbol": "?Read_WOL_Settings@@YIXXZ",
+    "body": 194,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c890",
+    "symbol": "?Write_WOL_Settings@@YIXXZ",
+    "body": 252,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073c990",
+    "symbol": "?Apply_WOL_Settings@@YIXXZ",
+    "body": 184,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073ca50",
+    "symbol": "?Send_Chat_Message@@YIHABVWideWstring@@@Z",
+    "body": 296,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073cb80",
+    "symbol": "?Send_Chat_Action@@YIHABVWideWstring@@@Z",
+    "body": 296,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073ccb0",
+    "symbol": "?Encode_Game_Options@@YIXPAD@Z",
+    "body": 797,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073cfd0",
+    "symbol": "?GetINIHash@@YIHXZ",
+    "body": 22,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073cff0",
+    "symbol": "?Encode_Channel_ExInfo@@YIXPAD@Z",
+    "body": 114,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073d150",
+    "symbol": "?SetPlayerAccepted@@YIXABVWstring@@H@Z",
+    "body": 661,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073d3f0",
+    "symbol": "?GetPlayerAccepted@@YIHABVWstring@@@Z",
+    "body": 350,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073d550",
+    "symbol": "?Assign_House_And_Color@@YIHABVWstring@@HH@Z",
+    "body": 527,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073d760",
+    "symbol": "?Request_Channel_List@@YI_NHE@Z",
+    "body": 399,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073d8f0",
+    "symbol": "?Wait_Channel_List@@YI_NXZ",
+    "body": 555,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073db20",
+    "symbol": "?Queue_Channel_List_Request@@YI_NHE_N@Z",
+    "body": 507,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073dd20",
+    "symbol": "?Request_Chat_Channel_List@@YI_N_N@Z",
+    "body": 481,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073df10",
+    "symbol": "?Request_Game_Channel_List@@YI_NE_N@Z",
+    "body": 492,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073e8d0",
+    "symbol": "?Reset_WOL_Globals@@YIXXZ",
+    "body": 1455,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073ee80",
+    "symbol": "?Refresh_Lobby_List@@YIXXZ",
+    "body": 832,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073f250",
+    "symbol": "?User_Tooltip@@YI?AVWideWstring@@ABUUser@@@Z",
+    "body": 758,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073f5f0",
+    "symbol": "?Game_List_Tooltip@@YI?AVWideWstring@@PAUHWND__@@H@Z",
+    "body": 598,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073f850",
+    "symbol": "?User_List_Tooltip@@YI?AVWideWstring@@PAUHWND__@@H@Z",
+    "body": 153,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073f8f0",
+    "symbol": "?Refresh_Game_List@@YIXXZ",
+    "body": 1505,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "0073fee0",
+    "symbol": "?Draw_Player_List@@YIXH_N@Z",
+    "body": 5132,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "007412f0",
+    "symbol": "?Redraw_Player_List@@YIXXZ",
+    "body": 9,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00741300",
+    "symbol": "?Startup_Chat@@YIHPAUHINSTANCE__@@@Z",
+    "body": 976,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00741750",
+    "symbol": "?Handle_User_Leave_00741750@@YIXPAUUser@WOL@@@Z",
+    "body": 1858,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00741ea0",
+    "symbol": "?Logout_WOnline@@YIXXZ",
+    "body": 471,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00742080",
+    "symbol": "?Shutdown_Chat@@YIXXZ",
+    "body": 496,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00742270",
+    "symbol": "?Get_WDT_State_Silent@@YI_NXZ",
+    "body": 278,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   },
+   {
+    "entry": "00742390",
+    "symbol": "?Init_Wonline@@YIHXZ",
+    "body": 300,
+    "best_differing": null,
+    "class": "a",
+    "text_source": "mischa85",
+    "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
+   }
+  ],
+  "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged."
  }
 }
