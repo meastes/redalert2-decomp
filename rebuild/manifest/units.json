@@ -6937,7 +6937,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005abbd0",
    "005abeb0"
@@ -6971,7 +6971,7 @@
     "entry": "005abbf0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E5",
+    "symbol": "_$E29",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6979,7 +6979,7 @@
     "entry": "005abc20",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E8",
+    "symbol": "_$E32",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6987,7 +6987,7 @@
     "entry": "005abc40",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E11",
+    "symbol": "_$E35",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -6995,7 +6995,7 @@
     "entry": "005abc60",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E14",
+    "symbol": "_$E38",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7003,7 +7003,7 @@
     "entry": "005abc80",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E17",
+    "symbol": "_$E41",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7011,7 +7011,7 @@
     "entry": "005abca0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E20",
+    "symbol": "_$E44",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7019,7 +7019,7 @@
     "entry": "005abcc0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E23",
+    "symbol": "_$E47",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7027,7 +7027,7 @@
     "entry": "005abd00",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E26",
+    "symbol": "_$E50",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7035,7 +7035,7 @@
     "entry": "005abd30",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E29",
+    "symbol": "_$E53",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7043,7 +7043,7 @@
     "entry": "005abd60",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E32",
+    "symbol": "_$E56",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7051,7 +7051,7 @@
     "entry": "005abd90",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E35",
+    "symbol": "_$E59",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7059,7 +7059,7 @@
     "entry": "005abda0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E38",
+    "symbol": "_$E62",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7094,54 +7094,21 @@
     "symbol": "??0MultiplayerSiegeAttackerTeam@@QAE@XZ",
     "main_symbol": "??0MultiplayerSiegeAttackerTeam@@QAE@XZ",
     "main_source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/Constructor.cpp"
-   },
-   {
-    "entry": "005abeb0",
-    "body": 11,
-    "padding": 5,
-    "symbol": "??1MultiplayerSiegeAttackerTeam@@UAE@XZ",
-    "main_symbol": "?MultiplayerSiegeAttackerTeam_Destructor_005abeb0@seed_005abeb0@@YIXPAI@Z",
-    "main_source": "src/recovered/mpsiegeteam.cpp"
-   },
-   {
-    "entry": "005abec0",
-    "body": 36,
-    "padding": 12,
-    "symbol": "??_GMultiplayerSiegeDefenderTeam@@UAEPAXI@Z",
-    "main_symbol": "?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z",
-    "main_source": "src/recovered/mpsiegeteam.cpp"
-   },
-   {
-    "entry": "005abef0",
-    "body": 36,
-    "padding": 12,
-    "symbol": "??_GMultiplayerSiegeAttackerTeam@@UAEPAXI@Z",
-    "main_symbol": "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z",
-    "main_source": "src/recovered/mpsiegeteam.cpp"
    }
   ],
   "references": {
    "_LEPTONS_PER_PIXEL": "00a71770",
    "_LEVEL_LEPTON_H": "00a71778",
    "_PIXELS_PER_LEPTON": "00a71760",
-   "_RECT_NONE": "00a71710",
-   "_BRIDGE_LEPTON_HEIGHT": "00a71768",
-   "_CELL_DIAG_SLOPE_ANGLE": "00a71750",
-   "_CELL_LEPTON_DIAG": "00a71728",
-   "_CELL_NONE": "00a71720",
-   "_CELL_SLOPE_ANGLE": "00a71738",
-   "_COORD_NONE": "00a71740",
-   "_ISO_TILE_SIZE": "007a6c40",
-   "_ONE_RAD": "007a6c48",
-   "_RAD_45": "00a71758",
-   "_RAD_60": "00a71730",
-   "_RAD_90": "00a71708"
+   "_RECT_NONE": "00a71710"
   },
   "partial_ok": true,
   "build_refused": {
    "source_sha256": "993b8622b12cf04f1d80aa7b6441ba3e91fe131ad18434d54c88f2388163b6e9",
    "reason": "Unsupported allocatable data section .rdata #47 in accepted.obj (['.rdata', '??_7MultiplayerSiegeDefenderTeam@@6B@']): +04 ?IsTeamIncluded@MultiplayerTeam@@UAE_NH@Z bound 005b9b60, original 005abe20"
-  }
+  },
+  "held_reason": "binding",
+  "held_note": "whole-file build refused: Unsupported allocatable data section .rdata #47 in accepted.obj (['.rdata', '??_7MultiplayerSiegeDef"
  },
  "multiplayerteam": {
   "core": [
@@ -7614,7 +7581,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b4690",
    "004b4970"
@@ -7767,9 +7734,7 @@
    "_RAD_45": "008559a8",
    "_RAD_60": "00855980",
    "_RAD_90": "00855948"
-  },
-  "held_reason": "header",
-  "held_note": "emits a RECT_NONE initializer the original lacks: rect.h reaches it only through objtype.h > _voxel.h > stbuffer.h; splitting TRect from RECT_NONE (stbuffer.h without rect.h) frees emember, psystype and ptype but flips Reposition_Sidebar (4 bytes), so not landed"
+  }
  },
  "wdthistory": {
   "core": [
@@ -27257,7 +27222,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00620430",
    "00620ea0"
@@ -27508,9 +27473,7 @@
    "?Fetch_Object_Size@ParticleSystemTypeClass@@UBEHXZ": "00620e80",
    "?Compute_CRC@ParticleSystemTypeClass@@UBEXAAVCRCEngine@@@Z": "00620c60",
    "?Read_INI@ParticleSystemTypeClass@@UAE_NABVCCINIClass@@@Z": "00620830"
-  },
-  "held_reason": "header",
-  "held_note": "as emember: stray RECT_NONE initializer through stbuffer.h > rect.h"
+  }
  },
  "suprtype": {
   "core": [
@@ -28476,10 +28439,17 @@
    "_PIXELS_PER_LEPTON": "00a71000",
    "_RAD_45": "00a70ff8",
    "_RAD_60": "00a70fd0",
-   "_RAD_90": "00a70fa8"
+   "_RAD_90": "00a70fa8",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71008",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a70ff0",
+   "_CELL_NONE": "00a70fc0",
+   "_CELL_SLOPE_ANGLE": "00a70fd8",
+   "_COORD_NONE": "00a70fe0",
+   "_LEVEL_LEPTON_H": "00a71018",
+   "_RECT_NONE": "00a70fb0"
   },
   "held_reason": "header",
-  "held_note": "emits the geoconst2 statics (CELL_SLOPE_ANGLE and the rest after LEVEL_LEPTON_H) that the original object lacks"
+  "held_note": "geoconst2 now after geoconst1 and rect.h in place of geozero.h: every row exact; two empty initializers (a ret each, _$E41/_$E44, after COORD_NONE) the original lacks, from a header not yet found"
  },
  "tagtype": {
   "core": [
@@ -37755,7 +37725,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00620f50",
    "00621fa0"
@@ -38041,9 +38011,7 @@
    "?Read_INI@ParticleTypeClass@@UAE_NABVCCINIClass@@@Z": "00621490",
    "?Create_And_Place@ParticleTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "00621e60",
    "?Create_One_Of@ParticleTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": "00621e70"
-  },
-  "held_reason": "header",
-  "held_note": "as emember: stray RECT_NONE initializer through stbuffer.h > rect.h"
+  }
  },
  "wsproto": {
   "core": [
@@ -43371,7 +43339,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "0059ede0",
    "0059ffe0"
@@ -43670,22 +43638,11 @@
    "_RAD_60": "00a70f48",
    "_RAD_90": "00a70f20",
    "_RECT_NONE": "00a70f28",
-   "_$S209": "00a70f18",
-   "?One_Time@MouseClass@@UAEXXZ": "0059f4f0",
-   "?Init_Clear@MouseClass@@UAEXXZ": "0059f510",
-   "?AI@MouseClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": "0059f390",
-   "?Set_Default_Mouse@MouseClass@@UAEXW4MouseType@@_N@Z": "0059f060",
-   "?Override_Mouse_Shape@MouseClass@@UAE_NW4MouseType@@_N@Z": "0059f250",
-   "?Revert_Mouse_Shape@MouseClass@@UAEXXZ": "0059f080",
-   "?Mouse_Small@MouseClass@@UAEX_N@Z": "0059f090",
-   "?Load@MouseClass@@UAEJPAUIStream@@@Z": "0059f530",
-   "?Save@MouseClass@@UAEJPAUIStream@@@Z": "0059fc80",
-   "??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ": "00401bd0"
+   "_$S209": "00a70f18"
   },
   "partial_ok": true,
-  "kept_copies": {
-   "??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ": "kept copy: 931 byte-identical copies in the image (first 00401bd0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first"
-  }
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: emitted functions with no row or binding: ??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ"
  },
  "worlddom": {
   "core": [
@@ -46000,7 +45957,7 @@
     "entry": "005a0d40",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E143",
+    "symbol": "_$E149",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/movies.cpp"
    },
@@ -46008,7 +45965,7 @@
     "entry": "005a0d80",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E141",
+    "symbol": "_$E147",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/movies.cpp"
    },
@@ -46508,10 +46465,18 @@
    "?SeekToFrame@BinkMovieHandle@@UAEXH@Z": "005a1b40",
    "?InitSubtitles@BinkMovieHandle@@UAEXP6IXPAX@Z@Z": "005a1b30",
    "?Timing@BinkMovieHandle@@UAEHXZ": "005a1b50",
-   "?Blit@BinkMovieHandle@@UAEXXZ": "005a1b60"
+   "?Blit@BinkMovieHandle@@UAEXXZ": "005a1b60",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71098",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71080",
+   "_CELL_NONE": "00a71038",
+   "_CELL_SLOPE_ANGLE": "00a71068",
+   "_COORD_NONE": "00a71070",
+   "_LEVEL_LEPTON_H": "00a710a8",
+   "_RECT_NONE": "00a71028",
+   "_$E147": "005a0d80"
   },
   "held_reason": "header",
-  "held_note": "as movie: stray geoconst2 statics"
+  "held_note": "as movie (geoconst2 moved; still geozero.h): every row exact; empty _$E41/_$E44 and a stray RECT_NONE _$E47; rect.h in place of geozero.h loses the Movies vector initializer row"
  },
  "weapon": {
   "core": [
@@ -47886,7 +47851,7 @@
     "entry": "0071c510",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E77",
+    "symbol": "_$E83",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -47894,7 +47859,7 @@
     "entry": "0071c550",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E75",
+    "symbol": "_$E81",
     "main_symbol": "_$E46",
     "main_source": "src/recovered/vqa.cpp"
    },
@@ -50100,7 +50065,7 @@
     "entry": "00509b00",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E50",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/infatype.cpp"
    },
@@ -51616,7 +51581,7 @@
     "entry": "00713790",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E134",
+    "symbol": "_$E140",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/voc.cpp"
    },
@@ -51624,7 +51589,7 @@
     "entry": "007137d0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E132",
+    "symbol": "_$E138",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/voc.cpp"
    },
@@ -51953,11 +51918,19 @@
    "?Resize@?$VectorClass@PAVVocClass@@@@UAE_NHPBQAVVocClass@@@Z": "00714dd0",
    "?Clear@?$VectorClass@PAVVocClass@@@@UAEXXZ": "00714e80",
    "?ID@?$VectorClass@PAVVocClass@@@@UAEHABQAVVocClass@@@Z": "00714eb0",
-   "?ID@?$VectorClass@PAVVocClass@@@@UAEHPBQAVVocClass@@@Z": "00714ef0"
+   "?ID@?$VectorClass@PAVVocClass@@@@UAEHPBQAVVocClass@@@Z": "00714ef0",
+   "_BRIDGE_LEPTON_HEIGHT": "00ad0830",
+   "_CELL_DIAG_SLOPE_ANGLE": "00ad0800",
+   "_CELL_NONE": "00ad07c0",
+   "_CELL_SLOPE_ANGLE": "00ad07e8",
+   "_COORD_NONE": "00ad07f0",
+   "_LEVEL_LEPTON_H": "00ad0840",
+   "_RECT_NONE": "00ad07b0",
+   "_$E138": "007137d0"
   },
   "partial_ok": true,
   "held_reason": "header",
-  "held_note": "as movie: stray geoconst2 statics"
+  "held_note": "as movies: empty _$E47/_$E50 and a stray RECT_NONE _$E55 (rect.h for geozero.h loses a row)"
  },
  "serialed": {
   "core": [
@@ -55598,7 +55571,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "0051ef10",
    "00520fa0"
@@ -56058,19 +56031,10 @@
    "_RAD_90": "00a51870",
    "_RECT_NONE": "00a51898",
    "_$S191": "00a51869",
-   "_$S197": "00a51868",
-   "??8?$VectorClass@PAVAnimClass@@@@UBE_NABV0@@Z": "00520ca0",
-   "?Resize@?$DynamicVectorClass@PAVAnimClass@@@@UAE_NHPBQAVAnimClass@@@Z": "00520e20",
-   "?Clear@?$DynamicVectorClass@PAVAnimClass@@@@UAEXXZ": "00520c40",
-   "?ID@?$DynamicVectorClass@PAVAnimClass@@@@UAEHABQAVAnimClass@@@Z": "00520ed0",
-   "?ID@?$DynamicVectorClass@PAVAnimClass@@@@UAEHPBQAVAnimClass@@@Z": "00520c70",
-   "?GetItem@?$VectorClass@PAVAnimClass@@@@UBEPAVAnimClass@@H@Z": "00520c90",
-   "?Resize@?$VectorClass@PAVAnimClass@@@@UAE_NHPBQAVAnimClass@@@Z": "00520ce0",
-   "?Clear@?$VectorClass@PAVAnimClass@@@@UAEXXZ": "00520d90",
-   "?ID@?$VectorClass@PAVAnimClass@@@@UAEHABQAVAnimClass@@@Z": "00520dc0",
-   "?ID@?$VectorClass@PAVAnimClass@@@@UAEHPBQAVAnimClass@@@Z": "00520e00"
+   "_$S197": "00a51868"
   },
-  "partial_ok": true
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: initializers not exact rows: _$E187"
  },
  "convert": {
   "core": [
@@ -59984,7 +59948,7 @@
     "entry": "005d5730",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E47",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/objtype.cpp"
    },
@@ -71661,7 +71625,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E284",
+    "symbol": "_$E282",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -71977,7 +71941,7 @@
     "entry": "004386d0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E57",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/building.cpp"
    },
@@ -84313,7 +84277,7 @@
     "entry": "00454ec0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E57",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/builtype.cpp"
    },
@@ -105690,7 +105654,7 @@
     "entry": "00606100",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E47",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/parasite.cpp"
    },
