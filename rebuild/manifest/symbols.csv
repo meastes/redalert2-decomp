@@ -3002,6 +3002,8 @@ symbol,address,evidence
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
 ?g_InstalledLadderSKU@@3HA,0x00B2A7F0,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
 ?g_JoinLobbyNow@@3HA,0x00B2ABF0,inferred: wonline rows 00741750 differ only at its sites
+?g_LadderAddress@@3PADA,0x00B29018,inferred: wonline rows 00753110 00753110 differ only at its sites
+?g_LadderPort@@3HA,0x00B2A8AC,inferred: wonline rows 00753110 differ only at its sites
 ?g_LadderPos@@3HA,0x00B29CE8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_LastChannelLocaleRequestTime@@3IA,0x00B28FF4,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_LastChatListTime@@3HA,0x00B2ABD0,inferred: wonline rows 0073e8d0 differ only at its sites

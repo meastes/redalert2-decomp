@@ -7791,3 +7791,562 @@ DWORD __fastcall Wait_Wonline_Events(int seconds, DWORD count) // RA2: 0x007528C
 	ResetEvent(g_WaitEventHandles[event]); // RA2: as above
 	return(event);
 }
+
+namespace OwnerDraw { void __fastcall Set_Control_Image(HWND control, Surface * image); } // RA2: 0x005E1F30, defined in ownrdraw.cpp
+int __fastcall Clear_ComboBox(HWND combo); // RA2: 0x006007F0, defined in ownrdraw.cpp
+
+LRESULT CALLBACK Wonline_Mode_Menu_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00752950, the dialog proc of the menu of online session kinds (0x11C) when the profiles are not kept per persona
+{
+	if (message == WM_INITDIALOG && lparam) { // RA2: the control comes with the dialog's creation data
+		SetWindowLongA(window, 8, *(long *)(lparam + 4)); // RA2: as above
+	}
+	long result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) {
+		return(result);
+	}
+	OwnerDraw::DialogControl * control = (OwnerDraw::DialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(1);
+	case WM_ERASEBKGND:
+		return(1);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(1);
+	case WM_COMMAND:
+		switch (wparam & 0xFFFF) {
+		case 0x6E0: // RA2: the session kinds the buttons pick
+			Online_Session_State = 1; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E0); // RA2: as above
+			return(0);
+		case 0x6E1:
+			Online_Session_State = 3; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E1); // RA2: as above
+			return(0);
+		case 0x6E2:
+			Online_Session_State = 4; // RA2: as above
+			Online_Session_Return = 0; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E2); // RA2: as above
+			return(0);
+		case 0x6E3:
+			Online_Session_State = 2; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E3); // RA2: as above
+			return(0);
+		case 0x686: // RA2: back
+			Online_Session_State = 0; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x686); // RA2: as above
+			break;
+		}
+		break;
+	case 0x497: { // RA2: the dialog is subclassed: the legend's pictures
+		HWND image_control = GetDlgItem(window, 0x746); // RA2: as above
+		Surface * image = SurfaceCache.GetSurface("gt18.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x747); // RA2: as above
+		image = SurfaceCache.GetSurface("woltrny.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x748); // RA2: as above
+		image = SurfaceCache.GetSurface("wolclan.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x749); // RA2: as above
+		image = SurfaceCache.GetSurface("wolreslk.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x74A); // RA2: as above
+		image = SurfaceCache.GetSurface("wolob.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x752); // RA2: as above
+		image = SurfaceCache.GetSurface("wolpriv.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x75C); // RA2: as above
+		image = SurfaceCache.GetSurface("pingg.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x75D); // RA2: as above
+		image = SurfaceCache.GetSurface("pingy.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x75E); // RA2: as above
+		image = SurfaceCache.GetSurface("pingr.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		break;
+	}
+	}
+	return(0);
+}
+
+LRESULT CALLBACK Wonline_Profile_Mode_Menu_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00752CF0, the dialog proc of the menu of online session kinds with the persona's profile (0x10E)
+{
+	if (message == WM_INITDIALOG && lparam) { // RA2: the control comes with the dialog's creation data
+		SetWindowLongA(window, 8, *(long *)(lparam + 4)); // RA2: as above
+	}
+	long result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) {
+		return(result);
+	}
+	OwnerDraw::DialogControl * control = (OwnerDraw::DialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(1);
+	case WM_ERASEBKGND:
+		return(1);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(1);
+	case WM_COMMAND:
+		switch (wparam & 0xFFFF) {
+		case 0x6E0: // RA2: the session kinds the buttons pick
+			Online_Session_State = 1; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E0); // RA2: as above
+			return(0);
+		case 0x6E1:
+			Online_Session_State = 3; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E1); // RA2: as above
+			return(0);
+		case 0x6E2:
+			Online_Session_State = 4; // RA2: as above
+			Online_Session_Return = 0; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E2); // RA2: as above
+			return(0);
+		case 0x6E3:
+			Online_Session_State = 2; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E3); // RA2: as above
+			return(0);
+		case 0x6E4:
+			Online_Session_State = 5; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x6E4); // RA2: as above
+			return(0);
+		case 0x686: // RA2: back
+			Online_Session_State = 0; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x686); // RA2: as above
+			break;
+		}
+		break;
+	case 0x497: { // RA2: the dialog is subclassed: the legend's pictures
+		if (g_NickName.length() > 0) { // RA2: the persona's profile fills the dialog
+			rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+			if (profile.Get()) {
+				profile->PopulateDialog(window, &g_NickName, true); // RA2: as above
+			}
+		}
+		HWND image_control = GetDlgItem(window, 0x746); // RA2: as above
+		Surface * image = SurfaceCache.GetSurface("gt18.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x747); // RA2: as above
+		image = SurfaceCache.GetSurface("woltrny.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x748); // RA2: as above
+		image = SurfaceCache.GetSurface("wolclan.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x749); // RA2: as above
+		image = SurfaceCache.GetSurface("wolreslk.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x74A); // RA2: as above
+		image = SurfaceCache.GetSurface("wolob.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x752); // RA2: as above
+		image = SurfaceCache.GetSurface("wolpriv.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x75C); // RA2: as above
+		image = SurfaceCache.GetSurface("pingg.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x75D); // RA2: as above
+		image = SurfaceCache.GetSurface("pingy.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		image_control = GetDlgItem(window, 0x75E); // RA2: as above
+		image = SurfaceCache.GetSurface("pingr.pcx", NULL); // RA2: as above
+		if (image_control && image) {
+			OwnerDraw::Set_Control_Image(image_control, image); // RA2: as above
+		}
+		break;
+	}
+	}
+	return(0);
+}
+
+int Run_Wonline_Selection_Dialog(void) // RA2: 0x00753110, runs the menu of online session kinds (0x10E with the persona's profile, else 0x11C); true when a kind was chosen
+{
+	WOLOptionsClass options; // RA2: as above
+	options.Load(); // RA2: as above
+	Darken_Surface(NULL, true); // RA2: as above
+	if (g_pNetUtil && strlen(g_LadderAddress) && g_NickName.length() > 0) { // RA2: as above
+		g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, g_NickName.get(), g_GameSKU & 0xFFFF00, -1, 0, 0); // RA2: virtual 0x14
+	}
+	if (options.Is_Bit1_Clear()) { // RA2: as above
+		SimpleWonlineDialogControl control; // RA2: as above
+		OwnerDraw::Controlled_Dialog(0x10E, (DLGPROC)Wonline_Profile_Mode_Menu_Dialog_Proc, &control); // RA2: as above
+		return(Online_Session_State != 0);
+	}
+	SimpleWonlineDialogControl control; // RA2: as above
+	OwnerDraw::Controlled_Dialog(0x11C, (DLGPROC)Wonline_Mode_Menu_Dialog_Proc, &control); // RA2: as above
+	return(Online_Session_State != 0);
+}
+
+void Fill_Locale_Combo(HWND combo) // RA2: 0x00753240, fills the country box of the login dialog with the chat server's locales (the first two at the top) and selects the persona's
+{
+	Clear_ComboBox(combo); // RA2: as above
+	int count = 0; // RA2: as above
+	g_pChat->GetLocaleCount(&count); // RA2: as above
+	WOLOptionsClass options; // RA2: as above
+	options.Load(); // RA2: as above
+	rc_ptr<PlayerProfile> profile; // RA2: as above
+	if (options.Is_Bit1_Clear()) { // RA2: as above
+		profile = PlayerProfile::Load(g_NickName); // RA2: the persona's own profile
+	} else {
+		profile = g_PlayerProfile.Get(); // RA2: the profile of Reset_WOL_Globals
+	}
+	if (count > 0) { // RA2: as above
+		for (int locale = count - 1; locale >= 0; --locale) { // RA2: as above
+			WideWstring name = Get_Locale_Name(locale); // RA2: as above
+			int item; // RA2: as above
+			if (locale < 2) {
+				item = SendMessageA(combo, 0x4C1, 0, (LPARAM)name.get()); // RA2: as above
+			} else {
+				item = SendMessageA(combo, 0x4C2, 0, (LPARAM)name.get()); // RA2: as above
+			}
+			SendMessageA(combo, CB_SETITEMDATA, item, locale); // RA2: as above
+			if (profile.Get() && locale == profile->Locale) { // RA2: as above
+				SendMessageA(combo, CB_SETCURSEL, item, 0); // RA2: as above
+			}
+		}
+	}
+}
+
+LRESULT __fastcall Get_Combo_Item_Wide_Text(HWND combo, WPARAM index, WideWstring & text); // RA2: 0x00600FD0, the wide text of a combo box item, defined in ownrdraw.cpp
+
+LRESULT CALLBACK Wonline_Profile_Login_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00753370, below (not exact yet)
+
+#ifdef RA2_NON_MATCHING // not exact: 130 bytes differ (main's text): the stack slots of the temporary Wstrings in the forget-persona (0x6EB) and auto-login (0x6FF) commands lie 4 to 8 bytes lower, and the frame is 4 bytes smaller; the original builds the empty name for PopulateDialog (which takes a pointer) before pushing the arguments, which a named local in the branch gives but in other slots
+LRESULT CALLBACK Wonline_Profile_Login_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00753370, the dialog proc of the persona dialog (0x114): picks one of the stored personas and keeps its profile (server, country, side, color) and the auto login
+{
+	if (message == WM_INITDIALOG && lparam) { // RA2: the control comes with the dialog's creation data
+		SetWindowLongA(window, 8, *(long *)(lparam + 4)); // RA2: as above
+	}
+	long result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) {
+		return(result);
+	}
+	OwnerDraw::DialogControl * control = (OwnerDraw::DialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(1);
+	case WM_ERASEBKGND:
+		return(1);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(1);
+	case WM_COMMAND:
+		switch (wparam & 0xFFFF) {
+		case 0x687: // RA2: log in with the persona
+			Online_Session_State = 4; // RA2: as above
+			Online_Session_Return = 5; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x687); // RA2: as above
+			return(0);
+		case 0x688: // RA2: the tournament pages
+			ViewHTML("http://www.westwood.com/westwoodonline/tournaments/redalert2/", 0); // RA2: as above
+			return(0);
+		case 0x686: // RA2: back
+			Online_Session_State = 0; // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x686); // RA2: as above
+			return(0);
+		case 0x628: // RA2: the persona box
+			switch (HIWORD(wparam)) {
+			case CBN_SELCHANGE: {
+				HWND automatic = GetDlgItem(window, 0x6FF); // RA2: the auto login check box
+				SendMessageA(automatic, 0x49D, 0, 1); // RA2: as above
+				ShowWindow(automatic, SW_HIDE); // RA2: as above
+				int selected = SendMessageA((HWND)lparam, CB_GETCURSEL, 0, 0); // RA2: as above
+				int nick_index = -1; // RA2: as above
+				if (selected != -1) {
+					nick_index = SendMessageA((HWND)lparam, CB_GETITEMDATA, selected, 0); // RA2: as above
+				}
+				g_NickName.clear(); // RA2: as above
+				if (nick_index != -1) {
+					char const * nickname = NULL; // RA2: as above
+					char const * password = NULL; // RA2: as above
+					if (g_pChat->GetNick(nick_index, &nickname, &password) == 0) { // RA2: as above
+						g_NickName = nickname; // RA2: as above
+					}
+				}
+				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+				Wstring automatic_persona = WOL_Auto_Login_Persona(); // RA2: as above
+				EnableWindow(automatic, nick_index != -1); // RA2: as above
+				SendMessageA(automatic, BM_SETCHECK, (automatic_persona == g_NickName) ? 1 : 0, 0); // RA2: as above
+				SendMessageA(automatic, 0x49D, 0, 0); // RA2: as above
+				ShowWindow(automatic, SW_SHOW); // RA2: as above
+				InvalidateRect(automatic, NULL, FALSE); // RA2: as above
+				if (profile.Get()) {
+					profile->PopulateDialog(window, &g_NickName, false); // RA2: as above
+				}
+				EnableWindow(GetDlgItem(window, 0x6EB), nick_index != -1 && g_NickName.length() > 0); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x687), nick_index != -1 && g_NickName.length() > 0); // RA2: as above
+				break;
+			}
+			}
+			break;
+		case 0x629: // RA2: the server box
+			switch (HIWORD(wparam)) {
+			case CBN_SELCHANGE: {
+				Wstring server; // RA2: as above
+				Get_Window_Text((HWND)lparam, server); // RA2: as above
+				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+				if (profile.Get()) {
+					profile->SetName(&server); // RA2: as above
+					profile->Save(&g_NickName); // RA2: as above
+				}
+				break;
+			}
+			}
+			break;
+		case 0x62A: // RA2: the country box
+			switch (HIWORD(wparam)) {
+			case CBN_SELCHANGE: {
+				int locale = 0; // RA2: as above
+				int selected = SendMessageA((HWND)lparam, CB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected != -1) {
+					locale = SendMessageA((HWND)lparam, CB_GETITEMDATA, selected, 0); // RA2: as above
+				}
+				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+				if (profile.Get()) {
+					profile->SetLocale(locale, 3); // RA2: as above
+					profile->Save(&g_NickName); // RA2: as above
+				}
+				break;
+			}
+			}
+			break;
+		case 0x6A1: // RA2: the side box
+			switch (HIWORD(wparam)) {
+			case CBN_SELCHANGE: {
+				int side = -2; // RA2: as above
+				int selected = SendMessageA((HWND)lparam, CB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected != -1) {
+					side = SendMessageA((HWND)lparam, CB_GETITEMDATA, selected, 0); // RA2: as above
+				}
+				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+				if (profile.Get()) {
+					profile->SetCountry(side); // RA2: as above
+					profile->Save(&g_NickName); // RA2: as above
+				}
+				break;
+			}
+			}
+			break;
+		case 0x6A2: // RA2: the color box
+			switch (HIWORD(wparam)) {
+			case CBN_SELCHANGE: {
+				int color = -2; // RA2: as above
+				int selected = SendMessageA((HWND)lparam, CB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected != -1) {
+					color = SendMessageA((HWND)lparam, CB_GETITEMDATA, selected, 0); // RA2: as above
+				}
+				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+				if (profile.Get()) {
+					profile->SetColor(color); // RA2: as above
+					profile->Save(&g_NickName); // RA2: as above
+				}
+				break;
+			}
+			}
+			break;
+		case 0x6FF: // RA2: the auto login check box
+			if (SendMessageA((HWND)lparam, BM_GETCHECK, 0, 0) == 1) {
+				WOL_Set_Auto_Login_Persona(g_NickName); // RA2: as above
+			} else {
+				Wstring const automatic = WOL_Auto_Login_Persona(); // RA2: as above
+				if (automatic.toLower() == static_cast<Wstring const &>(g_NickName).toLower()) { // RA2: as above
+					WOL_Set_Auto_Login_Persona(""); // RA2: as above
+				}
+			}
+			break;
+		case 0x6EA: // RA2: a new account
+			Create_Wonline_Account(window); // RA2: as above
+			return(0);
+		case 0x6EB: { // RA2: the persona is forgotten
+			HWND nicknames = GetDlgItem(window, 0x628); // RA2: as above
+			int selected = SendMessageA(nicknames, CB_GETCURSEL, 0, 0); // RA2: as above
+			if (selected != -1) {
+				WideWstring wide; // RA2: as above
+				Get_Combo_Item_Wide_Text(nicknames, selected, wide); // RA2: as above
+				Wstring nickname = Wstring_Narrow(wide); // RA2: as above
+				nickname.toLower(); // RA2: as above
+				Wstring const automatic = WOL_Auto_Login_Persona(); // RA2: as above
+				if (nickname == automatic.toLower()) { // RA2: as above
+					WOL_Set_Auto_Login_Persona(""); // RA2: as above
+				}
+				Wstring const last = WOL_Last_Valid_Persona(); // RA2: as above
+				if (nickname == last.toLower()) { // RA2: as above
+					WOL_Set_Last_Valid_Persona(""); // RA2: as above
+				}
+				int nick_index = SendMessageA(nicknames, CB_GETITEMDATA, selected, 0); // RA2: as above
+				if (nick_index != -1) {
+					g_pChat->SetNick(nick_index, "", "", 1); // RA2: as above
+					SendMessageA(nicknames, CB_DELETESTRING, selected, 0); // RA2: as above
+				}
+				SendMessageA(nicknames, CB_SETCURSEL, -1, 0); // RA2: as above
+			}
+			WOL_Unknown_Stats_Text(window, true); // RA2: as above
+			InvalidateRect(nicknames, NULL, FALSE); // RA2: as above
+			EnableWindow(GetDlgItem(window, 0x6EB), FALSE); // RA2: as above
+			SendMessageA(nicknames, CB_SETCURSEL, 0, 0); // RA2: as above
+			rc_ptr<PlayerProfile> profile = PlayerProfile::Load_Default(); // RA2: as above
+			if (profile.Get()) {
+				Wstring none(""); // RA2: no persona
+				profile->PopulateDialog(window, &none, false); // RA2: as above
+				HWND automatic = GetDlgItem(window, 0x6FF); // RA2: as above
+				SendMessageA(automatic, 0x49D, 0, 1); // RA2: as above
+				EnableWindow(automatic, FALSE); // RA2: as above
+				SendMessageA(automatic, BM_SETCHECK, 0, 0); // RA2: as above
+				SendMessageA(automatic, 0x49D, 0, 0); // RA2: as above
+				InvalidateRect(automatic, NULL, FALSE); // RA2: as above
+			}
+			return(0);
+		}
+		case 0x6EC: { // RA2: the registration pages
+			char url[256]; // RA2: as above
+			sprintf(url, "http://games2.westwood.com/cgi-bin/cgiclient?register&request=reg_menu&LANGCODE=%d", g_LanguageCode); // RA2: as above
+			ViewHTML(url, 0); // RA2: as above
+			return(0);
+		}
+		}
+		break;
+	case 0x4ED: // RA2: the dialog hides
+		ShowWindow(window, SW_HIDE); // RA2: as above
+		OwnerDraw::Set_Paint_Disabled(window, 1); // RA2: as above
+		return(0);
+	case 0x497: { // RA2: the dialog is subclassed: the personas the chat API remembers, the countries, sides, colors and servers
+		HWND nicknames = GetDlgItem(window, 0x628); // RA2: as above
+		Clear_ComboBox(nicknames); // RA2: as above
+		SendMessageA(nicknames, CB_LIMITTEXT, 9, 0); // RA2: as above
+		WideWstring prompt(StringTable::LoadString("GUI:Default", NULL, "D:\\Ra2\\wonline.cpp", 23086)); // RA2: as above
+		int item = SendMessageA(nicknames, 0x4C2, 0, (LPARAM)prompt.text()); // RA2: as above
+		SendMessageA(nicknames, CB_SETITEMDATA, item, -1); // RA2: as above
+		SendMessageA(nicknames, CB_SETCURSEL, item, 0); // RA2: as above
+		char const * nickname; // RA2: as above
+		char const * password; // RA2: as above
+		for (int nick_index = 1; nick_index <= 32; ++nick_index) { // RA2: as above
+			nickname = NULL; // RA2: as above
+			password = NULL; // RA2: as above
+			if (g_pChat->GetNick(nick_index, &nickname, &password) == 0 && nickname) { // RA2: as above
+				if (strlen(nickname) > 0) {
+					WideWstring wide = Wstring_ToWide(nickname); // RA2: as above
+					int entry = SendMessageA(nicknames, 0x4C2, 0, (LPARAM)wide.text()); // RA2: as above
+					SendMessageA(nicknames, CB_SETITEMDATA, entry, nick_index); // RA2: as above
+				}
+			}
+		}
+		Fill_Locale_Combo(GetDlgItem(window, 0x62A)); // RA2: as above
+		Fill_Side_Combo(window, 0x6A1); // RA2: as above
+		Init_Color_Entries(); // RA2: as above
+		Fill_Color_Combo(window, 0x6A2); // RA2: as above
+		Populate_Server_Choices(GetDlgItem(window, 0x629), true); // RA2: as above
+		rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
+		if (profile.Get()) {
+			profile->PopulateDialog(window, &g_NickName, true); // RA2: as above
+		}
+		int selected_nick = -1; // RA2: as above
+		int selected = SendMessageA(nicknames, CB_GETCURSEL, 0, 0); // RA2: as above
+		if (selected != -1) {
+			selected_nick = SendMessageA(nicknames, CB_GETITEMDATA, selected, 0); // RA2: as above
+		}
+		BOOL valid = selected_nick != -1; // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x6EB), valid); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x687), valid); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x6FF), valid); // RA2: as above
+		Wstring automatic = WOL_Auto_Login_Persona(); // RA2: as above
+		SendMessageA(GetDlgItem(window, 0x6FF), BM_SETCHECK, (automatic == g_NickName) ? 1 : 0, 0); // RA2: as above
+		break;
+	}
+	}
+	return(0);
+}
+#endif
+
+void Reset_Channel_State(void) // RA2: 0x00753F10, empties the lobby, game channel and user lists and the current and pending channel (ra2-decomp's twin, Yuri's Revenge 0x00799CD0)
+{
+	g_UserChannels.setEmpty(); // RA2: as above
+	memset(&g_CurrentChannel, 0, sizeof(g_CurrentChannel)); // RA2: as above
+	memset(&g_PendingChannel, 0, sizeof(g_PendingChannel)); // RA2: as above
+	g_HasJoinedLobby = true; // RA2: as above
+	g_GameChannelList.setEmpty(); // RA2: as above
+	g_UserList.setEmpty(); // RA2: as above
+	g_ChannelCount = 0; // RA2: as above
+}
+
+void Close_All_Dialogs(void) // RA2: 0x00753F50, destroys every dialog, the top one first
+{
+	HWND dialog; // RA2: as above
+	while ((dialog = WS_Top_Window()) != NULL) { // RA2: as above
+		WS_Destroy_Dialog(dialog, 0); // RA2: as above
+	}
+}
+
+int Run_Wonline_Lobby(void) // RA2: 0x00753F70, starts the chat services, fetches the server list and runs the persona dialog (0x114): 1 when a session kind was chosen, 0 when not, -1 quit, -2 the list could not be fetched; Init_Wonline's own result when it fails
+{
+	int initialized = Init_Wonline(); // RA2: as above
+	if (initialized == 1) { // RA2: as above
+		{
+			WideWstring fetching(StringTable::LoadString("TXT_FETCHING_SERVLIST", NULL, "D:\\Ra2\\wonline.cpp", 22220)); // RA2: as above
+			Show_Wait_Window(16, fetching, false); // RA2: as above
+		}
+		int sku = 0x2300; // RA2: as above
+		if (Online_Session_State != 2) { // RA2: as above
+			sku = 0x2100; // RA2: as above
+		}
+		switch (Request_And_Wait_Server_List(sku)) { // RA2: as above
+		case 0:
+			break;
+		case 2:
+			return(-1);
+		default:
+			return(-2);
+		}
+		if (g_pNetUtil && strlen(g_LadderAddress) && g_NickName.length() > 0) { // RA2: as above
+			g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, g_NickName.get(), g_GameSKU & 0xFFFF00, -1, 0, 0); // RA2: virtual 0x14
+		}
+		SimpleWonlineDialogControl control; // RA2: as above
+		OwnerDraw::Controlled_Dialog(0x114, (DLGPROC)Wonline_Profile_Login_Dialog_Proc, &control); // RA2: as above
+		return(Online_Session_State != 0);
+	}
+	return(initialized);
+}
