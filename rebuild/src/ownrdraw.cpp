@@ -3751,7 +3751,7 @@ static inline void __cdecl Get_Animation_Record(unsigned int const &key, WinData
 {
     Control_Table.getPointer(key, &record); // RA2: as above
 }
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005e8130 has no row)
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005e8130 has no row); main: best 49.20, tried 5 times (frame, inline, ruling)
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
 {
     HWND parent = GetParent(window);
@@ -4158,7 +4158,7 @@ void __fastcall Move_Centred_Control(HWND window, Point2D const &size) // RA2: a
 
 namespace OwnerDraw { // RA2: as above
 
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005e9410 has no row)
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005e9410 has no row); main: best 99.79, tried 11 times (frame, register, order)
 void __fastcall Adjust_Control_Position(HWND window) // RA2: as above
 {
     HWND parent = GetParent(window);
