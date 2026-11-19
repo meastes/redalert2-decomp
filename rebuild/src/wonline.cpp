@@ -10277,3 +10277,290 @@ void __fastcall Report_Match_Player_Ping(void) // RA2: 0x0075BC40, tells the pla
 		}
 	}
 }
+
+void Add_Chat_Dot(void); // RA2: 0x005C3040, defined in netshare.cpp
+bool __fastcall Lobby_Update_Dialog(HWND dialog, int count, bool flag1, bool flag2); // RA2: 0x005CBDB0, defined in netshare.cpp
+
+BOOL CALLBACK Wonline_Waiting_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0075C350, the waiting dialog (0x117) of the quick match (ra2-decomp's twin, Yuri's Revenge 0x007A2110)
+{
+	switch (message) {
+	case WM_DESTROY:
+		KillTimer(window, 0); // RA2: as above
+		return(FALSE);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(TRUE);
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case WM_COMMAND:
+		switch (LOWORD(wparam)) {
+		case 0x5C0:
+			if (g_MatchState == 11) {
+				WS_Destroy_Dialog(window, 0); // RA2: as above
+				return(FALSE);
+			}
+			SetEvent(g_WaitEventHandles[0]); // RA2: as above
+			break;
+		case 0x708:
+			g_pChat->RequestPublicMessage("start 4439,0,0,10000,10,1,1,1,3,Match,1,0,MP18S3.MAP,Match:mshag,4,1,xyzkerble,7,4"); // RA2: a test command
+			return(FALSE);
+		case 0x709:
+			g_pChat->RequestPublicMessage("start 4439,0,0,10000,10,1,1,1,3,Match,1,0,MP18S3.MAP,Match:xyzkerble,7,4,mshag,4,1,"); // RA2: as above
+			return(FALSE);
+		}
+		break;
+	case WM_TIMER:
+		if (wparam == 0) {
+			Add_Chat_Dot(); // RA2: as above
+			return(FALSE);
+		}
+		break;
+	case 0x497:
+		SetTimer(window, 0, 2000, NULL); // RA2: as above
+		return(FALSE);
+	}
+	return(FALSE);
+}
+
+void __fastcall Set_Player_Endpoint(char const * name, char const * address_text, char const * firewall_text, char const * port_text) // RA2: 0x0075C470, stores the address, firewall state and port the match server sends for the named player (ra2-decomp's twin, Yuri's Revenge 0x007A2230; main's locals)
+{
+	if (name && address_text && firewall_text && port_text) {
+		unsigned long address = 0;
+		unsigned long firewall = 0;
+		unsigned long port = 0;
+		sscanf(address_text, "%X", &address); // RA2: as above
+		sscanf(firewall_text, "%X", &firewall); // RA2: as above
+		sscanf(port_text, "%X", &port); // RA2: as above
+		for (int i = 0; i < 8; i++) {
+			if (stricmp(name, Wide_To_Narrow(Session.Slots[i]->Name)) == 0) {
+				NetNodeType node; // RA2: as above
+				NetNumType net; // RA2: as above
+				memset(node, 0, sizeof(node)); // RA2: as above
+				memset(net, 0, sizeof(net)); // RA2: as above
+				memcpy(node, &address, 4); // RA2: as above
+				Session.SlotAddresses[i].Set_Address(net, node, 0); // RA2: as above
+				Session.WolPlayerState[i] = firewall; // RA2: as above
+				Session.PlayerPortBase[i] = port; // RA2: as above
+				break;
+			}
+		}
+	}
+}
+
+void __fastcall Apply_Endpoint_Map(char const * text); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 2 bytes differ (main's text): the inlined DynamicVectorClass<MultiMission *>::Add sums Length() + GrowthStep into ecx where the executable sums into eax, the register that held Length() (add eax, ecx); main's text gets it from a unit-local specialization of Add that holds the new length in a variable, an inline twin of vector.h's Add (refused); no natural form found yet (mission local, declaration order, branch order, the found flag's place)
+void __fastcall Apply_Endpoint_Map(char const * text) // RA2: 0x0075C570, takes the two players of a matched game and their endpoints from the match server's command and sets up the random map for them (main's text; no Yuri's Revenge twin)
+{
+	char data[256];
+	strcpy(data, text); // RA2: as above
+	char * name = strtok(data, ":,"); // RA2: as above
+	int country = atol(strtok(NULL, ",")); // RA2: as above
+	int color = atol(strtok(NULL, ",")); // RA2: as above
+	char * address = strtok(NULL, ","); // RA2: as above
+	char * firewall = strtok(NULL, ","); // RA2: as above
+	char * port = strtok(NULL, ","); // RA2: as above
+	Set_Player_Endpoint(name, address, firewall, port); // RA2: as above
+	Assign_House_And_Color(name, country, color); // RA2: as above
+	name = strtok(NULL, ","); // RA2: as above
+	country = atol(strtok(NULL, ",")); // RA2: as above
+	color = atol(strtok(NULL, ",")); // RA2: as above
+	address = strtok(NULL, ","); // RA2: as above
+	firewall = strtok(NULL, ","); // RA2: as above
+	port = strtok(NULL, ","); // RA2: as above
+	Set_Player_Endpoint(name, address, firewall, port); // RA2: as above
+	Assign_House_And_Color(name, country, color); // RA2: as above
+	RandomMapGen.SeedData.NumPlayers = 4; // RA2: as above
+	strcpy(Session.ScenarioFileName, "RandMap.Sed"); // RA2: as above
+	Session.Options.ScenarioIndex = -1; // RA2: as above
+	HWND dialog = WS_Find_Dialog(0x11F);
+	Do_Random_Map(dialog, Wait_Callback_Thunk); // RA2: as above
+	RandomMapGen.SeedData.Save("RandMap.Sed"); // RA2: as above
+	bool found = false;
+	int index;
+	for (index = 0; index < Session.Scenarios.Count(); index++) {
+		if (Session.Scenarios[index]->Is_Random_Map()) {
+			found = true;
+			break;
+		}
+	}
+	char * digest = CalcRandomMapDigest(); // RA2: as above
+	if (!found) {
+		Session.Scenarios.Add(new MultiMission("RandMap.Sed", RandomMapGen.SeedData.MapDescription, digest, true, NULL, 2, 4)); // RA2: as above
+	} else {
+		Session.Scenarios[index]->Set_Digest(digest); // RA2: as above
+		Session.Scenarios[index]->Set_Description(RandomMapGen.SeedData.MapDescription); // RA2: as above
+	}
+	delete digest; // RA2: as above
+	if (Set_Scenario_Info_From_Index(index) == true) Session.Options.ScenarioIndex = index;
+}
+#endif
+
+BOOL CALLBACK Wonline_Map_Download_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0075C830, the map dialog (0x11F) of the quick match: shows the preview and the progress while the map is made (ra2-decomp's twin, Yuri's Revenge 0x007A2600)
+{
+	BOOL result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) return(result);
+	switch (message) {
+	case WM_COMMAND:
+		if (LOWORD(wparam) == 0x5C0) {
+			SetEvent(g_WaitEventHandles[0]); // RA2: as above
+			WS_Destroy_Dialog(window, 0x5C0); // RA2: as above
+		}
+		break;
+	case WM_DESTROY:
+		if (MultiplayerMapPreview) {
+			delete MultiplayerMapPreview; // RA2: as above
+			MultiplayerMapPreview = NULL;
+		}
+		return(FALSE);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		if (MultiplayerMapPreview) {
+			MultiplayerMapPreview->Blit_Preview(window); // RA2: as above
+		} else if (Session.Options.ScenarioIndex == -1 && RandomMapGen.MapPreview) {
+			RandomMapGen.MapPreview->Blit_Preview(window); // RA2: as above
+		}
+		if (Progress.Has_Dialog()) Progress.Display_Progress(Point2D(-1, -1));
+		ValidateRect(window, NULL); // RA2: as above
+		return(TRUE);
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case 0x5C0:
+		return(FALSE);
+	}
+	return(FALSE);
+}
+
+void Wol_Send_Start_Reminder(void) // RA2: 0x0075C960, sends the game option "G" through the chat service (ra2-decomp's twin, Yuri's Revenge 0x007A2730)
+{
+	if (g_pChat) {
+		g_pChat->RequestPublicGameOptions("G"); // RA2: as above
+	}
+}
+
+void Wol_Handle_Start_Reminder(void) // RA2: 0x0075C980, the joiner is told to accept: makes the ready button available and prints GUI:HostGameStartJoiner (ra2-decomp's twin, Yuri's Revenge 0x007A2750)
+{
+	HWND dialog = WS_Top_Window(); // RA2: as above
+	HWND list = GetDlgItem(dialog, 0x59F); // RA2: as above
+	bool not_accepted;
+	{
+		Wstring empty((char *)NULL); // RA2: as above
+		not_accepted = GetPlayerAccepted(empty) != 1;
+	}
+	if (not_accepted) {
+		SendMessageA(list, 0x4DC, 0, 1); // RA2: as above
+		Lobby_Chat_Printf(-1, StringTable::LoadString("GUI:HostGameStartJoiner", NULL, "D:\\Ra2\\wonline.cpp", 0x695E)); // RA2: as above
+	}
+}
+
+void Wol_Reset_Ready(void) // RA2: 0x0075CA00, sends message 0x4DC to the ready button (ra2-decomp's twin, Yuri's Revenge 0x007A27D0)
+{
+	HWND dialog = WS_Top_Window(); // RA2: as above
+	HWND list = GetDlgItem(dialog, 0x59F); // RA2: as above
+	SendMessageA(list, 0x4DC, 0, 0); // RA2: as above
+}
+
+bool __fastcall Wol_Update_Lobby_Count(int count, bool flag1, bool flag2) // RA2: 0x0075CA30, hands the count to Lobby_Update_Dialog of the options dialog (ra2-decomp's twin, Yuri's Revenge 0x007A2800)
+{
+	HWND dialog = WS_Find_Dialog(0xC2); // RA2: as above
+	return(Lobby_Update_Dialog(dialog, count, flag1, flag2));
+}
+
+void __fastcall Kick_Channel_User(Wstring const & name) // RA2: 0x0075CA60, looks the channel user up by name and has the chat service remove it (ra2-decomp's twin, Yuri's Revenge 0x007A2830)
+{
+	User user; // RA2: as above
+	user.flags = 0;
+	for (int i = 0; i < g_UserList.length(); i++) {
+		g_UserList.get(user, i); // RA2: as above
+		if (stricmp(name.text(), (char *)user.name) == 0) {
+			g_pChat->RequestUserKick(&user); // RA2: as above
+			return;
+		}
+	}
+}
+
+void __fastcall Kick_Channel_User(wchar_t const * name) // RA2: 0x0075CAE0, the same for a wide name (ra2-decomp's twin, Yuri's Revenge 0x007A28B0)
+{
+	if (name) {
+		User user; // RA2: as above
+		Wstring narrow = Wstring_Narrow(name); // RA2: as above
+		user.flags = 0;
+		for (int i = 0; i < g_UserList.length(); i++) {
+			g_UserList.get(user, i); // RA2: as above
+			if (stricmp(narrow.text(), (char *)user.name) == 0) {
+				g_pChat->RequestUserKick(&user); // RA2: as above
+				break;
+			}
+		}
+	}
+}
+
+BOOL CALLBACK Add_Match_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0075CC10, below
+
+void Open_Buddy_Dialog(void) // RA2: 0x0075CBA0, after a match offers to make the opponent a buddy (ra2-decomp's twin, Yuri's Revenge 0x007A2970)
+{
+	bool lost = g_ConnectionLost;
+	g_PlayingNetGame = false; // RA2: as above
+	if (!lost && WOL_Get_Add_Match_Buddies() && Can_Add_Buddy(g_MatchOpponent)) {
+		SimpleWonlineDialogControl control; // RA2: as above
+		OwnerDraw::Controlled_Dialog(0x122, (DLGPROC)Add_Match_Buddy_Dialog_Proc, &control); // RA2: as above
+	}
+}
+
+BOOL CALLBACK Add_Match_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0075CC10, asks whether the match opponent becomes a buddy (0x122) (ra2-decomp's twin, Yuri's Revenge 0x007A29E0)
+{
+	if (message == WM_INITDIALOG && lparam) {
+		SetWindowLongA(window, 8, ((int *)lparam)[1]); // RA2: as above
+	}
+	BOOL result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) return(result);
+	SimpleWonlineDialogControl * control = (SimpleWonlineDialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	wchar_t buffer[128];
+	switch (message) {
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(TRUE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case WM_COMMAND:
+		switch (LOWORD(wparam)) {
+		case IDOK:
+			{
+				bool checked = IsDlgButtonChecked(window, 0x6F9) == 1;
+				WOL_Set_Add_Match_Buddies(!checked); // RA2: as above
+			}
+			Request_Add_Buddy(g_MatchOpponent); // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)IDOK); // RA2: as above
+			return(FALSE);
+		case IDCANCEL:
+			{
+				bool checked = IsDlgButtonChecked(window, 0x6F9) == 1;
+				WOL_Set_Add_Match_Buddies(!checked); // RA2: as above
+			}
+			control->Set_Window((unsigned)window, (HWND)IDCANCEL); // RA2: as above
+			return(FALSE);
+		}
+		break;
+	case 0x497:
+		{
+			swprintf(buffer, StringTable::LoadString("WOL:AddBuddyQuery", NULL, "D:\\Ra2\\wonline.cpp", 0x69B7), g_MatchOpponent.get()); // RA2: as above
+			HWND item = GetDlgItem(window, 0x71B); // RA2: as above
+			SendMessageA(item, 0x4B2, 0, (LPARAM)buffer); // RA2: as above
+		}
+		return(FALSE);
+	}
+	return(FALSE);
+}

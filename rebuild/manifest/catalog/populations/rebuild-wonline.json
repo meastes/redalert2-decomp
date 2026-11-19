@@ -1093,6 +1093,19 @@
     "??_C@_0BD@NBB@WOL?3MatchFoundWith?$AA@": 8389172,
     "??_C@_0BG@KFOJ@WOL?3MatchOpponentPing?$AA@": 8389148,
     "??_C@_0BN@LKNF@WOL?3MatchOpponentPingUnknown?$AA@": 8389116,
+    "?Add_Chat_Dot@@YIXXZ": 6041664,
+    "??_C@_0FE@MJLN@start?54439?00?00?010000?010?01?01?01?03?0@": 8389496,
+    "??_C@_0FD@NGGB@start?54439?00?00?010000?010?01?01?01?03?0@": 8389412,
+    "??_C@_02MBFK@?$CFX?$AA@": 8238256,
+    "?RandomMapGen@@3VMapGeneratorClass@@A": 10943848,
+    "??_C@_01PACF@G?$AA@": 8389584,
+    "?GetPlayerAccepted@@YIHABVWstring@@@Z": 7590896,
+    "??_C@_0BI@MKML@GUI?3HostGameStartJoiner?$AA@": 8285560,
+    "?Lobby_Update_Dialog@@YI_NPAUHWND__@@H_N1@Z": 6077872,
+    "?WOL_Get_Add_Match_Buddies@@YI_NXZ": 7573168,
+    "?Add_Match_Buddy_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": 7719952,
+    "??_C@_0BC@LGAA@WOL?3AddBuddyQuery?$AA@": 8389588,
+    "?WOL_Set_Add_Match_Buddies@@YIX_N@Z": 7573408,
     "_$E2": 7579376,
     "_$E5": 7579424,
     "_$E8": 7579456,
@@ -1184,7 +1197,6 @@
     "?Apply_WOL_Settings@@YIXXZ": 7588240,
     "?GetINIHash@@YIHXZ": 7589840,
     "?SetPlayerAccepted@@YIXABVWstring@@H@Z": 7590224,
-    "?GetPlayerAccepted@@YIHABVWstring@@@Z": 7590896,
     "?Assign_House_And_Color@@YIHABVWstring@@HH@Z": 7591248,
     "?Request_Chat_Channel_List@@YI_N_N@Z": 7593248,
     "?Request_Game_Channel_List@@YI_NE_N@Z": 7593744,
@@ -1267,6 +1279,16 @@
     "?Send_Pending_Ping_Report@@YIXXZ": 7714192,
     "?Handle_Matchmaking_Command@@YIXPBD_N@Z": 7715088,
     "?Report_Match_Player_Ping@@YIXXZ": 7715904,
+    "?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": 7717712,
+    "?Set_Player_Endpoint@@YIXPBD000@Z": 7718000,
+    "?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": 7718960,
+    "?Wol_Send_Start_Reminder@@YIXXZ": 7719264,
+    "?Wol_Handle_Start_Reminder@@YIXXZ": 7719296,
+    "?Wol_Reset_Ready@@YIXXZ": 7719424,
+    "?Wol_Update_Lobby_Count@@YI_NH_N0@Z": 7719472,
+    "?Kick_Channel_User@@YIXABVWstring@@@Z": 7719520,
+    "?Kick_Channel_User@@YIXPBG@Z": 7719648,
+    "?Open_Buddy_Dialog@@YIXXZ": 7719840,
     "?Clear@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEXXZ": 7757312,
     "?ID@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEHPBQAUtConnInfoStruct@@@Z": 7757360,
     "?GetItem@?$VectorClass@PAUtConnInfoStruct@@@@UBEPAUtConnInfoStruct@@H@Z": 7757392,
@@ -1381,7 +1403,7 @@
           "resolved": 11701720
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579376,
@@ -1455,7 +1477,7 @@
           "resolved": 11709168
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579424,
@@ -1529,7 +1551,7 @@
           "resolved": 11708176
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579456,
@@ -1603,7 +1625,7 @@
           "resolved": 11708136
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579488,
@@ -1677,7 +1699,7 @@
           "resolved": 11702288
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579520,
@@ -1751,7 +1773,7 @@
           "resolved": 11692344
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579552,
@@ -1857,7 +1879,7 @@
           "resolved": 11709324
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579584,
@@ -1939,7 +1961,7 @@
           "resolved": 11702992
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579648,
@@ -2021,7 +2043,7 @@
           "resolved": 11704744
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579696,
@@ -2103,7 +2125,7 @@
           "resolved": 11709164
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579744,
@@ -2169,7 +2191,7 @@
           "resolved": 11701706
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579792,
@@ -2243,7 +2265,7 @@
           "resolved": 11704352
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579808,
@@ -2325,7 +2347,7 @@
           "resolved": 11693180
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579840,
@@ -2399,7 +2421,7 @@
           "resolved": 295064
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579872,
@@ -2457,7 +2479,7 @@
           "resolved": 7972292
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579904,
@@ -2539,7 +2561,7 @@
           "resolved": 295014
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579920,
@@ -2605,7 +2627,7 @@
           "resolved": 209062
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579952,
@@ -2695,7 +2717,7 @@
           "resolved": 294959
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7579968,
@@ -2769,7 +2791,7 @@
           "resolved": 291782
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580000,
@@ -2859,7 +2881,7 @@
           "resolved": 294895
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580032,
@@ -2933,7 +2955,7 @@
           "resolved": 291718
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580064,
@@ -3023,7 +3045,7 @@
           "resolved": 294831
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580096,
@@ -3097,7 +3119,7 @@
           "resolved": 291654
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580128,
@@ -3187,7 +3209,7 @@
           "resolved": 294767
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580160,
@@ -3261,7 +3283,7 @@
           "resolved": 291590
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580192,
@@ -3351,7 +3373,7 @@
           "resolved": 294703
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580224,
@@ -3425,7 +3447,7 @@
           "resolved": 291526
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580256,
@@ -3611,7 +3633,7 @@
           "resolved": 294523
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580288,
@@ -3853,7 +3875,7 @@
           "resolved": 291061
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580448,
@@ -4039,7 +4061,7 @@
           "resolved": 294059
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580752,
@@ -4281,7 +4303,7 @@
           "resolved": 290597
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7580912,
@@ -4467,7 +4489,7 @@
           "resolved": 293595
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7581216,
@@ -4709,7 +4731,7 @@
           "resolved": 290133
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7581376,
@@ -4895,7 +4917,7 @@
           "resolved": 293131
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7581680,
@@ -5137,7 +5159,7 @@
           "resolved": 289669
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7581840,
@@ -5227,7 +5249,7 @@
           "resolved": 292783
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582144,
@@ -5333,7 +5355,7 @@
           "resolved": 289570
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582176,
@@ -5519,7 +5541,7 @@
           "resolved": 292571
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582240,
@@ -5761,7 +5783,7 @@
           "resolved": 289109
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582400,
@@ -5851,7 +5873,7 @@
           "resolved": 292223
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582704,
@@ -5957,7 +5979,7 @@
           "resolved": 289010
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582736,
@@ -6047,7 +6069,7 @@
           "resolved": 292127
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582800,
@@ -6153,7 +6175,7 @@
           "resolved": 288914
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582832,
@@ -6243,7 +6265,7 @@
           "resolved": 292031
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582896,
@@ -6349,7 +6371,7 @@
           "resolved": 288818
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582928,
@@ -6439,7 +6461,7 @@
           "resolved": 291935
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7582992,
@@ -6545,7 +6567,7 @@
           "resolved": 288722
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583024,
@@ -6635,7 +6657,7 @@
           "resolved": 291839
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583088,
@@ -6741,7 +6763,7 @@
           "resolved": 288626
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583120,
@@ -6831,7 +6853,7 @@
           "resolved": 291743
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583184,
@@ -6937,7 +6959,7 @@
           "resolved": 288530
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583216,
@@ -7027,7 +7049,7 @@
           "resolved": 291647
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583280,
@@ -7133,7 +7155,7 @@
           "resolved": 288434
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583312,
@@ -7223,7 +7245,7 @@
           "resolved": 291551
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583376,
@@ -7329,7 +7351,7 @@
           "resolved": 288338
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583408,
@@ -7419,7 +7441,7 @@
           "resolved": 291455
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583472,
@@ -7525,7 +7547,7 @@
           "resolved": 288242
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583504,
@@ -7615,7 +7637,7 @@
           "resolved": 291359
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583568,
@@ -7721,7 +7743,7 @@
           "resolved": 288146
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583600,
@@ -7811,7 +7833,7 @@
           "resolved": 291263
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583664,
@@ -7917,7 +7939,7 @@
           "resolved": 288050
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583696,
@@ -8007,7 +8029,7 @@
           "resolved": 291167
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583760,
@@ -8113,7 +8135,7 @@
           "resolved": 287954
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583792,
@@ -8195,7 +8217,7 @@
           "resolved": 291078
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583856,
@@ -8261,7 +8283,7 @@
           "resolved": 205126
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583888,
@@ -8343,7 +8365,7 @@
           "resolved": 291030
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583904,
@@ -8409,7 +8431,7 @@
           "resolved": 205078
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583936,
@@ -8595,7 +8617,7 @@
           "resolved": 290859
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7583952,
@@ -8837,7 +8859,7 @@
           "resolved": 287397
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584112,
@@ -9023,7 +9045,7 @@
           "resolved": 290395
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584416,
@@ -9265,7 +9287,7 @@
           "resolved": 286924
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584576,
@@ -9339,7 +9361,7 @@
           "resolved": 11703392
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584896,
@@ -9414,7 +9436,7 @@
           "resolved": 11693236
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584928,
@@ -9505,7 +9527,7 @@
           "resolved": 289967
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584960,
@@ -9612,7 +9634,7 @@
           "resolved": 286754
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7584992,
@@ -9703,7 +9725,7 @@
           "resolved": 289871
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585056,
@@ -9810,7 +9832,7 @@
           "resolved": 286658
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585088,
@@ -9892,7 +9914,7 @@
           "resolved": 289782
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585152,
@@ -9959,7 +9981,7 @@
           "resolved": 203830
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585184,
@@ -10018,7 +10040,7 @@
           "resolved": 10736292
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585200,
@@ -10101,7 +10123,7 @@
           "resolved": 289702
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585232,
@@ -10168,7 +10190,7 @@
           "resolved": 203750
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585264,
@@ -10251,7 +10273,7 @@
           "resolved": 289654
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585280,
@@ -10318,7 +10340,7 @@
           "resolved": 203702
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585312,
@@ -10401,7 +10423,7 @@
           "resolved": 289606
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585328,
@@ -10468,7 +10490,7 @@
           "resolved": 203654
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585360,
@@ -10551,7 +10573,7 @@
           "resolved": 289558
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585376,
@@ -10618,7 +10640,7 @@
           "resolved": 203606
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585408,
@@ -10701,7 +10723,7 @@
           "resolved": 289510
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585424,
@@ -10768,7 +10790,7 @@
           "resolved": 203558
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585456,
@@ -10851,7 +10873,7 @@
           "resolved": 289462
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585472,
@@ -10918,7 +10940,7 @@
           "resolved": 203510
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585504,
@@ -11001,7 +11023,7 @@
           "resolved": 289414
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585520,
@@ -11068,7 +11090,7 @@
           "resolved": 203462
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585552,
@@ -11151,7 +11173,7 @@
           "resolved": 289366
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585568,
@@ -11218,7 +11240,7 @@
           "resolved": 203414
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585600,
@@ -11301,7 +11323,7 @@
           "resolved": 289318
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585616,
@@ -11368,7 +11390,7 @@
           "resolved": 203366
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585648,
@@ -11467,7 +11489,7 @@
           "resolved": 289260
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585664,
@@ -11550,7 +11572,7 @@
           "resolved": 4293907804
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585696,
@@ -11649,7 +11671,7 @@
           "resolved": 289191
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585728,
@@ -11699,7 +11721,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585776,
@@ -11766,7 +11788,7 @@
           "resolved": 8058612
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585792,
@@ -11832,7 +11854,7 @@
           "resolved": 4293677237
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585824,
@@ -11890,7 +11912,7 @@
           "resolved": 8395
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585840,
@@ -11956,7 +11978,7 @@
           "resolved": 295126
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585856,
@@ -12031,7 +12053,7 @@
           "resolved": 11708392
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585904,
@@ -12121,7 +12143,7 @@
           "resolved": 11708420
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7585968,
@@ -12180,7 +12202,7 @@
           "resolved": 8155
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586080,
@@ -12246,7 +12268,7 @@
           "resolved": 4292768444
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586096,
@@ -12432,7 +12454,7 @@
           "resolved": 4294622202
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586224,
@@ -12594,7 +12616,7 @@
           "resolved": 4292495111
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586352,
@@ -12660,7 +12682,7 @@
           "resolved": 724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586464,
@@ -12743,7 +12765,7 @@
           "resolved": 679
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586480,
@@ -12833,7 +12855,7 @@
           "resolved": 11708200
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586528,
@@ -12891,7 +12913,7 @@
           "resolved": 10736280
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586624,
@@ -12965,7 +12987,7 @@
           "resolved": 11704800
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586672,
@@ -13031,7 +13053,7 @@
           "resolved": 11704800
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586720,
@@ -13089,7 +13111,7 @@
           "resolved": 10736280
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586752,
@@ -13147,7 +13169,7 @@
           "resolved": 10736280
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586784,
@@ -13205,7 +13227,7 @@
           "resolved": 10736280
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586816,
@@ -13287,7 +13309,7 @@
           "resolved": 288086
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586848,
@@ -13354,7 +13376,7 @@
           "resolved": 202134
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586880,
@@ -13437,7 +13459,7 @@
           "resolved": 288038
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586896,
@@ -13504,7 +13526,7 @@
           "resolved": 202086
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586928,
@@ -13707,7 +13729,7 @@
           "resolved": 10956028
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7586944,
@@ -14101,7 +14123,7 @@
           "resolved": 4293421698
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7587200,
@@ -14439,7 +14461,7 @@
           "resolved": 4293462782
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7587776,
@@ -14818,7 +14840,7 @@
           "resolved": 4293902648
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7587984,
@@ -15061,7 +15083,7 @@
           "resolved": 4294620121
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7588240,
@@ -15231,7 +15253,7 @@
           "resolved": 283095
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7588432,
@@ -15401,7 +15423,7 @@
           "resolved": 282791
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7588736,
@@ -15475,7 +15497,7 @@
           "resolved": 11709464
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7589840,
@@ -15621,7 +15643,7 @@
           "resolved": 282777
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7589872,
@@ -15815,7 +15837,7 @@
           "resolved": 199290
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7590000,
@@ -16234,7 +16256,7 @@
           "resolved": 198150
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7590224,
@@ -16517,7 +16539,7 @@
           "resolved": 197788
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7590896,
@@ -16895,7 +16917,7 @@
           "resolved": 197263
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7591248,
@@ -17161,7 +17183,7 @@
           "resolved": 11703184
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7591776,
@@ -17603,7 +17625,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7592176,
@@ -17933,7 +17955,7 @@
           "resolved": 7971380
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7592736,
@@ -18263,7 +18285,7 @@
           "resolved": 7971380
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7593248,
@@ -18593,7 +18615,7 @@
           "resolved": 7971380
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7593744,
@@ -20131,7 +20153,7 @@
           "resolved": 11709472
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7596240,
@@ -20501,7 +20523,7 @@
           "resolved": 190505
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7597696,
@@ -20639,7 +20661,7 @@
           "resolved": 190372
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7598528,
@@ -21145,7 +21167,7 @@
           "resolved": 189607
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7598672,
@@ -21315,7 +21337,7 @@
           "resolved": 197594
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7599440,
@@ -21669,7 +21691,7 @@
           "resolved": 197001
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7599600,
@@ -21783,7 +21805,7 @@
           "resolved": 196832
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7600208,
@@ -22545,7 +22567,7 @@
           "resolved": 187161
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7600368,
@@ -25052,7 +25074,7 @@
           "resolved": 7605587
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7601888,
@@ -25110,7 +25132,7 @@
           "resolved": 4294962151
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7607024,
@@ -25169,7 +25191,7 @@
           "resolved": 264168
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7608016,
@@ -26443,7 +26465,7 @@
           "resolved": 4294959193
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7608144,
@@ -26830,7 +26852,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7610016,
@@ -27008,7 +27030,7 @@
           "resolved": 11692460
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7610992,
@@ -27218,7 +27240,7 @@
           "resolved": 4294962765
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7611280,
@@ -27300,7 +27322,7 @@
           "resolved": 4294965059
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7613776,
@@ -27446,7 +27468,7 @@
           "resolved": 8377204
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7613824,
@@ -27544,7 +27566,7 @@
           "resolved": 11708160
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7614000,
@@ -27795,7 +27817,7 @@
           "resolved": 7614284
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7614128,
@@ -29069,7 +29091,7 @@
           "resolved": 11709400
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7614416,
@@ -29311,7 +29333,7 @@
           "resolved": 11709416
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7620112,
@@ -29665,7 +29687,7 @@
           "resolved": 176436
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7620352,
@@ -29843,7 +29865,7 @@
           "resolved": 4294946557
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7620912,
@@ -31013,7 +31035,7 @@
           "resolved": 4293557300
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7621120,
@@ -31119,7 +31141,7 @@
           "resolved": 10956028
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7623456,
@@ -31233,7 +31255,7 @@
           "resolved": 165168
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7623760,
@@ -31659,7 +31681,7 @@
           "resolved": 164460
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7623872,
@@ -32037,7 +32059,7 @@
           "resolved": 163920
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7624576,
@@ -33551,7 +33573,7 @@
           "resolved": 161714
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7625120,
@@ -33889,7 +33911,7 @@
           "resolved": 4293323079
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7627328,
@@ -34211,7 +34233,7 @@
           "resolved": 243341
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7627904,
@@ -34717,7 +34739,7 @@
           "resolved": 242575
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7628480,
@@ -35631,7 +35653,7 @@
           "resolved": 7971952
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7636432,
@@ -35801,7 +35823,7 @@
           "resolved": 4294887914
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7638224,
@@ -36268,7 +36290,7 @@
           "resolved": 7639649
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7638544,
@@ -36526,7 +36548,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7639760,
@@ -37240,7 +37262,7 @@
           "resolved": 7971972
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7640272,
@@ -37562,7 +37584,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7641312,
@@ -38084,7 +38106,7 @@
           "resolved": 11708392
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7641936,
@@ -38462,7 +38484,7 @@
           "resolved": 145612
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7642912,
@@ -38712,7 +38734,7 @@
           "resolved": 11701732
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7644384,
@@ -38761,7 +38783,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7644624,
@@ -38900,7 +38922,7 @@
           "resolved": 10736312
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7644736,
@@ -39030,7 +39052,7 @@
           "resolved": 4294873484
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7652848,
@@ -41161,7 +41183,7 @@
           "resolved": 7656486
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7652960,
@@ -41379,7 +41401,7 @@
           "resolved": 4294870035
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7656656,
@@ -41614,7 +41636,7 @@
           "resolved": 7657215
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7656928,
@@ -41680,7 +41702,7 @@
           "resolved": 7971972
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7657296,
@@ -41787,7 +41809,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7657344,
@@ -42093,7 +42115,7 @@
           "resolved": 4291530651
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7657424,
@@ -42215,7 +42237,7 @@
           "resolved": 214362
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7657824,
@@ -42329,7 +42351,7 @@
           "resolved": 214232
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7657952,
@@ -42419,7 +42441,7 @@
           "resolved": 11707992
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658080,
@@ -42525,7 +42547,7 @@
           "resolved": 7971952
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658160,
@@ -42615,7 +42637,7 @@
           "resolved": 4293598371
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658256,
@@ -42867,7 +42889,7 @@
           "resolved": 7658476
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658304,
@@ -42933,7 +42955,7 @@
           "resolved": 4294867657
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658752,
@@ -43007,7 +43029,7 @@
           "resolved": 8377124
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658784,
@@ -43587,7 +43609,7 @@
           "resolved": 7659326
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7658832,
@@ -43653,7 +43675,7 @@
           "resolved": 4291528864
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7659472,
@@ -43855,7 +43877,7 @@
           "resolved": 10746508
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7659632,
@@ -44001,7 +44023,7 @@
           "resolved": 10747480
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7660016,
@@ -44107,7 +44129,7 @@
           "resolved": 10747992
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7660240,
@@ -44229,7 +44251,7 @@
           "resolved": 11708200
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7660336,
@@ -44303,7 +44325,7 @@
           "resolved": 10956028
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7660528,
@@ -44473,7 +44495,7 @@
           "resolved": 10748460
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7660656,
@@ -44579,7 +44601,7 @@
           "resolved": 10748460
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7660944,
@@ -45109,7 +45131,7 @@
           "resolved": 10747988
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7663488,
@@ -46936,7 +46958,7 @@
           "resolved": 7666184
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7664384,
@@ -47843,7 +47865,7 @@
           "resolved": 7667906
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7666864,
@@ -48237,7 +48259,7 @@
           "resolved": 4292691023
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7671056,
@@ -48286,7 +48308,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7672096,
@@ -48393,7 +48415,7 @@
           "resolved": 4293590884
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7672112,
@@ -48635,7 +48657,7 @@
           "resolved": 7972000
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7672208,
@@ -49830,7 +49852,7 @@
           "resolved": 7674542
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7673536,
@@ -49944,7 +49966,7 @@
           "resolved": 13
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7674832,
@@ -50242,7 +50264,7 @@
           "resolved": 11709400
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7674928,
@@ -51068,7 +51090,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7675376,
@@ -52582,7 +52604,7 @@
           "resolved": 11702272
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7676432,
@@ -52648,7 +52670,7 @@
           "resolved": 111290
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7677712,
@@ -53026,7 +53048,7 @@
           "resolved": 11709480
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7677744,
@@ -53092,7 +53114,7 @@
           "resolved": 193670
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7678096,
@@ -53190,7 +53212,7 @@
           "resolved": 7971184
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7678144,
@@ -53264,7 +53286,7 @@
           "resolved": 11691328
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7678256,
@@ -53779,7 +53801,7 @@
           "resolved": 7679080
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7678288,
@@ -54374,7 +54396,7 @@
           "resolved": 7680134
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7679216,
@@ -54632,7 +54654,7 @@
           "resolved": 4293582515
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7680272,
@@ -54834,7 +54856,7 @@
           "resolved": 4293812662
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7680576,
@@ -54940,7 +54962,7 @@
           "resolved": 11709416
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7683856,
@@ -55014,7 +55036,7 @@
           "resolved": 4294843305
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7683920,
@@ -55273,7 +55295,7 @@
           "resolved": 4293578830
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7683952,
@@ -57204,7 +57226,7 @@
           "resolved": 7688189
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7684256,
@@ -57342,7 +57364,7 @@
           "resolved": 4294852751
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7688304,
@@ -58953,7 +58975,7 @@
           "resolved": 7689198
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7688576,
@@ -59187,7 +59209,7 @@
           "resolved": 97029
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7691472,
@@ -59445,7 +59467,7 @@
           "resolved": 96535
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7692016,
@@ -59567,7 +59589,7 @@
           "resolved": 4294834345
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7692512,
@@ -59689,7 +59711,7 @@
           "resolved": 96481
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7692608,
@@ -59851,7 +59873,7 @@
           "resolved": 96281
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7692736,
@@ -60149,7 +60171,7 @@
           "resolved": 10956028
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7693840,
@@ -60407,7 +60429,7 @@
           "resolved": 94510
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7694224,
@@ -61001,7 +61023,7 @@
           "resolved": 93872
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7694528,
@@ -61635,7 +61657,7 @@
           "resolved": 1408
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7695168,
@@ -62205,7 +62227,7 @@
           "resolved": 10956028
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7696608,
@@ -62527,7 +62549,7 @@
           "resolved": 91329
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7697280,
@@ -62881,7 +62903,7 @@
           "resolved": 4294966379
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7697712,
@@ -63411,7 +63433,7 @@
           "resolved": 4294966248
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7698208,
@@ -63821,7 +63843,7 @@
           "resolved": 97695
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7698768,
@@ -63959,7 +63981,7 @@
           "resolved": 97496
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7699648,
@@ -64545,7 +64567,7 @@
           "resolved": 4294825445
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7699840,
@@ -65395,7 +65417,7 @@
           "resolved": 7971984
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7701008,
@@ -65461,7 +65483,7 @@
           "resolved": 166899
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7705296,
@@ -65551,7 +65573,7 @@
           "resolved": 11708580
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7708144,
@@ -65946,7 +65968,7 @@
           "resolved": 11708200
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7710400,
@@ -67220,7 +67242,7 @@
           "resolved": 4293780907
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7711008,
@@ -67350,7 +67372,7 @@
           "resolved": 10956032
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7712640,
@@ -67440,7 +67462,7 @@
           "resolved": 4292304815
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7712832,
@@ -67546,7 +67568,7 @@
           "resolved": 24
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7712960,
@@ -67652,7 +67674,7 @@
           "resolved": 4292304573
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7713040,
@@ -67790,7 +67812,7 @@
           "resolved": 4293298595
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7713200,
@@ -68344,7 +68366,7 @@
           "resolved": 11704704
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7713488,
@@ -69010,7 +69032,7 @@
           "resolved": 73960
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7714192,
@@ -69748,7 +69770,7 @@
           "resolved": 4293292111
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7715088,
@@ -70070,10 +70092,2082 @@
           "resolved": 72671
         }
       ],
-      "source_sha256": "41ef6332beba08158809c7f15220ca9de1c834144ff3ddb377be602ffd065c8f",
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
       "source": "rebuild/src/wonline.cpp",
       "population": "rebuild-wonline",
       "source_order": 7715904,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7717712,
+      "method": "0075c350",
+      "body_bytes": 287,
+      "body_sha256": "afc8de49533070ae12b7b91a183a571a2edbefa09cbc3ac7e3f100afe6132059",
+      "padding_bytes": 1,
+      "full_extent_bytes": 288,
+      "full_extent_sha256": "bccf961d8c154c62b5ace2eaefb1e13419486b9cde17e73e3d2ce8c558480096",
+      "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+      "symbol_prefix": "?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 46,
+          "kind": 20,
+          "symbol": "?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z",
+          "target": 6286960,
+          "addend": 0,
+          "resolved": 4293536494
+        },
+        {
+          "offset": 53,
+          "kind": 20,
+          "symbol": "?Slide_Pending_Dialog@@YIXPAUHWND__@@@Z",
+          "target": 6184736,
+          "addend": 0,
+          "resolved": 4293434263
+        },
+        {
+          "offset": 62,
+          "kind": 6,
+          "symbol": "__imp__ValidateRect@8",
+          "target": 7971832,
+          "addend": 0,
+          "resolved": 7971832
+        },
+        {
+          "offset": 84,
+          "kind": 6,
+          "symbol": "__imp__KillTimer@8",
+          "target": 7972036,
+          "addend": 0,
+          "resolved": 7972036
+        },
+        {
+          "offset": 98,
+          "kind": 20,
+          "symbol": "?Dialog_On_WM_DRAWITEM@@YIXJ@Z",
+          "target": 6284160,
+          "addend": 0,
+          "resolved": 4293533642
+        },
+        {
+          "offset": 149,
+          "kind": 6,
+          "symbol": "__imp__SetTimer@16",
+          "target": 7972052,
+          "addend": 0,
+          "resolved": 7972052
+        },
+        {
+          "offset": 167,
+          "kind": 20,
+          "symbol": "?Add_Chat_Dot@@YIXXZ",
+          "target": 6041664,
+          "addend": 0,
+          "resolved": 4293291077
+        },
+        {
+          "offset": 203,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        },
+        {
+          "offset": 208,
+          "kind": 6,
+          "symbol": "??_C@_0FE@MJLN@start?54439?00?00?010000?010?01?01?01?03?0@",
+          "target": 8389496,
+          "addend": 0,
+          "resolved": 8389496
+        },
+        {
+          "offset": 224,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        },
+        {
+          "offset": 229,
+          "kind": 6,
+          "symbol": "??_C@_0FD@NGGB@start?54439?00?00?010000?010?01?01?01?03?0@",
+          "target": 8389412,
+          "addend": 0,
+          "resolved": 8389412
+        },
+        {
+          "offset": 246,
+          "kind": 6,
+          "symbol": "?g_MatchState@@3HA",
+          "target": 11692184,
+          "addend": 0,
+          "resolved": 11692184
+        },
+        {
+          "offset": 260,
+          "kind": 20,
+          "symbol": "?WS_Destroy_Dialog@@YI_NPAUHWND__@@H@Z",
+          "target": 7559136,
+          "addend": 0,
+          "resolved": 4294808456
+        },
+        {
+          "offset": 271,
+          "kind": 6,
+          "symbol": "?g_WaitEventHandles@@3PAPAXA",
+          "target": 11691256,
+          "addend": 0,
+          "resolved": 11691256
+        },
+        {
+          "offset": 278,
+          "kind": 6,
+          "symbol": "__imp__SetEvent@4",
+          "target": 7971380,
+          "addend": 0,
+          "resolved": 7971380
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7717712,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7718000,
+      "method": "0075c470",
+      "body_bytes": 245,
+      "body_sha256": "a8e75e2ff45f95f071f499258ec31ad2143c41b21367a9769f5d8af82fecf77d",
+      "padding_bytes": 11,
+      "full_extent_bytes": 256,
+      "full_extent_sha256": "dde98d4f2bc0c7acea7147ce24c3a46a598962befadfba843d36d95fe3bb5335",
+      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Set_Player_Endpoint@@YIXPBD000@Z",
+      "symbol_prefix": "?Set_Player_Endpoint@@YIXPBD000@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 61,
+          "kind": 6,
+          "symbol": "??_C@_02MBFK@?$CFX?$AA@",
+          "target": 8238256,
+          "addend": 0,
+          "resolved": 8238256
+        },
+        {
+          "offset": 75,
+          "kind": 20,
+          "symbol": "_sscanf",
+          "target": 7878448,
+          "addend": 0,
+          "resolved": 160369
+        },
+        {
+          "offset": 85,
+          "kind": 6,
+          "symbol": "??_C@_02MBFK@?$CFX?$AA@",
+          "target": 8238256,
+          "addend": 0,
+          "resolved": 8238256
+        },
+        {
+          "offset": 91,
+          "kind": 20,
+          "symbol": "_sscanf",
+          "target": 7878448,
+          "addend": 0,
+          "resolved": 160353
+        },
+        {
+          "offset": 101,
+          "kind": 6,
+          "symbol": "??_C@_02MBFK@?$CFX?$AA@",
+          "target": 8238256,
+          "addend": 0,
+          "resolved": 8238256
+        },
+        {
+          "offset": 107,
+          "kind": 20,
+          "symbol": "_sscanf",
+          "target": 7878448,
+          "addend": 0,
+          "resolved": 160337
+        },
+        {
+          "offset": 117,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10240,
+          "resolved": 10746520
+        },
+        {
+          "offset": 124,
+          "kind": 20,
+          "symbol": "?Wide_To_Narrow@@YIPADPBG@Z",
+          "target": 7315744,
+          "addend": 0,
+          "resolved": 4294564912
+        },
+        {
+          "offset": 131,
+          "kind": 20,
+          "symbol": "_stricmp",
+          "target": 7872288,
+          "addend": 0,
+          "resolved": 154153
+        },
+        {
+          "offset": 148,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10272,
+          "resolved": 10746552
+        },
+        {
+          "offset": 200,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10556,
+          "resolved": 10746836
+        },
+        {
+          "offset": 209,
+          "kind": 20,
+          "symbol": "?Set_Address@IPXAddressClass@@QAEXQAE0G@Z",
+          "target": 5387392,
+          "addend": 0,
+          "resolved": 4292636475
+        },
+        {
+          "offset": 224,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10652,
+          "resolved": 10746932
+        },
+        {
+          "offset": 231,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 12192,
+          "resolved": 10748472
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7718000,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7718960,
+      "method": "0075c830",
+      "body_bytes": 303,
+      "body_sha256": "615ab3c3fed6f67100a9e7f0efa0600c246a20041755d4b3bfc71cc2a5d11a3c",
+      "padding_bytes": 1,
+      "full_extent_bytes": 304,
+      "full_extent_sha256": "e490a6e062fabf0e805d63cfd37190c630cfa484ef5ab8d64af5c5fbba97fcb9",
+      "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+      "symbol_prefix": "?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 27,
+          "kind": 20,
+          "symbol": "?Default_Dialog_Proc@OwnerDraw@@YIHPAUHWND__@@IIJ@Z",
+          "target": 6290176,
+          "addend": 0,
+          "resolved": 4293538481
+        },
+        {
+          "offset": 92,
+          "kind": 20,
+          "symbol": "?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z",
+          "target": 6286960,
+          "addend": 0,
+          "resolved": 4293535200
+        },
+        {
+          "offset": 99,
+          "kind": 20,
+          "symbol": "?Slide_Pending_Dialog@@YIXPAUHWND__@@@Z",
+          "target": 6184736,
+          "addend": 0,
+          "resolved": 4293432969
+        },
+        {
+          "offset": 105,
+          "kind": 6,
+          "symbol": "?MultiplayerMapPreview@@3PAVMapPreviewClass@@A",
+          "target": 10956008,
+          "addend": 0,
+          "resolved": 10956008
+        },
+        {
+          "offset": 115,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 28,
+          "resolved": 10736308
+        },
+        {
+          "offset": 124,
+          "kind": 6,
+          "symbol": "?RandomMapGen@@3VMapGeneratorClass@@A",
+          "target": 10943848,
+          "addend": 380,
+          "resolved": 10944228
+        },
+        {
+          "offset": 134,
+          "kind": 20,
+          "symbol": "?Blit_Preview@MapPreviewClass@@QAEXPAUHWND__@@@Z",
+          "target": 6411360,
+          "addend": 0,
+          "resolved": 4293659558
+        },
+        {
+          "offset": 139,
+          "kind": 6,
+          "symbol": "?Progress@@3VProgressScreenClass@@A",
+          "target": 10971624,
+          "addend": 0,
+          "resolved": 10971624
+        },
+        {
+          "offset": 144,
+          "kind": 20,
+          "symbol": "?Has_Dialog@ProgressScreenClass@@QAE_NXZ",
+          "target": 6423488,
+          "addend": 0,
+          "resolved": 4293671676
+        },
+        {
+          "offset": 161,
+          "kind": 6,
+          "symbol": "?Progress@@3VProgressScreenClass@@A",
+          "target": 10971624,
+          "addend": 0,
+          "resolved": 10971624
+        },
+        {
+          "offset": 166,
+          "kind": 20,
+          "symbol": "?Display_Progress@ProgressScreenClass@@QAEXVPoint2D@@@Z",
+          "target": 6422608,
+          "addend": 0,
+          "resolved": 4293670774
+        },
+        {
+          "offset": 175,
+          "kind": 6,
+          "symbol": "__imp__ValidateRect@8",
+          "target": 7971832,
+          "addend": 0,
+          "resolved": 7971832
+        },
+        {
+          "offset": 193,
+          "kind": 6,
+          "symbol": "?MultiplayerMapPreview@@3PAVMapPreviewClass@@A",
+          "target": 10956008,
+          "addend": 0,
+          "resolved": 10956008
+        },
+        {
+          "offset": 204,
+          "kind": 20,
+          "symbol": "??1MapPreviewClass@@QAE@XZ",
+          "target": 6411328,
+          "addend": 0,
+          "resolved": 4293659456
+        },
+        {
+          "offset": 210,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 152629
+        },
+        {
+          "offset": 219,
+          "kind": 6,
+          "symbol": "?MultiplayerMapPreview@@3PAVMapPreviewClass@@A",
+          "target": 10956008,
+          "addend": 0,
+          "resolved": 10956008
+        },
+        {
+          "offset": 239,
+          "kind": 20,
+          "symbol": "?Dialog_On_WM_DRAWITEM@@YIXJ@Z",
+          "target": 6284160,
+          "addend": 0,
+          "resolved": 4293532253
+        },
+        {
+          "offset": 271,
+          "kind": 6,
+          "symbol": "?g_WaitEventHandles@@3PAPAXA",
+          "target": 11691256,
+          "addend": 0,
+          "resolved": 11691256
+        },
+        {
+          "offset": 278,
+          "kind": 6,
+          "symbol": "__imp__SetEvent@4",
+          "target": 7971380,
+          "addend": 0,
+          "resolved": 7971380
+        },
+        {
+          "offset": 290,
+          "kind": 20,
+          "symbol": "?WS_Destroy_Dialog@@YI_NPAUHWND__@@H@Z",
+          "target": 7559136,
+          "addend": 0,
+          "resolved": 4294807178
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7718960,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7719264,
+      "method": "0075c960",
+      "body_bytes": 21,
+      "body_sha256": "e771ec8d5f86e8e23d2553f46a1f9f28d5293d247b86194023cc5a021580d505",
+      "padding_bytes": 11,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "e95d38ed5374fa49e9afc4a1f878a17bad69c408a394a99b59bf8d8ddc2030e8",
+      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Wol_Send_Start_Reminder@@YIXXZ",
+      "symbol_prefix": "?Wol_Send_Start_Reminder@@YIXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        },
+        {
+          "offset": 12,
+          "kind": 6,
+          "symbol": "??_C@_01PACF@G?$AA@",
+          "target": 8389584,
+          "addend": 0,
+          "resolved": 8389584
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719264,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7719296,
+      "method": "0075c980",
+      "body_bytes": 114,
+      "body_sha256": "780a387027c2ce29a9b1a98e6a4ebb4bb12b8a6ff271116b99d36b798b141312",
+      "padding_bytes": 14,
+      "full_extent_bytes": 128,
+      "full_extent_sha256": "9cb28f224b859a6763d424f4498ec4d87c449e111a73fb88a20f91c2423bea8a",
+      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Wol_Handle_Start_Reminder@@YIXXZ",
+      "symbol_prefix": "?Wol_Handle_Start_Reminder@@YIXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 4,
+          "kind": 20,
+          "symbol": "?WS_Top_Window@@YIPAUHWND__@@XZ",
+          "target": 7559952,
+          "addend": 0,
+          "resolved": 4294807944
+        },
+        {
+          "offset": 16,
+          "kind": 6,
+          "symbol": "__imp__GetDlgItem@8",
+          "target": 7971996,
+          "addend": 0,
+          "resolved": 7971996
+        },
+        {
+          "offset": 29,
+          "kind": 20,
+          "symbol": "??0Wstring@@QAE@PBD@Z",
+          "target": 7788832,
+          "addend": 0,
+          "resolved": 69503
+        },
+        {
+          "offset": 38,
+          "kind": 20,
+          "symbol": "?GetPlayerAccepted@@YIHABVWstring@@@Z",
+          "target": 7590896,
+          "addend": 0,
+          "resolved": 4294838854
+        },
+        {
+          "offset": 53,
+          "kind": 20,
+          "symbol": "??1Wstring@@QAE@XZ",
+          "target": 7789024,
+          "addend": 0,
+          "resolved": 69671
+        },
+        {
+          "offset": 73,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 80,
+          "kind": 6,
+          "symbol": "??_C@_0BI@MKML@GUI?3HostGameStartJoiner?$AA@",
+          "target": 8285560,
+          "addend": 0,
+          "resolved": 8285560
+        },
+        {
+          "offset": 90,
+          "kind": 6,
+          "symbol": "??_C@_0BD@IJO@D?3?2Ra2?2wonline?4cpp?$AA@",
+          "target": 8377900,
+          "addend": 0,
+          "resolved": 8377900
+        },
+        {
+          "offset": 95,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 4294563037
+        },
+        {
+          "offset": 103,
+          "kind": 20,
+          "symbol": "?Lobby_Chat_Printf@@YAXHPBGZZ",
+          "target": 6040704,
+          "addend": 0,
+          "resolved": 4293288597
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719296,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7719424,
+      "method": "0075ca00",
+      "body_bytes": 34,
+      "body_sha256": "3c1b4bd03a48afa967c6f61118d78205d0ce0a58c8d7f21aae166d70aaf2b46f",
+      "padding_bytes": 14,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "a24d34d7f3248d2bb4e8a3b77a78f088808cd2530ab4a3f4939f0b28ad3c8ddb",
+      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Wol_Reset_Ready@@YIXXZ",
+      "symbol_prefix": "?Wol_Reset_Ready@@YIXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 20,
+          "symbol": "?WS_Top_Window@@YIPAUHWND__@@XZ",
+          "target": 7559952,
+          "addend": 0,
+          "resolved": 4294807819
+        },
+        {
+          "offset": 13,
+          "kind": 6,
+          "symbol": "__imp__GetDlgItem@8",
+          "target": 7971996,
+          "addend": 0,
+          "resolved": 7971996
+        },
+        {
+          "offset": 29,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719424,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 7719472,
+      "method": "0075ca30",
+      "body_bytes": 36,
+      "body_sha256": "ff20095dd45f95c5303b928f39ca91e2a83bc2715552a7170e4018c3b4b29795",
+      "padding_bytes": 12,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "73192b5cec3b12551986e0c4407a5dd07e2667b185d49d0e0a52e52fc137985e",
+      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Wol_Update_Lobby_Count@@YI_NH_N0@Z",
+      "symbol_prefix": "?Wol_Update_Lobby_Count@@YI_NH_N0@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 12,
+          "kind": 20,
+          "symbol": "?WS_Find_Dialog@@YIPAUHWND__@@H@Z",
+          "target": 7559488,
+          "addend": 0,
+          "resolved": 4294807296
+        },
+        {
+          "offset": 27,
+          "kind": 20,
+          "symbol": "?Lobby_Update_Dialog@@YI_NPAUHWND__@@H_N1@Z",
+          "target": 6077872,
+          "addend": 0,
+          "resolved": 4293325665
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719472,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4391"
+    },
+    {
+      "entry": 7719520,
+      "method": "0075ca60",
+      "body_bytes": 127,
+      "body_sha256": "aa505a25a4344f7839ac2607fc4ddf6e19969d5d43d9d02f6ecc1ab381847cec",
+      "padding_bytes": 1,
+      "full_extent_bytes": 128,
+      "full_extent_sha256": "08535060b62d6f658aeb3dcc0c4b67a1b9d42a0aac1be8274ea25fa5ff96f47a",
+      "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Kick_Channel_User@@YIXABVWstring@@@Z",
+      "symbol_prefix": "?Kick_Channel_User@@YIXABVWstring@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 4,
+          "kind": 6,
+          "symbol": "?g_UserList@@3V?$ArrayList@UUser@@@@A",
+          "target": 11708200,
+          "addend": 0,
+          "resolved": 11708200
+        },
+        {
+          "offset": 37,
+          "kind": 6,
+          "symbol": "?g_UserList@@3V?$ArrayList@UUser@@@@A",
+          "target": 11708200,
+          "addend": 8,
+          "resolved": 11708208
+        },
+        {
+          "offset": 65,
+          "kind": 20,
+          "symbol": "?text@Wstring@@QBEPADXZ",
+          "target": 7792432,
+          "addend": 0,
+          "resolved": 72843
+        },
+        {
+          "offset": 71,
+          "kind": 20,
+          "symbol": "_stricmp",
+          "target": 7872288,
+          "addend": 0,
+          "resolved": 152693
+        },
+        {
+          "offset": 83,
+          "kind": 6,
+          "symbol": "?g_UserList@@3V?$ArrayList@UUser@@@@A",
+          "target": 11708200,
+          "addend": 0,
+          "resolved": 11708200
+        },
+        {
+          "offset": 104,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719520,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7719648,
+      "method": "0075cae0",
+      "body_bytes": 181,
+      "body_sha256": "69845c42e3efd5dd5e4dd2dd21ca712d8667fa88aec2145163c3c24b7de0587e",
+      "padding_bytes": 11,
+      "full_extent_bytes": 192,
+      "full_extent_sha256": "1440de83a9dfa29b48b7c28a708dc8926d7bbf4f1de85f009ce66cf8d79f46f0",
+      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Kick_Channel_User@@YIXPBG@Z",
+      "symbol_prefix": "?Kick_Channel_User@@YIXPBG@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "??0WideWstring@@QAE@PBG@Z",
+          "target": 7797184,
+          "addend": 0,
+          "resolved": 77509
+        },
+        {
+          "offset": 36,
+          "kind": 20,
+          "symbol": "?Wstring_Narrow@@YI?AVWstring@@ABVWideWstring@@@Z",
+          "target": 7803520,
+          "addend": 0,
+          "resolved": 83832
+        },
+        {
+          "offset": 45,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 77631
+        },
+        {
+          "offset": 50,
+          "kind": 6,
+          "symbol": "?g_UserList@@3V?$ArrayList@UUser@@@@A",
+          "target": 11708200,
+          "addend": 0,
+          "resolved": 11708200
+        },
+        {
+          "offset": 73,
+          "kind": 6,
+          "symbol": "?g_UserList@@3V?$ArrayList@UUser@@@@A",
+          "target": 11708200,
+          "addend": 8,
+          "resolved": 11708208
+        },
+        {
+          "offset": 101,
+          "kind": 20,
+          "symbol": "?text@Wstring@@QBEPADXZ",
+          "target": 7792432,
+          "addend": 0,
+          "resolved": 72679
+        },
+        {
+          "offset": 107,
+          "kind": 20,
+          "symbol": "_stricmp",
+          "target": 7872288,
+          "addend": 0,
+          "resolved": 152529
+        },
+        {
+          "offset": 119,
+          "kind": 6,
+          "symbol": "?g_UserList@@3V?$ArrayList@UUser@@@@A",
+          "target": 11708200,
+          "addend": 0,
+          "resolved": 11708200
+        },
+        {
+          "offset": 136,
+          "kind": 20,
+          "symbol": "??1Wstring@@QAE@XZ",
+          "target": 7789024,
+          "addend": 0,
+          "resolved": 69236
+        },
+        {
+          "offset": 149,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        },
+        {
+          "offset": 169,
+          "kind": 20,
+          "symbol": "??1Wstring@@QAE@XZ",
+          "target": 7789024,
+          "addend": 0,
+          "resolved": 69203
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719648,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7719840,
+      "method": "0075cba0",
+      "body_bytes": 100,
+      "body_sha256": "ec75da17cb3ed4df48b0d2a3888dceeb348bfb36699827737f1c659a9b59b4dd",
+      "padding_bytes": 12,
+      "full_extent_bytes": 112,
+      "full_extent_sha256": "e284d6150fafbc40d851b5a0f9d286186321476f3e8fa5616e0c857dd980216a",
+      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Open_Buddy_Dialog@@YIXXZ",
+      "symbol_prefix": "?Open_Buddy_Dialog@@YIXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 6,
+          "symbol": "?g_ConnectionLost@@3_NA",
+          "target": 11709402,
+          "addend": 0,
+          "resolved": 11709402
+        },
+        {
+          "offset": 12,
+          "kind": 6,
+          "symbol": "?g_PlayingNetGame@@3_NA",
+          "target": 11709401,
+          "addend": 0,
+          "resolved": 11709401
+        },
+        {
+          "offset": 20,
+          "kind": 20,
+          "symbol": "?WOL_Get_Add_Match_Buddies@@YI_NXZ",
+          "target": 7573168,
+          "addend": 0,
+          "resolved": 4294820600
+        },
+        {
+          "offset": 29,
+          "kind": 6,
+          "symbol": "?g_MatchOpponent@@3VWstring@@A",
+          "target": 11704700,
+          "addend": 0,
+          "resolved": 11704700
+        },
+        {
+          "offset": 34,
+          "kind": 20,
+          "symbol": "?Can_Add_Buddy@@YI_NABVWstring@@@Z",
+          "target": 7694224,
+          "addend": 0,
+          "resolved": 4294941642
+        },
+        {
+          "offset": 47,
+          "kind": 20,
+          "symbol": "??0SimpleDialogControl@OwnerDraw@@QAE@XZ",
+          "target": 6295744,
+          "addend": 0,
+          "resolved": 4293543149
+        },
+        {
+          "offset": 56,
+          "kind": 6,
+          "symbol": "?Add_Match_Buddy_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+          "target": 7719952,
+          "addend": 0,
+          "resolved": 7719952
+        },
+        {
+          "offset": 70,
+          "kind": 6,
+          "symbol": "??_7SimpleWonlineDialogControl@@6B@",
+          "target": 8058612,
+          "addend": 0,
+          "resolved": 8058612
+        },
+        {
+          "offset": 75,
+          "kind": 20,
+          "symbol": "?Controlled_Dialog@OwnerDraw@@YIHHP6GHPAUHWND__@@IIJ@ZPAVDialogControl@1@@Z",
+          "target": 6295968,
+          "addend": 0,
+          "resolved": 4293543345
+        },
+        {
+          "offset": 87,
+          "kind": 6,
+          "symbol": "??_7SimpleWonlineDialogControl@@6B@",
+          "target": 8058612,
+          "addend": 0,
+          "resolved": 8058612
+        },
+        {
+          "offset": 92,
+          "kind": 20,
+          "symbol": "??1SimpleDialogControl@OwnerDraw@@UAE@XZ",
+          "target": 6295776,
+          "addend": 0,
+          "resolved": 4293543136
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719840,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7719952,
+      "method": "0075cc10",
+      "body_bytes": 1167,
+      "body_sha256": "902a77d2eaec11a73e934a9c80b148a83173d72f6550a7e2567906ea792957fd",
+      "padding_bytes": 1,
+      "full_extent_bytes": 1168,
+      "full_extent_sha256": "1632a0f2e959eaa7f8266e3e4011f1ec838fe9ec6e8615220abcfc02c13e0b97",
+      "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "?Add_Match_Buddy_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+      "symbol_prefix": "?Add_Match_Buddy_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 52,
+          "kind": 6,
+          "symbol": "__imp__SetWindowLongA@12",
+          "target": 7971976,
+          "addend": 0,
+          "resolved": 7971976
+        },
+        {
+          "offset": 70,
+          "kind": 20,
+          "symbol": "?Default_Dialog_Proc@OwnerDraw@@YIHPAUHWND__@@IIJ@Z",
+          "target": 6290176,
+          "addend": 0,
+          "resolved": 4293537446
+        },
+        {
+          "offset": 87,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 137,
+          "kind": 20,
+          "symbol": "?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z",
+          "target": 6286960,
+          "addend": 0,
+          "resolved": 4293534163
+        },
+        {
+          "offset": 144,
+          "kind": 20,
+          "symbol": "?Slide_Pending_Dialog@@YIXPAUHWND__@@@Z",
+          "target": 6184736,
+          "addend": 0,
+          "resolved": 4293431932
+        },
+        {
+          "offset": 153,
+          "kind": 6,
+          "symbol": "__imp__ValidateRect@8",
+          "target": 7971832,
+          "addend": 0,
+          "resolved": 7971832
+        },
+        {
+          "offset": 178,
+          "kind": 20,
+          "symbol": "?Dialog_On_WM_DRAWITEM@@YIXJ@Z",
+          "target": 6284160,
+          "addend": 0,
+          "resolved": 4293531322
+        },
+        {
+          "offset": 221,
+          "kind": 6,
+          "symbol": "?g_MatchOpponent@@3VWstring@@A",
+          "target": 11704700,
+          "addend": 0,
+          "resolved": 11704700
+        },
+        {
+          "offset": 226,
+          "kind": 20,
+          "symbol": "?get@Wstring@@QBEPADXZ",
+          "target": 7792368,
+          "addend": 0,
+          "resolved": 72186
+        },
+        {
+          "offset": 237,
+          "kind": 6,
+          "symbol": "??_C@_0BD@IJO@D?3?2Ra2?2wonline?4cpp?$AA@",
+          "target": 8377900,
+          "addend": 0,
+          "resolved": 8377900
+        },
+        {
+          "offset": 244,
+          "kind": 6,
+          "symbol": "??_C@_0BC@LGAA@WOL?3AddBuddyQuery?$AA@",
+          "target": 8389588,
+          "addend": 0,
+          "resolved": 8389588
+        },
+        {
+          "offset": 249,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 4294562227
+        },
+        {
+          "offset": 263,
+          "kind": 20,
+          "symbol": "_swprintf",
+          "target": 7878500,
+          "addend": 0,
+          "resolved": 158281
+        },
+        {
+          "offset": 278,
+          "kind": 6,
+          "symbol": "__imp__GetDlgItem@8",
+          "target": 7971996,
+          "addend": 0,
+          "resolved": 7971996
+        },
+        {
+          "offset": 300,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 343,
+          "kind": 6,
+          "symbol": "__imp__IsDlgButtonChecked@8",
+          "target": 7971848,
+          "addend": 0,
+          "resolved": 7971848
+        },
+        {
+          "offset": 359,
+          "kind": 20,
+          "symbol": "?WOL_Set_Add_Match_Buddies@@YIX_N@Z",
+          "target": 7573408,
+          "addend": 0,
+          "resolved": 4294820389
+        },
+        {
+          "offset": 398,
+          "kind": 6,
+          "symbol": "__imp__IsDlgButtonChecked@8",
+          "target": 7971848,
+          "addend": 0,
+          "resolved": 7971848
+        },
+        {
+          "offset": 414,
+          "kind": 20,
+          "symbol": "?WOL_Set_Add_Match_Buddies@@YIX_N@Z",
+          "target": 7573408,
+          "addend": 0,
+          "resolved": 4294820334
+        },
+        {
+          "offset": 419,
+          "kind": 6,
+          "symbol": "?g_MatchOpponent@@3VWstring@@A",
+          "target": 11704700,
+          "addend": 0,
+          "resolved": 11704700
+        },
+        {
+          "offset": 424,
+          "kind": 20,
+          "symbol": "?Can_Add_Buddy@@YI_NABVWstring@@@Z",
+          "target": 7694224,
+          "addend": 0,
+          "resolved": 4294941140
+        },
+        {
+          "offset": 452,
+          "kind": 6,
+          "symbol": "?g_MatchOpponent@@3VWstring@@A",
+          "target": 11704700,
+          "addend": 0,
+          "resolved": 11704700
+        },
+        {
+          "offset": 457,
+          "kind": 20,
+          "symbol": "?text@Wstring@@QBEPADXZ",
+          "target": 7792432,
+          "addend": 0,
+          "resolved": 72019
+        },
+        {
+          "offset": 468,
+          "kind": 20,
+          "symbol": "_strncpy",
+          "target": 7873488,
+          "addend": 0,
+          "resolved": 153064
+        },
+        {
+          "offset": 473,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        },
+        {
+          "offset": 495,
+          "kind": 6,
+          "symbol": "?g_MatchOpponent@@3VWstring@@A",
+          "target": 11704700,
+          "addend": 0,
+          "resolved": 11704700
+        },
+        {
+          "offset": 500,
+          "kind": 20,
+          "symbol": "?Can_Add_Buddy@@YI_NABVWstring@@@Z",
+          "target": 7694224,
+          "addend": 0,
+          "resolved": 4294941064
+        },
+        {
+          "offset": 513,
+          "kind": 6,
+          "symbol": "?g_MatchOpponent@@3VWstring@@A",
+          "target": 11704700,
+          "addend": 0,
+          "resolved": 11704700
+        },
+        {
+          "offset": 522,
+          "kind": 20,
+          "symbol": "??0Wstring@@QAE@ABV0@@Z",
+          "target": 7788928,
+          "addend": 0,
+          "resolved": 68450
+        },
+        {
+          "offset": 527,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 539,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 4,
+          "resolved": 11692324
+        },
+        {
+          "offset": 546,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 551,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
+          "target": 7766816,
+          "addend": 0,
+          "resolved": 46309
+        },
+        {
+          "offset": 556,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 562,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 4,
+          "resolved": 11692324
+        },
+        {
+          "offset": 569,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 574,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
+          "target": 7766816,
+          "addend": 0,
+          "resolved": 46286
+        },
+        {
+          "offset": 579,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 597,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 8,
+          "resolved": 11692328
+        },
+        {
+          "offset": 615,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 156693
+        },
+        {
+          "offset": 620,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 629,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 8,
+          "resolved": 11692328
+        },
+        {
+          "offset": 646,
+          "kind": 20,
+          "symbol": "??0Wstring@@QAE@ABV0@@Z",
+          "target": 7788928,
+          "addend": 0,
+          "resolved": 68326
+        },
+        {
+          "offset": 651,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 657,
+          "kind": 6,
+          "symbol": "?g_BuddyList@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11692320,
+          "addend": 0,
+          "resolved": 11692320
+        },
+        {
+          "offset": 662,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 674,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 4,
+          "resolved": 11704380
+        },
+        {
+          "offset": 681,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 686,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
+          "target": 7766816,
+          "addend": 0,
+          "resolved": 46174
+        },
+        {
+          "offset": 691,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 697,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 4,
+          "resolved": 11704380
+        },
+        {
+          "offset": 704,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 709,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
+          "target": 7766816,
+          "addend": 0,
+          "resolved": 46151
+        },
+        {
+          "offset": 714,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 732,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 8,
+          "resolved": 11704384
+        },
+        {
+          "offset": 750,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 156558
+        },
+        {
+          "offset": 755,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 764,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 8,
+          "resolved": 11704384
+        },
+        {
+          "offset": 781,
+          "kind": 20,
+          "symbol": "??0Wstring@@QAE@ABV0@@Z",
+          "target": 7788928,
+          "addend": 0,
+          "resolved": 68191
+        },
+        {
+          "offset": 786,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 792,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 797,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 809,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 4,
+          "resolved": 11708380
+        },
+        {
+          "offset": 816,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 821,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
+          "target": 7766816,
+          "addend": 0,
+          "resolved": 46039
+        },
+        {
+          "offset": 826,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 832,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 4,
+          "resolved": 11708380
+        },
+        {
+          "offset": 839,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 844,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@VWstring@@@@AAEDXZ",
+          "target": 7766816,
+          "addend": 0,
+          "resolved": 46016
+        },
+        {
+          "offset": 849,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 867,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 8,
+          "resolved": 11708384
+        },
+        {
+          "offset": 885,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 156423
+        },
+        {
+          "offset": 890,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 899,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 8,
+          "resolved": 11708384
+        },
+        {
+          "offset": 916,
+          "kind": 20,
+          "symbol": "??0Wstring@@QAE@ABV0@@Z",
+          "target": 7788928,
+          "addend": 0,
+          "resolved": 68056
+        },
+        {
+          "offset": 921,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 927,
+          "kind": 6,
+          "symbol": "?g_BuddyFindName@@3VWstring@@A",
+          "target": 11692356,
+          "addend": 0,
+          "resolved": 11692356
+        },
+        {
+          "offset": 932,
+          "kind": 6,
+          "symbol": "?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11708376,
+          "addend": 0,
+          "resolved": 11708376
+        },
+        {
+          "offset": 937,
+          "kind": 20,
+          "symbol": "?length@Wstring@@QBEIXZ",
+          "target": 7792544,
+          "addend": 0,
+          "resolved": 71651
+        },
+        {
+          "offset": 948,
+          "kind": 20,
+          "symbol": "_time",
+          "target": 7878783,
+          "addend": 0,
+          "resolved": 157879
+        },
+        {
+          "offset": 954,
+          "kind": 6,
+          "symbol": "?g_BuddyFindTime@@3JA",
+          "target": 11708408,
+          "addend": 0,
+          "resolved": 11708408
+        },
+        {
+          "offset": 973,
+          "kind": 6,
+          "symbol": "?g_BuddyFindName@@3VWstring@@A",
+          "target": 11692356,
+          "addend": 0,
+          "resolved": 11692356
+        },
+        {
+          "offset": 978,
+          "kind": 20,
+          "symbol": "?clear@Wstring@@QAEXXZ",
+          "target": 7792176,
+          "addend": 0,
+          "resolved": 71242
+        },
+        {
+          "offset": 983,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 998,
+          "kind": 6,
+          "symbol": "?g_BuddyFindName@@3VWstring@@A",
+          "target": 11692356,
+          "addend": 0,
+          "resolved": 11692356
+        },
+        {
+          "offset": 1003,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 1008,
+          "kind": 20,
+          "symbol": "?get@?$ArrayList@VWstring@@@@QBEDAAVWstring@@H@Z",
+          "target": 7758528,
+          "addend": 0,
+          "resolved": 37564
+        },
+        {
+          "offset": 1019,
+          "kind": 6,
+          "symbol": "?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A",
+          "target": 11704376,
+          "addend": 0,
+          "resolved": 11704376
+        },
+        {
+          "offset": 1024,
+          "kind": 20,
+          "symbol": "?remove@?$ArrayList@VWstring@@@@QAEDH@Z",
+          "target": 7758320,
+          "addend": 0,
+          "resolved": 37340
+        },
+        {
+          "offset": 1031,
+          "kind": 20,
+          "symbol": "_time",
+          "target": 7878783,
+          "addend": 0,
+          "resolved": 157796
+        },
+        {
+          "offset": 1036,
+          "kind": 6,
+          "symbol": "?g_BuddyFindTime@@3JA",
+          "target": 11708408,
+          "addend": 0,
+          "resolved": 11708408
+        },
+        {
+          "offset": 1060,
+          "kind": 6,
+          "symbol": "?g_BuddyFindName@@3VWstring@@A",
+          "target": 11692356,
+          "addend": 0,
+          "resolved": 11692356
+        },
+        {
+          "offset": 1065,
+          "kind": 20,
+          "symbol": "?get@Wstring@@QBEPADXZ",
+          "target": 7792368,
+          "addend": 0,
+          "resolved": 71347
+        },
+        {
+          "offset": 1110,
+          "kind": 6,
+          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "target": 10956028,
+          "addend": 0,
+          "resolved": 10956028
+        },
+        {
+          "offset": 1131,
+          "kind": 20,
+          "symbol": "??1Wstring@@QAE@XZ",
+          "target": 7789024,
+          "addend": 0,
+          "resolved": 67937
+        },
+        {
+          "offset": 1136,
+          "kind": 20,
+          "symbol": "?Request_Buddy_Ladders@@YIXXZ",
+          "target": 7697280,
+          "addend": 0,
+          "resolved": 4294943484
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7719952,
       "source_quality_family": "rebuild"
     }
   ]
