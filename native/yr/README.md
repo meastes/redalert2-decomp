@@ -779,6 +779,16 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   FUN_0063AB60 / FUN_0063A5A0 (the mouse over and clicks on planned nodes in planning mode) return false, so nodes
   cannot be picked up or linked by hand yet.
 
+* **Production left inside the factory** (found by the new War Factory test): glue/building_native.inc's drafts
+  (Exit_Object and its neighbours, TibSun's text) gave missions with Assign_Mission, which in the YR tree is
+  ObjectClass's empty virtual (it backs the Mission property): a finished vehicle stayed inside the war factory
+  (the factory never switched to MISSION_UNLOAD) and every other mission these drafts gave (the soldier's move
+  from a barracks door, a harvester's harvest, ...) was dropped. They now call QueueMission(mission, false), what
+  gamemd.exe calls there (vtable slot 0x1E8, MissionClass::QueueMission 0x005B35E0; 0x004445F0 for the unload).
+  ctest `yr-native-war-factory` (yr/tests/yr_war_factory.py; harness orders `produce <FACTORY> <ID>`, `produced`,
+  `mission <ID>`): a Grizzly produced in a spawned War Factory is unloaded (mission 16) and drives out, the factory
+  returns to guard; a GI produced in a Barracks walks from the door.
+
 ## Next: iOS and Windows
 
 * **iOS.** No `dlopen` of app-supplied code on a device (and no loose bundles in an app): both
