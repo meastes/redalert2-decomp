@@ -81895,7 +81895,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006c0a50",
    "006d9950"
@@ -89871,7 +89871,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004ff450",
    "00509930"
@@ -108553,7 +108553,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0069c3b0",
    "0069ed90"
@@ -136897,7 +136897,9 @@
    "00763ab0": "?OnSystemMessage@CChatEventSink@@UAGJJPBD@Z",
    "007646b0": "?OnUserIP@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
    "00765930": "?OnBuddyAdd@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
-   "00765940": "?OnBuddyDelete@CChatEventSink@@UAGJJPAUUser@WOL@@@Z"
+   "00765940": "?OnBuddyDelete@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+   "00767550": "?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@@Z",
+   "007679a0": "?keyHash@?$Dictionary@VWstring@@H@@AAEIABVWstring@@@Z"
   },
   "source": "rebuild/src/wonline.cpp",
   "options": [
@@ -139699,7 +139701,7 @@
     "entry": "00764f80",
     "body": 586,
     "padding": 6,
-    "symbol": "?OnSetLocale@CChatEventSink@@UAGJJH@Z",
+    "symbol": "?OnSetLocale@CChatEventSink@@UAGJJW4Locale@WOL@@@Z",
     "main_symbol": "?OnSetLocale@CChatEventSink@@UAGJJH@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -139907,7 +139909,7 @@
     "entry": "00765e90",
     "body": 390,
     "padding": 10,
-    "symbol": "?Insert_00765e90@WolUserArray@@QAE_NABUUser@WOL@@H@Z",
+    "symbol": "?add@?$ArrayList@UUser@WOL@@@@QAEDAAUUser@WOL@@H@Z",
     "main_symbol": "?Insert_00765e90@WolUserArray@@QAE_NABUUser@WOL@@H@Z",
     "main_source": "src/recovered/wonline/WolUserArray_Insert.cpp"
    },
@@ -140043,7 +140045,7 @@
     "entry": "007667a0",
     "body": 30,
     "padding": 2,
-    "symbol": "?get@Leaf_7667a0@@QAEPAXI@Z",
+    "symbol": "??_G?$DNode@VWstring@@H@@QAEPAXI@Z",
     "main_symbol": "?get@Leaf_7667a0@@QAEPAXI@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140171,7 +140173,7 @@
     "entry": "00766e60",
     "body": 148,
     "padding": 12,
-    "symbol": "?Grow_00766e60@WolUserArray@@QAE_NXZ",
+    "symbol": "?growVector@?$ArrayList@UUser@WOL@@@@AAEDXZ",
     "main_symbol": "?Grow_00766e60@WolUserArray@@QAE_NXZ",
     "main_source": "src/recovered/wonline/WolUserArray_Grow.cpp"
    },
@@ -140179,7 +140181,7 @@
     "entry": "00766f00",
     "body": 142,
     "padding": 2,
-    "symbol": "?Shrink_00766f00@WolUserArray@@QAE_NXZ",
+    "symbol": "?shrinkVector@?$ArrayList@UUser@WOL@@@@AAEDXZ",
     "main_symbol": "?Shrink_00766f00@WolUserArray@@QAE_NXZ",
     "main_source": "src/recovered/classes/WolUserArray/Shrink.cpp"
    },
@@ -140227,7 +140229,7 @@
     "entry": "00767550",
     "body": 29,
     "padding": 3,
-    "symbol": "?Key_Hash_00767550@WolLadderCache@@QBEIABVWstring@@@Z",
+    "symbol": "?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@@Z",
     "main_symbol": "?Key_Hash_00767550@WolLadderCache@@QBEIABVWstring@@@Z",
     "main_source": "src/recovered/classes/WolLadderCache/Key_Hash.cpp"
    },
@@ -140243,7 +140245,7 @@
     "entry": "007675e0",
     "body": 616,
     "padding": 8,
-    "symbol": "?Remove_007675e0@WolChannelNameSet@@QAE_NABVWstring@@PAH@Z",
+    "symbol": "?remove@?$Dictionary@VWstring@@H@@QAEDABVWstring@@AAH@Z",
     "main_symbol": "?Remove_007675e0@WolChannelNameSet@@QAE_NABVWstring@@PAH@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140259,7 +140261,7 @@
     "entry": "00767900",
     "body": 156,
     "padding": 4,
-    "symbol": "?Grow_00767900@WolChannelNameSet@@QAEXXZ",
+    "symbol": "?expand@?$Dictionary@VWstring@@H@@AAEXXZ",
     "main_symbol": "?Grow_00767900@WolChannelNameSet@@QAEXXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140267,7 +140269,7 @@
     "entry": "007679a0",
     "body": 29,
     "padding": 3,
-    "symbol": "?Key_Hash_007679a0@WolChannelNameSet@@QBEIABVWstring@@@Z",
+    "symbol": "?keyHash@?$Dictionary@VWstring@@H@@AAEIABVWstring@@@Z",
     "main_symbol": "?Key_Hash_007679a0@WolChannelNameSet@@QBEIABVWstring@@@Z",
     "main_source": "src/recovered/classes/WolChannelNameSet/Key_Hash.cpp"
    },
@@ -140661,7 +140663,21 @@
    "?expand@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEXXZ": "007674b0",
    "?remove@?$Dictionary@VWstring@@ULadder@WOL@@@@QAEDABVWstring@@AAULadder@WOL@@@Z": "00767160",
    "?icons_loaded@?1??OnConnection@CChatEventSink@@UAGJJPBD@Z@4HA": "00b2acc4",
-   "??_C@_1BA@HCHO@?$AA?$DO?$AA?$DO?$AA?$DO?$AA?5?$AA?$CF?$AAh?$AAs?$AA?$AA@": "007fe1c8"
+   "??_C@_1BA@HCHO@?$AA?$DO?$AA?$DO?$AA?$DO?$AA?5?$AA?$CF?$AAh?$AAs?$AA?$AA@": "007fe1c8",
+   "?_kickmessage@?7??OnUserKick@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@4@1@Z@4PADA": "00b2b3c0",
+   "?expand@?$Dictionary@VWstring@@H@@AAEXXZ": "00767900",
+   "?keyHash@?$Dictionary@VWstring@@H@@AAEIABVWstring@@@Z": "007679a0",
+   "?remove@?$Dictionary@VWstring@@H@@QAEDABVWstring@@AAH@Z": "007675e0",
+   "?prev_stat@?1??OnProgressUpdate@CDownloadEventSink@@UAGJHHHH@Z@4JA": "00b2acc8",
+   "??_C@_0BE@PACE@TXT_USER_NOT_ONLINE?$AA@": "007fe11c",
+   "??_C@_0BH@PGFF@TXT_USER_FIND_DISABLED?$AA@": "007fe130",
+   "??_C@_0BI@HAGM@TXT_USER_NOT_IN_CHANNEL?$AA@": "007fe148",
+   "??_C@_0P@FCOP@TXT_USER_FOUND?$AA@": "007fe160",
+   "??_C@_0P@KLCJ@TXT_FINDFAILED?$AA@": "007fe170",
+   "??_C@_0BB@PJCK@TXT_FINDDISABLED?$AA@": "007fe180",
+   "??_C@_0N@CJAH@TXT_FINDGONE?$AA@": "007fe194",
+   "??_C@_0N@CGMF@TXT_FINDNONE?$AA@": "007fe1a4",
+   "??_C@_0L@GOAI@TXT_FINDOK?$AA@": "007fe1b4"
   },
   "holder": "codex2",
   "partial_ok": true,
@@ -142046,7 +142062,14 @@
      "00765990"
     ]
    }
-  ]
+  ],
+  "count_sensitive": {
+   "0073fee0": {
+    "windows": "rebuild-r36 batch 1 state (the sink prototypes declared just above the sink classes, after it): exact; with the eleven sink prototypes in the file's prototype block before it: off, and +1..+6 +8 +10 +12 +16 +20 +24 plain probe declarations before it on top of that: off",
+    "header": "wonline.cpp's prototype block (lane R36: the chat/net sink prototypes, owner ruling 2026-11-19)",
+    "note": "owner ruling 2026-11-19: prototypes go where the file's other prototypes are; the row is parked by declaration count and countsens.py retries it at landings whose headers change"
+   }
+  }
  },
  "skirmish": {
   "core": [
