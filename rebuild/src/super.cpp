@@ -89,9 +89,6 @@
 
 // RA2: SuperClass in RA2's form, which shares none of YR's and few of TibSun's parts
 
-void __fastcall Queue_Speech(char const * name, int priority, int expire); // RA2: 0x00715B40, an EVA line by name
-void __fastcall Speech_Cancel(int voice); // RA2: 0x00715E80, drops the lines of a voice still waiting
-AnimClass * __fastcall Create_Attached_Anim(HouseClass * house, AbstractClass * target, BulletClass * bullet, char const * anim); // RA2: 0x00438B80, the executable takes the bullet before the name (it loads the name from the second stack slot); makes the named animation at the target for the house and attaches the bullet to it
 
 Cell const CellAndNeighbors[9] = { // RA2: 0x00ABD7A0, built by the initializer at 0x0069C5A0: the cell itself, then its eight neighbours clockwise from east
 	Cell(0, 0), // RA2: as above

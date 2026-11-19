@@ -4289,7 +4289,7 @@ int TechnoClass::Rearm_Delay(int which) const
  *   09/30/1996 JLB : Uses standard facing conversion and distance routines.                   *
  *=============================================================================================*/
 #ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
-void TechnoClass::Laser_Zap(AbstractClass * target, int which, WeaponTypeClass const * weapon, Coord const & source_coord)
+LaserDrawClass * TechnoClass::Laser_Zap(AbstractClass * target, int which, WeaponTypeClass const * weapon, Coord const & source_coord)
 {
 	RGBClass half; // RA2: the house colour halved, zeroed on entry
 	RGBClass const * outer; // RA2: the bolt colors are kept by pointer
@@ -4329,6 +4329,7 @@ void TechnoClass::Laser_Zap(AbstractClass * target, int which, WeaponTypeClass c
 	if (laser && weapon->IsHouseColor) { // RA2: the beam remembers it is house coloured
 		laser->IsHouseColor = true; // RA2: as above
 	}
+	return laser;
 }
 #endif
 

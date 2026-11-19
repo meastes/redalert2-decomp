@@ -8873,7 +8873,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00491430",
    "004918f0"
@@ -133752,7 +133752,14 @@
    "?Mouse_Enter@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681600",
    "?Mouse_Leave@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681650"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "count_sensitive": {
+   "006809f0": {
+    "windows": "old palette.h (rebuild-trial 0311c0849) with plain probe declarations after Generate_Palette: +0 +1 exact, +2..+6 +8 +10 +12 off, +16 exact; rules r2178 palette.h: +0..+6 +8 +10 +12 off, +16 exact",
+    "header": "palette.h (rules r2178: SchemeLibrary_Add/SchemeLibrary_Free and the HSVClass forward declaration moved from rules.cpp)",
+    "note": "c2land probe 2026-11-19 (owner rule, DECISIONS third part): (a) displacing content is rules.cpp's own scheme-library prototypes moved to their header; (b)(i) sidebar.cpp uses neither function nor HSVClass; (ii) windows above on both header states; (c) the unchanged text is exact on the old header. Third count-sensitive parking of this row (R20 DoType, chunk 21 queue.h)."
+   }
+  }
  },
  "event": {
   "core": [
