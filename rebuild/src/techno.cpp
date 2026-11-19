@@ -1947,13 +1947,6 @@ bool TechnoClass::Limbo(void)
 
 
 
-/// <summary>
-/// RA2
-/// </summary>
-static inline int Sight_Bonus_For(Coord const & coord)
-{
-	return(10 * (coord.Z / Rule->LeptonsPerSightIncrease));
-}
 
 
 /***********************************************************************************************

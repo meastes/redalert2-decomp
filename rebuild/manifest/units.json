@@ -136877,7 +136877,7 @@
    "00758750": "?Buddy_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
    "00759370": "?Run_Online_Menu@@YIH_N@Z",
    "007592d0": "?Find_Channel_By_Name@@YI_NABVWstring@@ABV?$ArrayList@UChannel@@@@AAUChannel@@@Z",
-   "00759df0": "?Set_Matchmaking_State@@YIXHHH@Z",
+   "00759df0": "?Set_Match_State@@YIXHHH@Z",
    "00759e20": "?Start_Quick_Match@@YIHXZ",
    "0075a6c0": "?Collect_Remote_Player_Names@@YIXXZ"
   },
@@ -138829,7 +138829,7 @@
     "entry": "00752930",
     "body": 32,
     "padding": 0,
-    "symbol": "?Reset_Wait_Events@@YAXXZ",
+    "symbol": "?Reset_Wait_Events@@YIXXZ",
     "main_symbol": "?Reset_Wait_Events@@YAXXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -139101,7 +139101,7 @@
     "entry": "00759df0",
     "body": 39,
     "padding": 9,
-    "symbol": "?Set_Matchmaking_State@@YIXHHH@Z",
+    "symbol": "?Set_Match_State@@YIXHHH@Z",
     "main_symbol": "?Set_Matchmaking_State_00759df0@@YIXHHH@Z",
     "main_source": "src/recovered/wonline/Set_Matchmaking_State.cpp"
    },
@@ -140681,14 +140681,7 @@
     "size": 4,
     "owner": "007469c0"
    }
-  ],
-  "count_sensitive": {
-   "0073fee0": {
-    "windows": "rebuild-r29: exact without <snmp.h> (and without sendfile.h); off by 9 bytes (the spill reload order after the user loop, as in lanes R20/R27) with <snmp.h> in the include block. Earlier windows: rebuild-r27 (sounddlg.h off, plus TibSun's four headers exact); lane R20 on the old header: +1..+5 off, +6..+9 exact, +12..+15 exact, +16/+17 off",
-    "header": "<snmp.h> (ra2-decomp's wonline.cpp includes it; Find_Local_Address 0x0074FCB0 needs the SNMP types and is exact with it)",
-    "note": "lane R29, owner ruling 2026-11-19: (a) <snmp.h> is evidenced and needed by an exact row; (b)(i) Draw_Player_List uses nothing <snmp.h> declares; (ii) windows above; (c) the unchanged text is exact without the header"
-   }
-  }
+  ]
  },
  "skirmish": {
   "core": [
