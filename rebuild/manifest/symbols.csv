@@ -1342,6 +1342,9 @@ symbol,address,evidence
 ?Close@CCFileClass@@UAEXXZ,0x004691F0,slot +38 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Close@CCFileClass@@UAEXXZ
 ?Close@RawFileClass@@UAEXXZ,0x00638D50,slot +38 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Close@RawFileClass@@UAEXXZ
 ?Close_Socket@WinsockInterfaceClass@@UAEXXZ,0x0076AE40,slot +08 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Close_Socket@WinsockInterfaceClass@@UAEXXZ
+?ColorAction@@3KB,0x007A7370,inferred: wonline rows 0074c660 differ only at its sites
+?ColorPriv@@3KB,0x007A7368,inferred: wonline rows 0074c660 0074c660 0074c660 differ only at its sites
+?ColorPrivAction@@3KB,0x007A736C,inferred: wonline rows 0074c660 differ only at its sites
 ?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005EAD20,inferred: ownrdraw rows 005eac30 differ only at its sites
 ?Combo_Owner@OwnerDraw@@3PAUHWND__@@A,0x00A763F4,main's exact row 0x5EAD20 (Combo_Drop_Proc) reads it as ?unknown_combo_owner_a763f4@OwnerDraw@@3PAUHWND__@@A where this tree's draft reads Combo_Owner
 ?Combo_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F4BA0,inferred: ownrdraw rows 005ed180 differ only at its sites
@@ -2945,6 +2948,7 @@ symbol,address,evidence
 ?Wonline_Autologin_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x00755070,inferred: wonline rows 00742fd0 differ only at its sites
 ?Wonline_Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0074A710,inferred: wonline rows 007459a0 differ only at its sites
 ?Wonline_Password_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x007492D0,inferred: wonline rows 00745780 differ only at its sites
+?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x0074D5E0,inferred: wonline rows 0074d4d0 differ only at its sites
 ?Write@BufferIOFileClass@@UAEHPBXH@Z,0x0042F830,slot +34 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Write@BufferIOFileClass@@UAEJPBXJ@Z
 ?Write@CCFileClass@@UAEHPBXH@Z,0x00469030,slot +34 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Write@CCFileClass@@UAEJPBXJ@Z
 ?Write@RawFileClass@@UAEHPBXH@Z,0x00638E80,slot +34 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Write@RawFileClass@@UAEJPBXJ@Z
@@ -2975,6 +2979,8 @@ symbol,address,evidence
 ?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A,0x00B29838,inferred: wonline rows 0073b7b0 0073b7b0 0073b7b0 differ only at its sites
 ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A,0x00B29848,inferred: wonline rows 0073b8d0 0073b8d0 0073b8d0 0073b8d0 differ only at its sites
 ?g_BuddyStatusWidth@@3HA,0x00B26CB4,inferred: wonline rows 0073bca0 differ only at its sites
+?g_ConnectionStatus@@3PAHA,0x00B26A2C,inferred: wonline rows 0074dd20 0074dd50 differ only at its sites
+?g_ConnectionStatusRank@@3PAHA,0x007FD324,inferred: wonline rows 0074dd20 differ only at its sites
 ?g_GameServer@@3UServer@@A,0x00B28CD0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
 ?g_InstalledLadderSKU@@3HA,0x00B2A7F0,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
@@ -3001,7 +3007,10 @@ symbol,address,evidence
 ?g_PingQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29980,inferred: wonline rows 0073bcc0 0073bcc0 0073bcc0 differ only at its sites
 ?g_PingTooltip@@3PAGA,0x00B28DE4,inferred: wonline rows 0074a4e0 0074a4e0 differ only at its sites
 ?g_PingsPending@@3V?$ArrayList@VWstring@@@@A,0x00B29828,inferred: wonline rows 0073bd20 0073bd20 0073bd20 differ only at its sites
+?g_PlayerCheckBoxIDs@@3PAHA,0x007FD334,inferred: wonline rows 0074dab0 0074db40 0074db40 0074db40 differ only at its sites
+?g_PlayerChecked@@3PA_NA,0x00B28DCC,inferred: wonline rows 0074dab0 0074db40 0074db40 differ only at its sites
 ?g_PlayerPings@@3PAHA,0x00B292AC,inferred: wonline rows 00741750 00741750 differ only at its sites
+?g_PlayerReady@@3PA_NA,0x00B28DC4,inferred: wonline rows 0074db40 differ only at its sites
 ?g_RequestingOwnSquadInfo@@3HA,0x00B2ABF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_SelectedBuddy@@3VWstring@@A,0x00B29CD4,inferred: wonline rows 0073b8a0 differ only at its sites
 ?g_SelectedLadderSKU@@3HA,0x00B26564,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
@@ -3025,6 +3034,7 @@ symbol,address,evidence
 ?g_WDT_NodTerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26580,inferred: wonline rows 0073b690 0073b690 0073b690 differ only at its sites
 ?g_WDT_NodTerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26960,inferred: wonline rows 0073b5d0 0073b5d0 0073b5d0 differ only at its sites
 ?g_WDT_NodWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26A50,inferred: wonline rows 0073b450 0073b450 0073b450 differ only at its sites
+?g_WaitDialogDelay@@3HA,0x007FD384,inferred: wonline rows 0074d5e0 differ only at its sites
 ?remove@?$ArrayList@VWstring@@@@QAEDH@Z,0x007661F0,wonline's copy equals the image's 208 bytes at 0x7661F0 with its relocations resolved; WOL_Wait_Callback (0x73E100) calls it there
 ?search_compfunc@?$IndexClass@HPAVAbstractClass@@@@CAHPBX0@Z,0x0041BA10,unit destructor qsort target; comparator independently exact against main aircraft frozen34body+14padding; int/long signed32
 ?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ,0x006027E0,"main row ?Shrink_Table@?$WolDictionary@IUWinData@OwnerDraw@@@@QAEXXZ (population-4450): the same template instance, wlib Dictionary::shrink for the control registry"
