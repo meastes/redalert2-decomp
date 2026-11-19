@@ -3614,9 +3614,9 @@
    "notes": "returns Type (+0x30); Scout1208 (M26)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "TechnoClass::What_Action over an object carrying a bomb; no run planted one",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n9-bomb: the engineer a Crazy Ivan bombed, alone selected, the mouse over it: TechnoClass::What_Action asks the bomb its kind for the detonate cursor",
+   "reach_checked_by": "N9 2026-11-19: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n9-bomb and report"
   },
   {
    "entry": "0x00579960",
