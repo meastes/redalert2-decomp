@@ -14933,7 +14933,6 @@ wonline,0074e470,?Resend_Pending_Requests@@YIXXZ,279,a,mischa85,yes,,,
 wonline,0074e590,?Queue_Peer_Timeout@@YIXH@Z,72,a,mischa85,yes,,,
 wonline,0074ef80,?Connect_Player_Pairs@@YI_NXZ,886,a,mischa85,yes,,,
 wonline,0074f300,?Start_Game_Now@@YIXXZ,2468,b,old tree,edit,,"main src/recovered/wonline.cpp reshaped to the tree's names and headers; ra2-decomp's twin (Yuri's Revenge 0x00794BA0) for the local-owner test, Is_Tournament_Session and the unsigned test","squad loop kept in main's accepted goto form (for, while and do/while lay the else-branch out elsewhere)"
-wonline,0074fcb0,?Find_Local_Address@@YI_NPAVIPXAddressClass@@@Z,1664,a,ra2-decomp,edit,,ra2-decomp's twin Yuri's Revenge 0x00795650 (FUN_ names replaced by the WinSock calls); <snmp.h> and wspudp.h included before it as there,
 wonline,00750d10,?Receive_Host_Map_Preview@@YI_NXZ,589,a,mischa85,yes,,,
 worlddom,007683b0,_$E2,23,a,mischa85,yes,,,
 worlddom,007683d0,_$E5,40,a,mischa85,yes,,,
