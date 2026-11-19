@@ -3139,9 +3139,9 @@
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "Message_Input (typing a chat message in a network game); the LAN-pair run sends no chat",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario lanpair (tests/lan_pair.py; lane N4 added a chat line the host types in the game at script frame 1100: Return, H, I, Return): Message_Input's edit line",
+   "reach_checked_by": "N4 2026-11-19: coverage build, coverage_runs.py run lanpair and report; ctest native-lan-pair passes with the chat line (18,000 frames, 0 CRCs differ)"
   },
   {
    "entry": "0x005B69E0",
@@ -3942,9 +3942,9 @@
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MessageListClass::Input/Remove_Edit (typing a chat message in a network game)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario lanpair (tests/lan_pair.py; lane N4 added a chat line the host types in the game at script frame 1100: Return, H, I, Return): Message_Input's edit line",
+   "reach_checked_by": "N4 2026-11-19: coverage build, coverage_runs.py run lanpair and report; ctest native-lan-pair passes with the chat line (18,000 frames, 0 CRCs differ)"
   },
   {
    "entry": "0x005C2940",
