@@ -63,6 +63,19 @@ unplaced-unreferenced (docs/DECISIONS.md, "A zero-initialised .bss object whose 
             symbols of the object jointly, one symbol per gap. It earns nothing and compares
             no byte of the image.
 
+Header select-any groups (docs/DECISIONS.md, "Unreferenced zero-initialised select-any COMDAT .bss
+            objects emitted by a system or library header"; review session 2026-11-19; opt-in per source,
+            row field `data_bound_by_group`: [{symbols: [name, ...], header, rows: [entry, ...]}], each
+            symbol also declared `layout`): unreferenced zero-filled select-any objects a header emits
+            bind as one group to an exact hole. Each symbol is the only symbol of a COMDAT .bss section
+            of the object, no relocation of the object targets it, and its name is not written in the
+            source; the evidencing rows (the header's use) are accepted rows of the source. The hole is
+            a gap between the object's reference-bound .bss items (alignment fill below the first
+            symbol's alignment allowed) that no 4-byte value of the image points into, and the group laid
+            out in the object's order, each symbol at its own alignment, fills it exactly; exactly one
+            such hole exists in the unit's .bss range. The addresses are our object's emission order (a
+            hypothesis: the linker orders separate COMDATs); zero bytes, nothing credited.
+
 Extents are never taken from the candidate's bytes: the anchors are independent and
 every byte between them is compared.
 """
@@ -222,14 +235,94 @@ def enclosed(base, size, align, below_ends, above_starts, original):
     return max(lower), min(upper)
 
 
-def bind(coff, declared_bindings, references, original, below_ends, above_starts, pending_ranges=()):
+def groups(rows):
+    """The one `data_bound_by_group` declaration of a source's rows ([] when none)."""
+    found = None
+    for row in rows:
+        value = row.get('data_bound_by_group')
+        if value is None:
+            continue
+        if not isinstance(value, list) or not value or any(
+                not isinstance(g, dict) or set(g) != {'symbols', 'header', 'rows'} or not g['symbols'] or
+                not isinstance(g['header'], str) or not g['header'].strip() or not g['rows'] for g in value):
+            raise BindingRefused('data_bound_by_group entries are {symbols, header, rows}, all non-empty')
+        if found is not None and found != value:
+            raise BindingRefused('data_bound_by_group differs between rows')
+        found = value
+    return found or []
+
+
+def group_hole(coff, group, references, pointed, accepted_entries, source_text=''):
+    """{symbol: (address, detail)} for one header select-any group, or BindingRefused."""
+    names = group['symbols']
+    rows = [int(e, 16) if isinstance(e, str) else e for e in group['rows']]
+    missing = [e for e in rows if e not in accepted_entries]
+    if missing:
+        raise BindingRefused('%s: evidencing rows not accepted rows of the source: %s' %
+                             (names[0], ' '.join('%08x' % e for e in missing)))
+    targeted = {coff.symbols[x]['name'] for s in coff.sections for _, x, _ in s['relocs']}
+    layout = []
+    for name in names:
+        if name in references:
+            raise BindingRefused('%s: declared in a group but already bound by a reference' % name)
+        if name in targeted:
+            raise BindingRefused('%s: a relocation of the object targets it' % name)
+        plain = name.lstrip('?_').split('@')[0]
+        if plain and source_text and plain in source_text:
+            raise BindingRefused('%s: its name is written in the source (a group is header-emitted only)' % name)
+        index = defining_section(coff, name)
+        section = coff.sections[index - 1]
+        if not section['flags'] & 0x80 or section['flags'] & 0x60 or not section['flags'] & 0x1000:
+            raise BindingRefused('%s: not a select-any (COMDAT) zero-filled section' % name)
+        if [n for _, n in section_symbols(coff, index)] != [name]:
+            raise BindingRefused('%s: not the only symbol of its section' % name)
+        layout.append((name, section['size'], alignment(section['flags'])))
+    items = []
+    for index, section in enumerate(coff.sections, 1):
+        if not section['flags'] & 0x80 or section['flags'] & 0x60:
+            continue
+        symbols = section_symbols(coff, index)
+        for i, (value, name) in enumerate(symbols):
+            if name in references:
+                extent = (symbols[i + 1][0] if i + 1 < len(symbols) else section['size']) - value
+                items.append((references[name], max(extent, 1)))
+    if not items:
+        raise BindingRefused('%s: no .bss symbol of the object is bound' % names[0])
+    items.sort()
+    low, high = items[0][0], max(a + e for a, e in items)
+    hits = pointed(low, high)
+    holes, cursor = [], None
+    for (address, extent), following in zip(items, [a for a, _ in items[1:]] + [None]):
+        end = address + extent if following is None else min(address + extent, following)
+        if following is not None and following > end:
+            holes.append((end, following))
+
+    def fit(start, stop):
+        out, cursor = [], start
+        for name, size, align in layout:
+            cursor = (cursor + align - 1) // align * align
+            out.append((name, cursor))
+            cursor += size
+        return out if out[0][1] - start < layout[0][2] and cursor == stop else None
+    found = [(a, b, fit(a, b)) for a, b in holes if not any(a <= p < b for p in hits)]
+    found = [f for f in found if f[2]]
+    if len(found) != 1:
+        raise BindingRefused('%s: %d exact unreferenced holes for the group in the unit\'s .bss %08x-%08x'
+                             % (' '.join(names), len(found), low, high))
+    start, stop, placed = found[0]
+    return {name: (address, dict(group=names, hole=('%08x' % start, '%08x' % stop), header=group['header'],
+                                 order='hypothesis: our object\'s emission order'))
+            for name, address in placed}
+
+
+def bind(coff, declared_bindings, references, original, below_ends, above_starts, pending_ranges=(), grouped=()):
     """{symbol: (address, kind, detail)} for the declared symbols, or BindingRefused.
 
     references: name -> original address (the population's table, RTTI layout included);
     below_ends / above_starts: end and start addresses of independently known items
     (other units' proven copies, RTTI structures, reference-bound items)."""
     out = {}
-    layout = [n for n, k in declared_bindings.items() if k == LAYOUT]
+    layout = [n for n, k in declared_bindings.items() if k == LAYOUT and n not in grouped]
     elimination = [n for n, k in declared_bindings.items() if k == ELIMINATION]
     for name in layout:
         if name in references:

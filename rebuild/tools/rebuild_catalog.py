@@ -68,6 +68,24 @@ def _audit():
 def write():
     catalog = R.main_catalog()
     by_entry = {r['entry']: r for r in catalog['regions']}
+    # A compiler-generated header row main never froze (DECISIONS row 22: "compiler-generated rows land as
+    # empty rows naming header and class"; owner, lane R35): the unit row names `frozen_bound` {population},
+    # a frozen pass whose inventory holds the entry with the row's body, and whose gap row after it holds
+    # the padding; the region takes that pass's bound (the audit checks it against the pass again).
+    for unit_info in R.load_json(R.UNITS, {}).values():
+        for row in unit_info['rows']:
+            frozen = row.get('frozen_bound')
+            entry = int(row['entry'], 16)
+            if not frozen or entry in by_entry:
+                continue
+            body = _audit().original(entry, row['body'])
+            pad = _audit().original(entry + row['body'], row['padding']) if row['padding'] else b''
+            by_entry[entry] = dict(entry=entry, method=row['entry'], body_bytes=row['body'], body_sha256=sha(body),
+                                   padding_bytes=row['padding'], full_extent_bytes=row['body'] + row['padding'],
+                                   full_extent_sha256=sha(body + pad), padding_sha256=sha(pad),
+                                   boundary_confidence='Frozen independent analysis hypothesis (%s); compiler-generated '
+                                   'header row: %s' % (frozen['population'], frozen['note']),
+                                   padding_provenance=None, population=frozen['population'])
     populations = {p['id']: p for p in catalog['populations']}
     units = R.load_json(R.UNITS, {})
     config = json.loads(R.CONFIG.read_text())
@@ -206,7 +224,7 @@ def write():
                 full = audit.original(main['entry'], main['body_bytes'] + row['gap_padding'])
                 region.update(padding_bytes=len(pad), full_extent_bytes=len(full), padding_sha256=sha(pad),
                               full_extent_sha256=sha(full))
-            region.update({k: info[k] for k in ('data_bound_by', 'data_bound_by_note', 'data_bound_by_rows', 'data_pending') if info.get(k)})
+            region.update({k: info[k] for k in ('data_bound_by', 'data_bound_by_note', 'data_bound_by_rows', 'data_pending', 'data_bound_by_group') if info.get(k)})
             region.update(symbol=result['symbol'], symbol_prefix=result['symbol'], options=info['options'],
                           relocations=result['relocations'], source_sha256=last['source_sha256'],
                           source=info['source'], population=pid, source_order=main['entry'],

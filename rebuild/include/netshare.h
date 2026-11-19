@@ -26,9 +26,10 @@ int CountAliveTeams(HouseClass * house);
 int RandomMapWaypointCount(int index);
 int Scenario_Dialog(HWND hWndParent);
 
-extern struct IChat *g_pChat;
-extern struct INetUtil * g_pNetUtil;
-extern struct IDownload * g_pDownload;
+namespace WOL { struct IChat; struct INetUtil; struct IDownload; }
+extern WOL::IChat *g_pChat;
+extern WOL::INetUtil * g_pNetUtil;
+extern WOL::IDownload * g_pDownload;
 
 unsigned int Wstring_Hash(Wstring & string);
 unsigned int Wstring_Hash(WideWstring & string);

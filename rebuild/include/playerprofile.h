@@ -11,7 +11,7 @@
 #include "widewstring.h"
 #include "wstring.h"
 
-struct Ladder;
+namespace WOL { struct Ladder; }
 
 class PlayerProfile : public ReferenceCounted
 {
@@ -24,7 +24,7 @@ class PlayerProfile : public ReferenceCounted
 		void SetLocale(int locale, int state); // RA2: 0x00739950
 		void SetCountry(int country); // RA2: 0x007399B0
 		void SetColor(int color); // RA2: 0x007399D0, renamed from the YR decompilation's SetField20: the member is the color
-		void UpdateStats(Ladder const * record); // RA2: 0x007399F0
+		void UpdateStats(WOL::Ladder const * record); // RA2: 0x007399F0
 		void Save(Wstring const * name); // RA2: 0x007395D0
 		void PopulateDialog(HWND window, Wstring const * name, bool update); // RA2: 0x00739B70, fills the profile dialog's controls from the profile
 
