@@ -533,6 +533,7 @@ class TechnoTypeClass : public ObjectTypeClass
 		TypeList<ParticleSystemTypeClass const *> DamageParticleSystems;
 
 		TypeList<ParticleSystemTypeClass const *> DestroyParticleSystems; // RA2: +0x6A8
+		Coord Damage_Smoke_Offset(void) const;
 		TPoint3D<int> DamageSmokeOffset;
 
 		bool DamSmkOffScrnRel; // RA2: +0x6D0
