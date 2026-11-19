@@ -1196,6 +1196,7 @@ bool RulesClass::Crate_Rules(CCINIClass const & ini)
 /// suppression distances, and the scorches, craters and smoke systems left behind.
 /// </summary>
 /// <returns>bool; Was a combat damage section found in the control file?</returns>
+#ifdef RA2_NON_MATCHING // not exact: 688 bytes differ under the archive's const type pointers: the original expands TGet_Class for DefaultRepairParticleSystem where this build calls it out of line; exact when the particle-system pointers and one warhead pointer are non-const (distinct template instances), which no reference supports
 bool RulesClass::Combat_Damage(CCINIClass const & ini)
 {
 	static char const * const RulesSection_CombatDamage = "CombatDamage"; // RA2: the executable's section name, a file-static pointer at 0x007A9044
@@ -1281,6 +1282,7 @@ bool RulesClass::Combat_Damage(CCINIClass const & ini)
 	}
 	return(false);
 }
+#endif
 
 
 

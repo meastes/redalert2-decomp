@@ -81894,7 +81894,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006c0a50",
    "006d9950"
@@ -84189,7 +84189,12 @@
   "symbol_overrides": {
    "00652d20": "??4?$DynamicVectorClass@PBVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
    "00653540": "??4?$VectorClass@PBVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
-   "00654320": "??4?$VectorClass@PBVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z"
+   "00654320": "??4?$VectorClass@PBVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
+   "00653df0": "?TGet_Class@@YIPBVAnimTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+   "00653e40": "?TGet_Class@@YIPAVAnimTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
+   "00653da0": "?TGet_Class@@YIPBVWarheadTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+   "00654060": "?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+   "00654100": "?TGet_Class@@YIPBVTerrainTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z"
   },
   "source": "rebuild/src/rules.cpp",
   "options": [
@@ -85266,7 +85271,7 @@
     "entry": "00653da0",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPAVWarheadTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
+    "symbol": "?TGet_Class@@YIPBVWarheadTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVWarheadTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85274,7 +85279,7 @@
     "entry": "00653df0",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPAVAnimTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
+    "symbol": "?TGet_Class@@YIPBVAnimTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVAnimTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85282,7 +85287,7 @@
     "entry": "00653e40",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPBVAnimTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "symbol": "?TGet_Class@@YIPAVAnimTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
     "main_symbol": "?Get_Type@@YIPBVAnimTypeClass@@AAVCCINIClass@@PBD1PBV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85298,7 +85303,7 @@
     "entry": "00654060",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPAVBuildingTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
+    "symbol": "?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVBuildingTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85314,7 +85319,7 @@
     "entry": "00654100",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPAVTerrainTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
+    "symbol": "?TGet_Class@@YIPBVTerrainTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVTerrainTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -98389,7 +98394,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006d9950",
    "006dfab0"
@@ -106102,7 +106107,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00654a50",
    "00659240"
@@ -136854,7 +136859,15 @@
    "007560e0": "?Open_Page_Dialog@@YIXXZ",
    "00756140": "?Selected_Buddy_Unavailable@@YI_NXZ",
    "007561c0": "?Update_Buddy_Buttons@@YIXPAUHWND__@@@Z",
-   "007562b0": "?Update_Buddy_Profile@@YIXPAUHWND__@@@Z"
+   "007562b0": "?Update_Buddy_Profile@@YIXPAUHWND__@@@Z",
+   "00756610": "?Service_Buddy_Find_Queue@@YIXXZ",
+   "00756790": "?Can_Add_Buddy@@YI_NABVWstring@@@Z",
+   "007568c0": "?Add_Buddy@@YIXABVWstring@@@Z",
+   "00756b40": "?Request_Add_Buddy@@YIXABVWstring@@@Z",
+   "00756e10": "?Remove_Buddy@@YIXABVWstring@@@Z",
+   "007570e0": "?Refresh_Buddy_Status@@YIXXZ",
+   "00757380": "?Request_Buddy_Ladders@@YIXXZ",
+   "00757530": "?Reset_Buddy_Ladders@@YIXXZ"
   },
   "source": "rebuild/src/wonline.cpp",
   "options": [
@@ -136868,7 +136881,7 @@
   "status": "catalogued",
   "range": [
    "0073a6f0",
-   "00756610"
+   "00757720"
   ],
   "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
   "main_options": [
@@ -138942,6 +138955,70 @@
     "padding": 11,
     "symbol": "?Update_Buddy_Profile@@YIXPAUHWND__@@@Z",
     "main_symbol": "?Update_Buddy_Profile_007562b0@@YIXPAUHWND__@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00756610",
+    "body": 380,
+    "padding": 4,
+    "symbol": "?Service_Buddy_Find_Queue@@YIXXZ",
+    "main_symbol": "?Service_Buddy_Find_Queue_00756610@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00756790",
+    "body": 297,
+    "padding": 7,
+    "symbol": "?Can_Add_Buddy@@YI_NABVWstring@@@Z",
+    "main_symbol": "?Unknown_00756790@@YI_NABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007568c0",
+    "body": 629,
+    "padding": 11,
+    "symbol": "?Add_Buddy@@YIXABVWstring@@@Z",
+    "main_symbol": "?Unknown_007568c0@@YIXABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00756b40",
+    "body": 713,
+    "padding": 7,
+    "symbol": "?Request_Add_Buddy@@YIXABVWstring@@@Z",
+    "main_symbol": "?Unknown_00756b40@@YIXABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00756e10",
+    "body": 707,
+    "padding": 13,
+    "symbol": "?Remove_Buddy@@YIXABVWstring@@@Z",
+    "main_symbol": "?Unknown_00756e10@@YIXABVWstring@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007570e0",
+    "body": 657,
+    "padding": 15,
+    "symbol": "?Refresh_Buddy_Status@@YIXXZ",
+    "main_symbol": "?Refresh_Buddy_Status_007570e0@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00757380",
+    "body": 420,
+    "padding": 12,
+    "symbol": "?Request_Buddy_Ladders@@YIXXZ",
+    "main_symbol": "?Unknown_00757380@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00757530",
+    "body": 491,
+    "padding": 5,
+    "symbol": "?Reset_Buddy_Ladders@@YIXXZ",
+    "main_symbol": "?Reset_Buddy_Name_List_00757530@@YAXXZ",
     "main_source": "src/recovered/wonline.cpp"
    }
   ],

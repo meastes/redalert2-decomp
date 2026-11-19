@@ -1828,7 +1828,7 @@
       },
       {
         "path": "rebuild/include/rules.h",
-        "sha256": "87a51f914646e1df411457540ed448afcfbcd7161c84eb30ea032a55e159ab45"
+        "sha256": "aa1ba5305c9683ba911795e0383fe698a44406b1bc532accb52754c3fb57bfd1"
       },
       {
         "path": "rebuild/include/saveload.h",
@@ -2496,7 +2496,7 @@
       },
       {
         "path": "rebuild/include/wolapi.h",
-        "sha256": "dce500269d4a11297126e5250c4a186b161d9611013265bd47a056d415188832"
+        "sha256": "a4df2cedd5a12e8e639fdfb51e862c50337cf324a6ac733369c5fdddec04e064"
       },
       {
         "path": "rebuild/include/wolopt.h",
@@ -3925,7 +3925,7 @@
     ["rebuild-rndstraw", 11],
     ["rebuild-rocket", 29],
     ["rebuild-ownertalk", 47],
-    ["rebuild-rules", 152],
+    ["rebuild-rules", 149],
     ["rebuild-saveload", 59],
     ["rebuild-savever", 49],
     ["rebuild-scheme", 13],
@@ -4035,7 +4035,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 37],
     ["rebuild-wolstart", 14],
-    ["rebuild-wonline", 240],
+    ["rebuild-wonline", 246],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -4976,7 +4976,7 @@
     "rebuild-rle": "c20bd7eea82f499a7d46df145858be2dfa873a9ac893f66d269f3ec9d2c02d5a",
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
     "rebuild-rocket": "a3226836a3deba5fae776327d0f0e76d8a7ffb6c640917b4b246baf446724ed1",
-    "rebuild-rules": "5c6d7af56eee13680cdb3ceab4322734f6288f1b59d103a458c264246497cd55",
+    "rebuild-rules": "097aa58057f091b8484305576f2d3c314a26265b0c20dc261e3ffd044e99a8f3",
     "rebuild-saveload": "7a40964ef7f3f827cb6c5f2e99647cd02fba81b7dcdd1f13b77c0abb68dedfe5",
     "rebuild-savever": "df518d8c0e5f4b4580d59390cb99bccee8c56173f1ab8048358c694678e1e6bf",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
@@ -5096,7 +5096,7 @@
     "rebuild-winstub": "f388be34b1fbb9d56fcbcd9fc9356e47797299826a1d5eb209cecd79b4965634",
     "rebuild-wolpersonainformation": "d18fc4c83e540270231b9ed19bc445de2b1d755835e592cc7999871430e72f4d",
     "rebuild-wolstart": "0a752754b7b7c00895ac869e3141221cbd24d77fd1daaccd6bf79dcc4d96d941",
-    "rebuild-wonline": "193574e5f49d618b2b870c72e73f2194c4ead176848316650fef7eccd574cda2",
+    "rebuild-wonline": "e588e08b865dbec5f79759fe32b77ce8101a4c9fe6cbe851fa126a4456e5cb6a",
     "rebuild-worlddom": "769143cb9ecd485907845bf4bedcd31414398c0fa8553d738380f08fa6273afb",
     "rebuild-writepcx": "bb502f4a93e2bc386cb02d8aa64d0831044fe5d9f1847cd64b81f2cf0809209f",
     "rebuild-wspipx": "aba10eb69e7ae7f3247dfb97de8eb305ecfd89ae6a3efe76f132eac38f0ad683",
