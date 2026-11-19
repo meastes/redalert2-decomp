@@ -596,7 +596,7 @@
       },
       {
         "path": "rebuild/include/combat.h",
-        "sha256": "16105e2949661d61f962174e195d0c11c4e6a40c871a2d1e23ab4efa8baa3ae5"
+        "sha256": "e4f3464820bd2380a85aa6bdbb0fd237697dfd2d8549f146a2a4c71aa5ae1a1b"
       },
       {
         "path": "rebuild/include/combuf.h",
@@ -1576,7 +1576,7 @@
       },
       {
         "path": "rebuild/include/palette.h",
-        "sha256": "654eba843ecd3a10384d1fe1da43ff06db19ead476e1605bf51080ed4b27375d"
+        "sha256": "d0f753ee15bcfeaab322b51870b42d5add64d2e0fa61d7381f5ff80bd77950a8"
       },
       {
         "path": "rebuild/include/parasite.h",
@@ -3679,7 +3679,7 @@
     ["rebuild-aitrig", 42],
     ["rebuild-alphalighting", 19],
     ["rebuild-alphashp", 41],
-    ["rebuild-anim", 72],
+    ["rebuild-anim", 73],
     ["rebuild-animfile", 21],
     ["rebuild-animtype", 37],
     ["rebuild-app", 27],
@@ -3775,7 +3775,7 @@
     ["rebuild-flasher", 1],
     ["rebuild-fly", 54],
     ["rebuild-fog", 51],
-    ["rebuild-foot", 169],
+    ["rebuild-foot", 170],
     ["rebuild-fuse", 15],
     ["rebuild-gadget", 31],
     ["rebuild-gamedlg", 17],
@@ -4711,7 +4711,7 @@
     "rebuild-aitrig": "502d88657abae1ce36d6234b5a7142d55340dea98bdb3f8fd3de3588ce79223f",
     "rebuild-alphalighting": "b91c80a7efc8d60fd208cca89e0d40cb546b0d6faa493cc00ce59c4fa784ee85",
     "rebuild-alphashp": "2052b634f17b11a0e31aae36078baab6b5852f95cd602ae1ad29868a70d41811",
-    "rebuild-anim": "6fbb50433ffc9e5633268da3ed249f0432454d8daac707eca5d99f0afcef6c0f",
+    "rebuild-anim": "f70e2521ecfdd74867f66a14ebcc54ed8d6f75ce0c30cd1d1bb671b4d1ca89ea",
     "rebuild-animfile": "2ae4c014295ab2eac0ed0e131bd3e697659abc532ef2b70b6f8fcdaaa9f6a22f",
     "rebuild-animtype": "f59ffca772f4d611fbbcdb9e022958e764cf0740821a097dced656a059ba1df4",
     "rebuild-app": "9d22986228555879fcd361df5eab1f62a46952683f6db86fa8c6823a404928d2",
@@ -4825,7 +4825,7 @@
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
     "rebuild-fly": "d3b3d6d4d54a6b57b1a3e15e44b8c4e5bc220d40099d73679e348525c359affe",
     "rebuild-fog": "3b5ec6b8b3fb049f5f10c1ca5bf9d25d31603b78dfb5a2093de53fcb4f147a81",
-    "rebuild-foot": "533e83aaa3edb712d9e838bb6d1ffc836a589ddbc4127b7f98f6c12eb2db5acb",
+    "rebuild-foot": "d03843fb88d951fe7912c08d83ca29d898212a1048df7a71ae9b87e098fa696f",
     "rebuild-fuse": "5d104ce0e15eb66d9cc3108f17958d09772dd57d334f13912f02d47018fab3b7",
     "rebuild-gadget": "8f71443575bbba62e29ef4863e947b54cb2a92c8b2207573ad77e1f8eec847d9",
     "rebuild-gamedlg": "6bb12e50124d033a6a7f32fbbc2d3390f2a8a10ccb322535f28b09c5839f3ddd",
