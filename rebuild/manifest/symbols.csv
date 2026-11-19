@@ -21,6 +21,8 @@ symbol,address,evidence
 ??0MultiplayerSiege@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z,0x005AB5A0,inferred: multiplayer rows 005b90e0 differ only at its sites
 ??0UnholyAlliance@@QAE@ABVWideWstring@@0ABVWstring@@1_NH@Z,0x005AC330,inferred: multiplayer rows 005b9120 differ only at its sites
 ??1?$BasicTimerClass@VFrameTimerClass@@@@QAE@XZ,0x0040D1D0,inferred: _map rows 0040d160 differ only at its sites
+??1?$CComPtr@UIConnectionPoint@@@ATL@@QAE@XZ,0x00765B10,inferred: wonline rows 00741300 differ only at its sites
+??1?$CComPtr@UIConnectionPointContainer@@@ATL@@QAE@XZ,0x00765B00,inferred: wonline rows 00741300 differ only at its sites
 ??1BuildType@StripClass@SidebarClass@@QAE@XZ,0x0040D130,inferred: scroll rows 0066ac60 differ only at its sites
 ??4?$DynamicVectorClass@PBVAnimTypeClass@@@@QAEAAV0@ABV0@@Z,0x0050B160,inferred: rules row 00643e10 (Audio_Visual_Rules) calls this copy at its eight sites; rules' own copy at 0x652D20 is DynamicVectorClass<SmudgeTypeClass *>::operator= (main)
 ??4?$VectorClass@PBVAircraftTypeClass@@@@QAEAAV0@ABV0@@Z,0x004FB040,inferred: rules row 00647f40 (General) calls this copy; rules' own copy at 0x654320 is VectorClass<TerrainTypeClass *>::operator= (main)
@@ -923,7 +925,9 @@ symbol,address,evidence
 ??_EXSurface@@UAEPAXI@Z,0x00411320,slot +04 of ??_7XSurface@@6B@ at 0079af88; main row ??_GXSurface@@UAEPAXI@Z
 ??_Erc_ptr_base@@UAEPAXI@Z,0x00639580,slot +04 of ??_7rc_ptr_base@@6B@ at 007a8d08; main row ??_Grc_ptr_base@@UAEPAXI@Z
 ??_G?$DNode@VWstring@@UChannel@@@@QAEPAXI@Z,0x007667E0,inferred: wonline rows 0073e8d0 differ only at its sites
+??_G?$DNode@VWstring@@UChannel@WOL@@@@QAEPAXI@Z,0x007667E0,inferred: wonline rows 0073e8d0 differ only at its sites
 ??_G?$DNode@VWstring@@ULadder@@@@QAEPAXI@Z,0x00766780,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
+??_G?$DNode@VWstring@@ULadder@WOL@@@@QAEPAXI@Z,0x00766780,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
 ??_G?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEPAXI@Z,0x00766850,slot +00 of ??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@ at 007af984
 ??_G?$VectorClass@PAUtConnInfoStruct@@@@UAEPAXI@Z,0x00766800,slot +00 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,0x0040B230,Original SubzoneConnectionStruct VectorClass vtable destructor at0079a76c points0040b230; alias of landed ??_E; frozen population-12 body73 padding7 exact. Avoid unrelated unsigned-short vector row0042b470 collision.
@@ -1133,6 +1137,7 @@ symbol,address,evidence
 ?Can_Enter_Cell@ObjectClass@@UBE?AW4MoveType@@PBVCellClass@@W4FacingType@@H0_N@Z,0x00423E00,slot +198 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_423e00@@QAEIIIIII@Z
 ?Can_Fire@LocomotionClass@@UAG?AW4FireErrorType@@XZ,0x0053D600,slot +90 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?State@LocomotionClass@@UAGHXZ
 ?Can_Fire@TechnoClass@@UBE?AW4FireErrorType@@PAVAbstractClass@@H_N@Z,0x006C9260,slot +36c of ??_7FootClass@@6BIPersistStream@@@ at 007a129c; main row ?unknown_slot218@TechnoClass@@UAEHPAVAbstractClass@@H_N@Z
+?Can_Join_Channel@@YI_NPBUChannel@WOL@@_N1@Z,0x00755CD0,inferred: wonline rows 00755ef0 differ only at its sites
 ?Can_Lock@Surface@@UBE_NHH@Z,0x00411270,slot +68 of ??_7BSurface@@6B@ at 0079aef4; main row ?Can_Lock@Surface@@UAE_NHH@Z
 ?Can_Player_Fire@ObjectClass@@UBE_NXZ,0x005D2C30,slot +9c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Can_Player_Fire@ObjectClass@@UAE_NXZ
 ?Can_Player_Fire@TechnoClass@@UBE_NXZ,0x006CD630,slot +9c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Can_Player_Fire@TechnoClass@@UAE_NXZ
@@ -1361,6 +1366,7 @@ symbol,address,evidence
 ?Compute_CRC@MissionClass@@UBEXAAVCRCEngine@@@Z,0x00595040,slot +38 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Compute_CRC@MissionClass@@UBEXAAVWWCRCEngine@@@Z
 ?Compute_CRC@ObjectClass@@UBEXAAVCRCEngine@@@Z,0x005D4B10,slot +38 of ??_7BulletClass@@6BIPersistStream@@@ at 0079d370; main row ?Compute_CRC@ObjectClass@@UBEXAAVWWCRCEngine@@@Z
 ?Compute_CRC@RadioClass@@UBEXAAVCRCEngine@@@Z,0x00636BF0,slot +38 of ??_7RadioClass@@6BIPersistStream@@@ at 007a88e4; main row ?Compute_CRC@RadioClass@@UBEXAAVWWCRCEngine@@@Z
+?Connect_To_Server@@YI_NPAUServer@WOL@@@Z,0x007424C0,inferred: wonline rows 00742d50 00742fd0 00742fd0 differ only at its sites
 ?Considered_Vehicle@ObjectClass@@UBE_NXZ,0x00423D30,slot +80 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_423d30@@QAE_NXZ
 ?ContinueMegaMission@FootClass@@UAE_NXZ,0x004CDBE0,slot +458 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot277@FootClass@@UAE_NXZ
 ?ContinueMegaMission@TechnoClass@@UAE_NXZ,0x006D8FA0,slot +458 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_6d8fa0@@QAE_NXZ
@@ -1597,6 +1603,7 @@ symbol,address,evidence
 ?FindNearestDockBuilding@FootClass@@UBEPAVBuildingClass@@PAVBuildingTypeClass@@II@Z,0x004CD730,slot +4b8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot301@FootClass@@UAEPAVTechnoClass@@PAVTechnoTypeClass@@HH@Z
 ?Find_Channel_By_Name@@YI_NABVWstring@@ABV?$ArrayList@UChannel@@@@AAUChannel@@@Z,0x007592D0,main: Find_Channel_By_Name_007592d0 (wonline rows 00755180); ra2-decomp twin FUN_0079F0A0
 ?Find_Exit_Cell@TechnoClass@@UBE?AVCell@@PBV1@@Z,0x006D5800,slot +2d4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot180@TechnoClass@@UAE?AVCell@@H@Z
+?Find_Owner_User@@YIPAUUser@WOL@@XZ,0x0074DA60,inferred: netshare rows 005c7570 005c7970 differ only at its sites
 ?Fire_At@TechnoClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z,0x006CA890,slot +378 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Fire_At@TechnoClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z
 ?Fire_Coord@ObjectClass@@UBE?AVCoord@@H@Z,0x00423D50,slot +b0 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?unknown_slot43@ObjectClass@@UAE?AUCoordStruct@@H@Z
 ?Fire_Coord@TechnoClass@@UBE?AVCoord@@H@Z,0x006C1830,slot +b0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot43@TechnoClass@@UAE?AUCoordStruct@@H@Z
@@ -1621,6 +1628,7 @@ symbol,address,evidence
 ?Force_Track@LocomotionClass@@UAGXHUCoordStruct@@@Z,0x0053D510,slot +74 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Force_Track@LocomotionClass@@UAGXHUCoordStruct@@@Z
 ?Free_Cells@MapClass@@UAEXXZ,0x005483D0,slot +5c of ??_7RadarClass@@6B@ at 007a871c; main row ?unknown_slot23@MapClass@@UAEXXZ
 ?Full_Name@ObjectClass@@UBEPBGXZ,0x00423D40,slot +90 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_423d40@@QAEIXZ
+?GUID_ATLVer30@ATL@@3U_GUID@@A,0x007FD528,main: AtlModuleInit's caller Startup_Chat 0x00741300 (accepted) stores it in _Module.pguidVer (src/shared/atl_module.hpp); ATL 3.0's select-any GUID (atlbase.h)
 ?GameMap@@3V?$_com_ptr_t@V?$_com_IIID@UIGameMap@@$1?IID_IGameMap@@3U_GUID@@B@@@@A,0x008324B0,inferred: _map rows 0040d0d0 differ only at its sites
 ?Game_Speed_Labels@@3QBQBDB,0x007D83C0,inferred: goptions rows 004dd8a0 differ only at its sites
 ?GenerateStartingUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@AAH@Z,0x005B8060,slot +b4 of ??_7FreeForAll@@6B@ at 007a6910; main row ?GenerateStartingUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@PAH@Z
@@ -2567,6 +2575,7 @@ symbol,address,evidence
 ?Reposition_Sidebar@PowerClass@@UAEXXZ,0x0061D130,slot +88 of ??_7PowerClass@@6B@ at 007a832c; main row ?Reposition_Sidebar@PowerClass@@UAEXXZ
 ?Reposition_Sidebar@RadarClass@@UAEXXZ,0x006306D0,slot +88 of ??_7RadarClass@@6B@ at 007a871c; main row ?Reposition_Sidebar@RadarClass@@UAEXXZ
 ?Reposition_Sidebar@SidebarClass@@UAEXXZ,0x006819A0,slot +88 of ??_7MouseClass@@6BSidebarClass@@@ at 0079a954; main row ?Reposition_Sidebar@SidebarClass@@UAEXXZ
+?Request_Channel_Join@@YIHPAUChannel@WOL@@ABVWstring@@VWideWstring@@@Z,0x00744700,inferred: wonline rows 00744930 differ only at its sites
 ?Request_Disk@CD@@UAE_NW4DiskID@@@Z,0x0046E520,slot +04 of ??_7CD@@6B@ at 0079d868; main row ?Insert_Disk@CD@@UAE_NH@Z
 ?Request_Match@@YI_NXZ,0x0075A920,"main row ?Unknown_0075a920@@YI_NXZ, which sends the Match request (wonline rows 00759e20)"
 ?Reset@CCToolTip@@UAEXPBUToolTipText@@@Z,0x0046E1D0,slot +0c of ??_7CCToolTip@@6B@ at 007af518; main row ?Hide@CCToolTip@@UAEXPAUToolTipRecord@@@Z
@@ -2941,6 +2950,8 @@ symbol,address,evidence
 ?Update_Diplomacy_Rows@RadarClass@@QAEXPAUHWND__@@@Z,0x00634970,inferred: house rows 004e77f0 differ only at its sites
 ?Update_Radar_Position@TechnoClass@@UAEX_N@Z,0x006D8120,slot +430 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot267@TechnoClass@@UAEX_N@Z
 ?UseVoxelCache@@3_NA,0x00839A58,"main: accepted rows of populations 4400, 4419 and 4461 refer to it there; defined by _voxel"
+?User_List_To_Session_Players@@YIXPAUUser@WOL@@@Z,0x0074D7D0,inferred: wonline rows 00750d10 differ only at its sites
+?User_Tooltip@@YI?AVWideWstring@@ABUUser@WOL@@@Z,0x0073F250,inferred: wonline rows 0073f5f0 0073f850 differ only at its sites
 ?Value@ObjectClass@@UBEHXZ,0x005D2D20,slot +16c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Value@ObjectClass@@UAEHXZ
 ?Value@TechnoClass@@UBEHXZ,0x006D3150,slot +16c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Value@TechnoClass@@UAEHXZ
 ?Visual_Character@FootClass@@UBE?AW4VisualType@@_NPBVHouseClass@@@Z,0x004C8FA0,slot +68 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot25@FootClass@@UAEH_NH@Z
@@ -2979,6 +2990,7 @@ symbol,address,evidence
 ?Z_Adjust@LocomotionClass@@UAGHXZ,0x0053D4A0,slot +3c of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Z_Adjust@LocomotionClass@@UAGHXZ
 ?Z_Gradient@LocomotionClass@@UAG?AW4ZGradientType@@XZ,0x0053D4B0,slot +40 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Z_Gradient@LocomotionClass@@UAGHXZ
 ?Zap@LinkClass@@UAEXXZ,0x00538FF0,slot +20 of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Zap@LinkClass@@UAEXXZ
+?_pModule@ATL@@3PAVCComModule@1@A,0x00B2ACC0,main: Startup_Chat 0x00741300 (accepted) stores &_Module there (src/shared/atl_module.hpp); ATL 3.0's select-any module pointer (atlbase.h)
 ?entry_64@Surface@@UBE_NVPoint2D@@@Z,0x00411280,slot +6c of ??_7BSurface@@6B@ at 0079aef4; main row ?Unknown_Slot26@Surface@@UAE_NUPoint2D@@@Z
 ?g_AccountBirthDay@@3VWstring@@A,0x00B2909C,inferred: wonline rows 0073be30 differ only at its sites
 ?g_AccountBirthMonth@@3VWstring@@A,0x00B269A8,inferred: wonline rows 0073be00 differ only at its sites
@@ -2991,9 +3003,12 @@ symbol,address,evidence
 ?g_AccountParentEmail@@3VWstring@@A,0x00B2945C,inferred: wonline rows 0073bf20 differ only at its sites
 ?g_AccountPassword@@3VWstring@@A,0x00B2A71C,inferred: wonline rows 0073bec0 differ only at its sites
 ?g_AccountPasswordCheck@@3VWstring@@A,0x00B2A724,inferred: wonline rows 0073bef0 differ only at its sites
+?g_ActiveLadder@@3PAV?$Dictionary@VWstring@@ULadder@WOL@@@@A,0x00B2AC24,inferred: wonline rows 0073e8d0 0073e8d0 0073fee0 0073fee0 differ only at its sites
 ?g_BattleClansLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B296F8,inferred: wonline rows 0073aa80 0073aa80 0073aa80 0073aa80 differ only at its sites
+?g_BattleClansLadderDict@@3V?$Dictionary@VWstring@@ULadder@WOL@@@@A,0x00B296F8,inferred: wonline rows 0073aa80 0073aa80 0073aa80 0073aa80 differ only at its sites
 ?g_BuddyAddQueue@@3V?$ArrayList@VWstring@@@@A,0x00B2A7D8,inferred: wonline rows 0073b810 0073b810 0073b810 differ only at its sites
 ?g_BuddyChannels@@3V?$Dictionary@VWstring@@UChannel@@@@A,0x00B29478,inferred: wonline rows 0073baa0 0073baa0 0073baa0 0073baa0 differ only at its sites
+?g_BuddyChannels@@3V?$Dictionary@VWstring@@UChannel@WOL@@@@A,0x00B29478,inferred: wonline rows 0073baa0 0073baa0 0073baa0 0073baa0 differ only at its sites
 ?g_BuddyColumns@@3PAHA,0x007FD308,inferred: wonline rows 0073bc80 0073bc80 0073bca0 0073bca0 differ only at its sites
 ?g_BuddyFindName@@3VWstring@@A,0x00B26944,inferred: wonline rows 0073b870 differ only at its sites
 ?g_BuddyFindTime@@3JA,0x00B2A7F8,main: unknown_b2a7f8 (wonline rows 00756610)
@@ -3005,8 +3020,12 @@ symbol,address,evidence
 ?g_BuddyStatusWidth@@3HA,0x00B26CB4,inferred: wonline rows 0073bca0 differ only at its sites
 ?g_ConnectionStatus@@3PAHA,0x00B26A2C,inferred: wonline rows 0074dd20 0074dd50 differ only at its sites
 ?g_ConnectionStatusRank@@3PAHA,0x007FD324,inferred: wonline rows 0074dd20 differ only at its sites
+?g_CurrentChannel@@3UChannel@WOL@@A,0x00B299C0,inferred: wonline rows 0073c370 0073c370 0073c3a0 0073cff0 differ only at its sites
+?g_GameChannelList@@3V?$ArrayList@UChannel@WOL@@@@A,0x00B29990,inferred: wonline rows 0073a9c0 0073a9c0 0073a9c0 0073a9e0 differ only at its sites
 ?g_GameServer@@3UServer@@A,0x00B28CD0,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_GameServer@@3UServer@WOL@@A,0x00B28CD0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
+?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@WOL@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
 ?g_InstalledLadderSKU@@3HA,0x00B2A7F0,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
 ?g_JoinLobbyNow@@3HA,0x00B2ABF0,inferred: wonline rows 00741750 differ only at its sites
 ?g_LadderAddress@@3PADA,0x00B29018,inferred: wonline rows 00753110 00753110 differ only at its sites
@@ -3032,7 +3051,9 @@ symbol,address,evidence
 ?g_OptionsDialogMemory@@3PAXA,0x00B2ACA0,inferred: wonline rows 00749b50 00749b50 00749b50 00749b50 differ only at its sites
 ?g_OwnSquadID@@3HA,0x00B2ABFC,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_OwnSquadName@@3PADA,0x00B2A8B0,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_OwnerUser@@3UUser@WOL@@A,0x00B2A658,inferred: wonline rows 0074d960 0074d960 0074d960 0074d960 differ only at its sites
 ?g_PageTimer@@3V?$CDTimerClass@VSystemTimerClass@@@@A,0x00B292E8,inferred: wonline rows 0073bfc0 0073bfc0 0073bfc0 differ only at its sites
+?g_PendingChannel@@3UChannel@WOL@@A,0x00B26A60,inferred: wonline rows 0073e8d0 00742fd0 00753f10 differ only at its sites
 ?g_PingQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29980,inferred: wonline rows 0073bcc0 0073bcc0 0073bcc0 differ only at its sites
 ?g_PingTooltip@@3PAGA,0x00B28DE4,inferred: wonline rows 0074a4e0 0074a4e0 differ only at its sites
 ?g_PingsPending@@3V?$ArrayList@VWstring@@@@A,0x00B29828,inferred: wonline rows 0073bd20 0073bd20 0073bd20 differ only at its sites
@@ -3045,16 +3066,21 @@ symbol,address,evidence
 ?g_SelectedBuddy@@3VWstring@@A,0x00B29CD4,inferred: wonline rows 0073b8a0 differ only at its sites
 ?g_SelectedLadderSKU@@3HA,0x00B26564,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
 ?g_ServerType@@3HA,0x007FD300,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_Servers@@3V?$ArrayList@UServer@WOL@@@@A,0x00B2A700,inferred: wonline rows 0073a940 0073a940 0073a940 0073a960 differ only at its sites
 ?g_ShowMOTD@@3_NA,0x007FD2FC,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_SquadInfoRequests@@3HA,0x00B2ABF4,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_StartGameReceived@@3_NA,0x00B2AC45,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
 ?g_StartGameRunning@@3_NA,0x00B2AC44,WOL_Wait_Callback (0x73E100) reads it there at the site our copy refers to it; mischa85's wonline.cpp notes the same address
 ?g_TargetServerIndex@@3HA,0x00B2A7F4,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_UserAge@@3HA,0x00B2AC6C,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_UserChannels@@3V?$ArrayList@UChannel@WOL@@@@A,0x00B26C88,inferred: wonline rows 0073a980 0073a980 0073a980 0073a9a0 differ only at its sites
 ?g_UserConsent@@3HA,0x00B2AC70,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_UserList@@3V?$ArrayList@UUser@WOL@@@@A,0x00B2A728,inferred: wonline rows 0073aa00 0073aa00 0073aa00 0073aa20 differ only at its sites
 ?g_UserLocaleLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29468,inferred: wonline rows 0073b3f0 0073b3f0 0073b3f0 differ only at its sites
 ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B26970,inferred: wonline rows 0073ac50 0073ac50 0073ac50 0073ac50 differ only at its sites
+?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@WOL@@@@A,0x00B26970,inferred: wonline rows 0073ac50 0073ac50 0073ac50 0073ac50 differ only at its sites
 ?g_WDTServer@@3UServer@@A,0x00B29880,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_WDTServer@@3UServer@WOL@@A,0x00B29880,inferred: wonline rows 0073e8d0 00751df0 differ only at its sites
 ?g_WDTTeamLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B2A648,inferred: wonline rows 0073b1c0 0073b1c0 0073b1c0 differ only at its sites
 ?g_WDT_GDILoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A,0x00B29380,inferred: wonline rows 0073b570 0073b570 0073b570 differ only at its sites
 ?g_WDT_GDITerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A,0x00B29000,inferred: wonline rows 0073b6f0 0073b6f0 0073b6f0 differ only at its sites
@@ -3065,6 +3091,12 @@ symbol,address,evidence
 ?g_WDT_NodTerritoryWinSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26960,inferred: wonline rows 0073b5d0 0073b5d0 0073b5d0 differ only at its sites
 ?g_WDT_NodWinEmphasisSounds@@3V?$ArrayList@VWstring@@@@A,0x00B26A50,inferred: wonline rows 0073b450 0073b450 0073b450 differ only at its sites
 ?g_WaitDialogDelay@@3HA,0x007FD384,inferred: wonline rows 0074d5e0 differ only at its sites
+?g_pChat@@3PAUIChat@WOL@@A,0x00A72CFC,inferred: wonline rows 0073c480 0073c990 0073c990 0073ca50 differ only at its sites
+?g_pChatSink@@3PAV?$CComObject@VCChatEventSink@@@ATL@@A,0x00B2A720,inferred: wonline rows 00741300 differ only at its sites
+?g_pDownload@@3PAUIDownload@WOL@@A,0x00A72D04,inferred: wonline rows 0073e8d0 00741300 00741300 00741300 differ only at its sites
+?g_pDownloadSink@@3PAV?$CComObject@VCDownloadEventSink@@@ATL@@A,0x00B28DE0,inferred: wonline rows 00741300 differ only at its sites
+?g_pNetUtil@@3PAUINetUtil@WOL@@A,0x00A72D00,inferred: wonline rows 0073e8d0 0073fee0 00741300 00741300 differ only at its sites
+?g_pNetUtilSink@@3PAV?$CComObject@VCNetUtilEventSink@@@ATL@@A,0x00B26560,inferred: wonline rows 00741300 differ only at its sites
 ?remove@?$ArrayList@VWstring@@@@QAEDH@Z,0x007661F0,wonline's copy equals the image's 208 bytes at 0x7661F0 with its relocations resolved; WOL_Wait_Callback (0x73E100) calls it there
 ?search_compfunc@?$IndexClass@HPAVAbstractClass@@@@CAHPBX0@Z,0x0041BA10,unit destructor qsort target; comparator independently exact against main aircraft frozen34body+14padding; int/long signed32
 ?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ,0x006027E0,"main row ?Shrink_Table@?$WolDictionary@IUWinData@OwnerDraw@@@@QAEXXZ (population-4450): the same template instance, wlib Dictionary::shrink for the control registry"
@@ -3094,11 +3126,18 @@ symbol,address,evidence
 ?vt_entry_98@MultiplayerGameMode@@UAEXXZ,0x005A24C0,slot +98 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot38@MultiplayerGameMode@@UAEXXZ
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
+_CLSID_Registrar,0x007AF6D0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
 _Draw_Voxel_Regular_ASM,0x00798E40,entry +20 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Regular_Lighting_Normals_ASM,0x00798C00,entry +10 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Regular_Normals_ASM,0x00798A00,entry +00 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Reverse_ASM,0x00798F40,entry +24 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Reverse_Lighting_Normals_ASM,0x00798D20,entry +14 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Reverse_Normals_ASM,0x00798B00,entry +04 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
+_IID_IAxWinAmbientDispatch,0x007AF6A0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_IID_IAxWinHostWindow,0x007AF6B0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_IID_IDocHostUIHandlerDispatch,0x007AF680,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_IID_IInternalConnection,0x007AF690,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_IID_IRegistrar,0x007AF6C0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_LIBID_ATLLib,0x007AF6E0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
 __GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7 populations refer to the __uuidof(IPiggyback) copy there (writable data, the select-any GUID); IID_IPiggyback is the .rdata copy at 0x007A2050"
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ

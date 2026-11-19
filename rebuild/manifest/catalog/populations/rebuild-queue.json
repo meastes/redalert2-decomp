@@ -251,7 +251,7 @@
     "?Draw_Sync_Bars@@YIXPAUHWND__@@@Z": 6450352,
     "__imp__ValidateRect@8": 7971832,
     "?Propose_Kick_Player@@YIXPAUHWND__@@H@Z": 6451168,
-    "?g_pNetUtil@@3PAUINetUtil@@A": 10956032,
+    "?g_pNetUtil@@3PAUINetUtil@WOL@@A": 10956032,
     "?g_GameServerHost@@3PADA": 11708248,
     "?ReconnectPingSeconds@@3HA": 11231992,
     "__imp__SetTimer@16": 7972052,
@@ -456,9 +456,9 @@
     "?Update_Event_Destination@@YIXHHVTargetClass@@ABV1@@Z": 6459936,
     "?Spread_Units_Around_Cell@@YIXHH@Z": 6460048,
     "??_G?$DynamicVectorClass@VCell@@@@UAEPAXI@Z": 4379616,
-    "??_G?$VectorClass@VCell@@@@UAEPAXI@Z": 4379536,
     "??_G?$VectorClass@_N@@UAEPAXI@Z": 5212000,
     "??_G?$DynamicVectorClass@_N@@UAEPAXI@Z": 5212080,
+    "??_G?$VectorClass@VCell@@@@UAEPAXI@Z": 4379536,
     "??_G?$VectorClass@PAVObjectClass@@@@UAEPAXI@Z": 4247072,
     "??_G?$DynamicVectorClass@PAVObjectClass@@@@UAEPAXI@Z": 4706448,
     "??_7type_info@@6B@": 8066532,
@@ -11562,7 +11562,7 @@
         {
           "offset": 422,
           "kind": 6,
-          "symbol": "?g_pNetUtil@@3PAUINetUtil@@A",
+          "symbol": "?g_pNetUtil@@3PAUINetUtil@WOL@@A",
           "target": 10956032,
           "addend": 0,
           "resolved": 10956032

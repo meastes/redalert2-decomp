@@ -681,7 +681,19 @@ class Audit:
 
         def original(va, count):
             return self.original(va, count)
-        bound = data_bindings.bind(coff, declared, table, original, ends, starts, pending)
+        group_list = data_bindings.groups(candidates.values())
+        grouped = {n for g in group_list for n in g['symbols']}
+        if grouped - {n for n, k in declared.items() if k == data_bindings.LAYOUT}:
+            raise data_bindings.BindingRefused('data_bound_by_group symbols must be declared layout')
+        bound = data_bindings.bind(coff, declared, table, original, ends, starts, pending, grouped)
+        if group_list:
+            text = ''.join((Path(self.repository) / s).read_text(errors='replace') for s in
+                           sorted({c['source'] for c in candidates.values()}))
+            entries = {c['entry'] for c in candidates.values()}
+            for group in group_list:
+                for name, (address, detail) in data_bindings.group_hole(
+                        coff, group, table, self.image_pointers, entries, text).items():
+                    bound[name] = (address, data_bindings.LAYOUT, detail)
         for name, (address, kind, detail) in bound.items():
             references[name] = address
             self.__dict__.setdefault('data_bound_by', {})[name] = dict(address='%08x' % address, kind=kind,

@@ -136,9 +136,9 @@ bool __fastcall Update_Lobby_Count(int count, bool flag1, bool flag2); // RA2: 0
 bool __fastcall Wol_Update_Lobby_Count(int count, bool flag1, bool flag2); // RA2: 0x0075CA30, hands the count to Lobby_Update_Dialog of the options dialog (the counterpart of Update_Lobby_Count)
 bool __fastcall Skirmish_Has_Computer_After(int player); // RA2: 0x00682930
 User * Find_Owner_User(void); // RA2: 0x0074DA60, the channel user that owns the channel, NULL if none (WOL)
-struct IChat * g_pChat;
-struct INetUtil * g_pNetUtil;
-struct IDownload * g_pDownload;
+IChat * g_pChat;
+INetUtil * g_pNetUtil;
+IDownload * g_pDownload;
 
 const COLORREF ColorSystem     = RGB(255, 255, 255)|(255<<24);  /// 0xFFFFFFFF
 const COLORREF ColorUser       = RGB(240, 240, 0);              /// 0x0000F0F0

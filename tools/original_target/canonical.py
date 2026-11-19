@@ -411,7 +411,7 @@ def references_container_member(row):
 # layout / bss by elimination"): `data_bound_by` {symbol: "layout" | "elimination"} with a
 # non-empty `data_bound_by_note` (the split into declarations is a hypothesis), the same on
 # every row of the source; the strict audit (data_bindings.py) checks the conditions.
-DATA_BOUND_BY_KEYS = ('data_bound_by', 'data_bound_by_note', 'data_bound_by_rows', 'data_pending')
+DATA_BOUND_BY_KEYS = ('data_bound_by', 'data_bound_by_note', 'data_bound_by_rows', 'data_pending', 'data_bound_by_group')
 
 
 def validate_data_bound_by(row, source_rows):
@@ -423,13 +423,15 @@ def validate_data_bound_by(row, source_rows):
     try:
         data_bindings.declared([row])
         data_bindings.pending([row])
+        data_bindings.groups([row])
     except data_bindings.BindingRefused as error:
         raise ValueError('%s: %08x' % (error, row['entry']))
     require(all(r.get('data_pending') == row.get('data_pending') for r in source_rows),
             'data_pending differs between rows of one source: %08x' % row['entry'])
     require(all(r.get('data_bound_by') == row.get('data_bound_by') and
                 r.get('data_bound_by_note') == row.get('data_bound_by_note') and
-                r.get('data_bound_by_rows') == row.get('data_bound_by_rows') for r in source_rows),
+                r.get('data_bound_by_rows') == row.get('data_bound_by_rows') and
+                r.get('data_bound_by_group') == row.get('data_bound_by_group') for r in source_rows),
             'data_bound_by differs between rows of one source: %08x' % row['entry'])
 
 
@@ -466,6 +468,41 @@ SDK_WRAPPERS = {
     'shared/sdk_prelude.hpp': 'flat prelude for the first landing: rect.h:40, fastmath.h:16, sun.h:19, irtti.h, win.h, vector.h:55-57',
 }
 TOOLCHAIN_MANIFEST = Path(__file__).resolve().parents[2] / 'manifests/toolchain.json'
+
+
+# The pinned ATL 3.0 header tree (manifests/toolchain.json "atl_headers"; docs/DECISIONS.md row 22,
+# compiler-product headers): rebuild tree only. Its angle includes are allowed only in these wrapper
+# headers, and a unit that includes a wrapper (directly, by a quoted include) also searches the ATL
+# tree after the SDK set.
+ATL_WRAPPERS = {
+    'atl.h': 'wonline.cpp\'s <atlbase.h>, extern CComModule _Module, <atlcom.h> (TibSun code/wonline.cpp:66-68, mischa85 src/wonline.cpp:48-50)',
+}
+
+
+def atl_pin(manifest=None):
+    """The pinned ATL header set {path: sha256}, validated against its tree digest."""
+    path = Path(manifest or TOOLCHAIN_MANIFEST)
+    key = ('atl', str(path), path.stat().st_mtime_ns)
+    if key not in _SDK_PIN_CACHE:
+        pin = json.loads(path.read_text()).get('atl_headers')
+        require(isinstance(pin, dict) and isinstance(pin.get('files'), dict) and pin['files'],
+                'No pinned ATL header set (manifests/toolchain.json atl_headers)')
+        require(sdk_tree_digest(pin['files']) == pin.get('tree_sha256'), 'ATL pin tree digest differs from its files')
+        _SDK_PIN_CACHE[key] = pin['files']
+    return _SDK_PIN_CACHE[key]
+
+
+def atl_pin_record(manifest=None):
+    return json.loads(Path(manifest or TOOLCHAIN_MANIFEST).read_text())['atl_headers']
+
+
+def uses_atl(data):
+    """Whether a rebuild unit text includes an ATL wrapper header (its compile then also searches
+    the pinned ATL tree)."""
+    if not tree.REBUILD:
+        return False
+    text = data.decode('latin-1') if isinstance(data, bytes) else data
+    return any(re.search(r'^[ \t]*#[ \t]*include[ \t]*"%s"' % re.escape(w), text, flags=re.M) for w in ATL_WRAPPERS)
 
 
 def sdk_tree_digest(files):
@@ -510,14 +547,14 @@ def sdk_resolve(name, files):
     return None
 
 
-def verify_sdk_tree(directory, files):
+def verify_sdk_tree(directory, files, record='sdk_headers'):
     """Refuse a local SDK tree whose files differ from the pin (missing, changed
     or extra); return its tree digest."""
     directory = Path(directory)
     require(directory.is_dir(), 'SDK header directory missing: %s' % directory)
     actual = {p.relative_to(directory).as_posix(): sha(p.read_bytes())
               for p in sorted(directory.rglob('*')) if p.is_file()}
-    require(actual == files, 'SDK header tree differs from manifests/toolchain.json sdk_headers')
+    require(actual == files, 'Header tree differs from manifests/toolchain.json %s' % record)
     return sdk_tree_digest(actual)
 
 
@@ -567,6 +604,8 @@ def validate_includes(data, headers, name=None, sdk=None):
                 if angle[1].replace('\\', '/') in headers:
                     includes.add(angle[1].replace('\\', '/'))
                     continue
+                if name in ATL_WRAPPERS and sdk_resolve(angle[1], atl_pin()) is not None:
+                    continue    # an ATL header, named only by an ATL wrapper (row 22)
                 if switch and sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is None:
                     continue    # inside a conditional block (a configuration the build never selects)
                 require(sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is not None,
