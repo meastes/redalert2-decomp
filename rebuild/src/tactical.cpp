@@ -190,7 +190,7 @@ Tactical::Tactical(void) :
 	 * (world X) and the second row takes their difference (world Y).
 	 */
 	PixelToCoordMatrix.Set(
-		 4.2667f, 8.5334f, 0.0f, 0.0f,
+		4.2667f, 8.5334f, 0.0f, 0.0f,
 		-4.2667f, 8.5334f, 0.0f, 0.0f,
 		 0.0f,    0.0f,    1.0f, 0.0f);
 

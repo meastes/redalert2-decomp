@@ -239,7 +239,7 @@ void VoxelAnimClass::Draw_It(Point2D const & xpoint, Rect const & cliprect) cons
 		drawpoint.X = pixel.X + x;
 		drawpoint.Y = y + pixel.Y;
 
-		Blit_Block(*LogicalSurface, *VoxelDrawer, *VoxelDrawSystem::Get_Surface(), fromrect, drawpoint, cliprect, 0, VoxelDrawer->Blitter_From_Flags(ShapeFlags_Type(SHAPE_DARKEN|SHAPE_ZGRAD)), -4 - TacticalMap->Z_Lepton_To_Pixel(z));
+		Blit_Block(*LogicalSurface, *VoxelDrawer, *VoxelDrawSystem::Get_Surface(), fromrect, drawpoint, cliprect, 0, VoxelDrawer->Blitter_From_Flags(ShapeFlags_Type(SHAPE_DARKEN | SHAPE_ZGRAD)), -4 - TacticalMap->Z_Lepton_To_Pixel(z));
 	}
 
 	matrix = BounceClass::Get_Matrix();
@@ -249,9 +249,9 @@ void VoxelAnimClass::Draw_It(Point2D const & xpoint, Rect const & cliprect) cons
 
 	VoxelDrawSystem::Render(fromrect, x, y);
 
-	ShapeFlags_Type flags = ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD);
+	ShapeFlags_Type flags = ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD);
 	if (Class->IsTranslucent) {
-		flags = ShapeFlags_Type(SHAPE_TRANSLUCENT50|SHAPE_ALPHA|SHAPE_ZGRAD);
+		flags = ShapeFlags_Type(SHAPE_TRANSLUCENT50 | SHAPE_ALPHA | SHAPE_ZGRAD);
 	}
 
 	int brightness;

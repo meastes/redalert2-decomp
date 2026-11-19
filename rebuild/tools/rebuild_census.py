@@ -13,7 +13,7 @@ landed before the gate keep their counts as budgets, to be lowered; a new unit's
 Duplicates are counted by qualified name: a class nested in another class or local to a function is
 named by its enclosing scopes (OwnerDraw::CellData and MapGen::CellData are two classes); the bare-name
 count of the shared census is printed beside it."""
-import json, re, subprocess
+import json, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 import rebuild as R
@@ -260,7 +260,7 @@ def gate(measures):
     budget = json.loads(BUDGET.read_text()) if BUDGET.exists() else {}
     return ['%s %d over budget %d' % (k, measures[k], budget.get(k, 0)) for k in
             ('duplicates', 'outside', 'free_vs_member', 'tool_data', 'address_suffixed_headers', 'address_suffixed')
-            + PLACEHOLDER_KEYS if measures[k] > budget.get(k, 0)]
+            + PLACEHOLDER_KEYS + ('unformatted_new_lines',) if measures[k] > budget.get(k, 0)]
 
 
 def main(quiet=False):
@@ -290,6 +290,13 @@ def main(quiet=False):
     measures['unplaced_symbols'], measures['unplaced_bytes'] = unplaced_objects(cat['regions'])
     measures['layout_symbols'], measures['pending_ranges'], measures['pending_bytes'] = layout_and_pending(cat['regions'])
     measures['count_sensitive_rows'], measures['count_sensitive_bytes'] = count_sensitive()
+    # House format of new lines (lane F1): the diff BASE..working tree; adopted text and manifest/format_exempt.csv
+    # are not counted. Gated when RA2_FMT_BASE names the base (the owner's landing, after fmtnew.py); without it the
+    # merge-base with rebuild-trial is measured and reported only, so a lane's catalog is never refused for it.
+    import fmtnew
+    fmt_gated = bool(os.environ.get('RA2_FMT_BASE'))
+    fmt_count, fmt_note = fmtnew.unformatted(detail=not quiet)
+    measures['unformatted_new_lines'] = fmt_count if fmt_gated else 0
     if quiet:
         return measures
     print(C.structure_block(result).replace('under src/', 'under rebuild/').replace('src/recovered/', 'rebuild/src/'))
@@ -329,6 +336,9 @@ def main(quiet=False):
     print('Gate (inherited, to be evidenced): #define GEOMETRY_H in sources %d; #pragma auto_inline(off) %d; '
           'extern "C" in sources %d' % (measures['inherited_geometry_define'], measures['inherited_auto_inline_off'],
                                          measures['extern_c_in_sources']))
+    print('%s: new lines not in house format %d (since %s)%s' % (
+        'Gate' if fmt_gated else 'Report (gated at the landing with RA2_FMT_BASE)', fmt_count,
+        fmtnew.default_base() or '-', (': ' + fmt_note) if fmt_note else ''))
     print('Gate: ' + ('; '.join(gate(measures)) or 'within budget'))
     return measures
 

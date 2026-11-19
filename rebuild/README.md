@@ -211,6 +211,22 @@ Unit-local copies of a shared helper (review session, 2026-11-19) are a budget t
 name of an inline free function a header defines (Aircraft_Adjacent_Cell, Adjacent_Cell_L, Tunnel_Move_Coord),
 and lists them on their own Gate line.
 
+## House format
+
+New text is written in the layout of the adopted Westwood/Tiberian Sun text: `rebuild/.clang-format` describes
+it, and `tools/fmtnew.py` applies it at the owner's landing to the lines a change adds or modifies, never to
+whole files, so the adopted text keeps its own layout. Only whitespace edits that keep every line where it
+was are applied, because code that reads `__LINE__` (64 places) compiles differently when a line moves. Each
+touched unit is checked again; a unit whose rows change is restored unformatted and its lines are listed in
+`manifest/format_exempt.csv`. The census line "new lines not in house format" is gated (zero) when
+`RA2_FMT_BASE` names the landing's base, and reported otherwise.
+
+Habits the formatter does not enforce (lane and worker briefs): `return(x);` with no space (also `return;`);
+`if (x) {` with the brace on the statement line, functions and classes with the brace on its own line;
+`Type * name` and `Type & name`; `operator == (`; `NULL` for pointers, `(void)` for empty parameter lists;
+comments in sentences, `//` at the end of a line, no column alignment by spaces; split long calls only where
+the adopted text does.
+
 ## Layout
 
 - `src/`: one file per original unit.

@@ -8787,7 +8787,7 @@ LRESULT __stdcall Hotkey_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 
 namespace OwnerDraw { // RA2: as above
 
-inline void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t *text) // RA2: as above
+inline void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t * text) // RA2: as above
 {
     char name[32]; // RA2: as above
     char buffer[500]; // RA2: as above
@@ -8990,7 +8990,7 @@ void __fastcall Load_Dialog_Images() // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-inline bool __fastcall Draw_Edge_Glow(Surface *surface, Point2D const &start, Point2D const &end, int color, // RA2: as above
+inline bool __fastcall Draw_Edge_Glow(Surface * surface, Point2D const & start, Point2D const & end, int color, // RA2: as above
                                               int alpha) // RA2: as above
 {
     Point2D startpoint = start;
@@ -9076,7 +9076,7 @@ namespace OwnerDraw { // RA2: as above
 bool __fastcall Draw_Edge_Glow(Surface *surface, Point2D const &start, Point2D const &end, int color, // RA2: as above
                                               int alpha); // RA2: as above
 
-inline void __fastcall Draw_Edge_Glows(Surface *surface, Rect const &rect, int raised, int count, // RA2: as above
+inline void __fastcall Draw_Edge_Glows(Surface * surface, Rect const & rect, int raised, int count, // RA2: as above
                                                int left_alpha, int top_alpha, int right_alpha, int bottom_alpha) // RA2: as above
 {
     int light = 0xffff; // RA2: as above
@@ -9101,7 +9101,7 @@ inline void __fastcall Draw_Edge_Glows(Surface *surface, Rect const &rect, int r
 
 namespace OwnerDraw { // RA2: as above
 
-inline void __fastcall Draw_Arrow(Surface *surface, Rect const &rect, int upward, int pressed, bool prefixed) // RA2: as above
+inline void __fastcall Draw_Arrow(Surface * surface, Rect const & rect, int upward, int pressed, bool prefixed) // RA2: as above
 {
     char name[32]; // RA2: as above
     char state = 'r';
@@ -9184,7 +9184,7 @@ void __fastcall Draw_Frame(Surface *surface, Rect const &rect, int thickness, in
 
 namespace OwnerDraw { // RA2: as above
 
-inline void __fastcall Draw_Button_Frame(Surface *surface, Rect const &rect, int thickness) // RA2: as above
+inline void __fastcall Draw_Button_Frame(Surface * surface, Rect const & rect, int thickness) // RA2: as above
 {
     Rect frame = rect; // RA2: as above
     int top_color = DSurface::Build_Hicolor_Pixel(0x27, 0xf8, 0x74); // RA2: as above
@@ -9209,7 +9209,7 @@ inline void __fastcall Draw_Button_Frame(Surface *surface, Rect const &rect, int
 
 
 namespace OwnerDraw { // RA2: as above
-inline int __fastcall Draw_Text_In_Rect(Surface *surface, wchar_t const *text, RECT *area, // RA2: as above
+inline int __fastcall Draw_Text_In_Rect(Surface * surface, wchar_t const * text, RECT * area, // RA2: as above
     BitFont *font, unsigned long color, int flags) // RA2: as above
 {
     unsigned int pixel = (((unsigned char)color >> (unsigned char)DSurface::RedLeft) << DSurface::RedRight) // RA2: as above
@@ -9404,7 +9404,7 @@ void __fastcall Draw_Dimmed_Back(Rect const &area, HWND window, int alpha) // RA
 
 namespace OwnerDraw { // RA2: as above
 
-inline void __fastcall Draw_Progress_Fill(Rect const &area, Surface *surface, int color, int fraction) // RA2: as above
+inline void __fastcall Draw_Progress_Fill(Rect const & area, Surface * surface, int color, int fraction) // RA2: as above
 {
     int fade = 1;
     int run = (area.Width * fraction) >> 16; // RA2: as above
@@ -9502,7 +9502,7 @@ void __fastcall Blend_Rect(Rect *area, Surface *surface, int color, int alpha) /
 
 namespace OwnerDraw { // RA2: as above
 
-inline void __fastcall Draw_Bits(Rect const *area, Surface *surface) // RA2: as above
+inline void __fastcall Draw_Bits(Rect const * area, Surface * surface) // RA2: as above
 {
     unsigned char palette[768]; // RA2: as above
     Surface *image = SurfaceCache.GetSurface("bits_i.pcx", (void *)palette); // RA2: as above
@@ -9711,7 +9711,7 @@ public: // RA2: as above
     int Length() const { return Count; } // RA2: as above
 };
 
-inline BOOL __stdcall Add_Window(HWND window, WindowList *list) // RA2: as above
+inline BOOL __stdcall Add_Window(HWND window, WindowList * list) // RA2: as above
 {
     if (list != 0) { // RA2: as above
         list->Add(window, list->Length()); // RA2: as above
@@ -9774,7 +9774,7 @@ HWND __fastcall Begin_Dialog(int resource, DLGPROC proc, LPARAM param) // RA2: a
     }
     g_Dialogs[index].handle = window; // RA2: as above
     g_Dialogs[index].id = id; // RA2: as above
-    Add_Modeless_Dialog(window); // RA2: 0x005B6000, the modeless dialog list (its byte-identical twin 0x522B20 is the audio file window list)
+	Add_Modeless_Dialog(window); // RA2: 0x005B6000, the modeless dialog list (its byte-identical twin 0x522B20 is the audio file window list)
     g_TopWindow = window; // RA2: as above
     g_TopWindowID = id; // RA2: as above
     return window; // RA2: as above
@@ -9989,7 +9989,7 @@ bool Dialog_Message_Handler() // RA2: as above
 {
     Windows_Message_Handler();
     if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH || Session_Busy || // RA2: as above
-        Session.Suspended != 0) { // RA2: as above
+		Session.Suspended != 0) { // RA2: as above
         Call_Back();
         return false; // RA2: as above
     }
@@ -10162,7 +10162,7 @@ void __fastcall Set_Custom_Message_Box_Text(HWND dialog, wchar_t const * text) /
 
 namespace OwnerDraw { // RA2: as above
 
-inline void WinData::Set_Text(char const *text) // RA2: as above
+inline void WinData::Set_Text(char const * text) // RA2: as above
 {
     if (Text) { // RA2: as above
         operator delete(Text); // RA2: as above
@@ -10204,7 +10204,7 @@ inline WinData &WinData::operator=(WinData const &other) // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-inline WinData &WinData::Copy(WinData const &other) // RA2: as above
+inline WinData & WinData::Copy(WinData const & other) // RA2: as above
 {
     TextNode *list = Nodes; // RA2: as above
     wchar_t *text = Text; // RA2: as above
@@ -10425,7 +10425,7 @@ bool __fastcall Prompt_Dialog(unsigned short const *text) // RA2: as above
         while (result < 0) { // RA2: as above
             Windows_Message_Handler();
             if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session_Busy && // RA2: as above
-                Session.Suspended == 0 && !Is_In_Main_Loop() && Main_Loop()) { // RA2: as above
+				Session.Suspended == 0 && !Is_In_Main_Loop() && Main_Loop()) { // RA2: as above
                 break;
             }
         }

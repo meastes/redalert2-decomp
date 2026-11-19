@@ -127,20 +127,20 @@ DeformPointStruct * DeformPoints = NULL;
 
 struct UndoInfoStruct {
 
-	UndoInfoStruct(void)
+		UndoInfoStruct(void)
 	{
 		CellPoint = Point2D(0, 0);
 		OldHeight = 0;
 	};
 
-	UndoInfoStruct(const Point2D & point, int oldheight)
+		UndoInfoStruct(const Point2D & point, int oldheight)
 	{
 		CellPoint = point;
 		OldHeight = oldheight;
 	};
 
-	bool operator==(UndoInfoStruct const & rvalue) const { return(CellPoint == rvalue.CellPoint && OldHeight == rvalue.OldHeight); }
-	bool operator!=(UndoInfoStruct const & rvalue) const { return(CellPoint != rvalue.CellPoint || OldHeight != rvalue.OldHeight); }
+		bool operator==(UndoInfoStruct const & rvalue) const { return(CellPoint == rvalue.CellPoint && OldHeight == rvalue.OldHeight); }
+		bool operator!=(UndoInfoStruct const & rvalue) const { return(CellPoint != rvalue.CellPoint || OldHeight != rvalue.OldHeight); }
 
 	Point2D CellPoint;
 	int OldHeight;

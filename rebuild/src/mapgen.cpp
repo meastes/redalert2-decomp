@@ -2219,7 +2219,7 @@ bool MapRegionClass::Build_South_Ramp(Cell const & cell1, Cell const & cell2, in
 /// <param name="cell2">Top endpoint of the ramp.</param>
 /// <param name="region_id">The region whose height the leveled ground adopts.</param>
 /// <returns>bool; Was the ramp carved?</returns>
-bool MapRegionClass::Build_East_Ramp(Cell const &first,Cell const &second,int lowRegion) // RA2: RA2's form of the east ramp (0x573040), with the ramp height and shape tables of 0x7E0A28 / 0x7E0A3C
+bool MapRegionClass::Build_East_Ramp(Cell const & first, Cell const & second, int lowRegion) // RA2: RA2's form of the east ramp (0x573040), with the ramp height and shape tables of 0x7E0A28 / 0x7E0A3C
 {
 	static int RampHeights[] = {3, 2, 1, 0, 0}; // RA2: the table at 0x7E0A28
 	static int RampShapes[] = {10, 14, 14, 14, 6, 11, 15, 15, 15, 7}; // RA2: the table at 0x7E0A3C
@@ -2289,7 +2289,7 @@ bool MapRegionClass::Build_East_Ramp(Cell const &first,Cell const &second,int lo
 /// <param name="cell2">West endpoint of the ramp.</param>
 /// <param name="region_id">The region whose height the leveled ground adopts.</param>
 /// <returns>bool; Was the ramp carved?</returns>
-bool MapRegionClass::Build_North_Ramp(Cell const &first,Cell const &second,int lowRegion) // RA2: RA2's form of the north ramp (0x573680), with the ramp height and shape tables of 0x7E0A64 / 0x7E0A78
+bool MapRegionClass::Build_North_Ramp(Cell const & first, Cell const & second, int lowRegion) // RA2: RA2's form of the north ramp (0x573680), with the ramp height and shape tables of 0x7E0A64 / 0x7E0A78
 {
 	static int RampHeights[] = {3, 2, 1, 0, 0}; // RA2: the table at 0x7E0A64
 	static int RampShapes[] = {10, 14, 14, 14, 6, 9, 13, 13, 13, 5}; // RA2: the table at 0x7E0A78
@@ -2329,8 +2329,8 @@ bool MapRegionClass::Build_North_Ramp(Cell const &first,Cell const &second,int l
 				Cell position=Cell(second.X+3,second.Y)+Cell(forward,-row)+bias; // RA2: as above
 				position=Cell(position.X,position.Y+offset); // RA2: as above
 				CellClass &target=Map[position]; // RA2: as above
-				short height=RampHeights[row]; // RA2: ra2-decomp src/mapgen.cpp keeps the height in a short
-				target.Height=height + CellHeight - 4; // RA2: as above
+				short height = RampHeights[row]; // RA2: ra2-decomp src/mapgen.cpp keeps the height in a short
+				target.Height = height + CellHeight - 4; // RA2: as above
 				target.Ramp=(unsigned char)RampShapes[5*down+row]; // RA2: as above
 				target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1); // RA2: as above
 				target.SubTile=0; // RA2: as above
@@ -3867,7 +3867,7 @@ done: // RA2: as above
 */
 static char const * _map_type_names[5] = {"TXT_MAP_ARCHIPELAGO", "TXT_MAP_CONTINENT", "TXT_MAP_TEAM_CONTINENTS", "TXT_MAP_INLAND", "TXT_MAP_MOUNTAINOUS"}; // RA2
 static char const * _resource_names[4] = {"TXT_RESOURCE_LOW", "TXT_RESOURCE_MODERATE", "TXT_RESOURCE_HIGH", "TXT_RESOURCE_EXTREME"}; // RA2
-static char const * _theater_names[2] = {"TXT_THEATER_TEMPERATE", "TXT_THEATER_SNOW"}; // RA2: no code reads it
+static char const * _theater_names[2] = { "TXT_THEATER_TEMPERATE", "TXT_THEATER_SNOW" }; // RA2: no code reads it
 static char const * _time_names[4] = {"TXT_TIME_MORNING", "TXT_TIME_AFTERNOON", "TXT_TIME_DUSK", "TXT_TIME_NIGHT"}; // RA2
 static char const * _map_size_names[4] = {"TXT_MAPSIZE_SMALL", "TXT_MAPSIZE_MEDIUM", "TXT_MAPSIZE_LARGE", "TXT_MAPSIZE_VERY_LARGE"}; // RA2
 
@@ -10165,7 +10165,7 @@ bool MapGeneratorClass::Find_Dirt_Road_Tile(FacingType facing, Cell const & targ
 		int tile_count = RoadTileCounts[facing][current_conn_count - 1];
 		int * tile_list = RoadTileLibrary[facing][current_conn_count - 1];
 		int start_index;
-		if (current_conn_count == 2 && (unsigned)RMGRandom()* (1.0 / 4294967295.0) < _offset_chance) { // RA2: a named constant of the function: the executable reads this 0.7 at 0x7A5D70, among the function statics, while Generate_Vegetation's literal 0.7 lies in the literal pool (0x7A6000)
+		if (current_conn_count == 2 && (unsigned)RMGRandom() * (1.0 / 4294967295.0) < _offset_chance) { // RA2: a named constant of the function: the executable reads this 0.7 at 0x7A5D70, among the function statics, while Generate_Vegetation's literal 0.7 lies in the literal pool (0x7A6000)
 			start_index = Pick_Random_UInt(7, tile_count - 1);
 		} else {
 			start_index = Pick_Random_UInt(0, tile_count - 1);

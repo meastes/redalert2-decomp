@@ -33,4 +33,4 @@
 
 
 class WinsockInterfaceClass;
-extern WinsockInterfaceClass *PacketTransport;			//The object for interfacing with Winsock
+extern WinsockInterfaceClass * PacketTransport;   //The object for interfacing with Winsock
