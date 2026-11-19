@@ -95,8 +95,33 @@ def placeholder_measures(tree, read):
 
 # Gated keys (may only fall). draft_guards is reported only: the guards are the parked tail, and a new
 # guarded draft is a legitimate parked attempt (owner ruling, 2026-11-18).
-PLACEHOLDER_KEYS = ('process_chatter', 'unknown_names', 'vt_entry_names', 'field_names_headers', 'fun_names_headers',
+PLACEHOLDER_KEYS = ('helper_copies', 'process_chatter', 'unknown_names', 'vt_entry_names', 'field_names_headers', 'fun_names_headers',
                     'inherited_geometry_define', 'inherited_auto_inline_off', 'extern_c_in_sources')
+
+
+SHARED_INLINE = re.compile(r'^[ \t]*(?:static\s+)?inline\s+(?:static\s+)?[\w<>,\s\*&]+?\b([A-Za-z_]\w*_\w+)\s*\(', re.M)
+
+
+def helper_copies(tree, read):
+    """[(file, name, shared helper)]: unit-local copies of a shared inline helper (review session, 2026-11-19;
+    budget that may not grow): an inline function defined in a unit source whose name holds, as whole
+    underscore-separated words, the name of an inline free function a header defines (Adjacent_Cell,
+    Move_Coord): Aircraft_Adjacent_Cell, Adjacent_Cell_L, Tunnel_Move_Coord, _Move_Coord. Names of one word (Distance)
+    are not matched."""
+    shared = set()
+    for p in tree:
+        if p.startswith('rebuild/include/'):
+            shared |= {n for n in SHARED_INLINE.findall(C.code_only(read(p) or '')) if '::' not in n}
+    found = []
+    for p in tree:
+        if not (p.startswith('rebuild/src/') and p.endswith(('.cpp', '.c'))):
+            continue
+        for name in sorted(set(SHARED_INLINE.findall(C.code_only(read(p) or '')))):
+            for helper in sorted(shared):
+                if name != helper and re.search(r'(?:^|_)%s(?:$|_)' % re.escape(helper), name):
+                    found.append((p, name, helper))
+                    break
+    return found
 
 
 LARGE = 1024    # a parked function of 1 KB or more (the checkpoint measure: "parked large functions pass 500 KB")
@@ -150,6 +175,15 @@ def judgment_calls(regions):
     flagged = [r for r in csv.DictReader(open(path)) if (r.get('judgment') or '').strip() and r['entry'] in accepted] \
         if path.exists() else []
     return len(flagged), sum(int(r['body_bytes']) for r in flagged)
+
+
+def header_judgments():
+    """[header member] flagged as judgment calls in header_judgments.csv (review session, 2026-11-19: a
+    hypothesis in a shared class is flagged on the member, not on a row that depends on it)."""
+    import csv
+    path = R.MANIFEST / 'header_judgments.csv'
+    return [r['member'] for r in csv.DictReader(open(path)) if (r.get('judgment') or '').strip()] \
+        if path.exists() else []
 
 
 def layout_and_pending(regions):
@@ -250,6 +284,9 @@ def main(quiet=False):
     measures = structure_measures(tree, read, result)
     measures.update(placeholder_measures(tree, read))
     measures['judgment_rows'], measures['judgment_bytes'] = judgment_calls(cat['regions'])
+    measures['judgment_members'] = header_judgments()
+    copies = helper_copies(tree, read)
+    measures['helper_copies'] = len(copies)
     measures['unplaced_symbols'], measures['unplaced_bytes'] = unplaced_objects(cat['regions'])
     measures['layout_symbols'], measures['pending_ranges'], measures['pending_bytes'] = layout_and_pending(cat['regions'])
     measures['count_sensitive_rows'], measures['count_sensitive_bytes'] = count_sensitive()
@@ -277,8 +314,11 @@ def main(quiet=False):
                                   measures['field_names_headers'], measures['fun_names_headers']))
     print('Parked tail (reported, not gated): RA2_NON_MATCHING guards %d; %d rows not exact, %d body bytes; '
           '1 KB or more: %d rows, %d body bytes' % ((measures['draft_guards'],) + parked_tail()))
-    print('Judgment calls (reported, not gated): %d rows, %d body bytes' % (
-        measures['judgment_rows'], measures['judgment_bytes']))
+    print('Judgment calls (reported, not gated): %d rows, %d body bytes; header members %d (%s)' % (
+        measures['judgment_rows'], measures['judgment_bytes'], len(measures['judgment_members']),
+        ', '.join(measures['judgment_members']) or 'none'))
+    print('Gate (may not grow): unit-local copies of a shared helper %d: %s' % (measures['helper_copies'], ', '.join(
+        '%s %s (%s)' % (p.split('/')[-1][:-4], n, h) for p, n, h in copies) or 'none'))
     print('Count-sensitive rows (exact form, parked by declaration count; not in the parked tail): %d rows, %d body bytes' % (
         measures['count_sensitive_rows'], measures['count_sensitive_bytes']))
     print('Unplaced unreferenced objects (data_bound_by: unplaced-unreferenced; earn nothing): %d symbols, %d bytes' % (
