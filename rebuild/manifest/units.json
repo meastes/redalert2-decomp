@@ -7170,7 +7170,7 @@
     "entry": "005abeb0",
     "body": 11,
     "padding": 5,
-    "symbol": "?MultiplayerSiegeAttackerTeam_Destructor_005abeb0@seed_005abeb0@@YIXPAI@Z",
+    "symbol": "??1MultiplayerSiegeAttackerTeam@@UAE@XZ",
     "main_symbol": "?MultiplayerSiegeAttackerTeam_Destructor_005abeb0@seed_005abeb0@@YIXPAI@Z",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7186,7 +7186,7 @@
     "entry": "005abef0",
     "body": 36,
     "padding": 12,
-    "symbol": "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z",
+    "symbol": "??_GMultiplayerSiegeAttackerTeam@@UAEPAXI@Z",
     "main_symbol": "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    }
@@ -7671,7 +7671,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004b4690",
    "004b4970"
@@ -13835,7 +13835,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005b4690",
    "005b49e0"
@@ -14570,7 +14570,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004983e0",
    "00498750"
@@ -20050,7 +20050,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004b2950",
    "004b2f50"
@@ -22122,7 +22122,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004cefa0",
    "004cf730"
@@ -22973,7 +22973,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005b3f20",
    "005b4690"
@@ -23979,7 +23979,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "0047d7a0",
    "0047dfd0"
@@ -25048,7 +25048,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00688cb0",
    "006894a0"
@@ -25634,7 +25634,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "00712b20",
    "00713300"
@@ -29568,7 +29568,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005a0060",
    "005a0b50"
@@ -49847,7 +49847,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "0042fe50",
    "00431040"
@@ -157925,7 +157925,7 @@
     "entry": "005ff400",
     "body": 35,
     "padding": 13,
-    "symbol": "?Redraw_Window_005ff400@seed_005ff400@@YGIPAXPAUtagRECT@@@Z",
+    "symbol": "?Redraw_Window@@YGHPAUHWND__@@PAUtagRECT@@@Z",
     "main_symbol": "?Redraw_Window_005ff400@seed_005ff400@@YGIPAXPAUtagRECT@@@Z",
     "main_source": "src/recovered/ownrdraw/Redraw_Window.cpp"
    },
@@ -157997,7 +157997,7 @@
     "entry": "00600120",
     "body": 186,
     "padding": 6,
-    "symbol": "?unknown_move_window_600120@@YIXPAUHWND__@@HH@Z",
+    "symbol": "?Move_Window@@YIXPAUHWND__@@HH@Z",
     "main_symbol": "?unknown_move_window_600120@@YIXPAUHWND__@@HH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158013,7 +158013,7 @@
     "entry": "00600260",
     "body": 89,
     "padding": 7,
-    "symbol": "?unknown_cancel_dialog_proc_600260@@YGHPAUHWND__@@IIJ@Z",
+    "symbol": "?Cancel_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_cancel_dialog_proc_600260@@YGHPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158045,7 +158045,7 @@
     "entry": "006003d0",
     "body": 49,
     "padding": 15,
-    "symbol": "?unknown_add_node@NodeList@@QAEPAUTextNode@@H@Z",
+    "symbol": "?Add_Node@NodeList@@QAEPAUTextNode@@H@Z",
     "main_symbol": "?unknown_add_node@NodeList@@QAEPAUTextNode@@H@Z",
     "main_source": "src/recovered/ownrdraw/NodeList_unknown_add_node.cpp"
    },
@@ -158125,7 +158125,7 @@
     "entry": "00600d50",
     "body": 83,
     "padding": 13,
-    "symbol": "?unknown_choice_dialog_proc_600d50@@YGHPAUHWND__@@IIJ@Z",
+    "symbol": "?Choice_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_choice_dialog_proc_600d50@@YGHPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158133,7 +158133,7 @@
     "entry": "00600db0",
     "body": 54,
     "padding": 10,
-    "symbol": "?Clear_Listbox@@YIXPAUHWND__@@@Z",
+    "symbol": "?Clear_List_Box@@YIHPAUHWND__@@@Z",
     "main_symbol": "?unknown_clear_listbox@@YIHPAUHWND__@@@Z",
     "main_source": "src/recovered/ownrdraw/unknown_clear_listbox.cpp"
    },
@@ -158141,7 +158141,7 @@
     "entry": "00600df0",
     "body": 95,
     "padding": 1,
-    "symbol": "?unknown_get_window_text@@YIJPAUHWND__@@AAVWstring@@@Z",
+    "symbol": "?Get_Control_Text@@YIJPAUHWND__@@AAVWstring@@@Z",
     "main_symbol": "?unknown_get_window_text@@YIJPAUHWND__@@AAVWstring@@@Z",
     "main_source": "src/recovered/ownrdraw/unknown_get_window_text.cpp"
    },
@@ -158149,7 +158149,7 @@
     "entry": "00600e50",
     "body": 96,
     "padding": 0,
-    "symbol": "?Get_Window_Wide_Text@@YIXPAUHWND__@@AAVWideWstring@@@Z",
+    "symbol": "?Get_Control_Wide_Text@@YIJPAUHWND__@@AAVWideWstring@@@Z",
     "main_symbol": "?unknown_get_window_wide_text@@YIJPAUHWND__@@AAVWideString@@@Z",
     "main_source": "src/recovered/ownrdraw/unknown_get_window_wide_text.cpp"
    },
@@ -158157,7 +158157,7 @@
     "entry": "00600eb0",
     "body": 94,
     "padding": 2,
-    "symbol": "?Get_Window_Item_Text@@YIXPAUHWND__@@HAAVWstring@@@Z",
+    "symbol": "?Get_List_Item_Text@@YIJPAUHWND__@@IAAVWstring@@@Z",
     "main_symbol": "?unknown_get_window_item_text@@YIJPAUHWND__@@IAAVWstring@@@Z",
     "main_source": "src/recovered/ownrdraw/unknown_get_window_item_text.cpp"
    },
@@ -158173,7 +158173,7 @@
     "entry": "00600f70",
     "body": 94,
     "padding": 2,
-    "symbol": "?unknown_get_combo_item_text@@YIJPAUHWND__@@IAAVWstring@@@Z",
+    "symbol": "?Get_Combo_Item_Text@@YIJPAUHWND__@@IAAVWstring@@@Z",
     "main_symbol": "?unknown_get_combo_item_text@@YIJPAUHWND__@@IAAVWstring@@@Z",
     "main_source": "src/recovered/ownrdraw/unknown_get_combo_item_text.cpp"
    },
@@ -158181,7 +158181,7 @@
     "entry": "00600fd0",
     "body": 95,
     "padding": 1,
-    "symbol": "?unknown_get_combo_item_wide_text@@YIJPAUHWND__@@IAAVWideString@@@Z",
+    "symbol": "?Get_Combo_Item_Wide_Text@@YIJPAUHWND__@@IAAVWideWstring@@@Z",
     "main_symbol": "?unknown_get_combo_item_wide_text@@YIJPAUHWND__@@IAAVWideString@@@Z",
     "main_source": "src/recovered/ownrdraw/unknown_get_combo_item_wide_text.cpp"
    },

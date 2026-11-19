@@ -11561,7 +11561,6 @@ bool MapClass::Is_Naval_Yard_Area_Clear(Rect const & rect) // RA2: 0x565E20, is 
 /// <param name="foot">The unit whose ability to enter a cell decides what counts as
 /// blocked.</param>
 /// <returns>bool; Is part of the subzone itself cut off from the starting cell?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 10 bytes differ (clamped subzone lookups and depth-first flood through the existing helpers)
 bool MapClass::Build_Reachable_Subzones(CellClass * cptr, int subzone_level, DynamicVectorClass<unsigned short> const & connections, FootClass const * foot)
 {
 	/*
@@ -11680,7 +11679,6 @@ bool MapClass::Build_Reachable_Subzones(CellClass * cptr, int subzone_level, Dyn
 	}
 	return(false);
 }
-#endif
 
 
 /// <summary>
