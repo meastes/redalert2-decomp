@@ -14,6 +14,7 @@ int Load_Misc_Values(IStream * stream);
 int Save_Misc_Values(IStream * stream);
 bool Get_Savefile_Info(char const * name, SaveVersionInfo * info);
 bool Load_Game(const char *file_name);
+bool Get_All(IStream * stream, bool save_net);
 bool Save_Game(const char *file_name, wchar_t const * descr, bool bargraph=false);
 
 extern unsigned int ExpectedGameVersion;
