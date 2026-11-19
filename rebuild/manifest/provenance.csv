@@ -7664,6 +7664,8 @@ mapsel,0058f900,?Set_Next_Scenario@MapSelect@@QAE_NPAVScenarioClass@@@Z,283,a,mi
 mapsel,0058fa20,?Init@MapSelect@@AAE_NPAVScenarioClass@@@Z,564,a,mischa85,edit,,,
 mapsel,0058fc60,?Deinit@MapSelect@@AAEXXZ,91,a,mischa85,edit,,,
 mapsel,0058fcc0,?Process_Idle@MapSelect@@EAEXXZ,42,a,mischa85,edit,,,
+mapsel,0058fd00,?Play_Sound@MapSelect@@AAEXABVWstring@@@Z,46,a,mischa85,yes,,lane R43: exact once its unplaced guard came off (bound by its bytes),
+mapsel,0058fd30,?Queue_Voice@MapSelect@@AAEXABVWstring@@H@Z,60,a,mischa85,yes,,lane R43: exact once its unplaced guard came off (bound by its bytes),
 mapsel,0058fda0,??_GMapSelect@@UAEPAXI@Z,51,a,mischa85,edit,,,
 matrix3d,0058fde0,??0Matrix3D@@QAE@QAM@Z,33,a,mischa85,yes,,,
 matrix3d,0058fe10,??0Matrix3D@@QAE@ABUMatrix3DStruct@@@Z,22,a,mischa85,yes,,,
