@@ -76800,7 +76800,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0056d2d0",
    "0058f320"
@@ -78536,7 +78536,7 @@
     "entry": "0058b400",
     "body": 17,
     "padding": 15,
-    "symbol": "_$E284",
+    "symbol": "_$E283",
     "main_symbol": "_$E119",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -78544,7 +78544,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E281",
+    "symbol": "_$E280",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -78552,7 +78552,7 @@
     "entry": "0058d970",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E282",
+    "symbol": "_$E281",
     "main_symbol": "_$E117",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79312,7 +79312,6 @@
    "_RAD_90": "00a6fd48",
    "_RECT_NONE": "00a70080",
    "__real@4@3ff8a3d70a0000000000": "007a5df0",
-   "__real@8@3fdf8000000000000000": "007a5dd0",
    "__real@8@3ff883126e978d4fe000": "007a5f38",
    "__real@8@3ffeb333333333333000": "007a6000",
    "__real@8@4000a000000000000000": "007a5be0",
@@ -79358,9 +79357,19 @@
    "??_C@_0BB@DDGA@TXT_THEATER_SNOW?$AA@": "007e1360"
   },
   "partial_ok": true,
-  "held_reason": "binding",
-  "held_note": "255/292 (range to 0x58F320); _Road_*_4Way bound by ptrbind. Review ruling 2026-11-19 (DECISIONS, last row) for the unreferenced data; next lane's first item. What the audit needs, found by lane R24: (A) the unit's .data is already compared per symbol (verify_manifest relocated_data_duplicate: each symbol at its own bound address), so only binding is missing: data_bindings.bind's layout kind takes one base for the whole section (layout_base), which the missing Read_RMG_INI static (0x7E0BE4, 4 bytes) breaks; add a run-anchored fallback under the same flag (nearest bound symbols on both sides agree on one base, no pending range between them, the items fill the distance, bytes equal, nothing else claims the addresses) for MapSeedSelection 0x7E0ADC, MapSeedPreviewFlag 0x7E0AE0, _theater_names, and a declared 20-byte table at 0x7E0B94 between _access_max and _urban_min (provisional name, no TibSun/ra2-decomp/mischa85 name); main has no layout row that refuses today, so it is unchanged. (B) Read_RMG_INI's static is not emitted while its draft is guarded: record it as a pending range (0x7E0BE4, 4, owner 0x579960) that anchors may not straddle. The double literal __real@8@3ffd8 (0.25) is emitted by Spread_Land, which the exact Seed_Land_Type1/Type2 call out of line; main has no row for it and our bytes differ from the image at mischa85's 0x57D3A0 almost throughout, so mapgen also needs Spread_Land placed and exact (or ruled) before it can land",
-  "held_manual": true
+  "data_bound_by": {
+   "_MapSeedSelection": "layout",
+   "_MapSeedPreviewFlag": "layout",
+   "__theater_names": "layout"
+  },
+  "data_bound_by_note": "DECISIONS 'Rebuild data no exact code refers to' (review 2026-11-19), A: file-scope data placed by position, run-anchored (Read_RMG_INI's static is missing while it is parked, so the section has no one base). MapSeedSelection 0x7E0ADC and MapSeedPreviewFlag 0x7E0AE0 (read only by the parked Map_Seed_Dialog_Proc) between Build_West_Ramp's RampShapes and _map_type_names; _theater_names 0x7E0B08 (no code reads it) between _resource_names and _time_names. Names and types are mischa85's mapgen.cpp text (hypothesis). The 20-byte tables at 0x7E0B94 and 0x7E0C4C (no reference, no name in TibSun, ra2-decomp or mischa85) are not declared and stay scaffolding.",
+  "data_pending": [
+   {
+    "address": "007e0be4",
+    "size": 4,
+    "owner": "00579960"
+   }
+  ]
  },
  "building": {
   "core": [
