@@ -6008,7 +6008,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "004bb160",
    "004bb6a0"
@@ -33880,7 +33880,9 @@
    "source_sha256": "e1414013e51ee4334f8d248468a983536410852587beffaf16d3e1b6e0c0fabb",
    "reason": "Unsupported allocatable data section .rdata #112 in accepted.obj (['.rdata', '??_7ScriptTypeClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007a93b8 ??_7ScriptTypeClass@@6B@; +28 "
   },
-  "holder": "codex1"
+  "holder": "codex1",
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #112 in accepted.obj (['.rdata', '??_7ScriptTypeCl"
  },
  "bittext": {
   "core": [
@@ -131864,7 +131866,9 @@
   "build_refused": {
    "source_sha256": "e14a4a8c523ee008c8a34125e989b79fefc0d43ef9b15e87a1cfe456d5e96deb",
    "reason": "Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007addf8 ??_7UnitClass@@6B@; +324 ?IsUnderEMP@"
-  }
+  },
+  "held_reason": "worker",
+  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6B"
  },
  "radbeam": {
   "core": [
@@ -142570,7 +142574,9 @@
     "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
    }
   ],
-  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
+  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged.",
+  "held_reason": "worker",
+  "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3"
  },
  "srfcache": {
   "core": [
