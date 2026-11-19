@@ -272,13 +272,12 @@ def map_unit(unit, info, audit, names, hstate):
     cached = R.load_json(cache, None)
     if cached and cached.get('key') == key:
         return cached['rows']
-    last = R.load_json(R.WORK / 'last' / (unit + '.json'), None)
-    if not last or last.get('source_sha256') != hashlib.sha256(source.read_bytes()).hexdigest():
+    last = R.last_check(unit, info)
+    if last is None:
         with contextlib.redirect_stdout(io.StringIO()):
             R.check(unit)
-        last = R.load_json(R.WORK / 'last' / (unit + '.json'), None)
-    status = {r['entry']: r['status'] for r in last['results']} if last and \
-        last.get('source_sha256') == hashlib.sha256(source.read_bytes()).hexdigest() else {}
+        last = R.last_check(unit, info)
+    status = {r['entry']: r['status'] for r in last['results']} if last else {}
     sensitive = info.get('count_sensitive') or {}
     todo = [r for r in info['rows'] if status.get(r['entry']) != 'exact' and r['entry'] not in sensitive]
     out = []
