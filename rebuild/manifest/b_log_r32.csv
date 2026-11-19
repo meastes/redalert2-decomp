@@ -1,0 +1,9 @@
+unit,entry,function,bytes,class,first_try,minutes,note
+wonline,007570e0,Refresh_Buddy_Status exact (was parked),600,b,edit,40,"main's Request_Buddy_Channel_List inline helper: the original expands Queue_Channel_List_Request but calls Request_Channel_List out of line; written flat, this build expands one level deeper (inline budget, VC6_MATCHING_NOTES Study152); ArrayList<Wstring>::shrinkVector bound to 0x767B20 (main's Shrink_00767b20)"
+wonline,00757720,Reset_Buddy_State parked,556,a,parked,35,"226 bytes differ: with Refresh_Buddy_Status exact this build also expands Reset_Buddy_Ladders, which the original calls out of line; flat Refresh makes this row exact but loses Refresh. Forms tried: flat, main's Restart_Buddy_Requests helper, Is_Tournament_Session(), the explicit test. Dictionary<Wstring,unsigned>::shrink bound to 0x767C20"
+wonline,00757950,Buddy_Message_Dialog_Proc,877,b,yes,10,main's text reshaped (ra2-decomp's twin 0x0079D720)
+wonline,00757cc0,Get_Page_Recipient,192,a,yes,5,ra2-decomp's twin 0x0079DA90
+wonline,00757d80,Page_Dialog_Proc,1162,b,edit,5,main's text; ra2-decomp's Show_Name helper; nickname passed as the object
+wonline,00758210,Add_Buddy_Dialog_Proc,1335,a,yes,5,ra2-decomp's twin form 0x0079DFE0 (Request_Add_Buddy called)
+wonline,00758750,Buddy_Dialog_Proc parked,2935,b,parked,50,"881 bytes differ (best of 96 forms: top-level case order x main's two helpers x page dialog in place or called x Reset flat or helper); it expands Reset_Buddy_State (parked); the original expands Selected_Buddy_Unavailable's key hash and the first find request's removeHead one level deeper; Dictionary<Wstring,Channel>::clear bound to 0x766400"
+(resume),,lane R32 resume note,0,,,0,"Batch 1: wonline to 0x7592D0. Next: Run_Online_Menu 0x759370 (main's text build/r32/m3r.cpp) (build/r32/RESUME.md)"
