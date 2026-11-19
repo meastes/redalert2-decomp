@@ -143,7 +143,7 @@ RulesClass::RulesClass(NoInitClass const & x) :
  * HISTORY:                                                                                    *
  *   06/17/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 1477 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 1474 bytes differ (the original expands VectorClass<int>'s constructor at FillEarliestTeamProbability, where this text calls it)
 RulesClass::RulesClass(void) :
 	DetailMinFrameRateNormal(15), // RA2: the executable's initializer list, in RA2's member order and values
 	DetailMinFrameRateMovie(20), // RA2: as above
@@ -1196,7 +1196,6 @@ bool RulesClass::Crate_Rules(CCINIClass const & ini)
 /// suppression distances, and the scorches, craters and smoke systems left behind.
 /// </summary>
 /// <returns>bool; Was a combat damage section found in the control file?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 2590 bytes differ (the original still expands DynamicVectorClass<SmudgeTypeClass *>::operator= at Scorches1, where this text calls it)
 bool RulesClass::Combat_Damage(CCINIClass const & ini)
 {
 	static char const * const RulesSection_CombatDamage = "CombatDamage"; // RA2: the executable's section name, a file-static pointer at 0x007A9044
@@ -1282,7 +1281,6 @@ bool RulesClass::Combat_Damage(CCINIClass const & ini)
 	}
 	return(false);
 }
-#endif
 
 
 

@@ -85089,7 +85089,7 @@
     "entry": "00653da0",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPBVWarheadTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "symbol": "?TGet_Class@@YIPAVWarheadTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVWarheadTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85121,7 +85121,7 @@
     "entry": "00654060",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "symbol": "?TGet_Class@@YIPAVBuildingTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVBuildingTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85137,7 +85137,7 @@
     "entry": "00654100",
     "body": 73,
     "padding": 7,
-    "symbol": "?TGet_Class@@YIPBVTerrainTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "symbol": "?TGet_Class@@YIPAVTerrainTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
     "main_symbol": "?Get_Type@@YIPAVTerrainTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85217,7 +85217,7 @@
     "entry": "00654600",
     "body": 136,
     "padding": 8,
-    "symbol": "??0?$TypeList@PAVSmudgeTypeClass@@@@QAE@ABV0@@Z",
+    "symbol": "??0?$TypeList@PBVSmudgeTypeClass@@@@QAE@ABV0@@Z",
     "main_symbol": "??0?$TypeList@PAVSmudgeTypeClass@@@@QAE@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85343,7 +85343,8 @@
    "?GetItem@?$VectorClass@PBVVoxelAnimTypeClass@@@@UBEPBVVoxelAnimTypeClass@@H@Z": "00652b40",
    "?Resize@?$VectorClass@PBVVoxelAnimTypeClass@@@@UAE_NHPBQBVVoxelAnimTypeClass@@@Z": "00653200",
    "_?RulesSection_AudioVisual@?1??Audio_Visual_Rules@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a903c",
-   "_?RulesSection_General@?1??General@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9058"
+   "_?RulesSection_General@?1??General@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9058",
+   "_?RulesSection_CombatDamage@?1??Combat_Damage@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9044"
   },
   "partial_ok": true
  },
@@ -133473,14 +133474,7 @@
    "?Mouse_Enter@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681600",
    "?Mouse_Leave@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681650"
   },
-  "partial_ok": true,
-  "count_sensitive": {
-   "006809f0": {
-    "header": "do.hh (DoType, 38 entries, review ruling 2026-11-18)",
-    "windows": "front-end symbols declared before the unit relative to the 38-entry header: exact at -17..-4 (the 21-entry header is -17), +22, +23; flipped at -3..+21 and +24",
-    "note": "exact text; the order of two stack loads (4 bytes) follows the declaration count; never pad a header to move it (lane R20)"
-   }
-  }
+  "partial_ok": true
  },
  "event": {
   "core": [
