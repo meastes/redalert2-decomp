@@ -72169,6 +72169,80 @@
       "population": "rebuild-wonline",
       "source_order": 7719952,
       "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7721120,
+      "method": "0075d0a0",
+      "body_bytes": 36,
+      "body_sha256": "8f52b19ae455b8876461efa9f4ac22b0dd8b9b33af30f4a754132199e8887e68",
+      "padding_bytes": 12,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "6d657bb991861f350d659638a238244d61f9f331485c5f29d1d1fe9b8f6acf4e",
+      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+      },
+      "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+      "data_bound_by_rows": {
+        "?g_OLEInitializer@@3VOLEInitializer@@A": [
+          "0073a8e0",
+          "0073a900"
+        ]
+      },
+      "data_pending": [
+        {
+          "address": "007fd378",
+          "size": 4,
+          "owner": "007469c0"
+        },
+        {
+          "address": "007fd37c",
+          "size": 4,
+          "owner": "007469c0"
+        }
+      ],
+      "symbol": "??_GSimpleWonlineDialogControl@@UAEPAXI@Z",
+      "symbol_prefix": "??_GSimpleWonlineDialogControl@@UAEPAXI@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 5,
+          "kind": 6,
+          "symbol": "??_7SimpleWonlineDialogControl@@6B@",
+          "target": 8058612,
+          "addend": 0,
+          "resolved": 8058612
+        },
+        {
+          "offset": 10,
+          "kind": 20,
+          "symbol": "??1SimpleDialogControl@OwnerDraw@@UAE@XZ",
+          "target": 6295776,
+          "addend": 0,
+          "resolved": 4293541938
+        },
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 150656
+        }
+      ],
+      "source_sha256": "de8079154b2f6d428533cb66d854a9d230bbdde1c7c43cac0164c0ddc4ae88a1",
+      "source": "rebuild/src/wonline.cpp",
+      "population": "rebuild-wonline",
+      "source_order": 7721120,
+      "source_quality_family": "rebuild"
     }
   ]
 }
