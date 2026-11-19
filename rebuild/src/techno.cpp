@@ -222,9 +222,7 @@
 #include "stringtable.h" // RA2: Draw_Text_Overlay: StringTable::LoadString
 #include "dialog.h" // RA2: Draw_Text_Overlay: Simple_Text_Print
 #include "dsurface.h" // RA2: Draw_Text_Overlay: Build_Hicolor_Pixel
-bool __fastcall Can_Force_Order(void); // RA2: 0x6F6670 (uicmnds.cpp), Player_Assign_Mission
-void __fastcall Planning_Cancel_Token(TechnoClass * techno); // RA2: 0x6155E0 (planmgr.cpp), Captured
-Rect * Drawing_GetTextDimensions(Rect * out, wchar_t const * text, Point2D loc, unsigned short flags, int marginX, int marginY); // RA2: 0x497360 (dialog.cpp), Draw_Text_Overlay
+#include "conquer.h"
 static inline Rect Text_Rect(wchar_t const * text, Point2D loc, unsigned short flags, int marginx, int marginy) {Rect rect; return(*Drawing_GetTextDimensions(&rect, text, loc, flags, marginx, marginy));} // RA2: the box a text needs (Draw_Text_Overlay)
 static inline bool Mouse_Hover_Flag(TechnoClass const * techno) {return(techno->IsMouseHovering);} // RA2: read accessor of the tail test in Draw_Post_Render (its site decides the temporaries)
 static inline bool Techno_Is_Selected(TechnoClass const * techno) {return(techno->IsSelected);} // RA2: as above
@@ -7612,36 +7610,23 @@ SurfaceRegion TechnoClass::Techno_Render_Voxel_Shadow(VoxelDataStruct const & vo
 /// <param name="entry">The cached voxel image to draw.</param>
 /// <param name="point">The screen position to draw it at.</param>
 /// <param name="brightness">The brightness to draw the image with.</param>
-#ifdef RA2_NON_MATCHING // not exact: 538 bytes differ (adopted text)
 void TechnoClass::Techno_Blit_Voxel(StaticBufferClass::Entry const & entry, Point2D const & point, Rect const & cliprect, ShapeFlags_Type flags, int brightness) const
 {
-	BSurface bsurface(entry.Width, entry.Height, 1, entry.Data);
-	flags = ShapeFlags_Type(flags & ~SHAPE_REMAP);
-
-	ConvertClass * converter = NULL;
-	if (RTTI == RTTI_UNIT && ((UnitClass const *)this)->IsCompositingToEightBitSurface) {
-		converter = EightBitDrawer;
-	} else {
-		converter = ColorSchemes[House->Scheme]->Converter;
-	}
-
-	RLEBlitter const * blitter = converter->RLEBlitter_From_Flags(flags);
-
-	int predoffset = 0;
-	if (flags & SHAPE_PREDATOR) {
-		predoffset = Get_Predator_Offset();
-	}
-
-	if (RTTI == RTTI_UNIT) {
-		Rect r = Rect(Point2D(entry.X, entry.Y) + point, entry.Width, entry.Height);
-		UnitCompositeDirtyRect = Union(UnitCompositeDirtyRect, r);
-	}
-
-	if (blitter != NULL) {
-		RLE_Blit(*LogicalSurface, cliprect, Rect(Point2D(entry.X, entry.Y) + point, entry.Width, entry.Height), bsurface, bsurface.Get_Rect(), bsurface.Get_Rect(), *blitter, Get_Z_Adjust(), Get_Z_Gradient(), brightness, predoffset, NULL, Point2D());
-	}
+    BSurface surface(entry.Width,entry.Height,1,entry.Data);
+    flags=ShapeFlags_Type(flags & ~SHAPE_REMAP);
+    ConvertClass *converter;
+    if (Fetch_RTTI()==RTTI_UNIT && static_cast<UnitClass const *>(this)->IsCompositingToEightBitSurface) converter=EightBitDrawer;
+    else converter=(ConvertClass *)GetRemapColour();
+    RLEBlitter const *blitter=converter->RLEBlitter_From_Flags(flags);
+    int phase=0;
+    if (flags&8) phase=(Fetch_ID()+(int)PredatorOffset)%400;
+    if (Fetch_RTTI()==RTTI_UNIT) {
+        UnitCompositeDirtyRect=Union(UnitCompositeDirtyRect,Rect(entry.X+point.X,entry.Y+point.Y,entry.Width,entry.Height));
+    }
+    if (blitter) {
+        RLE_Blit(*LogicalSurface,cliprect,Rect(entry.X+point.X,entry.Y+point.Y,entry.Width,entry.Height),surface,surface.Get_Rect(),surface.Get_Rect(),*blitter,Get_Z_Adjust(),Get_Z_Gradient(),brightness,phase,0,Point2D(0,0));
+    }
 }
-#endif
 
 
 /// <summary>

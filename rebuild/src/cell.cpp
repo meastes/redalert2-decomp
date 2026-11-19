@@ -2391,23 +2391,29 @@ void CellClass::Draw_Shroud_And_Fog(Point2D const & point, Rect const & cliprect
 /// <param name="icon">Set to the tile variation to draw.</param>
 /// <param name="doicon">Should the tile variation be fetched as well?</param>
 /// <remarks>The icon pointer is only written when doicon is true; pass NULL otherwise.</remarks>
-inline void CellClass::Fetch_Icon(IsometricTileTypeClass *& ittype, int & subtile, int * icon, bool doicon) const
+inline void CellClass::Fetch_Icon(IsometricTileTypeClass *&ittype, int &subtile, int *icon, bool doicon) const
 {
-	if (ITType != ISOTILE_NONE) {
-		ittype = IsometricTileTypes[ITType];
-		subtile = SubTile;
-		if (ittype->NumTileTypesInSet > 1) {
-			if (ittype->Is_Randomized(SubTile)) {
-				if (doicon) *icon = IsBridgeDamaged;
-			} else {
-				if (doicon) *icon = Clear_Icon(ITType, ittype->NumTileTypesInSet);
-			}
-		}
-	} else {
-		subtile = 0;
-		ittype = IsometricTileTypes[TILE_CLEAR];
-		if (doicon) *icon = Clear_Icon(TILE_CLEAR, ittype->NumTileTypesInSet);
-	}
+    if (ITType != 0xFFFF) {
+        ittype = IsometricTileTypes[ITType];
+        subtile = (unsigned char)SubTile;
+        if (ittype->NumTileTypesInSet > 1) {
+            if (ittype->Is_Randomized(subtile)) {
+                if (doicon) *icon = IsBridgeDamaged;
+            } else {
+                if (doicon) {
+                    int count = ittype->NumTileTypesInSet;
+                    *icon = Clear_Icon(ITType, count);
+                }
+            }
+        }
+    } else {
+        ittype = IsometricTileTypes[TILE_CLEAR];
+        subtile = 0;
+        if (doicon) {
+            int count = ittype->NumTileTypesInSet;
+            *icon = Clear_Icon(TILE_CLEAR, count);
+        }
+    }
 }
 
 
@@ -2453,35 +2459,35 @@ void CellClass::Draw_Shadow_Cast(Point2D const & point, Rect const & cliprect)
  *   04/25/1995 JLB : Smudges drawn BELOW overlays.                                            *
  *   07/22/1996 JLB : Objects added to draw process.                                           *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 335 bytes differ (adopted text)
-void CellClass::Draw_It(Point2D const & xdrawpoint, Rect const & cliprect, bool objects) const
+void CellClass::Draw_It(Point2D const &xpoint, Rect const &clip, bool objects) const
 {
-	if (!objects) {
-		IsometricTileTypeClass * ittype = NULL;
-		int	icon = 0;
-		int subtile = 0;
+    if (!objects) {
+        if (Drawer == 0) {
+            ((CellClass *)this)->Init_Drawer(0, 0x10000, 0, 1000, 1000, 1000);
+        }
 
-		if (Drawer == NULL) {
-			((CellClass *)this)->Init_Drawer(NULL);
-		}
+        IsometricTileTypeClass *ittype = 0;
+        int icon = 0;
+        int subtile = 0;
 
-		Fetch_Icon(ittype, subtile, &icon, true);
+        Fetch_Icon(ittype, subtile, &icon, true);
 
-		CellCount++; // RA2: counter at 0xA35F28 incremented per drawn cell
+        CellCount++;
 
-		Point2D drawpoint = xdrawpoint;
-		drawpoint.Y -= Height * 3 * 5; // RA2: the executable multiplies lea*3 then lea*5 (15 pixels per level, not the LEVEL_PIXEL_H_1 global)
+        Point2D point;
+        point.X = xpoint.X;
+        point.Y = xpoint.Y - 15 * Height;
 
-		if (ittype->Get_Image_Data()) {
-			ittype->Draw_Tile(Drawer, subtile, *LogicalSurface, drawpoint.X, drawpoint.Y + TacticalRect.Y, cliprect, Height, TileBrightness, true, icon, false, false, false, 0);
-		}
+        if (ittype->Get_Image_Data()) {
+            ittype->Draw_Tile(Drawer, subtile, *LogicalSurface, point.X, point.Y + TacticalRect.Y, clip, Height, TileBrightness, 1, icon, 0, 0, 0, 0);
+        }
 
-		if (Smudge != SMUDGE_NONE) {
-			SmudgeTypes[Smudge]->Draw_It(drawpoint + Point2D(ISO_TILE_PIXEL_W / 2, TacticalRect.Y) - cliprect.TopLeft, cliprect, SmudgeData, LEVEL_LEPTON_H * Height, CellID);
-		}
-	}
+        if (Smudge != SMUDGE_NONE) {
+            Point2D p = point + Point2D(30, TacticalRect.Y) - Point2D(clip.X, clip.Y);
+            SmudgeTypes[Smudge]->Draw_It(p, clip, SmudgeData, LEVEL_LEPTON_H * Height, CellID);
+        }
+    }
 }
-#endif
 
 
 
