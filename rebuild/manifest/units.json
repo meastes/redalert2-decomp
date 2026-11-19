@@ -83757,7 +83757,7 @@
     "entry": "006d8e80",
     "body": 14,
     "padding": 2,
-    "symbol": "?Is_Immobilized@TechnoClass@@QBE_NXZ",
+    "symbol": "?IsUnderEMP@TechnoClass@@UBE_NXZ",
     "main_symbol": "?Is_Immobilized_006d8e80@seed_006d8e80@@YI_NH@Z",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -130797,7 +130797,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006fa1e0",
    "0070a350"
@@ -131617,7 +131617,7 @@
     "entry": "0070a240",
     "body": 27,
     "padding": 5,
-    "symbol": "?Is_Immobilized@UnitClass@@QBE_NXZ",
+    "symbol": "?IsUnderEMP@UnitClass@@UBE_NXZ",
     "main_symbol": "?UnitClass_Is_Immobilized@@YIIH@Z",
     "main_source": "src/recovered/unit.cpp"
    },
@@ -131766,7 +131766,11 @@
    "?Overrun_Square@UnitClass@@UAEXABVCell@@_N@Z": "00705160",
    "?Approach_Target@UnitClass@@UAEXXZ": "00705070",
    "?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z": "007005b0",
-   "?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z": "006ff3e0"
+   "?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z": "006ff3e0",
+   "_$E302": "006fdfb0",
+   "_?$S301@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
+   "_?$S303@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
+   "?IsUnderEMP@UnitClass@@UBE_NXZ": "0070a240"
   },
   "partial_ok": true,
   "holder": "codex1",
