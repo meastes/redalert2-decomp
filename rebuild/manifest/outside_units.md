@@ -2,7 +2,7 @@
 
 `outside_units.csv` lists every row of main's canonical catalog (C/C++ regions) whose entry lies in no
 rebuild unit's range (`units.json`, pending units included). First map (at rebuild-trial 7b301a8f4):
-2,467 rows, 297,976 bytes. **Now (after lane R23's batches 1-5 and lane R24's batches 1-3): 1,005 rows, 176,702 bytes** (full
+2,467 rows, 297,976 bytes. **Now (after lane R23's batches 1-5, lane R24's batches 1-3 and lane R27's batch 1): 992 rows, 161,006 bytes** (full
 extent: body + frozen padding). Rows inside pending units' ranges count as inside their unit.
 
 Columns: `main_module` is the module of main's unit map (`manifests/original_target/modules/*.json`)
@@ -31,12 +31,13 @@ rows, so they are in neither receipt: a library-ledger question, not a unit fili
 | R24-1 | dropship widened to 0x4AA2B0 (rule 2; Draw_Cost, Draw_Unit_Info exact from main's RA2 bodies; Dropship_Screen parked, see b_log_r24.csv) | 1,309 |
 | R24-2 | new units _alpha and _logic (TibSun files; _alpha.h and layer.h include trims) | 953 |
 | R24-3 | new unit missile (TibSun file; Projectile_Motion has no main row, guarded) | 356 |
+| R27-1 | wonline widened to 0x74A710 (survey: the tail is wonline's object), main's bodies and mischa85's text; Wonline_Main_Dialog_Proc and Player_Info_Tooltip parked (b_log_r27.csv) | 7,480 |
 
 ## Remaining, by kind
 
 | Kind | Rows | Bytes |
 | --- | ---: | ---: |
-| ordinary | 337 | 132,592 |
+| ordinary | 324 | 116,896 |
 | factory (TClassFactory instances) | 445 | 28,560 |
 | template copy | 127 | 12,160 |
 | initializer (`_$E`) | 84 | 3,280 |
@@ -46,7 +47,7 @@ rows, so they are in neither receipt: a library-ledger question, not a unit fili
 
 | Target | Bytes | State |
 | --- | ---: | --- |
-| wonline 0x7469C0-0x7683B0 | 128,112 | one object (survey below); held until text (owner ruling) |
+| wonline 0x74A710-0x7683B0 | 112,416 | one object (survey below); widened in steps as text is brought (lane R27: to 0x74A710) |
 | startup TClassFactory tail | 29,424 | follows WinMain (guarded) |
 | non-adjacent main modules (motlib, txtlabel, ...) | 5,296 | held (review ruling) |
 | _vanim, const | 2,144 | TibSun files in link order; _vanim parked under the owner ruling (no single header gives the second zero Rect to exactly the four objects that have it; b_log_r24.csv); const needs its RA2 tables |

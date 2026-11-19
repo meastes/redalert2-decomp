@@ -1405,6 +1405,7 @@ symbol,address,evidence
 ?Detach_All@FootClass@@UAEX_N@Z,0x004C8220,slot +dc of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot54@FootClass@@UAEX_N@Z
 ?Detach_All@ObjectClass@@UAEX_N@Z,0x005D3C10,slot +dc of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot54@ObjectClass@@UAEX_N@Z
 ?Dialog_Back_Name@OwnerDraw@@3PBDB,0x007E8D1C,inferred: ownrdraw rows 005fc8a0 differ only at its sites
+?Dialog_ID_Of_Window@OwnerDraw@@YIHPAUHWND__@@@Z,0x005EAB00,inferred: wonline rows 007498e0 differ only at its sites
 ?Disable@GadgetClass@@UAEXXZ,0x004CF150,slot +3c of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Disable@GadgetClass@@UAEXXZ
 ?Discard_In_Buffers@WinsockInterfaceClass@@UAEXXZ,0x0076AF60,slot +18 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Discard_In_Buffers@WinsockInterfaceClass@@UAEXXZ
 ?Discard_Out_Buffers@WinsockInterfaceClass@@UAEXXZ,0x0076AFD0,slot +1c of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Discard_Out_Buffers@WinsockInterfaceClass@@UAEXXZ
@@ -1784,6 +1785,7 @@ symbol,address,evidence
 ?Get_Visual_Rect@ObjectClass@@UBE?AV?$TRect@H@@XZ,0x005D3060,slot +124 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Get_Visual_Rect@ObjectClass@@UAE?AVRect@@XZ
 ?Get_Width@Surface@@UBEHXZ,0x004112C0,slot +80 of ??_7BSurface@@6B@ at 0079aef4; main row ?Get_Width@Surface@@UAEHXZ
 ?Get_Window@SimpleDialogControl@OwnerDraw@@UAEPAUHWND__@@XZ,0x00601180,slot +10 of ??_7FactionSelectDialogControl@WorldDominationTour@@6B@ at 007af9d8; main row ?Get_Window_00601180@SimpleDialogControl@OwnerDraw@@UAEPAUHWND__@@XZ
+?Get_Window_Text@@YIXPAUHWND__@@AAVWstring@@@Z,0x00600DF0,inferred: wonline rows 007485d0 007485d0 007485d0 00748e10 differ only at its sites
 ?Get_Z_Adjust@FootClass@@UBEHXZ,0x004C9930,slot +2c4 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot176@FootClass@@UAEHXZ
 ?Get_Z_Adjust@TechnoClass@@UBEHXZ,0x006CFEA0,slot +2c4 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot176@TechnoClass@@UAEHXZ
 ?Get_Z_Gradient@FootClass@@UBE?AW4ZGradientType@@XZ,0x004C9A10,slot +2c8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot177@FootClass@@UAEHXZ
@@ -2958,6 +2960,7 @@ symbol,address,evidence
 ?g_AccountBirthYear@@3VWstring@@A,0x00B297C4,inferred: wonline rows 0073be60 differ only at its sites
 ?g_AccountEmail@@3VWstring@@A,0x00B29CE4,inferred: wonline rows 0073bdd0 differ only at its sites
 ?g_AccountExtra@@3VWstring@@A,0x00B297BC,inferred: wonline rows 0073bf50 differ only at its sites
+?g_AccountInputEvents@@3HA,0x00B2AC98,inferred: wonline rows 007498e0 007498e0 differ only at its sites
 ?g_AccountName@@3VWstring@@A,0x00B2A640,inferred: wonline rows 0073be90 differ only at its sites
 ?g_AccountParentEmail@@3VWstring@@A,0x00B2945C,inferred: wonline rows 0073bf20 differ only at its sites
 ?g_AccountPassword@@3VWstring@@A,0x00B2A71C,inferred: wonline rows 0073bec0 differ only at its sites
@@ -2983,11 +2986,20 @@ symbol,address,evidence
 ?g_LastWDTUserTeamRequestTime@@3IA,0x00B28FF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
 ?g_MessageOfTheDay@@3VWstring@@A,0x00B26954,inferred: wonline rows 0073a910 differ only at its sites
+?g_NewAllowFind@@3HA,0x00B294F0,inferred: wonline rows 00749b50 00749b50 differ only at its sites
+?g_NewAllowPage@@3HA,0x00B292E4,inferred: wonline rows 00749b50 00749b50 differ only at its sites
+?g_NewDisplayAsian@@3HA,0x00B29730,inferred: wonline rows 00749b50 00749b50 differ only at its sites
+?g_NewDisplayLatin@@3HA,0x00B29978,inferred: wonline rows 00749b50 00749b50 differ only at its sites
+?g_NewLangFilter@@3HA,0x00B29810,inferred: wonline rows 00749b50 00749b50 differ only at its sites
+?g_NewLobbyMusic@@3HA,0x00B297CC,inferred: wonline rows 00749b50 00749b50 differ only at its sites
+?g_NewShowAllChannels@@3HA,0x00B2A644,inferred: wonline rows 00749b50 differ only at its sites
 ?g_NextWDTStatePollTime@@3HA,0x00B292DC,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_OptionsDialogMemory@@3PAXA,0x00B2ACA0,inferred: wonline rows 00749b50 00749b50 00749b50 00749b50 differ only at its sites
 ?g_OwnSquadID@@3HA,0x00B2ABFC,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_OwnSquadName@@3PADA,0x00B2A8B0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_PageTimer@@3V?$CDTimerClass@VSystemTimerClass@@@@A,0x00B292E8,inferred: wonline rows 0073bfc0 0073bfc0 0073bfc0 differ only at its sites
 ?g_PingQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29980,inferred: wonline rows 0073bcc0 0073bcc0 0073bcc0 differ only at its sites
+?g_PingTooltip@@3PAGA,0x00B28DE4,inferred: wonline rows 0074a4e0 0074a4e0 differ only at its sites
 ?g_PingsPending@@3V?$ArrayList@VWstring@@@@A,0x00B29828,inferred: wonline rows 0073bd20 0073bd20 0073bd20 differ only at its sites
 ?g_PlayerPings@@3PAHA,0x00B292AC,inferred: wonline rows 00741750 00741750 differ only at its sites
 ?g_RequestingOwnSquadInfo@@3HA,0x00B2ABF8,inferred: wonline rows 0073e8d0 differ only at its sites
