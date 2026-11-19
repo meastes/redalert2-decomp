@@ -3709,7 +3709,7 @@ bool Populate_Server_Choices(HWND list, bool combo) // RA2: 0x007454C0, not in T
 	return(true); // RA2: as above
 }
 
-bool __fastcall Can_Join_Channel(Channel const * channel, bool check, bool observer); // RA2: 0x00755CD0, whether the player may join the game channel (the version, the full game, the observer slot ...); not yet defined
+bool __fastcall Can_Join_Channel(Channel const * channel, bool check, bool observer); // RA2: 0x00755CD0, whether the player may join the game channel (the version, the full game, the observer slot ...); defined below
 bool Test_Display_Mode_Dialog(int width, int height); // RA2: 0x00543A70, defined in mainopt.cpp
 LRESULT CALLBACK Wonline_Password_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x007492D0, the dialog proc of the password dialog (0xE1)
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, defined in init.cpp
@@ -8349,4 +8349,659 @@ int Run_Wonline_Lobby(void) // RA2: 0x00753F70, starts the chat services, fetche
 		return(Online_Session_State != 0);
 	}
 	return(initialized);
+}
+
+LRESULT __fastcall Get_Combo_Item_Text(HWND combo, WPARAM index, Wstring & text); // RA2: 0x00600F70, the narrow text of a combo box item, defined in ownrdraw.cpp
+
+bool g_AccountDialogUpdating; // RA2: set while the account dialog fills its own controls, so their change notices are ignored
+
+LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x007540A0, the dialog proc of the login dialog (0x11D when the profiles are kept per persona, else 0x10F): the persona and password, remember-login, and the persona's profile (server, country, side, color)
+{
+	if (message == WM_INITDIALOG && lparam) { // RA2: the control comes with the dialog's creation data
+		SetWindowLongA(window, 8, *(long *)(lparam + 4)); // RA2: as above
+	}
+	long result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) {
+		return(result);
+	}
+	OwnerDraw::DialogControl * control = (OwnerDraw::DialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(1);
+	case WM_ERASEBKGND:
+		return(1);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(1);
+	case WM_COMMAND:
+		switch ((unsigned short)wparam) {
+		case 0x539: // RA2: log in
+			control->Set_Window((unsigned)window, (HWND)0x539); // RA2: as above
+			return(0);
+		case 0x686: // RA2: back
+			control->Set_Window((unsigned)window, (HWND)2); // RA2: as above
+			return(0);
+		case 0x628: { // RA2: the persona box
+			bool keeps_profiles = WS_Find_Dialog(0x11D) != NULL; // RA2: the dialog of the per-persona profiles is the one open
+			switch ((unsigned short)(wparam >> 16)) {
+			case CBN_SELCHANGE: {
+				if (keeps_profiles) break;
+				g_AccountDialogUpdating = true; // RA2: as above
+				g_NickName.clear(); // RA2: as above
+				g_LoginPassword.clear(); // RA2: as above
+				g_PlaintextPassword = true; // RA2: as above
+				HWND edit = GetDlgItem(window, 0x72C); // RA2: the password box
+				SendMessageA(edit, 0x4B4, 0, (LPARAM)g_LoginPassword.text()); // RA2: as above
+				bool remember = g_RememberLogin; // RA2: as above
+				int selected = SendMessageA((HWND)lparam, CB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected != -1) {
+					int nick_index = SendMessageA((HWND)lparam, CB_GETITEMDATA, selected, 0); // RA2: as above
+					if (nick_index > 0 && nick_index <= 32) {
+						char const * nickname; // RA2: as above
+						char const * password; // RA2: as above
+						Get_Combo_Item_Text((HWND)lparam, selected, g_NickName); // RA2: as above
+						g_pChat->GetNick(nick_index, &nickname, &password); // RA2: as above
+						g_LoginPassword = password; // RA2: as above
+						edit = GetDlgItem(window, 0x72C); // RA2: as above
+						SendMessageA(edit, 0x4B4, 0, (LPARAM)g_LoginPassword.text()); // RA2: as above
+						g_PlaintextPassword = false; // RA2: as above
+						remember = true; // RA2: as above
+					}
+				}
+				bool valid = g_NickName.length() > 0 && g_LoginPassword.length() == 8; // RA2: as above
+				HWND check = GetDlgItem(window, 0x72D); // RA2: the remember-login check box
+				SendMessageA(check, BM_SETCHECK, remember, 0); // RA2: as above
+				EnableWindow(check, FALSE); // RA2: as above
+				InvalidateRect(check, NULL, FALSE); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x6EB), g_NickName.length() > 0); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x539), valid); // RA2: as above
+				g_AccountDialogUpdating = false; // RA2: as above
+				return(0);
+			}
+			case CBN_EDITCHANGE:
+			case EN_CHANGE: {
+				if ((unsigned short)(wparam >> 16) == EN_CHANGE && !keeps_profiles) break;
+				if ((unsigned short)(wparam >> 16) == CBN_EDITCHANGE && keeps_profiles) break;
+				if (g_AccountDialogUpdating) break;
+				Wstring text; // RA2: as above
+				Get_Window_Text((HWND)lparam, text); // RA2: as above
+				bool match = Recall_Stored_Login(text); // RA2: as above
+				bool remember = match || g_RememberLogin; // RA2: as above
+				if (!match) {
+					g_NickName = text; // RA2: as above
+				}
+				g_AccountDialogUpdating = true; // RA2: as above
+				HWND edit = GetDlgItem(window, 0x72C); // RA2: as above
+				SendMessageA(edit, 0x4B4, 0, (LPARAM)g_LoginPassword.text()); // RA2: as above
+				InvalidateRect(edit, NULL, FALSE); // RA2: as above
+				g_AccountDialogUpdating = false; // RA2: as above
+				bool valid = g_NickName.length() > 0 && g_LoginPassword.length() == 8; // RA2: as above
+				HWND check = GetDlgItem(window, 0x72D); // RA2: as above
+				ShowWindow(check, SW_HIDE); // RA2: as above
+				SendMessageA(check, 0x49D, 0, 1); // RA2: as above
+				SendMessageA(check, BM_SETCHECK, remember, 0); // RA2: as above
+				EnableWindow(check, FALSE); // RA2: as above
+				SendMessageA(check, 0x49D, 0, 0); // RA2: as above
+				ShowWindow(check, SW_SHOW); // RA2: as above
+				InvalidateRect(check, NULL, FALSE); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x6EB), g_NickName.length() > 0); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x539), valid); // RA2: as above
+				return(0);
+			}
+			}
+			break;
+		}
+		case 0x629: // RA2: the server box
+			if (WS_Find_Dialog(0x11D) && g_PlayerProfile.Get()) {
+				Wstring server; // RA2: as above
+				Get_Window_Text(GetDlgItem(window, 0x629), server); // RA2: as above
+				g_PlayerProfile->SetName(&server); // RA2: as above
+				return(0);
+			}
+			break;
+		case 0x62A: // RA2: the locale box
+			if (WS_Find_Dialog(0x11D) && g_PlayerProfile.Get()) {
+				HWND combo = GetDlgItem(window, 0x62A); // RA2: as above
+				int selected = SendMessageA(combo, CB_GETCURSEL, 0, 0); // RA2: as above
+				int locale = 0; // RA2: as above
+				if (selected != -1) {
+					locale = SendMessageA(combo, CB_GETITEMDATA, selected, locale); // RA2: as above
+				}
+				g_PlayerProfile->SetLocale(locale, 3); // RA2: as above
+				return(0);
+			}
+			break;
+		case 0x6A1: // RA2: the side box
+			if (WS_Find_Dialog(0x11D) && g_PlayerProfile.Get()) {
+				int country = -2; // RA2: as above
+				HWND combo = GetDlgItem(window, 0x6A1); // RA2: as above
+				int selected = SendMessageA(combo, CB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected != -1) country = SendMessageA(combo, CB_GETITEMDATA, selected, 0); // RA2: as above
+				g_PlayerProfile->SetCountry(country); // RA2: as above
+				return(0);
+			}
+			break;
+		case 0x6A2: // RA2: the color box
+			if (WS_Find_Dialog(0x11D) && g_PlayerProfile.Get()) {
+				int color = -2; // RA2: as above
+				HWND combo = GetDlgItem(window, 0x6A2); // RA2: as above
+				int selected = SendMessageA(combo, CB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected != -1) color = SendMessageA(combo, CB_GETITEMDATA, selected, 0); // RA2: as above
+				g_PlayerProfile->SetColor(color); // RA2: as above
+				return(0);
+			}
+			break;
+		case 0x72C: // RA2: the password box
+			if ((unsigned short)(wparam >> 16) == EN_CHANGE && !g_AccountDialogUpdating) {
+				g_PlaintextPassword = true; // RA2: as above
+				Get_Window_Text((HWND)lparam, g_LoginPassword); // RA2: as above
+				Wstring text; // RA2: as above
+				Get_Window_Text(GetDlgItem(window, 0x628), text); // RA2: as above
+				bool valid = text.length() > 0 && g_LoginPassword.length() == 8; // RA2: as above
+				HWND check = GetDlgItem(window, 0x72D); // RA2: as above
+				SendMessageA(check, 0x49D, 0, 1); // RA2: as above
+				EnableWindow(check, valid); // RA2: as above
+				InvalidateRect(check, NULL, FALSE); // RA2: as above
+				SendMessageA(check, 0x49D, 0, 0); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x6EB), FALSE); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x539), valid); // RA2: as above
+				return(0);
+			}
+			break;
+		case 0x72D: // RA2: the remember-login check box
+			g_RememberLogin = SendMessageA((HWND)lparam, BM_GETCHECK, 0, 0) == BST_CHECKED; // RA2: as above
+			return(0);
+		case 0x6EB: { // RA2: the persona is forgotten
+			g_AccountDialogUpdating = true; // RA2: as above
+			HWND nicknames = GetDlgItem(window, 0x628); // RA2: as above
+			int selected = SendMessageA(nicknames, 0x4B9, -1, (LPARAM)g_NickName.text()); // RA2: as above
+			if (selected != -1) {
+				Wstring nickname; // RA2: as above
+				Get_Combo_Item_Text(nicknames, selected, nickname); // RA2: as above
+				nickname.toLower(); // RA2: as above
+				Wstring const automatic = WOL_Auto_Login_Persona(); // RA2: as above
+				if (nickname == automatic.toLower()) { // RA2: as above
+					WOL_Set_Auto_Login_Persona(""); // RA2: as above
+				}
+				Wstring const last = WOL_Last_Valid_Persona(); // RA2: as above
+				if (nickname == last.toLower()) { // RA2: as above
+					WOL_Set_Last_Valid_Persona(""); // RA2: as above
+				}
+				int nick_index = SendMessageA(nicknames, CB_GETITEMDATA, selected, 0); // RA2: as above
+				SendMessageA(nicknames, CB_DELETESTRING, selected, 0); // RA2: as above
+				g_pChat->SetNick(nick_index, "", "", 1); // RA2: as above
+			}
+			SendMessageA(nicknames, 0x4B4, 0, (LPARAM)""); // RA2: as above
+			InvalidateRect(nicknames, NULL, FALSE); // RA2: as above
+			HWND edit = GetDlgItem(window, 0x72C); // RA2: as above
+			SendMessageA(edit, 0x4B4, 0, (LPARAM)""); // RA2: as above
+			g_NickName.clear(); // RA2: as above
+			g_LoginPassword.clear(); // RA2: as above
+			g_PlaintextPassword = true; // RA2: as above
+			HWND check = GetDlgItem(window, 0x72D); // RA2: as above
+			EnableWindow(check, FALSE); // RA2: as above
+			InvalidateRect(check, NULL, FALSE); // RA2: as above
+			EnableWindow(GetDlgItem(window, 0x6EB), FALSE); // RA2: as above
+			EnableWindow(GetDlgItem(window, 0x539), FALSE); // RA2: as above
+			g_AccountDialogUpdating = false; // RA2: as above
+			return(0);
+		}
+		case 0x6EA: // RA2: a new account
+			Create_Wonline_Account(window); // RA2: as above
+			return(0);
+		case 0x6EC: { // RA2: the account pages
+			char url[256]; // RA2: as above
+			sprintf(url, "http://games2.westwood.com/cgi-bin/cgiclient?register&request=reg_menu&LANGCODE=%d", g_LanguageCode); // RA2: as above
+			ViewHTML(url, 0); // RA2: as above
+			return(0);
+		}
+		}
+		break;
+	case 0x497: { // RA2: the dialog is filled
+		g_AccountDialogUpdating = true; // RA2: as above
+		HWND nicknames = GetDlgItem(window, 0x628); // RA2: as above
+		HWND edit = GetDlgItem(window, 0x72C); // RA2: as above
+		SendMessageA(nicknames, 0x4D1, 1, 0); // RA2: as above
+		SendMessageA(edit, 0x4D1, 1, 0); // RA2: as above
+		SendMessageA(nicknames, EM_LIMITTEXT, 9, 0); // RA2: as above
+		SendMessageA(edit, EM_LIMITTEXT, 8, 0); // RA2: as above
+		Clear_ComboBox(nicknames); // RA2: as above
+		SendMessageA(nicknames, CB_LIMITTEXT, 9, 0); // RA2: as above
+		for (int nick_index = 1; nick_index < 32; nick_index++) {
+			char const * nickname; // RA2: as above
+			char const * password; // RA2: as above
+			if (g_pChat->GetNick(nick_index, &nickname, &password) == 0 && nickname != NULL && strlen(nickname) > 0) { // RA2: as above
+				int entry = SendMessageA(nicknames, 0x4BC, 0, (LPARAM)nickname); // RA2: as above
+				SendMessageA(nicknames, CB_SETITEMDATA, entry, nick_index); // RA2: as above
+			}
+		}
+		Wstring saved(g_NickName); // RA2: as above
+		bool remember = Recall_Stored_Login(g_NickName); // RA2: as above
+		if (!remember) {
+			g_NickName = saved; // RA2: as above
+		}
+		SendMessageA(nicknames, 0x4B4, 0, (LPARAM)g_NickName.text()); // RA2: as above
+		if (g_NickName.length() > 0) {
+			SendMessageA(edit, 0x4B4, 0, (LPARAM)g_LoginPassword.text()); // RA2: as above
+			g_PlaintextPassword = false; // RA2: as above
+		}
+		bool valid = g_NickName.length() > 0 && g_LoginPassword.length() == 8; // RA2: as above
+		HWND check = GetDlgItem(window, 0x72D); // RA2: as above
+		SendMessageA(check, 0x49D, 0, 1); // RA2: as above
+		SendMessageA(check, BM_SETCHECK, remember, 0); // RA2: as above
+		EnableWindow(check, FALSE); // RA2: as above
+		InvalidateRect(check, NULL, FALSE); // RA2: as above
+		SendMessageA(check, 0x49D, 0, 0); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x6EB), g_NickName.length() > 0); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x539), valid); // RA2: as above
+		WOLOptionsClass options; // RA2: as above
+		options.Load(); // RA2: as above
+		if (!options.Is_Bit1_Clear()) {
+			Fill_Locale_Combo(GetDlgItem(window, 0x62A)); // RA2: as above
+			Fill_Side_Combo(window, 0x6A1); // RA2: as above
+			HWND sides = GetDlgItem(window, 0x6A1); // RA2: as above
+			int count = SendMessageA(sides, CB_GETCOUNT, 0, 0); // RA2: as above
+			int index; // RA2: as above
+			for (index = 0; index < count; index++) {
+				int data = SendMessageA(sides, CB_GETITEMDATA, index, 0); // RA2: as above
+				if (data == g_PlayerProfile->Country) {
+					SendMessageA(sides, CB_SETCURSEL, index, 0); // RA2: as above
+					break;
+				}
+			}
+			Init_Color_Entries(); // RA2: as above
+			Fill_Color_Combo(window, 0x6A2); // RA2: as above
+			HWND colors = GetDlgItem(window, 0x6A2); // RA2: as above
+			int colors_count = SendMessageA(colors, CB_GETCOUNT, 0, 0); // RA2: as above
+			for (index = 0; index < colors_count; index++) {
+				int data = SendMessageA(colors, CB_GETITEMDATA, index, 0); // RA2: as above
+				if (data == g_PlayerProfile->Color) {
+					SendMessageA(colors, CB_SETCURSEL, index, 0); // RA2: as above
+					break;
+				}
+			}
+			Populate_Server_Choices(GetDlgItem(window, 0x629), true); // RA2: as above
+		}
+		g_AccountDialogUpdating = false; // RA2: as above
+		return(0);
+	}
+	case 0x4DA: { // RA2: Enter in the password box
+		Get_Window_Text(GetDlgItem(window, 0x72C), g_LoginPassword); // RA2: as above
+		Wstring text; // RA2: as above
+		Get_Window_Text(GetDlgItem(window, 0x628), text); // RA2: as above
+		if (text.length() > 0 && g_LoginPassword.length() == 8) {
+			PostMessageA(GetDlgItem(window, 0x539), BM_CLICK, 0, 0); // RA2: as above
+		}
+		break;
+	}
+	case 0x4DB: { // RA2: Tab moves the focus
+		bool previous = wparam != 0; // RA2: as above
+		HWND child = (HWND)lparam; // RA2: as above
+		HWND parent = GetParent(child); // RA2: as above
+		while (parent != NULL) {
+			if (child == NULL) return(0);
+			if (parent == window) break;
+			child = parent; // RA2: as above
+			parent = GetParent(child); // RA2: as above
+		}
+		if (child != NULL) Focus_Next_Tab_Item((long)child, previous); // RA2: as above
+		break;
+	}
+	case 0x4ED: // RA2: the dialog is hidden
+		ShowWindow(window, SW_HIDE); // RA2: as above
+		OwnerDraw::Set_Paint_Disabled(window, 1); // RA2: as above
+		break;
+	}
+	return(0);
+}
+
+LRESULT CALLBACK Wonline_Autologin_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00755070, the dialog proc of the dialog (0x112) after a login: OK keeps the persona for the automatic login, Cancel turns the automatic login off when its "don't ask again" box is not checked
+{
+	if (message == WM_INITDIALOG && lparam) { // RA2: the control comes with the dialog's creation data
+		SetWindowLongA(window, 8, *(long *)(lparam + 4)); // RA2: as above
+	}
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) {
+		return(result);
+	}
+	OwnerDraw::DialogControl * control = (OwnerDraw::DialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_COMMAND:
+		switch (wparam & 0xFFFF) {
+		case IDOK:
+			WOL_Set_Auto_Login_Persona(g_NickName); // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)IDOK); // RA2: as above
+			break;
+		case IDCANCEL: {
+			bool checked = IsDlgButtonChecked(window, 0x6F9) == BST_CHECKED; // RA2: as above
+			WOL_Set_Auto_Login(!checked); // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)IDCANCEL); // RA2: as above
+			return(0);
+		}
+		}
+		break;
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(1);
+	case WM_ERASEBKGND:
+		return(1);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(1);
+	}
+	return(0);
+}
+
+void __fastcall Update_Buddy_Buttons(HWND dialog); // RA2: 0x007561C0, below
+void __fastcall Update_Buddy_Profile(HWND dialog); // RA2: 0x007562B0, below
+bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> const & channels, Channel & channel); // RA2: 0x007592D0, below
+
+void __fastcall Fill_Buddy_List(HWND dialog) // RA2: 0x00755180, fills the buddy list (0x689) with each buddy's name, status (offline, online, the lobby or the game with its icons and ping) and selects the chosen buddy
+{
+	HWND list = GetDlgItem(dialog, 0x689); // RA2: as above
+	SendMessageA(list, OD_DISABLEPAINT, 0, 1); // RA2: as above
+	for (int i = 0; i < g_BuddyList.length(); ++i) {
+		Wstring buddy; // RA2: as above
+		g_BuddyList.get(buddy, i); // RA2: as above
+		WideWstring display = Wstring_ToWide(buddy); // RA2: as above
+		unsigned int state = 0; // RA2: as above
+		g_BuddyStatus.getValue(buddy, state); // RA2: as above
+		int row = SendMessageA(list, OD_FINDSTRING, 0, (LPARAM)buddy.text()); // RA2: as above
+		if (row == -1) row = SendMessageA(list, 0x4C8, 0, (LPARAM)buddy.text()); // RA2: as above
+
+		OwnerDraw::CellData name; // RA2: as above
+		name.type = OwnerDraw::CellData::TEXT; // RA2: as above
+		name.string.set(display.get()); // RA2: as above
+		name.hint.set((unsigned short *)L""); // RA2: as above
+		OwnerDraw::CellData status; // RA2: as above
+		status.type = OwnerDraw::CellData::TEXT; // RA2: as above
+		status.hint.set((unsigned short *)L""); // RA2: as above
+		OwnerDraw::CellData mode; // RA2: as above
+		mode.type = OwnerDraw::CellData::INVALID; // RA2: as above
+		mode.string.set((unsigned short *)L""); // RA2: as above
+		mode.hint.set((unsigned short *)L""); // RA2: as above
+		OwnerDraw::CellData password; // RA2: as above
+		password.type = OwnerDraw::CellData::INVALID; // RA2: as above
+		password.string.set((unsigned short *)L""); // RA2: as above
+		password.hint.set((unsigned short *)L""); // RA2: as above
+		OwnerDraw::CellData game_type; // RA2: as above
+		game_type.type = OwnerDraw::CellData::INVALID; // RA2: as above
+		game_type.string.set((unsigned short *)L""); // RA2: as above
+		game_type.hint.set((unsigned short *)L""); // RA2: as above
+		OwnerDraw::CellData ping; // RA2: as above
+		ping.type = OwnerDraw::CellData::INVALID; // RA2: as above
+		ping.string.set((unsigned short *)L""); // RA2: as above
+		ping.hint.set((unsigned short *)L""); // RA2: as above
+
+		switch (state) {
+		case 1:
+			status.string.set(StringTable::LoadString("WOL:BuddyDisabledFind", NULL, "D:\\Ra2\\wonline.cpp", 24375)); // RA2: as above
+			name.color = status.color = 0x808080; // RA2: as above
+			break;
+		case 2:
+			status.string.set(StringTable::LoadString("WOL:BuddyOffline", NULL, "D:\\Ra2\\wonline.cpp", 24381)); // RA2: as above
+			name.color = status.color = 0x808080; // RA2: as above
+			break;
+		case 3:
+			status.string.set(StringTable::LoadString("WOL:BuddyOnline", NULL, "D:\\Ra2\\wonline.cpp", 24387)); // RA2: as above
+			name.color = status.color = 0xF0F0; // RA2: as above
+			break;
+		case 7:
+		case 8:
+			status.string.set(StringTable::LoadString("WOL:BuddyQuickMatching", NULL, "D:\\Ra2\\wonline.cpp", 24394)); // RA2: as above
+			name.color = status.color = 0x80FF00; // RA2: as above
+			break;
+		case 4: {
+			Channel channel; // RA2: as above
+			memset(&channel, 0, sizeof(channel)); // RA2: as above
+			if (!g_BuddyChannels.getValue(buddy, channel)) {
+				status.string.set(StringTable::LoadString("WOL:BuddyOnline", NULL, "D:\\Ra2\\wonline.cpp", 24419)); // RA2: as above
+				name.color = status.color = 0xF0F0; // RA2: as above
+			} else {
+				if (channel.type == 0 && strncmp((char *)channel.name, "Lob_33_", strlen("Lob_33_")) == 0) {
+					int lobby = atol((char *)channel.name + strlen("Lob_33_")); // RA2: as above
+					int page = lobby / 8; // RA2: as above
+					WideWstring location(g_Lobbies[lobby % 8]); // RA2: as above
+					if (page) {
+						location += L" "; // RA2: as above
+						location += WideWstring_FromInt(page + 1); // RA2: as above
+					}
+					status.string.set(location.get()); // RA2: as above
+				} else {
+					status.string.set((unsigned short *)Narrow_To_Wide((char *)channel.name)); // RA2: as above
+				}
+				name.color = status.color = 0xFF4000; // RA2: as above
+			}
+			break;
+		}
+		case 5: {
+			Channel game; // RA2: as above
+			memset(&game, 0, sizeof(game)); // RA2: as above
+			char found = g_BuddyChannels.getValue(buddy, game); // RA2: as above
+			if (found) {
+				Wstring game_name((char *)game.name); // RA2: as above
+				found = Find_Channel_By_Name(game_name, g_GameChannelList, game); // RA2: as above
+			}
+			if (found) {
+				char options[132]; // RA2: as above
+				strncpy(options, (char *)game.exInfo, 128); // RA2: as above
+				int build = 0; // RA2: as above
+				int hash = 0; // RA2: as above
+				int ai_count = 0; // RA2: as above
+				int observer = 0; // RA2: as above
+				int not_full = 0; // RA2: as above
+				Wstring scenario; // RA2: as above
+				Parse_Channel_ExInfo(options, &build, &hash, &ai_count, &observer, &not_full, &scenario); // RA2: as above
+				unsigned int participants = game.currentUsers - observer + ai_count; // RA2: as above
+				int reserved = (observer != 0 || not_full != 0); // RA2: as above
+				unsigned int capacity = game.maxUsers - reserved; // RA2: as above
+				wchar_t details[80]; // RA2: as above
+				swprintf(details, L"%hs %d/%d", game.name, participants, capacity); // RA2: as above
+				status.string.set((unsigned short *)details); // RA2: as above
+				name.color = status.color = 0xFFFF00; // RA2: as above
+				mode.type = OwnerDraw::CellData::SURFACE; // RA2: as above
+				if (game.tournament != 0) {
+					mode.surf = SurfaceCache.GetSurface("woltrny.pcx", false); // RA2: as above
+					mode.hint.set(StringTable::LoadString("TXT_TOURNAMENT_GAME", NULL, "D:\\Ra2\\wonline.cpp", 24455)); // RA2: as above
+				} else if (game.reserved & 0x100) {
+					mode.surf = SurfaceCache.GetSurface("wolclan.pcx", false); // RA2: as above
+					mode.hint.set(StringTable::LoadString("TXT_BATTLECLAN_GAME", NULL, "D:\\Ra2\\wonline.cpp", 24458)); // RA2: as above
+				} else {
+					mode.surf = SurfaceCache.GetSurface("gt18.bmp", false); // RA2: as above
+					mode.hint.set((unsigned short *)L""); // RA2: as above
+				}
+				if (game.reserved & 0x600) {
+					if (observer == 0 && not_full != 0) {
+						game_type.type = OwnerDraw::CellData::SURFACE; // RA2: as above
+						game_type.surf = SurfaceCache.GetSurface("wolrslkob.pcx", false); // RA2: as above
+					} else {
+						game_type.type = OwnerDraw::CellData::SURFACE; // RA2: as above
+						game_type.surf = SurfaceCache.GetSurface("wolreslk.pcx", false); // RA2: as above
+					}
+				} else if (observer == 0 && not_full != 0) {
+					game_type.type = OwnerDraw::CellData::SURFACE; // RA2: as above
+					game_type.surf = SurfaceCache.GetSurface("wolob.pcx", false); // RA2: as above
+				}
+				if (game.flags & 0x100) {
+					password.type = OwnerDraw::CellData::SURFACE; // RA2: as above
+					password.surf = SurfaceCache.GetSurface("wolpriv.pcx", false); // RA2: as above
+					password.hint.set(StringTable::LoadString("TXT_GAME_PASSWORD", NULL, "D:\\Ra2\\wonline.cpp", 24490)); // RA2: as above
+				}
+				ping.type = OwnerDraw::CellData::PING; // RA2: as above
+				ping.pingtime = game.latency; // RA2: as above
+				swprintf(details, StringTable::LoadString("WOL:GamePing", NULL, "D:\\Ra2\\wonline.cpp", 24495), game.latency); // RA2: as above
+				ping.hint.set((unsigned short *)details); // RA2: as above
+			} else {
+				status.string.set(StringTable::LoadString("WOL:BuddyOnline", NULL, "D:\\Ra2\\wonline.cpp", 24498)); // RA2: as above
+				name.color = status.color = 0xF0F0; // RA2: as above
+			}
+			break;
+		}
+		case 6:
+			status.string.set(StringTable::LoadString("WOL:BuddyPlayingGame", NULL, "D:\\Ra2\\wonline.cpp", 24505)); // RA2: as above
+			name.color = status.color = 0x3050FF; // RA2: as above
+			break;
+		default:
+			status.string.set(StringTable::LoadString("WOL:BuddyUnknownStatus", NULL, "D:\\Ra2\\wonline.cpp", 24511)); // RA2: as above
+			name.color = status.color = 0x808080; // RA2: as above
+			break;
+		}
+		SendMessageA(list, OD_SETCELL, ((unsigned short)row << 16) | (unsigned short)g_BuddyColumns[0], (LPARAM)&name); // RA2: as above
+		SendMessageA(list, OD_SETCELL, ((unsigned short)row << 16) | (unsigned short)g_BuddyColumns[1], (LPARAM)&mode); // RA2: as above
+		SendMessageA(list, OD_SETCELL, ((unsigned short)row << 16) | (unsigned short)g_BuddyColumns[2], (LPARAM)&password); // RA2: as above
+		SendMessageA(list, OD_SETCELL, ((unsigned short)row << 16) | (unsigned short)g_BuddyColumns[3], (LPARAM)&game_type); // RA2: as above
+		SendMessageA(list, OD_SETCELL, ((unsigned short)row << 16) | (unsigned short)g_BuddyColumns[4], (LPARAM)&status); // RA2: as above
+		SendMessageA(list, OD_SETCELL, ((unsigned short)row << 16) | (unsigned short)g_BuddyColumns[5], (LPARAM)&ping); // RA2: as above
+	}
+	int wanted = -1; // RA2: as above
+	if (g_SelectedBuddy.length() > 0) wanted = SendMessageA(list, OD_FINDSTRING, 0, (LPARAM)g_SelectedBuddy.text()); // RA2: as above
+	if (wanted != SendMessageA(list, LB_GETCURSEL, 0, 0)) SendMessageA(list, LB_SETCURSEL, wanted, 0); // RA2: as above
+	SendMessageA(list, OD_DISABLEPAINT, 0, 0); // RA2: as above
+	InvalidateRect(list, NULL, FALSE); // RA2: as above
+	Update_Buddy_Buttons(dialog); // RA2: as above
+	Update_Buddy_Profile(dialog); // RA2: as above
+}
+
+bool __fastcall Can_Join_Channel(Channel const * channel, bool check, bool observer) // RA2: 0x00755CD0, whether the player may join the game channel: the ladder kind, the clan, the version and rules, a free player or observer slot; tells why not in the lobby chat when check is set
+{
+	bool ladder = Is_Channel_Flag_11(channel) || Is_Channel_Flag_12(channel); // RA2: as above
+	int tournament = Is_Tournament_Session(); // RA2: as above
+	if (ladder != tournament) return(false);
+	if (Is_Channel_Flag_8(channel) && g_OwnSquadID < 1) {
+		if (check) Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_NO_CLAN", NULL, "D:\\Ra2\\wonline.cpp", 24551)); // RA2: as above
+		return(false);
+	}
+	char options[132]; // RA2: as above
+	strcpy(options, (char *)channel->exInfo); // RA2: as above
+	int build = 0; // RA2: as above
+	int hash = 0; // RA2: as above
+	int ai_count = 0; // RA2: as above
+	int observers = 0; // RA2: as above
+	int not_full = 0; // RA2: as above
+	Wstring scenario; // RA2: as above
+	Parse_Channel_ExInfo(options, &build, &hash, &ai_count, &observers, &not_full, &scenario); // RA2: as above
+	if (Build_Number() == build && GetINIHash() == hash) {
+		if (!observer) {
+			int participants = ((int)channel->currentUsers - observers) + ai_count; // RA2: as above
+			int observer_slot = (observers == 0 && not_full == 0) ? 0 : 1; // RA2: as above
+			if (participants >= (int)channel->maxUsers - observer_slot) {
+				if (check) Lobby_Chat_Printf(-1, StringTable::LoadString("WOL:GameFull", NULL, "D:\\Ra2\\wonline.cpp", 24598)); // RA2: as above
+			} else {
+				return(true);
+			}
+		} else {
+			if (not_full == 0 || observers != 0) {
+				if (check) Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_OBSERVER_FULL", NULL, "D:\\Ra2\\wonline.cpp", 24606)); // RA2: as above
+			} else {
+				return(true);
+			}
+		}
+	} else if (check) {
+		Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_MISMATCH", NULL, "D:\\Ra2\\wonline.cpp", 24587)); // RA2: as above
+	}
+	return(false);
+}
+
+bool __fastcall Can_Join_Selected_Buddy(void) // RA2: 0x00755EF0, whether the chosen buddy is in a lobby, or in a game channel the player may join
+{
+	if (g_SelectedBuddy.length() == 0) return(false);
+	unsigned int state = 0; // RA2: as above
+	g_BuddyStatus.getValue(g_SelectedBuddy, state); // RA2: as above
+	if (state == 4) return(true);
+	if (state != 5) return(false);
+	Channel channel; // RA2: as above
+	if (!g_BuddyChannels.getValue(g_SelectedBuddy, channel)) return(false);
+	Wstring game_name((char *)channel.name); // RA2: as above
+	Channel game; // RA2: as above
+	if (!Find_Channel_By_Name(game_name, g_GameChannelList, game)) return(false);
+	return(Can_Join_Channel(&game, false, ObserverMode != 0));
+}
+
+BOOL CALLBACK Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00757D80, the page dialog (0x11E), below
+
+void __fastcall Open_Page_Dialog(void) // RA2: 0x007560E0, opens the page dialog (0x11E) and waits for it
+{
+	HWND dialog = WS_Create_Dialog(ProgramInstance, 0x11E, MainWindow, (DLGPROC)Page_Dialog_Proc, 0); // RA2: as above
+	Show_Dialog(dialog, 0x11E); // RA2: as above
+	SendMessageA(dialog, 0x4A9, 0, 1); // RA2: as above
+	ShowWindow(dialog, SW_SHOWNORMAL); // RA2: as above
+	WS_Wait_Dialog(dialog, WOL_Wait_Callback, false, true, true); // RA2: as above
+}
+
+bool Selected_Buddy_Unavailable(void) // RA2: 0x00756140, whether the chosen buddy is online (not unknown, disabled or offline)
+{
+	if (g_SelectedBuddy.length() == 0) return(false);
+	unsigned int state = 0; // RA2: as above
+	g_BuddyStatus.getValue(g_SelectedBuddy, state); // RA2: as above
+	if ((int)state >= 0 && (int)state <= 2) return(false);
+	return(true);
+}
+
+void __fastcall Update_Buddy_Buttons(HWND dialog) // RA2: 0x007561C0, enables the buddy dialog's remove (0x703), join (0x62D) and page (0x5C2) buttons for the chosen buddy
+{
+	EnableWindow(GetDlgItem(dialog, 0x703), g_SelectedBuddy.length() > 0); // RA2: as above
+	EnableWindow(GetDlgItem(dialog, 0x62D), Can_Join_Selected_Buddy()); // RA2: as above
+	EnableWindow(GetDlgItem(dialog, 0x5C2), Selected_Buddy_Unavailable()); // RA2: as above
+}
+
+#ifdef RA2_NON_MATCHING // not exact: 521 bytes differ (adopted text)
+void __fastcall Update_Buddy_Profile(HWND dialog) // RA2: 0x007562B0, shows the chosen buddy's name and ladder record (rung, points, wins, losses, disconnects)
+{
+	HWND label = GetDlgItem(dialog, 0x6EF); // RA2: as above
+	HWND rung = GetDlgItem(dialog, 0x6F4); // RA2: as above
+	HWND points = GetDlgItem(dialog, 0x6F5); // RA2: as above
+	HWND wins = GetDlgItem(dialog, 0x6F0); // RA2: as above
+	HWND losses = GetDlgItem(dialog, 0x6F1); // RA2: as above
+	HWND disconnects = GetDlgItem(dialog, 0x701); // RA2: as above
+	if (g_SelectedBuddy.length() == 0) {
+		SendMessageA(label, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		SendMessageA(rung, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		SendMessageA(points, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		SendMessageA(wins, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		SendMessageA(losses, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		SendMessageA(disconnects, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		return;
+	}
+	WideWstring format(StringTable::LoadString("GUI:UserProfileLabel", NULL, "D:\\Ra2\\wonline.cpp", 24700)); // RA2: as above
+	wchar_t * text = new wchar_t[format.length() + g_SelectedBuddy.length() + 1]; // RA2: as above
+	swprintf(text, (wchar_t const *)format.get(), g_SelectedBuddy.get()); // RA2: as above
+	HWND title = GetDlgItem(dialog, 0x6EF); // RA2: as above
+	SendMessageA(title, 0x4B2, 0, (LPARAM)text); // RA2: as above
+	delete [] text;
+	Ladder ladder; // RA2: as above
+	memset(&ladder, 0, sizeof(ladder)); // RA2: as above
+	Wstring key = static_cast<Wstring const &>(g_SelectedBuddy).toLower(); // RA2: as above
+	if (g_GeneralLadderDict.getValue(key, ladder)) {
+		SendMessageA(rung, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.rung).text()); // RA2: as above
+		SendMessageA(points, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.points).text()); // RA2: as above
+		SendMessageA(wins, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.wins).text()); // RA2: as above
+		SendMessageA(losses, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.losses).text()); // RA2: as above
+		SendMessageA(disconnects, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.disconnects).text()); // RA2: as above
+	} else {
+		WideWstring unknown(StringTable::LoadString("GUI:UnknownStats", NULL, "D:\\Ra2\\wonline.cpp", 24717)); // RA2: as above
+		SendMessageA(rung, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
+		SendMessageA(points, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
+		SendMessageA(wins, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
+		SendMessageA(losses, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
+		SendMessageA(disconnects, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
+	}
+}
+#endif
+
+bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> const & channels, Channel & channel) // RA2: 0x007592D0, copies the channel of this name out of the list; cleared and false when there is none (ra2-decomp's twin, Yuri's Revenge 0x0079F0A0)
+{
+	memset(&channel, 0, sizeof(Channel)); // RA2: as above
+	for (int i = 0; i < channels.length(); i++) {
+		channels.get(channel, i); // RA2: as above
+		if (stricmp((char *)channel.name, name.text()) == 0) {
+			return(true);
+		}
+	}
+	memset(&channel, 0, sizeof(Channel)); // RA2: as above
+	return(false);
 }
