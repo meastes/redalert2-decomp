@@ -1594,6 +1594,7 @@ symbol,address,evidence
 ?Find@SchemeTable@@QAEPAPAVSchemeNode@@ABVHashString@@@Z,0x006050C0,"main row ?Find@?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAEPAPAVSchemeNode@@ABVHashString@@@Z (palette.cpp), the scheme table's lookup"
 ?FindCloserDockBuilding@FootClass@@UBEPAVBuildingClass@@PAVBuildingTypeClass@@IIPAH@Z,0x004CD760,slot +4b4 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot300@FootClass@@UAEPAVTechnoClass@@PAVTechnoTypeClass@@HHPAH@Z
 ?FindNearestDockBuilding@FootClass@@UBEPAVBuildingClass@@PAVBuildingTypeClass@@II@Z,0x004CD730,slot +4b8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot301@FootClass@@UAEPAVTechnoClass@@PAVTechnoTypeClass@@HH@Z
+?Find_Channel_By_Name@@YI_NABVWstring@@ABV?$ArrayList@UChannel@@@@AAUChannel@@@Z,0x007592D0,main: Find_Channel_By_Name_007592d0 (wonline rows 00755180); ra2-decomp twin FUN_0079F0A0
 ?Find_Exit_Cell@TechnoClass@@UBE?AVCell@@PBV1@@Z,0x006D5800,slot +2d4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot180@TechnoClass@@UAE?AVCell@@H@Z
 ?Fire_At@TechnoClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z,0x006CA890,slot +378 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Fire_At@TechnoClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z
 ?Fire_Coord@ObjectClass@@UBE?AVCoord@@H@Z,0x00423D50,slot +b0 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?unknown_slot43@ObjectClass@@UAE?AUCoordStruct@@H@Z
@@ -1745,6 +1746,7 @@ symbol,address,evidence
 ?Get_Cell@ObjectClass@@UBE?AVCell@@XZ,0x0041B320,slot +1a4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Get_Cell@ObjectClass@@UBE?AVCell@@XZ
 ?Get_Cell_Ptr@ObjectClass@@UBEPAVCellClass@@XZ,0x005D51E0,slot +1a8 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Get_Cell_Ptr@ObjectClass@@UAEPAVAbstractClass@@XZ
 ?Get_Class_Weapon_Data@TechnoClass@@UBEPBUWeaponDataStruct@@H@Z,0x006D8540,slot +3a0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot231@TechnoClass@@UAEPAUWeaponStruct@@H@Z
+?Get_Combo_Item_Text@@YIJPAUHWND__@@IAAVWstring@@@Z,0x00600F70,main: unknown_get_combo_item_text 0x00600F70 (src/recovered/ownrdraw/unknown_get_combo_item_text.cpp)
 ?Get_Date_Time@CCFileClass@@UAEIXZ,0x00469350,slot +3c of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Get_Date_Time@CCFileClass@@UAEKXZ
 ?Get_Date_Time@FileClass@@UAEIXZ,0x006386B0,slot +38 of ??_7FileClass@@6B@ at 007a8c7c; main row ?Get_Date_Time@FileClass@@UAEKXZ
 ?Get_Date_Time@RawFileClass@@UAEIXZ,0x006392A0,slot +3c of ??_7CDFileClass@@6B@ at 0079a654; main row ?Get_Date_Time@RawFileClass@@UAEKXZ
@@ -2428,6 +2430,7 @@ symbol,address,evidence
 ?Owner_Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F0320,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Owner_HouseClass@AbstractClass@@UBEPAVHouseClass@@XZ,0x00410240,slot +40 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Owning_House@AbstractClass@@UBEPAVHouseClass@@XZ
 ?Owner_HouseClass@TechnoClass@@UBEPAVHouseClass@@XZ,0x006C7430,slot +40 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Owning_House@TechnoClass@@UBEPAVHouseClass@@XZ
+?Page_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x00757D80,main: Page_Dialog_Proc_00757d80 (wonline rows 007560e0); ra2-decomp twin FUN_0079DB50
 ?PaletteExtension@@3PBDB,0x007EB5E4,"inferred: palette 00604540 (SchemeLibrary::Generate) appends the string it points to (""PAL"") as the scheme palette file extension; main binds it as ?Scheme_Palette_Extension_007eb5e4@@3PBDB (modules/palette.json)"
 ?Paradrop@ObjectClass@@UAE_NABVCoord@@@Z,0x005D4240,slot +e4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot56@ObjectClass@@UAE_NABUCoordStruct@@@Z
 ?Passes_CRC_Check@WinsockInterfaceClass@@MAE_NPAUWinsockBufferType@1@@Z,0x0076B310,slot +5c of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Passes_CRC_Check@WinsockInterfaceClass@@UAE_NPAVWinsockBufferType@1@@Z
@@ -2979,6 +2982,7 @@ symbol,address,evidence
 ?g_AccountBirthDay@@3VWstring@@A,0x00B2909C,inferred: wonline rows 0073be30 differ only at its sites
 ?g_AccountBirthMonth@@3VWstring@@A,0x00B269A8,inferred: wonline rows 0073be00 differ only at its sites
 ?g_AccountBirthYear@@3VWstring@@A,0x00B297C4,inferred: wonline rows 0073be60 differ only at its sites
+?g_AccountDialogUpdating@@3_NA,0x00B2ACA8,main: account_dialog_updating_b2aca8 (wonline rows 007540a0); ra2-decomp DAT_00B77EA0 in the twin
 ?g_AccountEmail@@3VWstring@@A,0x00B29CE4,inferred: wonline rows 0073bdd0 differ only at its sites
 ?g_AccountExtra@@3VWstring@@A,0x00B297BC,inferred: wonline rows 0073bf50 differ only at its sites
 ?g_AccountInputEvents@@3HA,0x00B2AC98,inferred: wonline rows 007498e0 007498e0 differ only at its sites
