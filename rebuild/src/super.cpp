@@ -611,7 +611,7 @@ bool SuperClass::Can_Place() // RA2: is not const (0x0069D820)
 /// <param name="cell">The cell that was designated as the target.</param>
 /// <param name="player">Is this for a player owned super weapon? If so, then the
 /// targeting cursor gets cleared.</param>
-#ifdef RA2_NON_MATCHING // not exact: 3465 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 2641 bytes differ (main-derived placement through actual interfaces)
 void SuperClass::Place(Cell const &cell, bool player) // RA2: does each weapon type's effect here; not a byte match yet, see the report (0x0069D850)
 {
 	switch (Class->Type) {
@@ -652,17 +652,17 @@ void SuperClass::Place(Cell const &cell, bool player) // RA2: does each weapon t
 		for (int index = 0; index < 9; index++) { // RA2: as above
 			Cell const *offset = &CellAndNeighbors[index]; // RA2: as above
 			ObjectClass *object; // RA2: as above
-			if (Map[*offset + ChronoMapCoords].IsUnderBridge) { // RA2: as above
-				object = Map[ChronoMapCoords + *offset].Cell_Bridge_Occupier(); // RA2: as above
+			if (Map[ChronoMapCoords + *offset].IsUnderBridge) { // RA2: as above
+				object = Map[ChronoMapCoords + *offset].Cell_Occupier(true); // RA2: as above
 			} else {
-				object = Map[*offset + ChronoMapCoords].Cell_Occupier(); // RA2: as above
+				object = Map[ChronoMapCoords + *offset].Cell_Occupier(); // RA2: as above
 			}
 			while (object != 0) { // RA2: as above
 				FootClass *foot = (FootClass *)object; // RA2: as above
 				if (object->Is_Foot() && !object->In_Air()) { // RA2: as above
-					TechnoTypeClass const * ttype = object->Techno_Type_Class(); // RA2: as above
-					if (ttype->Organic && !object->Techno_Type_Class()->Teleporter && !object->In_Air()) { // RA2: as above
-						int damage = object->Techno_Type_Class()->MaxStrength; // RA2: as above
+					TechnoTypeClass const * ttype = foot->TClass; // RA2: as above
+					if (ttype->Organic && !foot->TClass->Teleporter && !object->In_Air()) { // RA2: as above
+						int damage = foot->TClass->MaxStrength; // RA2: as above
 						object->Take_Damage(damage, 0, Rule->C4Warhead, 0, true, 0); // RA2: as above
 					} else if (!foot->Unknown_Virtual_32C() && !foot->IsImmobilized && !object->IsBeingWarpedOut() && !object->IsWarpingIn()) { // RA2: as above
 						IPiggybackPtr piggyback(foot->Locomotion); // RA2: as above
@@ -674,7 +674,7 @@ void SuperClass::Place(Cell const &cell, bool player) // RA2: does each weapon t
 						}
 						if (unit != 0) { // RA2: as above
 							foot->Locomotion->Mark_All_Occupation_Bits(0); // RA2: as above
-							foot->Locomotion->Force_Track(-1, coord); // RA2: as above
+							foot->Locomotion->Force_Track(-1, Coord(coord)); // RA2: as above
 							object->Clear_Occupy_Bit(coord); // RA2: as above
 							foot->IsOccupyingCell = true; // RA2: as above
 						}
@@ -836,10 +836,13 @@ void SuperClass::Place(Cell const &cell, bool player) // RA2: does each weapon t
 				bullet->Set_Weapon_Type(payload); // RA2: as above
 				Create_Attached_Anim(House, target, bullet, "PSIWARN"); // RA2: the bullet comes before the name
 				if (bullet != 0) { // RA2: as above
-					double y = sin(1.5707483884323126); // RA2: as above
-					y *= cos(1.5707483884323126); // RA2: as above
+					double y = fastmath::sin(1.5707483884323126); // RA2: as above
+					y *= fastmath::cos(1.5707483884323126); // RA2: as above
 					y *= -100.0; // RA2: as above
-					TVelocity3D<double> velocity(cos(1.5707483884323126) * cos(1.5707483884323126) * -100.0, y, sin(1.5707483884323126) * -100.0); // RA2: as above
+					TVelocity2D<double> planar(fastmath::cos(1.5707483884323126) * fastmath::cos(1.5707483884323126) * -100.0, y);
+					TVelocity3D<double> velocity;
+					static_cast<TVelocity2D<double> &>(velocity) = planar;
+					velocity.Z = fastmath::sin(1.5707483884323126) * -100.0; // RA2: as above
 					bullet->Unlimbo(launch, velocity); // RA2: as above
 					if (!MuteSWLaunches) { // RA2: as above
 						Queue_Speech("EVA_NuclearMissileLaunched", -1, -1); // RA2: as above
