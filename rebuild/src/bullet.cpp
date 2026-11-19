@@ -1446,7 +1446,7 @@ void BulletClass::Detonate(Coord const &position)
 /// impact, ring by ring within the weapon's range, and the rest at random cells nearby (a negative count:
 /// fewer the farther the impact is from the firer). Ported from meastes 0x462C50.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+#ifdef RA2_NON_MATCHING // not exact: 1787 bytes differ
 void BulletClass::Shrapnel(void) // RA2: at 0x462C50
 {
 	int shrapnel = Class->ShrapnelCount;
@@ -1455,7 +1455,7 @@ void BulletClass::Shrapnel(void) // RA2: at 0x462C50
 		if (Payback == NULL) {
 			count = 3;
 		} else {
-			Coord here = Position;
+			Coord here = Get_Coord();
 			count = -shrapnel - ::Distance(Payback->Center_Coord(), here) / CELL_LEPTON_W;
 			if (count <= 0) return;
 		}
@@ -1480,11 +1480,11 @@ void BulletClass::Shrapnel(void) // RA2: at 0x462C50
 				BulletClass * fragment = projectile->Create_Bullet(target, Payback, weapon->Attack, weapon->WarheadPtr, weapon->MaxSpeed, weapon->IsBright);
 				if (fragment != NULL) {
 					velocity.Set(0, 0, 0);
-					velocity.Set_Yaw(::Direction(Position, target->Center_Coord()));
+					velocity.Set_Yaw(::Direction(Get_Coord(), target->Center_Coord()));
 					velocity.Set_Pitch(DirType(0x2000));
 					velocity.Set_Speed(weapon->MaxSpeed);
-					fragment->Unlimbo(Position, velocity);
-					Coord source = Position;
+					fragment->Unlimbo(Get_Coord(), velocity);
+					Coord source = Get_Coord();
 					if (weapon->IsLaser && Payback != NULL) Payback->Laser_Zap(target, 0, weapon, source);
 					if (weapon->IsElectricBolt && Payback != NULL) Payback->Electric_Zap(target, weapon, source);
 				}
@@ -1501,11 +1501,11 @@ void BulletClass::Shrapnel(void) // RA2: at 0x462C50
 			BulletClass * fragment = projectile->Create_Bullet(&Map[cell], Payback, weapon->Attack, weapon->WarheadPtr, weapon->MaxSpeed, weapon->IsBright);
 			if (fragment != NULL) {
 				velocity.Set(0, 0, 0);
-				velocity.Set_Yaw(::Direction(Position, Map[cell].Center_Coord()));
+				velocity.Set_Yaw(::Direction(Get_Coord(), Map[cell].Center_Coord()));
 				velocity.Set_Speed(weapon->MaxSpeed);
 				velocity.Set_Pitch(DirType(0x2000));
-				fragment->Unlimbo(Position, velocity);
-				Coord source = Position;
+				fragment->Unlimbo(Get_Coord(), velocity);
+				Coord source = Get_Coord();
 				if (weapon->IsLaser && Payback != NULL) Payback->Laser_Zap(&Map[cell], 0, weapon, source);
 				if (weapon->IsElectricBolt && Payback != NULL) Payback->Electric_Zap(&Map[cell], weapon, source);
 			}
