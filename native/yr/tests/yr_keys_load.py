@@ -83,7 +83,7 @@ def main():
         failures.append('not saved at frame 300')
     if lights != [0, 1, 2, 2, 0]:
         failures.append('combat lights %s, expected [0, 1, 2, 2, 0] (none, one, two, still two, none after the load)' % lights)
-    diplomacy = re.search(r'^dialog shown #4 .*\n(?:  control .*\n)*', text, re.M)
+    diplomacy = re.search(r'^dialog shown #4 .*\n(?:dialog 0x.*\n)?(?:  control .*\n)*', text, re.M)
     if not diplomacy or 'control 1041 ' not in diplomacy.group(0):
         failures.append('the 4th dialog is not the Diplomacy dialog (no player name control 1041)')
     if loaded == 0:
