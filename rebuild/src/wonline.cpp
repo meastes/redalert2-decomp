@@ -22,6 +22,7 @@
 #include "arraylist.h"
 #include "dict.h"
 #include "ccfile.h"
+#include "ccrand.h"
 #include "conquer.h"
 #include "data.h"
 #include "dbgprint.h"
@@ -2100,7 +2101,6 @@ int __fastcall Assign_Slot(NodeNameType * entry); // RA2: 0x005C9170, defined in
 NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name); // RA2: 0x005C8B20, defined in netshare.cpp
 
 #include "multiplayer.h" // RA2: the game mode decides who may play and observe (OnPrivateGameOptions)
-#include "ccrand.h" // RA2: the server list picks a mangler server at random (ra2-decomp includes it at this point)
 
 char g_WDTHost[128];
 int g_WDTPort;
