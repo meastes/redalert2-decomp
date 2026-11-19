@@ -947,6 +947,13 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   (`@x,y m<mission>`). The Simulator walk's N5 orders (`spawn GAPOWR enemy -7 -5`, `spawn NAPOWR enemy 7 -7`) now get
   their offsets too, as written: the walk was not rerun. Checked: 4 of 4 runs pass after the change, two at each of
   the two start corners (the failing one included), one of them under load (1,346 frames in 220 s).
+* **Resume note (lane N6)**: item 1 (Red Alert 2's unreached rewrites, 96 left): next, the LAN rows through
+  `coverage_runs.py run ... lanpair` on build/native-cov (the host now presses Tab in its lobby; not yet run there),
+  a player leaving a LAN game (Destroy_Connection), the random map dialog's seed list (MapSeedClass slots: Load/Save
+  a seed in n4-randmap's dialog), BombClass::Disarm (an engineer or a bombed unit entering a transport). Item 3
+  (Yuri's Revenge's missing functions, 100): the one a player can click is Create Random Map (PORTS_REMAINING
+  "Suggested order" 5); the rest are online, coop, modem, VQA or Tiberian Sun paths (traced by lanes N5/N6). The
+  Simulator walk was not run after the YR order fix (its N5 enemy spawns now get their offsets).
 
 ## Next: iOS and Windows
 
