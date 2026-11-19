@@ -12543,6 +12543,8 @@ techtype,006defd0,?Compute_CRC@TechnoTypeClass@@UBEXAAVCRCEngine@@@Z,1512,a,misc
 techtype,006df5c0,?Get_Weapon@TechnoTypeClass@@QBEPBUWeaponDataStruct@@H@Z,23,a,mischa85,edit,,,
 techtype,006df5e0,?Get_Elite_Weapon@TechnoTypeClass@@QBEPBUWeaponDataStruct@@H@Z,23,a,mischa85,edit,,,
 techtype,006df600,?Flight_Level@TechnoTypeClass@@UBEHXZ,23,a,mischa85,edit,,,
+techtype,006df620,?Load_Palette@TechnoTypeClass@@QAEXXZ,32,b,old tree,yes,10,lane R44: callee of Read_INI carried from main (reshaped to the char[32] PaletteFile and Generate_Palette),
+techtype,006df640,?Load_Techno_Palettes@@YIXXZ,61,b,old tree,yes,5,lane R44: carried from main beside Load_Palette,
 techtype,006df7a0,??_GTechnoTypeClass@@UAEPAXI@Z,30,a,mischa85,edit,,,
 techtype,006df7c0,??0?$TypeList@PBVParticleSystemTypeClass@@@@QAE@XZ,34,a,mischa85,edit,,,
 techtype,006df7f0,?Save@?$TypeList@PBVParticleSystemTypeClass@@@@QBEXPAUIStream@@@Z,75,a,mischa85,edit,,,
