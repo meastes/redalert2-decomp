@@ -363,26 +363,6 @@ static inline void Destroy_Bridge_At(Cell const & cell) // RA2: as above
 /// <summary>
 /// RA2
 /// </summary>
-static inline Cell Adjacent_Cell_L(Cell const &cell, FacingType facing) // RA2: as above
-{
-	return (AdjacentCell[(int)facing & 7] + cell); // RA2: as above
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-/// <summary>
-/// RA2
-/// </summary>
 static inline bool Is_Concrete_Low_Bridge(Cell const & cell) // RA2: as above
 {
 	OverlayType overlay = Map[cell].Overlay;
@@ -5199,7 +5179,7 @@ bool MapClass::Destroy_Train_Bridge_Span(Cell const &cell, FacingType dir, Rect 
 			}
 
 			if (!startptr->IsBridgeDeck && !was_owner && ownercell != Cell(-1, -1)) {
-				Cell behind = Adjacent_Cell_L(startptr->Fetch_CellID(), Facing_Sub(dir, FACING_180)); // RA2: as above
+				Cell behind = Adjacent_Cell(startptr->Fetch_CellID(), Facing_Sub(dir, FACING_180)); // RA2: as above
 				CellClass *behindptr = &Map[behind]; // RA2: as above
 				if (dir == FACING_E) {
 					behindptr->Set_Under_Rail_Bridge(FACING_N, false); // RA2: as above
@@ -6326,7 +6306,7 @@ void MapClass::Destroy_Bridge2_Near(Cell const &cell) // RA2: RA2's form
 		else step = 2; // RA2: as above
 		CellClass *walkptr; // RA2: as above
 		while (true) {
-			Cell const &from = walk; walk = Adjacent_Cell_L(from, FacingType(step)); // RA2: as above
+			Cell const &from = walk; walk = Adjacent_Cell(from, FacingType(step)); // RA2: as above
 			walkptr = &Map[walk];
 			if (walkptr->WasUnderBridge) { // RA2: as above
 				if (++count >= 4) return; // RA2: as above
@@ -6355,7 +6335,7 @@ void MapClass::Destroy_Bridge2_Near(Cell const &cell) // RA2: RA2's form
 					goto destroy_span; // RA2: as above
 				}
 			}
-			spancell = Adjacent_Cell_L(spancell, FacingType(shared_direction)); // RA2: as above
+			spancell = Adjacent_Cell(spancell, FacingType(shared_direction)); // RA2: as above
 		}
 	}
 	goto finished; // RA2: as above
@@ -6369,7 +6349,7 @@ destroy_span: // RA2: as above
 			if (Damage_Bridge(spancell)) break; // RA2: as above
 		}
 		while (true) {
-			end = Adjacent_Cell_L(end, FacingType(step)); // RA2: as above
+			end = Adjacent_Cell(end, FacingType(step)); // RA2: as above
 			spanptr = &Map[end]; // RA2: as above
 			if (end.X < MapRect.X || end.X > MapRect.X + MapRect.Width || // RA2: as above
 				end.Y < MapRect.Y || end.Y > MapRect.Y + MapRect.Height) // RA2: as above
@@ -6522,7 +6502,7 @@ void MapClass::Destroy_Low_Bridge_Near(Cell const &cell) // RA2: RA2's form
 		else step = 2; // RA2: as above
 		CellClass *walkptr; // RA2: as above
 		while (true) {
-			Cell const &from = walk; walk = Adjacent_Cell_L(from, FacingType(step)); // RA2: as above
+			Cell const &from = walk; walk = Adjacent_Cell(from, FacingType(step)); // RA2: as above
 			walkptr = &Map[walk];
 			if (walkptr->WasUnderBridge) { // RA2: as above
 				if (++count >= 4) return; // RA2: as above
@@ -6551,7 +6531,7 @@ void MapClass::Destroy_Low_Bridge_Near(Cell const &cell) // RA2: RA2's form
 					goto destroy_span; // RA2: as above
 				}
 			}
-			spancell = Adjacent_Cell_L(spancell, FacingType(shared_direction)); // RA2: as above
+			spancell = Adjacent_Cell(spancell, FacingType(shared_direction)); // RA2: as above
 		}
 	}
 	goto finished; // RA2: as above
@@ -6565,7 +6545,7 @@ destroy_span: // RA2: as above
 			if (Damage_Bridge(spancell)) break; // RA2: as above
 		}
 		while (true) {
-			end = Adjacent_Cell_L(end, FacingType(step)); // RA2: as above
+			end = Adjacent_Cell(end, FacingType(step)); // RA2: as above
 			spanptr = &Map[end]; // RA2: as above
 			if (end.X < MapRect.X || end.X > MapRect.X + MapRect.Width || // RA2: as above
 				end.Y < MapRect.Y || end.Y > MapRect.Y + MapRect.Height) // RA2: as above
@@ -7023,7 +7003,7 @@ bool MapClass::Destroy_High_Bridge_Span(Cell const &cell, FacingType dir, Rect *
 			}
 
 			if (!startptr->IsBridgeDeck && !was_owner && ownercell != Cell(-1, -1)) {
-				Cell behind = Adjacent_Cell_L(startptr->Fetch_CellID(), Facing_Sub(dir, FACING_180)); // RA2: as above
+				Cell behind = Adjacent_Cell(startptr->Fetch_CellID(), Facing_Sub(dir, FACING_180)); // RA2: as above
 				CellClass *behindptr = &Map[behind]; // RA2: as above
 
 				/*

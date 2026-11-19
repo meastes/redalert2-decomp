@@ -352,15 +352,6 @@ void TunnelLocomotionClass::Process_Descending(void)
 }
 
 
-/// RA2: Move_Coord through a 2D point.
-static inline Coord Tunnel_Move_Coord(Coord const & start, DirType const & dir, int distance)
-{
-	Point2D point(start.X, start.Y);
-	double radians = dir.As_Radian();
-	return(Coord((point.X + fastmath::cos(radians) * distance), (point.Y - fastmath::sin(radians) * distance), start.Z));
-}
-
-
 /// <summary>
 /// Underground travel state. The unit is below ground burrowing toward the
 /// destination. When it arrives under the destination it picks a nearby valid
@@ -403,7 +394,9 @@ void TunnelLocomotionClass::Process_Tunneling(void)
 
 	} else {
 		DirType dir = TVelocity2D<int>(DestinationCoord.X - coord.X, DestinationCoord.Y - coord.Y).Get_Yaw();
-		coord = Tunnel_Move_Coord(coord, dir, 19); // RA2
+		Point2D point(coord.X, coord.Y);
+		double radians = dir.As_Radian();
+		coord = Coord((int)(point.X + fastmath::cos(radians) * 19), (int)(point.Y - fastmath::sin(radians) * 19), coord.Z); // RA2: in place, as ra2-decomp's twin (Yuri's Revenge 0x00729580) writes it
 	}
 
 	LinkedTo->PositionCoord = coord;

@@ -43,12 +43,6 @@
 #include "voc.h"
 #include "voxdrsys.h"
 
-static inline Cell Vanim_Adjacent_Cell(Coord const & coord, FacingType dir)
-{
-	return(AdjacentCell[(int)dir & 0x07] + coord.As_Cell());
-}
-
-
 /// <summary>
 /// Creates a voxel animation at the coordinate specified.
 /// This routine sets the animation tumbling with a randomized velocity and spin drawn
@@ -385,7 +379,7 @@ void VoxelAnimClass::AI(void)
 				 */
 				if (Class->IsTiberium && !is_above_bridge) {
 					for (int i = FACING_FIRST; i < FACING_COUNT; i++) {
-						CellClass & cellref = Map[Vanim_Adjacent_Cell(impact, (FacingType)i)];
+						CellClass & cellref = Map[Adjacent_Cell(impact.As_Cell(), (FacingType)i)];
 						CellClass * cellptr = &cellref;
 						if (cellptr->Can_Tiberium_Germinate(NULL)) {
 							TiberiumClass * tiberium = Tiberiums[Which_Tiberium_Type(OVERLAY_TIBERIUM2_01)];

@@ -910,15 +910,6 @@ static inline bool Draw_It_Coord_Pixel(Coord coord, Point2D & pixel) // RA2: the
 }
 
 
-/// <summary>
-/// RA2
-/// </summary>
-inline Cell Adjacent_Cell_By_Value(Cell cell, int dir)
-{
-	return(cell + AdjacentCell[dir & 0x07]);
-}
-
-
 /***********************************************************************************************
  * UnitClass::Firing_AI -- Handle firing logic for this unit.                                  *
  *                                                                                             *
@@ -6872,7 +6863,7 @@ void UnitClass::Visceroid_AI()
     } else {
         direction = VisceroidFacing;
     }
-    CellClass *destination = &Map[Adjacent_Cell_By_Value(position, direction)];
+    CellClass *destination = &Map[Adjacent_Cell(position, FacingType(direction))];
     if (Can_Enter_Cell(destination, (FacingType)direction, Get_Cell_Height(), &Map[position], 1) == 0) {
         Assign_Destination(destination, true);
         return;
