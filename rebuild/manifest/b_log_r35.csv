@@ -1,0 +1,7 @@
+unit,entry,function,bytes,class,first_try,minutes,note
+wonline,00741300,Startup_Chat exact,976,a,edit,40,"TibSun text with the real ATL headers; != NULL / strlen() != 0 (inline budget probe: +1/+2/+3 dead stores off/exact/off); calibration used"
+wonline,00742080,Shutdown_Chat exact,496,a,yes,2,"TibSun text, _Module.Term()"
+wonline,0075d0d0,AtlAdvise exact,130,a,yes,0,"ATL 3.0 atlbase.h (RTM pin)"
+wonline,0075d160,AtlModuleInit exact,136,a,yes,0,"ATL 3.0 atlbase.h"
+wonline,00765990,AtlModuleTerm exact,193,a,yes,0,"ATL 3.0 atlbase.h"
+(resume),,lane R35 resume note,0,,,0,"WIP, not gated: wonline check 330/431 to 0x7683B0 with the ATL headers; whole-file build blocked on two owner questions (select-any .bss layout 0xB2ACAC/0xB2ACB0; ??_Estringdispid 0x73A680 bound) - build/r35/RESUME.md"
