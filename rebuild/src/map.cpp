@@ -360,14 +360,6 @@ static inline void Destroy_Bridge_At(Cell const & cell) // RA2: as above
 
 
 
-/// <summary>
-/// RA2
-/// </summary>
-static inline bool Is_Concrete_Low_Bridge(Cell const & cell) // RA2: as above
-{
-	OverlayType overlay = Map[cell].Overlay;
-	return(overlay >= 0xCD && overlay <= 0xE8); // RA2: as above
-}
 
 
 

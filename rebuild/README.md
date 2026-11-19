@@ -211,6 +211,17 @@ Unit-local copies of a shared helper (review session, 2026-11-19) are a budget t
 name of an inline free function a header defines (Aircraft_Adjacent_Cell, Adjacent_Cell_L, Tunnel_Move_Coord),
 and lists them on their own Gate line.
 
+Statements kept only to steer the inliner (review session, 2026-11-19) are a budget that may not grow
+(`inliner_statements`, 0): an explicit trailing `return;` or a like statement that does no work and only stops or
+forces an expansion is a last resort, after definition order, the caller's inline budget (`tools/inline_probe.py`)
+and the reference texts are checked; it carries a judgment note starting `inliner:` that records those checks,
+and the census counts such rows on their own Gate line. The first one (Reset_Buddy_Ladders) is gone: its cause
+was upstream, main's helper standing in for `Request_Game_Channel_List(1, false)` (lane R33).
+An uncalled out-of-line copy whose body other rows expand is one ordinary definition at the place its address
+gives (review session, 2026-11-19): /Ob2 expands a function of the unit at its call sites, even one defined later
+in the file, and the link keeps the unreferenced body. Inline twins of such a function are dropped
+(wonline's Set_Match_State, Reset_Wait_Events, Is_Tournament_Session, Select_WDT_Location; lane R33).
+
 ## Layout
 
 - `src/`: one file per original unit.

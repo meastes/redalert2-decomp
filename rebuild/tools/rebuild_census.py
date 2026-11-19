@@ -95,7 +95,7 @@ def placeholder_measures(tree, read):
 
 # Gated keys (may only fall). draft_guards is reported only: the guards are the parked tail, and a new
 # guarded draft is a legitimate parked attempt (owner ruling, 2026-11-18).
-PLACEHOLDER_KEYS = ('helper_copies', 'process_chatter', 'unknown_names', 'vt_entry_names', 'field_names_headers', 'fun_names_headers',
+PLACEHOLDER_KEYS = ('helper_copies', 'inliner_statements', 'process_chatter', 'unknown_names', 'vt_entry_names', 'field_names_headers', 'fun_names_headers',
                     'inherited_geometry_define', 'inherited_auto_inline_off', 'extern_c_in_sources')
 
 
@@ -175,6 +175,18 @@ def judgment_calls(regions):
     flagged = [r for r in csv.DictReader(open(path)) if (r.get('judgment') or '').strip() and r['entry'] in accepted] \
         if path.exists() else []
     return len(flagged), sum(int(r['body_bytes']) for r in flagged)
+
+
+def inliner_statements():
+    """[(unit, entry, symbol)]: statements kept only to steer the inliner (review session, 2026-11-19; budget that
+    may not grow): accepted or not, every provenance row whose judgment note starts with "inliner:" (an explicit
+    trailing `return;` or a like statement that does no work and only stops or forces an expansion, allowed as a
+    last resort after definition order, the caller's inline budget and the reference texts were checked; the note
+    records which)."""
+    import csv
+    path = R.MANIFEST / 'provenance.csv'
+    return [(r['unit'], r['entry'], r['symbol']) for r in csv.DictReader(open(path))
+            if (r.get('judgment') or '').strip().lower().startswith('inliner:')] if path.exists() else []
 
 
 def header_judgments():
@@ -287,6 +299,8 @@ def main(quiet=False):
     measures['judgment_members'] = header_judgments()
     copies = helper_copies(tree, read)
     measures['helper_copies'] = len(copies)
+    inliner = inliner_statements()
+    measures['inliner_statements'] = len(inliner)
     measures['unplaced_symbols'], measures['unplaced_bytes'] = unplaced_objects(cat['regions'])
     measures['layout_symbols'], measures['pending_ranges'], measures['pending_bytes'] = layout_and_pending(cat['regions'])
     measures['count_sensitive_rows'], measures['count_sensitive_bytes'] = count_sensitive()
@@ -319,6 +333,8 @@ def main(quiet=False):
         ', '.join(measures['judgment_members']) or 'none'))
     print('Gate (may not grow): unit-local copies of a shared helper %d: %s' % (measures['helper_copies'], ', '.join(
         '%s %s (%s)' % (p.split('/')[-1][:-4], n, h) for p, n, h in copies) or 'none'))
+    print('Gate (may not grow): statements kept only for the inliner %d: %s' % (measures['inliner_statements'], ', '.join(
+        '%s %s' % (u, e) for u, e, _ in inliner) or 'none'))
     print('Count-sensitive rows (exact form, parked by declaration count; not in the parked tail): %d rows, %d body bytes' % (
         measures['count_sensitive_rows'], measures['count_sensitive_bytes']))
     print('Unplaced unreferenced objects (data_bound_by: unplaced-unreferenced; earn nothing): %d symbols, %d bytes' % (
