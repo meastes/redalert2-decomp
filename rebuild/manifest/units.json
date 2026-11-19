@@ -136899,7 +136899,9 @@
    "?ID@?$DynamicVectorClass@UZoneConnectionClass@@@@UAEHPBUZoneConnectionClass@@@Z": "0056aaf0",
    "?GetItem@?$VectorClass@UZoneConnectionClass@@@@UBE?AUZoneConnectionClass@@H@Z": "0056ab10",
    "?Clear@?$DynamicVectorClass@USubzoneConnectionStruct@@@@UAEXXZ": "0056aa70",
-   "?ID@?$DynamicVectorClass@USubzoneConnectionStruct@@@@UAEHPBUSubzoneConnectionStruct@@@Z": "0056aaa0"
+   "?ID@?$DynamicVectorClass@USubzoneConnectionStruct@@@@UAEHPBUSubzoneConnectionStruct@@@Z": "0056aaa0",
+   "_?_subzone_flood_stack@?1??Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z@4PAPAV3@A": "00a6f820",
+   "_?_subzone_flood_visited@?1??Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z@4PAY07DA": "00a6fbf0"
   },
   "partial_ok": true
  },
