@@ -136900,7 +136900,7 @@
   "status": "catalogued",
   "range": [
    "0073a6f0",
-   "0075a920"
+   "0075be10"
   ],
   "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
   "main_options": [
@@ -139127,6 +139127,86 @@
     "symbol": "?Collect_Remote_Player_Names@@YIXXZ",
     "main_symbol": "?Collect_Remote_Player_Names_0075a6c0@@YIXXZ",
     "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075a920",
+    "body": 1618,
+    "padding": 14,
+    "symbol": "?Request_Match@@YI_NXZ",
+    "main_symbol": "?Unknown_0075a920@@YI_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075af80",
+    "body": 180,
+    "padding": 12,
+    "symbol": "?Request_All_User_Pings@@YIXXZ",
+    "main_symbol": "?Request_All_User_Pings_0075af80@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b040",
+    "body": 118,
+    "padding": 10,
+    "symbol": "?Update_User_Slot@@YIXPAUUser@@@Z",
+    "main_symbol": "?Update_User_Slot_0075b040@@YIXPBUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b0c0",
+    "body": 66,
+    "padding": 14,
+    "symbol": "?Store_Slot_Pings@@YIXXZ",
+    "main_symbol": "?Store_Slot_Pings_0075b0c0@@YAXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b110",
+    "body": 158,
+    "padding": 2,
+    "symbol": "?Store_User_Ping@@YIXPBDH@Z",
+    "main_symbol": "?Store_User_Ping_0075b110@@YIXPBDH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b1b0",
+    "body": 278,
+    "padding": 10,
+    "symbol": "?Send_User_Pings@@YIXXZ",
+    "main_symbol": "?Unknown_0075b1b0@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b2d0",
+    "body": 693,
+    "padding": 11,
+    "symbol": "?Service_Pending_Player_Pings@@YIXXZ",
+    "main_symbol": "?Service_Pending_Player_Pings_0075b2d0@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b590",
+    "body": 882,
+    "padding": 14,
+    "symbol": "?Send_Pending_Ping_Report@@YIXXZ",
+    "main_symbol": "?Send_Pending_Ping_Report_0075b590@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075b910",
+    "body": 807,
+    "padding": 9,
+    "symbol": "?Handle_Matchmaking_Command@@YIXPBD_N@Z",
+    "main_symbol": "?Handle_Matchmaking_Command_0075b910@@YIXPBDD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075bc40",
+    "body": 455,
+    "padding": 9,
+    "symbol": "?Report_Match_Player_Ping@@YIXXZ",
+    "main_symbol": "?Report_Match_Player_Ping_0075bc40@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
    }
   ],
   "references": {
@@ -139319,7 +139399,59 @@
    "??_C@_0CB@CANB@Adding?5?$CFs?5to?5ping?5request?5queue?6@": "007ffe2c",
    "??_C@_0CD@EFHB@?$CFs?5is?5local?5user?0?5no?5ping?5reques@": "007ffe50",
    "??_C@_0CJ@DMFL@?$CFs?5is?5channel?5operator?0?5no?5ping?5@": "007ffe74",
-   "??_C@_0DE@DHKA@User?5list?5is?5?$CFd?5long?0?5adding?5to?5@": "007ffea0"
+   "??_C@_0DE@DHKA@User?5list?5is?5?$CFd?5long?0?5adding?5to?5@": "007ffea0",
+   "??_C@_04LDOC@COU?$DN?$AA@": "007fff0c",
+   "??_C@_06DBJK@?0?5COL?$DN?$AA@": "007fff04",
+   "??_C@_06DFLF@?0?5LOC?$DN?$AA@": "007ffefc",
+   "??_C@_06DMFK@Match?5?$AA@": "007fff4c",
+   "??_C@_06EIIA@?0?5WDT?$DN?$AA@": "007fff28",
+   "??_C@_06HPCD@?0?5PRT?$DN?$AA@": "007ffed4",
+   "??_C@_06ICP@?0?5NAT?$DN?$AA@": "007ffedc",
+   "??_C@_06LFLC@?0?5ADR?$DN?$AA@": "007ffee4",
+   "??_C@_06MLNJ@?0?5RES?$DN?$AA@": "007ffeec",
+   "??_C@_06OCNG@?0?5RAT?$DN?$AA@": "007ffef4",
+   "??_C@_07EHCO@?0?5WDS?$DN1?$AA@": "007fff30",
+   "??_C@_07ONLJ@?0?5WDS?$DN0?$AA@": "007fff38",
+   "??_C@_09LJDO@MatchWDT?5?$AA@": "007fff40",
+   "??_C@_0BE@LCAB@WOL?3RequestingMatch?$AA@": "007fff14",
+   "??_C@_03INEA@ack?$AA@": "00800124",
+   "??_C@_04IGPL@nack?$AA@": "0080011c",
+   "??_C@_04LKDK@Exit?$AA@": "00800178",
+   "??_C@_04MLMN@Fail?$AA@": "008001f4",
+   "??_C@_05CIFI@need?5?$AA@": "00800114",
+   "??_C@_05HBPO@Info?5?$AA@": "00800150",
+   "??_C@_05OKK@Pool?5?$AA@": "00800148",
+   "??_C@_06IHGM@Start?5?$AA@": "00800128",
+   "??_C@_06JABO@Pings?5?$AA@": "008000ec",
+   "??_C@_06PBJL@?0?$CFs?0?$CFd?$AA@": "007fffa8",
+   "??_C@_07PCLD@Working?$AA@": "00800170",
+   "??_C@_08GLOC@RankFail?$AA@": "008001b8",
+   "??_C@_08OKN@PingFail?$AA@": "008001d8",
+   "??_C@_0BC@JNMA@WOL?3MatchFailRank?$AA@": "008001a4",
+   "??_C@_0BC@LJDF@WOL?3MatchFailPing?$AA@": "008001c4",
+   "??_C@_0BD@DNPK@?$CFs?5ipaddr?5is?5zero?6?$AA@": "007fffc8",
+   "??_C@_0BD@JBBO@?$CFs?5avg?5ping?5is?5?$CFd?6?$AA@": "00800088",
+   "??_C@_0BF@GJIE@WOL?3MatchFailWDTSide?$AA@": "00800180",
+   "??_C@_0BG@JHON@?$CFs?5not?5found?5in?5info?6?$AA@": "007fffb0",
+   "??_C@_0BG@MGHC@GUI?3MatchingProgress2?$AA@": "00800158",
+   "??_C@_0BH@GMGJ@WOL?3MatchingPlayerPool?$AA@": "00800130",
+   "??_C@_0BI@HPH@Sending?5ping?5list?5?3?5?$CFs?6?$AA@": "00800054",
+   "??_C@_0BM@JED@Error?5measuring?5?$CFs?1?8s?5ping?6?$AA@": "0080006c",
+   "??_C@_0BN@MBMH@Sending?5pings?5for?5users?3?5?$CFs?6?$AA@": "007fff88",
+   "??_C@_0BO@FCNI@WOL?3MatchUnknownServerCommand?$AA@": "008000f4",
+   "??_C@_0BO@MPBJ@Requesting?5ping?5for?5?$CFs?5at?5?$CFs?6?$AA@": "007fdde0",
+   "??_C@_0CD@IFGM@Removed?5?$CFs?5from?5ping?5pending?5lis@": "0080009c",
+   "??_C@_0CM@EEOO@Sending?5ping?5list?0?5pending?5list?5@": "008000c0",
+   "??_C@_0DC@FAFF@Got?5ping?5from?5gameoptions?4?5?5name@": "007fff54",
+   "??_C@_0M@POEE@WDTSideFail?$AA@": "00800198",
+   "??_C@_0O@FLNC@WOL?3MatchFail?$AA@": "008001e4",
+   "_strnicmp": "007858d0",
+   "??_C@_0BP@JGMH@Removing?5?$CFs?5from?5request?5list?6?$AA@": "007fffdc",
+   "??_C@_0EK@ILGE@Requesting?5match?5pings?0?5request?5@": "00800008",
+   "??_C@_0M@NBIG@Pinging?5?$CFs?6?$AA@": "007ffffc",
+   "??_C@_0BD@NBB@WOL?3MatchFoundWith?$AA@": "00800234",
+   "??_C@_0BG@KFOJ@WOL?3MatchOpponentPing?$AA@": "0080021c",
+   "??_C@_0BN@LKNF@WOL?3MatchOpponentPingUnknown?$AA@": "008001fc"
   },
   "holder": "codex2",
   "partial_ok": true,
