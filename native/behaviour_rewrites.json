@@ -4183,9 +4183,9 @@
    "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed.",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "FootClass slot 271 (HaveAttackMoveTarget, after a Ctrl+Shift attack-move) default slot inherited by AircraftClass, InfantryClass, UnitClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n4-ui (a skirmish: a band selection, a Ctrl+Option click, a waypoint path back to its first point, Shift and Option clicks on a selected unit): a selected unit's pending order resumed",
+   "reach_checked_by": "N4 2026-11-19: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n4-ui and report"
   },
   {
    "entry": "0x004CDAC0",
