@@ -135,13 +135,12 @@ SCENARIOS = [
     # Preview (0x620: the map generated) and its accept (0x6C5).
     menus('n4-randmap', ['s1+1500 ' + SINGLE_PLAYER, 's2+1500 ' + SKIRMISH, 's3+2500 click @ctl=1450',
                          's4+2500 click @ctl=1411', 's5+3000 click @ctl=1568', 's5+40000 click @ctl=1733', 's6+3000 ' + START_GAME], 200),
-    # Lane N6: the random map dialog's seed buttons after a preview: Save (0x6C3) opens the save dialog of the seed
-    # list (MapSeedClass, a LoadOptionsClass kind: its menu names), saved with the offered name (0x527); Load (0x6C2)
-    # and Delete (0x6C4) open theirs, each closed with Cancel (0x686).
+    # Lane N6: the random map dialog's Save seed button (0x6C3) after a preview opens the seed list's save dialog
+    # (MapSeedClass, a LoadOptionsClass kind: MapSeedClass::Save_Menu_Name). Its Save (0x527) did not save there (not
+    # traced), so Load (0x6C2) and Delete (0x6C4), enabled only with a saved seed, stay out of reach.
     menus('n6-seeds', ['s1+1500 ' + SINGLE_PLAYER, 's2+1500 ' + SKIRMISH, 's3+2500 click @ctl=1450',
                        's4+2500 click @ctl=1411', 's5+3000 click @ctl=1568', 's5+40000 click @ctl=1731',
-                       's6+3000 click @ctl=1319', 's6+8000 click @ctl=1730', 's7+3000 click @ctl=1670',
-                       's7+8000 click @ctl=1732', 's8+3000 click @ctl=1670'], 200),
+                       's6+3000 click @ctl=1319', 's6+6000 click @ctl=1670'], 200),
     # Seven computer opponents on a four-player map, longer: their specials and super weapons.
     skirmish('ai-crowd', 9000, order='all', map_='#10', seconds=900,
              env=dict(RA2_NATIVE_SKIRMISH_AI='3', RA2_NATIVE_SKIRMISH_AI_LEVEL='2')),

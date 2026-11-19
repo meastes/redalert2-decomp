@@ -245,12 +245,12 @@ platform layer. It earns no exact-match credit.
   clicks and a closed waypoint path; `n4-randmap`, a random map generated and played 4,000+ frames; and a chat
   line typed in `lan_pair.py`'s game): Shake_The_Screen, Audio_Event_Handle_Set, Planning_Active, a FootClass
   slot, two of the random map generator, MessageListClass::Get_Edit_Buf and IME_Stub1 (`reach`: "reached in a
-  coverage run"). Lane N6 (2026-11-19) reached 9 more: the scenarios `n5-bomb` (a bomb planted on the player's own
+  coverage run"). Lane N6 (2026-11-19) reached 10 more: the scenarios `n5-bomb` (a bomb planted on the player's own
   vehicle and a save while it is planted: BombClass::Save and GetClassID; the laser beams), `n6-place` (a psychic
   sensor, a missile silo and a gap generator spawned for the player and clicked: the sensor array's cell marks, the
   range circles' Draw_Ellipse, the silo's missile mission when the nuke is fired) and `n6-sidebar` (a cameo clicked
-  in the sidebar: the factory's on-hold check; the defence tab's hot key, bound in a KEYBOARD.INI of the run's own).
-  96 remain reviewed but unreached.
+  in the sidebar: the factory's on-hold check; the defence tab's hot key, bound in a KEYBOARD.INI of the run's own)
+  and `n6-seeds` (the random map dialog's Save seed: MapSeedClass::Save_Menu_Name). 95 remain reviewed but unreached.
   Every one of the 311 rewrite rows now carries a behaviour verdict against the original (lane N2,
   2026-11-17: the last 31, the hand-written-assembly ones among them, checked statically): 299 the
   same (some apart from named, harmless edge cases), 4 fixed, 1 different by design, 3 kept (the

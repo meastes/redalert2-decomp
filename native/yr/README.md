@@ -913,7 +913,7 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
 
 ### Lane N6 (2026-11-19): Red Alert 2's unreached rewrites, Choose Map, the hijack flake
 
-* **Red Alert 2's unreached rewrites: 105 -> 96** (native/behaviour_rewrites.json `reach` "reached in a coverage
+* **Red Alert 2's unreached rewrites: 105 -> 95** (native/behaviour_rewrites.json `reach` "reached in a coverage
   run"; build/native-cov rebuilt, `coverage_runs.py run`, `report`). N5's `n5-bomb` reached BombClass::Save and
   GetClassID (and the laser line); `n5-hold` reached nothing new: the strip asks UnknownFactory::Is_On_Hold only for a
   cameo the sidebar's own click marked building (+0x10 = 1), never after the harness's PRODUCE event. New scenarios:
@@ -923,7 +923,10 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   click on the barracks' cameo: Is_On_Hold; the defence tab's hot key, bound in a KEYBOARD.INI the scenario writes to
   the run's write folder (`files`): 0x006F8A60). Tried without result: a bomb carrier killed before the bomb goes off
   (BombClass::Disarm) and the mouse over it with a tank selected (BombClass What_Action), dropped. `lan_pair.py`'s
-  host now presses Tab twice in its lobby (for the network dialogs' Tab branch; not yet run on the coverage build).
+  host now presses Tab twice in its lobby (for the network dialogs' Tab branch): run on the coverage build, it reached
+  none of the rows (the 4,000-frame coverage pair also stops short of Bravo's second Sound dialog, its exit 1);
+  ctest native-lan-pair passes with it. `n6-seeds`: the random map dialog's Save seed button opens the seed list's
+  save dialog (MapSeedClass::Save_Menu_Name); its Save did not save, so Load and Delete stayed disabled.
 * **Choose Map in a Yuri's Revenge skirmish stopped the game.** Found from the link closure (FUN_005E6920): the
   skirmish lobby's Choose Map (0x5AA) -> Scenario_Dialog -> the dialog's procedure, 0x005E6920, which the pinned tree
   declares and never defines. glue/netshare_native.inc now has it, text adopted from a later ra2-decomp (commit
@@ -947,10 +950,8 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   (`@x,y m<mission>`). The Simulator walk's N5 orders (`spawn GAPOWR enemy -7 -5`, `spawn NAPOWR enemy 7 -7`) now get
   their offsets too, as written: the walk was not rerun. Checked: 4 of 4 runs pass after the change, two at each of
   the two start corners (the failing one included), one of them under load (1,346 frames in 220 s).
-* **Resume note (lane N6)**: item 1 (Red Alert 2's unreached rewrites, 96 left): next, the LAN rows through
-  `coverage_runs.py run ... lanpair` on build/native-cov (the host now presses Tab in its lobby; not yet run there),
-  a player leaving a LAN game (Destroy_Connection), the random map dialog's seed list (MapSeedClass slots: Load/Save
-  a seed in n4-randmap's dialog), BombClass::Disarm (an engineer or a bombed unit entering a transport). Item 3
+* **Resume note (lane N6)**: item 1 (Red Alert 2's unreached rewrites, 95 left): next, a player leaving a LAN
+  game (Destroy_Connection) and other LAN branches, the seed list's Load/Delete (why n6-seeds' Save did not save), BombClass::Disarm (an engineer or a bombed unit entering a transport). Item 3
   (Yuri's Revenge's missing functions, 100): the one a player can click is Create Random Map (PORTS_REMAINING
   "Suggested order" 5); the rest are online, coop, modem, VQA or Tiberian Sun paths (traced by lanes N5/N6). The
   Simulator walk was not run after the YR order fix (its N5 enemy spawns now get their offsets).
