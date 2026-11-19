@@ -1348,6 +1348,7 @@ symbol,address,evidence
 ?Close@CCFileClass@@UAEXXZ,0x004691F0,slot +38 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Close@CCFileClass@@UAEXXZ
 ?Close@RawFileClass@@UAEXXZ,0x00638D50,slot +38 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Close@RawFileClass@@UAEXXZ
 ?Close_Socket@WinsockInterfaceClass@@UAEXXZ,0x0076AE40,slot +08 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Close_Socket@WinsockInterfaceClass@@UAEXXZ
+?Collect_Remote_Player_Names@@YIXXZ,0x0075A6C0,main row ?Collect_Remote_Player_Names_0075a6c0@@YIXXZ (wonline rows 00759e20)
 ?ColorAction@@3KB,0x007A7370,inferred: wonline rows 0074c660 differ only at its sites
 ?ColorPriv@@3KB,0x007A7368,inferred: wonline rows 0074c660 0074c660 0074c660 differ only at its sites
 ?ColorPrivAction@@3KB,0x007A736C,inferred: wonline rows 0074c660 differ only at its sites
@@ -2567,6 +2568,7 @@ symbol,address,evidence
 ?Reposition_Sidebar@RadarClass@@UAEXXZ,0x006306D0,slot +88 of ??_7RadarClass@@6B@ at 007a871c; main row ?Reposition_Sidebar@RadarClass@@UAEXXZ
 ?Reposition_Sidebar@SidebarClass@@UAEXXZ,0x006819A0,slot +88 of ??_7MouseClass@@6BSidebarClass@@@ at 0079a954; main row ?Reposition_Sidebar@SidebarClass@@UAEXXZ
 ?Request_Disk@CD@@UAE_NW4DiskID@@@Z,0x0046E520,slot +04 of ??_7CD@@6B@ at 0079d868; main row ?Insert_Disk@CD@@UAE_NH@Z
+?Request_Match@@YI_NXZ,0x0075A920,"main row ?Unknown_0075a920@@YI_NXZ, which sends the Match request (wonline rows 00759e20)"
 ?Reset@CCToolTip@@UAEXPBUToolTipText@@@Z,0x0046E1D0,slot +0c of ??_7CCToolTip@@6B@ at 007af518; main row ?Hide@CCToolTip@@UAEXPAUToolTipRecord@@@Z
 ?Resize@?$DynamicVectorClass@G@@UAE_NHPBG@Z,0x0042B2F0,slot +0c of ??_7?$DynamicVectorClass@G@@6B@ at 0079c550; main row ?Resize@?$DynamicVectorClass@G@@UAE_NHPBG@Z
 ?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z,0x0046D250,slot +0c of ??_7?$DynamicVectorClass@H@@6B@ at 0079da90; main row ?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z
@@ -2794,6 +2796,7 @@ symbol,address,evidence
 ?Sell_Back@FootClass@@UAEXH@Z,0x004C8A40,slot +18c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?Sell_Back@FootClass@@UAEXH@Z
 ?Sell_Back@ObjectClass@@UAEXH@Z,0x005D2D50,slot +18c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Sell_Back@ObjectClass@@UAEXH@Z
 ?SendToEachLink@RadioClass@@UAEXW4RadioMessageType@@@Z,0x00636DC0,slot +264 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?SendToEachLink@RadioClass@@UAEXH@Z
+?Service_Pending_Player_Pings@@YIXXZ,0x0075B2D0,main row ?Service_Pending_Player_Pings_0075b2d0@@YIXXZ (wonline rows 00759e20)
 ?SetButtons@GScreenClass@@UAE_NAAVGadgetClass@@@Z,0x004E0AA0,slot +2c of ??_7RadarClass@@6B@ at 007a871c; main row ?Is_Button_Listed@GScreenClass@@UAE_NAAVGadgetClass@@@Z
 ?SetLastFlightMapCoords@FootClass@@UAEXVCell@@@Z,0x0041B560,slot +2d0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b560@@QAEXI@Z
 ?SetLastFlightMapCoords@TechnoClass@@UAEXVCell@@@Z,0x00453B90,slot +2d0 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453b90@@QAEXI@Z
@@ -2856,6 +2859,7 @@ symbol,address,evidence
 ?Start_Driver@InfantryClass@@UAE_NAAVCoord@@@Z,0x00504BC0,slot +48c of ??_7InfantryClass@@6BIPersistStream@@@ at 007a353c; main row ?unknown_slot290@InfantryClass@@UAE_NAAUCoordStruct@@@Z
 ?Start_Fear@FootClass@@UAEXXZ,0x0041B500,slot +4a0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b500@@QAEXXZ
 ?Start_Listening@WinsockInterfaceClass@@UAE_NXZ,0x0076AE80,slot +20 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Start_Listening@WinsockInterfaceClass@@UAE_NXZ
+?Start_Match@@YI_NXZ,0x0075BE10,main row ?Start_Match_0075be10 (wonline rows 00759e20)
 ?Start_Talking_To@@YI_NHHH@Z,0x0074E5E0,inferred: wonline rows 0074ef80 differ only at its sites
 ?StartingPositionsToHouseBaseCells@MultiplayerGameMode@@UAE_ND@Z,0x005B7C00,slot +70 of ??_7FreeForAll@@6B@ at 007a6910; main row ?StartingPositionsToHouseBaseCells@MultiplayerGameMode@@UAE_N_N@Z
 ?Static_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F2B50,inferred: ownrdraw rows 005ed180 differ only at its sites
@@ -2962,8 +2966,10 @@ symbol,address,evidence
 ?Wonline_Account_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x007540A0,inferred: wonline rows 00742fd0 differ only at its sites
 ?Wonline_Autologin_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x00755070,inferred: wonline rows 00742fd0 differ only at its sites
 ?Wonline_Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0074A710,inferred: wonline rows 007459a0 differ only at its sites
+?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0075C830,main row ?Wonline_Map_Download_Dialog_0075c830@@YGHPAUHWND__@@IIJ@Z (wonline rows 00759e20)
 ?Wonline_Password_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x007492D0,inferred: wonline rows 00745780 differ only at its sites
 ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x0074D5E0,inferred: wonline rows 0074d4d0 differ only at its sites
+?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0075C350,main row ?Wonline_Waiting_Dialog_0075c350@@YGHPAUHWND__@@IIJ@Z (wonline rows 00759e20)
 ?Write@BufferIOFileClass@@UAEHPBXH@Z,0x0042F830,slot +34 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Write@BufferIOFileClass@@UAEJPBXJ@Z
 ?Write@CCFileClass@@UAEHPBXH@Z,0x00469030,slot +34 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Write@CCFileClass@@UAEJPBXJ@Z
 ?Write@RawFileClass@@UAEHPBXH@Z,0x00638E80,slot +34 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Write@RawFileClass@@UAEJPBXJ@Z
@@ -2990,8 +2996,10 @@ symbol,address,evidence
 ?g_BuddyChannels@@3V?$Dictionary@VWstring@@UChannel@@@@A,0x00B29478,inferred: wonline rows 0073baa0 0073baa0 0073baa0 0073baa0 differ only at its sites
 ?g_BuddyColumns@@3PAHA,0x007FD308,inferred: wonline rows 0073bc80 0073bc80 0073bca0 0073bca0 differ only at its sites
 ?g_BuddyFindName@@3VWstring@@A,0x00B26944,inferred: wonline rows 0073b870 differ only at its sites
+?g_BuddyFindTime@@3JA,0x00B2A7F8,main: unknown_b2a7f8 (wonline rows 00756610)
 ?g_BuddyList@@3V?$ArrayList@VWstring@@@@A,0x00B26920,inferred: wonline rows 0073b750 0073b750 0073b750 differ only at its sites
 ?g_BuddyNameWidth@@3HA,0x00B29460,inferred: wonline rows 0073bc80 differ only at its sites
+?g_BuddyRefreshTime@@3JA,0x00B2A6F0,main: buddy_refresh_time_b2a6f0 (wonline rows 007570e0)
 ?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A,0x00B29838,inferred: wonline rows 0073b7b0 0073b7b0 0073b7b0 differ only at its sites
 ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A,0x00B29848,inferred: wonline rows 0073b8d0 0073b8d0 0073b8d0 0073b8d0 differ only at its sites
 ?g_BuddyStatusWidth@@3HA,0x00B26CB4,inferred: wonline rows 0073bca0 differ only at its sites
@@ -3010,6 +3018,8 @@ symbol,address,evidence
 ?g_LastIgnoredStatus@@3JA,0x00B2AC00,inferred: wonline rows 00751c30 differ only at its sites
 ?g_LastWDTUserTeamRequestTime@@3IA,0x00B28FF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
+?g_MatchPingsReceived@@3HA,0x00B26568,inferred: wonline rows 0075a920 differ only at its sites
+?g_MatchStartText@@3PADA,0x00B2658C,inferred: wonline rows 0075b910 0075b910 differ only at its sites
 ?g_MessageOfTheDay@@3VWstring@@A,0x00B26954,inferred: wonline rows 0073a910 differ only at its sites
 ?g_NewAllowFind@@3HA,0x00B294F0,inferred: wonline rows 00749b50 00749b50 differ only at its sites
 ?g_NewAllowPage@@3HA,0x00B292E4,inferred: wonline rows 00749b50 00749b50 differ only at its sites
@@ -3058,6 +3068,8 @@ symbol,address,evidence
 ?remove@?$ArrayList@VWstring@@@@QAEDH@Z,0x007661F0,wonline's copy equals the image's 208 bytes at 0x7661F0 with its relocations resolved; WOL_Wait_Callback (0x73E100) calls it there
 ?search_compfunc@?$IndexClass@HPAVAbstractClass@@@@CAHPBX0@Z,0x0041BA10,unit destructor qsort target; comparator independently exact against main aircraft frozen34body+14padding; int/long signed32
 ?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ,0x006027E0,"main row ?Shrink_Table@?$WolDictionary@IUWinData@OwnerDraw@@@@QAEXXZ (population-4450): the same template instance, wlib Dictionary::shrink for the control registry"
+?shrink@?$Dictionary@VWstring@@I@@AAEXXZ,0x00767C20,"main row ?Shrink_Table@?$WolDictionary@VWstring@@I@@QAEXXZ (population-4248): the same template instance, wlib Dictionary::shrink (wonline rows 00757720)"
+?shrinkVector@?$ArrayList@VWstring@@@@AAEDXZ,0x00767B20,"main row ?Shrink_00767b20@?$WolArrayList@VWstring@@@@QAE_NXZ (population-3027): the same template instance, wlib ArrayList::shrinkVector (wonline rows 007570e0)"
 ?vt_entry_04@MultiplayerGameMode@@UAE_NXZ,0x005A2380,slot +04 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot1@MultiplayerGameMode@@UAE_NXZ
 ?vt_entry_08@MultiplayerGameMode@@UAE_NXZ,0x005A2390,slot +08 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot2@MultiplayerGameMode@@UAE_NXZ
 ?vt_entry_0C@MultiplayerGameMode@@UAE_NI@Z,0x005A23A0,slot +0c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot3@MultiplayerGameMode@@UAE_NPAVWideString@@@Z
@@ -3090,13 +3102,3 @@ _Draw_Voxel_Reverse_Lighting_Normals_ASM,0x00798D20,entry +14 of ?VoxelDrawFunct
 _Draw_Voxel_Reverse_Normals_ASM,0x00798B00,entry +04 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 __GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7 populations refer to the __uuidof(IPiggyback) copy there (writable data, the select-any GUID); IID_IPiggyback is the .rdata copy at 0x007A2050"
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
-?g_BuddyFindTime@@3JA,0x00B2A7F8,"main: unknown_b2a7f8 (wonline rows 00756610)"
-?g_BuddyRefreshTime@@3JA,0x00B2A6F0,"main: buddy_refresh_time_b2a6f0 (wonline rows 007570e0)"
-?shrinkVector@?$ArrayList@VWstring@@@@AAEDXZ,0x00767B20,"main row ?Shrink_00767b20@?$WolArrayList@VWstring@@@@QAE_NXZ (population-3027): the same template instance, wlib ArrayList::shrinkVector (wonline rows 007570e0)"
-?shrink@?$Dictionary@VWstring@@I@@AAEXXZ,0x00767C20,"main row ?Shrink_Table@?$WolDictionary@VWstring@@I@@QAEXXZ (population-4248): the same template instance, wlib Dictionary::shrink (wonline rows 00757720)"
-?Collect_Remote_Player_Names@@YIXXZ,0x0075A6C0,"main row ?Collect_Remote_Player_Names_0075a6c0@@YIXXZ (wonline rows 00759e20)"
-?Request_Match@@YI_NXZ,0x0075A920,"main row ?Unknown_0075a920@@YI_NXZ, which sends the Match request (wonline rows 00759e20)"
-?Service_Pending_Player_Pings@@YIXXZ,0x0075B2D0,"main row ?Service_Pending_Player_Pings_0075b2d0@@YIXXZ (wonline rows 00759e20)"
-?Start_Match@@YI_NXZ,0x0075BE10,"main row ?Start_Match_0075be10 (wonline rows 00759e20)"
-?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0075C350,"main row ?Wonline_Waiting_Dialog_0075c350@@YGHPAUHWND__@@IIJ@Z (wonline rows 00759e20)"
-?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0075C830,"main row ?Wonline_Map_Download_Dialog_0075c830@@YGHPAUHWND__@@IIJ@Z (wonline rows 00759e20)"
