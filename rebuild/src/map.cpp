@@ -10729,7 +10729,7 @@ void MapClass::Collapse_Cliff(CellClass * cptr)
 							type = sml1;
 							break;
 					}
-					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Scen->RandomNumber(-12, 12), Scen->RandomNumber(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER|SHAPE_WIN_REL), 0);
+					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Scen->RandomNumber(-12, 12), Scen->RandomNumber(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
 				}
 			}
 		}
@@ -10840,7 +10840,7 @@ void MapClass::Collapse_Cliff(CellClass * cptr)
 							type = sml1;
 							break;
 					}
-					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Scen->RandomNumber(-12, 12), Scen->RandomNumber(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER|SHAPE_WIN_REL), 0);
+					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Scen->RandomNumber(-12, 12), Scen->RandomNumber(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
 				}
 			}
 		}

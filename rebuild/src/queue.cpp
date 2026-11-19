@@ -3806,7 +3806,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	MonoClass * mono = MonoClass::Get_Page(4);
 	mono->Clear();
 	mono->Set_Cursor(0, 0);
-	FILE *file = fopen(filename, "wt");
+	FILE * file = fopen(filename, "wt");
 	if (!file) {
 		DebugString("Error - failed to open sync file for writing. Error code %d - %s\n", GetLastError(), file);
 		return;
@@ -3831,7 +3831,7 @@ void __fastcall Print_CRCs(EventClass * event)
 
 	if (PacketTransport) {
 		for (i = 0; i < PacketTransport->Get_Num_Local_Addresses(); i++) {
-			unsigned int *address = (unsigned int *)PacketTransport->Get_Local_Address(i);
+			unsigned int * address = (unsigned int *)PacketTransport->Get_Local_Address(i);
 			if (address) {
 				unsigned int ip = *address;
 				fprintf(file, "Local address: %d.%d.%d.%d\n", ip & 255, (ip >> 8) & 255, (ip >> 16) & 255, ip >> 24);
@@ -3840,7 +3840,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	}
 
 	for (i = 0; i < 8; i++) {
-		MPStatsType &statistics = Session.ConnectionStats[i];
+		MPStatsType & statistics = Session.ConnectionStats[i];
 		if (statistics.Name[0]) {
 			NetNumType net;
 			NetNodeType node;
@@ -3877,8 +3877,8 @@ void __fastcall Print_CRCs(EventClass * event)
 			InfantryClass * infp = Infantry[i];
 			if (infp->House == housep) {
 				int target_id, navcom_id;
-				char const *target_name;
-				char const *navcom_name;
+				char const * target_name;
+				char const * navcom_name;
 				Add_CRC(&GameCRC, infp->PositionCoord.As_Int() + (int)infp->PrimaryFacing.Current().As_Dir256());
 				target_name = Sync_Target_Name(infp->TarCom, target_id);
 				navcom_name = Sync_Target_Name(infp->NavCom, navcom_id);
@@ -3899,8 +3899,8 @@ void __fastcall Print_CRCs(EventClass * event)
 			UnitClass * unitp = Units[i];
 			if (unitp->House == housep) {
 				int target_id, navcom_id;
-				char const *target_name;
-				char const *navcom_name;
+				char const * target_name;
+				char const * navcom_name;
 				Add_CRC(&GameCRC, unitp->PositionCoord.As_Int() + (int)unitp->PrimaryFacing.Current().As_Dir256()
 					+ (int)unitp->SecondaryFacing.Current().As_Dir256());
 				target_name = Sync_Target_Name(unitp->TarCom, target_id);
@@ -3950,7 +3950,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	GameCRC = 0;
 	for (i = 0; i < 5; i++) {
 		fprintf(file, ">>>> MAP LAYER %d <<<<\n", i);
-		LayerClass &layer = Map.Layer[i];
+		LayerClass & layer = Map.Layer[i];
 		for (j = 0; j < layer.Count(); j++) {
 			ObjectClass * objp = layer[j];
 			if (objp->RTTI == RTTI_ANIM && objp->Fetch_ID() == -2) continue;
