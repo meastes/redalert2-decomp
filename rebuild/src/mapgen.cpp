@@ -5500,7 +5500,7 @@ void MapGeneratorClass::Partition_Rect(DynamicVectorClass<Rect> & rects, int cou
 /// RA2: lays the land down as one chunk per player plus a few spare ones, each grown from the middle of its share
 /// of the map.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 18 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 12 bytes differ (adopted text; the region-size shift is scheduled before the 0.45 addition)
 void MapGeneratorClass::Seed_Land_Type0(void) // RA2: RA2's form of Seed_Land_Type0 (0x57C4F0); near miss, 8 bytes differ (an integer shift is scheduled before the 0.45 addition)
 {
 	WorkingRegionID = 1; // RA2: as above
