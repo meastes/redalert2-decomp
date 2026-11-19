@@ -387,6 +387,24 @@ typedef struct Squad Squad;
         
     };
 
+// The interface and class ids MIDL declares for the WOL API (TibSun's wolapi.h), defined in wolapi_i.c
+EXTERN_C const IID IID_IRTPatcher;
+EXTERN_C const IID IID_IRTPatcherEvent;
+EXTERN_C const IID IID_IChat;
+EXTERN_C const IID IID_IChatEvent;
+EXTERN_C const IID IID_IDownload;
+EXTERN_C const IID IID_IDownloadEvent;
+EXTERN_C const IID IID_INetUtil;
+EXTERN_C const IID IID_INetUtilEvent;
+EXTERN_C const IID IID_IChat2;
+EXTERN_C const IID IID_IChat2Event;
+EXTERN_C const IID LIBID_WOLAPILib;
+EXTERN_C const CLSID CLSID_RTPatcher;
+EXTERN_C const CLSID CLSID_Chat;
+EXTERN_C const CLSID CLSID_Download;
+EXTERN_C const CLSID CLSID_NetUtil;
+EXTERN_C const CLSID CLSID_Chat2;
+
 // RA2: wonline.cpp interfaces (IChatEvent, IDownload, IDownloadEvent, INetUtil, INetUtilEvent), TibSun's wolapi.h in vtable order; VC6 has no MIDL_INTERFACE
 struct __declspec(uuid("4DD3BAF6-7579-11D1-B1C6-006097176556")) IChatEvent : public IUnknown
     {

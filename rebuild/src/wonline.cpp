@@ -52,6 +52,8 @@
 #include "windlg.h"
 #include "winstub.h"
 #include "wolapi.h"
+#include "wolapi_i.c"
+#include "atl.h"
 #include "wonline.h"
 #include "wonlinecontrol.h"
 #include "wonlinestringcontrol.h"
@@ -168,6 +170,7 @@ class OLEInitializer
 		~OLEInitializer(void) { OleUninitialize(); }
 };
 OLEInitializer g_OLEInitializer;
+CComModule _Module;
 
 Wstring g_MessageOfTheDay;
 
@@ -2052,7 +2055,6 @@ void Draw_Player_List(int keep_selection, bool force)
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: the chat event sinks are ATL classes (no ATL headers here)
 class CChatEventSink : public CComObjectRoot, public IChatEvent
 {
 	public:
@@ -2128,7 +2130,6 @@ class CDownloadEventSink : public CComObjectRoot, public IDownloadEvent
 CComObject<CChatEventSink> * g_pChatSink;
 CComObject<CNetUtilEventSink> * g_pNetUtilSink;
 CComObject<CDownloadEventSink> * g_pDownloadSink;
-#endif
 
 void Redraw_Player_List(void)
 {
@@ -2136,7 +2137,6 @@ void Redraw_Player_List(void)
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: needs the ATL module and CComObject
 int Startup_Chat(HINSTANCE hInstance)
 {
 	HRESULT hresult = NULL;
@@ -2150,7 +2150,7 @@ int Startup_Chat(HINSTANCE hInstance)
 	g_dwDownloadAdvise = 0;
 
 	CoCreateInstance(CLSID_Chat, NULL, CLSCTX_INPROC_SERVER, IID_IChat, (void **)&g_pChat);
-	if (g_pChat) {
+	if (g_pChat != NULL) {
 		CComObject<CChatEventSink>::CreateInstance(&g_pChatSink);
 		hresult = AtlAdvise(g_pChat, g_pChatSink->GetUnknown(), IID_IChatEvent, &g_dwChatAdvise);
 	}
@@ -2160,7 +2160,7 @@ int Startup_Chat(HINSTANCE hInstance)
 	}
 
 	CoCreateInstance(CLSID_NetUtil, NULL, CLSCTX_INPROC_SERVER, IID_INetUtil, (void **)&g_pNetUtil);
-	if (g_pNetUtil) {
+	if (g_pNetUtil != NULL) {
 		CComObject<CNetUtilEventSink>::CreateInstance(&g_pNetUtilSink);
 		hresult = AtlAdvise(g_pNetUtil, g_pNetUtilSink->GetUnknown(), IID_INetUtilEvent, &g_dwNetUtilAdvise);
 	}
@@ -2170,7 +2170,7 @@ int Startup_Chat(HINSTANCE hInstance)
 	}
 
 	CoCreateInstance(CLSID_Download, NULL, CLSCTX_INPROC_SERVER, IID_IDownload, (void **)&g_pDownload);
-	if (g_pDownload) {
+	if (g_pDownload != NULL) {
 		CComObject<CDownloadEventSink>::CreateInstance(&g_pDownloadSink);
 		hresult = AtlAdvise(g_pDownload, g_pDownloadSink->GetUnknown(), IID_IDownloadEvent, &g_dwDownloadAdvise);
 	}
@@ -2190,7 +2190,7 @@ int Startup_Chat(HINSTANCE hInstance)
 
 	HKEY rKey;
 	char buf[256];
-	if (APP_REG_KEY != NULL && strlen(APP_REG_KEY)) {
+	if (APP_REG_KEY != NULL && strlen(APP_REG_KEY) != 0) {
 		strcpy(buf, APP_REG_KEY);
 		if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, buf, 0, KEY_READ, &rKey) == ERROR_SUCCESS) {
 			DWORD type;
@@ -2205,7 +2205,6 @@ int Startup_Chat(HINSTANCE hInstance)
 
 	return(1);
 }
-#endif
 
 /// <summary>
 /// Determines the sort order of two channel users.
@@ -2471,7 +2470,6 @@ void Logout_WOnline(void)
 	}
 }
 
-#ifdef RA2_NON_MATCHING // not exact: needs the ATL module
 /// <summary>
 /// Tears down the WOL COM interfaces: unadvises each event sink, releases the Chat, NetUtil,
 /// and Download interfaces, clears the global pointers, and terminates the ATL module.
@@ -2508,7 +2506,6 @@ void Shutdown_Chat(void)
 		g_WOLInitialized = false;
 	}
 }
-#endif
 
 char g_WDTHost[128];
 int g_WDTPort;
