@@ -84,6 +84,10 @@
 //                   logs `harness-stormend active|none` (lane N3);
 //   cmd <name>      executes the keyboard command with that unique name (AllCommands; key 0, a press without
 //                   Shift); logs `harness-cmd <name>` (lane N3: HealthNav, VeterancyNav);
+//   occupiable      logs the building types infantry can garrison (`harness-occupiable <ID> max <n>`; lane N4);
+//   click <ID> <TARGET>  the player's first unit of type ID clicked onto the nearest techno of type TARGET (What_Action,
+//                   Active_Click_With: the mouse click's order); logs `harness-click <ID> action <n> -> <TARGET> ok|refused`;
+//   occupants <BLDG>  logs `harness-occupants <BLDG> h<house> <n>[p]`: the garrison of each building of type BLDG;
 // RA2_NATIVE_FORCE_END=<f1>[,<f2>...][,lose]: at the first loop frame at or past each entry the game
 // ends as the house AI ends it on a win or defeat (PlayerWins / PlayerLoses, read by the main loop);
 // logs `force-end: win|loss at frame <f> in <scenario>`, so a campaign goes on mission by mission.
@@ -711,6 +715,52 @@ int Run_Order(int frame, char const * text)
 		}
 		fprintf(stderr, "%s\n", line);
 		return(1);
+	}
+	if (!strcmp(word[0], "occupiable")) {
+		// logs `harness-occupiable <ID> max <n>` for each building type that infantry can garrison (lane N4)
+		int n = 0;
+		for (int i = 0; i < BuildingTypes.Count(); ++i) {
+			BuildingTypeClass * type = BuildingTypes[i];
+			if (type == NULL || !type->CanBeOccupied) continue;
+			if (n < 40) fprintf(stderr, "harness-occupiable %s max %d\n", type->Name(), type->MaxNumberOccupants);
+			++n;
+		}
+		return(n ? n : -1);
+	}
+	if (!strcmp(word[0], "click") && words >= 3) {
+		// the player's first unit of type ID clicked onto the nearest techno of type TARGET as the mouse click does
+		// (What_Action, then Active_Click_With: the order event); logs `harness-click <ID> action <n> -> <TARGET>` (lane N4)
+		TechnoClass * unit = First_Of(word[1], PlayerPtr);
+		TechnoClass * target = NULL;
+		int best = 0;
+		for (int i = 0; i < Technos.Count() && unit != NULL; ++i) {
+			TechnoClass * techno = Technos[i];
+			if (techno == NULL || techno == unit || techno->IsInLimbo || strcmp(Type_Name(techno), word[2])) continue;
+			Coord a = techno->Center_Coord(), b = unit->Center_Coord();
+			int d = abs(a.X - b.X) + abs(a.Y - b.Y);
+			if (target == NULL || d < best) target = techno, best = d;
+		}
+		if (unit == NULL || target == NULL) {
+			fprintf(stderr, "harness-click: no %s or no %s\n", word[1], word[2]);
+			return(-1);
+		}
+		ActionType action = unit->What_Action(target, true);
+		bool done = unit->Active_Click_With(action, target, false);
+		fprintf(stderr, "harness-click %s action %d -> %s %s\n", word[1], (int)action, word[2], done ? "ok" : "refused");
+		return(done ? 1 : -1);
+	}
+	if (!strcmp(word[0], "occupants") && words >= 2) {
+		// logs `harness-occupants <BLDG> h<house> <n>[p]` for each building of type BLDG (p: the player's) (lane N4)
+		int n = 0;
+		for (int i = 0; i < Buildings.Count(); ++i) {
+			BuildingClass * building = Buildings[i];
+			if (building == NULL || building->IsInLimbo || strcmp(Type_Name(building), word[1])) continue;
+			fprintf(stderr, "harness-occupants %s h%d %d%s\n", word[1], building->House ? building->House->HeapID : -1,
+				building->GetOccupantCount(), building->House == PlayerPtr ? "p" : "");
+			++n;
+		}
+		if (!n) fprintf(stderr, "harness-occupants %s none\n", word[1]);
+		return(n ? n : 1);
 	}
 	if ((!strcmp(word[0], "deploy") || !strcmp(word[0], "move") || !strcmp(word[0], "where")) && words >= 2) {
 		TechnoClass * found = NULL;
