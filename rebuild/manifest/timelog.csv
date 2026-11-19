@@ -95,3 +95,4 @@ start_utc,end_utc,class,activity
 00:50,01:55,a,lane R24: _alpha and _logic units (header include trims), _vanim parked for a ruling, stale guards (taction 17, voc 1), mapgen road tables bound
 01:55,02:30,b,lane R24: mapgen audit needs written into its held note, _vanim ruling checked (no single header), missile unit, small drafts (removeChar, Pick_Lobby, Initialize, Search_For_Tiberium_Weighted) parked with reasons
 02:30,03:20,b,lane R24: houstype constructor and Load (RA2 forms), const tried and held (TibSun tables), sidebar NoInit probe (radar.h, worker unit), vector constructor pattern surveyed
+03:20,03:55,b,lane R24: radar.h NoInit (sidebar), TActionClass constructor, TechnoClass NoInit improved, WaveClass::Load and the out-of-line template pattern noted
