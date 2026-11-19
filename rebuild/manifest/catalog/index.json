@@ -620,7 +620,7 @@
       },
       {
         "path": "rebuild/include/conquer.h",
-        "sha256": "299c4ea9d3e76c37dbec636713f3834e70a657b467745ad80a16d363a6b3e36f"
+        "sha256": "0855e0ae85a070f6c51065b8c0faee6df385e25dad66b694569d6041a8088cad"
       },
       {
         "path": "rebuild/include/control.h",
@@ -716,7 +716,7 @@
       },
       {
         "path": "rebuild/include/dialog.h",
-        "sha256": "f85df932663a98fb2230e5ff715fe77a2f8729ff13ec3a04ffe54039ae6f2ccb"
+        "sha256": "a9b4162350f2a1b4f16359e177699643cb1afdaa60c2ff05851aa0ccab876109"
       },
       {
         "path": "rebuild/include/dialog.hh",
@@ -3719,7 +3719,7 @@
     ["rebuild-cd", 6],
     ["rebuild-cdcntrl", 25],
     ["rebuild-cdfile", 15],
-    ["rebuild-cell", 160],
+    ["rebuild-cell", 161],
     ["rebuild-checkbox", 3],
     ["rebuild-cheklist", 18],
     ["rebuild-colrlist", 10],
@@ -3968,7 +3968,7 @@
     ["rebuild-taskforc", 35],
     ["rebuild-team", 110],
     ["rebuild-teamtype", 39],
-    ["rebuild-techno", 242],
+    ["rebuild-techno", 243],
     ["rebuild-techtype", 45],
     ["rebuild-teleport", 46],
     ["rebuild-temporal", 50],
@@ -4767,7 +4767,7 @@
     "rebuild-cd": "3814c5647b9419b81089e2efc2e9b997a2c00d9e22051a93c6af23a05d5858cc",
     "rebuild-cdcntrl": "61b2ae8d3c27f5f7c0914492b1bac69f634cf651b23e29fb1e871bb0a3848da0",
     "rebuild-cdfile": "b96ab69959caeab9f2fb8e333c3df075c14912dd98c463f3d7eeb3ee56cbcce0",
-    "rebuild-cell": "fcf29b614629b5f07260cc1caac43fa8e69e84f28716e87e4261b7429e9798d4",
+    "rebuild-cell": "a470bf92b2d6f888e6439b430c6ed5481bb40365353fbbdd6db920e0a8c852d5",
     "rebuild-checkbox": "ab9eff69a3642b58b016e9df3ee14430739da402ae7fa49d6e19c8ef1a5afc93",
     "rebuild-cheklist": "48d484f08073c23c69defc3fbb316c4760c868d5629455dc47933838d904761b",
     "rebuild-colrlist": "6a811584de7bd921ec5f636b0fec1939973bf4de3d905d717e240ccaa74d4e12",
@@ -5016,7 +5016,7 @@
     "rebuild-taskforc": "30c634c817a740fe103c0dcab50a535e81fe0ea1ac48c7f43ad2072789436118",
     "rebuild-team": "214d1ecf58eb74138df8dda68899a1031f118fbe0d974088f518276c02adde79",
     "rebuild-teamtype": "da9de4cc92ed911e08875498f34a100d3a6abb03cae3ea2bf21c86335c7a01f6",
-    "rebuild-techno": "d0aa4b8d15c8c45166053a68100531dcdd662226dac5c6f17bce11a794910855",
+    "rebuild-techno": "ffe6ad2746f42060ec4330149ec796be3615d604656847999f2c7201336e153a",
     "rebuild-techtype": "048c1a650c5ea0f92d4db3abcc9ce0e564a053b043f108cb3c6020484b8a3a8f",
     "rebuild-teleport": "81ced28d21aa3fddcb5e17cfa397b259caae00478b7c6d751c737b6a716d5d85",
     "rebuild-temporal": "7877bff332526c36851553ff8b1d2d4f68d72ee91ebc5d2f1c891810930baab9",

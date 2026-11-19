@@ -62,3 +62,5 @@ void Special_Dialog(void);
 #ifdef _DEBUG
 extern void Go_Editor(bool flag);
 #endif
+
+bool __fastcall Can_Force_Order(void);
