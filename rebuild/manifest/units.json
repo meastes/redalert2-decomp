@@ -134244,7 +134244,9 @@
    "00547a60",
    "0056a9d0"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "0056b070": "?Delete_Index@?$DynamicVectorClass@USubzoneConnectionStruct@@@@QAE_NH@Z"
+  },
   "source": "rebuild/src/map.cpp",
   "options": [
    "/O2",
@@ -136346,7 +136348,7 @@
     "entry": "0056b070",
     "body": 57,
     "padding": 7,
-    "symbol": "?Delete@?$DynamicVectorClass@USubzoneConnectionStruct@@@@QAE_NH@Z",
+    "symbol": "?Delete_Index@?$DynamicVectorClass@USubzoneConnectionStruct@@@@QAE_NH@Z",
     "main_symbol": "?Delete@?$DynamicVectorClass@USubzoneConnectionStruct@@@@QAE_NH@Z",
     "main_source": "src/recovered/map.cpp"
    },

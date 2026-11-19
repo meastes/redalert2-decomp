@@ -11911,7 +11911,6 @@ void MapClass::Update_Cell_Subzones(Cell const & cell)
 /// Deletes both directions of the main endpoint pair and the two flanking bridge-adjacent pairs.
 /// </summary>
 /// <param name="connection">The zone connection to unregister.</param>
-#ifdef RA2_NON_MATCHING // not exact: 834 bytes differ (adopted text)
 void MapClass::Unregister_Subzone_Connection(ZoneConnectionClass * connection)
 {
 	Cell from = connection->From;
@@ -11925,64 +11924,50 @@ void MapClass::Unregister_Subzone_Connection(ZoneConnectionClass * connection)
 	Cell to_adj2 = none;
 
 	if (from_cptr->Is_Tile_Bridge() || from_cptr->Is_Tile_Train_Bridge()) {
-		bool is_bridge = from_cptr->Is_Tile_Bridge();
-		int tile = from_cptr->ITType;
-		int bridgeset = is_bridge ? IsometricTileTypeClass::BridgeSet : IsometricTileTypeClass::TrainBridgeSet;
-		FacingType facing = BridgeSideFacings[tile - bridgeset];
+		int faceindex;
+		if (from_cptr->Is_Tile_Bridge()) {
+			faceindex = from_cptr->ITType - IsometricTileTypeClass::BridgeSet;
+		} else {
+			faceindex = from_cptr->ITType - IsometricTileTypeClass::TrainBridgeSet;
+		}
+		FacingType facing = BridgeSideFacings[faceindex];
 		from_adj1 = Adjacent_Cell(from, facing);
 		from_adj2 = Adjacent_Cell(from, Facing_Sub(facing, FACING_180));
 		to_adj1 = Adjacent_Cell(to, facing);
 		to_adj2 = Adjacent_Cell(to, Facing_Sub(facing, FACING_180));
 	}
 
+	int sidx1;
+	int sidx2;
 	for (int i = 0; i < ARRAY_SIZE(SubzoneTracking); i++) {
 		{
-			int sidx1 = CellSubzones[Get_Cell_Subzone_Index(from)].SubzoneID[i];
-			int sidx2 = CellSubzones[Get_Cell_Subzone_Index(to)].SubzoneID[i];
+			sidx1 = Subzone_Of(this, from)->SubzoneID[i];
+			sidx2 = Subzone_Of(this, to)->SubzoneID[i];
 
-			SubzoneConnectionStruct conn1;
-			conn1.SubzoneID = sidx2;
-			conn1.IsCrossBlock = false;
-			SubzoneTracking[i][sidx1].Connections.Delete(conn1);
+			SubzoneTracking[i][sidx1].Connections.Delete(SubzoneConnectionStruct(sidx2));
 
-			SubzoneConnectionStruct conn2;
-			conn2.SubzoneID = sidx1;
-			conn2.IsCrossBlock = false;
-			SubzoneTracking[i][sidx2].Connections.Delete(conn2);
+			SubzoneTracking[i][sidx2].Connections.Delete(SubzoneConnectionStruct(sidx1));
 		}
 
 		{
-			int sidx1 = CellSubzones[Get_Cell_Subzone_Index(from_adj1)].SubzoneID[i];
-			int sidx2 = CellSubzones[Get_Cell_Subzone_Index(to_adj1)].SubzoneID[i];
+			sidx1 = Subzone_Of(this, from_adj1)->SubzoneID[i];
+			sidx2 = Subzone_Of(this, to_adj1)->SubzoneID[i];
 
-			SubzoneConnectionStruct conn1;
-			conn1.SubzoneID = sidx2;
-			conn1.IsCrossBlock = false;
-			SubzoneTracking[i][sidx1].Connections.Delete(conn1);
+			SubzoneTracking[i][sidx1].Connections.Delete(SubzoneConnectionStruct(sidx2));
 
-			SubzoneConnectionStruct conn2;
-			conn2.SubzoneID = sidx1;
-			conn2.IsCrossBlock = false;
-			SubzoneTracking[i][sidx2].Connections.Delete(conn2);
+			SubzoneTracking[i][sidx2].Connections.Delete(SubzoneConnectionStruct(sidx1));
 		}
 
 		{
-			int sidx1 = CellSubzones[from_adj2.X + from_adj2.Y * (PlayRect.Width + PlayRect.Height + 1)].SubzoneID[i];
-			int sidx2 = CellSubzones[to_adj2.X + to_adj2.Y * (PlayRect.Width + PlayRect.Height + 1)].SubzoneID[i];
+			sidx1 = Subzone_Of(this, from_adj2)->SubzoneID[i];
+			sidx2 = Subzone_Of(this, to_adj2)->SubzoneID[i];
 
-			SubzoneConnectionStruct conn1;
-			conn1.SubzoneID = sidx2;
-			conn1.IsCrossBlock = false;
-			SubzoneTracking[i][sidx1].Connections.Delete(conn1);
+			SubzoneTracking[i][sidx1].Connections.Delete(SubzoneConnectionStruct(sidx2));
 
-			SubzoneConnectionStruct conn2;
-			conn2.SubzoneID = sidx1;
-			conn2.IsCrossBlock = false;
-			SubzoneTracking[i][sidx2].Connections.Delete(conn2);
+			SubzoneTracking[i][sidx2].Connections.Delete(SubzoneConnectionStruct(sidx1));
 		}
 	}
 }
-#endif
 
 
 /// <summary>
@@ -11990,7 +11975,6 @@ void MapClass::Unregister_Subzone_Connection(ZoneConnectionClass * connection)
 /// Adds both directions of the main endpoint pair and the two flanking bridge-adjacent pairs.
 /// </summary>
 /// <param name="connection">The zone connection to register.</param>
-#ifdef RA2_NON_MATCHING // not exact: 984 bytes differ (adopted text)
 void MapClass::Register_Subzone_Connection(ZoneConnectionClass * connection)
 {
 	Cell from = connection->From;
@@ -12003,64 +11987,50 @@ void MapClass::Register_Subzone_Connection(ZoneConnectionClass * connection)
 	Cell to_adj2 = CELL_NONE;
 
 	if (from_cptr->Is_Tile_Bridge() || from_cptr->Is_Tile_Train_Bridge()) {
-		bool is_bridge = from_cptr->Is_Tile_Bridge();
-		int tile = from_cptr->ITType;
-		int bridgeset = is_bridge ? IsometricTileTypeClass::BridgeSet : IsometricTileTypeClass::TrainBridgeSet;
-		FacingType facing = BridgeSideFacings[tile - bridgeset];
+		int faceindex;
+		if (from_cptr->Is_Tile_Bridge()) {
+			faceindex = from_cptr->ITType - IsometricTileTypeClass::BridgeSet;
+		} else {
+			faceindex = from_cptr->ITType - IsometricTileTypeClass::TrainBridgeSet;
+		}
+		FacingType facing = BridgeSideFacings[faceindex];
 		from_adj1 = Adjacent_Cell(from, facing);
 		from_adj2 = Adjacent_Cell(from, Facing_Sub(facing, FACING_180));
 		to_adj1 = Adjacent_Cell(to, facing);
 		to_adj2 = Adjacent_Cell(to, Facing_Sub(facing, FACING_180));
 	}
 
+	int sidx1;
+	int sidx2;
 	for (int i = 0; i < ARRAY_SIZE(SubzoneTracking); i++) {
 		{
-			int sidx1 = CellSubzones[Get_Cell_Subzone_Index(from)].SubzoneID[i];
-			int sidx2 = CellSubzones[Get_Cell_Subzone_Index(to)].SubzoneID[i];
+			sidx1 = Subzone_Of(this, from)->SubzoneID[i];
+			sidx2 = Subzone_Of(this, to)->SubzoneID[i];
 
-			SubzoneConnectionStruct conn1;
-			conn1.SubzoneID = sidx2;
-			conn1.IsCrossBlock = false;
-			SubzoneTracking[i][sidx1].Connections.Add(conn1);
+			SubzoneTracking[i][sidx1].Connections.Add(SubzoneConnectionStruct(sidx2));
 
-			SubzoneConnectionStruct conn2;
-			conn2.SubzoneID = sidx1;
-			conn2.IsCrossBlock = false;
-			SubzoneTracking[i][sidx2].Connections.Add(conn2);
+			SubzoneTracking[i][sidx2].Connections.Add(SubzoneConnectionStruct(sidx1));
 		}
 
 		{
-			int sidx1 = CellSubzones[Get_Cell_Subzone_Index(from_adj1)].SubzoneID[i];
-			int sidx2 = CellSubzones[Get_Cell_Subzone_Index(to_adj1)].SubzoneID[i];
+			sidx1 = Subzone_Of(this, from_adj1)->SubzoneID[i];
+			sidx2 = Subzone_Of(this, to_adj1)->SubzoneID[i];
 
-			SubzoneConnectionStruct conn1;
-			conn1.SubzoneID = sidx2;
-			conn1.IsCrossBlock = false;
-			SubzoneTracking[i][sidx1].Connections.Add(conn1);
+			SubzoneTracking[i][sidx1].Connections.Add(SubzoneConnectionStruct(sidx2));
 
-			SubzoneConnectionStruct conn2;
-			conn2.SubzoneID = sidx1;
-			conn2.IsCrossBlock = false;
-			SubzoneTracking[i][sidx2].Connections.Add(conn2);
+			SubzoneTracking[i][sidx2].Connections.Add(SubzoneConnectionStruct(sidx1));
 		}
 
 		{
-			int sidx1 = CellSubzones[Get_Cell_Subzone_Index(from_adj2)].SubzoneID[i];
-			int sidx2 = CellSubzones[to_adj2.X + to_adj2.Y * (PlayRect.Height + PlayRect.Width + 1)].SubzoneID[i];
+			sidx1 = Subzone_Of(this, from_adj2)->SubzoneID[i];
+			sidx2 = Subzone_Of(this, to_adj2)->SubzoneID[i];
 
-			SubzoneConnectionStruct conn1;
-			conn1.SubzoneID = sidx2;
-			conn1.IsCrossBlock = false;
-			SubzoneTracking[i][sidx1].Connections.Add(conn1);
+			SubzoneTracking[i][sidx1].Connections.Add(SubzoneConnectionStruct(sidx2));
 
-			SubzoneConnectionStruct conn2;
-			conn2.SubzoneID = sidx1;
-			conn2.IsCrossBlock = false;
-			SubzoneTracking[i][sidx2].Connections.Add(conn2);
+			SubzoneTracking[i][sidx2].Connections.Add(SubzoneConnectionStruct(sidx1));
 		}
 	}
 }
-#endif
 
 
 /// <summary>
