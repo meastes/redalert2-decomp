@@ -96,11 +96,10 @@
 #include "tracker.h"
 
 #include "bench.hh"
+#include "fpscounter.h"
+#include "detail.h"
+#include "palette.h"
 
-DynamicVectorClass<ColorScheme *> * __fastcall Generate_Palette(char const * name); // RA2: 0x00603380 (YR ColorScheme::GeneratePalette): the schemes built from the palette file of that name
-namespace FPSCounter { extern unsigned CurrentFrameRate; } // RA2: as in combat.cpp
-namespace Detail { unsigned GetMinFrameRate(void); } // RA2: as above
-bool __fastcall Psychic_Detector_Covers_Cell(HouseClass const * house, CellClass const * cell); // RA2: 0x00438A60 (meastes Building_Player_Detector_Covers_Cell): false for the player's allies, else whether one of the player's powered psychic detectors reaches the cell
 
 
 /***********************************************************************************************
@@ -759,289 +758,171 @@ BounceResultType AnimClass::Bounce_AI(void)
  * HISTORY:                                                                                    *
  *   05/31/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 367 bytes differ (adopted text)
 void AnimClass::AI(void)
 {
-	if (!IsInert && Class->StartSound != VOC_NONE) { // RA2: a non-inert type with a start sound keeps that sound playing at its center
-		VocClass::UpdateAt(Center_Coord(), &StartSoundAudioController);
-	}
-
-	if (Class->IsFlamingGuy) {
-		Flaming_Guy_AI();
-		BASECLASS::AI();
-	}
-
-	if (Class->PsiWarning) { // RA2: a psychic warning animation is visible only where an enemy psychic detector of the player covers its cell
-		CellClass * cell = &Map[Center_Coord()];
-		HouseClass * house = Owner;
-		bool covered = Psychic_Detector_Covers_Cell(house, cell);
-		IsInvisible = !covered;
-	}
-
-	if (Class == Rule->Behind) { // RA2: the Behind animation is shown only with the show hidden option
-		if (!Options.IsShowHidden) {
-			IsInvisible = true;
-		} else {
-			IsInvisible = false;
-		}
-	}
-
-	if (Class->HideIfNoOre) { // RA2: a type flagged HideIfNoOre is invisible over a cell without ore
-		CellClass * cell = Get_Cell_Ptr();
-		if (cell == NULL || !cell->Tiberium_Value()) {
-			IsInvisible = true;
-		} else {
-			IsInvisible = false;
-		}
-	}
-
-	if (Unpaused && PausedAnimFrame == Fetch_Stage()) { // RA2: the unpause request ends when the animation reaches the recorded frame
-		Unpaused = false;
-	}
-
-	if (IsBouncing) {
-		BounceResultType bounce_result = Bounce_AI();
-		if (bounce_result == BOUNCE_SETTLED || bounce_result == BOUNCE_IMPACT) {
-			bool water = Map[(Coord const &)PositionCoord].Land_Type() == LAND_WATER;
-			bool bridge = PositionCoord.Z >= Map.Get_Height_GL(PositionCoord) + BRIDGE_LEPTON_HEIGHT;
-
-			if (water && !bridge) {
-				if (Class->IsMeteor) {
-					new AnimClass(Rule->SplashList[Rule->SplashList.Count()-1], PositionCoord + Coord(0, 0, 3));
-				} else {
-					new AnimClass(Rule->Wake, PositionCoord);
-					new AnimClass(Rule->SplashList[0], PositionCoord + Coord(0, 0, 3));
-				}
-			} else {
-				if (Class->ExpireAnim != NULL) {
-					Vector3 bouncecoord = Bounce.MyCoord;
-					new AnimClass(Class->ExpireAnim, Coord(bouncecoord.X, bouncecoord.Y, bouncecoord.Z), 0, 1, ShapeFlags_Type(SHAPE_CENTER|SHAPE_WIN_REL|SHAPE_ZGRAD), -30);
-					Explosion_Damage(Bounce.Get_Bounce_Coord(), Class->Damage, NULL, Class->Warhead);
-					Combat_Lighting(Bounce.Get_Bounce_Coord(), Class->Damage, Class->Warhead, 0, 0); // RA2: the five argument form
-				}
-			} // RA2: no ExpireSound (not in RA2's layout)
-
-			if (!water || bridge) {
-				Coord coord = Bounce.Get_Bounce_Coord();
-				if (Class->Spawns != NULL && Class->SpawnCount > 0) {
-					int count = Random_Pick(0, Class->SpawnCount) + Random_Pick(0, Class->SpawnCount);
-					for (int i = 0; i < count; i++) {
-						new AnimClass(Class->Spawns, coord);
-					}
-				}
-
-
-				Rect updaterect(0, 0, 0, 0); // RA2: no CraterLevel (not in RA2's layout)
-				if (Class->IsTiberium && !bridge) {
-					for (int x = -Class->TiberiumSpreadRadius; x <= Class->TiberiumSpreadRadius; x++) {
-						for (int y = -Class->TiberiumSpreadRadius; y <= Class->TiberiumSpreadRadius; y++) {
-							double sq = (double)x * x + (double)y * y; // RA2: the squared distance is kept in a local
-							int distance = (int)fastmath::sqrt(sq);
-							if (distance <= Class->TiberiumSpreadRadius) {
-								CellClass * cellptr = &Map[Cell(coord) + AdjacentCell[x & 7]]; // RA2: the neighbor is looked up in the facing table by the x offset (for every y)
-								if (cellptr->Can_Tiberium_Germinate(NULL) && Class->TiberiumSpawnType != NULL) {
-									new OverlayClass(OverlayTypes[Class->TiberiumSpawnType->HeapID + Random_Pick(0, 3)], cellptr->Fetch_CellID());
-									cellptr->OverlayData = Random_Pick(0, 2);
-									Rect overlayrect = cellptr->Overlay_Render_Rect();
-									overlayrect.Y -= TacticalRect.Y;
-									updaterect = Union(updaterect, overlayrect);
-								}
-							}
-						}
-					}
-					TacticalMap->Register_Dirty_Area(updaterect);
-				}
-			}
-
-			Delete_Me();
-			return;
-		}
-	}
-
-	if (IsActive && !IsToDelete) {
-		if (Class->TrailerAnim != NULL && (Class->TrailerSeperation == 1 || (Frame % Class->TrailerSeperation == 0))) {
-			new AnimClass(Class->TrailerAnim, Center_Coord(), 1);
-		}
-	}
-
-	/*
-	**	Special case check to make sure that building on top of a smoke marker
-	**	causes the smoke marker to vanish.
-	*/
-	if (Class == Rule->FlareAnim && Map[Center_Coord()].Cell_Building()) {
-		IsToDelete = true;
-	}
-
-	/*
-	**	Delete this animation and bail early if the animation is flagged to be deleted
-	**	immediately.
-	*/
-	if (IsToDelete) {
-		Delete_Me();
-		return;
-	}
-
-	/*
-	**	If this is a brand new animation, then don't process it the first logic pass
-	**	since it might end up skipping the first animation frame before it has had a
-	**	chance to draw it.
-	*/
-	if (IsBrandNew) {
-		IsBrandNew = false;
-		return;
-	}
-
-	if (Delay) {
-		Delay--;
-		if (!Delay) {
-			Start();
-		}
-	} else if (IsActive) {
-		if (Class->IsVeins) {
-			Vein_Attack_AI();
-		}
-
-		if (Class->IsAnimatedTiberium) {
-			OverlayType overlay = Map[Center_Coord() - Coord(CELL_LEPTON * 1.5, CELL_LEPTON * 1.5, 0)].Overlay;
-			if (overlay == OVERLAY_NONE || OverlayTypes[overlay]->CellAnim != Class) {
-				IsToDelete = true;
-			}
-		}
-
-		if (Class->Stages == -1) {
-			Class->Stages = ((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
-			if (Class->Shadow) { // RA2: a type with a shadow keeps only the first half of the frames for the shape
-				Class->Stages /= 2;
-			}
-		}
-		if (Class->LoopEnd == -1) {
-			Class->LoopEnd = Class->Stages;
-		}
-
-		/*
-		**	This is necessary because there is no recording of animations on the map
-		**	and thus the animation cannot be intelligently flagged for redraw. Most
-		**	animations move fast enough that they would need to be redrawn every
-		**	game frame anyway so this isn't TOO bad.
-		*/
-		Mark(MARK_CHANGE);
-
-		if (!IsDisabled && !Paused && StageClass::Graphic_Logic()) { // RA2: a paused animation does not advance
-			int stage = Fetch_Stage();
-
-			/*
-			**	If this animation is attached to another object and it is a
-			**	damaging kind of animation, then do the damage to the other
-			**	object.
-			*/
-			if (Class->Damage > 0 && !IsBouncing) {
-				if (Is_Target_Terrain(xObject)) {
-					Accum += Class->Damage * 5;
-				} else {
-					Accum += Class->Damage;
-				}
-
-				if (Accum >= 1 && !IsInert) {
-
-					/*
-					**	Administer the damage. If the object was destroyed by this anim,
-					**	then the attached damaging anim is also destroyed.
-					*/
-					int damage = Accum;
-					Accum -= damage;
-					if (strcmp(Class->IniName, "INVISO") == 0) {
-						Explosion_Damage(Center_Coord(), damage, NULL, Rule->C4Warhead);
-					} else {
-						Explosion_Damage(Center_Coord(), damage, NULL, Rule->FlameDamage2);
-					}
-					if (!IsActive) {
-						return;
-					}
-				}
-			}
-
-			/*
-			**	During the biggest stage (covers the most ground), perform any ground altering
-			**	action required. This masks craters and scorch marks, so that they appear
-			**	naturally rather than "popping" into existence while in plain sight.
-			*/
-			if (Class->Biggest && Class->Start+stage == Class->Biggest && !IsBouncing) {
-				Middle();
-			}
-
-			if (Class->IsPingPong) {
-				if ((Loops <= 1 && (stage >= Class->Stages || stage == 0)) || (Loops > 1 && (stage >= Class->LoopEnd-Class->Start || stage == Class->Start))) {
-					Set_Step(-Fetch_Step());
-					return;
-				}
-			}
-
-			/*
-			**	Check to see if the last frame has been displayed. If so, then the
-			**	animation either ends or loops.
-			*/
-			if ((Loops <= 1 && stage >= Class->Stages) || (Loops > 1 && stage >= Class->LoopEnd-Class->Start) || (Class->Shadow && stage >= Class->LoopEnd-Class->Start) || (Class->IsReverse && stage <= Class->Start)) { // RA2: a type with a shadow also ends at its loop end
-
-				/*
-				**	Determine if this animation should loop another time. If so, then start the loop
-				**	but if not, then proceed into the animation termination handler.
-				*/
-				if (Loops && Loops != UCHAR_MAX) Loops--;
-				if (Loops) {
-					if (Class->IsReverse) {
-						Set_Stage(Class->LoopEnd);
-					} else {
-						Set_Stage(Class->LoopStart-Class->Start);
-					}
-					if (Class->RandomLoopDelayMin != 0 || Class->RandomLoopDelayMax != 0) {
-						Delay = Scen->RandomNumber(Class->RandomLoopDelayMin, Class->RandomLoopDelayMax); // RA2: drawn from the scenario's random number generator
-					}
-				} else {
-
-					/*
-					**	The animation should end now, but first check to see if
-					**	it needs to chain into another animation. If so, then the
-					**	animation isn't technically over. It metamorphoses into the
-					**	new form.
-					*/
-					if (Class->ChainTo != NULL) {
-
-						Class = (AnimTypeClass *)Class->ChainTo;
-
-						if (Class->Stages == -1) {
-							Class->Stages = ((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
-							if (Class->Shadow) { // RA2: as above
-								Class->Stages /= 2;
-							}
-						}
-						if (Class->LoopEnd == -1) {
-							Class->LoopEnd = Class->Stages;
-						}
-
-						IsToDelete = false;
-						Loops = Class->Loops;
-						Accum = 0;
-						int delay = Class->Delay;
-						if (Class->RandomRateMin != 0 || Class->RandomRateMax != 0) {
-							delay = Scen->RandomNumber(Class->RandomRateMin, Class->RandomRateMax); // RA2: as above
-						}
-						if (Class->IsNormalized) {
-							Set_Rate(Options.Normalize_Delay(delay));
-						} else {
-							Set_Rate(delay);
-						}
-						Set_Stage(Class->Start);
-						Start();
-					} else {
-						TimeToDie = true; // RA2: the animation records that it ran its course
-						Delete_Me();
-					}
-				}
-			}
-		}
-	}
+    if (!IsInert && Class->StartSound!=-1)
+        VocClass::UpdateAt(Center_Coord(),&StartSoundAudioController);
+    if (Class->IsFlamingGuy) {
+        Flaming_Guy_AI();
+        ObjectClass::AI();
+    }
+    if (Class->PsiWarning) {
+        CellClass *cell=&Map[Center_Coord()];
+        HouseClass *house=Owner;
+        bool covered=Psychic_Detector_Covers_Cell(house,cell);
+        IsInvisible=!covered;
+    }
+    if (Class==Rule->Behind) {
+        if (!Options.IsShowHidden) IsInvisible=true;
+        else IsInvisible=false;
+    }
+    if (Class->HideIfNoOre) {
+        AbstractClass *object=Get_Cell_Ptr();
+        CellClass *cell=(CellClass *)object;
+        if (!cell || !cell->Tiberium_Value()) IsInvisible=true;
+        else IsInvisible=false;
+    }
+    if (Unpaused && PausedAnimFrame==Fetch_Stage()) Unpaused=false;
+    if (IsBouncing) {
+        int result=Bounce_AI();
+        if (result==2 || result==1) {
+            CellClass &cell=Map[Get_Coord()];
+            int land=cell.Land_Type();
+            bool water=land==LAND_WATER;
+            int z=Get_Coord().Z;
+            int height=Map.Get_Height_GL(Get_Coord())+BRIDGE_LEPTON_HEIGHT;
+            bool bridge=z>=height;
+            if (water && !bridge) {
+                if (Class->IsMeteor) {
+                    new AnimClass(Rule->SplashList[Rule->SplashList.Count()-1],Get_Coord()+Coord(0,0,3),0,1,ShapeFlags_Type(0x600),0);
+                } else {
+                    new AnimClass(Rule->Wake,Get_Coord(),0,1,ShapeFlags_Type(0x600),0);
+                    new AnimClass(Rule->SplashList[0],Get_Coord()+Coord(0,0,3),0,1,ShapeFlags_Type(0x600),0);
+                }
+            } else {
+                if (Class->ExpireAnim) {
+                    Vector3 position=Bounce.MyCoord;
+                    new AnimClass(Class->ExpireAnim,Coord((int)position.X,(int)position.Y,(int)position.Z),0,1,ShapeFlags_Type(0x2600),-30);
+                    Explosion_Damage(Bounce.Get_Bounce_Coord(),(int)Class->Damage,0,Class->Warhead,1);
+                    Combat_Lighting(Bounce.Get_Bounce_Coord(),(int)Class->Damage,Class->Warhead,0,0);
+                }
+            }
+            if (!water || bridge) {
+                Coord coord=Bounce.Get_Bounce_Coord();
+                if (Class->Spawns && Class->SpawnCount>0) {
+                    int first=Random_Pick(0,Class->SpawnCount);
+                    int count=first+Random_Pick(0,Class->SpawnCount);
+                    for (int i=0;i<count;i++)
+                        new AnimClass(Class->Spawns,coord,0,1,ShapeFlags_Type(0x600),0);
+                }
+                Rect update(0,0,0,0);
+                if (Class->IsTiberium && !bridge) {
+                    for (int x=-Class->TiberiumSpreadRadius;x<=Class->TiberiumSpreadRadius;x++) {
+                        for (int y=-Class->TiberiumSpreadRadius;y<=Class->TiberiumSpreadRadius;y++) {
+                            double sq=(double)x*x+(double)y*y;
+                            int distance=(int)fastmath::sqrt(sq);
+                            if (distance<=Class->TiberiumSpreadRadius) {
+                                // Original uses x's facing table slot for every y iteration.
+                                CellClass *cell=&Map[Cell(AdjacentCell[x&7]+Cell(coord))];
+                                bool germinate=cell->Can_Tiberium_Germinate(0);
+                                if (germinate && Class->TiberiumSpawnType) {
+                                    new OverlayClass(OverlayTypes[Class->TiberiumSpawnType->HeapID+Random_Pick(0,3)],cell->Fetch_CellID(),HOUSE_NONE);
+                                    unsigned char data=(unsigned char)Random_Pick(0,2);
+                                    cell->OverlayData=data;
+                                    Rect overlay=cell->Overlay_Render_Rect();
+                                    overlay.Y-=TacticalRect.Y;
+                                    update=Union(update,overlay);
+                                }
+                            }
+                        }
+                    }
+                    TacticalMap->Register_Dirty_Area(update,false);
+                }
+            }
+            Delete_Me();
+            return;
+        }
+    }
+    if (IsActive && !IsToDelete) {
+        if (Class->TrailerAnim && (Class->TrailerSeperation==1 || Frame%Class->TrailerSeperation==0))
+            new AnimClass(Class->TrailerAnim,Center_Coord(),1,1,ShapeFlags_Type(0x600),0);
+    }
+    if (Class==Rule->FlareAnim && Map[Center_Coord()].Cell_Building()) IsToDelete=true;
+    if (IsToDelete) { Delete_Me(); return; }
+    if (IsBrandNew) { IsBrandNew=false; return; }
+    if (Delay) {
+        --Delay;
+        if (!Delay) Start();
+    } else if (IsActive) {
+        if (Class->IsVeins) Vein_Attack_AI();
+        if (Class->IsAnimatedTiberium) {
+            int overlay=Map[Center_Coord()-Coord(384,384,0)].Overlay;
+            if (overlay==-1 || OverlayTypes[(int)overlay]->CellAnim!=Class) IsToDelete=true;
+        }
+        if (Class->Stages==-1) {
+            Class->Stages=((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
+            if (Class->Shadow) Class->Stages/=2;
+        }
+        if (Class->LoopEnd==-1) Class->LoopEnd=Class->Stages;
+        Mark(MARK_CHANGE);
+        if (!IsDisabled && !Paused && StageClass::Graphic_Logic()) {
+            int stage=Fetch_Stage();
+            if (Class->Damage>0.0 && !IsBouncing) {
+                if (xObject && xObject->Fetch_RTTI()==36) Accum+=Class->Damage*5.0;
+                else Accum+=Class->Damage;
+                if (Accum>=1.0 && !IsInert) {
+                    int damage=(int)Accum;
+                    Accum-=damage;
+                    if (strcmp(Class->IniName,"INVISO")==0)
+                        Explosion_Damage(Center_Coord(),damage,0,Rule->C4Warhead,1);
+                    else Explosion_Damage(Center_Coord(),damage,0,Rule->FlameDamage2,1);
+                    if (!IsActive) return;
+                }
+            }
+            if (Class->Biggest && Class->Start+stage==Class->Biggest && !IsBouncing)
+                Middle();
+            if (Class->IsPingPong) {
+                if ((Loops<=1 && (stage>=Class->Stages || stage==0)) ||
+                    (Loops>1 && (stage>=Class->LoopEnd-Class->Start || stage==Class->Start))) {
+                    Set_Step(-Fetch_Step());
+                    return;
+                }
+            }
+            if ((Loops<=1 && stage>=Class->Stages) || (Loops>1 && stage>=Class->LoopEnd-Class->Start)
+                || (Class->Shadow && stage>=Class->LoopEnd-Class->Start) || (Class->IsReverse && stage<=Class->Start)) {
+                if (Loops && Loops!=255) --Loops;
+                if (Loops) {
+                    if (Class->IsReverse) Set_Stage(Class->LoopEnd);
+                    else Set_Stage(Class->LoopStart-Class->Start);
+                    if (Class->RandomLoopDelayMin || Class->RandomLoopDelayMax)
+                        Delay=Random_Pick(Class->RandomLoopDelayMin,Class->RandomLoopDelayMax);
+                } else {
+                    if (Class->ChainTo) {
+                        Class=(AnimTypeClass *)Class->ChainTo;
+                        if (Class->Stages==-1) {
+                            Class->Stages=((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
+                            if (Class->Shadow) Class->Stages/=2;
+                        }
+                        if (Class->LoopEnd==-1) Class->LoopEnd=Class->Stages;
+                        IsToDelete=false;
+                        Loops=(unsigned char)Class->Loops;
+                        Accum=0.0;
+                        int delay=Class->Delay;
+                        if (Class->RandomRateMin || Class->RandomRateMax)
+                            delay=Random_Pick(Class->RandomRateMin,Class->RandomRateMax);
+                        if (Class->IsNormalized) StageClass::Set_Rate(Options.Normalize_Delay(delay));
+                        else StageClass::Set_Rate(delay);
+                        Set_Stage(Class->Start);
+                        Start();
+                    } else {
+                        TimeToDie=true;
+                        Delete_Me();
+                    }
+                }
+            }
+        }
+    }
 }
-#endif
 
 
 

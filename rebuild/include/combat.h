@@ -49,3 +49,7 @@ bool Is_Projectile_Trajectory_Valid(int speed, int distance, int height, double 
 MPHType Calculate_Projectile_Speed(int range, double gravity);
 int Get_Explosion_Z(Coord coord);
 double Get_Floater_Gravity(void);
+
+class HouseClass;
+class CellClass;
+bool __fastcall Psychic_Detector_Covers_Cell(HouseClass const * house, CellClass const * cell);
