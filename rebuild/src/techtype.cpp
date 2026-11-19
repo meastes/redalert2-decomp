@@ -28,6 +28,9 @@
 #include "bullettype.h"
 #include "cell.h"
 #include "combat.h"
+#include "conquer.h"
+#include "debug.h"
+#include "palette.h"
 #include "findmake.h"
 #include "globals.h"
 #include "ilocos.h"
@@ -48,12 +51,8 @@
 #include <new.h>
 
 
-int Palette_Scheme_Count(void); // RA2: 0x00603D50, how many palettes have a scheme list (meastes' Unknown_00603D50; name chosen from what it does)
-void __cdecl DebugString(char const * fmt, ...); // RA2: 0x004068F0 (declared the same way in audevent.cpp)
-void Emergency_Exit(void); // RA2: 0x00691320 (as in conquer.h)
 
 
-DynamicVectorClass<ColorScheme *> * __fastcall Generate_Palette(char const * name); // RA2: 0x00603380, the schemes built from the palette file of that name (declared the same way in anim.cpp)
 
 
 
@@ -1006,7 +1005,7 @@ bool TechnoTypeClass::Read_INI(CCINIClass const & ini) // RA2: RA2's rules and a
 		}
 
 		char fullname[512]; // RA2: as above
-		_makepath(fullname, 0, 0, Graphic_Name(), ".SHP"); // RA2: as above
+		_makepath(fullname, 0, 0, GraphicName, ".SHP"); // RA2: as above
 		if (ImageAllocated && ImageData != 0) { // RA2: as above
 			delete (char *)ImageData; // RA2: as above
 			ImageData = 0; // RA2: as above
@@ -1014,22 +1013,22 @@ bool TechnoTypeClass::Read_INI(CCINIClass const & ini) // RA2: RA2's rules and a
 		}
 		ImageData = (void *)MixFileClass::Retrieve(fullname); // RA2: as above
 
-		ArtINI.Get_String(Graphic_Name(), "Palette", "", PaletteFile, sizeof(PaletteFile)); // RA2: as above
+		ArtINI.Get_String(GraphicName, "Palette", "", PaletteFile, sizeof(PaletteFile)); // RA2: as above
 		Load_Palette(); // RA2: Load_Palette 0x006DF620 builds the schemes of Palette= (outside this module)
 		if (Palette_Scheme_Count() > 1) { // RA2: 0x00603D50 counts the palettes that have a scheme list
 			DebugString("You have violated the limit of having only one extra building palette.\n"); // RA2: the exe aborts when more than one extra building palette is loaded
 			Emergency_Exit(); // RA2: as above
 		}
-		TurretOffset = ArtINI.Get_Int(Graphic_Name(), "TurretOffset", TurretOffset); // RA2: as above
-		Rotation = ArtINI.Get_Int(Graphic_Name(), "RotCount", Rotation); // RA2: as above
-		IsRemappable = ArtINI.Get_Bool(Graphic_Name(), "Remapable", IsRemappable); // RA2: as above
-		Normalized = ArtINI.Get_Bool(Graphic_Name(), "Normalized", Normalized); // RA2: as above
-		IsVisibleLoad = ArtINI.Get_Bool(Graphic_Name(), "VisibleLoad", IsVisibleLoad); // RA2: as above
-		ShadowIndex = ArtINI.Get_Int(Graphic_Name(), "ShadowIndex", ShadowIndex); // RA2: as above
-		DisableVoxelCache = ArtINI.Get_Bool(Graphic_Name(), "DisableVoxelCache", DisableVoxelCache); // RA2: as above
-		DisableShadowCache = ArtINI.Get_Bool(Graphic_Name(), "DisableShadowCache", DisableShadowCache); // RA2: as above
+		TurretOffset = ArtINI.Get_Int(GraphicName, "TurretOffset", TurretOffset); // RA2: as above
+		Rotation = ArtINI.Get_Int(GraphicName, "RotCount", Rotation); // RA2: as above
+		IsRemappable = ArtINI.Get_Bool(GraphicName, "Remapable", IsRemappable); // RA2: as above
+		Normalized = ArtINI.Get_Bool(GraphicName, "Normalized", Normalized); // RA2: as above
+		IsVisibleLoad = ArtINI.Get_Bool(GraphicName, "VisibleLoad", IsVisibleLoad); // RA2: as above
+		ShadowIndex = ArtINI.Get_Int(GraphicName, "ShadowIndex", ShadowIndex); // RA2: as above
+		DisableVoxelCache = ArtINI.Get_Bool(GraphicName, "DisableVoxelCache", DisableVoxelCache); // RA2: as above
+		DisableShadowCache = ArtINI.Get_Bool(GraphicName, "DisableShadowCache", DisableShadowCache); // RA2: as above
 		char cameo[32]; // RA2: as above
-		ArtINI.Get_String(Graphic_Name(), "Cameo", "", cameo, sizeof(CameoFilename)); // RA2: as above
+		ArtINI.Get_String(GraphicName, "Cameo", "", cameo, sizeof(CameoFilename)); // RA2: as above
 		if (strlen(cameo) != 0) { // RA2: as above
 			strcpy(CameoFilename, cameo); // RA2: as above
 			_makepath(fullname, 0, 0, CameoFilename, ".SHP"); // RA2: as above
@@ -1040,7 +1039,7 @@ bool TechnoTypeClass::Read_INI(CCINIClass const & ini) // RA2: RA2's rules and a
 		if (CameoData == 0) { // RA2: as above
 			CameoData = (void *)MixFileClass::Retrieve("XXICON.SHP"); // RA2: as above
 		}
-		ArtINI.Get_String(Graphic_Name(), "AltCameo", "", cameo, sizeof(AltCameoFilename)); // RA2: the alternate cameo, read the same way as Cameo
+		ArtINI.Get_String(GraphicName, "AltCameo", "", cameo, sizeof(AltCameoFilename)); // RA2: the alternate cameo, read the same way as Cameo
 		if (strlen(cameo) != 0) { // RA2: as above
 			strcpy(AltCameoFilename, cameo); // RA2: as above
 			_makepath(fullname, 0, 0, AltCameoFilename, ".SHP"); // RA2: as above
@@ -1055,39 +1054,39 @@ bool TechnoTypeClass::Read_INI(CCINIClass const & ini) // RA2: RA2's rules and a
 				char entry[128]; // RA2: as above
 				sprintf(weapon, "Weapon%d", index + 1); // RA2: as above
 				sprintf(entry, "%sFLH", weapon); // RA2: as above
-				Weapons[index].FireFLH = ArtINI.Get_Point(Graphic_Name(), entry, Weapons[index].FireFLH); // RA2: as above
+				Weapons[index].FireFLH = ArtINI.Get_Point(GraphicName, entry, Weapons[index].FireFLH); // RA2: as above
 				sprintf(entry, "%sBarrelLength", weapon); // RA2: as above
-				Weapons[index].BarrelLength = ArtINI.Get_Int(Graphic_Name(), entry, Weapons[index].BarrelLength); // RA2: as above
+				Weapons[index].BarrelLength = ArtINI.Get_Int(GraphicName, entry, Weapons[index].BarrelLength); // RA2: as above
 				sprintf(entry, "%sBarrelThickness", weapon); // RA2: as above
-				Weapons[index].BarrelThickness = ArtINI.Get_Int(Graphic_Name(), entry, Weapons[index].BarrelThickness); // RA2: as above
+				Weapons[index].BarrelThickness = ArtINI.Get_Int(GraphicName, entry, Weapons[index].BarrelThickness); // RA2: as above
 				sprintf(entry, "%sTurretLocked", weapon); // RA2: as above
-				Weapons[index].TurretLocked = ArtINI.Get_Bool(Graphic_Name(), entry, Weapons[index].TurretLocked); // RA2: as above
+				Weapons[index].TurretLocked = ArtINI.Get_Bool(GraphicName, entry, Weapons[index].TurretLocked); // RA2: as above
 
 				sprintf(weapon, "EliteWeapon%d", index + 1); // RA2: as above
 				sprintf(entry, "%sFLH", weapon); // RA2: as above
-				EliteWeapons[index].FireFLH = ArtINI.Get_Point(Graphic_Name(), entry, Weapons[index].FireFLH); // RA2: as above
+				EliteWeapons[index].FireFLH = ArtINI.Get_Point(GraphicName, entry, Weapons[index].FireFLH); // RA2: as above
 				sprintf(entry, "%sBarrelLength", weapon); // RA2: as above
-				EliteWeapons[index].BarrelLength = ArtINI.Get_Int(Graphic_Name(), entry, Weapons[index].BarrelLength); // RA2: as above
+				EliteWeapons[index].BarrelLength = ArtINI.Get_Int(GraphicName, entry, Weapons[index].BarrelLength); // RA2: as above
 				sprintf(entry, "%sBarrelThickness", weapon); // RA2: as above
-				EliteWeapons[index].BarrelThickness = ArtINI.Get_Int(Graphic_Name(), entry, Weapons[index].BarrelThickness); // RA2: as above
+				EliteWeapons[index].BarrelThickness = ArtINI.Get_Int(GraphicName, entry, Weapons[index].BarrelThickness); // RA2: as above
 				sprintf(entry, "%sTurretLocked", weapon); // RA2: as above
-				EliteWeapons[index].TurretLocked = ArtINI.Get_Bool(Graphic_Name(), entry, Weapons[index].TurretLocked); // RA2: as above
+				EliteWeapons[index].TurretLocked = ArtINI.Get_Bool(GraphicName, entry, Weapons[index].TurretLocked); // RA2: as above
 			}
 		} else { // RA2: as above
-			Weapons[0].FireFLH = ArtINI.Get_Point(Graphic_Name(), "PrimaryFireFLH", Weapons[0].FireFLH); // RA2: as above
-			Weapons[0].BarrelLength = ArtINI.Get_Int(Graphic_Name(), "PBarrelLength", Weapons[0].BarrelLength); // RA2: as above
-			Weapons[0].BarrelThickness = ArtINI.Get_Int(Graphic_Name(), "PBarrelThickness", Weapons[0].BarrelThickness); // RA2: as above
-			Weapons[1].FireFLH = ArtINI.Get_Point(Graphic_Name(), "SecondaryFireFLH", Weapons[1].FireFLH); // RA2: as above
-			Weapons[1].BarrelLength = ArtINI.Get_Int(Graphic_Name(), "SBarrelLength", Weapons[1].BarrelLength); // RA2: as above
-			Weapons[1].BarrelThickness = ArtINI.Get_Int(Graphic_Name(), "SBarrelThickness", Weapons[1].BarrelThickness); // RA2: as above
-			EliteWeapons[0].FireFLH = ArtINI.Get_Point(Graphic_Name(), "ElitePrimaryFireFLH", Weapons[0].FireFLH); // RA2: as above
-			EliteWeapons[0].BarrelLength = ArtINI.Get_Int(Graphic_Name(), "ElitePBarrelLength", Weapons[0].BarrelLength); // RA2: as above
-			EliteWeapons[0].BarrelThickness = ArtINI.Get_Int(Graphic_Name(), "ElitePBarrelThickness", Weapons[0].BarrelThickness); // RA2: as above
-			EliteWeapons[1].FireFLH = ArtINI.Get_Point(Graphic_Name(), "EliteSecondaryFireFLH", Weapons[1].FireFLH); // RA2: as above
-			EliteWeapons[1].BarrelLength = ArtINI.Get_Int(Graphic_Name(), "EliteSBarrelLength", Weapons[1].BarrelLength); // RA2: as above
-			EliteWeapons[1].BarrelThickness = ArtINI.Get_Int(Graphic_Name(), "EliteSBarrelThickness", Weapons[1].BarrelThickness); // RA2: as above
+			Weapons[0].FireFLH = ArtINI.Get_Point(GraphicName, "PrimaryFireFLH", Weapons[0].FireFLH); // RA2: as above
+			Weapons[0].BarrelLength = ArtINI.Get_Int(GraphicName, "PBarrelLength", Weapons[0].BarrelLength); // RA2: as above
+			Weapons[0].BarrelThickness = ArtINI.Get_Int(GraphicName, "PBarrelThickness", Weapons[0].BarrelThickness); // RA2: as above
+			Weapons[1].FireFLH = ArtINI.Get_Point(GraphicName, "SecondaryFireFLH", Weapons[1].FireFLH); // RA2: as above
+			Weapons[1].BarrelLength = ArtINI.Get_Int(GraphicName, "SBarrelLength", Weapons[1].BarrelLength); // RA2: as above
+			Weapons[1].BarrelThickness = ArtINI.Get_Int(GraphicName, "SBarrelThickness", Weapons[1].BarrelThickness); // RA2: as above
+			EliteWeapons[0].FireFLH = ArtINI.Get_Point(GraphicName, "ElitePrimaryFireFLH", Weapons[0].FireFLH); // RA2: as above
+			EliteWeapons[0].BarrelLength = ArtINI.Get_Int(GraphicName, "ElitePBarrelLength", Weapons[0].BarrelLength); // RA2: as above
+			EliteWeapons[0].BarrelThickness = ArtINI.Get_Int(GraphicName, "ElitePBarrelThickness", Weapons[0].BarrelThickness); // RA2: as above
+			EliteWeapons[1].FireFLH = ArtINI.Get_Point(GraphicName, "EliteSecondaryFireFLH", Weapons[1].FireFLH); // RA2: as above
+			EliteWeapons[1].BarrelLength = ArtINI.Get_Int(GraphicName, "EliteSBarrelLength", Weapons[1].BarrelLength); // RA2: as above
+			EliteWeapons[1].BarrelThickness = ArtINI.Get_Int(GraphicName, "EliteSBarrelThickness", Weapons[1].BarrelThickness); // RA2: as above
 		}
-		TurretNotExportedOnGround = ArtINI.Get_Bool(Graphic_Name(), "TurretNotExportedOnGround", TurretNotExportedOnGround); // RA2: as above
+		TurretNotExportedOnGround = ArtINI.Get_Bool(GraphicName, "TurretNotExportedOnGround", TurretNotExportedOnGround); // RA2: as above
 		MZone = ini.Get_MZoneType(IniName, "MovementZone", MZone); // RA2: as above
 		IsSubterranean = MZone == 6; // RA2: as above
 

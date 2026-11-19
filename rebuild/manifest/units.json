@@ -82840,7 +82840,7 @@
     "entry": "006d0dc0",
     "body": 1508,
     "padding": 12,
-    "symbol": "?unknown_6d0dc0@TechnoClass@@QAEXUCoordStruct@@0VRGBClass@@_N@Z",
+    "symbol": "?Draw_Shaded_Line@TechnoClass@@QBEXVCoord@@0VRGBClass@@_N@Z",
     "main_symbol": "?unknown_6d0dc0@TechnoClass@@QAEXUCoordStruct@@0VRGBClass@@_N@Z",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -83992,7 +83992,7 @@
     "entry": "006d9850",
     "body": 121,
     "padding": 7,
-    "symbol": "?Search_For_Node_006d9850@UnknownBuffer@@QBEPBUNodeElement@1@ABH@Z",
+    "symbol": "?Search_For_Node@?$IndexClass@HPAUEntry@StaticBufferClass@@@@ABEPBUNodeElement@1@ABH@Z",
     "main_symbol": "?Search_For_Node_006d9850@UnknownBuffer@@QBEPBUNodeElement@1@ABH@Z",
     "main_source": "src/recovered/classes/UnknownBuffer/Search_For_Node.cpp"
    },
@@ -84168,7 +84168,16 @@
    "?MegaMissionIsAttackMove@TechnoClass@@UBE_NXZ": "006d8f90",
    "?ContinueMegaMission@TechnoClass@@UAE_NXZ": "006d8fa0",
    "?UpdateAttackMove@TechnoClass@@UAEXXZ": "006d8fb0",
-   "?RefreshMegaMission@TechnoClass@@UAE_NXZ": "006d8fc0"
+   "?RefreshMegaMission@TechnoClass@@UAE_NXZ": "006d8fc0",
+   "?TargetScan@@3HA": "0x00a40be4",
+   "?ActionLineDash@@3QB_NB": "0x007f7130",
+   "?Damage_Smoke_Offset@TechnoTypeClass@@QBE?AVCoord@@XZ": "0x006df6c0",
+   "?Search_For_Node@?$IndexClass@HPAUEntry@StaticBufferClass@@@@ABEPBUNodeElement@1@ABH@Z": "006d9850",
+   "?AI@TechnoClass@@UAEXXZ": "006c74c0",
+   "?Take_Damage@TechnoClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAV1@_N3@Z": "006cdc40",
+   "?Can_Fire@TechnoClass@@UBE?AW4FireErrorType@@PAVAbstractClass@@H_N@Z": "006c9260",
+   "?Greatest_Threat@TechnoClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z": "006c6530",
+   "?Draw_Voxel@TechnoClass@@UBEXABUVoxelDataStruct@@HHPAV?$IndexClass@HPAUEntry@StaticBufferClass@@@@ABV?$TRect@H@@ABVPoint2D@@ABVMatrix3D@@HW4ShapeFlags_Type@@@Z": "006d1d00"
   },
   "partial_ok": true
  },
@@ -106093,7 +106102,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00654a50",
    "00659240"
@@ -106614,11 +106623,26 @@
    "_RAD_45": "00ab6e48",
    "_RAD_60": "00ab6e20",
    "_RAD_90": "00ab6df8",
-   "_RECT_NONE": "00ab6e00"
+   "_RECT_NONE": "00ab6e00",
+   "?Debug_Printf@@YAXPBDZZ": 4221168,
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVScriptClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagTypeClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerTypeClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVAITriggerTypeClass@@@@@Z": "006580c0"
   },
   "partial_ok": true,
   "held_reason": "worker",
-  "held_note": "codex2; catalog: unguarded drafts: ?Get_All@@YI_NPAUIStream@@_N@Z ?Put_All@@YI_NPAUIStream@@H@Z ?Save_Game@@YI_NPBDPBG_N@Z"
+  "held_note": "codex2; catalog: unguarded drafts: ?Get_All@@YI_NPAUIStream@@_N@Z ?Put_All@@YI_NPAUIStream@@H@Z ?Save_Game@@YI_NPBDPBG_N@Z",
+  "kept_copies": {
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVScriptClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagTypeClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerTypeClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVAITriggerTypeClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first"
+  }
  },
  "wave": {
   "core": [

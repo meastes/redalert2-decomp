@@ -696,7 +696,7 @@
       },
       {
         "path": "rebuild/include/debug.h",
-        "sha256": "7529e57a52f67ed5e3c5ddbb6373308613f22c2411a443dea9d2c7898e3075df"
+        "sha256": "f6c9a09403159815520ceabe2e95dfda83fc9840524089843507a4279869a221"
       },
       {
         "path": "rebuild/include/delay.h",
@@ -1576,7 +1576,7 @@
       },
       {
         "path": "rebuild/include/palette.h",
-        "sha256": "d0f753ee15bcfeaab322b51870b42d5add64d2e0fa61d7381f5ff80bd77950a8"
+        "sha256": "efe2424d27748e955d984e11ff4bf4fbbe0df31ae4a99601c700a467e7d02a50"
       },
       {
         "path": "rebuild/include/parasite.h",
@@ -1832,7 +1832,7 @@
       },
       {
         "path": "rebuild/include/saveload.h",
-        "sha256": "8c90a9e06b54f197c3db89afe2c4ee3fe58bc382c70b5615f60e7cdbd1fc8bb4"
+        "sha256": "0e5eb0340439600ac09e8373713593654b8ac972755985e64c093a35997103cc"
       },
       {
         "path": "rebuild/include/savever.h",
@@ -2124,7 +2124,7 @@
       },
       {
         "path": "rebuild/include/techtype.h",
-        "sha256": "9863c685d6add67049f3f1e5814b54299e692642543467a050fb282d34ddc615"
+        "sha256": "d10482cd81eb7a0ef65c5b5ec2c8d1d2889fbade31eef92cbceef61e80943c7a"
       },
       {
         "path": "rebuild/include/teleport.h",
@@ -3631,7 +3631,9 @@
     "population-3300",
     "population-2640",
     "population-3293",
-    "population-2788"
+    "population-2788",
+    "population-4461",
+    "rebuild-saveload"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3924,6 +3926,7 @@
     ["rebuild-rocket", 29],
     ["rebuild-ownertalk", 47],
     ["rebuild-rules", 152],
+    ["rebuild-saveload", 59],
     ["rebuild-savever", 49],
     ["rebuild-scheme", 13],
     ["rebuild-score", 46],
@@ -3969,7 +3972,7 @@
     ["rebuild-taskforc", 35],
     ["rebuild-team", 110],
     ["rebuild-teamtype", 39],
-    ["rebuild-techno", 243],
+    ["rebuild-techno", 251],
     ["rebuild-techtype", 45],
     ["rebuild-teleport", 46],
     ["rebuild-temporal", 50],
@@ -4618,6 +4621,7 @@
     "population-4458": "167d27a7f69822bbc5d039964de802ac8301803c7e0aab0f4bd7cc8037b86dd3",
     "population-4459": "c9d916e0e707ffe3e3f39ea26b07927767ae1e7398de3e13e5351398c255f751",
     "population-4460": "9dafc6e5c480b9310a7740197423275aa2fa7995f7918a3f76f28192afbd0431",
+    "population-4461": "b1fa194d539ad43787836e44d71b12a0eabbffe3a0c4ee0a0c78714fe728cf90",
     "population-4463": "9f2baa925a7d92bfc52116396150c96573ccbfe3d332ffe64975a63dff10c7ba",
     "population-4470": "1074732f549f8196c650ad276752a49e259c78c762eb10ac27820f24e7831aaf",
     "population-4471": "02272c9ba1eda98ebfbb09055b5ed53f4256598a586469044c90ea116a2ff708",
@@ -4973,6 +4977,7 @@
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
     "rebuild-rocket": "a3226836a3deba5fae776327d0f0e76d8a7ffb6c640917b4b246baf446724ed1",
     "rebuild-rules": "5c6d7af56eee13680cdb3ceab4322734f6288f1b59d103a458c264246497cd55",
+    "rebuild-saveload": "7a40964ef7f3f827cb6c5f2e99647cd02fba81b7dcdd1f13b77c0abb68dedfe5",
     "rebuild-savever": "df518d8c0e5f4b4580d59390cb99bccee8c56173f1ab8048358c694678e1e6bf",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
     "rebuild-score": "0c07b748d2b33738f616225abc850bdd7578453553e343598b0e6c73378fd8e2",
@@ -5018,8 +5023,8 @@
     "rebuild-taskforc": "30c634c817a740fe103c0dcab50a535e81fe0ea1ac48c7f43ad2072789436118",
     "rebuild-team": "214d1ecf58eb74138df8dda68899a1031f118fbe0d974088f518276c02adde79",
     "rebuild-teamtype": "da9de4cc92ed911e08875498f34a100d3a6abb03cae3ea2bf21c86335c7a01f6",
-    "rebuild-techno": "ffe6ad2746f42060ec4330149ec796be3615d604656847999f2c7201336e153a",
-    "rebuild-techtype": "048c1a650c5ea0f92d4db3abcc9ce0e564a053b043f108cb3c6020484b8a3a8f",
+    "rebuild-techno": "4a6fb66e413d8a1a1eb9f852792ab1ad83afd0f842c56b0d7243307577dce3d3",
+    "rebuild-techtype": "92caae51771b0cc14554ca3de91421d8560c411f4665c35a9a7d908507186cab",
     "rebuild-teleport": "81ced28d21aa3fddcb5e17cfa397b259caae00478b7c6d751c737b6a716d5d85",
     "rebuild-temporal": "7877bff332526c36851553ff8b1d2d4f68d72ee91ebc5d2f1c891810930baab9",
     "rebuild-terrain": "7391fec93b80a097a1b4bf40a26347480557962866b0c35b6e38fbeb013f35db",
