@@ -3092,3 +3092,11 @@ __GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
 ?g_BuddyFindTime@@3JA,0x00B2A7F8,"main: unknown_b2a7f8 (wonline rows 00756610)"
 ?g_BuddyRefreshTime@@3JA,0x00B2A6F0,"main: buddy_refresh_time_b2a6f0 (wonline rows 007570e0)"
+?shrinkVector@?$ArrayList@VWstring@@@@AAEDXZ,0x00767B20,"main row ?Shrink_00767b20@?$WolArrayList@VWstring@@@@QAE_NXZ (population-3027): the same template instance, wlib ArrayList::shrinkVector (wonline rows 007570e0)"
+?shrink@?$Dictionary@VWstring@@I@@AAEXXZ,0x00767C20,"main row ?Shrink_Table@?$WolDictionary@VWstring@@I@@QAEXXZ (population-4248): the same template instance, wlib Dictionary::shrink (wonline rows 00757720)"
+?Collect_Remote_Player_Names@@YIXXZ,0x0075A6C0,"main row ?Collect_Remote_Player_Names_0075a6c0@@YIXXZ (wonline rows 00759e20)"
+?Request_Match@@YI_NXZ,0x0075A920,"main row ?Unknown_0075a920@@YI_NXZ, which sends the Match request (wonline rows 00759e20)"
+?Service_Pending_Player_Pings@@YIXXZ,0x0075B2D0,"main row ?Service_Pending_Player_Pings_0075b2d0@@YIXXZ (wonline rows 00759e20)"
+?Start_Match@@YI_NXZ,0x0075BE10,"main row ?Start_Match_0075be10 (wonline rows 00759e20)"
+?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0075C350,"main row ?Wonline_Waiting_Dialog_0075c350@@YGHPAUHWND__@@IIJ@Z (wonline rows 00759e20)"
+?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x0075C830,"main row ?Wonline_Map_Download_Dialog_0075c830@@YGHPAUHWND__@@IIJ@Z (wonline rows 00759e20)"
