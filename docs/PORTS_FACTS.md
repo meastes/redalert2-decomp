@@ -151,14 +151,18 @@ platform layer. It earns no exact-match credit.
   and "ion storm stop"; a selected Gap Generator's or Psychic Sensor's range ring; the HealthNav and VeterancyNav
   keys; placing a beacon (the command bar's Beacon button in network games) and drawing it. Before, each of these
   stopped the game. Checked: ctest `yr-native-standins-triggers` (each one through the harness, no fault) and a Mac
-  run that placed a beacon with a map click. Functions still missing at the Mac link: 116. Not written yet:
-  planning mode's orders (the command bar's PlanningMode button; about 5.7 KB of gamemd.exe code), which will
-  stop the game once a plan is given.
+  run that placed a beacon with a map click.
+- Fixed 2026-11-19 (lane N3): the command bar's PlanningMode button stopped the game as soon as it was pressed with
+  units selected (planning mode's drawing and orders were functions not recovered yet; now clearly labelled
+  stand-ins written from gamemd.exe's instructions, about 7 KB). Checked: ctest `yr-native-planning` (all tanks
+  selected, planning mode on, two waypoints planned, the plan committed with the button, the tanks follow it).
+  Picking up or linking planned waypoints by hand with the mouse is not written yet (it does nothing). Functions
+  still missing at the Mac link: 110. Needs a user check on the device.
 - Need a user check on the device: the unit animation fixes from lane Y13 (walk frames and
   idle animations), the lane Y14 fixes above, the team-button hold, and the lane N3 fixes above.
 - Still open: longer games may still reach functions not recovered yet (written as clearly
   labelled stand-in code when found; the Mac link closure, functions still missing, was 175
-  after lane Y14, 126 after lane Y16 and 116 after lane N3); Yuri's Revenge LAN between separate machines and with Windows on a real PC is untested.
+  after lane Y14, 126 after lane Y16 and 110 after lane N3); Yuri's Revenge LAN between separate machines and with Windows on a real PC is untested.
 
 ## Not done or not supported
 
