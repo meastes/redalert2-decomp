@@ -84,4 +84,8 @@ struct SchemeListIterator : public HashIterator { // RA2: the walk over the pale
 
 DynamicVectorClass<ColorScheme *> * __fastcall Generate_Palette(char const * name);
 
+class HSVClass;
+void __fastcall SchemeLibrary_Add(char const * name, HSVClass const & color); // RA2: records a colour scheme in the scheme library, 0x603A60 (YR: SchemeLibrary_Add)
+void SchemeLibrary_Free(void); // RA2: empties the scheme library, 0x603950 (YR: SchemeLibrary_Free)
+
 int Palette_Scheme_Count(void); // RA2: 0x00603D50, how many palettes have a scheme list
