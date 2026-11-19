@@ -1832,7 +1832,7 @@
       },
       {
         "path": "rebuild/include/script.h",
-        "sha256": "3d791e690fbd55f589421eea7f1cd959a6a58b827009375f51a4db1c697bb5bf"
+        "sha256": "f119a56040ffba54660523b44fda24b0d3ff6adf06b302722cef5fb4deb2cfca"
       },
       {
         "path": "rebuild/include/scroll.h",
@@ -3595,7 +3595,8 @@
     "population-99",
     "population-993",
     "population-995",
-    "population-998"
+    "population-998",
+    "rebuild-script"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3888,6 +3889,7 @@
     ["rebuild-savever", 49],
     ["rebuild-scheme", 13],
     ["rebuild-score", 46],
+    ["rebuild-script", 46],
     ["rebuild-sendfile", 18],
     ["rebuild-serialed", 28],
     ["rebuild-session", 119],
@@ -4925,6 +4927,7 @@
     "rebuild-savever": "df518d8c0e5f4b4580d59390cb99bccee8c56173f1ab8048358c694678e1e6bf",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
     "rebuild-score": "0c07b748d2b33738f616225abc850bdd7578453553e343598b0e6c73378fd8e2",
+    "rebuild-script": "4806df2ce308b9b7a74f664c2dd45578a47992a44c33f8470ffb4a39a59d652a",
     "rebuild-sendfile": "e766a36216c4837a7b1551fe8faf550eaf9ae69e977f3bdeaff966eec865e0ea",
     "rebuild-serialed": "3858445ab2d7ba37495d066d4998ba3da489f69a33e1e19b6b817d59e44c7d72",
     "rebuild-session": "aaf964e4be1c7aea5bb66816a91f85818873db6e85f958cac925f0110ef02127",
