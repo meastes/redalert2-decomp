@@ -92,3 +92,7 @@ The YR lanes after them, Y13 to Y16, and lane P1 did the rest shown below.
 ## User checks on the Duo (2026-11-19 ~19:45Z)
 - Pass: GIs garrison and leave buildings; selling plays the sell sound; Yuri's Revenge random maps (Choose Map, Create Random Map) play correctly.
 - Fault: the Mirage tank's camouflage still shows corrupted graphics on its first animation; every later animation is correct (same first-draw pattern as the MCV/Grizzly fix in lane Y14). First item for the next port lane.
+  Lane N12 (2026-11-19): not reproduced on the Mac or in the Simulator (the first morph is pixel for pixel the
+  second, on five maps, a factory-built tank and a re-disguise); `yr-native-mirage` now compares the first animation
+  with the second. Needs from the user: a screenshot or description of the first animation, and whether the Duo's
+  app was built after lane N4.
