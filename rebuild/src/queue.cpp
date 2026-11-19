@@ -4048,7 +4048,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Houses.Count(); i++) {
 		Houses[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Unit Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4057,7 +4057,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < UnitTypes.Count(); i++) {
 		UnitTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Unit CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4066,7 +4066,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Units.Count(); i++) {
 		Units[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Infantry Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4075,7 +4075,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < InfantryTypes.Count(); i++) {
 		InfantryTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Infantry CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4084,7 +4084,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Infantry.Count(); i++) {
 		Infantry[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** BuildingType CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4093,7 +4093,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < BuildingTypes.Count(); i++) {
 		BuildingTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Building CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4102,7 +4102,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Buildings.Count(); i++) {
 		Buildings[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Aircraft Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4111,7 +4111,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < AircraftTypes.Count(); i++) {
 		AircraftTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Aircraft CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4120,7 +4120,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Aircraft.Count(); i++) {
 		Aircraft[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Anim CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4141,7 +4141,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < AnimTypes.Count(); i++) {
 		AnimTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Task Force CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4150,7 +4150,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < TaskForces.Count(); i++) {
 		TaskForces[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Team Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4159,7 +4159,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < TeamTypes.Count(); i++) {
 		TeamTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Team CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4168,7 +4168,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Teams.Count(); i++) {
 		Teams[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Script Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4177,7 +4177,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < ScriptTypes.Count(); i++) {
 		ScriptTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Script CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4186,7 +4186,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Scripts.Count(); i++) {
 		Scripts[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Tag Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4195,7 +4195,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < TagTypes.Count(); i++) {
 		TagTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Tag CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4204,7 +4204,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Tags.Count(); i++) {
 		Tags[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Trigger Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4213,7 +4213,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < TriggerTypes.Count(); i++) {
 		TriggerTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Trigger CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4222,7 +4222,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Triggers.Count(); i++) {
 		Triggers[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Action CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4231,7 +4231,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Actions.Count(); i++) {
 		Actions[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Event CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4240,7 +4240,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Events.Count(); i++) {
 		Events[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Factory CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4249,7 +4249,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Factories.Count(); i++) {
 		Factories[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Voxel Anim Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4258,7 +4258,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < VoxelAnimTypes.Count(); i++) {
 		VoxelAnimTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Voxel Anim CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4267,7 +4267,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < VoxelAnims.Count(); i++) {
 		VoxelAnims[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Warhead CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4276,7 +4276,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Warheads.Count(); i++) {
 		Warheads[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Weapon CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4285,7 +4285,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Weapons.Count(); i++) {
 		Weapons[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Particle Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4294,7 +4294,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < ParticleTypes.Count(); i++) {
 		ParticleTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Particle CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4303,7 +4303,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Particles.Count(); i++) {
 		Particles[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Particle System CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4312,7 +4312,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < ParticleSystems.Count(); i++) {
 		ParticleSystems[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Particle System Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4321,7 +4321,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < ParticleSystemTypes.Count(); i++) {
 		ParticleSystemTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Bullet Type's**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4330,7 +4330,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < BulletTypes.Count(); i++) {
 		BulletTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Bullet CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4339,7 +4339,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Bullets.Count(); i++) {
 		Bullets[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Waypoint Path CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4348,7 +4348,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < WaypointPaths.Count(); i++) {
 		WaypointPaths[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Smudge Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4357,7 +4357,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < SmudgeTypes.Count(); i++) {
 		SmudgeTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Overlay Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4366,7 +4366,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < OverlayTypes.Count(); i++) {
 		OverlayTypes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Light Source CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4375,7 +4375,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < LightSources.Count(); i++) {
 		LightSources[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Building Light CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4384,7 +4384,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < BuildingLights.Count(); i++) {
 		BuildingLights[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Tube CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4393,7 +4393,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Tubes.Count(); i++) {
 		Tubes[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Sides CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4402,7 +4402,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Sides.Count(); i++) {
 		Sides[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Tiberium CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4411,7 +4411,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < Tiberiums.Count(); i++) {
 		Tiberiums[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	fprintf(file, "\n\n*************** Em Pulse CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
@@ -4420,7 +4420,7 @@ void __fastcall Print_CRCs(EventClass * event)
 	for (i = 0; i < EMPulseClass::EMPulses.Count(); i++) {
 		EMPulseClass::EMPulses[i]->Compute_CRC(*crc);
 		fprintf(file, "%05d      %08x\n", i, *crc);
-}
+	}
 	delete crc;
 	fclose(file);
 }	/* end of Print_CRCs */
@@ -6897,7 +6897,7 @@ SyncState::SyncState(void)
 	for (int index = 0; index < 5; index++) {
 		Layers[index] = NULL;
 		LayerCounts[index] = 0;
-}
+	}
 	Logic = NULL;
 	LogicCount = 0;
 	BufferSize = 0x20000;
@@ -6909,11 +6909,11 @@ SyncState::~SyncState(void)
 {
 	if (Buffer != NULL) {
 		delete[] Buffer;
-}
 	}
+}
 
 
-	void __fastcall Stamp_Their_Timing(int index)
+void __fastcall Stamp_Their_Timing(int index)
 {
-		TheirFrameSync[index].heard = timeGetTime();
+	TheirFrameSync[index].heard = timeGetTime();
 }

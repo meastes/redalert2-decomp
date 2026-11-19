@@ -329,12 +329,12 @@ extern bool ExtraSyncInfo; // RA2: 0x00AB62E8, set by -MPDEBUG
 // Frame synchronization and saved-state records used by the multiplayer event queue.
 
 struct FrameSyncStruct {
-		int frame;    /// other players' frame #
-		unsigned int sent;  // # cmds other player claims to have sent
-		unsigned int recv;  // # cmds actually received from others
-		unsigned int timing;  // RA2: +0x0C, the timer value when this player's frame sync arrived
-		unsigned int response;  // RA2: +0x10, this player's response time (YR's unknown2)
-		unsigned int heard;  // RA2: +0x14, timeGetTime() when this player was last heard from (the constructor clears it)
+		int frame;				/// other players' frame #
+		unsigned int sent;		// # cmds other player claims to have sent
+		unsigned int recv;		// # cmds actually received from others
+		unsigned int timing;		// RA2: +0x0C, the timer value when this player's frame sync arrived
+		unsigned int response;		// RA2: +0x10, this player's response time (YR's unknown2)
+		unsigned int heard;		// RA2: +0x14, timeGetTime() when this player was last heard from (the constructor clears it)
 
 		FrameSyncStruct(void);
 };

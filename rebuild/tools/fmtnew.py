@@ -85,8 +85,8 @@ def changed_lines(base, paths=None):
 _ORIGINS = None
 
 
-def origin_lines(path):
-    """The lines of PATH's adopted origin file (empty when not adopted or the reference is absent)."""
+def origin_texts(path):
+    """The texts (bytes) of PATH's adopted origin files (empty when not adopted or the reference is absent)."""
     global _ORIGINS
     if _ORIGINS is None:
         _ORIGINS = {}
@@ -102,12 +102,34 @@ def origin_lines(path):
         sources = [(REFERENCES['mischa85'], 'HEAD', 'src/' + name), (REFERENCES['mischa85'], 'HEAD', 'include/' + name),
                    (REFERENCES['tibsun'], 'HEAD', 'code/' + name), (REFERENCES['ra2-decomp'], 'HEAD', 'src/' + name),
                    (REFERENCES['ra2-decomp'], 'HEAD', 'include/' + name)]
-    found = set()
+    found = []
     for repo, commit, origin_path in sources:
         if repo.exists():
             r = subprocess.run(['git', '-C', str(repo), 'show', '%s:%s' % (commit, origin_path)],
-                               capture_output=True, text=True, errors='replace')
-            found |= {l.rstrip('\r') for l in r.stdout.splitlines() if l.strip()}
+                               capture_output=True)
+            if r.returncode == 0 and r.stdout:
+                found.append(r.stdout)
+    return found
+
+
+def adopted_lines(path):
+    """Line numbers of PATH (working tree) that a line diff aligns with an adopted origin text: unchanged adopted
+    lines. A lone `}` that only happens to equal an origin line elsewhere is not aligned, so it stays ours."""
+    import tempfile
+    found = set()
+    for origin in origin_texts(path):
+        with tempfile.NamedTemporaryFile(suffix='.txt') as f:
+            f.write(origin); f.flush()
+            out = subprocess.run(['git', 'diff', '--no-index', '-U0', '--no-color', '--diff-algorithm=histogram',
+                                  f.name, str(ROOT / path)], capture_output=True, text=True, errors='replace').stdout
+        n_lines = len((ROOT / path).read_bytes().split(b'\n'))
+        added = set()
+        for line in out.splitlines():
+            m = re.match(r'@@ -\S+ \+(\d+)(?:,(\d+))? @@', line)
+            if m:
+                start, count = int(m.group(1)), int(m.group(2) or 1)
+                added.update(range(start, start + count))
+        found |= set(range(1, n_lines + 1)) - added
     return found
 
 
@@ -122,10 +144,10 @@ def exemptions():
 
 def own_lines(path, lines, text_lines, exempt):
     """The lines of LINES that are this project's own text: not in the adopted origin, not exempt, not blank."""
-    origin = origin_lines(path)
+    adopted = adopted_lines(path)
     skip = exempt.get(path, set())
     return [n for n in lines if n <= len(text_lines) and text_lines[n - 1].strip()
-            and text_lines[n - 1].rstrip('\r') not in origin and text_lines[n - 1] not in skip]
+            and n not in adopted and text_lines[n - 1] not in skip]
 
 
 def ranges(lines):
@@ -167,6 +189,8 @@ def replacements(cf, text, path, lines):
             continue                                    # would add or remove a line
         if old == '' and new == ' ' and data[:off].endswith(b'return') and data[off:off + 1] == b'(':
             continue                                    # return(x) is the house form
+        if '\n' not in old and data[off + length:off + length + 2] in (b'//', b'/*'):
+            continue                                    # the space before a trailing comment keeps its alignment
         if old and not new and OPERATOR.search(data[max(0, off - 24):off].decode('utf-8', 'surrogateescape')):
             continue                                    # `operator == (` keeps its spaces (TibSun form)
         # Trim what old and new share, so the edit covers only the whitespace that changes; it must lie on
@@ -191,6 +215,17 @@ def apply(text, edits):
     return data.decode('utf-8', 'surrogateescape')
 
 
+def settle(cf, text, path, lines, passes=4):
+    """TEXT with LINES formatted to a fixed point: a pass over lines whose neighbours keep an older layout can
+    leave them where a second pass, seeing its own result as context, moves them again."""
+    for _ in range(passes):
+        edits = replacements(cf, text, path, lines)
+        if not edits:
+            break
+        text = apply(text, edits)
+    return text
+
+
 def line_of(data, offset):
     return data.count(b'\n', 0, offset) + 1
 
@@ -210,16 +245,10 @@ def unformatted(base=None, paths=None, detail=False):
         text = (ROOT / path).read_text(errors='surrogateescape')
         text_lines = text.split('\n')
         mine = own_lines(path, lines, text_lines, exempt)
-        edits = replacements(cf, text, path, mine)
-        if not edits:
+        new = settle(cf, text, path, mine)
+        touched = [i for i, (a, b) in enumerate(zip(text_lines, new.split('\n'))) if a != b]
+        if not touched:
             continue
-        data = text.encode('utf-8', 'surrogateescape')
-        wanted = set(mine)
-        touched = set()
-        for off, length, new in edits:
-            first = line_of(data, off)
-            last = line_of(data, off + length)
-            touched |= {n for n in range(first, last + 1) if n in wanted}
         count += len(touched)
         listed.append('%s %d' % (path, len(touched)))
     return count, ', '.join(listed) if detail else ''
@@ -312,10 +341,9 @@ def main():
         text = (ROOT / path).read_text(errors='surrogateescape')
         text_lines = text.split('\n')
         mine = own_lines(path, lines, text_lines, exempt)
-        edits = replacements(cf, text, path, mine)
-        if not edits:
+        new = settle(cf, text, path, mine)
+        if new == text:
             continue
-        new = apply(text, edits)
         assert new.count('\n') == text.count('\n'), path
         changed = [i + 1 for i, (a, b) in enumerate(zip(text_lines, new.split('\n'))) if a != b]
         originals[path], plans[path] = text, (new, changed)
