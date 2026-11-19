@@ -41,6 +41,7 @@
     "??0Wstring@@QAE@PBD@Z": 7788832,
     "_$E46": 7571040,
     "_atexit": 7874954,
+    "??1Wstring@@QAE@XZ": 7789024,
     "??0Wstring@@QAE@XZ": 7788816,
     "??_C@_0M@BGMB@wolinfo?4ini?$AA@": 8376840,
     "??0CDFileClass@@QAE@PBD@Z": 4652336,
@@ -56,7 +57,6 @@
     "?Find_Section@INIClass@@QBEPAUINISection@1@PBD@Z": 5294512,
     "??_C@_06HCAM@Server?$AA@": 8376832,
     "?Get_String@INIClass@@QBEHABVWstring@@00AAV2@@Z": 5303104,
-    "??1Wstring@@QAE@XZ": 7789024,
     "??_C@_06JMBM@Locale?$AA@": 8376824,
     "?Get_Int@INIClass@@QBEHABVWstring@@0H@Z": 5298640,
     "??_C@_07FNCB@Country?$AA@": 8235060,
@@ -136,7 +136,7 @@
     "_$E37": 7570912,
     "_$E40": 7570960,
     "_$E43": 7570976,
-    "_$E48": 7571040,
+    "_$E48": 7571008,
     "??_G?$rc_ptr@VPlayerProfile@@@@UAEPAXI@Z": 7577792,
     "??_R0?AVrc_ptr_base@@@8": 8248008,
     "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z": 4252416,
@@ -1004,6 +1004,51 @@
       "source": "rebuild/src/wolpersonainformation.cpp",
       "population": "rebuild-wolpersonainformation",
       "source_order": 7571008,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-2258"
+    },
+    {
+      "entry": 7571040,
+      "method": "00738660",
+      "body_bytes": 10,
+      "body_sha256": "e3302ebe71549be7a271bc4eeaa4b09a64e847eca3b97cc7bfb446ffb441cff0",
+      "padding_bytes": 6,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "530787ee24149bb6796c2c307598d4ddf631b8ba9fe3f6698b141e423f680354",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "_$E46",
+      "symbol_prefix": "_$E46",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 6,
+          "symbol": "?DefaultProfileSection@@3VWstring@@A",
+          "target": 11691032,
+          "addend": 0,
+          "resolved": 11691032
+        },
+        {
+          "offset": 6,
+          "kind": 20,
+          "symbol": "??1Wstring@@QAE@XZ",
+          "target": 7789024,
+          "addend": 0,
+          "resolved": 217974
+        }
+      ],
+      "source_sha256": "34d78068165d901d2a0fb7b0d878c4cf0e3deb000ea2a35fe88bafb27381f044",
+      "source": "rebuild/src/wolpersonainformation.cpp",
+      "population": "rebuild-wolpersonainformation",
+      "source_order": 7571040,
       "source_quality_family": "rebuild",
       "bound_population": "population-2258"
     },

@@ -8,7 +8,10 @@ For each listed row (all units, or those named): the guard is taken off and the 
 is exact again and no other row of the unit is lost, the guard stays off with --write and the entry leaves
 `count_sensitive`; otherwise the guard goes back. Without --write every trial is undone and only reported.
 Run it at a landing whenever a header changes (the declaration count before the row may have moved back
-into an exact window); it never edits a header."""
+into an exact window); it never edits a header. Unguarding a function can renumber the compiler's `_$E`
+initializer names after it, so each trial first renames the unit's initializer rows by their evidence
+(xcu.py: the .CRT$XCU table, then the calls and atexit registrations it makes) and checks again; a refused
+trial restores units.json as it was."""
 import hashlib
 import json
 import re
@@ -19,6 +22,14 @@ import rebuild as R
 from guard import body_end, demangle
 
 LABEL = '#ifdef RA2_NON_MATCHING // exact form, count-sensitive'
+
+
+def rebind(unit, src):
+    """Check, rename the unit's initializer rows by their evidence, and check again."""
+    check(unit, src)
+    subprocess.run([sys.executable, '-B', str(R.REBUILD / 'tools/xcu.py'), unit], capture_output=True,
+                   cwd=str(R.REBUILD / 'tools'))
+    return check(unit, src)
 
 
 def check(unit, src):
@@ -47,9 +58,7 @@ def guard_span(text, name):
 def main(argv):
     write = '--write' in argv
     names = [a for a in argv if not a.startswith('-')]
-    units = R.load_json(R.UNITS, {})
-    changed = False
-    for unit, info in units.items():
+    for unit, info in R.load_json(R.UNITS, {}).items():
         if names and unit not in names or not info.get('count_sensitive'):
             continue
         src = R.ROOT / info['source']
@@ -61,23 +70,24 @@ def main(argv):
             if base is None or span is None:
                 print('%s %s: %s' % (unit, entry, 'does not compile' if base is None else 'guard not found'))
                 continue
+            saved = R.UNITS.read_bytes()
             s, e, bs, be = span
             src.write_text(text[:s] + text[bs:be] + text[e:], encoding='latin-1')
-            now = check(unit, src)
+            now = rebind(unit, src)
             if now is not None and entry in now and base <= now:
                 print('%s %s: exact again (%d rows)' % (unit, entry, len(now)))
                 if write:
-                    del info['count_sensitive'][entry]
-                    changed = True
+                    units = R.load_json(R.UNITS, {})
+                    del units[unit]['count_sensitive'][entry]
+                    if not units[unit]['count_sensitive']:
+                        del units[unit]['count_sensitive']
+                    R.save_units(units, [unit])
                     continue
             else:
                 print('%s %s: still flipped' % (unit, entry))
             src.write_text(text, encoding='latin-1')
+            R.UNITS.write_bytes(saved)
             check(unit, src)
-        if write and not info['count_sensitive']:
-            del info['count_sensitive']
-    if changed:
-        R.save_units(units, [u for u in units if not names or u in names])
 
 
 if __name__ == '__main__':
