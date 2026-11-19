@@ -9076,12 +9076,15 @@ void __fastcall Remove_Buddy(Wstring const & name) // RA2: 0x00756E10, removes t
 }
 #endif
 
-void Refresh_Buddy_Status(void); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 600 bytes differ (adopted text)
+inline bool Request_Buddy_Channel_List(void) // RA2: main's helper: asks for the game channel list with pings, without waiting (the original expands it into Refresh_Buddy_Status and calls Request_Channel_List out of line there)
+{
+	return(Queue_Channel_List_Request(0x21, 1, false));
+}
+
 void Refresh_Buddy_Status(void) // RA2: 0x007570E0, asks for the game channels and queues a find request for every buddy
 {
 	g_BuddyRefreshTime = time(NULL); // RA2: as above
-	if (!Queue_Channel_List_Request(0x21, 1, false)) {
+	if (!Request_Buddy_Channel_List()) {
 		SetEvent(g_WaitEventHandles[5]); // RA2: as above
 		return;
 	}
@@ -9093,7 +9096,6 @@ void Refresh_Buddy_Status(void) // RA2: 0x007570E0, asks for the game channels a
 	}
 	Service_Buddy_Find_Queue(); // RA2: as above
 }
-#endif
 
 void Request_Buddy_Ladders(void) // RA2: 0x00757380, asks the ladder server for the records of up to ten queued buddies
 {
@@ -9122,7 +9124,419 @@ void Reset_Buddy_Ladders(void) // RA2: 0x00757530, queues every buddy for a ladd
 		g_BuddyAddQueue.addTail(name); // RA2: as above
 	}
 	Request_Buddy_Ladders(); // RA2: as above
+	return; // RA2: the explicit return is kept: without it Reset_Buddy_State expands this function, which the original calls (VC6_MATCHING_NOTES: Calc_Confining_Rect)
 }
+
+void Reset_Buddy_State(void) // RA2: 0x00757720, clears the buddies, asks the chat server for the buddy list and queues the find and ladder requests again (ra2-decomp's twin, Yuri's Revenge 0x0079D4E0)
+{
+	g_BuddyList.clear(); // RA2: as above
+	g_BuddyRequests.clear(); // RA2: as above
+	g_BuddyStatus.clear(); // RA2: as above
+	g_BuddyChannels.clear(); // RA2: as above
+	g_pChat->RequestBuddyList(); // RA2: as above
+	if (!Is_Tournament_Session_Inline()) {
+		Refresh_Buddy_Status(); // RA2: as above
+	}
+	Reset_Buddy_Ladders(); // RA2: as above
+}
+
+BOOL CALLBACK Buddy_Message_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00757950, the dialog that pages the selected buddy (main's text; ra2-decomp's twin, Yuri's Revenge 0x0079D720)
+{
+	BOOL result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) return(result);
+	switch (message) {
+	case WM_DESTROY:
+		return(FALSE);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(TRUE);
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case WM_COMMAND:
+		switch (wparam & 0xFFFF) {
+		case 0x540:
+			switch (wparam >> 16) {
+			case EN_CHANGE: {
+				WideWstring text; // RA2: as above
+				Get_Window_Wide_Text((HWND)lparam, text); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x5C2), text.length() > 0); // RA2: as above
+				break;
+			}
+			case EN_UPDATE: {
+				WideWstring text; // RA2: as above
+				Get_Window_Wide_Text((HWND)lparam, text); // RA2: as above
+				text.trimTrailing(L"\n\r"); // RA2: as above
+				return(FALSE);
+			}
+			case EN_MAXTEXT:
+				SendMessageA(GetDlgItem(window, 0x5C2), BM_CLICK, 0, 0); // RA2: as above
+				break;
+			}
+			break;
+		case 0x5C2: {
+			WideWstring text; // RA2: as above
+			HWND edit = GetDlgItem(window, 0x540); // RA2: as above
+			Get_Window_Wide_Text(edit, text); // RA2: as above
+			SendMessageA(edit, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+			if (text.length() > 0) {
+				text.trimTrailing(L"\n\r"); // RA2: as above
+				User user; // RA2: as above
+				memset(&user, 0, sizeof(user)); // RA2: as above
+				strcpy((char *)user.name, g_SelectedBuddy.get()); // RA2: as above
+				g_pChat->RequestPageWide(&user, text.get()); // RA2: virtual 0xF8
+			}
+			InvalidateRect(edit, NULL, FALSE); // RA2: as above
+			WS_Destroy_Dialog(window, 0x5C2); // RA2: as above
+			break;
+		}
+		case 0x686:
+			WS_Destroy_Dialog(window, 0x686); // RA2: as above
+			break;
+		}
+		break;
+	case 0x497: {
+		HWND edit = GetDlgItem(window, 0x540); // RA2: as above
+		SendMessageA(edit, EM_LIMITTEXT, 0x78, 0); // RA2: as above
+		SendMessageA(edit, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x5C2), FALSE); // RA2: as above
+		HWND label = GetDlgItem(window, 0x712); // RA2: as above
+		SendMessageA(label, 0x4B4, 0, (LPARAM)g_SelectedBuddy.text()); // RA2: as above
+		break;
+	}
+	}
+	return(FALSE);
+}
+
+LRESULT __fastcall Get_List_Item_Wide_Text(HWND window, WPARAM index, WideWstring & text); // RA2: 0x00600F10, defined in netshare.cpp
+
+Wstring __fastcall Get_Page_Recipient(HWND list) // RA2: 0x00757CC0, the name in parentheses of the first list entry from the selection on that holds one; the selected buddy when none does (ra2-decomp's twin, Yuri's Revenge 0x0079DA90)
+{
+	int index = SendMessageA(list, LB_GETCURSEL, 0, 0); // RA2: as above
+	if (index == -1) {
+		index = 0;
+	}
+	while (index < SendMessageA(list, LB_GETCOUNT, 0, 0)) {
+		WideWstring text; // RA2: as above
+		Get_List_Item_Wide_Text(list, index, text); // RA2: as above
+		if (text.getChar(0) == L'(' && text.truncate(L')')) {
+			text.removeChar(L'('); // RA2: as above
+			return(Wstring_Narrow(text));
+		}
+		index++;
+	}
+	return(g_SelectedBuddy);
+}
+
+static inline void Show_Name(HWND window, Wstring const & name) // ra2-decomp's helper
+{
+	HWND label = GetDlgItem(window, 0x718); // RA2: as above
+	SendMessageA(label, 0x4B4, 0, (LPARAM)name.text()); // RA2: as above
+}
+
+BOOL CALLBACK Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00757D80, the page dialog (0x11E) (main's text; ra2-decomp's twin, Yuri's Revenge 0x0079DB50)
+{
+	User user; // RA2: as above
+	BOOL result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) return(result);
+	switch (message) {
+	case WM_DESTROY:
+		return(FALSE);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(TRUE);
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case WM_COMMAND:
+		switch ((int)(wparam & 0xFFFF)) {
+		case 0x540:
+			switch ((unsigned short)(wparam >> 16)) {
+			case EN_CHANGE: {
+				WideWstring text; // RA2: as above
+				Get_Window_Wide_Text((HWND)lparam, text); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x5C2), text.length() > 0); // RA2: as above
+				return(FALSE);
+			}
+			case EN_UPDATE: {
+				WideWstring text; // RA2: as above
+				Get_Window_Wide_Text((HWND)lparam, text); // RA2: as above
+				text.trimTrailing(L"\n\r"); // RA2: as above
+				return(FALSE);
+			}
+			case EN_MAXTEXT: {
+				WideWstring text; // RA2: as above
+				Get_Window_Wide_Text((HWND)lparam, text); // RA2: as above
+				text.trimTrailing(L"\n\r"); // RA2: as above
+				if (text.length() > 0) SendMessageA(GetDlgItem(window, 0x5C2), BM_CLICK, 0, 0);
+				return(FALSE);
+			}
+			}
+			break;
+		case 0x53F:
+			switch ((unsigned short)(wparam >> 16)) {
+			case LBN_SELCHANGE: {
+				Wstring name = Get_Page_Recipient((HWND)lparam); // RA2: as above
+				HWND label = GetDlgItem(window, 0x718); // RA2: as above
+				SendMessageA(label, 0x4B4, 0, (LPARAM)name.text()); // RA2: as above
+				break;
+			}
+			}
+			break;
+		case 0x5C2: {
+			WideWstring text; // RA2: as above
+			HWND edit = GetDlgItem(window, 0x540); // RA2: as above
+			Get_Window_Wide_Text(edit, text); // RA2: as above
+			SendMessageA(edit, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+			Wstring name = Get_Page_Recipient(GetDlgItem(window, 0x53F)); // RA2: as above
+			if (name.length() > 0 && text.length() > 0) {
+				text.trimTrailing(L"\n\r"); // RA2: as above
+				memset(&user, 0, sizeof(user)); // RA2: as above
+				strcpy((char *)user.name, name.get()); // RA2: as above
+				g_pChat->RequestPageWide(&user, text.get()); // RA2: virtual 0xF8
+				Lobby_Chat_Printf(ColorUser, L"[%hs] %s", g_NickName, text.get()); // RA2: the name is passed as the object, as the other chat lines do
+			}
+			EnableWindow((HWND)lparam, FALSE); // RA2: as above
+			InvalidateRect(edit, NULL, FALSE); // RA2: as above
+			break;
+		}
+		case 0x686:
+			WS_Destroy_Dialog(window, 0x5C2); // RA2: as above
+			break;
+		}
+		break;
+	case 0x497: {
+		HWND edit = GetDlgItem(window, 0x540); // RA2: as above
+		SendMessageA(edit, EM_LIMITTEXT, 0x78, 0); // RA2: as above
+		SendMessageA(edit, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x5C2), FALSE); // RA2: as above
+		Show_Name(window, Get_Page_Recipient(GetDlgItem(window, 0x53F))); // RA2: as above
+		if (MouseCursor) {
+			MouseCursor->Release_Mouse(); // RA2: as above
+		}
+		break;
+	}
+	}
+	return(FALSE);
+}
+
+LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00758210, the add buddy dialog (0x115) (main's text; ra2-decomp's twin, Yuri's Revenge 0x0079DFE0)
+{
+	if (message == WM_INITDIALOG && lparam) SetWindowLongA(window, 8, *(long *)(lparam + 4));
+	long result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) return(result);
+	SimpleWonlineDialogControl * control = (SimpleWonlineDialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case WM_COMMAND:
+		switch (wparam & 0xFFFF) {
+		case 0x540:
+			if ((unsigned short)(wparam >> 16) != 0) {
+				Wstring name; // RA2: as above
+				Get_Window_Text((HWND)lparam, name); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x702), Can_Add_Buddy(name)); // RA2: as above
+			}
+			break;
+		case 0x686:
+			control->Set_Window((unsigned)window, (HWND)0x686); // RA2: as above
+			break;
+		case 0x702: {
+			Wstring name; // RA2: as above
+			HWND edit = GetDlgItem(window, 0x540); // RA2: as above
+			Get_Window_Text(edit, name); // RA2: as above
+			SendMessageA(edit, 0x4B4, 0, (LPARAM)""); // RA2: as above
+			if (Can_Add_Buddy(name)) {
+				Request_Add_Buddy(name); // RA2: as above
+			}
+			InvalidateRect(edit, NULL, FALSE); // RA2: as above
+			control->Set_Window((unsigned)window, (HWND)0x702); // RA2: as above
+			break;
+		}
+		}
+		break;
+	case 0x497: {
+		HWND edit = GetDlgItem(window, 0x540); // RA2: as above
+		SendMessageA(edit, EM_LIMITTEXT, 9, 0); // RA2: as above
+		SendMessageA(edit, 0x4D1, 1, 0); // RA2: as above
+		SendMessageA(edit, 0x4B4, 0, (LPARAM)""); // RA2: as above
+		EnableWindow(GetDlgItem(window, 0x702), FALSE); // RA2: as above
+		break;
+	}
+	case 0x4DA:
+		PostMessageA(GetDlgItem(window, 0x702), BM_CLICK, 0, 0); // RA2: as above
+		break;
+	}
+	return(FALSE);
+}
+
+BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 1728 bytes differ (main's text and helpers): best of 150 forms (top-level case order, main's Run_Add_Buddy_Dialog and Start_Buddy_Refresh helpers, the page dialog in place or called, Reset_Buddy_State flat or with main's Restart_Buddy_Requests): both expanded Refresh_Buddy_Status copies call ArrayList<Wstring>::remove(Wstring &, int) out of line where the original expands it (inline budget)
+void __fastcall Get_Window_Item_Text(HWND window, int index, Wstring & text); // RA2: 0x00600EB0, defined in ownrdraw.cpp
+
+inline void Run_Add_Buddy_Dialog(HWND window) // RA2: main's helper
+{
+	SimpleWonlineDialogControl add; // RA2: as above
+	OwnerDraw::Controlled_Dialog(0x115, (DLGPROC)Add_Buddy_Dialog_Proc, &add); // RA2: as above
+	Fill_Buddy_List(window); // RA2: as above
+}
+
+inline void Start_Buddy_Refresh(HWND window, HWND refresh) // RA2: main's helper
+{
+	SendMessageA(refresh, 0x4AA, 0, (LPARAM)SurfaceCache.GetSurface("wodref.pcx", 0)); // RA2: as above
+	Reset_Buddy_State(); // RA2: as above
+	SetTimer(window, 0, 1000, NULL); // RA2: as above
+}
+
+BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00758750, the buddy list dialog (0x116) (main's text)
+{
+	if (message == WM_INITDIALOG && lparam) SetWindowLongA(window, 8, *(long *)(lparam + 4));
+	BOOL result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (result) return(result);
+	OwnerDraw::DialogControl * control = (OwnerDraw::DialogControl *)GetWindowLongA(window, 8); // RA2: as above
+	switch (message) {
+	case WM_ERASEBKGND:
+		return(TRUE);
+	case WM_PAINT:
+		Dialog_On_WM_PAINT(window); // RA2: as above
+		Slide_Pending_Dialog(window); // RA2: as above
+		ValidateRect(window, NULL); // RA2: as above
+		return(TRUE);
+	case WM_DESTROY:
+		KillTimer(window, 0); // RA2: as above
+		KillTimer(window, 0x704); // RA2: as above
+		Save_Observer_Mode(); // RA2: as above
+		return(FALSE);
+	case WM_DRAWITEM:
+		Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+		return(TRUE);
+	case WM_TIMER:
+		switch (wparam) {
+		case 0x704:
+			KillTimer(window, 0x704); // RA2: as above
+			EnableWindow(GetDlgItem(window, 0x704), TRUE); // RA2: as above
+			return(FALSE);
+		case 0:
+			if ((unsigned long)(time(NULL) - g_BuddyRefreshTime) > 30) {
+				Refresh_Buddy_Status(); // RA2: as above
+			}
+			return(FALSE);
+		}
+		return(FALSE);
+	case WM_COMMAND:
+		if (control->Is_Done()) return(FALSE);
+		switch (LOWORD(wparam)) {
+		case 0x5C2: {
+			HWND page = WS_Create_Dialog(ProgramInstance, 0x11E, MainWindow, (DLGPROC)Page_Dialog_Proc, 0); // RA2: as above
+			Show_Dialog(page, 0x11E); // RA2: as above
+			SendMessageA(page, 0x4A9, 0, 1); // RA2: as above
+			ShowWindow(page, SW_SHOWNORMAL); // RA2: as above
+			WS_Wait_Dialog(page, WOL_Wait_Callback, false, true, true); // RA2: as above
+			return(FALSE);
+		}
+		case 0x540:
+			if (HIWORD(wparam) == EN_CHANGE) {
+				Wstring text; // RA2: as above
+				Get_Window_Text((HWND)lparam, text); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x702), text.length() != 0); // RA2: as above
+			}
+			return(FALSE);
+		case 0x62B:
+			control->Set_Window((unsigned)window, (HWND)0x62B); // RA2: as above
+			return(FALSE);
+		case 0x686:
+			control->Set_Window((unsigned)window, (HWND)0x686); // RA2: as above
+			return(FALSE);
+		case 0x62D:
+			control->Set_Window((unsigned)window, (HWND)0x62D); // RA2: as above
+			return(FALSE);
+		case 0x689:
+			switch (wparam >> 16) {
+			case LBN_DBLCLK:
+				if (Can_Join_Selected_Buddy()) {
+					SendMessageA(GetDlgItem(window, 0x62D), BM_CLICK, 0, 0); // RA2: as above
+					return(FALSE);
+				}
+				if (Selected_Buddy_Unavailable()) {
+					SendMessageA(GetDlgItem(window, 0x5C2), BM_CLICK, 0, 0); // RA2: as above
+				}
+				return(FALSE);
+			case LBN_SELCHANGE: {
+				int selected = SendMessageA((HWND)lparam, LB_GETCURSEL, 0, 0); // RA2: as above
+				if (selected == -1) g_SelectedBuddy.clear();
+				else Get_Window_Item_Text((HWND)lparam, selected, g_SelectedBuddy);
+				Update_Buddy_Buttons(window); // RA2: as above
+				Update_Buddy_Profile(window); // RA2: as above
+				return(FALSE);
+			}
+			}
+			return(FALSE);
+		case 0x760:
+		case 0x75F: {
+			int checked = 0;
+			HWND button = GetDlgItem(window, 0x760); // RA2: as above
+			if (button) checked = SendMessageA(button, BM_GETCHECK, 0, 0);
+			if ((short)wparam == 0x75F) checked = !checked;
+			ObserverMode = checked; // RA2: as above
+			Update_Observer_Buttons(NULL); // RA2: as above
+			return(FALSE);
+		}
+		case 0x702:
+			Run_Add_Buddy_Dialog(window); // RA2: as above
+			return(FALSE);
+		case 0x703: {
+			HWND list = GetDlgItem(window, 0x689); // RA2: as above
+			int selected = SendMessageA(list, LB_GETCURSEL, 0, 0); // RA2: as above
+			if (selected != -1) {
+				Wstring name; // RA2: as above
+				Get_Window_Item_Text(list, selected, name); // RA2: as above
+				Remove_Buddy(name); // RA2: as above
+				SendMessageA(list, LB_DELETESTRING, selected, 0); // RA2: as above
+				g_SelectedBuddy.clear(); // RA2: as above
+				Fill_Buddy_List(window); // RA2: as above
+			}
+			return(FALSE);
+		}
+		case 0x704:
+			EnableWindow((HWND)lparam, FALSE); // RA2: as above
+			Refresh_Buddy_Status(); // RA2: as above
+			SetTimer(window, 0x704, 3000, NULL); // RA2: as above
+			return(FALSE);
+		}
+		return(FALSE);
+	case 0x497: {
+		Update_Observer_Buttons(window); // RA2: as above
+		HWND list = GetDlgItem(window, 0x689); // RA2: as above
+		SendMessageA(list, 0x4A6, g_BuddyNameWidth, g_BuddyColumns[0]); // RA2: as above
+		SendMessageA(list, 0x4A6, 0, g_BuddyColumns[1]); // RA2: as above
+		SendMessageA(list, 0x4A6, 0, g_BuddyColumns[2]); // RA2: as above
+		SendMessageA(list, 0x4A6, 0, g_BuddyColumns[3]); // RA2: as above
+		SendMessageA(list, 0x4A6, g_BuddyStatusWidth, g_BuddyColumns[4]); // RA2: as above
+		SendMessageA(list, 0x4A6, 0, g_BuddyColumns[5]); // RA2: as above
+		HWND refresh = GetDlgItem(window, 0x704); // RA2: as above
+		SendMessageA(refresh, 0x49C, 0, (LPARAM)SurfaceCache.GetSurface("wouref.pcx", 0)); // RA2: as above
+		Start_Buddy_Refresh(window, refresh); // RA2: as above
+		return(FALSE);
+	}
+	}
+	return(FALSE);
+}
+#endif
 
 bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> const & channels, Channel & channel) // RA2: 0x007592D0, copies the channel of this name out of the list; cleared and false when there is none (ra2-decomp's twin, Yuri's Revenge 0x0079F0A0)
 {
@@ -9135,4 +9549,364 @@ bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> co
 	}
 	memset(&channel, 0, sizeof(Channel)); // RA2: as above
 	return(false);
+}
+
+int __fastcall Run_Online_Menu(bool first_time); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 34 bytes differ (main's text with main's helpers): only the frame order of three slot groups (the leave-channel title and the buddy name; the dictionary value pointers and the guest timeout; the dialog control) differs. The test of the second lookup binds the ternary to a const reference as main's text does (the original keeps the unfolded false test); a plain bool gives 1212 bytes
+inline bool Request_Chat_Channels(void) // RA2: main's helper: asks for the chat channel list and waits for it
+{
+	return(Queue_Channel_List_Request(0, 0, true));
+}
+
+inline bool Request_Buddy_Game_List(void) // RA2: main's helper: asks for the game channel list and waits for it; on a failure the error event is set
+{
+	if (!Request_Game_Channel_List(0, true)) {
+		DebugString("Buddy List Guest Get Channel List failed\n"); // RA2: as above
+		SetEvent(g_WaitEventHandles[5]); // RA2: as above
+		return(false);
+	}
+	return(true);
+}
+
+inline void Report_Disconnected(HWND dialog, int line) // RA2: main's helper: closes the waits and the dialog and tells the player the connection was lost
+{
+	Close_Wait_Window(~0U); // RA2: as above
+	OwnerDraw::End_Dialog(dialog); // RA2: as above
+	Online_Session_Return = 0; // RA2: as above
+	ODMessageBox(StringTable::LoadString("TXT_YOURE_DISCON", NULL, "D:\\Ra2\\wonline.cpp", line), MB_OK, Wait_Callback_Thunk, false); // RA2: as above
+}
+
+int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy list screen run from the online menu: hosts a game, joins a buddy's lobby or game, or leaves; 1 when a game starts, 2 for a skirmish, 0 otherwise (main's text)
+{
+	g_PlayingNetGame = false; // RA2: as above
+	WolOptionsLocked = 0; // RA2: as above
+	Start_Network_Session(); // RA2: as above
+	if (!Request_Chat_Channels()) {
+		Online_Session_Return = 0; // RA2: as above
+		return(0);
+	}
+	Leave_Current_Channel(0x40, true); // RA2: as above
+	g_BuddyChannels.clear(); // RA2: as above
+	for (;;) {
+		SimpleWonlineDialogControl control; // RA2: as above
+		Reset_Wait_Events(); // RA2: as above
+		HWND dialog = OwnerDraw::Begin_Dialog(0x116, (DLGPROC)Buddy_Dialog_Proc, (LPARAM)&control); // RA2: as above
+		OwnerDraw::Display_Dialog(dialog); // RA2: as above
+		while (!control.Is_Done()) {
+			DWORD event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+			while (event == WAIT_TIMEOUT && !control.Is_Done()) {
+				WOL_Wait_Callback(); // RA2: as above
+				event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+			}
+			ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+			if (event == 0) {
+				Report_Disconnected(dialog, 25585); // RA2: as above
+				return(0);
+			}
+			if (event == 5) {
+				Report_Disconnected(dialog, 25593); // RA2: as above
+				return(0);
+			}
+			Title_Screen_Restore(false); // RA2: as above
+		}
+		OwnerDraw::End_Dialog(dialog); // RA2: as above
+		switch ((int)control.Get_Window()) {
+		case 0x62B:
+			Reset_Wait_Events(); // RA2: as above
+			if (!Host_Game()) {
+				DebugString("Buddy List Host Create Game failed\n"); // RA2: as above
+			} else {
+				g_JoinLobbyNow = 0; // RA2: as above
+				do {
+					DWORD event;
+					do {
+						event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20); // RA2: as above
+						if (event == WAIT_TIMEOUT) {
+							WOL_Wait_Callback(); // RA2: as above
+						}
+					} while (event == WAIT_TIMEOUT && !g_JoinLobbyNow);
+					ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+					if (event == 0) {
+						DebugString("EV_ABORT from Buddy List Host\n"); // RA2: as above
+						g_JoinLobbyNow = 1; // RA2: as above
+					}
+					if (event == 6) {
+						DebugString("EV_EXIT from Buddy List Host\n"); // RA2: as above
+						g_JoinLobbyNow = 1; // RA2: as above
+					}
+					if (event == 15) {
+						DebugString("Skirmish from Buddy List\n"); // RA2: as above
+						g_GameStartRequested = false; // RA2: as above
+						g_LastErrorMessage[0] = 0; // RA2: as above
+						g_PlayingNetGame = false; // RA2: as above
+						return(2);
+					} else if (event == 7) {
+						DebugString("Start Game from Buddy List Host\n"); // RA2: as above
+						g_GameStartRequested = false; // RA2: as above
+						g_pChat->RequestChannelLeave(); // RA2: virtual 0x24
+						g_LastErrorMessage[0] = 0; // RA2: as above
+						g_PlayingNetGame = true; // RA2: as above
+						g_JoinLobbyNow = 0; // RA2: as above
+						return(1);
+					}
+				} while (!g_JoinLobbyNow);
+				DebugString("Stop Buddy Host\n"); // RA2: as above
+				g_JoinLobbyNow = 0; // RA2: as above
+			}
+			Close_Wait_Window(~0U); // RA2: as above
+			Reset_Wait_Events(); // RA2: as above
+			if (g_LastErrorMessage[0]) {
+				ODMessageBox(g_LastErrorMessage, MB_OK, Wait_Callback_Thunk, false); // RA2: as above
+			}
+			while (WS_Destroy_Dialog(NULL, 0)) {
+			}
+			g_PlayingNetGame = false; // RA2: as above
+			break;
+		case 0x62D: {
+			Channel channel; // RA2: as above
+			memset(&channel, 0, sizeof(channel)); // RA2: as above
+			if (g_SelectedBuddy.length() > 0 && g_BuddyChannels.getValue(g_SelectedBuddy, channel)) {
+				unsigned int kind = 0; // RA2: as above
+				if (g_BuddyStatus.getValue(g_SelectedBuddy, kind)) {
+					switch (kind) {
+					case 4: {
+						Channel lobby; // RA2: as above
+						memset(&lobby, 0, sizeof(lobby)); // RA2: as above
+						Online_Session_Return = 3; // RA2: as above
+						for (int i = 0; i < g_UserChannels.length(); i++) {
+							g_UserChannels.get(lobby, i); // RA2: as above
+							if (!stricmp((char *)lobby.name, (char *)channel.name)) {
+								g_LobbyNumber = atol((char *)channel.name + strlen("Lob_33_")); // RA2: as above
+								g_HasJoinedLobby = false; // RA2: as above
+								return(0);
+							}
+						}
+						return(0);
+					}
+					case 5: {
+						Wstring name((char *)channel.name); // RA2: as above
+						Channel game; // RA2: as above
+						if (!Find_Channel_By_Name(name, g_GameChannelList, game)) {
+							bool const & found = Request_Buddy_Game_List() ? Find_Channel_By_Name(name, g_GameChannelList, game) : false; // RA2: as above
+							if (!found) {
+								DebugString("Buddy List Guest Find Channel by name failed\n"); // RA2: as above
+								break;
+							}
+						}
+						if (!Join_Game_Channel(&game, ObserverMode)) {
+							DebugString("Buddy List Guest Join_Game failed\n"); // RA2: as above
+						} else {
+							g_JoinLobbyNow = 0; // RA2: as above
+							int timeout = 500; // RA2: as above
+							do {
+								DWORD event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20); // RA2: as above
+								while (event == WAIT_TIMEOUT && !g_JoinLobbyNow) {
+									WOL_Wait_Callback(); // RA2: as above
+									event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20); // RA2: as above
+								}
+								ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+								if (event == 0) {
+									DebugString("EV_ABORT from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 6) {
+									DebugString("EV_EXIT from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 5) {
+									DebugString("EV_ERROR from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 10) {
+									DebugString("EV_CHAN_JOIN_FAIL from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 7) {
+									DebugString("EV_STARTGAME from Buddy List Guest\n"); // RA2: as above
+									g_GameStartRequested = false; // RA2: as above
+									g_pChat->RequestChannelLeave(); // RA2: virtual 0x24
+									g_LastErrorMessage[0] = 0; // RA2: as above
+									g_PlayingNetGame = true; // RA2: as above
+									g_JoinLobbyNow = 0; // RA2: as above
+									return(1);
+								}
+								if (timeout-- < 0) {
+									DebugString("Timeout from Buddy List Guest\n"); // RA2: as above
+									break;
+								}
+							} while (!g_JoinLobbyNow);
+							g_JoinLobbyNow = 0; // RA2: as above
+							DebugString("Exit from BuddyList Guest\n"); // RA2: as above
+						}
+						break;
+					}
+					}
+				}
+			}
+			break;
+		}
+		case 0x5C0:
+		case 0x686:
+			if (Online_Session_Return == 3) {
+				g_HasJoinedLobby = false; // RA2: as above
+			}
+			return(0);
+		default:
+			break;
+		}
+	}
+}
+#endif
+
+void __fastcall Set_Matchmaking_State(int state, int timeout, int result) // RA2: 0x00759DF0, sets the four values of the match state together (ra2-decomp's twin, Yuri's Revenge 0x0079FC10; no caller in this game: Start_Quick_Match expands it)
+{
+	g_MatchResult = result; // RA2: as above
+	g_MatchState = state; // RA2: as above
+	g_MatchTimeout = timeout; // RA2: as above
+	g_MatchStartTime = time(NULL); // RA2: as above
+}
+
+int __fastcall Start_Quick_Match(void); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 1762 bytes differ (main's text): the expanded Queue_Channel_List_Request also expands Reset_Wait_Events, which the original calls (its copy 0x752930); the budget that leaves then calls the expanded Reset_Buddy_State's first ArrayList clear out of line. Main's Request_Chat_Channels helper keeps Queue_Channel_List_Request out of line altogether (1797)
+void __fastcall Collect_Remote_Player_Names(void); // RA2: 0x0075A6C0, below
+bool __fastcall Request_Match(void); // RA2: 0x0075A920, below
+void __fastcall Service_Pending_Player_Pings(void); // RA2: 0x0075B2D0, below
+bool __fastcall Start_Match(void); // RA2: 0x0075BE10, below
+BOOL CALLBACK Wonline_Waiting_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0075C350, below
+BOOL CALLBACK Wonline_Map_Download_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0075C830, below
+
+inline void Show_Match_Message(char const * label, int line) // RA2: main's helper: tells the player why the match stopped
+{
+	ODMessageBox(StringTable::LoadString(label, NULL, "D:\\Ra2\\wonline.cpp", line), MB_OK, Wait_Callback_Thunk, false); // RA2: as above
+}
+
+int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour match: finds the matching lobby, joins it and waits in the waiting dialog (0x117) for the match server; 1 when the game starts (main's text)
+{
+	if (ObserverMode) {
+		ObserverMode = 0; // RA2: as above
+		Update_Observer_Buttons(NULL); // RA2: as above
+	}
+	g_PlayingNetGame = false; // RA2: as above
+	Set_Matchmaking_State(1, -1, 0); // RA2: as above
+	if (VideoModeWidth > 640) {
+		WideWstring query(Session.Type == GAME_INTERNET && Online_Session_State == 2
+			? StringTable::LoadString("WOL:WDTResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25816)
+			: StringTable::LoadString("WOL:QuickMatchResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25817)); // RA2: as above
+		if (ODMessageBox(query.get(), MB_YESNO, Wait_Callback_Thunk, true) != IDYES) return(0);
+		if (!Test_Display_Mode_Dialog(640, 480)) return(0);
+		Options.ScreenWidth = 640; // RA2: as above
+		Options.ScreenHeight = 480; // RA2: as above
+		Options.Save_Settings(); // RA2: as above
+	}
+	WolOptionsLocked = 0; // RA2: as above
+	Start_Network_Session(); // RA2: as above
+	Set_Matchmaking_State(2, 30, 0); // RA2: as above
+	g_UserChannels.setEmpty(); // RA2: as above
+	g_MatchOpponent.clear(); // RA2: as above
+	if (!Queue_Channel_List_Request(0, 0, true)) return(0);
+	if (g_UserChannels.length() == 0) {
+		Show_Match_Message("WOL:NoMatchingAgentFound", 25851); // RA2: as above
+		return(0);
+	}
+	Channel channel; // RA2: as above
+	memset(&channel, 0, sizeof(channel)); // RA2: as above
+	char const * prefix = (Session.Type == GAME_INTERNET && Online_Session_State == 2) ? "Lob_35_" : "Lob_38_"; // RA2: as above
+	int i;
+	for (i = 0; i < g_UserChannels.length(); i++) {
+		g_UserChannels.get(channel, i); // RA2: as above
+		if (_strnicmp((char *)channel.name, prefix, strlen(prefix)) == 0) break;
+	}
+	if (i >= g_UserChannels.length()) {
+		Show_Match_Message("WOL:MatchingServerUnavailable", 25870); // RA2: as above
+		return(0);
+	}
+	HWND dialog = WS_Create_Dialog(ProgramInstance, 0x117, MainWindow, (DLGPROC)Wonline_Waiting_Dialog_Proc, 0); // RA2: as above
+	Show_Dialog(dialog, 0x117); // RA2: as above
+	SendMessageA(dialog, 0x4A9, 0, 1); // RA2: as above
+	ShowWindow(dialog, SW_SHOWNORMAL); // RA2: as above
+	Reset_Wait_Events(); // RA2: as above
+	int result = 0;
+	Reset_Buddy_State(); // RA2: as above
+	for (;;) {
+		if (g_MatchState == 2) {
+			int error;
+			{
+				Wstring password("zotclot9"); // RA2: as above
+				error = Request_Channel_Join(&channel, password, StringTable::LoadString("TXT_JOINLOB", NULL, "D:\\Ra2\\wonline.cpp", 25894)); // RA2: as above
+			}
+			if (error) {
+				Set_Matchmaking_State(0, -1, 1); // RA2: as above
+				Show_Match_Message("WOL:ChannelJoinFailure", 25897); // RA2: as above
+				break;
+			}
+			Set_Matchmaking_State(3, 20, 0); // RA2: as above
+		}
+		if (g_MatchState == 3 && g_UserList.length() > 1 && strcmp((char *)channel.name, (char *)g_CurrentChannel.name) == 0) Request_Match();
+		DWORD event;
+		while ((event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20)) == WAIT_TIMEOUT) WOL_Wait_Callback();
+		ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+		if (event == 0 || event == 6) break;
+		if (event == 17) {
+			Collect_Remote_Player_Names(); // RA2: as above
+			Service_Pending_Player_Pings(); // RA2: as above
+		} else if (event == 5) {
+			if (g_MatchState == 0) {
+				Leave_Current_Channel(0x40, false); // RA2: as above
+				switch (g_MatchResult) {
+				case 1:
+					Show_Match_Message("WOL:NoMatchingAgentFound", 25964); // RA2: as above
+					break;
+				case 2:
+					Show_Match_Message("WOL:MatchTimeout", 25968); // RA2: as above
+					break;
+				default:
+					Show_Match_Message("WOL:MatchFailExit", 25972); // RA2: as above
+					break;
+				}
+				break;
+			}
+		} else if (event == 16) {
+			if (Start_Match() && Online_Session_State == 2) {
+				HWND download = OwnerDraw::Begin_Dialog(0x11F, (DLGPROC)Wonline_Map_Download_Dialog_Proc, 0); // RA2: as above
+				Set_Matchmaking_State(10, 180, 0); // RA2: as above
+				SendMessageA(download, 0x4A9, 0, 1); // RA2: as above
+				ShowWindow(download, SW_SHOWNORMAL); // RA2: as above
+			}
+		} else if (event == 7) {
+			Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("WOL:MatchGameStarting", NULL, "D:\\Ra2\\wonline.cpp", 25997)); // RA2: as above
+			g_GameStartRequested = false; // RA2: as above
+			result = 1;
+			break;
+		}
+	}
+	WS_Destroy_Dialog(dialog, 0); // RA2: as above
+	HWND download = WS_Find_Dialog(0x11F); // RA2: as above
+	if (download) WS_Destroy_Dialog(download, 0);
+	if (g_MatchState != 11) Set_Matchmaking_State(1, -1, 0);
+	Leave_Current_Channel(0x40, true); // RA2: as above
+	if (MultiplayerMapPreview) {
+		delete MultiplayerMapPreview; // RA2: as above
+		MultiplayerMapPreview = NULL; // RA2: as above
+	}
+	return(result);
+}
+#endif
+
+void __fastcall Collect_Remote_Player_Names(void) // RA2: 0x0075A6C0, queues a ping request for every user of the channel but its operator and the player (main's text)
+{
+	User user; // RA2: as above
+	memset(&user, 0, sizeof(user)); // RA2: as above
+	DebugString("User list is %d long, adding to ping request queue\n", g_UserList.length()); // RA2: as above
+	for (int i = 0; i < g_UserList.length(); i++) {
+		g_UserList.get(user, i); // RA2: as above
+		if (user.flags & 1) {
+			DebugString("%s is channel operator, no ping request\n", user.name); // RA2: as above
+		} else if (!_stricmp((char *)user.name, g_NickName.get())) {
+			DebugString("%s is local user, no ping request\n", user.name); // RA2: as above
+		} else {
+			Wstring name((char *)user.name); // RA2: as above
+			DebugString("Adding %s to ping request queue\n", name.get()); // RA2: as above
+			g_PingQueue.addTail(name); // RA2: as above
+		}
+	}
 }
