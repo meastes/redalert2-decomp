@@ -106,7 +106,10 @@ SCENARIOS = [
     # hands with its own (BuildingClass::Captured).
     skirmish('n9-bomb', 1100, order='both', seconds=300, env=dict(RA2_NATIVE_ORDERS=(
         '300 spawn NAMISL enemy -6 2; 310 spawn IVAN -2 2; 312 spawn ENGINEER -2 3; 330 fire IVAN ENGINEER; '
-        '420 fire IVAN NAMISL; 520 capture ENGINEER NAMISL; 700 health; 1000 health'))),
+        '420 fire IVAN NAMISL; 520 capture ENGINEER NAMISL; 700 health; 1000 health')),
+        # the bombed engineer alone selected and the mouse over it: TechnoClass::What_Action asks the bomb its kind
+        # (BombClass::Unknown_00435FF0) for the detonate cursor
+        script=['440 click @ENGINEER', '450 move @ENGINEER', '460 move @ENGINEER', '480 move @ENGINEER']),
     # Lane N5: a soldier's production put on hold (a right click on its cameo: SUSPEND), the sidebar's strip asking
     # its factory whether it is on hold (UnknownFactory::Is_On_Hold). Lane N6: it does not: only the sidebar's own
     # click marks a cameo building, and the strip asks only then (n6-sidebar reaches it); kept for the SUSPEND path.

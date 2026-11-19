@@ -269,10 +269,11 @@ platform layer. It earns no exact-match credit.
   and `n6-seeds` (the random map dialog's Save seed: MapSeedClass::Save_Menu_Name). Lane N8 (2026-11-19) reached 4
   more with `n8-seeds` (a seed saved through the save dialog's Save, then loaded and deleted through the random map
   dialog's Load seed and Delete seed: MapSeedClass::Saved_Message, Load_Menu_Name, Delete_Menu_Name, Delete_File;
-  n6-seeds had clicked the save dialog's list and Back). Lane N9 (2026-11-19) reached 2 more: `n9-bomb` (a Crazy
+  n6-seeds had clicked the save dialog's list and Back). Lane N9 (2026-11-19) reached 3 more: `n9-bomb` (a Crazy
   Ivan bombs the player's engineer and an enemy missile silo spawned beside the base, then the engineer captures the
-  silo: BombClass::Disarm) and `n9-ui` (T held and a Shift click on a selected tank: every tank unselected,
-  Unknown_006F7020; the input log shows 5 tanks selected, then none). 89 remain reviewed but unreached.
+  silo: BombClass::Disarm; the bombed engineer alone selected with the mouse over it: the bomb's kind asked for the
+  detonate cursor, BombClass::Unknown_00435FF0) and `n9-ui` (T held and a Shift click on a selected tank: every tank unselected,
+  Unknown_006F7020; the input log shows 5 tanks selected, then none). 88 remain reviewed but unreached.
   Every one of the 311 rewrite rows now carries a behaviour verdict against the original (lane N2,
   2026-11-17: the last 31, the hand-written-assembly ones among them, checked statically): 299 the
   same (some apart from named, harmless edge cases), 4 fixed, 1 different by design, 3 kept (the
