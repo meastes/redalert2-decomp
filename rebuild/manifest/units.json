@@ -136629,7 +136629,20 @@
   ],
   "symbol_overrides": {
    "0073c030": "?Is_Cancelled@SimpleWonlineDialogControl@@UAE_NXZ",
-   "00741750": "?Handle_User_Leave@@YIXAAUUser@@@Z"
+   "00741750": "?Handle_User_Leave@@YIXAAUUser@@@Z",
+   "007469c0": "?Wonline_Main_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+   "007485d0": "?WOL_Find_Page_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+   "00748cd0": "?WOL_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+   "00748e10": "?Create_Game_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+   "007492d0": "?Wonline_Password_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+   "007494d0": "?Birthdate_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+   "007498e0": "?Account_Details_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+   "00749b50": "?WOL_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+   "00749f20": "?Update_Channel_Player_Limit@@YIXXZ",
+   "0074a120": "?Player_Info_Tooltip@@YIPAGPBG@Z",
+   "0074a4e0": "?Player_Ping_Tooltip@@YIPAGPBG@Z",
+   "0074a5d0": "?Slot_From_Control_Id@@YIHH@Z",
+   "0074a640": "?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z"
   },
   "source": "rebuild/src/wonline.cpp",
   "options": [
@@ -136643,7 +136656,7 @@
   "status": "catalogued",
   "range": [
    "0073a6f0",
-   "007469c0"
+   "0074a710"
   ],
   "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
   "main_options": [
@@ -138102,6 +138115,110 @@
     "symbol": "?Reply_To_Last_Pager@@YIHPBG@Z",
     "main_symbol": "?Reply_To_Last_Pager_007466c0@@YIHPBG@Z",
     "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007469c0",
+    "body": 7172,
+    "padding": 12,
+    "symbol": "?Wonline_Main_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Wonline_Main_Dialog_007469c0@@YGHPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007485d0",
+    "body": 1791,
+    "padding": 1,
+    "symbol": "?WOL_Find_Page_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Find_Page_Dialog_007485d0@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00748cd0",
+    "body": 306,
+    "padding": 14,
+    "symbol": "?WOL_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Wonline_Download_Dialog_00748cd0@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00748e10",
+    "body": 1213,
+    "padding": 3,
+    "symbol": "?Create_Game_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Wonline_Create_Game_Dialog_00748e10@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007492d0",
+    "body": 503,
+    "padding": 9,
+    "symbol": "?Wonline_Password_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Wonline_Password_Dialog_007492d0@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007494d0",
+    "body": 1037,
+    "padding": 3,
+    "symbol": "?Birthdate_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Birthdate_Dialog_007494d0@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007498e0",
+    "body": 618,
+    "padding": 6,
+    "symbol": "?Account_Details_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Account_Details_Dialog_007498e0@@YGJPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00749b50",
+    "body": 970,
+    "padding": 6,
+    "symbol": "?WOL_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "?Wonline_Options_Dialog_00749b50@@YGHPAUHWND__@@IIJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00749f20",
+    "body": 507,
+    "padding": 5,
+    "symbol": "?Update_Channel_Player_Limit@@YIXXZ",
+    "main_symbol": "?Update_Channel_Player_Limit_00749f20@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0074a120",
+    "body": 959,
+    "padding": 1,
+    "symbol": "?Player_Info_Tooltip@@YIPAGPBG@Z",
+    "main_symbol": "?Player_Info_Tooltip_0074a120@@YIPAGPBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0074a4e0",
+    "body": 230,
+    "padding": 10,
+    "symbol": "?Player_Ping_Tooltip@@YIPAGPBG@Z",
+    "main_symbol": "?Unknown_0074a4e0@@YIPAGPBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0074a5d0",
+    "body": 105,
+    "padding": 7,
+    "symbol": "?Slot_From_Control_Id@@YIHH@Z",
+    "main_symbol": "?Unknown_0074A5D0@@YIHH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0074a640",
+    "body": 200,
+    "padding": 8,
+    "symbol": "?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z",
+    "main_symbol": "?Enforce_Tournament_Options_0074a640@@YIXPAUHWND__@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
    }
   ],
   "references": {
@@ -138145,7 +138262,33 @@
    "?shrink@?$Dictionary@VWstring@@UChannel@@@@AAEXXZ": "00768010",
    "?shrink@?$Dictionary@VWstring@@ULadder@@@@AAEXXZ": "00767400",
    "_?prev_exinfo@?1??WOL_Wait_Callback@@YI_NXZ@4HA": "00b2ac78",
-   "_?prev_ping@?1??WOL_Wait_Callback@@YI_NXZ@4HA": "00b2ac7c"
+   "_?prev_ping@?1??WOL_Wait_Callback@@YI_NXZ@4HA": "00b2ac7c",
+   "??_C@_03CIOI@?5?0?$DL?$AA@": "007fea20",
+   "??_C@_04EMPA@?5?$CLl?5?$AA@": "007feaec",
+   "??_C@_06BALF@mode?5?$CD?$AA@": "007feae4",
+   "??_C@_07HCLD@TXT_MAY?$AA@": "007fea84",
+   "??_C@_08BCND@TXT_POOR?$AA@": "007febc0",
+   "??_C@_08JDCD@TXT_FAIR?$AA@": "007febcc",
+   "??_C@_08KCMK@TXT_JULY?$AA@": "007fea6c",
+   "??_C@_08NIAL@TXT_JUNE?$AA@": "007fea78",
+   "??_C@_08OLEO@TXT_GOOD?$AA@": "007febd8",
+   "??_C@_09MNI@TXT_APRIL?$AA@": "007fea8c",
+   "??_C@_09MPEJ@TXT_MARCH?$AA@": "007fea98",
+   "??_C@_0BC@FGC@TXT_ENTER_MESSAGE?$AA@": "007fe9e8",
+   "??_C@_0BE@POKH@TXT_DOWNLOAD_FAILED?$AA@": "007fea0c",
+   "??_C@_0BO@GODE@TXT_LATENCY_ICON_TOOLTIP_PING?$AA@": "007feba0",
+   "??_C@_0CA@NKEL@TXT_LATENCY_ICON_TOOLTIP_NOPING?$AA@": "007febe4",
+   "??_C@_0CC@FFGM@http?3?1?1privacypolicy?4westwood?4co@": "007feac0",
+   "??_C@_0L@FEEG@TXT_AUGUST?$AA@": "007fea60",
+   "??_C@_0M@DII@TXT_OCTOBER?$AA@": "007fea44",
+   "??_C@_0M@HBDD@TXT_UNKNOWN?$AA@": "007fec04",
+   "??_C@_0M@IFJI@TXT_NOSQUAD?$AA@": "007fe998",
+   "??_C@_0M@JMON@TXT_JANUARY?$AA@": "007feab4",
+   "??_C@_0N@CBFG@TXT_DECEMBER?$AA@": "007fea24",
+   "??_C@_0N@EANL@TXT_NOVEMBER?$AA@": "007fea34",
+   "??_C@_0N@GPHD@TXT_FEBRUARY?$AA@": "007feaa4",
+   "??_C@_0O@HNBK@TXT_SEPTEMBER?$AA@": "007fea50",
+   "_atoi": "00782d72"
   },
   "holder": "codex2",
   "partial_ok": true,
@@ -139492,7 +139635,7 @@
     "note": "Missing landed ChannelUserInfo/lobby globals and COM service APIs; unbounded later helpers guarded; draft guarded, no credit"
    }
   ],
-  "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged. Tail (lane R23 survey, owner ruling 2026-11-19): 0x7469C0-0x7683B0 (128 KB, up to worlddom's first row) is this unit's object: no .CRT$XCU entry or source-file string inside, the two _$E rows there are function-static destructors of 0x753240 and OnGameStart, and this object defines the kept copies at 0x75D0A0 (??_GSimpleWonlineDialogControl), 0x765A60-0x765AC0 (WonlineStringDialogControl, CreateGameDialogControl), 0x765E60 (ArrayList<Server>::getPointer) and 0x767850 (Dictionary<Wstring,int>::shrink). Widen to 0x7683B0 only with text in hand (mischa85's wonline.cpp extensions, or main's bodies as class b); widening without text gives +13 rows and ~125 KB of parked rows.",
+  "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged. Tail (lane R23 survey, owner ruling 2026-11-19): 0x7469C0-0x7683B0 (128 KB, up to worlddom's first row) is this unit's object: no .CRT$XCU entry or source-file string inside, the two _$E rows there are function-static destructors of 0x753240 and OnGameStart, and this object defines the kept copies at 0x75D0A0 (??_GSimpleWonlineDialogControl), 0x765A60-0x765AC0 (WonlineStringDialogControl, CreateGameDialogControl), 0x765E60 (ArrayList<Server>::getPointer) and 0x767850 (Dictionary<Wstring,int>::shrink). Widen to 0x7683B0 only with text in hand (mischa85's wonline.cpp extensions, or main's bodies as class b); widening without text gives +13 rows and ~125 KB of parked rows. Lane R27 batch 1: range widened to 0x74A710 with main's bodies (class b) and mischa85's Update_Channel_Player_Limit, Player_Ping_Tooltip, Slot_From_Control_Id, Enforce_Tournament_Options (class a); Wonline_Main_Dialog_Proc and Player_Info_Tooltip parked (out-of-line template members), their only-used globals guarded with them (g_LastJoinedGameIndex/g_LastSelectedGameIndex at 0x7FD378/0x7FD37C as data_pending, g_LastSelectedGameName 0xB2AC84 and g_PlayerTooltip 0xB290A4 in .bss).",
   "data_bound_by": {
    "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
   },
@@ -139502,7 +139645,26 @@
     "0073a900"
    ]
   },
-  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use."
+  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+  "count_sensitive": {
+   "0073fee0": {
+    "windows": "rebuild-r27: exact without sounddlg.h; off (9 bytes, the spill reload order after the user loop, as in lane R20's probe) with sounddlg.h; exact again with sounddlg.h plus TibSun's _mixfile.h, _rect.h, _wsproto.h, addon.h (not landed: a count-chosen subset of TibSun's list). Lane R20's windows on the old header: +1..+5 off, +6..+9 exact, +12..+15 exact, +16/+17 off",
+    "header": "sounddlg.h (TibSun wonline.cpp includes it; WOL_Options_Dialog_Proc 0x00749B50 needs SoundControlsClass and is exact with it)",
+    "note": "lane R27: (a) sounddlg.h is evidenced (TibSun wonline.cpp:46) and needed by an exact row; (b)(i) Draw_Player_List uses nothing sounddlg.h declares; (ii) windows above; (c) the unchanged text is exact without the header"
+   }
+  },
+  "data_pending": [
+   {
+    "address": "007fd378",
+    "size": 4,
+    "owner": "007469c0"
+   },
+   {
+    "address": "007fd37c",
+    "size": 4,
+    "owner": "007469c0"
+   }
+  ]
  },
  "skirmish": {
   "core": [
