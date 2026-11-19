@@ -189,6 +189,15 @@ def inliner_statements():
             if (r.get('judgment') or '').strip().lower().startswith('inliner:')] if path.exists() else []
 
 
+def provisional_names():
+    """[(unit, name)] from manifest/provisional_names.csv (review session, 2026-11-19): names the project coined
+    (descriptive, not from TibSun, ra2-decomp, mischa85 or RTTI), counted in the structure line until an
+    evidenced name replaces them. Reported, not gated."""
+    import csv
+    path = R.MANIFEST / 'provisional_names.csv'
+    return [(r['unit'], r['name']) for r in csv.DictReader(open(path))] if path.exists() else []
+
+
 def header_judgments():
     """[header member] flagged as judgment calls in header_judgments.csv (review session, 2026-11-19: a
     hypothesis in a shared class is flagged on the member, not on a row that depends on it)."""
@@ -300,6 +309,8 @@ def main(quiet=False):
     copies = helper_copies(tree, read)
     measures['helper_copies'] = len(copies)
     inliner = inliner_statements()
+    provisional = provisional_names()
+    measures['provisional_names'] = len(provisional)
     measures['inliner_statements'] = len(inliner)
     measures['unplaced_symbols'], measures['unplaced_bytes'] = unplaced_objects(cat['regions'])
     measures['layout_symbols'], measures['pending_ranges'], measures['pending_bytes'] = layout_and_pending(cat['regions'])
@@ -335,6 +346,9 @@ def main(quiet=False):
         '%s %s (%s)' % (p.split('/')[-1][:-4], n, h) for p, n, h in copies) or 'none'))
     print('Gate (may not grow): statements kept only for the inliner %d: %s' % (measures['inliner_statements'], ', '.join(
         '%s %s' % (u, e) for u, e, _ in inliner) or 'none'))
+    print('Provisional names (reported, not gated; manifest/provisional_names.csv): %d (%s)' % (
+        measures['provisional_names'], ', '.join('%s %d' % kv for kv in sorted(Counter(u for u, _ in provisional).items()))
+        or 'none'))
     print('Count-sensitive rows (exact form, parked by declaration count; not in the parked tail): %d rows, %d body bytes' % (
         measures['count_sensitive_rows'], measures['count_sensitive_bytes']))
     print('Unplaced unreferenced objects (data_bound_by: unplaced-unreferenced; earn nothing): %d symbols, %d bytes' % (

@@ -222,6 +222,12 @@ gives (review session, 2026-11-19): /Ob2 expands a function of the unit at its c
 in the file, and the link keeps the unreferenced body. Inline twins of such a function are dropped
 (wonline's Set_Match_State, Reset_Wait_Events, Is_Tournament_Session, Select_WDT_Location; lane R33).
 
+Names the project coined (descriptive, not from TibSun, ra2-decomp, mischa85 or RTTI; main's own descriptive
+names included) are listed in `manifest/provisional_names.csv` (address, name, unit, reason) until an evidenced
+name replaces them; the census prints the count on the "Provisional names" line (review session, 2026-11-19).
+mapgen's six uncalled helpers 0x56D5D0-0x56D680 (ra2-decomp's FUN_0058BCD0..BD80, ordinary functions there too)
+are defined once at their addresses with such names (owner ruling, lane R33).
+
 ## Layout
 
 - `src/`: one file per original unit.

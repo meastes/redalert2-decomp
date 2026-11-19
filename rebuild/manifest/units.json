@@ -76997,7 +76997,7 @@
     "entry": "0056d5d0",
     "body": 24,
     "padding": 8,
-    "symbol": "?unknown_is_kind_1_3_4_0056d5d0@seed_0056d5d0@@YIIH@Z",
+    "symbol": "?Allows_Rich_Starts@@YI_NH@Z",
     "main_symbol": "?unknown_is_kind_1_3_4_0056d5d0@seed_0056d5d0@@YIIH@Z",
     "main_source": "src/recovered/mapgen/unknown_is_kind_1_3_4.cpp"
    },
@@ -77005,7 +77005,7 @@
     "entry": "0056d5f0",
     "body": 37,
     "padding": 11,
-    "symbol": "?unknown_is_not_3_or_4_0056d5f0@@YI_NH@Z",
+    "symbol": "?Is_Not_Inland_Or_Mountain_Map@@YI_NH@Z",
     "main_symbol": "?unknown_is_not_3_or_4_0056d5f0@@YI_NH@Z",
     "main_source": "src/recovered/mapgen/unknown_is_not_3_or_4.cpp"
    },
@@ -77013,7 +77013,7 @@
     "entry": "0056d620",
     "body": 19,
     "padding": 13,
-    "symbol": "?unknown_is_kind_3_4_0056d620@seed_0056d620@@YIIH@Z",
+    "symbol": "?Is_Inland_Or_Mountain_Map@@YI_NH@Z",
     "main_symbol": "?unknown_is_kind_3_4_0056d620@seed_0056d620@@YIIH@Z",
     "main_source": "src/recovered/unidentified/uncalled_copies/0056d620.cpp"
    },
@@ -77021,7 +77021,7 @@
     "entry": "0056d640",
     "body": 19,
     "padding": 13,
-    "symbol": "?unknown_is_kind_3_4_0056d640@seed_0056d640@@YIIH@Z",
+    "symbol": "?Is_Mountain_Or_Inland_Map@@YI_NH@Z",
     "main_symbol": "?unknown_is_kind_3_4_0056d640@seed_0056d640@@YIIH@Z",
     "main_source": "src/recovered/unidentified/uncalled_copies/0056d640.cpp"
    },
@@ -77029,7 +77029,7 @@
     "entry": "0056d660",
     "body": 19,
     "padding": 13,
-    "symbol": "?unknown_is_kind_3_4_0056d660@seed_0056d660@@YIIH@Z",
+    "symbol": "?Is_Inland_Water_Map@@YI_NH@Z",
     "main_symbol": "?unknown_is_kind_3_4_0056d660@seed_0056d660@@YIIH@Z",
     "main_source": "src/recovered/unidentified/uncalled_copies/0056d660.cpp"
    },
@@ -77037,7 +77037,7 @@
     "entry": "0056d680",
     "body": 56,
     "padding": 8,
-    "symbol": "?Generation_Category_Matches_0056d680@@YI_NHH@Z",
+    "symbol": "?Seeks_Start_Center@@YI_NHH@Z",
     "main_symbol": "?Generation_Category_Matches_0056d680@@YI_NHH@Z",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79349,7 +79349,7 @@
    "_?RampHeights@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a64",
    "_?RampShapes@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a78",
    "_?_offset_chance@?4??Find_Dirt_Road_Tile@MapGeneratorClass@@SI_NW4FacingType@@ABVCell@@HAAW4IsometricTileType@@AAV4@AAH@Z@4NB": "007a5d70",
-   "_?_distance_scale@?CG@??Create_Tiberium@MapGeneratorClass@@QAEXXZ@4NB": "007a5ce8",
+   "_?_distance_scale@?CE@??Create_Tiberium@MapGeneratorClass@@QAEXXZ@4NB": "007a5ce8",
    "_Road_N_4Way": "007e0d64",
    "_Road_NE_4Way": "007e0dc4",
    "_Road_E_4Way": "007e0e24",
