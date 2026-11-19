@@ -27,4 +27,18 @@ wonline,007645e0,CChatEventSink::OnPublicUnicodeAction exact,190,b,edit,1,
 wonline,007646a0,CChatEventSink::OnChannelTopic/OnUserIP/OnBuddyAdd/OnBuddyDelete/OnServerTime/OnInsiderStatus/OnSetLocalIP exact,35,c,yes,2,"empty in-class bodies (rows 0x7646A0 0x7646B0 0x765930 0x765940 0x765950 0x765960 0x765970)"
 wonline,00762590,OnPublicMessage OnPrivateMessage OnPrivateAction OnPublicAction parked,1031,b,edit,15,"exact only when Is_User_Message_Shown takes the text as a Wstring const & (unused), which flips Draw_Player_List (count-sensitive; probes +1..+16 off); guarded drafts 265/295/210/209 bytes differ"
 wonline,0073fee0,Draw_Player_List kept exact,0,,edit,5,"the two new prototypes (WOL_Download_Dialog_Proc, Find_Local_Address) declared just above the sink classes; at the top of the file they flip it (calibration used)"
-(resume),,lane R36 resume note,0,,,0,"Batch 1 gated: wonline 363/432 (whole-file exact). Next: OnUserList, OnGameStart, OnFind, OnChannelList, OnServerList, Public/PrivateGameOptions, OnServerBannedYou..OnBuddyList, then CDownloadEventSink (build/r36/RESUME.md)"
+wonline,0073fee0,Draw_Player_List parked count-sensitive,5132,,edit,10,"owner ruling: the sink prototypes go to the file's prototype block; the row flips there (+1..+24 probes off) and is guarded exact form, count-sensitive with its windows in units.json"
+wonline,007646c0,CChatEventSink::OnServerBannedYou exact,108,b,yes,1,
+wonline,00764730,CChatEventSink::OnChannelBan exact,118,b,yes,1,
+wonline,007647b0,CChatEventSink::OnUserFlags exact,846,c,edit,6,"TibSun's loop; RA2 removes the user and inserts it again in sorted order (Compare_Users), the entry copied with next cleared (main's form)"
+wonline,00764b00,CChatEventSink::OnUserKick exact,611,b,yes,4,"_kickmessage the function static (TibSun)"
+wonline,00764d70,CChatEventSink::OnUserLocale exact,527,c,yes,3,"TibSun with RA2's profile locale update; learned Dictionary<Wstring,int> remove/expand/keyHash copies (0x7675E0 0x767900 0x7679A0)"
+wonline,00764f80,CChatEventSink::OnSetLocale exact,586,b,yes,2,
+wonline,007651d0,CChatEventSink::OnUserTeam exact,607,c,yes,1,
+wonline,00765430,CChatEventSink::OnSetTeam exact,633,b,yes,1,
+wonline,007656b0,CChatEventSink::OnBuddyList exact,637,b,yes,3,"Add_Buddy expanded per buddy, Close_Wait_Window(0x200)"
+wonline,00761570,CChatEventSink::OnGameStart exact,796,b,edit,5,
+wonline,007668d0,CDownloadEventSink OnEnd OnError OnProgressUpdate OnStatusUpdate OnQueryResume exact,444,c,yes,5,"TibSun class text, wide strings as RA2; prev_stat the function static"
+wonline,00760c00,CChatEventSink::OnUserList parked,2402,b,edit,15,"30 bytes differ: the Session.Players.Add register order (open family) and the expanded Player_Name_To_Index address order"
+wonline,00762f70,CChatEventSink::OnFind parked,2867,b,edit,10,"original calls keyHash 0x767CD0 and shrinkVector 0x767B20 out of line where this build expands them (inline budget)"
+(resume),,lane R36 resume note,0,,,0,"Batch 2 gated: wonline 382/432 (whole-file exact). Left: OnServerList, OnChannelList, OnPublicGameOptions, OnPrivateGameOptions (no main rows; ra2-decomp twins), parked OnUserList/OnFind/4 narrow handlers (build/r36/RESUME.md)"

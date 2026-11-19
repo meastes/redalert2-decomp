@@ -924,6 +924,7 @@ symbol,address,evidence
 ??_EWinsockInterfaceClass@@UAEPAXI@Z,0x0076BA40,slot +00 of ??_7WinsockInterfaceClass@@6B@ at 007afa7c; main row ??_GWinsockInterfaceClass@@UAEPAXI@Z
 ??_EXSurface@@UAEPAXI@Z,0x00411320,slot +04 of ??_7XSurface@@6B@ at 0079af88; main row ??_GXSurface@@UAEPAXI@Z
 ??_Erc_ptr_base@@UAEPAXI@Z,0x00639580,slot +04 of ??_7rc_ptr_base@@6B@ at 007a8d08; main row ??_Grc_ptr_base@@UAEPAXI@Z
+??_G?$DNode@VWstring@@H@@QAEPAXI@Z,0x007667A0,inferred: wonline rows 007651d0 007651d0 00765430 00765430 differ only at its sites
 ??_G?$DNode@VWstring@@UChannel@@@@QAEPAXI@Z,0x007667E0,inferred: wonline rows 0073e8d0 differ only at its sites
 ??_G?$DNode@VWstring@@UChannel@WOL@@@@QAEPAXI@Z,0x007667E0,inferred: wonline rows 0073e8d0 differ only at its sites
 ??_G?$DNode@VWstring@@ULadder@@@@QAEPAXI@Z,0x00766780,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
@@ -2277,6 +2278,7 @@ symbol,address,evidence
 ?Is_Available@RawFileClass@@UAE_NH@Z,0x00638CA0,slot +18 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Is_Available@RawFileClass@@UAE_NH@Z
 ?Is_Cancelled@SimpleDialogControl@OwnerDraw@@UAE_NXZ,0x00601190,slot +14 of ??_7FactionSelectDialogControl@WorldDominationTour@@6B@ at 007af9d8; main row ?unknown_slot4@SimpleDialogControl@OwnerDraw@@UAE_NXZ
 ?Is_Captured@WWMouseClass@@UBE_NXZ,0x007736A0,slot +20 of ??_7WWMouseClass@@6B@ at 007afbe8; main row ?Is_Captured@WWMouseClass@@UBE_NXZ
+?Is_Channel_Full@@YI_NXZ,0x005C9510,inferred: wonline rows 00764b00 differ only at its sites
 ?Is_Considered_Slow@FootClass@@UAE_NXZ,0x004CA820,slot +470 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot283@FootClass@@UAE_NXZ
 ?Is_Direct_Draw@DSurface@@UBE_NXZ,0x004B14E0,slot +88 of ??_7DSurface@@6B@ at 007a0be0; main row ?Is_Direct_Draw@DSurface@@UAE_NXZ
 ?Is_Direct_Draw@Surface@@UBE_NXZ,0x00411340,slot +88 of ??_7Surface@@6B@ at 0079b01c; main row ?Is_Direct_Draw@Surface@@UAE_NXZ
