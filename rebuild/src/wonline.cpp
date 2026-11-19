@@ -59,6 +59,7 @@
 #include "wdtnet.h"
 #include "wolopt.h"
 #include "wsproto.h"
+#include "wspudp.h"
 #include "wstring.h"
 
 #include <cstdio>
@@ -6548,9 +6549,6 @@ bool Connect_Player_Pairs(void) // RA2: 0x0074EF80, not in TibSun: makes the con
 	return(true); // RA2: as above
 }
 
-#include "sendfile.h"
-#include "wspudp.h"
-#include <snmp.h>
 
 int __fastcall Negotiate_Scenario_Transfer(bool connected); // RA2: 0x00750330, defined below
 
@@ -6749,6 +6747,7 @@ squads_done:;
 	g_StartGameRunning = false; // RA2: as above
 }
 
+#ifdef RA2_NON_MATCHING // exact text (ra2-decomp's twin, exact with <snmp.h> included); parked because <snmp.h> in the include block makes Draw_Player_List 0x0073FEE0 count-sensitive (9 bytes), and a mid-file include is refused
 /*
 **	RA2: the record of one TCP connection read from the MIB-II connection table
 **	(text after ra2-decomp's twin, Yuri's Revenge 0x00795650).
@@ -6990,6 +6989,7 @@ bool __fastcall Find_Local_Address(IPXAddressClass * address) // RA2: 0x0074FCB0
 
 	return(found);
 }
+#endif
 
 #ifdef RA2_NON_MATCHING // not exact: 32 bytes differ, 2 real diff lines (main's text): in the host's answer loop the two Session.Players[i] loads address [esi + eax + 4] where this build gives [eax + esi + 4]
 int __fastcall Negotiate_Scenario_Transfer(bool connected) // RA2: 0x00750330, its caller's debug text "Negotiate_Scenario_Transfer failed" names it (wonline.h's Sync_Scenario_With_Guests): the host waits for each guest's answer (ready, wants the scenario, don't go, has none), sends the scenario to those that asked and then GO or DONT_GO; a guest checks its copy of the scenario, answers the host, takes the file and waits for GO; 0 to go on, 1 when the start is called off, 2 when the scenarios do not match
