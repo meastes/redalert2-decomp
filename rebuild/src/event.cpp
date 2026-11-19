@@ -111,7 +111,7 @@ unsigned char EventClass::EventLength[EventClass::LAST_EVENT] = {
 	size_of(EventClass, Data.Target ),				// SCATTER
 	0,												// DESTRUCT
 	size_of(EventClass, Data.Target ),				// DEPLOY
-	size_of(EventClass, Data.Target ),				// DETONATE
+	size_of(EventClass, Data.Target),				// DETONATE
 	size_of(EventClass, Data.Place ),				// PLACE
 	0,												// OPTIONS
 	size_of(EventClass, Data.General ),				// GAMESPEED
@@ -141,12 +141,12 @@ unsigned char EventClass::EventLength[EventClass::LAST_EVENT] = {
 	104,											// MEGAFRAMEINFO (RA2)
 	64,												// PACKET_TIMING (RA2)
 	0,												// ABOUT_TO_EXIT (RA2)
-	size_of(EventClass, Data.General ),				// FALLBACK_HOST (RA2)
-	size_of(EventClass, Data.Address ),				// ADDRESS_CHANGE (RA2)
-	size_of(EventClass, Data.NavCom ),				// PLAN_CONNECT (RA2)
+	size_of(EventClass, Data.General),				// FALLBACK_HOST (RA2)
+	size_of(EventClass, Data.Address),				// ADDRESS_CHANGE (RA2)
+	size_of(EventClass, Data.NavCom),				// PLAN_CONNECT (RA2)
 	0,												// PLAN_COMMIT (RA2)
-	size_of(EventClass, Data.Target ),				// PLAN_NODE_DELETE (RA2)
-	size_of(EventClass, Data.General ),				// ALL_CHEER (RA2)
+	size_of(EventClass, Data.Target),				// PLAN_NODE_DELETE (RA2)
+	size_of(EventClass, Data.General),				// ALL_CHEER (RA2)
 };
 
 char const * EventClass::EventNames[EventClass::LAST_EVENT] = {
@@ -1263,72 +1263,72 @@ void EventClass::Execute(void)
 
 		case ADDRESS_CHANGE: // RA2
 			{
-				DebugString("Executing ADDRESSCHANGE event for player %d\n", Data.Address.Value);
-				unsigned char node[6];
-				unsigned char network[4];
-				memset(node, 0, sizeof(node));
-				memset(network, 0, sizeof(network));
-				*(long *)node = Data.Address.Node;
-				IPXAddressClass address(network, node, 0);
-				DebugString("New address is %s\n", address.As_String(&address));
-				Ipx.Set_Connection_Address(Data.Address.Value, &address);
-				OwnerTalk.Set_Address(Data.Address.Value, &address);
-				int count = Session.Players.Count();
-				for (i = 0; i < count; i++) {
-					if (Session.Players[i]->Player.ID == Data.Address.Value) {
-						break;
+			DebugString("Executing ADDRESSCHANGE event for player %d\n", Data.Address.Value);
+			unsigned char node[6];
+			unsigned char network[4];
+			memset(node, 0, sizeof(node));
+			memset(network, 0, sizeof(network));
+			*(long *)node = Data.Address.Node;
+			IPXAddressClass address(network, node, 0);
+			DebugString("New address is %s\n", address.As_String(&address));
+			Ipx.Set_Connection_Address(Data.Address.Value, &address);
+			OwnerTalk.Set_Address(Data.Address.Value, &address);
+			int count = Session.Players.Count();
+			for (i = 0; i < count; i++) {
+				if (Session.Players[i]->Player.ID == Data.Address.Value) {
+					break;
 					}
 				}
-				if (i < count) {
-					Session.Players[i]->Address = address;
+			if (i < count) {
+				Session.Players[i]->Address = address;
 				}
 			}
 			break;
 
 		case ABOUT_TO_EXIT: // RA2
 			{
-				DebugString("Processing ABOUTTOEXIT event on frame %d\n", ::Frame);
-				if (Session.Am_I_Master(NULL)) {
-					OutList.Add(EventClass(PlayerPtr->HeapID, EXIT));
-					Session.RouterProbeActive = true;
+			DebugString("Processing ABOUTTOEXIT event on frame %d\n", ::Frame);
+			if (Session.Am_I_Master(NULL)) {
+				OutList.Add(EventClass(PlayerPtr->HeapID, EXIT));
+				Session.RouterProbeActive = true;
 				}
-				Session.AboutToExitActive = true;
-				int host = OwnerTalk.Update_Master();
-				if (host != -1) {
-					HouseClass * hostp = Houses[host];
-					if (hostp) {
-						if (Session.Players.Count() > 2) {
-							IPXAddressClass * address = NULL;
-							for (i = 0; i < Session.Players.Count(); i++) {
-								if (Session.Players[i]->Player.ID == host) {
-									address = &Session.Players[i]->Address;
-									Session.PacketRouterPort = Session.PlayerPorts[i];
-									break;
+			Session.AboutToExitActive = true;
+			int host = OwnerTalk.Update_Master();
+			if (host != -1) {
+				HouseClass * hostp = Houses[host];
+				if (hostp) {
+					if (Session.Players.Count() > 2) {
+						IPXAddressClass * address = NULL;
+						for (i = 0; i < Session.Players.Count(); i++) {
+							if (Session.Players[i]->Player.ID == host) {
+								address = &Session.Players[i]->Address;
+								Session.PacketRouterPort = Session.PlayerPorts[i];
+								break;
 								}
 							}
-							unsigned char network[4];
-							unsigned char node[6];
-							address->Get_Address(network, node);
-							Session.PacketRouterAddress.Set_Address(network, node, 0);
-							DebugString("Session.PacketRouterAddress = %s\n", Session.PacketRouterAddress.As_String(NULL));
-							DebugString("Session.PacketRouterPort = %d\n", Session.PacketRouterPort);
-							if (!Session.Am_I_Master(NULL)) {
-								Ipx.Set_Lobby_Address(&Session.PacketRouterAddress);
+						unsigned char network[4];
+						unsigned char node[6];
+						address->Get_Address(network, node);
+						Session.PacketRouterAddress.Set_Address(network, node, 0);
+						DebugString("Session.PacketRouterAddress = %s\n", Session.PacketRouterAddress.As_String(NULL));
+						DebugString("Session.PacketRouterPort = %d\n", Session.PacketRouterPort);
+						if (!Session.Am_I_Master(NULL)) {
+							Ipx.Set_Lobby_Address(&Session.PacketRouterAddress);
 							}
 						}
-						wcscpy(Session.MasterPlayerName, hostp->UIName);
-						DebugString("New game host is %ls\n", Session.MasterPlayerName);
-						Session.MasterPlayerID = host;
-						if (Session.Am_I_Master(NULL)) {
-							OwnerTalk.Send_Player_List();
+					wcscpy(Session.MasterPlayerName, hostp->UIName);
+					DebugString("New game host is %ls\n", Session.MasterPlayerName);
+					Session.MasterPlayerID = host;
+					if (Session.Am_I_Master(NULL)) {
+						OwnerTalk.Send_Player_List();
 						}
 					}
-					Session.ExitEventPending = ::Frame;
-					Session.ExitEventPlayer = host;
-					Session.ExitEventFrame = ((Session.MaxAhead + ::Frame + 10) / 10) * 10;
-					Session.LastTimingID = -1;
+				Session.ExitEventPending = ::Frame;
+				Session.ExitEventPlayer = host;
+				Session.ExitEventFrame = ((Session.MaxAhead + ::Frame + 10) / 10) * 10;
+				Session.LastTimingID = -1;
 				}
-				Session.AboutToExitActive = false;
+			Session.AboutToExitActive = false;
 			}
 			break;
 

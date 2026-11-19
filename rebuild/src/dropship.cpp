@@ -517,7 +517,7 @@ void Dropship_Screen(void)
 
 	int id = 1;
 	for (i = 0; i < _cameo_count; ++i) {
-		ShapeButtonClass *button = new ShapeButtonClass(id, i < candidates.Count() ? (ShapeSet const *)candidates[i]->Get_Cameo_Data() : no_cameo_shape, screen_origin.X + _cameo_x + (_cameo_width + _cameo_gap_x) * (i % 2), screen_origin.Y + _cameo_y + (_cameo_height + _cameo_gap_y) * (i / 2), 0, 0, true);
+		ShapeButtonClass * button = new ShapeButtonClass(id, i < candidates.Count() ? (ShapeSet const *)candidates[i]->Get_Cameo_Data() : no_cameo_shape, screen_origin.X + _cameo_x + (_cameo_width + _cameo_gap_x) * (i % 2), screen_origin.Y + _cameo_y + (_cameo_height + _cameo_gap_y) * (i / 2), 0, 0, true);
 		button->ShapeDrawer = CameoDrawer;
 		buttons[i] = button;
 		if (i == 0) {
@@ -528,14 +528,14 @@ void Dropship_Screen(void)
 		++id;
 	}
 
-	ShapeButtonClass *up_button = new ShapeButtonClass(id, (ShapeSet *)MFCD::Retrieve("DROPUP.SHP"), screen_origin.X + _up_x, screen_origin.Y + _up_y, 0, 0, false);
+	ShapeButtonClass * up_button = new ShapeButtonClass(id, (ShapeSet *)MFCD::Retrieve("DROPUP.SHP"), screen_origin.X + _up_x, screen_origin.Y + _up_y, 0, 0, false);
 	up_button->ShapeDrawer = drawer_dropship;
 	up_button->IsSticky = true;
 	buttons[_up_index] = up_button;
 	up_button->Add(*button_list);
 	++id;
 
-	ShapeButtonClass *down_button = new ShapeButtonClass(id, (ShapeSet *)MFCD::Retrieve("DROPDOWN.SHP"), screen_origin.X + _down_x, screen_origin.Y + _down_y, 0, 0, false);
+	ShapeButtonClass * down_button = new ShapeButtonClass(id, (ShapeSet *)MFCD::Retrieve("DROPDOWN.SHP"), screen_origin.X + _down_x, screen_origin.Y + _down_y, 0, 0, false);
 	down_button->ShapeDrawer = drawer_dropship;
 	down_button->IsSticky = true;
 	buttons[_down_index] = down_button;
@@ -545,7 +545,7 @@ void Dropship_Screen(void)
 	for (i = 0; i < dropship_count; ++i) {
 		for (j = 0; j < SLOT_PER_DROPSHIP; ++j) {
 			int xpos = j * (_slot_width + _slot_gap_x);
-			ShapeButtonClass *button = new ShapeButtonClass(id, NULL, screen_origin.X + _slot_x + (xpos < 2 * (_slot_width + _slot_gap_x) ? xpos : xpos - 2 * (_slot_width + _slot_gap_x)), screen_origin.Y + _loadout_slot_ys[dropship_count - 1][i][j], 0, 0, false);
+			ShapeButtonClass * button = new ShapeButtonClass(id, NULL, screen_origin.X + _slot_x + (xpos < 2 * (_slot_width + _slot_gap_x) ? xpos : xpos - 2 * (_slot_width + _slot_gap_x)), screen_origin.Y + _loadout_slot_ys[dropship_count - 1][i][j], 0, 0, false);
 			button->ShapeDrawer = CameoDrawer;
 			buttons[id - 1] = button;
 			button->Add(*button_list);
@@ -766,7 +766,7 @@ void Dropship_Screen(void)
 
 					CrossDissolveEffect *dissolve_effect =
 						new CrossDissolveEffect(Rect(0, 0, last_shape->Get_Width(), last_shape->Get_Height()),
-												Rect(last_slot->X - screen_origin.X, last_slot->Y - screen_origin.Y, last_slot->Width, last_slot->Height),
+							Rect(last_slot->X - screen_origin.X, last_slot->Y - screen_origin.Y, last_slot->Width, last_slot->Height),
 												Rect(last_slot->X, last_slot->Y, last_slot->Width, last_slot->Height),
 												last_surface,
 												background_surface,
@@ -1087,9 +1087,9 @@ void Draw_Cost(int cost, int maxcost, Surface & surface, Point2D const & drawpoi
 	static wchar_t cost_text[40];
 	static wchar_t max_text[40];
 
-	TextPrintType type = TextPrintType(TPF_6PT_GRAD|TPF_FULLSHADOW);
+	TextPrintType type = TextPrintType(TPF_6PT_GRAD | TPF_FULLSHADOW);
 	if (center) {
-		type = TextPrintType(type|TPF_CENTER);
+		type = TextPrintType(type | TPF_CENTER);
 	}
 	BitFont * font = Font_From_TPF(type);
 

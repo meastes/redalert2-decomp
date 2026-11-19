@@ -2174,41 +2174,41 @@ void CellClass::Draw_Overlay(Point2D const & xpoint, Rect const & cliprect)
 /// returned if the cell has no overlay.</returns>
 Rect CellClass::Overlay_Render_Rect() const
 {
-    if (Overlay == -1) {
-        return Rect(0, 0, 0, 0);
-    }
-    int frame = OverlayData;
-    OverlayTypeClass *overlay = OverlayTypes[Overlay];
-    ShapeSet const *image = 0;
-    if (overlay->IsTiberium) {
-        int tib = Tiberium_Type_Here();
-        if (tib != -1) {
-            TiberiumClass *tiberium = Tiberiums[tib];
-            if (Ramp != 0) {
-                image = (ShapeSet const *)OverlayTypes[tiberium->Overlay->HeapID + tiberium->Variety + tiberium->RampVariety / 4 * (Ramp - 1) + CellID.X * CellID.Y % (tiberium->RampVariety / 4)]->Get_Image_Data();
-            } else {
-                image = (ShapeSet const *)OverlayTypes[tiberium->Overlay->HeapID + CellID.X * CellID.Y % tiberium->Variety]->Get_Image_Data();
-            }
-        }
-    } else if (overlay->IsRubble) {
-        image = 0;
-        if (Rubble != 0) {
-            Rubble->Get_Rubble_Shape(&image, &frame);
-        }
-    } else {
-        image = (ShapeSet const *)overlay->Get_Image_Data();
-    }
-    Point2D point;
-    TacticalMap->Coord_To_Pixel(Coord_Whole(CellID), point);
-    point += Overlay_Draw_Offset();
-    point.X -= 30;
-    if (image == 0) {
-        return Rect(0, 0, 0, 0);
-    }
-    if (overlay->IsCrate) {
-        frame = 0;
-    }
-    return image->Get_Rect(frame) + (point - Point2D(image->Get_Width() / 2, image->Get_Height() / 2));
+	if (Overlay == -1) {
+		return Rect(0, 0, 0, 0);
+	}
+	int frame = OverlayData;
+	OverlayTypeClass * overlay = OverlayTypes[Overlay];
+	ShapeSet const * image = 0;
+	if (overlay->IsTiberium) {
+		int tib = Tiberium_Type_Here();
+		if (tib != -1) {
+			TiberiumClass * tiberium = Tiberiums[tib];
+			if (Ramp != 0) {
+				image = (ShapeSet const *)OverlayTypes[tiberium->Overlay->HeapID + tiberium->Variety + tiberium->RampVariety / 4 * (Ramp - 1) + CellID.X * CellID.Y % (tiberium->RampVariety / 4)]->Get_Image_Data();
+			} else {
+				image = (ShapeSet const *)OverlayTypes[tiberium->Overlay->HeapID + CellID.X * CellID.Y % tiberium->Variety]->Get_Image_Data();
+			}
+		}
+	} else if (overlay->IsRubble) {
+		image = 0;
+		if (Rubble != 0) {
+			Rubble->Get_Rubble_Shape(&image, &frame);
+		}
+	} else {
+		image = (ShapeSet const *)overlay->Get_Image_Data();
+	}
+	Point2D point;
+	TacticalMap->Coord_To_Pixel(Coord_Whole(CellID), point);
+	point += Overlay_Draw_Offset();
+	point.X -= 30;
+	if (image == 0) {
+		return Rect(0, 0, 0, 0);
+	}
+	if (overlay->IsCrate) {
+		frame = 0;
+	}
+	return image->Get_Rect(frame) + (point - Point2D(image->Get_Width() / 2, image->Get_Height() / 2));
 }
 
 
@@ -2391,29 +2391,29 @@ void CellClass::Draw_Shroud_And_Fog(Point2D const & point, Rect const & cliprect
 /// <param name="icon">Set to the tile variation to draw.</param>
 /// <param name="doicon">Should the tile variation be fetched as well?</param>
 /// <remarks>The icon pointer is only written when doicon is true; pass NULL otherwise.</remarks>
-inline void CellClass::Fetch_Icon(IsometricTileTypeClass *&ittype, int &subtile, int *icon, bool doicon) const
+inline void CellClass::Fetch_Icon(IsometricTileTypeClass *& ittype, int & subtile, int * icon, bool doicon) const
 {
-    if (ITType != 0xFFFF) {
-        ittype = IsometricTileTypes[ITType];
-        subtile = (unsigned char)SubTile;
-        if (ittype->NumTileTypesInSet > 1) {
-            if (ittype->Is_Randomized(subtile)) {
-                if (doicon) *icon = IsBridgeDamaged;
-            } else {
-                if (doicon) {
-                    int count = ittype->NumTileTypesInSet;
-                    *icon = Clear_Icon(ITType, count);
-                }
-            }
-        }
-    } else {
-        ittype = IsometricTileTypes[TILE_CLEAR];
-        subtile = 0;
-        if (doicon) {
-            int count = ittype->NumTileTypesInSet;
-            *icon = Clear_Icon(TILE_CLEAR, count);
-        }
-    }
+	if (ITType != 0xFFFF) {
+		ittype = IsometricTileTypes[ITType];
+		subtile = (unsigned char)SubTile;
+		if (ittype->NumTileTypesInSet > 1) {
+			if (ittype->Is_Randomized(subtile)) {
+				if (doicon) *icon = IsBridgeDamaged;
+			} else {
+				if (doicon) {
+					int count = ittype->NumTileTypesInSet;
+					*icon = Clear_Icon(ITType, count);
+				}
+			}
+		}
+	} else {
+		ittype = IsometricTileTypes[TILE_CLEAR];
+		subtile = 0;
+		if (doicon) {
+			int count = ittype->NumTileTypesInSet;
+			*icon = Clear_Icon(TILE_CLEAR, count);
+		}
+	}
 }
 
 
@@ -2459,34 +2459,34 @@ void CellClass::Draw_Shadow_Cast(Point2D const & point, Rect const & cliprect)
  *   04/25/1995 JLB : Smudges drawn BELOW overlays.                                            *
  *   07/22/1996 JLB : Objects added to draw process.                                           *
  *=============================================================================================*/
-void CellClass::Draw_It(Point2D const &xpoint, Rect const &clip, bool objects) const
+void CellClass::Draw_It(Point2D const & xpoint, Rect const & clip, bool objects) const
 {
-    if (!objects) {
-        if (Drawer == 0) {
-            ((CellClass *)this)->Init_Drawer(0, 0x10000, 0, 1000, 1000, 1000);
-        }
+	if (!objects) {
+		if (Drawer == 0) {
+			((CellClass *)this)->Init_Drawer(0, 0x10000, 0, 1000, 1000, 1000);
+		}
 
-        IsometricTileTypeClass *ittype = 0;
-        int icon = 0;
-        int subtile = 0;
+		IsometricTileTypeClass * ittype = 0;
+		int icon = 0;
+		int subtile = 0;
 
-        Fetch_Icon(ittype, subtile, &icon, true);
+		Fetch_Icon(ittype, subtile, &icon, true);
 
-        CellCount++;
+		CellCount++;
 
-        Point2D point;
-        point.X = xpoint.X;
-        point.Y = xpoint.Y - 15 * Height;
+		Point2D point;
+		point.X = xpoint.X;
+		point.Y = xpoint.Y - 15 * Height;
 
-        if (ittype->Get_Image_Data()) {
-            ittype->Draw_Tile(Drawer, subtile, *LogicalSurface, point.X, point.Y + TacticalRect.Y, clip, Height, TileBrightness, 1, icon, 0, 0, 0, 0);
-        }
+		if (ittype->Get_Image_Data()) {
+			ittype->Draw_Tile(Drawer, subtile, *LogicalSurface, point.X, point.Y + TacticalRect.Y, clip, Height, TileBrightness, 1, icon, 0, 0, 0, 0);
+		}
 
-        if (Smudge != SMUDGE_NONE) {
-            Point2D p = point + Point2D(30, TacticalRect.Y) - Point2D(clip.X, clip.Y);
-            SmudgeTypes[Smudge]->Draw_It(p, clip, SmudgeData, LEVEL_LEPTON_H * Height, CellID);
-        }
-    }
+		if (Smudge != SMUDGE_NONE) {
+			Point2D p = point + Point2D(30, TacticalRect.Y) - Point2D(clip.X, clip.Y);
+			SmudgeTypes[Smudge]->Draw_It(p, clip, SmudgeData, LEVEL_LEPTON_H * Height, CellID);
+		}
+	}
 }
 
 

@@ -156,24 +156,24 @@ CommBufferClass::~CommBufferClass(void)
 	// Free queue entry buffers
 	//------------------------------------------------------------------------
 	for (i = 0; i < MaxSend; i++) {
-		delete [] SendQueue[i].Buffer;
+		delete[] SendQueue[i].Buffer;
 		if (SendQueue[i].ExtraBuffer) {
-			delete [] SendQueue[i].ExtraBuffer;
+			delete[] SendQueue[i].ExtraBuffer;
 		}
 	}
 
 	for (i = 0; i < MaxReceive; i++) {
-		delete [] ReceiveQueue[i].Buffer;
+		delete[] ReceiveQueue[i].Buffer;
 		if (ReceiveQueue[i].ExtraBuffer) {
-			delete [] ReceiveQueue[i].ExtraBuffer;
+			delete[] ReceiveQueue[i].ExtraBuffer;
 		}
 	}
 
-	delete [] SendQueue;
-	delete [] ReceiveQueue;
+	delete[] SendQueue;
+	delete[] ReceiveQueue;
 
-	delete [] SendIndex;
-	delete [] ReceiveIndex;
+	delete[] SendIndex;
+	delete[] ReceiveIndex;
 
 }	/* end of ~CommBufferClass */
 
@@ -313,7 +313,7 @@ void CommBufferClass::Init_Send_Queue(void)
  * HISTORY:                                                                *
  *   12/20/1994 BR : Created.                                              *
  *=========================================================================*/
-int CommBufferClass::Queue_Send(void *buf, int buflen, void *extrabuf,
+int CommBufferClass::Queue_Send(void * buf, int buflen, void * extrabuf,
 	int extralen, unsigned short port) // RA2: port
 {
 	int i;
@@ -322,8 +322,8 @@ int CommBufferClass::Queue_Send(void *buf, int buflen, void *extrabuf,
 	//------------------------------------------------------------------------
 	// Error if no room in the queue
 	//------------------------------------------------------------------------
-	if (SendCount==MaxSend || buflen > MaxPacketSize) {
-		if (SendCount==MaxSend) {
+	if (SendCount == MaxSend || buflen > MaxPacketSize) {
+		if (SendCount == MaxSend) {
 			DebugString("Queue_Send - No room in send queue\n");
 			return(0);
 		}
@@ -336,7 +336,7 @@ int CommBufferClass::Queue_Send(void *buf, int buflen, void *extrabuf,
 	//------------------------------------------------------------------------
 	index = -1;
 	for (i = 0; i < MaxSend; i++) {
-		if (SendQueue[i].IsActive==0) {
+		if (SendQueue[i].IsActive == 0) {
 			index = i;
 			break;
 		}
@@ -359,13 +359,13 @@ int CommBufferClass::Queue_Send(void *buf, int buflen, void *extrabuf,
 	// Copy the packet data
 	//------------------------------------------------------------------------
 	SendQueue[index].Port = port; // RA2
-	memcpy(SendQueue[index].Buffer,buf,buflen);
+	memcpy(SendQueue[index].Buffer, buf, buflen);
 
 	//------------------------------------------------------------------------
 	// Fill in the extra data, if there is any
 	//------------------------------------------------------------------------
-	if (extrabuf!=NULL && extralen > 0 && extralen <= MaxExtraSize) {
-		memcpy(SendQueue[index].ExtraBuffer,extrabuf,extralen);
+	if (extrabuf != NULL && extralen > 0 && extralen <= MaxExtraSize) {
+		memcpy(SendQueue[index].ExtraBuffer, extrabuf, extralen);
 		SendQueue[index].ExtraLen = extralen;
 	}
 	else {
@@ -411,23 +411,23 @@ int CommBufferClass::Queue_Send(void *buf, int buflen, void *extrabuf,
  * HISTORY:                                                                *
  *   12/20/1994 BR : Created.                                              *
  *=========================================================================*/
-int CommBufferClass::UnQueue_Send(void *buf, int *buflen, int index,
-	void *extrabuf, int *extralen, unsigned short *port) // RA2: port
+int CommBufferClass::UnQueue_Send(void * buf, int * buflen, int index,
+	void * extrabuf, int * extralen, unsigned short * port) // RA2: port
 {
 	int i;
 
 	//------------------------------------------------------------------------
 	// Error if no entry to retrieve
 	//------------------------------------------------------------------------
-	if (SendCount==0 || SendQueue[SendIndex[index]].IsActive==0) {
+	if (SendCount == 0 || SendQueue[SendIndex[index]].IsActive == 0) {
 		return(0);
 	}
 
 	//------------------------------------------------------------------------
 	// Copy the data from the entry
 	//------------------------------------------------------------------------
-	if (buf!=NULL) {
-		memcpy(buf,SendQueue[SendIndex[index]].Buffer,
+	if (buf != NULL) {
+		memcpy(buf, SendQueue[SendIndex[index]].Buffer,
 			SendQueue[SendIndex[index]].BufLen);
 		(*buflen) = SendQueue[SendIndex[index]].BufLen;
 	}
@@ -435,8 +435,8 @@ int CommBufferClass::UnQueue_Send(void *buf, int *buflen, int index,
 	//------------------------------------------------------------------------
 	// Copy the extra data
 	//------------------------------------------------------------------------
-	if (extrabuf!=NULL && extralen!=NULL) {
-		memcpy(extrabuf,SendQueue[SendIndex[index]].ExtraBuffer,
+	if (extrabuf != NULL && extralen != NULL) {
+		memcpy(extrabuf, SendQueue[SendIndex[index]].ExtraBuffer,
 			SendQueue[SendIndex[index]].ExtraLen);
 		(*extralen) = SendQueue[SendIndex[index]].ExtraLen;
 	}
@@ -444,7 +444,7 @@ int CommBufferClass::UnQueue_Send(void *buf, int *buflen, int index,
 	//------------------------------------------------------------------------
 	// Set entry flags
 	//------------------------------------------------------------------------
-	if (port!=NULL) { // RA2
+	if (port != NULL) { // RA2
 		(*port) = SendQueue[SendIndex[index]].Port;
 	}
 	SendQueue[SendIndex[index]].IsActive = 0;
@@ -492,7 +492,7 @@ int CommBufferClass::UnQueue_Send(void *buf, int *buflen, int index,
  *=========================================================================*/
 SendQueueType * CommBufferClass::Get_Send(int index)
 {
-	if (SendQueue[SendIndex[index]].IsActive==0) {
+	if (SendQueue[SendIndex[index]].IsActive == 0) {
 		return(NULL);
 	}
 	else {
@@ -520,7 +520,7 @@ SendQueueType * CommBufferClass::Get_Send(int index)
  * HISTORY:                                                                *
  *   12/20/1994 BR : Created.                                              *
  *=========================================================================*/
-int CommBufferClass::Queue_Receive(void *buf, int buflen, void *extrabuf,
+int CommBufferClass::Queue_Receive(void * buf, int buflen, void * extrabuf,
 	int extralen)
 {
 	int i;
@@ -529,7 +529,7 @@ int CommBufferClass::Queue_Receive(void *buf, int buflen, void *extrabuf,
 	//------------------------------------------------------------------------
 	// Error if no room in the queue
 	//------------------------------------------------------------------------
-	if (ReceiveCount==MaxReceive || buflen > MaxPacketSize) {
+	if (ReceiveCount == MaxReceive || buflen > MaxPacketSize) {
 		return(0);
 	}
 
@@ -538,7 +538,7 @@ int CommBufferClass::Queue_Receive(void *buf, int buflen, void *extrabuf,
 	//------------------------------------------------------------------------
 	index = -1;
 	for (i = 0; i < MaxReceive; i++) {
-		if (ReceiveQueue[i].IsActive==0) {
+		if (ReceiveQueue[i].IsActive == 0) {
 			index = i;
 			break;
 		}
@@ -560,13 +560,13 @@ int CommBufferClass::Queue_Receive(void *buf, int buflen, void *extrabuf,
 	//------------------------------------------------------------------------
 	// Copy the packet data
 	//------------------------------------------------------------------------
-	memcpy(ReceiveQueue[index].Buffer,buf,buflen);
+	memcpy(ReceiveQueue[index].Buffer, buf, buflen);
 
 	//------------------------------------------------------------------------
 	// Fill in the extra data, if there is any
 	//------------------------------------------------------------------------
-	if (extrabuf!=NULL && extralen > 0 && extralen <= MaxExtraSize) {
-		memcpy(ReceiveQueue[index].ExtraBuffer,extrabuf,extralen);
+	if (extrabuf != NULL && extralen > 0 && extralen <= MaxExtraSize) {
+		memcpy(ReceiveQueue[index].ExtraBuffer, extrabuf, extralen);
 		ReceiveQueue[index].ExtraLen = extralen;
 	}
 	else {
@@ -612,23 +612,23 @@ int CommBufferClass::Queue_Receive(void *buf, int buflen, void *extrabuf,
  * HISTORY:                                                                *
  *   12/20/1994 BR : Created.                                              *
  *=========================================================================*/
-int CommBufferClass::UnQueue_Receive(void *buf, int *buflen, int index,
-	void *extrabuf, int *extralen)
+int CommBufferClass::UnQueue_Receive(void * buf, int * buflen, int index,
+	void * extrabuf, int * extralen)
 {
 	int i;
 
 	//------------------------------------------------------------------------
 	// Error if no entry to retrieve
 	//------------------------------------------------------------------------
-	if (ReceiveCount==0 || ReceiveQueue[ReceiveIndex[index]].IsActive==0) {
+	if (ReceiveCount == 0 || ReceiveQueue[ReceiveIndex[index]].IsActive == 0) {
 		return(0);
 	}
 
 	//------------------------------------------------------------------------
 	// Copy the data from the entry
 	//------------------------------------------------------------------------
-	if (buf!=NULL) {
-		memcpy(buf,ReceiveQueue[ReceiveIndex[index]].Buffer,
+	if (buf != NULL) {
+		memcpy(buf, ReceiveQueue[ReceiveIndex[index]].Buffer,
 			ReceiveQueue[ReceiveIndex[index]].BufLen);
 		(*buflen) = ReceiveQueue[ReceiveIndex[index]].BufLen;
 	}
@@ -636,8 +636,8 @@ int CommBufferClass::UnQueue_Receive(void *buf, int *buflen, int index,
 	//------------------------------------------------------------------------
 	// Copy the extra data
 	//------------------------------------------------------------------------
-	if (extrabuf!=NULL && extralen!=NULL) {
-		memcpy(extrabuf,ReceiveQueue[ReceiveIndex[index]].ExtraBuffer,
+	if (extrabuf != NULL && extralen != NULL) {
+		memcpy(extrabuf, ReceiveQueue[ReceiveIndex[index]].ExtraBuffer,
 			ReceiveQueue[ReceiveIndex[index]].ExtraLen);
 		(*extralen) = ReceiveQueue[ReceiveIndex[index]].ExtraLen;
 	}
@@ -686,7 +686,7 @@ int CommBufferClass::UnQueue_Receive(void *buf, int *buflen, int index,
  *=========================================================================*/
 ReceiveQueueType * CommBufferClass::Get_Receive(int index)
 {
-	if (ReceiveQueue[ReceiveIndex[index]].IsActive==0) {
+	if (ReceiveQueue[ReceiveIndex[index]].IsActive == 0) {
 		return(NULL);
 	}
 	else {
@@ -725,10 +725,10 @@ void CommBufferClass::Add_Delay(unsigned int delay)
 {
 	int roundoff = 0;
 
-	if (NumDelay==256) {
+	if (NumDelay == 256) {
 		DelaySum -= MeanDelay;
 		DelaySum += delay;
-		if ( (DelaySum & 0x00ff) > 127)
+		if ((DelaySum & 0x00ff) > 127)
 			roundoff = 1;
 		MeanDelay = (DelaySum >> 8) + roundoff;
 	}
@@ -807,10 +807,10 @@ unsigned int CommBufferClass::Max_Response_Time(void)
 void CommBufferClass::Reset_Response_Time(bool zero)
 {
 	if (zero) {
-	DelaySum = 0L;
-	NumDelay = 0L;
-	MeanDelay = 0L;
-	MaxDelay = 0L;
+		DelaySum = 0L;
+		NumDelay = 0L;
+		MeanDelay = 0L;
+		MaxDelay = 0L;
 	} else {
 		DelaySum = MeanDelay;
 		NumDelay = 1L;
@@ -845,7 +845,7 @@ void CommBufferClass::Reset_Response_Time(bool zero)
  *   05/31/1995 BRR : Created.                                             *
  *=========================================================================*/
 void CommBufferClass::Configure_Debug(int type_offset, int type_size,
-	char **names, int namestart, int namecount)
+	char ** names, int namestart, int namecount)
 {
 	DebugOffset = type_offset;
 	DebugSize = type_size;
@@ -860,9 +860,9 @@ void CommBufferClass::Configure_Debug(int type_offset, int type_size,
 **	The packet header as the debug printers read it; this mirrors the CommHeaderType.
 */
 struct CommHdr {
-	unsigned short MagicNumber;
-	unsigned char Code;
-	unsigned int PacketID;
+		unsigned short MagicNumber;
+		unsigned char Code;
+		unsigned int PacketID;
 };
 
 /***************************************************************************
@@ -887,12 +887,12 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 {
 //#ifdef MONO_H
 	int i;                                  // loop counter
-	static int send_col[] = {1,14,28};      // coords of send queue columns
-	static int receive_col[] = {40,54,68};  // coords of recv queue columns
-	int row,col;                            // current row,col for printing
+	static int send_col[] = { 1, 14, 28 };      // coords of send queue columns
+	static int receive_col[] = { 40, 54, 68 };  // coords of recv queue columns
+	int row, col;                            // current row,col for printing
 	int num;                                // max # items to print
 
-	CommHdr *hdr;
+	CommHdr * hdr;
 
 	//------------------------------------------------------------------------
 	// If few enough entries, call the verbose debug version
@@ -906,7 +906,7 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 	// Refresh the screen
 	//------------------------------------------------------------------------
 	if (refresh) {
-		Mono_Clear_Screen ();
+		Mono_Clear_Screen();
 		Mono_Printf("ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿\n");
 		Mono_Printf("³                                                                             ³\n");
 		Mono_Printf("³                                                                             ³\n");
@@ -946,16 +946,16 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 	col = 0;
 	row = 0;
 	for (i = 0; i < MaxSend; i++) {
-		Mono_Set_Cursor (send_col[col],row + 8);
+		Mono_Set_Cursor(send_col[col], row + 8);
 		if (SendQueue[i].IsActive) {
 			hdr = (CommHdr *)SendQueue[i].Buffer;
 			hdr->MagicNumber = hdr->MagicNumber;
 			hdr->Code = hdr->Code;
-			Mono_Printf ("%4d %2d  %d",hdr->PacketID, SendQueue[i].SendCount,
+			Mono_Printf("%4d %2d  %d", hdr->PacketID, SendQueue[i].SendCount,
 				SendQueue[i].IsACK);
 		}
 		else {
-			Mono_Printf ("____ __  _ ");
+			Mono_Printf("____ __  _ ");
 		}
 
 		row++;
@@ -977,14 +977,14 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 	col = 0;
 	row = 0;
 	for (i = 0; i < MaxReceive; i++) {
-		Mono_Set_Cursor (receive_col[col],row + 8);
+		Mono_Set_Cursor(receive_col[col], row + 8);
 		if (ReceiveQueue[i].IsActive) {
 			hdr = (CommHdr *)ReceiveQueue[i].Buffer;
-			Mono_Printf ("%4d  %d  %d",hdr->PacketID, ReceiveQueue[i].IsRead,
+			Mono_Printf("%4d  %d  %d", hdr->PacketID, ReceiveQueue[i].IsRead,
 				ReceiveQueue[i].IsACK);
 		}
 		else {
-			Mono_Printf ("____  _  _ ");
+			Mono_Printf("____  _  _ ");
 		}
 
 		row++;
@@ -1028,13 +1028,13 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 	char txt[80];
 	int val;
 
-	CommHdr *hdr;
+	CommHdr * hdr;
 
 	//------------------------------------------------------------------------
 	// Refresh the screen
 	//------------------------------------------------------------------------
 	if (refresh) {
-		Mono_Clear_Screen ();
+		Mono_Clear_Screen();
 		Mono_Printf("ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿\n");
 		Mono_Printf("³                                                                             ³\n");
 		Mono_Printf("³                                                                             ³\n");
@@ -1066,7 +1066,7 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 	// Print Send Queue items
 	//------------------------------------------------------------------------
 	for (i = 0; i < MaxSend; i++) {
-		Mono_Set_Cursor (1,8 + i);
+		Mono_Set_Cursor(1, 8 + i);
 
 		//.....................................................................
 		// Print an active entry
@@ -1079,7 +1079,7 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 			hdr = (CommHdr *)SendQueue[i].Buffer;
 			hdr->MagicNumber = hdr->MagicNumber;
 			hdr->Code = hdr->Code;
-			sprintf(txt,"%4d %2d %-5s  ",
+			sprintf(txt, "%4d %2d %-5s  ",
 				hdr->PacketID,
 				SendQueue[i].SendCount,
 				ConnectionClass::Command_Name(hdr->Code));
@@ -1090,32 +1090,32 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 			if (DebugSize && (DebugOffset + DebugSize) <= SendQueue[i].BufLen) {
 				switch (DebugSize) {
 					case 1:
-					val = *(SendQueue[i].Buffer + DebugOffset);
+						val = *(SendQueue[i].Buffer + DebugOffset);
 						break;
 					case 2:
-					val = *((short *)(SendQueue[i].Buffer + DebugOffset));
+						val = *((short *)(SendQueue[i].Buffer + DebugOffset));
 						break;
 					default:
-					val = *((int *)(SendQueue[i].Buffer + DebugOffset));
+						val = *((int *)(SendQueue[i].Buffer + DebugOffset));
 						break;
 				}
-				sprintf(txt + strlen(txt),"%4d  ",val);
+				sprintf(txt + strlen(txt), "%4d  ", val);
 
 				if (DebugNameCount > 0 && val >= 0 && val < DebugNameCount) {
-					sprintf(txt + strlen(txt),"%-12s  %x",
+					sprintf(txt + strlen(txt), "%-12s  %x",
 						DebugNames[val - DebugNameStart], SendQueue[i].IsACK);
 				}
 				else {
-					sprintf(txt + strlen(txt),"              %x",
+					sprintf(txt + strlen(txt), "              %x",
 						SendQueue[i].IsACK);
 				}
 			}
 			else {
-				sprintf(txt + strlen(txt),"                    %x",
+				sprintf(txt + strlen(txt), "                    %x",
 					SendQueue[i].IsACK);
 			}
 
-			Mono_Printf("%s",txt);
+			Mono_Printf("%s", txt);
 		}
 		else {
 
@@ -1130,7 +1130,7 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 	// Print Receive Queue items
 	//------------------------------------------------------------------------
 	for (i = 0; i < MaxReceive; i++) {
-		Mono_Set_Cursor (40,8 + i);
+		Mono_Set_Cursor(40, 8 + i);
 
 		//.....................................................................
 		// Print an active entry
@@ -1143,7 +1143,7 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 			hdr = (CommHdr *)ReceiveQueue[i].Buffer;
 			hdr->MagicNumber = hdr->MagicNumber;
 			hdr->Code = hdr->Code;
-			sprintf(txt,"%4d %2d %-5s  ",
+			sprintf(txt, "%4d %2d %-5s  ",
 				hdr->PacketID,
 				ReceiveQueue[i].IsRead,
 				ConnectionClass::Command_Name(hdr->Code));
@@ -1154,32 +1154,32 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 			if (DebugSize && (DebugOffset + DebugSize) <= ReceiveQueue[i].BufLen) {
 				switch (DebugSize) {
 					case 1:
-					val = *(ReceiveQueue[i].Buffer + DebugOffset);
+						val = *(ReceiveQueue[i].Buffer + DebugOffset);
 						break;
 					case 2:
-					val = *((short *)(ReceiveQueue[i].Buffer + DebugOffset));
+						val = *((short *)(ReceiveQueue[i].Buffer + DebugOffset));
 						break;
 					default:
-					val = *((int *)(ReceiveQueue[i].Buffer + DebugOffset));
+						val = *((int *)(ReceiveQueue[i].Buffer + DebugOffset));
 						break;
 				}
-				sprintf(txt + strlen(txt),"%4d  ",val);
+				sprintf(txt + strlen(txt), "%4d  ", val);
 
 				if (DebugNameCount > 0 && val >= 0 && val < DebugNameCount) {
-					sprintf(txt + strlen(txt),"%-12s  %x",
+					sprintf(txt + strlen(txt), "%-12s  %x",
 						DebugNames[val - DebugNameStart], ReceiveQueue[i].IsACK);
 				}
 				else {
-					sprintf(txt + strlen(txt),"              %x",
+					sprintf(txt + strlen(txt), "              %x",
 						ReceiveQueue[i].IsACK);
 				}
 			}
 			else {
-				sprintf(txt + strlen(txt),"                    %x",
+				sprintf(txt + strlen(txt), "                    %x",
 					ReceiveQueue[i].IsACK);
 			}
 
-			Mono_Printf("%s",txt);
+			Mono_Printf("%s", txt);
 		}
 		else {
 

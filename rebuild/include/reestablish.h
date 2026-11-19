@@ -16,7 +16,7 @@
 class TechnoClass;
 
 struct ReestablishRecord { // RA2: the 8-byte record Captured allocates per captured contact (contact, was-tethered flag)
-	TechnoClass * Contact; // RA2: as above
-	bool WasTethered; // RA2: as above
-	ReestablishRecord(TechnoClass * contact, bool tethered) : Contact(contact), WasTethered(tethered) {} // RA2: as above
+		TechnoClass * Contact; // RA2: as above
+		bool WasTethered; // RA2: as above
+		ReestablishRecord(TechnoClass * contact, bool tethered) : Contact(contact), WasTethered(tethered) {} // RA2: as above
 };

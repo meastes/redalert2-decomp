@@ -810,12 +810,12 @@ bool XSurface::Fill_Rect(Rect const & fillrect, int color)
 /// <returns>Returns with a pointer to just past the last longword written.</returns>
 static void *surface_quick_fill(void *buf, int count, int color)
 {
-    unsigned int *pixel = static_cast<unsigned int *>(buf);
-    while (count > 0) {
-        *pixel++ = static_cast<unsigned int>(color);
-        --count;
-    }
-    return pixel;
+	unsigned int * pixel = static_cast<unsigned int *>(buf);
+	while (count > 0) {
+		*pixel++ = static_cast<unsigned int>(color);
+		--count;
+	}
+	return pixel;
 }
 
 

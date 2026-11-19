@@ -228,6 +228,22 @@ name replaces them; the census prints the count on the "Provisional names" line 
 mapgen's six uncalled helpers 0x56D5D0-0x56D680 (ra2-decomp's FUN_0058BCD0..BD80, ordinary functions there too)
 are defined once at their addresses with such names (owner ruling, lane R33).
 
+## House format
+
+New text is written in the layout of the adopted Westwood/Tiberian Sun text: `rebuild/.clang-format` describes
+it, and `tools/fmtnew.py` applies it at the owner's landing to the lines a change adds or modifies, never to
+whole files, so the adopted text keeps its own layout. Only whitespace edits that keep every line where it
+was are applied, because code that reads `__LINE__` (64 places) compiles differently when a line moves. Each
+touched unit is checked again; a unit whose rows change is restored unformatted and its lines are listed in
+`manifest/format_exempt.csv`. The census line "new lines not in house format" is gated (zero) when
+`RA2_FMT_BASE` names the landing's base, and reported otherwise.
+
+Habits the formatter does not enforce (lane and worker briefs): `return(x);` with no space;
+`if (x) {` with the brace on the statement line, functions and classes with the brace on its own line;
+`Type * name` and `Type & name`; `operator == (`; `NULL` for pointers, `(void)` for empty parameter lists;
+comments in sentences, `//` at the end of a line, no column alignment by spaces; split long calls only where
+the adopted text does.
+
 ## Layout
 
 - `src/`: one file per original unit.

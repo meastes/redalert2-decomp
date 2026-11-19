@@ -106,7 +106,7 @@ void STDMETHODCALLTYPE TeleportLocomotionClass::Move_To(CoordStruct to)
 	}
 	Coord coord = Coord(to.X, to.Y, to.Z);
 	if (LinkedTo->UnlimboingInfantry && LinkedTo->Fetch_RTTI() == RTTI_INFANTRY) {
-		CellClass &cell = Map[coord];
+		CellClass & cell = Map[coord];
 		cell.Incoming(COORD_NONE, true, true, false);
 	}
 	Pick_Arrival(coord);
@@ -224,7 +224,7 @@ bool TeleportLocomotionClass::Clear_Arrival(Coord to, bool arrive)
 /// </summary>
 void TeleportLocomotionClass::Check_Landing(Coord to)
 {
-	for (ObjectClass *object = Map[to].Cell_Occupier(); object != NULL; object = object->Next) {
+	for (ObjectClass * object = Map[to].Cell_Occupier(); object != NULL; object = object->Next) {
 		if (object->IsIronCurtained()) {
 			int damage = LinkedTo->Techno_Type_Class()->MaxStrength;
 			LinkedTo->Take_Damage(damage, 0, Rule->C4Warhead, NULL, true, false);
@@ -578,7 +578,7 @@ HRESULT STDMETHODCALLTYPE TeleportLocomotionClass::Load(IStream * stream)
 		stream->Read(&haspiggy, sizeof(haspiggy), NULL);
 
 		if (haspiggy) {
-			result = OleLoadFromStream(stream, IID_ILocomotion, (void**)&Piggybacker);
+			result = OleLoadFromStream(stream, IID_ILocomotion, (void **)&Piggybacker);
 		}
 	}
 	return(result);
