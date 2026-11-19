@@ -186,7 +186,7 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   Adopted 2026-11-15 (lane M1 batch p3, names only): 18 function names from ra2-decomp's byte-identical twins in units
   without a TibSun/mischa85 counterpart, each name also present in the TibSun archive or mischa85 (YRpp-only names left out).
 
-## Rebuild trial tree (`rebuild/`, branch `rebuild-trial`)
+## Rebuild tree (`rebuild/`, on main since 2026-11-19; formerly branch `rebuild-trial`)
 
 The rebuild trial (user decision 2026-11-17) is a fresh tree with one source per original unit. Most of its text
 is adopted whole-file from **mischa85/RedAlert2** (`github.com/mischa85/RedAlert2`; commits 32ed14c and 6dee74a, as
