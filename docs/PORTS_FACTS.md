@@ -215,9 +215,17 @@ platform layer. It earns no exact-match credit.
   Revenge skirmish the lobby's Choose Map stopped the game as its dialog opened (its window procedure, gamemd.exe
   0x005E6920, is declared and never defined in the pinned ra2-decomp tree). Now in glue/netshare_native.inc, text
   adopted from a later ra2-decomp. Checked: ctest `yr-native-choose-map` (the lobby's map started once, then Choose
-  Map, a row clicked, OK, Start Game: the game starts on the other map, no trap). Still stopping: that dialog's Create
-  Random Map (the random map generator is missing from the YR tree). Needs a user check: Choose Map in a Yuri's
-  Revenge skirmish on the Mac and the Duo.
+  Map, a row clicked, OK, Start Game: the game starts on the other map, no trap). Needs a user check: Choose Map in a
+  Yuri's Revenge skirmish on the Mac and the Duo.
+- Fixed 2026-11-19 (lane N8): that dialog's Create Random Map stopped the game: Yuri's Revenge's random map generator
+  (MapGeneratorClass::Generate_Random_Map and nine more, MapClass::Pick_Random_Tile_Variant, the preview tiles) is
+  missing from the YR tree (the pinned and the latest ra2-decomp). Clearly labelled stand-ins, written from gamemd.exe's
+  instructions in the shape of Red Alert 2's twins (most have the same size and calls as Red Alert 2's). Writing them
+  uncovered a fault in an older stand-in (MapClass::Zone_Reset's result): about one random map in three had no start
+  points, and both players began with nothing and lost at once. Checked: ctest `yr-native-choose-map` (Create Random
+  Map, Preview, OK, Start Game: the generated map is played with the player's units, past frame 600, no trap); 6 of 6
+  runs with both players' units after the Zone_Reset fix. Link closure 100 -> 89. Needs a user check: Create Random Map
+  in a Yuri's Revenge skirmish on the Mac and the Duo (Preview, OK, Start Game).
 - The yr-native-standins hijack flake (lane N6): two causes, both in the test. The truck's offset was lost (the YR
   harness kept 4 words of an order; now 8) and it could land 11 cells from the thief at some start positions (2 of 4
   runs failed, the same corner both times), and
