@@ -33458,7 +33458,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00668540",
    "006693a0"
@@ -33782,7 +33782,7 @@
     "entry": "006691a0",
     "body": 144,
     "padding": 0,
-    "symbol": "?Detach@ScriptTypeClass@@UAEXPAVAbstractClass@@_N@Z",
+    "symbol": "?Detach@ScriptTypeClass@@UAEXPBVAbstractClass@@_N@Z",
     "main_symbol": "?Detach@ScriptTypeClass@@UAEXPAVAbstractClass@@_N@Z",
     "main_source": "src/recovered/script.cpp"
    },
@@ -33790,7 +33790,7 @@
     "entry": "00669230",
     "body": 6,
     "padding": 10,
-    "symbol": "?Kind_Of@ScriptClass@@UBEHXZ",
+    "symbol": "?Fetch_RTTI@ScriptClass@@UBE?AW4RTTIType@@XZ",
     "main_symbol": "?Kind_Of@ScriptClass@@UBEHXZ",
     "main_source": "src/recovered/script.cpp"
    },
@@ -33798,7 +33798,7 @@
     "entry": "00669240",
     "body": 6,
     "padding": 10,
-    "symbol": "?Size_Of@ScriptClass@@UBEHXZ",
+    "symbol": "?Fetch_Object_Size@ScriptClass@@UBEHXZ",
     "main_symbol": "?Size_Of@ScriptClass@@UBEHXZ",
     "main_source": "src/recovered/script.cpp"
    },
@@ -33814,7 +33814,7 @@
     "entry": "006692e0",
     "body": 6,
     "padding": 10,
-    "symbol": "?Kind_Of@ScriptTypeClass@@UBEHXZ",
+    "symbol": "?Fetch_RTTI@ScriptTypeClass@@UBE?AW4RTTIType@@XZ",
     "main_symbol": "?Kind_Of@ScriptTypeClass@@UBEHXZ",
     "main_source": "src/recovered/script.cpp"
    },
@@ -33822,7 +33822,7 @@
     "entry": "006692f0",
     "body": 6,
     "padding": 10,
-    "symbol": "?Size_Of@ScriptTypeClass@@UBEHXZ",
+    "symbol": "?Fetch_Object_Size@ScriptTypeClass@@UBEHXZ",
     "main_symbol": "?Size_Of@ScriptTypeClass@@UBEHXZ",
     "main_source": "src/recovered/script.cpp"
    },
@@ -33868,7 +33868,13 @@
    "?Save@ScriptTypeClass@@UAGJPAUIStream@@H@Z": "00669150",
    "?Compute_CRC@ScriptTypeClass@@UBEXAAVCRCEngine@@@Z": "00669170",
    "?Read_INI@ScriptTypeClass@@UAE_NABVCCINIClass@@@Z": "00668c10",
-   "?Write_INI@ScriptTypeClass@@UBE_NAAVCCINIClass@@@Z": "00668b60"
+   "?Write_INI@ScriptTypeClass@@UBE_NAAVCCINIClass@@@Z": "00668b60",
+   "?Fetch_RTTI@ScriptClass@@UBE?AW4RTTIType@@XZ": "00669230",
+   "?Fetch_Object_Size@ScriptClass@@UBEHXZ": "00669240",
+   "?Detach@ScriptTypeClass@@UAEXPBVAbstractClass@@_N@Z": "006691a0",
+   "?Fetch_RTTI@ScriptTypeClass@@UBE?AW4RTTIType@@XZ": "006692e0",
+   "?Fetch_Object_Size@ScriptTypeClass@@UBEHXZ": "006692f0",
+   "?Fetch_Heap_ID@ScriptTypeClass@@UBEHXZ": "00669300"
   },
   "build_refused": {
    "source_sha256": "e1414013e51ee4334f8d248468a983536410852587beffaf16d3e1b6e0c0fabb",
