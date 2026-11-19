@@ -2879,12 +2879,7 @@ symbol,address,evidence
 ?Submit@LogicClass@@UAE_NPBVObjectClass@@_N@Z,0x0053E330,slot +20 of ??_7LogicClass@@6B@ at 0079a8e8; main row ?Submit@LogicClass@@UAE_NPAVObjectClass@@_N@Z
 ?Swap@CD@@UAE_NW4DiskID@@@Z,0x0046E750,slot +08 of ??_7CD@@6B@ at 0079d868; main row ?Swap_Disk@CD@@UAE_NH@Z
 ?TFind_Or_Make@@YIPAVVoxelAnimTypeClass@@PBDABV?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@@Z,0x0070EF40,inferred: vanimtype rows 0070e470 differ only at its sites
-?TGet_Class@@YIPAVAnimTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z,0x00653DF0,inferred: rules rows 00643e10 00643e10 00643e10 00643e10 differ only at its sites
-?TGet_Class@@YIPAVBuildingTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z,0x00654060,inferred: rules rows 00647f40 differ only at its sites
-?TGet_Class@@YIPAVTerrainTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z,0x00654100,inferred: rules rows 00647f40 differ only at its sites
-?TGet_Class@@YIPAVWarheadTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z,0x00653DA0,inferred: rules rows 00647f40 differ only at its sites
 ?TGet_Class@@YIPBVAircraftTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x006540B0,inferred: rules rows 00647f40 00647f40 differ only at its sites
-?TGet_Class@@YIPBVAnimTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x00653E40,inferred: rules rows 00643e10 00643e10 differ only at its sites
 ?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x00654060,inferred: rules rows 00647f40 differ only at its sites
 ?TGet_Class@@YIPBVTerrainTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x00654100,inferred: rules rows 00647f40 differ only at its sites
 ?TGet_Class@@YIPBVWarheadTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x00653DA0,inferred: rules rows 00647f40 differ only at its sites
@@ -3095,3 +3090,5 @@ _Draw_Voxel_Reverse_Lighting_Normals_ASM,0x00798D20,entry +14 of ?VoxelDrawFunct
 _Draw_Voxel_Reverse_Normals_ASM,0x00798B00,entry +04 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 __GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7 populations refer to the __uuidof(IPiggyback) copy there (writable data, the select-any GUID); IID_IPiggyback is the .rdata copy at 0x007A2050"
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
+?g_BuddyFindTime@@3JA,0x00B2A7F8,"main: unknown_b2a7f8 (wonline rows 00756610)"
+?g_BuddyRefreshTime@@3JA,0x00B2A6F0,"main: buddy_refresh_time_b2a6f0 (wonline rows 007570e0)"

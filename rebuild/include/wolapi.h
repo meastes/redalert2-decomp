@@ -373,11 +373,11 @@ typedef struct Squad Squad;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetClientVersion( 
             unsigned long version) = 0;
         
-        // RA2: IChat has ten more slots after SetClientVersion (vtable offsets 0xD8-0xFC)
-        virtual HRESULT STDMETHODCALLTYPE Unknown_Virtual_D8(void) = 0;
-        virtual HRESULT STDMETHODCALLTYPE Unknown_Virtual_DC(void) = 0;
-        virtual HRESULT STDMETHODCALLTYPE Unknown_Virtual_E0(User *user) = 0;
-        virtual HRESULT STDMETHODCALLTYPE Unknown_Virtual_E4(User *user) = 0;
+        // RA2: IChat has ten more slots after SetClientVersion (vtable offsets 0xD8-0xFC); the names of 0xD8-0xE4 are the WOLAPI's (ra2-decomp include/wolapi/wolapi.h)
+        virtual HRESULT STDMETHODCALLTYPE SetCodepageFilter(int filter) = 0;
+        virtual HRESULT STDMETHODCALLTYPE RequestBuddyList(void) = 0;
+        virtual HRESULT STDMETHODCALLTYPE RequestBuddyAdd(User *newbuddy) = 0;
+        virtual HRESULT STDMETHODCALLTYPE RequestBuddyDelete(User *buddy) = 0;
         virtual HRESULT STDMETHODCALLTYPE RequestPublicMessageWide(unsigned short const *message) = 0; // RA2: slot 58, called by 0x0073CA50 (Send_Chat_Message)
         virtual HRESULT STDMETHODCALLTYPE RequestPrivateMessageWide(User *users, unsigned short const *message) = 0; // RA2: as above
         virtual HRESULT STDMETHODCALLTYPE RequestPublicActionWide(unsigned short const *action) = 0; // RA2: slot 60, called by 0x0073CB80 (Send_Chat_Action)

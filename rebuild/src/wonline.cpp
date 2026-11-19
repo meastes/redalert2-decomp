@@ -8993,6 +8993,137 @@ void __fastcall Update_Buddy_Profile(HWND dialog) // RA2: 0x007562B0, shows the 
 }
 #endif
 
+long g_BuddyFindTime; // RA2: when the last buddy find request was sent
+long g_BuddyRefreshTime; // RA2: when the buddies' channels were last asked for
+
+void Service_Buddy_Find_Queue(void) // RA2: 0x00756610, sends the next queued buddy find request, at most one each five seconds
+{
+	if (g_BuddyFindName.length() > 0) {
+		if ((unsigned long)(time(NULL) - g_BuddyFindTime) < 5) return;
+		g_BuddyFindName.clear(); // RA2: as above
+	}
+	if (g_BuddyRequests.length() != 0) {
+		g_BuddyRequests.removeHead(g_BuddyFindName); // RA2: as above
+		g_BuddyFindTime = time(NULL); // RA2: as above
+		User user; // RA2: as above
+		memset(&user, 0, sizeof(user)); // RA2: as above
+		strcpy((char *)user.name, g_BuddyFindName.get()); // RA2: as above
+		g_pChat->RequestFind(&user); // RA2: as above
+	}
+}
+
+bool __fastcall Can_Add_Buddy(Wstring const & name) // RA2: 0x00756790, whether the name may become a buddy: not empty, not the player, no separators, not a buddy yet
+{
+	Wstring lower(name); // RA2: as above
+	lower.toLower(); // RA2: as above
+	if (name.length() == 0) return(false);
+	if (static_cast<Wstring const &>(lower).toLower() == static_cast<Wstring const &>(g_NickName).toLower()) return(false);
+	if (name.containsAny(" ,;")) return(false);
+	for (int i = 0; i < g_BuddyList.length(); ++i) {
+		Wstring other; // RA2: as above
+		g_BuddyList.get(other, i); // RA2: as above
+		other.toLower(); // RA2: as above
+		if (other == lower) return(false);
+	}
+	return(true);
+}
+
+void __fastcall Add_Buddy(Wstring const & name) // RA2: 0x007568C0, adds the name to the buddies and queues its find and ladder requests
+{
+	if (Can_Add_Buddy(name)) {
+		Wstring entry(name); // RA2: as above
+		g_BuddyList.addTail(entry); // RA2: as above
+		g_BuddyRequests.addTail(entry); // RA2: as above
+		g_BuddyAddQueue.addTail(entry); // RA2: as above
+		Service_Buddy_Find_Queue(); // RA2: as above
+	}
+}
+
+void Request_Buddy_Ladders(void); // RA2: 0x00757380, below
+
+void __fastcall Request_Add_Buddy(Wstring const & name) // RA2: 0x00756B40, asks the chat server to add the buddy, adds it here and asks for its ladder record
+{
+	if (Can_Add_Buddy(name)) {
+		User user; // RA2: as above
+		memset(&user, 0, sizeof(user)); // RA2: as above
+		strncpy((char *)user.name, name.text(), 9); // RA2: as above
+		g_pChat->RequestBuddyAdd(&user); // RA2: as above
+		Add_Buddy(name); // RA2: as above
+		Request_Buddy_Ladders(); // RA2: as above
+	}
+}
+
+void __fastcall Remove_Buddy(Wstring const & name); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 690 bytes differ (adopted text)
+void __fastcall Remove_Buddy(Wstring const & name) // RA2: 0x00756E10, removes the buddy here and asks the chat server to delete it
+{
+	for (int i = 0; i < g_BuddyList.length(); ++i) {
+		Wstring other; // RA2: as above
+		g_BuddyList.get(other, i); // RA2: as above
+		if (other == name) {
+			g_BuddyList.remove(i); // RA2: as above
+			Wstring key(name); // RA2: as above
+			Channel channel; // RA2: as above
+			g_BuddyChannels.remove(key, channel); // RA2: as above
+			g_BuddyStatus.remove(key); // RA2: as above
+			User user; // RA2: as above
+			memset(&user, 0, sizeof(user)); // RA2: as above
+			strncpy((char *)user.name, name.text(), 9); // RA2: as above
+			g_pChat->RequestBuddyDelete(&user); // RA2: as above
+			return;
+		}
+	}
+}
+#endif
+
+void Refresh_Buddy_Status(void); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 600 bytes differ (adopted text)
+void Refresh_Buddy_Status(void) // RA2: 0x007570E0, asks for the game channels and queues a find request for every buddy
+{
+	g_BuddyRefreshTime = time(NULL); // RA2: as above
+	if (!Queue_Channel_List_Request(0x21, 1, false)) {
+		SetEvent(g_WaitEventHandles[5]); // RA2: as above
+		return;
+	}
+	g_BuddyRequests.clear(); // RA2: as above
+	for (int i = 0; i < g_BuddyList.length(); i++) {
+		Wstring entry; // RA2: as above
+		g_BuddyList.get(entry, i); // RA2: as above
+		g_BuddyRequests.addTail(entry); // RA2: as above
+	}
+	Service_Buddy_Find_Queue(); // RA2: as above
+}
+#endif
+
+void Request_Buddy_Ladders(void) // RA2: 0x00757380, asks the ladder server for the records of up to ten queued buddies
+{
+	int count = g_BuddyAddQueue.length(); // RA2: as above
+	if (count > 10) {
+		count = 10; // RA2: as above
+	} else if (count == 0) {
+		return;
+	}
+	Wstring names; // RA2: as above
+	for (int i = 0; i < count; i++) {
+		Wstring name; // RA2: as above
+		g_BuddyAddQueue.removeHead(name); // RA2: as above
+		if (names.length() > 0) names += ":"; // RA2: as above
+		names += name; // RA2: as above
+	}
+	g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, names.get(), g_GameSKU & 0xFFFF00, -1, 0, 0); // RA2: virtual 0x14
+}
+
+void Reset_Buddy_Ladders(void) // RA2: 0x00757530, queues every buddy for a ladder record request
+{
+	g_BuddyAddQueue.clear(); // RA2: as above
+	for (int i = 0; i < g_BuddyList.length(); ++i) {
+		Wstring name; // RA2: as above
+		g_BuddyList.get(name, i); // RA2: as above
+		g_BuddyAddQueue.addTail(name); // RA2: as above
+	}
+	Request_Buddy_Ladders(); // RA2: as above
+}
+
 bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> const & channels, Channel & channel) // RA2: 0x007592D0, copies the channel of this name out of the list; cleared and false when there is none (ra2-decomp's twin, Yuri's Revenge 0x0079F0A0)
 {
 	memset(&channel, 0, sizeof(Channel)); // RA2: as above

@@ -202,7 +202,7 @@ when the unit's lines are rewritten. The census reports the flagged rows and the
 "Judgment calls" line, and the progress line carries them.
 A hypothesis in a shared class sits on the header member, not on a row that depends on it (review session,
 2026-11-19): `manifest/header_judgments.csv` (header, member, judgment, dependents) lists such members
-(RulesClass::C4Warhead), and the census names them on the "Judgment calls" line. A control-flow form (goto,
+(RulesClass::EMPulseSparkles and OreTwinkle), and the census names them on the "Judgment calls" line. A control-flow form (goto,
 loop shape, early return) chosen because it reproduces the original's branches is matching iteration, not a
 judgment call: no flag, the note stays in provenance.
 
