@@ -11043,7 +11043,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004dd5e0",
    "004de240"
@@ -71119,7 +71119,7 @@
     "entry": "007399f0",
     "body": 93,
     "padding": 3,
-    "symbol": "?UpdateStats@PlayerProfile@@QAEXPBULadder@@@Z",
+    "symbol": "?UpdateStats@PlayerProfile@@QAEXPBULadder@WOL@@@Z",
     "main_symbol": "?Set_Ladder_007399f0@PlayerProfile@@QAEXPAULadder@WOL@@@Z",
     "main_source": "src/recovered/classes/PlayerProfile/Set_Ladder.cpp"
    },
@@ -133776,7 +133776,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "004b5c90",
    "004b7a00"
@@ -136906,7 +136906,7 @@
   ],
   "status": "catalogued",
   "range": [
-   "0073a6f0",
+   "0073a680",
    "007683b0"
   ],
   "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
@@ -136919,6 +136919,18 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "0073a680",
+    "body": 106,
+    "padding": 6,
+    "symbol": "??_Estringdispid@CComTypeInfoHolder@ATL@@QAEPAXI@Z",
+    "main_symbol": "??_Estringdispid@CComTypeInfoHolder@ATL@@QAEPAXI@Z",
+    "main_source": "",
+    "frozen_bound": {
+     "population": "population-54",
+     "note": "ATL::CComTypeInfoHolder::stringdispid's vector deleting destructor, emitted by atlcom.h in wonline (DECISIONS row 22); bounded by wolstart's last exact row (ends 0x73A680) and wonline's first (0x73A6F0); seeded-pass5-aligned 106 bytes + 6 NOPs (owner ruling 2026-11-19)"
+    }
+   },
    {
     "entry": "0073a6f0",
     "body": 40,
@@ -137771,7 +137783,7 @@
     "entry": "0073c070",
     "body": 63,
     "padding": 1,
-    "symbol": "?Is_User_Message_Shown@@YI_NPBUUser@@@Z",
+    "symbol": "?Is_User_Message_Shown@@YI_NPBUUser@WOL@@@Z",
     "main_symbol": "?Unknown_0073c070@@YI_NPBUUser@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137795,7 +137807,7 @@
     "entry": "0073c130",
     "body": 113,
     "padding": 15,
-    "symbol": "?User_To_IPX_Address@@YI?AVIPXAddressClass@@PBUUser@@@Z",
+    "symbol": "?User_To_IPX_Address@@YI?AVIPXAddressClass@@PBUUser@WOL@@@Z",
     "main_symbol": "?Unknown_0073c130@@YI?AVIPXAddressClass@@PBUUser@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137843,7 +137855,7 @@
     "entry": "0073c340",
     "body": 46,
     "padding": 2,
-    "symbol": "?Is_Channel_Tournament@@YI_NPBUChannel@@@Z",
+    "symbol": "?Is_Channel_Tournament@@YI_NPBUChannel@WOL@@@Z",
     "main_symbol": "?Unknown_0073c340@@YI_NPBUChannel@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137867,7 +137879,7 @@
     "entry": "0073c3c0",
     "body": 22,
     "padding": 10,
-    "symbol": "?Is_Channel_Flag_8@@YI_NPBUChannel@@@Z",
+    "symbol": "?Is_Channel_Flag_8@@YI_NPBUChannel@WOL@@@Z",
     "main_symbol": "?Unknown_0073c3c0@@YI_NPBUChannel@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137875,7 +137887,7 @@
     "entry": "0073c3e0",
     "body": 22,
     "padding": 10,
-    "symbol": "?Is_Channel_Flag_11@@YI_NPBUChannel@@@Z",
+    "symbol": "?Is_Channel_Flag_11@@YI_NPBUChannel@WOL@@@Z",
     "main_symbol": "?Unknown_0073c3e0@@YI_NPBUChannel@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137883,7 +137895,7 @@
     "entry": "0073c400",
     "body": 22,
     "padding": 10,
-    "symbol": "?Is_Channel_Flag_12@@YI_NPBUChannel@@@Z",
+    "symbol": "?Is_Channel_Flag_12@@YI_NPBUChannel@WOL@@@Z",
     "main_symbol": "?Unknown_0073c400@@YI_NPBUChannel@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138099,7 +138111,7 @@
     "entry": "0073f250",
     "body": 758,
     "padding": 10,
-    "symbol": "?User_Tooltip@@YI?AVWideWstring@@ABUUser@@@Z",
+    "symbol": "?User_Tooltip@@YI?AVWideWstring@@ABUUser@WOL@@@Z",
     "main_symbol": "?User_Tooltip_0073f250@@YI?AVWideString@@ABUUser@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138163,7 +138175,7 @@
     "entry": "007416d0",
     "body": 113,
     "padding": 15,
-    "symbol": "?Compare_Users@@YIHPAUUser@@0@Z",
+    "symbol": "?Compare_Users@@YIHPAUUser@WOL@@0@Z",
     "main_symbol": "?Compare_Channel_Users_007416d0@@YIHPBUUser@WOL@@0@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138171,7 +138183,7 @@
     "entry": "00741750",
     "body": 1858,
     "padding": 14,
-    "symbol": "?Handle_User_Leave@@YIXAAUUser@@@Z",
+    "symbol": "?Handle_User_Leave@@YIXAAUUser@WOL@@@Z",
     "main_symbol": "?Handle_User_Leave_00741750@@YIXPAUUser@WOL@@@Z",
     "main_source": "src/recovered/wonline/Handle_User_Leave.cpp"
    },
@@ -138283,7 +138295,7 @@
     "entry": "00744700",
     "body": 552,
     "padding": 8,
-    "symbol": "?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z",
+    "symbol": "?Request_Channel_Join@@YIHPAUChannel@WOL@@ABVWstring@@VWideWstring@@@Z",
     "main_symbol": "?Request_Channel_Join_00744700@@YIHPAUChannel@WOL@@ABVWstring@@VWideString@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138315,7 +138327,7 @@
     "entry": "00745450",
     "body": 103,
     "padding": 9,
-    "symbol": "?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z",
+    "symbol": "?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@WOL@@@Z",
     "main_symbol": "?Unknown_00745450@@YI?AVWstring@@PBUServer@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138331,7 +138343,7 @@
     "entry": "00745780",
     "body": 538,
     "padding": 6,
-    "symbol": "?Join_Game_Channel@@YI_NPBUChannel@@_N@Z",
+    "symbol": "?Join_Game_Channel@@YI_NPBUChannel@WOL@@_N@Z",
     "main_symbol": "?Join_Game_Channel_00745780@@YI_NPBUChannel@WOL@@_N@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138531,7 +138543,7 @@
     "entry": "0074d7d0",
     "body": 398,
     "padding": 2,
-    "symbol": "?User_List_To_Session_Players@@YIXPAUUser@@@Z",
+    "symbol": "?User_List_To_Session_Players@@YIXPAUUser@WOL@@@Z",
     "main_symbol": "?Users_To_Session_Players_0074d7d0@@YIXPAUUser@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138555,7 +138567,7 @@
     "entry": "0074da60",
     "body": 75,
     "padding": 5,
-    "symbol": "?Find_Owner_User@@YIPAUUser@@XZ",
+    "symbol": "?Find_Owner_User@@YIPAUUser@WOL@@XZ",
     "main_symbol": "?Unknown_0074DA60@@YAPAUUser@WOL@@XZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -138939,7 +138951,7 @@
     "entry": "00755cd0",
     "body": 537,
     "padding": 7,
-    "symbol": "?Can_Join_Channel@@YI_NPBUChannel@@_N1@Z",
+    "symbol": "?Can_Join_Channel@@YI_NPBUChannel@WOL@@_N1@Z",
     "main_symbol": "?Can_Join_Channel_00755cd0@@YI_NPBUChannel@WOL@@_N1@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -139099,7 +139111,7 @@
     "entry": "007592d0",
     "body": 152,
     "padding": 8,
-    "symbol": "?Find_Channel_By_Name@@YI_NABVWstring@@ABV?$ArrayList@UChannel@@@@AAUChannel@@@Z",
+    "symbol": "?Find_Channel_By_Name@@YI_NABVWstring@@ABV?$ArrayList@UChannel@WOL@@@@AAUChannel@WOL@@@Z",
     "main_symbol": "?Find_Channel_By_Name_007592d0@@YI_NABVWstring@@ABVWolChannelArray@@AAUChannel@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -139155,7 +139167,7 @@
     "entry": "0075b040",
     "body": 118,
     "padding": 10,
-    "symbol": "?Update_User_Slot@@YIXPAUUser@@@Z",
+    "symbol": "?Update_User_Slot@@YIXPAUUser@WOL@@@Z",
     "main_symbol": "?Update_User_Slot_0075b040@@YIXPBUUser@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -139883,7 +139895,7 @@
     "entry": "00765e60",
     "body": 41,
     "padding": 7,
-    "symbol": "?getPointer@?$ArrayList@UServer@@@@QBEDPAPAUServer@@H@Z",
+    "symbol": "?getPointer@?$ArrayList@UServer@WOL@@@@QBEDPAPAUServer@WOL@@H@Z",
     "main_symbol": "?Get@WolServerArray@@QAE_NAAPAUServer@WOL@@H@Z",
     "main_source": "src/recovered/wonline/WolServerArray_Get.cpp"
    },
@@ -139899,7 +139911,7 @@
     "entry": "00766020",
     "body": 50,
     "padding": 14,
-    "symbol": "?get@?$ArrayList@UUser@@@@QBEDAAUUser@@H@Z",
+    "symbol": "?get@?$ArrayList@UUser@WOL@@@@QBEDAAUUser@WOL@@H@Z",
     "main_symbol": "?Get@WolUserArray@@QBE_NAAUUser@WOL@@H@Z",
     "main_source": "src/recovered/wonline/WolUserArray_Get.cpp"
    },
@@ -140019,7 +140031,7 @@
     "entry": "00766780",
     "body": 30,
     "padding": 2,
-    "symbol": "??_G?$DNode@VWstring@@ULadder@@@@QAEPAXI@Z",
+    "symbol": "??_G?$DNode@VWstring@@ULadder@WOL@@@@QAEPAXI@Z",
     "main_symbol": "??_GNode@?$WolDictionary@VWstring@@ULadder@WOL@@@@QAEPAXI@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140043,7 +140055,7 @@
     "entry": "007667e0",
     "body": 30,
     "padding": 2,
-    "symbol": "??_G?$DNode@VWstring@@UChannel@@@@QAEPAXI@Z",
+    "symbol": "??_G?$DNode@VWstring@@UChannel@WOL@@@@QAEPAXI@Z",
     "main_symbol": "??_GNode@?$WolDictionary@VWstring@@UChannel@WOL@@@@QAEPAXI@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140195,7 +140207,7 @@
     "entry": "00767400",
     "body": 168,
     "padding": 8,
-    "symbol": "?shrink@?$Dictionary@VWstring@@ULadder@@@@AAEXXZ",
+    "symbol": "?shrink@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEXXZ",
     "main_symbol": "?Shrink_00767400@WolLadderCache@@QAEXXZ",
     "main_source": "src/recovered/classes/WolLadderCache/Shrink.cpp"
    },
@@ -140315,7 +140327,7 @@
     "entry": "00768010",
     "body": 174,
     "padding": 2,
-    "symbol": "?shrink@?$Dictionary@VWstring@@UChannel@@@@AAEXXZ",
+    "symbol": "?shrink@?$Dictionary@VWstring@@UChannel@WOL@@@@AAEXXZ",
     "main_symbol": "?Shrink_Table@?$WolDictionary@VWstring@@UChannel@WOL@@@@QAEXXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140636,7 +140648,11 @@
    "?_entries@?1??_GetEntries@CNetUtilEventSink@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": "007af720",
    "__GUID_6869e99d_9fb4_11d1_9dc8_006097c54321": "007fdaa8",
    "__GUID_b832b0ac_a7d3_11d1_97c3_00609706fa0c": "007fdab8",
-   "__GUID_4dd3baf6_7579_11d1_b1c6_006097176556": "007fda98"
+   "__GUID_4dd3baf6_7579_11d1_b1c6_006097176556": "007fda98",
+   "?get@?$ArrayList@UUser@WOL@@@@QBEDAAUUser@WOL@@H@Z": "00766020",
+   "?getPointer@?$ArrayList@UServer@WOL@@@@QBEDPAPAUServer@WOL@@H@Z": "00765e60",
+   "?shrink@?$Dictionary@VWstring@@UChannel@WOL@@@@AAEXXZ": "00768010",
+   "?shrink@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEXXZ": "00767400"
   },
   "holder": "codex2",
   "partial_ok": true,
@@ -141985,7 +142001,9 @@
   ],
   "note": "12 independent lobby helpers exact; source-private ChannelUserInfo/SessionPortAllocator and source externs/prototypes omitted; dependent and unbounded functions guarded. Original initializer table incomplete (13 versus 60): R3 header/data closure, zero catalog credit unless separately accepted. Frozen bounds unchanged. Tail (lane R23 survey, owner ruling 2026-11-19): 0x7469C0-0x7683B0 (128 KB, up to worlddom's first row) is this unit's object: no .CRT$XCU entry or source-file string inside, the two _$E rows there are function-static destructors of 0x753240 and OnGameStart, and this object defines the kept copies at 0x75D0A0 (??_GSimpleWonlineDialogControl), 0x765A60-0x765AC0 (WonlineStringDialogControl, CreateGameDialogControl), 0x765E60 (ArrayList<Server>::getPointer) and 0x767850 (Dictionary<Wstring,int>::shrink). Widen to 0x7683B0 only with text in hand (mischa85's wonline.cpp extensions, or main's bodies as class b); widening without text gives +13 rows and ~125 KB of parked rows. Lane R27 batch 1: range widened to 0x74A710 with main's bodies (class b) and mischa85's Update_Channel_Player_Limit, Player_Ping_Tooltip, Slot_From_Control_Id, Enforce_Tournament_Options (class a); Wonline_Main_Dialog_Proc and Player_Info_Tooltip parked (out-of-line template members), their only-used globals guarded with them (g_LastJoinedGameIndex/g_LastSelectedGameIndex at 0x7FD378/0x7FD37C as data_pending, g_LastSelectedGameName 0xB2AC84 and g_PlayerTooltip 0xB290A4 in .bss).",
   "data_bound_by": {
-   "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced"
+   "?g_OLEInitializer@@3VOLEInitializer@@A": "unplaced-unreferenced",
+   "?ATL_CREATE_OBJECT@CComApartment@ATL@@2IA": "layout",
+   "?m_libid@CComModule@ATL@@2U_GUID@@A": "layout"
   },
   "data_bound_by_rows": {
    "?g_OLEInitializer@@3VOLEInitializer@@A": [
@@ -141993,7 +142011,7 @@
     "0073a900"
    ]
   },
-  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use. ATL select-any group (review session 2026-11-19, DECISIONS 'Unreferenced zero-initialised select-any COMDAT .bss objects'): CComApartment::ATL_CREATE_OBJECT (4 B) and CComModule::m_libid (16 B) fill the exact unreferenced hole 0xB2ACAC-0xB2ACBF between g_AccountDialogUpdating 0xB2ACA8 and _pModule 0xB2ACC0; the two addresses are our object's emission order (hypothesis: separate COMDATs are ordered by the linker); no credit.",
   "data_pending": [
    {
     "address": "007fd378",
@@ -142004,6 +142022,20 @@
     "address": "007fd37c",
     "size": 4,
     "owner": "007469c0"
+   }
+  ],
+  "data_bound_by_group": [
+   {
+    "symbols": [
+     "?ATL_CREATE_OBJECT@CComApartment@ATL@@2IA",
+     "?m_libid@CComModule@ATL@@2U_GUID@@A"
+    ],
+    "header": "atlbase.h (VC6 ATL 3.0, RTM pin): __declspec(selectany) CComModule::m_libid (ATLBASE.H:3778) and CComApartment::ATL_CREATE_OBJECT (ATLBASE.H:3846); wonline includes atlbase.h (TibSun code/wonline.cpp:66), evidenced by the exact ATL rows named",
+    "rows": [
+     "0075d0d0",
+     "0075d160",
+     "00765990"
+    ]
    }
   ]
  },
@@ -142022,7 +142054,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00682600",
    "006846c0"

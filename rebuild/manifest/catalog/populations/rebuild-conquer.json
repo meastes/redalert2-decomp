@@ -125,9 +125,9 @@
     "?g_ConnectionLost@@3_NA": 11709402,
     "_time": 7878783,
     "_?_last_pump_time@?BB@??Call_Back@@YIXXZ@4HA": 8719888,
-    "?g_pChat@@3PAUIChat@@A": 10956028,
+    "?g_pChat@@3PAUIChat@WOL@@A": 10956028,
     "?g_SuspendChatPump@@3HA": 11709412,
-    "?g_pNetUtil@@3PAUINetUtil@@A": 10956032,
+    "?g_pNetUtil@@3PAUINetUtil@WOL@@A": 10956032,
     "?Call_Back@@YIXXZ": 4726704,
     "_?$S159@?1??IPX_Call_Back@@YIXXZ@4EA": 8719796,
     "?ProbeDelay@@3HA": 8205116,
@@ -2823,7 +2823,7 @@
         {
           "offset": 265,
           "kind": 6,
-          "symbol": "?g_pChat@@3PAUIChat@@A",
+          "symbol": "?g_pChat@@3PAUIChat@WOL@@A",
           "target": 10956028,
           "addend": 0,
           "resolved": 10956028
@@ -2839,7 +2839,7 @@
         {
           "offset": 290,
           "kind": 6,
-          "symbol": "?g_pNetUtil@@3PAUINetUtil@@A",
+          "symbol": "?g_pNetUtil@@3PAUINetUtil@WOL@@A",
           "target": 10956032,
           "addend": 0,
           "resolved": 10956032
