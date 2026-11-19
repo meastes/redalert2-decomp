@@ -982,6 +982,20 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
 * **ctest `yr-native-choose-map`** has a third run (yr/tests/yr_choose_map.py, 90 s): Choose Map, Create Random Map,
   Preview, OK 17 s later, Start Game: the seed and preview files (RandMap.Sed, RandMap.img) are written, the game played
   is RANDMAP.SED, the player has units at frame 40 and the game reaches frame 600, no trap or fault.
+* **Red Alert 2's random map seed list** (N6's resume list): n6-seeds saved nothing because it clicked the save
+  dialog's list (0x527, which copies a row's description into the edit field) and then Cancel (0x686); the dialog's
+  Save is 0x6C7 (LoadOptionsClass::Save_Dialog_On_WM_COMMAND). coverage_runs.py's scenario `n8-seeds`: Save, the
+  message's OK (0x5AE), then the random map dialog's Load seed (0x6C2; the load dialog's list 0x525 and Load 0x40F) and
+  Delete seed (0x6C4; the delete dialog's list 0x528, Delete 0x6C8, the question's OK). Run on build/native-cov (lane
+  N6's build; the RA2 side is unchanged since): Red Alert 2's unreached rewrites 95 -> 91 (MapSeedClass::Saved_Message,
+  Load_Menu_Name, Delete_Menu_Name, Delete_File; native/behaviour_rewrites.json `reach`).
+* **Resume note (lane N8)**: item 1 (YR random map generator) done; the Simulator walk was not run (the generator is
+  Mac-checked; the owner's land_ios.sh builds it for iOS). Item 2: the seed list done (above). Next: BombClass::Disarm
+  is reached through BuildingClass::Captured (an engineer capturing a building carrying a Crazy Ivan bomb),
+  ObjectClass::Delete_Me (a bombed object deleted, e.g. an engineer consumed by a repair or capture) or a BombDisarm
+  warhead: the RA2 harness's `capture` takes a cell; a `capture <ID> <TYPE>` form (as `attack`'s) would make the
+  scenario; a player leaving a LAN game (Destroy_Connection) not started. Then item 3 (95 unreached rewrites):
+  Unknown_006F7020 (select all of a type: the T key with a tank selected, as yr-native-type-select does) looks easy.
 
 ## Next: iOS and Windows
 

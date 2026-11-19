@@ -258,7 +258,10 @@ platform layer. It earns no exact-match credit.
   sensor, a missile silo and a gap generator spawned for the player and clicked: the sensor array's cell marks, the
   range circles' Draw_Ellipse, the silo's missile mission when the nuke is fired) and `n6-sidebar` (a cameo clicked
   in the sidebar: the factory's on-hold check; the defence tab's hot key, bound in a KEYBOARD.INI of the run's own)
-  and `n6-seeds` (the random map dialog's Save seed: MapSeedClass::Save_Menu_Name). 95 remain reviewed but unreached.
+  and `n6-seeds` (the random map dialog's Save seed: MapSeedClass::Save_Menu_Name). Lane N8 (2026-11-19) reached 4
+  more with `n8-seeds` (a seed saved through the save dialog's Save, then loaded and deleted through the random map
+  dialog's Load seed and Delete seed: MapSeedClass::Saved_Message, Load_Menu_Name, Delete_Menu_Name, Delete_File;
+  n6-seeds had clicked the save dialog's list and Back). 91 remain reviewed but unreached.
   Every one of the 311 rewrite rows now carries a behaviour verdict against the original (lane N2,
   2026-11-17: the last 31, the hand-written-assembly ones among them, checked statically): 299 the
   same (some apart from named, harmless edge cases), 4 fixed, 1 different by design, 3 kept (the
