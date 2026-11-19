@@ -95,6 +95,7 @@
 //                   of the first building of type BLDG: the type's animations and the playing ones (in-layer: the
 //                   display layer it is drawn from, -1 none) (lane N4);
 //   banimhide <BLDG> <slot> [show]  hides (shows) that animation of every building of type BLDG (lane N4);
+//   scenario        logs `harness-scenario <file>` (lane N4);
 //   artkey <section> <key>  logs the value as ART(MD).INI gave it, and as a layer name (lane N4);
 //   occupants <BLDG>  logs `harness-occupants <BLDG> h<house> <n>[p]`: the garrison of each building of type BLDG;
 // RA2_NATIVE_FORCE_END=<f1>[,<f2>...][,lose]: at the first loop frame at or past each entry the game
@@ -772,6 +773,11 @@ int Run_Order(int frame, char const * text)
 		bool done = unit->Active_Click_With(action, target, false);
 		fprintf(stderr, "harness-click %s action %d -> %s %s\n", word[1], (int)action, word[2], done ? "ok" : "refused");
 		return(done ? 1 : -1);
+	}
+	if (!strcmp(word[0], "scenario")) {
+		// logs `harness-scenario <file>`: the scenario being played (lane N4)
+		fprintf(stderr, "harness-scenario %s\n", Scen ? Scen->ScenarioName : "?");
+		return(1);
 	}
 	if (!strcmp(word[0], "artkey") && words >= 3) {
 		// logs `harness-artkey <section> <key> <value>` from ART(MD).INI as the game read it, and `harness-layer-of
