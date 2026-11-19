@@ -1138,6 +1138,9 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   (away from the others: its radiation kills them) deploy (do28 at frame 300) and undeploy (frame 500) and a Siege
   Chopper deploys; New Campaign's first Allied mission, where every GGI is deployed at frame 300 (10 of 10). On the
   build without the fix it fails (all do27; 0 of 10).
+* **Checks**: the Yuri's Revenge and one-game ctests on build/n3 (29 of 30 in the first run, Wine pair left out);
+  `yr-native-mirage` failed once (the first and second camouflage morphs differed by 289 pixels at frame 321) and
+  passed the next three runs with 0 differing; probably something passing through the box (not traced; watch it).
 * **Not checked**: the Simulator (the fix is data the iPhone build loads the same way); Red Alert 2's GI (its table,
   `unknown_do_controls_7a3474`, is loaded with 160 bytes, 40 entries, beyond its 38).
 * **N11's list, 53 -> 52**: ObjectClass slot 115 (+0x1CC) shown not to run: game.exe's 12 calls through it are all on
