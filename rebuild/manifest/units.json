@@ -79491,6 +79491,11 @@
     "windows": "old event.h (rebuild-trial 96b4bb1c3) with plain probe declarations at its first \"public:\": +1..+6 exact, +7 +8 +10 +12 off; 2 inline + 2 declarations exact. planmgr r2159 event.h: +0 off, +1..+8 off, +10..+28 exact, +32 +40 off",
     "header": "event.h (planmgr r2159: planning event records)",
     "note": "c2land probe 2026-11-19 (owner rulings): (b)(i) mapgen.cpp uses no Event/MegaMission/Target content and none of the row's 27 relocations is event-related; (ii) exact windows on both header states above. Create_Urban_Area has no statics; guarding it only lowers the compiler's _$E counter by one for the DirtRoadTiles initializers after it, so 0058b420/0058d970/0058b400 stay exact under _$E279/_$E280/_$E282 (0058b400 by the .CRT$XCU table, the other two by its call and atexit references); when the row returns they go back to _$E280/_$E281/_$E283."
+   },
+   "00587cf0": {
+    "windows": "plain probe declarations at the end of teamtype.h, map.h at the same state. rebuild-trial fc3b3c2a9 map.h and teamtype.h: +0 +1 +2 exact, +3 off, +4..+8 +10 +12 +16 +24 exact; lane R40 headers (map.h with Find_Compatible_Passability_Row, teamtype.h with Process_Task_Force and Process_All_Task_Forces): +0 +1 off, +2..+8 +10 +12 +16 +24 exact. (map.h alone with plain probe declarations after SubzoneHash, old teamtype.h: +0 exact, +1..+6 +8 +10 +12 +16 off)",
+    "header": "map.h and teamtype.h (lane R40: Find_Compatible_Passability_Row declared in map.h; TeamTypeClass::Process_Task_Force and Process_All_Task_Forces in teamtype.h)",
+    "note": "owner ruling 2026-11-19 on R39's held teamtype rows: evidenced content is never held back for a count-sensitive row. (b)(i) mapgen.cpp uses neither Find_Compatible_Passability_Row nor the task-force functions; (ii) exact windows on both header states above. The function's static building_names table is its own; no initializer follows from it."
    }
   }
  },
@@ -119672,7 +119677,9 @@
    "006be950",
    "006c0180"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "006c0180": "?Process_Task_Force@TeamTypeClass@@QAEXXZ"
+  },
   "source": "rebuild/src/teamtype.cpp",
   "options": [
    "/O2",
@@ -119990,7 +119997,7 @@
     "entry": "006c0180",
     "body": 146,
     "padding": 14,
-    "symbol": "?unknown_func_6c0180@TeamTypeClass@@QAEXXZ",
+    "symbol": "?Process_Task_Force@TeamTypeClass@@QAEXXZ",
     "main_symbol": "?unknown_func_6c0180@TeamTypeClass@@QAEXXZ",
     "main_source": "src/recovered/teamtype.cpp"
    },

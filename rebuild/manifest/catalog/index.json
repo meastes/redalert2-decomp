@@ -1312,7 +1312,7 @@
       },
       {
         "path": "rebuild/include/map.h",
-        "sha256": "c0722e03acd0622e606bc51d4cd8158e43344d44ffb664890a42e2faff3b30e6"
+        "sha256": "d77333282053a76d2835072b1705c632a5ff8f4bdff1afaaf8c3937059b26ba0"
       },
       {
         "path": "rebuild/include/mapedit.h",
@@ -1492,7 +1492,7 @@
       },
       {
         "path": "rebuild/include/multiplayer.h",
-        "sha256": "6e85cb0b3132a56127ed442bf9c1cf3c48be260581ee225c9795535002d9dcbe"
+        "sha256": "0e4e27ea6c344b9f151663780ec3d08ac2e85ce8e927d7d76c630ca1602b0d5c"
       },
       {
         "path": "rebuild/include/mzone.hh",
@@ -2128,7 +2128,7 @@
       },
       {
         "path": "rebuild/include/teamtype.h",
-        "sha256": "382468d6a165cd582b3f41b8c23560589a6402e713a0452d2c26a26c42214692"
+        "sha256": "ddade1093f50df09d01b35efb638ff78f4464bebe30ea3beb40d3f1be040f8ee"
       },
       {
         "path": "rebuild/include/techno.h",
@@ -3869,7 +3869,7 @@
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 20],
     ["rebuild-map", 295],
-    ["rebuild-mapgen", 262],
+    ["rebuild-mapgen", 261],
     ["rebuild-mapsel", 21],
     ["rebuild-matrix3d", 42],
     ["rebuild-mech", 32],
@@ -3903,7 +3903,7 @@
     ["rebuild-msglist", 33],
     ["rebuild-msgloop", 35],
     ["rebuild-mstimer", 4],
-    ["rebuild-multiplayer", 93],
+    ["rebuild-multiplayer", 95],
     ["rebuild-multiplayerteam", 20],
     ["rebuild-firewall", 27],
     ["rebuild-netdlg", 19],
@@ -4000,7 +4000,7 @@
     ["rebuild-target", 39],
     ["rebuild-taskforc", 35],
     ["rebuild-team", 111],
-    ["rebuild-teamtype", 39],
+    ["rebuild-teamtype", 41],
     ["rebuild-techno", 251],
     ["rebuild-techtype", 45],
     ["rebuild-teleport", 46],
@@ -4934,7 +4934,7 @@
     "rebuild-mainloop": "5d188f8200edb9c1f01e8061664fdfaac121e9434897e824dd88bb829edaf6e3",
     "rebuild-mainopt": "4393c6e6bd4eaf4e204d310100f0c33961da8a3b5743ffcedc4e01ae747e0c6b",
     "rebuild-map": "6a44d9249b0d50a86a3b0f442dc0a323da835dcef9700e0e777482a79fd8bad5",
-    "rebuild-mapgen": "6291784ec68ee56f81e128d3825d6ee3d1226854eaaad94394cbd9e056ab9967",
+    "rebuild-mapgen": "e371320ebed32a05e0f3ff61d9a558c70b51edd7f37503b494ce87671dff92f9",
     "rebuild-mapsel": "28c70785847db18b600dab9c35f17ad15178888167d6f18b8e58372c92a5f30d",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "98ee201d99f221ff7a9aad2fc6c950001b39c7dea863017ca1f0cce5d67d749f",
@@ -4968,7 +4968,7 @@
     "rebuild-msglist": "8fd03fd5d700533b2da89da8d54332783d5da92b6357390e867f4c500cd9e8fe",
     "rebuild-msgloop": "48ed39927ffd83e2a3a9d5d96ff91ff029c223d23c98b6668e95acc4b6e9b71b",
     "rebuild-mstimer": "873013d59c253d7b5373e369a0fd8e5cd8dc8e5a601a8eeb2b8aaf9054d8ae36",
-    "rebuild-multiplayer": "be936ba70221130d3dc78c3a33c066450cc9a403fce49ab38c2d34e22c26ab45",
+    "rebuild-multiplayer": "f90c05c9e320fd00c23deab10d00ee09df9351383667745f1f28e42983bf54d2",
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
     "rebuild-netdlg2": "561a886e0fe9be19cf689c95968dd32a5108864738bd7b6a17659cff8c74e11d",
@@ -5064,7 +5064,7 @@
     "rebuild-target": "96e32e934b2890956b3d752045a48c7e1094022b916d63a63797563707790c5c",
     "rebuild-taskforc": "30c634c817a740fe103c0dcab50a535e81fe0ea1ac48c7f43ad2072789436118",
     "rebuild-team": "5034286d27fa520f746c44514afa881ba529d1009aa1867d13c51ec9cca8daaf",
-    "rebuild-teamtype": "da9de4cc92ed911e08875498f34a100d3a6abb03cae3ea2bf21c86335c7a01f6",
+    "rebuild-teamtype": "6af56db679d9f20aa9a8fc30896c9dc745613e44b5aaf79678352233d2fec112",
     "rebuild-techno": "2a064ab26772ea68810eef7c9c5aed09d87577c4c47bbc7ab50f95d349a0fda5",
     "rebuild-techtype": "92caae51771b0cc14554ca3de91421d8560c411f4665c35a9a7d908507186cab",
     "rebuild-teleport": "1bcb1b450aef5da008a763477f64f62eb6bbceffb1b9939ede93c0141ffc2e1a",

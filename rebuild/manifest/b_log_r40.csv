@@ -1,0 +1,4 @@
+unit,entry,function,bytes,class,first_try,minutes,note
+teamtype,006c0180,TeamTypeClass::Process_Task_Force and Process_All_Task_Forces,183,a,yes,10,"landed by owner ruling (R39's held patch): ra2-decomp's twin text, Find_Compatible_Passability_Row declared in map.h, teamtype.cpp includes map.h; teamtype 39 -> 41 rows; mapgen Generate_Urban_Buildings (0x587CF0, 1,029 B) parked as exact form, count-sensitive (windows in units.json; mapgen uses nothing the change adds); countsens.py: the four count-sensitive rows still flipped"
+multiplayer,005b70b0,Fill_Game_Mode_Combo and Fill_Game_Mode_List,669,a,yes,10,"owner ruling: member accessors MultiplayerGameMode::Get_Name/Get_ID (main's form) in place of ra2-decomp's free static helpers: both exact (multiplayer 93 -> 95); names in provisional_names.csv"
+(resume),,lane R40 resume note,0,,,0,"Batch 1 gated (+4 rows exact, 852 B; 1 row parked count-sensitive). Next: build/r40/RESUME.md"
