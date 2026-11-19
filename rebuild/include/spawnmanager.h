@@ -19,10 +19,10 @@ class TechnoClass;
 */
 struct SpawnControl
 {
-	AircraftClass * Unit;
-	int Status;
-	CDTimerClass<FrameTimerClass> Timer;
-	int IsMissile;
+		AircraftClass * Unit;
+		int Status;
+		CDTimerClass<FrameTimerClass> Timer;
+		int IsMissile;
 };
 
 

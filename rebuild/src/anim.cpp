@@ -760,168 +760,168 @@ BounceResultType AnimClass::Bounce_AI(void)
  *=============================================================================================*/
 void AnimClass::AI(void)
 {
-    if (!IsInert && Class->StartSound!=-1)
-        VocClass::UpdateAt(Center_Coord(),&StartSoundAudioController);
-    if (Class->IsFlamingGuy) {
-        Flaming_Guy_AI();
-        ObjectClass::AI();
-    }
-    if (Class->PsiWarning) {
-        CellClass *cell=&Map[Center_Coord()];
-        HouseClass *house=Owner;
-        bool covered=Psychic_Detector_Covers_Cell(house,cell);
-        IsInvisible=!covered;
-    }
-    if (Class==Rule->Behind) {
-        if (!Options.IsShowHidden) IsInvisible=true;
-        else IsInvisible=false;
-    }
-    if (Class->HideIfNoOre) {
-        AbstractClass *object=Get_Cell_Ptr();
-        CellClass *cell=(CellClass *)object;
-        if (!cell || !cell->Tiberium_Value()) IsInvisible=true;
-        else IsInvisible=false;
-    }
-    if (Unpaused && PausedAnimFrame==Fetch_Stage()) Unpaused=false;
-    if (IsBouncing) {
-        int result=Bounce_AI();
-        if (result==2 || result==1) {
-            CellClass &cell=Map[Get_Coord()];
-            int land=cell.Land_Type();
-            bool water=land==LAND_WATER;
-            int z=Get_Coord().Z;
-            int height=Map.Get_Height_GL(Get_Coord())+BRIDGE_LEPTON_HEIGHT;
-            bool bridge=z>=height;
-            if (water && !bridge) {
-                if (Class->IsMeteor) {
-                    new AnimClass(Rule->SplashList[Rule->SplashList.Count()-1],Get_Coord()+Coord(0,0,3),0,1,ShapeFlags_Type(0x600),0);
-                } else {
-                    new AnimClass(Rule->Wake,Get_Coord(),0,1,ShapeFlags_Type(0x600),0);
-                    new AnimClass(Rule->SplashList[0],Get_Coord()+Coord(0,0,3),0,1,ShapeFlags_Type(0x600),0);
-                }
-            } else {
-                if (Class->ExpireAnim) {
-                    Vector3 position=Bounce.MyCoord;
-                    new AnimClass(Class->ExpireAnim,Coord((int)position.X,(int)position.Y,(int)position.Z),0,1,ShapeFlags_Type(0x2600),-30);
-                    Explosion_Damage(Bounce.Get_Bounce_Coord(),(int)Class->Damage,0,Class->Warhead,1);
-                    Combat_Lighting(Bounce.Get_Bounce_Coord(),(int)Class->Damage,Class->Warhead,0,0);
-                }
-            }
-            if (!water || bridge) {
-                Coord coord=Bounce.Get_Bounce_Coord();
-                if (Class->Spawns && Class->SpawnCount>0) {
-                    int first=Random_Pick(0,Class->SpawnCount);
-                    int count=first+Random_Pick(0,Class->SpawnCount);
-                    for (int i=0;i<count;i++)
-                        new AnimClass(Class->Spawns,coord,0,1,ShapeFlags_Type(0x600),0);
-                }
-                Rect update(0,0,0,0);
-                if (Class->IsTiberium && !bridge) {
-                    for (int x=-Class->TiberiumSpreadRadius;x<=Class->TiberiumSpreadRadius;x++) {
-                        for (int y=-Class->TiberiumSpreadRadius;y<=Class->TiberiumSpreadRadius;y++) {
-                            double sq=(double)x*x+(double)y*y;
-                            int distance=(int)fastmath::sqrt(sq);
-                            if (distance<=Class->TiberiumSpreadRadius) {
-                                // Original uses x's facing table slot for every y iteration.
-                                CellClass *cell=&Map[Cell(AdjacentCell[x&7]+Cell(coord))];
-                                bool germinate=cell->Can_Tiberium_Germinate(0);
-                                if (germinate && Class->TiberiumSpawnType) {
-                                    new OverlayClass(OverlayTypes[Class->TiberiumSpawnType->HeapID+Random_Pick(0,3)],cell->Fetch_CellID(),HOUSE_NONE);
-                                    unsigned char data=(unsigned char)Random_Pick(0,2);
-                                    cell->OverlayData=data;
-                                    Rect overlay=cell->Overlay_Render_Rect();
-                                    overlay.Y-=TacticalRect.Y;
-                                    update=Union(update,overlay);
-                                }
-                            }
-                        }
-                    }
-                    TacticalMap->Register_Dirty_Area(update,false);
-                }
-            }
-            Delete_Me();
-            return;
-        }
-    }
-    if (IsActive && !IsToDelete) {
-        if (Class->TrailerAnim && (Class->TrailerSeperation==1 || Frame%Class->TrailerSeperation==0))
-            new AnimClass(Class->TrailerAnim,Center_Coord(),1,1,ShapeFlags_Type(0x600),0);
-    }
-    if (Class==Rule->FlareAnim && Map[Center_Coord()].Cell_Building()) IsToDelete=true;
-    if (IsToDelete) { Delete_Me(); return; }
-    if (IsBrandNew) { IsBrandNew=false; return; }
-    if (Delay) {
-        --Delay;
-        if (!Delay) Start();
-    } else if (IsActive) {
-        if (Class->IsVeins) Vein_Attack_AI();
-        if (Class->IsAnimatedTiberium) {
-            int overlay=Map[Center_Coord()-Coord(384,384,0)].Overlay;
-            if (overlay==-1 || OverlayTypes[(int)overlay]->CellAnim!=Class) IsToDelete=true;
-        }
-        if (Class->Stages==-1) {
-            Class->Stages=((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
-            if (Class->Shadow) Class->Stages/=2;
-        }
-        if (Class->LoopEnd==-1) Class->LoopEnd=Class->Stages;
-        Mark(MARK_CHANGE);
-        if (!IsDisabled && !Paused && StageClass::Graphic_Logic()) {
-            int stage=Fetch_Stage();
-            if (Class->Damage>0.0 && !IsBouncing) {
-                if (xObject && xObject->Fetch_RTTI()==36) Accum+=Class->Damage*5.0;
-                else Accum+=Class->Damage;
-                if (Accum>=1.0 && !IsInert) {
-                    int damage=(int)Accum;
-                    Accum-=damage;
-                    if (strcmp(Class->IniName,"INVISO")==0)
-                        Explosion_Damage(Center_Coord(),damage,0,Rule->C4Warhead,1);
-                    else Explosion_Damage(Center_Coord(),damage,0,Rule->FlameDamage2,1);
-                    if (!IsActive) return;
-                }
-            }
-            if (Class->Biggest && Class->Start+stage==Class->Biggest && !IsBouncing)
-                Middle();
-            if (Class->IsPingPong) {
-                if ((Loops<=1 && (stage>=Class->Stages || stage==0)) ||
-                    (Loops>1 && (stage>=Class->LoopEnd-Class->Start || stage==Class->Start))) {
-                    Set_Step(-Fetch_Step());
-                    return;
-                }
-            }
-            if ((Loops<=1 && stage>=Class->Stages) || (Loops>1 && stage>=Class->LoopEnd-Class->Start)
-                || (Class->Shadow && stage>=Class->LoopEnd-Class->Start) || (Class->IsReverse && stage<=Class->Start)) {
-                if (Loops && Loops!=255) --Loops;
-                if (Loops) {
-                    if (Class->IsReverse) Set_Stage(Class->LoopEnd);
-                    else Set_Stage(Class->LoopStart-Class->Start);
-                    if (Class->RandomLoopDelayMin || Class->RandomLoopDelayMax)
-                        Delay=Random_Pick(Class->RandomLoopDelayMin,Class->RandomLoopDelayMax);
-                } else {
-                    if (Class->ChainTo) {
-                        Class=(AnimTypeClass *)Class->ChainTo;
-                        if (Class->Stages==-1) {
-                            Class->Stages=((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
-                            if (Class->Shadow) Class->Stages/=2;
-                        }
-                        if (Class->LoopEnd==-1) Class->LoopEnd=Class->Stages;
-                        IsToDelete=false;
-                        Loops=(unsigned char)Class->Loops;
-                        Accum=0.0;
-                        int delay=Class->Delay;
-                        if (Class->RandomRateMin || Class->RandomRateMax)
-                            delay=Random_Pick(Class->RandomRateMin,Class->RandomRateMax);
-                        if (Class->IsNormalized) StageClass::Set_Rate(Options.Normalize_Delay(delay));
-                        else StageClass::Set_Rate(delay);
-                        Set_Stage(Class->Start);
-                        Start();
-                    } else {
-                        TimeToDie=true;
-                        Delete_Me();
-                    }
-                }
-            }
-        }
-    }
+	if (!IsInert && Class->StartSound != -1)
+		VocClass::UpdateAt(Center_Coord(), &StartSoundAudioController);
+	if (Class->IsFlamingGuy) {
+		Flaming_Guy_AI();
+		ObjectClass::AI();
+	}
+	if (Class->PsiWarning) {
+		CellClass * cell = &Map[Center_Coord()];
+		HouseClass * house = Owner;
+		bool covered = Psychic_Detector_Covers_Cell(house, cell);
+		IsInvisible = !covered;
+	}
+	if (Class == Rule->Behind) {
+		if (!Options.IsShowHidden) IsInvisible = true;
+		else IsInvisible = false;
+	}
+	if (Class->HideIfNoOre) {
+		AbstractClass * object = Get_Cell_Ptr();
+		CellClass * cell = (CellClass *)object;
+		if (!cell || !cell->Tiberium_Value()) IsInvisible = true;
+		else IsInvisible = false;
+	}
+	if (Unpaused && PausedAnimFrame == Fetch_Stage()) Unpaused = false;
+	if (IsBouncing) {
+		int result = Bounce_AI();
+		if (result == 2 || result == 1) {
+			CellClass & cell = Map[Get_Coord()];
+			int land = cell.Land_Type();
+			bool water = land == LAND_WATER;
+			int z = Get_Coord().Z;
+			int height = Map.Get_Height_GL(Get_Coord()) + BRIDGE_LEPTON_HEIGHT;
+			bool bridge = z >= height;
+			if (water && !bridge) {
+				if (Class->IsMeteor) {
+					new AnimClass(Rule->SplashList[Rule->SplashList.Count() - 1], Get_Coord() + Coord(0, 0, 3), 0, 1, ShapeFlags_Type(0x600), 0);
+				} else {
+					new AnimClass(Rule->Wake, Get_Coord(), 0, 1, ShapeFlags_Type(0x600), 0);
+					new AnimClass(Rule->SplashList[0], Get_Coord() + Coord(0, 0, 3), 0, 1, ShapeFlags_Type(0x600), 0);
+				}
+			} else {
+				if (Class->ExpireAnim) {
+					Vector3 position = Bounce.MyCoord;
+					new AnimClass(Class->ExpireAnim, Coord((int)position.X, (int)position.Y, (int)position.Z), 0, 1, ShapeFlags_Type(0x2600), -30);
+					Explosion_Damage(Bounce.Get_Bounce_Coord(), (int)Class->Damage, 0, Class->Warhead, 1);
+					Combat_Lighting(Bounce.Get_Bounce_Coord(), (int)Class->Damage, Class->Warhead, 0, 0);
+				}
+			}
+			if (!water || bridge) {
+				Coord coord = Bounce.Get_Bounce_Coord();
+				if (Class->Spawns && Class->SpawnCount > 0) {
+					int first = Random_Pick(0, Class->SpawnCount);
+					int count = first + Random_Pick(0, Class->SpawnCount);
+					for (int i = 0; i < count; i++)
+						new AnimClass(Class->Spawns, coord, 0, 1, ShapeFlags_Type(0x600), 0);
+				}
+				Rect update(0, 0, 0, 0);
+				if (Class->IsTiberium && !bridge) {
+					for (int x = -Class->TiberiumSpreadRadius; x <= Class->TiberiumSpreadRadius; x++) {
+						for (int y = -Class->TiberiumSpreadRadius; y <= Class->TiberiumSpreadRadius; y++) {
+							double sq = (double)x * x + (double)y * y;
+							int distance = (int)fastmath::sqrt(sq);
+							if (distance <= Class->TiberiumSpreadRadius) {
+								// Original uses x's facing table slot for every y iteration.
+								CellClass * cell = &Map[Cell(AdjacentCell[x & 7] + Cell(coord))];
+								bool germinate = cell->Can_Tiberium_Germinate(0);
+								if (germinate && Class->TiberiumSpawnType) {
+									new OverlayClass(OverlayTypes[Class->TiberiumSpawnType->HeapID + Random_Pick(0, 3)], cell->Fetch_CellID(), HOUSE_NONE);
+									unsigned char data = (unsigned char)Random_Pick(0, 2);
+									cell->OverlayData = data;
+									Rect overlay = cell->Overlay_Render_Rect();
+									overlay.Y -= TacticalRect.Y;
+									update = Union(update, overlay);
+								}
+							}
+						}
+					}
+					TacticalMap->Register_Dirty_Area(update, false);
+				}
+			}
+			Delete_Me();
+			return;
+		}
+	}
+	if (IsActive && !IsToDelete) {
+		if (Class->TrailerAnim && (Class->TrailerSeperation == 1 || Frame % Class->TrailerSeperation == 0))
+			new AnimClass(Class->TrailerAnim, Center_Coord(), 1, 1, ShapeFlags_Type(0x600), 0);
+	}
+	if (Class == Rule->FlareAnim && Map[Center_Coord()].Cell_Building()) IsToDelete = true;
+	if (IsToDelete) { Delete_Me(); return; }
+	if (IsBrandNew) { IsBrandNew = false; return; }
+	if (Delay) {
+		--Delay;
+		if (!Delay) Start();
+	} else if (IsActive) {
+		if (Class->IsVeins) Vein_Attack_AI();
+		if (Class->IsAnimatedTiberium) {
+			int overlay = Map[Center_Coord() - Coord(384, 384, 0)].Overlay;
+			if (overlay == -1 || OverlayTypes[(int)overlay]->CellAnim != Class) IsToDelete = true;
+		}
+		if (Class->Stages == -1) {
+			Class->Stages = ((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
+			if (Class->Shadow) Class->Stages /= 2;
+		}
+		if (Class->LoopEnd == -1) Class->LoopEnd = Class->Stages;
+		Mark(MARK_CHANGE);
+		if (!IsDisabled && !Paused && StageClass::Graphic_Logic()) {
+			int stage = Fetch_Stage();
+			if (Class->Damage > 0.0 && !IsBouncing) {
+				if (xObject && xObject->Fetch_RTTI() == 36) Accum += Class->Damage * 5.0;
+				else Accum += Class->Damage;
+				if (Accum >= 1.0 && !IsInert) {
+					int damage = (int)Accum;
+					Accum -= damage;
+					if (strcmp(Class->IniName, "INVISO") == 0)
+						Explosion_Damage(Center_Coord(), damage, 0, Rule->C4Warhead, 1);
+					else Explosion_Damage(Center_Coord(), damage, 0, Rule->FlameDamage2, 1);
+					if (!IsActive) return;
+				}
+			}
+			if (Class->Biggest && Class->Start + stage == Class->Biggest && !IsBouncing)
+				Middle();
+			if (Class->IsPingPong) {
+				if ((Loops <= 1 && (stage >= Class->Stages || stage == 0)) ||
+					(Loops > 1 && (stage >= Class->LoopEnd - Class->Start || stage == Class->Start))) {
+					Set_Step(-Fetch_Step());
+					return;
+				}
+			}
+			if ((Loops <= 1 && stage >= Class->Stages) || (Loops > 1 && stage >= Class->LoopEnd - Class->Start)
+                || (Class->Shadow && stage >= Class->LoopEnd - Class->Start) || (Class->IsReverse && stage <= Class->Start)) {
+				if (Loops && Loops != 255) --Loops;
+				if (Loops) {
+					if (Class->IsReverse) Set_Stage(Class->LoopEnd);
+					else Set_Stage(Class->LoopStart - Class->Start);
+					if (Class->RandomLoopDelayMin || Class->RandomLoopDelayMax)
+						Delay = Random_Pick(Class->RandomLoopDelayMin, Class->RandomLoopDelayMax);
+				} else {
+					if (Class->ChainTo) {
+						Class = (AnimTypeClass *)Class->ChainTo;
+						if (Class->Stages == -1) {
+							Class->Stages = ((ShapeSet const *)Class->Get_Image_Data())->Get_Count();
+							if (Class->Shadow) Class->Stages /= 2;
+						}
+						if (Class->LoopEnd == -1) Class->LoopEnd = Class->Stages;
+						IsToDelete = false;
+						Loops = (unsigned char)Class->Loops;
+						Accum = 0.0;
+						int delay = Class->Delay;
+						if (Class->RandomRateMin || Class->RandomRateMax)
+							delay = Random_Pick(Class->RandomRateMin, Class->RandomRateMax);
+						if (Class->IsNormalized) StageClass::Set_Rate(Options.Normalize_Delay(delay));
+						else StageClass::Set_Rate(delay);
+						Set_Stage(Class->Start);
+						Start();
+					} else {
+						TimeToDie = true;
+						Delete_Me();
+					}
+				}
+			}
+		}
+	}
 }
 
 

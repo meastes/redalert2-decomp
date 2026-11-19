@@ -66,10 +66,10 @@
 #include "wolapi.h"
 #include "wonline.h"
 
-#define FIELD_SHORT_GAME						"SHRT"
-#define FIELD_SUPER_WEAPONS						"SUPR"
-#define FIELD_GAME_MODE							"MODE"
-#define FIELD_BUILD_OFF_ALLY_MCV				"BAMR"
+#define FIELD_SHORT_GAME "SHRT"
+#define FIELD_SUPER_WEAPONS "SUPR"
+#define FIELD_GAME_MODE "MODE"
+#define FIELD_BUILD_OFF_ALLY_MCV "BAMR"
 #define FIELD_GAME_ID							"IDNO"
 #define FIELD_START_CREDITS						"CRED"
 #define FIELD_BASES								"BASE"
@@ -118,14 +118,14 @@ enum {
 /***************************************************************************
 **	Internet specific globals
 */
-BasicTimerClass<SystemTimerClass>	GameTimer;
-int								GameEndTime;
-bool								GameTimerInUse = false;
-void								*PacketLater = NULL;
+BasicTimerClass<SystemTimerClass> GameTimer;
+int GameEndTime;
+bool GameTimerInUse = false;
+void * PacketLater = NULL;
 
-int __fastcall Get_Unit_Count(int *buf, int count);
+int __fastcall Get_Unit_Count(int * buf, int count);
 
-#define GET_UNIT_TOTALS(tracker) (void*) player->tracker.Get_All_Totals(), Get_Unit_Count(player->tracker.Get_All_Totals(),player->tracker.Get_Unit_Count())*4
+#define GET_UNIT_TOTALS(tracker) (void *)player->tracker.Get_All_Totals(), Get_Unit_Count(player->tracker.Get_All_Totals(), player->tracker.Get_Unit_Count()) * 4
 
 /***********************************************************************************************
  * Send_Statistics_To_Server -- sends internet game statistics to the Westeood server          *
@@ -164,7 +164,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 	static char	field_player_team[5] 				= { "SID?" };
 	static char	field_player_t_team[5] 				= { "TID?" };
 	static char	field_player_color[5]				= { "COL?" };
-	static char	field_player_country[5]				= { "CTY?" };
+	static char field_player_country[5] = { "CTY?" };
 	static char field_player_credits[5]				= { "CRD?" };
 	static char field_player_units_left[5]			= { "UNL?" };
 	static char field_player_infantry_left[5]		= { "INL?" };
@@ -372,7 +372,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 	/*
 	**	Game start time (GMT or Pacific?)
 	*/
-	stats.Add_Field (FIELD_START_TIME, (int) GameStartTime);
+	stats.Add_Field(FIELD_START_TIME, (int)GameStartTime);
 
 	/*
 	**	Avg. frame rate.
@@ -490,7 +490,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 		 * Player completion.
 		 */
 		field_player_completion[3] = digit;
-		stats.Add_Field (field_player_completion, (unsigned int)(completion[i]));
+		stats.Add_Field(field_player_completion, (unsigned int)(completion[i]));
 
 		/*
 		 * LCN
@@ -512,7 +512,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 		**	Player country.
 		*/
 		field_player_country[3] = digit;
-		stats.Add_Field (field_player_country, (unsigned int)player->Class->House);
+		stats.Add_Field(field_player_country, (unsigned int)player->Class->House);
 
 		/*
 		**	Player end credits.
@@ -558,28 +558,28 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 		for (index = 0; index < Units.Count(); index++) {
 			UnitClass const * unit = Units[index];
 			if (player == unit->House) {
-				player->UnitTotals.Increment_Unit_Total (unit->Class->HeapID);
+				player->UnitTotals.Increment_Unit_Total(unit->Class->HeapID);
 			}
 		}
 
 		for (index = 0; index < Infantry.Count(); index++) {
 			InfantryClass const * infantry = Infantry[index];
 			if (player == infantry->House && !infantry->Class->IsCivilian) {
-				player->InfantryTotals.Increment_Unit_Total (infantry->Class->HeapID);
+				player->InfantryTotals.Increment_Unit_Total(infantry->Class->HeapID);
 			}
 		}
 
 		for (index = 0; index < Aircraft.Count(); index++) {
 			AircraftClass const * aircraft = Aircraft[index];
 			if (player == aircraft->House) {
-				player->AircraftTotals.Increment_Unit_Total (aircraft->Class->HeapID);
+				player->AircraftTotals.Increment_Unit_Total(aircraft->Class->HeapID);
 			}
 		}
 
 		int count = player->Buildings.Count();
 		for (index = 0; index < count; index++) {
 			BuildingClass const * building = player->Buildings[index];
-			player->BuildingTotals.Increment_Unit_Total (building->Class->HeapID);
+			player->BuildingTotals.Increment_Unit_Total(building->Class->HeapID);
 		}
 
 		player->InfantryTotals.To_Network_Format();
@@ -610,10 +610,10 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 		field_player_planes_killed[3] = digit;
 		field_player_buildings_killed[3] = digit;
 
-		stats.Add_Field (field_player_infantry_killed, GET_UNIT_TOTALS(DestroyedInfantry) /* RA2: the count comes from the same tracker */);
-		stats.Add_Field (field_player_units_killed,GET_UNIT_TOTALS(DestroyedUnits) /* RA2: the count comes from the same tracker */);
-		stats.Add_Field (field_player_planes_killed, GET_UNIT_TOTALS(DestroyedAircraft) /* RA2: the count comes from the same tracker */);
-		stats.Add_Field (field_player_buildings_killed, GET_UNIT_TOTALS(DestroyedBuildings) /* RA2: the count comes from the same tracker */);
+		stats.Add_Field(field_player_infantry_killed, GET_UNIT_TOTALS(DestroyedInfantry) /* RA2: the count comes from the same tracker */);
+		stats.Add_Field(field_player_units_killed, GET_UNIT_TOTALS(DestroyedUnits) /* RA2: the count comes from the same tracker */);
+		stats.Add_Field(field_player_planes_killed, GET_UNIT_TOTALS(DestroyedAircraft) /* RA2: the count comes from the same tracker */);
+		stats.Add_Field(field_player_buildings_killed, GET_UNIT_TOTALS(DestroyedBuildings) /* RA2: the count comes from the same tracker */);
 
 		/*
 		**	Number and type of enemy buildings captured
@@ -646,9 +646,9 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 	*/
 	if (g_pNetUtil != NULL) {
 		if (alt_server) {
-			g_pNetUtil->RequestGameresSend(g_WDTServerHost, g_WDTServerPort, (unsigned char*)packet, packet_size);
+			g_pNetUtil->RequestGameresSend(g_WDTServerHost, g_WDTServerPort, (unsigned char *)packet, packet_size);
 		} else {
-			g_pNetUtil->RequestGameresSend(g_GameServerHost, g_GameServerPort, (unsigned char*)packet, packet_size);
+			g_pNetUtil->RequestGameresSend(g_GameServerHost, g_GameServerPort, (unsigned char *)packet, packet_size);
 		}
 	}
 
@@ -679,7 +679,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 /// <param name="count">The number of entries held in the tracker totals.</param>
 /// <returns>Returns with the entry count up to and including the last non-zero total.
 /// Zero is returned if the tracker recorded nothing at all.</returns>
-int __fastcall Get_Unit_Count(int *buf, int count)
+int __fastcall Get_Unit_Count(int * buf, int count)
 {
 	int n = 0;
 	for (int i = 0; i < count; i++) {

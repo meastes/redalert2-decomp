@@ -72,7 +72,7 @@
 /// point of it is to be somewhere convenient to hang a breakpoint, so that the game can
 /// be stopped from the keyboard at an interesting moment.
 /// </summary>
-void Stop_Execution (void)
+void Stop_Execution(void)
 {
 	//	__asm nop			// Is this line needed?
 }

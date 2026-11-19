@@ -503,7 +503,7 @@ SchemeLibrary::~SchemeLibrary(void) // RA2: 0x00604250, frees the player colors,
 		delete Names;
 		delete Colors;
 
-		HashIterator it = {0, 0, false};
+		HashIterator it = { 0, 0, false };
 		HashString * key = Table->Next(&it);
 		while (key != NULL) {
 			SchemeNode ** node = Table->Find(*key);
@@ -592,7 +592,7 @@ void SchemeLibrary::Replace(char const * name) // RA2: 0x006049C0, generates the
 void SchemeLibrary::Set_Mode(int mode) // RA2: 0x00604AD0, the theater; every filed palette's schemes are generated again
 {
 	Mode = mode;
-	HashIterator it = {0, 0, false};
+	HashIterator it = { 0, 0, false };
 	HashString * key = Table->Next(&it);
 	while (key != NULL) {
 		HashString name(key->Str);

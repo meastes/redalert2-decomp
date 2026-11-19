@@ -128,8 +128,8 @@ Cell const MapClass::RadiusOffset[] = {
 	/* 7  */	Cell(-1,-7),Cell(0,-7),Cell(1,-7),Cell(-3,-6),Cell(-2,-6),Cell(2,-6),Cell(3,-6),Cell(-5,-5),Cell(-4,-5),Cell(4,-5),Cell(5,-5),Cell(-5,-4),Cell(5,-4),Cell(-6,-3),Cell(6,-3),Cell(-6,-2),Cell(6,-2),Cell(-7,-1),Cell(7,-1),Cell(-7,0),Cell(7,0),Cell(-7,1),Cell(7,1),Cell(-6,2),Cell(6,2),Cell(-6,3),Cell(6,3),Cell(-5,4),Cell(5,4),Cell(-5,5),Cell(-4,5),Cell(4,5),Cell(5,5),Cell(-3,6),Cell(-2,6),Cell(2,6),Cell(3,6),Cell(-1,7),Cell(0,7),Cell(1,7),
 	/* 8  */	Cell(-1,-8),Cell(0,-8),Cell(1,-8),Cell(-3,-7),Cell(-2,-7),Cell(2,-7),Cell(3,-7),Cell(-5,-6),Cell(-4,-6),Cell(4,-6),Cell(5,-6),Cell(-6,-5),Cell(6,-5),Cell(-6,-4),Cell(6,-4),Cell(-7,-3),Cell(7,-3),Cell(-7,-2),Cell(7,-2),Cell(-8,-1),Cell(8,-1),Cell(-8,0),Cell(8,0),Cell(-8,1),Cell(8,1),Cell(-7,2),Cell(7,2),Cell(-7,3),Cell(7,3),Cell(-6,4),Cell(6,4),Cell(-6,5),Cell(6,5),Cell(-5,6),Cell(-4,6),Cell(4,6),Cell(5,6),Cell(-3,7),Cell(-2,7),Cell(2,7),Cell(3,7),Cell(-1,8),Cell(0,8),Cell(1,8),
 	/* 9  */	Cell(-1,-9),Cell(0,-9),Cell(1,-9),Cell(-3,-8),Cell(-2,-8),Cell(2,-8),Cell(3,-8),Cell(-5,-7),Cell(-4,-7),Cell(4,-7),Cell(5,-7),Cell(-6,-6),Cell(6,-6),Cell(-7,-5),Cell(7,-5),Cell(-7,-4),Cell(7,-4),Cell(-8,-3),Cell(8,-3),Cell(-8,-2),Cell(8,-2),Cell(-9,-1),Cell(9,-1),Cell(-9,0),Cell(9,0),Cell(-9,1),Cell(9,1),Cell(-8,2),Cell(8,2),Cell(-8,3),Cell(8,3),Cell(-7,4),Cell(7,4),Cell(-7,5),Cell(7,5),Cell(-6,6),Cell(6,6),Cell(-5,7),Cell(-4,7),Cell(4,7),Cell(5,7),Cell(-3,8),Cell(-2,8),Cell(2,8),Cell(3,8),Cell(-1,9),Cell(0,9),Cell(1,9),
-	/* 10 */	Cell(-1,-10),Cell(0,-10),Cell(1,-10),Cell(-3,-9),Cell(-2,-9),Cell(2,-9),Cell(3,-9),Cell(-5,-8),Cell(-4,-8),Cell(4,-8),Cell(5,-8),Cell(-7,-7),Cell(-6,-7),Cell(6,-7),Cell(7,-7),Cell(-7,-6),Cell(7,-6),Cell(-8,-5),Cell(8,-5),Cell(-8,-4),Cell(8,-4),Cell(-9,-3),Cell(9,-3),Cell(-9,-2),Cell(9,-2),Cell(-10,-1),Cell(10,-1),Cell(-10,0),Cell(10,0),Cell(-10,1),Cell(10,1),Cell(-9,2),Cell(9,2),Cell(-9,3),Cell(9,3),Cell(-8,4),Cell(8,4),Cell(-8,5),Cell(8,5),Cell(-7,6),Cell(7,6),Cell(-7,7),Cell(-6,7),Cell(6,7),Cell(7,7),Cell(-5,8),Cell(-4,8),Cell(4,8),Cell(5,8),Cell(-3,9),Cell(-2,9),Cell(2,9),Cell(3,9),Cell(-1,10),Cell(0,10),Cell(1,10),
-	/* 11 */	Cell(0,11),Cell(0,-11),Cell(-1,11),Cell(1,11),Cell(-1,-11),Cell(1,-11),Cell(-2,11),Cell(2,11),Cell(-2,-11),Cell(2,-11),Cell(-3,11),Cell(3,11),Cell(-3,-11),Cell(-3,11),Cell(-4,9),Cell(4,9),Cell(-4,-9),Cell(4,-9),Cell(-5,9),Cell(5,9),Cell(-5,-9),Cell(5,-9),Cell(-6,8),Cell(6,8),Cell(-6,-8),Cell(6,-8),Cell(-7,8),Cell(7,8),Cell(-7,-8),Cell(7,-8),Cell(-8,7),Cell(8,7),Cell(-8,-7),Cell(8,-7),Cell(-8,6),Cell(8,6),Cell(-8,-6),Cell(8,-6),Cell(-9,5),Cell(9,5),Cell(-9,-5),Cell(9,-5),Cell(-9,4),Cell(9,4),Cell(-9,-4),Cell(9,-4),Cell(-10,3),Cell(10,3),Cell(-10,-3),Cell(10,-3),Cell(-10,2),Cell(10,2),Cell(-10,-2),Cell(10,-2),Cell(-11,1),Cell(11,1),Cell(-11,-1),Cell(11,-1),Cell(11,0),Cell(-11,0) // RA2: the executable's table has the eleventh ring as well (369 cells)
+	/* 10 */ Cell(-1, -10), Cell(0, -10), Cell(1, -10), Cell(-3, -9), Cell(-2, -9), Cell(2, -9), Cell(3, -9), Cell(-5, -8), Cell(-4, -8), Cell(4, -8), Cell(5, -8), Cell(-7, -7), Cell(-6, -7), Cell(6, -7), Cell(7, -7), Cell(-7, -6), Cell(7, -6), Cell(-8, -5), Cell(8, -5), Cell(-8, -4), Cell(8, -4), Cell(-9, -3), Cell(9, -3), Cell(-9, -2), Cell(9, -2), Cell(-10, -1), Cell(10, -1), Cell(-10, 0), Cell(10, 0), Cell(-10, 1), Cell(10, 1), Cell(-9, 2), Cell(9, 2), Cell(-9, 3), Cell(9, 3), Cell(-8, 4), Cell(8, 4), Cell(-8, 5), Cell(8, 5), Cell(-7, 6), Cell(7, 6), Cell(-7, 7), Cell(-6, 7), Cell(6, 7), Cell(7, 7), Cell(-5, 8), Cell(-4, 8), Cell(4, 8), Cell(5, 8), Cell(-3, 9), Cell(-2, 9), Cell(2, 9), Cell(3, 9), Cell(-1, 10), Cell(0, 10), Cell(1, 10),
+	/* 11 */ Cell(0, 11), Cell(0, -11), Cell(-1, 11), Cell(1, 11), Cell(-1, -11), Cell(1, -11), Cell(-2, 11), Cell(2, 11), Cell(-2, -11), Cell(2, -11), Cell(-3, 11), Cell(3, 11), Cell(-3, -11), Cell(-3, 11), Cell(-4, 9), Cell(4, 9), Cell(-4, -9), Cell(4, -9), Cell(-5, 9), Cell(5, 9), Cell(-5, -9), Cell(5, -9), Cell(-6, 8), Cell(6, 8), Cell(-6, -8), Cell(6, -8), Cell(-7, 8), Cell(7, 8), Cell(-7, -8), Cell(7, -8), Cell(-8, 7), Cell(8, 7), Cell(-8, -7), Cell(8, -7), Cell(-8, 6), Cell(8, 6), Cell(-8, -6), Cell(8, -6), Cell(-9, 5), Cell(9, 5), Cell(-9, -5), Cell(9, -5), Cell(-9, 4), Cell(9, 4), Cell(-9, -4), Cell(9, -4), Cell(-10, 3), Cell(10, 3), Cell(-10, -3), Cell(10, -3), Cell(-10, 2), Cell(10, 2), Cell(-10, -2), Cell(10, -2), Cell(-11, 1), Cell(11, 1), Cell(-11, -1), Cell(11, -1), Cell(11, 0), Cell(-11, 0) // RA2: the executable's table has the eleventh ring as well (369 cells)
 };
 
 Cell const MapClass::OcclusionOffset[] = {
@@ -176,18 +176,18 @@ CellClass BlubCell;
  */
 int MZonePassability[MZONE_CRUSHER_ALL][PASSABLE_COUNT] = { // RA2: twelve zones (MZONE_CRUSHER_ALL has no row), eight kinds of ground
 	/// LAND                CRUSH                 BLOCKED               BEACH                 WATER                 PARTIALLY_BLOCKED     NO                    OUTSIDE
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// NORMAL
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// CRUSHER
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// DESTROYER
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// AMPHIBIOUS_DESTROYER
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// AMPHIBIOUS_CRUSHER
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// AMPHIBIOUS
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_ILLEGAL },	/// SUBTERANNEAN
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// INFANTRY
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// INFANTRY_DESTROYER
-	{ TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_ILLEGAL },	/// FLYER
-	{ TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// WATER
-	{ TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE,   TRAVERSAL_PASSABLE,   TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// WATER_BEACH
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// NORMAL
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// CRUSHER
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// DESTROYER
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// AMPHIBIOUS_DESTROYER
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// AMPHIBIOUS_CRUSHER
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// AMPHIBIOUS
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_ILLEGAL },	/// SUBTERANNEAN
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// INFANTRY
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// INFANTRY_DESTROYER
+	{ TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_ILLEGAL },	/// FLYER
+	{ TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// WATER
+	{ TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_PASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_IMPASSABLE, TRAVERSAL_ILLEGAL },	/// WATER_BEACH
 };
 
 
@@ -6298,7 +6298,7 @@ void MapClass::Destroy_Bridge2_Near(Cell const &cell) // RA2: RA2's form
 		else step = 2; // RA2: as above
 		CellClass *walkptr; // RA2: as above
 		while (true) {
-			Cell const &from = walk; walk = Adjacent_Cell(from, FacingType(step)); // RA2: as above
+			Cell const & from = walk; walk = Adjacent_Cell(from, FacingType(step)); // RA2: as above
 			walkptr = &Map[walk];
 			if (walkptr->WasUnderBridge) { // RA2: as above
 				if (++count >= 4) return; // RA2: as above
@@ -6494,7 +6494,7 @@ void MapClass::Destroy_Low_Bridge_Near(Cell const &cell) // RA2: RA2's form
 		else step = 2; // RA2: as above
 		CellClass *walkptr; // RA2: as above
 		while (true) {
-			Cell const &from = walk; walk = Adjacent_Cell(from, FacingType(step)); // RA2: as above
+			Cell const & from = walk; walk = Adjacent_Cell(from, FacingType(step)); // RA2: as above
 			walkptr = &Map[walk];
 			if (walkptr->WasUnderBridge) { // RA2: as above
 				if (++count >= 4) return; // RA2: as above

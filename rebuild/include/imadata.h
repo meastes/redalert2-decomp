@@ -6,6 +6,6 @@
 
 struct IMA_DATA
 {
-	int previousValue;
-	int index;
+		int previousValue;
+		int index;
 };

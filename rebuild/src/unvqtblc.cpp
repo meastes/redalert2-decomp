@@ -46,25 +46,25 @@ bool Hicolor_Set_Color_Mode(int cmode)
 
 	int redshift, greenshift, blueshift;
 	switch (cmode) {
-	case 0:
+		case 0:
 		redshift = 10;
 		greenshift = 5;
 		blueshift = 0;
 		valid = true;
 		break;
-	case 3:
+		case 3:
 		redshift = 11;
 		greenshift = 5;
 		blueshift = 0;
 		valid = true;
 		break;
-	case 2:
+		case 2:
 		redshift = 11;
 		greenshift = 6;
 		blueshift = 0;
 		valid = true;
 		break;
-	case 1:
+		case 1:
 		redshift = 11;
 		greenshift = 6;
 		blueshift = 1;
@@ -100,23 +100,23 @@ void Hicolor_Translate(void * buffer, int size)
 	}
 }
 
-static inline void memset32(void *destination, unsigned int value, unsigned int count)
+static inline void memset32(void * destination, unsigned int value, unsigned int count)
 {
-	unsigned int *pairs = (unsigned int *)destination;
+	unsigned int * pairs = (unsigned int *)destination;
 	for (unsigned int index = 0; index < count; ++index) pairs[index] = value;
 }
 
 
-void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, unsigned char *buffer,
+void __cdecl UnVQ2_4x4_Table(unsigned char * codebook, unsigned char * pointers, unsigned char * buffer,
 	unsigned long blocks_per_row, unsigned long rows, unsigned long width)
 {
 	width *= 2;
-	unsigned char *end = buffer + rows * width * 4;
-	unsigned char *row_start = buffer;
-	unsigned char *row_end = buffer + blocks_per_row * 8;
+	unsigned char * end = buffer + rows * width * 4;
+	unsigned char * row_start = buffer;
+	unsigned char * row_end = buffer + blocks_per_row * 8;
 	unsigned int block_height = width * 4;
-	unsigned short *commands = (unsigned short *)pointers;
-	unsigned char *out = buffer;
+	unsigned short * commands = (unsigned short *)pointers;
+	unsigned char * out = buffer;
 	while (out < end) {
 		unsigned short token = *commands++;
 		unsigned int value = token;
@@ -127,17 +127,17 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 				if (opcode) {
 					if (opcode != 0x1000) {
 						if (opcode == 0x2000) {
-							unsigned short *block = (unsigned short *)(codebook + *commands++ * 32);
+							unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
 							unsigned int line_count = 4;
 							while (line_count > 0) {
 								unsigned int low = block[0];
 								unsigned int high = block[1];
 								unsigned int first_pair = low | (high << 16);
 								block += 2;
-								unsigned char *pixel = out;
+								unsigned char * pixel = out;
 								unsigned int repeats = count;
 								while (repeats > 0) {
-                                    *(unsigned int *)pixel = first_pair;
+									*(unsigned int *)pixel = first_pair;
 									pixel += 8;
 									--repeats;
 								}
@@ -145,10 +145,10 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 								high = block[1];
 								unsigned int second_pair = low | (high << 16);
 								block += 2;
-								unsigned char *second_pixel = out + 4;
+								unsigned char * second_pixel = out + 4;
 								unsigned int second_repeats = count;
 								while (second_repeats > 0) {
-                                    *(unsigned int *)second_pixel = second_pair;
+									*(unsigned int *)second_pixel = second_pair;
 									second_pixel += 8;
 									--second_repeats;
 								}
@@ -171,18 +171,18 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 					out += count * 8;
 				}
 			} else {
-				unsigned short *block = (unsigned short *)(codebook + *commands++ * 32);
+				unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
 				unsigned int line_count = 4;
 				while (line_count > 0) {
-					unsigned short *pixel = (unsigned short *)out;
+					unsigned short * pixel = (unsigned short *)out;
 					unsigned int columns = 4;
 					while (columns > 0) {
 						unsigned short color = *block;
 						if (!(color & 0x8000)) {
-							unsigned short *repeat_pixel = pixel;
+							unsigned short * repeat_pixel = pixel;
 							unsigned int repeats = count;
 							while (repeats > 0) {
-                                *repeat_pixel = color;
+								*repeat_pixel = color;
 								repeat_pixel += 4;
 								--repeats;
 							}
@@ -205,10 +205,10 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 						unsigned short color = HicolorTable[*commands];
 						unsigned int pair = color | (color << 16);
 						++commands;
-						unsigned char *line = out;
+						unsigned char * line = out;
 						unsigned int line_count = 4;
 						while (line_count > 0) {
-                            *(unsigned int *)line = pair;
+							*(unsigned int *)line = pair;
 							((unsigned int *)line)[1] = pair;
 							line += pitch;
 							--line_count;
@@ -222,15 +222,15 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 				if (count > 0) {
 					int pitch = 4 * (width >> 2);
 					while (count > 0) {
-						unsigned short *block = (unsigned short *)(codebook + *commands++ * 32);
-						unsigned char *line = out;
+						unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
+						unsigned char * line = out;
 						unsigned int line_count = 4;
 						while (line_count > 0) {
 							unsigned int low = block[0];
 							unsigned int high = block[1];
 							unsigned int first_pair = low | (high << 16);
 							block += 2;
-                            *(unsigned int *)line = first_pair;
+							*(unsigned int *)line = first_pair;
 							low = block[0];
 							high = block[1];
 							unsigned int second_pair = low | (high << 16);
@@ -247,11 +247,11 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 			case 0x7000:
 				if (count > 0) {
 					while (count > 0) {
-						unsigned short *block = (unsigned short *)(codebook + *commands++ * 32);
-						unsigned char *line = out;
+						unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
+						unsigned char * line = out;
 						int line_count = 4;
 						while (line_count) {
-							unsigned short *pixel = (unsigned short *)line;
+							unsigned short * pixel = (unsigned short *)line;
 							unsigned int columns = 4;
 							while (columns > 0) {
 								if (!(*block & 0x8000)) *pixel = *block;
@@ -284,19 +284,19 @@ void __cdecl UnVQ2_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 #define __int16 short
 #define __int32 long
 
-void __cdecl UnVQ1_4x4_Table(unsigned char *codebook, unsigned char *pointers, unsigned char *buffer,
+void __cdecl UnVQ1_4x4_Table(unsigned char * codebook, unsigned char * pointers, unsigned char * buffer,
 	unsigned long blocks_per_row, unsigned long rows, unsigned long width)
 {
 	width *= 2;
 	unsigned int block_row_stride = width * 4;
 
-	unsigned char *end = buffer + rows * width * 4;
-	unsigned char *dst = buffer;
+	unsigned char * end = buffer + rows * width * 4;
+	unsigned char * dst = buffer;
 
-	unsigned char *row_base = buffer;
-	unsigned char *row_end = row_base + blocks_per_row * 8;
+	unsigned char * row_base = buffer;
+	unsigned char * row_end = row_base + blocks_per_row * 8;
 
-	unsigned short *src = (unsigned short *)pointers;
+	unsigned short * src = (unsigned short *)pointers;
 
 	while (dst < end) {
 		unsigned int command = (*src & 0xE000);
@@ -305,36 +305,36 @@ void __cdecl UnVQ1_4x4_Table(unsigned char *codebook, unsigned char *pointers, u
 		src += 1;
 
 		switch (command) {
-		case 0x0000: {
-			unsigned char const *cb = codebook + (cb_index << 5);
+			case 0x0000: {
+				unsigned char const * cb = codebook + (cb_index << 5);
 
-			for (unsigned int r = 0; r < 2; r++) {
-				unsigned int lo;
-				unsigned int hi;
+				for (unsigned int r = 0; r < 2; r++) {
+					unsigned int lo;
+					unsigned int hi;
 
-				lo = ((unsigned int)*(unsigned short const *)(cb + 2) << 16) | *(unsigned short const *)(cb + 0);
+					lo = ((unsigned int)*(unsigned short const *)(cb + 2) << 16) | *(unsigned short const *)(cb + 0);
 				cb += 4;
-                *(unsigned int *)(dst + 0) = lo;
+					*(unsigned int *)(dst + 0) = lo;
 
-				hi = ((unsigned int)*(unsigned short const *)(cb + 2) << 16) | *(unsigned short const *)(cb + 0);
-				cb += 12;
-                *(unsigned int *)(dst + 4) = hi;
+					hi = ((unsigned int)*(unsigned short const *)(cb + 2) << 16) | *(unsigned short const *)(cb + 0);
+					cb += 12;
+					*(unsigned int *)(dst + 4) = hi;
 
-				dst += width * 2;
+					dst += width * 2;
 			}
 
-			dst += 8 - block_row_stride;
-		} break;
+				dst += 8 - block_row_stride;
+			} break;
 
 		case 0x2000: {
-			unsigned short const *cb = (unsigned short const *)(codebook + (cb_index << 5));
+			unsigned short const * cb = (unsigned short const *)(codebook + (cb_index << 5));
 
 			for (unsigned int r = 0; r < 2; r++) {
-				unsigned short *p = (unsigned short *)dst;
+				unsigned short * p = (unsigned short *)dst;
 
 				for (unsigned int c = 0; c < 4; c++) {
 					if (!(*cb & 0x8000)) {
-                        *p = *cb;
+						*p = *cb;
 					}
 					p++;
 					cb++;

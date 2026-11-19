@@ -2271,7 +2271,7 @@ inline float Specular_Term(Vector3 const & normal, Vector3 const & halfway, floa
 inline Vector3 Halfway_Vector(Vector3 const & light, Vector3 const & viewer)
 {
 	Vector3 sum = viewer + light;
-	float len = (float)fastmath::sqrt(sum.X*sum.X + sum.Y*sum.Y + sum.Z*sum.Z);
+	float len = (float)fastmath::sqrt(sum.X * sum.X + sum.Y * sum.Y + sum.Z * sum.Z);
 	if (len != 0.0) {
 		return(sum / len);
 	}

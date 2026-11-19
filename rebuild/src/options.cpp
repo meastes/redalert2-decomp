@@ -698,11 +698,11 @@ int OptionsClass::Normalize_Volume(int volume) const
 #define HKD_SHOW_COMMAND	(WM_USER + 101)		/// refresh the description / assigned-key panel for the selected command
 #define HKD_APPLY_HOTKEY	(WM_USER + 102)		/// assign the hotkey edit's key to the selected command
 #define HKD_REINIT			(WM_USER + 103)		/// full refresh: repopulate the category combo and reset
-#define HKD_ERROR_TEXT		1597
-#define HKD_OK_BUTTON		1670
-#define OD_GETTEXTW			(WM_USER + 179)
-#define OD_FINDSTRINGW		(WM_USER + 190)
-#define OD_COMBOADDSTRINGW	(WM_USER + 194)
+#define HKD_ERROR_TEXT 1597
+#define HKD_OK_BUTTON 1670
+#define OD_GETTEXTW (WM_USER + 179)
+#define OD_FINDSTRINGW (WM_USER + 190)
+#define OD_COMBOADDSTRINGW (WM_USER + 194)
 
 
 

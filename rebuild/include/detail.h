@@ -4,7 +4,7 @@
 #pragma once
 
 namespace Detail {
-	extern unsigned MinFrameRate;
-	extern unsigned BufferZoneWidth;
-	unsigned GetMinFrameRate(void);
+extern unsigned MinFrameRate;
+extern unsigned BufferZoneWidth;
+unsigned GetMinFrameRate(void);
 }

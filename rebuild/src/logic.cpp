@@ -93,7 +93,7 @@ ULONG COMRefCount = 0;
 
 
 unsigned FramesThisSecond=0;
-unsigned FPSCounter::CurrentFrameRate=0; // RA2: TibSun's LastFramesPerSecond
+unsigned FPSCounter::CurrentFrameRate = 0; // RA2: TibSun's LastFramesPerSecond
 unsigned TotalFrames=0;
 unsigned SecondsPassed=0;
 
