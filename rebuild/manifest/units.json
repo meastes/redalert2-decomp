@@ -136836,10 +136836,10 @@
    "0074dd00": "?Close_Readiness_Dialog@@YIXXZ",
    "0074ef80": "?Connect_Player_Pairs@@YI_NXZ",
    "0074f300": "?Start_Game_Now@@YIXXZ",
-   "0073a8e0": "_$E161",
-   "0073a900": "_$E159",
-   "0073bfc0": "_$E377",
-   "0073bff0": "_$E375",
+   "0073a8e0": "_$E164",
+   "0073a900": "_$E162",
+   "0073bfc0": "_$E380",
+   "0073bff0": "_$E378",
    "0074fcb0": "?Find_Local_Address@@YI_NPAVIPXAddressClass@@@Z",
    "00750330": "?Negotiate_Scenario_Transfer@@YIH_N@Z",
    "00750d10": "?Receive_Host_Map_Preview@@YI_NXZ",
@@ -136854,7 +136854,7 @@
    "00751bd0": "?Request_Server_List_With_Wait@@YIXXZ",
    "00752730": "?Deinitialize_WDT_Sounds@@YIXXZ",
    "007528c0": "?Wait_Wonline_Events@@YIKHK@Z",
-   "00752710": "_$E390",
+   "00752710": "_$E393",
    "00752950": "?Wonline_Mode_Menu_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
    "00752cf0": "?Wonline_Profile_Mode_Menu_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
    "00753240": "?Fill_Locale_Combo@@YIXPAUHWND__@@@Z",
@@ -136907,7 +136907,7 @@
   "status": "catalogued",
   "range": [
    "0073a6f0",
-   "0075d0d0"
+   "00765e30"
   ],
   "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
   "main_options": [
@@ -137027,7 +137027,7 @@
     "entry": "0073a8e0",
     "body": 20,
     "padding": 12,
-    "symbol": "_$E161",
+    "symbol": "_$E164",
     "main_symbol": "_$E50",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137035,7 +137035,7 @@
     "entry": "0073a900",
     "body": 6,
     "padding": 10,
-    "symbol": "_$E159",
+    "symbol": "_$E162",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137043,7 +137043,7 @@
     "entry": "0073a910",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E166",
+    "symbol": "_$E169",
     "main_symbol": "_$E55",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137051,7 +137051,7 @@
     "entry": "0073a930",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E164",
+    "symbol": "_$E167",
     "main_symbol": "_$E53",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137059,7 +137059,7 @@
     "entry": "0073a940",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E171",
+    "symbol": "_$E174",
     "main_symbol": "_$E60",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137067,7 +137067,7 @@
     "entry": "0073a960",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E169",
+    "symbol": "_$E172",
     "main_symbol": "_$E58",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137075,7 +137075,7 @@
     "entry": "0073a980",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E176",
+    "symbol": "_$E179",
     "main_symbol": "_$E65",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137083,7 +137083,7 @@
     "entry": "0073a9a0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E174",
+    "symbol": "_$E177",
     "main_symbol": "_$E63",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137091,7 +137091,7 @@
     "entry": "0073a9c0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E181",
+    "symbol": "_$E184",
     "main_symbol": "_$E70",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137099,7 +137099,7 @@
     "entry": "0073a9e0",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E179",
+    "symbol": "_$E182",
     "main_symbol": "_$E68",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137107,7 +137107,7 @@
     "entry": "0073aa00",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E186",
+    "symbol": "_$E189",
     "main_symbol": "_$E75",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137115,7 +137115,7 @@
     "entry": "0073aa20",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E184",
+    "symbol": "_$E187",
     "main_symbol": "_$E73",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137123,7 +137123,7 @@
     "entry": "0073aa40",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E191",
+    "symbol": "_$E194",
     "main_symbol": "_$E80",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137131,7 +137131,7 @@
     "entry": "0073aa60",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E189",
+    "symbol": "_$E192",
     "main_symbol": "_$E78",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137139,7 +137139,7 @@
     "entry": "0073aa80",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E196",
+    "symbol": "_$E199",
     "main_symbol": "_$E85",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137147,7 +137147,7 @@
     "entry": "0073ab20",
     "body": 302,
     "padding": 2,
-    "symbol": "_$E194",
+    "symbol": "_$E197",
     "main_symbol": "_$E83",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137155,7 +137155,7 @@
     "entry": "0073ac50",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E201",
+    "symbol": "_$E204",
     "main_symbol": "_$E90",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137163,7 +137163,7 @@
     "entry": "0073acf0",
     "body": 302,
     "padding": 2,
-    "symbol": "_$E199",
+    "symbol": "_$E202",
     "main_symbol": "_$E88",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137171,7 +137171,7 @@
     "entry": "0073ae20",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E206",
+    "symbol": "_$E209",
     "main_symbol": "_$E95",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137179,7 +137179,7 @@
     "entry": "0073aec0",
     "body": 302,
     "padding": 2,
-    "symbol": "_$E204",
+    "symbol": "_$E207",
     "main_symbol": "_$E93",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137187,7 +137187,7 @@
     "entry": "0073aff0",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E211",
+    "symbol": "_$E214",
     "main_symbol": "_$E100",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137195,7 +137195,7 @@
     "entry": "0073b090",
     "body": 302,
     "padding": 2,
-    "symbol": "_$E209",
+    "symbol": "_$E212",
     "main_symbol": "_$E98",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137203,7 +137203,7 @@
     "entry": "0073b1c0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E216",
+    "symbol": "_$E219",
     "main_symbol": "_$E105",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137211,7 +137211,7 @@
     "entry": "0073b1e0",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E214",
+    "symbol": "_$E217",
     "main_symbol": "_$E103",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137219,7 +137219,7 @@
     "entry": "0073b220",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E221",
+    "symbol": "_$E224",
     "main_symbol": "_$E110",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137227,7 +137227,7 @@
     "entry": "0073b2c0",
     "body": 302,
     "padding": 2,
-    "symbol": "_$E219",
+    "symbol": "_$E222",
     "main_symbol": "_$E108",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137235,7 +137235,7 @@
     "entry": "0073b3f0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E226",
+    "symbol": "_$E229",
     "main_symbol": "_$E115",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137243,7 +137243,7 @@
     "entry": "0073b410",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E224",
+    "symbol": "_$E227",
     "main_symbol": "_$E113",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137251,7 +137251,7 @@
     "entry": "0073b450",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E231",
+    "symbol": "_$E234",
     "main_symbol": "_$E120",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137259,7 +137259,7 @@
     "entry": "0073b470",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E229",
+    "symbol": "_$E232",
     "main_symbol": "_$E118",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137267,7 +137267,7 @@
     "entry": "0073b4b0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E236",
+    "symbol": "_$E239",
     "main_symbol": "_$E125",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137275,7 +137275,7 @@
     "entry": "0073b4d0",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E234",
+    "symbol": "_$E237",
     "main_symbol": "_$E123",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137283,7 +137283,7 @@
     "entry": "0073b510",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E241",
+    "symbol": "_$E244",
     "main_symbol": "_$E130",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137291,7 +137291,7 @@
     "entry": "0073b530",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E239",
+    "symbol": "_$E242",
     "main_symbol": "_$E128",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137299,7 +137299,7 @@
     "entry": "0073b570",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E246",
+    "symbol": "_$E249",
     "main_symbol": "_$E135",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137307,7 +137307,7 @@
     "entry": "0073b590",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E244",
+    "symbol": "_$E247",
     "main_symbol": "_$E133",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137315,7 +137315,7 @@
     "entry": "0073b5d0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E251",
+    "symbol": "_$E254",
     "main_symbol": "_$E140",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137323,7 +137323,7 @@
     "entry": "0073b5f0",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E249",
+    "symbol": "_$E252",
     "main_symbol": "_$E138",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137331,7 +137331,7 @@
     "entry": "0073b630",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E256",
+    "symbol": "_$E259",
     "main_symbol": "_$E145",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137339,7 +137339,7 @@
     "entry": "0073b650",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E254",
+    "symbol": "_$E257",
     "main_symbol": "_$E143",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137347,7 +137347,7 @@
     "entry": "0073b690",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E261",
+    "symbol": "_$E264",
     "main_symbol": "_$E150",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137355,7 +137355,7 @@
     "entry": "0073b6b0",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E259",
+    "symbol": "_$E262",
     "main_symbol": "_$E148",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137363,7 +137363,7 @@
     "entry": "0073b6f0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E266",
+    "symbol": "_$E269",
     "main_symbol": "_$E155",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137371,7 +137371,7 @@
     "entry": "0073b710",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E264",
+    "symbol": "_$E267",
     "main_symbol": "_$E153",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137379,7 +137379,7 @@
     "entry": "0073b750",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E271",
+    "symbol": "_$E274",
     "main_symbol": "_$E160",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137387,7 +137387,7 @@
     "entry": "0073b770",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E269",
+    "symbol": "_$E272",
     "main_symbol": "_$E158",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137395,7 +137395,7 @@
     "entry": "0073b7b0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E276",
+    "symbol": "_$E279",
     "main_symbol": "_$E165",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137403,7 +137403,7 @@
     "entry": "0073b7d0",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E274",
+    "symbol": "_$E277",
     "main_symbol": "_$E163",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137411,7 +137411,7 @@
     "entry": "0073b810",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E281",
+    "symbol": "_$E284",
     "main_symbol": "_$E170",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137419,7 +137419,7 @@
     "entry": "0073b830",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E279",
+    "symbol": "_$E282",
     "main_symbol": "_$E168",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137427,7 +137427,7 @@
     "entry": "0073b870",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E286",
+    "symbol": "_$E289",
     "main_symbol": "_$E175",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137435,7 +137435,7 @@
     "entry": "0073b890",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E284",
+    "symbol": "_$E287",
     "main_symbol": "_$E173",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137443,7 +137443,7 @@
     "entry": "0073b8a0",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E291",
+    "symbol": "_$E294",
     "main_symbol": "_$E180",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137451,7 +137451,7 @@
     "entry": "0073b8c0",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E289",
+    "symbol": "_$E292",
     "main_symbol": "_$E178",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137459,7 +137459,7 @@
     "entry": "0073b8d0",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E296",
+    "symbol": "_$E299",
     "main_symbol": "_$E185",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137467,7 +137467,7 @@
     "entry": "0073b970",
     "body": 302,
     "padding": 2,
-    "symbol": "_$E294",
+    "symbol": "_$E297",
     "main_symbol": "_$E183",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137475,7 +137475,7 @@
     "entry": "0073baa0",
     "body": 148,
     "padding": 12,
-    "symbol": "_$E301",
+    "symbol": "_$E304",
     "main_symbol": "_$E190",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137483,7 +137483,7 @@
     "entry": "0073bb40",
     "body": 311,
     "padding": 9,
-    "symbol": "_$E299",
+    "symbol": "_$E302",
     "main_symbol": "_$E188",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137491,7 +137491,7 @@
     "entry": "0073bc80",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E304",
+    "symbol": "_$E307",
     "main_symbol": "_$E193",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -137499,56 +137499,56 @@
     "entry": "0073bca0",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E307",
-    "main_symbol": "_$E196",
+    "symbol": "_$E310",
+    "main_symbol": "_$E199",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bcc0",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E312",
-    "main_symbol": "_$E201",
+    "symbol": "_$E315",
+    "main_symbol": "_$E204",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bce0",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E310",
-    "main_symbol": "_$E199",
+    "symbol": "_$E313",
+    "main_symbol": "_$E202",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bd20",
     "body": 29,
     "padding": 3,
-    "symbol": "_$E317",
-    "main_symbol": "_$E206",
+    "symbol": "_$E320",
+    "main_symbol": "_$E209",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bd40",
     "body": 62,
     "padding": 2,
-    "symbol": "_$E315",
-    "main_symbol": "_$E204",
+    "symbol": "_$E318",
+    "main_symbol": "_$E207",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bd80",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E322",
-    "main_symbol": "_$E211",
+    "symbol": "_$E325",
+    "main_symbol": "_$E214",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bda0",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E320",
-    "main_symbol": "_$E209",
+    "symbol": "_$E323",
+    "main_symbol": "_$E212",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
@@ -137563,176 +137563,176 @@
     "entry": "0073bdd0",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E327",
-    "main_symbol": "_$E216",
+    "symbol": "_$E330",
+    "main_symbol": "_$E219",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bdf0",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E325",
-    "main_symbol": "_$E214",
+    "symbol": "_$E328",
+    "main_symbol": "_$E217",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be00",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E332",
-    "main_symbol": "_$E221",
+    "symbol": "_$E335",
+    "main_symbol": "_$E224",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be20",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E330",
-    "main_symbol": "_$E219",
+    "symbol": "_$E333",
+    "main_symbol": "_$E222",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be30",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E337",
-    "main_symbol": "_$E226",
+    "symbol": "_$E340",
+    "main_symbol": "_$E229",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be50",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E335",
-    "main_symbol": "_$E224",
+    "symbol": "_$E338",
+    "main_symbol": "_$E227",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be60",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E342",
-    "main_symbol": "_$E231",
+    "symbol": "_$E345",
+    "main_symbol": "_$E234",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be80",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E340",
-    "main_symbol": "_$E229",
+    "symbol": "_$E343",
+    "main_symbol": "_$E232",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073be90",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E347",
-    "main_symbol": "_$E236",
+    "symbol": "_$E350",
+    "main_symbol": "_$E239",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073beb0",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E345",
-    "main_symbol": "_$E234",
+    "symbol": "_$E348",
+    "main_symbol": "_$E237",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bec0",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E352",
-    "main_symbol": "_$E241",
+    "symbol": "_$E355",
+    "main_symbol": "_$E244",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bee0",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E350",
-    "main_symbol": "_$E239",
+    "symbol": "_$E353",
+    "main_symbol": "_$E242",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bef0",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E357",
-    "main_symbol": "_$E246",
+    "symbol": "_$E360",
+    "main_symbol": "_$E249",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bf10",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E355",
-    "main_symbol": "_$E244",
+    "symbol": "_$E358",
+    "main_symbol": "_$E247",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bf20",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E362",
-    "main_symbol": "_$E251",
+    "symbol": "_$E365",
+    "main_symbol": "_$E254",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bf40",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E360",
-    "main_symbol": "_$E249",
+    "symbol": "_$E363",
+    "main_symbol": "_$E252",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bf50",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E367",
-    "main_symbol": "_$E256",
+    "symbol": "_$E370",
+    "main_symbol": "_$E259",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bf70",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E365",
-    "main_symbol": "_$E254",
+    "symbol": "_$E368",
+    "main_symbol": "_$E257",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bf80",
     "body": 32,
     "padding": 0,
-    "symbol": "_$E372",
-    "main_symbol": "_$E261",
+    "symbol": "_$E375",
+    "main_symbol": "_$E264",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bfa0",
     "body": 20,
     "padding": 12,
-    "symbol": "_$E370",
-    "main_symbol": "_$E259",
+    "symbol": "_$E373",
+    "main_symbol": "_$E262",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bfc0",
     "body": 37,
     "padding": 11,
-    "symbol": "_$E377",
-    "main_symbol": "_$E266",
+    "symbol": "_$E380",
+    "main_symbol": "_$E269",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073bff0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E375",
-    "main_symbol": "_$E264",
+    "symbol": "_$E378",
+    "main_symbol": "_$E267",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
@@ -137891,32 +137891,32 @@
     "entry": "0073c420",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E382",
-    "main_symbol": "_$E271",
+    "symbol": "_$E385",
+    "main_symbol": "_$E274",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073c440",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E380",
-    "main_symbol": "_$E269",
+    "symbol": "_$E383",
+    "main_symbol": "_$E272",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073c450",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E387",
-    "main_symbol": "_$E276",
+    "symbol": "_$E390",
+    "main_symbol": "_$E279",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
     "entry": "0073c470",
     "body": 10,
     "padding": 6,
-    "symbol": "_$E385",
-    "main_symbol": "_$E274",
+    "symbol": "_$E388",
+    "main_symbol": "_$E277",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
@@ -138811,8 +138811,8 @@
     "entry": "00752710",
     "body": 28,
     "padding": 4,
-    "symbol": "_$E390",
-    "main_symbol": "_$E301",
+    "symbol": "_$E393",
+    "main_symbol": "_$E304",
     "main_source": "src/recovered/wonline.cpp"
    },
    {
@@ -139318,6 +139318,550 @@
     "symbol": "??_GSimpleWonlineDialogControl@@UAEPAXI@Z",
     "main_symbol": "??_GSimpleWonlineDialogControl@@UAEPAXI@Z",
     "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075d0d0",
+    "body": 130,
+    "padding": 14,
+    "symbol": "?AtlAdvise@ATL@@YGJPAUIUnknown@@0ABU_GUID@@PAK@Z",
+    "main_symbol": "_AtlAdvise@16",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075d160",
+    "body": 136,
+    "padding": 8,
+    "symbol": "?AtlModuleInit@ATL@@YGJPAU_ATL_MODULE@1@PAU_ATL_OBJMAP_ENTRY@1@PAUHINSTANCE__@@@Z",
+    "main_symbol": "_AtlModuleInit@12",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075d1f0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??0CNetUtilEventSink@@QAE@XZ",
+    "main_symbol": "??0CNetUtilEventSink@@QAE@XZ",
+    "main_source": "src/recovered/classes/CNetUtilEventSink/Constructor.cpp"
+   },
+   {
+    "entry": "0075d210",
+    "body": 231,
+    "padding": 9,
+    "symbol": "?OnWDTState@CNetUtilEventSink@@UAGJJPAEH@Z",
+    "main_symbol": "?OnWDTState@CNetUtilEventSink@@UAGJJPAEH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075d300",
+    "body": 48,
+    "padding": 0,
+    "symbol": "?OnGameresSent@CNetUtilEventSink@@UAGJJ@Z",
+    "main_symbol": "?OnGameresSent@CNetUtilEventSink@@UAGJJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075d330",
+    "body": 2195,
+    "padding": 13,
+    "symbol": "?OnLadderList@CNetUtilEventSink@@UAGJJPAULadder@WOL@@HJH@Z",
+    "main_symbol": "?OnLadderList@CNetUtilEventSink@@UAGJJPAULadder@WOL@@HJH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075dbd0",
+    "body": 732,
+    "padding": 4,
+    "symbol": "?OnNewNick@CNetUtilEventSink@@UAGJJPBD00@Z",
+    "main_symbol": "?OnNewNick@CNetUtilEventSink@@UAGJJPBD00@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075deb0",
+    "body": 121,
+    "padding": 7,
+    "symbol": "?OnAgeCheck@CNetUtilEventSink@@UAGJJHH@Z",
+    "main_symbol": "?OnAgeCheck@CNetUtilEventSink@@UAGJJHH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075df30",
+    "body": 163,
+    "padding": 13,
+    "symbol": "?OnPing@CNetUtilEventSink@@UAGJJHKH@Z",
+    "main_symbol": "?OnPing@CNetUtilEventSink@@UAGJJHKH@Z",
+    "main_source": "src/recovered/classes/CNetUtilEventSink/OnPing.cpp"
+   },
+   {
+    "entry": "0075dfe0",
+    "body": 30,
+    "padding": 2,
+    "symbol": "??0CChatEventSink@@QAE@XZ",
+    "main_symbol": "??0CChatEventSink@@QAE@XZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075e000",
+    "body": 2633,
+    "padding": 7,
+    "symbol": "?OnServerList@CChatEventSink@@UAGJJPAUServer@WOL@@@Z",
+    "main_symbol": "?OnServerList@CChatEventSink@@UAGJJPAUServer@WOL@@@Z",
+    "main_source": "src/recovered/classes/CChatEventSink/OnServerList.cpp"
+   },
+   {
+    "entry": "0075ea50",
+    "body": 681,
+    "padding": 7,
+    "symbol": "?OnUpdateList@CChatEventSink@@UAGJJPAUUpdate@WOL@@@Z",
+    "main_symbol": "?OnUpdateList@CChatEventSink@@UAGJJPAUUpdate@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075ed00",
+    "body": 425,
+    "padding": 7,
+    "symbol": "?OnSquadInfo@CChatEventSink@@UAGJJKPAUSquad@WOL@@@Z",
+    "main_symbol": "?OnSquadInfo@CChatEventSink@@UAGJJKPAUSquad@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075eeb0",
+    "body": 22,
+    "padding": 10,
+    "symbol": "?unknown_callback_741750@@YGHHHPAUUnknownTarget_0075eeb0@@@Z",
+    "main_symbol": "?unknown_callback_741750@@YGHHHPAUUnknownTarget_0075eeb0@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075eed0",
+    "body": 87,
+    "padding": 9,
+    "symbol": "?OnServerError@CChatEventSink@@UAGJJPBD@Z",
+    "main_symbol": "?OnServerError@CChatEventSink@@UAGJJPBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075ef30",
+    "body": 861,
+    "padding": 3,
+    "symbol": "?OnConnection@CChatEventSink@@UAGJJPBD@Z",
+    "main_symbol": "?OnConnection@CChatEventSink@@UAGJJPBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075f290",
+    "body": 145,
+    "padding": 15,
+    "symbol": "?OnMessageOfTheDay@CChatEventSink@@UAGJJPBD@Z",
+    "main_symbol": "?OnMessageOfTheDay@CChatEventSink@@UAGJJPBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0075f330",
+    "body": 501,
+    "padding": 11,
+    "symbol": "?OnChannelCreate@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z",
+    "main_symbol": "?OnChannelCreate@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00760bd0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "?OnChannelLeave@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@@Z",
+    "main_symbol": "?OnChannelLeave@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00760c00",
+    "body": 2402,
+    "padding": 14,
+    "symbol": "?OnUserList@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@@Z",
+    "main_symbol": "?OnUserList@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00761570",
+    "body": 796,
+    "padding": 4,
+    "symbol": "?OnGameStart@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@H@Z",
+    "main_symbol": "?OnGameStart@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@H@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00761890",
+    "body": 946,
+    "padding": 14,
+    "symbol": "?OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z",
+    "main_symbol": "?OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z",
+    "main_source": "src/recovered/classes/CChatEventSink/OnPublicGameOptions.cpp"
+   },
+   {
+    "entry": "00761c50",
+    "body": 2360,
+    "padding": 8,
+    "symbol": "?OnPrivateGameOptions@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_symbol": "?OnPrivateGameOptions@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_source": "src/recovered/classes/CChatEventSink/OnPrivateGameOptions.cpp"
+   },
+   {
+    "entry": "00762590",
+    "body": 281,
+    "padding": 7,
+    "symbol": "?OnPublicMessage@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z",
+    "main_symbol": "?OnPublicMessage@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007626b0",
+    "body": 213,
+    "padding": 11,
+    "symbol": "?OnPublicUnicodeMessage@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBG@Z",
+    "main_symbol": "?OnPublicUnicodeMessage@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00762790",
+    "body": 306,
+    "padding": 14,
+    "symbol": "?OnPrivateMessage@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_symbol": "?OnPrivateMessage@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007628d0",
+    "body": 213,
+    "padding": 11,
+    "symbol": "?OnPrivateUnicodeMessage@CChatEventSink@@UAGJJPAUUser@WOL@@PBG@Z",
+    "main_symbol": "?OnPrivateUnicodeMessage@CChatEventSink@@UAGJJPAUUser@WOL@@PBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007629b0",
+    "body": 623,
+    "padding": 1,
+    "symbol": "?OnPaged@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_symbol": "?OnPaged@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00762c20",
+    "body": 476,
+    "padding": 4,
+    "symbol": "?OnPagedUnicode@CChatEventSink@@UAGJJPAUUser@WOL@@PBG@Z",
+    "main_symbol": "?OnPagedUnicode@CChatEventSink@@UAGJJPAUUser@WOL@@PBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00762e00",
+    "body": 365,
+    "padding": 3,
+    "symbol": "?OnPageSend@CChatEventSink@@UAGJJ@Z",
+    "main_symbol": "?OnPageSend@CChatEventSink@@UAGJJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00762f70",
+    "body": 2867,
+    "padding": 13,
+    "symbol": "?OnFind@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z",
+    "main_symbol": "?OnFind@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00763ab0",
+    "body": 47,
+    "padding": 1,
+    "symbol": "?unknown_print_message_00763ab0@seed_00763ab0@@YGIIHI@Z",
+    "main_symbol": "?unknown_print_message_00763ab0@seed_00763ab0@@YGIIHI@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00763ae0",
+    "body": 413,
+    "padding": 3,
+    "symbol": "?OnNetStatus@CChatEventSink@@UAGJJ@Z",
+    "main_symbol": "?OnNetStatus@CChatEventSink@@UAGJJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00763c80",
+    "body": 1756,
+    "padding": 4,
+    "symbol": "?OnChannelList@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z",
+    "main_symbol": "?OnChannelList@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z",
+    "main_source": "src/recovered/classes/CChatEventSink/OnChannelList.cpp"
+   },
+   {
+    "entry": "00764360",
+    "body": 222,
+    "padding": 2,
+    "symbol": "?OnPrivateAction@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_symbol": "?OnPrivateAction@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00764440",
+    "body": 190,
+    "padding": 2,
+    "symbol": "?OnPrivateUnicodeAction@CChatEventSink@@UAGJJPAUUser@WOL@@PBG@Z",
+    "main_symbol": "?OnPrivateUnicodeAction@CChatEventSink@@UAGJJPAUUser@WOL@@PBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00764500",
+    "body": 222,
+    "padding": 2,
+    "symbol": "?OnPublicAction@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z",
+    "main_symbol": "?OnPublicAction@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007645e0",
+    "body": 190,
+    "padding": 2,
+    "symbol": "?OnPublicUnicodeAction@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBG@Z",
+    "main_symbol": "?OnPublicUnicodeAction@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBG@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007646a0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?OnChannelTopic@CChatEventSink@@UAGJJPAUChannel@WOL@@PBD@Z",
+    "main_symbol": "?OnChannelTopic@CChatEventSink@@UAGJJPAUChannel@WOL@@PBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007646b0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?unknown_return_zero_007646b0@seed_007646b0@@YGIHHH@Z",
+    "main_symbol": "?unknown_return_zero_007646b0@seed_007646b0@@YGIHHH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007646c0",
+    "body": 108,
+    "padding": 4,
+    "symbol": "?OnServerBannedYou@CChatEventSink@@UAGJJJ@Z",
+    "main_symbol": "?OnServerBannedYou@CChatEventSink@@UAGJJJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00764730",
+    "body": 118,
+    "padding": 10,
+    "symbol": "?OnChannelBan@CChatEventSink@@UAGJJPBDH@Z",
+    "main_symbol": "?OnChannelBan@CChatEventSink@@UAGJJPBDH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007647b0",
+    "body": 846,
+    "padding": 2,
+    "symbol": "?OnUserFlags@CChatEventSink@@UAGJJPBDII@Z",
+    "main_symbol": "?OnUserFlags@CChatEventSink@@UAGJJPBDII@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00764b00",
+    "body": 611,
+    "padding": 13,
+    "symbol": "?OnUserKick@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@1@Z",
+    "main_symbol": "?OnUserKick@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@1@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00764d70",
+    "body": 527,
+    "padding": 1,
+    "symbol": "?OnUserLocale@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_symbol": "?OnUserLocale@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00764f80",
+    "body": 586,
+    "padding": 6,
+    "symbol": "?OnSetLocale@CChatEventSink@@UAGJJH@Z",
+    "main_symbol": "?OnSetLocale@CChatEventSink@@UAGJJH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007651d0",
+    "body": 607,
+    "padding": 1,
+    "symbol": "?OnUserTeam@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_symbol": "?OnUserTeam@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765430",
+    "body": 633,
+    "padding": 7,
+    "symbol": "?OnSetTeam@CChatEventSink@@UAGJJH@Z",
+    "main_symbol": "?OnSetTeam@CChatEventSink@@UAGJJH@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "007656b0",
+    "body": 637,
+    "padding": 3,
+    "symbol": "?OnBuddyList@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_symbol": "?OnBuddyList@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765930",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?get@Leaf_765930@@QAEIIII@Z",
+    "main_symbol": "?get@Leaf_765930@@QAEIIII@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765940",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?get@Leaf_765940@@QAEIIII@Z",
+    "main_symbol": "?get@Leaf_765940@@QAEIIII@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765950",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?OnServerTime@CChatEventSink@@UAGJJJ@Z",
+    "main_symbol": "?OnServerTime@CChatEventSink@@UAGJJJ@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765960",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?OnInsiderStatus@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_symbol": "?OnInsiderStatus@CChatEventSink@@UAGJJPAUUser@WOL@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765970",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?OnSetLocalIP@CChatEventSink@@UAGJJPBD@Z",
+    "main_symbol": "?OnSetLocalIP@CChatEventSink@@UAGJJPBD@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765980",
+    "body": 1,
+    "padding": 15,
+    "symbol": "_$E9",
+    "main_symbol": "_$E9",
+    "main_source": "src/recovered/classes/CChatEventSink/CChatEventSink_OnPublicGameOptions_preview_timer_atexit.cpp"
+   },
+   {
+    "entry": "00765990",
+    "body": 193,
+    "padding": 15,
+    "symbol": "?AtlModuleTerm@ATL@@YGJPAU_ATL_MODULE@1@@Z",
+    "main_symbol": "_AtlModuleTerm@4",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765a60",
+    "body": 52,
+    "padding": 12,
+    "symbol": "??_GWonlineStringDialogControl@@UAEPAXI@Z",
+    "main_symbol": "??_GWonlineStringDialogControl@@UAEPAXI@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765aa0",
+    "body": 32,
+    "padding": 0,
+    "symbol": "??0WonlineStringDialogControl@@QAE@XZ",
+    "main_symbol": "??0WonlineStringDialogControl@@QAE@XZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765ac0",
+    "body": 52,
+    "padding": 12,
+    "symbol": "??_GCreateGameDialogControl@@UAEPAXI@Z",
+    "main_symbol": "??_GCreateGameDialogControl@@UAEPAXI@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765b00",
+    "body": 13,
+    "padding": 3,
+    "symbol": "??1?$CComPtr@UIConnectionPointContainer@@@ATL@@QAE@XZ",
+    "main_symbol": "??1?$CComPtr@UIConnectionPointContainer@@@@QAE@XZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765b10",
+    "body": 13,
+    "padding": 3,
+    "symbol": "??1?$CComPtr@UIConnectionPoint@@@ATL@@QAE@XZ",
+    "main_symbol": "??1?$CComPtr@UIConnectionPoint@@@@QAE@XZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765b20",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?AddRef@?$CComObject@VCChatEventSink@@@ATL@@UAGKXZ",
+    "main_symbol": "?AddRef_00765b20@seed_00765b20@@YGXH@Z",
+    "main_source": "src/recovered/classes/ATL__CComObject_CChatEventSink/AddRef.cpp"
+   },
+   {
+    "entry": "00765b40",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Release@?$CComObject@VCChatEventSink@@@ATL@@UAGKXZ",
+    "main_symbol": "?Release@?$CComObject@VCChatEventSink@@@ATL@@UAGKXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765b90",
+    "body": 243,
+    "padding": 13,
+    "symbol": "?QueryInterface@?$CComObject@VCChatEventSink@@@ATL@@UAGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@?$CComObject@VCChatEventSink@@@ATL@@UAGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765c90",
+    "body": 17,
+    "padding": 15,
+    "symbol": "?AddRef@?$CComObject@VCNetUtilEventSink@@@ATL@@UAGKXZ",
+    "main_symbol": "?AddRef_00765c90@seed_00765c90@@YGXH@Z",
+    "main_source": "src/recovered/classes/ATL__CComObject_CNetUtilEventSink/AddRef.cpp"
+   },
+   {
+    "entry": "00765cb0",
+    "body": 77,
+    "padding": 3,
+    "symbol": "?Release@?$CComObject@VCNetUtilEventSink@@@ATL@@UAGKXZ",
+    "main_symbol": "?Release@?$CComObject@VCNetUtilEventSink@@@ATL@@UAGKXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765d00",
+    "body": 243,
+    "padding": 13,
+    "symbol": "?QueryInterface@?$CComObject@VCNetUtilEventSink@@@ATL@@UAGJABU_GUID@@PAPAX@Z",
+    "main_symbol": "?QueryInterface@?$CComObject@VCNetUtilEventSink@@@ATL@@UAGJABUGUID@@PAPAX@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00765e00",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEXXZ",
+    "main_symbol": "?get@Cleanup_765e00@@QAEXXZ",
+    "main_source": "src/recovered/wonline.cpp"
    }
   ],
   "references": {
@@ -139468,7 +140012,6 @@
    "??_C@_0BL@HIKM@Requesting?5Previous?5Cycle?6?$AA@": "007ff978",
    "??_C@_0BO@FJCI@Requesting?5current?5WDT?5cycle?6?$AA@": "007ff9a8",
    "?growVector@?$ArrayList@VWstring@@@@AAEDXZ": "00768320",
-   "_?$S389@?4??Initialize_WDT_Sounds@@YIXXZ@4EA": "00b29734",
    "_?_sound_names@?4??Initialize_WDT_Sounds@@YIXXZ@4PAVWstring@@A": "00b297d0",
    "??_C@_0M@PJPN@TXT_NO_CLAN?$AA@": "007ffb44",
    "??_C@_0N@FGNK@WOL?3GameFull?$AA@": "007ffb34",
@@ -139566,7 +140109,27 @@
    "??_C@_0FD@NGGB@start?54439?00?00?010000?010?01?01?01?03?0@": "00800324",
    "??_C@_0FE@MJLN@start?54439?00?00?010000?010?01?01?01?03?0@": "00800378",
    "??_C@_0BC@LGAA@WOL?3AddBuddyQuery?$AA@": "008003d4",
-   "??_C@_02ILPO@?3?0?$AA@": "008003cc"
+   "??_C@_02ILPO@?3?0?$AA@": "008003cc",
+   "_?$S392@?4??Initialize_WDT_Sounds@@YIXXZ@4EA": "00b29734",
+   "_CLSID_Chat2": "007af670",
+   "_CLSID_NetUtil": "007af660",
+   "_CLSID_Download": "007af650",
+   "_CLSID_Chat": "007af640",
+   "_CLSID_RTPatcher": "007af630",
+   "_LIBID_WOLAPILib": "007af620",
+   "_IID_IChat2Event": "007af610",
+   "_IID_IChat2": "007af600",
+   "_IID_INetUtilEvent": "007af5f0",
+   "_IID_INetUtil": "007af5e0",
+   "_IID_IDownloadEvent": "007af5d0",
+   "_IID_IDownload": "007af5c0",
+   "_IID_IChatEvent": "007af5b0",
+   "_IID_IChat": "007af5a0",
+   "_IID_IRTPatcherEvent": "007af590",
+   "_IID_IRTPatcher": "007af580",
+   "?_entries@?1??_GetEntries@CChatEventSink@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": "007af760",
+   "?_entries@?1??_GetEntries@CDownloadEventSink@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": "007af708",
+   "?_entries@?1??_GetEntries@CNetUtilEventSink@@SGPBU_ATL_INTMAP_ENTRY@ATL@@XZ@4QBU34@B": "007af720"
   },
   "holder": "codex2",
   "partial_ok": true,
@@ -140221,7 +140784,7 @@
    },
    {
     "entry": "0073bca0",
-    "symbol": "_$E196",
+    "symbol": "_$E199",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140230,7 +140793,7 @@
    },
    {
     "entry": "0073bcc0",
-    "symbol": "_$E201",
+    "symbol": "_$E204",
     "body": 29,
     "best_differing": null,
     "class": "a",
@@ -140239,7 +140802,7 @@
    },
    {
     "entry": "0073bce0",
-    "symbol": "_$E199",
+    "symbol": "_$E202",
     "body": 62,
     "best_differing": null,
     "class": "a",
@@ -140248,7 +140811,7 @@
    },
    {
     "entry": "0073bd20",
-    "symbol": "_$E206",
+    "symbol": "_$E209",
     "body": 29,
     "best_differing": null,
     "class": "a",
@@ -140257,7 +140820,7 @@
    },
    {
     "entry": "0073bd40",
-    "symbol": "_$E204",
+    "symbol": "_$E207",
     "body": 62,
     "best_differing": null,
     "class": "a",
@@ -140266,7 +140829,7 @@
    },
    {
     "entry": "0073bd80",
-    "symbol": "_$E211",
+    "symbol": "_$E214",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140275,7 +140838,7 @@
    },
    {
     "entry": "0073bda0",
-    "symbol": "_$E209",
+    "symbol": "_$E212",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140293,7 +140856,7 @@
    },
    {
     "entry": "0073bdd0",
-    "symbol": "_$E216",
+    "symbol": "_$E219",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140302,7 +140865,7 @@
    },
    {
     "entry": "0073bdf0",
-    "symbol": "_$E214",
+    "symbol": "_$E217",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140311,7 +140874,7 @@
    },
    {
     "entry": "0073be00",
-    "symbol": "_$E221",
+    "symbol": "_$E224",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140320,7 +140883,7 @@
    },
    {
     "entry": "0073be20",
-    "symbol": "_$E219",
+    "symbol": "_$E222",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140329,7 +140892,7 @@
    },
    {
     "entry": "0073be30",
-    "symbol": "_$E226",
+    "symbol": "_$E229",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140338,7 +140901,7 @@
    },
    {
     "entry": "0073be50",
-    "symbol": "_$E224",
+    "symbol": "_$E227",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140347,7 +140910,7 @@
    },
    {
     "entry": "0073be60",
-    "symbol": "_$E231",
+    "symbol": "_$E234",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140356,7 +140919,7 @@
    },
    {
     "entry": "0073be80",
-    "symbol": "_$E229",
+    "symbol": "_$E232",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140365,7 +140928,7 @@
    },
    {
     "entry": "0073be90",
-    "symbol": "_$E236",
+    "symbol": "_$E239",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140374,7 +140937,7 @@
    },
    {
     "entry": "0073beb0",
-    "symbol": "_$E234",
+    "symbol": "_$E237",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140383,7 +140946,7 @@
    },
    {
     "entry": "0073bec0",
-    "symbol": "_$E241",
+    "symbol": "_$E244",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140392,7 +140955,7 @@
    },
    {
     "entry": "0073bee0",
-    "symbol": "_$E239",
+    "symbol": "_$E242",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140401,7 +140964,7 @@
    },
    {
     "entry": "0073bef0",
-    "symbol": "_$E246",
+    "symbol": "_$E249",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140410,7 +140973,7 @@
    },
    {
     "entry": "0073bf10",
-    "symbol": "_$E244",
+    "symbol": "_$E247",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140419,7 +140982,7 @@
    },
    {
     "entry": "0073bf20",
-    "symbol": "_$E251",
+    "symbol": "_$E254",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140428,7 +140991,7 @@
    },
    {
     "entry": "0073bf40",
-    "symbol": "_$E249",
+    "symbol": "_$E252",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140437,7 +141000,7 @@
    },
    {
     "entry": "0073bf50",
-    "symbol": "_$E256",
+    "symbol": "_$E259",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140446,7 +141009,7 @@
    },
    {
     "entry": "0073bf70",
-    "symbol": "_$E254",
+    "symbol": "_$E257",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140455,7 +141018,7 @@
    },
    {
     "entry": "0073bf80",
-    "symbol": "_$E261",
+    "symbol": "_$E264",
     "body": 32,
     "best_differing": null,
     "class": "a",
@@ -140464,7 +141027,7 @@
    },
    {
     "entry": "0073bfa0",
-    "symbol": "_$E259",
+    "symbol": "_$E262",
     "body": 20,
     "best_differing": null,
     "class": "a",
@@ -140473,7 +141036,7 @@
    },
    {
     "entry": "0073bfc0",
-    "symbol": "_$E266",
+    "symbol": "_$E269",
     "body": 37,
     "best_differing": null,
     "class": "a",
@@ -140482,7 +141045,7 @@
    },
    {
     "entry": "0073bff0",
-    "symbol": "_$E264",
+    "symbol": "_$E267",
     "body": 1,
     "best_differing": null,
     "class": "a",
@@ -140599,7 +141162,7 @@
    },
    {
     "entry": "0073c420",
-    "symbol": "_$E271",
+    "symbol": "_$E274",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140608,7 +141171,7 @@
    },
    {
     "entry": "0073c440",
-    "symbol": "_$E269",
+    "symbol": "_$E272",
     "body": 10,
     "best_differing": null,
     "class": "a",
@@ -140617,7 +141180,7 @@
    },
    {
     "entry": "0073c450",
-    "symbol": "_$E276",
+    "symbol": "_$E279",
     "body": 22,
     "best_differing": null,
     "class": "a",
@@ -140626,7 +141189,7 @@
    },
    {
     "entry": "0073c470",
-    "symbol": "_$E274",
+    "symbol": "_$E277",
     "body": 10,
     "best_differing": null,
     "class": "a",
