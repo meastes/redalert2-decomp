@@ -571,56 +571,56 @@ struct __declspec(uuid("4DD3BAF6-7579-11D1-B1C6-006097176556")) IChatEvent : pub
             int newteam) = 0;
         
         // RA2: eleven more slots (vtable 0x007AF77C slots 37-47), as in the later WOLAPI header Renegade ships (WOLAPI.h)
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnBuddyList( 
-            HRESULT res,
-            User *buddy_list) = 0;
+		virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnBuddyList(
+			HRESULT res,
+			User * buddy_list) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnBuddyAdd( 
-            HRESULT res,
-            User *buddy_added) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnBuddyAdd(
+			HRESULT res,
+			User * buddy_added) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnBuddyDelete( 
-            HRESULT res,
-            User *buddy_deleted) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnBuddyDelete(
+			HRESULT res,
+			User * buddy_deleted) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPublicUnicodeMessage( 
-            /* [in] */ HRESULT res,
-            /* [in] */ Channel *channel,
-            /* [in] */ User *user,
-            /* [in] */ const unsigned short *message) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPublicUnicodeMessage(
+			/* [in] */ HRESULT res,
+			/* [in] */ Channel * channel,
+			/* [in] */ User * user,
+			/* [in] */ const unsigned short * message) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPrivateUnicodeMessage( 
-            /* [in] */ HRESULT res,
-            /* [in] */ User *user,
-            /* [in] */ const unsigned short *message) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPrivateUnicodeMessage(
+			/* [in] */ HRESULT res,
+			/* [in] */ User * user,
+			/* [in] */ const unsigned short * message) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPrivateUnicodeAction( 
-            /* [in] */ HRESULT res,
-            /* [in] */ User *user,
-            /* [in] */ const unsigned short *action) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPrivateUnicodeAction(
+			/* [in] */ HRESULT res,
+			/* [in] */ User * user,
+			/* [in] */ const unsigned short * action) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPublicUnicodeAction( 
-            /* [in] */ HRESULT res,
-            /* [in] */ Channel *channel,
-            User *user,
-            /* [in] */ const unsigned short *action) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPublicUnicodeAction(
+			/* [in] */ HRESULT res,
+			/* [in] */ Channel * channel,
+			User * user,
+			/* [in] */ const unsigned short * action) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPagedUnicode( 
-            HRESULT res,
-            User *user,
-            const unsigned short *message) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnPagedUnicode(
+			HRESULT res,
+			User * user,
+			const unsigned short * message) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnServerTime( 
-            HRESULT res,
-            time_t stime) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnServerTime(
+			HRESULT res,
+			time_t stime) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnInsiderStatus( 
-            HRESULT res,
-            User *users) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnInsiderStatus(
+			HRESULT res,
+			User * users) = 0;
         
-        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnSetLocalIP( 
-            HRESULT res,
-            LPCSTR message) = 0;
+        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnSetLocalIP(
+			HRESULT res,
+			LPCSTR message) = 0;
         
     };
 
