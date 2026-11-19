@@ -97038,7 +97038,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0066e0a0",
    "00674bf0"
@@ -98172,7 +98172,24 @@
    "?Resize@?$DynamicVectorClass@W4DiskID@@@@UAE_NHPBW4DiskID@@@Z": "00673bc0",
    "?Clear@?$DynamicVectorClass@W4DiskID@@@@UAEXXZ": "006737d0",
    "?ID@?$DynamicVectorClass@W4DiskID@@@@UAEHABW4DiskID@@@Z": "00673c70",
-   "?ID@?$DynamicVectorClass@W4DiskID@@@@UAEHPBW4DiskID@@@Z": "00673800"
+   "?ID@?$DynamicVectorClass@W4DiskID@@@@UAEHPBW4DiskID@@@Z": "00673800",
+   "??0?$VectorClass@W4DiskID@@@@QAE@HPBW4DiskID@@@Z": 6769312,
+   "??0?$VectorClass@VWstring@@@@QAE@HPBVWstring@@@Z": 6769392,
+   "??8?$VectorClass@PAVPhoneEntryClass@@@@UBE_NABV0@@Z": "00674530",
+   "?Resize@?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAE_NHPBQAVPhoneEntryClass@@@Z": "006746b0",
+   "?ID@?$DynamicVectorClass@PAVPhoneEntryClass@@@@UAEHABQAVPhoneEntryClass@@@Z": "00674760",
+   "??8?$VectorClass@PAUGlobalPacketType@@@@UBE_NABV0@@Z": "006742d0",
+   "?Resize@?$DynamicVectorClass@PAUGlobalPacketType@@@@UAE_NHPBQAUGlobalPacketType@@@Z": "00674450",
+   "?ID@?$DynamicVectorClass@PAUGlobalPacketType@@@@UAEHABQAUGlobalPacketType@@@Z": "00674500",
+   "?ID@?$DynamicVectorClass@PAVMultiMission@@@@UAEHABQAVMultiMission@@@Z": "006742a0",
+   "?Resize@?$VectorClass@PAUGlobalPacketType@@@@UAE_NHPBQAUGlobalPacketType@@@Z": "00674310",
+   "?Clear@?$VectorClass@PAUGlobalPacketType@@@@UAEXXZ": "006743c0",
+   "?ID@?$VectorClass@PAUGlobalPacketType@@@@UAEHABQAUGlobalPacketType@@@Z": "006743f0",
+   "?ID@?$VectorClass@PAUGlobalPacketType@@@@UAEHPBQAUGlobalPacketType@@@Z": "00674430",
+   "?Resize@?$VectorClass@PAVPhoneEntryClass@@@@UAE_NHPBQAVPhoneEntryClass@@@Z": "00674570",
+   "?Clear@?$VectorClass@PAVPhoneEntryClass@@@@UAEXXZ": "00674620",
+   "?ID@?$VectorClass@PAVPhoneEntryClass@@@@UAEHABQAVPhoneEntryClass@@@Z": "00674650",
+   "?ID@?$VectorClass@PAVPhoneEntryClass@@@@UAEHPBQAVPhoneEntryClass@@@Z": "00674690"
   },
   "partial_ok": true,
   "held_reason": "worker",
