@@ -880,7 +880,7 @@
       },
       {
         "path": "rebuild/include/fpscounter.h",
-        "sha256": "3c3cd84f781d4cf366ae114724a044f41e284b0fd6fe59f22239a2673f19b2e6"
+        "sha256": "122bfd68d6dc986cc458c55868a4802e178215c58943fee5e34f9a20dc8eefd0"
       },
       {
         "path": "rebuild/include/ftimer.h",
@@ -928,7 +928,7 @@
       },
       {
         "path": "rebuild/include/globals.h",
-        "sha256": "36abb6965b6114528d594ef2ed8c7aeada2d2379fc844696b9491129927f897b"
+        "sha256": "4d8213baed7d5047093f1f02828501a122f59752d014424bb712ad7029b3de29"
       },
       {
         "path": "rebuild/include/goptions.h",
@@ -1548,7 +1548,7 @@
       },
       {
         "path": "rebuild/include/ownrdraw.h",
-        "sha256": "cdf6ebd6fb769b086e9125739395c7a34559a964175697a5e5135638a9b9ab7a"
+        "sha256": "ea387c1053df34c3af3c0e55627465cc6dc4d21c33230bb756486cd73291ac21"
       },
       {
         "path": "rebuild/include/packet.h",
@@ -1696,7 +1696,7 @@
       },
       {
         "path": "rebuild/include/queue.h",
-        "sha256": "de309da8bb9ade54b35be59b4bcb6df3ddfb5da41a500b6242d3f8a0d2bfcabd"
+        "sha256": "0c19a91f1bef492791ed2c5f9e8320af7fd318ac1df7f6738ade1777bf412531"
       },
       {
         "path": "rebuild/include/radar.h",
@@ -3596,7 +3596,8 @@
     "population-993",
     "population-995",
     "population-998",
-    "rebuild-script"
+    "rebuild-script",
+    "rebuild-queue"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3870,6 +3871,7 @@
     ["rebuild-ptype", 31],
     ["rebuild-quarry", 1],
     ["rebuild-quat", 16],
+    ["rebuild-queue", 67],
     ["rebuild-radbeam", 46],
     ["rebuild-radio", 34],
     ["rebuild-radsite", 50],
@@ -3899,7 +3901,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 68],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 101],
+    ["rebuild-sidebar", 100],
     ["rebuild-skirmish", 23],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -3993,7 +3995,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 36],
     ["rebuild-wolstart", 14],
-    ["rebuild-wonline", 175],
+    ["rebuild-wonline", 174],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -4909,6 +4911,7 @@
     "rebuild-ptype": "b5fcdffe471fa61f809e99d791c32f60f47ce050f1e31cc1dcb24d2aa65c53b7",
     "rebuild-quarry": "7cbed7168a2862140a14ddd80832754f3bc233d765499ef3c03e2591d4e885ca",
     "rebuild-quat": "73189df90d8fb6d11aef9597243543cc672a8bacfa9db84b4b733e8ee898fb02",
+    "rebuild-queue": "e98cb759e770ac00241b5aca0f01ead7a89f1cf391145401302d9dd880729bc7",
     "rebuild-radbeam": "e3f20676a8f80b5354d14f01dce5c64a9bf8fd09e5513f78079920079a1b0008",
     "rebuild-radio": "7673b1405f9f9607b29a25fbda2daf7c50f9ef9492d9d28e9ac53c33cb89bde6",
     "rebuild-radsite": "4413f1edb4459e0ec842c701232ec1f93abe6382cb4e1f076bd01c871b1db5f6",
@@ -4937,7 +4940,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "95558c9b49b014e5083257b55649a204407fbdcf9f93fb91fa4f1bdc459229a3",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "f5785a0c4bbdf2b028ecd41cce15fce08cfc45c576ee5e66d11372500d5230a4",
+    "rebuild-sidebar": "04c79143b215428a2dc039468db01d88054d443450d05001573f2f47054fde7b",
     "rebuild-skirmish": "29d163fbf349042ed5b7d40b8792c2d6f0a74771aaaee4254c8489792cd96e9e",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "82282b477004657ae68cbc1edb0f40ee7106bfef319418115f8213176edb4f96",
@@ -5041,7 +5044,7 @@
     "rebuild-winstub": "f388be34b1fbb9d56fcbcd9fc9356e47797299826a1d5eb209cecd79b4965634",
     "rebuild-wolpersonainformation": "8e3c165164307d82045aaa782a515db303a8b0f838b152b3f2cc70ea7351d731",
     "rebuild-wolstart": "0a752754b7b7c00895ac869e3141221cbd24d77fd1daaccd6bf79dcc4d96d941",
-    "rebuild-wonline": "005fd3f4c2119b694c55ab024b0cc79fead3648b6c350b39eb8bb7e3eb1a6de0",
+    "rebuild-wonline": "83c2d06c3a6843c7cf4c428c3bb84acc85727a255fc2770d3b97ce48d5e4bca9",
     "rebuild-worlddom": "769143cb9ecd485907845bf4bedcd31414398c0fa8553d738380f08fa6273afb",
     "rebuild-writepcx": "bb502f4a93e2bc386cb02d8aa64d0831044fe5d9f1847cd64b81f2cf0809209f",
     "rebuild-wspipx": "aba10eb69e7ae7f3247dfb97de8eb305ecfd89ae6a3efe76f132eac38f0ad683",
