@@ -6673,7 +6673,7 @@ void MapGeneratorClass::Increase_Height_Of_ID(int id, char cell_height)
 /// <param name="head_x">The river head X, carried past the waterfall on success.</param>
 /// <param name="head_y">The river head Y, carried past the waterfall on success.</param>
 /// <returns>bool; Was the waterfall placed?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 4 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 2 bytes differ (FACING_S: right = base + Cell(patch.Width + 4, 0) keeps the sum in the offset's register in the original)
 bool MapGeneratorClass::Place_Waterfall(int region_id, Cell const & cell1, Cell const & cell2, int direction, bool & placed, double & head_x, double & head_y) // RA2: RA2's form (0x57FF20): the areas are rectangles; near miss, 2 bytes differ (the south case adds the base to the offset, the exe adds the offset to the base)
 {
 	placed = false; // RA2: RA2's form
