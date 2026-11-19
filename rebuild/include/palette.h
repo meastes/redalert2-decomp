@@ -83,3 +83,5 @@ struct SchemeListIterator : public HashIterator { // RA2: the walk over the pale
 };
 
 DynamicVectorClass<ColorScheme *> * __fastcall Generate_Palette(char const * name);
+
+int Palette_Scheme_Count(void); // RA2: 0x00603D50, how many palettes have a scheme list
