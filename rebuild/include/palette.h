@@ -81,3 +81,5 @@ struct SchemeListIterator : public HashIterator { // RA2: the walk over the pale
 	DynamicVectorClass<ColorScheme *> * Next(void); // RA2: 0x00603640
 	SchemeListIterator(void) { BucketIndex = 0; InBucketIndex = 0; OutOfBuckets = false; } // RA2: as above
 };
+
+DynamicVectorClass<ColorScheme *> * __fastcall Generate_Palette(char const * name);
