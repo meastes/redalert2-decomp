@@ -2403,7 +2403,6 @@ bool TActionClass::TAction_CLEAR_LOCAL(HouseClass * , ObjectClass * , TriggerCla
 /// The meteors are scattered about the waypoint in a mixture of sizes, and the player is
 /// warned that the storm has begun.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ (adopted text)
 bool TActionClass::TAction_METEOR_SHOWER(HouseClass * , ObjectClass * , TriggerClass * , Cell const & )
 {
 	static const int _scale = 70;
@@ -2430,7 +2429,6 @@ bool TActionClass::TAction_METEOR_SHOWER(HouseClass * , ObjectClass * , TriggerC
 	// RA2: no Speak(VOX_METEOR_STORM): the function ends after the loop (0x6B2210)
 	return(true);
 }
-#endif
 
 
 

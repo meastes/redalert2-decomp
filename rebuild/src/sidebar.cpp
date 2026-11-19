@@ -3390,7 +3390,6 @@ HRESULT SidebarClass::Save(IStream * stream)
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void SidebarClass::StripClass::Set_Flash(int id, int delay) // RA2: as above
 {
 	for (int index = 0; index < 75; index++) { // RA2: as above
@@ -3400,7 +3399,6 @@ void SidebarClass::StripClass::Set_Flash(int id, int delay) // RA2: as above
 		}
 	}
 }
-#endif
 /***********************************************************************************************
  * SidebarClass::Reload_Sidebar -- Loads appropriate sidebar shapes depending on house         *
  *                                                                                             *
