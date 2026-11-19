@@ -136797,7 +136797,16 @@
    "0074e3f0": "?Send_Public_Options@@YIXDPBD@Z",
    "0074e470": "?Resend_Pending_Requests@@YIXXZ",
    "0074dd00": "?Close_Readiness_Dialog@@YIXXZ",
-   "0074ef80": "?Connect_Player_Pairs@@YI_NXZ"
+   "0074ef80": "?Connect_Player_Pairs@@YI_NXZ",
+   "0074f300": "?Start_Game_Now@@YIXXZ",
+   "0073a8e0": "_$E160",
+   "0073a900": "_$E158",
+   "0073bfc0": "_$E376",
+   "0073bff0": "_$E374",
+   "0074fcb0": "?Find_Local_Address@@YI_NPAVIPXAddressClass@@@Z",
+   "00750330": "?Negotiate_Scenario_Transfer@@YIH_N@Z",
+   "00750d10": "?Receive_Host_Map_Preview@@YI_NXZ",
+   "00750f60": "?Poke_The_Host@@YIXXZ"
   },
   "source": "rebuild/src/wonline.cpp",
   "options": [
@@ -136811,7 +136820,7 @@
   "status": "catalogued",
   "range": [
    "0073a6f0",
-   "0074f300"
+   "00751120"
   ],
   "mischa85": "tibsun: functions compiled from src/wonline.cpp, without gaps; matched except ?Encode_Game_Options@@YIXPAD@Z and ?WOL_Wait_Callback@@YI_NXZ and ?Reset_WOL_Globals@@YIXXZ and ?Startup_Chat@@YIHPAUHINSTANCE__@@@Z and ?Handle_User_Leave@@YIXAAUUser@@@Z; one placed by the gap; ?Reset_WOL_Globals@@YIXXZ and ?WOL_Wait_Callback@@YI_NXZ placed where matched code calls them; ?Close_Wait_Window@@YIXI@Z not placed; ?Reset_Wait_Events@@YIXXZ not placed; ?Connect_To_Server@@YI_NPAUServer@@@Z not placed; ?Connect_To_Selected_Server@@YI_NXZ not placed; ?Recall_Stored_Login@@YI_NABVWstring@@@Z not placed; ?Find_Server_Suffix@@YIHABVWstring@@@Z not placed; ?Handle_Connection_Error@@YI_NXZ not placed; ?Pick_Lobby@@YIH_N@Z not placed; ?Leave_Current_Channel@@YI_NI_N@Z not placed; ?Request_Channel_Join@@YIHPAUChannel@@ABVWstring@@VWideWstring@@@Z not placed; ?Join_Selected_Lobby@@YIH_N@Z not placed; ?Save_Nickname@@YIHPBD0_NH@Z not placed; ?Server_Name_Without_Prefix@@YI?AVWstring@@PBUServer@@@Z not placed; ?Populate_Server_Choices@@YI_NPAUHWND__@@_N@Z not placed; ?Join_Game_Channel@@YI_NPBUChannel@@_N@Z not placed; ?Update_Channel_Player_Limit@@YIXXZ not placed; ?Player_Ping_Tooltip@@YIPAGPBG@Z not placed; ?Slot_From_Control_Id@@YIHH@Z not placed; ?Enforce_Tournament_Options@@YIXPAUHWND__@@@Z not placed; ?Leave_Channel_With_Message@@YIXPAUHWND__@@@Z not placed; ?Show_Wait_Window@@YIXIABVWideWstring@@_N@Z not placed; ?Wonline_Wait_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Wait_Window_Text@@YIXJ@Z not placed; ?User_List_To_Session_Players@@YIXPAUUser@@@Z not placed; ?Local_User_Is_Channel_Owner@@YI_NXZ not placed; ?User_Is_Channel_Owner@@YI_NABVWstring@@@Z not placed; ?Find_Owner_User@@YIPAUUser@@XZ not placed; ?Mark_Player_Checked@@YIXH@Z not placed; ?Open_Readiness_Dialog@@YIXXZ not placed; ?Player_Readiness_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z not placed; ?Set_Connection_Status@@YIXHH@Z not placed; ?Report_Connection_Errors@@YIXXZ not placed; ?Get_Port_Blitz_Port_Number@@YIGHHHH@Z not placed; ?Build_Connection_Pairs@@YIHPAY01H@Z not placed; ?Register_Connection_State@@YIXPBD0H@Z not placed; ?Store_Player_Port@@YIXPBDG@Z not placed; ?Send_User_Port@@YIXPBDG@Z not placed; ?Send_Public_Options@@YIXDPBD@Z not placed; ?Resend_Pending_Requests@@YIXXZ not placed; ?Queue_Peer_Timeout@@YIXH@Z not placed; ?Connect_Player_Pairs@@YI_NXZ not placed; ?Receive_Host_Map_Preview@@YI_NXZ not placed; ?Add_Test_Player_Ol_Cruddy@@YIXXZ not placed; ?Add_Test_Player_Potato@@YIXXZ not placed; ?Add_Test_Player_Potato_Too@@YIXXZ not placed",
   "main_options": [
@@ -138582,6 +138591,46 @@
     "symbol": "?Connect_Player_Pairs@@YI_NXZ",
     "main_symbol": "?Connect_Player_Pairs_0074ef80@@YI_NXZ",
     "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0074f300",
+    "body": 2468,
+    "padding": 12,
+    "symbol": "?Start_Game_Now@@YIXXZ",
+    "main_symbol": "?Start_Game_Now_0074f300@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "0074fcb0",
+    "body": 1664,
+    "padding": 0,
+    "symbol": "?Find_Local_Address@@YI_NPAVIPXAddressClass@@@Z",
+    "main_symbol": "?Find_Local_Address_0074fcb0@@YI_NPAVIPXAddressClass@@@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00750330",
+    "body": 2520,
+    "padding": 8,
+    "symbol": "?Negotiate_Scenario_Transfer@@YIH_N@Z",
+    "main_symbol": "?Sync_Scenario_With_Guests_00750330@@YIH_N@Z",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00750d10",
+    "body": 589,
+    "padding": 3,
+    "symbol": "?Receive_Host_Map_Preview@@YI_NXZ",
+    "main_symbol": "?Receive_Host_Map_Preview_00750d10@@YI_NXZ",
+    "main_source": "src/recovered/wonline.cpp"
+   },
+   {
+    "entry": "00750f60",
+    "body": 441,
+    "padding": 7,
+    "symbol": "?Poke_The_Host@@YIXXZ",
+    "main_symbol": "?Poke_The_Host_00750f60@@YIXXZ",
+    "main_source": "src/recovered/wonline.cpp"
    }
   ],
   "references": {
@@ -138682,7 +138731,48 @@
    "??_C@_0BP@LPAE@Connecting?5pair?5?$CFd?0?5?$CFs?5and?5?$CFs?6?$AA@": "007ff270",
    "??_C@_0CD@JMPN@Waiting?5for?5other?5guys?5to?5connec@": "007ff24c",
    "??_C@_0DE@KDBH@Connecting?5player?52?5is?5trying?5ag@": "007ff1e4",
-   "??_C@_0DE@KNDH@Connecting?5player?51?5is?5trying?5ag@": "007ff218"
+   "??_C@_0DE@KNDH@Connecting?5player?51?5is?5trying?5ag@": "007ff218",
+   "??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@": "007af984",
+   "??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@": "007af964",
+   "??_C@_0BA@HHDF@SnmpUtilMemFree?$AA@": "007ff644",
+   "??_C@_0BB@KFOL@SnmpUtilMemAlloc?$AA@": "007ff654",
+   "??_C@_0BC@DPCO@SnmpExtensionInit?$AA@": "007ff67c",
+   "??_C@_0BD@CGGI@SnmpExtensionQuery?$AA@": "007ff668",
+   "??_C@_0BI@FFLA@Chat?5server?5port?5is?5?$CFd?6?$AA@": "007ff760",
+   "??_C@_0BJ@BKOJ@Failed?5to?5init?5the?5?4dll?6?$AA@": "007ff60c",
+   "??_C@_0BK@JGME@Connection?5has?5same?5port?6?$AA@": "007ff530",
+   "??_C@_0BL@CDKF@Connection?5is?5ESTABLISHED?6?$AA@": "007ff514",
+   "??_C@_0BL@IOBH@About?5to?5load?5SNMPAPI?4DLL?6?$AA@": "007ff6b8",
+   "??_C@_0BM@DFPD@About?5to?5load?5INETMIB1?4DLL?6?$AA@": "007ff704",
+   "??_C@_0BM@KHOG@About?5to?5init?5INETMIB1?4DLL?6?$AA@": "007ff628",
+   "??_C@_0BM@LBLE@Failed?5to?5load?5SNMPAPI?4DLL?6?$AA@": "007ff690",
+   "??_C@_0BN@IHMM@Failed?5to?5load?5INETMIB1?4DLL?6?$AA@": "007ff6d4",
+   "??_C@_0BN@LKEK@Failed?5to?5parse?5server?5name?6?$AA@": "007ff468",
+   "??_C@_0BN@NNAM@Host?5address?5is?5?$CFd?4?$CFd?4?$CFd?4?$CFd?6?$AA@": "007ff720",
+   "??_C@_0CA@BPMM@Current?5chat?5server?5name?5is?5?$CFs?6?$AA@": "007ff778",
+   "??_C@_0CD@ELCM@SnmpExtensionQuery?5returned?5fals@": "007ff5e8",
+   "??_C@_0CI@FOCJ@Got?5?$CFd?5connections?5in?5list?0?5pars@": "007ff5c0",
+   "??_C@_0CJ@LIG@Using?5address?5?$CFs?5to?5talk?5to?5chat@": "007ff4bc",
+   "??_C@_0CK@BINF@Connection?5is?5not?5ESTABLISHED?5?9?5@": "007ff4e8",
+   "??_C@_0DD@HHJJ@Failed?5to?5get?5proc?5addresses?5for@": "007ff488",
+   "??_C@_0DF@OPDO@Found?5connection?5with?5same?5remot@": "007ff588",
+   "??_C@_0DH@ENNC@Finding?5local?5address?5used?5to?5ta@": "007ff798",
+   "??_C@_0DL@LGNF@Connection?5has?5different?5port?4?5P@": "007ff54c",
+   "??_C@_0M@IHPI@snmpapi?4dll?$AA@": "007ff6ac",
+   "??_C@_0N@EAJE@inetmib1?4dll?$AA@": "007ff6f4",
+   "??_C@_0CM@JKNI@Received?5NET_PREVIEW_MODE?5packet@": "007ff8d8",
+   "??_C@_0BA@NDPK@Start_Game_Now?6?$AA@": "007ff3e8",
+   "??_C@_0BB@COFD@setting?5EV_EXIT?6?$AA@": "007ff38c",
+   "??_C@_0BF@EKBM@FrameSendRate?5is?5?$CFd?6?$AA@": "007ff2fc",
+   "??_C@_0BG@LNOM@setting?5EV_STARTGAME?6?$AA@": "007ff2b8",
+   "??_C@_0BH@KIJM@PrecalcMaxAhead?5is?5?$CFd?6?$AA@": "007ff334",
+   "??_C@_0BP@JDCP@PrecalcDesiredFrameRate?5is?5?$CFd?6?$AA@": "007ff314",
+   "??_C@_0CD@PDCM@Failed?5to?5verify?5connection?5path@": "007ff3c4",
+   "??_C@_0CE@DIKE@Negotiate_Scenario_Transfer?5fail@": "007ff3a0",
+   "??_C@_0CF@CGGO@Request?5channel?5leave?5in?5game?5st@": "007ff290",
+   "??_C@_0CL@DPOK@Ping?5times?5not?5available?5?9?5Using@": "007ff2d0",
+   "??_C@_0DN@FGEB@Request?5channel?5leave?5in?5game?5st@": "007ff34c",
+   "?get@?$ArrayList@UUser@@@@QBEDAAUUser@@H@Z": "00766020"
   },
   "holder": "codex2",
   "partial_ok": true,

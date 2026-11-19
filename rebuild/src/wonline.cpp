@@ -39,6 +39,7 @@
 #include "language\language.h"
 #include "mapgen.h"
 #include "netshare.h"
+#include "ownertalk.h"
 #include "ownrdraw.h"
 #include "playerprofile.h"
 #include "progress.h"
@@ -6141,8 +6142,10 @@ bool User_Is_Channel_Owner(Wstring const & name) // RA2: 0x0074D9E0, not in TibS
 	if (owner == NULL) { // RA2: as above
 		return(false); // RA2: as above
 	}
-	bool same = stricmp((char *)owner->name, name.text()) == 0; // RA2: as above
-	return(same); // RA2: a bool variable gives the executable's sete
+	if (stricmp((char *)owner->name, name.text()) == 0) {
+		return(true);
+	}
+	return(false);
 }
 
 User * Find_Owner_User(void) // RA2: 0x0074DA60, not in TibSun: the user of the channel with the owner flag (1), a copy kept in a global; NULL when there is none
@@ -6544,3 +6547,706 @@ bool Connect_Player_Pairs(void) // RA2: 0x0074EF80, not in TibSun: makes the con
 	}
 	return(true); // RA2: as above
 }
+
+#include "sendfile.h"
+#include "wspudp.h"
+#include <snmp.h>
+
+int __fastcall Negotiate_Scenario_Transfer(bool connected); // RA2: 0x00750330, defined below
+
+void Start_Game_Now(void) // RA2: 0x0074F300, its own debug text names it: once every player is ready, makes the connections of the pairs, has the guests take the host's scenario, sets the timing from the pings and the game speed, and starts the game
+{
+	DebugString("Start_Game_Now\n"); // RA2: as above
+	g_StartGameRunning = true; // RA2: as above
+	PacketTransport->Discard_In_Buffers(); // RA2: as above
+	PacketTransport->Discard_Out_Buffers(); // RA2: as above
+	memset(g_ConnectionStatus, 0xff, sizeof(g_ConnectionStatus)); // RA2: as above
+	HWND dialog = WS_Create_Dialog(ProgramInstance, 300, MainWindow, (DLGPROC)Player_Readiness_Dialog_Proc, 0); // RA2: the readiness dialog (0x12C)
+	if (dialog) { // RA2: as above
+		Show_Dialog(dialog, 300); // RA2: as above
+	}
+	for (int n = 0; n < 100; ++n) { // RA2: as above
+		Call_Back(); // RA2: as above
+	}
+	Ipx.Discard_Old_Global_Packets(300); // RA2: as above
+	bool connected = Connect_Player_Pairs(); // RA2: as above
+	if (!connected) { // RA2: as above
+		g_SuspendChatPump = 0; // RA2: as above
+		if (!Local_User_Is_Channel_Owner()) { // RA2: as above
+			DebugString("Failed to verify connection paths\n"); // RA2: as above
+		}
+	}
+	int transfer = Negotiate_Scenario_Transfer(connected); // RA2: as above
+	if (transfer) { // RA2: as above
+		DebugString("Negotiate_Scenario_Transfer failed\n"); // RA2: as above
+		if (transfer == 2) { // RA2: as above
+			ODMessageBox(StringTable::LoadString("TXT_SCENARIOS_DO_NOT_MATCH", NULL, "D:\\Ra2\\wonline.cpp", 0x474B), MB_OK, Wait_Callback_Thunk, false); // RA2: as above
+		}
+		HWND wait = WS_Find_Dialog(300); // RA2: as above
+		if (wait) { // RA2: as above
+			WS_Destroy_Dialog(wait, 0); // RA2: as above
+		}
+		WolOptionsLocked = 0; // RA2: as above
+		if (Is_Tournament_Session()) { // RA2: as above
+			Set_Match_State(11, -1, 0); // RA2: as above
+		}
+		g_GameStartRequested = false; // RA2: as above
+		Report_Connection_Errors(); // RA2: as above
+		Start_Network_Session(); // RA2: as above
+		g_StartGameReceived = false; // RA2: as above
+		g_StartGameRunning = false; // RA2: as above
+		if (transfer != 2) { // RA2: as above
+			return; // RA2: as above
+		}
+		g_PlayingNetGame = true; // RA2: as above
+		DebugString("setting EV_EXIT\n"); // RA2: as above
+		SetEvent(g_WaitEventHandles[EV_EXIT]); // RA2: as above
+		DebugString("Request channel leave in game start after scenario mismatch\n"); // RA2: as above
+		g_pChat->RequestChannelLeave(); // RA2: as above
+		return; // RA2: as above
+	}
+	for (int i = 0; i < Session.Players.Count(); ++i) { // RA2: a player with no port takes the listen port
+		if (!Session.PlayerPorts[i]) { // RA2: as above
+			Session.PlayerPorts[i] = (unsigned short)UDPInterfaceClass::UDPListenPort; // RA2: as above
+		}
+	}
+	User * owner = Find_Owner_User(); // RA2: the packet router listens on the owner's port
+	if (owner) { // RA2: as above
+		for (int j = 0; j < Session.Players.Count(); ++j) { // RA2: as above
+			if (!stricmp(Wide_To_Narrow(Session.Players[j]->Name), (char *)owner->name)) { // RA2: as above
+				Session.PacketRouterPort = Session.PlayerPorts[j]; // RA2: as above
+				break; // RA2: as above
+			}
+		}
+	}
+	HWND wait = WS_Find_Dialog(300); // RA2: as above
+	if (wait) { // RA2: as above
+		WS_Destroy_Dialog(wait, 0); // RA2: as above
+	}
+	if (Session.Type != GAME_INTERNET || Online_Session_State != 2) { // RA2: as above
+		Session.House = 0; // RA2: as above
+	}
+	Session.FrameSendRate = 5; // RA2: as above
+	switch (Session.Options.GameSpeed) { // RA2: the game speed sets how far ahead and how fast
+	case 0: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 60; Session.FrameSendRate = 10; break; // RA2: as above
+	case 1: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 45; Session.FrameSendRate = 10; break; // RA2: as above
+	case 2: Session.MaxAhead = 30; Session.PrecalcDesiredFrameRate = 30; break; // RA2: as above
+	case 3: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 20; break; // RA2: as above
+	case 4: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 15; break; // RA2: as above
+	case 5: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 12; break; // RA2: as above
+	default: Session.MaxAhead = 10; Session.PrecalcDesiredFrameRate = 10; break; // RA2: as above
+	}
+	if (Session.UseRouter) { // RA2: as above
+		Session.MaxAhead += 20; // RA2: as above
+	}
+	Session.PrecalcMaxAhead = 0; // RA2: as above
+	owner = Find_Owner_User(); // RA2: as above
+	if (owner == NULL || stricmp((char *)owner->name, g_NickName.text())) { // RA2: only the owner sets the frame rate
+		Session.PrecalcDesiredFrameRate = 0; // RA2: as above
+	}
+	int worst_ping = 0; // RA2: as above
+	for (int p = 0; p < 8; ++p) { // RA2: as above
+		if (PlayerPings[p] > worst_ping) { // RA2: as above
+			worst_ping = PlayerPings[p]; // RA2: as above
+		}
+	}
+	if (Session.UseRouter) { // RA2: as above
+		worst_ping *= 2; // RA2: as above
+	}
+	Session.LatencyFudge = 1; // RA2: as above
+	if (worst_ping != 0 && worst_ping != 1000) { // RA2: as above
+		DebugString("Max ping is %d ms\n", worst_ping); // RA2: as above
+		if (worst_ping > 1000) { // RA2: as above
+			Session.LatencyFudge = 2; // RA2: as above
+		} else if (worst_ping < 600) { // RA2: as above
+			Session.LatencyFudge = 1; // RA2: as above
+		}
+		int timing = 60 * worst_ping / 1000; // RA2: as above
+		timing += 120 * timing / 100; // RA2: as above
+		Ipx.Set_Timing(timing, (unsigned long)-1, timing * 8, true); // RA2: as above
+		owner = Find_Owner_User(); // RA2: as above
+		if (owner && !stricmp((char *)owner->name, g_NickName.text())) { // RA2: as above
+			switch (Session.LatencyFudge) { // RA2: as above
+			case 0: case 1: Session.PrecalcMaxAhead = Session.MaxAhead; break; // RA2: as above
+			case 2: Session.PrecalcMaxAhead = Session.MaxAhead + (Session.MaxAhead >> 1); break; // RA2: as above
+			case 3: Session.PrecalcMaxAhead = Session.MaxAhead * 2; break; // RA2: as above
+			}
+			Session.PrecalcMaxAhead = ((unsigned int)Session.PrecalcMaxAhead / 10) * 10; // RA2: as above
+		}
+	} else {
+		DebugString("Ping times not available - Using defaults\n"); // RA2: as above
+		Session.PrecalcMaxAhead = (Session.MaxAhead / 10) * 10; // RA2: as above
+		if ((unsigned int)Session.PrecalcMaxAhead <= 10) { // RA2: as above
+			Session.PrecalcMaxAhead = 10; // RA2: as above
+		}
+	}
+	DebugString("PrecalcMaxAhead is %d\n", Session.PrecalcMaxAhead); // RA2: as above
+	DebugString("PrecalcDesiredFrameRate is %d\n", Session.PrecalcDesiredFrameRate); // RA2: as above
+	DebugString("LatencyFudge is %d\n", Session.LatencyFudge); // RA2: as above
+	DebugString("FrameSendRate is %d\n", Session.FrameSendRate); // RA2: as above
+	Session.MaxMaxAhead = Session.MaxAhead; // RA2: as above
+	memset(Session.ConnectionStats, 0, sizeof(Session.ConnectionStats)); // RA2: as above
+	Options.GameSpeed = Session.Options.GameSpeed; // RA2: as above
+	UDPInterfaceClass::UDPListenPort = 1234; // RA2: the ports go back to their defaults
+	AlternateSendPort = 1235; // RA2: as above
+	AlternateListenPort = 1236; // RA2: as above
+	LoopbackPort = 1237; // RA2: as above
+	Frame = 0; // RA2: as above
+	if (Session.UseRouter) { // RA2: as above
+		OwnerTalk.Wait_For_Router_Shutdown(2000, true); // RA2: as above
+	}
+	Squad1Names[0] = 0; // RA2: as above
+	Squad2Names[0] = 0; // RA2: as above
+	if (Session.Type == GAME_INTERNET) { // RA2: as above
+		bool squads = Is_Current_Channel_Flag_8(); // RA2: a squad game: the names of the two squads
+		if (squads) { // RA2: as above
+			User * user = NULL; // RA2: as above
+			int first_squad = 0; // RA2: as above
+			int second_squad = 0; // RA2: as above
+			int i = 0; // RA2: as above
+			if (g_UserList.length() <= 0) goto squads_done; // RA2: as above
+squad_next:
+			{
+				g_UserList.getPointer(&user, i); // RA2: as above
+				if (first_squad == 0 || first_squad == (int)user->squadID) { // RA2: as above
+					strcat(Squad1Names, (char *)user->name); // RA2: as above
+					strcat(Squad1Names, ","); // RA2: as above
+					first_squad = user->squadID; // RA2: as above
+				} else if (second_squad == 0 || second_squad == (int)user->squadID) { // RA2: as above
+					strcat(Squad2Names, (char *)user->name); // RA2: as above
+					strcat(Squad2Names, ","); // RA2: as above
+					second_squad = user->squadID; // RA2: as above
+				}
+			}
+			++i;
+			if (i < g_UserList.length()) goto squad_next;
+squads_done:;
+		}
+		if (Online_Session_State == 2) { // RA2: a tournament game: the two sides
+			User * user = NULL; // RA2: as above
+			for (int i = 0; i < g_UserList.length(); ++i) { // RA2: as above
+				g_UserList.getPointer(&user, i); // RA2: as above
+				if (g_UserInfo[i].house == 0) { // RA2: as above
+					strcat(Squad1Names, (char *)user->name); // RA2: as above
+					strcat(Squad1Names, ","); // RA2: as above
+				} else {
+					strcat(Squad2Names, (char *)user->name); // RA2: as above
+					strcat(Squad2Names, ","); // RA2: as above
+				}
+			}
+		}
+	}
+	DebugString("setting EV_STARTGAME\n"); // RA2: as above
+	SetEvent(g_WaitEventHandles[EV_STARTGAME]); // RA2: as above
+	if (Is_Tournament_Session()) { // RA2: as above
+		Set_Match_State(11, -1, 0); // RA2: as above
+	}
+	g_PlayingNetGame = true; // RA2: as above
+	DebugString("Request channel leave in game start\n"); // RA2: as above
+	g_pChat->RequestChannelLeave(); // RA2: as above
+	PregameSetup(); // RA2: as above
+	g_StartGameReceived = false; // RA2: as above
+	g_StartGameRunning = false; // RA2: as above
+}
+
+/*
+**	RA2: the record of one TCP connection read from the MIB-II connection table
+**	(text after ra2-decomp's twin, Yuri's Revenge 0x00795650).
+*/
+struct tConnInfoStruct {
+	unsigned int State;
+	unsigned long LocalIP;
+	unsigned short LocalPort;
+	unsigned long RemoteIP;
+	unsigned short RemotePort;
+};
+
+BOOL (__stdcall * SnmpExtensionInitPtr)(DWORD uptime, HANDLE * trap_event, AsnObjectIdentifier * first_region); // RA2: 0x00B2A754
+BOOL (__stdcall * SnmpExtensionQueryPtr)(BYTE pdu_type, SnmpVarBindList * bind_list, AsnInteger32 * error_status, AsnInteger32 * error_index); // RA2: 0x00B294B0
+LPVOID (__stdcall * SnmpUtilMemAllocPtr)(DWORD bytes); // RA2: 0x00B2A718
+VOID (__stdcall * SnmpUtilMemFreePtr)(LPVOID mem); // RA2: 0x00B2A8DC
+
+bool __fastcall Find_Local_Address(IPXAddressClass * address) // RA2: 0x0074FCB0, its debug text says "Finding local address used to talk to the chat server": reads the TCP connection table through INETMIB1.DLL and takes the local end of the established connection to the chat server; text after ra2-decomp's twin (Yuri's Revenge 0x00795650)
+{
+	enum {
+		ESTABLISHED = 5
+	};
+
+	enum {
+		tcpConnState = 1,
+		tcpConnLocalAddress,
+		tcpConnLocalPort,
+		tcpConnRemAddress,
+		tcpConnRemPort
+	};
+
+	char server_name[128];
+	unsigned char server_address[4];
+	unsigned char remote_address[4];
+	HANDLE trap_handle;
+	AsnObjectIdentifier first_supported_region;
+	DynamicVectorClass<tConnInfoStruct *> connection_list;
+	int last_field;
+	int index;
+	AsnInteger error_status;
+	AsnInteger error_index;
+	int conn_entry_type_index;
+	int conn_entry_type;
+	bool found;
+	unsigned int server_port = 0;
+	NetNumType net;
+	NetNodeType node;
+
+	if (g_CurrentServerIndex < 1 || g_CurrentServerIndex >= g_Servers.length()) {
+		return(false);
+	}
+
+	DebugString("Finding local address used to talk to the chat server\n");
+
+	Server * server = NULL;
+	g_Servers.getPointer(&server, g_CurrentServerIndex);
+	memset(server_name, 0, sizeof(server_name));
+	strncpy(server_name, (char *)server->conndata + 4, sizeof(server_name));
+
+	char * semi_colon_ptr = strchr(server_name, ';');
+	if (semi_colon_ptr) {
+		*semi_colon_ptr = 0;
+		sscanf(semi_colon_ptr + 1, "%d", &server_port);
+	} else {
+		DebugString("Failed to parse server name\n");
+		return(false);
+	}
+	DebugString("Current chat server name is %s\n", server_name);
+	DebugString("Chat server port is %d\n", server_port);
+
+	DebugString("About to call gethostbyname\n");
+	hostent * host_info = gethostbyname(server_name);
+
+	if (!host_info) {
+		DebugString("gethostbyname failed! Error code %d\n", WSAGetLastError());
+		return(false);
+	}
+
+	memcpy(server_address, &host_info->h_addr_list[0][0], 4);
+	unsigned long temp = *((unsigned long *)(&server_address[0]));
+	temp = ntohl(temp);
+	*((unsigned long *)(&server_address[0])) = temp;
+
+	DebugString("Host address is %d.%d.%d.%d\n", server_address[3], server_address[2], server_address[1], server_address[0]);
+
+	DebugString("About to load INETMIB1.DLL\n");
+
+	HINSTANCE mib_ii_dll = LoadLibraryA("inetmib1.dll");
+	if (mib_ii_dll == NULL) {
+		DebugString("Failed to load INETMIB1.DLL\n");
+		return(false);
+	}
+
+	DebugString("About to load SNMPAPI.DLL\n");
+
+	HINSTANCE snmpapi_dll = LoadLibraryA("snmpapi.dll");
+	if (snmpapi_dll == NULL) {
+		DebugString("Failed to load SNMPAPI.DLL\n");
+		FreeLibrary(mib_ii_dll);
+		return(false);
+	}
+
+	SnmpExtensionInitPtr = (BOOL (__stdcall *)(DWORD, HANDLE *, AsnObjectIdentifier *))GetProcAddress(mib_ii_dll, "SnmpExtensionInit");
+	SnmpExtensionQueryPtr = (BOOL (__stdcall *)(BYTE, SnmpVarBindList *, AsnInteger32 *, AsnInteger32 *))GetProcAddress(mib_ii_dll, "SnmpExtensionQuery");
+	SnmpUtilMemAllocPtr = (LPVOID (__stdcall *)(DWORD))GetProcAddress(snmpapi_dll, "SnmpUtilMemAlloc");
+	SnmpUtilMemFreePtr = (VOID (__stdcall *)(LPVOID))GetProcAddress(snmpapi_dll, "SnmpUtilMemFree");
+	if (SnmpExtensionInitPtr == NULL || SnmpExtensionQueryPtr == NULL || SnmpUtilMemAllocPtr == NULL || SnmpUtilMemFreePtr == NULL) {
+		DebugString("Failed to get proc addresses for linked functions\n");
+		FreeLibrary(snmpapi_dll);
+		FreeLibrary(mib_ii_dll);
+		return(false);
+	}
+
+	SnmpVarBindList * bind_list_ptr = (SnmpVarBindList *)SnmpUtilMemAllocPtr(sizeof(SnmpVarBindList));
+	SnmpVarBind * bind_ptr = (SnmpVarBind *)SnmpUtilMemAllocPtr(sizeof(SnmpVarBind));
+
+	DebugString("About to init INETMIB1.DLL\n");
+	int ok = SnmpExtensionInitPtr(GetTickCount(), &trap_handle, &first_supported_region);
+
+	if (!ok) {
+		DebugString("Failed to init the .dll\n");
+		SnmpUtilMemFreePtr(bind_list_ptr);
+		SnmpUtilMemFreePtr(bind_ptr);
+		FreeLibrary(snmpapi_dll);
+		FreeLibrary(mib_ii_dll);
+		return(false);
+	}
+
+	unsigned int mib_ii_name[] = {1,3,6,1,2,1,6,13,1,1};
+	unsigned int * mib_ii_name_ptr = (unsigned int *)SnmpUtilMemAllocPtr(sizeof(mib_ii_name));
+	memcpy(mib_ii_name_ptr, mib_ii_name, sizeof(mib_ii_name));
+
+	conn_entry_type_index = ARRAY_SIZE(mib_ii_name) - 1;
+
+	bind_ptr->name.idLength = ARRAY_SIZE(mib_ii_name);
+	bind_ptr->name.ids = mib_ii_name;
+	bind_list_ptr->list = bind_ptr;
+	bind_list_ptr->len = 1;
+
+	last_field = 1;
+	index = 0;
+
+	while (true) {
+
+		if (!SnmpExtensionQueryPtr(SNMP_PDU_GETNEXT, bind_list_ptr, &error_status, &error_index)) {
+			DebugString("SnmpExtensionQuery returned false\n");
+			SnmpUtilMemFreePtr(bind_list_ptr);
+			SnmpUtilMemFreePtr(bind_ptr);
+			FreeLibrary(snmpapi_dll);
+			FreeLibrary(mib_ii_dll);
+			return(false);
+		}
+
+		if (bind_ptr->name.idLength < ARRAY_SIZE(mib_ii_name)) {
+			break;
+		}
+
+		conn_entry_type = bind_ptr->name.ids[conn_entry_type_index];
+
+		if (last_field != conn_entry_type) {
+			index = 0;
+			last_field = conn_entry_type;
+		}
+
+		switch (conn_entry_type) {
+
+			case tcpConnState:
+			{
+				tConnInfoStruct * new_conn = new tConnInfoStruct;
+				new_conn->State = bind_ptr->value.asnValue.number;
+				connection_list.Add(new_conn);
+				break;
+			}
+
+			case tcpConnLocalAddress:
+				connection_list[index]->LocalIP = *((unsigned long *)bind_ptr->value.asnValue.address.stream);
+				index++;
+				break;
+
+			case tcpConnLocalPort:
+				connection_list[index]->LocalPort = (unsigned short)bind_ptr->value.asnValue.number;
+				index++;
+				break;
+
+			case tcpConnRemAddress:
+				connection_list[index]->RemoteIP = *((unsigned long *)bind_ptr->value.asnValue.address.stream);
+				index++;
+				break;
+
+			case tcpConnRemPort:
+				connection_list[index]->RemotePort = (unsigned short)bind_ptr->value.asnValue.number;
+				index++;
+				break;
+		}
+	}
+
+	SnmpUtilMemFreePtr(bind_list_ptr);
+	SnmpUtilMemFreePtr(bind_ptr);
+	SnmpUtilMemFreePtr(mib_ii_name_ptr);
+
+	DebugString("Got %d connections in list, parsing...\n", connection_list.Count());
+
+	found = false;
+	while (connection_list.Count()) {
+		tConnInfoStruct * connection = connection_list[0];
+
+		temp = ntohl(connection->RemoteIP);
+		memcpy(remote_address, (unsigned char *)&temp, 4);
+
+		if (!found && memcmp(remote_address, server_address, 4) == 0) {
+			DebugString("Found connection with same remote address as server\n");
+
+			if (server_port == 0 || server_port == (unsigned int)connection->RemotePort) {
+
+				DebugString("Connection has same port\n");
+				if (connection->State == ESTABLISHED) {
+					DebugString("Connection is ESTABLISHED\n");
+					memcpy(node, &connection->LocalIP, 4);
+					address->Set_Address(net, node, connection->LocalPort);
+					found = true;
+				} else {
+					DebugString("Connection is not ESTABLISHED - skipping\n");
+				}
+			} else {
+				DebugString("Connection has different port. Port is %d, looking for %d\n", connection->RemotePort, server_port);
+			}
+		}
+
+		delete connection_list[0];
+		connection_list.Delete_Index(0);
+	}
+
+	if (found) {
+		DebugString("Using address %s to talk to chat server\n", address->As_String(NULL));
+	}
+
+	FreeLibrary(snmpapi_dll);
+	FreeLibrary(mib_ii_dll);
+
+	return(found);
+}
+
+#ifdef RA2_NON_MATCHING // not exact: 32 bytes differ, 2 real diff lines (main's text): in the host's answer loop the two Session.Players[i] loads address [esi + eax + 4] where this build gives [eax + esi + 4]
+int __fastcall Negotiate_Scenario_Transfer(bool connected) // RA2: 0x00750330, its caller's debug text "Negotiate_Scenario_Transfer failed" names it (wonline.h's Sync_Scenario_With_Guests): the host waits for each guest's answer (ready, wants the scenario, don't go, has none), sends the scenario to those that asked and then GO or DONT_GO; a guest checks its copy of the scenario, answers the host, takes the file and waits for GO; 0 to go on, 1 when the start is called off, 2 when the scenarios do not match
+{
+	GlobalPacketType packet; // RA2: as above
+	bool dont_go = !connected; // RA2: as above
+	bool no_scenario = false; // RA2: as above
+	int result = 0; // RA2: as above
+	Ipx.Clear_Global_Routed(); // RA2: as above
+	Ipx.Set_Timing(50, (unsigned long)-1, 5000, true); // RA2: as above
+	User * owner; // RA2: as above
+	if (Local_User_Is_Channel_Owner()) { // RA2: the host
+		memset(&packet, 0, sizeof(packet)); // RA2: as above
+		int responses[MAX_PLAYERS]; // RA2: as above
+		memset(responses, 0, sizeof(responses)); // RA2: as above
+		int num_responses = 0; // RA2: as above
+		bool send_scenario = false; // RA2: as above
+		DebugString("About to wait for 'GO' response.\n"); // RA2: as above
+		CDTimerClass<SystemTimerClass> response_timer; // RA2: as above
+		response_timer = 900; // RA2: as above
+		if (dont_go) { // RA2: as above
+			response_timer = 300; // RA2: as above
+		}
+		do {
+			Call_Back(); // RA2: as above
+			if (Ipx.Get_Global_Message(&Session.GPacket, &Session.GPacketlen, &Session.GAddress, &Session.GProductID) && Session.GProductID == IPXGlobalConnClass::COMMAND_AND_CONQUER3) { // RA2: as above
+				DebugString("Packet is RA2 packet\n"); // RA2: as above
+				for (int i = 1; i < Session.Players.Count(); ++i) { // RA2: as above
+					if (Session.Players[i]->Address.Is_Same_Node(Session.GAddress) && !stricmp(Wide_To_Narrow(Session.Players[i]->Name), Session.GPacket.Name) && !responses[i]) { // RA2: as above
+						if (Session.GPacket.Command == NET_REQ_SCENARIO) { // RA2: as above
+							DebugString("Packet type is NET_REQ_SCENARIO\n"); // RA2: as above
+							responses[i] = Session.GPacket.Command; // RA2: as above
+							send_scenario = true; // RA2: as above
+							++num_responses; // RA2: as above
+						}
+						if (Session.GPacket.Command == NET_READY_TO_GO) { // RA2: as above
+							DebugString("Packet type is NET_READY_TO_GO\n"); // RA2: as above
+							responses[i] = Session.GPacket.Command; // RA2: as above
+							++num_responses; // RA2: as above
+						}
+						if (Session.GPacket.Command == 42) { // RA2: NET_DONT_GO
+							DebugString("Packet type is NET_DONT_GO\n"); // RA2: as above
+							responses[i] = Session.GPacket.Command; // RA2: as above
+							++num_responses; // RA2: as above
+							dont_go = true; // RA2: as above
+							Set_Connection_Status(i, 0); // RA2: expanded here
+						}
+						if (Session.GPacket.Command == NET_NO_SCENARIO) { // RA2: as above
+							DebugString("Packet type is NET_NO_SCENARIO\n"); // RA2: as above
+							responses[i] = Session.GPacket.Command; // RA2: as above
+							result = 2; // RA2: as above
+							dont_go = true; // RA2: as above
+							no_scenario = true; // RA2: as above
+							++num_responses; // RA2: as above
+						}
+					}
+				}
+			}
+		} while (num_responses < Session.Players.Count() - 1 && response_timer); // RA2: as above
+		if (no_scenario) { // RA2: as above
+			result = 2; // RA2: as above
+		}
+		if (!dont_go && !no_scenario && send_scenario && num_responses == Session.Players.Count() - 1) { // RA2: the scenario goes to the guests that asked
+			while (WS_Destroy_Dialog(0, 0) == 1) { // RA2: as above
+			}
+			memset(Session.ScenarioRequests, 0, sizeof(Session.ScenarioRequests)); // RA2: as above
+			Session.RequestCount = 0; // RA2: as above
+			for (int j = 1; j < Session.Players.Count(); ++j) { // RA2: as above
+				if (responses[j] == NET_REQ_SCENARIO) { // RA2: as above
+					Session.ScenarioRequests[Session.RequestCount++] = (char)j; // RA2: as above
+				}
+			}
+			if (!Send_Remote_File(Scen->ScenarioName, GAME_INTERNET, false, true)) { // RA2: as above
+				result = 2; // RA2: as above
+				dont_go = false; // RA2: as above
+			}
+		}
+		memset(&packet, 0, sizeof(packet)); // RA2: as above
+		if (!dont_go && num_responses == Session.Players.Count() - 1 && !no_scenario) { // RA2: as above
+			packet.Command = NET_GO; // RA2: as above
+		} else {
+			packet.Command = (NetCommandType)42; // RA2: NET_DONT_GO
+			dont_go = true; // RA2: as above
+			if (!result) { // RA2: as above
+				result = 1; // RA2: as above
+			}
+		}
+		OwnerDraw::WideToCharString(packet.Name, Session.Players[0]->Name, -1); // RA2: as above
+		for (int k = 1; k < Session.Players.Count(); ++k) { // RA2: as above
+			CDTimerClass<SystemTimerClass> timer(600); // RA2: as above
+			if (dont_go) { // RA2: as above
+				timer = CDTimerClass<SystemTimerClass>(300); // RA2: as above
+			}
+			do {
+				Call_Back(); // RA2: as above
+			} while (!Ipx.Send_Global_Message_To_Name(&packet, 0x2F, 1, Session.Players[k]->Name) && timer); // RA2: as above
+		}
+	} else { // RA2: a guest
+		if (Find_Local_Scenario(Session.ScenarioFileName, Session.ScenarioFileLength, Session.ScenarioDigest, Session.ScenarioIsOfficial, true)) { // RA2: as above
+			memset(&packet, 0, sizeof(packet)); // RA2: as above
+			packet.Command = NET_READY_TO_GO; // RA2: as above
+			if (dont_go) { // RA2: as above
+				packet.Command = (NetCommandType)42; // RA2: as above
+			}
+			OwnerDraw::WideToCharString(packet.Name, Session.Players[0]->Name, -1); // RA2: as above
+			owner = Find_Owner_User(); // RA2: expanded here
+			if (owner) { // RA2: as above
+				Ipx.Send_Global_Message_To_Name(&packet, 0x2F, 1, Narrow_To_Wide((char *)owner->name)); // RA2: as above
+			}
+			CDTimerClass<SystemTimerClass> timer; // RA2: as above
+			timer = 1200; // RA2: as above
+			if (dont_go) { // RA2: as above
+				timer = 300; // RA2: as above
+			}
+			while (Ipx.Global_Num_Send() > 0 && timer) { // RA2: as above
+				Call_Back(); // RA2: as above
+			}
+		} else {
+			if ((Online_Session_State != 2 && Online_Session_State == 1) || (Session.ScenarioIsOfficial && !Session.Is_Random_Map())) { // RA2: as above
+				memset(&packet, 0, sizeof(packet)); // RA2: as above
+				packet.Command = NET_NO_SCENARIO; // RA2: as above
+				owner = Find_Owner_User(); // RA2: expanded here
+				if (owner) { // RA2: as above
+					Ipx.Send_Global_Message_To_Name(&packet, 0x2F, 1, Narrow_To_Wide((char *)owner->name)); // RA2: as above
+				}
+				DebugString("Sent NET_NO_SCENARIO\n"); // RA2: as above
+				CDTimerClass<SystemTimerClass> timer; // RA2: as above
+				timer = 1200; // RA2: as above
+				while (Ipx.Global_Num_Send() > 0 && timer) { // RA2: as above
+					Call_Back(); // RA2: as above
+				}
+				result = 2; // RA2: as above
+				dont_go = true; // RA2: as above
+			} else {
+				while (WS_Destroy_Dialog(0, 0) == 1) { // RA2: as above
+				}
+				if (!Get_File_From_Host(Session.ScenarioFileName, GAME_INTERNET, true)) { // RA2: as above
+					result = 2; // RA2: as above
+					dont_go = true; // RA2: as above
+				}
+			}
+		}
+		strcpy(Scen->ScenarioName, Session.ScenarioFileName); // RA2: as above
+		DebugString("About to wait for 'GO' from host.\n"); // RA2: as above
+		CDTimerClass<SystemTimerClass> response_timer; // RA2: as above
+		response_timer = 1200; // RA2: as above
+		if (dont_go) { // RA2: as above
+			response_timer = 300; // RA2: as above
+		}
+		do {
+			Call_Back(); // RA2: as above
+			if (Ipx.Get_Global_Message(&Session.GPacket, &Session.GPacketlen, &Session.GAddress, &Session.GProductID) && Session.GProductID == IPXGlobalConnClass::COMMAND_AND_CONQUER3) { // RA2: as above
+				DebugString("Packet is RA2 packet\n"); // RA2: as above
+				owner = Find_Owner_User(); // RA2: expanded here
+				if (owner && !stricmp(Session.GPacket.Name, (char *)owner->name)) { // RA2: as above
+					if (Session.GPacket.Command == NET_GO) { // RA2: as above
+						DebugString("Got NET_GO from host\n"); // RA2: as above
+						goto done; // RA2: as above
+					}
+					if (Session.GPacket.Command == 42) { // RA2: as above
+						DebugString("Got NET_DONT_GO from host\n"); // RA2: as above
+						dont_go = true; // RA2: as above
+						for (int j = 0; j < Session.Players.Count(); ++j) { // RA2: as above
+							if (!stricmp(Wide_To_Narrow(Session.Players[j]->Name), (char *)g_OwnerUser.name)) { // RA2: as above
+								Set_Connection_Status(j, 3); // RA2: expanded here
+								break; // RA2: as above
+							}
+						}
+						break; // RA2: as above
+					}
+				}
+			}
+		} while (response_timer); // RA2: as above
+		if (!response_timer) { // RA2: as above
+			dont_go = true; // RA2: as above
+		}
+	}
+done:
+	Ipx.Set_Timing(Ipx.Global_Response_Time() + 2, (unsigned long)-1, MAX(120U, Ipx.Global_Response_Time() * 8), true); // RA2: as above
+	Ipx.Set_Global_Routed(); // RA2: as above
+	if (result != 2 && dont_go) { // RA2: as above
+		result = 1; // RA2: as above
+	}
+	return(result); // RA2: as above
+}
+#endif
+
+bool g_ReceivingHostPreview; // RA2: 0x00B2AC46, set while Receive_Host_Map_Preview takes the map preview from the host
+
+bool Receive_Host_Map_Preview(void) // RA2: 0x00750D10, not in TibSun: a guest of a game channel takes the map preview from the host when the host's NET_PREVIEW_MODE packet is waiting in the global channel; true when the preview was received
+{
+	IPXAddressClass address; // RA2: as above
+	if (g_CurrentChannel.type && g_UserList.length() >= 2) { // RA2: in a channel with at least one other user
+		User * owner = Find_Owner_User(); // RA2: expanded here
+		if (owner && !stricmp((char const *)owner->name, g_NickName.text())) { // RA2: the host does not receive its own preview
+			return(false); // RA2: as above
+		}
+		if (WolOptionsLocked == 0 && Ipx.Global_Num_Receive()) { // RA2: a packet waits
+			Call_Back(); // RA2: as above
+			GlobalPacketType packet; // RA2: as above
+			int length = sizeof(packet); // RA2: as above
+			unsigned short product; // RA2: as above
+			if (Ipx.Peek_Global_Message(0, &packet, &length, &address, &product, NULL) && packet.Command == NET_PREVIEW_MODE) { // RA2: as above
+				HWND dialog = WS_Find_Dialog(0xC9); // RA2: the game lobby dialog shows its preview control
+				if (dialog) { // RA2: as above
+					ShowWindow(GetDlgItem(dialog, 0x468), SW_SHOWNORMAL); // RA2: as above
+				}
+				User user; // RA2: as above
+				g_UserList.get(user, 0); // RA2: as above
+				user.next = NULL; // RA2: as above
+				User_List_To_Session_Players(&user); // RA2: the session addresses first
+				if (Ipx.Get_Global_Message(&packet, &length, &address, &product) && packet.Command == NET_PREVIEW_MODE && address.Is_Same_Node(Session.HostAddress) && product == 0xAA03) { // RA2: from the host
+					owner = Find_Owner_User(); // RA2: expanded here
+					if (owner && !stricmp(packet.Name, (char const *)owner->name)) { // RA2: as above
+						DebugString("Received NET_PREVIEW_MODE packet from host\n"); // RA2: as above
+						Ipx.Set_Timing(50, (unsigned long)-1, 5000, true); // RA2: slow resends while the preview comes
+						g_ReceivingHostPreview = true; // RA2: as above
+						Receive_Random_Map_Preview(); // RA2: as above
+						g_ReceivingHostPreview = false; // RA2: as above
+						Ipx.Set_Timing(30, (unsigned long)-1, 600, true); // RA2: the usual timing again
+						return(true); // RA2: as above
+					}
+				}
+			}
+		}
+	}
+	return(false); // RA2: as above
+}
+
+#ifdef RA2_NON_MATCHING // not exact: 429 bytes differ (main's text, ra2-decomp's twin for the local-owner test): the executable calls ArrayList<User>::get 0x00766020 out of line in the first owner check; one more inline call site after it in this body gives that (inline budget, docs/VC6_MATCHING_NOTES.md), no natural source for it is known
+void Poke_The_Host(void) // RA2: 0x00750F60, its own debug text names it: a guest of an internet game channel sends the host a NET_PING through the global channel so the host learns its address
+{
+	if (Session.Type != GAME_INTERNET) { // RA2: as above
+		IPXAddressClass address; // RA2: as above
+		if (g_UserList.length() >= 2) { // RA2: as above
+			if (Local_User_Is_Channel_Owner()) { // RA2: expanded here; the host does not poke itself
+				return; // RA2: as above
+			}
+			if (WolOptionsLocked == 0 && g_CurrentChannel.type != 0) { // RA2: as above
+				User user; // RA2: as above
+				g_UserList.get(user, 0); // RA2: as above
+				user.next = NULL; // RA2: as above
+				User_List_To_Session_Players(&user); // RA2: as above
+				Call_Back(); // RA2: as above
+				Ipx.Set_Timing(50, (unsigned long)-1, 5000, true); // RA2: as above
+				DebugString("Poke_The_Host - Host address is %s\n", Session.HostAddress.As_String()); // RA2: as above
+				GlobalPacketType packet; // RA2: as above
+				memset(&packet, 0, sizeof(packet)); // RA2: as above
+				packet.Command = NET_PING; // RA2: as above
+				OwnerDraw::WideToCharString(packet.Name, Session.Players[0]->Name, -1); // RA2: as above
+				User * owner = Find_Owner_User(); // RA2: expanded here
+				if (owner) { // RA2: as above
+					Ipx.Send_Global_Message_To_Name(&packet, sizeof(packet), 1, Narrow_To_Wide((char *)owner->name)); // RA2: as above
+				}
+				Call_Back(); // RA2: as above
+			}
+		}
+	}
+}
+#endif

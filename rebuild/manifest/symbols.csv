@@ -7,6 +7,7 @@ symbol,address,evidence
 ??0?$TypeList@PBVVoxelAnimTypeClass@@@@QAE@ABV0@@Z,0x00654570,inferred: rules rows 00643e10 00643e10 differ only at its sites
 ??0?$ValueGameOption@E@WorldDominationTour@@QAE@IP6IHPBVWDTTerritory@@@ZVWstring@@H@Z,0x00727DA0,inferred: wdtconflict rows 00727c10 differ only at its sites
 ??0?$VectorClass@PAUSpawnControl@@@@QAE@HPBQAUSpawnControl@@@Z,0x0068B0E0,inferred: spawnmanager rows 00689710 00689910 0068a7d0 0068a7d0 differ only at its sites
+??0?$VectorClass@PAUtConnInfoStruct@@@@QAE@HPBQAUtConnInfoStruct@@@Z,0x007680C0,inferred: wonline rows 0074fcb0 differ only at its sites
 ??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z,0x00531EE0,inferred: kamikaze rows 00531550 differ only at its sites
 ??0?$VectorClass@USubzoneConnectionStruct@@@@QAE@HPBUSubzoneConnectionStruct@@@Z,0x0056CA50,"inferred: VectorClass<SubzoneTrackingStruct>::Resize (0x0056B4A0, bound copy) calls it at offsets 90 and 178 (lane R5)"
 ??0BaseNodeClass@@QAE@W4StructType@@ABVCell@@@Z,0x004F6BE0,"main: ??0BaseNodeClass@@QAE@HABVCell@@@Z (the same constructor, its first parameter typed int there)"
@@ -41,6 +42,7 @@ symbol,address,evidence
 ??8?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UBE_NABV0@@Z,0x0076BB60,slot +04 of ??_7?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@6B@ at 007afadc; main row ??8?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAU_DDSURFACEDESC@@@@UBE_NABV0@@Z,0x004964D0,slot +04 of ??_7?$VectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e744; main row ??8?$VectorClass@PAV_DDSURFACEDESC@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UBE_NABV0@@Z,0x0058E2D0,slot +08 of ??_7?$VectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e68; main row ??8?$VectorClass@PAV_WIN32_FIND_DATAA@@@@UBE_NABV0@@Z
+??8?$VectorClass@PAUtConnInfoStruct@@@@UBE_NABV0@@Z,0x00766520,slot +04 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ??8?$VectorClass@PAVAbstractClass@@@@UBE_NABV0@@Z,0x004CDFE0,slot +08 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ??8?$VectorClass@PAVAbstractClass@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAVAlphaLightingRemapClass@@@@UBE_NABV0@@Z,0x0041E670,slot +08 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ??8?$VectorClass@PAVAlphaLightingRemapClass@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z,0x0072B460,slot +04 of ??_7?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ??8?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z
@@ -922,6 +924,8 @@ symbol,address,evidence
 ??_Erc_ptr_base@@UAEPAXI@Z,0x00639580,slot +04 of ??_7rc_ptr_base@@6B@ at 007a8d08; main row ??_Grc_ptr_base@@UAEPAXI@Z
 ??_G?$DNode@VWstring@@UChannel@@@@QAEPAXI@Z,0x007667E0,inferred: wonline rows 0073e8d0 differ only at its sites
 ??_G?$DNode@VWstring@@ULadder@@@@QAEPAXI@Z,0x00766780,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
+??_G?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEPAXI@Z,0x00766850,slot +00 of ??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@ at 007af984
+??_G?$VectorClass@PAUtConnInfoStruct@@@@UAEPAXI@Z,0x00766800,slot +00 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,0x0040B230,Original SubzoneConnectionStruct VectorClass vtable destructor at0079a76c points0040b230; alias of landed ??_E; frozen population-12 body73 padding7 exact. Avoid unrelated unsigned-short vector row0042b470 collision.
 ?AI@AbstractClass@@UAEXXZ,0x00410310,slot +60 of ??_7CellClass@@6BIPersistStream@@@ at 0079db00; main row ?AI@AbstractClass@@UAEXXZ
 ?AI@AnimClass@@UAEXXZ,0x00421710,slot +60 of ??_7AnimClass@@6BIPersistStream@@@ at 0079c080; main row ?AI@AnimClass@@UAEXXZ
@@ -1164,6 +1168,7 @@ symbol,address,evidence
 ?Clear@?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ,0x0076BB00,slot +0c of ??_7?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@6B@ at 007afadc; main row ?Clear@?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAU_DDSURFACEDESC@@@@UAEXXZ,0x00496470,slot +0c of ??_7?$DynamicVectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e764; main row ?get@Cleanup_496470@@QAEXXZ
 ?Clear@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEXXZ,0x0058DD30,slot +10 of ??_7?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e88; main row ?get@Cleanup_58dd30@@QAEXXZ
+?Clear@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEXXZ,0x00765E00,slot +0c of ??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@ at 007af984
 ?Clear@?$DynamicVectorClass@PAVAbstractClass@@@@UAEXXZ,0x004CDE30,slot +10 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?Clear@?$DynamicVectorClass@PAVAbstractClass@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ,0x0041E610,slot +10 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ,0x0072B000,slot +0c of ??_7?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Clear@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ
@@ -1248,6 +1253,7 @@ symbol,address,evidence
 ?Clear@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ,0x0076BC50,slot +0c of ??_7?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@6B@ at 007afafc; main row ?Clear@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAEXXZ
 ?Clear@?$VectorClass@PAU_DDSURFACEDESC@@@@UAEXXZ,0x004965C0,slot +0c of ??_7?$VectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e744; main row ?Clear@?$VectorClass@PAV_DDSURFACEDESC@@@@UAEXXZ
 ?Clear@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEXXZ,0x0058E3C0,slot +10 of ??_7?$VectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e68; main row ?Clear@?$VectorClass@PAV_WIN32_FIND_DATAA@@@@UAEXXZ
+?Clear@?$VectorClass@PAUtConnInfoStruct@@@@UAEXXZ,0x00766610,slot +0c of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?Clear@?$VectorClass@PAVAbstractClass@@@@UAEXXZ,0x004CE0D0,slot +10 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?Clear@?$VectorClass@PAVAbstractClass@@@@UAEXXZ
 ?Clear@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ,0x0041E760,slot +10 of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?Clear@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ
 ?Clear@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ,0x0072B550,slot +0c of ??_7?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?Clear@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ
@@ -1646,6 +1652,7 @@ symbol,address,evidence
 ?GetItem@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UBEPAUWinsockBufferType@WinsockInterfaceClass@@H@Z,0x0076BB50,slot +18 of ??_7?$DynamicVectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@6B@ at 007afadc; main row ?Fetch@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UBEPAVWinsockBufferType@WinsockInterfaceClass@@H@Z
 ?GetItem@?$VectorClass@PAU_DDSURFACEDESC@@@@UBEPAU_DDSURFACEDESC@@H@Z,0x004964C0,slot +18 of ??_7?$VectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e744; main row ?Fetch@?$VectorClass@PAV_DDSURFACEDESC@@@@UBEPAV_DDSURFACEDESC@@H@Z
 ?GetItem@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UBEPAU_WIN32_FIND_DATAA@@H@Z,0x0058DD80,slot +1c of ??_7?$VectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e68; main row ?Fetch@?$VectorClass@PAV_WIN32_FIND_DATAA@@@@UBEPAV_WIN32_FIND_DATAA@@H@Z
+?GetItem@?$VectorClass@PAUtConnInfoStruct@@@@UBEPAUtConnInfoStruct@@H@Z,0x00765E50,slot +18 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?GetItem@?$VectorClass@PAVAbstractClass@@@@UBEPAVAbstractClass@@H@Z,0x004CDE80,slot +1c of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?Fetch@?$VectorClass@PAVAbstractClass@@@@UBEPAVAbstractClass@@H@Z
 ?GetItem@?$VectorClass@PAVAlphaLightingRemapClass@@@@UBEPAVAlphaLightingRemapClass@@H@Z,0x0041E660,slot +1c of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?Fetch@?$VectorClass@PAVAlphaLightingRemapClass@@@@UBEPAVAlphaLightingRemapClass@@H@Z
 ?GetItem@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBEPAVAnimationPalette@Map@WorldDominationTour@@H@Z,0x0072B050,slot +18 of ??_7?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Fetch@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBEPAVAnimationPalette@Map@WorldDominationTour@@H@Z
@@ -1846,6 +1853,8 @@ symbol,address,evidence
 ?ID@?$DynamicVectorClass@PAU_DDSURFACEDESC@@@@UAEHPBQAU_DDSURFACEDESC@@@Z,0x004964A0,slot +14 of ??_7?$DynamicVectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e764; main row ?ID@?$DynamicVectorClass@PAUDDSURFACEDESC@@@@UAEHPBQAUDDSURFACEDESC@@@Z
 ?ID@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHABQAU_WIN32_FIND_DATAA@@@Z,0x0058E500,slot +14 of ??_7?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e88; main row ?ID@?$DynamicVectorClass@PAUWIN32_FIND_DATA@@@@UAEHABQAUWIN32_FIND_DATA@@@Z
 ?ID@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHPBQAU_WIN32_FIND_DATAA@@@Z,0x0058DD60,slot +18 of ??_7?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e88; main row ?ID@?$DynamicVectorClass@PAUWIN32_FIND_DATA@@@@UAEHPBQAUWIN32_FIND_DATA@@@Z
+?ID@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEHABQAUtConnInfoStruct@@@Z,0x00766750,slot +10 of ??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@ at 007af984
+?ID@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEHPBQAUtConnInfoStruct@@@Z,0x00765E30,slot +14 of ??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@ at 007af984
 ?ID@?$DynamicVectorClass@PAVAbstractClass@@@@UAEHABQAVAbstractClass@@@Z,0x004CE260,slot +14 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?ID@?$DynamicVectorClass@PAVAbstractClass@@@@UAEHABQAVAbstractClass@@@Z
 ?ID@?$DynamicVectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z,0x004CDE60,slot +18 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?ID@?$DynamicVectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z
 ?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z,0x0041E8A0,slot +14 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z
@@ -2021,6 +2030,8 @@ symbol,address,evidence
 ?ID@?$VectorClass@PAU_DDSURFACEDESC@@@@UAEHPBQAU_DDSURFACEDESC@@@Z,0x00496630,slot +14 of ??_7?$VectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e744; main row ?ID@?$VectorClass@PAV_DDSURFACEDESC@@@@UAEHPBQAV_DDSURFACEDESC@@@Z
 ?ID@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHABQAU_WIN32_FIND_DATAA@@@Z,0x0058E3F0,slot +14 of ??_7?$VectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e68; main row ?ID@?$VectorClass@PAV_WIN32_FIND_DATAA@@@@UAEHABQAV_WIN32_FIND_DATAA@@@Z
 ?ID@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHPBQAU_WIN32_FIND_DATAA@@@Z,0x0058E430,slot +18 of ??_7?$VectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e68; main row ?ID@?$VectorClass@PAV_WIN32_FIND_DATAA@@@@UAEHPBQAV_WIN32_FIND_DATAA@@@Z
+?ID@?$VectorClass@PAUtConnInfoStruct@@@@UAEHABQAUtConnInfoStruct@@@Z,0x00766640,slot +10 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
+?ID@?$VectorClass@PAUtConnInfoStruct@@@@UAEHPBQAUtConnInfoStruct@@@Z,0x00766680,slot +14 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?ID@?$VectorClass@PAVAbstractClass@@@@UAEHABQAVAbstractClass@@@Z,0x004CE100,slot +14 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?ID@?$VectorClass@PAVAbstractClass@@@@UAEHABQAVAbstractClass@@@Z
 ?ID@?$VectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z,0x004CE140,slot +18 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?ID@?$VectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z
 ?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z,0x0041E790,slot +14 of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z
@@ -2660,6 +2671,7 @@ symbol,address,evidence
 ?Resize@?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAUWinsockBufferType@WinsockInterfaceClass@@@Z,0x0076BBA0,slot +08 of ??_7?$VectorClass@PAUWinsockBufferType@WinsockInterfaceClass@@@@6B@ at 007afafc; main row ?Resize@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UAE_NHPBQAVWinsockBufferType@WinsockInterfaceClass@@@Z
 ?Resize@?$VectorClass@PAU_DDSURFACEDESC@@@@UAE_NHPBQAU_DDSURFACEDESC@@@Z,0x00496510,slot +08 of ??_7?$VectorClass@PAU_DDSURFACEDESC@@@@6B@ at 0079e744; main row ?Resize@?$VectorClass@PAV_DDSURFACEDESC@@@@UAE_NHPBQAV_DDSURFACEDESC@@@Z
 ?Resize@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAE_NHPBQAU_WIN32_FIND_DATAA@@@Z,0x0058E310,slot +0c of ??_7?$VectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e68; main row ?Resize@?$VectorClass@PAV_WIN32_FIND_DATAA@@@@UAE_NHPBQAV_WIN32_FIND_DATAA@@@Z
+?Resize@?$VectorClass@PAUtConnInfoStruct@@@@UAE_NHPBQAUtConnInfoStruct@@@Z,0x00766560,slot +08 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?Resize@?$VectorClass@PAVAbstractClass@@@@UAE_NHPBQAVAbstractClass@@@Z,0x004CE020,slot +0c of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?Resize@?$VectorClass@PAVAbstractClass@@@@UAE_NHPBQAVAbstractClass@@@Z
 ?Resize@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z,0x0041E6B0,slot +0c of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?Resize@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z
 ?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B4A0,slot +08 of ??_7?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z
@@ -2830,6 +2842,10 @@ symbol,address,evidence
 ?Size@BufferIOFileClass@@UAEHXZ,0x0042FD80,slot +30 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Size@BufferIOFileClass@@UAEJXZ
 ?Size@CCFileClass@@UAEHXZ,0x00469150,slot +30 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Size@CCFileClass@@UAEJXZ
 ?Size@RawFileClass@@UAEHXZ,0x00639180,slot +30 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Size@RawFileClass@@UAEJXZ
+?SnmpExtensionInitPtr@@3P6GHKPAPAXPAUAsnObjectIdentifier@@@ZA,0x00B2A754,inferred: wonline rows 0074fcb0 0074fcb0 0074fcb0 differ only at its sites
+?SnmpExtensionQueryPtr@@3P6GHEPAUSnmpVarBindList@@PAJ1@ZA,0x00B294B0,inferred: wonline rows 0074fcb0 0074fcb0 0074fcb0 differ only at its sites
+?SnmpUtilMemAllocPtr@@3P6GPAXK@ZA,0x00B2A718,inferred: wonline rows 0074fcb0 0074fcb0 0074fcb0 0074fcb0 differ only at its sites
+?SnmpUtilMemFreePtr@@3P6GXPAX@ZA,0x00B2A8DC,inferred: wonline rows 0074fcb0 0074fcb0 0074fcb0 0074fcb0 differ only at its sites
 ?Sort_Y@ObjectClass@@UBEHXZ,0x005D5450,slot +b8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Sort_Y@ObjectClass@@UBEHXZ
 ?SpawnBaseUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@I@Z,0x005B7F90,slot +b0 of ??_7FreeForAll@@6B@ at 007a6910; main row ?SpawnBaseUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@PAH@Z
 ?Speed@?$TVelocity2D@N@@QBENXZ,0x0041B830,"aircraft emission order: TVelocity2D::Set_Yaw in AircraftClass::Fire_At calls Nonzero_Check (0x41B860) then this copy, emitted just before it as the 3D pair is (Speed 0x41B7C0, Nonzero_Check 0x41B7F0); main names the byte-identical copies the other way round (its own header), so its population binding is not ours"
@@ -3012,6 +3028,7 @@ symbol,address,evidence
 ?g_PlayerChecked@@3PA_NA,0x00B28DCC,inferred: wonline rows 0074dab0 0074db40 0074db40 differ only at its sites
 ?g_PlayerPings@@3PAHA,0x00B292AC,inferred: wonline rows 00741750 00741750 differ only at its sites
 ?g_PlayerReady@@3PA_NA,0x00B28DC4,inferred: wonline rows 0074db40 differ only at its sites
+?g_ReceivingHostPreview@@3_NA,0x00B2AC46,inferred: wonline rows 00750d10 00750d10 differ only at its sites
 ?g_RequestingOwnSquadInfo@@3HA,0x00B2ABF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_SelectedBuddy@@3VWstring@@A,0x00B29CD4,inferred: wonline rows 0073b8a0 differ only at its sites
 ?g_SelectedLadderSKU@@3HA,0x00B26564,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
