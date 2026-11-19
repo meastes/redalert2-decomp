@@ -2837,6 +2837,7 @@ symbol,address,evidence
 ?Start_Driver@InfantryClass@@UAE_NAAVCoord@@@Z,0x00504BC0,slot +48c of ??_7InfantryClass@@6BIPersistStream@@@ at 007a353c; main row ?unknown_slot290@InfantryClass@@UAE_NAAUCoordStruct@@@Z
 ?Start_Fear@FootClass@@UAEXXZ,0x0041B500,slot +4a0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b500@@QAEXXZ
 ?Start_Listening@WinsockInterfaceClass@@UAE_NXZ,0x0076AE80,slot +20 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Start_Listening@WinsockInterfaceClass@@UAE_NXZ
+?Start_Talking_To@@YI_NHHH@Z,0x0074E5E0,inferred: wonline rows 0074ef80 differ only at its sites
 ?StartingPositionsToHouseBaseCells@MultiplayerGameMode@@UAE_ND@Z,0x005B7C00,slot +70 of ??_7FreeForAll@@6B@ at 007a6910; main row ?StartingPositionsToHouseBaseCells@MultiplayerGameMode@@UAE_N_N@Z
 ?Static_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F2B50,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Step@ListClass@@UAEXH@Z,0x0053A430,slot +c8 of ??_7ColorListClass@@6B@ at 0079dc68; main row ?Step@ListClass@@UAEXH@Z
