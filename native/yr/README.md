@@ -854,7 +854,12 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
 * **Resume note (lane N4)**: items 0a and 2 done; next item 3 (Red Alert 2's unreached rewrites). Most-called in
   game.exe by rel32 calls: SystemTimerClass::operator() (but its callers compile inline natively), the WWCRCEngine
   operators (0x00493E80/0x00493FC0/0x00493DF0: the full sync CRC, only on a desync dump), isspace, the LAN dialogs,
-  chat (MessageListClass::Get_Edit_Buf), controlled voices (Audio_Event_Handle_Set).
+  chat (MessageListClass::Get_Edit_Buf), controlled voices (Audio_Event_Handle_Set). Started: Red Alert 2's harness
+  gained `spawn <ID> [dx dy]` and `kill <ID>` (link/harness_orders.cpp), coverage_runs.py the scenario `n4-deaths`
+  (a demolition truck and two tanks spawned and destroyed); on a coverage build (build/native-cov, the cmake line in
+  coverage_runs.py's docstring plus -DRA2_NATIVE_SUBSYSTEM=all -DRA2_NATIVE_DRAFTS=ON -DRA2_NATIVE_LINK_CLOSURE=ON) it
+  reached Shake_The_Screen, Audio_Event_Handle_Set and Planning_Active, now "reached in a coverage run" in
+  native/behaviour_rewrites.json.
 
 ## Next: iOS and Windows
 
