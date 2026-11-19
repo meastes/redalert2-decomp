@@ -7164,7 +7164,7 @@ void TechnoClass::Techno_Draw_Voxel_Shadow(VoxelDataStruct const & voxeldata, in
 /// </summary>
 /// <param name="voxeldata">The voxel and motion libraries to render from.</param>
 /// <returns>Returns with the surface region the object was rendered into.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 716 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 611 bytes differ (main-derived voxel effects)
 SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & voxeldata, Matrix3D const & matrix, Point2D const & point, Rect const & xcliprect, int frame, ShapeFlags_Type flags, int brightness) const
 {
 	Matrix3D mtx = matrix;
@@ -7173,7 +7173,7 @@ SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & vo
 	VoxelLibrary * voxlib = voxeldata.VoxLib;
 	MotionLibrary * motlib = voxeldata.MotLib;
 
-	VoxelDrawSystem::Precalculate_Light(voxlib, 0, 0, mtx2, VoxelLightSource);
+	VoxelDrawSystem::Precalculate_Light(voxlib, 0, 0, mtx2, VoxelCameraMatrix, VoxelLightSource, 3.0f); // RA2: view transform and specular strength
 	VoxelDrawSystem::Reset();
 
 	for (unsigned layer = 0; layer < voxlib->Get_Layer_Count(); layer++) {
@@ -7185,22 +7185,28 @@ SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & vo
 	}
 
 	SurfaceRegion region = VoxelDrawSystem::Render();
+	if (IsBeingWarpedOut() || IsWarpingIn()) { // RA2: warping objects are translucent
+		flags = ShapeFlags_Type(flags | SHAPE_TRANSLUCENT50);
+	}
+	if (House->Is_Player_Control() && IsDisguised()) { // RA2: apply the local disguise drawing flags
+		flags = ShapeFlags_Type(GetDisguiseFlags(flags));
+	}
 	Rect cliprect = xcliprect;
 
 	if (LogicalSurface != EightBitSurface) {
 		if (SinkingYOffset > 0) {
 			cliprect = Intersect(cliprect, Rect(0, 0, TacticalRect.Width, SinkingYOffset - TacticalMap->TacPixelY));
 		} else if (IsSinking) {
-			((TechnoClass *)this)->Calculate_Sinking_Offset(region.Bounds.Height, point.Y);
+			((TechnoClass *)this)->SinkingYOffset = (short)(TacticalMap->TacPixelY + point.Y + region.Bounds.Height + region.Point.Y); // RA2: includes the rendered origin
 		}
 	}
 
 	flags = ShapeFlags_Type(flags & ~SHAPE_REMAP);
 	ConvertClass * converter = NULL;
-	if (RTTI == RTTI_UNIT && ((UnitClass const *)this)->IsCompositingToEightBitSurface) {
+	if (Fetch_RTTI() == RTTI_UNIT && ((UnitClass const *)this)->IsCompositingToEightBitSurface) {
 		converter = EightBitDrawer;
 	} else {
-		converter = ColorSchemes[House->Scheme]->Converter;
+		converter = (ConvertClass *)GetRemapColour(); // RA2: uses the object's current remap
 	}
 
 	int predoffset = 0;

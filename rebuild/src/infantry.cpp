@@ -1154,7 +1154,7 @@ void InfantryClass::Detach(AbstractClass const * target, bool all)
  * HISTORY:                                                                                    *
  *   09/08/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 1603 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 896 bytes differ (radio links through HasAnyLink, checked casts)
 void InfantryClass::Assign_Destination(AbstractClass * target, bool immediate)
 {
 	if (Owner_HouseClass()->Is_Human_Player()) { // RA2: a deploying human soldier ignores new destinations
@@ -1189,14 +1189,14 @@ void InfantryClass::Assign_Destination(AbstractClass * target, bool immediate)
 	/*
 	**	Handle entry logic here.
 	*/
-	if (Mission == MISSION_ENTER || MissionQueue == MISSION_ENTER) {
+	if (Get_Mission() == MISSION_ENTER || MissionQueue == MISSION_ENTER) {
 
 		/*
 		**	If not already in radio contact (presumed with the transport), then
 		**	either try to establish contact if allowed, or just move close and
 		**	wait until radio contact can be established.
 		*/
-		if (!In_Radio_Contact()) {
+		if (!HasAnyLink()) {
 			TechnoClass * techno = Dynamic_Cast<TechnoClass *>(target);
 			if (techno != NULL) {
 
@@ -1204,13 +1204,13 @@ void InfantryClass::Assign_Destination(AbstractClass * target, bool immediate)
 				**	Determine if the transport is already in radio contact. If so, then just move
 				**	toward the transport and try to establish contact at a later time.
 				*/
-				if (techno->In_Radio_Contact()) {
-					if (techno->RTTI == RTTI_UNIT) { // RA2: a busy vehicle transport is queued up for
-						QueueUpToEnter = (UnitClass *)target; // RA2: as above
+				if (techno->HasAnyLink()) {
+					if (techno->Fetch_RTTI() == RTTI_UNIT) { // RA2: a busy vehicle transport is queued up for
+						QueueUpToEnter = target == NULL ? NULL : (target->Fetch_RTTI() == RTTI_UNIT ? static_cast<UnitClass *>(target) : NULL); // RA2: as above
 						ArchiveTarget = NULL;
 						target = NULL;
-					} else if (techno->RTTI == RTTI_BUILDING) { // RA2: as above
-						QueueUpToEnter = (BuildingClass *)target; // RA2: as above
+					} else if (techno->Fetch_RTTI() == RTTI_BUILDING) { // RA2: as above
+						QueueUpToEnter = target == NULL ? NULL : (target->Fetch_RTTI() == RTTI_BUILDING ? static_cast<BuildingClass *>(target) : NULL); // RA2: as above
 						ArchiveTarget = NULL;
 						target = NULL;
 					} else {
