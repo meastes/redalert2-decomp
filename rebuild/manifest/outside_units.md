@@ -1,8 +1,8 @@
-# Main-exact code outside every rebuild unit (lane R23, 2026-11-19, refreshed after batch 5)
+# Main-exact code outside every rebuild unit (lane R23, 2026-11-19, refreshed after batch 5; lane R24 batch 1)
 
 `outside_units.csv` lists every row of main's canonical catalog (C/C++ regions) whose entry lies in no
 rebuild unit's range (`units.json`, pending units included). First map (at rebuild-trial 7b301a8f4):
-2,467 rows, 297,976 bytes. **Now (after lane R23's batches 1-5): 1,073 rows, 192,990 bytes** (full
+2,467 rows, 297,976 bytes. **Now (after lane R23's batches 1-5 and lane R24's batch 1): 1,042 rows, 178,878 bytes** (full
 extent: body + frozen padding). Rows inside pending units' ranges count as inside their unit.
 
 Columns: `main_module` is the module of main's unit map (`manifests/original_target/modules/*.json`)
@@ -28,14 +28,15 @@ rows, so they are in neither receipt: a library-ledger question, not a unit fili
 | 3 | new unit `globals` 0x4D2BA0-0x4DD590 (TibSun globals.cpp, ra2-decomp twin, .CRT$XCU position) | 39,895 |
 | 4 | head rows (R4 rule), trigger/teamtype tails, `filetail.py --link-order` (kept copies fix link order) | 7,638 (5,873 catalogued) |
 | 5 | eleven underscore global-object units 0x40ACB0-0x40E970 (TibSun per-global files in alphabetical link order) | 11,628 |
+| R24-1 | dropship widened to 0x4AA2B0 (rule 2; Draw_Cost, Draw_Unit_Info exact from main's RA2 bodies; Dropship_Screen parked, see b_log_r24.csv) | 1,309 |
 
 ## Remaining, by kind
 
 | Kind | Rows | Bytes |
 | --- | ---: | ---: |
-| ordinary | 353 | 145,360 |
+| ordinary | 345 | 132,960 |
 | factory (TClassFactory instances) | 445 | 28,560 |
-| template copy | 162 | 15,008 |
+| template copy | 139 | 13,296 |
 | initializer (`_$E`) | 101 | 3,952 |
 | runtime library (>= 0x781000) | 12 | 110 |
 
@@ -45,7 +46,6 @@ rows, so they are in neither receipt: a library-ledger question, not a unit fili
 | --- | ---: | --- |
 | wonline 0x7469C0-0x7683B0 | 128,112 | one object (survey below); held until text (owner ruling) |
 | startup TClassFactory tail | 29,424 | follows WinMain (guarded) |
-| dropship 0x4A6B90-0x4AA2B0 | 14,112 | positive source; needs main's RA2 bodies reshaped |
 | non-adjacent main modules (motlib, txtlabel, ...) | 5,296 | held (review ruling) |
 | _vanim, _logic, _alpha, missile, const | 4,320 | TibSun files in link order; held for the header/data reasons in the evidence column |
 | rules TypeList rest, teamtype, wsproto, movies, hsv, ... | ~12,000 | rows between a range and the next kept copy, or tails needing text |
