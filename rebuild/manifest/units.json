@@ -106102,7 +106102,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00654a50",
    "00659240"
@@ -106623,11 +106623,26 @@
    "_RAD_45": "00ab6e48",
    "_RAD_60": "00ab6e20",
    "_RAD_90": "00ab6df8",
-   "_RECT_NONE": "00ab6e00"
+   "_RECT_NONE": "00ab6e00",
+   "?Debug_Printf@@YAXPBDZZ": 4221168,
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVScriptClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagTypeClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerTypeClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerClass@@@@@Z": "006580c0",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVAITriggerTypeClass@@@@@Z": "006580c0"
   },
   "partial_ok": true,
   "held_reason": "worker",
-  "held_note": "codex2; catalog: unguarded drafts: ?Get_All@@YI_NPAUIStream@@_N@Z ?Put_All@@YI_NPAUIStream@@H@Z ?Save_Game@@YI_NPBDPBG_N@Z"
+  "held_note": "codex2; catalog: unguarded drafts: ?Get_All@@YI_NPAUIStream@@_N@Z ?Put_All@@YI_NPAUIStream@@H@Z ?Save_Game@@YI_NPBDPBG_N@Z",
+  "kept_copies": {
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVScriptClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagTypeClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTagClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerTypeClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVTriggerClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first",
+   "?Save_Vector@@YIJPAUIStream@@ABV?$DynamicVectorClass@PAVAITriggerTypeClass@@@@@Z": "kept copy: 34 byte-identical copies in the image (first 006580c0), every relocation bound and agreeing; ours is a linker-discarded duplicate, omitted and compared with the first"
+  }
  },
  "wave": {
   "core": [
