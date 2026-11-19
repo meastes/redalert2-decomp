@@ -901,8 +901,15 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   campaign, modem play, the random map generator and map previews made from cells, Tiberian Sun's veins and tunnels,
   the score screen of TibSun's ScoreClass (YR uses CampaignScoreClass), VQA movies (YR plays Bink), the trigger
   description writer (Speech_Name, only for writing a scenario), TechnoClass::ForceCreate's base slot.
-* **Resume note (lane N5)**: next PORTS_REMAINING item 4 (Red Alert 2's 105 unreached rewrites), not started; the YR
-  ctests and the Simulator walk pass on this branch.
+* **Checks**: the YR and one-game ctests on build/n3 (29) pass; yr-native-standins' hijack failed once in two runs (the
+  truck stayed the enemy's; it passed on the rerun and in lanes P1/N4), a flake to watch, not traced.
+* **Resume note (lane N5)**: next PORTS_REMAINING item 4 (Red Alert 2's 105 unreached rewrites). Started, not run: Red
+  Alert 2's harness `spawn` also makes soldiers, new orders `fire <ID> <TARGET>` (force-fire, own units too) and `hold
+  <ID>` (SUSPEND 0x0F, the cameo's right click); coverage_runs.py scenarios `n5-bomb` (a Crazy Ivan bombs the player's
+  own Flak Track, a save at 520 while it is planted, `laser`: BombClass Save/GetClassID/Disarm/What_Action,
+  Draw_Depth_Antialiased_Line) and `n5-hold` (UnknownFactory::Is_On_Hold). Next: rebuild build/native-cov (the cmake
+  line in coverage_runs.py), `coverage_runs.py run ... n5-bomb n5-hold`, `report`, then mark rows in
+  native/behaviour_rewrites.json `reach`. The Simulator walk was run before the N5 stand-ins (they are Mac-checked).
 
 ## Next: iOS and Windows
 
