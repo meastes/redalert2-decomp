@@ -833,7 +833,13 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   ctest `yr-native-building-anims` (yr/tests/yr_building_anims.py; harness orders `artkey <section> <key>`, `banims
   <BLDG>`, `banimhide <BLDG> <slot> [show]`): Layer=ground reads as 2, the derrick's pump and flame and a power plant's
   animation play in the ground layer. Screen dumps (RA2_NATIVE_PRESENT_DUMP) show the pumpjack moving.
-* **Resume note (lane N4)**: item 0a done on the Mac (above); the Simulator check is next, then item 2 (bridge repair:
+* **Beams crashed one way round**: the sonic wave, laser and Magnetron drafts (glue/wave_native.inc) held the depth
+  buffer's address in an `unsigned int` (Get_Buffer_Offset returns uintptr_t): a beam whose direction took that branch
+  read a truncated pointer. Found when `yr-native-standins` crashed in the rerun of the YR ctests; now uintptr_t.
+* **Checked in the Simulator** ("RA2 Duo Validation", `ios_sim_menus.py --games yr --play-seconds 150`, N4_ORDERS): the
+  GI garrisons (1 occupant, the player's), the camouflage 271 green to 0 blue/white, the derrick's two animations in
+  the ground layer.
+* **Resume note (lane N4)**: item 0a done (Mac and Simulator); next item 2 (bridge repair:
   gamemd.exe's MapClass::Can_Repair_Bridge is 0x00587410, 2,109 bytes, "IsLinkedBridgeDestroyed" in functions.csv; the
   draft in glue/map_zones_native.inc is TibSun's, with Tiberian Sun's low-bridge overlays where gamemd.exe tests the
   overlay ranges 0x4A-0x65 and 0xCD-0xE8), then item 3.
