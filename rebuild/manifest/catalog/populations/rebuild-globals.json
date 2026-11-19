@@ -30315,6 +30315,58 @@
       "source_order": 5100864,
       "source_quality_family": "rebuild",
       "bound_population": "population-15"
+    },
+    {
+      "entry": 5100944,
+      "method": "4dd590",
+      "body_bytes": 73,
+      "body_sha256": "f1d61f4d48d4c5a7f446116810f2907d95950704119348568f2730a890c26945",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "343252b193707344a447f6f595f32d627944971536436ca9633355e5524411c4",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "??_G?$DynamicVectorClass@PAVAbstractTypeClass@@@@UAEPAXI@Z",
+      "symbol_prefix": "??_G?$DynamicVectorClass@PAVAbstractTypeClass@@@@UAEPAXI@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr"
+      ],
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAVAbstractTypeClass@@@@6B@",
+          "target": 8006276,
+          "addend": 0,
+          "resolved": 8006276
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2770830
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2770795
+        }
+      ],
+      "source_sha256": "e24ee98eb9d837285e28854fd85f1df9250bcf37f6e175850b93de7cc53ff4a4",
+      "source": "rebuild/src/globals.cpp",
+      "population": "rebuild-globals",
+      "source_order": 5100944,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-12"
     }
   ]
 }
