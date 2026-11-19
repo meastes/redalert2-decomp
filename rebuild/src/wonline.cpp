@@ -9553,3 +9553,210 @@ bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> co
 	memset(&channel, 0, sizeof(Channel)); // RA2: as above
 	return(false);
 }
+
+int __fastcall Run_Online_Menu(bool first_time); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 34 bytes differ (main's text with main's helpers): only the frame order of three slot groups (the leave-channel title and the buddy name; the dictionary value pointers and the guest timeout; the dialog control) differs. The test of the second lookup binds the ternary to a const reference as main's text does (the original keeps the unfolded false test); a plain bool gives 1212 bytes
+inline bool Request_Chat_Channels(void) // RA2: main's helper: asks for the chat channel list and waits for it
+{
+	return(Queue_Channel_List_Request(0, 0, true));
+}
+
+inline bool Request_Buddy_Game_List(void) // RA2: main's helper: asks for the game channel list and waits for it; on a failure the error event is set
+{
+	if (!Request_Game_Channel_List(0, true)) {
+		DebugString("Buddy List Guest Get Channel List failed\n"); // RA2: as above
+		SetEvent(g_WaitEventHandles[5]); // RA2: as above
+		return(false);
+	}
+	return(true);
+}
+
+inline void Report_Disconnected(HWND dialog, int line) // RA2: main's helper: closes the waits and the dialog and tells the player the connection was lost
+{
+	Close_Wait_Window(~0U); // RA2: as above
+	OwnerDraw::End_Dialog(dialog); // RA2: as above
+	Online_Session_Return = 0; // RA2: as above
+	ODMessageBox(StringTable::LoadString("TXT_YOURE_DISCON", NULL, "D:\\Ra2\\wonline.cpp", line), MB_OK, Wait_Callback_Thunk, false); // RA2: as above
+}
+
+int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy list screen run from the online menu: hosts a game, joins a buddy's lobby or game, or leaves; 1 when a game starts, 2 for a skirmish, 0 otherwise (main's text)
+{
+	g_PlayingNetGame = false; // RA2: as above
+	WolOptionsLocked = 0; // RA2: as above
+	Start_Network_Session(); // RA2: as above
+	if (!Request_Chat_Channels()) {
+		Online_Session_Return = 0; // RA2: as above
+		return(0);
+	}
+	Leave_Current_Channel(0x40, true); // RA2: as above
+	g_BuddyChannels.clear(); // RA2: as above
+	for (;;) {
+		SimpleWonlineDialogControl control; // RA2: as above
+		Reset_Wait_Events(); // RA2: as above
+		HWND dialog = OwnerDraw::Begin_Dialog(0x116, (DLGPROC)Buddy_Dialog_Proc, (LPARAM)&control); // RA2: as above
+		OwnerDraw::Display_Dialog(dialog); // RA2: as above
+		while (!control.Is_Done()) {
+			DWORD event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+			while (event == WAIT_TIMEOUT && !control.Is_Done()) {
+				WOL_Wait_Callback(); // RA2: as above
+				event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+			}
+			ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+			if (event == 0) {
+				Report_Disconnected(dialog, 25585); // RA2: as above
+				return(0);
+			}
+			if (event == 5) {
+				Report_Disconnected(dialog, 25593); // RA2: as above
+				return(0);
+			}
+			Title_Screen_Restore(false); // RA2: as above
+		}
+		OwnerDraw::End_Dialog(dialog); // RA2: as above
+		switch ((int)control.Get_Window()) {
+		case 0x62B:
+			Reset_Wait_Events(); // RA2: as above
+			if (!Host_Game()) {
+				DebugString("Buddy List Host Create Game failed\n"); // RA2: as above
+			} else {
+				g_JoinLobbyNow = 0; // RA2: as above
+				do {
+					DWORD event;
+					do {
+						event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20); // RA2: as above
+						if (event == WAIT_TIMEOUT) {
+							WOL_Wait_Callback(); // RA2: as above
+						}
+					} while (event == WAIT_TIMEOUT && !g_JoinLobbyNow);
+					ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+					if (event == 0) {
+						DebugString("EV_ABORT from Buddy List Host\n"); // RA2: as above
+						g_JoinLobbyNow = 1; // RA2: as above
+					}
+					if (event == 6) {
+						DebugString("EV_EXIT from Buddy List Host\n"); // RA2: as above
+						g_JoinLobbyNow = 1; // RA2: as above
+					}
+					if (event == 15) {
+						DebugString("Skirmish from Buddy List\n"); // RA2: as above
+						g_GameStartRequested = false; // RA2: as above
+						g_LastErrorMessage[0] = 0; // RA2: as above
+						g_PlayingNetGame = false; // RA2: as above
+						return(2);
+					} else if (event == 7) {
+						DebugString("Start Game from Buddy List Host\n"); // RA2: as above
+						g_GameStartRequested = false; // RA2: as above
+						g_pChat->RequestChannelLeave(); // RA2: virtual 0x24
+						g_LastErrorMessage[0] = 0; // RA2: as above
+						g_PlayingNetGame = true; // RA2: as above
+						g_JoinLobbyNow = 0; // RA2: as above
+						return(1);
+					}
+				} while (!g_JoinLobbyNow);
+				DebugString("Stop Buddy Host\n"); // RA2: as above
+				g_JoinLobbyNow = 0; // RA2: as above
+			}
+			Close_Wait_Window(~0U); // RA2: as above
+			Reset_Wait_Events(); // RA2: as above
+			if (g_LastErrorMessage[0]) {
+				ODMessageBox(g_LastErrorMessage, MB_OK, Wait_Callback_Thunk, false); // RA2: as above
+			}
+			while (WS_Destroy_Dialog(NULL, 0)) {
+			}
+			g_PlayingNetGame = false; // RA2: as above
+			break;
+		case 0x62D: {
+			Channel channel; // RA2: as above
+			memset(&channel, 0, sizeof(channel)); // RA2: as above
+			if (g_SelectedBuddy.length() > 0 && g_BuddyChannels.getValue(g_SelectedBuddy, channel)) {
+				unsigned int kind = 0; // RA2: as above
+				if (g_BuddyStatus.getValue(g_SelectedBuddy, kind)) {
+					switch (kind) {
+					case 4: {
+						Channel lobby; // RA2: as above
+						memset(&lobby, 0, sizeof(lobby)); // RA2: as above
+						Online_Session_Return = 3; // RA2: as above
+						for (int i = 0; i < g_UserChannels.length(); i++) {
+							g_UserChannels.get(lobby, i); // RA2: as above
+							if (!stricmp((char *)lobby.name, (char *)channel.name)) {
+								g_LobbyNumber = atol((char *)channel.name + strlen("Lob_33_")); // RA2: as above
+								g_HasJoinedLobby = false; // RA2: as above
+								return(0);
+							}
+						}
+						return(0);
+					}
+					case 5: {
+						Wstring name((char *)channel.name); // RA2: as above
+						Channel game; // RA2: as above
+						if (!Find_Channel_By_Name(name, g_GameChannelList, game)) {
+							bool const & found = Request_Buddy_Game_List() ? Find_Channel_By_Name(name, g_GameChannelList, game) : false; // RA2: as above
+							if (!found) {
+								DebugString("Buddy List Guest Find Channel by name failed\n"); // RA2: as above
+								break;
+							}
+						}
+						if (!Join_Game_Channel(&game, ObserverMode)) {
+							DebugString("Buddy List Guest Join_Game failed\n"); // RA2: as above
+						} else {
+							g_JoinLobbyNow = 0; // RA2: as above
+							int timeout = 500; // RA2: as above
+							do {
+								DWORD event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20); // RA2: as above
+								while (event == WAIT_TIMEOUT && !g_JoinLobbyNow) {
+									WOL_Wait_Callback(); // RA2: as above
+									event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 20); // RA2: as above
+								}
+								ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+								if (event == 0) {
+									DebugString("EV_ABORT from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 6) {
+									DebugString("EV_EXIT from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 5) {
+									DebugString("EV_ERROR from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 10) {
+									DebugString("EV_CHAN_JOIN_FAIL from Buddy List Guest\n"); // RA2: as above
+									g_JoinLobbyNow = 1; // RA2: as above
+								}
+								if (event == 7) {
+									DebugString("EV_STARTGAME from Buddy List Guest\n"); // RA2: as above
+									g_GameStartRequested = false; // RA2: as above
+									g_pChat->RequestChannelLeave(); // RA2: virtual 0x24
+									g_LastErrorMessage[0] = 0; // RA2: as above
+									g_PlayingNetGame = true; // RA2: as above
+									g_JoinLobbyNow = 0; // RA2: as above
+									return(1);
+								}
+								if (timeout-- < 0) {
+									DebugString("Timeout from Buddy List Guest\n"); // RA2: as above
+									break;
+								}
+							} while (!g_JoinLobbyNow);
+							g_JoinLobbyNow = 0; // RA2: as above
+							DebugString("Exit from BuddyList Guest\n"); // RA2: as above
+						}
+						break;
+					}
+					}
+				}
+			}
+			break;
+		}
+		case 0x5C0:
+		case 0x686:
+			if (Online_Session_Return == 3) {
+				g_HasJoinedLobby = false; // RA2: as above
+			}
+			return(0);
+		default:
+			break;
+		}
+	}
+}
+#endif
