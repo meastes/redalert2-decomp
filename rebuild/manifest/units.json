@@ -130166,12 +130166,12 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00622fb0",
-   "0062eb00"
+   "0062ead0"
   ],
-  "mischa85": "tibsun: functions compiled from src/queue.cpp, without gaps; matched except ?Draw_Sync_Bars@@YIXPAUHWND__@@@Z and ?Extract_Compressed_Events@@YIHPAXH@Z and ?Spread_Units_Around_Cell@@YIXHH@Z and ?Execute_DoList@@YIHHW4HousesType@@PAVConnManClass@@PAV?$CDTimerClass@VFrameTimerClass@@@@PAUFrameSyncStruct@@@Z and ?Print_CRCs@@YIXPAVEventClass@@@Z; ?Execute_DoList@@YIHHW4HousesType@@PAVConnManClass@@PAV?$CDTimerClass@VFrameTimerClass@@@@PAUFrameSyncStruct@@@Z and ?Print_CRCs@@YIXPAVEventClass@@@Z placed at their function starts; ??0FrameSyncStruct@@QAE@XZ not placed; ?Queue_Ipx_Set@@YIXXZ not placed; ?Queue_Ipx_Clear@@YIXXZ not placed",
+  "mischa85": "tibsun: functions compiled from src/queue.cpp, without gaps; matched except ?Draw_Sync_Bars@@YIXPAUHWND__@@@Z and ?Extract_Compressed_Events@@YIHPAXH@Z and ?Spread_Units_Around_Cell@@YIXHH@Z and ?Print_CRCs@@YIXPAVEventClass@@@Z; ??0FrameSyncStruct@@QAE@XZ not placed; ?Queue_Ipx_Set@@YIXXZ not placed; ?Queue_Ipx_Clear@@YIXXZ not placed",
   "main_options": [
    [
     "/O2",
@@ -130296,7 +130296,7 @@
     "entry": "006231a0",
     "body": 69,
     "padding": 11,
-    "symbol": "??0UnknownState_006231a0@@QAE@XZ",
+    "symbol": "??0SyncState@@QAE@XZ",
     "main_symbol": "??0UnknownState_006231a0@@QAE@XZ",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130304,7 +130304,7 @@
     "entry": "006231f0",
     "body": 18,
     "padding": 14,
-    "symbol": "?unknown_free_buffer_334_006231f0@seed_006231f0@@YIXH@Z",
+    "symbol": "??1SyncState@@QAE@XZ",
     "main_symbol": "?unknown_free_buffer_334_006231f0@seed_006231f0@@YIXH@Z",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130320,7 +130320,7 @@
     "entry": "00623230",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E232",
+    "symbol": "_$E229",
     "main_symbol": "_$E65",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130344,7 +130344,7 @@
     "entry": "006232a0",
     "body": 27,
     "padding": 5,
-    "symbol": "_$E70",
+    "symbol": "_$E234",
     "main_symbol": "_$E70",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130352,7 +130352,7 @@
     "entry": "006232c0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E68",
+    "symbol": "_$E232",
     "main_symbol": "_$E68",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130360,7 +130360,7 @@
     "entry": "006232d0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E240",
+    "symbol": "_$E237",
     "main_symbol": "_$E73",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130376,7 +130376,7 @@
     "entry": "00623320",
     "body": 78,
     "padding": 2,
-    "symbol": "_$E248",
+    "symbol": "_$E242",
     "main_symbol": "_$E78",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130384,7 +130384,7 @@
     "entry": "00623370",
     "body": 43,
     "padding": 5,
-    "symbol": "_$E246",
+    "symbol": "_$E240",
     "main_symbol": "_$E76",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130448,7 +130448,7 @@
     "entry": "00624840",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E251",
+    "symbol": "_$E245",
     "main_symbol": "_$E81",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130600,7 +130600,7 @@
     "entry": "00629290",
     "body": 3048,
     "padding": 8,
-    "symbol": "?Unknown_00629290@@YIXHH@Z",
+    "symbol": "?Spread_Units_Around_Cell@@YIXHH@Z",
     "main_symbol": "?Unknown_00629290@@YIXHH@Z",
     "main_source": "src/recovered/queue.cpp"
    },
@@ -130761,11 +130761,23 @@
    "_RAD_45": "00aabe80",
    "_RAD_60": "00aabcd8",
    "_RAD_90": "00a76c80",
-   "_RECT_NONE": "00a780a8"
+   "_RECT_NONE": "00a780a8",
+   "_$E252": "00624840",
+   "_?$S251@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
+   "_$E246": "00624840",
+   "_?$S245@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
+   "_$E233": "006232c0",
+   "?Spread_Units_Around_Cell@@YIXHH@Z": "00629290",
+   "?NewMonoMode@@3HA": "007ec3f4",
+   "?NetMonoMode@@3HA": "007ec3f0",
+   "_$E249": "00624840",
+   "_?$S248@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
+   "_$E245": "00624840",
+   "_?$S244@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
+   "_$E232": "006232c0",
+   "_$E240": "00623370"
   },
-  "partial_ok": true,
-  "held_reason": "worker",
-  "held_note": "codex1; catalog: initializers not exact rows: _$E229 _$E237 _$E243"
+  "partial_ok": true
  },
  "unit": {
   "core": [
@@ -133480,7 +133492,14 @@
    "?Mouse_Enter@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681600",
    "?Mouse_Leave@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681650"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "count_sensitive": {
+   "006809f0": {
+    "windows": "exact under rebuild-trial 840038ec6 queue.h (+1..+18, +40, +50, +64..+70 probe declarations at its end); off at +20..+30 and +60; off under queue r2158 queue.h; exact again at r2158 +2, +3, +5 probe declarations at the end of globals.h (off at +0, +1)",
+    "header": "queue.h (queue r2158: frame-sync and sync-state records, Stamp_Their_Timing), globals.h",
+    "note": "c2land probe 2026-11-19 (owner ruling): (a) displacing content is queue's evidenced records; (b) unrelated declarations alone flip it in count windows; (c) exact windows above. Same row R20 found count-sensitive under the 38-entry DoType."
+   }
+  }
  },
  "event": {
   "core": [
@@ -139397,7 +139416,14 @@
     "0073a900"
    ]
   },
-  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use."
+  "data_bound_by_note": "g_OLEInitializer (TibSun wonline.cpp:141-150, empty class): its initializer 0x73A8E0 (OleInitialize, atexit) and destructor 0x73A900 (OleUninitialize) are exact rows; no instruction or data of the image refers to the 1-byte object, and VC6's hash-ordered .bss leaves its slot unknowable. Candidate gaps (wonline bss span 0xB264F8-0xB2AC85, no 4-byte value of the image points into them): 13 aligned 4-byte gaps 0xB26940 0xB2696C 0xB26A5C 0xB2900C 0xB292CC 0xB2938C 0xB2939C 0xB29464 0xB296F4 0xB29834 0xB299A4 0xB29CEC 0xB2A6FC, and larger ones 0xB2689C+132 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15; with alignment fill under 8 bytes excluded the audit keeps 0xB2689C+132 0xB26940+4 0xB26948+12 0xB26B70+256 0xB2AB90+8 0xB2AC49+15. User decision 2026-11-18 (DECISIONS, last row), owner-approved use.",
+  "count_sensitive": {
+   "0073fee0": {
+    "windows": "exact under rebuild-trial 840038ec6 headers (+0, +2, +3 probe declarations at the end of globals.h); off at +5 unrelated declarations there; off under queue r2158 globals.h+ownrdraw.h (5 declarations); exact again at r2158 +1..+10 probe declarations at the end of globals.h",
+    "header": "globals.h, ownrdraw.h (queue r2158: MegaMissionQueue, SyncBarOutlineColor, Show_Dialog, Dialog_On_WM_PAINT, Dialog_On_WM_DRAWITEM)",
+    "note": "c2land probe 2026-11-19 (owner ruling): (a) displacing content is queue's evidenced declarations; (b) five unrelated declarations give the same flip; (c) exact windows above. Same row R20 found count-sensitive under the 38-entry DoType."
+   }
+  }
  },
  "skirmish": {
   "core": [
