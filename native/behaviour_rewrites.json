@@ -3630,9 +3630,9 @@
    "notes": "Get_Int defaults kept as current values; skirmish Random Map; Scout1208 (M27)",
    "behaviour_verdict": "same: Get_Int defaults are the current values as the original pushes them (0x00579A24)",
    "behaviour_checked_by": "C16 audit 2026-11-15: static check against the original's instructions; not reached in the coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n4-randmap (Single Player, Skirmish, Choose Map, Create Random Map, the random map dialog's Preview and accept, then Start Game: a skirmish played 4,000+ frames on the generated map with no fault)",
+   "reach_checked_by": "N4 2026-11-19: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n4-randmap and report"
   },
   {
    "entry": "0x00482100",
@@ -3698,9 +3698,9 @@
    "notes": "land patch grower; start cell via Map_Random_Range (other maps per seed than the original); Scout1208 (M28)",
    "behaviour_verdict": "same: the start cell's draws are the original's inline Map_Random_Range (0x0057D469-0x0057D50F), the region growth as the original",
    "behaviour_checked_by": "C16 audit 2026-11-15: static check against the original's instructions; not reached in the coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet (Seed_Land_Type0/1/2)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n4-randmap (Single Player, Skirmish, Choose Map, Create Random Map, the random map dialog's Preview and accept, then Start Game: a skirmish played 4,000+ frames on the generated map with no fault)",
+   "reach_checked_by": "N4 2026-11-19: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n4-randmap and report"
   },
   {
    "entry": "0x00582A50",

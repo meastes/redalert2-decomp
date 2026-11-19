@@ -105,6 +105,10 @@ SCENARIOS = [
         '160 drag 150 150 750 650', '170 keydown Left_Shift', '172 click 450 400', '175 keyup Left_Shift',
         '190 keydown Left_Option', '192 click 450 400', '195 keyup Left_Option',
     ]),
+    # Lane N4: the skirmish's Choose Map (control 0x5AA), its Create Random Map (0x583), the random map dialog's
+    # Preview (0x620: the map generated) and its accept (0x6C5).
+    menus('n4-randmap', ['s1+1500 ' + SINGLE_PLAYER, 's2+1500 ' + SKIRMISH, 's3+2500 click @ctl=1450',
+                         's4+2500 click @ctl=1411', 's5+3000 click @ctl=1568', 's5+40000 click @ctl=1733', 's6+3000 ' + START_GAME], 200),
     # Seven computer opponents on a four-player map, longer: their specials and super weapons.
     skirmish('ai-crowd', 9000, order='all', map_='#10', seconds=900,
              env=dict(RA2_NATIVE_SKIRMISH_AI='3', RA2_NATIVE_SKIRMISH_AI_LEVEL='2')),
