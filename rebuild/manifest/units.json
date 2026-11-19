@@ -79359,7 +79359,7 @@
   },
   "partial_ok": true,
   "held_reason": "binding",
-  "held_note": "initializers exact, 255/292 (range to 0x58F320). The _Road_*_4Way tables now bind from the road table's pointers (ptrbind). Still unbound, all .data or literals no exact row refers to: MapSeedSelection (0x7E0ADC) and MapSeedPreviewFlag (0x7E0AE0), read only by the guarded Map_Seed_Dialog_Proc; _theater_names (no code reads it); a double literal (__real@8@3ffd8...); and the unreferenced 20 bytes at 0x7E0B94 (five 100s between _access_max and _urban_max) and Read_RMG_INI's static section pointer at 0x7E0BE4. Placing unreferenced data by its position in the unit's .data needs an owner ruling",
+  "held_note": "255/292 (range to 0x58F320); _Road_*_4Way bound by ptrbind. Review ruling 2026-11-19 (DECISIONS, last row) for the unreferenced data; next lane's first item. What the audit needs, found by lane R24: (A) the unit's .data is already compared per symbol (verify_manifest relocated_data_duplicate: each symbol at its own bound address), so only binding is missing: data_bindings.bind's layout kind takes one base for the whole section (layout_base), which the missing Read_RMG_INI static (0x7E0BE4, 4 bytes) breaks; add a run-anchored fallback under the same flag (nearest bound symbols on both sides agree on one base, no pending range between them, the items fill the distance, bytes equal, nothing else claims the addresses) for MapSeedSelection 0x7E0ADC, MapSeedPreviewFlag 0x7E0AE0, _theater_names, and a declared 20-byte table at 0x7E0B94 between _access_max and _urban_min (provisional name, no TibSun/ra2-decomp/mischa85 name); main has no layout row that refuses today, so it is unchanged. (B) Read_RMG_INI's static is not emitted while its draft is guarded: record it as a pending range (0x7E0BE4, 4, owner 0x579960) that anchors may not straddle. The double literal __real@8@3ffd8 (0.25) is emitted by Spread_Land, which the exact Seed_Land_Type1/Type2 call out of line; main has no row for it and our bytes differ from the image at mischa85's 0x57D3A0 almost throughout, so mapgen also needs Spread_Land placed and exact (or ruled) before it can land",
   "held_manual": true
  },
  "building": {
@@ -87388,7 +87388,7 @@
     "entry": "004cbb40",
     "body": 1467,
     "padding": 5,
-    "symbol": "?unknown_4cbb40@FootClass@@QAE?AVCell@@H@Z",
+    "symbol": "?Search_For_Tiberium_Weighted@FootClass@@QAE?AVCell@@H@Z",
     "main_symbol": "?unknown_4cbb40@FootClass@@QAE?AVCell@@H@Z",
     "main_source": "src/recovered/foot.cpp"
    },
@@ -161997,5 +161997,209 @@
   ],
   "references": {},
   "note": "new unit (lane R24, the underscore-file ruling of lane R23): the global object LogicClass Logic; positive source TibSun's code/_logic.cpp, between _isotile and _map in the alphabetical run. The original object has no RECT_NONE initializer, so layer.h includes abstract.h and layer.hh instead of object.h (whose rect.h gave it one); layer.cpp includes object.h itself"
+ },
+ "missile": {
+  "core": [
+   "00593680",
+   "00594310"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/missile.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "00593680",
+   "00594310"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "00593680",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005936a0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005936d0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005936f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593710",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593730",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593750",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593770",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005937b0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005937e0",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593810",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593840",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00593850",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005940b0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "??HDirType@@QBE?AV0@ABV0@@Z",
+    "main_symbol": "??HDirType@@QBE?AV0@ABV0@@Z",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005940d0",
+    "body": 28,
+    "padding": 4,
+    "symbol": "??GDirType@@QBE?AV0@ABV0@@Z",
+    "main_symbol": "??GDirType@@QBE?AV0@ABV0@@Z",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005940f0",
+    "body": 26,
+    "padding": 6,
+    "symbol": "??KDirType@@QBE?AV0@H@Z",
+    "main_symbol": "??KDirType@@QBE?AV0@H@Z",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00594110",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Is_Complete_Turn@DirType@@QAE_NABV1@0@Z",
+    "main_symbol": "?Is_Complete_Turn@DirType@@QAE_NABV1@0@Z",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "00594140",
+    "body": 100,
+    "padding": 12,
+    "symbol": "?Turn@DirType@@QAE_NABV1@0@Z",
+    "main_symbol": "?Turn@DirType@@QAE_NABV1@0@Z",
+    "main_source": "src/recovered/missile.cpp"
+   },
+   {
+    "entry": "005941b0",
+    "body": 342,
+    "padding": 10,
+    "symbol": "?Set_Pitch@?$TVelocity3D@N@@QAEXABVDirType@@@Z",
+    "main_symbol": "?Set_Pitch@?$TVelocity3D@N@@QAEXABVDirType@@@Z",
+    "main_source": "src/recovered/missile.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00a70c30",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a70c18",
+   "_CELL_LEPTON_DIAG": "00a70bf0",
+   "_CELL_NONE": "00a70be8",
+   "_CELL_SLOPE_ANGLE": "00a70c00",
+   "_COORD_NONE": "00a70c08",
+   "_ISO_TILE_SIZE": "007a61b0",
+   "_LEPTONS_PER_PIXEL": "00a70c38",
+   "_LEVEL_LEPTON_H": "00a70c40",
+   "_ONE_RAD": "007a61b8",
+   "_PIXELS_PER_LEPTON": "00a70c28",
+   "_RAD_45": "00a70c20",
+   "_RAD_60": "00a70bf8",
+   "_RAD_90": "00a70bd0",
+   "_RECT_NONE": "00a70bd8"
+  },
+  "partial_ok": true,
+  "note": "new unit (lane R24, filing rule (2)): TibSun's code/missile.cpp, linked between milsectmr and mission in the alphabetical order and bounded by its own initializer-table run (0x593680-0x593850); rect.h then geometry.h give its 13 initializers. Projectile_Motion (0x593870, 2,112 bytes, RA2's eight-argument form in missile.h) has no row in main, so its TibSun text stays guarded; the DirType and TVelocity3D<double>::Set_Pitch copies it emits (0x5940B0-0x594310) wait on it"
  }
 }
