@@ -1320,7 +1320,7 @@
       },
       {
         "path": "rebuild/include/mapgen.h",
-        "sha256": "ffecbc7f43fa7a4d50bc81b4e240dbc15281c1ac72899c8e68dfb95416fb4941"
+        "sha256": "54c56b60175ea391a5fb9dffee749218139af00d42bf534d93e4b9f9e961ff35"
       },
       {
         "path": "rebuild/include/mapsel.h",
@@ -3869,7 +3869,7 @@
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 20],
     ["rebuild-map", 295],
-    ["rebuild-mapgen", 261],
+    ["rebuild-mapgen", 262],
     ["rebuild-mapsel", 21],
     ["rebuild-matrix3d", 42],
     ["rebuild-mech", 32],
@@ -4934,7 +4934,7 @@
     "rebuild-mainloop": "5d188f8200edb9c1f01e8061664fdfaac121e9434897e824dd88bb829edaf6e3",
     "rebuild-mainopt": "4393c6e6bd4eaf4e204d310100f0c33961da8a3b5743ffcedc4e01ae747e0c6b",
     "rebuild-map": "6a44d9249b0d50a86a3b0f442dc0a323da835dcef9700e0e777482a79fd8bad5",
-    "rebuild-mapgen": "e371320ebed32a05e0f3ff61d9a558c70b51edd7f37503b494ce87671dff92f9",
+    "rebuild-mapgen": "f3d0eaece418091ddf50df6b8e9127fc6e437d44f587756765b163e18549c20b",
     "rebuild-mapsel": "28c70785847db18b600dab9c35f17ad15178888167d6f18b8e58372c92a5f30d",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "98ee201d99f221ff7a9aad2fc6c950001b39c7dea863017ca1f0cce5d67d749f",
