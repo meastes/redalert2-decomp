@@ -288,15 +288,19 @@
       },
       {
         "path": "rebuild/include/audchan.h",
-        "sha256": "c473a38866eed5cab72b6978fa00f04675e9d6e9d576c6284efdf5d7ddb55da6"
+        "sha256": "f2a3a9afdaf9c57178b528d3b9fed440bd5a8aebc5aafc7b000894385cd571c7"
       },
       {
         "path": "rebuild/include/auddev.h",
         "sha256": "5fa72d9b4b843024a66da91da40b3db853cfc49215b429af0b732bd3efb25f36"
       },
       {
+        "path": "rebuild/include/auddrvchan.h",
+        "sha256": "54254afa6966d786f9baa64f4f357db034f533c415eafe9d45e5530be1c1ec82"
+      },
+      {
         "path": "rebuild/include/auddsnd.h",
-        "sha256": "1d02b0d2ccd63037edb80d06bb8c4b126541859d0778782cdfe2c7a6109dda69"
+        "sha256": "97d428336107eae451576621d79189d491617f59221176b135cab0afeaa97afb"
       },
       {
         "path": "rebuild/include/audevent.h",
@@ -343,8 +347,16 @@
         "sha256": "ef7698427378d1def444c920b498b66c84ec7ff301920edbd3896fe678b97422"
       },
       {
+        "path": "rebuild/include/audthread.h",
+        "sha256": "f36dda7c2aa6d12a507b749cf208c9c5305cf922a8d5114b0ad775c915cd9207"
+      },
+      {
         "path": "rebuild/include/audtimer.h",
         "sha256": "03c24f0425bba34ce02e192488659b560935711dfdbb69b17e686279086f3106"
+      },
+      {
+        "path": "rebuild/include/audtransfer.h",
+        "sha256": "602286cf2db0d85b711cf3a66ff8ee49f59aaaea995d2d2618c77df12e645cd5"
       },
       {
         "path": "rebuild/include/b64pipe.h",
@@ -1037,6 +1049,10 @@
       {
         "path": "rebuild/include/ilocos.h",
         "sha256": "999b0e9fb7aa7566b9c6b108e4b177d0b8b43409ce6ea97a6c14ff72965ef66f"
+      },
+      {
+        "path": "rebuild/include/imadata.h",
+        "sha256": "c4de76ba54ddc5a466d1798cf80ad1f49d3cdf952ab868e82698fef79ef8a4fe"
       },
       {
         "path": "rebuild/include/imap.h",
@@ -3598,7 +3614,11 @@
     "population-998",
     "rebuild-script",
     "rebuild-queue",
-    "rebuild-unit"
+    "rebuild-unit",
+    "rebuild-drv-dsnd",
+    "population-2212",
+    "population-997",
+    "population-4399"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3615,6 +3635,7 @@
     ["rebuild-audsrc", 12],
     ["rebuild-audstrm", 32],
     ["rebuild-audtimer", 4],
+    ["rebuild-drv-dsnd", 30],
     ["rebuild--alpha", 2],
     ["rebuild--astar", 26],
     ["rebuild--astar2", 39],
@@ -3895,7 +3916,7 @@
     ["rebuild-script", 46],
     ["rebuild-sendfile", 18],
     ["rebuild-serialed", 28],
-    ["rebuild-session", 119],
+    ["rebuild-session", 125],
     ["rebuild-sha", 4],
     ["rebuild-shapebtn", 13],
     ["rebuild-shapipe", 2],
@@ -4143,6 +4164,7 @@
     "population-2187": "d1ae11f4b51ca7db810240f841f94fcbce08b9524460fe41868775a1b2f3eacb",
     "population-22": "93b1999b8f8266aaac5b853c979215c7d0b33d70f84d1e94deca37a939aa6166",
     "population-2202": "53cb392cdc4f61f3ace08367f7b2b904df4cc8d2cf6c3d8eb688c0ca2eec03f1",
+    "population-2212": "71e4d24637d3a3f362dd7bd960beb908ac21d4d815d564a4c3a64cdae5d6cb68",
     "population-2214": "73d90a3f49e0bd944284d237bb34ab43f04a79cde9d11591c1f10e58a3133ed5",
     "population-2215": "5cf6420ec07e2a14b4ba24e18be5090d15b654c0fe7e446ed283ec00f6099cda",
     "population-2217": "a7ed6b4b16df111cba23801c54655e436b722e43cd438c19ae3912c336ed87cd",
@@ -4541,6 +4563,7 @@
     "population-4396": "cb3d613c185499352c82a566184efc59d37f4ae841b4f8a26c43f7fc8f7e3fdf",
     "population-4397": "a4f350947ba0a8620602811c5804f859329532c93325a3dd198236a12511acfa",
     "population-4398": "f917e72cee3d474d7092117b5641705cf602a73dd6f56bac61d34ee73b82a347",
+    "population-4399": "13f1550a3923b1d33bc6f55761f64f8549eb537aed51a825a3fb6c55143726a7",
     "population-44": "5721c8df1ded0bd8fdc140b633d946f5a82619c662623363002859def59d5062",
     "population-4400": "0dc19cff50fbb69daf5898cc284a7a95e5862a9e65631f267db8aec672895c0e",
     "population-4401": "2fa2f177a8ab47e270fa9acaaf5b484a8eb91c2e480c7c3666b442c2bbad87c9",
@@ -4640,6 +4663,7 @@
     "population-99": "dbb2a9ec59ef0b96413e3afc87eac87894d21a3d8da043a39902f54bca38de67",
     "population-993": "4ce06a9c88b8a30ca74714e67f290fd64fde578cd52621af11dc9021c5d7da04",
     "population-995": "dde5ccabbcfb8479b92acec91c28b345c9af4f930ab64e42a9512890bba9d43a",
+    "population-997": "5dc1bd2e020237f753a641374a818059e5dc1578f35010849105fc2cb6d41a5e",
     "population-998": "5a592b7bd867a66ecd0953b8511dcab5a042bcd0130efd27091ba1266b6fcbe7",
     "rebuild--alpha": "2c28af18f439f641bd38d88075792751e7fcdd8ede560434214341261c4bc5ed",
     "rebuild--astar": "486cb6f2487c8002b04ed209c250acfafda6ee4956f380be400a91c90f98a891",
@@ -4764,6 +4788,7 @@
     "rebuild-drop": "9d9034a2b9f10c6d37d7de75db7986cb8b06dc629b07f70f450fc24e50c89b5e",
     "rebuild-droppod": "dcdd5c11fa280e1a83a3c431284730771a291e73f78b206fd0e1a6ef38feae20",
     "rebuild-dropship": "40a48379db5f7e1a2bab9f903b6218b888f9bc660c8d88564718009e101078d6",
+    "rebuild-drv-dsnd": "538bceb287b59f723fd7db7582fd04f70e66cefa29e08c938ad8873b2bb2bb9e",
     "rebuild-dsurface": "052f5514f8465990d6d630fc00719cfee07827ed920ac28681c29d4da569f69a",
     "rebuild-edit": "f883e1dba56298aa7f1ba44f23bb91fa233658f7fd940d0585f700ef9e365c41",
     "rebuild-effects": "26b37a0f52397651e70caa9508f22731e2ff6023ea965ec594501de45a9d7487",
@@ -4935,7 +4960,7 @@
     "rebuild-script": "4806df2ce308b9b7a74f664c2dd45578a47992a44c33f8470ffb4a39a59d652a",
     "rebuild-sendfile": "e766a36216c4837a7b1551fe8faf550eaf9ae69e977f3bdeaff966eec865e0ea",
     "rebuild-serialed": "3858445ab2d7ba37495d066d4998ba3da489f69a33e1e19b6b817d59e44c7d72",
-    "rebuild-session": "aaf964e4be1c7aea5bb66816a91f85818873db6e85f958cac925f0110ef02127",
+    "rebuild-session": "a9e9019bf438768325108cdf708d16e55bda036e38c6f70ff1e994b7491e91db",
     "rebuild-sha": "f66ef57c7b00c1db4f0b1a65dbf453a2eae3f5f75ffbf30c28cc7247e59ef550",
     "rebuild-shapebtn": "de134a64058ee6cdafd41e7401f5e012f66b44dd41f1b953f1c514de2bb2c53b",
     "rebuild-shapipe": "ed12a8bc00fde0e34ba5dcdbc5dfe1aa4218419c96b96c1981468b8cb59f55c8",
