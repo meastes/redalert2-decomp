@@ -18,6 +18,7 @@
 //   0x005A08D0   2230   0x005820B0 (same size)         MapGeneratorClass::Grow_Water_Region
 //   0x005A23A0   1300   0x00583B80 (same size)         MapGeneratorClass::Create_Tiberium
 //   0x005A89D0   1321   0x0058A1B0 (same size)         MapGeneratorClass::Generate_Rural_Roads
+// The "RA2:" comments are the rebuild's notes on Red Alert 2's form, which these YR bodies share.
 // Behaviour code for the native build only; it earns no exact-match credit.
 // ---------------------------------------------------------------------------------------------
 #include "findmake.h"
