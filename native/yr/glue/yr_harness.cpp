@@ -87,6 +87,10 @@
 //   occupiable      logs the building types infantry can garrison (`harness-occupiable <ID> max <n>`; lane N4);
 //   click <ID> <TARGET>  the player's first unit of type ID clicked onto the nearest techno of type TARGET (What_Action,
 //                   Active_Click_With: the mouse click's order); logs `harness-click <ID> action <n> -> <TARGET> ok|refused`;
+//   camo <ID> <frames>  for that many frames, while the first techno of type ID shows the player its disguise
+//                   (IsDisguised, not IsClearlyVisibleTo), counts leaf-green and blue/white pixels in a box above it in
+//                   the composed view; logs `harness-camo seen <frames> green <avg> blue <avg>` (lane N4);
+//   disguise <ID>   logs `harness-disguise <ID> <0|1> as <TYPE> r<rtti> clear <0|1>` (lane N4);
 //   occupants <BLDG>  logs `harness-occupants <BLDG> h<house> <n>[p]`: the garrison of each building of type BLDG;
 // RA2_NATIVE_FORCE_END=<f1>[,<f2>...][,lose]: at the first loop frame at or past each entry the game
 // ends as the house AI ends it on a win or defeat (PlayerWins / PlayerLoses, read by the main loop);
@@ -150,6 +154,11 @@ char shoot_type[32] = "";
 int noise_frames = 0;
 int noise_total = 0;
 int noise_max = 0;
+TechnoClass * camo_unit = NULL;	// camo: the disguised unit watched, frames left, frames seen as its disguise
+int camo_frames = 0;
+int camo_seen = 0;
+int camo_green = 0;
+int camo_blue = 0;
 bool watching = false;
 bool killed = false;
 
@@ -676,6 +685,12 @@ int Run_Order(int frame, char const * text)
 		fprintf(stderr, "harness-rects commandbar on screen %d%% drawn\n", Bar_Drawn(bar));
 		return(1);
 	}
+	if (!strcmp(word[0], "camo") && words >= 3) {
+		camo_unit = First_Of(word[1], NULL);
+		camo_frames = atoi(word[2]);
+		camo_seen = camo_green = camo_blue = 0;
+		return(camo_unit != NULL ? 1 : -1);
+	}
 	if (!strcmp(word[0], "noise") && words >= 2) {
 		noise_frames = noise_total = atoi(word[1]);
 		noise_max = 0;
@@ -749,6 +764,16 @@ int Run_Order(int frame, char const * text)
 		fprintf(stderr, "harness-click %s action %d -> %s %s\n", word[1], (int)action, word[2], done ? "ok" : "refused");
 		return(done ? 1 : -1);
 	}
+	if (!strcmp(word[0], "disguise") && words >= 2) {
+		// logs `harness-disguise <ID> <0|1> as <TYPE> r<rtti> clear <0|1>` for the first techno of type ID: disguised,
+		// the disguise's type, whether the player sees through it now (IsClearlyVisibleTo) (lane N4)
+		TechnoClass * techno = First_Of(word[1], NULL);
+		if (techno == NULL) return(-1);
+		ObjectTypeClass const * as = techno->IsDisguised() ? techno->GetDisguise(true) : NULL;
+		fprintf(stderr, "harness-disguise %s %d as %s r%d clear %d\n", word[1], techno->IsDisguised() ? 1 : 0,
+			as ? as->Name() : "-", as ? (int)as->Fetch_RTTI() : -1, techno->IsClearlyVisibleTo(PlayerPtr) ? 1 : 0);
+		return(1);
+	}
 	if (!strcmp(word[0], "occupants") && words >= 2) {
 		// logs `harness-occupants <BLDG> h<house> <n>[p]` for each building of type BLDG (p: the player's) (lane N4)
 		int n = 0;
@@ -817,6 +842,27 @@ int Noise_Pixels(Surface * surface)
 	return(count);
 }
 
+// camo: in the composed view, the pixels of a box above a unit (its disguise, a tree, stands there) that are
+// leaf green (green the strongest channel) and that are blue or white (blue the strongest, or all channels
+// high): the disguise drawn through the house's colours instead of the terrain's (lane N4) was blue and white.
+void Camo_Pixels(Surface * surface, Point2D const & at, int & green, int & blue)
+{
+	if (surface == NULL || surface->Bytes_Per_Pixel() != 2) return;
+	unsigned char * base = (unsigned char *)surface->Lock();
+	if (base == NULL) return;
+	for (int y = at.Y - 70; y < at.Y; ++y) {
+		if (y < 0 || y >= surface->Get_Height()) continue;
+		unsigned short const * row = (unsigned short const *)(base + (size_t)y * surface->Stride());
+		for (int x = at.X - 40; x < at.X + 10; ++x) {
+			if (x < 0 || x >= surface->Get_Width()) continue;
+			int r = (row[x] >> 11) << 3, g = ((row[x] >> 5) & 63) << 2, b = (row[x] & 31) << 3;
+			if (g > r + 8 && g > b + 8) ++green;
+			else if ((b > r + 24 && b > g) || (r > 200 && g > 200 && b > 200)) ++blue;
+		}
+	}
+	surface->Unlock();
+}
+
 void Force_End(int frame)
 {
 	static int end_at[16];
@@ -864,6 +910,24 @@ void yr_native_harness_frame(int frame)
 		if (n > noise_max) noise_max = n;
 		if (n > 60) fprintf(stderr, "harness-noise %d at frame %d\n", n, frame);
 		if (--noise_frames == 0) fprintf(stderr, "harness-noise-max %d over %d frames\n", noise_max, noise_total);
+	}
+	if (camo_frames > 0 && camo_unit != NULL) {
+		if (!Is_Live(camo_unit)) {
+			camo_frames = 1;
+		} else if (camo_unit->IsDisguised() && !camo_unit->IsClearlyVisibleTo(PlayerPtr)) {
+			Point2D pixel;
+			if (TacticalMap->Coord_To_Pixel(camo_unit->Center_Coord(), pixel)) {
+				int green = 0, blue = 0;
+				Camo_Pixels(CompositeSurface, pixel, green, blue);
+				++camo_seen;
+				camo_green += green;
+				camo_blue += blue;
+			}
+		}
+		if (--camo_frames == 0) {
+			fprintf(stderr, "harness-camo seen %d green %d blue %d\n", camo_seen,
+				camo_seen ? camo_green / camo_seen : 0, camo_seen ? camo_blue / camo_seen : 0);
+		}
 	}
 	Force_End(frame);
 }
