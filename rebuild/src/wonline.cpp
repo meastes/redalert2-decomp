@@ -9891,3 +9891,22 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 	return(result);
 }
 #endif
+
+void __fastcall Collect_Remote_Player_Names(void) // RA2: 0x0075A6C0, queues a ping request for every user of the channel but its operator and the player (main's text)
+{
+	User user; // RA2: as above
+	memset(&user, 0, sizeof(user)); // RA2: as above
+	DebugString("User list is %d long, adding to ping request queue\n", g_UserList.length()); // RA2: as above
+	for (int i = 0; i < g_UserList.length(); i++) {
+		g_UserList.get(user, i); // RA2: as above
+		if (user.flags & 1) {
+			DebugString("%s is channel operator, no ping request\n", user.name); // RA2: as above
+		} else if (!_stricmp((char *)user.name, g_NickName.get())) {
+			DebugString("%s is local user, no ping request\n", user.name); // RA2: as above
+		} else {
+			Wstring name((char *)user.name); // RA2: as above
+			DebugString("Adding %s to ping request queue\n", name.get()); // RA2: as above
+			g_PingQueue.addTail(name); // RA2: as above
+		}
+	}
+}

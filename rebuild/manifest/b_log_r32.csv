@@ -13,4 +13,5 @@ wonline,00757530,Reset_Buddy_Ladders judgment flag,491,b,,0,"explicit trailing r
 wonline,00758750,Buddy_Dialog_Proc still parked,2935,b,parked,30,"1728 bytes with Reset exact (54 more forms): both expanded Refresh_Buddy_Status copies call ArrayList<Wstring>::remove(Wstring&,int) out of line where the original expands it"
 wonline,00759df0,Set_Matchmaking_State,39,a,yes,5,"ra2-decomp twin 0x0079FC10; uncalled in the image"
 wonline,00759e20,Start_Quick_Match parked,2202,b,parked,25,"1762 bytes: the expanded Queue_Channel_List_Request also expands Reset_Wait_Events (the original calls its copy 0x752930), so the expanded Reset_Buddy_State calls its first clear out of line; with main's Request_Chat_Channels Queue stays out of line (1797). Forward rows bound in symbols.csv (0x75A6C0, 0x75A920, 0x75B2D0, 0x75BE10, 0x75C350, 0x75C830)"
-(resume),,lane R32 resume note,0,,,0,"Batch 3: wonline to 0x75A6C0. Next: Collect_Remote_Player_Names 0x75A6C0 (build/r32/RESUME.md)"
+wonline,0075a6c0,Collect_Remote_Player_Names,593,b,yes,5,main's text reshaped
+(resume),,lane R32 resume note,0,,,0,"Batch 4: wonline to 0x75A920. Next: Request_Match 0x75A920 (1618 B; main build/r30/main_wonline.cpp:10083) (build/r32/RESUME.md)"
