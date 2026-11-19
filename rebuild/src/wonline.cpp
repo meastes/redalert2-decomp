@@ -2573,7 +2573,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 		STDMETHOD(OnChannelList)(HRESULT r, Channel * channels)
 		{
 			Wstring name;
-			char ladder_request_keys[512+1];
+			char ladder_request_keys[512 + 1];
 			memset(ladder_request_keys, 0, sizeof(ladder_request_keys));
 			int counter = 0;
 			ArrayList<Channel> pinged; // RA2: the game channels whose ping was known keep it in the new list
@@ -2692,7 +2692,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 				if (counter > 20) {
 					g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_request_keys, g_GameSKU & 0xFFFF00, -1, 0, 0);
 					counter = 0;
-					memset(ladder_request_keys, 0, sizeof(ladder_request_keys)-1);
+					memset(ladder_request_keys, 0, sizeof(ladder_request_keys) - 1);
 				}
 				channels = channels->next;
 			}
@@ -2700,7 +2700,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			/// Flush any remaining names once the list is exhausted.
 			if (counter != 0) {
 				g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_request_keys, g_GameSKU & 0xFFFF00, -1, 0, 0);
-				memset(ladder_request_keys, 0, sizeof(ladder_request_keys)-1);
+				memset(ladder_request_keys, 0, sizeof(ladder_request_keys) - 1);
 			}
 
 			SetEvent(g_WaitEventHandles[EV_CHAN_LIST]);
@@ -3154,7 +3154,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 						Send_Host_Option("A0");
 						EnableWindow(GetDlgItem(dialog, 0x59F), FALSE);
 					}
-update_dialog:
+				update_dialog:
 					if (WS_Top_Window_ID() == 0xC9) {
 						InvalidateRect(WS_Top_Window(), NULL, FALSE);
 					}
@@ -3349,10 +3349,10 @@ update_dialog:
 					} else {
 						goto request_done;
 					}
-refresh_options:
+				refresh_options:
 					Send_Lobby_Options(true, false);
 					Draw_Player_List(0, false);
-request_done:
+				request_done:
 					free(buffer);
 					break;
 				}
