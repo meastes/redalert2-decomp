@@ -66,7 +66,7 @@ int PlanningHelpCounts[5]; // RA2: 0x00A766B4
 bool PlanningRefusalShown; // RA2: 0x00A766C8
 PlanningNodeClass * PlanningPickedNode; // RA2: 0x00A766F8
 int PlanningBlockedNode; // RA2: 0x00A766FC
-PlanningPoint PlanningMouseDown; // RA2: 0x00A76728
+Point2D PlanningMouseDown; // RA2: 0x00A76728
 int PlanningPendingRefusal; // RA2: 0x00A76750
 bool PlanningDragging; // RA2: 0x00A76770
 bool PlanningLoopClosed; // RA2: 0x00A76788
@@ -76,9 +76,7 @@ bool PlanningTearDown; // RA2: 0x00A767A5
 bool PlanningBusy; // RA2: 0x00A767A6
 bool PlanningNodeClass::PlanningModeActive; // RA2: 0x00A767A4
 
-void __fastcall Planning_Empty(void) // RA2: 0x00610760
-{
-}
+
 
 int __fastcall Planning_House(TechnoClass * techno) // RA2: 0x00610770; the house a techno plans for: its own, the player's when its house is human controlled
 {
@@ -318,7 +316,9 @@ int PlanningNodeClass::Find_Member(TechnoClass * techno) // RA2: 0x00611050
 
 TechnoClass * PlanningNodeClass::Member_Owner(int index) // RA2: 0x00611090
 {
-	return PlanningMembers[index]->Owner; // RA2: as above
+	PlanningMemberClass *member = PlanningMembers[index];
+	TechnoClass *owner = member->Owner;
+	return owner;
 }
 
 Rect __fastcall Planning_Centered_Rect(Point2D center, int size); // RA2: as above
@@ -471,13 +471,14 @@ EventClass * PlanningNodeClass::Loop_Event(void) // RA2: 0x006115C0
 
 Coord PlanningNodeClass::Branch_Coord(int index) // RA2: 0x006115D0
 {
-	Coord coord = Planning_Event_Coord(PlanningBranches[index]->Event); // RA2: as above
+	PlanningBranchClass * branch = PlanningBranches[index];
+	Coord coord = branch->Get_Coord(); // RA2: as above
 	return coord; // RA2: as above
 }
 
 Coord PlanningNodeClass::Loop_Coord(void) // RA2: 0x00611610
 {
-	Coord coord = Planning_Event_Coord(LoopBranch.Event); // RA2: as above
+	Coord coord = LoopBranch.Get_Coord(); // RA2: as above
 	return coord; // RA2: as above
 }
 
@@ -730,6 +731,7 @@ void PlanningNodeClass::Unselect_All(void) // RA2: 0x006120C0
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: 1 bytes differ (adopted text)
 void PlanningNodeClass::Draw_Lead_Box(int color) // RA2: 0x006120F0; the marker is listed among the drawn nodes when it is on the view; one instruction differs from the executable (the sum of the marker's X and Width is added with its operands the other way round)
 {
 	Rect clip = Get_Title_Screen_Area(); // RA2: as above
@@ -739,6 +741,7 @@ void PlanningNodeClass::Draw_Lead_Box(int color) // RA2: 0x006120F0; the marker 
 		DrawnNodes.Add(this); // RA2: as above
 	}
 }
+#endif
 
 void PlanningNodeClass::Fill_Lead_Box(int color) // RA2: 0x00612230
 {
@@ -1230,6 +1233,8 @@ void __cdecl Planning_Reset_State(void) // RA2: 0x00613E50; deletes every token 
 	memset(PlanningHelpCounts, 0, sizeof(PlanningHelpCounts)); // RA2: as above
 }
 
+void __fastcall Planning_Update(void); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 748 bytes differ (adopted text)
 void __fastcall Planning_Update(void) // RA2: 0x00614010; the per frame update: drops the steps whose target is gone and shows a pending refusal; not matched: the executable is 734 bytes, this is 768 (the loop over the tokens has another register assignment and more inline expansion; Planning_Hover, defined later, is expanded here but a call in the executable)
 {
 	Planning_Hover(); // RA2: as above
@@ -1270,6 +1275,7 @@ void __fastcall Planning_Update(void) // RA2: 0x00614010; the per frame update: 
 	PlanningLoopClosed = false; // RA2: as above
 	PlanningRefusalShown = false; // RA2: as above
 }
+#endif
 
 void __fastcall Planning_Free_Nodes(void) // RA2: 0x006142F0; runs the planned events still held and frees them
 {
@@ -1493,8 +1499,9 @@ inline PlanningNodeClass * __fastcall Planning_Find_Lead_Node(int house, int id,
 	int count = PlanningNodeClass::Unknown1.Count(); // RA2: as above
 	for (int i = 0; i < count; i++) { // RA2: as above
 		PlanningNodeClass * node = PlanningNodeClass::Unknown1[i]; // RA2: as above
-		if (node->Lead_At(coord) && (id == -1 || id == node->Id)) { // RA2: as above
-			if (house == -1 || house == Planning_House(node->Member_Owner(0))) { // RA2: as above
+		if (node->Lead_At(Coord(coord)) && (id == -1 || id == node->Id)) { // RA2: as above
+			int owner = Planning_House(node->Member_Owner(0));
+			if (house == -1 || house == owner) { // RA2: as above
 				return node; // RA2: as above
 			}
 		}
@@ -1509,7 +1516,7 @@ void __fastcall Planning_Refuse(char const * label); // RA2: 0x00616FD0
 bool __fastcall Planning_Terminal_Mission(int mission); // RA2: 0x006159C0
 bool __fastcall Planning_Cell_Mission(int mission, TargetClass target); // RA2: 0x006159E0
 void __fastcall Planning_Refuse_Order(EventClass const * event); // RA2: 0x00617020
-int __fastcall Planning_Event_Result(PlanningTokenClass * token, PlanningEventTargets const * event); // RA2: 0x006171E0
+int __fastcall Planning_Event_Result(PlanningTokenClass * token, EventClass const * event); // RA2: 0x006171E0
 void __fastcall Planning_Recount(int house); // RA2: 0x00616D00
 void __fastcall Planning_Set_Pending_Refusal(int value); // RA2: 0x00617240
 PlanningTokenClass * __fastcall Planning_New_Token(TechnoClass * techno); // RA2: 0x00615820
@@ -1519,6 +1526,8 @@ PlanningNodeClass * __fastcall Planning_Find_Node(int house, int id, CoordStruct
 void __fastcall Planning_Cancel_Token(TechnoClass * techno); // RA2: 0x006155E0
 bool __fastcall Planning_Same_Last_Node(PlanningTokenClass * first, PlanningTokenClass * second); // RA2: 0x00616BD0
 
+void __fastcall Planning_Execute(EventClass * event); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (00614ba0 has no row)
 void __fastcall Planning_Execute(EventClass * event) // RA2: 0x00614BA0; carries out a planning event: plan commit restarts the paths of the event's house, plan connect adds the node at the second target's coordinate to the first target's path, plan node delete takes the node at the target's coordinate out of every path (remembering the next node for the player); any other event is an order for its techno
 {
 	if (event->Type == EventClass::PLAN_COMMIT) { // RA2: as above
@@ -1564,6 +1573,7 @@ void __fastcall Planning_Execute(EventClass * event) // RA2: 0x00614BA0; carries
 		Planning_Add_Order(techno, event); // RA2: as above
 	}
 }
+#endif
 
 bool __fastcall Planning_Add_Order(TechnoClass * techno, EventClass * event) // RA2: 0x00614EC0; plans an order for a techno: adds it to the node at the order's coordinate, or to a new node, unless the order or the techno's path refuses it
 {
@@ -1580,7 +1590,7 @@ bool __fastcall Planning_Add_Order(TechnoClass * techno, EventClass * event) // 
 	if (node && node->Has_Member(techno)) { // RA2: as above
 		return true; // RA2: as above
 	}
-	int kind = Planning_Order_Kind(techno, (PlanningEventTargets const *)event); // RA2: as above
+	int kind = Planning_Order_Kind(techno, (EventClass const *)event); // RA2: as above
 	if (kind != -1) { // RA2: as above
 		if (!player) { // RA2: as above
 			return false; // RA2: as above
@@ -1599,7 +1609,7 @@ bool __fastcall Planning_Add_Order(TechnoClass * techno, EventClass * event) // 
 		token = Planning_New_Token(techno); // RA2: as above
 	}
 	if (player) { // RA2: as above
-		int result = Planning_Event_Result(token, (PlanningEventTargets const *)event); // RA2: as above
+		int result = Planning_Event_Result(token, (EventClass const *)event); // RA2: as above
 		if (result != -1) { // RA2: as above
 			Planning_Set_Pending_Refusal(result); // RA2: as above
 		}
@@ -1630,7 +1640,7 @@ bool __fastcall Planning_Add_Order(TechnoClass * techno, EventClass * event) // 
 	return true; // RA2: as above
 }
 
-inline bool TechnoClass::TryNextPlanningTokenNode(void) // RA2: 0x00615360; starts carrying out the techno's planned path once: queues the planning mission, holds the token's first event and marks the token started
+bool TechnoClass::TryNextPlanningTokenNode(void) // RA2: 0x00615360; starts carrying out the techno's planned path once: queues the planning mission, holds the token's first event and marks the token started
 {
 	PlanningTokenClass * token = Get_Planning_Token(); // RA2: as above
 	if (token != NULL && token->Node_Count() > 0 && (token->Get_F8C() == -1 || token->Get_F8C() > 0) && !token->Get_F1C()) { // RA2: as above
@@ -1747,7 +1757,7 @@ bool __fastcall Planning_Mission_Allows(TechnoClass * techno) // RA2: 0x00615A10
 	return false; // RA2: as above
 }
 
-int __fastcall Planning_Order_Kind(TechnoClass * techno, PlanningEventTargets const * event) // RA2: 0x00615A80; how an order relates to the path of the techno: 0 refused outright, 1 and 2 past a terminating or a continual order, -1 taken
+int __fastcall Planning_Order_Kind(TechnoClass * techno, EventClass const * event) // RA2: 0x00615A80; how an order relates to the path of the techno: 0 refused outright, 1 and 2 past a terminating or a continual order, -1 taken
 {
 	if (Planning_Stop_Type(event->Type)) { // RA2: as above
 		return 0; // RA2: as above
@@ -1760,7 +1770,7 @@ int __fastcall Planning_Order_Kind(TechnoClass * techno, PlanningEventTargets co
 	PlanningTokenClass * token = techno->Get_Planning_Token(); // RA2: as above
 	if (token != NULL && token->Node_Count() > 0) { // RA2: as above
 		EventClass last_event = token->Event_At(token->Node_Count() - 1); // RA2: as above
-		PlanningEventTargets const * targets = (PlanningEventTargets const *)&last_event; // RA2: as above
+		EventClass const * targets = (EventClass const *)&last_event; // RA2: as above
 		if (Planning_Terminal_Mission(targets->CurrentMission())) { // RA2: as above
 			return 1; // RA2: as above
 		}
@@ -1781,6 +1791,7 @@ void __cdecl Planning_Clear_Drawn(void) // RA2: 0x00615BC0; empties the list of 
 	PlanningNodeClass::DrawnNodes.Clear(); // RA2: as above
 }
 
+#ifdef RA2_NON_MATCHING // not exact: 282 bytes differ (adopted text)
 void __cdecl Planning_Hover(void) // RA2: 0x00615C00; the planning mode's mouse hover: the drawn node under the mouse, unless it is not the player's to use
 {
 	if (PlanningDragging) { // RA2: as above
@@ -1803,7 +1814,10 @@ void __cdecl Planning_Hover(void) // RA2: 0x00615C00; the planning mode's mouse 
 		}
 	}
 }
+#endif
 
+PlanningNodeClass * __stdcall Planning_Node_At(int x, int y); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 105 bytes differ (adopted text)
 PlanningNodeClass * __stdcall Planning_Node_At(int x, int y) // RA2: 0x00615D30; the node under the mouse when the point is inside its box
 {
 	if (!PlanningHoverNode) { // RA2: as above
@@ -1816,41 +1830,45 @@ PlanningNodeClass * __stdcall Planning_Node_At(int x, int y) // RA2: 0x00615D30;
 	}
 	return NULL; // RA2: as above
 }
+#endif
+
+bool __fastcall Is_Planning_Selection_Valid(void); // RA2: the definition is not exact yet
+static inline bool Planning_Is_Techno(ObjectClass const *object)
+{
+    if (object == 0) return false;
+    unsigned char flag = (object->AbstractFlags & ABSTRACT_TECHNO);
+    return flag != 0;
+}
 
 bool __fastcall Is_Planning_Selection_Valid(void) // RA2: 0x00615DE0; whether planning mode accepts the selected objects: every selected techno has a path that ends at a node of the same members
 {
-	if (!PlanningNodeClass::PlanningModeActive) { // RA2: as above
-		return true; // RA2: as above
-	}
-	int count = CurrentObject.Count(); // RA2: as above
-	if (count == 0) { // RA2: as above
-		return true; // RA2: as above
-	}
-	int i; // RA2: as above
-	for (i = 0; i < count; i++) { // RA2: as above
-		ObjectClass * object = CurrentObject[i]; // RA2: as above
-		bool techno; // RA2: as above
-		if (object != NULL) { // RA2: as above
-			techno = object->AbstractFlags & 1; // RA2: as above
-		}
-		if (object != NULL && techno) { // RA2: as above
-			PlanningTokenClass * first = ((TechnoClass *)object)->Get_Planning_Token(); // RA2: as above
-			for (i = 0; i < count; i++) { // RA2: as above
-				ObjectClass * other = CurrentObject[i]; // RA2: as above
-				bool other_techno; // RA2: as above
-				if (other != NULL) { // RA2: as above
-					other_techno = other->AbstractFlags & 1; // RA2: as above
-				}
-				if (!(other != NULL && other_techno && Planning_Same_Last_Node(first, ((TechnoClass *)other)->Get_Planning_Token()))) { // RA2: as above
-					Planning_Refuse("MSG:PlanningModeHeteroSel"); // RA2: as above
-					return false; // RA2: as above
-				}
-			}
-			return true; // RA2: as above
-		}
-	}
-	return false; // RA2: as above
+    if (!PlanningNodeClass::PlanningModeActive) {
+        return true;
+    }
+    int count = CurrentObject.Count();
+    if (count == 0) {
+        return true;
+    }
+    int i;
+    for (i = 0; i < count; i++) {
+        ObjectClass *object = CurrentObject[i];
+        if (Planning_Is_Techno(object)) {
+            PlanningTokenClass *first = ((TechnoClass *)object)->Get_Planning_Token();
+            for (i = 0; i < count; i++) {
+                ObjectClass *other = CurrentObject[i];
+                if (!Planning_Is_Techno(other)) goto fail;
+                PlanningTokenClass *token = ((TechnoClass *)other)->Get_Planning_Token();
+                if (!Planning_Same_Last_Node(first, token)) goto fail;
+            }
+            return true;
+        }
+    }
+    return false;
+fail:
+    Planning_Refuse("MSG:PlanningModeHeteroSel");
+    return false;
 }
+
 
 bool __fastcall Planning_Can_Add(void) // RA2: 0x00615ED0; whether the selected objects that have no path yet fit under the limit of planned objects
 {
@@ -1883,17 +1901,22 @@ bool __fastcall Planning_Can_Add(void) // RA2: 0x00615ED0; whether the selected 
 
 PlanningNodeClass * __fastcall Planning_Find_Node(int house, int id, CoordStruct coord) // RA2: 0x00615FB0; the planned node whose lead order aims at the coordinate (of an id and a house unless -1)
 {
-	for (int i = 0; i < PlanningNodeClass::Unknown1.Count(); i++) { // RA2: as above
-		PlanningNodeClass * node = PlanningNodeClass::Unknown1[i]; // RA2: as above
-		if (node->Lead_Coord() == Coord(coord) && (id == -1 || id == node->Id)) { // RA2: as above
-			if (house == -1 || house == Planning_House(node->Member_Owner(0))) { // RA2: as above
-				return node; // RA2: as above
-			}
-		}
-	}
-	return NULL; // RA2: as above
+    int count = PlanningNodeClass::Unknown1.Count();
+    for (int i = 0; i < count; i++) {
+        PlanningNodeClass *node = PlanningNodeClass::Unknown1[i];
+        if (node->Lead_At(Coord(coord)) && (id == -1 || id == node->Id)) {
+            int owner = Planning_House(node->Member_Owner(0));
+            if (house == -1 || house == owner) {
+                return node;
+            }
+        }
+    }
+    return NULL;
 }
 
+
+PlanningNodeClass * __stdcall Planning_Pick_Node(int x, int y); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 172 bytes differ (adopted text)
 PlanningNodeClass * __stdcall Planning_Pick_Node(int x, int y) // RA2: 0x00616070; the node (of all nodes) whose box holds the point
 {
 	int count = PlanningNodeClass::Unknown1.Count(); // RA2: as above
@@ -1905,7 +1928,9 @@ PlanningNodeClass * __stdcall Planning_Pick_Node(int x, int y) // RA2: 0x0061607
 	}
 	return NULL; // RA2: as above
 }
+#endif
 
+#ifdef RA2_NON_MATCHING // not exact: 172 bytes differ (adopted text)
 PlanningNodeClass * __stdcall Planning_Pick_Drawn(int x, int y) // RA2: 0x00616140; the drawn node whose box holds the point
 {
 	int count = PlanningNodeClass::DrawnNodes.Count(); // RA2: as above
@@ -1917,6 +1942,7 @@ PlanningNodeClass * __stdcall Planning_Pick_Drawn(int x, int y) // RA2: 0x006161
 	}
 	return NULL; // RA2: as above
 }
+#endif
 
 PlanningNodeClass * __stdcall Planning_Find_Drawn(Coord coord) // RA2: 0x00616210; the first drawn node whose lead order aims at the coordinate
 {
@@ -1930,16 +1956,12 @@ PlanningNodeClass * __stdcall Planning_Find_Drawn(Coord coord) // RA2: 0x0061621
 	return NULL; // RA2: as above
 }
 
-struct PlanningFirstTarget : public PlanningEventTargets // RA2: a file-local view of an event with its helpers (YR keeps them with the event); it adds no data
-{
-	AbstractClass * First_Target_Object(void) const; // RA2: 0x00617DF0; the object of the first valid target of the order: its target, else its follow target, else its destination
-	int Get_Event_Frame(void) const; // RA2: 0x0061A2D0; the first frame of the cursor an order of this mission shows on the path
-};
+
 
 void __fastcall Planning_Send_Pair(AbstractClass * source, PlanningNodeClass * node) // RA2: 0x00616280; asks all players to connect the object to the node of the target the first order of the node points at
 {
 	EventClass event = node->Get_Event(0); // RA2: as above
-	AbstractClass * object = ((PlanningFirstTarget *)&event)->First_Target_Object(); // RA2: as above
+	AbstractClass * object = event.First_Target_Object(); // RA2: as above
 	if (object) { // RA2: as above
 		EventClass pair(PlayerPtr->HeapID, EventClass::PLAN_CONNECT, TargetClass(source), TargetClass(object)); // RA2: as above
 		Add_Outgoing_Event(pair); // RA2: as above
@@ -2071,6 +2093,7 @@ void __fastcall Planning_Remove_Node(PlanningNodeClass * node) // RA2: 0x0061696
 	}
 }
 
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (00616a50 has no row)
 void __fastcall Planning_Convert_Loop_Moves(TechnoClass * techno) // RA2: 0x00616A50; in the path of the techno turns the move orders after the loop start into the other move mission (event mission 2 into 0x29)
 {
 	PlanningTokenClass * token = techno->Get_Planning_Token(); // RA2: as above
@@ -2096,6 +2119,7 @@ void __fastcall Planning_Convert_Loop_Moves(TechnoClass * techno) // RA2: 0x0061
 		}
 	}
 }
+#endif
 
 static inline int Planning_Object_Kind(TechnoClass * techno) // RA2: no function of its own; 0 for an aircraft, 1 for a building, 2 for the rest
 {
@@ -2277,7 +2301,7 @@ void __fastcall Planning_Refuse_Selection(int kind) // RA2: 0x00617100; says why
 	}
 }
 
-int __fastcall Planning_Event_Result(PlanningTokenClass * token, PlanningEventTargets const * event) // RA2: 0x006171E0; what planning mode shows for an order: 0 for one that ends the path, 2 at the last free node, -1 for none
+int __fastcall Planning_Event_Result(PlanningTokenClass * token, EventClass const * event) // RA2: 0x006171E0; what planning mode shows for an order: 0 for one that ends the path, 2 at the last free node, -1 for none
 {
 	int mission = event->CurrentMission(); // RA2: as above
 	TargetClass const & target = event->Target(); // RA2: as above
@@ -2333,6 +2357,8 @@ Point2D __fastcall Planning_Event_Pixel(EventClass const * event, AbstractClass 
 Coord __fastcall Planning_Event_Or_Object_Coord(EventClass const & event, AbstractClass * object); // RA2: 0x00619810
 bool __fastcall Planning_Idle_Mover(TechnoClass * techno); // RA2: 0x00618BB0
 
+bool __stdcall Planning_Left_Press(int x, int y); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (00617340 has no row)
 bool __stdcall Planning_Left_Press(int x, int y) // RA2: 0x00617340; planning mode's left button press on the tactical view: takes the node under the mouse as the picked one (the path starts there), else refuses a selection or a node planning mode cannot use; true when it took the input
 {
 	if (!PlanningNodeClass::PlanningModeActive) { // RA2: as above
@@ -2360,7 +2386,10 @@ bool __stdcall Planning_Left_Press(int x, int y) // RA2: 0x00617340; planning mo
 	}
 	return previous != NULL || node != NULL; // RA2: as above
 }
+#endif
 
+bool __stdcall Planning_Left_Release(Point2D point); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 457 bytes differ (adopted text)
 bool __stdcall Planning_Left_Release(Point2D point) // RA2: 0x00617680; planning mode's left button release: connects the selected objects to the node when it is the picked one, else drops the picked node; true when it took the input
 {
 	if (!PlanningNodeClass::PlanningModeActive) { // RA2: as above
@@ -2380,6 +2409,7 @@ bool __stdcall Planning_Left_Release(Point2D point) // RA2: 0x00617680; planning
 	}
 	return remembered != NULL || node != NULL; // RA2: as above
 }
+#endif
 
 void __stdcall Planning_Right_Press(int x, int y) // RA2: 0x00617860; planning mode's right button press: starts a drag, remembering the point when nothing is selected
 {
@@ -2398,6 +2428,8 @@ void __stdcall Planning_Right_Release(int x, int y) // RA2: 0x006178A0; planning
 	}
 }
 
+bool __stdcall Planning_Mouse_AI(int x, int y); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 191 bytes differ (adopted text)
 bool __stdcall Planning_Mouse_AI(int x, int y) // RA2: 0x00617900; planning mode's mouse cursor: the plain one over the picked node or when none is picked, else the small one; true when planning mode set it
 {
 	if (!PlanningNodeClass::PlanningModeActive) { // RA2: as above
@@ -2418,6 +2450,7 @@ bool __stdcall Planning_Mouse_AI(int x, int y) // RA2: 0x00617900; planning mode
 	}
 	return true; // RA2: as above
 }
+#endif
 
 PlanningNodeClass * __fastcall Planning_Selected_Node(void) // RA2: 0x00617A00; the planned node the player has selected, if any
 {
@@ -2474,11 +2507,7 @@ void __cdecl Planning_Connect_Selection(void) // RA2: 0x00617AF0 (called Plannin
 		DynamicVectorClass<TechnoClass *> units; // RA2: as above
 		for (int i = 0; i < count; i++) { // RA2: as above
 			ObjectClass * object = CurrentObject[i]; // RA2: as above
-			bool techno; // RA2: as above
-			if (object != NULL) { // RA2: as above
-				techno = object->AbstractFlags & 1; // RA2: as above
-			}
-			if (object != NULL && techno) { // RA2: as above
+			if (Planning_Is_Techno(object)) {
 				TechnoClass * unit = (TechnoClass *)object; // RA2: as above
 				PlanningTokenClass * token = unit->Get_Planning_Token(); // RA2: as above
 				if (token != NULL) { // RA2: as above
@@ -2512,7 +2541,7 @@ void __cdecl Planning_Connect_Selection(void) // RA2: 0x00617AF0 (called Plannin
 	}
 }
 
-AbstractClass * PlanningFirstTarget::First_Target_Object(void) const // RA2: 0x00617DF0
+AbstractClass * EventClass::First_Target_Object(void) const // RA2: 0x00617DF0
 {
 	AbstractClass * object = NULL; // RA2: as above
 	if (Data.MegaMission.Target.Is_Valid()) { // RA2: as above
@@ -2581,6 +2610,8 @@ void __cdecl Planning_Draw_All(void) // RA2: 0x00617EF0; draws the filled versio
 	}
 }
 
+void __cdecl Planning_Draw_Remembered(void); // RA2: the definition is not exact yet
+#ifdef RA2_NON_MATCHING // not exact: 184 bytes differ (adopted text)
 void __cdecl Planning_Draw_Remembered(void) // RA2: 0x00618090; outlines the node under the mouse and the selected node in white
 {
 	int color = Planning_Pixel(&WhiteColor); // RA2: as above
@@ -2591,6 +2622,7 @@ void __cdecl Planning_Draw_Remembered(void) // RA2: 0x00618090; outlines the nod
 		PlanningSelectedNode->Frame_Lead_Box_Outer(color); // RA2: as above
 	}
 }
+#endif
 
 
 static inline bool Planning_Current_Order(TechnoClass * techno, bool has_nodes) // RA2: no function of its own; whether the techno has an order of its own to draw: it is not guarding or idle, and has planned nodes or is selected
@@ -2601,85 +2633,72 @@ static inline bool Planning_Current_Order(TechnoClass * techno, bool has_nodes) 
 	return has_nodes || techno->IsSelected; // RA2: as above
 }
 
-void __fastcall Planning_Draw_Techno(TechnoClass * techno) // RA2: 0x006182F0; draws the order a techno follows now and the first node of its path as outlines
+#ifdef RA2_NON_MATCHING // not exact: 2095 bytes differ (class-b carry)
+void __fastcall Planning_Draw_Techno(TechnoClass *techno)
 {
-	PlanningTokenClass * token = techno->Get_Planning_Token(); // RA2: as above
-	Coord here = techno->As_Coord(); // RA2: as above
-	Point2D start = Planning_Coord_Pixel(here); // RA2: as above
-	int color = Planning_Techno_Color(techno); // RA2: as above
-	bool has_nodes = (token == NULL ? 0 : token->PlanningNodes.Count()) > 0; // RA2: as above
-	bool current = Planning_Current_Order(techno, has_nodes); // RA2: as above
-	int thickness = 4; // RA2: as above
-	if (token != NULL && (token->OwnerUnit->CurrentMission == MISSION_WAIT || token->OwnerUnit->MissionQueue == MISSION_WAIT)) { // RA2: as above
-		EventClass event = token->Popped; // RA2: as above
-		Coord target = Planning_Event_Or_Object_Coord(event, techno); // RA2: as above
-		Point2D end = Planning_Coord_Pixel(target); // RA2: as above
-		Planning_Draw_Dot(start, color); // RA2: as above
-		Planning_Draw_Thick_Line(start, end, 3, color); // RA2: as above
-		if (((PlanningFirstTarget &)event).Get_Event_Frame() != -1) { // RA2: as above
-			Planning_Draw_Midpoint(start, end, color); // RA2: as above
-		}
-		Planning_Draw_Dot(end, color); // RA2: as above
-		return; // RA2: as above
-	}
-	if (current) { // RA2: as above
-		bool mega = techno->HaveMegaMission(); // RA2: as above
-		bool move = techno->HaveAttackMoveTarget(); // RA2: as above
-		Coord target = techno->GetAttackCoordinates(); // RA2: as above
-		Point2D end = Planning_Coord_Pixel(target); // RA2: as above
-		if (techno->IsInLimbo) { // RA2: as above
-			Planning_Draw_Dot(end, color); // RA2: as above
-			return; // RA2: as above
-		}
-		Planning_Draw_Dot(start, color); // RA2: as above
-		Planning_Draw_Thick_Line(start, end, 3, color); // RA2: as above
-		int frame = -1; // RA2: as above
-		if (!mega || move) { // RA2: as above
-			if (techno->Get_Mission() == MISSION_GUARD_AREA) { // RA2: as above
-				frame = Cursor_Start_Frame_76(); // RA2: as above
-			}
-		} else if (techno->GetMegaMission() == MISSION_ATTACK_MOVE) { // RA2: as above
-			frame = Cursor_Start_Frame_77(); // RA2: as above
-		}
-		if (frame != -1) { // RA2: as above
-			Planning_Draw_Midpoint(start, end, color); // RA2: as above
-		}
-		Planning_Draw_Dot(end, color); // RA2: as above
-		if (move) { // RA2: as above
-			Coord next_coord = techno->GetAttackMoveCoords(); // RA2: as above
-			Point2D next = Planning_Coord_Pixel(next_coord); // RA2: as above
-			Planning_Draw_Thick_Line(end, next, 3, color); // RA2: as above
-			if (techno->GetMegaMission() == MISSION_ATTACK_MOVE && Cursor_Start_Frame_77() != -1) { // RA2: as above
-				Planning_Draw_Midpoint(end, next, color); // RA2: as above
-			}
-			Planning_Draw_Dot(next, color); // RA2: as above
-			return; // RA2: as above
-		}
-		if (!has_nodes) { // RA2: as above
-			return; // RA2: as above
-		}
-		start = end; // RA2: as above
-		thickness = 3; // RA2: as above
-	} else if (!has_nodes) { // RA2: as above
-		return; // RA2: as above
-	}
-	PlanningNodeClass * node = token->Node_At(0); // RA2: as above
-	Point2D end = node->Lead_Pixel(); // RA2: as above
-	PlanningBranchClass * branch = node->Branch_Of(techno); // RA2: as above
-	if (branch != NULL) { // RA2: as above
-		EventClass lead = branch->Event; // RA2: as above
-		end = Planning_Event_Pixel(&lead, techno); // RA2: as above
-	}
-	Planning_Draw_Dot(start, color); // RA2: as above
-	Planning_Draw_Thick_Line(start, end, thickness, color); // RA2: as above
-	if (branch != NULL) { // RA2: as above
-		Planning_Draw_Dot(end, color); // RA2: as above
-	}
-	EventClass event = node->Get_Event_For(techno); // RA2: as above
-	if (((PlanningFirstTarget &)event).Get_Event_Frame() != -1) { // RA2: as above
-		Planning_Draw_Midpoint(start, end, color); // RA2: as above
-	}
+    PlanningTokenClass *token = techno->Get_Planning_Token();
+    Coord current_coord = techno->As_Coord();
+    Point2D start = Planning_Coord_Pixel(current_coord);
+    int color = Planning_Techno_Color(techno);
+    bool has_nodes = (!token ? 0 : token->PlanningNodes.Count()) > 0;
+    bool current_order = Planning_Current_Order(techno, has_nodes);
+    int thickness = 4;
+    if (token && (token->OwnerUnit->CurrentMission == 28 || token->OwnerUnit->MissionQueue == 28)) {
+        EventClass event = token->Popped;
+        Coord coord = Planning_Event_Or_Object_Coord(event, techno);
+        Point2D end = Planning_Coord_Pixel(coord);
+        Planning_Draw_Dot(start, color);
+        Planning_Draw_Thick_Line(start, end, 3, color);
+        if (event.Get_Event_Frame() != -1) Planning_Draw_Midpoint(start, end, color);
+        Planning_Draw_Dot(end, color);
+        return;
+    }
+    if (current_order) {
+        bool alternate = techno->HaveMegaMission();
+        bool secondary = techno->HaveAttackMoveTarget();
+        Coord coord = techno->GetAttackCoordinates();
+        Point2D end = Planning_Coord_Pixel(coord);
+        if (techno->IsInLimbo) {
+            Planning_Draw_Dot(end, color);
+            return;
+        }
+        Planning_Draw_Dot(start, color);
+        Planning_Draw_Thick_Line(start, end, 3, color);
+        int action = -1;
+        if (!alternate || secondary) {
+            if (techno->Get_Mission() == 11) action = Cursor_Start_Frame_76();
+        } else if (techno->GetMegaMission() == 29) action = Cursor_Start_Frame_77();
+        if (action != -1) Planning_Draw_Midpoint(start, end, color);
+        Planning_Draw_Dot(end, color);
+        if (secondary) {
+            Coord next_coord = techno->GetAttackMoveCoords();
+            Point2D next = Planning_Coord_Pixel(next_coord);
+            Planning_Draw_Thick_Line(end, next, 3, color);
+            if (techno->GetMegaMission() == 29 && Cursor_Start_Frame_77() != -1)
+                Planning_Draw_Midpoint(end, next, color);
+            Planning_Draw_Dot(next, color);
+            return;
+        }
+        if (!has_nodes) return;
+        start = end;
+        thickness = 3;
+    } else if (!has_nodes) {
+        return;
+    }
+    {
+        PlanningNodeClass *node = token->Node_At(0);
+        Point2D end = node->Lead_Pixel();
+        PlanningBranchClass *branch = node->Branch_Of(techno);
+        if (branch) end = Planning_Event_Pixel(&branch->Event, techno);
+        Planning_Draw_Dot(start, color);
+        Planning_Draw_Thick_Line(start, end, thickness, color);
+        if (branch) Planning_Draw_Dot(end, color);
+        EventClass event = node->Get_Event_For(techno);
+        if (event.Get_Event_Frame() != -1)
+            Planning_Draw_Midpoint(start, end, color);
+    }
 }
+#endif
 
 bool __fastcall Planning_Idle_Mover(TechnoClass * techno) // RA2: 0x00618BB0; whether a techno is on its move mission with nothing to move to or to attack
 {
@@ -2698,110 +2717,98 @@ bool __fastcall Planning_Idle_Mover(TechnoClass * techno) // RA2: 0x00618BB0; wh
 	return false; // RA2: as above
 }
 
-void __fastcall Planning_Draw_Filled_Techno(TechnoClass * techno) // RA2: 0x00618C00; draws the order a techno follows now and the first node of its path as dashed lines and filled dots
+#ifdef RA2_NON_MATCHING // not exact: 2078 bytes differ (class-b carry)
+void __fastcall Planning_Draw_Filled_Techno(TechnoClass *techno)
 {
-	PlanningTokenClass * token = techno->Get_Planning_Token(); // RA2: as above
-	Coord here = techno->As_Coord(); // RA2: as above
-	Point2D start = Planning_Coord_Pixel(here); // RA2: as above
-	int dim = Planning_Dim_Color(techno); // RA2: as above
-	int bright = Planning_Bright_Color(techno); // RA2: as above
-	bool has_nodes = (token == NULL ? 0 : token->PlanningNodes.Count()) > 0; // RA2: as above
-	bool current = Planning_Current_Order(techno, has_nodes); // RA2: as above
-	int thickness = 4; // RA2: as above
-	int color = Planning_Techno_Color(techno); // RA2: as above
-	if (token != NULL && (token->OwnerUnit->CurrentMission == MISSION_WAIT || token->OwnerUnit->MissionQueue == MISSION_WAIT)) { // RA2: as above
-		EventClass event = token->Popped; // RA2: as above
-		Coord target = Planning_Event_Or_Object_Coord(event, techno); // RA2: as above
-		Point2D end = Planning_Coord_Pixel(target); // RA2: as above
-		Planning_Fill_Dot(start, dim); // RA2: as above
-		Planning_Draw_Dashed_Thick_Line(start, end, 3, dim); // RA2: as above
-		int frame = ((PlanningFirstTarget &)event).Get_Event_Frame(); // RA2: as above
-		if (frame != -1) { // RA2: as above
-			Planning_Draw_Midpoint_Shape(start, end, dim, color, frame); // RA2: as above
-		}
-		Planning_Fill_Dot(end, dim); // RA2: as above
-		return; // RA2: as above
-	}
-	if (current) { // RA2: as above
-		bool mega = techno->HaveMegaMission(); // RA2: as above
-		bool move = techno->HaveAttackMoveTarget(); // RA2: as above
-		Coord target = techno->GetAttackCoordinates(); // RA2: as above
-		Point2D end = Planning_Coord_Pixel(target); // RA2: as above
-		if (techno->IsInLimbo) { // RA2: as above
-			Planning_Fill_Dot(end, dim); // RA2: as above
-			return; // RA2: as above
-		}
-		Planning_Fill_Dot(start, dim); // RA2: as above
-		Planning_Draw_Dashed_Thick_Line(start, end, 3, dim); // RA2: as above
-		int frame = -1; // RA2: as above
-		if (!mega || move) { // RA2: as above
-			if (techno->Get_Mission() == MISSION_GUARD_AREA) { // RA2: as above
-				frame = Cursor_Start_Frame_76(); // RA2: as above
-			}
-		} else if (techno->GetMegaMission() == MISSION_ATTACK_MOVE) { // RA2: as above
-			frame = Cursor_Start_Frame_77(); // RA2: as above
-		}
-		if (frame != -1) { // RA2: as above
-			Planning_Draw_Midpoint_Shape(start, end, dim, color, frame); // RA2: as above
-		}
-		Planning_Fill_Dot(end, dim); // RA2: as above
-		if (move) { // RA2: as above
-			Coord next_coord = techno->GetAttackMoveCoords(); // RA2: as above
-			Point2D next = Planning_Coord_Pixel(next_coord); // RA2: as above
-			Planning_Draw_Dashed_Thick_Line(end, next, 3, dim); // RA2: as above
-			if (techno->GetMegaMission() == MISSION_ATTACK_MOVE) { // RA2: as above
-				frame = Cursor_Start_Frame_77(); // RA2: as above
-				if (frame != -1) { // RA2: as above
-					Planning_Draw_Midpoint_Shape(end, next, dim, color, frame); // RA2: as above
-				}
-			}
-			Planning_Fill_Dot(next, dim); // RA2: as above
-			return; // RA2: as above
-		}
-		if (!has_nodes) { // RA2: as above
-			return; // RA2: as above
-		}
-		start = end; // RA2: as above
-		thickness = 3; // RA2: as above
-	} else if (!has_nodes) { // RA2: as above
-		return; // RA2: as above
-	}
-	PlanningNodeClass * node = token->Node_At(0); // RA2: as above
-	Point2D end = node->Lead_Pixel(); // RA2: as above
-	PlanningBranchClass * branch = node->Branch_Of(techno); // RA2: as above
-	if (branch != NULL) { // RA2: as above
-		EventClass lead = branch->Event; // RA2: as above
-		end = Planning_Event_Pixel(&lead, techno); // RA2: as above
-	}
-	int dot = token->Reached(0) ? bright : dim; // RA2: as above
-	Planning_Fill_Dot(start, dot); // RA2: as above
-	Planning_Draw_Dashed_Thick_Line(start, end, thickness, dot); // RA2: as above
-	if (branch != NULL) { // RA2: as above
-		Planning_Fill_Dot(end, dot); // RA2: as above
-	}
-	EventClass event = node->Get_Event_For(techno); // RA2: as above
-	int frame = ((PlanningFirstTarget &)event).Get_Event_Frame(); // RA2: as above
-	if (frame != -1) { // RA2: as above
-		Planning_Draw_Midpoint_Shape(start, end, dot, color, frame); // RA2: as above
-	}
+    PlanningTokenClass *token = techno->Get_Planning_Token();
+    Coord current_coord = techno->As_Coord();
+    Point2D start = Planning_Coord_Pixel(current_coord);
+    int dim = Planning_Adjusted_Pixel(Planning_House_Color(techno), BlackColor, 0x50);
+    int bright = Planning_Adjusted_Pixel(Planning_House_Color(techno), WhiteColor, 100);
+    bool has_nodes = (!token ? 0 : token->PlanningNodes.Count()) > 0;
+    bool current_order = Planning_Current_Order(techno, has_nodes);
+    int dot;
+    int thickness = 4;
+    int color = Planning_Techno_Color(techno);
+    if (token && (token->OwnerUnit->CurrentMission == 28 || token->OwnerUnit->MissionQueue == 28)) {
+        EventClass event = token->Popped;
+        Coord coord = Planning_Event_Or_Object_Coord(event, techno);
+        Point2D end = Planning_Coord_Pixel(coord);
+        dot = dim;
+        Planning_Fill_Dot(start, dot);
+        Planning_Draw_Dashed_Thick_Line(start, end, 3, dot);
+        int frame = event.Get_Event_Frame();
+        if (frame != -1) Planning_Draw_Midpoint_Shape(start, end, dot, color, frame);
+        Planning_Fill_Dot(end, dot);
+        return;
+    }
+    if (current_order) {
+        bool alternate = techno->HaveMegaMission();
+        bool secondary = techno->HaveAttackMoveTarget();
+        Coord coord = techno->GetAttackCoordinates();
+        Point2D end = Planning_Coord_Pixel(coord);
+        if (techno->IsInLimbo) {
+            Planning_Fill_Dot(end, dim);
+            return;
+        }
+        Planning_Fill_Dot(start, dim);
+        Planning_Draw_Dashed_Thick_Line(start, end, 3, dim);
+        int frame = -1;
+        if (!alternate || secondary) {
+            if (techno->Get_Mission() == 11) frame = Cursor_Start_Frame_76();
+        } else if (techno->GetMegaMission() == 29) frame = Cursor_Start_Frame_77();
+        if (frame != -1) Planning_Draw_Midpoint_Shape(start, end, dim, color, frame);
+        Planning_Fill_Dot(end, dim);
+        if (secondary) {
+            Coord next_coord = techno->GetAttackMoveCoords();
+            Point2D next = Planning_Coord_Pixel(next_coord);
+            Planning_Draw_Dashed_Thick_Line(end, next, 3, dim);
+            if (techno->GetMegaMission() == 29) {
+                frame = Cursor_Start_Frame_77();
+                if (frame != -1) Planning_Draw_Midpoint_Shape(end, next, dim, color, frame);
+            }
+            Planning_Fill_Dot(next, dim);
+            return;
+        }
+        if (!has_nodes) return;
+        start = end;
+        thickness = 3;
+    } else if (!has_nodes) {
+        return;
+    }
+    {
+        PlanningNodeClass *node = token->Node_At(0);
+        Point2D end = node->Lead_Pixel();
+        PlanningBranchClass *branch = node->Branch_Of(techno);
+        if (branch) end = Planning_Event_Pixel(&branch->Event, techno);
+        dot = token->Reached(0) ? bright : dim;
+        Planning_Fill_Dot(start, dot);
+        Planning_Draw_Dashed_Thick_Line(start, end, thickness, dot);
+        if (branch) Planning_Fill_Dot(end, dot);
+        EventClass event = node->Get_Event_For(techno);
+        int frame = event.Get_Event_Frame();
+        if (frame != -1) Planning_Draw_Midpoint_Shape(start, end, dot, color, frame);
+    }
 }
+#endif
 
+#ifdef RA2_NON_MATCHING // not exact: 844 bytes differ (class-b carry)
 void __fastcall Planning_Draw_Node(PlanningNodeClass * node) // RA2: 0x00619420; draws the lines from the nodes before this one (and from its own loop) to it as solid lines, and its box
 {
 	Point2D pixel = node->Lead_Pixel(); // RA2: as above
 	int frame = -1; // RA2: as above
 	if (node->PlanningMembers.Count() > 0) { // RA2: as above
 		EventClass event = node->Get_Event(0); // RA2: as above
-		frame = ((PlanningFirstTarget &)event).Get_Event_Frame(); // RA2: as above
+		frame = event.Get_Event_Frame(); // RA2: as above
 	}
-	int color = Planning_Techno_Color(node->Member_Owner(0)); // RA2: as above
+	int color = node->Lead_Color(); // RA2: as above
 	int count = node->PlanningBranches.Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
-		Coord coord = node->PlanningBranches[index]->Get_Coord(); // RA2: as above
+		Coord coord = node->Branch_Coord(index); // RA2: as above
 		Point2D start = Planning_Coord_Pixel(coord); // RA2: as above
 		if (coord == Coord(-1, -1, -1)) { // RA2: as above
-			EventClass lead = node->PlanningBranches[index]->Event; // RA2: as above
-			start = Planning_Event_Pixel(&lead, node->Owner_At_Branch(index)); // RA2: as above
+			EventClass *lead = &node->PlanningBranches[index]->Event; // RA2: as above
+			start = Planning_Event_Pixel(lead, node->Owner_At_Branch(index)); // RA2: as above
 		}
 		Planning_Draw_Thick_Line(start, pixel, 4, color); // RA2: as above
 		if (frame != -1) { // RA2: as above
@@ -2812,8 +2819,8 @@ void __fastcall Planning_Draw_Node(PlanningNodeClass * node) // RA2: 0x00619420;
 		Coord coord = node->Loop_Coord(); // RA2: as above
 		Point2D start = Planning_Coord_Pixel(coord); // RA2: as above
 		if (coord == Coord(-1, -1, -1)) { // RA2: as above
-			EventClass lead = node->LoopBranch.Event; // RA2: as above
-			start = Planning_Event_Pixel(&lead, node->Active_Owner()); // RA2: as above
+			EventClass *lead = &node->LoopBranch.Event; // RA2: as above
+			start = Planning_Event_Pixel(lead, node->Active_Owner()); // RA2: as above
 		}
 		Planning_Draw_Thick_Line(start, pixel, 4, color); // RA2: as above
 		if (frame != -1) { // RA2: as above
@@ -2822,6 +2829,7 @@ void __fastcall Planning_Draw_Node(PlanningNodeClass * node) // RA2: 0x00619420;
 	}
 	node->Draw_Lead_Box(color); // RA2: as above
 }
+#endif
 
 Coord __fastcall Planning_Event_Or_Object_Coord(EventClass const & event, AbstractClass * object) // RA2: 0x00619810; where the order of an event points, or where the object is when it points nowhere
 {
@@ -2832,23 +2840,24 @@ Coord __fastcall Planning_Event_Or_Object_Coord(EventClass const & event, Abstra
 	return coord; // RA2: as above
 }
 
+#ifdef RA2_NON_MATCHING // not exact: 715 bytes differ (class-b carry)
 void __fastcall Planning_Draw_Filled_Node(PlanningNodeClass * node) // RA2: 0x00619870; draws the lines from the nodes before this one (and from its own loop) to it as dashed lines, and fills its box
 {
 	Point2D pixel = node->Lead_Pixel(); // RA2: as above
 	int frame = -1; // RA2: as above
 	if (node->PlanningMembers.Count() > 0) { // RA2: as above
 		EventClass event = node->Get_Event(0); // RA2: as above
-		frame = ((PlanningFirstTarget &)event).Get_Event_Frame(); // RA2: as above
+		frame = event.Get_Event_Frame(); // RA2: as above
 	}
-	int color = Planning_Techno_Color(node->Member_Owner(0)); // RA2: as above
+	int color = node->Lead_Color(); // RA2: as above
 	int count = node->PlanningBranches.Count(); // RA2: as above
 	for (int index = 0; index < count; index++) { // RA2: as above
 		int branch_color = node->Branch_Color(index); // RA2: as above
-		Coord coord = node->PlanningBranches[index]->Get_Coord(); // RA2: as above
+		Coord coord = node->Branch_Coord(index); // RA2: as above
 		Point2D start = Planning_Coord_Pixel(coord); // RA2: as above
 		if (coord == Coord(-1, -1, -1)) { // RA2: as above
-			EventClass lead = node->PlanningBranches[index]->Event; // RA2: as above
-			start = Planning_Event_Pixel(&lead, node->Owner_At_Branch(index)); // RA2: as above
+			PlanningBranchClass * branch = node->PlanningBranches[index];
+			start = Planning_Event_Pixel(&branch->Event, node->Owner_At_Branch(index)); // RA2: as above
 		}
 		Planning_Draw_Dashed_Thick_Line(start, pixel, 4, branch_color); // RA2: as above
 		if (frame != -1) { // RA2: as above
@@ -2860,8 +2869,8 @@ void __fastcall Planning_Draw_Filled_Node(PlanningNodeClass * node) // RA2: 0x00
 		Coord coord = node->Loop_Coord(); // RA2: as above
 		Point2D start = Planning_Coord_Pixel(coord); // RA2: as above
 		if (coord == Coord(-1, -1, -1)) { // RA2: as above
-			EventClass lead = node->LoopBranch.Event; // RA2: as above
-			start = Planning_Event_Pixel(&lead, node->Active_Owner()); // RA2: as above
+			TechnoClass * owner = node->Active_Owner();
+			start = Planning_Event_Pixel(&node->LoopBranch.Event, owner); // RA2: as above
 		}
 		Planning_Draw_Dashed_Thick_Line(start, pixel, 4, loop_color); // RA2: as above
 		if (frame != -1) { // RA2: as above
@@ -2870,6 +2879,8 @@ void __fastcall Planning_Draw_Filled_Node(PlanningNodeClass * node) // RA2: 0x00
 	}
 	node->Fill_Lead_Box(node->Node_Color()); // RA2: as above
 }
+#endif
+
 
 void __fastcall Planning_Fill_Node(PlanningNodeClass * node) // RA2: 0x00619BD0; fills the box of a node in its color
 {
@@ -2920,9 +2931,9 @@ Point2D __fastcall Planning_Event_Pixel(EventClass const * event, AbstractClass 
 	return pixel; // RA2: as above
 }
 
-int __fastcall Planning_Node_Highlight_Color(PlanningNodeClass * node) // RA2: 0x0061A060 (a member of the node in YR); black, or white for a node whose lead owner is selected (or a member of the selected node)
+int PlanningNodeClass::Lead_Color(void) // RA2: 0x0061A060 (a member of the node in YR); black, or white for a node whose lead owner is selected (or a member of the selected node)
 {
-	TechnoClass * owner = node->PlanningMembers[0]->Owner; // RA2: as above
+	TechnoClass * owner = PlanningMembers[0]->Owner; // RA2: as above
 	int result = Planning_Pixel(&BlackColor); // RA2: as above
 	if (owner != NULL) { // RA2: as above
 		int lighter = Planning_Pixel(&WhiteColor); // RA2: as above
@@ -2958,6 +2969,7 @@ void __fastcall Planning_Fill_Dot(Point2D center, int color) // RA2: 0x0061A210;
 	surface->Fill_Rect(view, square, color); // RA2: as above
 }
 
+int __fastcall Planning_Guard_Frame(TechnoClass * techno); // RA2: the definition is not exact yet
 int __fastcall Planning_Guard_Frame(TechnoClass * techno) // RA2: 0x0061A290; the first cursor frame of the guard order of a techno on guard, else -1
 {
 	if (techno->Get_Mission() == MISSION_GUARD_AREA) { // RA2: as above
@@ -2966,6 +2978,7 @@ int __fastcall Planning_Guard_Frame(TechnoClass * techno) // RA2: 0x0061A290; th
 	return -1; // RA2: as above
 }
 
+int __fastcall Planning_Mega_Frame(TechnoClass * techno); // RA2: the definition is not exact yet
 int __fastcall Planning_Mega_Frame(TechnoClass * techno) // RA2: 0x0061A2B0; the first cursor frame of the attack move order of a techno, else -1
 {
 	if (techno->GetMegaMission() == MISSION_ATTACK_MOVE) { // RA2: as above
@@ -2974,7 +2987,7 @@ int __fastcall Planning_Mega_Frame(TechnoClass * techno) // RA2: 0x0061A2B0; the
 	return -1; // RA2: as above
 }
 
-int PlanningFirstTarget::Get_Event_Frame(void) const // RA2: 0x0061A2D0
+int EventClass::Get_Event_Frame(void) const // RA2: 0x0061A2D0
 {
 	int mission = (signed char)Data.MegaMission.Mission; // RA2: as above
 	if (mission == MISSION_GUARD_AREA) { // RA2: as above
@@ -3024,6 +3037,7 @@ void __fastcall Planning_Draw_Midpoint_Shape(Point2D start, Point2D end, int col
 
 static bool const PlanningDashes[16] = {true, true, true, true, false, false, false, false, true, true, true, true, false, false, false, false}; // RA2: 0x007EB9F8; the dash pattern of the dashed lines
 
+void __fastcall Planning_Draw_Line(Point2D start, Point2D end, int offset, int color, bool dashed); // RA2: the definition is not exact yet
 void __fastcall Planning_Draw_Line(Point2D start, Point2D end, int offset, int color, bool dashed) // RA2: 0x0061A5A0; draws a line on the tactical view moved sideways by offset (clipped to it), dashed or solid
 {
 	bool steep = abs(end.X - start.X) > abs(end.Y - start.Y); // RA2: as above

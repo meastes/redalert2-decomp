@@ -1594,6 +1594,7 @@ symbol,address,evidence
 ?Fire_Direction@TechnoClass@@UBE?AVDirType@@XZ,0x006D3F80,slot +2e0 of ??_7FootClass@@6BIPersistStream@@@ at 007a129c; main row ?Fire_Direction@TechnoClass@@UAE?AUUnknownFacingDir@@XZ
 ?Fire_Out@ObjectClass@@UAEXXZ,0x005D2D10,slot +168 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Fire_Out@ObjectClass@@UAEXXZ
 ?FirstValidMapIndex@MultiplayerGameMode@@UAEHXZ,0x005B7400,slot +38 of ??_7FreeForAll@@6B@ at 007a6910; main row ?FirstValidMapIndex@MultiplayerGameMode@@UAEHXZ
+?First_Target_Object@EventClass@@QBEPAVAbstractClass@@XZ,0x00617DF0,inferred: planmgr rows 00617af0 differ only at its sites
 ?Fixup_Path@FootClass@@UAEXPAUPathStruct@@@Z,0x0041B540,slot +4c8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b540@@QAEXI@Z
 ?Flag_List_To_Redraw@GadgetClass@@UAEXXZ,0x0047D6F0,slot +38 of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Flag_List_To_Redraw@GadgetClass@@UAEXXZ
 ?Flag_To_Redraw@GScreenClass@@UAEXW4GScreenRedrawFlags@@@Z,0x004E09A0,slot +38 of ??_7RadarClass@@6B@ at 007a871c; main row ?Flag_To_Redraw@GScreenClass@@UAEXH@Z
@@ -2428,6 +2429,8 @@ symbol,address,evidence
 ?Pixel_Dimensions@ObjectTypeClass@@UBE?AV?$TPoint3D@H@@XZ,0x005D5D10,slot +78 of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Pixel_Dimensions@ObjectTypeClass@@UBE?AUCoordStruct@@XZ
 ?Place_Firestorm_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PBVBuildingTypeClass@@@Z,0x0056A480,inferred: house rows 004e6950 differ only at its sites
 ?Place_Wall@MapClass@@QAEXABVCell@@PAVHouseClass@@PBVBuildingTypeClass@@@Z,0x0056A660,inferred: house rows 004e6950 differ only at its sites
+?PlanningMouseDown@@3VPoint2D@@A,0x00A76728,inferred: planmgr rows 00613e10 00613e10 00617860 00617860 differ only at its sites
+?Planning_Order_Kind@@YIHPAVTechnoClass@@PBVEventClass@@@Z,0x00615A80,inferred: planmgr rows 00614ec0 differ only at its sites
 ?Player_Assign_Mission@TechnoClass@@UAE_NW4MissionType@@PAVAbstractClass@@11@Z,0x006CC2A0,slot +324 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Player_Assign_Mission@TechnoClass@@UAE_NHPAVAbstractClass@@00@Z
 ?Plot_On_Radar@TechnoClass@@UBEXXZ,0x006D7530,slot +42c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot266@TechnoClass@@UAEXXZ
 ?Point_Copy@@YI?AVPoint2D@@PBV1@@Z,0x006F1AE0,inferred: ownrdraw rows 005e5150 005e5150 005e5150 005e5150 differ only at its sites

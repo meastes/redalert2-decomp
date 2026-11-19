@@ -78542,7 +78542,7 @@
     "entry": "0058b400",
     "body": 17,
     "padding": 15,
-    "symbol": "_$E283",
+    "symbol": "_$E282",
     "main_symbol": "_$E119",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -78550,7 +78550,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E280",
+    "symbol": "_$E279",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -78558,7 +78558,7 @@
     "entry": "0058d970",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E281",
+    "symbol": "_$E280",
     "main_symbol": "_$E117",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79375,7 +79375,14 @@
     "size": 4,
     "owner": "00579960"
    }
-  ]
+  ],
+  "count_sensitive": {
+   "00586b40": {
+    "windows": "old event.h (rebuild-trial 96b4bb1c3) with plain probe declarations at its first \"public:\": +1..+6 exact, +7 +8 +10 +12 off; 2 inline + 2 declarations exact. planmgr r2159 event.h: +0 off, +1..+8 off, +10..+28 exact, +32 +40 off",
+    "header": "event.h (planmgr r2159: planning event records)",
+    "note": "c2land probe 2026-11-19 (owner rulings): (b)(i) mapgen.cpp uses no Event/MegaMission/Target content and none of the row's 27 relocations is event-related; (ii) exact windows on both header states above. Create_Urban_Area has no statics; guarding it only lowers the compiler's _$E counter by one for the DirtRoadTiles initializers after it, so 0058b420/0058d970/0058b400 stay exact under _$E279/_$E280/_$E282 (0058b400 by the .CRT$XCU table, the other two by its call and atexit references); when the row returns they go back to _$E280/_$E281/_$E283."
+   }
+  }
  },
  "building": {
   "core": [
@@ -126097,10 +126104,10 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006101b0",
-   "0061be40"
+   "00619e00"
   ],
   "mischa85": "source: functions compiled from src/planmgr.cpp, without gaps; matched except ?Draw_Lead_Box@PlanningNodeClass@@QAEXH@Z and ?Planning_Update@@YIXXZ and ?Planning_Execute@@YIXPAVEventClass@@@Z and ?Planning_Add_Order@@YI_NPAVTechnoClass@@PAVEventClass@@@Z and ?Planning_Node_At@@YGPAVPlanningNodeClass@@HH@Z and ?Is_Planning_Selection_Valid@@YI_NXZ and ?Planning_Find_Node@@YIPAVPlanningNodeClass@@HHUCoordStruct@@@Z and ?Planning_Pick_Node@@YGPAVPlanningNodeClass@@HH@Z and ?Planning_Pick_Drawn@@YGPAVPlanningNodeClass@@HH@Z and ?Planning_Convert_Loop_Moves@@YIXPAVTechnoClass@@@Z and ?Planning_Left_Press@@YG_NHH@Z and ?Planning_Mouse_AI@@YG_NHH@Z and ?Planning_Connect_Selection@@YAXXZ and ?Planning_Draw_Remembered@@YAXXZ and ?Planning_Draw_Techno@@YIXPAVTechnoClass@@@Z and ?Planning_Draw_Filled_Techno@@YIXPAVTechnoClass@@@Z and ?Planning_Draw_Node@@YIXPAVPlanningNodeClass@@@Z and ?Planning_Draw_Filled_Node@@YIXPAVPlanningNodeClass@@@Z; 22 placed by the gap; ?Planning_Draw_Filled_Techno@@YIXPAVTechnoClass@@@Z and ?Planning_Draw_Node@@YIXPAVPlanningNodeClass@@@Z placed where matched code calls them; ?Planning_Execute@@YIXPAVEventClass@@@Z to ?Planning_Add_Order@@YI_NPAVTechnoClass@@PAVEventClass@@@Z share the room between their neighbours; ?Planning_Node_At@@YGPAVPlanningNodeClass@@HH@Z to ?Is_Planning_Selection_Valid@@YI_NXZ share the room between their neighbours; ?Planning_Find_Node@@YIPAVPlanningNodeClass@@HHUCoordStruct@@@Z to ?Planning_Pick_Drawn@@YGPAVPlanningNodeClass@@HH@Z share the room between their neighbours; ?Planning_Draw_Remembered@@YAXXZ to ?Planning_Draw_Techno@@YIXPAVTechnoClass@@@Z share the room between their neighbours; ?Planning_Connect_Selection@@YAXXZ and ?Planning_Left_Press@@YG_NHH@Z and ?Planning_Mouse_AI@@YG_NHH@Z placed at their function starts; ?Planning_Techno_Color@@YIHPAVTechnoClass@@@Z not placed; ?Planning_Event_Pixel@@YI?AVPoint2D@@PBVEventClass@@PAVAbstractClass@@@Z not placed; ?Planning_Node_Highlight_Color@@YIHPAVPlanningNodeClass@@@Z not placed; ?Planning_Draw_Dot@@YIXVPoint2D@@H@Z not placed; ?Planning_Fill_Dot@@YIXVPoint2D@@H@Z not placed; ?Planning_Guard_Frame@@YIHPAVTechnoClass@@@Z not placed; ?Planning_Mega_Frame@@YIHPAVTechnoClass@@@Z not placed; ?Get_Event_Frame@PlanningFirstTarget@@QBEHXZ not placed; ?Planning_Draw_Midpoint@@YIXVPoint2D@@0H@Z not placed; ?Planning_Draw_Midpoint_Shape@@YIXVPoint2D@@0HHH@Z not placed; ?Planning_Draw_Line@@YIXVPoint2D@@0HH_N@Z not placed; ?Planning_Draw_Thick_Line@@YIXVPoint2D@@0HH@Z not placed; ?Planning_Draw_Dashed_Thick_Line@@YIXVPoint2D@@0HH@Z not placed; ?Planning_Pixel@@YIHPBVRGBClass@@@Z not placed; inline ?Detach@PlanningNodeClass@@QAEXPAVPlanningMemberClass@@@Z at 0x00611E20; inline ?Cancel_Owner@PlanningTokenClass@@QAEXXZ at 0x00612EC0; inline ?Planning_Uncount@@YIXH@Z at 0x00616D20",
   "main_options": [
@@ -126225,7 +126232,7 @@
     "entry": "00610380",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E38",
+    "symbol": "_$E39",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126233,7 +126240,7 @@
     "entry": "006103a0",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E58",
+    "symbol": "_$E175",
     "main_symbol": "_$E58",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126241,7 +126248,7 @@
     "entry": "006103e0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E55",
+    "symbol": "_$E172",
     "main_symbol": "_$E55",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126249,7 +126256,7 @@
     "entry": "00610440",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E64",
+    "symbol": "_$E181",
     "main_symbol": "_$E64",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126257,7 +126264,7 @@
     "entry": "00610480",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E61",
+    "symbol": "_$E178",
     "main_symbol": "_$E61",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126265,7 +126272,7 @@
     "entry": "006104e0",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E70",
+    "symbol": "_$E187",
     "main_symbol": "_$E70",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126273,7 +126280,7 @@
     "entry": "00610520",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E67",
+    "symbol": "_$E184",
     "main_symbol": "_$E67",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126281,7 +126288,7 @@
     "entry": "00610580",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E76",
+    "symbol": "_$E193",
     "main_symbol": "_$E76",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126289,7 +126296,7 @@
     "entry": "006105c0",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E73",
+    "symbol": "_$E190",
     "main_symbol": "_$E73",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126297,7 +126304,7 @@
     "entry": "00610620",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E81",
+    "symbol": "_$E198",
     "main_symbol": "_$E81",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126305,7 +126312,7 @@
     "entry": "00610660",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E79",
+    "symbol": "_$E196",
     "main_symbol": "_$E79",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126313,7 +126320,7 @@
     "entry": "006106c0",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E86",
+    "symbol": "_$E203",
     "main_symbol": "_$E86",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126321,7 +126328,7 @@
     "entry": "00610700",
     "body": 88,
     "padding": 8,
-    "symbol": "_$E84",
+    "symbol": "_$E201",
     "main_symbol": "_$E84",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -126329,7 +126336,7 @@
     "entry": "00610760",
     "body": 1,
     "padding": 15,
-    "symbol": "?Planning_Empty@@YIXXZ",
+    "symbol": "_$E206",
     "main_symbol": "?get@Leaf_610760@@QAEXXZ",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -127561,7 +127568,7 @@
     "entry": "00615a80",
     "body": 221,
     "padding": 3,
-    "symbol": "?Planning_Order_Kind@@YIHPAVTechnoClass@@PBUPlanningEventTargets@@@Z",
+    "symbol": "?Planning_Order_Kind@@YIHPAVTechnoClass@@PBVEventClass@@@Z",
     "main_symbol": "?Planning_Order_Kind@@YIHPAVTechnoClass@@PBUPlanningEventTargets@@@Z",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -127801,7 +127808,7 @@
     "entry": "006171e0",
     "body": 91,
     "padding": 5,
-    "symbol": "?Planning_Event_Result@@YIHPAVPlanningTokenClass@@PBUPlanningEventTargets@@@Z",
+    "symbol": "?Planning_Event_Result@@YIHPAVPlanningTokenClass@@PBVEventClass@@@Z",
     "main_symbol": "?Planning_Event_Result@@YIHPAVPlanningTokenClass@@PBUPlanningEventTargets@@@Z",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -127897,7 +127904,7 @@
     "entry": "00617df0",
     "body": 48,
     "padding": 0,
-    "symbol": "?First_Target_Object@PlanningFirstTarget@@QBEPAVAbstractClass@@XZ",
+    "symbol": "?First_Target_Object@EventClass@@QBEPAVAbstractClass@@XZ",
     "main_symbol": "?First_Target_Object@PlanningEventTargets@@QBEPAVAbstractClass@@XZ",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -128041,7 +128048,7 @@
     "entry": "0061a060",
     "body": 292,
     "padding": 12,
-    "symbol": "?Planning_Node_Highlight_Color@@YIHPAVPlanningNodeClass@@@Z",
+    "symbol": "?Lead_Color@PlanningNodeClass@@QAEHXZ",
     "main_symbol": "?Highlight_Color@PlanningNodeClass@@QAEHXZ",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -128081,7 +128088,7 @@
     "entry": "0061a2d0",
     "body": 28,
     "padding": 4,
-    "symbol": "?Get_Event_Frame@PlanningFirstTarget@@QBEHXZ",
+    "symbol": "?Get_Event_Frame@EventClass@@QBEHXZ",
     "main_symbol": "?unknown_61a2d0@PlanningEventTargets@@QBEHXZ",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -128105,7 +128112,7 @@
     "entry": "0061a5a0",
     "body": 252,
     "padding": 4,
-    "symbol": "?Planning_Draw_Line@@YIXUPoint2D@@0HH_N@Z",
+    "symbol": "?Planning_Draw_Line@@YIXVPoint2D@@0HH_N@Z",
     "main_symbol": "?Planning_Draw_Line@@YIXUPoint2D@@0HH_N@Z",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -128113,7 +128120,7 @@
     "entry": "0061a6a0",
     "body": 67,
     "padding": 13,
-    "symbol": "?Planning_Draw_Thick_Line@@YIXUPoint2D@@0HH@Z",
+    "symbol": "?Planning_Draw_Thick_Line@@YIXVPoint2D@@0HH@Z",
     "main_symbol": "?Planning_Draw_Thick_Line@@YIXUPoint2D@@0HH@Z",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -128121,7 +128128,7 @@
     "entry": "0061a6f0",
     "body": 86,
     "padding": 10,
-    "symbol": "?Planning_Draw_Dashed_Thick_Line@@YIXUPoint2D@@0HH@Z",
+    "symbol": "?Planning_Draw_Dashed_Thick_Line@@YIXVPoint2D@@0HH@Z",
     "main_symbol": "?Planning_Draw_Dashed_Thick_Line@@YIXUPoint2D@@0HH@Z",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -128764,12 +128771,71 @@
    "_PIXELS_PER_LEPTON": "00a76780",
    "_RAD_45": "00a76778",
    "_RAD_60": "00a766d0",
-   "_RAD_90": "00a76668"
+   "_RAD_90": "00a76668",
+   "_$E172": "006103e0",
+   "_$E178": "00610480",
+   "_$E184": "00610520",
+   "_$E190": "006105c0",
+   "_$E196": "00610660",
+   "_$E201": "00610700",
+   "_RECT_NONE": "00a76670",
+   "_$S173": "00a76641",
+   "_$S179": "00a76640",
+   "_$S185": "00a76661",
+   "_$S191": "00a76660",
+   "_PlanningDashes": "007eb9f8",
+   "??8?$VectorClass@PAVEventClass@@@@UBE_NABV0@@Z": "0061b410",
+   "?Resize@?$DynamicVectorClass@PAVEventClass@@@@UAE_NHPBQAVEventClass@@@Z": "0061b590",
+   "?Clear@?$DynamicVectorClass@PAVEventClass@@@@UAEXXZ": "0061aa40",
+   "?ID@?$DynamicVectorClass@PAVEventClass@@@@UAEHABQAVEventClass@@@Z": "0061b690",
+   "?ID@?$DynamicVectorClass@PAVEventClass@@@@UAEHPBQAVEventClass@@@Z": "0061aa70",
+   "?GetItem@?$VectorClass@PAVEventClass@@@@UBEPAVEventClass@@H@Z": "0061aa90",
+   "?Resize@?$VectorClass@PAVEventClass@@@@UAE_NHPBQAVEventClass@@@Z": "0061b450",
+   "?Clear@?$VectorClass@PAVEventClass@@@@UAEXXZ": "0061b500",
+   "?ID@?$VectorClass@PAVEventClass@@@@UAEHABQAVEventClass@@@Z": "0061b530",
+   "?ID@?$VectorClass@PAVEventClass@@@@UAEHPBQAVEventClass@@@Z": "0061b570",
+   "??8?$VectorClass@PAVPlanningNodeClass@@@@UBE_NABV0@@Z": "0061b0d0",
+   "?Resize@?$DynamicVectorClass@PAVPlanningNodeClass@@@@UAE_NHPBQAVPlanningNodeClass@@@Z": "0061b250",
+   "?Clear@?$DynamicVectorClass@PAVPlanningNodeClass@@@@UAEXXZ": "0061a9e0",
+   "?ID@?$DynamicVectorClass@PAVPlanningNodeClass@@@@UAEHABQAVPlanningNodeClass@@@Z": "0061b3e0",
+   "?ID@?$DynamicVectorClass@PAVPlanningNodeClass@@@@UAEHPBQAVPlanningNodeClass@@@Z": "0061aa10",
+   "?GetItem@?$VectorClass@PAVPlanningNodeClass@@@@UBEPAVPlanningNodeClass@@H@Z": "0061aa30",
+   "?Resize@?$VectorClass@PAVPlanningNodeClass@@@@UAE_NHPBQAVPlanningNodeClass@@@Z": "0061b110",
+   "?Clear@?$VectorClass@PAVPlanningNodeClass@@@@UAEXXZ": "0061b1c0",
+   "?ID@?$VectorClass@PAVPlanningNodeClass@@@@UAEHABQAVPlanningNodeClass@@@Z": "0061b1f0",
+   "?ID@?$VectorClass@PAVPlanningNodeClass@@@@UAEHPBQAVPlanningNodeClass@@@Z": "0061b230",
+   "??8?$VectorClass@PAVPlanningTokenClass@@@@UBE_NABV0@@Z": "0061b710",
+   "?Resize@?$DynamicVectorClass@PAVPlanningTokenClass@@@@UAE_NHPBQAVPlanningTokenClass@@@Z": "0061b890",
+   "?Clear@?$DynamicVectorClass@PAVPlanningTokenClass@@@@UAEXXZ": "0061aaa0",
+   "?ID@?$DynamicVectorClass@PAVPlanningTokenClass@@@@UAEHABQAVPlanningTokenClass@@@Z": "0061b9e0",
+   "?ID@?$DynamicVectorClass@PAVPlanningTokenClass@@@@UAEHPBQAVPlanningTokenClass@@@Z": "0061aad0",
+   "?GetItem@?$VectorClass@PAVPlanningTokenClass@@@@UBEPAVPlanningTokenClass@@H@Z": "0061aaf0",
+   "?Resize@?$VectorClass@PAVPlanningTokenClass@@@@UAE_NHPBQAVPlanningTokenClass@@@Z": "0061b750",
+   "?Clear@?$VectorClass@PAVPlanningTokenClass@@@@UAEXXZ": "0061b800",
+   "?ID@?$VectorClass@PAVPlanningTokenClass@@@@UAEHABQAVPlanningTokenClass@@@Z": "0061b830",
+   "?ID@?$VectorClass@PAVPlanningTokenClass@@@@UAEHPBQAVPlanningTokenClass@@@Z": "0061b870",
+   "??8?$VectorClass@PAVPlanningBranchClass@@@@UBE_NABV0@@Z": "0061ae10",
+   "?Resize@?$DynamicVectorClass@PAVPlanningBranchClass@@@@UAE_NHPBQAVPlanningBranchClass@@@Z": "0061aff0",
+   "?Clear@?$DynamicVectorClass@PAVPlanningBranchClass@@@@UAEXXZ": "0061a980",
+   "?ID@?$DynamicVectorClass@PAVPlanningBranchClass@@@@UAEHABQAVPlanningBranchClass@@@Z": "0061b0a0",
+   "?ID@?$DynamicVectorClass@PAVPlanningBranchClass@@@@UAEHPBQAVPlanningBranchClass@@@Z": "0061a9b0",
+   "?GetItem@?$VectorClass@PAVPlanningBranchClass@@@@UBEPAVPlanningBranchClass@@H@Z": "0061a9d0",
+   "??8?$VectorClass@PAVPlanningMemberClass@@@@UBE_NABV0@@Z": "0061ab00",
+   "?Resize@?$DynamicVectorClass@PAVPlanningMemberClass@@@@UAE_NHPBQAVPlanningMemberClass@@@Z": "0061ace0",
+   "?Clear@?$DynamicVectorClass@PAVPlanningMemberClass@@@@UAEXXZ": "0061a920",
+   "?ID@?$DynamicVectorClass@PAVPlanningMemberClass@@@@UAEHABQAVPlanningMemberClass@@@Z": "0061ade0",
+   "?ID@?$DynamicVectorClass@PAVPlanningMemberClass@@@@UAEHPBQAVPlanningMemberClass@@@Z": "0061a950",
+   "?GetItem@?$VectorClass@PAVPlanningMemberClass@@@@UBEPAVPlanningMemberClass@@H@Z": "0061a970",
+   "?Resize@?$VectorClass@PAVPlanningMemberClass@@@@UAE_NHPBQAVPlanningMemberClass@@@Z": "0061ab40",
+   "?Clear@?$VectorClass@PAVPlanningMemberClass@@@@UAEXXZ": "0061abf0",
+   "?ID@?$VectorClass@PAVPlanningMemberClass@@@@UAEHABQAVPlanningMemberClass@@@Z": "0061ac20",
+   "?ID@?$VectorClass@PAVPlanningMemberClass@@@@UAEHPBQAVPlanningMemberClass@@@Z": "0061ac60",
+   "?Resize@?$VectorClass@PAVPlanningBranchClass@@@@UAE_NHPBQAVPlanningBranchClass@@@Z": "0061ae50",
+   "?Clear@?$VectorClass@PAVPlanningBranchClass@@@@UAEXXZ": "0061af00",
+   "?ID@?$VectorClass@PAVPlanningBranchClass@@@@UAEHABQAVPlanningBranchClass@@@Z": "0061af30",
+   "?ID@?$VectorClass@PAVPlanningBranchClass@@@@UAEHPBQAVPlanningBranchClass@@@Z": "0061af70"
   },
-  "partial_ok": true,
-  "holder": "codex1",
-  "held_reason": "worker",
-  "held_note": "codex1; catalog: initializers not exact rows: _$E175 _$E181 _$E187 _$E193 _$E198 _$E203 _$E39"
+  "partial_ok": true
  },
  "taction": {
   "core": [

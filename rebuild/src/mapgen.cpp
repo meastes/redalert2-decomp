@@ -8677,6 +8677,7 @@ void MapGeneratorClass::Generate_Urban_Areas(void)
 /// <param name="cell">The seed cell to grow the urban area from.</param>
 /// <param name="size">The maximum number of cells to process during the flood fill.</param>
 /// <returns>The collected urban area cells, or NULL if the area is too small or sparse.</returns>
+#ifdef RA2_NON_MATCHING // exact form, count-sensitive
 DynamicVectorClass<Cell> * MapGeneratorClass::Create_Urban_Area(Cell const & cell, int size)
 {
 	DynamicVectorClass<Cell> * cells; // RA2: Create_Urban_Area at 0x586B40 matches only so
@@ -8781,6 +8782,7 @@ DynamicVectorClass<Cell> * MapGeneratorClass::Create_Urban_Area(Cell const & cel
 
 	return(cells);
 }
+#endif
 
 
 /// <summary>

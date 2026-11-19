@@ -59,6 +59,11 @@ class IPXAddressClass; // RA2
 class EventClass
 {
 	public:
+		int CurrentMission(void) const {return (signed char)Data.MegaMission.Mission;}
+		TargetClass const & Target(void) const {return *(TargetClass const *)&Data.MegaMission.Target;}
+		AbstractClass * First_Target_Object(void) const;
+		int Get_Event_Frame(void) const;
+
 
 		/*
 		**	All external events are identified by these labels.

@@ -186,21 +186,12 @@ class PlanningTokenClass
 		bool F99;
 };
 
-struct PlanningEventTargets : public EventClass // RA2: a view of an event for the planning helpers: its mission and its first target
-{
-	int CurrentMission(void) const {return (signed char)Data.MegaMission.Mission;}
-	TargetClass const & Target(void) const {return *(TargetClass const *)&Data.MegaMission.Target;}
-};
+
 bool __fastcall Planning_Add_Order(TechnoClass * techno, EventClass * event); // RA2: 0x614EC0; plans an order for a techno
 void __fastcall Planning_Execute(EventClass * event); // RA2: 0x614BA0; carries out a planning event
 
 class RGBClass; // RA2: the helpers below and the globals of the planning module
 
-struct PlanningPoint {
-	int X;
-	int Y;
-	PlanningPoint & operator=(Point2D const & point) { *(Point2D *)this = point; return *this; }
-}; // RA2: a pair of plain ints (the planning module runs no initializer for the mouse position at 0xA76728)
 class INoticeSink;
 
 void Planning_Set_Sink(INoticeSink * sink); // RA2: 0x613E00
@@ -219,7 +210,7 @@ void __stdcall Planning_Send_Event(EventClass event); // RA2: 0x614B70
 void __cdecl Planning_Hover(void); // RA2: 0x615C00
 void __fastcall Planning_Refuse_Command(int kind); // RA2: 0x617250
 bool __fastcall Planning_Mission_Allows(TechnoClass * techno); // RA2: 0x615A10
-int __fastcall Planning_Order_Kind(TechnoClass * techno, PlanningEventTargets const * event); // RA2: 0x615A80; how an order relates to the path of the techno: 0 refused outright, 1 and 2 past a terminating or a continual order, -1 taken
+int __fastcall Planning_Order_Kind(TechnoClass * techno, EventClass const * event); // RA2: 0x615A80; how an order relates to the path of the techno: 0 refused outright, 1 and 2 past a terminating or a continual order, -1 taken
 void __fastcall Planning_Path_Append(TechnoClass * techno, PlanningNodeClass * node); // RA2: 0x6165A0; gives the techno the rest of the path of the node's first member from the node on
 void __fastcall Planning_Copy_Members(PlanningNodeClass * node, PlanningNodeClass * from, EventClass event); // RA2: 0x6167F0; adds every member of one node to another, each with a copy of the event aimed at its techno
 void __fastcall Planning_Remove_Node(PlanningNodeClass * node); // RA2: 0x616960; takes a node out of the paths of its members
@@ -234,7 +225,7 @@ extern INoticeSink * PlanningSink; // RA2: 0xA76680; told when planning mode sta
 extern int PlanningHelpCounts[5]; // RA2: 0xA766B4; how often each help message was shown
 extern bool PlanningRefusalShown; // RA2: 0xA766C8; a refusal was already shown this frame
 extern int PlanningBlockedNode; // RA2: 0xA766FC; the node (as a number) the mouse is over but may not use
-extern PlanningPoint PlanningMouseDown; // RA2: 0xA76728; the screen point the mouse button went down at, (-1, -1) for none
+extern Point2D PlanningMouseDown; // RA2: 0xA76728; the screen point the mouse button went down at, (-1, -1) for none
 extern int PlanningPendingRefusal; // RA2: 0xA76750; the refusal to show at the end of the frame, -1 for none
 extern bool PlanningDragging; // RA2: 0xA76770
 extern bool PlanningLoopClosed; // RA2: 0xA76788; a loop was closed this frame
@@ -248,7 +239,6 @@ extern PlanningNodeClass * PlanningSelectedNode; // RA2: 0xA766B0; the node whos
 **	RA2: the helpers planmgr.cpp defines beside the classes (free fastcall functions here; YR has some of
 **	them as static members).
 */
-void __fastcall Planning_Empty(void); // RA2: 0x610760; does nothing, first of the planning module
 int __fastcall Planning_House(TechnoClass * techno); // RA2: 0x610770; the house a techno plans for (the player's when its house is human controlled)
 Point2D __fastcall Planning_Coord_Pixel(Coord const & coord); // RA2: 0x6107A0
 Coord __fastcall Planning_Event_Coord(EventClass const & event); // RA2: 0x610980; where the order of an event points, or (-1, -1, -1)
