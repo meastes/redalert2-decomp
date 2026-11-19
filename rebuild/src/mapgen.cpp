@@ -226,6 +226,64 @@ int MapRegionClass::TotalCount;
 DynamicVectorClass<MapRegionClass *> MapRegionClass::MapRegions;
 // RA2: no TiberiumLayoutCells (each region keeps its own StartCells)
 
+/// <summary>
+/// RA2: may a map of this type start its players next to gems (the plains, inland and mountain maps)?
+/// </summary>
+bool Allows_Rich_Starts(int map_type) // RA2: 0x0056D5D0, no caller: Rich_Starts expands it
+{
+	return(map_type == 1 || map_type == 3 || map_type == 4);
+}
+
+/// <summary>
+/// RA2: is the map neither an inland nor a mountain map?
+/// </summary>
+bool Is_Not_Inland_Or_Mountain_Map(int map_type) // RA2: 0x0056D5F0, no caller; Make_Regions tests !Is_Inland_Or_Mountain_Map (this form there loses the row)
+{
+	return(!Is_Three_Or_Four(map_type));
+}
+
+/// <summary>
+/// RA2: is the map an inland or a mountain map (they keep their water apart from the land)?
+/// </summary>
+bool Is_Inland_Or_Mountain_Map(int map_type) // RA2: 0x0056D620, no caller: Make_Regions expands it (Generate_Random_Map's first test is written out: called there, its branches differ)
+{
+	return(map_type == 3 || map_type == 4);
+}
+
+/// <summary>
+/// RA2: as Is_Inland_Or_Mountain_Map, tested the other way round.
+/// </summary>
+bool Is_Mountain_Or_Inland_Map(int map_type) // RA2: 0x0056D640, no caller: Generate_Random_Map and Make_Regions expand it
+{
+	return(map_type == 4 || map_type == 3);
+}
+
+/// <summary>
+/// RA2: does Seed_Water treat the map as an inland or a mountain map?
+/// </summary>
+bool Is_Inland_Water_Map(int map_type) // RA2: 0x0056D660, no caller: Seed_Water expands it
+{
+	return(map_type == 3 || map_type == 4);
+}
+
+/// <summary>
+/// RA2: should the tiberium of a region be grown toward the centre of its players' starts?
+/// </summary>
+bool Seeks_Start_Center(int map_type, int resources) // RA2: 0x0056D680, no caller: Create_Tiberium expands it
+{
+	switch (map_type) {
+		case 0:
+			return(resources == 3);
+		case 1:
+		case 3:
+		case 4:
+			return(resources != 3);
+		case 2:
+			return(true);
+	}
+	return(false);
+}
+
 
 /// <summary>
 /// Creates a cleared working record for a map cell.
@@ -4733,7 +4791,7 @@ void MapGeneratorClass::Generate_Random_Map(bool full_init, HWND dialog) // RA2:
 
 	DebugString("RMG: Making regions\n");
 
-	if (SeedData.MapType == 4 || SeedData.MapType == 3) { // RA2: as above
+	if (Is_Mountain_Or_Inland_Map(SeedData.MapType)) { // RA2: as above
 		MapRegionClass::Make_Ice_Regions(); // RA2: as above
 		MapRegionClass::Make_Regions(); // RA2: as above
 		Fixup_Cliff_Corners(); // RA2: 0x5831C0
@@ -5949,7 +6007,7 @@ void MapGeneratorClass::Seed_Water(void)
 	int i;
 	int j;
 
-	if ((SeedData.MapType == 3 || SeedData.MapType == 4) && SeedData.WaterAmount > 20) { // RA2: Seed_Water at 0x57DD60 matches only so
+	if (Is_Inland_Water_Map(SeedData.MapType) && SeedData.WaterAmount > 20) { // RA2: Seed_Water at 0x57DD60 matches only so
 		i = 0;
 		river_seeded = false;
 		while (!river_seeded && i < 10) {
@@ -7615,13 +7673,6 @@ void MapGeneratorClass::Vary_Cliff_Runs(void)
 
 
 
-/// <summary>
-/// RA2
-/// </summary>
-static inline bool Is_Special_Map_Type(MapSeedClass const & seed)
-{
-	return(seed.MapType == 3 || seed.MapType == 4);
-}
 
 
 /// <summary>
@@ -7692,7 +7743,7 @@ void MapGeneratorClass::Init_Regions(void)
 	for (i = 0; i < MapRegionClass::MapRegions.Count(); i++) {
 		MapRegionClass *ptr = MapRegionClass::MapRegions[i];
 		if (ptr->ContainsWater) {
-			ptr->Grow(4 + (ptr->CellCount > 8000) + !Is_Special_Map_Type(SeedData)); // RA2: wider for big regions and off the inland and mountain maps
+			ptr->Grow(4 + (ptr->CellCount > 8000) + !Is_Inland_Or_Mountain_Map(SeedData.MapType)); // RA2: wider for big regions and off the inland and mountain maps
 			ptr->Claim_Expandable_Cells();
 		}
 	}
@@ -7708,7 +7759,7 @@ void MapGeneratorClass::Init_Regions(void)
 /// </summary>
 void MapGeneratorClass::Make_Regions(void) // RA2: returns nothing
 {
-	if (SeedData.MapType == 4 || SeedData.MapType == 3) { // RA2: only the inland and mountain maps
+	if (Is_Mountain_Or_Inland_Map(SeedData.MapType)) { // RA2: only the inland and mountain maps
 		MapRegionClass::Make_Ice_Regions(); // RA2: as above
 		MapRegionClass::Make_Regions();
 		Fixup_Cliff_Corners(); // RA2
@@ -7851,7 +7902,7 @@ static inline int Start_Count(MapRegionClass const * region)
 /// </summary>
 static inline bool Rich_Starts(MapSeedClass const & seed)
 {
-	return(seed.Resources == 3 && (seed.MapType == 1 || seed.MapType == 3 || seed.MapType == 4));
+	return(seed.Resources == 3 && Allows_Rich_Starts(seed.MapType));
 }
 
 
@@ -7876,16 +7927,8 @@ static inline double Cell_Distance(Cell const & c, int x, int y)
 void MapGeneratorClass::Create_Tiberium(void)
 {
 	int waypoint = 0; // RA2: Create_Tiberium at 0x583B80, RA2's form (fields per region, grown from its StartCells)
-	bool seek_center; // RA2: as above
 	int resources = SeedData.Resources; // RA2: as above
-	switch (SeedData.MapType) { // RA2: as above
-		case 0: seek_center = resources == 3; break; // RA2: as above
-		case 1: // RA2: as above
-		case 3: // RA2: as above
-		case 4: seek_center = resources != 3; break; // RA2: as above
-		case 2: seek_center = true; break; // RA2: as above
-		default: seek_center = false; break; // RA2: as above
-	} // RA2: as above
+	bool seek_center = Seeks_Start_Center(SeedData.MapType, resources); // RA2: as above
 
 	for (int index = 0; index < MapRegionClass::MapRegions.Count(); index++) { // RA2: as above
 		MapRegionClass * region = MapRegionClass::MapRegions[index]; // RA2: as above

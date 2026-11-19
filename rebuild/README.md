@@ -211,6 +211,23 @@ Unit-local copies of a shared helper (review session, 2026-11-19) are a budget t
 name of an inline free function a header defines (Aircraft_Adjacent_Cell, Adjacent_Cell_L, Tunnel_Move_Coord),
 and lists them on their own Gate line.
 
+Statements kept only to steer the inliner (review session, 2026-11-19) are a budget that may not grow
+(`inliner_statements`, 0): an explicit trailing `return;` or a like statement that does no work and only stops or
+forces an expansion is a last resort, after definition order, the caller's inline budget (`tools/inline_probe.py`)
+and the reference texts are checked; it carries a judgment note starting `inliner:` that records those checks,
+and the census counts such rows on their own Gate line. The first one (Reset_Buddy_Ladders) is gone: its cause
+was upstream, main's helper standing in for `Request_Game_Channel_List(1, false)` (lane R33).
+An uncalled out-of-line copy whose body other rows expand is one ordinary definition at the place its address
+gives (review session, 2026-11-19): /Ob2 expands a function of the unit at its call sites, even one defined later
+in the file, and the link keeps the unreferenced body. Inline twins of such a function are dropped
+(wonline's Set_Match_State, Reset_Wait_Events, Is_Tournament_Session, Select_WDT_Location; lane R33).
+
+Names the project coined (descriptive, not from TibSun, ra2-decomp, mischa85 or RTTI; main's own descriptive
+names included) are listed in `manifest/provisional_names.csv` (address, name, unit, reason) until an evidenced
+name replaces them; the census prints the count on the "Provisional names" line (review session, 2026-11-19).
+mapgen's six uncalled helpers 0x56D5D0-0x56D680 (ra2-decomp's FUN_0058BCD0..BD80, ordinary functions there too)
+are defined once at their addresses with such names (owner ruling, lane R33).
+
 ## House format
 
 New text is written in the layout of the adopted Westwood/Tiberian Sun text: `rebuild/.clang-format` describes
@@ -221,7 +238,7 @@ touched unit is checked again; a unit whose rows change is restored unformatted 
 `manifest/format_exempt.csv`. The census line "new lines not in house format" is gated (zero) when
 `RA2_FMT_BASE` names the landing's base, and reported otherwise.
 
-Habits the formatter does not enforce (lane and worker briefs): `return(x);` with no space (also `return;`);
+Habits the formatter does not enforce (lane and worker briefs): `return(x);` with no space;
 `if (x) {` with the brace on the statement line, functions and classes with the brace on its own line;
 `Type * name` and `Type & name`; `operator == (`; `NULL` for pointers, `(void)` for empty parameter lists;
 comments in sentences, `//` at the end of a line, no column alignment by spaces; split long calls only where
