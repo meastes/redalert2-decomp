@@ -17,6 +17,7 @@ EXTERN_C const IID LIBID_LocomotionLibrary;
 
 EXTERN_C const CLSID CLSID_DriveLocomotion;
 EXTERN_C const CLSID CLSID_HoverLocomotion;
+EXTERN_C const CLSID CLSID_ShipLocomotion;
 EXTERN_C const CLSID CLSID_TunnelLocomotion;
 EXTERN_C const CLSID CLSID_WalkLocomotion;
 EXTERN_C const CLSID CLSID_BallisticLocomotion;
