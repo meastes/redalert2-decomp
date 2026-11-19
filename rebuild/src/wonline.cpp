@@ -2881,7 +2881,7 @@ bool Handle_Connection_Error(void) // RA2: 0x00742EB0, not in TibSun: shows the 
 	return(handled); // RA2: as above
 }
 
-int __fastcall Request_And_Wait_Server_List(unsigned int flags); // RA2: 0x00751C30, asks for the list of chat servers and waits for it (0 done, 1 failed, 2 quit), not yet defined
+int __fastcall Request_And_Wait_Server_List(unsigned int flags); // RA2: 0x00751C30, asks for the list of chat servers and waits for it (0 done, 1 failed, 2 quit), defined below
 LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x007540A0, the dialog proc of the login dialog (0x10F, 0x11D)
 LRESULT CALLBACK Wonline_Autologin_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00755070, the dialog proc of the dialog (0x112) after a login
 int Save_Nickname(char const * name, char const * password, bool mangle, int locale); // RA2: 0x00745320, defined below
@@ -7251,3 +7251,543 @@ void Poke_The_Host(void) // RA2: 0x00750F60, its own debug text names it: a gues
 	}
 }
 #endif
+
+void Init_WDT(void) // RA2: 0x00751120, no caller; an empty function where TibSun's wonline.cpp defines Init_WDT, right after Poke_The_Host and before the World Domination Tour dialogs (TibSun's Select_WDT_Location follows here too); RA2 builds no territory lobbies
+{
+}
+
+BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00751190, defined below
+
+int Select_WDT_Location(void) // RA2: 0x00751130, no caller; TibSun's Select_WDT_Location (its country dialog) here: runs the country dialog (0xFE) and gives the chosen locale, 0 when cancelled (Connect_To_Server expands its own copy, Ask_Locale)
+{
+	SimpleWonlineDialogControl control; // RA2: as above
+	int answer = OwnerDraw::Controlled_Dialog(0xFE, Locale_Dialog_Proc, &control); // RA2: as above
+	if (answer < 0) { // RA2: cancelled
+		return(0);
+	}
+	return(answer);
+}
+
+BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x00751190, the country dialog (0xFE): fills the list with the chat server's locales, the chosen one goes to the control
+{
+	if (message == WM_INITDIALOG) { // RA2: the control comes with the dialog's creation data
+		if (lparam) {
+			SetWindowLongA(window, 8, ((long *)lparam)[1]); // RA2: as above
+		}
+	}
+	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam); // RA2: as above
+	if (!result) { // RA2: as above
+		SimpleWonlineDialogControl * control = (SimpleWonlineDialogControl *)GetWindowLongA(window, 8); // RA2: as above
+		switch (message) {
+		case WM_NCDESTROY:
+			On_WM_NCDESTROY(window); // RA2: as above
+			return(FALSE);
+		case WM_PAINT:
+			Dialog_On_WM_PAINT(window); // RA2: as above
+			Slide_Pending_Dialog(window); // RA2: as above
+			ValidateRect(window, NULL); // RA2: as above
+			return(FALSE);
+		case WM_ERASEBKGND:
+			return(TRUE);
+		case WM_DRAWITEM:
+			Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
+			return(TRUE);
+		case 0x497: { // RA2: the dialog is subclassed: the list takes the locales, last first
+			SendDlgItemMessageA(window, 0x3F0, LB_RESETCONTENT, 0, 0); // RA2: as above
+			int count = 0; // RA2: as above
+			g_pChat->GetLocaleCount(&count); // RA2: as above
+			if (count > 0) { // RA2: as above
+				HWND list = GetDlgItem(window, 0x3F0); // RA2: as above
+				for (int locale = count - 1; locale >= 0; --locale) { // RA2: as above
+					WideWstring name = Get_Locale_Name(locale); // RA2: as above
+					DebugString("Adding country: %hs\n", name.get()); // RA2: as above
+					int row; // RA2: the first two go in at the top
+					if (locale < 2) {
+						row = SendMessageA(list, 0x4CC, 0, (LPARAM)name.get()); // RA2: as above
+					} else {
+						row = SendMessageA(list, 0x4CD, 0, (LPARAM)name.get()); // RA2: as above
+					}
+					SendMessageA(list, LB_SETITEMDATA, row, locale); // RA2: as above
+				}
+				SendMessageA(list, LB_SETCURSEL, -1, 0); // RA2: as above
+			}
+			break;
+		}
+		case WM_COMMAND:
+			switch (LOWORD(wparam)) {
+			case IDOK: { // RA2: the chosen locale, 0 when none is chosen
+				HWND list = GetDlgItem(window, 0x3F0); // RA2: as above
+				int selected = 0; // RA2: as above
+				int row = SendMessageA(list, LB_GETCURSEL, 0, 0); // RA2: as above
+				if (row != -1) { // RA2: as above
+					selected = SendMessageA(list, LB_GETITEMDATA, row, 0); // RA2: as above
+				}
+				control->Set_Window((unsigned)window, (HWND)selected); // RA2: the control takes the locale as its result
+				break;
+			}
+			case IDCANCEL:
+				control->Set_Window((unsigned)window, 0); // RA2: as above
+				return(FALSE);
+			case 0x3F0:
+				if (HIWORD(wparam) == LBN_SELCHANGE) { // RA2: OK is enabled while a row is chosen
+					int row = SendMessageA((HWND)lparam, LB_GETCURSEL, 0, 0); // RA2: as above
+					EnableWindow(GetDlgItem(window, IDOK), row != -1); // RA2: as above
+					return(FALSE);
+				}
+				break;
+			}
+			break;
+		}
+		result = FALSE; // RA2: as above
+	}
+	return(result);
+}
+
+void Add_Test_Player_Ol_Cruddy(void); // RA2: 0x007513E0, below (not exact yet)
+void Add_Test_Player_Potato(void); // RA2: 0x007514D0, below (not exact yet)
+void Add_Test_Player_Potato_Too(void); // RA2: 0x007515B0, below (not exact yet)
+
+#ifdef RA2_NON_MATCHING // not exact: 2 bytes differ in each (adopted text; main's text is the same): the inlined DynamicVectorClass::Add sums Length() + GrowthStep into eax where the executable sums into ecx (add ecx, eax), as most of its other Session.Players.Add sites do; no source form found yet
+// Add_Test_Player_Ol_Cruddy, Add_Test_Player_Potato and Add_Test_Player_Potato_Too: text adopted from mischa85/RedAlert2 src/wonline.cpp
+void Add_Test_Player_Ol_Cruddy(void) // RA2: 0x007513E0, not in TibSun: a test player "Ol Cruddy" at 10.2.81.82 is added to the session (house 0, color 3), as a stand-in for a real opponent; called by Start_Test_Network_Game
+{
+	NodeNameType * player = new NodeNameType; // RA2: as above
+	Char_To_Wide(player->Name, "Ol Cruddy", -1); // RA2: as above
+	player->Player.SquadID = -1; // RA2: as above
+	player->Player.House = 0; // RA2: as above
+	player->Player.Color = 3; // RA2: as above
+	NetNumType network; // RA2: as above
+	NetNodeType node; // RA2: as above
+	memset(network, 0, sizeof(network)); // RA2: as above
+	node[5] = 0; // RA2: the address 10.2.81.82
+	node[4] = 0; // RA2: as above
+	node[3] = 82; // RA2: as above
+	node[2] = 81; // RA2: as above
+	node[1] = 2; // RA2: as above
+	node[0] = 10; // RA2: as above
+	player->Address.Set_Address(network, node, 0); // RA2: as above
+	Session.Players.Add(player); // RA2: as above
+	PlayerPings[Session.NumPlayers] = 100; // RA2: as above
+	++Session.NumPlayers; // RA2: as above
+}
+
+void Add_Test_Player_Potato(void) // RA2: 0x007514D0, not in TibSun: a test player "Potato" at 10.2.20.97 is added to the session (house 0, color 0); called by Start_Test_Network_Game
+{
+	NodeNameType * player = new NodeNameType; // RA2: as above
+	Char_To_Wide(player->Name, "Potato", -1); // RA2: as above
+	player->Player.SquadID = -1; // RA2: as above
+	player->Player.House = 0; // RA2: as above
+	player->Player.Color = 0; // RA2: as above
+	NetNumType network; // RA2: as above
+	NetNodeType node; // RA2: as above
+	memset(network, 0, sizeof(network)); // RA2: as above
+	node[5] = 0; // RA2: the address 10.2.20.97
+	node[4] = 0; // RA2: as above
+	node[3] = 97; // RA2: as above
+	node[2] = 20; // RA2: as above
+	node[1] = 2; // RA2: as above
+	node[0] = 10; // RA2: as above
+	player->Address.Set_Address(network, node, 0); // RA2: as above
+	Session.Players.Add(player); // RA2: as above
+	PlayerPings[Session.NumPlayers] = 100; // RA2: as above
+	++Session.NumPlayers; // RA2: as above
+}
+
+void Add_Test_Player_Potato_Too(void) // RA2: 0x007515B0, not in TibSun: a test player "PotatoToo" at 10.2.80.250 is added to the session as the host (house 1, color 2); called by Start_Test_Network_Game
+{
+	NodeNameType * player = new NodeNameType; // RA2: as above
+	Char_To_Wide(player->Name, "PotatoToo", -1); // RA2: as above
+	player->Player.SquadID = -1; // RA2: as above
+	player->Player.House = 1; // RA2: as above
+	player->Player.Color = 2; // RA2: as above
+	NetNumType network; // RA2: as above
+	NetNodeType node; // RA2: as above
+	memset(network, 0, sizeof(network)); // RA2: as above
+	node[5] = 0; // RA2: the address 10.2.80.250
+	node[4] = 0; // RA2: as above
+	node[3] = 250; // RA2: as above
+	node[2] = 80; // RA2: as above
+	node[1] = 2; // RA2: as above
+	node[0] = 10; // RA2: as above
+	player->Address.Set_Address(network, node, 0); // RA2: as above
+	Session.Players.Add(player); // RA2: as above
+	PlayerPings[Session.NumPlayers] = 100; // RA2: as above
+	++Session.NumPlayers; // RA2: as above
+	Session.HostAddress = player->Address; // RA2: the host
+}
+#endif
+
+void Start_Test_Network_Game(void) // RA2: 0x007516C0, not in TibSun, no caller: starts a three player test game against the fixed test players without a server (the test machines STEVE-T3 and STEVE-T2 add them in their own order; STEVE-T3 sets the frame rate)
+{
+	GameID = 0; // RA2: as above
+	GameProduct = g_GameSKU; // RA2: as above
+	WestwoodOnline_Tournament = 0; // RA2: as above
+	strcpy(PlayerNickname, g_NickName.get()); // RA2: as above
+	Clear_Vector(&Session.Players); // RA2: as above
+	char computer_name[1015]; // RA2: GetComputerNameA is given 0x3F7
+	DWORD computer_name_size = sizeof(computer_name); // RA2: as above
+	GetComputerNameA(computer_name, &computer_name_size); // RA2: as above
+	bool precalculate = false; // RA2: as above
+	if (!_stricmp(computer_name, "STEVE-T3")) { // RA2: as above
+		Add_Test_Player_Potato_Too(); // RA2: as above
+		Add_Test_Player_Ol_Cruddy(); // RA2: as above
+		Add_Test_Player_Potato(); // RA2: as above
+		precalculate = true; // RA2: as above
+	} else {
+		if (!_stricmp(computer_name, "STEVE-T2")) { // RA2: as above
+			Add_Test_Player_Potato(); // RA2: as above
+			Add_Test_Player_Ol_Cruddy(); // RA2: as above
+		} else {
+			Add_Test_Player_Ol_Cruddy(); // RA2: as above
+			Add_Test_Player_Potato(); // RA2: as above
+		}
+		Add_Test_Player_Potato_Too(); // RA2: as above
+	}
+	PacketTransport->Clear_Broadcast_Addresses(); // RA2: as above
+	char address[32] = "xxx.xxx.xxx.xxx"; // RA2: as above
+	NetNumType network; // RA2: as above
+	NetNodeType node; // RA2: as above
+	int i; // RA2: as above
+	for (i = 1; i < Session.Players.Count(); ++i) { // RA2: as above
+		Session.Players[i]->Address.Get_Address(network, node); // RA2: as above
+		PacketTransport->Set_Broadcast_Address(address, 0); // RA2: as above
+	}
+	WolOptionsLocked = 2; // RA2: as above
+	DebugString("Starting a %d player game.\n", Session.NumPlayers); // RA2: as above
+	Char_To_Wide(Session.MasterPlayerName, "PotatoToo", -1); // RA2: as above
+	Session.MasterPlayerID = -1; // RA2: as above
+	Session.House = 0; // RA2: as above
+	Seed = 1; // RA2: as above
+	BuildLevel = 10; // RA2: as above
+	Session.Options.UnitCount = 10; // RA2: as above
+	Session.Options.Credits = 10000; // RA2: as above
+	Session.Options.FogOfWar = false; // RA2: as above
+	Session.Options.BridgeDestruction = true; // RA2: as above
+	Session.Options.Goodies = true; // RA2: as above
+	Session.Options.MCVRedeploy = true; // RA2: as above
+	Session.Options.AlliesAllowed = true; // RA2: as above
+	Session.Options.HarvTruce = false; // RA2: as above
+	Session.Options.Bases = true; // RA2: as above
+	Session.Options.CTF = false; // RA2: as above
+	Session.Options.AIPlayers = 0; // RA2: as above
+	Session.Options.AIDifficulty = (DiffType)0; // RA2: as above
+	Session.Options.ShortGame = true; // RA2: as above
+	Session.Options.SWAllowed = true; // RA2: as above
+	Session.Options.BuildOffAlly = false; // RA2: as above
+	Session.Options.CrapEngineers = true; // RA2: as above
+	Session.Options.ScenarioIndex = 1; // RA2: as above
+	Session.Options.GameSpeed = 0; // RA2: as above
+	Set_Scenario_Info_From_Index(1); // RA2: as above
+	Session.Options.GameSpeed = 2; // RA2: as above
+	Options.GameSpeed = 2; // RA2: as above
+	Scen->Scenario = Session.Options.ScenarioIndex; // RA2: as above
+	Session.FrameSendRate = 5; // RA2: as above
+	switch (Session.Options.GameSpeed) { // RA2: the game speed sets how far ahead and how fast
+	case 0: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 60; Session.FrameSendRate = 10; break; // RA2: as above
+	case 1: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 45; Session.FrameSendRate = 10; break; // RA2: as above
+	case 2: Session.MaxAhead = 30; Session.PrecalcDesiredFrameRate = 30; break; // RA2: as above
+	case 3: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 20; break; // RA2: as above
+	case 4: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 15; break; // RA2: as above
+	case 5: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 12; break; // RA2: as above
+	default: Session.MaxAhead = 10; Session.PrecalcDesiredFrameRate = 10; break; // RA2: as above
+	}
+	Session.PrecalcMaxAhead = 0; // RA2: as above
+	if (!precalculate) { // RA2: only STEVE-T3 sets the frame rate
+		Session.PrecalcDesiredFrameRate = 0; // RA2: as above
+	}
+	int worst_ping = 0; // RA2: as above
+	for (i = 0; i < Session.Players.Count(); ++i) { // RA2: as above
+		if (PlayerPings[i] > worst_ping) { // RA2: as above
+			worst_ping = PlayerPings[i]; // RA2: as above
+		}
+	}
+	Session.LatencyFudge = 1; // RA2: as above
+	if (worst_ping == 0 || worst_ping == 1000) { // RA2: as above
+		Session.PrecalcDesiredFrameRate = 0; // RA2: as above
+		DebugString("Ping times not available\n"); // RA2: as above
+	} else {
+		DebugString("Max ping is %d ms\n", worst_ping); // RA2: as above
+		if (worst_ping > 1000) { // RA2: as above
+			Session.LatencyFudge = 2; // RA2: as above
+		} else if (worst_ping < 600) { // RA2: as above
+			Session.LatencyFudge = 1; // RA2: as above
+		}
+		int timing = 60 * worst_ping / 1000; // RA2: as above
+		timing += 120 * timing / 100; // RA2: as above
+		Ipx.Set_Timing(timing, (unsigned long)-1, timing * 8, true); // RA2: as above
+		if (precalculate) { // RA2: as above
+			Ipx.Set_Lobby_Timing(5, (unsigned long)-1, 120); // RA2: as above
+			switch (Session.LatencyFudge) { // RA2: as above
+			case 0: case 1: Session.PrecalcMaxAhead = Session.MaxAhead; break; // RA2: as above
+			case 2: Session.PrecalcMaxAhead = (Session.MaxAhead >> 1) + Session.MaxAhead; break; // RA2: as above
+			case 3: Session.PrecalcMaxAhead = Session.MaxAhead * 2; break; // RA2: as above
+			}
+			Session.PrecalcMaxAhead = ((unsigned int)Session.PrecalcMaxAhead / 10) * 10; // RA2: as above
+		}
+	}
+	DebugString("PrecalcMaxAhead is %d\n", Session.PrecalcMaxAhead); // RA2: as above
+	DebugString("PrecalcDesiredFrameRate is %d\n", Session.PrecalcDesiredFrameRate); // RA2: as above
+	DebugString("LatencyFudge is %d\n", Session.LatencyFudge); // RA2: as above
+	DebugString("FrameSendRate is %d\n", Session.FrameSendRate); // RA2: as above
+	Session.MaxMaxAhead = Session.MaxAhead; // RA2: as above
+	memset(Session.ConnectionStats, 0, sizeof(Session.ConnectionStats)); // RA2: as above
+	UDPInterfaceClass::UDPListenPort = 1234; // RA2: the ports go back to their defaults
+	Options.GameSpeed = Session.Options.GameSpeed; // RA2: as above
+	AlternateSendPort = 1235; // RA2: as above
+	AlternateListenPort = 1236; // RA2: as above
+	LoopbackPort = 1237; // RA2: as above
+	Frame = 0; // RA2: as above
+	Squad1Names[0] = 0; // RA2: as above
+	Squad2Names[0] = 0; // RA2: as above
+	PregameSetup(); // RA2: as above
+}
+
+void Request_Server_List_With_Wait(void) // RA2: 0x00751BD0, no caller: shows "fetching the server list" and requests the list for the product (0x2300 in a tournament session, else 0x2100); Login_Wonline expands its own copy (Fetch_Server_List above)
+{
+	{
+		WideWstring fetching(StringTable::LoadString("TXT_FETCHING_SERVLIST", NULL, "D:\\Ra2\\wonline.cpp", 22220)); // RA2: as above
+		Show_Wait_Window(16, fetching, false); // RA2: as above
+	}
+	int sku = 0x2300; // RA2: as above
+	if (Online_Session_State != 2) { // RA2: as above
+		sku = 0x2100; // RA2: as above
+	}
+	Request_And_Wait_Server_List(sku); // RA2: as above
+}
+
+HRESULT g_LastIgnoredStatus; // RA2: 0x00B2AC00, TibSun's name: the chat's last net status while g_IgnoreNetStatus is set
+
+// Request_And_Wait_Server_List and Request_WDT_Cycle: the shape of ra2-decomp's twins (its src/wonline.cpp, GAMEMD 0x00797640 and 0x00797800), with RA2's values
+int __fastcall Request_And_Wait_Server_List(unsigned int flags) // RA2: 0x00751C30, asks for the list of chat servers and waits for it and for the product's answer: 0 done, 1 failed, 2 quit
+{
+	bool ignoring = g_IgnoreNetStatus; // RA2: the net status is only recorded while the list comes
+	g_IgnoreNetStatus = true; // RA2: as above
+	g_Servers.setEmpty(); // RA2: as above
+	g_CurrentServerIndex = 0; // RA2: as above
+	g_TargetServerIndex = 0; // RA2: as above
+	g_pChat->RequestServerList(g_LanguageCode | flags, 0x10006, "TibSun", "TibPass99", 30); // RA2: as above
+	g_pChat->SetProductSKU(g_GameSKU); // RA2: as above
+	bool listed = false; // RA2: the server list came
+	bool accepted = false; // RA2: the product was accepted (status 0x4012F)
+	DWORD event; // RA2: as above
+	int result; // RA2: as above
+	for (;;) {
+		while ((event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 50)) == WAIT_TIMEOUT) { // RA2: as above
+			WOL_Wait_Callback(); // RA2: as above
+		}
+		ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+		if (event == EV_ABORT) { // RA2: as above
+			result = 1; // RA2: as above
+			break;
+		}
+		if (event == EV_QUITGAME) { // RA2: as above
+			result = 2; // RA2: as above
+			break;
+		}
+		if (event == EV_GOT_SERVERS) { // RA2: as above
+			listed = true; // RA2: as above
+			if (accepted) { // RA2: as above
+				result = 0; // RA2: as above
+				break;
+			}
+		} else if (event == EV_NETIGNORE) { // RA2: as above
+			bool failed = false; // RA2: as above
+			bool done = false; // RA2: as above
+			switch (g_LastIgnoredStatus) { // RA2: as above
+			case 0x80040067:
+			case 0x80040068:
+			case 0x80040069:
+			case 0x8004006A:
+			case 0x8004006C:
+			case 0x8004006D:
+				ODMessageBox(StringTable::LoadString("TXT_CANT_CONNECT", NULL, "D:\\Ra2\\wonline.cpp", 22329), 0, Wait_Callback_Thunk, false); // RA2: as above
+				failed = true; // RA2: as above
+				break;
+			case 0x4012F:
+				accepted = true; // RA2: as above
+				if (listed) { // RA2: as above
+					done = true; // RA2: as above
+				}
+				break;
+			}
+			if (failed) { // RA2: as above
+				result = 1; // RA2: as above
+				break;
+			}
+			if (done) { // RA2: as above
+				result = 0; // RA2: as above
+				break;
+			}
+		}
+	}
+	Close_Wait_Window(~0U); // RA2: as above
+	g_IgnoreNetStatus = ignoring; // RA2: as above
+	return(result);
+}
+
+bool Request_WDT_Cycle(void) // RA2: 0x00751DF0, TibSun's Request_WDT_Cycle: asks the tour server for the state of the current cycle (giving up after 30 seconds), then for the previous cycle when the server says so; true when the state came
+{
+	if (g_WDTServer.conndata == NULL) { // RA2: as above
+		ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22384), 0, Wait_Callback_Thunk, false); // RA2: as above
+		return(false);
+	}
+	for (int i = 0; i < EV_COUNT; i++) { // RA2: as above
+		ResetEvent(g_WaitEventHandles[i]); // RA2: as above
+	}
+	HRESULT res = g_pNetUtil->RequestWDTState(g_WDTHost, g_WDTPort, 3); // RA2: as above
+	DebugString("WDTHost is %s, port is %d\n", g_WDTHost, g_WDTPort); // RA2: as above
+	DebugString("Requesting current WDT cycle\n"); // RA2: as above
+	if (res != S_OK) { // RA2: as above
+		ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22400), 0, Wait_Callback_Thunk, false); // RA2: as above
+		return(false);
+	}
+	{
+		WideWstring fetching(StringTable::LoadString("TXT_FETCHING_WDT", NULL, "D:\\Ra2\\wonline.cpp", 22404)); // RA2: as above
+		Show_Wait_Window(16, fetching, false); // RA2: as above
+	}
+	DWORD event; // RA2: as above
+	for (;;) {
+		int timeout = 30000; // RA2: as above
+		event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+		while (event == WAIT_TIMEOUT) { // RA2: as above
+			timeout -= 100; // RA2: as above
+			if (timeout <= 0) { // RA2: as above
+				goto failed;
+			}
+			WOL_Wait_Callback(); // RA2: as above
+			event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+		}
+		ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+		if (event == EV_ABORT) { // RA2: as above
+			Close_Wait_Window(~0U); // RA2: as above
+			return(false);
+		}
+		if (event == EV_ERROR) { // RA2: as above
+			ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22423), 0, Wait_Callback_Thunk, false); // RA2: as above
+			Close_Wait_Window(~0U); // RA2: as above
+			return(false);
+		}
+		if (event == EV_COUNT) { // RA2: the timeout
+failed:
+			ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22429), 0, Wait_Callback_Thunk, false); // RA2: as above
+			Close_Wait_Window(~0U); // RA2: as above
+			return(false);
+		}
+		if (event == EV_11) { // RA2: the state is stale: the previous cycle is asked for
+			break;
+		}
+	}
+	res = g_pNetUtil->RequestWDTState(g_WDTHost, g_WDTPort, 5); // RA2: as above
+	DebugString("Requesting Previous Cycle\n"); // RA2: as above
+	if (res != S_OK) { // RA2: as above
+		Close_Wait_Window(~0U); // RA2: as above
+		return(false);
+	}
+	for (;;) {
+		event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+		while (event == WAIT_TIMEOUT) { // RA2: as above
+			WOL_Wait_Callback(); // RA2: as above
+			event = WaitForMultipleObjects(18, g_WaitEventHandles, FALSE, 100); // RA2: as above
+		}
+		ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+		if (event == EV_ABORT) { // RA2: as above
+			Close_Wait_Window(~0U); // RA2: as above
+			return(false);
+		}
+		if (event == EV_ERROR) { // RA2: as above
+			ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22456), 0, Wait_Callback_Thunk, false); // RA2: as above
+			Close_Wait_Window(~0U); // RA2: as above
+			return(false);
+		}
+		if (event == EV_11) { // RA2: as above
+			break;
+		}
+	}
+	Close_Wait_Window(~0U); // RA2: as above
+	return(true);
+}
+
+void Initialize_WDT_Sounds(void) // RA2: 0x00752210, TibSun's Init_WDT_Sounds: fills the lists of the tour's sounds, once
+{
+	if (!g_WDTSoundsInitialized) {
+		static Wstring _sound_names[16]; // RA2: as above
+
+		_sound_names[0].set("01-W024.V01"); // RA2: as above
+		_sound_names[1].set("01-W026.V01");
+		_sound_names[2].set("01-W028.V01");
+		_sound_names[3].set("01-W018.V01");
+		_sound_names[4].set("01-W020.V01");
+		_sound_names[5].set("01-W022.V01");
+		_sound_names[6].set("00-W022.V00");
+		_sound_names[7].set("00-W024.V00");
+		_sound_names[8].set("00-W026.V00");
+		_sound_names[9].set("00-W017.V00");
+		_sound_names[10].set("00-W018.V00");
+		_sound_names[11].set("00-W020.V00");
+		_sound_names[12].set("01-W032.V01");
+		_sound_names[13].set("01-W030.V01");
+		_sound_names[14].set("00-W031.V00");
+		_sound_names[15].set("00-W029.V00");
+
+		g_WDT_NodWinEmphasisSounds.clear(); // RA2: as above
+		g_WDT_GDIWinEmphasisSounds.clear();
+		g_WDT_NodLoseEmphasisSounds.clear();
+		g_WDT_GDILoseEmphasisSounds.clear();
+		g_WDT_NodTerritoryWinSounds.clear();
+		g_WDT_GDITerritoryWinSounds.clear();
+		g_WDT_NodTerritoryLoseSounds.clear();
+		g_WDT_GDITerritoryLoseSounds.clear();
+
+		g_WDT_NodWinEmphasisSounds.addHead(_sound_names[0]); // RA2: as above
+		g_WDT_NodWinEmphasisSounds.addHead(_sound_names[1]);
+		g_WDT_NodWinEmphasisSounds.addHead(_sound_names[2]);
+		g_WDT_NodLoseEmphasisSounds.addHead(_sound_names[3]);
+		g_WDT_NodLoseEmphasisSounds.addHead(_sound_names[4]);
+		g_WDT_NodLoseEmphasisSounds.addHead(_sound_names[5]);
+		g_WDT_GDIWinEmphasisSounds.addHead(_sound_names[6]);
+		g_WDT_GDIWinEmphasisSounds.addHead(_sound_names[7]);
+		g_WDT_GDIWinEmphasisSounds.addHead(_sound_names[8]);
+		g_WDT_GDILoseEmphasisSounds.addHead(_sound_names[9]);
+		g_WDT_GDILoseEmphasisSounds.addHead(_sound_names[10]);
+		g_WDT_GDILoseEmphasisSounds.addHead(_sound_names[11]);
+		g_WDT_NodTerritoryWinSounds.addHead(_sound_names[12]);
+		g_WDT_NodTerritoryLoseSounds.addHead(_sound_names[13]);
+		g_WDT_GDITerritoryWinSounds.addHead(_sound_names[14]);
+		g_WDT_GDITerritoryLoseSounds.addHead(_sound_names[15]);
+
+		g_WDTSoundsInitialized = true; // RA2: as above
+	}
+}
+
+void Deinitialize_WDT_Sounds(void) // RA2: 0x00752730, TibSun's Deinit_WDT_Sounds, no caller: empties the lists of the tour's sounds
+{
+	g_WDT_NodWinEmphasisSounds.clear(); // RA2: as above
+	g_WDT_GDIWinEmphasisSounds.clear();
+	g_WDT_NodLoseEmphasisSounds.clear();
+	g_WDT_GDILoseEmphasisSounds.clear();
+	g_WDT_NodTerritoryWinSounds.clear();
+	g_WDT_GDITerritoryWinSounds.clear();
+	g_WDT_NodTerritoryLoseSounds.clear();
+	g_WDT_GDITerritoryLoseSounds.clear();
+	g_WDTSoundsInitialized = false; // RA2: as above
+}
+
+void Discard_WDT_Sound_List(ArrayList<Wstring> sounds) // RA2: 0x00752890, TibSun's Play_WDT_Sound with its body gone: takes a list of sounds by value and does nothing with it
+{
+}
+
+DWORD __fastcall Wait_Wonline_Events(int seconds, DWORD count) // RA2: 0x007528C0, no caller: waits for one of the first count wait events, giving up after the seconds (EV_COUNT); the event is reset
+{
+	int remaining = seconds * 1000; // RA2: as above
+	DWORD event = WaitForMultipleObjects(count, g_WaitEventHandles, FALSE, 100); // RA2: as above
+	while (event == WAIT_TIMEOUT) { // RA2: as above
+		remaining -= 100; // RA2: as above
+		if (remaining <= 0) { // RA2: as above
+			return(EV_COUNT);
+		}
+		WOL_Wait_Callback(); // RA2: as above
+		event = WaitForMultipleObjects(count, g_WaitEventHandles, FALSE, 100); // RA2: as above
+	}
+	ResetEvent(g_WaitEventHandles[event]); // RA2: as above
+	return(event);
+}

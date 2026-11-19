@@ -3006,6 +3006,7 @@ symbol,address,evidence
 ?g_LastChannelLocaleRequestTime@@3IA,0x00B28FF4,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_LastChatListTime@@3HA,0x00B2ABD0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_LastGameListTime@@3HA,0x00B2ABD4,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_LastIgnoredStatus@@3JA,0x00B2AC00,inferred: wonline rows 00751c30 differ only at its sites
 ?g_LastWDTUserTeamRequestTime@@3IA,0x00B28FF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
 ?g_MessageOfTheDay@@3VWstring@@A,0x00B26954,inferred: wonline rows 0073a910 differ only at its sites
