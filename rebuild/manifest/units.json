@@ -142029,7 +142029,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00409390",
    "0040ac80"
@@ -142292,7 +142292,11 @@
     "main_source": "src/recovered/drv_dsnd.cpp"
    }
   ],
-  "references": {},
+  "references": {
+   "__AUD_system_master": "007cce20",
+   "??_C@_0BJ@NGFD@Direct?5Sound?5Driver?5V2?40?$AA@": "007cd184",
+   "__AUD_driver": "007ccdf0"
+  },
   "holder": "codex2",
   "partial_ok": true,
   "parked_rows": [
@@ -142496,10 +142500,6 @@
    }
   ],
   "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged.",
-  "build_refused": {
-   "source_sha256": "25b5beee22ab04884aa14875c9527e8fad14d6c8f7c339e832ba6f0957308d09",
-   "reason": "Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3PAUIDirectSoundBuffer@@A', '?AUD_sound_object@@3PAUIDirectSound@@A'])"
-  },
   "held_reason": "worker",
   "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3"
  },
