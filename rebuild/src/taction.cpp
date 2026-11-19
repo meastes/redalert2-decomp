@@ -241,7 +241,6 @@ enum ParamCodeType {
 /// The new action is registered with the action heap and the trackers, but does nothing at
 /// all until the scenario reader fills in which action it is and what it acts upon.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 326 bytes differ (adopted text)
 TActionClass::TActionClass(void) :
 	HeapID(-1),
 	Next(NULL),
@@ -250,16 +249,17 @@ TActionClass::TActionClass(void) :
 	Trigger(NULL),
 	Tag(NULL),
 	TriggerRect(0,0,0,0),
-	EffectLocation(0)
+	EffectLocation(0),
+	Value2(0) // RA2
 {
 	Actions.Add(this);
 	HeapID = Actions.ID(this);
 
 	AbstractTypePtrTracker.Add(this);
 	EventActionPtrTracker.Add(this);
+	Text[0] = '\0'; // RA2: the text argument starts empty
 	Data.Value = 0;
 }
-#endif
 
 
 
