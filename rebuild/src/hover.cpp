@@ -428,6 +428,7 @@ void STDMETHODCALLTYPE HoverLocomotionClass::Move_To(CoordStruct to)
 }
 
 
+// RA2: kept as this file's own helper: inline.h's Adjacent_Cell and the sum in place in either order change While_Moving's code
 static inline Cell Hover_Adjacent_Cell(Cell const & cell, FacingType dir) // RA2: an adjacent cell with the table entry first
 {
 	return(AdjacentCell[(int)dir & 0x07] + cell);

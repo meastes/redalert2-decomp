@@ -1127,25 +1127,6 @@ void FootClass::Stun(void)
 /// <summary>
 /// RA2
 /// </summary>
-inline Cell Adjacent_Cell_By_Value(Cell cell, FacingType dir)
-{
-	return(cell + AdjacentCell[(int)dir & 0x07]);
-}
-
-
-/// <summary>
-/// RA2
-/// </summary>
-inline Cell Adjacent_Cell_From_Offset(Cell const & cell, FacingType dir)
-{
-	Cell const & offset = AdjacentCell[(int)dir & 0x07];
-	return(Cell(offset.X + cell.X, offset.Y + cell.Y));
-}
-
-
-/// <summary>
-/// RA2
-/// </summary>
 static inline bool Is_Foot_Object(AbstractClass const * object)
 {
 	if (object == NULL) {
@@ -1207,6 +1188,7 @@ static inline int Approach_Distance(Coord const & a, Coord const & b) // RA2: th
 /// <summary>
 /// RA2
 /// </summary>
+// RA2: kept as this file's own helper: Move_Coord takes an int distance, and the computation in place changes Approach_Target's code
 static inline Coord Approach_Move_Coord(Coord const & start, DirType const & dir, double distance) // RA2: Move_Coord with a double distance
 {
 	double radians = dir.As_Radian(); // RA2: as above

@@ -1479,22 +1479,6 @@ static inline int _Flat_Distance(Coord b, Coord a)
 
 
 /// <summary>
-/// RA2
-/// </summary>
-static inline Coord _Move_Coord(Coord const & start, DirType const & dir, int distance)
-{
-	double radians = dir.As_Radian();
-	int y = start.Y - fastmath::sin(radians) * distance;
-	int x = start.X + fastmath::cos(radians) * distance;
-	Coord c;
-	c.X = x;
-	c.Y = y;
-	c.Z = start.Z;
-	return(c);
-}
-
-
-/// <summary>
 /// Handles the per frame logic for a burning victim animation.
 /// This routine moves the animation along toward the water it is making for, keeps the
 /// running frames pointed the way it is traveling, and switches it over to the death
