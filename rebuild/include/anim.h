@@ -316,3 +316,5 @@ class AnimClass : public ObjectClass, public StageClass
 
 void Shorten_Attached_Anims(ObjectClass * obj);
 AnimType Anim_From_Name(char const * name);
+
+AnimClass * __fastcall Create_Attached_Anim(HouseClass * house, AbstractClass * target, BulletClass * bullet, char const * anim); // RA2: 0x00438B80, the executable takes the bullet before the name (it loads the name from the second stack slot); makes the named animation at the target for the house and attaches the bullet to it
