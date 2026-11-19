@@ -142180,7 +142180,7 @@
    "0073fee0": {
     "windows": "rebuild-r36 batch 1 state (the sink prototypes declared just above the sink classes, after it): exact; with the eleven sink prototypes in the file's prototype block before it: off, and +1..+6 +8 +10 +12 +16 +20 +24 plain probe declarations before it on top of that: off",
     "header": "wonline.cpp's prototype block (lane R36: the chat/net sink prototypes, owner ruling 2026-11-19)",
-    "note": "owner ruling 2026-11-19: prototypes go where the file's other prototypes are; the row is parked by declaration count and countsens.py retries it at landings whose headers change"
+    "note": "owner ruling 2026-11-19: prototypes go where the file's other prototypes are; the row is parked by declaration count and countsens.py retries it at landings whose headers change. Lane R37 batch 1: with sendfile.h in the top includes (TibSun's) it is exact while ccrand.h sits above the sink class, and off again with ccrand.h in the top include block (owner: no mid-file include)"
    }
   }
  },
