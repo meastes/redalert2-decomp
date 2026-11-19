@@ -820,7 +820,7 @@
       },
       {
         "path": "rebuild/include/event.h",
-        "sha256": "757278f754d3c9fc82f82f7e1aeb3c8808a93c1c832b99a8b4a591930a5f8daa"
+        "sha256": "9955d5a7b080a310ceaa65d512dac8759496f0130ffa2ccb7f06f8b7fb84d4d1"
       },
       {
         "path": "rebuild/include/except.h",
@@ -1652,11 +1652,11 @@
       },
       {
         "path": "rebuild/include/planmgr.h",
-        "sha256": "1c2bad51c02adab62912957aa67bfcddd49b4f0c55ffad489c9ab29bdef1eeac"
+        "sha256": "0ba43fb6e5583571965e0a0fa24bb0b56ba79b0d035339f9886e533cbb0d9505"
       },
       {
         "path": "rebuild/include/planning.h",
-        "sha256": "44627f103092822559ce44be9fcfe481e826b870f316a014614668dcc2efbaec"
+        "sha256": "26afc175ba0abcf611d35dac3759e521919918b2de4aeac0f2f4e8559620779f"
       },
       {
         "path": "rebuild/include/playcd.h",
@@ -3622,7 +3622,11 @@
     "rebuild-drv-dsnd",
     "population-2212",
     "population-997",
-    "population-4399"
+    "population-4399",
+    "rebuild-planmgr",
+    "population-3300",
+    "population-2640",
+    "population-3293"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3829,7 +3833,7 @@
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 20],
     ["rebuild-map", 292],
-    ["rebuild-mapgen", 255],
+    ["rebuild-mapgen", 254],
     ["rebuild-mapsel", 21],
     ["rebuild-matrix3d", 42],
     ["rebuild-mech", 32],
@@ -3889,6 +3893,7 @@
     ["rebuild-pk", 18],
     ["rebuild-pkpipe", 9],
     ["rebuild-pkstraw", 8],
+    ["rebuild-planmgr", 312],
     ["rebuild-polygon", 2],
     ["rebuild-power", 30],
     ["rebuild-preview", 25],
@@ -4205,6 +4210,7 @@
     "population-2570": "574503eb68d96aec1221475d1976b302c4e109b25a38bfeab5fb14c64da9c79e",
     "population-2573": "dca8972727c669bd5e37d4ba164b84a3a64d55a02e6927a39472b4b7e1dd4577",
     "population-2629": "89789b957a992451f7f741e66ad1461200eddd725160214a4cbdb27331cc4ecb",
+    "population-2640": "0a8bf2931632f9bc62dae706b08604c3ca37718d24101de19a4e3fc608b47150",
     "population-2644": "57955cb4ca17a8011eb96bcbe03f01488aff17dcfbbe8ee34740a47f38a186c8",
     "population-2651": "8a449a56108d3fc876389d27772365f7e0d842e05a41ae055f8a2066a42f7c99",
     "population-2655": "2fce2c3d9d2df3db2b785f96bb27cd431235eb1c88f568a3b118ba588a10b286",
@@ -4296,9 +4302,11 @@
     "population-3246": "82d0d29a294875ebea4775d947ed6f9c7b3b40e578c513ef49f2c3a000672fda",
     "population-3247": "77a479d51bb83a1d1c80ecf94f28e4465012dcfc23182fd56867c01adc123789",
     "population-3263": "0e9585c14aab07fc2789a757dba34bf5dde3026fae7400efc9f2040367811819",
+    "population-3293": "ece16203c96177e6f34b9ea68523d2f31168c505a141ae32ce2a94e5f5b174fe",
     "population-3294": "1d43a261bae59986155231178575d7151262da610f35949647a40ea0aaf80180",
     "population-3296": "79b5418218904a1fbee779747bf1373e338117725ee80f391d89009f2fda14e8",
     "population-3297": "73ec9e836d6baa70eae378d40c2eca8ac18f77cff52172202b2bba777c377432",
+    "population-3300": "f59e9de3073fdc4512634a4a4ad20a0ee9bc7b35620bdc9541200c90436707ca",
     "population-3306": "6045d9cf83662c48281f5b5e196bbc38ceb4102b6c09a24d456497f238e121fd",
     "population-3353": "b16bb07f8771548e97cde94656ae7e7c1f3d2b3718860dc2b1fc5cfa6b5eef72",
     "population-3357": "7a7152f5701dcc853106b4050b29ded8ffa475e3538d2e4bcd0e98616008f00b",
@@ -4874,7 +4882,7 @@
     "rebuild-mainloop": "8347abfbce1ac339ee3a7907adc846a680a5f314af2d76305c550cce562a48df",
     "rebuild-mainopt": "0189162e9637d734e4eb8d293f126dfcab463e079e0960f8ab2eb4fcd124a21b",
     "rebuild-map": "f471f7772b0403c9abab2eedb59278e08c508a001e8097daefc0040c67301c56",
-    "rebuild-mapgen": "bdabf45b98090141304d2a4f6ab486d01ee6d45108c9f7cca65450af8cfaf9cc",
+    "rebuild-mapgen": "acc4a3978e844a099da530f412559162e9514e261ef7c17137eef1f507dfc7e6",
     "rebuild-mapsel": "28c70785847db18b600dab9c35f17ad15178888167d6f18b8e58372c92a5f30d",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "98ee201d99f221ff7a9aad2fc6c950001b39c7dea863017ca1f0cce5d67d749f",
@@ -4934,6 +4942,7 @@
     "rebuild-pk": "73dc2deb0e6ce68dea5695d2a5a03df10695747a56d6c82a52f7b3378cb1e64d",
     "rebuild-pkpipe": "f54e81c8684b65847aec7c7d312c6b596dd8ccf224ceeebeafaa14438592e992",
     "rebuild-pkstraw": "548d90ef1de52ab383eb04a6d207bdd7211e6ed1d124a8652470444016bf5fed",
+    "rebuild-planmgr": "70792e5449bfdf52a79cf7aeadf66219c27e29c8c93141a0b8f88f8f0fbf5d48",
     "rebuild-polygon": "cfbec028d052920a9a1ecbfe016ae7955ccfb5f556e44668c59e38c558c7adf3",
     "rebuild-power": "22639887e33dfebdf363bcb04ed3bce33fa7a2b5b2b96fb32717ae169c588eb4",
     "rebuild-preview": "d518631984f2961ec35446db195d2b1fa22de277f9d8a2519bcaca020b6f28db",

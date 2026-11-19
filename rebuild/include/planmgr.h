@@ -25,6 +25,7 @@ bool __stdcall Planning_Mouse_AI(int x, int y);
 **	cannot queue (deploy, stop, scatter).
 */
 bool Planning_Is_Active(void); // RA2: 0x614840
+void __fastcall Planning_Cancel_Token(TechnoClass * techno);
 void Planning_Refuse_Event(EventClass * event); // RA2: 0x616D70
 
 // Declarations moved from the units that used them (one declaration per name).
