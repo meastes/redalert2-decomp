@@ -1464,7 +1464,7 @@
       },
       {
         "path": "rebuild/include/multiplayer.h",
-        "sha256": "64f39cbb94e43ab956544fe865f5ccfb6b027a5ecfae7badf5381aa10e6309d8"
+        "sha256": "6e85cb0b3132a56127ed442bf9c1cf3c48be260581ee225c9795535002d9dcbe"
       },
       {
         "path": "rebuild/include/mzone.hh",
@@ -1852,7 +1852,7 @@
       },
       {
         "path": "rebuild/include/session.h",
-        "sha256": "f673bb2196ff829885e4e301b99a36a9228407ab16fab35681b5e33d663ab834"
+        "sha256": "a442bc2faecfeb3be38d3282d12a9b3bc40d6578b3e756199d2d49b726c47c74"
       },
       {
         "path": "rebuild/include/setpal.h",
@@ -2004,7 +2004,7 @@
       },
       {
         "path": "rebuild/include/stringtable.h",
-        "sha256": "66661301fd02185ad9708e8d4a8fc4f80b633b93354146c8ed1c7392eaa1930f"
+        "sha256": "5cdb75e3875d4176f6a04fb5d585305972504488dad44055e0e0f2f2a6233824"
       },
       {
         "path": "rebuild/include/struct.hh",
@@ -3591,7 +3591,10 @@
     "population-99",
     "population-993",
     "population-995",
-    "population-998"
+    "population-998",
+    "rebuild-session",
+    "population-4500",
+    "population-14"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3886,6 +3889,7 @@
     ["rebuild-score", 46],
     ["rebuild-sendfile", 18],
     ["rebuild-serialed", 28],
+    ["rebuild-session", 119],
     ["rebuild-sha", 4],
     ["rebuild-shapebtn", 13],
     ["rebuild-shapipe", 2],
@@ -4036,6 +4040,7 @@
     "population-1332": "3c6e5d35dbbcd414ffb5a1a5b9ba32f9d1be2cf62e08ee29a45f255b5c5a02bc",
     "population-1334": "768c724bf1acdfa841453821fbe7022477d1a74759458d46692e7c46f6fb7864",
     "population-1397": "ceb4ed49d1e6ffd6fed4b520829f487d621162211cb8e8bee609f4963789d721",
+    "population-14": "765a1c714c15815d931fcb45279aac03f452a1de34e797a79291f76e5df78fd9",
     "population-1440": "7c10cd1a51c7f313f319eca6a9e24ed19884577f45e963b659113ed024a2ace6",
     "population-1441": "5854cf95f4329a9ad4332c1c3c0e47153bc5d4e57af7af586a781d07fe180bd1",
     "population-1442": "7b90c89d2353a7ab0ecce40ee3eedc3d89f4e6ceec21ca0fb7d0c06e4eea304a",
@@ -4583,6 +4588,7 @@
     "population-4493": "4a824a1995c06d690735c094024caa962390229ca67541996d80edcd6931d913",
     "population-4498": "8c7144ec261715507e2e5356f7bb3346493427ad8c9c11777d22d26db25be489",
     "population-45": "432580bdc4e1e2a65cc9b995ebb12faecd18617ca7603fb9e3b4c9c8d831019b",
+    "population-4500": "f0b2b73329450cb5f78e9c08d934f7854a9721f9784ec13f4de664c6315bd1d6",
     "population-4501": "24f60047ee744d45687b2c5fb995a5844461cc4545135f502856bf0d4b02bf75",
     "population-4502": "c717167f09db310fbc5f5cb96cd5b02b9778060055ae07f9753d6e8dacaf6671",
     "population-4503": "3573098136571945c26ff685f20ef47ff289f71a28e93de51de24ee181570ddd",
@@ -4919,6 +4925,7 @@
     "rebuild-score": "0c07b748d2b33738f616225abc850bdd7578453553e343598b0e6c73378fd8e2",
     "rebuild-sendfile": "e766a36216c4837a7b1551fe8faf550eaf9ae69e977f3bdeaff966eec865e0ea",
     "rebuild-serialed": "3858445ab2d7ba37495d066d4998ba3da489f69a33e1e19b6b817d59e44c7d72",
+    "rebuild-session": "e7db085743695031998f7da99720ccbf32a050c0288384fd0b48bf4b327b0a4d",
     "rebuild-sha": "f66ef57c7b00c1db4f0b1a65dbf453a2eae3f5f75ffbf30c28cc7247e59ef550",
     "rebuild-shapebtn": "de134a64058ee6cdafd41e7401f5e012f66b44dd41f1b953f1c514de2bb2c53b",
     "rebuild-shapipe": "ed12a8bc00fde0e34ba5dcdbc5dfe1aa4218419c96b96c1981468b8cb59f55c8",
