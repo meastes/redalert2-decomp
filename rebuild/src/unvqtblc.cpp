@@ -200,46 +200,46 @@ void __cdecl UnVQ2_4x4_Table(unsigned char * codebook, unsigned char * pointers,
 			switch (opcode) {
 			case 0x5000:
 				if (count > 0) {
-						int pitch = 4 * (width >> 2);
+					int pitch = 4 * (width >> 2);
 					while (count > 0) {
-							unsigned short color = HicolorTable[*commands];
-							unsigned int pair = color | (color << 16);
-							++commands;
-							unsigned char * line = out;
-							unsigned int line_count = 4;
-							while (line_count > 0) {
-								*(unsigned int *)line = pair;
-								((unsigned int *)line)[1] = pair;
-								line += pitch;
-								--line_count;
+						unsigned short color = HicolorTable[*commands];
+						unsigned int pair = color | (color << 16);
+						++commands;
+						unsigned char * line = out;
+						unsigned int line_count = 4;
+						while (line_count > 0) {
+							*(unsigned int *)line = pair;
+							((unsigned int *)line)[1] = pair;
+							line += pitch;
+							--line_count;
 						}
-							out += 8;
+						out += 8;
 						--count;
 					}
 				}
 				break;
 			case 0x6000:
 				if (count > 0) {
-						int pitch = 4 * (width >> 2);
+					int pitch = 4 * (width >> 2);
 					while (count > 0) {
-							unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
-							unsigned char * line = out;
-							unsigned int line_count = 4;
-							while (line_count > 0) {
-								unsigned int low = block[0];
-								unsigned int high = block[1];
-								unsigned int first_pair = low | (high << 16);
-								block += 2;
-								*(unsigned int *)line = first_pair;
-								low = block[0];
-								high = block[1];
-								unsigned int second_pair = low | (high << 16);
-								block += 2;
-								((unsigned int *)line)[1] = second_pair;
-								line += pitch;
-								--line_count;
+						unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
+						unsigned char * line = out;
+						unsigned int line_count = 4;
+						while (line_count > 0) {
+							unsigned int low = block[0];
+							unsigned int high = block[1];
+							unsigned int first_pair = low | (high << 16);
+							block += 2;
+							*(unsigned int *)line = first_pair;
+							low = block[0];
+							high = block[1];
+							unsigned int second_pair = low | (high << 16);
+							block += 2;
+							((unsigned int *)line)[1] = second_pair;
+							line += pitch;
+							--line_count;
 						}
-							out += 8;
+						out += 8;
 						--count;
 					}
 				}
@@ -247,22 +247,22 @@ void __cdecl UnVQ2_4x4_Table(unsigned char * codebook, unsigned char * pointers,
 			case 0x7000:
 				if (count > 0) {
 					while (count > 0) {
-							unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
-							unsigned char * line = out;
-							int line_count = 4;
-							while (line_count) {
-								unsigned short * pixel = (unsigned short *)line;
-								unsigned int columns = 4;
-								while (columns > 0) {
-									if (!(*block & 0x8000)) *pixel = *block;
-									++pixel;
-									++block;
-									--columns;
+						unsigned short * block = (unsigned short *)(codebook + *commands++ * 32);
+						unsigned char * line = out;
+						int line_count = 4;
+						while (line_count) {
+							unsigned short * pixel = (unsigned short *)line;
+							unsigned int columns = 4;
+							while (columns > 0) {
+								if (!(*block & 0x8000)) *pixel = *block;
+								++pixel;
+								++block;
+								--columns;
 							}
-								--line_count;
-								line += 2 * (width >> 1);
+							--line_count;
+							line += 2 * (width >> 1);
 						}
-							out += 8;
+						out += 8;
 						--count;
 					}
 				}
@@ -327,30 +327,30 @@ void __cdecl UnVQ1_4x4_Table(unsigned char * codebook, unsigned char * pointers,
 			} break;
 
 		case 0x2000: {
-				unsigned short const * cb = (unsigned short const *)(codebook + (cb_index << 5));
+			unsigned short const * cb = (unsigned short const *)(codebook + (cb_index << 5));
 
-				for (unsigned int r = 0; r < 2; r++) {
-					unsigned short * p = (unsigned short *)dst;
+			for (unsigned int r = 0; r < 2; r++) {
+				unsigned short * p = (unsigned short *)dst;
 
-					for (unsigned int c = 0; c < 4; c++) {
-						if (!(*cb & 0x8000)) {
-							*p = *cb;
+				for (unsigned int c = 0; c < 4; c++) {
+					if (!(*cb & 0x8000)) {
+						*p = *cb;
 					}
-						p++;
+					p++;
 					cb++;
 				}
 				cb += 4;
-					dst += width * 2;
+				dst += width * 2;
 			}
 
-				dst += 8 - block_row_stride;
-			} break;
+			dst += 8 - block_row_stride;
+		} break;
 
-			case 0x4000: {
-				dst += 8;
-			} break;
+		case 0x4000: {
+			dst += 8;
+		} break;
 
-			default:
+		default:
 			break;
 		}
 

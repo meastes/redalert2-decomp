@@ -66,7 +66,7 @@
 #define IDC_GOPTIONS_LEAVE		1737	// RA2: Leave / Observe
 #define IDC_GOPTIONS_RESTART	1810	// RA2: Restart / Observe
 #define IDC_GOPTIONS_RESUME		1670	// RA2: Resume
-#define IDD_OPT_CTRL_WOL_SLIDERS 255  // RA2: the online options dialog with the latency and speed sliders
+#define IDD_OPT_CTRL_WOL_SLIDERS 255		// RA2: the online options dialog with the latency and speed sliders
 
 static int LeaveResult; // RA2: what the Leave button returns (0xA40E1C)
 static int RestartResult; // RA2: what the Restart button returns (0xA40E20)

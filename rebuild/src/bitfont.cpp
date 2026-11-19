@@ -28,19 +28,19 @@
 BitFont::BitFont(char const * filename)
 {
 	{
-	Data = 0;
-	Color = 0x7FFF;
-	ShadowColor = 0x3555;
-	TabWidth = 0x40;
-	IsBold = true;
-	IsClipped = true;
-	Stride = 1;
-	LineHeight = 1;
-	TabOrigin = 0;
-	Buffer = 0;
-	MissingChar = 0;
-	SetRect((RECT *)&Bounds, 0, 0, 0, 0);
-	Spacing = 1;
+		Data = 0;
+		Color = 0x7FFF;
+		ShadowColor = 0x3555;
+		TabWidth = 0x40;
+		IsBold = true;
+		IsClipped = true;
+		Stride = 1;
+		LineHeight = 1;
+		TabOrigin = 0;
+		Buffer = 0;
+		MissingChar = 0;
+		SetRect((RECT *)&Bounds, 0, 0, 0, 0);
+		Spacing = 1;
 	}
 	Data = Load_Data(filename);
 	if (Data) {
@@ -49,20 +49,20 @@ BitFont::BitFont(char const * filename)
 		Make_Missing_Char();
 	} else {
 		{
-	Data = 0;
-	Color = 0x7FFF;
-	ShadowColor = 0x3555;
-	TabWidth = 0x40;
-	IsBold = true;
-	IsClipped = true;
-	Stride = 1;
-	LineHeight = 1;
-	TabOrigin = 0;
-	Buffer = 0;
-	MissingChar = 0;
-	SetRect((RECT *)&Bounds, 0, 0, 0, 0);
-	Spacing = 1;
-	}
+			Data = 0;
+			Color = 0x7FFF;
+			ShadowColor = 0x3555;
+			TabWidth = 0x40;
+			IsBold = true;
+			IsClipped = true;
+			Stride = 1;
+			LineHeight = 1;
+			TabOrigin = 0;
+			Buffer = 0;
+			MissingChar = 0;
+			SetRect((RECT *)&Bounds, 0, 0, 0, 0);
+			Spacing = 1;
+		}
 	}
 }
 

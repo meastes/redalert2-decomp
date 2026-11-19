@@ -1087,9 +1087,9 @@ void Draw_Cost(int cost, int maxcost, Surface & surface, Point2D const & drawpoi
 	static wchar_t cost_text[40];
 	static wchar_t max_text[40];
 
-	TextPrintType type = TextPrintType(TPF_6PT_GRAD|TPF_FULLSHADOW);
+	TextPrintType type = TextPrintType(TPF_6PT_GRAD | TPF_FULLSHADOW);
 	if (center) {
-		type = TextPrintType(type|TPF_CENTER);
+		type = TextPrintType(type | TPF_CENTER);
 	}
 	BitFont * font = Font_From_TPF(type);
 
