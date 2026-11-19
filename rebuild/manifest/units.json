@@ -162210,5 +162210,195 @@
   },
   "partial_ok": true,
   "note": "new unit (lane R24, filing rule (2)): TibSun's code/missile.cpp, linked between milsectmr and mission in the alphabetical order and bounded by its own initializer-table run (0x593680-0x593850); rect.h then geometry.h give its 13 initializers. Projectile_Motion (0x593870, 2,112 bytes, RA2's eight-argument form in missile.h) has no row in main, so its TibSun text stays guarded; the DirType and TVelocity3D<double>::Set_Pitch copies it emits (0x5940B0-0x594310) wait on it"
+ },
+ "const": {
+  "core": [
+   "004831a0",
+   "00483410"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/const.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "004831a0",
+   "00483410"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "004831a0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "004831c0",
+    "body": 40,
+    "padding": 8,
+    "symbol": "_$E5",
+    "main_symbol": "_$E5",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "004831f0",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E8",
+    "main_symbol": "_$E8",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483210",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E11",
+    "main_symbol": "_$E11",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483230",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E14",
+    "main_symbol": "_$E14",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483250",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E17",
+    "main_symbol": "_$E17",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483270",
+    "body": 19,
+    "padding": 13,
+    "symbol": "_$E20",
+    "main_symbol": "_$E20",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483290",
+    "body": 49,
+    "padding": 15,
+    "symbol": "_$E23",
+    "main_symbol": "_$E23",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "004832d0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "_$E26",
+    "main_symbol": "_$E26",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483300",
+    "body": 44,
+    "padding": 4,
+    "symbol": "_$E29",
+    "main_symbol": "_$E29",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483330",
+    "body": 39,
+    "padding": 9,
+    "symbol": "_$E32",
+    "main_symbol": "_$E32",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483360",
+    "body": 15,
+    "padding": 1,
+    "symbol": "_$E35",
+    "main_symbol": "_$E35",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483370",
+    "body": 18,
+    "padding": 14,
+    "symbol": "_$E38",
+    "main_symbol": "_$E38",
+    "main_source": "src/recovered/const.cpp"
+   },
+   {
+    "entry": "00483390",
+    "body": 116,
+    "padding": 12,
+    "symbol": "_$E41",
+    "main_symbol": "?Initialize_Cell_Offsets_00483390@@YAXXZ",
+    "main_source": "src/recovered/const/Initialize_Cell_Offsets.cpp"
+   }
+  ],
+  "references": {
+   "_BRIDGE_LEPTON_HEIGHT": "00851068",
+   "_CELL_DIAG_SLOPE_ANGLE": "00851050",
+   "_CELL_LEPTON_DIAG": "00850e38",
+   "_CELL_NONE": "00850e30",
+   "_CELL_SLOPE_ANGLE": "00850e48",
+   "_COORD_NONE": "00850e90",
+   "_ISO_TILE_SIZE": "0079de18",
+   "_LEPTONS_PER_PIXEL": "00851070",
+   "_LEVEL_LEPTON_H": "00851078",
+   "_ONE_RAD": "0079de20",
+   "_PIXELS_PER_LEPTON": "00851060",
+   "_RAD_45": "00851058",
+   "_RAD_60": "00850e40",
+   "_RAD_90": "00850e18",
+   "_RECT_NONE": "00850e20",
+   "??_C@_04LMH@flak?$AA@": "007d39c8",
+   "??_C@_05GDMC@plate?$AA@": "007d39c0",
+   "??_C@_05DKPF@light?$AA@": "007d39b8",
+   "??_C@_06LDM@medium?$AA@": "007d39b0",
+   "??_C@_05BFLO@heavy?$AA@": "007d39a8",
+   "??_C@_04EOHJ@wood?$AA@": "007d39a0",
+   "??_C@_05DGGK@steel?$AA@": "007d3998",
+   "??_C@_08HJKO@concrete?$AA@": "007d398c",
+   "??_C@_09JJMG@special_1?$AA@": "007d3980",
+   "??_C@_09GGHP@special_2?$AA@": "007d3974",
+   "??_C@_04CCAG@Unit?$AA@": "007cdec4",
+   "??_C@_08DOCA@HealBase?$AA@": "007d3864",
+   "??_C@_05HEPD@Cloak?$AA@": "007d385c",
+   "??_C@_06BIMG@Napalm?$AA@": "007d3848",
+   "??_C@_05KNKC@Squad?$AA@": "007d3840",
+   "??_C@_08GKGC@Darkness?$AA@": "007d3834",
+   "??_C@_06PNKF@Reveal?$AA@": "007d382c",
+   "??_C@_04FOJF@ICBM?$AA@": "007d3808",
+   "??_C@_0BA@BJNG@Invulnerability?$AA@": "007d37f8",
+   "??_C@_07CAO@Veteran?$AA@": "007d37f0",
+   "??_C@_08GDJJ@IonStorm?$AA@": "007d37e4",
+   "??_C@_03PDHP@Gas?$AA@": "007d37e0",
+   "??_C@_03FCEK@Pod?$AA@": "007d37dc",
+   "??_C@_06GKLE@Winged?$AA@": "007d3a04",
+   "??_C@_0M@CDIE@Underground?$AA@": "007d39e4",
+   "??_C@_07DCOD@Surface?$AA@": "007d39dc",
+   "??_C@_03ML@Air?$AA@": "007cdfe4",
+   "??_C@_03BJDM@Top?$AA@": "007d39d0"
+  }
  }
 }
