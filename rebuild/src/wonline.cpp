@@ -208,6 +208,8 @@ int g_BuddyStatusWidth = g_BuddyColumns[5] - g_BuddyColumns[4] - 4;
 ArrayList<Wstring> g_PingQueue;
 ArrayList<Wstring> g_PingsPending;
 Wstring g_MatchOpponent;
+int g_MatchPingsReceived; // RA2: 0x00B26568, the users whose ping came back since the match request
+char g_MatchStartText[256]; // RA2: 0x00B2658C, what the match bot's Start command carries
 
 bool Is_Tournament_Session(void)
 {
@@ -360,13 +362,7 @@ void Set_Lobby_Music(bool online)
 	}
 }
 
-inline void Set_Match_State(int state, int timeout, int result)
-{
-	g_MatchResult = result;
-	g_MatchState = state;
-	g_MatchTimeout = timeout;
-	g_MatchStartTime = time(0);
-}
+void __fastcall Set_Match_State(int state, int timeout, int result); // RA2: 0x00759DF0, below
 
 /// <summary>
 /// Opens the Find Page dialog, waits for it to close, then restores the input-ignore flag
@@ -1047,12 +1043,7 @@ enum {
 	EV_COUNT,
 };
 
-inline void Reset_Wait_Events(void)
-{
-	for (int i = 0; i < EV_COUNT; i++) {
-		ResetEvent(g_WaitEventHandles[i]);
-	}
-}
+void Reset_Wait_Events(void); // RA2: 0x00752930, below
 
 /// <summary>
 /// Saves a login's nickname, password, and locale into one of the 32 stored login slots.
@@ -1179,17 +1170,7 @@ bool Queue_Channel_List_Request(int channel_type, unsigned char autoping, bool w
 /// <returns>Result code returned by the dialog (see WS_Wait_Dialog/WS_Destroy_Dialog).</returns>
 bool Request_Chat_Channel_List(bool wait)
 {
-	if (g_ChanListQueue.length()) {
-		bool result = Wait_Channel_List();
-		if (!result) return(result);
-	}
-	for (int i = 0; i < 18; ++i) ResetEvent(g_WaitEventHandles[i]);
-	if (!Request_Channel_List(0, 0)) {
-		SetEvent(g_WaitEventHandles[EV_ABORT]);
-		return(false);
-	}
-	if (wait) return(Wait_Channel_List());
-	return(true);
+	return(Queue_Channel_List_Request(0, 0, wait));
 }
 
 /// <summary>
@@ -1205,22 +1186,7 @@ bool Request_Chat_Channel_List(bool wait)
 /// <returns>TRUE if the message was handled, FALSE otherwise.</returns>
 bool Request_Game_Channel_List(unsigned char autoping, bool wait)
 {
-	if (g_ChanListQueue.length()) {
-		bool result = Wait_Channel_List();
-		if (!result) return(result);
-	}
-	for (int i = 0; i < 18; ++i) ResetEvent(g_WaitEventHandles[i]);
-	if (!Request_Channel_List(0x21, autoping)) {
-		SetEvent(g_WaitEventHandles[EV_ABORT]);
-		return(false);
-	}
-	if (wait) return(Wait_Channel_List());
-	return(true);
-}
-
-inline bool Is_Tournament_Session_Inline(void)
-{
-	return(Online_Session_State == 2 || Online_Session_State == 1);
+	return(Queue_Channel_List_Request(0x21, autoping, wait));
 }
 
 #ifdef RA2_NON_MATCHING // not exact: differs from the original at 0x0073E100 (main has no row for it, so no independent bound)
@@ -1241,7 +1207,7 @@ bool WOL_Wait_Callback(void)
 		if (counter == 100) break;
 	}
 
-	if (Is_Tournament_Session_Inline() && g_MatchTimeout != -1 && g_MatchState != 1 && g_MatchState != 0 && g_MatchState != 11 && (unsigned)(time(NULL) - g_MatchStartTime) > (unsigned)g_MatchTimeout) {
+	if (Is_Tournament_Session() && g_MatchTimeout != -1 && g_MatchState != 1 && g_MatchState != 0 && g_MatchState != 11 && (unsigned)(time(NULL) - g_MatchStartTime) > (unsigned)g_MatchTimeout) {
 		if (g_MatchState >= 2 && g_MatchState <= 5) {
 			Set_Match_State(0, -1, 2);
 		} else {
@@ -1377,7 +1343,7 @@ bool WOL_Wait_Callback(void)
 			int i;
 			in_addr addr;
 
-			if (!Is_Tournament_Session_Inline()) {
+			if (!Is_Tournament_Session()) {
 				for (i = 0; i < g_UserList.length(); i++) {
 					g_UserList.get(user, i);
 					Wstring const user_name((char *)user.name);
@@ -1798,7 +1764,6 @@ void Refresh_Game_List(void)
 	if (dialog == WS_Top_Window()) SetFocus(GetDlgItem(dialog, 0x540));
 }
 
-#ifdef RA2_NON_MATCHING // exact form, count-sensitive
 void Draw_Player_List(int keep_selection, bool force)
 {
 	HWND win = GameoptWindow();
@@ -2085,7 +2050,6 @@ void Draw_Player_List(int keep_selection, bool force)
 	SendDlgItemMessageA(win, 0x53E, OD_DISABLEPAINT, 0, 0);
 	InvalidateRect(GetDlgItem(win, 0x53E), NULL, 0);
 }
-#endif
 
 
 #ifdef RA2_NON_MATCHING // not exact: the chat event sinks are ATL classes (no ATL headers here)
@@ -2463,8 +2427,6 @@ void Handle_User_Leave(User & user)
 bool g_WOLInitialized;
 void __fastcall Free_Lobby_Entries(void);
 
-static inline void Reset_Wait_Event_At(int index) { ResetEvent(g_WaitEventHandles[index]); }
-static inline void Reset_All_Wait_Events(void) { for (int i = 0; i < EV_COUNT; i++) { Reset_Wait_Event_At(i); } }
 /// <summary>
 /// Logs the local player out of the WOL chat session. Sends a logout request to the Chat
 /// interface and waits (with timeout retries) for it to complete or be aborted, then, for
@@ -2482,7 +2444,7 @@ void Logout_WOnline(void)
 	}
 
 	if (g_pChat != NULL) {
-		Reset_All_Wait_Events();
+		Reset_Wait_Events();
 		WOL_Wait_Callback();
 		if (g_pChat->RequestLogout() == S_OK) {
 			{
@@ -2631,15 +2593,7 @@ bool Connect_To_Server(Server * server); // RA2: the definition is not exact yet
 #ifdef RA2_NON_MATCHING // not exact: 604 bytes differ (adopted text)
 BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00751190, the country dialog (0xFE)
 
-static inline int Ask_Locale(void) // RA2: the dialog (0xFE, Locale_Dialog_Proc 0x00751190) that asks for the country of the persona; the control is destroyed on each way out
-{
-	SimpleWonlineDialogControl control; // RA2: vtable 0x007AF6F4, constructed by 0x006010C0, destroyed by 0x0073C020
-	int answer = OwnerDraw::Controlled_Dialog(0xFE, Locale_Dialog_Proc, &control); // RA2: as above
-	if (answer < 0) { // RA2: cancelled
-		return(0);
-	}
-	return(answer);
-}
+int Select_WDT_Location(void); // RA2: 0x00751130, below: the country dialog for the persona's locale
 
 static inline char Get_Locale_Pointer(Wstring const & name, int ** value) { return g_UserLocales.getPointer(name, value); } // RA2: a wrapper layer (debt: its real name is not known); the executable calls Dictionary::getPointer 0x00767570 out of line here; an explicit specialization of getPointer (auto_inline off) does that too but also changes User_Tooltip 0x0073F250 and Draw_Player_List 0x0073FEE0, which expand it
 
@@ -2647,9 +2601,7 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 {
 	strcpy((char *)server->login, g_NickName.get()); // RA2: the persona and the password go into the server entry
 	strcpy((char *)server->password, g_LoginPassword.get()); // RA2: as above
-	for (int i = 0; i < EV_COUNT; i++) { // RA2: all wait events are cleared first
-		ResetEvent(g_WaitEventHandles[i]);
-	}
+	Reset_Wait_Events(); // RA2: all wait events are cleared first
 	{
 		WideWstring connecting(StringTable::LoadString("TXT_CONNECTING_SERVER", NULL, "D:\\Ra2\\wonline.cpp", 8397)); // RA2: the wait dialog takes a wide text
 		Show_Wait_Window(0x10, connecting, false); // RA2: as above
@@ -2724,9 +2676,7 @@ connect_failed: // RA2: label of the shared block described at the goto above
 	if (g_pNetUtil && strlen(g_LadderAddress)) { // RA2: as above
 		g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, g_NickName.get(), g_GameSKU & 0xFFFF00, -1, 0, 0); // RA2: virtual 0x14
 	}
-	for (int j = 0; j < EV_COUNT; j++) { // RA2: as above
-		ResetEvent(g_WaitEventHandles[j]);
-	}
+	Reset_Wait_Events(); // RA2: as above
 	User user;
 	memset(&user, 0, sizeof(user)); // RA2: as above
 	strcpy((char *)user.name, g_NickName.get()); // RA2: as above
@@ -2791,7 +2741,7 @@ locale_wait_failed: // RA2: label of the shared block of the second wait
 	}
 	int chosen = 0; // RA2: the locale of the second path
 	if (profile.Get() == NULL || (chosen = profile->Locale) == 0) { // RA2: no locale known anywhere: ask the player
-		chosen = Ask_Locale(); // RA2: as above
+		chosen = Select_WDT_Location(); // RA2: as above
 		if (profile.Get() != NULL) { // RA2: as above
 			profile->SetLocale(chosen, 3); // RA2: as above
 			profile->Save(&g_NickName); // RA2: as above
@@ -2946,7 +2896,7 @@ int __fastcall Login_Wonline(void) // RA2: 0x00742FD0, not in TibSun: logs in to
 			if (persona.length() > 0) { // RA2: as above
 				if (Recall_Stored_Login(persona)) { // RA2: expanded here
 					int index = -1; // RA2: as above
-					if (Is_Tournament_Session_Inline()) { // RA2: an Internet game
+					if (Is_Tournament_Session()) { // RA2: an Internet game
 						rc_ptr<PlayerProfile> profile = PlayerProfile::Load(persona); // RA2: as above
 						if (profile.Get()) { // RA2: the server of the persona's profile (Find_Server_Suffix tests the empty name itself)
 							index = Find_Server_Suffix(profile->Name); // RA2: expanded here
@@ -3114,9 +3064,7 @@ int __fastcall Run_Lobby_Session(HWND window, bool first_time) // RA2: 0x0074372
 			return(login); // RA2: as above
 		}
 	}
-	for (int i = 0; i < EV_COUNT; i++) { // RA2: as above
-		ResetEvent(g_WaitEventHandles[i]); // RA2: as above
-	}
+	Reset_Wait_Events(); // RA2: as above
 	if (window == NULL) { // RA2: as above
 		Darken_Surface(NULL, true); // RA2: as above
 		window = OwnerDraw::Begin_Dialog(0x113, (DLGPROC)Wonline_Main_Dialog_Proc, 0); // RA2: the lobby dialog
@@ -3774,7 +3722,7 @@ static inline void Reset_Session_Players(void) // RA2: the players of the sessio
 
 static inline void Show_Game_Options(void) // RA2: opens the game options dialog (0xC2) of a game the player hosts (expanded in Host_Game)
 {
-	if (!Is_Tournament_Session_Inline()) { // RA2: as above
+	if (!Is_Tournament_Session()) { // RA2: as above
 		HWND top = WS_Top_Window(); // RA2: as above
 		if (top) { // RA2: as above
 			OwnerDraw::Slide_Dialog(top, false); // RA2: as above
@@ -3822,7 +3770,7 @@ bool __fastcall Host_Game(void) // RA2: 0x007459A0, not in TibSun: hosts a game:
 	}
 	CreateGameDialogControl control(Session.WOLLimitResolution, ObserverMode == 1); // RA2: as above
 	g_GameStartRequested = false; // RA2: as above
-	if (Is_Tournament_Session_Inline()) { // RA2: a tournament game has two players and no dialog
+	if (Is_Tournament_Session()) { // RA2: a tournament game has two players and no dialog
 		g_MaxPlayers = 2; // RA2: as above
 	} else {
 		Darken_Surface(NULL, true); // RA2: as above
@@ -3851,7 +3799,7 @@ bool __fastcall Host_Game(void) // RA2: 0x007459A0, not in TibSun: hosts a game:
 	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) { // RA2: an Internet tournament game
 		channel.tournament = 1; // RA2: as above
 		channel.reserved |= 0x1000; // RA2: as above
-	} else if (Is_Tournament_Session_Inline()) { // RA2: as above
+	} else if (Is_Tournament_Session()) { // RA2: as above
 		channel.tournament = 1; // RA2: as above
 		channel.reserved |= 0x800; // RA2: as above
 	} else {
@@ -7258,7 +7206,7 @@ void Init_WDT(void) // RA2: 0x00751120, no caller; an empty function where TibSu
 
 BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00751190, defined below
 
-int Select_WDT_Location(void) // RA2: 0x00751130, no caller; TibSun's Select_WDT_Location (its country dialog) here: runs the country dialog (0xFE) and gives the chosen locale, 0 when cancelled (Connect_To_Server expands its own copy, Ask_Locale)
+int Select_WDT_Location(void) // RA2: 0x00751130, no caller; TibSun's Select_WDT_Location (its country dialog) here: runs the country dialog (0xFE) and gives the chosen locale, 0 when cancelled (Connect_To_Server expands it)
 {
 	SimpleWonlineDialogControl control; // RA2: as above
 	int answer = OwnerDraw::Controlled_Dialog(0xFE, Locale_Dialog_Proc, &control); // RA2: as above
@@ -7631,9 +7579,7 @@ bool Request_WDT_Cycle(void) // RA2: 0x00751DF0, TibSun's Request_WDT_Cycle: ask
 		ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22384), 0, Wait_Callback_Thunk, false); // RA2: as above
 		return(false);
 	}
-	for (int i = 0; i < EV_COUNT; i++) { // RA2: as above
-		ResetEvent(g_WaitEventHandles[i]); // RA2: as above
-	}
+	Reset_Wait_Events(); // RA2: as above
 	HRESULT res = g_pNetUtil->RequestWDTState(g_WDTHost, g_WDTPort, 3); // RA2: as above
 	DebugString("WDTHost is %s, port is %d\n", g_WDTHost, g_WDTPort); // RA2: as above
 	DebugString("Requesting current WDT cycle\n"); // RA2: as above
@@ -7790,6 +7736,13 @@ DWORD __fastcall Wait_Wonline_Events(int seconds, DWORD count) // RA2: 0x007528C
 	}
 	ResetEvent(g_WaitEventHandles[event]); // RA2: as above
 	return(event);
+}
+
+void Reset_Wait_Events(void) // RA2: 0x00752930, clears every wait event (ra2-decomp's twin, Yuri's Revenge 0x00798340); Queue_Channel_List_Request and the earlier rows expand it
+{
+	for (int i = 0; i < EV_COUNT; i++) {
+		ResetEvent(g_WaitEventHandles[i]);
+	}
 }
 
 namespace OwnerDraw { void __fastcall Set_Control_Image(HWND control, Surface * image); } // RA2: 0x005E1F30, defined in ownrdraw.cpp
@@ -9076,15 +9029,10 @@ void __fastcall Remove_Buddy(Wstring const & name) // RA2: 0x00756E10, removes t
 }
 #endif
 
-inline bool Request_Buddy_Channel_List(void) // RA2: main's helper: asks for the game channel list with pings, without waiting (the original expands it into Refresh_Buddy_Status and calls Request_Channel_List out of line there)
-{
-	return(Queue_Channel_List_Request(0x21, 1, false));
-}
-
 void Refresh_Buddy_Status(void) // RA2: 0x007570E0, asks for the game channels and queues a find request for every buddy
 {
 	g_BuddyRefreshTime = time(NULL); // RA2: as above
-	if (!Request_Buddy_Channel_List()) {
+	if (!Request_Game_Channel_List(1, false)) {
 		SetEvent(g_WaitEventHandles[5]); // RA2: as above
 		return;
 	}
@@ -9124,7 +9072,6 @@ void Reset_Buddy_Ladders(void) // RA2: 0x00757530, queues every buddy for a ladd
 		g_BuddyAddQueue.addTail(name); // RA2: as above
 	}
 	Request_Buddy_Ladders(); // RA2: as above
-	return; // RA2: the explicit return is kept: without it Reset_Buddy_State expands this function, which the original calls (VC6_MATCHING_NOTES: Calc_Confining_Rect)
 }
 
 void Reset_Buddy_State(void) // RA2: 0x00757720, clears the buddies, asks the chat server for the buddy list and queues the find and ladder requests again (ra2-decomp's twin, Yuri's Revenge 0x0079D4E0)
@@ -9134,7 +9081,7 @@ void Reset_Buddy_State(void) // RA2: 0x00757720, clears the buddies, asks the ch
 	g_BuddyStatus.clear(); // RA2: as above
 	g_BuddyChannels.clear(); // RA2: as above
 	g_pChat->RequestBuddyList(); // RA2: as above
-	if (!Is_Tournament_Session_Inline()) {
+	if (!Is_Tournament_Session()) {
 		Refresh_Buddy_Status(); // RA2: as above
 	}
 	Reset_Buddy_Ladders(); // RA2: as above
@@ -9386,7 +9333,7 @@ LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 }
 
 BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 1728 bytes differ (main's text and helpers): best of 150 forms (top-level case order, main's Run_Add_Buddy_Dialog and Start_Buddy_Refresh helpers, the page dialog in place or called, Reset_Buddy_State flat or with main's Restart_Buddy_Requests): both expanded Refresh_Buddy_Status copies call ArrayList<Wstring>::remove(Wstring &, int) out of line where the original expands it (inline budget)
+#ifdef RA2_NON_MATCHING // not exact: 2258 bytes differ (main's text and helpers; since Refresh_Buddy_Status asks through Request_Game_Channel_List this build also calls the expanded Reset_Buddy_State's Reset_Buddy_Ladders, which the original expands here; 1728 before): best of 150 forms (top-level case order, main's Run_Add_Buddy_Dialog and Start_Buddy_Refresh helpers, the page dialog in place or called, Reset_Buddy_State flat or with main's Restart_Buddy_Requests): both expanded Refresh_Buddy_Status copies call ArrayList<Wstring>::remove(Wstring &, int) out of line where the original expands it (inline budget)
 void __fastcall Get_Window_Item_Text(HWND window, int index, Wstring & text); // RA2: 0x00600EB0, defined in ownrdraw.cpp
 
 inline void Run_Add_Buddy_Dialog(HWND window) // RA2: main's helper
@@ -9553,11 +9500,6 @@ bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> co
 
 int __fastcall Run_Online_Menu(bool first_time); // RA2: the definition is not exact yet
 #ifdef RA2_NON_MATCHING // not exact: 34 bytes differ (main's text with main's helpers): only the frame order of three slot groups (the leave-channel title and the buddy name; the dictionary value pointers and the guest timeout; the dialog control) differs. The test of the second lookup binds the ternary to a const reference as main's text does (the original keeps the unfolded false test); a plain bool gives 1212 bytes
-inline bool Request_Chat_Channels(void) // RA2: main's helper: asks for the chat channel list and waits for it
-{
-	return(Queue_Channel_List_Request(0, 0, true));
-}
-
 inline bool Request_Buddy_Game_List(void) // RA2: main's helper: asks for the game channel list and waits for it; on a failure the error event is set
 {
 	if (!Request_Game_Channel_List(0, true)) {
@@ -9581,7 +9523,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 	g_PlayingNetGame = false; // RA2: as above
 	WolOptionsLocked = 0; // RA2: as above
 	Start_Network_Session(); // RA2: as above
-	if (!Request_Chat_Channels()) {
+	if (!Request_Chat_Channel_List(true)) {
 		Online_Session_Return = 0; // RA2: as above
 		return(0);
 	}
@@ -9758,7 +9700,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 }
 #endif
 
-void __fastcall Set_Matchmaking_State(int state, int timeout, int result) // RA2: 0x00759DF0, sets the four values of the match state together (ra2-decomp's twin, Yuri's Revenge 0x0079FC10; no caller in this game: Start_Quick_Match expands it)
+void __fastcall Set_Match_State(int state, int timeout, int result) // RA2: 0x00759DF0, sets the four values of the match state together (mischa85's name; ra2-decomp's twin, Yuri's Revenge 0x0079FC10, is an ordinary function too). No caller in this game: every caller, earlier and later in the file, expands it, and its out-of-line body stays here
 {
 	g_MatchResult = result; // RA2: as above
 	g_MatchState = state; // RA2: as above
@@ -9767,7 +9709,7 @@ void __fastcall Set_Matchmaking_State(int state, int timeout, int result) // RA2
 }
 
 int __fastcall Start_Quick_Match(void); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 1762 bytes differ (main's text): the expanded Queue_Channel_List_Request also expands Reset_Wait_Events, which the original calls (its copy 0x752930); the budget that leaves then calls the expanded Reset_Buddy_State's first ArrayList clear out of line. Main's Request_Chat_Channels helper keeps Queue_Channel_List_Request out of line altogether (1797)
+#ifdef RA2_NON_MATCHING // not exact: 1762 bytes differ (main's text): the expanded Queue_Channel_List_Request also expands Reset_Wait_Events, which the original calls (its copy 0x752930); the budget that leaves then calls the expanded Reset_Buddy_State's first ArrayList clear out of line. Request_Chat_Channel_List(true) (main's Request_Chat_Channels helper) keeps Queue_Channel_List_Request out of line altogether (1797)
 void __fastcall Collect_Remote_Player_Names(void); // RA2: 0x0075A6C0, below
 bool __fastcall Request_Match(void); // RA2: 0x0075A920, below
 void __fastcall Service_Pending_Player_Pings(void); // RA2: 0x0075B2D0, below
@@ -9787,7 +9729,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 		Update_Observer_Buttons(NULL); // RA2: as above
 	}
 	g_PlayingNetGame = false; // RA2: as above
-	Set_Matchmaking_State(1, -1, 0); // RA2: as above
+	Set_Match_State(1, -1, 0); // RA2: as above
 	if (VideoModeWidth > 640) {
 		WideWstring query(Session.Type == GAME_INTERNET && Online_Session_State == 2
 			? StringTable::LoadString("WOL:WDTResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25816)
@@ -9800,7 +9742,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 	}
 	WolOptionsLocked = 0; // RA2: as above
 	Start_Network_Session(); // RA2: as above
-	Set_Matchmaking_State(2, 30, 0); // RA2: as above
+	Set_Match_State(2, 30, 0); // RA2: as above
 	g_UserChannels.setEmpty(); // RA2: as above
 	g_MatchOpponent.clear(); // RA2: as above
 	if (!Queue_Channel_List_Request(0, 0, true)) return(0);
@@ -9835,11 +9777,11 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 				error = Request_Channel_Join(&channel, password, StringTable::LoadString("TXT_JOINLOB", NULL, "D:\\Ra2\\wonline.cpp", 25894)); // RA2: as above
 			}
 			if (error) {
-				Set_Matchmaking_State(0, -1, 1); // RA2: as above
+				Set_Match_State(0, -1, 1); // RA2: as above
 				Show_Match_Message("WOL:ChannelJoinFailure", 25897); // RA2: as above
 				break;
 			}
-			Set_Matchmaking_State(3, 20, 0); // RA2: as above
+			Set_Match_State(3, 20, 0); // RA2: as above
 		}
 		if (g_MatchState == 3 && g_UserList.length() > 1 && strcmp((char *)channel.name, (char *)g_CurrentChannel.name) == 0) Request_Match();
 		DWORD event;
@@ -9868,7 +9810,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 		} else if (event == 16) {
 			if (Start_Match() && Online_Session_State == 2) {
 				HWND download = OwnerDraw::Begin_Dialog(0x11F, (DLGPROC)Wonline_Map_Download_Dialog_Proc, 0); // RA2: as above
-				Set_Matchmaking_State(10, 180, 0); // RA2: as above
+				Set_Match_State(10, 180, 0); // RA2: as above
 				SendMessageA(download, 0x4A9, 0, 1); // RA2: as above
 				ShowWindow(download, SW_SHOWNORMAL); // RA2: as above
 			}
@@ -9882,7 +9824,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 	WS_Destroy_Dialog(dialog, 0); // RA2: as above
 	HWND download = WS_Find_Dialog(0x11F); // RA2: as above
 	if (download) WS_Destroy_Dialog(download, 0);
-	if (g_MatchState != 11) Set_Matchmaking_State(1, -1, 0);
+	if (g_MatchState != 11) Set_Match_State(1, -1, 0);
 	Leave_Current_Channel(0x40, true); // RA2: as above
 	if (MultiplayerMapPreview) {
 		delete MultiplayerMapPreview; // RA2: as above
@@ -9907,6 +9849,431 @@ void __fastcall Collect_Remote_Player_Names(void) // RA2: 0x0075A6C0, queues a p
 			Wstring name((char *)user.name); // RA2: as above
 			DebugString("Adding %s to ping request queue\n", name.get()); // RA2: as above
 			g_PingQueue.addTail(name); // RA2: as above
+		}
+	}
+}
+
+rc_ptr<WorldDominationTour::Campaign> const & __fastcall Current_WDT_Campaign(void); // RA2: 0x00769670, defined in worlddom.cpp
+int Get_Performance_Profile(void); // RA2: 0x005355D0, defined in init.cpp
+void __fastcall Service_Pending_Player_Pings(void); // RA2: 0x0075B2D0, below
+
+bool __fastcall Request_Match(void) // RA2: 0x0075A920, asks the match bot (the channel operator) for a quick or tour match with the player's country, color, rating, address and ports (ra2-decomp's twin, Yuri's Revenge 0x007A0690)
+{
+	g_MatchOpponent.clear(); // RA2: as above
+	HWND dialog = WS_Find_Dialog(0x11F); // RA2: as above
+	if (dialog) {
+		WS_Destroy_Dialog(dialog, 0); // RA2: as above
+	}
+	WolOptionsLocked = 0; // RA2: as above
+	Start_Network_Session(); // RA2: as above
+	if (g_UserList.length() < 2) {
+		Set_Match_State(0, -1, 1); // RA2: as above
+		return(false);
+	}
+	g_PingQueue.clear(); // RA2: as above
+	g_PingsPending.clear(); // RA2: as above
+	g_MatchPingsReceived = 0; // RA2: as above
+	Collect_Remote_Player_Names(); // RA2: as above
+
+	User user; // RA2: as above
+	memset(&user, 0, sizeof(user)); // RA2: as above
+	int host_index = -1; // RA2: as above
+	DebugString("User list is %d long, adding to ping request queue\n", g_UserList.length()); // RA2: as above
+	for (int i = 0; i < g_UserList.length(); i++) {
+		g_UserList.get(user, i); // RA2: as above
+		if (user.flags & 1) {
+			host_index = i; // RA2: the channel operator, the match bot
+		}
+	}
+	if (host_index == -1) {
+		Set_Match_State(0, -1, 1); // RA2: as above
+		return(false);
+	}
+
+	User host; // RA2: as above
+	memset(&host, 0, sizeof(host)); // RA2: as above
+	g_UserList.get(host, host_index); // RA2: as above
+	host.next = NULL; // RA2: as above
+
+	WOLOptionsClass options; // RA2: as above
+	options.Load(); // RA2: as above
+	rc_ptr<PlayerProfile> profile; // RA2: as above
+	if (options.Is_Bit1_Clear()) {
+		profile = PlayerProfile::Load(g_NickName); // RA2: as above
+	} else {
+		profile = g_PlayerProfile.Get(); // RA2: as above
+	}
+	int country = profile->Country; // RA2: as above
+	Wstring game("Match "); // RA2: as above
+	Wstring wdt; // RA2: as above
+
+	if (Online_Session_State == 2) { // RA2: a tour match
+		game = "MatchWDT "; // RA2: as above
+		rc_ptr<WorldDominationTour::Campaign> campaign(Current_WDT_Campaign()); // RA2: as above
+		if (campaign.Get() == NULL) {
+			wdt = ", WDS=0"; // RA2: as above
+		} else {
+			switch (campaign->PlayerFaction) {
+				case 2:
+					wdt = ", WDS=0"; // RA2: as above
+					if (country > 4) {
+						country = -1; // RA2: as above
+					}
+					break;
+
+				case 3:
+					wdt = ", WDS=1"; // RA2: as above
+					if (country >= 0 && country <= 4) {
+						country = -1; // RA2: as above
+					}
+					break;
+
+				default:
+					Set_Match_State(0, -1, 0); // RA2: as above
+					return(false);
+			}
+		}
+		wdt += ", WDT="; // RA2: as above
+		wdt += Wstring_FromInt(Session.TournamentTerritory); // RA2: as above
+	}
+
+	Lobby_Chat_Printf(ColorPriv, StringTable::LoadString("WOL:RequestingMatch", NULL, "D:\\Ra2\\wonline.cpp", 26179)); // RA2: as above
+
+	Wstring request(game); // RA2: as above
+	request += "COU="; // RA2: as above
+	request += Wstring_FromInt(country); // RA2: as above
+	request += ", COL="; // RA2: as above
+	request += Wstring_FromInt(profile->Color); // RA2: as above
+
+	Wstring nick(g_NickName); // RA2: as above
+	nick.toLower(); // RA2: as above
+	if (g_UserLocales.contains(nick)) {
+		int locale = 0; // RA2: as above
+		g_UserLocales.getValue(nick, locale); // RA2: as above
+		request += ", LOC="; // RA2: as above
+		request += Wstring_FromInt(locale); // RA2: as above
+	}
+	request += ", RAT="; // RA2: as above
+	request += Wstring_FromInt(Get_Performance_Profile()); // RA2: as above
+	request += ", RES="; // RA2: as above
+	request += Wstring_FromInt(VideoModeWidth); // RA2: the width of the screen mode
+
+	NetNumType net; // RA2: as above
+	NetNodeType node; // RA2: as above
+	unsigned short port; // RA2: as above
+	Session.unknown_2988.Get_Address(net, node, &port); // RA2: as above
+	int address = *(int *)node; // RA2: as above
+	request += ", ADR="; // RA2: as above
+	request += Wstring_FromInt(address); // RA2: as above
+	request += ", NAT="; // RA2: as above
+	request += Wstring_FromInt((unsigned short)FirewallHelper.Detected); // RA2: as above
+	request += ", PRT="; // RA2: as above
+	request += Wstring_FromInt(Session.PortBase); // RA2: as above
+	request += wdt; // RA2: as above
+
+	g_pChat->RequestPrivateMessage(&host, request.get()); // RA2: as above
+	Set_Match_State(4, 180, 0); // RA2: as above
+	Service_Pending_Player_Pings(); // RA2: as above
+	return(true);
+}
+
+void Request_All_User_Pings(void) // RA2: 0x0075AF80, asks for a ping of every user of the channel (ra2-decomp's twin, Yuri's Revenge 0x007A0D10)
+{
+	if (WolOptionsLocked == 0) {
+		User user; // RA2: as above
+		memset(&user, 0, sizeof(user)); // RA2: as above
+		int count = g_UserList.length(); // RA2: as above
+		int handle = 0; // RA2: as above
+		for (int i = 0; i < count; i++) {
+			g_UserList.get(user, i); // RA2: as above
+			in_addr addr; // RA2: as above
+			addr.s_addr = user.ipaddr; // RA2: as above
+			DebugString("Requesting ping for %s at %s\n", user.name, inet_ntoa(addr)); // RA2: as above
+			g_pNetUtil->RequestPing(inet_ntoa(addr), 1000, &handle); // RA2: as above
+		}
+	}
+}
+
+void __fastcall Update_User_Slot(User * user) // RA2: 0x0075B040, clears the ping light of the user's slot in the lobby (ra2-decomp's twin, Yuri's Revenge 0x007A0DD0)
+{
+	if (user) {
+		for (int i = 0; i < 8; i++) {
+			if (Session.Slots[i] && strcmp(Wide_To_Narrow(Session.Slots[i]->Name), (char *)user->name) == 0) {
+				HWND window = GameoptWindow(); // RA2: as above
+				if (window) {
+					Set_Player_Ping(window, i, -1); // RA2: as above
+				}
+				return;
+			}
+		}
+	}
+}
+
+void __fastcall Store_User_Ping(char const * name, int ping); // RA2: 0x0075B110, below
+
+void Store_Slot_Pings(void) // RA2: 0x0075B0C0, shows the stored ping of every slot again (ra2-decomp's twin, Yuri's Revenge 0x007A0E50)
+{
+	for (int i = 0; i < 8; i++) {
+		if (!Session.Slots[i] || !Is_Real_Player_Entry(Session.Slots[i])) {
+			g_PlayerPings[i] = -1; // RA2: as above
+		}
+		char const * name = Wide_To_Narrow(Session.Slots[i]->Name); // RA2: as above
+		Store_User_Ping(name, g_PlayerPings[i]); // RA2: as above
+	}
+}
+
+void __fastcall Store_User_Ping(char const * name, int ping) // RA2: 0x0075B110, keeps a user's ping for its slot and sets the slot's ping light (ra2-decomp's twin, Yuri's Revenge 0x007A0EA0)
+{
+	DebugString("Got ping from gameoptions.  name = %s, ping = %d\n", name, ping); // RA2: as above
+	for (int i = 0; i < 8; i++) {
+		if (Session.Slots[i] && strcmp(Wide_To_Narrow(Session.Slots[i]->Name), name) == 0) {
+			g_PlayerPings[i] = ping; // RA2: as above
+			HWND window = GameoptWindow(); // RA2: as above
+			if (window) {
+				if (ping < 0) {
+					Set_Player_Ping(window, i, -1); // RA2: as above
+				} else if (ping < 300) {
+					Set_Player_Ping(window, i, 0); // RA2: as above
+				} else if (ping < 500) {
+					Set_Player_Ping(window, i, 1); // RA2: as above
+				} else {
+					Set_Player_Ping(window, i, 2); // RA2: as above
+				}
+			}
+		}
+	}
+}
+
+void __fastcall Send_User_Pings(void) // RA2: 0x0075B1B0, the host sends the average ping of every user to the lobby (ra2-decomp's twin, Yuri's Revenge 0x007A0F40)
+{
+	int count = g_UserList.length(); // RA2: as above
+	User user; // RA2: as above
+	memset(&user, 0, sizeof(user)); // RA2: as above
+	char list[0x100]; // RA2: as above
+	list[0] = 'P'; // RA2: as above
+	list[1] = (char)(count + '0'); // RA2: as above
+	list[2] = 0; // RA2: as above
+	if (WolOptionsLocked == 0) {
+		for (int i = 0; i < count; i++) {
+			g_UserList.get(user, i); // RA2: as above
+			int ping; // RA2: as above
+			g_pNetUtil->GetAvgPing(user.ipaddr, &ping); // RA2: as above
+			char entry[0x80]; // RA2: as above
+			sprintf(entry, ",%s,%d", user.name, ping); // RA2: as above
+			strcat(list, entry); // RA2: as above
+			Store_User_Ping((char *)user.name, ping); // RA2: as above
+		}
+		DebugString("Sending pings for users: %s\n", list); // RA2: as above
+		Send_Host_Option(list); // RA2: as above
+	}
+}
+
+void __fastcall Service_Pending_Player_Pings(void) // RA2: 0x0075B2D0, pings the users queued for the match, ten at a time (ra2-decomp's twin, Yuri's Revenge 0x007A1060)
+{
+	bool failed = false; // RA2: as above
+	User user; // RA2: as above
+	memset(&user, 0, sizeof(user)); // RA2: as above
+	if (WolOptionsLocked == 0) {
+		DebugString("Requesting match pings, request list is %d long, pending list is %d long\n", g_PingQueue.length(), g_PingsPending.length()); // RA2: as above
+		if (g_PingQueue.length() != 0) {
+			unsigned long ip = user.ipaddr; // RA2: as above
+			while (g_PingQueue.length() != 0) {
+				if (g_PingsPending.length() >= 10 || failed) {
+					break;
+				}
+				{
+					Wstring name; // RA2: as above
+					g_PingQueue.getHead(name); // RA2: as above
+					int handle; // RA2: as above
+					int index; // RA2: as above
+					{
+						Wstring key(name.get()); // RA2: as above
+						index = Player_Name_To_Index(key); // RA2: as above
+					}
+					if (index != -1) {
+						g_UserList.get(user, index); // RA2: as above
+						ip = user.ipaddr; // RA2: as above
+						if (ip != 0) {
+							DebugString("Pinging %s\n", name.get()); // RA2: as above
+							in_addr addr; // RA2: as above
+							addr.s_addr = ip; // RA2: as above
+							g_pNetUtil->RequestPing(inet_ntoa(addr), 1000, &handle); // RA2: the result is not tested
+							if (handle >= 0) {
+								g_PingsPending.addTail(name); // RA2: as above
+								g_PingQueue.removeHead(name); // RA2: as above
+								DebugString("Removing %s from request list\n", name.get()); // RA2: as above
+							} else {
+								failed = true; // RA2: as above
+							}
+						} else {
+							g_PingQueue.removeHead(name); // RA2: as above
+							DebugString("%s ipaddr is zero\n", name.get()); // RA2: as above
+						}
+					} else {
+						if (g_PingQueue.getHead(name)) {
+							g_PingQueue.remove(0); // RA2: as above
+						}
+						DebugString("%s not found in info\n", name.get()); // RA2: as above
+					}
+				}
+				if (g_PingQueue.length() == 0) {
+					break;
+				}
+			}
+		}
+	}
+}
+
+void __fastcall Send_Pending_Ping_Report(void) // RA2: 0x0075B590, sends the match bot the average pings of the pinged users (ra2-decomp's twin, Yuri's Revenge 0x007A1330)
+{
+	int count = 0; // RA2: as above
+	User user; // RA2: as above
+	memset(&user, 0, sizeof(user)); // RA2: as above
+	if (WolOptionsLocked == 0) {
+		Wstring pings("Pings "); // RA2: as above
+		DebugString("Sending ping list, pending list is %d long\n", g_PingsPending.length()); // RA2: as above
+		if (g_PingsPending.length() != 0) {
+			unsigned long ip = user.ipaddr; // RA2: as above
+			do {
+				Wstring name; // RA2: as above
+				g_PingsPending.remove(name, g_PingsPending.length() - 1); // RA2: as above
+				DebugString("Removed %s from ping pending list\n", name.get()); // RA2: as above
+				int index; // RA2: as above
+				{
+					Wstring key(name.get()); // RA2: as above
+					index = Player_Name_To_Index(key); // RA2: as above
+				}
+				if (index == -1) {
+					DebugString("%s not found in info\n", name.get()); // RA2: as above
+				} else {
+					g_UserList.get(user, index); // RA2: as above
+					ip = user.ipaddr; // RA2: as above
+					if (ip == 0) {
+						DebugString("%s ipaddr is zero\n", name.get()); // RA2: as above
+					} else {
+						int ping = -1; // RA2: as above
+						g_pNetUtil->GetAvgPing(ip, &ping); // RA2: as above
+						if (ping != -1) {
+							DebugString("%s avg ping is %d\n", name.get(), ping); // RA2: as above
+							pings += name + Wstring(",") + Wstring_FromInt(ping) + Wstring(";"); // RA2: as above
+							count++;
+						} else {
+							DebugString("Error measuring %s/'s ping\n", name.get()); // RA2: as above
+						}
+					}
+				}
+			} while (g_PingsPending.length() != 0);
+		}
+		g_MatchPingsReceived = 0; // RA2: as above
+		if (count > 0) {
+			User * host = Find_Owner_User(); // RA2: as above
+			if (host) {
+				g_pChat->RequestPrivateMessage(host, pings.get()); // RA2: as above
+				DebugString("Sending ping list : %s\n", pings.get()); // RA2: as above
+			}
+		}
+	}
+}
+
+static inline bool Match_Failed(char const * message) // RA2: the failures the match bot reports (ra2-decomp's helper)
+{
+	if (strnicmp(message, "Fail", 4) == 0) {
+		Lobby_Chat_Printf(0x40FFFF, StringTable::LoadString("WOL:MatchFail", NULL, "D:\\Ra2\\wonline.cpp", 0x6753)); // RA2: as above
+		SetEvent(g_WaitEventHandles[17]); // RA2: as above
+		return(true);
+	}
+	if (strnicmp(message, "PingFail", 8) == 0) {
+		Lobby_Chat_Printf(0x40FFFF, StringTable::LoadString("WOL:MatchFailPing", NULL, "D:\\Ra2\\wonline.cpp", 0x6759)); // RA2: as above
+		SetEvent(g_WaitEventHandles[17]); // RA2: as above
+		return(true);
+	}
+	if (strnicmp(message, "RankFail", 8) == 0) {
+		Lobby_Chat_Printf(0x40FFFF, StringTable::LoadString("WOL:MatchFailRank", NULL, "D:\\Ra2\\wonline.cpp", 0x675F)); // RA2: as above
+		SetEvent(g_WaitEventHandles[17]); // RA2: as above
+		return(true);
+	}
+	if (strnicmp(message, "WDTSideFail", 11) == 0) {
+		Lobby_Chat_Printf(0x40FFFF, StringTable::LoadString("WOL:MatchFailWDTSide", NULL, "D:\\Ra2\\wonline.cpp", 0x6765)); // RA2: as above
+		SetEvent(g_WaitEventHandles[17]); // RA2: as above
+		return(true);
+	}
+	return(false);
+}
+
+void __fastcall Handle_Matchmaking_Command(char const * message, bool strict) // RA2: 0x0075B910, acts on a message of the match bot (ra2-decomp's twin, Yuri's Revenge 0x007A16B0)
+{
+	if (strict && Match_Failed(message)) {
+		return;
+	}
+	if (strnicmp(message, "Exit", 4) == 0) {
+		Lobby_Chat_Printf(0x40FFFF, StringTable::LoadString("WOL:MatchFailExit", NULL, "D:\\Ra2\\wonline.cpp", 0x676B)); // RA2: as above
+		g_pChat->RequestChannelLeave(); // RA2: as above
+		ODMessageBox(StringTable::LoadString("WOL:MatchFailExit", NULL, "D:\\Ra2\\wonline.cpp", 0x676E), 0, Wait_Callback_Thunk, false); // RA2: as above
+		SetEvent(g_WaitEventHandles[0]); // RA2: as above
+		return;
+	}
+	if (strnicmp(message, "Working", 7) == 0) {
+		if (g_MatchState == 4) {
+			Set_Match_State(5, 180, 0); // RA2: as above
+		}
+		Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("GUI:MatchingProgress2", NULL, "D:\\Ra2\\wonline.cpp", 0x677A)); // RA2: as above
+		return;
+	}
+	if (strnicmp(message, "Info ", 5) == 0) {
+		Lobby_Chat_Printf(0xFF8080, Narrow_To_Wide(message + 5)); // RA2: as above
+		return;
+	}
+	if (strnicmp(message, "Pool ", 5) == 0) {
+		message += 5;
+		Lobby_Chat_Printf(0xFF8080, StringTable::LoadString("WOL:MatchingPlayerPool", NULL, "D:\\Ra2\\wonline.cpp", 0x6784), message); // RA2: as above
+		return;
+	}
+	if (strict && strnicmp(message, "Start ", 6) == 0) {
+		message += 6;
+		strncpy(g_MatchStartText, message, 0xFF); // RA2: as above
+		DebugString("%s\n", g_MatchStartText); // RA2: as above
+		SetEvent(g_WaitEventHandles[16]); // RA2: as above
+		return;
+	}
+	if (stricmp(message, "ack") == 0 || stricmp(message, "nack") == 0) {
+		return;
+	}
+	if (strnicmp(message, "need ", 5) == 0) {
+		DebugString("%s\n", message); // RA2: as above
+		return;
+	}
+	if (strict) {
+		Lobby_Chat_Printf(0x40FFFF, StringTable::LoadString("WOL:MatchUnknownServerCommand", NULL, "D:\\Ra2\\wonline.cpp", 0x67A5)); // RA2: as above
+	}
+}
+
+void __fastcall Report_Match_Player_Ping(void) // RA2: 0x0075BC40, tells the player whom the match was found with and that player's ping (ra2-decomp's twin, Yuri's Revenge 0x007A19E0)
+{
+	Lobby_Chat_Printf(0xC0FFFF, StringTable::LoadString("WOL:MatchFoundWith", NULL, "D:\\Ra2\\wonline.cpp", 0x67BA), g_MatchOpponent); // RA2: the name goes to the format as the string object itself (its one member, the text pointer)
+	Wstring lower = ((Wstring const &)g_MatchOpponent).toLower(); // RA2: as above
+	Ladder * found = NULL; // RA2: the lookup's result is not used
+	g_GeneralLadderDict.getPointer(lower, &found); // RA2: as above
+	int index; // RA2: as above
+	{
+		Wstring key(g_MatchOpponent.get()); // RA2: as above
+		index = Player_Name_To_Index(key); // RA2: as above
+	}
+	if (index == -1) {
+		Lobby_Chat_Printf(0xC0FFFF, StringTable::LoadString("WOL:MatchOpponentPingUnknown", NULL, "D:\\Ra2\\wonline.cpp", 0x67C7)); // RA2: as above
+	} else {
+		User user; // RA2: as above
+		memset(&user, 0, sizeof(user)); // RA2: as above
+		g_UserList.get(user, index); // RA2: as above
+		if (user.ipaddr == 0) {
+			Lobby_Chat_Printf(0xC0FFFF, StringTable::LoadString("WOL:MatchOpponentPingUnknown", NULL, "D:\\Ra2\\wonline.cpp", 0x67CE)); // RA2: as above
+		} else {
+			int ping = -1; // RA2: as above
+			g_pNetUtil->GetAvgPing(user.ipaddr, &ping); // RA2: as above
+			if (ping != -1) {
+				Lobby_Chat_Printf(0xC0FFFF, StringTable::LoadString("WOL:MatchOpponentPing", NULL, "D:\\Ra2\\wonline.cpp", 0x67D4), ping); // RA2: as above
+			} else {
+				Lobby_Chat_Printf(0xC0FFFF, StringTable::LoadString("WOL:MatchOpponentPingUnknown", NULL, "D:\\Ra2\\wonline.cpp", 0x67D6)); // RA2: as above
+			}
 		}
 	}
 }
