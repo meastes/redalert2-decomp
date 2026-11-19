@@ -11,4 +11,5 @@ wonline,0075ca60,Kick_Channel_User (Wstring) exact,127,a,yes,2,"YR twin 0x7A2830
 wonline,0075cae0,Kick_Channel_User (wide) exact,181,a,yes,2,"YR twin 0x7A28B0; provisional name"
 wonline,0075cba0,Open_Buddy_Dialog exact,100,a,yes,2,"YR twin 0x7A2970; mischa85's name"
 wonline,0075cc10,Add_Match_Buddy_Dialog_Proc exact,1167,a,yes,5,"YR twin 0x7A29E0: the call Request_Add_Buddy(g_MatchOpponent) (YR FUN_0079C8D0) is expanded by /Ob2 as main's text spells out; no inline twin; provisional name"
-(resume),,lane R34 resume note,0,,,0,"Batch 1 gated: wonline to 0x75D0A0 (278/299, +11 rows exact, Apply_Endpoint_Map parked at 2 bytes; Start_Match 0x75BE10 left out, no row). Next: 0x75D0A0 onward (build/r34/RESUME.md)"
+wonline,0075d0a0,SimpleWonlineDialogControl scalar deleting destructor exact,36,a,yes,2,"compiler-generated from the class; range widened to 0x75D0D0, no source change"
+(resume),,lane R34 resume note,0,,,0,"Batch 2 gated: wonline to 0x75D0D0 (279/300). Stopped: AtlAdvise 0x75D0D0 onward needs ATL (CComPtr, CComObject, _ATL_MODULE; no ATL header in the tree; ra2-decomp has a hand-written mini ATL in its wonline.cpp): owner question (build/r34/RESUME.md)"
