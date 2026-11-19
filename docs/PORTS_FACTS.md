@@ -182,6 +182,10 @@ platform layer. It earns no exact-match credit.
     table loaded from gamemd.exe was cut short by a neighbouring table sized wrongly), so every building animation
     went into no display layer. Checked: ctest `yr-native-building-anims` (the derrick's pump and flame and a power
     plant's animation playing in the ground layer) and screen dumps (the pumpjack moves, the flare burns).
+  All three also checked in the Simulator ("RA2 Duo Validation", `ios_sim_menus.py`: the GI garrisons, the
+  camouflage counts 271 green to 0 blue/white, the derrick's animations are in the ground layer). Also found and fixed
+  by the rerun of the YR ctests: the sonic, laser and Magnetron beam drafts kept depth-buffer addresses in 32 bits
+  and crashed when a beam ran one way (`yr-native-standins`).
   Needs a user check on the device: garrison a building, watch a Mirage tank stand still, look at an oil derrick and
   other buildings' animations.
 - Need a user check on the device: the unit animation fixes from lane Y13 (walk frames and
