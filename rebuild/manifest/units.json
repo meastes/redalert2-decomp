@@ -140157,7 +140157,7 @@
     "entry": "00766c20",
     "body": 407,
     "padding": 9,
-    "symbol": "?Insert_00766c20@WolChannelArray@@QAE_NABUChannel@WOL@@H@Z",
+    "symbol": "?add@?$ArrayList@UChannel@WOL@@@@QAEDAAUChannel@WOL@@H@Z",
     "main_symbol": "?Insert_00766c20@WolChannelArray@@QAE_NABUChannel@WOL@@H@Z",
     "main_source": "src/recovered/classes/WolChannelArray/Insert.cpp"
    },
@@ -140349,7 +140349,7 @@
     "entry": "00768110",
     "body": 142,
     "padding": 2,
-    "symbol": "?Grow_00768110@WolServerArray@@QAE_NXZ",
+    "symbol": "?growVector@?$ArrayList@UServer@WOL@@@@AAEDXZ",
     "main_symbol": "?Grow_00768110@WolServerArray@@QAE_NXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140357,7 +140357,7 @@
     "entry": "007681a0",
     "body": 190,
     "padding": 2,
-    "symbol": "?Remove_007681a0@WolIntArray@@QAE_NH@Z",
+    "symbol": "?remove@?$ArrayList@I@@QAEDH@Z",
     "main_symbol": "?Remove_007681a0@WolIntArray@@QAE_NH@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140365,7 +140365,7 @@
     "entry": "00768260",
     "body": 34,
     "padding": 14,
-    "symbol": "?Get@UnknownList_768260@@QAE_NPAPAXH@Z",
+    "symbol": "?get@?$ArrayList@I@@QBEDAAIH@Z",
     "main_symbol": "?Get@UnknownList_768260@@QAE_NPAPAXH@Z",
     "main_source": "src/recovered/awaiting_join/nested_class_members/unknown_list_get_00768260.cpp"
    },
@@ -140677,7 +140677,13 @@
    "??_C@_0BB@PJCK@TXT_FINDDISABLED?$AA@": "007fe180",
    "??_C@_0N@CJAH@TXT_FINDGONE?$AA@": "007fe194",
    "??_C@_0N@CGMF@TXT_FINDNONE?$AA@": "007fe1a4",
-   "??_C@_0L@GOAI@TXT_FINDOK?$AA@": "007fe1b4"
+   "??_C@_0L@GOAI@TXT_FINDOK?$AA@": "007fe1b4",
+   "?growVector@?$ArrayList@UServer@WOL@@@@AAEDXZ": "00768110",
+   "?add@?$ArrayList@UChannel@WOL@@@@QAEDAAUChannel@WOL@@H@Z": "00766c20",
+   "?get@?$ArrayList@I@@QBEDAAIH@Z": "00768260",
+   "?remove@?$ArrayList@I@@QAEDH@Z": "007681a0",
+   "??_C@_0DF@POMM@Received?5private?5preview?5request@": "007fdf98",
+   "??_C@_0FP@EJBK@Got?5private?5options?5from?5?$CFs?3?5Hou@": "007fdfd0"
   },
   "holder": "codex2",
   "partial_ok": true,
