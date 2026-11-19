@@ -3022,3 +3022,4 @@ _Draw_Voxel_Reverse_Lighting_Normals_ASM,0x00798D20,entry +14 of ?VoxelDrawFunct
 _Draw_Voxel_Reverse_Normals_ASM,0x00798B00,entry +04 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 __GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7 populations refer to the __uuidof(IPiggyback) copy there (writable data, the select-any GUID); IID_IPiggyback is the .rdata copy at 0x007A2050"
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
+?Grow_Water_Region@MapGeneratorClass@@QAE_NHMABV?$TRect@H@@ABVCell@@_N@Z,0x005820B0,inferred: mapgen row 0057ff20 (Place_Waterfall) differs only at its site
