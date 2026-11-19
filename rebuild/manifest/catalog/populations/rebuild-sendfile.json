@@ -48,7 +48,7 @@
     "?WideToCharString@OwnerDraw@@YIXPADPBGH@Z": 7315696,
     "?Ipx@@3VIPXManagerClass@@A": 10750328,
     "?Send_Global_Message@IPXManagerClass@@QAEHPAXHHPAVIPXAddressClass@@GK@Z": 5396528,
-    "?Find_Owner_User@@YIPAUUser@@XZ": 7658080,
+    "?Find_Owner_User@@YIPAUUser@WOL@@XZ": 7658080,
     "?Narrow_To_Wide@@YIPAGPBD@Z": 7315840,
     "?Send_Global_Message_To_Name@IPXManagerClass@@QAEHPAXHHPBG@Z": 5396896,
     "?Global_Num_Send@IPXManagerClass@@UAEHXZ": 5401152,
@@ -179,11 +179,11 @@
     "?File_Name@RawFileClass@@UBEPBDXZ": 4200768,
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
     "?Find_Local_Scenario@@YI_NPADI0_N1@Z": 6735280,
-    "??_GINIClass@@UAEPAXI@Z": 5107440,
+    "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z": 4252416,
     "?Swap@CD@@UAE_NW4DiskID@@@Z": 4646736,
     "?Request_Disk@CD@@UAE_NW4DiskID@@@Z": 4646176,
     "?Force_Available@CD@@UAE_NW4DiskID@@@Z": 4646128,
-    "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z": 4252416,
+    "??_GINIClass@@UAEPAXI@Z": 5107440,
     "??_GGenericNode@@UAEPAXI@Z": 4252112,
     "??_GGenericList@@UAEPAXI@Z": 4252192,
     "??_7GenericList@@6B@": 7973620,
@@ -1131,7 +1131,7 @@
         {
           "offset": 218,
           "kind": 20,
-          "symbol": "?Find_Owner_User@@YIPAUUser@@XZ",
+          "symbol": "?Find_Owner_User@@YIPAUUser@WOL@@XZ",
           "target": 7658080,
           "addend": 0,
           "resolved": 928402
@@ -1355,7 +1355,7 @@
         {
           "offset": 652,
           "kind": 20,
-          "symbol": "?Find_Owner_User@@YIPAUUser@@XZ",
+          "symbol": "?Find_Owner_User@@YIPAUUser@WOL@@XZ",
           "target": 7658080,
           "addend": 0,
           "resolved": 927968
@@ -1515,7 +1515,7 @@
         {
           "offset": 1178,
           "kind": 20,
-          "symbol": "?Find_Owner_User@@YIPAUUser@@XZ",
+          "symbol": "?Find_Owner_User@@YIPAUUser@WOL@@XZ",
           "target": 7658080,
           "addend": 0,
           "resolved": 927442
@@ -2126,7 +2126,7 @@
         {
           "offset": 595,
           "kind": 20,
-          "symbol": "?Find_Owner_User@@YIPAUUser@@XZ",
+          "symbol": "?Find_Owner_User@@YIPAUUser@WOL@@XZ",
           "target": 7658080,
           "addend": 0,
           "resolved": 926441

@@ -146,7 +146,7 @@
     "_?field_player_harvested@?4??Send_Statistics_Packet@@YIX_N@Z@4PADA": 8348032,
     "_?packet_size@?4??Send_Statistics_Packet@@YIX_N@Z@4HA": 11261208,
     "?Create_Comms_Packet@PacketClass@@QAEPADAAH@Z": 6302640,
-    "?g_pNetUtil@@3PAUINetUtil@@A": 10956032,
+    "?g_pNetUtil@@3PAUINetUtil@WOL@@A": 10956032,
     "?g_WDTServerPort@@3HA": 11701716,
     "?g_WDTServerHost@@3PADA": 11709184,
     "?g_GameServerPort@@3HA": 11702268,
@@ -3995,7 +3995,7 @@
         {
           "offset": 5035,
           "kind": 6,
-          "symbol": "?g_pNetUtil@@3PAUINetUtil@@A",
+          "symbol": "?g_pNetUtil@@3PAUINetUtil@WOL@@A",
           "target": 10956032,
           "addend": 0,
           "resolved": 10956032

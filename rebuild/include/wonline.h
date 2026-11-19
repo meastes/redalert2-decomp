@@ -18,6 +18,7 @@
 template <class T>
 class ArrayList;
 class WideWstring; // RA2: the wide chat text
+namespace WOL { struct User; }
 
 enum WonlineResult
 {
@@ -87,7 +88,7 @@ int Pick_Lobby(void);
 int Join_Lobby(void);
 void Set_Wait_Dialog_Text(char *status_text);
 void Close_Wait_Window(unsigned int event);
-void Fill_Session_Players(struct User * users);
+void Fill_Session_Players(WOL::User * users);
 bool Is_Channel_Owner(char *name);
 User & Get_Channel_Host(void);
 void Sync_Scenario_With_Guests(void);

@@ -1039,10 +1039,10 @@
     }
   },
   "atl_headers": {
-    "name": "VC98 ATL/INCLUDE tree (ATL 3.0), Visual Studio 6.0 Enterprise CD1",
+    "name": "VC98 ATL/INCLUDE tree (ATL 3.0), Visual Studio 6.0 Enterprise CD1: the RTM set, not the SP3 overlay",
     "media_sha256": "d38250b86c3bef0d8123cade40abd1728a776e22e9633683c3e311a913ae0347",
     "status": "hypothesis",
-    "note": "Pinned 2026-11-19 for the rebuild tree (docs/DECISIONS.md row 22, 'Compiler-product headers beyond VC98/INCLUDE'). RTM, not the SP3 overlay: SP3's ATLBASE.H calls the four-argument VarCmp of SP3's OLEAUTO.H, and the pinned SDK set is CD1's (three arguments), so SP3's ATL does not compile against it; no function the image holds from ATL (AtlAdvise, AtlModuleInit, AtlModuleTerm, AtlInternalQueryInterface, CComObject members) differs between the two. Searched after the SDK set, only by units that include the wrapper header (canonical.ATL_WRAPPERS). The files stay private; only their hashes are tracked.",
+    "note": "Pinned 2026-11-19 for the rebuild tree (docs/DECISIONS.md row 22, 'Compiler-product headers beyond VC98/INCLUDE'). The RTM set is pinned. SP3 (VS6SP3_5.EXE, receipt private/vc98-atl-20261110/receipt-sp3.json) replaces ATLBASE.H, ATLCOM.H, ATLDB.H, ATLDBCLI.H, ATLIMPL.CPP and VC98/INCLUDE/OLEAUTO.H; SP3's ATLBASE.H calls the four-argument VarCmp of SP3's OLEAUTO.H, so it does not compile against the pinned CD1 SDK set alone. Compared on wonline (lane R35) with SP3's OLEAUTO.H from the SP3 media already held: every ATL row (AtlAdvise, AtlModuleInit, AtlModuleTerm, the CComObject members, CComPtr destructors, ??_Estringdispid) and Startup_Chat compile to the same bytes under both sets; only Draw_Player_List (0x73FEE0, a declaration-count-sensitive row) flips, exact under RTM and off under SP3. The image does not settle the level by ATL code; RTM stays because it keeps the SDK pin unchanged and every row exact. Searched after the SDK set, only by units that include the wrapper header (canonical.ATL_WRAPPERS). The files stay private; only their hashes are tracked.",
     "default_directory": "private/vc98-atl-20261110/rtm/VC98/ATL/INCLUDE",
     "file_count": 19,
     "tree_sha256": "14780004e839b7b34511e27171f6c070b5a3a20ac86c5e581443eec1e01bae5f",
