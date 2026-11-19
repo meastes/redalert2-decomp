@@ -6454,3 +6454,93 @@ void __fastcall Queue_Peer_Timeout(int peer) // RA2: 0x0074E590, not in TibSun: 
 	Session.KeepAliveTimer[Session.KeepAliveCount] = 1200; // RA2: as above
 	++Session.KeepAliveCount; // RA2: as above
 }
+
+bool __fastcall Start_Talking_To(int player, int pair_slot, int retries); // RA2: 0x0074E5E0, the executable's debug text "Start_Talking_To player %d, retries = %d" names it: makes the connection to one peer by port probes, tries again up to the number of retries; true when it is made
+
+bool Connect_Player_Pairs(void) // RA2: 0x0074EF80, not in TibSun: makes the connections of the pairs of players Build_Connection_Pairs arranged: talks to the peer of each pair the local player is in (Start_Talking_To), waits for the others to connect among themselves; false when one of them fails
+{
+	CDTimerClass<SystemTimerClass> timer; // RA2: as above
+	Session.KeepAliveCount = 0; // RA2: as above
+	memset(&Session.PeerAttemptBlock[3], 0, 0x20); // RA2: the eight values at +0x2EF4 are cleared
+	int pair_slot = -1; // RA2: as above
+	g_SuspendChatPump = 0; // RA2: the chat is pumped again
+	if (Session.ConnectionResultCount == 0) { // RA2: no pair to make
+		return(false); // RA2: as above
+	}
+	((SessionPortAllocator &)Session).Allocate_Player_Ports(); // RA2: as above
+	if (Session.Players.Count() > 0) { // RA2: the first check box of the readiness dialog (the local player) is ticked
+		HWND window = WS_Find_Dialog(300); // RA2: as above
+		if (window) { // RA2: as above
+			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[0]); // RA2: as above
+			g_PlayerChecked[0] = true; // RA2: as above
+			SendMessage(control, BM_SETCHECK, 1, 0); // RA2: as above
+			PostMessage(window, WM_PAINT, 0, 0); // RA2: as above
+		}
+	}
+	for (int pair = 0; pair < Session.ConnectionResultCount; ++pair) { // RA2: as above
+		int first = Session.PeerProbeData[pair][0]; // RA2: the slots of the pair
+		int second = Session.PeerProbeData[pair][1]; // RA2: as above
+		int peer = -1; // RA2: as above
+		NodeNameType * first_player = Session.Slots[first]; // RA2: as above
+		NodeNameType * second_player = Session.Slots[second]; // RA2: as above
+		char const * first_name = Wide_To_Narrow(first_player->Name); // RA2: as above
+		char const * second_name = Wide_To_Narrow(second_player->Name); // RA2: as above
+		DebugString("Connecting pair %d, %s and %s\n", pair, first_name, second_name); // RA2: as above
+		char const * name = Wide_To_Narrow(Session.Slots[first]->Name); // RA2: as above
+		if (stricmp(name, g_NickName.get()) == 0) { // RA2: the local player is the first of the pair
+			peer = second; // RA2: as above
+			pair_slot = pair * 2 + 1; // RA2: as above
+			Session.ConnectionResults[pair][0] = 11; // RA2: as above
+		}
+		name = Wide_To_Narrow(Session.Slots[second]->Name); // RA2: as above
+		if (stricmp(name, g_NickName.get()) == 0) { // RA2: or the second
+			peer = first; // RA2: as above
+			pair_slot = pair * 2; // RA2: as above
+			Session.ConnectionResults[pair][1] = 11; // RA2: as above
+		}
+		if (peer != -1) { // RA2: the local player is in the pair
+			int step; // RA2: the harder of the two connections decides how many retries
+			if (FirewallHelper.Rank_B(Session.WolPlayerState[first]) > FirewallHelper.Rank_B(Session.WolPlayerState[second])) { // RA2: as above
+				step = FirewallHelper.Rank_B(Session.WolPlayerState[first]); // RA2: as above
+			} else {
+				step = FirewallHelper.Rank_B(Session.WolPlayerState[second]); // RA2: as above
+			}
+			if (!Start_Talking_To(peer, pair_slot, step)) { // RA2: as above
+				return(false); // RA2: as above
+			}
+		} else { // RA2: the others connect among themselves: wait for both results
+			DebugString("Waiting for other guys to connect\n"); // RA2: as above
+			timer = CDTimerClass<SystemTimerClass>(960); // RA2: 16 seconds
+			int progress = 0; // RA2: as above
+			do { // RA2: as above
+				Sleep(5); // RA2: as above
+				WOL_Wait_Callback(); // RA2: as above
+				Resend_Pending_Requests(); // RA2: as above
+				int first_status = Session.ConnectionResults[pair][0]; // RA2: as above
+				int second_status = Session.ConnectionResults[pair][1]; // RA2: as above
+				if ((first_status == 11 || first_status == 0) && (second_status == 11 || second_status == 0)) { // RA2: as above
+					DebugString("Got both results - woohoo!\n"); // RA2: as above
+					break; // RA2: as above
+				}
+				if (first_status >= 1 && first_status < 11 && first_status - 1 > progress) { // RA2: the first one tries again
+					DebugString("Connecting player 1 is trying again - try_now = %d\n", first_status - 1); // RA2: as above
+					progress = first_status - 1; // RA2: as above
+					timer = CDTimerClass<SystemTimerClass>(840); // RA2: 14 seconds more
+				}
+				if (second_status >= 1 && second_status < 11 && second_status - 1 > progress) { // RA2: the second one
+					DebugString("Connecting player 2 is trying again - try_now = %d\n", second_status - 1); // RA2: as above
+					progress = second_status - 1; // RA2: as above
+					timer = CDTimerClass<SystemTimerClass>(840); // RA2: as above
+				}
+			} while (timer.Value() != 0); // RA2: as above
+		}
+		if (Session.ConnectionResults[pair][0] != 11) { // RA2: as above
+			return(false); // RA2: as above
+		}
+		if (Session.ConnectionResults[pair][1] != 11) { // RA2: as above
+			return(false); // RA2: as above
+		}
+		DebugString("Connection good, next pair\n"); // RA2: as above
+	}
+	return(true); // RA2: as above
+}
