@@ -139,9 +139,9 @@ class RulesClass
 		bool IsFreeMCV;
 		bool IsBerzerkAllowed;
 		Dir256 PoseDir;
-		AnimTypeClass const * DropPodPuff;
+		AnimTypeClass * DropPodPuff;
 		int WaypointAnimationSpeed;
-		AnimTypeClass const * BarrelExplode;
+		AnimTypeClass * BarrelExplode;
 		TypeList<VoxelAnimTypeClass const *> BarrelDebris;
 		ParticleSystemTypeClass const * BarrelParticle;
 		float RadarEventColorSpeed;
@@ -151,13 +151,13 @@ class RulesClass
 		int FlashFrameTime;
 		int RadarCombatFlashTime;
 		int MaxWaypointPathLength;
-		AnimTypeClass const * Wake;
-		AnimTypeClass const * NukeTakeOff;
-		AnimTypeClass const * InfantryExplode;
-		AnimTypeClass const * FlamingInfantry;
-		AnimTypeClass const * InfantryHeadPop;
-		AnimTypeClass const * InfantryNuked;
-		AnimTypeClass const * Behind;
+		AnimTypeClass * Wake;
+		AnimTypeClass * NukeTakeOff;
+		AnimTypeClass * InfantryExplode;
+		AnimTypeClass * FlamingInfantry;
+		AnimTypeClass * InfantryHeadPop;
+		AnimTypeClass * InfantryNuked;
+		AnimTypeClass * Behind;
 		double AITriggerSuccessWeightDelta;
 		double AITriggerFailureWeightDelta;
 		double AITriggerTrackRecordCoefficient;
@@ -165,7 +165,7 @@ class RulesClass
 		int MaxVeinholeGrowth;
 		int VeinholeGrowthRate;
 		int VeinholeShrinkRate;
-		AnimTypeClass const * VeinAttack;
+		AnimTypeClass * VeinAttack;
 		int VeinDamage;
 		int MaximumQueuedObjects;
 		int AircraftFogReveal;
@@ -223,24 +223,24 @@ class RulesClass
 		int SpySatDeactivationSound;
 		int UpgradeVeteranSound;
 		int UpgradeEliteSound;
-		AnimTypeClass const * Dig;
-		AnimTypeClass const * IonBlast;
-		AnimTypeClass const * IonBeam;
+		AnimTypeClass * Dig;
+		AnimTypeClass * IonBlast;
+		AnimTypeClass * IonBeam;
 		TypeList<AnimTypeClass const *> DamageFireTypes;
 		TypeList<AnimTypeClass const *> WeatherConClouds;
 		TypeList<AnimTypeClass const *> WeatherConBolts;
-		AnimTypeClass const * WeatherConBoltExplosion;
-		AnimTypeClass const * ChronoBlast;
-		AnimTypeClass const * ChronoBlastDest;
-		AnimTypeClass const * ChronoPlacement;
-		AnimTypeClass const * ChronoBeam;
-		AnimTypeClass const * WarpIn;
-		AnimTypeClass const * WarpOut;
-		AnimTypeClass const * WarpAway;
-		AnimTypeClass const * ChronoSparkle1;
-		AnimTypeClass const * IronCurtainInvokeAnim;
-		AnimTypeClass const * WeaponNullifyAnim;
-		AnimTypeClass const * AtmosphereEntry;
+		AnimTypeClass * WeatherConBoltExplosion;
+		AnimTypeClass * ChronoBlast;
+		AnimTypeClass * ChronoBlastDest;
+		AnimTypeClass * ChronoPlacement;
+		AnimTypeClass * ChronoBeam;
+		AnimTypeClass * WarpIn;
+		AnimTypeClass * WarpOut;
+		AnimTypeClass * WarpAway;
+		AnimTypeClass * ChronoSparkle1;
+		AnimTypeClass * IronCurtainInvokeAnim;
+		AnimTypeClass * WeaponNullifyAnim;
+		AnimTypeClass * AtmosphereEntry;
 		TypeList<int> PrerequisitePower;
 		TypeList<int> PrerequisiteFactory;
 		TypeList<int> PrerequisiteBarracks;
@@ -415,18 +415,18 @@ class RulesClass
 		TypeList<AircraftTypeClass const *> PadAircraft;
 		TypeList<AnimTypeClass const *> OnFire;
 		TypeList<AnimTypeClass const *> TreeFire;
-		AnimTypeClass const * Smoke1;
-		AnimTypeClass const * Smoke2; // RA2: as in TS
-		AnimTypeClass const * FirestormActiveAnim; // RA2: as in TS
-		AnimTypeClass const * FirestormIdleAnim; // RA2: as in TS
-		AnimTypeClass const * FirestormAirAnim; // RA2: as in TS
-		AnimTypeClass const * FirestormGroundAnim; // RA2: as in TS
-		AnimTypeClass const * MoveFlash;
-		AnimTypeClass const * BombParachute;
-		AnimTypeClass const * Parachute;
+		AnimTypeClass * Smoke1;
+		AnimTypeClass * Smoke2; // RA2: as in TS
+		AnimTypeClass * FirestormActiveAnim; // RA2: as in TS
+		AnimTypeClass * FirestormIdleAnim; // RA2: as in TS
+		AnimTypeClass * FirestormAirAnim; // RA2: as in TS
+		AnimTypeClass * FirestormGroundAnim; // RA2: as in TS
+		AnimTypeClass * MoveFlash;
+		AnimTypeClass * BombParachute;
+		AnimTypeClass * Parachute;
 		TypeList<AnimTypeClass const *> SplashList;
-		AnimTypeClass const * SmallFire;
-		AnimTypeClass const * LargeFire;
+		AnimTypeClass * SmallFire;
+		AnimTypeClass * LargeFire;
 		InfantryTypeClass const * Paratrooper;
 		int EliteFlashTimer;
 		int ChronoDelay;
@@ -597,7 +597,7 @@ class RulesClass
 		int CrateMinimum;
 		int CrateMaximum;
 		LEPTON LZScanRadius; // RA2: as in TS
-		AnimTypeClass const * FlareAnim;
+		AnimTypeClass * FlareAnim;
 		int MinMoney;
 		int MPMoney;
 		int MPMaxMoney;
