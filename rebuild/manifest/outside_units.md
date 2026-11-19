@@ -1,8 +1,8 @@
-# Main-exact code outside every rebuild unit (lane R23, 2026-11-19, refreshed after batch 5; lane R24 batch 1)
+# Main-exact code outside every rebuild unit (lane R23, 2026-11-19, refreshed after batch 5; lane R24 batches 1-2)
 
 `outside_units.csv` lists every row of main's canonical catalog (C/C++ regions) whose entry lies in no
 rebuild unit's range (`units.json`, pending units included). First map (at rebuild-trial 7b301a8f4):
-2,467 rows, 297,976 bytes. **Now (after lane R23's batches 1-5 and lane R24's batch 1): 1,042 rows, 178,878 bytes** (full
+2,467 rows, 297,976 bytes. **Now (after lane R23's batches 1-5 and lane R24's batches 1-2): 1,024 rows, 177,806 bytes** (full
 extent: body + frozen padding). Rows inside pending units' ranges count as inside their unit.
 
 Columns: `main_module` is the module of main's unit map (`manifests/original_target/modules/*.json`)
@@ -29,15 +29,16 @@ rows, so they are in neither receipt: a library-ledger question, not a unit fili
 | 4 | head rows (R4 rule), trigger/teamtype tails, `filetail.py --link-order` (kept copies fix link order) | 7,638 (5,873 catalogued) |
 | 5 | eleven underscore global-object units 0x40ACB0-0x40E970 (TibSun per-global files in alphabetical link order) | 11,628 |
 | R24-1 | dropship widened to 0x4AA2B0 (rule 2; Draw_Cost, Draw_Unit_Info exact from main's RA2 bodies; Dropship_Screen parked, see b_log_r24.csv) | 1,309 |
+| R24-2 | new units _alpha and _logic (TibSun files; _alpha.h and layer.h include trims) | 953 |
 
 ## Remaining, by kind
 
 | Kind | Rows | Bytes |
 | --- | ---: | ---: |
-| ordinary | 345 | 132,960 |
+| ordinary | 342 | 132,848 |
 | factory (TClassFactory instances) | 445 | 28,560 |
-| template copy | 139 | 13,296 |
-| initializer (`_$E`) | 101 | 3,952 |
+| template copy | 128 | 12,512 |
+| initializer (`_$E`) | 97 | 3,776 |
 | runtime library (>= 0x781000) | 12 | 110 |
 
 ## Remaining, by target
@@ -47,7 +48,7 @@ rows, so they are in neither receipt: a library-ledger question, not a unit fili
 | wonline 0x7469C0-0x7683B0 | 128,112 | one object (survey below); held until text (owner ruling) |
 | startup TClassFactory tail | 29,424 | follows WinMain (guarded) |
 | non-adjacent main modules (motlib, txtlabel, ...) | 5,296 | held (review ruling) |
-| _vanim, _logic, _alpha, missile, const | 4,320 | TibSun files in link order; held for the header/data reasons in the evidence column |
+| _vanim, missile, const | 3,248 | TibSun files in link order; _vanim waits on a ruling (a second zero Rect no header gives; b_log_r24.csv) |
 | rules TypeList rest, teamtype, wsproto, movies, hsv, ... | ~12,000 | rows between a range and the next kept copy, or tails needing text |
 | getcpu Get_CPU_Type / Get_CPU_Type_Name | 320 | needs `#pragma auto_inline(off)` (budget only falls): held |
 

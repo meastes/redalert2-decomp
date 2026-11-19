@@ -37022,7 +37022,7 @@
     "entry": "00434920",
     "body": 23,
     "padding": 0,
-    "symbol": "_$E2",
+    "symbol": "_$E3",
     "main_symbol": "?get@Leaf_434920@@QAEXXZ",
     "main_source": "src/recovered/unidentified/seed_views/00434920.cpp",
     "gap_padding": 9,
@@ -60186,7 +60186,7 @@
     "entry": "00483590",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E3",
+    "symbol": "_$E4",
     "main_symbol": "_$E2",
     "main_source": "src/recovered/convert.cpp"
    },
@@ -79345,11 +79345,21 @@
    "_?RampHeights@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a64",
    "_?RampShapes@?1??Build_North_Ramp@MapRegionClass@@QAE_NABVCell@@0H@Z@4PAHA": "007e0a78",
    "_?_offset_chance@?4??Find_Dirt_Road_Tile@MapGeneratorClass@@SI_NW4FacingType@@ABVCell@@HAAW4IsometricTileType@@AAV4@AAH@Z@4NB": "007a5d70",
-   "_?_distance_scale@?CG@??Create_Tiberium@MapGeneratorClass@@QAEXXZ@4NB": "007a5ce8"
+   "_?_distance_scale@?CG@??Create_Tiberium@MapGeneratorClass@@QAEXXZ@4NB": "007a5ce8",
+   "_Road_N_4Way": "007e0d64",
+   "_Road_NE_4Way": "007e0dc4",
+   "_Road_E_4Way": "007e0e24",
+   "_Road_SE_4Way": "007e0e7c",
+   "_Road_S_4Way": "007e0ed8",
+   "_Road_SW_4Way": "007e0f2c",
+   "_Road_W_4Way": "007e0f88",
+   "_Road_NW_4Way": "007e0fe0",
+   "??_C@_0BG@EIAI@TXT_THEATER_TEMPERATE?$AA@": "007e1374",
+   "??_C@_0BB@DDGA@TXT_THEATER_SNOW?$AA@": "007e1360"
   },
   "partial_ok": true,
   "held_reason": "binding",
-  "held_note": "initializers exact, 203/217 (Generate_Vegetation and Generate_Arctic_Vegetation exact: the literal 0.7 is the pool copy at 0x7A6000 and the literal 15.0 the copy kept from an earlier object at 0x7A5398, while Find_Dirt_Road_Tile (0x7A5D70) and Create_Tiberium (0x7A5CE8) read named function constants among the statics; Seed_River draft likewise 0x7A5CB0). The .data matches the original through 0x7E0B93. Still open: 0x7E0B94, 20 bytes (five 100s) between _access_max and _urban_max that no code reads and no reference names; 0x7E0BE4, Read_RMG_INI static section pointer (its draft has no row); the eight _Road_*_4Way tables (in place, 4 bytes each, too short for databind)",
+  "held_note": "initializers exact, 255/292 (range to 0x58F320). The _Road_*_4Way tables now bind from the road table's pointers (ptrbind). Still unbound, all .data or literals no exact row refers to: MapSeedSelection (0x7E0ADC) and MapSeedPreviewFlag (0x7E0AE0), read only by the guarded Map_Seed_Dialog_Proc; _theater_names (no code reads it); a double literal (__real@8@3ffd8...); and the unreferenced 20 bytes at 0x7E0B94 (five 100s between _access_max and _urban_max) and Read_RMG_INI's static section pointer at 0x7E0BE4. Placing unreferenced data by its position in the unit's .data needs an owner ruling",
   "held_manual": true
  },
  "building": {
@@ -83924,7 +83934,7 @@
     "entry": "006d9770",
     "body": 77,
     "padding": 3,
-    "symbol": "??KCoordStruct@@QBE?AU0@H@Z",
+    "symbol": "??K?$TPoint3D@H@@QBE?BV0@H@Z",
     "main_symbol": "??KCoordStruct@@QBE?AU0@H@Z",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -87778,7 +87788,7 @@
     "entry": "004cdf10",
     "body": 28,
     "padding": 4,
-    "symbol": "?Fetch@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UBE?AV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UBE?AV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UBE?AV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@H@Z",
     "main_source": "src/recovered/classes/VectorClass_CellDistribution/Fetch.cpp"
    },
@@ -120622,7 +120632,7 @@
     "entry": "0072b060",
     "body": 40,
     "padding": 8,
-    "symbol": "?Fetch@?$VectorClass@UCentroid@WorldDominationTour@@@@UBE?AUCentroid@WorldDominationTour@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@VCentroid@WorldDominationTour@@@@UBE?AVCentroid@WorldDominationTour@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@UCentroid@WorldDominationTour@@@@UBE?AUCentroid@WorldDominationTour@@H@Z",
     "main_source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/Fetch.cpp"
    },
@@ -120638,7 +120648,7 @@
     "entry": "0072b0b0",
     "body": 14,
     "padding": 2,
-    "symbol": "?unknown_in_range_0072b0b0@seed_0072b0b0@@YI_NH@Z",
+    "symbol": "??B?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UBE_NXZ",
     "main_symbol": "?unknown_in_range_0072b0b0@seed_0072b0b0@@YI_NH@Z",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -120774,7 +120784,7 @@
     "entry": "0072b6c0",
     "body": 92,
     "padding": 4,
-    "symbol": "??8?$VectorClass@UCentroid@WorldDominationTour@@@@UBE_NABV0@@Z",
+    "symbol": "??8?$VectorClass@VCentroid@WorldDominationTour@@@@UBE_NABV0@@Z",
     "main_symbol": "??8?$VectorClass@UCentroid@WorldDominationTour@@@@UBE_NABV0@@Z",
     "main_source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/operator_equal.cpp"
    },
@@ -120782,7 +120792,7 @@
     "entry": "0072b720",
     "body": 249,
     "padding": 7,
-    "symbol": "?Resize@?$VectorClass@UCentroid@WorldDominationTour@@@@UAE_NHPBUCentroid@WorldDominationTour@@@Z",
+    "symbol": "?Resize@?$VectorClass@VCentroid@WorldDominationTour@@@@UAE_NHPBVCentroid@WorldDominationTour@@@Z",
     "main_symbol": "?Resize@?$VectorClass@UCentroid@WorldDominationTour@@@@UAE_NHPBUCentroid@WorldDominationTour@@@Z",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -120790,7 +120800,7 @@
     "entry": "0072b820",
     "body": 39,
     "padding": 9,
-    "symbol": "?Clear@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEXXZ",
+    "symbol": "?Clear@?$VectorClass@VCentroid@WorldDominationTour@@@@UAEXXZ",
     "main_symbol": "?Clear@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEXXZ",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -120798,7 +120808,7 @@
     "entry": "0072b850",
     "body": 80,
     "padding": 0,
-    "symbol": "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHABUCentroid@WorldDominationTour@@@Z",
+    "symbol": "?ID@?$VectorClass@VCentroid@WorldDominationTour@@@@UAEHABVCentroid@WorldDominationTour@@@Z",
     "main_symbol": "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHABUCentroid@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/ID_object.cpp"
    },
@@ -120806,7 +120816,7 @@
     "entry": "0072b8a0",
     "body": 36,
     "padding": 12,
-    "symbol": "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHPBUCentroid@WorldDominationTour@@@Z",
+    "symbol": "?ID@?$VectorClass@VCentroid@WorldDominationTour@@@@UAEHPBVCentroid@WorldDominationTour@@@Z",
     "main_symbol": "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHPBUCentroid@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/ID_pointer.cpp"
    },
@@ -129899,7 +129909,8 @@
    "_RAD_45": "00abfde8",
    "_RAD_60": "00abfdc0",
    "_RAD_90": "00abfd80",
-   "_RECT_NONE": "00abfda0"
+   "_RECT_NONE": "00abfda0",
+   "_?_counts@?1??TAction_METEOR_SHOWER@TActionClass@@AAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z@4PAHA": "007f6ad8"
   },
   "partial_ok": true
  },
@@ -133137,7 +133148,7 @@
     "entry": "00682400",
     "body": 56,
     "padding": 8,
-    "symbol": "?Unknown_00682400@StripClass@SidebarClass@@QAEXHH@Z",
+    "symbol": "?Set_Flash@StripClass@SidebarClass@@QAEXHH@Z",
     "main_symbol": "?Unknown_00682400@StripClass@SidebarClass@@QAEXHH@Z",
     "main_source": "src/recovered/sidebar.cpp"
    },
@@ -161768,5 +161779,223 @@
    "?ID@?$VectorClass@PAVTechnoClass@@@@UAEHPBQAVTechnoClass@@@Z": "0040b9d0"
   },
   "note": "new unit (lane R23, review ruling 2026-11-18): the global objects BombList; positive source ra2-decomp's src/_astar2.cpp (no TibSun file), and the run of underscore objects 0x40AC80-0x40F020 links in TibSun's alphabetical file order (_alpha, _astar, _astar2, _command, _convert, _isotile, _logic, _map, _milsectmr, _mixfile, _palette, _rtti, _rules, _script, _timer, _vanim, _voxel), each object's initializers and template copies contiguous between its neighbours"
+ },
+ "_alpha": {
+  "core": [
+   "0040ac80",
+   "0040acb0"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/_alpha.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0040ac80",
+   "0040acb0"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040ac80",
+    "body": 22,
+    "padding": 10,
+    "symbol": "_$E5",
+    "main_symbol": "_$E4",
+    "main_source": "src/recovered/classes/AlphaLightingRemapInitClass/AlphaTableCache_init.cpp"
+   },
+   {
+    "entry": "0040aca0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "_$E3",
+    "main_symbol": "_$E2",
+    "main_source": "src/recovered/classes/AlphaLightingRemapInitClass/AlphaTableCache_atexit_destructor.cpp"
+   }
+  ],
+  "references": {},
+  "note": "new unit (lane R24, the underscore-file ruling of lane R23): the global objects AlphaLightingRemapInitClass AlphaLightingRemapInit and ABuffer * AlphaBuffer; positive source TibSun's code/_alpha.cpp, linked first in the alphabetical run of underscore objects 0x40AC80-0x40F020. The original object has no RECT_NONE initializer, so _alpha.h does not include abuffer.h (it already forward-declares ABuffer); tactical, display and map include abuffer.h themselves"
+ },
+ "_logic": {
+  "core": [
+   "0040ca70",
+   "0040ce70"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/_logic.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "range": [
+   "0040ca70",
+   "0040ce70"
+  ],
+  "mischa85": "none: no mischa85 module; range from main's unit map",
+  "main_options": [
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy",
+    "/GR"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "0040ca70",
+    "body": 61,
+    "padding": 3,
+    "symbol": "_$E4",
+    "main_symbol": "_$E48",
+    "main_source": "src/recovered/_logic.cpp"
+   },
+   {
+    "entry": "0040cab0",
+    "body": 59,
+    "padding": 5,
+    "symbol": "_$E2",
+    "main_symbol": "_$E46",
+    "main_source": "src/recovered/_logic.cpp"
+   },
+   {
+    "entry": "0040caf0",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Init@LayerClass@@UAEXXZ",
+    "main_symbol": "?LayerClass_Init@@YIXPAH@Z",
+    "main_source": "src/recovered/classes/LayerClass/LayerClass_Init.cpp"
+   },
+   {
+    "entry": "0040cb00",
+    "body": 1,
+    "padding": 15,
+    "symbol": "?One_Time@LayerClass@@UAEXXZ",
+    "main_symbol": "?get@Leaf_40cb00@@QAEXXZ",
+    "main_source": "src/recovered/awaiting_join/member_views/LayerClass_0040cb00.cpp"
+   },
+   {
+    "entry": "0040cb10",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_GLogicClass@@UAEPAXI@Z",
+    "main_symbol": "??_GLogicClass@@UAEPAXI@Z",
+    "main_source": "src/recovered/header_statics/_logic/LogicClass_Scalar_Deleting_Destructor.cpp"
+   },
+   {
+    "entry": "0040cb60",
+    "body": 42,
+    "padding": 6,
+    "symbol": "?Clear@?$DynamicVectorClass@PAVObjectClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$DynamicVectorClass@PAVObjectClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/DynamicVectorClass_ObjectClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "0040cb90",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$DynamicVectorClass@PAVObjectClass@@@@UAEHPBQAVObjectClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVObjectClass@@@@UAEHPBQAVObjectClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_ObjectClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0040cbb0",
+    "body": 13,
+    "padding": 3,
+    "symbol": "?GetItem@?$VectorClass@PAVObjectClass@@@@UBEPAVObjectClass@@H@Z",
+    "main_symbol": "?Fetch@?$VectorClass@PAVObjectClass@@@@UBEPAVObjectClass@@H@Z",
+    "main_source": "src/recovered/classes/VectorClass_ObjectClass_ptr/Fetch.cpp"
+   },
+   {
+    "entry": "0040cbc0",
+    "body": 62,
+    "padding": 2,
+    "symbol": "??8?$VectorClass@PAVObjectClass@@@@UBE_NABV0@@Z",
+    "main_symbol": "??8?$VectorClass@PAVObjectClass@@@@UBE_NABV0@@Z",
+    "main_source": "src/recovered/classes/VectorClass_ObjectClass_ptr/operator_equal.cpp"
+   },
+   {
+    "entry": "0040cc00",
+    "body": 174,
+    "padding": 2,
+    "symbol": "?Resize@?$VectorClass@PAVObjectClass@@@@UAE_NHPBQAVObjectClass@@@Z",
+    "main_symbol": "?Resize@?$VectorClass@PAVObjectClass@@@@UAE_NHPBQAVObjectClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_ObjectClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "0040ccb0",
+    "body": 39,
+    "padding": 9,
+    "symbol": "?Clear@?$VectorClass@PAVObjectClass@@@@UAEXXZ",
+    "main_symbol": "?Clear@?$VectorClass@PAVObjectClass@@@@UAEXXZ",
+    "main_source": "src/recovered/classes/VectorClass_ObjectClass_ptr/Clear.cpp"
+   },
+   {
+    "entry": "0040cce0",
+    "body": 51,
+    "padding": 13,
+    "symbol": "?ID@?$VectorClass@PAVObjectClass@@@@UAEHABQAVObjectClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVObjectClass@@@@UAEHABQAVObjectClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_ObjectClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0040cd20",
+    "body": 27,
+    "padding": 5,
+    "symbol": "?ID@?$VectorClass@PAVObjectClass@@@@UAEHPBQAVObjectClass@@@Z",
+    "main_symbol": "?ID@?$VectorClass@PAVObjectClass@@@@UAEHPBQAVObjectClass@@@Z",
+    "main_source": "src/recovered/classes/VectorClass_ObjectClass_ptr/ID_pointer.cpp"
+   },
+   {
+    "entry": "0040cd40",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Resize@?$DynamicVectorClass@PAVObjectClass@@@@UAE_NHPBQAVObjectClass@@@Z",
+    "main_symbol": "?Resize@?$DynamicVectorClass@PAVObjectClass@@@@UAE_NHPBQAVObjectClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_ObjectClass_ptr/Resize.cpp"
+   },
+   {
+    "entry": "0040cdf0",
+    "body": 38,
+    "padding": 10,
+    "symbol": "?ID@?$DynamicVectorClass@PAVObjectClass@@@@UAEHABQAVObjectClass@@@Z",
+    "main_symbol": "?ID@?$DynamicVectorClass@PAVObjectClass@@@@UAEHABQAVObjectClass@@@Z",
+    "main_source": "src/recovered/classes/DynamicVectorClass_ObjectClass_ptr/ID_object.cpp"
+   },
+   {
+    "entry": "0040ce20",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PAVObjectClass@@@@UAEPAXI@Z",
+    "main_symbol": "?get@Leaf_40ce20@@QAEPAXI@Z",
+    "main_source": "src/recovered/awaiting_join/deleting_destructors/VectorClass_ObjectClass_ptr_0040ce20.cpp"
+   }
+  ],
+  "references": {},
+  "note": "new unit (lane R24, the underscore-file ruling of lane R23): the global object LogicClass Logic; positive source TibSun's code/_logic.cpp, between _isotile and _map in the alphabetical run. The original object has no RECT_NONE initializer, so layer.h includes abstract.h and layer.hh instead of object.h (whose rect.h gave it one); layer.cpp includes object.h itself"
  }
 }
