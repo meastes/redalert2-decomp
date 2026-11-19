@@ -32,19 +32,19 @@ void __cdecl Free_Score_Art(void); // RA2: 0x006F2750 (txtlabel2.cpp)
 void __fastcall Draw_Score_Screen(Surface * surface, Rect const & window); // RA2: 0x006F3BF0 (txtlabel2.cpp)
 int __stdcall Score_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
-#define	STLSCORE_DIALOG			0x103 // RA2: the dialog resource of the score screen
-#define	STLSCORE_DONE			0x423 // RA2: the button that closes the screen
-#define	STLSCORE_PAR_TIME		0x6F1 // RA2: the label of the par time
-#define	STLSCORE_TIME			0x6F2 // RA2: the label of the time the mission took
-#define	STLSCORE_TITLE			0x6F3 // RA2: the label of the under or over par title
-#define	STLSCORE_MESSAGE		0x6F4 // RA2: the label of the under or over par message
-#define	STLSCORE_KILLS			0x6F6 // RA2: the label of the kills
-#define	STLSCORE_ANIMATION		0x72B // RA2: the animated control of the dialog
-#define	STLSCORE_SET_TEXT		(WM_USER + 178) // RA2: 0x4B2, sets the text of an owner drawn control
-#define	STLSCORE_SHOWN			(WM_USER + 151) // RA2: 0x497, the dialog has been shown
-#define	STLSCORE_START			(WM_USER + 215) // RA2: 0x4D7, posted to the animated control to start it
-#define	STLSCORE_STARTED		(WM_USER + 216) // RA2: 0x4D8, the animated control has started
-#define	STLSCORE_STEP			(WM_USER + 236) // RA2: 0x4EC, the animated control has moved on
+#define STLSCORE_DIALOG 0x103 // RA2: the dialog resource of the score screen
+#define STLSCORE_DONE 0x423 // RA2: the button that closes the screen
+#define STLSCORE_PAR_TIME 0x6F1 // RA2: the label of the par time
+#define STLSCORE_TIME 0x6F2 // RA2: the label of the time the mission took
+#define STLSCORE_TITLE 0x6F3 // RA2: the label of the under or over par title
+#define STLSCORE_MESSAGE 0x6F4 // RA2: the label of the under or over par message
+#define STLSCORE_KILLS 0x6F6 // RA2: the label of the kills
+#define STLSCORE_ANIMATION 0x72B // RA2: the animated control of the dialog
+#define STLSCORE_SET_TEXT (WM_USER + 178) // RA2: 0x4B2, sets the text of an owner drawn control
+#define STLSCORE_SHOWN (WM_USER + 151) // RA2: 0x497, the dialog has been shown
+#define STLSCORE_START (WM_USER + 215) // RA2: 0x4D7, posted to the animated control to start it
+#define STLSCORE_STARTED (WM_USER + 216) // RA2: 0x4D8, the animated control has started
+#define STLSCORE_STEP (WM_USER + 236) // RA2: 0x4EC, the animated control has moved on
 
 static AudioController ScoreAudio; // RA2: 0x00ABD6A0, the sound of the counting
 static int ScoreAudioOn; // RA2: 0x00ABD6D4, set while the counting sound is held

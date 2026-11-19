@@ -187,12 +187,12 @@ HSVClass::operator RGBClass (void) const
 
 // RA2: the comparisons are compiled here, after the conversion operator (0x4FF170, 0x4FF1A0);
 // VectorClass<HSVClass>::operator== calls operator!= out of line.
-bool HSVClass::operator==(const HSVClass &that) const
+bool HSVClass::operator==(const HSVClass & that) const
 {
 	return(Hue == that.Hue && Saturation == that.Saturation && Value == that.Value);
 }
 
-bool HSVClass::operator!=(const HSVClass &that) const
+bool HSVClass::operator!=(const HSVClass & that) const
 {
 	return(!(*this == that));
 }

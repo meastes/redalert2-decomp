@@ -401,7 +401,7 @@ static void Queue_Playback(void);
 //...........................................................................
 static void Compute_Game_CRC(void);
 void Add_CRC(unsigned int *crc, unsigned int val);
-void Print_CRCs(EventClass *ev);
+void Print_CRCs(EventClass * ev);
 static void Init_Queue_Mono(ConnManClass *net);
 static void Update_Queue_Mono(ConnManClass *net, int flow_index);
 static void Print_Framesync_Values(int curframe, unsigned int max_ahead,
@@ -2998,7 +2998,7 @@ static int Add_Compressed_Events(void *buf, int bufsize, int frame_delay,
  *   11/21/1995 DRD : Created.                                             *
  *=========================================================================*/
 #ifdef RA2_NON_MATCHING // not exact: no independent bound yet (006282d0 has no row)
-int Extract_Compressed_Events(void *buf, int bufsize)
+int Extract_Compressed_Events(void * buf, int bufsize)
 {
 	int pos = 0;                // current buffer parsing position
 	int leftover = bufsize;     // # bytes left to process
@@ -3267,197 +3267,197 @@ int Execute_DoList(int max_houses, HousesType base_house,
 	ConnManClass *net, CDTimerClass<FrameTimerClass> *skip_crc,
 	FrameSyncStruct *their)
 {
-    int count = DoList.Count;
-    int house_count = Houses.Count();
-    int i, j, k;
-    int index;
-    int check_crc;
-    HouseClass *hptr;
+	int count = DoList.Count;
+	int house_count = Houses.Count();
+	int i, j, k;
+	int index;
+	int check_crc;
+	HouseClass * hptr;
 
-    for (j = 0; j < count; j++) {
-        if (DoList[j].Type != 0x1C && DoList[j].Frame > NewMaxAheadFrame1 &&
-                DoList[j].Frame < NewMaxAheadFrame2) {
-            DebugString("DoList: Moving event from frame %d to frame %d\n", DoList[j].Frame, NewMaxAheadFrame2);
-            DoList[j].Frame = NewMaxAheadFrame2;
-        }
-    }
+	for (j = 0; j < count; j++) {
+		if (DoList[j].Type != 0x1C && DoList[j].Frame > NewMaxAheadFrame1 &&
+			DoList[j].Frame < NewMaxAheadFrame2) {
+			DebugString("DoList: Moving event from frame %d to frame %d\n", DoList[j].Frame, NewMaxAheadFrame2);
+			DoList[j].Frame = NewMaxAheadFrame2;
+		}
+	}
 
-    if (Session.ExitEventPending && Session.ExitEventFrame && Session.ExitEventPlayer != -1) {
-        for (j = 0; j < count; j++) {
-            if (DoList[j].Type == 0x13 && DoList[j].ID == Session.ExitEventPlayer &&
-                    DoList[j].Frame > Session.ExitEventPending && DoList[j].Frame < Session.ExitEventFrame) {
-                DebugString("DoList: Moving EXIT event from frame %d to frame %d\n", DoList[j].Frame, Session.ExitEventFrame);
-                DoList[j].Frame = Session.ExitEventFrame;
-            }
-        }
-        if (::Frame > Session.ExitEventFrame) {
-            Session.ExitEventPending = 0;
-            Session.ExitEventFrame = 0;
-            Session.ExitEventPlayer = -1;
-        }
-    }
+	if (Session.ExitEventPending && Session.ExitEventFrame && Session.ExitEventPlayer != -1) {
+		for (j = 0; j < count; j++) {
+			if (DoList[j].Type == 0x13 && DoList[j].ID == Session.ExitEventPlayer &&
+				DoList[j].Frame > Session.ExitEventPending && DoList[j].Frame < Session.ExitEventFrame) {
+				DebugString("DoList: Moving EXIT event from frame %d to frame %d\n", DoList[j].Frame, Session.ExitEventFrame);
+				DoList[j].Frame = Session.ExitEventFrame;
+			}
+		}
+		if (::Frame > Session.ExitEventFrame) {
+			Session.ExitEventPending = 0;
+			Session.ExitEventFrame = 0;
+			Session.ExitEventPlayer = -1;
+		}
+	}
 
-    for (i = 0; i < house_count; i++) {
-        hptr = Houses[i];
-        if (!hptr) {
-            continue;
-        }
-        if (!hptr->IsHuman && !hptr->IsPlayerControl) {
-            continue;
-        }
+	for (i = 0; i < house_count; i++) {
+		hptr = Houses[i];
+		if (!hptr) {
+			continue;
+		}
+		if (!hptr->IsHuman && !hptr->IsPlayerControl) {
+			continue;
+		}
 
-        for (j = 0; j < count; j++) {
-            if (DoList[j].ID == hptr->HeapID && ::Frame >= DoList[j].Frame && !DoList[j].IsExecuted) {
-                if (::Frame > DoList[j].Frame && DoList[j].Type != 0x1C &&
-                        Session.Type != 0 && Session.Type != 5) {
-                    EventClass *event = &DoList[j];
-                    DebugString("Packet received too late!\n");
-                    DebugString("--------- Event data: -------------------\n");
-                    DebugString("Type:       %s\n", EventClass::EventNames[event->Type]);
-                    DebugString("Frame:      %d\n", event->Frame);
-                    DebugString("ID:         %d\n", event->ID);
-                    DebugString("MaxAhead=%d\n", Session.MaxAhead);
-                    DebugString("Frame=%d\n", ::Frame);
-                    DebugString("FrameSendRate=%d\n", Session.FrameSendRate);
-                    net->Num_Connections();
-                    continue;
-                }
+		for (j = 0; j < count; j++) {
+			if (DoList[j].ID == hptr->HeapID && ::Frame >= DoList[j].Frame && !DoList[j].IsExecuted) {
+				if (::Frame > DoList[j].Frame && DoList[j].Type != 0x1C &&
+					Session.Type != 0 && Session.Type != 5) {
+					EventClass * event = &DoList[j];
+					DebugString("Packet received too late!\n");
+					DebugString("--------- Event data: -------------------\n");
+					DebugString("Type:       %s\n", EventClass::EventNames[event->Type]);
+					DebugString("Frame:      %d\n", event->Frame);
+					DebugString("ID:         %d\n", event->ID);
+					DebugString("MaxAhead=%d\n", Session.MaxAhead);
+					DebugString("Frame=%d\n", ::Frame);
+					DebugString("FrameSendRate=%d\n", Session.FrameSendRate);
+					net->Num_Connections();
+					continue;
+				}
 
-                if (DoList[j].Type == 0x13 || DoList[j].Type == 0x0C || DoList[j].Type == 0x22) {
-                    if (DoList[j].Type == 0x13) {
-                        HouseClass *quithptr = 0;
-                        for (int player = 0; player < house_count; player++) {
-                            quithptr = Houses[player];
-                            if (!quithptr) {
-                                continue;
-                            }
-                            if (quithptr->HeapID == DoList[j].ID) {
-                                quithptr->IsGiverUpper = true;
-                                break;
-                            }
-                        }
-                        if (CountAliveTeams(quithptr) == 1 && Session.Type == 4 && !GameStatisticsPacketSent) {
-                            Session.SawGameCompletion = true;
-                            Register_Game_End_Time();
-                            Send_Statistics_Packet(false);
-                        }
-                        if (Session.Type == 4 && !GameStatisticsPacketSent && PlayerPtr != 0 &&
-                                PlayerPtr == quithptr) {
-                            DebugString("Sending game results because I quit, but didn't see completion");
-                            Send_Statistics_Packet(false);
-                        }
-                    }
-                    if (Debug_Print_Events) {
-                        if (DoList[j].Type == 0x13) {
-                            DebugString("Exit Event: ID:%d (%s),  Event Frame:%d,  My Frame:%d\n",
-                                DoList[j].ID, (char const *)Houses[DoList[j].ID]->IniName, DoList[j].Frame, ::Frame);
-                        }
-                    }
-                    if (DoList[j].ID == PlayerPtr->HeapID) {
-                        int stamp = DoList.Timings[(DoList.Head + j) & 0x3FFF];
-                        DebugTime = timeGetTime() - stamp;
-                        DoList[j].Execute();
-                    } else if (DoList[j].Type == 0x13) {
-                        DebugString("Processing EXIT event on frame %d\n", ::Frame);
-                        if (Session.Type == 1 || Session.Type == 2) {
-                            Destroy_Null_Connection(i, 0);
-                        } else if ((Session.Type == 3 || Session.Type == 4) && net) {
-                            index = net->Connection_Index(i);
-                            if (index != -1) {
-                                for (k = index; k < net->Num_Connections() - 1; k++) {
-                                    their[k] = their[k + 1];
-                                }
-                                Destroy_Connection(i, 0);
-                            }
-                        }
-                        if (Session.Play && DoList[j].Type == 0x13) {
-                            hptr->IsHuman = false;
-                            hptr->IQ = Rule->MaxIQ;
-                            HouseClass::Computer_Paranoid();
-                            hptr->IniName = TStringID<HOUSE_NAME_MAX>("Computer");
-                            wcsncpy(hptr->UIName, StringTable::LoadString("TXT_COMPUTER", 0, "D:\\Ra2\\Queue.CPP", 0x1623), 0x15);
-                            hptr->UIName[20] = 0;
-                            DebugString("Removing a player %s:%d\n", "D:\\Ra2\\Queue.CPP", 0x1625);
-                            Session.NumPlayers--;
-                        }
-                    }
-                } else if (DoList[j].Type == 0x1C) {
-                    if (!skip_crc || *skip_crc == 0) {
-                        check_crc = 1;
-                    } else {
-                        check_crc = 0;
-                    }
-                    if (check_crc && DoList[j].Frame == ::Frame && DoList[j].Data.FrameInfo.Delay < 256) {
-                        index = (DoList[j].Frame - DoList[j].Data.FrameInfo.Delay) & 0xFF;
-                        if (CRC[index] != (unsigned long)DoList[j].Data.FrameInfo.CRC) {
-                            if (ExtraSyncInfo) {
-                                // The CRC log of every sync slot (k is reduced to a slot
-                                // number before each call; the loop count is separate).
-                                k = 0;
-                                for (int n = 256; n; n--) {
-                                    k &= 0xFF;
-                                    Write_Sync_File(k, &DoList[j]);
-                                    k++;
-                                }
-                            } else {
-                                Print_CRCs(&DoList[j]);
-                            }
-                            Session.Suspended++;
-                            WWMessageBox(L" ").Process(StringTable::LoadString("TXT_OUT_OF_SYNC", 0, "D:\\Ra2\\Queue.CPP", 0x1655),
-                                    StringTable::LoadString("TXT_STOP", 0, "D:\\Ra2\\Queue.CPP", 0x1656), 0, 0, 0);
-                            Session.Suspended--;
-                            return 0;
-                        }
-                    }
-                } else {
-                    int stamp = DoList.Timings[(DoList.Head + j) & 0x3FFF];
-                    DebugTime = timeGetTime() - stamp;
-                    if (DoList[j].Type == 4) {
-                        MegaMissionQueue.Add(DoList[j]);
-                    } else {
-                        DoList[j].Execute();
-                    }
-                }
-                DoList[j].IsExecuted = 1;
-            }
-        }
+				if (DoList[j].Type == 0x13 || DoList[j].Type == 0x0C || DoList[j].Type == 0x22) {
+					if (DoList[j].Type == 0x13) {
+						HouseClass * quithptr = 0;
+						for (int player = 0; player < house_count; player++) {
+							quithptr = Houses[player];
+							if (!quithptr) {
+								continue;
+							}
+							if (quithptr->HeapID == DoList[j].ID) {
+								quithptr->IsGiverUpper = true;
+								break;
+							}
+						}
+						if (CountAliveTeams(quithptr) == 1 && Session.Type == 4 && !GameStatisticsPacketSent) {
+							Session.SawGameCompletion = true;
+							Register_Game_End_Time();
+							Send_Statistics_Packet(false);
+						}
+						if (Session.Type == 4 && !GameStatisticsPacketSent && PlayerPtr != 0 &&
+							PlayerPtr == quithptr) {
+							DebugString("Sending game results because I quit, but didn't see completion");
+							Send_Statistics_Packet(false);
+						}
+					}
+					if (Debug_Print_Events) {
+						if (DoList[j].Type == 0x13) {
+							DebugString("Exit Event: ID:%d (%s),  Event Frame:%d,  My Frame:%d\n",
+								DoList[j].ID, (char const *)Houses[DoList[j].ID]->IniName, DoList[j].Frame, ::Frame);
+						}
+					}
+					if (DoList[j].ID == PlayerPtr->HeapID) {
+						int stamp = DoList.Timings[(DoList.Head + j) & 0x3FFF];
+						DebugTime = timeGetTime() - stamp;
+						DoList[j].Execute();
+					} else if (DoList[j].Type == 0x13) {
+						DebugString("Processing EXIT event on frame %d\n", ::Frame);
+						if (Session.Type == 1 || Session.Type == 2) {
+							Destroy_Null_Connection(i, 0);
+						} else if ((Session.Type == 3 || Session.Type == 4) && net) {
+							index = net->Connection_Index(i);
+							if (index != -1) {
+								for (k = index; k < net->Num_Connections() - 1; k++) {
+									their[k] = their[k + 1];
+								}
+								Destroy_Connection(i, 0);
+							}
+						}
+						if (Session.Play && DoList[j].Type == 0x13) {
+							hptr->IsHuman = false;
+							hptr->IQ = Rule->MaxIQ;
+							HouseClass::Computer_Paranoid();
+							hptr->IniName = TStringID<HOUSE_NAME_MAX>("Computer");
+							wcsncpy(hptr->UIName, StringTable::LoadString("TXT_COMPUTER", 0, "D:\\Ra2\\Queue.CPP", 0x1623), 0x15);
+							hptr->UIName[20] = 0;
+							DebugString("Removing a player %s:%d\n", "D:\\Ra2\\Queue.CPP", 0x1625);
+							Session.NumPlayers--;
+						}
+					}
+				} else if (DoList[j].Type == 0x1C) {
+					if (!skip_crc || *skip_crc == 0) {
+						check_crc = 1;
+					} else {
+						check_crc = 0;
+					}
+					if (check_crc && DoList[j].Frame == ::Frame && DoList[j].Data.FrameInfo.Delay < 256) {
+						index = (DoList[j].Frame - DoList[j].Data.FrameInfo.Delay) & 0xFF;
+						if (CRC[index] != (unsigned long)DoList[j].Data.FrameInfo.CRC) {
+							if (ExtraSyncInfo) {
+								// The CRC log of every sync slot (k is reduced to a slot
+								// number before each call; the loop count is separate).
+								k = 0;
+								for (int n = 256; n; n--) {
+									k &= 0xFF;
+									Write_Sync_File(k, &DoList[j]);
+									k++;
+								}
+							} else {
+								Print_CRCs(&DoList[j]);
+							}
+							Session.Suspended++;
+							WWMessageBox(L" ").Process(StringTable::LoadString("TXT_OUT_OF_SYNC", 0, "D:\\Ra2\\Queue.CPP", 0x1655),
+								StringTable::LoadString("TXT_STOP", 0, "D:\\Ra2\\Queue.CPP", 0x1656), 0, 0, 0);
+							Session.Suspended--;
+							return 0;
+						}
+					}
+				} else {
+					int stamp = DoList.Timings[(DoList.Head + j) & 0x3FFF];
+					DebugTime = timeGetTime() - stamp;
+					if (DoList[j].Type == 4) {
+						MegaMissionQueue.Add(DoList[j]);
+					} else {
+						DoList[j].Execute();
+					}
+				}
+				DoList[j].IsExecuted = 1;
+			}
+		}
 
-        int mission = -1;
-        TargetClass target;
-        TargetClass destination;
+		int mission = -1;
+		TargetClass target;
+		TargetClass destination;
         
         
         int start = 0;
-        for (k = 0; k < MegaMissionQueue.Count; k++) {
-            bool differ = false;
-            if (mission != -1) {
-                EventClass &event = MegaMissionQueue[k];
-                if ((char)event.Data.MegaMission.Mission != (char)mission) {
-                    differ = true;
-                }
-                if ((RTTIType)*(TargetClass *)&event.Data.MegaMission.Target != (RTTIType)target || ((TargetClass *)&event.Data.MegaMission.Target)->Value() != target.Value() ||
-                        (RTTIType)*(TargetClass *)&event.Data.MegaMission.Destination != (RTTIType)destination || ((TargetClass *)&event.Data.MegaMission.Destination)->Value() != destination.Value()) {
-                    differ = true;
-                }
-            }
-            mission = (char)MegaMissionQueue[k].Data.MegaMission.Mission;
-            target = *(TargetClass *)&MegaMissionQueue[k].Data.MegaMission.Target;
-            destination = *(TargetClass *)&MegaMissionQueue[k].Data.MegaMission.Destination;
-            if (differ) {
-                if (k - start > 1) {
-                    Spread_Units_Around_Cell(start, k - start);
-                }
-                start = k;
-            } else if (k == MegaMissionQueue.Count - 1 && k - start + 1 > 1) {
-                Spread_Units_Around_Cell(start, k - start + 1);
-            }
-        }
-        while (MegaMissionQueue.Count) {
-            MegaMissionQueue.First().Execute();
-            MegaMissionQueue.Next();
-        }
-    }
-    return 1;
+		for (k = 0; k < MegaMissionQueue.Count; k++) {
+			bool differ = false;
+			if (mission != -1) {
+				EventClass & event = MegaMissionQueue[k];
+				if ((char)event.Data.MegaMission.Mission != (char)mission) {
+					differ = true;
+				}
+				if ((RTTIType) * (TargetClass *)&event.Data.MegaMission.Target != (RTTIType)target || ((TargetClass *)&event.Data.MegaMission.Target)->Value() != target.Value() ||
+					(RTTIType) * (TargetClass *)&event.Data.MegaMission.Destination != (RTTIType)destination || ((TargetClass *)&event.Data.MegaMission.Destination)->Value() != destination.Value()) {
+					differ = true;
+				}
+			}
+			mission = (char)MegaMissionQueue[k].Data.MegaMission.Mission;
+			target = *(TargetClass *)&MegaMissionQueue[k].Data.MegaMission.Target;
+			destination = *(TargetClass *)&MegaMissionQueue[k].Data.MegaMission.Destination;
+			if (differ) {
+				if (k - start > 1) {
+					Spread_Units_Around_Cell(start, k - start);
+				}
+				start = k;
+			} else if (k == MegaMissionQueue.Count - 1 && k - start + 1 > 1) {
+				Spread_Units_Around_Cell(start, k - start + 1);
+			}
+		}
+		while (MegaMissionQueue.Count) {
+			MegaMissionQueue.First().Execute();
+			MegaMissionQueue.Next();
+		}
+	}
+	return 1;
 }
 #endif
 
@@ -3494,10 +3494,10 @@ void __fastcall Update_Event_Destination(int start, int count, TargetClass whom,
 /// <param name="count">The length of the run.</param>
 void __fastcall Spread_Units_Around_Cell(int start, int count) // RA2: 0x00629290
 {
-	if (!((TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination)->Is_Valid() || (RTTIType)*(TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination != RTTI_CELL) {
+	if (!((TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination)->Is_Valid() || (RTTIType) * (TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination != RTTI_CELL) {
 		return;
 	}
-	CellClass *cptr = ((TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination)->As_Cell();
+	CellClass * cptr = ((TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination)->As_Cell();
 	if (cptr == NULL || cptr == &BlubCell) {
 		return;
 	}
@@ -3777,652 +3777,652 @@ void Add_CRC(unsigned int *crc, unsigned int val)
 
 inline char const * Sync_Target_Name(AbstractClass * target, int & id)
 {
-    bool is_object;
-    char const * name;
-    id = 0;
-    name = "None";
-    if (target) is_object = (target->AbstractFlags & 1) != 0;
-    if (target) {
-        if (is_object) id = target->Fetch_Heap_ID();
-        else if (target->RTTI == RTTI_CELL) id = ((CellClass *)target)->CellID.Y << 16 | ((CellClass *)target)->CellID.X;
-        name = Name_From_RTTI(target->RTTI);
-    }
-    return name;
+	bool is_object;
+	char const * name;
+	id = 0;
+	name = "None";
+	if (target) is_object = (target->AbstractFlags & 1) != 0;
+	if (target) {
+		if (is_object) id = target->Fetch_Heap_ID();
+		else if (target->RTTI == RTTI_CELL) id = ((CellClass *)target)->CellID.Y << 16 | ((CellClass *)target)->CellID.X;
+		name = Name_From_RTTI(target->RTTI);
+	}
+	return name;
 }
 
 #ifdef RA2_NON_MATCHING // not exact: 4 bytes differ (adopted text)
-void __fastcall Print_CRCs(EventClass *event)
+void __fastcall Print_CRCs(EventClass * event)
 {
-    char filename[0x200];
-    char time[0x80];
-    char builder[0x80];
-    char machine[0x80];
-    int family;
-    bool has_mmx;
-    int i, j;
-    int house;
+	char filename[0x200];
+	char time[0x80];
+	char builder[0x80];
+	char machine[0x80];
+	int family;
+	bool has_mmx;
+	int i, j;
+	int house;
 
-    sprintf(filename, "SYNC%01d.TXT", PlayerPtr->HeapID);
-    DebugString("Writing sync data to file %s\n", filename);
-    MonoClass *mono = MonoClass::Get_Page(4);
-    mono->Clear();
-    mono->Set_Cursor(0, 0);
-    FILE *file = fopen(filename, "wt");
-    if (!file) {
-        DebugString("Error - failed to open sync file for writing. Error code %d - %s\n", GetLastError(), file);
-        return;
-    }
+	sprintf(filename, "SYNC%01d.TXT", PlayerPtr->HeapID);
+	DebugString("Writing sync data to file %s\n", filename);
+	MonoClass * mono = MonoClass::Get_Page(4);
+	mono->Clear();
+	mono->Set_Cursor(0, 0);
+	FILE * file = fopen(filename, "wt");
+	if (!file) {
+		DebugString("Error - failed to open sync file for writing. Error code %d - %s\n", GetLastError(), file);
+		return;
+	}
 
-    fprintf(file, "RA2 Sync\n");
-    fprintf(file, "\nVersion %s\n", Version_Name());
-    fprintf(file, "Internal Version %s\n", VerNum.Version_Name());
-    time[0] = 0;
-    Build_Date_String(time, sizeof(time));
-    fprintf(file, "Release Build: %s by %s - %s\r\n", Build_Number_String(machine, sizeof(machine)), Build_By_String(builder, sizeof(builder)), time);
-    family = 5;
-    has_mmx = 0;
-    Get_CPU_Type(family, has_mmx, 0, 0);
-    fprintf(file, "CPU %s, MMX %s, Vendor: %s\r\n", Get_CPU_Type_Name(), has_mmx ? "Yes" : "No", &VendorID);
-    fprintf(file, "Frames: %d\n", ::Frame);
-    fprintf(file, "Average FPS: %d\n", SecondsPassed ? TotalFrames / SecondsPassed : 0);
-    fprintf(file, "Max MaxAhead: %d\n", Session.MaxMaxAhead);
-    fprintf(file, "Latency setting: %d\n", Session.LatencyFudge);
-    fprintf(file, "Game speed setting: %d\n", Options.GameSpeed);
-    fprintf(file, "FrameSendRate: %d\n", Session.FrameSendRate);
+	fprintf(file, "RA2 Sync\n");
+	fprintf(file, "\nVersion %s\n", Version_Name());
+	fprintf(file, "Internal Version %s\n", VerNum.Version_Name());
+	time[0] = 0;
+	Build_Date_String(time, sizeof(time));
+	fprintf(file, "Release Build: %s by %s - %s\r\n", Build_Number_String(machine, sizeof(machine)), Build_By_String(builder, sizeof(builder)), time);
+	family = 5;
+	has_mmx = 0;
+	Get_CPU_Type(family, has_mmx, 0, 0);
+	fprintf(file, "CPU %s, MMX %s, Vendor: %s\r\n", Get_CPU_Type_Name(), has_mmx ? "Yes" : "No", &VendorID);
+	fprintf(file, "Frames: %d\n", ::Frame);
+	fprintf(file, "Average FPS: %d\n", SecondsPassed ? TotalFrames / SecondsPassed : 0);
+	fprintf(file, "Max MaxAhead: %d\n", Session.MaxMaxAhead);
+	fprintf(file, "Latency setting: %d\n", Session.LatencyFudge);
+	fprintf(file, "Game speed setting: %d\n", Options.GameSpeed);
+	fprintf(file, "FrameSendRate: %d\n", Session.FrameSendRate);
 
-    if (PacketTransport) {
-        for (i = 0; i < PacketTransport->Get_Num_Local_Addresses(); i++) {
-            unsigned int *address = (unsigned int *)PacketTransport->Get_Local_Address(i);
-            if (address) {
-                unsigned int ip = *address;
-                fprintf(file, "Local address: %d.%d.%d.%d\n", ip & 255, (ip >> 8) & 255, (ip >> 16) & 255, ip >> 24);
-            }
-        }
-    }
+	if (PacketTransport) {
+		for (i = 0; i < PacketTransport->Get_Num_Local_Addresses(); i++) {
+			unsigned int * address = (unsigned int *)PacketTransport->Get_Local_Address(i);
+			if (address) {
+				unsigned int ip = *address;
+				fprintf(file, "Local address: %d.%d.%d.%d\n", ip & 255, (ip >> 8) & 255, (ip >> 16) & 255, ip >> 24);
+			}
+		}
+	}
 
-    for (i = 0; i < 8; i++) {
-        MPStatsType &statistics = Session.ConnectionStats[i];
-        if (statistics.Name[0]) {
-            NetNumType net;
-            NetNodeType node;
-            statistics.Address.Get_Address(net, node);
-            fprintf(file, "\nName: %s\n", statistics.Name);
-            fprintf(file, "Address: %d.%d.%d.%d\n", node[0], node[1], node[2], node[3]);
-            fprintf(file, "Max avg round trip: %d\n", statistics.MaxAvgRoundTrip);
-            fprintf(file, "Max round trip: %d\n", statistics.MaxRoundTrip);
-            fprintf(file, "Resends: %d\n", statistics.Resends);
-            fprintf(file, "Frame sync stalls: %d\n", statistics.FrameSyncStalls);
-            fprintf(file, "Command cound stalls: %d\n", statistics.CommandCountStalls);
-            fprintf(file, "Lost: %d\n", statistics.Lost);
-            fprintf(file, "Percent lost: %d\n", statistics.PercentLost);
-        }
-    }
+	for (i = 0; i < 8; i++) {
+		MPStatsType & statistics = Session.ConnectionStats[i];
+		if (statistics.Name[0]) {
+			NetNumType net;
+			NetNodeType node;
+			statistics.Address.Get_Address(net, node);
+			fprintf(file, "\nName: %s\n", statistics.Name);
+			fprintf(file, "Address: %d.%d.%d.%d\n", node[0], node[1], node[2], node[3]);
+			fprintf(file, "Max avg round trip: %d\n", statistics.MaxAvgRoundTrip);
+			fprintf(file, "Max round trip: %d\n", statistics.MaxRoundTrip);
+			fprintf(file, "Resends: %d\n", statistics.Resends);
+			fprintf(file, "Frame sync stalls: %d\n", statistics.FrameSyncStalls);
+			fprintf(file, "Command cound stalls: %d\n", statistics.CommandCountStalls);
+			fprintf(file, "Lost: %d\n", statistics.Lost);
+			fprintf(file, "Percent lost: %d\n", statistics.PercentLost);
+		}
+	}
 
-    for (i = 0; i < 256; i++) {
-        fprintf(file, "CRC[%d]=%x\n", i, CRC[i]);
-    }
+	for (i = 0; i < 256; i++) {
+		fprintf(file, "CRC[%d]=%x\n", i, CRC[i]);
+	}
 
-    for (house = 0; house < Houses.Count(); house++) {
-        GameCRC = 0;
-        HouseClass *housep = Houses[house];
-        fprintf(file, "%s: IsHuman:%d  Color:%s  ID:%d  HouseType:%s\n", (char const *)housep->IniName, housep->IsHuman,
-            ColorSchemes[housep->Class->Scheme]->Name, housep->HeapID, (char const *)HouseTypes[housep->Class->HeapID]->Name());
-        mono->Printf("House %s:%x\n", (char const *)housep->Class->IniName, GameCRC);
-    }
+	for (house = 0; house < Houses.Count(); house++) {
+		GameCRC = 0;
+		HouseClass * housep = Houses[house];
+		fprintf(file, "%s: IsHuman:%d  Color:%s  ID:%d  HouseType:%s\n", (char const *)housep->IniName, housep->IsHuman,
+			ColorSchemes[housep->Class->Scheme]->Name, housep->HeapID, (char const *)HouseTypes[housep->Class->HeapID]->Name());
+		mono->Printf("House %s:%x\n", (char const *)housep->Class->IniName, GameCRC);
+	}
 
-    for (house = 0; house < Houses.Count(); house++) {
-        HouseClass *housep = Houses[house];
-        GameCRC = 0;
-        fprintf(file, "-------------------- %s Infantry -------------------\n", (char const *)housep->Class->IniName);
-        for (i = 0; i < Infantry.Count(); i++) {
-            InfantryClass *infp = Infantry[i];
-            if (infp->House == housep) {
-                int target_id, navcom_id;
-                char const *target_name;
-                char const *navcom_name;
-                unsigned long val = infp->PositionCoord.As_Int() + (int)infp->PrimaryFacing.Current().As_Dir256();
-                Add_CRC(&GameCRC, val);
-                target_name = Sync_Target_Name(infp->TarCom, target_id);
-                navcom_name = Sync_Target_Name(infp->NavCom, navcom_id);
-                fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%s(%d) Speed:%d NavCom:%s(%d)\n",
-                    infp->PositionCoord.As_Int(), (int)infp->PrimaryFacing.Current().As_Dir256(), infp->Get_Mission(),
-                    infp->Class->HeapID, (char const *)infp->Class->IniName, target_name, target_id, int(infp->Speed * 256.0),
-                    navcom_name, navcom_id);
-            }
-        }
-        mono->Printf("%s Infantry:%x\n", (char const *)housep->Class->IniName, GameCRC);
-    }
+	for (house = 0; house < Houses.Count(); house++) {
+		HouseClass * housep = Houses[house];
+		GameCRC = 0;
+		fprintf(file, "-------------------- %s Infantry -------------------\n", (char const *)housep->Class->IniName);
+		for (i = 0; i < Infantry.Count(); i++) {
+			InfantryClass * infp = Infantry[i];
+			if (infp->House == housep) {
+				int target_id, navcom_id;
+				char const * target_name;
+				char const * navcom_name;
+				unsigned long val = infp->PositionCoord.As_Int() + (int)infp->PrimaryFacing.Current().As_Dir256();
+				Add_CRC(&GameCRC, val);
+				target_name = Sync_Target_Name(infp->TarCom, target_id);
+				navcom_name = Sync_Target_Name(infp->NavCom, navcom_id);
+				fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%s(%d) Speed:%d NavCom:%s(%d)\n",
+					infp->PositionCoord.As_Int(), (int)infp->PrimaryFacing.Current().As_Dir256(), infp->Get_Mission(),
+					infp->Class->HeapID, (char const *)infp->Class->IniName, target_name, target_id, int(infp->Speed * 256.0),
+					navcom_name, navcom_id);
+			}
+		}
+		mono->Printf("%s Infantry:%x\n", (char const *)housep->Class->IniName, GameCRC);
+	}
 
-    for (house = 0; house < Houses.Count(); house++) {
-        HouseClass *housep = Houses[house];
-        GameCRC = 0;
-        fprintf(file, "-------------------- %s Units -------------------\n", housep->Class->Name());
-        for (i = 0; i < Units.Count(); i++) {
-            UnitClass *unitp = Units[i];
-            if (unitp->House == housep) {
-                int target_id, navcom_id;
-                char const *target_name;
-                char const *navcom_name;
-                unsigned long val = unitp->PositionCoord.As_Int() + (int)unitp->PrimaryFacing.Current().As_Dir256()
+	for (house = 0; house < Houses.Count(); house++) {
+		HouseClass * housep = Houses[house];
+		GameCRC = 0;
+		fprintf(file, "-------------------- %s Units -------------------\n", housep->Class->Name());
+		for (i = 0; i < Units.Count(); i++) {
+			UnitClass * unitp = Units[i];
+			if (unitp->House == housep) {
+				int target_id, navcom_id;
+				char const * target_name;
+				char const * navcom_name;
+				unsigned long val = unitp->PositionCoord.As_Int() + (int)unitp->PrimaryFacing.Current().As_Dir256()
                     + (int)unitp->SecondaryFacing.Current().As_Dir256();
-                Add_CRC(&GameCRC, val);
-                target_name = Sync_Target_Name(unitp->TarCom, target_id);
-                navcom_name = Sync_Target_Name(unitp->NavCom, navcom_id);
-                fprintf(file, "COORD:%x   Facing:%d   Facing2:%d   Mission:%d   Type:%d(%s)   Tgt:%s(%d)  NavCom:%s(%d)   TrkNum:%d TrkInd:%d SpdAc:%d\n",
-                    unitp->PositionCoord.As_Int(), (int)unitp->PrimaryFacing.Current().As_Dir256(), (int)unitp->SecondaryFacing.Current().As_Dir256(),
-                    unitp->Get_Mission(), unitp->Class->HeapID, unitp->Class->Name(), target_name, target_id,
-                    navcom_name, navcom_id, unitp->Locomotion->Get_Track_Number(),
-                    unitp->Locomotion->Get_Track_Index(), unitp->Locomotion->Get_Speed_Accum());
-            }
+				Add_CRC(&GameCRC, val);
+				target_name = Sync_Target_Name(unitp->TarCom, target_id);
+				navcom_name = Sync_Target_Name(unitp->NavCom, navcom_id);
+				fprintf(file, "COORD:%x   Facing:%d   Facing2:%d   Mission:%d   Type:%d(%s)   Tgt:%s(%d)  NavCom:%s(%d)   TrkNum:%d TrkInd:%d SpdAc:%d\n",
+					unitp->PositionCoord.As_Int(), (int)unitp->PrimaryFacing.Current().As_Dir256(), (int)unitp->SecondaryFacing.Current().As_Dir256(),
+					unitp->Get_Mission(), unitp->Class->HeapID, unitp->Class->Name(), target_name, target_id,
+					navcom_name, navcom_id, unitp->Locomotion->Get_Track_Number(),
+					unitp->Locomotion->Get_Track_Index(), unitp->Locomotion->Get_Speed_Accum());
+			}
+		}
+		mono->Printf("%s Units:%x\n", housep->Class->Name(), GameCRC);
+	}
+
+	for (house = 0; house < Houses.Count(); house++) {
+		HouseClass * housep = Houses[house];
+		GameCRC = 0;
+		fprintf(file, "-------------------- %s Buildings -------------------\n", (char const *)housep->Class->IniName);
+		for (i = 0; i < Buildings.Count(); i++) {
+			BuildingClass * bldgp = Buildings[i];
+			if (bldgp->House == housep) {
+				unsigned long val = bldgp->PositionCoord.As_Int() + (int)bldgp->PrimaryFacing.Current().As_Dir256();
+				Add_CRC(&GameCRC, val);
+				fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%x\n",
+					bldgp->PositionCoord.As_Int(), (int)bldgp->PrimaryFacing.Current().As_Dir256(), bldgp->Get_Mission(),
+					bldgp->Class->HeapID, (char const *)bldgp->Class->IniName, TargetClass(bldgp).Encode());
+			}
+		}
+		mono->Printf("%s Buildings:%x\n", (char const *)housep->Class->IniName, GameCRC);
+	}
+
+	for (house = 0; house < Houses.Count(); house++) {
+		HouseClass * housep = Houses[house];
+		GameCRC = 0;
+		fprintf(file, "-------------------- %s Aircraft -------------------\n", (char const *)housep->Class->IniName);
+		for (i = 0; i < Aircraft.Count(); i++) {
+			AircraftClass * aircraftp = Aircraft[i];
+			if (aircraftp->House == housep) {
+				unsigned long val = aircraftp->PositionCoord.As_Int() + (int)aircraftp->PrimaryFacing.Current().As_Dir256();
+				Add_CRC(&GameCRC, val);
+				fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%x\n",
+					aircraftp->PositionCoord.As_Int(), (int)aircraftp->PrimaryFacing.Current().As_Dir256(), aircraftp->Get_Mission(),
+					aircraftp->Class->HeapID, (char const *)aircraftp->Class->IniName, TargetClass(aircraftp).Encode());
+			}
+		}
+		mono->Printf("%s Buildings:%x\n", (char const *)housep->Class->IniName, GameCRC);
+	}
+
+	GameCRC = 0;
+	for (i = 0; i < 5; i++) {
+		fprintf(file, ">>>> MAP LAYER %d <<<<\n", i);
+		LayerClass & layer = Map.Layer[i];
+		for (j = 0; j < layer.Count(); j++) {
+			ObjectClass * objp = layer[j];
+			if (objp->RTTI == 4 && objp->Fetch_ID() == -2) continue;
+			unsigned long val = objp->PositionCoord.As_Int() + objp->RTTI;
+			Add_CRC(&GameCRC, val);
+			fprintf(file, "Object %d: %x ", j, objp->PositionCoord.As_Int());
+			if (objp->RTTI == 0x2B || objp->RTTI == 0x13) {
+				fprintf(file, "%s\t(Type:%d) ", Name_From_RTTI((RTTIType)objp->RTTI), 0);
+			} else {
+				fprintf(file, "%s\t(Type:%d(%s)) ", Name_From_RTTI((RTTIType)objp->RTTI),
+					objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+			}
+			HouseClass * owner = objp->Owner_HouseClass();
+			if (owner) {
+				fprintf(file, "Owner: %s\n", (char const *)owner->Class->IniName);
+			} else {
+				fprintf(file, "Owner: NONE\n");
+			}
+
         }
-        mono->Printf("%s Units:%x\n", housep->Class->Name(), GameCRC);
-    }
+	}
+	mono->Printf("Map Layers:%x  \n", GameCRC);
 
-    for (house = 0; house < Houses.Count(); house++) {
-        HouseClass *housep = Houses[house];
-        GameCRC = 0;
-        fprintf(file, "-------------------- %s Buildings -------------------\n", (char const *)housep->Class->IniName);
-        for (i = 0; i < Buildings.Count(); i++) {
-            BuildingClass *bldgp = Buildings[i];
-            if (bldgp->House == housep) {
-                unsigned long val = bldgp->PositionCoord.As_Int() + (int)bldgp->PrimaryFacing.Current().As_Dir256();
-                Add_CRC(&GameCRC, val);
-                fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%x\n",
-                    bldgp->PositionCoord.As_Int(), (int)bldgp->PrimaryFacing.Current().As_Dir256(), bldgp->Get_Mission(),
-                    bldgp->Class->HeapID, (char const *)bldgp->Class->IniName, TargetClass(bldgp).Encode());
-            }
-        }
-        mono->Printf("%s Buildings:%x\n", (char const *)housep->Class->IniName, GameCRC);
-    }
-
-    for (house = 0; house < Houses.Count(); house++) {
-        HouseClass *housep = Houses[house];
-        GameCRC = 0;
-        fprintf(file, "-------------------- %s Aircraft -------------------\n", (char const *)housep->Class->IniName);
-        for (i = 0; i < Aircraft.Count(); i++) {
-            AircraftClass *aircraftp = Aircraft[i];
-            if (aircraftp->House == housep) {
-                unsigned long val = aircraftp->PositionCoord.As_Int() + (int)aircraftp->PrimaryFacing.Current().As_Dir256();
-                Add_CRC(&GameCRC, val);
-                fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%x\n",
-                    aircraftp->PositionCoord.As_Int(), (int)aircraftp->PrimaryFacing.Current().As_Dir256(), aircraftp->Get_Mission(),
-                    aircraftp->Class->HeapID, (char const *)aircraftp->Class->IniName, TargetClass(aircraftp).Encode());
-            }
-        }
-        mono->Printf("%s Buildings:%x\n", (char const *)housep->Class->IniName, GameCRC);
-    }
-
-    GameCRC = 0;
-    for (i = 0; i < 5; i++) {
-        fprintf(file, ">>>> MAP LAYER %d <<<<\n", i);
-        LayerClass &layer = Map.Layer[i];
-        for (j = 0; j < layer.Count(); j++) {
-            ObjectClass *objp = layer[j];
-            if (objp->RTTI == 4 && objp->Fetch_ID() == -2) continue;
-            unsigned long val = objp->PositionCoord.As_Int() + objp->RTTI;
-            Add_CRC(&GameCRC, val);
-            fprintf(file, "Object %d: %x ", j, objp->PositionCoord.As_Int());
-            if (objp->RTTI == 0x2B || objp->RTTI == 0x13) {
-                fprintf(file, "%s\t(Type:%d) ", Name_From_RTTI((RTTIType)objp->RTTI), 0);
-            } else {
-                fprintf(file, "%s\t(Type:%d(%s)) ", Name_From_RTTI((RTTIType)objp->RTTI),
-                    objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-            }
-            HouseClass *owner = objp->Owner_HouseClass();
-            if (owner) {
-                fprintf(file, "Owner: %s\n", (char const *)owner->Class->IniName);
-            } else {
-                fprintf(file, "Owner: NONE\n");
-            }
-
-        }
-    }
-    mono->Printf("Map Layers:%x  \n", GameCRC);
-
-    GameCRC = 0;
-    fprintf(file, ">>>> LOGIC LAYER <<<<\n");
-    for (i = 0; i < Logic.Count(); i++) {
-        ObjectClass *objp = Logic[i];
-        if (objp->RTTI == 4 && objp->Fetch_ID() == -2) continue;
-        unsigned long val = objp->PositionCoord.As_Int() + objp->RTTI;
-            Add_CRC(&GameCRC, val);
-        fprintf(file, "Object %d: %x ", i, objp->PositionCoord.As_Int());
-        if (objp->RTTI == 2) {
-            fprintf(file, "Aircraft  (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 4) {
-            fprintf(file, "Anim      (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 6) {
-            fprintf(file, "Building  (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 8) {
-            fprintf(file, "Bullet    (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 15) {
-            fprintf(file, "Infantry  (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 20) {
-            fprintf(file, "Overlay   (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 29) {
-            fprintf(file, "Smudge    (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 36) {
-            fprintf(file, "Terrain   (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        } else if (objp->RTTI == 1) {
-            fprintf(file, "Unit      (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
-        }
-        HouseClass *owner = objp->Owner_HouseClass();
-        if (owner) {
-            fprintf(file, "Owner: %s\n", (char const *)owner->Class->IniName);
-        } else {
-            fprintf(file, "Owner: NONE\n");
-        }
+	GameCRC = 0;
+	fprintf(file, ">>>> LOGIC LAYER <<<<\n");
+	for (i = 0; i < Logic.Count(); i++) {
+		ObjectClass * objp = Logic[i];
+		if (objp->RTTI == 4 && objp->Fetch_ID() == -2) continue;
+		unsigned long val = objp->PositionCoord.As_Int() + objp->RTTI;
+		Add_CRC(&GameCRC, val);
+		fprintf(file, "Object %d: %x ", i, objp->PositionCoord.As_Int());
+		if (objp->RTTI == 2) {
+			fprintf(file, "Aircraft  (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 4) {
+			fprintf(file, "Anim      (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 6) {
+			fprintf(file, "Building  (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 8) {
+			fprintf(file, "Bullet    (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 15) {
+			fprintf(file, "Infantry  (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 20) {
+			fprintf(file, "Overlay   (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 29) {
+			fprintf(file, "Smudge    (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 36) {
+			fprintf(file, "Terrain   (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		} else if (objp->RTTI == 1) {
+			fprintf(file, "Unit      (Type:%d(%s)) ", objp->Class_Of()->Fetch_Heap_ID(), (char const *)objp->Class_Of()->IniName);
+		}
+		HouseClass * owner = objp->Owner_HouseClass();
+		if (owner) {
+			fprintf(file, "Owner: %s\n", (char const *)owner->Class->IniName);
+		} else {
+			fprintf(file, "Owner: NONE\n");
+		}
 
     }
-    mono->Printf("Logic:%x  \n", GameCRC);
+	mono->Printf("Logic:%x  \n", GameCRC);
 
-    int random = Scen->RandomNumber();
-    mono->Printf("Random Number:%x  \n", random);
-    fprintf(file, "\nRandom Number:%d\n", random);
-    mono->Printf("My Frame:%d  \n", ::Frame);
-    fprintf(file, "My Frame:%d\n", ::Frame);
+	int random = Scen->RandomNumber();
+	mono->Printf("Random Number:%x  \n", random);
+	fprintf(file, "\nRandom Number:%d\n", random);
+	mono->Printf("My Frame:%d  \n", ::Frame);
+	fprintf(file, "My Frame:%d\n", ::Frame);
 
-    if (event) {
-        fprintf(file, "Offending event:\n");
-        fprintf(file, "Type:         %d\n", event->Type);
-        fprintf(file, "Frame:        %d\n", event->Frame);
-        fprintf(file, "ID:           %x\n", (char)event->ID);
-        fprintf(file, "CRC:          %x\n", event->Data.FrameInfo.CRC);
-        fprintf(file, "CommandCount: %d\n", (unsigned short)event->Data.FrameInfo.CommandCount);
-        fprintf(file, "Delay:        %d\n", event->Data.FrameInfo.Delay);
-    }
+	if (event) {
+		fprintf(file, "Offending event:\n");
+		fprintf(file, "Type:         %d\n", event->Type);
+		fprintf(file, "Frame:        %d\n", event->Frame);
+		fprintf(file, "ID:           %x\n", (char)event->ID);
+		fprintf(file, "CRC:          %x\n", event->Data.FrameInfo.CRC);
+		fprintf(file, "CommandCount: %d\n", (unsigned short)event->Data.FrameInfo.CommandCount);
+		fprintf(file, "Delay:        %d\n", event->Data.FrameInfo.Delay);
+	}
 
-    CRCEngine *crc = new CRCEngine;
-    fprintf(file, "\n\n*************** House Type CRCs**************\n\n");
-    fprintf(file, "Index     CRC\n");
-    fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-    for (i = 0; i < HouseTypes.Count(); i++) {
-        HouseTypes[i]->Compute_CRC(*crc);
-        fprintf(file, "%05d      %08x\n", i, *crc);
-    }
-    fprintf(file, "\n\n*************** House CRCs*******************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Houses.Count(); i++) {
-Houses[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	CRCEngine * crc = new CRCEngine;
+	fprintf(file, "\n\n*************** House Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	for (i = 0; i < HouseTypes.Count(); i++) {
+		HouseTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
+	}
+	fprintf(file, "\n\n*************** House CRCs*******************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Houses.Count(); i++) {
+		Houses[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Unit Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < UnitTypes.Count(); i++) {
-UnitTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Unit Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < UnitTypes.Count(); i++) {
+		UnitTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Unit CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Units.Count(); i++) {
-Units[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Unit CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Units.Count(); i++) {
+		Units[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Infantry Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < InfantryTypes.Count(); i++) {
-InfantryTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Infantry Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < InfantryTypes.Count(); i++) {
+		InfantryTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Infantry CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Infantry.Count(); i++) {
-Infantry[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Infantry CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Infantry.Count(); i++) {
+		Infantry[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** BuildingType CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < BuildingTypes.Count(); i++) {
-BuildingTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** BuildingType CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < BuildingTypes.Count(); i++) {
+		BuildingTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Building CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Buildings.Count(); i++) {
-Buildings[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Building CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Buildings.Count(); i++) {
+		Buildings[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Aircraft Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < AircraftTypes.Count(); i++) {
-AircraftTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Aircraft Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < AircraftTypes.Count(); i++) {
+		AircraftTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Aircraft CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Aircraft.Count(); i++) {
-Aircraft[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Aircraft CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Aircraft.Count(); i++) {
+		Aircraft[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Anim CRCs**************\n\n");
-    fprintf(file, "Index     CRC\n");
-    fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-    delete crc;
-    crc = new CRCEngine;
-    for (i = 0; i < Anims.Count(); i++) {
-        AnimClass *animp = Anims[i];
-        if (animp->Fetch_ID() != -2) {
-            animp->Compute_CRC(*crc);
-            fprintf(file, "%05d      %08x\n", i, *crc);
-        }
-    }
-    fprintf(file, "\n\n*************** Anim Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < AnimTypes.Count(); i++) {
-AnimTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Anim CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Anims.Count(); i++) {
+		AnimClass * animp = Anims[i];
+		if (animp->Fetch_ID() != -2) {
+			animp->Compute_CRC(*crc);
+			fprintf(file, "%05d      %08x\n", i, *crc);
+		}
+	}
+	fprintf(file, "\n\n*************** Anim Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < AnimTypes.Count(); i++) {
+		AnimTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Task Force CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < TaskForces.Count(); i++) {
-TaskForces[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Task Force CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < TaskForces.Count(); i++) {
+		TaskForces[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Team Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < TeamTypes.Count(); i++) {
-TeamTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Team Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < TeamTypes.Count(); i++) {
+		TeamTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Team CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Teams.Count(); i++) {
-Teams[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Team CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Teams.Count(); i++) {
+		Teams[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Script Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < ScriptTypes.Count(); i++) {
-ScriptTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Script Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < ScriptTypes.Count(); i++) {
+		ScriptTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Script CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Scripts.Count(); i++) {
-Scripts[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Script CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Scripts.Count(); i++) {
+		Scripts[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Tag Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < TagTypes.Count(); i++) {
-TagTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Tag Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < TagTypes.Count(); i++) {
+		TagTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Tag CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Tags.Count(); i++) {
-Tags[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Tag CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Tags.Count(); i++) {
+		Tags[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Trigger Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < TriggerTypes.Count(); i++) {
-TriggerTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Trigger Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < TriggerTypes.Count(); i++) {
+		TriggerTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Trigger CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Triggers.Count(); i++) {
-Triggers[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Trigger CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Triggers.Count(); i++) {
+		Triggers[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Action CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Actions.Count(); i++) {
-Actions[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Action CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Actions.Count(); i++) {
+		Actions[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Event CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Events.Count(); i++) {
-Events[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Event CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Events.Count(); i++) {
+		Events[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Factory CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Factories.Count(); i++) {
-Factories[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Factory CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Factories.Count(); i++) {
+		Factories[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Voxel Anim Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < VoxelAnimTypes.Count(); i++) {
-VoxelAnimTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Voxel Anim Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < VoxelAnimTypes.Count(); i++) {
+		VoxelAnimTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Voxel Anim CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < VoxelAnims.Count(); i++) {
-VoxelAnims[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Voxel Anim CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < VoxelAnims.Count(); i++) {
+		VoxelAnims[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Warhead CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Warheads.Count(); i++) {
-Warheads[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Warhead CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Warheads.Count(); i++) {
+		Warheads[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Weapon CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Weapons.Count(); i++) {
-Weapons[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Weapon CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Weapons.Count(); i++) {
+		Weapons[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Particle Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < ParticleTypes.Count(); i++) {
-ParticleTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Particle Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < ParticleTypes.Count(); i++) {
+		ParticleTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Particle CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Particles.Count(); i++) {
-Particles[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Particle CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Particles.Count(); i++) {
+		Particles[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Particle System CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < ParticleSystems.Count(); i++) {
-ParticleSystems[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Particle System CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < ParticleSystems.Count(); i++) {
+		ParticleSystems[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Particle System Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < ParticleSystemTypes.Count(); i++) {
-ParticleSystemTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Particle System Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < ParticleSystemTypes.Count(); i++) {
+		ParticleSystemTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Bullet Type's**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < BulletTypes.Count(); i++) {
-BulletTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Bullet Type's**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < BulletTypes.Count(); i++) {
+		BulletTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Bullet CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Bullets.Count(); i++) {
-Bullets[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Bullet CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Bullets.Count(); i++) {
+		Bullets[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Waypoint Path CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < WaypointPaths.Count(); i++) {
-WaypointPaths[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Waypoint Path CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < WaypointPaths.Count(); i++) {
+		WaypointPaths[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Smudge Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < SmudgeTypes.Count(); i++) {
-SmudgeTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Smudge Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < SmudgeTypes.Count(); i++) {
+		SmudgeTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Overlay Type CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < OverlayTypes.Count(); i++) {
-OverlayTypes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Overlay Type CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < OverlayTypes.Count(); i++) {
+		OverlayTypes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Light Source CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < LightSources.Count(); i++) {
-LightSources[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Light Source CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < LightSources.Count(); i++) {
+		LightSources[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Building Light CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < BuildingLights.Count(); i++) {
-BuildingLights[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Building Light CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < BuildingLights.Count(); i++) {
+		BuildingLights[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Tube CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Tubes.Count(); i++) {
-Tubes[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Tube CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Tubes.Count(); i++) {
+		Tubes[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Sides CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Sides.Count(); i++) {
-Sides[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Sides CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Sides.Count(); i++) {
+		Sides[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Tiberium CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < Tiberiums.Count(); i++) {
-Tiberiums[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Tiberium CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < Tiberiums.Count(); i++) {
+		Tiberiums[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    fprintf(file, "\n\n*************** Em Pulse CRCs**************\n\n");
-fprintf(file, "Index     CRC\n");
-fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-delete crc;
-crc = new CRCEngine;
-for (i = 0; i < EMPulseClass::EMPulses.Count(); i++) {
-EMPulseClass::EMPulses[i]->Compute_CRC(*crc);
-fprintf(file, "%05d      %08x\n", i, *crc);
+	fprintf(file, "\n\n*************** Em Pulse CRCs**************\n\n");
+	fprintf(file, "Index     CRC\n");
+	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+	delete crc;
+	crc = new CRCEngine;
+	for (i = 0; i < EMPulseClass::EMPulses.Count(); i++) {
+		EMPulseClass::EMPulses[i]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", i, *crc);
 }
-    delete crc;
-    fclose(file);
+	delete crc;
+	fclose(file);
 }	/* end of Print_CRCs */
 #endif
 
@@ -6908,12 +6908,12 @@ SyncState::SyncState(void)
 SyncState::~SyncState(void)
 {
 	if (Buffer != NULL) {
-		delete [] Buffer;
+		delete[] Buffer;
 }
 	}
 
 
-void __fastcall Stamp_Their_Timing(int index)
+	void __fastcall Stamp_Their_Timing(int index)
 {
-    TheirFrameSync[index].heard = timeGetTime();
+		TheirFrameSync[index].heard = timeGetTime();
 }

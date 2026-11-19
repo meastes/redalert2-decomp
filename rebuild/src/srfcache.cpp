@@ -420,7 +420,7 @@ Surface * SurfaceCacheClass::GetSurface(char const * name, void * palette)
 /// <summary>
 /// Drops the named surface from the cache and deletes it.
 /// </summary>
-void SurfaceCacheClass::Remove(char const *name)
+void SurfaceCacheClass::Remove(char const * name)
 {
 	Wstring key(name);
 	SurfaceCacheEntry entry;

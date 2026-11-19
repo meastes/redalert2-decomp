@@ -96,9 +96,9 @@ OptionsClass TempOptions;
 /*
 **	RA2: the labels the options sliders show (0x007DFD80, 0x007DFD8C, 0x007DFD98) and the list positions the dialogs remember.
 */
-static char const * DetailLabels[3] = {"TXT_LOW", "TXT_MEDIUM", "TXT_HIGH"};
-static char const * DifficultyLabels[3] = {"TXT_EASY", "TXT_NORMAL", "TXT_HARD"};
-static char const * ScrollLabels[7] = {"TXT_SLOWEST", "TXT_SLOWER", "TXT_SLOW", "TXT_MEDIUM", "TXT_FAST", "TXT_FASTER", "TXT_FASTEST"};
+static char const * DetailLabels[3] = { "TXT_LOW", "TXT_MEDIUM", "TXT_HIGH" };
+static char const * DifficultyLabels[3] = { "TXT_EASY", "TXT_NORMAL", "TXT_HARD" };
+static char const * ScrollLabels[7] = { "TXT_SLOWEST", "TXT_SLOWER", "TXT_SLOW", "TXT_MEDIUM", "TXT_FAST", "TXT_FASTER", "TXT_FASTEST" };
 static int InitialResolution = -1;
 static bool OptionsReady;
 static int CurrentNetCard = -1;
@@ -602,7 +602,7 @@ BOOL CALLBACK IPX_Options_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 					strncpy(saved_destination, destination, 32);
 					if (strlen(destination)) {
 						char * token = strtok(destination, ".");
-						int network[4] = {-1, -1, -1, -1};
+						int network[4] = { -1, -1, -1, -1 };
 						if (token) {
 							int * part = network;
 							do {

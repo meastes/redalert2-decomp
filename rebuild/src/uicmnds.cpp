@@ -53,8 +53,8 @@
 #include "tab.h"
 
 typedef DynamicVectorClass<TechnoClass *> TechnoList;
-typedef bool (__fastcall * TechnoTest)(TechnoClass * techno, int argument);
-typedef void (__fastcall * TechnoAction)(TechnoClass * techno, int argument);
+typedef bool(__fastcall * TechnoTest)(TechnoClass * techno, int argument);
+typedef void(__fastcall * TechnoAction)(TechnoClass * techno, int argument);
 
 TechnoList * TypeSelectList;
 

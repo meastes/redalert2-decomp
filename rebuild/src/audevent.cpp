@@ -141,7 +141,7 @@ void __fastcall eventReleaseChannel(AudioEvent * event)
 static void eventAddLocalSort(AudioEvent * newEvent)
 {
 	AudioEventType * eclass;
-	ListNode * node, * head;
+	ListNode *node, *head;
 	AudioEvent * event;
 	unsigned volume, newVolume;
 
@@ -239,7 +239,7 @@ static void bucketAdd(AudioEvent * event)
 
 static int eventClassSacrifice(AudioEvent * newEvent)
 {
-	AudioEvent * event, * next, * head;
+	AudioEvent *event, *next, *head;
 	AudioEventType * eclassSacrifice = NULL;
 	int killed = 0;
 	eclassSacrifice = bucketGetWeaker(newEvent->eclass->Priority + newEvent->adjustPriority);
@@ -609,7 +609,7 @@ AudioEventType * __fastcall bucketGetWeaker(int pri)
 /// </summary>
 void AudioKillAllEvents(void)
 {
-	AudioEvent * event, * next, * head;
+	AudioEvent *event, *next, *head;
 
 	if (!audioEventsReady) {
 		return;
@@ -629,7 +629,7 @@ void AudioKillAllEvents(void)
 /// </summary>
 void AudioPauseAllEvents(void)
 {
-	AudioEvent * event, * head;
+	AudioEvent *event, *head;
 
 	if (!audioEventsReady) {
 		return;
@@ -652,7 +652,7 @@ void AudioPauseAllEvents(void)
 /// </summary>
 void AudioResumeAllEvents(void)
 {
-	AudioEvent * event, * head;
+	AudioEvent *event, *head;
 
 	if (!audioEventsReady) {
 		return;
@@ -677,7 +677,7 @@ void AudioResumeAllEvents(void)
 /// </summary>
 void AudioFlushAllDeadEvents(void)
 {
-	AudioEvent * event, * next, * head;
+	AudioEvent *event, *next, *head;
 
 	if (!audioEventsReady) {
 		return;

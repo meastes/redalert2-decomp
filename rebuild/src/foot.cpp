@@ -1334,7 +1334,7 @@ void FootClass::Approach_Target(void)
 				floating_radius = (double)range; // RA2: as above
 				do { // RA2: as above
 					for (int index = 0; index < 25; index++) { // RA2: 25 angles in the table at 0x7D8178
-						static int _approach_angles[25] = {0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 8, -8, 16, -16, 24, -24, 32, -32, 48, -48, 64, -64}; // RA2: as above
+						static int _approach_angles[25] = { 0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 8, -8, 16, -16, 24, -24, 32, -32, 48, -48, 64, -64 }; // RA2: as above
 						DirType angle((Dir256)(dir + _approach_angles[index])); // RA2: as above
 						trycoord = Coord(Approach_Move_Coord(tcoord, angle.Snap_To_256(), floating_radius).As_Cell(), 0); // RA2: as above
 
@@ -1776,141 +1776,141 @@ ResultType FootClass::Take_Damage(int & damage, int distance, WarheadTypeClass c
 bool FootClass::Active_Click_With(ActionType action, ObjectClass * object, bool is_waypoint)
 {
 
-    switch (action) {
-    case 26:
-        if (Can_Player_Fire() && Can_Player_Move()) {
-            if (((Fetch_RTTI() == 15 && ((InfantryClass *)this)->Class->IsBomber) || Has_Ability(ABILITY_C4))
+	switch (action) {
+		case 26:
+			if (Can_Player_Fire() && Can_Player_Move()) {
+				if (((Fetch_RTTI() == 15 && ((InfantryClass *)this)->Class->IsBomber) || Has_Ability(ABILITY_C4))
                 && object->Fetch_RTTI() == 6 && !House->Is_Ally((TechnoClass const *)object)) {
-                Player_Assign_Mission(MissionType(0x11), 0, object, 0);
-            } else {
-                Player_Assign_Mission(MissionType(0xB), object, 0, 0);
-            }
-            return true;
-        }
-        break;
+					Player_Assign_Mission(MissionType(0x11), 0, object, 0);
+				} else {
+					Player_Assign_Mission(MissionType(0xB), object, 0, 0);
+				}
+				return true;
+			}
+			break;
 
-    case 4:
-    case 52:
-    case 56:
-        Player_Assign_Mission(MissionType(0x10), 0, 0, 0);
-        return true;
+		case 4:
+		case 52:
+		case 56:
+			Player_Assign_Mission(MissionType(0x10), 0, 0, 0);
+			return true;
 
-    case 55:
-        OutList.Add(EventClass(AttachedBomb->OwnerHouse->HeapID, EventClass::DETONATE, TargetClass(this)));
-        return true;
+		case 55:
+			OutList.Add(EventClass(AttachedBomb->OwnerHouse->HeapID, EventClass::DETONATE, TargetClass(this)));
+			return true;
 
-    case 5:
-    case 53:
-    case 63:
-    case 64:
-        if (Can_Player_Fire()) {
-            Player_Assign_Mission(MissionType(1), object, 0, 0);
-            return true;
-        }
-        break;
+		case 5:
+		case 53:
+		case 63:
+		case 64:
+			if (Can_Player_Fire()) {
+				Player_Assign_Mission(MissionType(1), object, 0, 0);
+				return true;
+			}
+			break;
 
-    case 3:
-        if (Can_Player_Move() && object && Dynamic_Cast<TechnoClass *>(object)) {
-            Player_Assign_Mission(MissionType(7), 0, object, 0);
-            return true;
-        }
-        break;
+		case 3:
+			if (Can_Player_Move() && object && Dynamic_Cast<TechnoClass *>(object)) {
+				Player_Assign_Mission(MissionType(7), 0, object, 0);
+				return true;
+			}
+			break;
 
-    case 9:
-        if (Can_Player_Move()) {
-            Player_Assign_Mission(MissionType(8), 0, object, 0);
-            return true;
-        }
-        break;
+		case 9:
+			if (Can_Player_Move()) {
+				Player_Assign_Mission(MissionType(8), 0, object, 0);
+				return true;
+			}
+			break;
 
-    case 11:
-        if (Can_Player_Move()) {
-            Player_Assign_Mission(MissionType(9), 0, object, 0);
-            return true;
-        }
-        break;
+		case 11:
+			if (Can_Player_Move()) {
+				Player_Assign_Mission(MissionType(9), 0, object, 0);
+				return true;
+			}
+			break;
 
-    case 16:
-        if (Can_Player_Move()) {
-            Player_Assign_Mission(MissionType(0x11), 0, object, 0);
-            return true;
-        }
-        break;
+		case 16:
+			if (Can_Player_Move()) {
+				Player_Assign_Mission(MissionType(0x11), 0, object, 0);
+				return true;
+			}
+			break;
 
-    case 2:
-        if (Map.Is_Shrouded(object->Center_Coord()) && !Techno_Type_Class()->IsMoveToShroud) {
-            return false;
-        }
+		case 2:
+			if (Map.Is_Shrouded(object->Center_Coord()) && !Techno_Type_Class()->IsMoveToShroud) {
+				return false;
+			}
         // Fall into next case.
 
-    case 1:
-    case 62:
-        if (Can_Player_Move()) {
-            AbstractClass *targ = object;
+		case 1:
+		case 62:
+			if (Can_Player_Move()) {
+				AbstractClass * targ = object;
 
-            Coord center = object->Center_Coord();
-            if (center.Z <= Map.Get_Height_GL(center)) {
-                center.Z = Map.Get_Height_GL(center);
-            }
+				Coord center = object->Center_Coord();
+				if (center.Z <= Map.Get_Height_GL(center)) {
+					center.Z = Map.Get_Height_GL(center);
+				}
 
-            if (((Techno_Type_Class()->IsSubterranean && !Rule->IsShroudedSubteranneanMovesAllowed) || Fetch_RTTI() == 2) && Map.Is_Shrouded(center)) return true;
+				if (((Techno_Type_Class()->IsSubterranean && !Rule->IsShroudedSubteranneanMovesAllowed) || Fetch_RTTI() == 2) && Map.Is_Shrouded(center)) return true;
 
-            MZoneType mzone = Techno_Type_Class()->MZone;
-            Cell cell = object->Destination_Coord(0).As_Cell();
-            bool in_radar = Map.In_Local_Radar(cell, true);
-            CellClass *cptr = &Map[Destination_Coord(0)];
+				MZoneType mzone = Techno_Type_Class()->MZone;
+				Cell cell = object->Destination_Coord(0).As_Cell();
+				bool in_radar = Map.In_Local_Radar(cell, true);
+				CellClass * cptr = &Map[Destination_Coord(0)];
 
-            if (mzone == 6) mzone = MZONE_NORMAL;
-            else if (mzone == 9) mzone = MZONE_INFANTRY;
+				if (mzone == 6) mzone = MZONE_NORMAL;
+				else if (mzone == 9) mzone = MZONE_INFANTRY;
 
-            bool moveanywhere = In_Air() || Techno_Type_Class()->IsSubterranean || (Fetch_RTTI() == 15 && ((InfantryClass *)this)->Class->JumpJet) || Fetch_RTTI() == 2;
+				bool moveanywhere = In_Air() || Techno_Type_Class()->IsSubterranean || (Fetch_RTTI() == 15 && ((InfantryClass *)this)->Class->JumpJet) || Fetch_RTTI() == 2;
 
-            bool ontobridge = Is_Moving_Onto_Bridge(0);
-            Coord coord = Coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
-            coord.Z = Map.Get_Height_GL(coord);
-            bool shrouded = Map.Is_Shrouded(coord);
-            bool forcemove = !is_waypoint && (Keyboard->Down(Options.KeyForceMove1) || Keyboard->Down(Options.KeyForceMove2));
+				bool ontobridge = Is_Moving_Onto_Bridge(0);
+				Coord coord = Coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
+				coord.Z = Map.Get_Height_GL(coord);
+				bool shrouded = Map.Is_Shrouded(coord);
+				bool forcemove = !is_waypoint && (Keyboard->Down(Options.KeyForceMove1) || Keyboard->Down(Options.KeyForceMove2));
 
-            if (moveanywhere && action == 2) {
-                Cell nearby = Map.Nearby_Location(cell, Techno_Type_Class()->Speed, -1, mzone, Map[cell].IsUnderBridge, Point2D(1, 1), 0, 1, Techno_Type_Class()->IsSubterranean && HeightAGL < 0, 1, Cell(0, 0), 0);
-                if (nearby != CELL_NONE) {
-                    targ = &Map[nearby];
-                }
-            } else {
-                if (!in_radar || !moveanywhere && (shrouded || action == 2 || forcemove && Fetch_RTTI() == 15 || !Map.Is_Same_Cell_Zone(cptr->CellID, cell, mzone, ontobridge, Map[cell].IsUnderBridge, false))) {
-                    Cell nearby = Map.Nearby_Location(cell, Techno_Type_Class()->Speed, Map.Get_Cell_Zone(cptr->CellID, mzone, ontobridge), mzone, Map[cell].IsUnderBridge, Point2D(1, 1), 0, 1, 0, 1, Cell(0, 0), 0);
-                    if (nearby != CELL_NONE) {
-                        targ = &Map[nearby];
-                    }
-                }
-            }
+				if (moveanywhere && action == 2) {
+					Cell nearby = Map.Nearby_Location(cell, Techno_Type_Class()->Speed, -1, mzone, Map[cell].IsUnderBridge, Point2D(1, 1), 0, 1, Techno_Type_Class()->IsSubterranean && HeightAGL < 0, 1, Cell(0, 0), 0);
+					if (nearby != CELL_NONE) {
+						targ = &Map[nearby];
+					}
+				} else {
+					if (!in_radar || !moveanywhere && (shrouded || action == 2 || forcemove && Fetch_RTTI() == 15 || !Map.Is_Same_Cell_Zone(cptr->CellID, cell, mzone, ontobridge, Map[cell].IsUnderBridge, false))) {
+						Cell nearby = Map.Nearby_Location(cell, Techno_Type_Class()->Speed, Map.Get_Cell_Zone(cptr->CellID, mzone, ontobridge), mzone, Map[cell].IsUnderBridge, Point2D(1, 1), 0, 1, 0, 1, Cell(0, 0), 0);
+						if (nearby != CELL_NONE) {
+							targ = &Map[nearby];
+						}
+					}
+				}
 
-            if (targ != 0) {
-                CellClass *from = 0;
-                if (targ != object && object != 0) {
-                    from = &Map[object->Center_Coord().As_Cell()];
-                }
-                Player_Assign_Mission(MissionType(2), 0, targ, from);
-            }
-            return true;
-        }
-        break;
+				if (targ != 0) {
+					CellClass * from = 0;
+					if (targ != object && object != 0) {
+						from = &Map[object->Center_Coord().As_Cell()];
+					}
+					Player_Assign_Mission(MissionType(2), 0, targ, from);
+				}
+				return true;
+			}
+			break;
 
-    case 51:
-    case 54:
-        return false;
+		case 51:
+		case 54:
+			return false;
 
-    case 59: {
-        WeaponDataStruct const *weapon = Get_Class_Weapon_Data(0);
-        bool heals = (weapon != 0 && weapon->Weapon != 0 && weapon->Weapon->Attack < 0);
-        Player_Assign_Mission(heals ? MISSION_GUARD_AREA : MISSION_GUARD, this, 0, 0);
-        return true;
-    }
+		case 59: {
+			WeaponDataStruct const * weapon = Get_Class_Weapon_Data(0);
+			bool heals = (weapon != 0 && weapon->Weapon != 0 && weapon->Weapon->Attack < 0);
+			Player_Assign_Mission(heals ? MISSION_GUARD_AREA : MISSION_GUARD, this, 0, 0);
+			return true;
+		}
 
-    default:
-        return true;
-    }
-    return false;
+		default:
+			return true;
+	}
+	return false;
 }
 
 

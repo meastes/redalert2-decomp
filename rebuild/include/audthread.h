@@ -9,12 +9,12 @@
 
 struct AudioThread
 {
-	volatile int quit;
-	volatile int count;
-	volatile int leaving;
-	volatile TimeStamp interval;
-	volatile int running;
-	HANDLE handle;
-	void * data;
-	DWORD id;
+		volatile int quit;
+		volatile int count;
+		volatile int leaving;
+		volatile TimeStamp interval;
+		volatile int running;
+		HANDLE handle;
+		void * data;
+		DWORD id;
 };

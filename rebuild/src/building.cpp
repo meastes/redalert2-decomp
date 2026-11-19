@@ -4180,56 +4180,56 @@ void BuildingClass::Sell_Back(int control)
  *=============================================================================================*/
 ActionType BuildingClass::What_Action(ObjectClass const * object, bool disallow_force) const
 {
-    if (Class->IsInvisibleInGame) return ACTION_NONE;
-    if (object->RTTI == RTTI_BUILDING && ((BuildingClass *)object)->Class->IsInvisibleInGame) return ACTION_NONE;
-    ActionType action = BASECLASS::What_Action(object, disallow_force);
-    if (action == ACTION_TOGGLE_SELECT) return ACTION_TOGGLE_SELECT;
-    if (action == ACTION_SELF) {
-        BuildingTypeClass const * type = Class;
-        RTTIType factory;
-        if (type->GapGenerator && PlayerPtr == House) {
-            if (!GapSuperCharged && House->Power_Output() - House->Power_Drain() <= type->ExtraDrain) goto no_action;
-        } else if (Occupants.Count() <= 0) {
-            if (type->ToBuild == RTTI_NONE) { action = ACTION_NONE; goto result_action; }
-            goto primary_action;
-        }
-        factory = type->ToBuild;
-        action = ACTION_SELF;
-        if (factory == RTTI_NONE) goto result_action;
-primary_action:
-        if (IsLeader) action = ACTION_NONE;
-        goto result_action;
-    }
-    if (action == ACTION_ATTACK) {
-        if (!Get_Class_Weapon_Data(0)->Weapon) goto object_action;
-        if (!Get_Class_Weapon_Data(0)->Weapon->Bullet->IsAntiGround || Class->IsEMPulseCannon) action = ACTION_NONE;
-        if (CurrentMission == MISSION_DECONSTRUCTION) {
-no_action:
-            action = ACTION_NONE;
-            goto result_action;
-        }
-    }
-    if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
-        if (!Can_Player_Move()) { action = ACTION_SELECT; goto result_action; }
-        RTTIType factory = Class->ToBuild;
-        if (factory == RTTI_INFANTRYTYPE || factory == RTTI_UNITTYPE || factory == RTTI_AIRCRAFTTYPE) {
-            if (!Keyboard->Down(Options.KeyForceMove1) && !Keyboard->Down(Options.KeyForceMove2)) { action = ACTION_SELECT; goto result_action; }
-            Cell cell = object->Center_Coord();
-            if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
-                Coord position;
-                position.X = cell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2;
-                position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
-                position.Z = 0;
-                if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
-                if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) { action = ACTION_NOMOVE; goto result_action; }
-            }
-        }
-    }
-    if (action != ACTION_ATTACK) goto result_action;
+	if (Class->IsInvisibleInGame) return ACTION_NONE;
+	if (object->RTTI == RTTI_BUILDING && ((BuildingClass *)object)->Class->IsInvisibleInGame) return ACTION_NONE;
+	ActionType action = BASECLASS::What_Action(object, disallow_force);
+	if (action == ACTION_TOGGLE_SELECT) return ACTION_TOGGLE_SELECT;
+	if (action == ACTION_SELF) {
+		BuildingTypeClass const * type = Class;
+		RTTIType factory;
+		if (type->GapGenerator && PlayerPtr == House) {
+			if (!GapSuperCharged && House->Power_Output() - House->Power_Drain() <= type->ExtraDrain) goto no_action;
+		} else if (Occupants.Count() <= 0) {
+			if (type->ToBuild == RTTI_NONE) { action = ACTION_NONE; goto result_action; }
+			goto primary_action;
+		}
+		factory = type->ToBuild;
+		action = ACTION_SELF;
+		if (factory == RTTI_NONE) goto result_action;
+	primary_action:
+		if (IsLeader) action = ACTION_NONE;
+		goto result_action;
+	}
+	if (action == ACTION_ATTACK) {
+		if (!Get_Class_Weapon_Data(0)->Weapon) goto object_action;
+		if (!Get_Class_Weapon_Data(0)->Weapon->Bullet->IsAntiGround || Class->IsEMPulseCannon) action = ACTION_NONE;
+		if (CurrentMission == MISSION_DECONSTRUCTION) {
+		no_action:
+			action = ACTION_NONE;
+			goto result_action;
+		}
+	}
+	if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
+		if (!Can_Player_Move()) { action = ACTION_SELECT; goto result_action; }
+		RTTIType factory = Class->ToBuild;
+		if (factory == RTTI_INFANTRYTYPE || factory == RTTI_UNITTYPE || factory == RTTI_AIRCRAFTTYPE) {
+			if (!Keyboard->Down(Options.KeyForceMove1) && !Keyboard->Down(Options.KeyForceMove2)) { action = ACTION_SELECT; goto result_action; }
+			Cell cell = object->Center_Coord();
+			if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
+				Coord position;
+				position.X = cell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2;
+				position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
+				position.Z = 0;
+				if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
+				if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) { action = ACTION_NOMOVE; goto result_action; }
+			}
+		}
+	}
+	if (action != ACTION_ATTACK) goto result_action;
 object_action:
-    if (object->Class_Of()->IsImmune) action = ACTION_NOMOVE;
+	if (object->Class_Of()->IsImmune) action = ACTION_NOMOVE;
 result_action:
-    return action;
+	return action;
 }
 
 
@@ -4252,43 +4252,43 @@ result_action:
  *=============================================================================================*/
 ActionType BuildingClass::What_Action(Cell const & cell, bool check_fog, bool disallow_force) const
 {
-    if (Class->IsInvisibleInGame) return ACTION_NONE;
-    ActionType action;
-    if (Class->UndeploysInto && check_fog) action = BASECLASS::What_Action(cell, false, disallow_force);
-    else action = BASECLASS::What_Action(cell, check_fog, disallow_force);
-    if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
-        if (!Can_Player_Move() && action == ACTION_MOVE) {
-            action = ACTION_NONE;
-            goto owner_action;
-        }
-        if (Is_Move_Override()) {
-            if (!Keyboard->Down(Options.KeyForceMove1) && !Keyboard->Down(Options.KeyForceMove2)) {
-                action = ACTION_NONE;
-                goto owner_action;
-            }
-            if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
-                Coord position;
-                position.X = cell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2;
-                position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
-                position.Z = 0;
-                if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
-                if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) {
-                    action = ACTION_NOMOVE;
-                    goto owner_action;
-                }
-            }
-        }
-    }
-    if (action == ACTION_ATTACK) {
-        if (!Get_Class_Weapon_Data(0)->Weapon) goto result_action;
-        if (!Get_Class_Weapon_Data(0)->Weapon->Bullet->IsAntiGround || Class->IsEMPulseCannon) action = ACTION_NONE;
-        if (CurrentMission == MISSION_DECONSTRUCTION) action = ACTION_NONE;
-        else if (action == ACTION_ATTACK) goto result_action;
-    }
+	if (Class->IsInvisibleInGame) return ACTION_NONE;
+	ActionType action;
+	if (Class->UndeploysInto && check_fog) action = BASECLASS::What_Action(cell, false, disallow_force);
+	else action = BASECLASS::What_Action(cell, check_fog, disallow_force);
+	if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
+		if (!Can_Player_Move() && action == ACTION_MOVE) {
+			action = ACTION_NONE;
+			goto owner_action;
+		}
+		if (Is_Move_Override()) {
+			if (!Keyboard->Down(Options.KeyForceMove1) && !Keyboard->Down(Options.KeyForceMove2)) {
+				action = ACTION_NONE;
+				goto owner_action;
+			}
+			if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
+				Coord position;
+				position.X = cell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2;
+				position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
+				position.Z = 0;
+				if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
+				if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) {
+					action = ACTION_NOMOVE;
+					goto owner_action;
+				}
+			}
+		}
+	}
+	if (action == ACTION_ATTACK) {
+		if (!Get_Class_Weapon_Data(0)->Weapon) goto result_action;
+		if (!Get_Class_Weapon_Data(0)->Weapon->Bullet->IsAntiGround || Class->IsEMPulseCannon) action = ACTION_NONE;
+		if (CurrentMission == MISSION_DECONSTRUCTION) action = ACTION_NONE;
+		else if (action == ACTION_ATTACK) goto result_action;
+	}
 owner_action:
-    if (Is_Move_Override() && House->Is_Player_Control()) action = ACTION_MOVE;
+	if (Is_Move_Override() && House->Is_Player_Control()) action = ACTION_MOVE;
 result_action:
-    return action;
+	return action;
 }
 
 

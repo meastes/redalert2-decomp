@@ -2112,7 +2112,7 @@ static inline int Distance_3D(Coord const & a, Coord const & b)
 
 static inline BuildingClass * As_Building(AbstractClass * target)
 {
-    if (target == NULL) return NULL;
+	if (target == NULL) return NULL;
 	if (target->Fetch_RTTI() == RTTI_BUILDING) {
 		return((BuildingClass *)target);
 	}
@@ -3145,142 +3145,142 @@ int TechnoClass::Evaluate_Just_Cell(Cell const & cell) const
  *=============================================================================================*/
 AbstractClass * TechnoClass::Greatest_Threat(ThreatType method, Coord const & coord, bool onlyenemy) const
 {
-    ObjectClass const *best_object=0;
-    int best_value=-1;
-    int zone=-1;
-    ++TargetScan;
-    if (Techno_Type_Class()->IsNoAutoFire && House->Is_Human_Player()) return 0;
-    if (!(method&1) && Fetch_RTTI()!=6 && Fetch_RTTI()!=2) {
-        zone=Map.Get_Cell_Zone(Center_Coord().As_Cell(),Techno_Type_Class()->MZone,true);
-    }
-    if (Fetch_RTTI()==15) {
-        if (Combat_Damage(-1)<0) method=ThreatType((method&3)|0x4008);
-        else if (static_cast<InfantryClass const *>(this)->Class->IsEngineer) method=ThreatType(method&~0x18);
-    } else if (Fetch_RTTI()==1) {
-        if (Combat_Damage(-1)<0) method=ThreatType((method&3)|0x4010);
-    }
-    int mask=0;
-    if (method&0x100) mask=0x8042;
-    if (method&4) mask|=4;
-    if (method&0x1ba60) mask|=0x40;
-    if (method&8) mask|=0x8000;
-    if (method&0x50) mask|=2;
-    if (Techno_Type_Class()->DistributedFire) {
-        CurrentTargets.Clear();
-        CurrentTargetThreatValues.Clear();
-    }
-    if (method&3) {
-        int range=0;
-        if (method&1) range=Threat_Range(0);
-        else if (method&2) {
-            if (CurrentMission==MISSION_PATROL) range=Threat_Range(2);
-            else range=Threat_Range(1);
-        }
-        if (Combat_Damage(-1)<0 && CurrentMission==MISSION_GUARD) range=512;
-        int cell_range=range/256;
-        if (!range) {
-            if (Techno_Type_Class()->Has_Turret_Weapons()) cell_range=Weapon_Range(CurrentWeaponNumber)/256;
-            else if (Techno_Type_Class()->Underwater && Techno_Type_Class()->Organic && Techno_Type_Class()->IsSelfHealing) cell_range=Techno_Type_Class()->ThreatRange/256;
-            else cell_range=((Weapon_Range(0)>Weapon_Range(1)) ? Weapon_Range(0):Weapon_Range(1))/256;
-            ++cell_range;
-            cell_range+=Techno_Type_Class()->AirRangeBonus/256;
-        }
-        Cell center(coord.As_Cell());
-        if (method&4) {
-            int air_mask=mask|0x8002;
-            AircraftTracker.Append_Radius_Bins(&Map[center],cell_range);
-            TechnoClass *object=AircraftTracker.Get();
-            while (object) {
-                int value=0;
-                if (!House->Is_Ally(object) && (!(method&0x4000) || House->Is_Ally(object->House)) && object->IsDown && object->In_Which_Layer()!=LAYER_GROUND && (!onlyenemy || object->House->HeapID==House->Enemy) && Evaluate_Object(method,air_mask,range,object,value,-1,COORD_NONE)) {
-                    if (Techno_Type_Class()->DistributedFire) {
-                        CurrentTargets.Add((AbstractClass *)object);
-                        CurrentTargetThreatValues.Add(value);
-                    }
-                    if (value>best_value) { best_object=object;best_value=value; }
-                }
-                object=AircraftTracker.Get();
-            }
-        }
-        if (method&0x10) mask|=4;
-        if (!(method^5)) return (ObjectClass *)best_object;
-        {
-            Cell best_cell(0,0);
-            int best_cell_value=0;
-            TechnoClass const *object;
-            int value;
-            for (int radius=0;radius<cell_range;++radius) {
-                for (int x=-radius;x<=radius;++x) {
-                    Cell scan=center+Cell(x,-radius);
-                    if (Map.In_Radar(scan)) {
-                        if (Evaluate_Cell(method,mask,scan,range,&object,value,zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID==House->Enemy) && (!(method&0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
-                            if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
-                            if (best_value<value) { best_object=object;best_value=value; }
-                        }
-                        if (!best_object) {
-                            value=Evaluate_Just_Cell(scan);
-                            if (best_cell_value<value) {best_cell_value=value;best_cell=scan;}
-                        }
-                    }
-                    scan=center+Cell(x,radius);
-                    if (Map.In_Radar(scan)) {
-                        if (Evaluate_Cell(method,mask,scan,range,&object,value,zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID==House->Enemy) && (!(method&0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
-                            if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
-                            if (best_value<value) { best_object=object;best_value=value; }
-                        }
-                        if (!best_object) {
-                            value=Evaluate_Just_Cell(scan);
-                            if (best_cell_value<value) {best_cell_value=value;best_cell=scan;}
-                        }
-                    }
-                }
-                for (int y=1-radius;y<radius;++y) {
-                    Cell scan=center+Cell(-radius,y);
-                    if (Map.In_Radar(scan)) {
-                        if (Evaluate_Cell(method,mask,scan,range,&object,value,zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID==House->Enemy) && (!(method&0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
-                            if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
-                            if (best_value<value) { best_object=object;best_value=value; }
-                        }
-                        if (!best_object) {
-                            value=Evaluate_Just_Cell(scan);
-                            if (best_cell_value<value) {best_cell_value=value;best_cell=scan;}
-                        }
-                    }
-                    scan=center+Cell(radius,y);
-                    if (Map.In_Radar(scan)) {
-                        if (Evaluate_Cell(method,mask,scan,range,&object,value,zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID==House->Enemy) && (!(method&0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
-                            if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
-                            if (best_value<value) { best_object=object;best_value=value; }
-                        }
-                        if (!best_object) {
-                            value=Evaluate_Just_Cell(scan);
-                            if (best_cell_value<value) {best_cell_value=value;best_cell=scan;}
-                        }
-                    }
-                }
-                if (best_object) {
-                    if (radius==cell_range/4 || radius==cell_range/2) return (ObjectClass *)best_object;
-                }
-                if (best_cell!=CELL_NONE) return &Map[best_cell];
-            }
-        }
-    } else {
-        int index;
-        if (mask&4) {
-            for (index=0;index<Aircraft.Count();++index) {
-                TechnoClass *object=Aircraft[index];
-                int value=0;
-                if (!House->Is_Ally(object) && (!onlyenemy || object->House->HeapID==House->Enemy) && (!(method&0x4000) || House->Is_Ally(object->House)) && Evaluate_Object(method,mask,-1,object,value,-1,COORD_NONE) && value>best_value) { best_object=object;best_value=value; }
-            }
-        }
-        if (method&0x10) mask|=4;
-        for (index=0;index<Technos.Count();++index) {
-            TechnoClass *object=Technos[index];
-            int value=0;
-            if ((!House->Is_Ally(object) || Combat_Damage(-1)<0 || (!House->Is_Human_Player() && this && Fetch_RTTI()==15 && (this && Fetch_RTTI()==15 ? static_cast<InfantryClass const *>(this):0)->Class->IsEngineer)) && object->Layer==LAYER_GROUND && (!onlyenemy || object->House->HeapID==House->Enemy) && (!(method&0x4000) || House->Is_Ally(object->House)) && Evaluate_Object(method,mask,-1,object,value,zone,coord) && value>best_value) {best_object=object;best_value=value;}
-        }
-    }
-    return (ObjectClass *)best_object;
+	ObjectClass const * best_object = 0;
+	int best_value = -1;
+	int zone = -1;
+	++TargetScan;
+	if (Techno_Type_Class()->IsNoAutoFire && House->Is_Human_Player()) return 0;
+	if (!(method & 1) && Fetch_RTTI() != 6 && Fetch_RTTI() != 2) {
+		zone = Map.Get_Cell_Zone(Center_Coord().As_Cell(), Techno_Type_Class()->MZone, true);
+	}
+	if (Fetch_RTTI() == 15) {
+		if (Combat_Damage(-1) < 0) method = ThreatType((method & 3) | 0x4008);
+		else if (static_cast<InfantryClass const *>(this)->Class->IsEngineer) method = ThreatType(method & ~0x18);
+	} else if (Fetch_RTTI() == 1) {
+		if (Combat_Damage(-1) < 0) method = ThreatType((method & 3) | 0x4010);
+	}
+	int mask = 0;
+	if (method & 0x100) mask = 0x8042;
+	if (method & 4) mask |= 4;
+	if (method & 0x1ba60) mask |= 0x40;
+	if (method & 8) mask |= 0x8000;
+	if (method & 0x50) mask |= 2;
+	if (Techno_Type_Class()->DistributedFire) {
+		CurrentTargets.Clear();
+		CurrentTargetThreatValues.Clear();
+	}
+	if (method & 3) {
+		int range = 0;
+		if (method & 1) range = Threat_Range(0);
+		else if (method & 2) {
+			if (CurrentMission == MISSION_PATROL) range = Threat_Range(2);
+			else range = Threat_Range(1);
+		}
+		if (Combat_Damage(-1) < 0 && CurrentMission == MISSION_GUARD) range = 512;
+		int cell_range = range / 256;
+		if (!range) {
+			if (Techno_Type_Class()->Has_Turret_Weapons()) cell_range = Weapon_Range(CurrentWeaponNumber) / 256;
+			else if (Techno_Type_Class()->Underwater && Techno_Type_Class()->Organic && Techno_Type_Class()->IsSelfHealing) cell_range = Techno_Type_Class()->ThreatRange / 256;
+			else cell_range = ((Weapon_Range(0) > Weapon_Range(1)) ? Weapon_Range(0) : Weapon_Range(1)) / 256;
+			++cell_range;
+			cell_range += Techno_Type_Class()->AirRangeBonus / 256;
+		}
+		Cell center(coord.As_Cell());
+		if (method & 4) {
+			int air_mask = mask | 0x8002;
+			AircraftTracker.Append_Radius_Bins(&Map[center], cell_range);
+			TechnoClass * object = AircraftTracker.Get();
+			while (object) {
+				int value = 0;
+				if (!House->Is_Ally(object) && (!(method & 0x4000) || House->Is_Ally(object->House)) && object->IsDown && object->In_Which_Layer() != LAYER_GROUND && (!onlyenemy || object->House->HeapID == House->Enemy) && Evaluate_Object(method, air_mask, range, object, value, -1, COORD_NONE)) {
+					if (Techno_Type_Class()->DistributedFire) {
+						CurrentTargets.Add((AbstractClass *)object);
+						CurrentTargetThreatValues.Add(value);
+					}
+					if (value > best_value) { best_object = object;best_value = value; }
+				}
+				object = AircraftTracker.Get();
+			}
+		}
+		if (method & 0x10) mask |= 4;
+		if (!(method ^ 5)) return (ObjectClass *)best_object;
+		{
+			Cell best_cell(0, 0);
+			int best_cell_value = 0;
+			TechnoClass const * object;
+			int value;
+			for (int radius = 0; radius < cell_range; ++radius) {
+				for (int x = -radius; x <= radius; ++x) {
+					Cell scan = center + Cell(x, -radius);
+					if (Map.In_Radar(scan)) {
+						if (Evaluate_Cell(method, mask, scan, range, &object, value, zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
+							if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
+							if (best_value < value) { best_object = object;best_value = value; }
+						}
+						if (!best_object) {
+							value = Evaluate_Just_Cell(scan);
+							if (best_cell_value < value) {best_cell_value = value;best_cell = scan;}
+						}
+					}
+					scan = center + Cell(x, radius);
+					if (Map.In_Radar(scan)) {
+						if (Evaluate_Cell(method, mask, scan, range, &object, value, zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
+							if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
+							if (best_value < value) { best_object = object;best_value = value; }
+						}
+						if (!best_object) {
+							value = Evaluate_Just_Cell(scan);
+							if (best_cell_value < value) {best_cell_value = value;best_cell = scan;}
+						}
+					}
+				}
+				for (int y = 1 - radius; y < radius; ++y) {
+					Cell scan = center + Cell(-radius, y);
+					if (Map.In_Radar(scan)) {
+						if (Evaluate_Cell(method, mask, scan, range, &object, value, zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
+							if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
+							if (best_value < value) { best_object = object;best_value = value; }
+						}
+						if (!best_object) {
+							value = Evaluate_Just_Cell(scan);
+							if (best_cell_value < value) {best_cell_value = value;best_cell = scan;}
+						}
+					}
+					scan = center + Cell(radius, y);
+					if (Map.In_Radar(scan)) {
+						if (Evaluate_Cell(method, mask, scan, range, &object, value, zone) && object && (!onlyenemy || static_cast<TechnoClass const *>(object)->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(static_cast<TechnoClass const *>(object)->House))) {
+							if (Techno_Type_Class()->DistributedFire) { CurrentTargets.Add((AbstractClass *)object);CurrentTargetThreatValues.Add(value); }
+							if (best_value < value) { best_object = object;best_value = value; }
+						}
+						if (!best_object) {
+							value = Evaluate_Just_Cell(scan);
+							if (best_cell_value < value) {best_cell_value = value;best_cell = scan;}
+						}
+					}
+				}
+				if (best_object) {
+					if (radius == cell_range / 4 || radius == cell_range / 2) return (ObjectClass *)best_object;
+				}
+				if (best_cell != CELL_NONE) return &Map[best_cell];
+			}
+		}
+	} else {
+		int index;
+		if (mask & 4) {
+			for (index = 0; index < Aircraft.Count(); ++index) {
+				TechnoClass * object = Aircraft[index];
+				int value = 0;
+				if (!House->Is_Ally(object) && (!onlyenemy || object->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(object->House)) && Evaluate_Object(method, mask, -1, object, value, -1, COORD_NONE) && value > best_value) { best_object = object;best_value = value; }
+			}
+		}
+		if (method & 0x10) mask |= 4;
+		for (index = 0; index < Technos.Count(); ++index) {
+			TechnoClass * object = Technos[index];
+			int value = 0;
+			if ((!House->Is_Ally(object) || Combat_Damage(-1) < 0 || (!House->Is_Human_Player() && this && Fetch_RTTI() == 15 && (this && Fetch_RTTI() == 15 ? static_cast<InfantryClass const *>(this) : 0)->Class->IsEngineer)) && object->Layer == LAYER_GROUND && (!onlyenemy || object->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(object->House)) && Evaluate_Object(method, mask, -1, object, value, zone, coord) && value > best_value) {best_object = object;best_value = value;}
+		}
+	}
+	return (ObjectClass *)best_object;
 }
 
 
@@ -3382,164 +3382,164 @@ bool TechnoClass::Is_Voxel_Loaded(void) const
  *=============================================================================================*/
 static inline Point3D Offset_Coord(Coord const & center, Coord const & offset)
 {
-    return Point3D(offset.X + center.X, offset.Y + center.Y, offset.Z + center.Z);
+	return Point3D(offset.X + center.X, offset.Y + center.Y, offset.Z + center.Z);
 }
 
 void TechnoClass::AI(void)
 {
-    Point2D point;
-    Rect window;
-    if (IsMouseHovering) IsMouseHovering=false;
-    Update_Iron_Tint();
-    if (EstimatedHealth>Strength) EstimatedHealth=Strength;
-    if ((Frame&4) && EstimatedHealth<Strength) {
-        if (EstimatedHealth+30<0) EstimatedHealth=-30;
-        ++EstimatedHealth;
-    }
-    if (Techno_Type_Class()->IsTurretEquipped) {
-        if (TurretIsRotating) {
-        if (IsTurretRotateSoundPlaying) {
-            TurretRotateSoundController.Stop();
-            VocClass::PlayAt(Techno_Type_Class()->TurretRotateSound,PositionCoord,&TurretRotateSoundController);
-            IsTurretRotateSoundPlaying=0;
-        }
-        } else { TurretRotateSoundController.EndLooping(); IsTurretRotateSoundPlaying=1; }
-        VocClass::UpdateAt(PositionCoord,&TurretRotateSoundController);
-    }
-    int old_rank=CurrentRanking;
-    if (old_rank!=Veterancy.Remaining_Levels()) {
-        if (old_rank!=-1) {
-            if (Veterancy.Remaining_Levels()==0) {
-                if (House->Is_Player_Control()) { VocClass::PlayAt(Rule->UpgradeEliteSound,PositionCoord,0); Queue_Speech("EVA_UnitPromoted",-1,-1); }
-                FlashCount=Rule->EliteFlashTimer;
-            } else if (Veterancy.Remaining_Levels()==1 && House->Is_Player_Control()) {
-                VocClass::PlayAt(Rule->UpgradeVeteranSound,PositionCoord,0);
-                Queue_Speech("EVA_UnitPromoted",-1,-1);
-            }
-        }
-        CurrentRanking=Veterancy.Remaining_Levels();
-    }
-    if (Is_Voxel_Loaded()) { Rocking_AI(); if (!IsActive) return; }
-    Cell where(Center_Coord().As_Cell());
-    CellClass &cell=Map[where];
-    bool draw_behind;
-    if (Fetch_RTTI()==6) {
-        if (static_cast<BuildingClass *>(this)->Class->CanBeHidden) draw_behind=cell.OccupyHeightsCoveringMe>1;
-        else draw_behind=false;
-    } else draw_behind=cell.OccupyHeightsCoveringMe!=0;
-    if (draw_behind && !(this && Fetch_RTTI()==2)) {
-        Draw_Behind_Marker(point,&window);
-    } else if (BehindAnim) {
-        if (Fetch_RTTI()!=6) AnimPtrTracker.Delete(this);
-        BehindAnim->Delete_Me();
-        BehindAnim=0;
-    }
-    if (!House->Is_Human_Player() && TarCom && House->Is_Ally(TarCom)) {
-        bool infantry=Fetch_RTTI()==15;
-        bool building=TarCom->Fetch_RTTI()==6;
-        bool can_enter=infantry && building && static_cast<BuildingClass *>(TarCom)->CanBeOccupiedBy((InfantryClass *)this);
-        bool engineer=infantry && static_cast<InfantryClass *>(this)->Class->IsEngineer;
-        bool assault=Get_Class_Weapon_Data(1)->Weapon && Get_Class_Weapon_Data(1)->Weapon->WarheadPtr->ElectricAssault && building && static_cast<BuildingClass *>(TarCom)->Class->Overpowerable;
-        if (!engineer && !assault && !can_enter) Assign_Target(0);
-    }
-    if ((int)Frame%16==0 && CurrentMission!=8 && CurrentMission!=17) {
-        int fire_error=GetFireErrorWithoutRange(TarCom,What_Weapon_Should_I_Use(TarCom));
-        if (TarCom && (fire_error==5 || fire_error==6)) Assign_Target(0);
-    }
-    if (Techno_Type_Class()->TurretRecoil) { TurretRecoil.Update(); BarrelRecoil.Update(); }
-    if (Techno_Type_Class()->IsChargeTurret && Techno_Type_Class()->Has_Turret_Weapons()) {
-        int turret=0;
-        if (ChargeTurretDelay>0) {
-            turret=Techno_Type_Class()->TurretCount*Arm.Value()/ChargeTurretDelay;
-            if (turret>=Techno_Type_Class()->TurretCount) turret=Techno_Type_Class()->TurretCount-1;
-            else if (turret<0) turret=0;
-        }
-        CurrentTurretNumber=turret;
-    }
-    if (Door.Has_Ended()) Door.End_Count();
-    if (Cooldown) --Cooldown;
-    if (TarCom && ShouldLoseTargetNow) {
-        if (CurrentMission==0 || CurrentMission==7 || CurrentMission==13 || CurrentMission==14 || CurrentMission==16 || CurrentMission==18 || CurrentMission==19 || CurrentMission==20 || CurrentMission==22 || CurrentMission==23 || CurrentMission==28 || CurrentMission==24) Assign_Target(0);
-    }
-    MissionClass::AI();
-    if (TargetingTimer.Value()==0) {
-        if (MegaMissionIsAttackMove()) {
-            UpdateAttackMove();
-        } else if ((CurrentMission==2 || CurrentMission==10 || CurrentMission==5) && Should_Scan_For_Target()) {
-            LastTargetScanFrame=Frame;
-            AbstractClass *target=TarCom;
-            Coord coord=PositionCoord;
-            if (Target_Something_Nearby(coord,THREAT_RANGE) && TarCom!=target) ShouldLoseTargetNow=true;
-        }
-    }
-    if (AttachedBomb && AttachedBomb->Time_To_Explode()) AttachedBomb->Detonate();
-    if (!IsActive) return;
-    if (Should_Self_Heal_Now()) {
-        ++Strength;
-        if ((HealthRatio>Rule->ConditionYellow || HeightAGL<-10) && ParticleSystems[3]) ParticleSystems[3]->Delete_Me();
-    }
-    Cloaking_AI(0);
-    if (SpawnManager) SpawnManager->AI();
-    if (Cloak==0 && Map[Center_Coord()].Is_Cloaked(House->HeapID)) Try_To_Cloak();
-    if (Cloak==2 && !Map[Center_Coord()].Is_Cloaked(House->HeapID)) Try_To_Cloak();
-    if (Session.Type==0 && !House->Is_Player_Control() && TarCom && !House->Is_Ally(TarCom) && Combat_Damage(-1)<0) Assign_Target(0);
-    if (TarCom && Session.Type!=0 && House->IsHuman && Combat_Damage(-1)<0 && !House->Is_Ally(TarCom)) Assign_Target(0);
-    if (TarCom && TarCom->Fetch_RTTI()==2) {
-        ObjectClass *aircraft=static_cast<ObjectClass *>(TarCom);
-        if (Fetch_RTTI()==1 && Combat_Damage(-1)<0 && (aircraft->HeightAGL>0 || Map[aircraft->Get_Coord()].Cell_Building())) Assign_Target(0);
-    }
-    if (Fetch_RTTI()!=2 && TarCom && !Is_In_Team()) {
-        FootClass *foot=0;
-        if (Is_Foot_Object(this)) foot=static_cast<FootClass *>(this);
-        if (!foot || !foot->NavCom) {
-            if (!Is_In_Same_Zone_As((ObjectClass *)TarCom)) {
-                if (Is_Foot_Object(this)) foot->Approach_Target();
-                if (!foot || !foot->NavCom) {
-                    int primary=What_Weapon_Should_I_Use(TarCom);
-                    if (!In_Range(TarCom,primary)) Assign_Target(0);
-                }
-            }
-        }
-    }
-    if (Fetch_RTTI()!=6) StageClass::Graphic_Logic();
-    unsigned old_flash=FlashCount;
-    bool was_flash_on=(old_flash&2)==2;
-    if (FlasherClass::Process()) Mark(MARK_CHANGE);
-    if (old_flash && old_flash!=FlashCount && Fetch_RTTI()==6 && was_flash_on!=((FlashCount&2)==2)) {
-        TacticalMap->Register_Dirty_Area(Get_Render_Rect(),false);
-        static_cast<BuildingClass *>(this)->Update_Anim_Appearance();
-    }
-    TechnoTypeClass const *type=Techno_Type_Class();
-    if (type->IsDamageSparks && HealthRatio<Rule->ConditionYellow && HeightAGL>-10) {
-        DynamicVectorClass<ParticleSystemTypeClass const *> sparks;
-        for (int i=0;i<type->DamageParticleSystems.Count();++i) {
-            if (type->DamageParticleSystems[i]->BehavesLike==3) sparks.Add(type->DamageParticleSystems[i]);
-        }
-        if (!ParticleSystems[1] && sparks.Count()>0) {
-            double probability=HealthRatio<Rule->ConditionRed ? Rule->ConditionRedSparkingProbability:Rule->ConditionYellowSparkingProbability;
-            if (Random_Double(0.0,1.0)<probability) {
-                ParticleSystems[1]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(sparks[Random_Pick(0,sparks.Count()-1)]),Offset_Coord(Center_Coord(),Techno_Type_Class()->Damage_Smoke_Offset()),0,this,COORD_NONE);
-            }
-        }
-    }
-    Update_Radar_Position(false);
-    if (StunDuration>0 && --StunDuration==0) {
-        if (Fetch_RTTI()==6) {
-            BuildingClass *building=static_cast<BuildingClass *>(this);
-            if (building && !building->Class->IsInvisibleInGame) { building->Power_On(); if (building->Class->IsRadar) House->RecalcRadar=true; }
-        } else {
-            bool is_foot=false;
-            if (this) is_foot=(AbstractFlags & 4);
-            if (is_foot) {
-                FootClass *foot=static_cast<FootClass *>(this);
-                if (foot->Locomotion) foot->Locomotion->Power_On();
-                for (int i=0;i<Anims.Count();++i) {
-                    AnimClass *anim=Anims[i];
-                    if (anim && anim->xObject==this && anim->Class==Rule->EMPulseSparkles) anim->Loops=0;
-                }
-            }
-        }
-    }
+	Point2D point;
+	Rect window;
+	if (IsMouseHovering) IsMouseHovering = false;
+	Update_Iron_Tint();
+	if (EstimatedHealth > Strength) EstimatedHealth = Strength;
+	if ((Frame & 4) && EstimatedHealth < Strength) {
+		if (EstimatedHealth + 30 < 0) EstimatedHealth = -30;
+		++EstimatedHealth;
+	}
+	if (Techno_Type_Class()->IsTurretEquipped) {
+		if (TurretIsRotating) {
+			if (IsTurretRotateSoundPlaying) {
+				TurretRotateSoundController.Stop();
+				VocClass::PlayAt(Techno_Type_Class()->TurretRotateSound, PositionCoord, &TurretRotateSoundController);
+				IsTurretRotateSoundPlaying = 0;
+			}
+		} else { TurretRotateSoundController.EndLooping(); IsTurretRotateSoundPlaying = 1; }
+		VocClass::UpdateAt(PositionCoord, &TurretRotateSoundController);
+	}
+	int old_rank = CurrentRanking;
+	if (old_rank != Veterancy.Remaining_Levels()) {
+		if (old_rank != -1) {
+			if (Veterancy.Remaining_Levels() == 0) {
+				if (House->Is_Player_Control()) { VocClass::PlayAt(Rule->UpgradeEliteSound, PositionCoord, 0); Queue_Speech("EVA_UnitPromoted", -1, -1); }
+				FlashCount = Rule->EliteFlashTimer;
+			} else if (Veterancy.Remaining_Levels() == 1 && House->Is_Player_Control()) {
+				VocClass::PlayAt(Rule->UpgradeVeteranSound, PositionCoord, 0);
+				Queue_Speech("EVA_UnitPromoted", -1, -1);
+			}
+		}
+		CurrentRanking = Veterancy.Remaining_Levels();
+	}
+	if (Is_Voxel_Loaded()) { Rocking_AI(); if (!IsActive) return; }
+	Cell where(Center_Coord().As_Cell());
+	CellClass & cell = Map[where];
+	bool draw_behind;
+	if (Fetch_RTTI() == 6) {
+		if (static_cast<BuildingClass *>(this)->Class->CanBeHidden) draw_behind = cell.OccupyHeightsCoveringMe > 1;
+		else draw_behind = false;
+	} else draw_behind = cell.OccupyHeightsCoveringMe != 0;
+	if (draw_behind && !(this && Fetch_RTTI() == 2)) {
+		Draw_Behind_Marker(point, &window);
+	} else if (BehindAnim) {
+		if (Fetch_RTTI() != 6) AnimPtrTracker.Delete(this);
+		BehindAnim->Delete_Me();
+		BehindAnim = 0;
+	}
+	if (!House->Is_Human_Player() && TarCom && House->Is_Ally(TarCom)) {
+		bool infantry = Fetch_RTTI() == 15;
+		bool building = TarCom->Fetch_RTTI() == 6;
+		bool can_enter = infantry && building && static_cast<BuildingClass *>(TarCom)->CanBeOccupiedBy((InfantryClass *)this);
+		bool engineer = infantry && static_cast<InfantryClass *>(this)->Class->IsEngineer;
+		bool assault = Get_Class_Weapon_Data(1)->Weapon && Get_Class_Weapon_Data(1)->Weapon->WarheadPtr->ElectricAssault && building && static_cast<BuildingClass *>(TarCom)->Class->Overpowerable;
+		if (!engineer && !assault && !can_enter) Assign_Target(0);
+	}
+	if ((int)Frame % 16 == 0 && CurrentMission != 8 && CurrentMission != 17) {
+		int fire_error = GetFireErrorWithoutRange(TarCom, What_Weapon_Should_I_Use(TarCom));
+		if (TarCom && (fire_error == 5 || fire_error == 6)) Assign_Target(0);
+	}
+	if (Techno_Type_Class()->TurretRecoil) { TurretRecoil.Update(); BarrelRecoil.Update(); }
+	if (Techno_Type_Class()->IsChargeTurret && Techno_Type_Class()->Has_Turret_Weapons()) {
+		int turret = 0;
+		if (ChargeTurretDelay > 0) {
+			turret = Techno_Type_Class()->TurretCount * Arm.Value() / ChargeTurretDelay;
+			if (turret >= Techno_Type_Class()->TurretCount) turret = Techno_Type_Class()->TurretCount - 1;
+			else if (turret < 0) turret = 0;
+		}
+		CurrentTurretNumber = turret;
+	}
+	if (Door.Has_Ended()) Door.End_Count();
+	if (Cooldown) --Cooldown;
+	if (TarCom && ShouldLoseTargetNow) {
+		if (CurrentMission == 0 || CurrentMission == 7 || CurrentMission == 13 || CurrentMission == 14 || CurrentMission == 16 || CurrentMission == 18 || CurrentMission == 19 || CurrentMission == 20 || CurrentMission == 22 || CurrentMission == 23 || CurrentMission == 28 || CurrentMission == 24) Assign_Target(0);
+	}
+	MissionClass::AI();
+	if (TargetingTimer.Value() == 0) {
+		if (MegaMissionIsAttackMove()) {
+			UpdateAttackMove();
+		} else if ((CurrentMission == 2 || CurrentMission == 10 || CurrentMission == 5) && Should_Scan_For_Target()) {
+			LastTargetScanFrame = Frame;
+			AbstractClass * target = TarCom;
+			Coord coord = PositionCoord;
+			if (Target_Something_Nearby(coord, THREAT_RANGE) && TarCom != target) ShouldLoseTargetNow = true;
+		}
+	}
+	if (AttachedBomb && AttachedBomb->Time_To_Explode()) AttachedBomb->Detonate();
+	if (!IsActive) return;
+	if (Should_Self_Heal_Now()) {
+		++Strength;
+		if ((HealthRatio > Rule->ConditionYellow || HeightAGL < -10) && ParticleSystems[3]) ParticleSystems[3]->Delete_Me();
+	}
+	Cloaking_AI(0);
+	if (SpawnManager) SpawnManager->AI();
+	if (Cloak == 0 && Map[Center_Coord()].Is_Cloaked(House->HeapID)) Try_To_Cloak();
+	if (Cloak == 2 && !Map[Center_Coord()].Is_Cloaked(House->HeapID)) Try_To_Cloak();
+	if (Session.Type == 0 && !House->Is_Player_Control() && TarCom && !House->Is_Ally(TarCom) && Combat_Damage(-1) < 0) Assign_Target(0);
+	if (TarCom && Session.Type != 0 && House->IsHuman && Combat_Damage(-1) < 0 && !House->Is_Ally(TarCom)) Assign_Target(0);
+	if (TarCom && TarCom->Fetch_RTTI() == 2) {
+		ObjectClass * aircraft = static_cast<ObjectClass *>(TarCom);
+		if (Fetch_RTTI() == 1 && Combat_Damage(-1) < 0 && (aircraft->HeightAGL > 0 || Map[aircraft->Get_Coord()].Cell_Building())) Assign_Target(0);
+	}
+	if (Fetch_RTTI() != 2 && TarCom && !Is_In_Team()) {
+		FootClass * foot = 0;
+		if (Is_Foot_Object(this)) foot = static_cast<FootClass *>(this);
+		if (!foot || !foot->NavCom) {
+			if (!Is_In_Same_Zone_As((ObjectClass *)TarCom)) {
+				if (Is_Foot_Object(this)) foot->Approach_Target();
+				if (!foot || !foot->NavCom) {
+					int primary = What_Weapon_Should_I_Use(TarCom);
+					if (!In_Range(TarCom, primary)) Assign_Target(0);
+				}
+			}
+		}
+	}
+	if (Fetch_RTTI() != 6) StageClass::Graphic_Logic();
+	unsigned old_flash = FlashCount;
+	bool was_flash_on = (old_flash & 2) == 2;
+	if (FlasherClass::Process()) Mark(MARK_CHANGE);
+	if (old_flash && old_flash != FlashCount && Fetch_RTTI() == 6 && was_flash_on != ((FlashCount & 2) == 2)) {
+		TacticalMap->Register_Dirty_Area(Get_Render_Rect(), false);
+		static_cast<BuildingClass *>(this)->Update_Anim_Appearance();
+	}
+	TechnoTypeClass const * type = Techno_Type_Class();
+	if (type->IsDamageSparks && HealthRatio < Rule->ConditionYellow && HeightAGL > -10) {
+		DynamicVectorClass<ParticleSystemTypeClass const *> sparks;
+		for (int i = 0; i < type->DamageParticleSystems.Count(); ++i) {
+			if (type->DamageParticleSystems[i]->BehavesLike == 3) sparks.Add(type->DamageParticleSystems[i]);
+		}
+		if (!ParticleSystems[1] && sparks.Count() > 0) {
+			double probability = HealthRatio < Rule->ConditionRed ? Rule->ConditionRedSparkingProbability : Rule->ConditionYellowSparkingProbability;
+			if (Random_Double(0.0, 1.0) < probability) {
+				ParticleSystems[1] = new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(sparks[Random_Pick(0, sparks.Count() - 1)]), Offset_Coord(Center_Coord(), Techno_Type_Class()->Damage_Smoke_Offset()), 0, this, COORD_NONE);
+			}
+		}
+	}
+	Update_Radar_Position(false);
+	if (StunDuration > 0 && --StunDuration == 0) {
+		if (Fetch_RTTI() == 6) {
+			BuildingClass * building = static_cast<BuildingClass *>(this);
+			if (building && !building->Class->IsInvisibleInGame) { building->Power_On(); if (building->Class->IsRadar) House->RecalcRadar = true; }
+		} else {
+			bool is_foot = false;
+			if (this) is_foot = (AbstractFlags & 4);
+			if (is_foot) {
+				FootClass * foot = static_cast<FootClass *>(this);
+				if (foot->Locomotion) foot->Locomotion->Power_On();
+				for (int i = 0; i < Anims.Count(); ++i) {
+					AnimClass * anim = Anims[i];
+					if (anim && anim->xObject == this && anim->Class == Rule->EMPulseSparkles) anim->Loops = 0;
+				}
+			}
+		}
+	}
 }
 
 
@@ -3987,107 +3987,107 @@ int TechnoClass::GetFireErrorWithoutRange(AbstractClass * target, int which) con
  * HISTORY:                                                                                    *
  *   12/23/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-FireErrorType TechnoClass::Can_Fire(AbstractClass *target,int which,bool check_range) const
+FireErrorType TechnoClass::Can_Fire(AbstractClass * target, int which, bool check_range) const
 {
-    TechnoClass *techno;
-    CellClass *cellptr;
-    WeaponTypeClass const *weapon;
-    WeaponTypeClass const *other;
-    bool water;
-    bool check_rearm;
-    FootClass *foot;
-    bool parasite;
-    if(target==0) goto ILLEGAL;
-    if(IsWarpingIn()) return FIRE_REARM;
-    if(IsBeingWarpedOut()) goto ILLEGAL;
-    if(IsSinking) goto ILLEGAL;
-    if(IsWarpingSomethingOut() && TemporalImUsing && target==TemporalImUsing->Target) return FIRE_REARM;
-    techno=(target->AbstractFlags & 1)?static_cast<TechnoClass *>(target):0;
-    cellptr=reinterpret_cast<CellClass *>(&Map[target->Center_Coord()]);
-    if(techno) {
-        if(techno->IsInLimbo) goto ILLEGAL;
-        if(techno->IsImmobilized) goto ILLEGAL;
-        if(techno->Visual_Character(true,House)==VISUAL_HIDDEN && !cellptr->Is_Sensed(House->HeapID)) {
-            if(Combat_Damage(-1)>0) goto CANT;
-            if(!techno->House->Is_Ally(House)) goto CANT;
-        }
-    }
-    if(IsFalling) goto ILLEGAL;
-    if(IsUnderEMP()) {
-        if(Fetch_RTTI()!=1) goto CANT;
-        UnitClass const *unit=static_cast<UnitClass const *>(this);
-        if(!unit->Class->IsLargeVisceroid && !unit->Class->IsSmallVisceroid) goto CANT;
-    }
-    weapon=Get_Class_Weapon_Data(which)->Weapon;
-    if(weapon!=0) {
-        if(weapon->IsIonSensitive && House->Ion_Sensitives_Should_Be_Offline()) goto CANT;
-        if(techno && weapon->WarheadPtr && techno->IsBeingWarpedOut() && !weapon->WarheadPtr->Temporal) goto ILLEGAL;
-        if(weapon->Spawner) {
-            if(Is_Z_Fudge_Bridge()) goto CANT;
-            if(IsParalyzed()) goto CANT;
-            if(SpawnManager->CountAliveSpawns()==0) return FIRE_REARM;
-        }
-        other=Get_Class_Weapon_Data(which==0)->Weapon;
-        if(other && ((other->UseFireParticles && ParticleSystems[0]) || (other->IsRailgun && ParticleSystems[4]) || (other->UseSparkParticles && ParticleSystems[1]) || (other->IsSonic && Wave))) goto CANT;
-        if(target->In_Air() && !weapon->Bullet->IsAntiAircraft) goto ILLEGAL;
-        if(techno) {
-            water=(techno->Get_Cell_Ptr()->Land_Type()==LAND_WATER)
-                || (techno->Get_Cell_Ptr()->Land_Type()==LAND_BEACH);
-            if(techno->In_Air()) water=false;
-            if(techno->IsOnBridge) water=false;
-            else if(water && SelectNavalTargeting(static_cast<ObjectClass *>(target))==-1) goto ILLEGAL;
-            if(target->On_Ground() && !water && Techno_Type_Class()->LandTargeting==1) return FIRE_ILLEGAL;
-        } else {
-            if(!target->In_Air() && !weapon->Bullet->IsAntiGround) return FIRE_ILLEGAL;
-            if(target->Fetch_RTTI()==0xb && ((CellClass *)(target->Fetch_RTTI()==RTTI_CELL ? target : 0))->Land_Type()!=LAND_WATER && ((CellClass *)(target->Fetch_RTTI()==RTTI_CELL ? target : 0))->Land_Type()!=LAND_BEACH && Techno_Type_Class()->LandTargeting==1) goto ILLEGAL;
-        }
-        check_rearm=true;
-        if(which==0 && this && Fetch_RTTI()==1) {
-            UnitClass const *unit=static_cast<UnitClass const *>(this);
-            int burst=BurstIndex%weapon->Burst;
-            if(burst<2 && unit->Class->FiringSyncFrame[burst]!=-1 && unit->FiringSyncDelay!=-1) {
-                if(unit->FiringSyncDelay!=unit->Class->FiringSyncFrame[burst]) return FIRE_REARM;
-                check_rearm=false;
-            }
-        }
-        if(check_rearm && Arm.Value()!=0) return FIRE_REARM;
-        if(weapon->UseFireParticles && ParticleSystems[0]) return FIRE_REARM;
-        if(weapon->IsRailgun && ParticleSystems[4]) return FIRE_REARM;
-        if(weapon->UseSparkParticles && ParticleSystems[1]) return FIRE_REARM;
-        if(weapon->IsSonic && Wave) return FIRE_REARM;
-        if(Ammo==0) return FIRE_AMMO;
-        if(weapon->DecloakToFire && Cloak!=0 && (Fetch_RTTI()!=2 || Cloak==2)) return FIRE_CLOAKED;
-        if(Techno_Type_Class()->IsHunterSeeker) return FIRE_RANGE;
-        if(weapon->WarheadPtr->Parasite && this && (AbstractFlags & 4)) {
-            foot=(target->AbstractFlags & 4)?static_cast<FootClass *>(target):0;
-            if(!static_cast<FootClass const *>(this)->ParasiteImUsing->CanInfect(foot)) return FIRE_ILLEGAL;
-        }
-        parasite=weapon->WarheadPtr->Parasite;
-        if(parasite && (target->AbstractFlags & 4) && Frame<static_cast<FootClass *>(target)->LastBeParasitedStartFrame) return FIRE_ILLEGAL;
-        if(techno) {
-            if(parasite && techno->Unknown_Virtual_32C()) return FIRE_ILLEGAL;
-            if(weapon->WarheadPtr->MindControl && !reinterpret_cast<CaptureManagerClass *>(CaptureManager)->Can_Capture(techno)) return FIRE_ILLEGAL;
-            WarheadTypeClass const *warhead=weapon->WarheadPtr;
-            if(warhead->Modifier[techno->Techno_Type_Class()->Armor]==0.0) return FIRE_ILLEGAL;
-            if(warhead->BombDisarm && techno->AttachedBomb==0) return FIRE_ILLEGAL;
-            if(warhead->IvanBomb && techno->AttachedBomb!=0) return FIRE_ILLEGAL;
-            if(techno->IsSinking) return FIRE_ILLEGAL;
-            if(IsOnBridge!=techno->IsOnBridge) {
-                if(Get_Cell_Ptr() && Get_Cell_Ptr()->IsUnderBridge && !In_Air()
+	TechnoClass * techno;
+	CellClass * cellptr;
+	WeaponTypeClass const * weapon;
+	WeaponTypeClass const * other;
+	bool water;
+	bool check_rearm;
+	FootClass * foot;
+	bool parasite;
+	if (target == 0) goto ILLEGAL;
+	if (IsWarpingIn()) return FIRE_REARM;
+	if (IsBeingWarpedOut()) goto ILLEGAL;
+	if (IsSinking) goto ILLEGAL;
+	if (IsWarpingSomethingOut() && TemporalImUsing && target == TemporalImUsing->Target) return FIRE_REARM;
+	techno = (target->AbstractFlags & 1) ? static_cast<TechnoClass *>(target) : 0;
+	cellptr = reinterpret_cast<CellClass *>(&Map[target->Center_Coord()]);
+	if (techno) {
+		if (techno->IsInLimbo) goto ILLEGAL;
+		if (techno->IsImmobilized) goto ILLEGAL;
+		if (techno->Visual_Character(true, House) == VISUAL_HIDDEN && !cellptr->Is_Sensed(House->HeapID)) {
+			if (Combat_Damage(-1) > 0) goto CANT;
+			if (!techno->House->Is_Ally(House)) goto CANT;
+		}
+	}
+	if (IsFalling) goto ILLEGAL;
+	if (IsUnderEMP()) {
+		if (Fetch_RTTI() != 1) goto CANT;
+		UnitClass const * unit = static_cast<UnitClass const *>(this);
+		if (!unit->Class->IsLargeVisceroid && !unit->Class->IsSmallVisceroid) goto CANT;
+	}
+	weapon = Get_Class_Weapon_Data(which)->Weapon;
+	if (weapon != 0) {
+		if (weapon->IsIonSensitive && House->Ion_Sensitives_Should_Be_Offline()) goto CANT;
+		if (techno && weapon->WarheadPtr && techno->IsBeingWarpedOut() && !weapon->WarheadPtr->Temporal) goto ILLEGAL;
+		if (weapon->Spawner) {
+			if (Is_Z_Fudge_Bridge()) goto CANT;
+			if (IsParalyzed()) goto CANT;
+			if (SpawnManager->CountAliveSpawns() == 0) return FIRE_REARM;
+		}
+		other = Get_Class_Weapon_Data(which == 0)->Weapon;
+		if (other && ((other->UseFireParticles && ParticleSystems[0]) || (other->IsRailgun && ParticleSystems[4]) || (other->UseSparkParticles && ParticleSystems[1]) || (other->IsSonic && Wave))) goto CANT;
+		if (target->In_Air() && !weapon->Bullet->IsAntiAircraft) goto ILLEGAL;
+		if (techno) {
+			water = (techno->Get_Cell_Ptr()->Land_Type() == LAND_WATER)
+                || (techno->Get_Cell_Ptr()->Land_Type() == LAND_BEACH);
+			if (techno->In_Air()) water = false;
+			if (techno->IsOnBridge) water = false;
+			else if (water && SelectNavalTargeting(static_cast<ObjectClass *>(target)) == -1) goto ILLEGAL;
+			if (target->On_Ground() && !water && Techno_Type_Class()->LandTargeting == 1) return FIRE_ILLEGAL;
+		} else {
+			if (!target->In_Air() && !weapon->Bullet->IsAntiGround) return FIRE_ILLEGAL;
+			if (target->Fetch_RTTI() == 0xb && ((CellClass *)(target->Fetch_RTTI() == RTTI_CELL ? target : 0))->Land_Type() != LAND_WATER && ((CellClass *)(target->Fetch_RTTI() == RTTI_CELL ? target : 0))->Land_Type() != LAND_BEACH && Techno_Type_Class()->LandTargeting == 1) goto ILLEGAL;
+		}
+		check_rearm = true;
+		if (which == 0 && this && Fetch_RTTI() == 1) {
+			UnitClass const * unit = static_cast<UnitClass const *>(this);
+			int burst = BurstIndex % weapon->Burst;
+			if (burst < 2 && unit->Class->FiringSyncFrame[burst] != -1 && unit->FiringSyncDelay != -1) {
+				if (unit->FiringSyncDelay != unit->Class->FiringSyncFrame[burst]) return FIRE_REARM;
+				check_rearm = false;
+			}
+		}
+		if (check_rearm && Arm.Value() != 0) return FIRE_REARM;
+		if (weapon->UseFireParticles && ParticleSystems[0]) return FIRE_REARM;
+		if (weapon->IsRailgun && ParticleSystems[4]) return FIRE_REARM;
+		if (weapon->UseSparkParticles && ParticleSystems[1]) return FIRE_REARM;
+		if (weapon->IsSonic && Wave) return FIRE_REARM;
+		if (Ammo == 0) return FIRE_AMMO;
+		if (weapon->DecloakToFire && Cloak != 0 && (Fetch_RTTI() != 2 || Cloak == 2)) return FIRE_CLOAKED;
+		if (Techno_Type_Class()->IsHunterSeeker) return FIRE_RANGE;
+		if (weapon->WarheadPtr->Parasite && this && (AbstractFlags & 4)) {
+			foot = (target->AbstractFlags & 4) ? static_cast<FootClass *>(target) : 0;
+			if (!static_cast<FootClass const *>(this)->ParasiteImUsing->CanInfect(foot)) return FIRE_ILLEGAL;
+		}
+		parasite = weapon->WarheadPtr->Parasite;
+		if (parasite && (target->AbstractFlags & 4) && Frame < static_cast<FootClass *>(target)->LastBeParasitedStartFrame) return FIRE_ILLEGAL;
+		if (techno) {
+			if (parasite && techno->Unknown_Virtual_32C()) return FIRE_ILLEGAL;
+			if (weapon->WarheadPtr->MindControl && !reinterpret_cast<CaptureManagerClass *>(CaptureManager)->Can_Capture(techno)) return FIRE_ILLEGAL;
+			WarheadTypeClass const * warhead = weapon->WarheadPtr;
+			if (warhead->Modifier[techno->Techno_Type_Class()->Armor] == 0.0) return FIRE_ILLEGAL;
+			if (warhead->BombDisarm && techno->AttachedBomb == 0) return FIRE_ILLEGAL;
+			if (warhead->IvanBomb && techno->AttachedBomb != 0) return FIRE_ILLEGAL;
+			if (techno->IsSinking) return FIRE_ILLEGAL;
+			if (IsOnBridge != techno->IsOnBridge) {
+				if (Get_Cell_Ptr() && Get_Cell_Ptr()->IsUnderBridge && !In_Air()
                     && techno->Get_Cell_Ptr() && techno->Get_Cell_Ptr()->IsUnderBridge) return FIRE_ILLEGAL;
-                int mine=PositionCoord.Z;
-                int theirs=techno->PositionCoord.Z;
-                if(weapon->WarheadPtr->Parasite && abs(mine-theirs)>LEVEL_LEPTON_H*2) return FIRE_ILLEGAL;
-            }
-        }
-        if(Techno_Type_Class()->Organic && IsParalyzed()) return FIRE_ILLEGAL;
-        if(check_range && !In_Range(target,which)) return FIRE_RANGE;
-        return FIRE_OK;
-    }
+				int mine = PositionCoord.Z;
+				int theirs = techno->PositionCoord.Z;
+				if (weapon->WarheadPtr->Parasite && abs(mine - theirs) > LEVEL_LEPTON_H * 2) return FIRE_ILLEGAL;
+			}
+		}
+		if (Techno_Type_Class()->Organic && IsParalyzed()) return FIRE_ILLEGAL;
+		if (check_range && !In_Range(target, which)) return FIRE_RANGE;
+		return FIRE_OK;
+	}
 CANT:
-    return FIRE_CANT;
+	return FIRE_CANT;
 ILLEGAL:
-    return FIRE_ILLEGAL;
+	return FIRE_ILLEGAL;
 }
 
 
@@ -5766,205 +5766,205 @@ void TechnoClass::Set_Owner(HouseClass * newowner)
  * HISTORY:                                                                                    *
  *   06/20/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadTypeClass const * warhead, TechnoClass *attacker, bool forced, bool no_crew)
+ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadTypeClass const * warhead, TechnoClass * attacker, bool forced, bool no_crew)
 {
-    bool healing=damage<0;
-    if (!forced && !healing) {
-        double incoming=damage;
-        damage=(int)(incoming/(House->Armor_Multiplier(Techno_Type_Class())*ArmorBias));
-        if (Has_Ability(ABILITY_STRONGER)) {
-            damage=(int)(damage/Rule->VeteranArmor);
-        }
-        if (damage<1) damage=1;
-        if (attacker && Techno_Type_Class()->IsTypeImmune) {
-            TechnoTypeClass const *attacker_type=attacker->Techno_Type_Class();
-            if (Techno_Type_Class()==attacker_type && House==attacker->House) return RESULT_NONE;
-        }
-    }
-    if (Unknown_Virtual_32C() && !forced && !healing) {
-        Combat_Lighting(PositionCoord,damage*2,warhead,1,1);
-        damage=0;
-        return RESULT_NONE;
-    }
-    if (IsBeingWarpedOut()) {
-        damage=0;
-        return RESULT_NONE;
-    }
-    if (Techno_Type_Class()->DamageReducesReadiness) {
-        double fraction=(double)damage/Techno_Type_Class()->MaxStrength;
-        double reduction=Techno_Type_Class()->ReadinessReductionMultiplier*fraction;
-        double readiness=Ammo;
-        Ammo=(int)(readiness-Techno_Type_Class()->MaxAmmo*reduction);
-        if (Ammo<0) Ammo=0;
-        Start_Reload_Timer();
-    }
-    if (warhead) {
-        if (warhead->Radiation && Techno_Type_Class()->ImmuneToRadiation) { damage=0; return RESULT_NONE; }
-        if (warhead->PsychicDamage && Techno_Type_Class()->ImmuneToPsionics) { damage=0; return RESULT_NONE; }
-    }
-    ResultType result=ObjectClass::Take_Damage(damage,distance,warhead,attacker,forced,no_crew);
-    if (attacker) {
-        TechnoTypeClass const *type=Techno_Type_Class();
-        double incoming=damage;
-        House->Add_Anger((int)(type->Raw_Cost()*(incoming/Techno_Type_Class()->MaxStrength)),attacker->House);
-    }
-    if (result==4) {
-        if (Fetch_RTTI()==6 && warhead && warhead->CausesDelayKill) {
-            BuildingClass *building=As_Building(this);
-            if (building->Class->EligibleForDelayKill) {
-                int delay=warhead->DelayKillFrames;
-                int frames=(int)((double)delay+
-                    ((warhead->DelayKillAtMax*(double)delay-delay)/(double)((int)warhead->SpreadFactor*256))*distance);
-                if (!building->IsGoingToBlow || frames<building->CountDown.Value()) {
-                    building->IsGoingToBlow=true;
-                    building->CountDown=CDTimerClass<FrameTimerClass>(frames);
-                }
-                IsActive=true;
-                Strength=1;
-                result=RESULT_ALREADY_DESTROYED;
-            }
-        }
-    }
-    if (result==5) return RESULT_ALREADY_DESTROYED;
-    if (result!=0) {
-        RadarFlashTimer=CDTimerClass<FrameTimerClass>(Rule->RadarCombatFlashTime);
-    }
-    if (result!=0 && result!=4 && Techno_Type_Class()->CanDisguise && !Techno_Type_Class()->PermaDisguise) {
-        if (IsDisguised()) ClearDisguise();
-        InfantryBlinkTimer=CDTimerClass<FrameTimerClass>(damage*2);
-    }
-    if (Strength==0) result=RESULT_DESTROYED;
-    switch (result) {
-    case 4:
+	bool healing = damage < 0;
+	if (!forced && !healing) {
+		double incoming = damage;
+		damage = (int)(incoming / (House->Armor_Multiplier(Techno_Type_Class()) * ArmorBias));
+		if (Has_Ability(ABILITY_STRONGER)) {
+			damage = (int)(damage / Rule->VeteranArmor);
+		}
+		if (damage < 1) damage = 1;
+		if (attacker && Techno_Type_Class()->IsTypeImmune) {
+			TechnoTypeClass const * attacker_type = attacker->Techno_Type_Class();
+			if (Techno_Type_Class() == attacker_type && House == attacker->House) return RESULT_NONE;
+		}
+	}
+	if (Unknown_Virtual_32C() && !forced && !healing) {
+		Combat_Lighting(PositionCoord, damage * 2, warhead, 1, 1);
+		damage = 0;
+		return RESULT_NONE;
+	}
+	if (IsBeingWarpedOut()) {
+		damage = 0;
+		return RESULT_NONE;
+	}
+	if (Techno_Type_Class()->DamageReducesReadiness) {
+		double fraction = (double)damage / Techno_Type_Class()->MaxStrength;
+		double reduction = Techno_Type_Class()->ReadinessReductionMultiplier * fraction;
+		double readiness = Ammo;
+		Ammo = (int)(readiness - Techno_Type_Class()->MaxAmmo * reduction);
+		if (Ammo < 0) Ammo = 0;
+		Start_Reload_Timer();
+	}
+	if (warhead) {
+		if (warhead->Radiation && Techno_Type_Class()->ImmuneToRadiation) { damage = 0; return RESULT_NONE; }
+		if (warhead->PsychicDamage && Techno_Type_Class()->ImmuneToPsionics) { damage = 0; return RESULT_NONE; }
+	}
+	ResultType result = ObjectClass::Take_Damage(damage, distance, warhead, attacker, forced, no_crew);
+	if (attacker) {
+		TechnoTypeClass const * type = Techno_Type_Class();
+		double incoming = damage;
+		House->Add_Anger((int)(type->Raw_Cost() * (incoming / Techno_Type_Class()->MaxStrength)), attacker->House);
+	}
+	if (result == 4) {
+		if (Fetch_RTTI() == 6 && warhead && warhead->CausesDelayKill) {
+			BuildingClass * building = As_Building(this);
+			if (building->Class->EligibleForDelayKill) {
+				int delay = warhead->DelayKillFrames;
+				int frames = (int)((double)delay +
+					((warhead->DelayKillAtMax * (double)delay - delay) / (double)((int)warhead->SpreadFactor * 256)) * distance);
+				if (!building->IsGoingToBlow || frames < building->CountDown.Value()) {
+					building->IsGoingToBlow = true;
+					building->CountDown = CDTimerClass<FrameTimerClass>(frames);
+				}
+				IsActive = true;
+				Strength = 1;
+				result = RESULT_ALREADY_DESTROYED;
+			}
+		}
+	}
+	if (result == 5) return RESULT_ALREADY_DESTROYED;
+	if (result != 0) {
+		RadarFlashTimer = CDTimerClass<FrameTimerClass>(Rule->RadarCombatFlashTime);
+	}
+	if (result != 0 && result != 4 && Techno_Type_Class()->CanDisguise && !Techno_Type_Class()->PermaDisguise) {
+		if (IsDisguised()) ClearDisguise();
+		InfantryBlinkTimer = CDTimerClass<FrameTimerClass>(damage * 2);
+	}
+	if (Strength == 0) result = RESULT_DESTROYED;
+	switch (result) {
+		case 4:
         {
-            if (Techno_Type_Class()->VoiceDie.Count()>0 && House->Is_Player_Control()) {
-                VocClass::PlayAt(Techno_Type_Class()->VoiceDie.Pick(NonCriticalRandomNumber()),PositionCoord,0);
-            }
-            if (Techno_Type_Class()->DieSound.Count()>0) {
-                VocClass::PlayAt(Techno_Type_Class()->DieSound.Pick(NonCriticalRandomNumber()),PositionCoord,0);
-            }
-            SendToEachLink(RADIO_OVER_OUT);
-            Stun();
-            if (ParticleSystems[0]) { ParticleSystems[0]->Delete_Me(); ParticleSystems[0]=0; }
-            if (!(HeightAGL<=10 && IsToExplode && Map[Get_Coord()].Land_Type()==LAND_WATER)) {
-                if (Techno_Type_Class()->MaxDebris>0) {
-                    int maximum=Techno_Type_Class()->MaxDebris-1;
-                    int debris=Random_Pick(Techno_Type_Class()->MinDebris,maximum);
-                    if (Techno_Type_Class()->DebrisTypes.Count()>0) {
-                        int index=0;
-                        while (debris>0) {
-                            int pieces=abs(Scen->RandomNumber)%(Techno_Type_Class()->DebrisMaximums[index]+1);
-                            if (pieces>=debris) pieces=debris;
-                            for (int n=pieces;n>0;--n) {
-                                new VoxelAnimClass(Techno_Type_Class()->DebrisTypes[index],Center_Coord(),House);
-                            }
-                            debris-=pieces;
-                            if (++index>=Techno_Type_Class()->DebrisTypes.Count()) index=0;
-                        }
-                    }
-                    if (Techno_Type_Class()->DebrisAnims.Count()>0) {
-                        for (int n=debris;n>0;--n) {
-                            new AnimClass(Techno_Type_Class()->DebrisAnims[Random_Pick(0,Techno_Type_Class()->DebrisAnims.Count()-1)],Center_Coord()+Coord(0,0,20),0,1,ShapeFlags_Type(0x600),0);
-                        }
-                    } else if (Techno_Type_Class()->DebrisTypes.Count()==0) {
-                        for (;debris>0;--debris) {
-                            new AnimClass(Rule->MetallicDebris[Random_Pick(0,Rule->MetallicDebris.Count()-1)],Center_Coord()+Coord(0,0,20),0,1,ShapeFlags_Type(0x600),0);
-                        }
-                    }
-                }
-                WeaponTypeClass const *weapon=Get_Class_Weapon_Data(CurrentWeaponNumber)->Weapon;
-                if (Techno_Type_Class()->IsExploding || Has_Ability(ABILITY_EXPLODES) || (weapon && weapon->Suicide)) {
-                    Kill_Cargo(attacker);
-                    FireDeathWeapon(0);
-                }
-            }
-        }
-        if (AttachedBomb) AttachedBomb->Detonate();
-        break;
-    case 2:
+			if (Techno_Type_Class()->VoiceDie.Count() > 0 && House->Is_Player_Control()) {
+				VocClass::PlayAt(Techno_Type_Class()->VoiceDie.Pick(NonCriticalRandomNumber()), PositionCoord, 0);
+			}
+			if (Techno_Type_Class()->DieSound.Count() > 0) {
+				VocClass::PlayAt(Techno_Type_Class()->DieSound.Pick(NonCriticalRandomNumber()), PositionCoord, 0);
+			}
+			SendToEachLink(RADIO_OVER_OUT);
+			Stun();
+			if (ParticleSystems[0]) { ParticleSystems[0]->Delete_Me(); ParticleSystems[0] = 0; }
+			if (!(HeightAGL <= 10 && IsToExplode && Map[Get_Coord()].Land_Type() == LAND_WATER)) {
+				if (Techno_Type_Class()->MaxDebris > 0) {
+					int maximum = Techno_Type_Class()->MaxDebris - 1;
+					int debris = Random_Pick(Techno_Type_Class()->MinDebris, maximum);
+					if (Techno_Type_Class()->DebrisTypes.Count() > 0) {
+						int index = 0;
+						while (debris > 0) {
+							int pieces = abs(Scen->RandomNumber) % (Techno_Type_Class()->DebrisMaximums[index] + 1);
+							if (pieces >= debris) pieces = debris;
+							for (int n = pieces; n > 0; --n) {
+								new VoxelAnimClass(Techno_Type_Class()->DebrisTypes[index], Center_Coord(), House);
+							}
+							debris -= pieces;
+							if (++index >= Techno_Type_Class()->DebrisTypes.Count()) index = 0;
+						}
+					}
+					if (Techno_Type_Class()->DebrisAnims.Count() > 0) {
+						for (int n = debris; n > 0; --n) {
+							new AnimClass(Techno_Type_Class()->DebrisAnims[Random_Pick(0, Techno_Type_Class()->DebrisAnims.Count() - 1)], Center_Coord() + Coord(0, 0, 20), 0, 1, ShapeFlags_Type(0x600), 0);
+						}
+					} else if (Techno_Type_Class()->DebrisTypes.Count() == 0) {
+						for (; debris > 0; --debris) {
+							new AnimClass(Rule->MetallicDebris[Random_Pick(0, Rule->MetallicDebris.Count() - 1)], Center_Coord() + Coord(0, 0, 20), 0, 1, ShapeFlags_Type(0x600), 0);
+						}
+					}
+				}
+				WeaponTypeClass const * weapon = Get_Class_Weapon_Data(CurrentWeaponNumber)->Weapon;
+				if (Techno_Type_Class()->IsExploding || Has_Ability(ABILITY_EXPLODES) || (weapon && weapon->Suicide)) {
+					Kill_Cargo(attacker);
+					FireDeathWeapon(0);
+				}
+			}
+		}
+			if (AttachedBomb) AttachedBomb->Detonate();
+			break;
+		case 2:
         {
-            TechnoTypeClass const *type=Techno_Type_Class();
-            if (type->VoiceFeedback.Count()>0 && NonCriticalRandomNumber(0,99)<30 && House->Is_Player_Control()) {
-                int selection=NonCriticalRandomNumber();
-                int voice=type->VoiceFeedback.Pick(selection);
-                VocClass::PlayAt(voice,Center_Coord(),0);
-            }
-        }
+			TechnoTypeClass const * type = Techno_Type_Class();
+			if (type->VoiceFeedback.Count() > 0 && NonCriticalRandomNumber(0, 99) < 30 && House->Is_Player_Control()) {
+				int selection = NonCriticalRandomNumber();
+				int voice = type->VoiceFeedback.Pick(selection);
+				VocClass::PlayAt(voice, Center_Coord(), 0);
+			}
+		}
         break;
-    case 0:
-        break;
-    case 3:
-        break;
-    default:
-        if (Techno_Type_Class()->DamageSound!=-1) {
-            VocClass::PlayIndexAtPos(Techno_Type_Class()->DamageSound,PositionCoord,0);
-        }
-        if (Techno_Type_Class()->DamageSound!=-1) {
-            VocClass::PlayIndexAtPos(Techno_Type_Class()->DamageSound,PositionCoord,0);
-        }
-        if ((Techno_Type_Class()->IsToProtect || IsNeedingRescue) && !House->Is_Human_Player() && attacker) Base_Is_Attacked(attacker);
-        break;
-    }
-    if (result!=4) {
-    if (attacker && !House->Is_Ally(attacker)) IsTickedOff=true;
-    Do_Shimmer();
-    if (HealthRatio>Rule->ConditionYellow) {
-        if (ParticleSystems[3]) ParticleSystems[3]->Delete_Me();
-    } else if (result==2 || result==3) {
-            DynamicVectorClass<ParticleSystemTypeClass const *> smoke_types;
-            for (int index=Techno_Type_Class()->DamageParticleSystems.Count()-1;index>=0;--index) {
-                if (Techno_Type_Class()->DamageParticleSystems[index]->BehavesLike==0) smoke_types.Add(Techno_Type_Class()->DamageParticleSystems[index]);
-            }
-            if (!ParticleSystems[3] && smoke_types.Count()>0 && HeightAGL>-10) {
-                Coord offset=Techno_Type_Class()->Damage_Smoke_Offset();
-                ParticleSystems[3]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke_types[Random_Pick(0,smoke_types.Count()-1)]),PositionCoord+offset,0,this,COORD_NONE);
-            }
-    }
-    if (!healing) {
-    TechnoClass *target=attacker;
-    if (Is_Allowed_To_Retaliate(attacker,warhead)) {
-        if (attacker==0 && Rule->IsScatter) target=0;
-        if (target) {
-            int which=What_Weapon_Should_I_Use(target);
-            bool retaliate=In_Range(target,which);
-            if (!retaliate) {
-                if (House->Is_Human_Player()) {
-                    TPoint3D<int> difference=Center_Coord()-target->Center_Coord();
-                    double range=(int)fastmath::sqrt((double)difference.X*(double)difference.X+(double)difference.Z*(double)difference.Z+(double)difference.Y*(double)difference.Y);
-                    retaliate=range<=(Techno_Type_Class()->SightRange+0.5)*256.0;
-                } else {
-                    retaliate=true;
-                }
-            }
-            if (retaliate) {
-                Override_Mission(MISSION_ATTACK,target,0);
-            }
-        }
-        FootClass *foot=(this && (AbstractFlags & 4) ? static_cast<FootClass *>(this) : 0);
-        if (foot) {
-            if (!TarCom && !foot->NavCom) {
-                if (Rule->IsScatter || Has_Ability(ABILITY_SCATTER)) {
-                    Scatter(COORD_NONE,true,false);
-                }
-            }
-        }
-    } else {
-        FootClass *foot=(this && (AbstractFlags & 4) ? static_cast<FootClass *>(this) : 0);
-        if (foot) {
-            if (Current_Mission_Control().IsScatter) {
-                if (!IsTethered) {
-                    if (!foot->Locomotion->Is_Moving() && !TarCom && !foot->NavCom && Fetch_RTTI()!=2) {
-                        if (!House->Is_Human_Player() || Rule->IsScatter || Has_Ability(ABILITY_SCATTER)) {
-                            Scatter(COORD_NONE,true,false);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    }
-    }
-    return result;
+		case 0:
+			break;
+		case 3:
+			break;
+		default:
+			if (Techno_Type_Class()->DamageSound != -1) {
+				VocClass::PlayIndexAtPos(Techno_Type_Class()->DamageSound, PositionCoord, 0);
+			}
+			if (Techno_Type_Class()->DamageSound != -1) {
+				VocClass::PlayIndexAtPos(Techno_Type_Class()->DamageSound, PositionCoord, 0);
+			}
+			if ((Techno_Type_Class()->IsToProtect || IsNeedingRescue) && !House->Is_Human_Player() && attacker) Base_Is_Attacked(attacker);
+			break;
+	}
+	if (result != 4) {
+		if (attacker && !House->Is_Ally(attacker)) IsTickedOff = true;
+		Do_Shimmer();
+		if (HealthRatio > Rule->ConditionYellow) {
+			if (ParticleSystems[3]) ParticleSystems[3]->Delete_Me();
+		} else if (result == 2 || result == 3) {
+			DynamicVectorClass<ParticleSystemTypeClass const *> smoke_types;
+			for (int index = Techno_Type_Class()->DamageParticleSystems.Count() - 1; index >= 0; --index) {
+				if (Techno_Type_Class()->DamageParticleSystems[index]->BehavesLike == 0) smoke_types.Add(Techno_Type_Class()->DamageParticleSystems[index]);
+			}
+			if (!ParticleSystems[3] && smoke_types.Count() > 0 && HeightAGL > -10) {
+				Coord offset = Techno_Type_Class()->Damage_Smoke_Offset();
+				ParticleSystems[3] = new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke_types[Random_Pick(0, smoke_types.Count() - 1)]), PositionCoord + offset, 0, this, COORD_NONE);
+			}
+		}
+		if (!healing) {
+			TechnoClass * target = attacker;
+			if (Is_Allowed_To_Retaliate(attacker, warhead)) {
+				if (attacker == 0 && Rule->IsScatter) target = 0;
+				if (target) {
+					int which = What_Weapon_Should_I_Use(target);
+					bool retaliate = In_Range(target, which);
+					if (!retaliate) {
+						if (House->Is_Human_Player()) {
+							TPoint3D<int> difference = Center_Coord() - target->Center_Coord();
+							double range = (int)fastmath::sqrt((double)difference.X * (double)difference.X + (double)difference.Z * (double)difference.Z + (double)difference.Y * (double)difference.Y);
+							retaliate = range <= (Techno_Type_Class()->SightRange + 0.5) * 256.0;
+						} else {
+							retaliate = true;
+						}
+					}
+					if (retaliate) {
+						Override_Mission(MISSION_ATTACK, target, 0);
+					}
+				}
+				FootClass * foot = (this && (AbstractFlags & 4) ? static_cast<FootClass *>(this) : 0);
+				if (foot) {
+					if (!TarCom && !foot->NavCom) {
+						if (Rule->IsScatter || Has_Ability(ABILITY_SCATTER)) {
+							Scatter(COORD_NONE, true, false);
+						}
+					}
+				}
+			} else {
+				FootClass * foot = (this && (AbstractFlags & 4) ? static_cast<FootClass *>(this) : 0);
+				if (foot) {
+					if (Current_Mission_Control().IsScatter) {
+						if (!IsTethered) {
+							if (!foot->Locomotion->Is_Moving() && !TarCom && !foot->NavCom && Fetch_RTTI() != 2) {
+								if (!House->Is_Human_Player() || Rule->IsScatter || Has_Ability(ABILITY_SCATTER)) {
+									Scatter(COORD_NONE, true, false);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return result;
 }
 
 
@@ -6607,8 +6607,8 @@ int TechnoClass::Get_Z_Adjust(void) const
 
 static inline Rect Line_End_Rect(Point2D const & point)
 {
-	Point2D offset=point-Point2D(2,2);
-    return Rect(Point2D(offset.X,offset.Y),3,3);
+	Point2D offset = point - Point2D(2, 2);
+	return Rect(Point2D(offset.X, offset.Y), 3, 3);
 }
 
 
@@ -6619,40 +6619,40 @@ static inline Rect Line_End_Rect(Point2D const & point)
 /// </summary>
 void TechnoClass::Draw_Action_Line(Coord from, Coord to, RGBClass color, unsigned char dashed_arg, unsigned char shadow_arg) const
 {
-    Point2D start;
-    Point2D end;
-    TacticalMap->Coord_To_Pixel(from,start);
-    TacticalMap->Coord_To_Pixel(to,end);
-    start.Y+=TacticalRect.Y;
-    end.Y+=TacticalRect.Y;
-    Point2D shadow_start=start;
-    shadow_start.Y+=1;
-    Point2D shadow_end=end;
-    shadow_end.Y+=1;
-    char shadow=(char)shadow_arg;
-    if (shadow) {
-        int black=NormalDrawer->Convert_Pixel(0);
-        CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2,-2,3,3),shadow_start)),black);
-        black=NormalDrawer->Convert_Pixel(0);
-        CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2,-2,3,3),shadow_end)),black);
-    }
-    Rect clip=TacticalRect;
-    if (shadow && Clip_Line_To_Rect(shadow_start,shadow_end,clip)) {
-        CompositeSurface->Draw_Line(shadow_start,shadow_end,NormalDrawer->Convert_Pixel(0));
-    }
-    int pixel=((color.Get_Red()>>DSurface::RedLeft)<<DSurface::RedRight)|((color.Get_Blue()>>DSurface::BlueLeft)<<DSurface::BlueRight)|((color.Get_Green()>>DSurface::GreenLeft)<<DSurface::GreenRight);
-    CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2,-2,3,3),start)),pixel);
-    CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2,-2,3,3),end)),pixel);
-    if ((char)dashed_arg) {
-        int offset=(0x7fffffff-Frame)%15;
-        if (Clip_Line_To_Rect(start,end,clip)) {
-            CompositeSurface->Draw_Masked_Dashed_Line(start,end,pixel,(bool *)ActionLineDash,offset,false);
-        }
-    } else {
-        if (Clip_Line_To_Rect(start,end,clip)) {
-            CompositeSurface->Draw_Line(start,end,pixel);
-        }
-    }
+	Point2D start;
+	Point2D end;
+	TacticalMap->Coord_To_Pixel(from, start);
+	TacticalMap->Coord_To_Pixel(to, end);
+	start.Y += TacticalRect.Y;
+	end.Y += TacticalRect.Y;
+	Point2D shadow_start = start;
+	shadow_start.Y += 1;
+	Point2D shadow_end = end;
+	shadow_end.Y += 1;
+	char shadow = (char)shadow_arg;
+	if (shadow) {
+		int black = NormalDrawer->Convert_Pixel(0);
+		CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), shadow_start)), black);
+		black = NormalDrawer->Convert_Pixel(0);
+		CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), shadow_end)), black);
+	}
+	Rect clip = TacticalRect;
+	if (shadow && Clip_Line_To_Rect(shadow_start, shadow_end, clip)) {
+		CompositeSurface->Draw_Line(shadow_start, shadow_end, NormalDrawer->Convert_Pixel(0));
+	}
+	int pixel = ((color.Get_Red() >> DSurface::RedLeft) << DSurface::RedRight) | ((color.Get_Blue() >> DSurface::BlueLeft) << DSurface::BlueRight) | ((color.Get_Green() >> DSurface::GreenLeft) << DSurface::GreenRight);
+	CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), start)), pixel);
+	CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), end)), pixel);
+	if ((char)dashed_arg) {
+		int offset = (0x7fffffff - Frame) % 15;
+		if (Clip_Line_To_Rect(start, end, clip)) {
+			CompositeSurface->Draw_Masked_Dashed_Line(start, end, pixel, (bool *)ActionLineDash, offset, false);
+		}
+	} else {
+		if (Clip_Line_To_Rect(start, end, clip)) {
+			CompositeSurface->Draw_Line(start, end, pixel);
+		}
+	}
 }
 
 
@@ -6704,51 +6704,51 @@ void TechnoClass::Draw_Link_Line(Coord start, Coord end, RGBClass color) const /
 /// </summary>
 void TechnoClass::Draw_Shaded_Line(Coord from, Coord to, RGBClass color, bool shadow) const
 {
-    RGBClass shade;
-    Point2D start;
-    Point2D end;
-    TacticalMap->Coord_To_Pixel(from,start);
-    TacticalMap->Coord_To_Pixel(to,end);
-    start.Y+=TacticalRect.Y;
-    end.Y+=TacticalRect.Y;
-    int pixel=DSurface::Build_Hicolor_Pixel(color);
-    int fade=DSurface::Build_Hicolor_Pixel(BlackColor);
-    Point2D shadow_start=start;
-    shadow_start.Y+=1;
-    Point2D shadow_end=end;
-    shadow_end.Y+=1;
-    if (shadow) {
-        CompositeSurface->Fill_Rect(Intersect(TacticalRect,Moved_Rect(Rect(-2,-2,3,3),shadow_start)),pixel);
-        CompositeSurface->Fill_Rect(Intersect(TacticalRect,Moved_Rect(Rect(-2,-2,3,3),shadow_end)),fade);
-    }
-    Rect clip=TacticalRect;
-    if (shadow && Clip_Line_To_Rect(shadow_start,shadow_end,clip)) {
-        CompositeSurface->Draw_Line(shadow_start,shadow_end,NormalDrawer->Convert_Pixel(0));
-    }
-    CompositeSurface->Fill_Rect(Intersect(TacticalRect,Line_End_Rect(start)),fade);
-    CompositeSurface->Fill_Rect(Intersect(TacticalRect,Line_End_Rect(end)),pixel);
-    Coord last=from;
-    Coord next;
-    int i=1;
-    int j=63;
-    while (i<=64) {
-        next.X=(from.X*j+to.X*i)/64;
-        next.Y=(from.Y*j+to.Y*i)/64;
-        next.Z=(from.Z*j+to.Z*i)/64;
-        TacticalMap->Coord_To_Pixel(last,start);
-        TacticalMap->Coord_To_Pixel(next,end);
-        start.Y+=TacticalRect.Y;
-        end.Y+=TacticalRect.Y;
-        if (Clip_Line_To_Rect(start,end,clip)) {
-            shade=color;
-            int ratio=j*4;
-            shade.Adjust(ratio<0xfe?ratio:0xfe,BlackColor);
-            CompositeSurface->Draw_Line(start,end,DSurface::Build_Hicolor_Pixel(shade));
-        }
-        last=next;
-        i++;
-        j--;
-    }
+	RGBClass shade;
+	Point2D start;
+	Point2D end;
+	TacticalMap->Coord_To_Pixel(from, start);
+	TacticalMap->Coord_To_Pixel(to, end);
+	start.Y += TacticalRect.Y;
+	end.Y += TacticalRect.Y;
+	int pixel = DSurface::Build_Hicolor_Pixel(color);
+	int fade = DSurface::Build_Hicolor_Pixel(BlackColor);
+	Point2D shadow_start = start;
+	shadow_start.Y += 1;
+	Point2D shadow_end = end;
+	shadow_end.Y += 1;
+	if (shadow) {
+		CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), shadow_start)), pixel);
+		CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), shadow_end)), fade);
+	}
+	Rect clip = TacticalRect;
+	if (shadow && Clip_Line_To_Rect(shadow_start, shadow_end, clip)) {
+		CompositeSurface->Draw_Line(shadow_start, shadow_end, NormalDrawer->Convert_Pixel(0));
+	}
+	CompositeSurface->Fill_Rect(Intersect(TacticalRect, Line_End_Rect(start)), fade);
+	CompositeSurface->Fill_Rect(Intersect(TacticalRect, Line_End_Rect(end)), pixel);
+	Coord last = from;
+	Coord next;
+	int i = 1;
+	int j = 63;
+	while (i <= 64) {
+		next.X = (from.X * j + to.X * i) / 64;
+		next.Y = (from.Y * j + to.Y * i) / 64;
+		next.Z = (from.Z * j + to.Z * i) / 64;
+		TacticalMap->Coord_To_Pixel(last, start);
+		TacticalMap->Coord_To_Pixel(next, end);
+		start.Y += TacticalRect.Y;
+		end.Y += TacticalRect.Y;
+		if (Clip_Line_To_Rect(start, end, clip)) {
+			shade = color;
+			int ratio = j * 4;
+			shade.Adjust(ratio < 0xfe ? ratio : 0xfe, BlackColor);
+			CompositeSurface->Draw_Line(start, end, DSurface::Build_Hicolor_Pixel(shade));
+		}
+		last = next;
+		i++;
+		j--;
+	}
 }
 
 
@@ -7058,52 +7058,52 @@ void TechnoClass::Techno_Draw_Object(ShapeSet const * shapefile, int shapenum, P
 /// <param name="cache">The voxel index cache to look the image up in and store it back to.</param>
 /// <param name="negflags">Shape flags to suppress. Pass SHAPE_NORMAL to let the visual
 /// character choose the flags.</param>
-void TechnoClass::Draw_Voxel(VoxelDataStruct const &voxeldata,int frame,int key,VoxelIndexClass *cache,Rect const &cliprect,Point2D const &draw_point,Matrix3D const &transform,int brightness,ShapeFlags_Type negflags) const
+void TechnoClass::Draw_Voxel(VoxelDataStruct const & voxeldata, int frame, int key, VoxelIndexClass * cache, Rect const & cliprect, Point2D const & draw_point, Matrix3D const & transform, int brightness, ShapeFlags_Type negflags) const
 {
-    unsigned flags=0x2000;
-    if (!negflags) {
-        switch (Visual_Character(false,0)) {
-        case 4: {
+	unsigned flags = 0x2000;
+	if (!negflags) {
+		switch (Visual_Character(false, 0)) {
+			case 4: {
             // Reference distinguishes ripple stages0,1,and later stages.
-            int stage=CloakingDevice.Fetch_Stage();
-            if (stage==0) flags=0x200a;
-            else if (stage==1) flags=0x200c;
-            else flags=0x200c;
-            break;
-        }
-        case 1: flags=0x2002; break;
-        case 2: case 3: flags=0x2004; break;
-        case 5: return;
-        }
-    }
-    if ((IsBeingWarpedOut() || IsWarpingIn()) && (Fetch_RTTI()!=1 || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags|=0x2004;
-    if (House->Is_Player_Control() && IsDisguised() && (Fetch_RTTI()!=1 || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags=GetDisguiseFlags(flags);
-    flags=(flags|0x800)&~negflags;
-    Rect window=cliprect;
-    brightness=Apparent_Brightness(brightness);
-    if (Unknown_Virtual_32C()) brightness=GetEffectTintIntensity(brightness);
-    if (key!=-1) {
-        if (!cache || Techno_Type_Class()->DisableVoxelCache) key=-1;
-        else {
-            StaticBufferClass::Entry *entry=(*cache)[key];
-            if (entry) {
-                Techno_Blit_Voxel(*entry,draw_point,window,ShapeFlags_Type(flags),brightness);
-                return;
-            }
-        }
-    }
-    if (!voxeldata.VoxLib || !voxeldata.MotLib) return;
-    SurfaceRegion region=Techno_Render_Voxel_Object(voxeldata,transform,draw_point,window,frame,ShapeFlags_Type(flags),brightness);
-    int height=region.Bounds.Height;
-    int width=region.Bounds.Width;
-    if (Fetch_RTTI()==1) UnitCompositeDirtyRect=Union(UnitCompositeDirtyRect,Rect(region.Point.X+draw_point.X,region.Point.Y+draw_point.Y,width,height));
-    if (key==-1) return;
-    StaticBufferClass::Entry *data=VoxelStaticBuffer.Add(*VoxelDrawSystem::Get_Surface(),region);
-    if (!data || !cache->Add_Index(key,data)) {
-        Class_Of()->Clear_Voxel_Indexes();
-        if (!data) data=VoxelStaticBuffer.Add(*VoxelDrawSystem::Get_Surface(),region);
-        cache->Add_Index(key,data);
-    }
+				int stage = CloakingDevice.Fetch_Stage();
+				if (stage == 0) flags = 0x200a;
+				else if (stage == 1) flags = 0x200c;
+				else flags = 0x200c;
+				break;
+			}
+			case 1: flags = 0x2002; break;
+			case 2: case 3: flags = 0x2004; break;
+			case 5: return;
+		}
+	}
+	if ((IsBeingWarpedOut() || IsWarpingIn()) && (Fetch_RTTI() != 1 || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags |= 0x2004;
+	if (House->Is_Player_Control() && IsDisguised() && (Fetch_RTTI() != 1 || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags = GetDisguiseFlags(flags);
+	flags = (flags | 0x800) & ~negflags;
+	Rect window = cliprect;
+	brightness = Apparent_Brightness(brightness);
+	if (Unknown_Virtual_32C()) brightness = GetEffectTintIntensity(brightness);
+	if (key != -1) {
+		if (!cache || Techno_Type_Class()->DisableVoxelCache) key = -1;
+		else {
+			StaticBufferClass::Entry * entry = (*cache)[key];
+			if (entry) {
+				Techno_Blit_Voxel(*entry, draw_point, window, ShapeFlags_Type(flags), brightness);
+				return;
+			}
+		}
+	}
+	if (!voxeldata.VoxLib || !voxeldata.MotLib) return;
+	SurfaceRegion region = Techno_Render_Voxel_Object(voxeldata, transform, draw_point, window, frame, ShapeFlags_Type(flags), brightness);
+	int height = region.Bounds.Height;
+	int width = region.Bounds.Width;
+	if (Fetch_RTTI() == 1) UnitCompositeDirtyRect = Union(UnitCompositeDirtyRect, Rect(region.Point.X + draw_point.X, region.Point.Y + draw_point.Y, width, height));
+	if (key == -1) return;
+	StaticBufferClass::Entry * data = VoxelStaticBuffer.Add(*VoxelDrawSystem::Get_Surface(), region);
+	if (!data || !cache->Add_Index(key, data)) {
+		Class_Of()->Clear_Voxel_Indexes();
+		if (!data) data = VoxelStaticBuffer.Add(*VoxelDrawSystem::Get_Surface(), region);
+		cache->Add_Index(key, data);
+	}
 }
 
 
@@ -7275,20 +7275,20 @@ SurfaceRegion TechnoClass::Techno_Render_Voxel_Shadow(VoxelDataStruct const & vo
 /// <param name="brightness">The brightness to draw the image with.</param>
 void TechnoClass::Techno_Blit_Voxel(StaticBufferClass::Entry const & entry, Point2D const & point, Rect const & cliprect, ShapeFlags_Type flags, int brightness) const
 {
-    BSurface surface(entry.Width,entry.Height,1,entry.Data);
-    flags=ShapeFlags_Type(flags & ~SHAPE_REMAP);
-    ConvertClass *converter;
-    if (Fetch_RTTI()==RTTI_UNIT && static_cast<UnitClass const *>(this)->IsCompositingToEightBitSurface) converter=EightBitDrawer;
-    else converter=(ConvertClass *)GetRemapColour();
-    RLEBlitter const *blitter=converter->RLEBlitter_From_Flags(flags);
-    int phase=0;
-    if (flags&8) phase=(Fetch_ID()+(int)PredatorOffset)%400;
-    if (Fetch_RTTI()==RTTI_UNIT) {
-        UnitCompositeDirtyRect=Union(UnitCompositeDirtyRect,Rect(entry.X+point.X,entry.Y+point.Y,entry.Width,entry.Height));
-    }
-    if (blitter) {
-        RLE_Blit(*LogicalSurface,cliprect,Rect(entry.X+point.X,entry.Y+point.Y,entry.Width,entry.Height),surface,surface.Get_Rect(),surface.Get_Rect(),*blitter,Get_Z_Adjust(),Get_Z_Gradient(),brightness,phase,0,Point2D(0,0));
-    }
+	BSurface surface(entry.Width, entry.Height, 1, entry.Data);
+	flags = ShapeFlags_Type(flags & ~SHAPE_REMAP);
+	ConvertClass * converter;
+	if (Fetch_RTTI() == RTTI_UNIT && static_cast<UnitClass const *>(this)->IsCompositingToEightBitSurface) converter = EightBitDrawer;
+	else converter = (ConvertClass *)GetRemapColour();
+	RLEBlitter const * blitter = converter->RLEBlitter_From_Flags(flags);
+	int phase = 0;
+	if (flags & 8) phase = (Fetch_ID() + (int)PredatorOffset) % 400;
+	if (Fetch_RTTI() == RTTI_UNIT) {
+		UnitCompositeDirtyRect = Union(UnitCompositeDirtyRect, Rect(entry.X + point.X, entry.Y + point.Y, entry.Width, entry.Height));
+	}
+	if (blitter) {
+		RLE_Blit(*LogicalSurface, cliprect, Rect(entry.X + point.X, entry.Y + point.Y, entry.Width, entry.Height), surface, surface.Get_Rect(), surface.Get_Rect(), *blitter, Get_Z_Adjust(), Get_Z_Gradient(), brightness, phase, 0, Point2D(0, 0));
+	}
 }
 
 

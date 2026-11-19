@@ -124,10 +124,10 @@ int __fastcall AudioDeviceDestroyAllChannels(AudioDevice * dev, int type);
 // (auddev.cpp holds the one instance).
 struct AudioData
 {
-	ListHead systemList;
-	ListHead devList;
-	Lock devListAccess;
-	AudioAttribs stdChannelAttribs;
+		ListHead systemList;
+		ListHead devList;
+		Lock devListAccess;
+		AudioAttribs stdChannelAttribs;
 };
 
 void __fastcall AudioDeviceStopAllChannels(AudioDevice * dev, int type);

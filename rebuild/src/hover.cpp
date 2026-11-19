@@ -883,7 +883,7 @@ void HoverLocomotionClass::Start_Of_Move(int num)
 
 	Reduce_Path_Length();
 
-	FacingType facing = LinkedTo->Path[0];	// Direction movement will commence.
+	FacingType facing = LinkedTo->Path[0]; // Direction movement will commence.
 
 	if (DestinationCoord != COORD_NONE) {
 		if (LinkedTo->PositionCell == DestinationCoord.As_Cell() && abs(LinkedTo->Destination_Coord().Z - DestinationCoord.Z) < 2 * LEVEL_LEPTON_H) {

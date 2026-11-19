@@ -1109,7 +1109,7 @@ static CheatEntryStruct CheatEntries[] = {
 	{ &Options.AllowHiResModes,"HIRES",    " RS", false },
 	{ &Debug_IngameModeChange, "TOGGLE",   NULL,  true  },
 };
-char * CampaignStartNames[3] = {"all1", "sov1", "tut1"}; // RA2: 0x007DB540, the first scenario of the Allied, Soviet and boot camp campaigns
+char * CampaignStartNames[3] = { "all1", "sov1", "tut1" }; // RA2: 0x007DB540, the first scenario of the Allied, Soviet and boot camp campaigns
 int SovietSelectVoc = -1; // RA2: 0x007DB54C
 int AlliedSelectVoc = -1; // RA2: 0x007DB550
 int BootCampSelectVoc = -1; // RA2: 0x007DB554

@@ -66,7 +66,7 @@
 #define IDC_GOPTIONS_LEAVE		1737	// RA2: Leave / Observe
 #define IDC_GOPTIONS_RESTART	1810	// RA2: Restart / Observe
 #define IDC_GOPTIONS_RESUME		1670	// RA2: Resume
-#define IDD_OPT_CTRL_WOL_SLIDERS	255		// RA2: the online options dialog with the latency and speed sliders
+#define IDD_OPT_CTRL_WOL_SLIDERS 255  // RA2: the online options dialog with the latency and speed sliders
 
 static int LeaveResult; // RA2: what the Leave button returns (0xA40E1C)
 static int RestartResult; // RA2: what the Restart button returns (0xA40E20)
@@ -222,7 +222,7 @@ static BOOL Game_Options_On_COMMAND(HWND window, WPARAM wparam)
 					}
 					handle = GetDlgItem(window, IDC_GAME_SPEED_SLIDER);
 					if (handle) {
-						int speed = (OptionsClass::MAX_SPEED_SETTING-1) - SendMessage(handle, TBM_GETPOS, 0, 0);
+						int speed = (OptionsClass::MAX_SPEED_SETTING - 1) - SendMessage(handle, TBM_GETPOS, 0, 0);
 						if (Options.GameSpeed != speed) {
 							if (!SpeedTimer) {
 								SpeedTimer = 900;
@@ -339,8 +339,8 @@ void Game_Options_On_INITDIALOG(HWND window)
 
 		handle = GetDlgItem(window, IDC_GAME_SPEED_SLIDER);
 		if (handle) {
-			Slider_SetRange(handle, 0, OptionsClass::MAX_SPEED_SETTING-1);
-			Slider_SetPos(handle, (OptionsClass::MAX_SPEED_SETTING-1) - Options.GameSpeed);
+			Slider_SetRange(handle, 0, OptionsClass::MAX_SPEED_SETTING - 1);
+			Slider_SetPos(handle, (OptionsClass::MAX_SPEED_SETTING - 1) - Options.GameSpeed);
 		}
 	}
 }

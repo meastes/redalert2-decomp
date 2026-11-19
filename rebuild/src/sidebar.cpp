@@ -2524,7 +2524,7 @@ bool SidebarClass::StripClass::Recalc(void)
  *   01/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 SidebarClass::StripClass::SelectClass::SelectClass(void) :
-	ControlClass(0, 0, 0, 60, 48, LEFTPRESS|RIGHTPRESS|LEFTUP), // RA2: the 60 by 48 cameo (ra2-decomp)
+	ControlClass(0, 0, 0, 60, 48, LEFTPRESS | RIGHTPRESS | LEFTUP), // RA2: the 60 by 48 cameo (ra2-decomp)
 	Strip(0),
 	Index(0)
 {
