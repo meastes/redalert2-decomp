@@ -64,6 +64,7 @@
 #include "zgrad.hh"
 
 
+class LaserDrawClass;
 class EBolt; // RA2
 class ParticleSystemClass;
 class WaveClass;
@@ -839,7 +840,7 @@ class TechnoClass :	public RadioClass,
 		virtual bool Restore_Mission(void) override;
 		virtual int Weapon_Range(int which) const override;
 		void Set_Owner(HouseClass * newowner);
-		void Laser_Zap(AbstractClass * target, int which, WeaponTypeClass const * weapon, Coord const & source_coord); // RA2: not a virtual
+		LaserDrawClass * Laser_Zap(AbstractClass * target, int which, WeaponTypeClass const * weapon, Coord const & source_coord); // RA2: not a virtual
 		EBolt * Electric_Zap(AbstractClass * target, WeaponTypeClass const * weapon, Coord const & source_coord); // RA2: 0x6CA020
 		EBolt * Electric_Zap(AbstractClass * target); // RA2: 0x6CA130
 		void Rad_Zap(AbstractClass * target, int kind); // RA2: 0x6CA1D0

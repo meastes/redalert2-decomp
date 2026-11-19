@@ -80,6 +80,7 @@
 #include "movie.h"
 #include "multiplayer.h"
 #include "overtype.h"
+#include "palette.h"
 #include "psystype.h"
 #include "ptype.h"
 #include "scheme.h"
@@ -110,8 +111,6 @@
 
 
 void Difficulty_Get(CCINIClass const & ini, DifficultyClass & diff, char const * section);
-void __fastcall SchemeLibrary_Add(char const * name, HSVClass const & color); // RA2: records a colour scheme in the scheme library, 0x603A60 (YR: SchemeLibrary_Add)
-void SchemeLibrary_Free(void); // RA2: empties the scheme library, 0x603950 (YR: SchemeLibrary_Free)
 
 /// <summary>
 /// Constructor for a rules object that is about to be overwritten.
