@@ -118,6 +118,20 @@
     "?Percent_Complete@DelayTimerClass@@QBENXZ": 4811888,
     "?Coord_To_Pixel_Absolute@Tactical@@QAE?AVPoint2D@@ABV2@@Z": 6957168,
     "?BuildingZShape@BuildingTypeClass@@2PBXB": 8716956,
+    "?Is_Fogged@MapClass@@QAE_NABVCoord@@@Z": 5669824,
+    "?UseVoxelCache@@3_NA": 8624728,
+    "?Current@FacingClass@@QBE?AVDirType@@XZ": 4951008,
+    "?Make_Identity@Matrix3D@@QAEXXZ": 5832800,
+    "__real@8@bffcc90fdaa22168c000": 7983248,
+    "?Rotate_Z@Matrix3D@@QAEXM@Z": 5835168,
+    "?Translate_X@Matrix3D@@QAEXM@Z": 5833088,
+    "?Translate@Matrix3D@@QAEXABVVector3@@@Z": 5832944,
+    "?Rotate_Y@Matrix3D@@QAEXM@Z": 5834880,
+    "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ": 7438224,
+    "??D@YI?AVMatrix3D@@ABV0@0@Z": 5837184,
+    "?Get_Barrel_Matrix@BuildingClass@@QBE?AVMatrix3D@@XZ": 4536576,
+    "_?_dir_adjust@?FG@??Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z@4HA": 8189528,
+    "_?_make_visible@?FG@??Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z@4_NA": 8189532,
     "?Is_Human_Player@HouseClass@@QBE_NXZ": 5198576,
     "?Fetch_Factory@HouseClass@@QBEPAVFactoryClass@@W4RTTIType@@_NH@Z": 5158272,
     "?NormalDrawer@@3PAVConvertClass@@A": 8594372,
@@ -127,7 +141,6 @@
     "?asin@fastmath@@YANN@Z": 4957520,
     "__real@8@400d8000000000000000": 7983264,
     "__real@8@3ffea2f9836e4e441800": 7983256,
-    "?Current@FacingClass@@QBE?AVDirType@@XZ": 4951008,
     "?Get_Height_GL@MapClass@@QAEHABVCoord@@@Z": 5612160,
     "?atan2@fastmath@@YANNN@Z": 4957696,
     "?Distance@ObjectClass@@QBEHPBVAbstractClass@@@Z": 6114304,
@@ -270,6 +283,10 @@
     "?Pose_Dir@AircraftClass@@QBE?AW4Dir256@@XZ": 4290704,
     "??_C@_0O@MHGH@EVA_Repairing?$AA@": 8190100,
     "?PlayGlobal@VocClass@@SIPAXHMHPAUAudioController@@@Z": 7421360,
+    "?What_Action@TechnoClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z": 7128528,
+    "?Keyboard@@3PAUKeyboardClass@@A": 8594536,
+    "?Down@WWKeyboardClass@@QAE_NG@Z": 5449872,
+    "?What_Action@TechnoClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z": 7130336,
     "?Can_Fire@TechnoClass@@UBE?AW4FireErrorType@@PAVAbstractClass@@H_N@Z": 7115360,
     "??_C@_0BM@POLG@EVA_PrimaryBuildingSelected?$AA@": 8190116,
     "?Sort_Y@ObjectClass@@UBEHXZ": 6116432,
@@ -371,7 +388,8 @@
     "?Reduce_Tiberium@CellClass@@QAEHH@Z": 4677040,
     "?Reduce_Weed@CellClass@@QAEHXZ": 4702272,
     "?Combat_Lighting@@YIXVCoord@@HPBVWarheadTypeClass@@HH@Z": 4716032,
-    "?Get_Barrel_Matrix@BuildingClass@@QBE?AVMatrix3D@@XZ": 4536576,
+    "?Fire_Coord@TechnoClass@@UBE?AVCoord@@H@Z": 7084080,
+    "?Voxel_Fire_Coord@BuildingClass@@QBE?AVCoord@@H_N@Z": 4517216,
     "??D@YI?AVVector3@@ABVMatrix3D@@ABV0@@Z": 5837696,
     "?Load@TechnoClass@@UAGJPAUIStream@@@Z": 7170128,
     "??0BuildingClass@@QAE@ABVNoInitClass@@@Z": 4426784,
@@ -462,13 +480,8 @@
     "??_C@_0BH@HKGI@EVA_StructureAbandoned?$AA@": 8190996,
     "?Refresh_State_Animations@BuildingClass@@QAEXXZ": 4535376,
     "??_C@_0BI@OJNF@EVA_StructureGarrisoned?$AA@": 8190972,
-    "?Make_Identity@Matrix3D@@QAEXXZ": 5832800,
-    "?Translate_X@Matrix3D@@QAEXM@Z": 5833088,
     "?Translate_Y@Matrix3D@@QAEXM@Z": 5833136,
     "?Translate_Z@Matrix3D@@QAEXM@Z": 5833184,
-    "__real@8@bffcc90fdaa22168c000": 7983248,
-    "?Rotate_Z@Matrix3D@@QAEXM@Z": 5835168,
-    "?Rotate_Y@Matrix3D@@QAEXM@Z": 5834880,
     "?Scale_X@Matrix3D@@QAEXM@Z": 5833424,
     "?Scale_Y@Matrix3D@@QAEXM@Z": 5833456,
     "?Scale_Z@Matrix3D@@QAEXM@Z": 5833504,
@@ -501,7 +514,6 @@
     "?Unknown_Virtual_0@AbstractClass@@UAE_NHH@Z": 4260640,
     "?What_Am_I@AbstractClass@@UBGHXZ": 4259760,
     "?Do_Destruction@BuildingClass@@UAEXPAVTechnoClass@@0_NPBVCell@@@Z": 4448880,
-    "?Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z": 4434896,
     "?RefreshMegaMission@TechnoClass@@UAE_NXZ": 7180224,
     "?UpdateAttackMove@TechnoClass@@UAEXXZ": 7180208,
     "?ContinueMegaMission@TechnoClass@@UAE_NXZ": 7180192,
@@ -656,15 +668,12 @@
     "?Paradrop@ObjectClass@@UAE_NABVCoord@@@Z": 6111808,
     "?Record_The_Kill@TechnoClass@@UAEXPAV1@@Z": 7138704,
     "?Is_Moving_Onto_Bridge@ObjectClass@@UBE_NPAVTechnoClass@@@Z": 6116080,
-    "?Fire_Coord@BuildingClass@@UBE?AVCoord@@H@Z": 4516400,
     "?Docking_Coord@BuildingClass@@UBE?AVCoord@@PAVTechnoClass@@@Z": 4473056,
     "?Can_Player_Fire@TechnoClass@@UBE_NXZ": 7132720,
     "?Get_Ownable@TechnoClass@@UBEHXZ": 7159360,
     "?Techno_Type_Class@TechnoClass@@UBEPBVTechnoTypeClass@@XZ": 7082688,
     "?Not_Underground@ObjectClass@@UBE_NXZ": 6116496,
     "?In_Which_Layer@ObjectClass@@UBE?AW4LayerType@@XZ": 6106048,
-    "?What_Action@BuildingClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z": 4470944,
-    "?What_Action@BuildingClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z": 4471712,
     "?Is_Players_Army@TechnoClass@@UBE_NXZ": 7082784,
     "?As_Coord@AbstractClass@@UBE?AVCoord@@XZ": 4260576,
     "?In_Air@ObjectClass@@UBE_NXZ": 6116368,
@@ -724,6 +733,7 @@
     "?Render@BuildingClass@@UBE_NAAV?$TRect@H@@_N1@Z": 4432384,
     "?Editor_Draw_It@BuildingClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": 4432768,
     "?Draw_It@BuildingClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": 4433376,
+    "?Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z": 4434896,
     "?Draw_Overlays@BuildingClass@@QBEXABVPoint2D@@ABV?$TRect@H@@@Z": 4437600,
     "?Get_Z_Adjust@BuildingClass@@UBEHXZ": 4437920,
     "?Barrel_Pitch@BuildingClass@@UBE?AVDirType@@PAVAbstractClass@@@Z": 4437984,
@@ -742,6 +752,8 @@
     "?Grand_Opening@BuildingClass@@UAEX_N@Z": 4466384,
     "?Repair@BuildingClass@@UAEXH@Z": 4470400,
     "?Sell_Back@BuildingClass@@UAEXH@Z": 4470688,
+    "?What_Action@BuildingClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z": 4470944,
+    "?What_Action@BuildingClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z": 4471712,
     "?Center_Coord@BuildingClass@@UBE?AVCoord@@XZ": 4472960,
     "?DistanceToDockingCoord@BuildingClass@@UBEHPAVTechnoClass@@@Z": 4473520,
     "?Destination_Coord@BuildingClass@@UBE?AVCoord@@PAVTechnoClass@@@Z": 4473664,
@@ -802,7 +814,7 @@
     "?Init_Laser_Fence@BuildingClass@@QAEXXZ": 4512736,
     "?Init_All_Laser_Fences@BuildingClass@@SIXXZ": 4513600,
     "?Init_Laser_Fence_Frame@BuildingClass@@QAEXXZ": 4515184,
-    "?Voxel_Fire_Coord@BuildingClass@@QBE?AVCoord@@H_N@Z": 4517216,
+    "?Fire_Coord@BuildingClass@@UBE?AVCoord@@H@Z": 4516400,
     "?Set_Occupy_Bit@BuildingClass@@UAEXABVCoord@@@Z": 4517584,
     "?Clear_Occupy_Bit@BuildingClass@@UAEXABVCoord@@@Z": 4517680,
     "?Load@BuildingClass@@UAGJPAUIStream@@@Z": 4517776,
@@ -963,7 +975,7 @@
           "resolved": 8711448
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4424960,
@@ -1015,7 +1027,7 @@
           "resolved": 8711528
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425008,
@@ -1067,7 +1079,7 @@
           "resolved": 8711512
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425040,
@@ -1119,7 +1131,7 @@
           "resolved": 8711504
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425072,
@@ -1171,7 +1183,7 @@
           "resolved": 8711456
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425104,
@@ -1223,7 +1235,7 @@
           "resolved": 8711408
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425136,
@@ -1307,7 +1319,7 @@
           "resolved": 8711536
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425168,
@@ -1367,7 +1379,7 @@
           "resolved": 8711464
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425232,
@@ -1427,7 +1439,7 @@
           "resolved": 8711488
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425280,
@@ -1487,7 +1499,7 @@
           "resolved": 8711520
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425328,
@@ -1531,7 +1543,7 @@
           "resolved": 8711442
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425376,
@@ -1583,7 +1595,7 @@
           "resolved": 8711480
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425392,
@@ -1643,7 +1655,7 @@
           "resolved": 8711436
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4425424,
@@ -1727,7 +1739,7 @@
           "resolved": 3433944
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4426336,
@@ -1803,7 +1815,7 @@
           "resolved": 4294875793
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4426624,
@@ -1895,7 +1907,7 @@
           "resolved": 7981968
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4426784,
@@ -2507,7 +2519,7 @@
           "resolved": 2088205
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4426976,
@@ -2959,7 +2971,7 @@
           "resolved": 2656969
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4428352,
@@ -3099,7 +3111,7 @@
           "resolved": 2093351
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4429296,
@@ -3126,7 +3138,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4429760,
@@ -3563,7 +3575,7 @@
           "resolved": 4432289
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4429808,
@@ -3671,7 +3683,7 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4432384,
@@ -3795,7 +3807,7 @@
           "resolved": 2715459
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4432768,
@@ -4175,10 +4187,678 @@
           "resolved": 2713945
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4433376,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4434896,
+      "method": "0043abd0",
+      "body_bytes": 2693,
+      "body_sha256": "ef1268442602d995705a09a6374bfcd9bc6ac817e2524a1c38444c7e32604a26",
+      "padding_bytes": 11,
+      "full_extent_bytes": 2704,
+      "full_extent_sha256": "5767d2f06eae07c7ec17c4581df34fe6f7861cc845af911cc7f63878649b82ad",
+      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z",
+      "symbol_prefix": "?Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 63,
+          "kind": 20,
+          "symbol": "?Is_Count_Up_Active@DelayTimerClass@@QBE_NXZ",
+          "target": 4811408,
+          "addend": 0,
+          "resolved": 376445
+        },
+        {
+          "offset": 74,
+          "kind": 20,
+          "symbol": "?Is_Count_Up_Complete@DelayTimerClass@@QBE_NXZ",
+          "target": 4811568,
+          "addend": 0,
+          "resolved": 376594
+        },
+        {
+          "offset": 85,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Complete@DelayTimerClass@@QBE_NXZ",
+          "target": 4811600,
+          "addend": 0,
+          "resolved": 376615
+        },
+        {
+          "offset": 96,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Active@DelayTimerClass@@QBE_NXZ",
+          "target": 4811440,
+          "addend": 0,
+          "resolved": 376444
+        },
+        {
+          "offset": 142,
+          "kind": 20,
+          "symbol": "?Radio_Link@RadioClass@@QBEPAVTechnoClass@@H@Z",
+          "target": 6516256,
+          "addend": 0,
+          "resolved": 2081214
+        },
+        {
+          "offset": 247,
+          "kind": 6,
+          "symbol": "?MainWindow@@3PAUHWND__@@A",
+          "target": 11690968,
+          "addend": 0,
+          "resolved": 11690968
+        },
+        {
+          "offset": 257,
+          "kind": 6,
+          "symbol": "?Debug_Map@@3_NA",
+          "target": 10751251,
+          "addend": 0,
+          "resolved": 10751251
+        },
+        {
+          "offset": 267,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 300,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 309,
+          "kind": 20,
+          "symbol": "?Is_Fogged@MapClass@@QAE_NABVCoord@@@Z",
+          "target": 5669824,
+          "addend": 0,
+          "resolved": 1234615
+        },
+        {
+          "offset": 323,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 328,
+          "kind": 20,
+          "symbol": "?Is_Fogged@MapClass@@QAE_NABVCoord@@@Z",
+          "target": 5669824,
+          "addend": 0,
+          "resolved": 1234596
+        },
+        {
+          "offset": 361,
+          "kind": 6,
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 367,
+          "kind": 20,
+          "symbol": "?Coord_To_Pixel@Tactical@@QAE_NABVCoord@@AAVPoint2D@@@Z",
+          "target": 6957520,
+          "addend": 0,
+          "resolved": 2522253
+        },
+        {
+          "offset": 458,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Complete@DelayTimerClass@@QBE_NXZ",
+          "target": 4811600,
+          "addend": 0,
+          "resolved": 376242
+        },
+        {
+          "offset": 469,
+          "kind": 20,
+          "symbol": "?Is_Count_Up_Active@DelayTimerClass@@QBE_NXZ",
+          "target": 4811408,
+          "addend": 0,
+          "resolved": 376039
+        },
+        {
+          "offset": 480,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Active@DelayTimerClass@@QBE_NXZ",
+          "target": 4811440,
+          "addend": 0,
+          "resolved": 376060
+        },
+        {
+          "offset": 491,
+          "kind": 20,
+          "symbol": "?Is_Count_Up_Complete@DelayTimerClass@@QBE_NXZ",
+          "target": 4811568,
+          "addend": 0,
+          "resolved": 376177
+        },
+        {
+          "offset": 506,
+          "kind": 20,
+          "symbol": "?Percent_Complete@DelayTimerClass@@QBENXZ",
+          "target": 4811888,
+          "addend": 0,
+          "resolved": 376482
+        },
+        {
+          "offset": 523,
+          "kind": 20,
+          "symbol": "__ftol",
+          "target": 7860496,
+          "addend": 0,
+          "resolved": 3425073
+        },
+        {
+          "offset": 532,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Active@DelayTimerClass@@QBE_NXZ",
+          "target": 4811440,
+          "addend": 0,
+          "resolved": 376008
+        },
+        {
+          "offset": 559,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Complete@DelayTimerClass@@QBE_NXZ",
+          "target": 4811600,
+          "addend": 0,
+          "resolved": 376141
+        },
+        {
+          "offset": 597,
+          "kind": 20,
+          "symbol": "?Get_Health_Ratio@ObjectClass@@QBENXZ",
+          "target": 6112576,
+          "addend": 0,
+          "resolved": 1677079
+        },
+        {
+          "offset": 603,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 656,
+          "kind": 20,
+          "symbol": "?Z_Lepton_To_Pixel@Tactical@@SIHH@Z",
+          "target": 6957424,
+          "addend": 0,
+          "resolved": 2521868
+        },
+        {
+          "offset": 682,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 687,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1102317
+        },
+        {
+          "offset": 744,
+          "kind": 20,
+          "symbol": "?Techno_Draw_Object@TechnoClass@@QBEXPBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4Dir256@@HHW4ZGradientType@@_NH0HV3@W4ShapeFlags_Type@@@Z",
+          "target": 7148816,
+          "addend": 0,
+          "resolved": 2713172
+        },
+        {
+          "offset": 755,
+          "kind": 20,
+          "symbol": "?Is_Count_Down_Active@DelayTimerClass@@QBE_NXZ",
+          "target": 4811440,
+          "addend": 0,
+          "resolved": 375785
+        },
+        {
+          "offset": 884,
+          "kind": 6,
+          "symbol": "?UseVoxelCache@@3_NA",
+          "target": 8624728,
+          "addend": 0,
+          "resolved": 8624728
+        },
+        {
+          "offset": 904,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 515204
+        },
+        {
+          "offset": 929,
+          "kind": 20,
+          "symbol": "?Make_Identity@Matrix3D@@QAEXXZ",
+          "target": 5832800,
+          "addend": 0,
+          "resolved": 1396971
+        },
+        {
+          "offset": 965,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 515143
+        },
+        {
+          "offset": 998,
+          "kind": 6,
+          "symbol": "__real@8@bffcc90fdaa22168c000",
+          "target": 7983248,
+          "addend": 0,
+          "resolved": 7983248
+        },
+        {
+          "offset": 1006,
+          "kind": 20,
+          "symbol": "?Rotate_Z@Matrix3D@@QAEXM@Z",
+          "target": 5835168,
+          "addend": 0,
+          "resolved": 1399262
+        },
+        {
+          "offset": 1048,
+          "kind": 20,
+          "symbol": "?Translate_X@Matrix3D@@QAEXM@Z",
+          "target": 5833088,
+          "addend": 0,
+          "resolved": 1397140
+        },
+        {
+          "offset": 1188,
+          "kind": 20,
+          "symbol": "?Translate@Matrix3D@@QAEXABVVector3@@@Z",
+          "target": 5832944,
+          "addend": 0,
+          "resolved": 1396856
+        },
+        {
+          "offset": 1219,
+          "kind": 20,
+          "symbol": "?Translate_X@Matrix3D@@QAEXM@Z",
+          "target": 5833088,
+          "addend": 0,
+          "resolved": 1396969
+        },
+        {
+          "offset": 1256,
+          "kind": 20,
+          "symbol": "?Translate_X@Matrix3D@@QAEXM@Z",
+          "target": 5833088,
+          "addend": 0,
+          "resolved": 1396932
+        },
+        {
+          "offset": 1275,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 514833
+        },
+        {
+          "offset": 1311,
+          "kind": 6,
+          "symbol": "__real@8@bffcc90fdaa22168c000",
+          "target": 7983248,
+          "addend": 0,
+          "resolved": 7983248
+        },
+        {
+          "offset": 1321,
+          "kind": 20,
+          "symbol": "?Rotate_Y@Matrix3D@@QAEXM@Z",
+          "target": 5834880,
+          "addend": 0,
+          "resolved": 1398659
+        },
+        {
+          "offset": 1338,
+          "kind": 20,
+          "symbol": "?Translate@Matrix3D@@QAEXABVVector3@@@Z",
+          "target": 5832944,
+          "addend": 0,
+          "resolved": 1396706
+        },
+        {
+          "offset": 1398,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 514710
+        },
+        {
+          "offset": 1423,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 514685
+        },
+        {
+          "offset": 1497,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 1502,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1101502
+        },
+        {
+          "offset": 1530,
+          "kind": 20,
+          "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+          "target": 7438224,
+          "addend": 0,
+          "resolved": 3001794
+        },
+        {
+          "offset": 1544,
+          "kind": 20,
+          "symbol": "??D@YI?AVMatrix3D@@ABV0@0@Z",
+          "target": 5837184,
+          "addend": 0,
+          "resolved": 1400740
+        },
+        {
+          "offset": 1604,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 1609,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1101395
+        },
+        {
+          "offset": 1634,
+          "kind": 20,
+          "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+          "target": 7438224,
+          "addend": 0,
+          "resolved": 3001690
+        },
+        {
+          "offset": 1648,
+          "kind": 20,
+          "symbol": "??D@YI?AVMatrix3D@@ABV0@0@Z",
+          "target": 5837184,
+          "addend": 0,
+          "resolved": 1400636
+        },
+        {
+          "offset": 1751,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 1756,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1101248
+        },
+        {
+          "offset": 1784,
+          "kind": 20,
+          "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+          "target": 7438224,
+          "addend": 0,
+          "resolved": 3001540
+        },
+        {
+          "offset": 1798,
+          "kind": 20,
+          "symbol": "??D@YI?AVMatrix3D@@ABV0@0@Z",
+          "target": 5837184,
+          "addend": 0,
+          "resolved": 1400486
+        },
+        {
+          "offset": 1997,
+          "kind": 20,
+          "symbol": "?Translate@Matrix3D@@QAEXABVVector3@@@Z",
+          "target": 5832944,
+          "addend": 0,
+          "resolved": 1396047
+        },
+        {
+          "offset": 2013,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 514095
+        },
+        {
+          "offset": 2046,
+          "kind": 6,
+          "symbol": "__real@8@bffcc90fdaa22168c000",
+          "target": 7983248,
+          "addend": 0,
+          "resolved": 7983248
+        },
+        {
+          "offset": 2054,
+          "kind": 20,
+          "symbol": "?Rotate_Z@Matrix3D@@QAEXM@Z",
+          "target": 5835168,
+          "addend": 0,
+          "resolved": 1398214
+        },
+        {
+          "offset": 2070,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 514038
+        },
+        {
+          "offset": 2103,
+          "kind": 6,
+          "symbol": "__real@8@bffcc90fdaa22168c000",
+          "target": 7983248,
+          "addend": 0,
+          "resolved": 7983248
+        },
+        {
+          "offset": 2113,
+          "kind": 20,
+          "symbol": "?Rotate_Y@Matrix3D@@QAEXM@Z",
+          "target": 5834880,
+          "addend": 0,
+          "resolved": 1397867
+        },
+        {
+          "offset": 2127,
+          "kind": 20,
+          "symbol": "?Translate@Matrix3D@@QAEXABVVector3@@@Z",
+          "target": 5832944,
+          "addend": 0,
+          "resolved": 1395917
+        },
+        {
+          "offset": 2190,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 2195,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1100809
+        },
+        {
+          "offset": 2220,
+          "kind": 20,
+          "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+          "target": 7438224,
+          "addend": 0,
+          "resolved": 3001104
+        },
+        {
+          "offset": 2234,
+          "kind": 20,
+          "symbol": "??D@YI?AVMatrix3D@@ABV0@0@Z",
+          "target": 5837184,
+          "addend": 0,
+          "resolved": 1400050
+        },
+        {
+          "offset": 2350,
+          "kind": 20,
+          "symbol": "?Get_Barrel_Matrix@BuildingClass@@QBE?AVMatrix3D@@XZ",
+          "target": 4536576,
+          "addend": 0,
+          "resolved": 99326
+        },
+        {
+          "offset": 2382,
+          "kind": 20,
+          "symbol": "?Current@FacingClass@@QBE?AVDirType@@XZ",
+          "target": 4951008,
+          "addend": 0,
+          "resolved": 513726
+        },
+        {
+          "offset": 2390,
+          "kind": 6,
+          "symbol": "_?_dir_adjust@?FG@??Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z@4HA",
+          "target": 8189528,
+          "addend": 0,
+          "resolved": 8189528
+        },
+        {
+          "offset": 2442,
+          "kind": 6,
+          "symbol": "_?_make_visible@?FG@??Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z@4_NA",
+          "target": 8189532,
+          "addend": 0,
+          "resolved": 8189532
+        },
+        {
+          "offset": 2464,
+          "kind": 6,
+          "symbol": "?TacticalRect@@3V?$TRect@H@@A",
+          "target": 8623664,
+          "addend": 0,
+          "resolved": 8623664
+        },
+        {
+          "offset": 2535,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 2540,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1100464
+        },
+        {
+          "offset": 2568,
+          "kind": 20,
+          "symbol": "?Get_Isometric_View_Matrix@@YI?AVMatrix3D@@XZ",
+          "target": 7438224,
+          "addend": 0,
+          "resolved": 3000756
+        },
+        {
+          "offset": 2582,
+          "kind": 20,
+          "symbol": "??D@YI?AVMatrix3D@@ABV0@0@Z",
+          "target": 5837184,
+          "addend": 0,
+          "resolved": 1399702
+        },
+        {
+          "offset": 2639,
+          "kind": 6,
+          "symbol": "_?_make_visible@?FG@??Draw_Extras@BuildingClass@@UAEXAAVPoint2D@@AAV?$TRect@H@@@Z@4_NA",
+          "target": 8189532,
+          "addend": 0,
+          "resolved": 8189532
+        },
+        {
+          "offset": 2661,
+          "kind": 6,
+          "symbol": "?TacticalRect@@3V?$TRect@H@@A",
+          "target": 8623664,
+          "addend": 0,
+          "resolved": 8623664
+        }
+      ],
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4434896,
       "source_quality_family": "rebuild"
     },
     {
@@ -4283,7 +4963,7 @@
           "resolved": 407308
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4437600,
@@ -4319,7 +4999,7 @@
           "resolved": 2519486
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4437920,
@@ -4579,7 +5259,7 @@
           "resolved": 2681229
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4437984,
@@ -4679,7 +5359,7 @@
           "resolved": 3421268
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4438992,
@@ -4723,7 +5403,7 @@
           "resolved": 8047280
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4439264,
@@ -4775,7 +5455,7 @@
           "resolved": 68697
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4439360,
@@ -4851,7 +5531,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4439584,
@@ -5360,7 +6040,7 @@
           "resolved": 4440105
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4440000,
@@ -5868,7 +6548,7 @@
           "resolved": 4294847897
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4442416,
@@ -6856,7 +7536,7 @@
           "resolved": 741147
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4445088,
@@ -7100,7 +7780,7 @@
           "resolved": 1111834
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4451232,
@@ -7160,7 +7840,7 @@
           "resolved": 127061
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4454464,
@@ -7436,7 +8116,7 @@
           "resolved": 2394676
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4454624,
@@ -7688,7 +8368,7 @@
           "resolved": 370
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4455728,
@@ -7860,7 +8540,7 @@
           "resolved": 10691384
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4456416,
@@ -8240,7 +8920,7 @@
           "resolved": 10691384
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4456768,
@@ -8292,7 +8972,7 @@
           "resolved": 740868
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4457552,
@@ -8609,7 +9289,7 @@
           "resolved": 4464667
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4464304,
@@ -9005,7 +9685,7 @@
           "resolved": 10749812
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4464736,
@@ -9073,7 +9753,7 @@
           "resolved": 484772
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4466080,
@@ -9125,7 +9805,7 @@
           "resolved": 2637427
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4466256,
@@ -9970,7 +10650,7 @@
           "resolved": 4468801
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4466384,
@@ -10070,7 +10750,7 @@
           "resolved": 2950865
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4470400,
@@ -10130,10 +10810,258 @@
           "resolved": 727665
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4470688,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4470944,
+      "method": "004438a0",
+      "body_bytes": 754,
+      "body_sha256": "af277c5543f92fc45f70b9b2e39d81b6c6c464b390a0dd5daf4f4e1c53509a09",
+      "padding_bytes": 14,
+      "full_extent_bytes": 768,
+      "full_extent_sha256": "cf3cc1ad46370e6f418285a8f760cee8890af559eb16b2d6b794e099fd250742",
+      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?What_Action@BuildingClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z",
+      "symbol_prefix": "?What_Action@BuildingClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 88,
+          "kind": 20,
+          "symbol": "?What_Action@TechnoClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@Z",
+          "target": 7128528,
+          "addend": 0,
+          "resolved": 2657492
+        },
+        {
+          "offset": 142,
+          "kind": 6,
+          "symbol": "?PlayerPtr@@3PAVHouseClass@@A",
+          "target": 10706356,
+          "addend": 0,
+          "resolved": 10706356
+        },
+        {
+          "offset": 462,
+          "kind": 6,
+          "symbol": "?Options@@3VGameOptionsClass@@A",
+          "target": 10750744,
+          "addend": 140,
+          "resolved": 10750884
+        },
+        {
+          "offset": 468,
+          "kind": 6,
+          "symbol": "?Keyboard@@3PAUKeyboardClass@@A",
+          "target": 8594536,
+          "addend": 0,
+          "resolved": 8594536
+        },
+        {
+          "offset": 474,
+          "kind": 20,
+          "symbol": "?Down@WWKeyboardClass@@QAE_NG@Z",
+          "target": 5449872,
+          "addend": 0,
+          "resolved": 978450
+        },
+        {
+          "offset": 483,
+          "kind": 6,
+          "symbol": "?Options@@3VGameOptionsClass@@A",
+          "target": 10750744,
+          "addend": 144,
+          "resolved": 10750888
+        },
+        {
+          "offset": 489,
+          "kind": 6,
+          "symbol": "?Keyboard@@3PAUKeyboardClass@@A",
+          "target": 8594536,
+          "addend": 0,
+          "resolved": 8594536
+        },
+        {
+          "offset": 495,
+          "kind": 20,
+          "symbol": "?Down@WWKeyboardClass@@QAE_NG@Z",
+          "target": 5449872,
+          "addend": 0,
+          "resolved": 978429
+        },
+        {
+          "offset": 668,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 674,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1066282
+        },
+        {
+          "offset": 694,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 700,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1066256
+        }
+      ],
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4470944,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4471712,
+      "method": "00443ba0",
+      "body_bytes": 446,
+      "body_sha256": "7f1e5c8d0f660890750775b520378def55c89fa7c716dd2a3ad7448f3883db24",
+      "padding_bytes": 2,
+      "full_extent_bytes": 448,
+      "full_extent_sha256": "f2e8234629e62c572c50fedfab1eda4ff099c29054c40b4e93845cd908d8b22f",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?What_Action@BuildingClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z",
+      "symbol_prefix": "?What_Action@BuildingClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 74,
+          "kind": 20,
+          "symbol": "?What_Action@TechnoClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z",
+          "target": 7130336,
+          "addend": 0,
+          "resolved": 2658546
+        },
+        {
+          "offset": 139,
+          "kind": 6,
+          "symbol": "?Options@@3VGameOptionsClass@@A",
+          "target": 10750744,
+          "addend": 140,
+          "resolved": 10750884
+        },
+        {
+          "offset": 145,
+          "kind": 6,
+          "symbol": "?Keyboard@@3PAUKeyboardClass@@A",
+          "target": 8594536,
+          "addend": 0,
+          "resolved": 8594536
+        },
+        {
+          "offset": 151,
+          "kind": 20,
+          "symbol": "?Down@WWKeyboardClass@@QAE_NG@Z",
+          "target": 5449872,
+          "addend": 0,
+          "resolved": 978005
+        },
+        {
+          "offset": 160,
+          "kind": 6,
+          "symbol": "?Options@@3VGameOptionsClass@@A",
+          "target": 10750744,
+          "addend": 144,
+          "resolved": 10750888
+        },
+        {
+          "offset": 166,
+          "kind": 6,
+          "symbol": "?Keyboard@@3PAUKeyboardClass@@A",
+          "target": 8594536,
+          "addend": 0,
+          "resolved": 8594536
+        },
+        {
+          "offset": 172,
+          "kind": 20,
+          "symbol": "?Down@WWKeyboardClass@@QAE_NG@Z",
+          "target": 5449872,
+          "addend": 0,
+          "resolved": 977984
+        },
+        {
+          "offset": 268,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 273,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1065915
+        },
+        {
+          "offset": 290,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 295,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 1065893
+        },
+        {
+          "offset": 422,
+          "kind": 20,
+          "symbol": "?Is_Player_Control@HouseClass@@QBE_NXZ",
+          "target": 5198512,
+          "addend": 0,
+          "resolved": 726374
+        }
+      ],
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4471712,
       "source_quality_family": "rebuild"
     },
     {
@@ -10350,7 +11278,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4472160,
@@ -10394,7 +11322,7 @@
           "resolved": 84105
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4472960,
@@ -10438,7 +11366,7 @@
           "resolved": 3386847
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4473520,
@@ -10465,7 +11393,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4473664,
@@ -10509,7 +11437,7 @@
           "resolved": 477024
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4473776,
@@ -10536,7 +11464,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4474032,
@@ -10588,7 +11516,7 @@
           "resolved": 2954488
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4474240,
@@ -10624,7 +11552,7 @@
           "resolved": 1638600
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4477824,
@@ -10676,7 +11604,7 @@
           "resolved": 181433
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4477872,
@@ -10703,7 +11631,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4478000,
@@ -10827,7 +11755,7 @@
           "resolved": 201517
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4478128,
@@ -10854,7 +11782,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4479296,
@@ -10946,7 +11874,7 @@
           "resolved": 2941900
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4479312,
@@ -11006,7 +11934,7 @@
           "resolved": 10736448
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4479664,
@@ -11074,7 +12002,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4483104,
@@ -11110,7 +12038,7 @@
           "resolved": 1364843
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4485696,
@@ -11146,7 +12074,7 @@
           "resolved": 1364891
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4485712,
@@ -11222,7 +12150,7 @@
           "resolved": 705143
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4493280,
@@ -11282,7 +12210,7 @@
           "resolved": 4294945899
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4493488,
@@ -11334,7 +12262,7 @@
           "resolved": 3366832
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4493584,
@@ -11378,7 +12306,7 @@
           "resolved": 2045163
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4493680,
@@ -11791,7 +12719,7 @@
           "resolved": 4495294
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4493968,
@@ -11835,7 +12763,7 @@
           "resolved": 1042126
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4495664,
@@ -12200,7 +13128,7 @@
           "resolved": 4496515
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4495824,
@@ -12244,7 +13172,7 @@
           "resolved": 3363660
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4496704,
@@ -12271,7 +13199,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4496848,
@@ -12339,7 +13267,7 @@
           "resolved": 11700
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4496960,
@@ -12399,7 +13327,7 @@
           "resolved": 2658486
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4497328,
@@ -12443,7 +13371,7 @@
           "resolved": 640128
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4497408,
@@ -12607,7 +13535,7 @@
           "resolved": 1611846
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4497536,
@@ -12643,7 +13571,7 @@
           "resolved": 59163
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4498384,
@@ -13047,7 +13975,7 @@
           "resolved": 8711440
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4498432,
@@ -13099,7 +14027,7 @@
           "resolved": 698736
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4499760,
@@ -13151,7 +14079,7 @@
           "resolved": 8711480
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4499872,
@@ -13211,7 +14139,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4500032,
@@ -13255,7 +14183,7 @@
           "resolved": 613938
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4500224,
@@ -13931,7 +14859,7 @@
           "resolved": 8047280
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4500352,
@@ -14007,7 +14935,7 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4502016,
@@ -14187,7 +15115,7 @@
           "resolved": 799195
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4502096,
@@ -14214,7 +15142,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4502576,
@@ -14402,7 +15330,7 @@
           "resolved": 450333
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4502656,
@@ -14429,7 +15357,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4503392,
@@ -14474,7 +15402,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4503408,
@@ -14534,7 +15462,7 @@
           "resolved": 4445
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4503664,
@@ -14578,7 +15506,7 @@
           "resolved": 7972616
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4503824,
@@ -14830,7 +15758,7 @@
           "resolved": 4294902017
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4503984,
@@ -15274,7 +16202,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4504896,
@@ -15310,7 +16238,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4506912,
@@ -15337,7 +16265,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4507040,
@@ -15453,7 +16381,7 @@
           "resolved": 536
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4507088,
@@ -15513,7 +16441,7 @@
           "resolved": 688658
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4507744,
@@ -15549,7 +16477,7 @@
           "resolved": 204
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4507936,
@@ -15593,7 +16521,7 @@
           "resolved": 2449906
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4508064,
@@ -15693,7 +16621,7 @@
           "resolved": 2669150
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4508256,
@@ -15930,7 +16858,7 @@
           "resolved": 4509519
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4508896,
@@ -15957,7 +16885,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4509648,
@@ -15984,7 +16912,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4509744,
@@ -16021,7 +16949,7 @@
           "resolved": 4294965650
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4509808,
@@ -16048,7 +16976,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4509936,
@@ -16084,7 +17012,7 @@
           "resolved": 2667799
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4510096,
@@ -16111,7 +17039,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4510416,
@@ -16138,7 +17066,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4510496,
@@ -16166,7 +17094,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4510592,
@@ -16194,7 +17122,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4510672,
@@ -16294,7 +17222,7 @@
           "resolved": 2917910
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4510688,
@@ -16378,7 +17306,7 @@
           "resolved": 660888
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4511024,
@@ -16446,7 +17374,7 @@
           "resolved": 4294792564
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4511232,
@@ -16514,7 +17442,7 @@
           "resolved": 4294792277
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4511424,
@@ -16566,7 +17494,7 @@
           "resolved": 299761
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4511696,
@@ -16602,7 +17530,7 @@
           "resolved": 299647
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4511872,
@@ -16638,7 +17566,7 @@
           "resolved": 2620824
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4511936,
@@ -16674,7 +17602,7 @@
           "resolved": 3360246
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512000,
@@ -16718,7 +17646,7 @@
           "resolved": 2665336
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512128,
@@ -16745,7 +17673,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512208,
@@ -16772,7 +17700,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512288,
@@ -16816,7 +17744,7 @@
           "resolved": 3347956
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512416,
@@ -16868,7 +17796,7 @@
           "resolved": 3347796
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512576,
@@ -16944,7 +17872,7 @@
           "resolved": 2409
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512736,
@@ -17052,7 +17980,7 @@
           "resolved": 8189528
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4512832,
@@ -17120,7 +18048,7 @@
           "resolved": 437464
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4513200,
@@ -17220,7 +18148,7 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4513600,
@@ -17392,7 +18320,7 @@
           "resolved": 144748
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4513728,
@@ -17484,7 +18412,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4514400,
@@ -17592,7 +18520,7 @@
           "resolved": 4294966543
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4514880,
@@ -17628,7 +18556,7 @@
           "resolved": 10749812
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4515184,
@@ -17833,10 +18761,126 @@
           "resolved": 4515910
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4515232,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4516400,
+      "method": "0044ea30",
+      "body_bytes": 446,
+      "body_sha256": "d98ef15597b2f4724b631fc3c67bc5c36b66d5d7361a2544e398c0bd41e5756b",
+      "padding_bytes": 2,
+      "full_extent_bytes": 448,
+      "full_extent_sha256": "e4a64bb170de3a86984a8ad8a401fea1dfd4db4054b10523a1da2a09ad9b821c",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Fire_Coord@BuildingClass@@UBE?AVCoord@@H@Z",
+      "symbol_prefix": "?Fire_Coord@BuildingClass@@UBE?AVCoord@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 54,
+          "kind": 6,
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "?Pixel_To_Lepton@Tactical@@QAE?AVPoint2D@@ABV2@@Z",
+          "target": 6957312,
+          "addend": 0,
+          "resolved": 2440848
+        },
+        {
+          "offset": 163,
+          "kind": 6,
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 173,
+          "kind": 20,
+          "symbol": "?Pixel_To_Lepton@Tactical@@QAE?AVPoint2D@@ABV2@@Z",
+          "target": 6957312,
+          "addend": 0,
+          "resolved": 2440735
+        },
+        {
+          "offset": 195,
+          "kind": 20,
+          "symbol": "?Fire_Coord@TechnoClass@@UBE?AVCoord@@H@Z",
+          "target": 7084080,
+          "addend": 0,
+          "resolved": 2567481
+        },
+        {
+          "offset": 238,
+          "kind": 6,
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 248,
+          "kind": 20,
+          "symbol": "?Pixel_To_Lepton@Tactical@@QAE?AVPoint2D@@ABV2@@Z",
+          "target": 6957312,
+          "addend": 0,
+          "resolved": 2440660
+        },
+        {
+          "offset": 293,
+          "kind": 20,
+          "symbol": "?Voxel_Fire_Coord@BuildingClass@@QBE?AVCoord@@H_N@Z",
+          "target": 4517216,
+          "addend": 0,
+          "resolved": 519
+        },
+        {
+          "offset": 344,
+          "kind": 20,
+          "symbol": "?Fire_Coord@TechnoClass@@UBE?AVCoord@@H@Z",
+          "target": 7084080,
+          "addend": 0,
+          "resolved": 2567332
+        },
+        {
+          "offset": 402,
+          "kind": 6,
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 409,
+          "kind": 20,
+          "symbol": "?Pixel_To_Lepton@Tactical@@QAE?AVPoint2D@@ABV2@@Z",
+          "target": 6957312,
+          "addend": 0,
+          "resolved": 2440499
+        }
+      ],
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
+      "source": "rebuild/src/building.cpp",
+      "population": "rebuild-building",
+      "source_order": 4516400,
       "source_quality_family": "rebuild"
     },
     {
@@ -17917,7 +18961,7 @@
           "resolved": 2439767
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4517216,
@@ -17961,7 +19005,7 @@
           "resolved": 1020254
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4517584,
@@ -18005,7 +19049,7 @@
           "resolved": 1020158
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4517680,
@@ -18417,7 +19461,7 @@
           "resolved": 2426967
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4517776,
@@ -18453,7 +19497,7 @@
           "resolved": 2652024
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4518640,
@@ -18480,7 +19524,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4518832,
@@ -18788,7 +19832,7 @@
           "resolved": 280570
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4518848,
@@ -18896,7 +19940,7 @@
           "resolved": 2620568
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4519424,
@@ -18956,7 +20000,7 @@
           "resolved": 4294955642
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4519728,
@@ -19024,7 +20068,7 @@
           "resolved": 4294955414
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4519936,
@@ -19068,7 +20112,7 @@
           "resolved": 4294966722
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4520160,
@@ -19112,7 +20156,7 @@
           "resolved": 4294966877
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4520512,
@@ -19139,7 +20183,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4520592,
@@ -19166,7 +20210,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4520656,
@@ -19193,7 +20237,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4520720,
@@ -19421,7 +20465,7 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4520784,
@@ -19465,7 +20509,7 @@
           "resolved": 7972616
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4522848,
@@ -19533,7 +20577,7 @@
           "resolved": 179844
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4523008,
@@ -19601,7 +20645,7 @@
           "resolved": 179469
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4523344,
@@ -19669,7 +20713,7 @@
           "resolved": 179199
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4523696,
@@ -19737,7 +20781,7 @@
           "resolved": 178907
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4523952,
@@ -19797,7 +20841,7 @@
           "resolved": 134828
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4524224,
@@ -19953,7 +20997,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4524368,
@@ -20037,7 +21081,7 @@
           "resolved": 4294767457
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4525232,
@@ -20089,7 +21133,7 @@
           "resolved": 54297
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4525520,
@@ -20133,7 +21177,7 @@
           "resolved": 2636190
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4525824,
@@ -20160,7 +21204,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4525904,
@@ -20260,7 +21304,7 @@
           "resolved": 8711404
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4525968,
@@ -20352,7 +21396,7 @@
           "resolved": 175317
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4526288,
@@ -20492,7 +21536,7 @@
           "resolved": 1010083
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4527024,
@@ -20519,7 +21563,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4527888,
@@ -20546,7 +21590,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4527968,
@@ -20573,7 +21617,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4528048,
@@ -20633,7 +21677,7 @@
           "resolved": 1966278
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4528128,
@@ -20693,7 +21737,7 @@
           "resolved": 1966662
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4528224,
@@ -20753,7 +21797,7 @@
           "resolved": 1969417
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4528320,
@@ -20797,7 +21841,7 @@
           "resolved": 2649250
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4528432,
@@ -20977,7 +22021,7 @@
           "resolved": 36
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4528592,
@@ -21004,7 +22048,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4529120,
@@ -21536,7 +22580,7 @@
           "resolved": 8189592
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4529136,
@@ -21580,7 +22624,7 @@
           "resolved": 2647601
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4530272,
@@ -21607,7 +22651,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4530608,
@@ -21643,7 +22687,7 @@
           "resolved": 2647269
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4530656,
@@ -21751,7 +22795,7 @@
           "resolved": 602599
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4530720,
@@ -22163,7 +23207,7 @@
           "resolved": 2896970
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4531088,
@@ -22223,7 +23267,7 @@
           "resolved": 4294955308
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4531984,
@@ -22250,7 +23294,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4532192,
@@ -22294,7 +23338,7 @@
           "resolved": 259278
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4532224,
@@ -22338,7 +23382,7 @@
           "resolved": 259182
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4532320,
@@ -22422,7 +23466,7 @@
           "resolved": 10706520
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4532416,
@@ -22522,7 +23566,7 @@
           "resolved": 136367
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4532544,
@@ -22622,7 +23666,7 @@
           "resolved": 136031
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4532880,
@@ -22666,7 +23710,7 @@
           "resolved": 1004579
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4533216,
@@ -22742,7 +23786,7 @@
           "resolved": 7983484
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4533360,
@@ -22786,7 +23830,7 @@
           "resolved": 2643986
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4533856,
@@ -22830,7 +23874,7 @@
           "resolved": 599625
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4533936,
@@ -23058,7 +24102,7 @@
           "resolved": 2646840
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4534096,
@@ -23085,7 +24129,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4535024,
@@ -23265,7 +24309,7 @@
           "resolved": 2886172
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4535040,
@@ -23413,7 +24457,7 @@
           "resolved": 4294939549
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4535376,
@@ -23481,7 +24525,7 @@
           "resolved": 2645461
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4536016,
@@ -23533,7 +24577,7 @@
           "resolved": 596407
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4536400,
@@ -23560,7 +24604,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4536528,
@@ -23740,7 +24784,7 @@
           "resolved": 1296521
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4536576,
@@ -23800,7 +24844,7 @@
           "resolved": 3323447
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537008,
@@ -23836,7 +24880,7 @@
           "resolved": 122033
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537072,
@@ -23863,7 +24907,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537168,
@@ -23891,7 +24935,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537184,
@@ -23919,7 +24963,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537200,
@@ -23956,7 +25000,7 @@
           "resolved": 8711440
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537216,
@@ -23984,7 +25028,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537232,
@@ -24012,7 +25056,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537248,
@@ -24040,7 +25084,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537264,
@@ -24068,7 +25112,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537280,
@@ -24096,7 +25140,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537296,
@@ -24124,7 +25168,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537312,
@@ -24152,7 +25196,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537328,
@@ -24212,7 +25256,7 @@
           "resolved": 8002588
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537344,
@@ -24239,7 +25283,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537408,
@@ -24266,7 +25310,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537424,
@@ -24293,7 +25337,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537440,
@@ -24320,7 +25364,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537456,
@@ -24364,7 +25408,7 @@
           "resolved": 3334278
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537504,
@@ -24400,7 +25444,7 @@
           "resolved": 3334144
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537632,
@@ -24428,7 +25472,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537680,
@@ -24456,7 +25500,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537712,
@@ -24493,7 +25537,7 @@
           "resolved": 3334048
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537728,
@@ -24521,7 +25565,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537776,
@@ -24549,7 +25593,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537808,
@@ -24577,7 +25621,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537920,
@@ -24605,7 +25649,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4537968,
@@ -24632,7 +25676,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4538016,
@@ -24668,7 +25712,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4538032,
@@ -24696,7 +25740,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4538672,
@@ -24741,7 +25785,7 @@
           "resolved": 3332944
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4538736,
@@ -24778,7 +25822,7 @@
           "resolved": 3332867
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4538912,
@@ -24806,7 +25850,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4538960,
@@ -24834,7 +25878,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4539024,
@@ -24879,7 +25923,7 @@
           "resolved": 3332637
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4539056,
@@ -24907,7 +25951,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4539232,
@@ -24935,7 +25979,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4539280,
@@ -24980,7 +26024,7 @@
           "resolved": 3332349
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4539344,
@@ -25008,7 +26052,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4539520,
@@ -25061,7 +26105,7 @@
           "resolved": 3331403
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540336,
@@ -25114,7 +26158,7 @@
           "resolved": 3331323
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540416,
@@ -25167,7 +26211,7 @@
           "resolved": 3331243
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540496,
@@ -25212,7 +26256,7 @@
           "resolved": 3331104
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540576,
@@ -25249,7 +26293,7 @@
           "resolved": 3331027
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540752,
@@ -25277,7 +26321,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540800,
@@ -25305,7 +26349,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540864,
@@ -25358,7 +26402,7 @@
           "resolved": 3330843
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4540896,
@@ -25386,7 +26430,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4541216,
@@ -25413,7 +26457,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4541280,
@@ -25449,7 +26493,7 @@
           "resolved": 8188424
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4541424,
@@ -25485,7 +26529,7 @@
           "resolved": 8191024
         }
       ],
-      "source_sha256": "f8cde7acdcaaa81244e0798d7b80b6a20288b82a9781f116789af9a6fa667222",
+      "source_sha256": "76ae249194053387322b44d87df0e688c96824e0a91bc9c257e7797b4e76508d",
       "source": "rebuild/src/building.cpp",
       "population": "rebuild-building",
       "source_order": 4541552,

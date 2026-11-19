@@ -185,15 +185,11 @@
 #include "color.hh"
 #include "ftimer.h"
 
-void Record_Event_Cell(Cell const & cell); // RA2: 0x63C6C0, the ring of recent event cells
 #include "side.h" // RA2: SideClass::From_Name for the garrison owner
 #include "bomb.h" // RA2: Active_Click_With reads the attached bomb's owner
 
-void Queue_Speech(char const * name, int priority, int expire); // RA2: 0x715B40, an EVA line by name
 void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr); // RA2: defined after its first caller
 
-namespace Unsorted { extern int MuteSWLaunches; extern bool ArmageddonMode; }
-namespace Unsorted { extern bool ArmageddonMode; }
 
 
 
@@ -1020,7 +1016,6 @@ void BuildingClass::Draw_It(Point2D const & xdrawpoint, Rect const & xcliprect) 
 /// </summary>
 /// <param name="xy">Pixel position to draw the building at.</param>
 /// <param name="rect">Clipping rectangle to draw within.</param>
-#ifdef RA2_NON_MATCHING // not exact: 61 bytes differ (adopted text)
 void BuildingClass::Draw_Extras(Point2D & xy, Rect & rect)
 {
 	Cell cell = Get_Cell(); // RA2: Get_Cell
@@ -1107,8 +1102,8 @@ void BuildingClass::Draw_Extras(Point2D & xy, Rect & rect)
 				matrix.Rotate_Z(PrimaryFacing.Current().As_Radian32());
 				matrix.Translate_X(Class->TurretOffset / 8);
 
-				Matrix3D barrel_matrix = matrix; // RA2: no IsInRecoilState (not in RA2's layout)
-				Vector3 origin = Vector3(matrix.Get_X_Translation(), matrix.Get_Y_Translation(), matrix.Get_Z_Translation()); // RA2: as above
+				Matrix3D barrel_matrix; barrel_matrix = matrix; // RA2: no IsInRecoilState (not in RA2's layout)
+				Vector3 origin = matrix.Get_Translation(); // RA2: as above
 				barrel_matrix.Translate(-origin); // RA2: as above
 
 				/*
@@ -1128,22 +1123,18 @@ void BuildingClass::Draw_Extras(Point2D & xy, Rect & rect)
 
 				Point2D drawpoint = xy + Point2D(Class->AnimData[BANIM_TURRET].Location.X, Class->AnimData[BANIM_TURRET].Location.Y); // RA2: the offset is rebuilt from its two components
 
-				VoxelDataStruct * voxl;
-				bool draw_barrel;
-				if (PrimaryFacing.Current().As_Dir4() <= 0 || PrimaryFacing.Current().As_Dir4() >= 3) {
-					draw_barrel = false;
-					voxl = &Class->AuxVoxel2;
+				bool draw_barrel = PrimaryFacing.Current().As_Dir4() > 0 && PrimaryFacing.Current().As_Dir4() < 3;
+				if (!draw_barrel) {
+					VoxelDataStruct * voxl = &Class->AuxVoxel2;
 					if (voxl->VoxLib != NULL && voxl->MotLib != NULL) {
 						Draw_Voxel(Class->AuxVoxel2, 0, key, &Class->AuxVoxel2Index, rect, drawpoint, Get_Isometric_View_Matrix() * barrel_matrix, Map[cell].Brightness, SHAPE_NORMAL); // RA2: as above
 					}
-				} else {
-					draw_barrel = true;
 				}
 
 				Draw_Voxel(Class->AuxVoxel, 0, key, &Class->AuxVoxelIndex, rect, drawpoint, Get_Isometric_View_Matrix() * matrix, Map[cell].Brightness, SHAPE_NORMAL); // RA2: as above
 
 				if (draw_barrel) {
-					voxl = &Class->AuxVoxel2;
+					VoxelDataStruct * voxl = &Class->AuxVoxel2;
 					if (voxl->VoxLib != NULL && voxl->MotLib != NULL) {
 						Draw_Voxel(Class->AuxVoxel2, 0, key, &Class->AuxVoxel2Index, rect, drawpoint, Get_Isometric_View_Matrix() * barrel_matrix, Map[cell].Brightness, SHAPE_NORMAL); // RA2: as above
 					}
@@ -1151,15 +1142,14 @@ void BuildingClass::Draw_Extras(Point2D & xy, Rect & rect)
 
 			} else if (Class->AuxVoxel2.VoxLib != NULL && Class->AuxVoxel2.MotLib != NULL) {
 
-				Vector3 origin = Vector3(matrix.Get_X_Translation(), matrix.Get_Y_Translation(), matrix.Get_Z_Translation()); // RA2: as above
+				Vector3 origin = matrix.Get_Translation(); // RA2: as above
 				matrix.Translate(-origin); // RA2: as above
 
 				matrix.Rotate_Z(PrimaryFacing.Current().As_Radian32());
 				matrix.Rotate_Y(-(BarrelPitch.Current().As_Radian32()));
 				matrix.Translate(origin); // RA2: as above
 
-				Point2D drawpoint = xy + Point2D(Class->AnimData[BANIM_TURRET].Location.X, Class->AnimData[BANIM_TURRET].Location.Y); // RA2: as above
-				Draw_Voxel(Class->AuxVoxel2, 0, key, &Class->AuxVoxel2Index, rect, drawpoint, Get_Isometric_View_Matrix() * matrix, Map[cell].Brightness, SHAPE_NORMAL); // RA2: as above
+				Draw_Voxel(Class->AuxVoxel2, 0, key, &Class->AuxVoxel2Index, rect, xy + Point2D(Class->AnimData[BANIM_TURRET].Location.X, Class->AnimData[BANIM_TURRET].Location.Y), Get_Isometric_View_Matrix() * matrix, Map[cell].Brightness, SHAPE_NORMAL); // RA2: as above
 			}
 		}
 
@@ -1201,7 +1191,6 @@ void BuildingClass::Draw_Extras(Point2D & xy, Rect & rect)
 		}
 	}
 }
-#endif
 
 
 
@@ -4189,87 +4178,59 @@ void BuildingClass::Sell_Back(int control)
  * HISTORY:                                                                                    *
  *   01/18/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 715 bytes differ (adopted text)
 ActionType BuildingClass::What_Action(ObjectClass const * object, bool disallow_force) const
 {
-	if (Class->IsInvisibleInGame) {
-		return(ACTION_NONE);
-	}
-
-	if (object->RTTI == RTTI_BUILDING && ((BuildingClass *)object)->Class->IsInvisibleInGame) {
-		return(ACTION_NONE);
-	}
-
-	ActionType action = BASECLASS::What_Action(object, disallow_force);
-
-	if (action == ACTION_SELF) {
-		int index;
-		if (StunDuration == 0 && Class->Is_Factory() && PlayerPtr == House && *House->Factory_Counter(Class->ToBuild) > 1) {
-			switch (Class->ToBuild) {
-				case RTTI_INFANTRYTYPE:
-				case RTTI_INFANTRY:
-					action = ACTION_NONE;
-					for (index = 0; index < Buildings.Count(); index++) {
-						BuildingClass *bldg = Buildings[index];
-						if (bldg != this && bldg->House == House && bldg->Class->ToBuild == RTTI_INFANTRYTYPE) {
-							action = ACTION_SELF;
-							break;
-						}
-					}
-					break;
-
-				case RTTI_NONE:
-					action = ACTION_NONE;
-					break;
-
-				default:
-					break;
-			}
-
-		} else {
-			action = ACTION_NONE;
-		}
-	}
-
-	/*
-	**	Don't allow targeting of SAM sites, even if the CTRL key
-	**	is held down. Also don't allow targeting if the object is too
-	**	far away.
-	*/
-	if (action == ACTION_ATTACK && PrimaryWeapon != NULL) {
-		if (!In_Range((ObjectClass *)object, 0) || !PrimaryWeapon->Bullet->IsAntiGround) {
-			action = ACTION_NONE;
-			action = ACTION_NONE; // RA2: no IsLimpetMine (not in RA2's layout)
-		}
-		if (CurrentMission == MISSION_DECONSTRUCTION) {
-			action = ACTION_NONE;
-		}
-	}
-
-	if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
-		if (!Can_Player_Move()) {
-			action = ACTION_SELECT;
-		} else if (Class->ToBuild == RTTI_INFANTRYTYPE || Class->ToBuild == RTTI_UNITTYPE || Class->ToBuild == RTTI_AIRCRAFTTYPE) {
-			bool altdown = (Keyboard->Down(Options.KeyForceMove1) || Keyboard->Down(Options.KeyForceMove2));
-			if (!altdown) {
-				action = ACTION_SELECT;
-			} else {
-				Cell cell = object->Center_Coord().As_Cell();
-				if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
-					if (!Is_In_Same_Zone(cell)) {
-						action = ACTION_NOMOVE;
-					}
-					if (!Map[cell].IsUnderBridge && Map[cell].Passability != PASSABLE_LAND) {
-						action = ACTION_NOMOVE;
-					}
-				}
-			}
-		}
-	}
-
-	return(action);
+    if (Class->IsInvisibleInGame) return ACTION_NONE;
+    if (object->RTTI == RTTI_BUILDING && ((BuildingClass *)object)->Class->IsInvisibleInGame) return ACTION_NONE;
+    ActionType action = BASECLASS::What_Action(object, disallow_force);
+    if (action == ACTION_TOGGLE_SELECT) return ACTION_TOGGLE_SELECT;
+    if (action == ACTION_SELF) {
+        BuildingTypeClass const * type = Class;
+        RTTIType factory;
+        if (type->GapGenerator && PlayerPtr == House) {
+            if (!GapSuperCharged && House->Power_Output() - House->Power_Drain() <= type->ExtraDrain) goto no_action;
+        } else if (Occupants.Count() <= 0) {
+            if (type->ToBuild == RTTI_NONE) { action = ACTION_NONE; goto result_action; }
+            goto primary_action;
+        }
+        factory = type->ToBuild;
+        action = ACTION_SELF;
+        if (factory == RTTI_NONE) goto result_action;
+primary_action:
+        if (IsLeader) action = ACTION_NONE;
+        goto result_action;
+    }
+    if (action == ACTION_ATTACK) {
+        if (!Get_Class_Weapon_Data(0)->Weapon) goto object_action;
+        if (!Get_Class_Weapon_Data(0)->Weapon->Bullet->IsAntiGround || Class->IsEMPulseCannon) action = ACTION_NONE;
+        if (CurrentMission == MISSION_DECONSTRUCTION) {
+no_action:
+            action = ACTION_NONE;
+            goto result_action;
+        }
+    }
+    if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
+        if (!Can_Player_Move()) { action = ACTION_SELECT; goto result_action; }
+        RTTIType factory = Class->ToBuild;
+        if (factory == RTTI_INFANTRYTYPE || factory == RTTI_UNITTYPE || factory == RTTI_AIRCRAFTTYPE) {
+            if (!Keyboard->Down(Options.KeyForceMove1) && !Keyboard->Down(Options.KeyForceMove2)) { action = ACTION_SELECT; goto result_action; }
+            Cell cell = object->Center_Coord();
+            if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
+                Coord position;
+                position.X = cell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2;
+                position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
+                position.Z = 0;
+                if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
+                if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) { action = ACTION_NOMOVE; goto result_action; }
+            }
+        }
+    }
+    if (action != ACTION_ATTACK) goto result_action;
+object_action:
+    if (object->Class_Of()->IsImmune) action = ACTION_NOMOVE;
+result_action:
+    return action;
 }
-#endif
 
 
 
@@ -4289,39 +4250,46 @@ ActionType BuildingClass::What_Action(ObjectClass const * object, bool disallow_
  * HISTORY:                                                                                    *
  *   01/18/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 436 bytes differ (adopted text)
 ActionType BuildingClass::What_Action(Cell const & cell, bool check_fog, bool disallow_force) const
 {
-	if (Class->IsInvisibleInGame) {
-		return(ACTION_NONE);
-	}
-
-	ActionType action;
-
-	if (Class->UndeploysInto != NULL && check_fog) {
-		action = BASECLASS::What_Action(cell, false, disallow_force);
-	} else {
-		action = BASECLASS::What_Action(cell, check_fog, disallow_force);
-	}
-
-
-	/*
-	**	Don't allow targeting of SAM sites, even if the CTRL key
-	**	is held down.
-	*/
-	if (action == ACTION_ATTACK && PrimaryWeapon != NULL) { // RA2: no ACTION_RALLY_TO_POINT (not in RA2's layout)
-		if (!PrimaryWeapon->Bullet->IsAntiGround) {
-			action = ACTION_NONE;
-			action = ACTION_NONE; // RA2: no IsLimpetMine (not in RA2's layout)
-		}
-		if (CurrentMission == MISSION_DECONSTRUCTION) {
-			action = ACTION_NONE;
-		}
-	}
-
-	return(action);
+    if (Class->IsInvisibleInGame) return ACTION_NONE;
+    ActionType action;
+    if (Class->UndeploysInto && check_fog) action = BASECLASS::What_Action(cell, false, disallow_force);
+    else action = BASECLASS::What_Action(cell, check_fog, disallow_force);
+    if (action == ACTION_MOVE || action == ACTION_NOMOVE) {
+        if (!Can_Player_Move() && action == ACTION_MOVE) {
+            action = ACTION_NONE;
+            goto owner_action;
+        }
+        if (Is_Move_Override()) {
+            if (!Keyboard->Down(Options.KeyForceMove1) && !Keyboard->Down(Options.KeyForceMove2)) {
+                action = ACTION_NONE;
+                goto owner_action;
+            }
+            if (Class->ToBuild != RTTI_AIRCRAFTTYPE) {
+                Coord position;
+                position.X = cell.X * CELL_LEPTON_W + CELL_LEPTON_W / 2;
+                position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
+                position.Z = 0;
+                if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
+                if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) {
+                    action = ACTION_NOMOVE;
+                    goto owner_action;
+                }
+            }
+        }
+    }
+    if (action == ACTION_ATTACK) {
+        if (!Get_Class_Weapon_Data(0)->Weapon) goto result_action;
+        if (!Get_Class_Weapon_Data(0)->Weapon->Bullet->IsAntiGround || Class->IsEMPulseCannon) action = ACTION_NONE;
+        if (CurrentMission == MISSION_DECONSTRUCTION) action = ACTION_NONE;
+        else if (action == ACTION_ATTACK) goto result_action;
+    }
+owner_action:
+    if (Is_Move_Override() && House->Is_Player_Control()) action = ACTION_MOVE;
+result_action:
+    return action;
 }
-#endif
 
 
 /***********************************************************************************************
@@ -4629,11 +4597,6 @@ bool BuildingClass::Toggle_Primary(void)
 
 
 
-struct ReestablishRecord { // RA2: the 8-byte record Captured allocates per captured contact (contact, was-tethered flag)
-	TechnoClass * Contact; // RA2: as above
-	bool WasTethered; // RA2: as above
-	ReestablishRecord(TechnoClass * contact, bool tethered) : Contact(contact), WasTethered(tethered) {} // RA2: as above
-};
 
 /***********************************************************************************************
  * BuildingClass::Captured -- Captures the building.                                           *
@@ -4653,6 +4616,8 @@ struct ReestablishRecord { // RA2: the 8-byte record Captured allocates per capt
  *   05/03/1995 JLB : Created.                                                                 *
  *   07/05/1995 JLB : Fixed production problem with capturing enemy buildings.                 *
  *=============================================================================================*/
+#include "reestablish.h"
+
 #ifdef RA2_NON_MATCHING // not exact: 2366 bytes differ (adopted text)
 bool BuildingClass::Captured(HouseClass * newowner, bool announce) // RA2: announce
 {
@@ -5901,7 +5866,6 @@ static inline FootClass * Techno_As_Foot(TechnoClass * techno) // RA2: the check
 	return((techno == NULL) ? NULL : ((techno->AbstractFlags & 4) ? (FootClass *)techno : NULL)); // RA2: as above
 }
 
-EXTERN_C const CLSID CLSID_ShipLocomotion; // RA2: 0x007A1FF0, the ship locomotor's class id (next to CLSID_HoverLocomotion 0x007A1F80)
 
 /***********************************************************************************************
  * BuildingClass::Mission_Repair -- Handles the repair (active) state for building.            *
@@ -9515,34 +9479,33 @@ static inline Coord Ground_Fire_Offset(Point2D const & point)
 /// </summary>
 /// <param name="slot">The weapon slot that is doing the firing.</param>
 /// <returns>Returns with the coordinate that the projectile should appear at.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 381 bytes differ (adopted text)
 Coord BuildingClass::Fire_Coord(int slot) const
 {
 	if (Class->CanBeOccupied && Occupants.Count() > 0) { // RA2: an occupied garrison fires from the occupant's muzzle flash
 		Coord offset(TacticalMap->Pixel_To_Lepton(Class->MuzzleFlash[FiringOccupantIndex]), 0); // RA2: as above
 		return(Render_Coord() + offset); // RA2: as above
-	}
-	Point2D const & pixel = Class->PrimaryFirePixelOffset; // RA2: the pixel offset is held by reference
-	if (pixel != Point2D(0xFFFF, 0xFFFF)) {
-		if (Class->PrimaryFireDualOffset) { // RA2: a dual offset adds the offset to the technos' own fire coord
-			Coord offset(TacticalMap->Pixel_To_Lepton(pixel), 0); // RA2: as above
-			return(BASECLASS::Fire_Coord(slot) + offset); // RA2: as above
+	} else {
+		Point2D const & pixel = Class->PrimaryFirePixelOffset; // RA2: the pixel offset is held by reference
+		if (!(pixel == Point2D(0xFFFF, 0xFFFF))) {
+			if (Class->PrimaryFireDualOffset) { // RA2: a dual offset adds the offset to the technos' own fire coord
+				Coord offset(TacticalMap->Pixel_To_Lepton(pixel), 0); // RA2: as above
+				return(BASECLASS::Fire_Coord(slot) + offset); // RA2: as above
+			}
+			Coord offset(TacticalMap->Pixel_To_Lepton(pixel), 0);
+			return(Render_Coord() + offset);
 		}
-		Coord offset(TacticalMap->Pixel_To_Lepton(pixel), 0);
-		return(Render_Coord() + offset);
-	}
-	if (Class->IsBarrelAnimAVoxel) {
-		return(Voxel_Fire_Coord(slot, true));
-	}
+		if (Class->IsBarrelAnimAVoxel) {
+			return(Voxel_Fire_Coord(slot, true));
+		}
 
-	Coord coord = BASECLASS::Fire_Coord(slot);
-	if (Class->IsTurretAnimAVoxel) {
-		Point2D pt(Class->AnimData[BANIM_TURRET].Location.X, Class->AnimData[BANIM_TURRET].Location.Y);
-		coord += TacticalMap->Pixel_To_Lepton(pt);
+		Coord coord = BASECLASS::Fire_Coord(slot);
+		if (Class->IsTurretAnimAVoxel) {
+			Point2D pt(Class->AnimData[BANIM_TURRET].Location.X, Class->AnimData[BANIM_TURRET].Location.Y);
+			coord += TacticalMap->Pixel_To_Lepton(pt);
+		}
+		return(coord);
 	}
-	return(coord);
 }
-#endif
 
 
 /// <summary>

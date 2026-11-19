@@ -1048,7 +1048,7 @@
       },
       {
         "path": "rebuild/include/ilocos.h",
-        "sha256": "999b0e9fb7aa7566b9c6b108e4b177d0b8b43409ce6ea97a6c14ff72965ef66f"
+        "sha256": "15fdfa77bc6f7b8ac2e301cf65bf6037cf34d7c22467114f70ef9327ea16aa4d"
       },
       {
         "path": "rebuild/include/imadata.h",
@@ -1765,6 +1765,10 @@
       {
         "path": "rebuild/include/rect.h",
         "sha256": "6e1c0a6437d64b0f0bd6418ed873f9a0af6e8d91a9105d69782bad483919ca93"
+      },
+      {
+        "path": "rebuild/include/reestablish.h",
+        "sha256": "babe49cb80e1dff0e71be846765167cf8c9bf7dcf630df265f6c0aca0f5bfdb4"
       },
       {
         "path": "rebuild/include/refcount.h",
@@ -3701,7 +3705,7 @@
     ["rebuild-brain", 35],
     ["rebuild-buff", 8],
     ["rebuild-buffer", 4],
-    ["rebuild-building", 249],
+    ["rebuild-building", 253],
     ["rebuild-bullettype", 32],
     ["rebuild-campaign", 24],
     ["rebuild-campscor", 35],
@@ -4749,7 +4753,7 @@
     "rebuild-brain": "4ce1782e7d3f83f632bd1f5dfeee6e318e7cf4f185dfd49e8eec815078a504b5",
     "rebuild-buff": "0434ec1361751702332b397c1d14a9f6b497d2cc7c5743f6623bd49639719508",
     "rebuild-buffer": "df377f8392a175ffa7a1164fa166cb3974815004525399688cbd846ea4fe09fe",
-    "rebuild-building": "a637cdf43e961a2b91ceed962808f55c0c1bfc9508843a6f5b8f103e570db431",
+    "rebuild-building": "9d92569dde0bfde2a28f00bc66c73d839fbeb6b5f9eb5217894fd19cad52b5b4",
     "rebuild-bullettype": "19529c5aad79d6edcbf4ce03015f427fd34058654fef727bcf9f5a414ffc4ee3",
     "rebuild-campaign": "3f0d750ac8c2d8337c09dd549a62ffdd9d53ef98a030a0614f362dffdac0126b",
     "rebuild-campscor": "1b18de9bd176d4373c5fed186f3497fd782984ce36bee77b06f5673f920a8f97",
