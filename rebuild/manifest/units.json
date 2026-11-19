@@ -79284,7 +79284,6 @@
    "_?_random_weight@?1??Get_Angle_Score@MapGeneratorClass@@QAENABVCell@@0N@Z@4NB": "007a5cc8",
    "_?_seed_text@?1??Set_Settings@MapSeedClass@@QAEXPAUHWND__@@@Z@4PADA": "00a709c8",
    "_?_step_weight@?1??Get_Spread_Score@MapGeneratorClass@@QBENABVCell@@0H@Z@4MB": "007a5ca4",
-   "_?_waterfall_chance@?HD@??Init_Map@MapGeneratorClass@@QAEX_N@Z@4MB": "007a5b68",
    "_?_width_max@?4??Init_Map@MapGeneratorClass@@QAEX_N@Z@4QBHB": "007a5b88",
    "_?_width_min@?4??Init_Map@MapGeneratorClass@@QAEX_N@Z@4QBHB": "007a5b6c",
    "_?building_names@?1??Generate_Urban_Buildings@MapGeneratorClass@@QAEXABV?$DynamicVectorClass@VCell@@@@@Z@4PAPADA": "007e0be8",
@@ -79314,7 +79313,6 @@
    "__real@4@3ff8a3d70a0000000000": "007a5df0",
    "__real@8@3ff883126e978d4fe000": "007a5f38",
    "__real@8@3ffeb333333333333000": "007a6000",
-   "__real@8@4000a000000000000000": "007a5be0",
    "__real@8@4002f000000000000000": "007a5398",
    "_$S270": "00a6fd40",
    "_Road_N_1Way": "007e0d08",
@@ -79354,7 +79352,9 @@
    "_Road_W_4Way": "007e0f88",
    "_Road_NW_4Way": "007e0fe0",
    "??_C@_0BG@EIAI@TXT_THEATER_TEMPERATE?$AA@": "007e1374",
-   "??_C@_0BB@DDGA@TXT_THEATER_SNOW?$AA@": "007e1360"
+   "??_C@_0BB@DDGA@TXT_THEATER_SNOW?$AA@": "007e1360",
+   "__waterfall_chance": "007a5b68",
+   "_?_random_weight@?1??Get_Angle_Score@MapRegionClass@@QAENABVCell@@0N@Z@4NB": "007a5be0"
   },
   "partial_ok": true,
   "data_bound_by": {
