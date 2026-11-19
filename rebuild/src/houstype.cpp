@@ -184,24 +184,6 @@ HousesType HouseTypeClass::From_Name(char const * name)
 }
 
 
-// RA2: the fixed length string the country name is kept in is built from a C string with a bounded copy, and assigned with a self check
-static inline void Country_Name_From(HouseTypeClass::CountryName & name, char const * source) // RA2: as above
-{
-	if (source == NULL) { // RA2: the empty case comes first
-		name.Buffer[0] = '\0'; // RA2: as above
-	} else { // RA2: as above
-		strncpy(name.Buffer, source, sizeof(name.Buffer) - 1); // RA2: as above
-		name.Buffer[sizeof(name.Buffer) - 1] = '\0'; // RA2: as above
-	}
-}
-
-static inline void Country_Name_Assign(HouseTypeClass::CountryName & dest, HouseTypeClass::CountryName const & source) // RA2: as above
-{
-	if (&dest != &source) { // RA2: as above
-		dest = source; // RA2: as above
-	}
-}
-
 // RA2: reads a comma separated list of type names from the INI; the executable keeps three copies of this (one per type)
 static inline TypeList<InfantryTypeClass const *> Get_Infantry_List(CCINIClass const & ini, char const * section, char const * entry, TypeList<InfantryTypeClass const *> const & defvalue) // RA2: one of three copies of the list reader (one per type)
 {
@@ -267,7 +249,7 @@ static inline TypeList<AircraftTypeClass const *> Get_Aircraft_List(CCINIClass c
  * HISTORY:                                                                                    *
  *   09/04/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 2023 bytes differ (the original calls the unit list's Add and copy constructor out of line; this text expands them)
+#ifdef RA2_NON_MATCHING // not exact: 802 bytes differ (the original calls the unit list's Add out of line and expands TypeList's copy constructor there; this text does the reverse)
 bool HouseTypeClass::Read_INI(CCINIClass const & ini)
 {
 	if (BASECLASS::Read_INI(ini)) {
@@ -277,12 +259,8 @@ bool HouseTypeClass::Read_INI(CCINIClass const & ini)
 			strcpy(Suffix, buffer);
 		}
 
-		ini.Get_String(Name(), "ParentCountry", Name(), buffer, sizeof(ParentCountry)); // RA2: the parent country name, defaulting to this country
-		{ // RA2: the temporary name lives in its own block, its stack slot is reused afterwards
-			CountryName name; // RA2: as above
-			Country_Name_From(name, buffer); // RA2: as above
-			Country_Name_Assign(ParentCountry, name); // RA2: as above
-		}
+		ini.Get_String(Name(), "ParentCountry", Name(), buffer, sizeof(ParentCountry));
+		ParentCountry = CountryName(buffer); // RA2: the parent country name, defaulting to this country
 
 		Scheme = ini.Get_Scheme_Index(Name(), "Color", Scheme);
 

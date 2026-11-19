@@ -33880,9 +33880,7 @@
    "source_sha256": "e1414013e51ee4334f8d248468a983536410852587beffaf16d3e1b6e0c0fabb",
    "reason": "Unsupported allocatable data section .rdata #112 in accepted.obj (['.rdata', '??_7ScriptTypeClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007a93b8 ??_7ScriptTypeClass@@6B@; +28 "
   },
-  "holder": "codex1",
-  "held_reason": "worker",
-  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #112 in accepted.obj (['.rdata', '??_7ScriptTypeCl"
+  "holder": "codex1"
  },
  "bittext": {
   "core": [
@@ -84922,7 +84920,7 @@
     "entry": "00653340",
     "body": 93,
     "padding": 3,
-    "symbol": "??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@IPBQAVVoxelAnimTypeClass@@@Z",
+    "symbol": "??0?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@QAE@IPBQBVVoxelAnimTypeClass@@@Z",
     "main_symbol": "??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@IPBQAVVoxelAnimTypeClass@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_VoxelAnimTypeClass_ptr/Constructor.cpp"
    },
@@ -85082,7 +85080,7 @@
     "entry": "00653a40",
     "body": 93,
     "padding": 3,
-    "symbol": "?initialize@WordStorage_00653a40@@QAEPAV1@IPAI@Z",
+    "symbol": "??0?$DynamicVectorClass@PBVTerrainTypeClass@@@@QAE@IPBQBVTerrainTypeClass@@@Z",
     "main_symbol": "?initialize@WordStorage_00653a40@@QAEPAV1@IPAI@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85282,7 +85280,7 @@
     "entry": "00654840",
     "body": 136,
     "padding": 8,
-    "symbol": "??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
+    "symbol": "??0?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
     "main_symbol": "??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85290,7 +85288,7 @@
     "entry": "006548d0",
     "body": 136,
     "padding": 8,
-    "symbol": "??0?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE@ABV0@@Z",
+    "symbol": "??0?$DynamicVectorClass@PBVAircraftTypeClass@@@@QAE@ABV0@@Z",
     "main_symbol": "??0?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85298,7 +85296,7 @@
     "entry": "00654960",
     "body": 74,
     "padding": 6,
-    "symbol": "?get@Storage_654960@@QAEPAXIPAI@Z",
+    "symbol": "??0?$VectorClass@PBVVoxelAnimTypeClass@@@@QAE@HPBQBVVoxelAnimTypeClass@@@Z",
     "main_symbol": "?get@Storage_654960@@QAEPAXIPAI@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85377,7 +85375,10 @@
    "?Resize@?$VectorClass@PBVVoxelAnimTypeClass@@@@UAE_NHPBQBVVoxelAnimTypeClass@@@Z": "00653200",
    "_?RulesSection_AudioVisual@?1??Audio_Visual_Rules@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a903c",
    "_?RulesSection_General@?1??General@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9058",
-   "_?RulesSection_CombatDamage@?1??Combat_Damage@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9044"
+   "_?RulesSection_CombatDamage@?1??Combat_Damage@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9044",
+   "??_7?$DynamicVectorClass@PBVAircraftTypeClass@@@@6B@": "007a31b8",
+   "??_7?$DynamicVectorClass@PBVTerrainTypeClass@@@@6B@": "007a91c4",
+   "??_7?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@6B@": "007a9184"
   },
   "partial_ok": true
  },
@@ -131863,9 +131864,7 @@
   "build_refused": {
    "source_sha256": "e14a4a8c523ee008c8a34125e989b79fefc0d43ef9b15e87a1cfe456d5e96deb",
    "reason": "Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6BIPersistStream@@@']): the original RTTI names the vtable at 007addf8 ??_7UnitClass@@6B@; +324 ?IsUnderEMP@"
-  },
-  "held_reason": "worker",
-  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #88 in accepted.obj (['.rdata', '??_7UnitClass@@6B"
+  }
  },
  "radbeam": {
   "core": [
@@ -133582,14 +133581,7 @@
    "?Mouse_Enter@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681600",
    "?Mouse_Leave@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681650"
   },
-  "partial_ok": true,
-  "count_sensitive": {
-   "006809f0": {
-    "windows": "exact under rebuild-trial 840038ec6 queue.h (+1..+18, +40, +50, +64..+70 probe declarations at its end); off at +20..+30 and +60; off under queue r2158 queue.h; exact again at r2158 +2, +3, +5 probe declarations at the end of globals.h (off at +0, +1)",
-    "header": "queue.h (queue r2158: frame-sync and sync-state records, Stamp_Their_Timing), globals.h",
-    "note": "c2land probe 2026-11-19 (owner ruling): (a) displacing content is queue's evidenced records; (b) unrelated declarations alone flip it in count windows; (c) exact windows above. Same row R20 found count-sensitive under the 38-entry DoType."
-   }
-  }
+  "partial_ok": true
  },
  "event": {
   "core": [
@@ -142578,9 +142570,7 @@
     "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; draft guarded, no credit"
    }
   ],
-  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged.",
-  "held_reason": "worker",
-  "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .bss #3 in accepted.obj (['.bss', '?AUD_primary_buffer@@3"
+  "note": "Private IMA_DATA/TRANSFER/AudioDriverChannel/AudioThread/AudioLock closure missing; driver root tables omitted and dependent routines guarded; source extern declarations/private layouts/RA2 geometry switches omitted; original initializer ordering complete; function bounds unchanged."
  },
  "srfcache": {
   "core": [
