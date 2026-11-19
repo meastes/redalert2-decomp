@@ -988,7 +988,7 @@
       },
       {
         "path": "rebuild/include/houstype.h",
-        "sha256": "3778a148a1b03c6920be1188fe53f8ee2dc22efefa727dbc6a073105235939f6"
+        "sha256": "15c7ea3621dfbc118285b886c00ceb22d4e118b4c9355911672186191fa66f06"
       },
       {
         "path": "rebuild/include/hover.h",
@@ -3922,7 +3922,7 @@
     ["rebuild-rndstraw", 11],
     ["rebuild-rocket", 29],
     ["rebuild-ownertalk", 47],
-    ["rebuild-rules", 148],
+    ["rebuild-rules", 152],
     ["rebuild-savever", 49],
     ["rebuild-scheme", 13],
     ["rebuild-score", 46],
@@ -3936,7 +3936,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 68],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 100],
+    ["rebuild-sidebar", 101],
     ["rebuild-skirmish", 23],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -4844,7 +4844,7 @@
     "rebuild-gscreen": "46ae634f351348ad5a1db7428d17197c805f32023e4697d030d314f78e8d879c",
     "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
     "rebuild-house": "efd47e89b3b66716a8779a300e4523288a76d7c3017a84ab7d9d7c13fd068fb9",
-    "rebuild-houstype": "183509c18a2eb73fc4c84a32c501514b905d174dcc9eedce6d99705f64c916cf",
+    "rebuild-houstype": "ae356258550d15861bb9d741caeaa6e8f7618215b36eeeea7da430593a792146",
     "rebuild-hover": "a5536d4d7e2f42eb9681468e6a3968693e4bcd4f2b66ba83d49039115687a771",
     "rebuild-hsv": "c90630f460928d15e36c3c63ed921ad417877404cda91f51f87c95d0d910af1c",
     "rebuild-infantry": "36e6f4bfd67d1d29ca69029c5023409117d79d1d090c7ddb46abbb1268772c1b",
@@ -4970,7 +4970,7 @@
     "rebuild-rle": "c20bd7eea82f499a7d46df145858be2dfa873a9ac893f66d269f3ec9d2c02d5a",
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
     "rebuild-rocket": "a3226836a3deba5fae776327d0f0e76d8a7ffb6c640917b4b246baf446724ed1",
-    "rebuild-rules": "39807ab7c5ad91c3bf654db135d320026393997de9e55504c28f7e28577aade8",
+    "rebuild-rules": "5c6d7af56eee13680cdb3ceab4322734f6288f1b59d103a458c264246497cd55",
     "rebuild-savever": "df518d8c0e5f4b4580d59390cb99bccee8c56173f1ab8048358c694678e1e6bf",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
     "rebuild-score": "0c07b748d2b33738f616225abc850bdd7578453553e343598b0e6c73378fd8e2",
@@ -4984,7 +4984,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "95558c9b49b014e5083257b55649a204407fbdcf9f93fb91fa4f1bdc459229a3",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "04c79143b215428a2dc039468db01d88054d443450d05001573f2f47054fde7b",
+    "rebuild-sidebar": "160fe1c869eb274b84eb09d46a7e29de567ae9921b87d689553a829d2600cba9",
     "rebuild-skirmish": "29d163fbf349042ed5b7d40b8792c2d6f0a74771aaaee4254c8489792cd96e9e",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "82282b477004657ae68cbc1edb0f40ee7106bfef319418115f8213176edb4f96",
