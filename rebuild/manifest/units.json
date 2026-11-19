@@ -84009,7 +84009,11 @@
    "00640460",
    "00652790"
   ],
-  "symbol_overrides": {},
+  "symbol_overrides": {
+   "00652d20": "??4?$DynamicVectorClass@PBVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
+   "00653540": "??4?$VectorClass@PBVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
+   "00654320": "??4?$VectorClass@PBVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z"
+  },
   "source": "rebuild/src/rules.cpp",
   "options": [
    "/O2",
@@ -84021,7 +84025,7 @@
   "status": "catalogued",
   "range": [
    "00640270",
-   "00653da0"
+   "00654a50"
   ],
   "mischa85": "tibsun: functions compiled from src/rules.cpp, without gaps; matched except ??0RulesClass@@QAE@XZ and ?Audio_Visual_Rules@RulesClass@@QAE_NABVCCINIClass@@@Z and ?Combat_Damage@RulesClass@@QAE_NABVCCINIClass@@@Z and ?General@RulesClass@@QAE_NABVCCINIClass@@@Z",
   "main_options": [
@@ -84549,7 +84553,7 @@
     "entry": "00652810",
     "body": 45,
     "padding": 3,
-    "symbol": "?VectorClass_Int_Destructor_00652810@seed_00652810@@YIXPAI@Z",
+    "symbol": "??1?$TypeList@H@@UAE@XZ",
     "main_symbol": "?VectorClass_Int_Destructor_00652810@seed_00652810@@YIXPAI@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -84557,7 +84561,7 @@
     "entry": "00652840",
     "body": 45,
     "padding": 3,
-    "symbol": "??1?$VectorClass@PAVInfantryTypeClass@@@@UAE@XZ",
+    "symbol": "??1?$TypeList@PBVInfantryTypeClass@@@@UAE@XZ",
     "main_symbol": "??1?$VectorClass@PAVInfantryTypeClass@@@@UAE@XZ",
     "main_source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/Destructor.cpp"
    },
@@ -84565,7 +84569,7 @@
     "entry": "00652870",
     "body": 45,
     "padding": 3,
-    "symbol": "??1?$VectorClass@PAVTerrainTypeClass@@@@UAE@XZ",
+    "symbol": "??1?$TypeList@PBVTerrainTypeClass@@@@UAE@XZ",
     "main_symbol": "??1?$VectorClass@PAVTerrainTypeClass@@@@UAE@XZ",
     "main_source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/Destructor.cpp"
    },
@@ -84573,7 +84577,7 @@
     "entry": "006528a0",
     "body": 121,
     "padding": 7,
-    "symbol": "??4?$TypeList@PAVInfantryTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$TypeList@PBVInfantryTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$TypeList@PAVInfantryTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -84581,7 +84585,7 @@
     "entry": "00652920",
     "body": 121,
     "padding": 7,
-    "symbol": "??4?$TypeList@PAVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$TypeList@PBVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$TypeList@PAVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -84709,7 +84713,7 @@
     "entry": "00652d20",
     "body": 132,
     "padding": 12,
-    "symbol": "??4?$DynamicVectorClass@PAVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$DynamicVectorClass@PBVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$DynamicVectorClass@PAVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -84837,7 +84841,7 @@
     "entry": "00653150",
     "body": 108,
     "padding": 4,
-    "symbol": "??4?$VectorClass@PAVVoxelAnimTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$VectorClass@PBVVoxelAnimTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$VectorClass@PAVVoxelAnimTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -84917,7 +84921,7 @@
     "entry": "006534d0",
     "body": 108,
     "padding": 4,
-    "symbol": "??4?$VectorClass@PAVAnimTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$VectorClass@PBVAnimTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$VectorClass@PAVAnimTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -84925,7 +84929,7 @@
     "entry": "00653540",
     "body": 108,
     "padding": 4,
-    "symbol": "??4?$VectorClass@PAVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$VectorClass@PBVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$VectorClass@PAVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/rules.cpp"
    },
@@ -85080,6 +85084,206 @@
     "symbol": "?TGet_TypeList@@YI?AV?$TypeList@PBVBuildingTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z",
     "main_symbol": "?Get@?$TypeListReader@VBuildingTypeClass@@@@SI?AV?$TypeList@PAVBuildingTypeClass@@@@AAVCCINIClass@@PBD1ABV2@@Z",
     "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00653da0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?TGet_Class@@YIPBVWarheadTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "main_symbol": "?Get_Type@@YIPAVWarheadTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00653df0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?TGet_Class@@YIPAVAnimTypeClass@@ABVCCINIClass@@PBD1PAV1@@Z",
+    "main_symbol": "?Get_Type@@YIPAVAnimTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00653e40",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?TGet_Class@@YIPBVAnimTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "main_symbol": "?Get_Type@@YIPBVAnimTypeClass@@AAVCCINIClass@@PBD1PBV1@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00653e90",
+    "body": 464,
+    "padding": 0,
+    "symbol": "?TGet_TypeList@@YI?AV?$TypeList@PBVInfantryTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z",
+    "main_symbol": "?Get@?$TypeListReader@VInfantryTypeClass@@@@SI?AV?$TypeList@PAVInfantryTypeClass@@@@AAVCCINIClass@@PBD1ABV2@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654060",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "main_symbol": "?Get_Type@@YIPAVBuildingTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "006540b0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?TGet_Class@@YIPBVAircraftTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "main_symbol": "?Get_Type@@YIPAVAircraftTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654100",
+    "body": 73,
+    "padding": 7,
+    "symbol": "?TGet_Class@@YIPBVTerrainTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
+    "main_symbol": "?Get_Type@@YIPAVTerrainTypeClass@@AAVCCINIClass@@PBD1PAV1@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654150",
+    "body": 464,
+    "padding": 0,
+    "symbol": "?TGet_TypeList@@YI?AV?$TypeList@PBVTerrainTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z",
+    "main_symbol": "?Get@?$TypeListReader@VTerrainTypeClass@@@@SI?AV?$TypeList@PAVTerrainTypeClass@@@@AAVCCINIClass@@PBD1ABV2@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654320",
+    "body": 108,
+    "padding": 4,
+    "symbol": "??4?$VectorClass@PBVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "??4?$VectorClass@PAVTerrainTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654390",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PBVVoxelAnimTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVVoxelAnimTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "006543e0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654430",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PBVSmudgeTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVSmudgeTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654480",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PBVSmudgeTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVSmudgeTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "006544d0",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$VectorClass@PBVTerrainTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$VectorClass@PAVTerrainTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654520",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PBVTerrainTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVTerrainTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654570",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$TypeList@PBVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$TypeList@PAVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654600",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$TypeList@PAVSmudgeTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$TypeList@PAVSmudgeTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654690",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$TypeList@PBVUnitTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$TypeList@PAVUnitTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654720",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$TypeList@PBVInfantryTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$TypeList@PAVInfantryTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "006547b0",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$DynamicVectorClass@PBVBuildingTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654840",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "006548d0",
+    "body": 136,
+    "padding": 8,
+    "symbol": "??0?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE@ABV0@@Z",
+    "main_symbol": "??0?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE@ABV0@@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654960",
+    "body": 74,
+    "padding": 6,
+    "symbol": "?get@Storage_654960@@QAEPAXIPAI@Z",
+    "main_symbol": "?get@Storage_654960@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "006549b0",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PBVSmudgeTypeClass@@@@QAE@HPBQBVSmudgeTypeClass@@@Z",
+    "main_symbol": "?get@Storage_6549b0@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/rules.cpp"
+   },
+   {
+    "entry": "00654a00",
+    "body": 74,
+    "padding": 6,
+    "symbol": "??0?$VectorClass@PBVTerrainTypeClass@@@@QAE@HPBQBVTerrainTypeClass@@@Z",
+    "main_symbol": "?get@Storage_654a00@@QAEPAXIPAI@Z",
+    "main_source": "src/recovered/rules.cpp"
    }
   ],
   "references": {
@@ -85137,7 +85341,9 @@
    "?Clear@?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@UAEXXZ": "00652af0",
    "?ID@?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@UAEHPBQBVVoxelAnimTypeClass@@@Z": "00652b20",
    "?GetItem@?$VectorClass@PBVVoxelAnimTypeClass@@@@UBEPBVVoxelAnimTypeClass@@H@Z": "00652b40",
-   "?Resize@?$VectorClass@PBVVoxelAnimTypeClass@@@@UAE_NHPBQBVVoxelAnimTypeClass@@@Z": "00653200"
+   "?Resize@?$VectorClass@PBVVoxelAnimTypeClass@@@@UAE_NHPBQBVVoxelAnimTypeClass@@@Z": "00653200",
+   "_?RulesSection_AudioVisual@?1??Audio_Visual_Rules@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a903c",
+   "_?RulesSection_General@?1??General@RulesClass@@QAE_NABVCCINIClass@@@Z@4QBDB": "007a9058"
   },
   "partial_ok": true
  },

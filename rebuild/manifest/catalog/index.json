@@ -848,7 +848,7 @@
       },
       {
         "path": "rebuild/include/findmake.h",
-        "sha256": "563058e97b63238b126e8cf08802d95f494a78c73f0030d0b2d9c46b3ae428d5"
+        "sha256": "a731a910914628d0e76b5cd46f6c8e08f80abdb82112f1d96420aebca77e9eda"
       },
       {
         "path": "rebuild/include/fire.hh",
@@ -1804,7 +1804,7 @@
       },
       {
         "path": "rebuild/include/rules.h",
-        "sha256": "57fa4b35eacb12c333dcdd2fc4d3610fcfee31b3366646824c0bfb6ce61ba244"
+        "sha256": "0ac3c98e5d5b5b5e47297110b762e816c342ea8ca7d0e72a2f98cbe3d002cdfe"
       },
       {
         "path": "rebuild/include/saveload.h",
@@ -3880,7 +3880,7 @@
     ["rebuild-rndstraw", 11],
     ["rebuild-rocket", 29],
     ["rebuild-ownertalk", 47],
-    ["rebuild-rules", 114],
+    ["rebuild-rules", 145],
     ["rebuild-savever", 49],
     ["rebuild-scheme", 13],
     ["rebuild-score", 46],
@@ -4831,7 +4831,7 @@
     "rebuild-mainloop": "8347abfbce1ac339ee3a7907adc846a680a5f314af2d76305c550cce562a48df",
     "rebuild-mainopt": "0189162e9637d734e4eb8d293f126dfcab463e079e0960f8ab2eb4fcd124a21b",
     "rebuild-map": "f471f7772b0403c9abab2eedb59278e08c508a001e8097daefc0040c67301c56",
-    "rebuild-mapgen": "d38385e3ffb2fb0ed59db699b3c205976bc7c3f946999fe99d95e112554aca4c",
+    "rebuild-mapgen": "e3b031d252da81fc5f3d1f185d341a48826df505f80463d34a8ca3c3321fb5d6",
     "rebuild-mapsel": "28c70785847db18b600dab9c35f17ad15178888167d6f18b8e58372c92a5f30d",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "98ee201d99f221ff7a9aad2fc6c950001b39c7dea863017ca1f0cce5d67d749f",
@@ -4913,7 +4913,7 @@
     "rebuild-rle": "c20bd7eea82f499a7d46df145858be2dfa873a9ac893f66d269f3ec9d2c02d5a",
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
     "rebuild-rocket": "a3226836a3deba5fae776327d0f0e76d8a7ffb6c640917b4b246baf446724ed1",
-    "rebuild-rules": "46dc1f50d1e1ab10508db8eab0065a130f3ed2d9d836323c6563c3e67c72ecec",
+    "rebuild-rules": "1d12a6973dd9b62515cd0bd689a5591ffaa47b26a81d80401ca2af7ab58850c6",
     "rebuild-savever": "df518d8c0e5f4b4580d59390cb99bccee8c56173f1ab8048358c694678e1e6bf",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
     "rebuild-score": "0c07b748d2b33738f616225abc850bdd7578453553e343598b0e6c73378fd8e2",
@@ -4930,7 +4930,7 @@
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "82282b477004657ae68cbc1edb0f40ee7106bfef319418115f8213176edb4f96",
     "rebuild-smudge": "4d3d7720547419a7dea473a4693f9a8d4c89436100a8a200e9cea8e203934fd6",
-    "rebuild-smudtype": "49db105481b1b68efb61a7370d1f13dd08f30528d7ae86e959175adbf04ae4c8",
+    "rebuild-smudtype": "3bc07940747c4826ff44b1fc7f0ebe6bceb089850016ec15f8ecdbb1c79779e6",
     "rebuild-sounddlg": "49841dbde605d63d06ae6a0cb992757632c73cb97f6cac668761eb7f3bd716c2",
     "rebuild-spawnmanager": "ae05e2acbe4d23c419d3c67203feeba7283b739770f9db7cdf64d819c1ee0d97",
     "rebuild-special": "9bf9ecb5971a882993e83368384b2a2677c249925334b6397a979880210bcb9a",
@@ -4958,7 +4958,7 @@
     "rebuild-team": "214d1ecf58eb74138df8dda68899a1031f118fbe0d974088f518276c02adde79",
     "rebuild-teamtype": "da9de4cc92ed911e08875498f34a100d3a6abb03cae3ea2bf21c86335c7a01f6",
     "rebuild-techno": "f9d83cfff181db175e4c71b8765bf33a89467f1e992985f53ca8b6b7bd34e8ac",
-    "rebuild-techtype": "a3e1b90d9f862e59e79570d72a323632cb383b328d353b2fe9b4d7095032d501",
+    "rebuild-techtype": "048c1a650c5ea0f92d4db3abcc9ce0e564a053b043f108cb3c6020484b8a3a8f",
     "rebuild-teleport": "81ced28d21aa3fddcb5e17cfa397b259caae00478b7c6d751c737b6a716d5d85",
     "rebuild-temporal": "7877bff332526c36851553ff8b1d2d4f68d72ee91ebc5d2f1c891810930baab9",
     "rebuild-terrain": "7391fec93b80a097a1b4bf40a26347480557962866b0c35b6e38fbeb013f35db",
