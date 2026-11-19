@@ -94,3 +94,4 @@ start_utc,end_utc,class,activity
 00:27,00:50,b,lane R24: dropship widened to 0x4AA2B0 (Draw_Cost and Draw_Unit_Info exact from main; Dropship_Screen parked, exact only under an unsigned vector index)
 00:50,01:55,a,lane R24: _alpha and _logic units (header include trims), _vanim parked for a ruling, stale guards (taction 17, voc 1), mapgen road tables bound
 01:55,02:30,b,lane R24: mapgen audit needs written into its held note, _vanim ruling checked (no single header), missile unit, small drafts (removeChar, Pick_Lobby, Initialize, Search_For_Tiberium_Weighted) parked with reasons
+02:30,03:20,b,lane R24: houstype constructor and Load (RA2 forms), const tried and held (TibSun tables), sidebar NoInit probe (radar.h, worker unit), vector constructor pattern surveyed
