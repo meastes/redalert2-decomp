@@ -1125,6 +1125,7 @@ symbol,address,evidence
 ?CELL_SLOPE_ANGLE@@3NB,0x00A71738,inferred: mpsiegeteam rows 005abd00 differ only at its sites
 ?CLSID_BombClass@@3U_GUID@@B,0x007A1E00,inferred: bomb rows 00436100 00436100 00436100 00436100 differ only at its sites
 ?COORD_NONE@@3VCoord@@B,0x00A71740,inferred: mpsiegeteam rows 005abda0 005abda0 005abda0 differ only at its sites
+?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z,0x0068C040,inferred: wonline rows 0075ef30 differ only at its sites
 ?CanAttackOnTheMove@TechnoClass@@UBE_NXZ,0x006D8F40,slot +450 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?CanAttackOnTheMove@TechnoClass@@UAE_NXZ
 ?CanBeSelected@ObjectClass@@UBE_NXZ,0x005D54B0,slot +134 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?CanBeSelected@ObjectClass@@UAE_NXZ
 ?CanCheer@TechnoClass@@UBE_NXZ,0x0041B3D0,slot +334 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_41b3d0@@QAE_NXZ
@@ -1355,6 +1356,8 @@ symbol,address,evidence
 ?Close_Socket@WinsockInterfaceClass@@UAEXXZ,0x0076AE40,slot +08 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Close_Socket@WinsockInterfaceClass@@UAEXXZ
 ?Collect_Remote_Player_Names@@YIXXZ,0x0075A6C0,main row ?Collect_Remote_Player_Names_0075a6c0@@YIXXZ (wonline rows 00759e20)
 ?ColorAction@@3KB,0x007A7370,inferred: wonline rows 0074c660 differ only at its sites
+?ColorOp@@3KB,0x007A7374,inferred: wonline rows 007626b0 007628d0 differ only at its sites
+?ColorPaged@@3KB,0x007A7378,inferred: wonline rows 007629b0 007629b0 007629b0 007629b0 differ only at its sites
 ?ColorPriv@@3KB,0x007A7368,inferred: wonline rows 0074c660 0074c660 0074c660 differ only at its sites
 ?ColorPrivAction@@3KB,0x007A736C,inferred: wonline rows 0074c660 differ only at its sites
 ?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005EAD20,inferred: ownrdraw rows 005eac30 differ only at its sites
@@ -3018,6 +3021,12 @@ symbol,address,evidence
 ?g_BuddyRequests@@3V?$ArrayList@VWstring@@@@A,0x00B29838,inferred: wonline rows 0073b7b0 0073b7b0 0073b7b0 differ only at its sites
 ?g_BuddyStatus@@3V?$Dictionary@VWstring@@I@@A,0x00B29848,inferred: wonline rows 0073b8d0 0073b8d0 0073b8d0 0073b8d0 differ only at its sites
 ?g_BuddyStatusWidth@@3HA,0x00B26CB4,inferred: wonline rows 0073bca0 differ only at its sites
+?g_Col_Disconnects@@3HA,0x00B2999C,inferred: wonline rows 0075d330 differ only at its sites
+?g_Col_Losses@@3HA,0x00B2692C,inferred: wonline rows 0075d330 differ only at its sites
+?g_Col_Name@@3HA,0x00B26C80,inferred: wonline rows 0075d330 differ only at its sites
+?g_Col_Points@@3HA,0x00B297C0,inferred: wonline rows 0075d330 differ only at its sites
+?g_Col_Rung@@3HA,0x00B2A800,inferred: wonline rows 0075d330 differ only at its sites
+?g_Col_Wins@@3HA,0x00B2AAFC,inferred: wonline rows 0075d330 differ only at its sites
 ?g_ConnectionStatus@@3PAHA,0x00B26A2C,inferred: wonline rows 0074dd20 0074dd50 differ only at its sites
 ?g_ConnectionStatusRank@@3PAHA,0x007FD324,inferred: wonline rows 0074dd20 differ only at its sites
 ?g_CurrentChannel@@3UChannel@WOL@@A,0x00B299C0,inferred: wonline rows 0073c370 0073c370 0073c3a0 0073cff0 differ only at its sites
@@ -3036,6 +3045,7 @@ symbol,address,evidence
 ?g_LastGameListTime@@3HA,0x00B2ABD4,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_LastIgnoredStatus@@3JA,0x00B2AC00,inferred: wonline rows 00751c30 differ only at its sites
 ?g_LastWDTUserTeamRequestTime@@3IA,0x00B28FF8,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_ListIconHeight@@3HA,0x007FD304,inferred: wonline rows 0075ef30 differ only at its sites
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
 ?g_MatchPingsReceived@@3HA,0x00B26568,inferred: wonline rows 0075a920 differ only at its sites
 ?g_MatchStartText@@3PADA,0x00B2658C,inferred: wonline rows 0075b910 0075b910 differ only at its sites

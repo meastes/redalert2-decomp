@@ -14,6 +14,8 @@
 int WDT_Setup_Game(bool first_time); // RA2: returns int (0x00768E90)
 rc_ptr<WDTTerritory> Find_WDT_Territory(int index); // RA2: 0x00769690, the tour keeps its campaign in counted pointers
 bool WDT_Is_Allowed(void);
+void __fastcall WDT_Store_Current(rc_ptr<WDTState> const & state); // RA2: 0x00769520
+void __fastcall WDT_Store_Previous(rc_ptr<WDTState> const & state); // RA2: 0x007695A0
 
 /// Owning smart pointer; deletes the held object on destruction and reassignment.
 template <class T>

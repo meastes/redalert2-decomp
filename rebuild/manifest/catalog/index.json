@@ -571,6 +571,10 @@
         "sha256": "b2ca03ec1b05a593108e9a335a319b1e7611fb02f79d628acfd2164e131a243e"
       },
       {
+        "path": "rebuild/include/chatdefs.h",
+        "sha256": "c42d5102037194dc090c4ec5ae0285d50cb0bef0f1203b05047be74c9e4bdde8"
+      },
+      {
         "path": "rebuild/include/check.hh",
         "sha256": "e65755f57312eca1e8a1a4e1d0bb29af2cbd209a7e24666a51d13aa804733596"
       },
@@ -761,6 +765,10 @@
       {
         "path": "rebuild/include/door.h",
         "sha256": "18e1734b4dadcbd47d5117abd53a9c366d7f7c5ed7f6e7f215b8ba9ca437f176"
+      },
+      {
+        "path": "rebuild/include/downloaddefs.h",
+        "sha256": "fb39d1603140e9428bb5e776e38129309b48bc9395c712f5eba4f9742e760ce3"
       },
       {
         "path": "rebuild/include/draw.h",
@@ -2500,7 +2508,7 @@
       },
       {
         "path": "rebuild/include/wolapi.h",
-        "sha256": "ec01d34cb83604d6d77d19bd71d397a7dc701e39a0d645513723995c25aee599"
+        "sha256": "5f13b9dafd35a54506a813b9f5bdd42b994fb9be79d37437487bf3c3d9e50d59"
       },
       {
         "path": "rebuild/include/wolapi_i.c",
@@ -2524,7 +2532,7 @@
       },
       {
         "path": "rebuild/include/worlddom.h",
-        "sha256": "4014f49654a9add6bba8fdb9ce210e0ac8f30e282358f854e9ea33bb4bad966d"
+        "sha256": "b0a11ebffba93ed9185d47cd23cef7f705ad65a1ee72c3f071b699db66a4966b"
       },
       {
         "path": "rebuild/include/wspipx.h",
@@ -3648,7 +3656,11 @@
     "population-2405",
     "population-2411",
     "population-2412",
-    "population-3027"
+    "population-3027",
+    "population-2408",
+    "population-2399",
+    "population-2447",
+    "population-4319"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -4050,7 +4062,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 37],
     ["rebuild-wolstart", 14],
-    ["rebuild-wonline", 331],
+    ["rebuild-wonline", 363],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -4212,8 +4224,10 @@
     "population-2395": "360d8ff4590ec7b3a58ed24742ca098bbde1e623d7dabf3b3a083abc3d60575b",
     "population-2396": "dae0da9eba65799d0e8865a8d546f93a0f9a0f2fd62728a092a463764d12a2c9",
     "population-2398": "4e2f18b7171a0399dbfb00c45032d19aa6d43f200b50ec6acb522c8ce9ca574e",
+    "population-2399": "6a95bcf901a906e04dd672d1a554b5878c35f3181b53d63cf8471f40305b8a59",
     "population-2404": "159232a71c267c6cf52ef732055e918efef24761bb1d0d36b571169251d38b49",
     "population-2405": "0e1a1471a55ce36814a95af6cedcfdae500a6ef3a5351ab1093cce1b41f13865",
+    "population-2408": "8fec7593d8d38258fb5643bc715b10c1794061aaf1b068ce33880db23eb902fd",
     "population-2410": "bfb2545889497436589429f57ac92478dcb12e525fa7e8ad27f0ed9c33c1c899",
     "population-2411": "729e1d15198a3e8866cb02d2dc5111a5e7d9b702e7d36a277d9c6a3fab7a2c2d",
     "population-2412": "cd353b738d9fef12f6539c5d731ebc4f7acd2c7d9e6231c497b0073208cd4f7a",
@@ -4224,6 +4238,7 @@
     "population-2437": "372bcb4ae5b68943eacdcd276e1abda81a0a54fc2cc829d5a6f3c632cc177f8e",
     "population-2442": "f8598d836d268a97ed608feaf975ae82f23afcee4d4f9861e34cb486696e07ef",
     "population-2446": "99293ea6e1ce5eabbbc2e9d890f3db15e33ccbda1578d650e92afb64639b578e",
+    "population-2447": "786f4e891d5de99391f52c9f71d9e253f86e80f72dada170ece61aebc3e35a02",
     "population-2468": "d99c398ff6cfbd3f6ba9a03daba565becc2db6490f43c01ed30d6c8b40b6c532",
     "population-2478": "6cc2f06456c236e95df218b95059551198d24a07bdd5a23bc8b14c448ed62124",
     "population-2509": "504cf6bbd1dbe5e94ac08517d6a983ebc99feaea420aace011730e285ea42219",
@@ -4570,6 +4585,7 @@
     "population-4305": "5f8598ddc15c3589526f443503166247dd0da174a08c4b61bf65007534a5a452",
     "population-4307": "4f91ee3a44c0d3adaf5ac1fdc9ef62efa5c23705fd3a59a1d952835b4299bd32",
     "population-4312": "7610e6d4e26305467caa5cd93615bf2efc798f27703525f8f326e44e6a3291a2",
+    "population-4319": "c57aa91a7d1ad5bd26e797b19701c3c7b76dc8ebae276c2305f94095cffab5eb",
     "population-4320": "520f0f404b6773560221b8d5fc4f387d3321f2513557c9a71890d430a65ffbc0",
     "population-4331": "3b28c91b619ea6d63f757035fc8e74e6a36eb75ab62ba8d83e8e10a6a8d4cb9b",
     "population-4334": "72c68c9206a1996485505dc973c1f46741fd8ce9660564eb49703e33ab99207d",
@@ -5118,7 +5134,7 @@
     "rebuild-winstub": "f388be34b1fbb9d56fcbcd9fc9356e47797299826a1d5eb209cecd79b4965634",
     "rebuild-wolpersonainformation": "3308bf0d6b7e5f05f63cd858ea5992b6a44c80b7b8aca65a72d1178ea34e8c07",
     "rebuild-wolstart": "0a752754b7b7c00895ac869e3141221cbd24d77fd1daaccd6bf79dcc4d96d941",
-    "rebuild-wonline": "0f7e82578c4f320c8e3d6c4d0471e19ad61f4fb49276f26287bfb6634bf9fa3c",
+    "rebuild-wonline": "0dbca47d7856affb4407b615bf1bfbdb2d163ebd8175c2f2f913f82fd7476217",
     "rebuild-worlddom": "769143cb9ecd485907845bf4bedcd31414398c0fa8553d738380f08fa6273afb",
     "rebuild-writepcx": "bb502f4a93e2bc386cb02d8aa64d0831044fe5d9f1847cd64b81f2cf0809209f",
     "rebuild-wspipx": "aba10eb69e7ae7f3247dfb97de8eb305ecfd89ae6a3efe76f132eac38f0ad683",
