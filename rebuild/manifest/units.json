@@ -69900,9 +69900,10 @@
    "/O2",
    "/Ob2",
    "/G5",
-   "/Gy"
+   "/Gy",
+   "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006a0270",
    "006a20e0"
@@ -70239,7 +70240,7 @@
     "entry": "006a1700",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E97",
+    "symbol": "_$E144",
     "main_symbol": "_$E97",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70401,11 +70402,15 @@
    "_RAD_60": "00abe2b0",
    "_RAD_90": "00abd908",
    "_RECT_NONE": "00abe280",
-   "_$S129": "00abd904"
+   "_$S129": "00abd904",
+   "_$E144": "006a1700",
+   "_?$S143@?1??Draw_It@TabClass@@UAEX_N@Z@4EA": "00abe298",
+   "_?DrawnCount@?1??Draw_It@TabClass@@UAEX_N@Z@4HA": "00abe484",
+   "_?DrawnOn@?1??Draw_It@TabClass@@UAEX_N@Z@4PAPAVSurface@@A": "00abe350",
+   "_?LastMouseSpot@?1??Draw_It@TabClass@@UAEX_N@Z@4UTabMouseSpot@@A": "00abe348",
+   "_?MouseInside@?1??Draw_It@TabClass@@UAEX_N@Z@4_NA": "00abe480"
   },
-  "partial_ok": true,
-  "held_reason": "worker",
-  "held_note": "codex2; catalog: unguarded drafts: ?Show_Buttons@TabClass@@QAEXXZ"
+  "partial_ok": true
  },
  "vein": {
   "core": [

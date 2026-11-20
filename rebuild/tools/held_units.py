@@ -4,7 +4,8 @@ blockers fell, and list every blocker per unit (lane R49, 2026-11-20).
 
 The catalog (rebuild_catalog.write) stops at a unit's first blocker; this runs every one of its tests on
 the unit's last check (build/r/last/<unit>.json, `rebuild.py check UNIT` first) without stopping:
-own rows not exact (without partial_ok), initializers not exact rows, unguarded drafts, emitted
+own rows not exact (without partial_ok), initializers not exact rows, compiler-output rows (atexit
+destructors) that differ, unguarded drafts, emitted
 functions or data with no row or binding, external functions over the omitted budget, structure faults,
 and a whole-file build refusal recorded for the current text. A stale or missing check is a blocker of
 its own. Worker-held units (workers.csv) are listed, ranked last. Prints the table; --write writes
@@ -47,6 +48,13 @@ def blockers(unit, info):
                   for o, x, k in s['relocs']}
     if registered - exact_names:
         out.append('initializers: %s' % ' '.join(sorted(registered - exact_names)))
+    # Compiler-output rows (an atexit destructor is not in .CRT$XCU) that the object emits but that differ:
+    # they cannot be guarded, and the whole-file build refuses their section as unaccounted code.
+    emitted = [r for r in info['rows'] if results.get(r['entry'], {}).get('status') == 'differs'
+               and r['symbol'].startswith('_$') and r['symbol'] not in registered]
+    if emitted:
+        out.append('compiler output: %s' % ' '.join('%s %s (%s B differ)' % (r['entry'], r['symbol'],
+                   results[r['entry']].get('differing')) for r in emitted))
     resolve_u = R.resolver(unit, info)
     loose = [s['name'] for s in coff._functions if s['name'] not in exact_names and
              not s['name'].startswith(('??_G', '??_E')) and resolve_u(s['name'])[0] is None]
