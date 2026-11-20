@@ -1348,149 +1348,149 @@ bool Net2ReadyToGo(int load_game)
 LRESULT CALLBACK MPlayer_Game_List_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005BE6B0; the join dialog of the LAN lobby, ra2-decomp's twin text
 {
 	switch (message) {
-	case 0x497: { // RA2: the dialog's set-up message
+		case 0x497: { // RA2: the dialog's set-up message
 		CurGame = 0;
-		Net2JoinListEnabled = true;
-		Update_Observer_Buttons(window);
+			Net2JoinListEnabled = true;
+			Update_Observer_Buttons(window);
 
-		SendDlgItemMessage(window, 0x541, EM_SETLIMITTEXT, 16, 0);
-		SendDlgItemMessage(window, 0x541, 0x4eb, 0, (LPARAM)L",");
-		SendDlgItemMessage(window, 0x541, 0x4d1, 1, 0);
-		wchar_t * handle = Narrow_To_Wide(Session.Handle);
-		HWND edit = GetDlgItem(window, 0x541);
-		SendMessage(edit, 0x4b2, 0, (LPARAM)handle);
+			SendDlgItemMessage(window, 0x541, EM_SETLIMITTEXT, 16, 0);
+			SendDlgItemMessage(window, 0x541, 0x4eb, 0, (LPARAM)L",");
+			SendDlgItemMessage(window, 0x541, 0x4d1, 1, 0);
+			wchar_t * handle = Narrow_To_Wide(Session.Handle);
+			HWND edit = GetDlgItem(window, 0x541);
+			SendMessage(edit, 0x4b2, 0, (LPARAM)handle);
 
-		Session.Options.ScenarioDescription[0] = 0;
-		int color = Session.Color;
-		int color2 = Session.Color2;
-		Game::PlayerColor = color;
-		Session.ColorIdx = color2;
+			Session.Options.ScenarioDescription[0] = 0;
+			int color = Session.Color;
+			int color2 = Session.Color2;
+			Game::PlayerColor = color;
+			Session.ColorIdx = color2;
 
 		Clear_Vector(&Session.Games);
 		Clear_Vector(&Session.Players);
 		Clear_Vector(&Session.Chat);
 
-		NodeNameType * who = new NodeNameType;
-		wcscpy(who->Name, Narrow_To_Wide(Session.Handle));
-		who->Chat.LastTime = 0;
-		who->Chat.LastChance = 0;
-		who->Chat.Color = Session.GPacket.Chat.Color;
-		Session.Chat.Add(who);
+			NodeNameType * who = new NodeNameType;
+			wcscpy(who->Name, Narrow_To_Wide(Session.Handle));
+			who->Chat.LastTime = 0;
+			who->Chat.LastChance = 0;
+			who->Chat.Color = Session.GPacket.Chat.Color;
+			Session.Chat.Add(who);
 
-		NodeNameType * game = new NodeNameType;
-		wcscpy(game->Name, L"");
-		game->Game.IsOpen = 0;
-		game->Game.LastTime = 0;
-		Session.Games.Add(game);
+			NodeNameType * game = new NodeNameType;
+			wcscpy(game->Name, L"");
+			game->Game.IsOpen = 0;
+			game->Game.LastTime = 0;
+			Session.Games.Add(game);
 
-		Send_Join_Queries(1, 0, 1, 1);
+			Send_Join_Queries(1, 0, 1, 1);
 		Net2DisplayGameList();
-		Net2DisplayUsersFull(false);
-		Dialog_On_WM_PAINT(window);
-		SetFocus(GetDlgItem(window, 0x540));
+			Net2DisplayUsersFull(false);
+			Dialog_On_WM_PAINT(window);
+			SetFocus(GetDlgItem(window, 0x540));
 		return(0);
 	}
 
 	case WM_COMMAND:
 		switch (LOWORD(wparam)) {
-		case 0x541: { // the name edit
-			if (!IsWindowEnabled(window)) {
-				return(0);
-			}
-			if (_netresponse != 0) {
-				return(0);
-			}
-			wchar_t name[20];
-			name[0] = 0;
-			HWND edit = GetDlgItem(window, 0x541);
-			SendMessage(edit, 0x4b3, 20, (LPARAM)name);
-			wchar_t first = name[0];
-			wchar_t * p = name;
-			while (first != 0 && *p == L' ') {
-				p++;
-				if (*p == 0) {
-					break;
+			case 0x541: { // the name edit
+				if (!IsWindowEnabled(window)) {
+					return(0);
 				}
-			}
-			if (*p == 0 && first != 0) {
+				if (_netresponse != 0) {
+					return(0);
+				}
+				wchar_t name[20];
 				name[0] = 0;
-				edit = GetDlgItem(window, 0x541);
-				SendMessage(edit, 0x4b2, 0, (LPARAM)name);
-			}
-			if (strcmp(Wide_To_Narrow(name), Session.Handle) != 0) {
-				strcpy(Session.Handle, Wide_To_Narrow(name));
-				Send_Join_Queries(0, 0, 1, 0);
-				Net2DisplayUsersFull(false);
-			}
-			return(0);
-		}
-
-		case 0x549: { // the game list
-			if (JoinState > JOIN_NOTHING) {
-				return(0);
-			}
-			int old_game = CurGame;
-			int sel = SendDlgItemMessage(window, 0x549, LB_GETCURSEL, 0, 0);
-			if (sel >= 0 && Net2JoinListEnabled) {
-				CurGame = sel;
-				wcscpy(Session.GameName, Session.Games[sel]->Name);
-			}
-			if (HIWORD(wparam) == LBN_SELCHANGE) {
-				Clear_Vector(&Session.Players);
-				if (old_game != CurGame) {
-					Send_Join_Queries(1, 1, 1, 0);
+				HWND edit = GetDlgItem(window, 0x541);
+				SendMessage(edit, 0x4b3, 20, (LPARAM)name);
+				wchar_t first = name[0];
+				wchar_t * p = name;
+				while (first != 0 && *p == L' ') {
+					p++;
+					if (*p == 0) {
+						break;
+					}
 				}
-				Net2DisplayUsersFull(false);
+				if (*p == 0 && first != 0) {
+					name[0] = 0;
+					edit = GetDlgItem(window, 0x541);
+					SendMessage(edit, 0x4b2, 0, (LPARAM)name);
+				}
+				if (strcmp(Wide_To_Narrow(name), Session.Handle) != 0) {
+					strcpy(Session.Handle, Wide_To_Narrow(name));
+					Send_Join_Queries(0, 0, 1, 0);
+					Net2DisplayUsersFull(false);
+				}
 				return(0);
 			}
-			if (HIWORD(wparam) == LBN_DBLCLK) {
-				_netresponse = (ObserverMode == 1) ? 0x6ce : 0x6cd;
+
+			case 0x549: { // the game list
+				if (JoinState > JOIN_NOTHING) {
+					return(0);
+				}
+				int old_game = CurGame;
+				int sel = SendDlgItemMessage(window, 0x549, LB_GETCURSEL, 0, 0);
+				if (sel >= 0 && Net2JoinListEnabled) {
+					CurGame = sel;
+					wcscpy(Session.GameName, Session.Games[sel]->Name);
+				}
+				if (HIWORD(wparam) == LBN_SELCHANGE) {
+					Clear_Vector(&Session.Players);
+					if (old_game != CurGame) {
+						Send_Join_Queries(1, 1, 1, 0);
+					}
+					Net2DisplayUsersFull(false);
+					return(0);
+			}
+				if (HIWORD(wparam) == LBN_DBLCLK) {
+					_netresponse = (ObserverMode == 1) ? 0x6ce : 0x6cd;
 				return(0);
 			}
 			return(0);
-		}
-
-		case 0x540: { // the chat line
-			Limit_Name_Text((HWND)lparam);
-			if (HIWORD(wparam) == EN_MAXTEXT) {
-				Send_Chat_Message(window, ColorMe, ColorUser);
 			}
+
+			case 0x540: { // the chat line
+				Limit_Name_Text((HWND)lparam);
+				if (HIWORD(wparam) == EN_MAXTEXT) {
+					Send_Chat_Message(window, ColorMe, ColorUser);
+				}
+				return(0);
+			}
+
+			case 0x5c0:
+				_netresponse = 0x5c0;
+				Save_Observer_Mode();
+			return(0);
+
+			case 0x6cc:
+				_netresponse = LOWORD(wparam);
+				Net2ObserverMode = (ObserverMode == 1);
+				return(0);
+
+			case 0x6cd:
+			case 0x6ce: {
+				EnableWindow(window, FALSE);
+				HWND name = GetDlgItem(window, 0x541);
+				if (name) {
+					EnableWindow(name, FALSE);
+			}
+				_netresponse = LOWORD(wparam);
 			return(0);
 		}
 
-		case 0x5c0:
-			_netresponse = 0x5c0;
-			Save_Observer_Mode();
-			return(0);
-
-		case 0x6cc:
-			_netresponse = LOWORD(wparam);
-			Net2ObserverMode = (ObserverMode == 1);
-			return(0);
-
-		case 0x6cd:
-		case 0x6ce: {
-			EnableWindow(window, FALSE);
-			HWND name = GetDlgItem(window, 0x541);
-			if (name) {
-				EnableWindow(name, FALSE);
+			case 0x75f:
+			case 0x760: { // the observer radio buttons
+				int state = 0;
+				HWND item = GetDlgItem(window, 0x760);
+				if (item) {
+					state = SendMessage(item, BM_GETCHECK, 0, 0);
 			}
-			_netresponse = LOWORD(wparam);
-			return(0);
-		}
-
-		case 0x75f:
-		case 0x760: { // the observer radio buttons
-			int state = 0;
-			HWND item = GetDlgItem(window, 0x760);
-			if (item) {
-				state = SendMessage(item, BM_GETCHECK, 0, 0);
+				if (LOWORD(wparam) == 0x75f) {
+					state = (state == 0);
 			}
-			if (LOWORD(wparam) == 0x75f) {
-				state = (state == 0);
-			}
-			ObserverMode = state;
-			Update_Observer_Buttons(NULL);
+				ObserverMode = state;
+				Update_Observer_Buttons(NULL);
 			return(0);
 		}
 		}
