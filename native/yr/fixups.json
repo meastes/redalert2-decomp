@@ -1600,6 +1600,12 @@
    "file": "src/mapgen.cpp",
    "append": "mapgen_native.inc",
    "why": "lane N8: the random map generator (MapGeneratorClass::Generate_Random_Map and the generator functions only it reaches: Load_Settings, Create_Tiberium, Place_Waterfall, Grow_Water_Region, Generate_Rural_Roads, MapRegionClass::Create_Region_From_Cell, Split_Region, Build_North_Ramp, the start points 0x00594B50) is unmatched in the YR tree and was a link-closure trap: the skirmish Choose Map dialog's Create Random Map stopped the game. NON-EXACT stand-ins from gamemd.exe's instructions in the shape of Red Alert 2's twins, appended to the unit (they use its static helpers)."
+  },
+  {
+   "file": "src/init.cpp",
+   "old": "\tdialog = UI::BeginDialog(0xE2, (DLGPROC)Main_Menu_Dialog_Proc, 0);\n\tif (dialog != NULL) {\n",
+   "new": "\tdialog = UI::BeginDialog(0xE2, (DLGPROC)Main_Menu_Dialog_Proc, 0);\n\tif (dialog != NULL) {\n\t\tEnableWindow(GetDlgItem(dialog, 0x684), FALSE);   /* NATIVE: no Internet play (lane N18, as RA2's lane C20) */\n",
+   "why": "Native (lane N18, user 2026-11-19): the native build has no Internet play (Westwood Online's units are left out, wonline.cpp and the rest above). The main menu dialog 0xE2's Internet button 0x684 (Main_Menu_Dialog_Proc 0x00531F60 answers it with 2, Select_Game's GAME_INTERNET) is disabled as soon as Main_Menu 0x00531CC0 makes the dialog, as Red Alert 2's port disables its own (native/port/fixups.json, lane C20): drawn with the original's disabled button look, a click does nothing."
   }
  ]
 }
