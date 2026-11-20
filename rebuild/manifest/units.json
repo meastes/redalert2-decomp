@@ -77783,7 +77783,7 @@
     "entry": "00577bd0",
     "body": 2116,
     "padding": 12,
-    "symbol": "?Map_Seed_Dialog_Proc_00577bd0@@YGHPAUHWND__@@IIJ@Z",
+    "symbol": "?Map_Seed_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_symbol": "?Map_Seed_Dialog_Proc_00577bd0@@YGHPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79556,15 +79556,17 @@
    "_?_random_weight@?1??Get_Angle_Score@MapRegionClass@@QAENABVCell@@0N@Z@4NB": "007a5be0",
    "??_7?$DynamicVectorClass@V?$TRect@H@@@@6B@": "007a5edc",
    "__real@8@3ffde666666666666800": "007a5ed0",
-   "_?_raise_chance@?FM@??Seed_River@MapGeneratorClass@@QAE_NABVCell@@N_N@Z@4NB": "007a5cb0"
+   "_?_raise_chance@?FM@??Seed_River@MapGeneratorClass@@QAE_NABVCell@@N_N@Z@4NB": "007a5cb0",
+   "??_C@_0L@BPAO@Random?5Map?$AA@": "007e1608",
+   "??_C@_0M@FHFI@RandMap?4Map?$AA@": "007e15fc",
+   "_MapSeedPreviewFlag": "007e0ae0",
+   "_MapSeedSelection": "007e0adc"
   },
   "partial_ok": true,
   "data_bound_by": {
-   "_MapSeedSelection": "layout",
-   "_MapSeedPreviewFlag": "layout",
    "__theater_names": "layout"
   },
-  "data_bound_by_note": "DECISIONS 'Rebuild data no exact code refers to' (review 2026-11-19), A: file-scope data placed by position, run-anchored (Read_RMG_INI's static is missing while it is parked, so the section has no one base). MapSeedSelection 0x7E0ADC and MapSeedPreviewFlag 0x7E0AE0 (read only by the parked Map_Seed_Dialog_Proc) between Build_West_Ramp's RampShapes and _map_type_names; _theater_names 0x7E0B08 (no code reads it) between _resource_names and _time_names. Names and types are mischa85's mapgen.cpp text (hypothesis). The 20-byte tables at 0x7E0B94 and 0x7E0C4C (no reference, no name in TibSun, ra2-decomp or mischa85) are not declared and stay scaffolding.",
+  "data_bound_by_note": "DECISIONS 'Rebuild data no exact code refers to' (review 2026-11-19), A: file-scope data placed by position, run-anchored (Read_RMG_INI's static is missing while it is parked, so the section has no one base). MapSeedSelection 0x7E0ADC and MapSeedPreviewFlag 0x7E0AE0 are bound by Map_Seed_Dialog_Proc's references since it is exact (lane R55); _theater_names 0x7E0B08 (no code reads it) between _resource_names and _time_names. Names and types are mischa85's mapgen.cpp text (hypothesis). The 20-byte tables at 0x7E0B94 and 0x7E0C4C (no reference, no name in TibSun, ra2-decomp or mischa85) are not declared and stay scaffolding.",
   "data_pending": [
    {
     "address": "007e0be4",
@@ -102482,7 +102484,7 @@
     "entry": "0042b470",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z",
+    "symbol": "??_G?$VectorClass@G@@UAEPAXI@Z",
     "main_symbol": "??_G?$VectorClass@G@@UAEPAXI@Z",
     "main_source": "src/recovered/astar.cpp"
    },
@@ -102490,7 +102492,7 @@
     "entry": "0042b4c0",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$VectorClass@G@@UAEPAXI@Z",
+    "symbol": "??_G?$DynamicVectorClass@G@@UAEPAXI@Z",
     "main_symbol": "??_G?$DynamicVectorClass@G@@UAEPAXI@Z",
     "main_source": "src/recovered/astar.cpp"
    },
