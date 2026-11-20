@@ -26,7 +26,7 @@ static void eventWait(AudioEvent * event, TimeStamp delay, int nextState);
 
 typedef struct
 {
-	ListHead bucketVol[NUM_BUCKETS_VOL];
+		ListHead bucketVol[NUM_BUCKETS_VOL];
 } EClassBucket;
 
 
