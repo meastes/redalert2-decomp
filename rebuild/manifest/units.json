@@ -78975,7 +78975,7 @@
     "entry": "0058e170",
     "body": 93,
     "padding": 3,
-    "symbol": "?initialize@WordStorage_0058e170@@QAEPAV1@IPAI@Z",
+    "symbol": "??0?$DynamicVectorClass@PBVBuildingTypeClass@@@@QAE@IPBQBVBuildingTypeClass@@@Z",
     "main_symbol": "?initialize@WordStorage_0058e170@@QAEPAV1@IPAI@Z",
     "main_source": "src/recovered/awaiting_join/constructor_views/InitializeWordStorage_0058e170.cpp"
    },
@@ -79271,7 +79271,7 @@
     "entry": "0058eff0",
     "body": 80,
     "padding": 0,
-    "symbol": "?get@Append_58eff0@@QAEEPBI@Z",
+    "symbol": "?Add@?$DynamicVectorClass@PBVBuildingTypeClass@@@@QAE_NABQBVBuildingTypeClass@@@Z",
     "main_symbol": "?get@Append_58eff0@@QAEEPBI@Z",
     "main_source": "src/recovered/awaiting_join/member_views/0058eff0.cpp"
    },
@@ -79519,7 +79519,57 @@
    "??_C@_0M@FHFI@RandMap?4Map?$AA@": "007e15fc",
    "_MapSeedPreviewFlag": "007e0ae0",
    "_MapSeedSelection": "007e0adc",
-   "_$S272": "00a6fd40"
+   "_$S272": "00a6fd40",
+   "_RoadTileLibrary": "007e0fe4",
+   "_RoadTileCounts": "007e1064",
+   "??8?$VectorClass@PAVMapRegionClass@@@@UBE_NABV0@@Z": "0058df10",
+   "?Resize@?$DynamicVectorClass@PAVMapRegionClass@@@@UAE_NHPBQAVMapRegionClass@@@Z": "0058e090",
+   "?Clear@?$DynamicVectorClass@PAVMapRegionClass@@@@UAEXXZ": "0058dc10",
+   "?ID@?$DynamicVectorClass@PAVMapRegionClass@@@@UAEHABQAVMapRegionClass@@@Z": "0058e140",
+   "?ID@?$DynamicVectorClass@PAVMapRegionClass@@@@UAEHPBQAVMapRegionClass@@@Z": "0058dc40",
+   "?GetItem@?$VectorClass@PAVMapRegionClass@@@@UBEPAVMapRegionClass@@H@Z": "0058dc60",
+   "?Resize@?$VectorClass@PAVMapRegionClass@@@@UAE_NHPBQAVMapRegionClass@@@Z": "0058df50",
+   "?Clear@?$VectorClass@PAVMapRegionClass@@@@UAEXXZ": "0058e000",
+   "?ID@?$VectorClass@PAVMapRegionClass@@@@UAEHABQAVMapRegionClass@@@Z": "0058e030",
+   "?ID@?$VectorClass@PAVMapRegionClass@@@@UAEHPBQAVMapRegionClass@@@Z": "0058e070",
+   "?Load_File@MapSeedClass@@UAE_NPBD@Z": "005791c0",
+   "?Save_File@MapSeedClass@@UAE_NPBDPBG@Z": "00578f00",
+   "?Delete_File@MapSeedClass@@UAE_NPBD@Z": "005794d0",
+   "?Read_File@MapSeedClass@@UAE_NPAVFileEntryClass@@PAU_WIN32_FIND_DATAA@@@Z": "005794e0",
+   "?Load_Caption@MapSeedClass@@UBEPBGXZ": "005796f0",
+   "?Save_Caption@MapSeedClass@@UBEPBGXZ": "00579710",
+   "?Delete_Caption@MapSeedClass@@UBEPBGXZ": "00579730",
+   "?Saved_Message@MapSeedClass@@UBEPBGXZ": "00579750",
+   "??8?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UBE_NABV0@@Z": "0058e2d0",
+   "?Resize@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAE_NHPBQAU_WIN32_FIND_DATAA@@@Z": "0058e310",
+   "?Clear@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEXXZ": "0058e3c0",
+   "?ID@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHABQAU_WIN32_FIND_DATAA@@@Z": "0058e3f0",
+   "?ID@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHPBQAU_WIN32_FIND_DATAA@@@Z": "0058e430",
+   "?GetItem@?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UBEPAU_WIN32_FIND_DATAA@@H@Z": "0058dd80",
+   "?Resize@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAE_NHPBQAU_WIN32_FIND_DATAA@@@Z": "0058e450",
+   "?Clear@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEXXZ": "0058dd30",
+   "?ID@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHABQAU_WIN32_FIND_DATAA@@@Z": "0058e500",
+   "?ID@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEHPBQAU_WIN32_FIND_DATAA@@@Z": "0058dd60",
+   "?Resize@?$DynamicVectorClass@PAVCellClass@@@@UAE_NHPBQAVCellClass@@@Z": "0058e880",
+   "?Clear@?$DynamicVectorClass@PAVCellClass@@@@UAEXXZ": "0058de10",
+   "?ID@?$DynamicVectorClass@PAVCellClass@@@@UAEHABQAVCellClass@@@Z": "0058e930",
+   "?ID@?$DynamicVectorClass@PAVCellClass@@@@UAEHPBQAVCellClass@@@Z": "0058de40",
+   "??8?$VectorClass@N@@UBE_NABV0@@Z": "0058e960",
+   "?Resize@?$VectorClass@N@@UAE_NHPBN@Z": "0058e9a0",
+   "?Clear@?$VectorClass@N@@UAEXXZ": "0058ea60",
+   "?ID@?$VectorClass@N@@UAEHABN@Z": "0058ea90",
+   "?ID@?$VectorClass@N@@UAEHPBN@Z": "0058eae0",
+   "?GetItem@?$VectorClass@N@@UBENH@Z": "0058deb0",
+   "?Resize@?$DynamicVectorClass@N@@UAE_NHPBN@Z": "0058eb00",
+   "?Clear@?$DynamicVectorClass@N@@UAEXXZ": "0058de60",
+   "?ID@?$DynamicVectorClass@N@@UAEHABN@Z": "0058ebc0",
+   "?ID@?$DynamicVectorClass@N@@UAEHPBN@Z": "0058de90",
+   "??8?$VectorClass@V?$TRect@H@@@@UBE_NABV0@@Z": "0058e530",
+   "?Resize@?$VectorClass@V?$TRect@H@@@@UAE_NHPBV?$TRect@H@@@Z": "0058e5a0",
+   "?Clear@?$VectorClass@V?$TRect@H@@@@UAEXXZ": "0058e690",
+   "?ID@?$VectorClass@V?$TRect@H@@@@UAEHABV?$TRect@H@@@Z": "0058e6c0",
+   "?ID@?$VectorClass@V?$TRect@H@@@@UAEHPBV?$TRect@H@@@Z": "0058e720",
+   "?GetItem@?$VectorClass@V?$TRect@H@@@@UBE?AV?$TRect@H@@H@Z": "0058dde0"
   },
   "partial_ok": true,
   "data_bound_by": {
@@ -81503,7 +81553,7 @@
     "entry": "00453e30",
     "body": 13,
     "padding": 3,
-    "symbol": "?Fetch@?$VectorClass@PAVReestablish@@@@UBEPAVReestablish@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@PAVReestablish@@@@UBEPAVReestablish@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAVReestablish@@@@UBEPAVReestablish@@H@Z",
     "main_source": "src/recovered/building.cpp"
    },
@@ -81855,7 +81905,7 @@
     "entry": "00454ba0",
     "body": 74,
     "padding": 6,
-    "symbol": "?get@Storage_454ba0@@QAEPAXIPAI@Z",
+    "symbol": "??0?$VectorClass@PAVReestablish@@@@QAE@HPBQAVReestablish@@@Z",
     "main_symbol": "?get@Storage_454ba0@@QAEPAXIPAI@Z",
     "main_source": "src/recovered/building.cpp"
    },
@@ -82042,7 +82092,15 @@
    "_?$S305@?1??Find_Unit_Repair_Facility@@YIPAVBuildingClass@@PAVHouseClass@@PAVTechnoClass@@@Z@4EA": "0084ed48",
    "_?$S306@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
    "_?$S306@?1??Find_Unit_Repair_Facility@@YIPAVBuildingClass@@PAVHouseClass@@PAVTechnoClass@@@Z@4EA": "0084ed48",
-   "_?$S307@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8"
+   "_?$S307@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
+   "??_7?$VectorClass@PAUReestablishRecord@@@@6B@": "0079d0f0",
+   "??_7?$VectorClass@PAVReestablish@@@@6B@": "0x79d0f0",
+   "??8?$VectorClass@PAVReestablish@@@@UBE_NABV0@@Z": "004544b0",
+   "?Resize@?$VectorClass@PAVReestablish@@@@UAE_NHPBQAVReestablish@@@Z": "004544f0",
+   "?Clear@?$VectorClass@PAVReestablish@@@@UAEXXZ": "004545a0",
+   "?ID@?$VectorClass@PAVReestablish@@@@UAEHABQAVReestablish@@@Z": "004545d0",
+   "?ID@?$VectorClass@PAVReestablish@@@@UAEHPBQAVReestablish@@@Z": "00454610",
+   "?GetItem@?$VectorClass@PAVReestablish@@@@UBEPAVReestablish@@H@Z": "00453e30"
   },
   "partial_ok": true
  },
@@ -117111,7 +117169,7 @@
     "entry": "00773630",
     "body": 48,
     "padding": 0,
-    "symbol": "?Block_Mouse@WWMouseClass@@AAEXXZ",
+    "symbol": "?Block_Mouse@WWMouseClass@@CIXXZ",
     "main_symbol": "?Block_Mouse@@YAXXZ",
     "main_source": "src/recovered/wwmouse.cpp"
    },
@@ -117119,7 +117177,7 @@
     "entry": "00773660",
     "body": 13,
     "padding": 3,
-    "symbol": "?Unblock_Mouse@WWMouseClass@@AAEXXZ",
+    "symbol": "?Unblock_Mouse@WWMouseClass@@CIXXZ",
     "main_symbol": "?Unblock_Mouse@@YAXXZ",
     "main_source": "src/recovered/wwmouse.cpp"
    },
@@ -117204,7 +117262,10 @@
    "?Is_Captured@WWMouseClass@@UBE_NXZ": "007736a0",
    "?Get_Mouse_X@WWMouseClass@@UBEHXZ": "007736b0",
    "?Get_Mouse_Y@WWMouseClass@@UBEHXZ": "007736c0",
-   "?Get_Mouse_Point@WWMouseClass@@UBE?AVPoint2D@@XZ": "007736d0"
+   "?Get_Mouse_Point@WWMouseClass@@UBE?AVPoint2D@@XZ": "007736d0",
+   "?Show_Mouse@WWMouseClass@@UAEXXZ": "00772ac0",
+   "?Capture_Mouse@WWMouseClass@@UAEXXZ": "00772dd0",
+   "?Set_Mouse_Point@WWMouseClass@@UAEXHH@Z": "007736f0"
   },
   "partial_ok": true
  },
@@ -145533,7 +145594,7 @@
     "entry": "0068d540",
     "body": 684,
     "padding": 4,
-    "symbol": "?Remove_Entry@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAE_NABVWstring@@PAUUnknownBitmapEntry@@@Z",
+    "symbol": "?remove@?$Dictionary@VWstring@@USurfaceCacheEntry@@@@QAEDABVWstring@@AAUSurfaceCacheEntry@@@Z",
     "main_symbol": "?Remove_Entry@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAE_NABVWstring@@PAUUnknownBitmapEntry@@@Z",
     "main_source": "src/recovered/srfcache.cpp"
    },
@@ -145544,13 +145605,23 @@
     "symbol": "?shrink@?$Dictionary@VWstring@@USurfaceCacheEntry@@@@AAEXXZ",
     "main_symbol": "?Shrink_Table@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAEXXZ",
     "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068d8a0",
+    "body": 162,
+    "padding": 14,
+    "symbol": "?expand@?$Dictionary@VWstring@@USurfaceCacheEntry@@@@AAEXXZ",
+    "main_symbol": "?Grow_Table@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAEXXZ",
+    "main_source": "src/recovered/srfcache.cpp"
    }
   ],
   "references": {
    "_$E24": "0068cb20",
    "_?$S23@?1??GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z@4EA": "00abd0e0",
    "_?_x@?1??GetSurface@SurfaceCacheClass@@QAEPAVSurface@@PBDPAX@Z@4USurfaceCacheEntry@@A": "00abd0e8",
-   "_RECT_NONE": "00abd0d0"
+   "_RECT_NONE": "00abd0d0",
+   "?expand@?$Dictionary@VWstring@@USurfaceCacheEntry@@@@AAEXXZ": "0068d8a0",
+   "?remove@?$Dictionary@VWstring@@USurfaceCacheEntry@@@@QAEDABVWstring@@AAUSurfaceCacheEntry@@@Z": "0068d540"
   },
   "partial_ok": true
  },
@@ -146872,7 +146943,7 @@
     "entry": "006f7650",
     "body": 28,
     "padding": 4,
-    "symbol": "?Unknown_Stopwatch_Start_006F7650@@YAXXZ",
+    "symbol": "?Type_Select_Key_Down@@YIXXZ",
     "main_symbol": "?Unknown_Stopwatch_Start_006F7650@@YAXXZ",
     "main_source": "src/recovered/uicmnds/Unknown_Stopwatch_Start.cpp"
    },
@@ -146904,7 +146975,7 @@
     "entry": "006f7800",
     "body": 365,
     "padding": 3,
-    "symbol": "?Unknown_006F7800@@YIXPBDP6IXPAXH@ZH@Z",
+    "symbol": "?For_Each_Of_Type@@YIXPBDP6IXPAVTechnoClass@@H@ZH@Z",
     "main_symbol": "?Unknown_006F7800@@YIXPBDP6IXPAXH@ZH@Z",
     "main_source": "src/recovered/uicmnds.cpp"
    },
@@ -146920,7 +146991,7 @@
     "entry": "006f79c0",
     "body": 447,
     "padding": 1,
-    "symbol": "?Unknown_006F79C0@@YAXXZ",
+    "symbol": "?Refresh_Type_Select_List@@YAXXZ",
     "main_symbol": "?Unknown_006F79C0@@YAXXZ",
     "main_source": "src/recovered/uicmnds.cpp"
    },
@@ -146936,7 +147007,7 @@
     "entry": "006f7df0",
     "body": 75,
     "padding": 5,
-    "symbol": "?Unknown_006F7DF0@@YIHPAVTechnoClass@@H@Z",
+    "symbol": "?Is_Selectable_Player_Techno@@YIHPAVTechnoClass@@H@Z",
     "main_symbol": "?Unknown_006F7DF0@@YIHPAVTechnoClass@@H@Z",
     "main_source": "src/recovered/uicmnds.cpp"
    },
@@ -146944,7 +147015,7 @@
     "entry": "006f7e40",
     "body": 89,
     "padding": 7,
-    "symbol": "?Unknown_Health_Message_006F7E40@@YIPBGH@Z",
+    "symbol": "?Health_Message@@YIPBGH@Z",
     "main_symbol": "?Unknown_Health_Message_006F7E40@@YIPBGH@Z",
     "main_source": "src/recovered/uicmnds/Unknown_Health_Message.cpp"
    },
@@ -146952,7 +147023,7 @@
     "entry": "006f7ea0",
     "body": 31,
     "padding": 1,
-    "symbol": "?unknown_health_state_index_6f7ea0@@YIHH@Z",
+    "symbol": "?Next_Health_Kind@@YIHH@Z",
     "main_symbol": "?unknown_health_state_index_6f7ea0@@YIHH@Z",
     "main_source": "src/recovered/uicmnds/unknown_health_state_index.cpp"
    },
@@ -146968,7 +147039,7 @@
     "entry": "006f8130",
     "body": 89,
     "padding": 7,
-    "symbol": "?Unknown_Veterancy_Message_006F8130@@YIPBGH@Z",
+    "symbol": "?Rank_Message@@YIPBGH@Z",
     "main_symbol": "?Unknown_Veterancy_Message_006F8130@@YIPBGH@Z",
     "main_source": "src/recovered/uicmnds/Unknown_Veterancy_Message.cpp"
    },
@@ -146976,7 +147047,7 @@
     "entry": "006f8190",
     "body": 31,
     "padding": 1,
-    "symbol": "?unknown_veterancy_rank_index_6f8190@@YIHH@Z",
+    "symbol": "?Next_Rank_Kind@@YIHH@Z",
     "main_symbol": "?unknown_veterancy_rank_index_6f8190@@YIHH@Z",
     "main_source": "src/recovered/uicmnds/unknown_veterancy_rank_index.cpp"
    },
