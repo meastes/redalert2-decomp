@@ -1,0 +1,5 @@
+unit,entry,function,bytes,class,first_try,minutes,note
+scenario,,waypoint group and Fill_In_Data / Clear_Scenario / Build_Start_Waypoint_List,3780,a,yes,5,"nine rows parked behind stale guards (exact with their guards open: Fill_In_Data, Clear_Scenario, Build_Start_Waypoint_List, Get_Waypoint_Coord, Clear_All_Waypoints, Is_Valid_Waypoint, Read_Waypoints, Clear_Waypoint, First_Unused_Waypoint_Name); guards removed"
+scenario,00663350,ScenarioClass::Write_Waypoints,143,a,edit,3,"the function static WAYNAME bound to the image's pointer at 0x7A9218 (main's unknown_waypoints_section_7a9218, beside BASIC 0x7A9204)"
+scenario,00660b60,Scan_Place_Object,1020,a,edit,10,"inline_probe: the original calls Cell::Cell(int, int) out of line (0x42AD30) where we expanded it; Clip_Scatter (inlined) returns Cell(x, y) as main's form does, instead of filling a local field by field; exact, no other row changes"
+scenario,00663490,Required_CD_Number,79,a,yes,3,"no draft; the YR twin's text (ra2-decomp FUN_0068BFE0) exact first try; name coined (provisional_names.csv); row symbol renamed in units.json"
