@@ -38,7 +38,7 @@ int RecentRadarEventCurrent; // RA2: at 0x00AB6818
 
 /*
 **	RA2: the radar event kinds' parameters are a static table in the executable at 0x007A8D58
-**	(16 bytes per kind, 15 kinds), not rules.ini lists as in Tiberian Sun.
+**	(16 bytes per kind, one per kind), not rules.ini lists as in Tiberian Sun.
 */
 struct RadarEventTypeStruct { // RA2: one row of the table at 0x007A8D58
 	int SuppressionDistance; // RA2: +0, read by the function at 0x0063C630
@@ -47,7 +47,7 @@ struct RadarEventTypeStruct { // RA2: one row of the table at 0x007A8D58
 	bool CanSuppress; // RA2: +12, read inline by the suppression test
 };
 
-const RadarEventTypeStruct RadarEventTypes[15] = { // RA2: in the executable's .rdata (0x007A8D58), so const
+const RadarEventTypeStruct RadarEventTypes[RADAREVENT_COUNT] = { // RA2: in the executable's .rdata (0x007A8D58), so const
 	{8, 200, 400, true}, // RA2: as above
 	{8, 200, 400, false}, // RA2: as above
 	{8, 200, 400, false}, // RA2: as above
@@ -62,7 +62,9 @@ const RadarEventTypeStruct RadarEventTypes[15] = { // RA2: in the executable's .
 	{8, 200, 200, true}, // RA2: as above
 	{8, 200, 400, false}, // RA2: as above
 	{8, 0, 5, false}, // RA2: as above
-	{8, 0, 200, true} // RA2: as above
+	{ 8, 0, 200, true }, // RA2: as above
+	{ 8, 0, 400, true }, // RA2: as above
+	{ 8, 200, 600, true } // RA2: as above
 };
 
 const char * RadarEventNames[RADAREVENT_COUNT] = {
@@ -71,7 +73,18 @@ const char * RadarEventNames[RADAREVENT_COUNT] = {
 	"DropZone Event",
 	"Base Attacked Event",
 	"Harvester Attacked Event",
-	"Enemy Sensed Event"
+	"Enemy Sensed Event",
+	"Unit Produced Event", // RA2: the image's names from here on (0x007EE5B8, 17)
+	"Unit Lost Event",
+	"Unit Repaired Event",
+	"Building Infiltrated Event",
+	"Building Captured Event",
+	"Beacon Placed Event",
+	"Superweapon Detected Event",
+	"Superweapon Activated Event",
+	"Bridge Repaired Event",
+	"Garrison Abandoned Event",
+	"Ally Base Attacked Event"
 };
 
 

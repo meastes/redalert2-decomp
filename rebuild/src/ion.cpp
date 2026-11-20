@@ -60,7 +60,6 @@
 
 void Combat_Lighting(Coord coord, int damage, WarheadTypeClass const * warhead, int forced, int flags); // RA2: 0x0047F600; combat.h declares the call with one argument less (bool forced)
 
-enum { RADAREVENT_SUPERWEAPON_ACTIVATED = 13 }; // RA2: the radar event of a storm that has broken
 
 /*
 **	RA2: the color scheme lists give the storm tints (palette.h walks them; 0x00603C10 counts the schemes of a list).
@@ -307,7 +306,7 @@ void IonStormClass::Ion_Storm_Begin(int duration, int deferment, Cell cell, Hous
 		Duration = duration;
 		return; // RA2: as above
 	}
-	Submit_Radar_Event(RadarEventType(RADAREVENT_SUPERWEAPON_ACTIVATED), cell); // RA2: as above
+	Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell); // RA2: as above
 	Duration = duration;
 	StartFrame = Frame;
 	IsActive = true; // RA2: as above

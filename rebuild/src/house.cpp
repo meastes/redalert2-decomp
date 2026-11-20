@@ -2041,7 +2041,7 @@ void HouseClass::Attacked(BuildingClass * source)
 			VocClass::PlayGlobal(Rule->BaseUnderAttackSound, 1.0f, 0x2000); // RA2: as above
 		}
 	} else if (is_ally) { // RA2: as above
-		if (Submit_Radar_Event(RadarEventType(16), source->Center_Coord().As_Cell())) { // RA2: the radar event of an attacked ally is 16
+		if (Submit_Radar_Event(RADAREVENT_ALLY_BASE_ATTACKED, source->Center_Coord().As_Cell())) { // RA2: the radar event of an attacked ally is 16
 			Queue_Speech("EVA_OurAllyIsUnderAttack", -1, -1); // RA2: as above
 			VocClass::PlayGlobal(Rule->BaseUnderAttackSound, 1.0f, 0x2000); // RA2: as above
 		}
