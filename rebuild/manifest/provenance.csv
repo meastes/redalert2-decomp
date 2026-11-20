@@ -14886,6 +14886,7 @@ vqalib_drawer,00777880,?VQA_Configure_Drawer@@YIJPAU_VQAHandleP@@@Z,447,c,seed,r
 vqalib_drawer,00777a40,?VQA_DispatchFrameChunks@@YIXPAU_VQAHandleP@@J@Z,269,c,seed,rematch,0.417,Address-suffixed names 0; calibration not used,
 vqalib_drawer,00777b50,?VQA_UnVQFrame@@YIXPAU_VQAHandleP@@PAU_VQAFrameNode@@@Z,243,c,seed,rematch,0.417,Address-suffixed names 0; calibration not used,
 vqalib_drawer,00777c50,?DrawFrame_MCGA@@YIJPAU_VQAHandle@@@Z,57,c,seed,edit,0.417,Address-suffixed names 0; calibration not used,
+vqalib_drawer,00777c90,?Select_Frame@@YIJPAU_VQAHandleP@@@Z,921,a,ra2-decomp,yes,,"ra2-decomp's identical twin's text (src/vqalib/drawer.cpp Select_Frame, YR 0x007BEA80) with its three file-local helpers (twin_helpers.csv); the MONO-only DesiredFrame store dropped; replaces the seed draft (762 B off); lane O2; calibration:no",
 vqalib_drawer,00778030,?VQA_ComputeDesiredFrame@@YIJPAU_VQAHandleP@@PAU_VQAConfig@@PAU_VQADrawer@@PAU_VQAFrameNode@@K@Z,436,c,seed,rematch,0.417,Address-suffixed names 0; calibration not used,
 vqalib_drawer,007781f0,?Prepare_Frame@@YIXPAU_VQAHandleP@@@Z,203,c,seed,edit,0.417,Address-suffixed names 0; calibration not used,
 vqalib_drawer,007782c0,?PageFlip_MCGA@@YIJPAU_VQAHandle@@@Z,138,c,seed,edit,0.417,Address-suffixed names 0; calibration not used,
