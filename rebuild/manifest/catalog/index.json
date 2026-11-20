@@ -1400,7 +1400,7 @@
       },
       {
         "path": "rebuild/include/mouse.hh",
-        "sha256": "8254996deed60b98668bb5c01be44a9a779fadc78598c8b32970f3575f536862"
+        "sha256": "32ec3defcb200876d4c670c351c3c16f457d4df542c27d606e474a855032fd7c"
       },
       {
         "path": "rebuild/include/move.hh",
@@ -3665,7 +3665,9 @@
     "population-3301",
     "population-3041",
     "population-4394",
-    "population-36"
+    "population-36",
+    "rebuild-mouse",
+    "rebuild-scroll"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3885,6 +3887,7 @@
     ["rebuild-modemreg", 4],
     ["rebuild-mono", 21],
     ["rebuild-motlib", 6],
+    ["rebuild-mouse", 34],
     ["rebuild-movie", 26],
     ["rebuild-movies", 72],
     ["rebuild-mpcoop", 99],
@@ -3963,6 +3966,7 @@
     ["rebuild-scheme", 13],
     ["rebuild-score", 46],
     ["rebuild-script", 46],
+    ["rebuild-scroll", 29],
     ["rebuild-sendfile", 18],
     ["rebuild-serialed", 28],
     ["rebuild-session", 133],
@@ -4067,7 +4071,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 37],
     ["rebuild-wolstart", 14],
-    ["rebuild-wonline", 389],
+    ["rebuild-wonline", 390],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -4953,6 +4957,7 @@
     "rebuild-modemreg": "acbb7c1c7814a6367279d7866e2d6524e0d31441cf195f3fb2a5f6e072ec67bd",
     "rebuild-mono": "badf98ae06df41db3af148fee28d38cccbd63630523ae675571a595a15cae5bb",
     "rebuild-motlib": "27eba88969c647607290eb70612554ef91a8b3c894c2789661906a932e352dc2",
+    "rebuild-mouse": "790a3f3c3f14288ffa1c8b57e09fd51a06e736469ea6511cc851836037031906",
     "rebuild-movie": "edc94bb1ba7cb4cd31905ac9952df872d29c1bbec55a1f21463ecb6fcb240014",
     "rebuild-movies": "f75a60f413aff769f4aeb1c3ea1debf9f4982a1a9b44f7ae4949c4300b9c2ef7",
     "rebuild-mpcoop": "0ac4ce46497a4b8d2703ef8d80161ee6de6c59cd3599bfaf8b215fd31fe7dec4",
@@ -5030,6 +5035,7 @@
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
     "rebuild-score": "0c07b748d2b33738f616225abc850bdd7578453553e343598b0e6c73378fd8e2",
     "rebuild-script": "4806df2ce308b9b7a74f664c2dd45578a47992a44c33f8470ffb4a39a59d652a",
+    "rebuild-scroll": "445e0621525b337a41cf3c77f00ff1812f18c5d2351cf893f3276c16f8f542f2",
     "rebuild-sendfile": "a772f5aea5750b68055376d22e45119894d0d018f88ada9c958b411c7b336118",
     "rebuild-serialed": "3858445ab2d7ba37495d066d4998ba3da489f69a33e1e19b6b817d59e44c7d72",
     "rebuild-session": "e77f2aa2a737ed13d554b6287f1270af41a32cdabb49f8a960ad60c04a06f77c",
@@ -5063,7 +5069,7 @@
     "rebuild-super": "06031875c78edc4a8f4550b97e7741dd2ce5fdf98a20278d5dd83aea4744dc26",
     "rebuild-suprtype": "1223f38fe74c815e3b9dabb3ad9b82b1598f3f366fb28bdb7d5ca8e5654a7c39",
     "rebuild-swizzle": "cd59f43911e8fad345baa406d7575c34dd445ff110543f87e5ca3514f8c566fc",
-    "rebuild-tactical": "076e02f6d4b1d329ec02c06772c9d4f9d6a56bc949a98ac33442b0fb7a624e93",
+    "rebuild-tactical": "aad7b9ee02f4d6ce30576ec862be10ebe37da1ea5c6ac4f5ee7247125ac10f5e",
     "rebuild-taction": "78db6ce44fd840ae19ba3acd95d9bb5e7e6d119ac8ba43fe78f7d4346b257695",
     "rebuild-tag": "a0ad1600ff6a0d97bcaae12e20209e67b3440f5f14f666dd98a5b1bd708b32e9",
     "rebuild-tagtype": "e12dcfe3ce588f5ff6faf6fe6115f5be9e5ce1e91f681ec5873dbf01f67d7482",
@@ -5144,7 +5150,7 @@
     "rebuild-winstub": "f388be34b1fbb9d56fcbcd9fc9356e47797299826a1d5eb209cecd79b4965634",
     "rebuild-wolpersonainformation": "3308bf0d6b7e5f05f63cd858ea5992b6a44c80b7b8aca65a72d1178ea34e8c07",
     "rebuild-wolstart": "0a752754b7b7c00895ac869e3141221cbd24d77fd1daaccd6bf79dcc4d96d941",
-    "rebuild-wonline": "6e00bd6de149af7a87b74f8a606ffc706ac8195757cfcae8b8d8e8eafc576d58",
+    "rebuild-wonline": "6530677b6fa92b2b25892fe328bad7daf2e2bf3d06e9dcd9202525026c583c1a",
     "rebuild-worlddom": "769143cb9ecd485907845bf4bedcd31414398c0fa8553d738380f08fa6273afb",
     "rebuild-writepcx": "bb502f4a93e2bc386cb02d8aa64d0831044fe5d9f1847cd64b81f2cf0809209f",
     "rebuild-wspipx": "aba10eb69e7ae7f3247dfb97de8eb305ecfd89ae6a3efe76f132eac38f0ad683",

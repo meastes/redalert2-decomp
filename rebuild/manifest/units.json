@@ -46368,7 +46368,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "0059ede0",
    "005a0060"
@@ -46678,13 +46678,7 @@
    "_RECT_NONE": "00a70f28",
    "_$S209": "00a70f18"
   },
-  "partial_ok": true,
-  "held_reason": "worker",
-  "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .data #2 in accepted.obj (['.data', '?MouseControl@MouseC",
-  "build_refused": {
-   "source_sha256": "a7ea520001a48a34a80667fc77f376127de3af84cc2c24778c1d17ec2eead306",
-   "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '?MouseControl@MouseClass@@0PAUMouseStruct@1@A'])"
-  }
+  "partial_ok": true
  },
  "worlddom": {
   "core": [
@@ -55836,7 +55830,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "006693a0",
    "0066acb0"
@@ -56112,13 +56106,7 @@
    "_RECT_NONE": "00ab7058",
    "_$S157": "00ab7038"
   },
-  "partial_ok": true,
-  "build_refused": {
-   "source_sha256": "d05025ba16b8dc7c43d77a75337264f50bc43a16c33f579e2cb40bd7b79dc131",
-   "reason": "Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_mouse@?GA@??Scroll_Coast@ScrollClass@@IAEXABVPoint2D@@@Z@4PAW4MouseType@@A', '_?_facing@?BM@??Scroll_Coast@ScrollClass@@IAE"
-  },
-  "held_reason": "worker",
-  "held_note": "codex2; catalog: whole-file build refused: Unsupported allocatable data section .data #2 in accepted.obj (['.data', '_?_mouse@?GA@??Scrol"
+  "partial_ok": true
  },
  "beacon": {
   "core": [
@@ -142327,14 +142315,7 @@
      "00765990"
     ]
    }
-  ],
-  "count_sensitive": {
-   "0073fee0": {
-    "windows": "rebuild-r36 batch 1 state (the sink prototypes declared just above the sink classes, after it): exact; with the eleven sink prototypes in the file's prototype block before it: off, and +1..+6 +8 +10 +12 +16 +20 +24 plain probe declarations before it on top of that: off",
-    "header": "wonline.cpp's prototype block (lane R36: the chat/net sink prototypes, owner ruling 2026-11-19)",
-    "note": "owner ruling 2026-11-19: prototypes go where the file's other prototypes are; the row is parked by declaration count and countsens.py retries it at landings whose headers change. Lane R37 batch 1: with sendfile.h in the top includes (TibSun's) it is exact while ccrand.h sits above the sink class, and off again with ccrand.h in the top include block (owner: no mid-file include)"
-   }
-  }
+  ]
  },
  "skirmish": {
   "core": [
