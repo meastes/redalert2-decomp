@@ -952,7 +952,7 @@
       },
       {
         "path": "rebuild/include/globals.h",
-        "sha256": "d13cd65514870e64e0e81f3cb9d68e090ff1cba98fbe1fb21d39e08cb16f24ef"
+        "sha256": "191dc0a1c86a277191c06fc7ef08cb2a274901a9645fb31790f461dab77b1a7a"
       },
       {
         "path": "rebuild/include/goptions.h",
@@ -4992,7 +4992,7 @@
     "rebuild-mainopt": "282362cde5bc4f0c7b24064d5b825625c7f681cc7fda343f1b2e52f36d52d0a1",
     "rebuild-map": "962540870916fd8c1bf78c8e5124f83d88e1cc7cbd8def6ff0408d0a2eb895ee",
     "rebuild-mapgen": "6c309ed7eed7b54aff1fe1db9279d34a6f19a2d370fccc49c1b356b8fbf8269e",
-    "rebuild-mapsel": "56219a0224d52ff1f5ace50d59fdff4eacc20ee22825a63b4411abbf346172bc",
+    "rebuild-mapsel": "ead56c11db7257648c2c0a14403fab29e4e86c2502b7c8ea4d52d8ec35b7891f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "78e550739dbd6bb7a88f16cadaec4a64482f04bf9e584d8e096097588a6ef336",
     "rebuild-milsectmr": "deab72b0cafbde05be0bbdba8e2961355beb0456076b82a486362f60d0e9b731",
@@ -5015,7 +5015,7 @@
     "rebuild-mpobserver": "6b93f4ec54a65490aca5dd1cc38fbff09c5b047c732b1075d3fc7fffea81d287",
     "rebuild-mpscore": "2ad8ae286bca22d372540cb108c078ea8af9672865ed9de9ee1cb123398e3267",
     "rebuild-mpsiege": "73ed5184fb8738229576763769a2f0bc4533156242945aa445cc79bf639c5155",
-    "rebuild-mpsiegeteam": "1f791015d84d5f7b6af69cdc0ccffac6ce2e6ff53e08f0283f2cf4aeaa5e868e",
+    "rebuild-mpsiegeteam": "23c938dd68fc35f535f4fee590ded6d40c587e34894da3be8c24cfd9f9237f6f",
     "rebuild-mpu": "de57c83d93ca78416d3dc61da0f873bcdac033709b562d2156ea8d36cc855744",
     "rebuild-mpunholyalliance": "b18996c517201cb879bee1f4a4bb9ad8d27d92521abdc5d18b340cfdcd8a5880",
     "rebuild-msanim": "c51cbbc37da4feaba6edc81409a2837c6254834a1381cf724414be380e5e672b",
@@ -5030,7 +5030,7 @@
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
     "rebuild-netdlg2": "6c176cdfe28f2a288bb6f643002c77246d372053b692fb40418be2739d5485ee",
-    "rebuild-netshare": "7075380711d47b8906586cbd362441db9805f7fbab3e84b1f15d86fd87224440",
+    "rebuild-netshare": "7e93406676cfb77832d849cf0e25f2b4bfd26e42cd59f3e31d5f173081fe3d6e",
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
     "rebuild-nulldlg": "9c89a847c262930af4e84b3a312e906df3c1efa167c254078912292c8b1db1f1",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
@@ -5095,7 +5095,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "65614e74b2b99fcd5b0112eac3f031460ebd3fd51cd5790c251e793c92d93f97",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "d468a333f802df24c506dbe786df45a7b3c9e39e983adfaa4938c6ef954f92c7",
+    "rebuild-sidebar": "2cd1e44c2cead8038254c27f714153ec5f11431dffaa82ec2aa0b49f4c1edc87",
     "rebuild-skirmish": "fd4aea65e1283945a14d9922a04c5cbb31256c539af0507082e01ca9ee973f86",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "661a8c37c4d21379fa83c2fb6c5144495a86574767e22c7130fa6810694df987",
@@ -5117,7 +5117,7 @@
     "rebuild-strtable": "c4495c14cf817c6a1a84121a5f360d4bbab13fc9d1afc424d340b0013e8f3260",
     "rebuild-subtitle": "901ed09fd694e50ae68dce77d678ed1b11c76dc065b742d32071f188ed79545d",
     "rebuild-subtitle2": "7783e6fd3ce5baca54972400683603efdbf81dee47fb2e15803e055aa5fe70ce",
-    "rebuild-super": "e82a4ea7a642959006650ee2a0bd90bcbf76a395f7b5fae276f72c8fa2860093",
+    "rebuild-super": "2ab9bb81b9aea2056c6d43725566e7cf16e7731581f36fbdf6103d9792c8414f",
     "rebuild-suprtype": "1223f38fe74c815e3b9dabb3ad9b82b1598f3f366fb28bdb7d5ca8e5654a7c39",
     "rebuild-swizzle": "cd59f43911e8fad345baa406d7575c34dd445ff110543f87e5ca3514f8c566fc",
     "rebuild-tab": "4e365e98b1183f9caea1933c081ad1a8326ec837f60e61e87233c49fc356f6bb",
