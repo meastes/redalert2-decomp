@@ -2560,7 +2560,7 @@
       },
       {
         "path": "rebuild/include/wwmouse.h",
-        "sha256": "0e6c578ea7ab7952cb5f174bb3435e4fbbc3f2a3c9ceb5f3261671ab839926e9"
+        "sha256": "a06866279fc70c11ea7c2574220527c42f6e2a3e3a36afc64027f41fd9f9fab8"
       },
       {
         "path": "rebuild/include/xmouse.h",
@@ -4108,7 +4108,7 @@
     ["rebuild-wsproto", 49],
     ["rebuild-wspudp", 49],
     ["rebuild-wstring", 109],
-    ["rebuild-wwmouse", 37],
+    ["rebuild-wwmouse", 38],
     ["rebuild-xpipe", 4],
     ["rebuild-xstraw", 3],
     ["rebuild-xsurface", 42],
@@ -5209,7 +5209,7 @@
     "rebuild-wsproto": "6816616c274716a61470c80c4a6dc0582ac7a76edd9cb62be03f6da7ebe1be99",
     "rebuild-wspudp": "5d00d4129f0158e6072772b2f165b399e5c05800bbf434158a089c93f7a2ab2d",
     "rebuild-wstring": "57dcf399d9d271be45a34298f6ac3dd318096f04580a46422ab1d59cbe5af804",
-    "rebuild-wwmouse": "b32e8fd21080ddfec4d71698009fdde1db219dd73dc6f474386715915fc874da",
+    "rebuild-wwmouse": "71da74cd29533fe522267cdea1b1779d36a675e3eaf9501c103d95b51d3c4e7d",
     "rebuild-xpipe": "2caebc1eeb26858cd0edc03e6850263f2577b7bfeda54ffd37bec5e7bad152e0",
     "rebuild-xstraw": "16d56a9d72adb37b434965552106723fb99b3abe910c40f2457ef7418ca32472",
     "rebuild-xsurface": "098b3e62254606d1b188f2920376b9bc7013d10f76017f2155e9559474abee20",
