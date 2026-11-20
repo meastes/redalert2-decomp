@@ -52,7 +52,7 @@ GameType Select_Serial_Dialog(void)
 {
 	int rc = -1;
 	GameType retval = (GameType)-1;
-	SerialSettingsType *settings;
+	SerialSettingsType * settings;
 
 	HWND dialog = OwnerDraw::Begin_Dialog(IDD_SELECT_SERIAL, Select_Serial_Dialog_Proc, 0);
 
@@ -320,7 +320,7 @@ static int Test_Null_Modem(void)
 	unsigned int starttime;
 	int packetlen;
 
-	char buffer[80*3];
+	char buffer[80 * 3];
 	SerialPacketType SendPacket;
 	SerialPacketType ReceivePacket;
 
@@ -328,9 +328,9 @@ static int Test_Null_Modem(void)
 
 	SetCommBreak(SerialPort->Get_Port_Handle());
 
-	SerialPort->Write_To_Serial_Port((unsigned char*)"ATH\r", strlen("ATH\r"));
+	SerialPort->Write_To_Serial_Port((unsigned char *)"ATH\r", strlen("ATH\r"));
 	CDTimerClass<SystemTimerClass> time;
-	time = (2*TIMER_SECOND);
+	time = (2 * TIMER_SECOND);
 	while (time) {}
 
 	ClearCommBreak(SerialPort->Get_Port_Handle());
@@ -356,7 +356,7 @@ static int Test_Null_Modem(void)
 	if (process == true) {
 		SendPacket.Command = SERIAL_CONNECT;
 		SendPacket.ScenarioInfo.Seed = TickCount;
-		SendPacket.ID = (int) buffer;
+		SendPacket.ID = (int)buffer;
 
 		NullModem.Send_Message(&SendPacket, sizeof(SendPacket), 1);
 
