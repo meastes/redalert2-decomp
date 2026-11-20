@@ -3886,7 +3886,7 @@ IDirect3DViewport2 * Direct3DViewport = NULL;
 
 HRESULT __cdecl Init_Direct3D()
 {
-	IDirectDrawSurface *surface = ((DSurface *)CompositeSurface)->Get_DD_Surface();
+	IDirectDrawSurface * surface = ((DSurface *)CompositeSurface)->Get_DD_Surface();
 	HRESULT result = DirectDrawObject->QueryInterface(IID_IDirect3D, (void **)&Direct3DObject);
 	if (result != DD_OK) {
 		return result;
