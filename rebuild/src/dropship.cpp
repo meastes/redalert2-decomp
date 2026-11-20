@@ -14,6 +14,7 @@
 #include "dropship.h"
 
 #include "_alpha.h"
+#include "abuffer.h"
 #include "_convert.h"
 #include "_font.h"
 #include "_keyboar.h"
@@ -227,7 +228,7 @@ int DropshipLoadoutClass::Get_Allowable_Index(TechnoTypeClass * ttype)
 /// <remarks>The alpha and depth buffers are re-created around this screen, so anything
 /// held in them beforehand is lost.</remarks>
 void Dropship_Screen(void); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 4520 bytes differ (RA2 body; exact when VectorClass::operator[] takes an unsigned index)
+#ifdef RA2_NON_MATCHING // not exact: 4520 bytes differ (no_compile bucket repaired; RA2 body; exact when VectorClass::operator[] takes an unsigned index)
 void Dropship_Screen(void)
 {
 	int i;

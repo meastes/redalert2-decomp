@@ -10,12 +10,13 @@ fly,004be720,?Nearing_Target@FlyLocomotionClass@@QAEH_NUCoordStruct@@@Z,1633,cal
 house,004e4110,?AI@HouseClass@@UAEXXZ,3544,calls_differ,HouseClass::Update_Spy_Satellite,,"orig-only 10, ours-only 6, unresolved 3"
 houstype,004f9550,?Read_INI@HouseTypeClass@@UAE_NABVCCINIClass@@@Z,2275,calls_differ,DynamicVectorClass::Add,,"orig-only 3, ours-only 2, unresolved 0"
 mapgen,0056e100,?Create_Region_From_Cell@MapRegionClass@@SIPAV1@PAVCellClass@@@Z,1678,calls_differ,TPoint2D::??H,,"orig-only 4, ours-only 2, unresolved 0"
+nulldlg,005cdf00,?Select_Serial_Dialog@@YI?AW4GameType@@XZ,2580,calls_differ,SystemTimerClass::??R,,"orig-only 3, ours-only 5, unresolved 0"
 particle,00608bb0,?Gas_Behavior_AI@ParticleClass@@QAEXXZ,1601,calls_differ,Coord::Coord,,"orig-only 5, ours-only 0, unresolved 0"
 planmgr,00618c00,?Planning_Draw_Filled_Techno@@YIXPAVTechnoClass@@@Z,2076,calls_differ,Tactical::Coord_To_Pixel,,"orig-only 11, ours-only 7, unresolved 0"
 planmgr,00619420,?Planning_Draw_Node@@YIXPAVPlanningNodeClass@@@Z,994,calls_differ,PlanningNodeClass::Member_Owner,,"orig-only 5, ours-only 6, unresolved 0"
 planmgr,00619870,?Planning_Draw_Filled_Node@@YIXPAVPlanningNodeClass@@@Z,852,calls_differ,PlanningNodeClass::Member_Owner,,"orig-only 3, ours-only 5, unresolved 0"
+saveload,006558b0,?Put_All@@YI_NPAUIStream@@H@Z,4055,calls_differ,DebugString,,"orig-only 1, ours-only 6, unresolved 0"
 sidebar,0067dc90,?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z,1315,calls_differ,LinkClass::Zap,,"orig-only 3, ours-only 9, unresolved 0"
-tactical,006a6bd0,?Pixel_To_Cell@Tactical@@QAE?AVCell@@ABVPoint2D@@@Z,1265,calls_differ,Tactical::Coord_To_Pixel_Absolute,,"orig-only 2, ours-only 3, unresolved 0"
 techno,006ca890,?Fire_At@TechnoClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z,6019,calls_differ,SpawnManagerClass::SetTarget,,"orig-only 46, ours-only 7, unresolved 3"
 techtype,006daf60,?Read_INI@TechnoTypeClass@@UAE_NABVCCINIClass@@@Z,12659,calls_differ,DynamicVectorClass::DynamicVectorClass,,"orig-only 6, ours-only 6, unresolved 0"
 unit,007053f0,?Assign_Destination@UnitClass@@UAEXPAVAbstractClass@@_N@Z,5651,calls_differ,_com_ptr_t::_AddRef,,"orig-only 9, ours-only 1, unresolved 1"
@@ -28,7 +29,6 @@ wonline,00758750,?Buddy_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,2935,calls_differ,Array
 wwmouse,00772ac0,?Show_Mouse@WWMouseClass@@UAEXXZ,465,calls_differ,TRect::TRect,,"orig-only 4, ours-only 1, unresolved 0"
 wwmouse,00772dd0,?Capture_Mouse@WWMouseClass@@UAEXXZ,450,calls_differ,TRect::TRect,,"orig-only 4, ours-only 1, unresolved 0"
 animtype,00426890,?Find_Or_Make_Type@@YIPAVAnimTypeClass@@PBDAAV?$TypeList@PAVAnimTypeClass@@@@@Z,128,exact_when_open,,,exact with the guards open (the guard may protect another row)
-blight,00434840,?Fetch_RTTI@BuildingLightClass@@UBE?AW4RTTIType@@XZ,6,exact_when_open,,,exact with the guards open (the guard may protect another row)
 builtype,0045ed50,?Get_Rect@ShapeSet@@QBE?AV?$TRect@H@@H@Z,108,exact_when_open,,,exact with the guards open (the guard may protect another row)
 builtype,0045efe0,?Union@@YI?BV?$TRect@H@@ABV1@0@Z,240,exact_when_open,,,exact with the guards open (the guard may protect another row)
 bullet,0045f6e0,_$E173,1,exact_when_open,,,exact with the guards open (the guard may protect another row)
@@ -48,6 +48,14 @@ combat,0047ffb0,??_G?$VectorClass@PAUDamageGroup@@@@UAEPAXI@Z,73,exact_when_open
 combat,00480000,??_G?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z,73,exact_when_open,,,exact with the guards open (the guard may protect another row)
 combat,00480050,??0?$VectorClass@PAUDamageGroup@@@@QAE@HPBQAUDamageGroup@@@Z,74,exact_when_open,,,exact with the guards open (the guard may protect another row)
 drive,004a4d20,??R?$CDTimerClass@VFrameTimerClass@@@@QBEHXZ,28,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004a9af0,??0RGBClass@@QAE@XZ,13,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004a9b00,?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ,42,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004a9b30,?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z,27,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004a9b60,?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ,42,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004a9b90,?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z,27,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004aa080,??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z,73,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004aa120,??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z,73,exact_when_open,,,exact with the guards open (the guard may protect another row)
+dropship,004aa1c0,??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z,73,exact_when_open,,,exact with the guards open (the guard may protect another row)
 ebolt,004b25e0,??0Coord@@QAE@XZ,3,exact_when_open,,,exact with the guards open (the guard may protect another row)
 foot,004cdf10,?GetItem@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UBE?AV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@H@Z,28,exact_when_open,,,exact with the guards open (the guard may protect another row)
 foot,004ce4f0,??8?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UBE_NABV0@@Z,82,exact_when_open,,,exact with the guards open (the guard may protect another row)
@@ -145,6 +153,7 @@ netshare,005cd750,?ID@?$VectorClass@PBVMultiMission@@@@UAEHPBQBVMultiMission@@@Z
 netshare,005cd7d0,?Resize@?$DynamicVectorClass@PBVMultiMission@@@@UAE_NHPBQBVMultiMission@@@Z,176,exact_when_open,,,exact with the guards open (the guard may protect another row)
 netshare,005cd880,?Add@?$DynamicVectorClass@PBVMultiMission@@@@QAE_NABQBVMultiMission@@@Z,80,exact_when_open,,,exact with the guards open (the guard may protect another row)
 netshare,005cd8d0,?ID@?$DynamicVectorClass@PBVMultiMission@@@@UAEHABQBVMultiMission@@@Z,38,exact_when_open,,,exact with the guards open (the guard may protect another row)
+nulldlg,005cfdb0,??B?$TTimerClass@VSystemTimerClass@@@@QBEHXZ,31,exact_when_open,,,exact with the guards open (the guard may protect another row)
 ownrdraw,00600830,?Draw_Edit_Text@OwnerDraw@@YIXPAVSurface@@AAV?$TRect@H@@PBGHPAVBitFont@@IPAHHHHH@Z,1094,exact_when_open,,,exact with the guards open (the guard may protect another row)
 ownrdraw,00601c30,?keyHash@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEIABQAUHWND__@@@Z,29,exact_when_open,,,exact with the guards open (the guard may protect another row)
 ownrdraw,00602040,?remove@?$Dictionary@UMessageKey@OwnerDraw@@_N@@QAEDABUMessageKey@OwnerDraw@@AA_N@Z,607,exact_when_open,,,exact with the guards open (the guard may protect another row)
@@ -156,15 +165,7 @@ rules,00652d20,??4?$DynamicVectorClass@PBVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z,132
 rules,00654600,??0?$TypeList@PBVSmudgeTypeClass@@@@QAE@ABV0@@Z,136,exact_when_open,,,exact with the guards open (the guard may protect another row)
 rules,00654960,??0?$VectorClass@PBVVoxelAnimTypeClass@@@@QAE@HPBQBVVoxelAnimTypeClass@@@Z,74,exact_when_open,,,exact with the guards open (the guard may protect another row)
 rules,006549b0,??0?$VectorClass@PBVSmudgeTypeClass@@@@QAE@HPBQBVSmudgeTypeClass@@@Z,74,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,0065cdd0,?Fill_In_Data@@YIXXZ,1253,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,0065d370,?Clear_Scenario@@YIXXZ,1140,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,0065fff0,?Build_Start_Waypoint_List@@YI?AV?$DynamicVectorClass@VCell@@@@D@Z,807,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,006631c0,?Get_Waypoint_Coord@ScenarioClass@@QBE?AVCoord@@H@Z,88,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,00663220,?Clear_All_Waypoints@ScenarioClass@@QAEXXZ,26,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,00663240,?Is_Valid_Waypoint@ScenarioClass@@QBE_NH@Z,57,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,00663280,?Read_Waypoints@ScenarioClass@@QAEXABVCCINIClass@@@Z,201,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,006633e0,?Clear_Waypoint@ScenarioClass@@QAEXH@Z,20,exact_when_open,,,exact with the guards open (the guard may protect another row)
-scenario,00663440,?First_Unused_Waypoint_Name@ScenarioClass@@QBEPBDXZ,68,exact_when_open,,,exact with the guards open (the guard may protect another row)
+score,006684f0,?Add@?$DynamicVectorClass@PAVScoreAnimClass@@@@QAE_NABQAVScoreAnimClass@@@Z,80,exact_when_open,,,exact with the guards open (the guard may protect another row)
 startup,00691450,?CreateInstance@?$_com_ptr_t@V?$_com_IIID@UIUnknown@@$1?_GUID_00000000_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@QAEJABU_GUID@@PAUIUnknown@@K@Z,136,exact_when_open,,,exact with the guards open (the guard may protect another row)
 startup,006983e0,?_Release@?$_com_ptr_t@V?$_com_IIID@UIUnknown@@$1?_GUID_00000000_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@AAEXXZ,13,exact_when_open,,,exact with the guards open (the guard may protect another row)
 startup,00698620,?Add@?$DynamicVectorClass@K@@QAE_NABK@Z,80,exact_when_open,,,exact with the guards open (the guard may protect another row)
@@ -195,6 +196,7 @@ wonline,00767bb0,?getPointer@?$Dictionary@VWstring@@I@@QAEDABVWstring@@PAPAI@Z,1
 wonline,00767cf0,?getPointer@?$Dictionary@VWstring@@UChannel@WOL@@@@QAEDABVWstring@@PAPAUChannel@WOL@@@Z,110,exact_when_open,,,exact with the guards open (the guard may protect another row)
 wonline,00768290,?growVector@?$ArrayList@I@@AAEDXZ,143,exact_when_open,,,exact with the guards open (the guard may protect another row)
 building,0043ee70,?Take_Damage@BuildingClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,2501,inline_body,,,instructions 741 vs original 740
+dropship,004a6b90,?Dropship_Screen@@YIXXZ,10797,inline_body,,,instructions 2964 vs original 2962
 ebolt,004b17b0,_$E75,59,inline_body,,,instructions 29 vs original 16
 foot,004c8ff0,?AI@FootClass@@UAEXXZ,2184,inline_body,,,instructions 651 vs original 637
 house,004f03c0,?Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV1@ABV2@HH@ZH@Z,2629,inline_body,,,instructions 698 vs original 699
@@ -213,9 +215,11 @@ queue,00628880,?Execute_DoList@@YIHHW4HousesType@@PAVConnManClass@@PAV?$CDTimerC
 ship,00676f60,?While_Moving@ShipLocomotionClass@@AAE_N_N@Z,5720,inline_body,,,instructions 1633 vs original 1618
 team,006b7ad0,?AI@TeamClass@@UAEXXZ,3460,inline_body,,,instructions 1250 vs original 1249
 techno,006d24e0,?Techno_Render_Voxel_Object@TechnoClass@@QBE?AUSurfaceRegion@@ABUVoxelDataStruct@@ABVMatrix3D@@ABVPoint2D@@ABV?$TRect@H@@HW4ShapeFlags_Type@@H@Z,814,inline_body,,,instructions 253 vs original 238
+vqalib_drawer,00777c90,?Select_Frame@@YIJPAU_VQAHandleP@@@Z,921,inline_body,,,instructions 344 vs original 345
 wonline,00743720,?Run_Lobby_Session@@YIHPAUHWND__@@_N@Z,2404,inline_body,,,instructions 728 vs original 726
 wonline,0074a710,?Wonline_Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,7899,inline_body,,,instructions 2464 vs original 2463
 atracker,004128a0,?Append_Radius_Bins@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z,2337,inline_call,Coord::As_Cell,orig_calls,?As_Cell@Coord@@QBE?AVCell@@XZ
+blight,00433970,?AI@BuildingLightClass@@UAEXXZ,1818,inline_call,TPoint3D::TPoint3D,orig_calls,??0?$TPoint3D@H@@QAE@HHH@Z
 building,004440e0,?Docking_Coord@BuildingClass@@UBE?AVCoord@@PAVTechnoClass@@@Z,463,inline_call,ObjectClass::Docking_Coord,orig_calls,?Docking_Coord@ObjectClass@@UBE?AVCoord@@PAVTechnoClass@@@Z
 bullet,00462110,?Detonate@BulletClass@@QAEXABVCoord@@@Z,2879,inline_call,TemporalClass::Fire,orig_calls,?Fire@TemporalClass@@QAEXPAVTechnoClass@@@Z
 cell,004764b0,?Closest_Free_Spot@CellClass@@QBE?AVCoord@@ABV2@_N1@Z,662,inline_call,TPoint2D::??G,ours_calls,??G?$TPoint2D@H@@QBE?BV0@ABV0@@Z
@@ -250,19 +254,20 @@ rocket,0063de90,?Process@RocketLocomotionClass@@UAGEXZ,2368,inline_call,TPoint3D
 rules,00640b80,??0RulesClass@@QAE@XZ,7768,inline_call,VectorClass::VectorClass,ours_calls,??0?$VectorClass@H@@QAE@HPBH@Z
 rules,006433a0,?Initialize@RulesClass@@QAEXAAVCCINIClass@@@Z,1092,inline_call,GenericNode::GenericNode,orig_calls,??0GenericNode@@QAE@XZ
 rules,00646c60,?Combat_Damage@RulesClass@@QAE_NABVCCINIClass@@@Z,3829,inline_call,INIClass::Get_String,orig_calls,?Get_String@INIClass@@QBEHPBD00PADH@Z
-scenario,00660b60,?Scan_Place_Object@@YIHPAVObjectClass@@ABVCell@@H@Z,1020,inline_call,Cell::Cell,orig_calls,??0Cell@@QAE@HH@Z
+saveload,006554a0,?Save_Game@@YI_NPBDPBG_N@Z,1040,inline_call,_com_ptr_t::_Release,ours_calls,?_Release@?$_com_ptr_t@V?$_com_IIID@UIStream@@$1?_GUID_0000000c_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@AAEXXZ
 sidebar,006817d0,?Abandon_Production@StripClass@SidebarClass@@QAE_NPBVFactoryClass@@@Z,221,inline_call,FactoryClass::Get_Object,orig_calls,?Get_Object@FactoryClass@@QBEPAVTechnoClass@@XZ
 skirmish,006829f0,?Skirmish_On_WM_COMMAND@@YIXPAUHWND__@@H0H@Z,3264,inline_call,Skirmish_Is_Computer,orig_calls,?Skirmish_Is_Computer@@YIHPAUHWND__@@H@Z
 startup,0068e280,_WinMain@16,10076,inline_call,TClassFactory::TClassFactory,orig_calls,??0?$TClassFactory@VCStreamClass@@@@QAE@XZ
 strtable,006f8e30,?LoadFile@StringTable@@SIHPBD@Z,1134,inline_call,CCFileClass::~CCFileClass,orig_calls,??1CCFileClass@@UAE@XZ
 super,0069d090,?Discharged@SuperClass@@QAE_N_NABVCell@@@Z,765,inline_call,0069ed90,orig_calls,0069ed90
 super,0069d850,?Place@SuperClass@@QAEXABVCell@@_N@Z,4388,inline_call,_com_ptr_t::_AddRef,orig_calls,?_AddRef@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ
-tactical,006a7820,?Draw_Shroud@Tactical@@QAEXABV?$TRect@H@@@Z,894,inline_call,Vector3::Vector3,orig_calls,??0Vector3@@QAE@MMM@Z
-tactical,006a8240,?Draw_Tile_Shadows@Tactical@@QAEXABV?$TRect@H@@0@Z,785,inline_call,TPoint3D::TPoint3D,orig_calls,??0?$TPoint3D@H@@QAE@HHH@Z
 taction,006adae0,??RTActionClass@@QAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z,7752,inline_call,TActionClass::TAction_STOP_AI_TRIGGERS,orig_calls,?TAction_STOP_AI_TRIGGERS@TActionClass@@AAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z
 techno,006c1f10,??0TechnoClass@@QAE@ABVNoInitClass@@@Z,409,inline_call,DynamicVectorClass::Add,ours_calls,?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z
 techno,006c2c40,?Draw_Post_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,3341,inline_call,CDTimerClass::Value,orig_calls,?Value@?$CDTimerClass@VSystemTimerClass@@@@QBEHXZ
 techtype,006df9e0,??0?$TypeList@PBVParticleSystemTypeClass@@@@QAE@ABV0@@Z,136,inline_call,??2@YAPAXI@Z,orig_calls,??2@YAPAXI@Z
+uicmnds,006f6d00,?Select_All_Combatants@@YIX_N@Z,725,inline_call,Show_Player_Message,orig_calls,?Show_Player_Message@@YIXPBGH@Z
+uicmnds,006f7b80,?Select_By_Health@@YIX_N@Z,614,inline_call,??2@YAPAXI@Z,orig_calls,??2@YAPAXI@Z
+uicmnds,006f7ec0,?Select_By_Rank@@YIX_N@Z,624,inline_call,??2@YAPAXI@Z,orig_calls,??2@YAPAXI@Z
 unit,006fe610,?Per_Cell_Process@UnitClass@@UAEXW4PCPType@@@Z,3385,inline_call,_com_ptr_t::??C,orig_calls,??C?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@QBEPAUILocomo
 wave,007221d0,?Load@WaveClass@@UAGJPAUIStream@@@Z,349,inline_call,WordStorage_007246d0::initialize,orig_calls,?initialize@WordStorage_007246d0@@QAEPAV1@IPAI@Z
 wdtconflict,00727e30,?Get_String@?$ValueGameOption@E@WorldDominationTour@@UBE?AVWideWstring@@ABV?$rc_ptr@VWDTTerritory@@@@ABV3@@Z,236,inline_call,??H@YI?AVWideWstring@@ABV0@0@Z,orig_calls,??H@YI?AVWideWstring@@ABV0@0@Z
@@ -280,20 +285,6 @@ wonline,00762790,?OnPrivateMessage@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z,306,i
 wonline,00762f70,?OnFind@CChatEventSink@@UAGJJPAUChannel@WOL@@@Z,2867,inline_call,WolNameTable::Key_Hash_00767cd0,orig_calls,?Key_Hash_00767cd0@WolNameTable@@QBEIABVWstring@@@Z
 wonline,00764360,?OnPrivateAction@CChatEventSink@@UAGJJPAUUser@WOL@@PBD@Z,222,inline_call,Wstring::Wstring,orig_calls,??0Wstring@@QAE@PBD@Z
 wonline,00764500,?OnPublicAction@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z,222,inline_call,Wstring::Wstring,orig_calls,??0Wstring@@QAE@PBD@Z
-dropship,004a6b90,?Dropship_Screen@@YIXXZ,10797,no_compile,,,1 guard(s) do not compile
-dropship,004a9af0,??0RGBClass@@QAE@XZ,13,no_compile,,,1 guard(s) do not compile
-dropship,004a9b00,?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ,42,no_compile,,,1 guard(s) do not compile
-dropship,004a9b30,?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z,27,no_compile,,,1 guard(s) do not compile
-dropship,004a9b60,?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ,42,no_compile,,,1 guard(s) do not compile
-dropship,004a9b90,?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z,27,no_compile,,,1 guard(s) do not compile
-dropship,004a9cb0,?Clear@?$VectorClass@PAUButtonFadeEffect@@@@UAEXXZ,39,no_compile,,,1 guard(s) do not compile
-dropship,004a9ce0,?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z,51,no_compile,,,1 guard(s) do not compile
-dropship,004a9d20,?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z,27,no_compile,,,1 guard(s) do not compile
-dropship,004a9df0,?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z,38,no_compile,,,1 guard(s) do not compile
-dropship,004a9f10,?Clear@?$VectorClass@PAUCrossDissolveEffect@@@@UAEXXZ,39,no_compile,,,1 guard(s) do not compile
-dropship,004a9f40,?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z,51,no_compile,,,1 guard(s) do not compile
-dropship,004a9f80,?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z,27,no_compile,,,1 guard(s) do not compile
-dropship,004aa050,?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z,38,no_compile,,,1 guard(s) do not compile
 _rtti,0040db40,_$E41,23,no_draft,,,
 abstract,0040fef0,?get@Leaf_40fef0@@QAEXXZ,23,no_draft,,,
 bitfont,00432270,?get@Leaf_432270@@QAEXXZ,23,no_draft,,,
@@ -308,21 +299,6 @@ building,00454a80,??_G?$DynamicVectorClass@PAVReestablish@@@@UAEPAXI@Z,73,no_dra
 building,00454ba0,?get@Storage_454ba0@@QAEPAXIPAI@Z,74,no_draft,,,
 bullet,00462c50,?unknown_func_462c50@BulletClass@@QAEXXZ,2757,no_draft,,,
 bullet,004642a0,??Y?$TVelocity3D@N@@QAEAAU0@ABU0@@Z,33,no_draft,,,
-dropship,004a9b50,?GetItem@?$VectorClass@PAUButtonFadeEffect@@@@UBEPAUButtonFadeEffect@@H@Z,13,no_draft,,,
-dropship,004a9bb0,?GetItem@?$VectorClass@PAUCrossDissolveEffect@@@@UBEPAUCrossDissolveEffect@@H@Z,13,no_draft,,,
-dropship,004a9bc0,??8?$VectorClass@PAUButtonFadeEffect@@@@UBE_NABV0@@Z,62,no_draft,,,
-dropship,004a9c00,?Resize@?$VectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z,174,no_draft,,,
-dropship,004a9d40,?Resize@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z,176,no_draft,,,
-dropship,004a9e20,??8?$VectorClass@PAUCrossDissolveEffect@@@@UBE_NABV0@@Z,62,no_draft,,,
-dropship,004a9e60,?Resize@?$VectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z,174,no_draft,,,
-dropship,004a9fa0,?Resize@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z,176,no_draft,,,
-dropship,004aa080,??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z,73,no_draft,,,
-dropship,004aa0d0,??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z,73,no_draft,,,
-dropship,004aa120,??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z,73,no_draft,,,
-dropship,004aa170,??_G?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z,73,no_draft,,,
-dropship,004aa1c0,??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z,73,no_draft,,,
-dropship,004aa210,??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@HPBQAUButtonFadeEffect@@@Z,74,no_draft,,,
-dropship,004aa260,??0?$VectorClass@PAUCrossDissolveEffect@@@@QAE@HPBQAUCrossDissolveEffect@@@Z,74,no_draft,,,
 effects,004b3140,_$E41,23,no_draft,,,
 fly,004bfb30,?Magnitude_At_Least_004bfb30@UnknownFacingDir@@QBE_NABU1@@Z,36,no_draft,,,
 fly,004bfb60,?Equal_XY_004bfb60@CoordStruct@@QBEHABU1@@Z,37,no_draft,,,
@@ -339,8 +315,6 @@ map,0056bc00,?Add_Object@?$HashTableClass@IUSubzoneConnectionStruct@@@@QAE_NHABU
 missile,005940b0,??HDirType@@QBE?AV0@ABV0@@Z,28,no_draft,,,
 mpu,005abf60,?RDTSC@@YIXXZ,14,no_draft,,,
 mpu,005abf70,?Get_RDTSC_CPU_Speed@@YIHXZ,450,no_draft,,,
-nulldlg,005cdf00,?Select_Serial_Dialog@@YIHXZ,2580,no_draft,,,
-nulldlg,005cfdb0,??B?$TTimerClass@VSystemTimerClass@@@@QBEHXZ,31,no_draft,,,
 ownrdraw,005f00c0,?unknown_modal_list_atexit_5f00c0@@YAXXZ,23,no_draft,,,
 ownrdraw,005f00e0,?unknown_active_messages_atexit_5f00e0@@YAXXZ,291,no_draft,,,
 ownrdraw,00601490,?Clear_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAEXXZ,68,no_draft,,,
@@ -363,29 +337,11 @@ radar,0062ed70,_$E90,31,no_draft,,,
 radar,0062ed90,_$E95,1,no_draft,,,
 radar,0062eda0,_$E100,22,no_draft,,,
 radar,0062edc0,_$E98,31,no_draft,,,
-scenario,00663490,?unknown_player_value_00663490@seed_00663490@@YAIXZ,79,no_draft,,,
-score,00663fe0,?Presentation@ScoreClass@@QAEXXZ,7782,no_draft,,,
-score,006683d0,??_GScoreFontClass@@UAEPAXI@Z,96,no_draft,,,
-score,00668430,??_GScoreFullFontClass@@UAEPAXI@Z,96,no_draft,,,
-score,00668490,??_GScoreBigFontClass@@UAEPAXI@Z,96,no_draft,,,
-score,006684f0,?Add@?$DynamicVectorClass@PAVScoreAnimClass@@@@QAE_NABQAVScoreAnimClass@@@Z,80,no_draft,,,
 sidebar,00681690,?Unknown_00681690@SelectClass@StripClass@SidebarClass@@QAE_NXZ,25,no_draft,,,
 sidebar,00682520,?get@Leaf_682520@@QAEIXZ,29,no_draft,,,
 srfcache,0068d540,?Remove_Entry@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAE_NABVWstring@@PAUUnknownBitmapEntry@@@Z,684,no_draft,,,
 super,0069ed20,?_AddRef@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ,13,no_draft,,,
 tactical,006ac7a0,?unknown_empty_006ac7a0@seed_006ac7a0@@YAXXZ,1,no_draft,,,
-uicmnds,006f6d00,?Unknown_006F6D00@@YIX_N@Z,725,no_draft,,,
-uicmnds,006f7650,?Unknown_Stopwatch_Start_006F7650@@YAXXZ,28,no_draft,,,
-uicmnds,006f7670,?Unknown_006F7670@@YIXXZ,58,no_draft,,,
-uicmnds,006f7800,?Unknown_006F7800@@YIXPBDP6IXPAXH@ZH@Z,365,no_draft,,,
-uicmnds,006f79c0,?Unknown_006F79C0@@YAXXZ,447,no_draft,,,
-uicmnds,006f7b80,?Unknown_006F7B80@@YIX_N@Z,614,no_draft,,,
-uicmnds,006f7df0,?Unknown_006F7DF0@@YIHPAVTechnoClass@@H@Z,75,no_draft,,,
-uicmnds,006f7e40,?Unknown_Health_Message_006F7E40@@YIPBGH@Z,89,no_draft,,,
-uicmnds,006f7ea0,?unknown_health_state_index_6f7ea0@@YIHH@Z,31,no_draft,,,
-uicmnds,006f7ec0,?Unknown_006F7EC0@@YIX_N@Z,624,no_draft,,,
-uicmnds,006f8130,?Unknown_Veterancy_Message_006F8130@@YIPBGH@Z,89,no_draft,,,
-uicmnds,006f8190,?unknown_veterancy_rank_index_6f8190@@YIHH@Z,31,no_draft,,,
 wave,007246d0,?initialize@WordStorage_007246d0@@QAEPAV1@IPAI@Z,93,no_draft,,,
 wdtconflict,00727cc0,??_G?$rc_ptr@VConflict@WorldDominationTour@@@@UAEPAXI@Z,36,no_draft,,,
 wonline,00765980,_$E9,1,no_draft,,,
@@ -404,14 +360,19 @@ xsurface,007743c0,?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z,748,not_emitted,,
 astar,0042b470,??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z,73,register_order,,,"+6 mov dword ptr [esi], 0x79a76c | orig mov dword ptr [esi], 0x79c534"
 bullet,0045f350,_$E168,88,register_order,,,"+0 mov eax, dword ptr [0x8502fc] | orig mov cl, byte ptr [0x8502b0]"
 campscor,00466a50,?Presentation@CampaignScoreClass@@UAEXV?$DynamicVectorClass@PAUMPlayerScoreType@@@@H_NHPBG@Z,1956,register_order,,,"+11 mov dword ptr [0], eax | orig mov dword ptr [0x85050c], eax"
+laser,005334f0,?Draw_It@LaserDrawClass@@QAEXXZ,1906,register_order,,,"+28 mov al, byte ptr [0] | orig mov al, byte ptr [0xa6e539]"
 map,00567d20,?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z,885,register_order,,,"+1e2 mov bp, word ptr [eax*4 + 0xa6f218] | orig mov bp, si"
 mapgen,0057c4f0,?Seed_Land_Type0@MapGeneratorClass@@QAEXXZ,645,register_order,,,"+175 shl ecx, 1 | orig fadd qword ptr [0x7a5ed0]"
 netshare,005c8dd0,?Set_Slot_Names@@YIXPBG@Z,920,register_order,,,"+2b mov ebp, dword ptr [0xa72d30] | orig mov ebx, dword ptr [0xa72d2c]"
 partsys,0060b670,?Spark_AI@ParticleSystemClass@@AAEXXZ,1277,register_order,,,"+a push ebp | orig mov ebx, ecx"
+score,00663fe0,?Presentation@ScoreClass@@QAEXXZ,7782,register_order,,,"+0 sub esp, 0x69c | orig sub esp, 0x6a0"
 sidebar,0067f800,?Draw_It@StripClass@SidebarClass@@QAEX_N@Z,2760,register_order,,,"+494 mov edx, dword ptr [0] | orig mov edx, dword ptr [0x8323b0]"
 sidebar,006819a0,?Reposition_Sidebar@SidebarClass@@UAEXXZ,1314,register_order,,,"+ef mov edx, dword ptr [0x839638] | orig mov edx, dword ptr [0x839630]"
 techno,006d6ed0,?Railgun_Beam_Damage@TechnoClass@@QAE?AVCoord@@AAV2@PAVAbstractClass@@PAVWeaponTypeClass@@@Z,1521,register_order,,,"+31b sub esp, 8 | orig faddp st(1)"
 techtype,006d9b40,??0TechnoTypeClass@@QAE@PBDW4SpeedType@@@Z,2961,register_order,,,"+478 push ebx | orig mov dword ptr [esi + 0x53c], ebx"
+uicmnds,006f7670,?Type_Select_Key_Up@@YIXXZ,58,register_order,,,"+2d push 1 | orig mov ecx, 0x8324e0"
+unittype,0070ab40,?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z,2013,register_order,,,+3bf je 0x70af18 | orig jne 0x70af05
+voxel,00718060,?Init_Voxel_Matrices@@YIXXZ,3290,register_order,,,"+673 xor esi, esi | orig xor edi, edi"
 wdtmap,0072a880,?WDT_Write_Map_Ini@@YIXABVWstring@@0@Z,1652,register_order,,,"+121 mov dword ptr [esp + 0x2c], 0 | orig mov dword ptr [esp + 0x2c], 0x7af298"
 wdtmap,0072af50,??4?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@QAEAAV0@ABV0@@Z,21,register_order,,,"+9 mov ecx, dword ptr [ecx + 8] | orig mov dword ptr [eax + 4], edx"
 wonline,00750330,?Negotiate_Scenario_Transfer@@YIH_N@Z,2520,register_order,,,+126 push 0 | orig push 0x7ff8c0
@@ -424,17 +385,6 @@ wonline,00760c00,?OnUserList@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@@Z,2
 builtype,0045e290,?Get_Draw_Rect@BuildingTypeClass@@QAE?AV?$TRect@H@@XZ,1189,stack_layout,,,"+355 mov edi, dword ptr [esp + 0x54] | orig mov edi, dword ptr [esp + 0x4c]"
 map,0054f250,?Zone_Span@MapClass@@QAEHPAUCellZoneStruct@@HAAH@Z,1386,stack_layout,,,"+26 mov dword ptr [esp + 0x1c], edi | orig mov dword ptr [esp + 0x20], edi"
 wonline,0073ccb0,?Encode_Game_Options@@YIXPAD@Z,797,stack_layout,,,"+161 mov dword ptr [esp + 0x24], ebp | orig mov dword ptr [esp + 0x2c], ebp"
-audevent,004067e0,?AudioPriorityFromName@@YI_NPBDPAH@Z,69,text_if0,,,
-audevent,00406830,?AudioControlApplyKeyword@@YI_NPAIPBD@Z,73,text_if0,,,
-audevent,00406880,?AudioTypeApplyKeyword@@YIHPAIPBD@Z,98,text_if0,,,
-audio,00406ea0,?Audio_Service@@YIXXZ,129,text_if0,,,
-audsrc,00408530,?AudioFormatReadWaveFile@@YIHPAVFileClass@@PAUAudioFormat@@PAH@Z,468,text_if0,,,
-beacon,0042e370,?Place_Beacon@BeaconManagerClass@@QAEXHVCoord@@H@Z,909,text_if0,,,
-beacon,0042e990,?Remove_Beacon@BeaconManagerClass@@QAEXHH@Z,581,text_if0,,,
-beacon,0042ec20,?EditBeaconMessage@BeaconManagerClass@@QAEXPBGHH_N@Z,679,text_if0,,,
-bitfont,00431150,?Load_Data@BitFont@@SIPAUInternalData@1@PBD@Z,624,text_if0,,,
-blight,00433970,?AI@BuildingLightClass@@UAEXXZ,1818,text_if0,,,
-laser,005334f0,?Draw_It@LaserDrawClass@@QAEXXZ,1906,text_if0,,,
 ldprgmgr,00535ab0,?Text_Origin@LoadProgressManager@@QAE?AVPoint2D@@XZ,166,text_if0,,,
 ldprgmgr,00535b90,?Load_Mixes@LoadProgressManager@@QAEXXZ,92,text_if0,,,
 ldprgmgr,00536b80,?Get_Briefing_Area@@YI?AV?$TRect@H@@XZ,118,text_if0,,,
@@ -442,20 +392,7 @@ ldprgmgr,00536c00,?Get_Loading_Text_Area@@YI?AV?$TRect@H@@XZ,108,text_if0,,,
 ldprgmgr,00536c70,?Shade_Text_Area@@YIXPBGPAVSurface@@HHHH_N@Z,177,text_if0,,,
 ldprgmgr,00536d30,?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z,202,text_if0,,,
 ldprgmgr,00536e20,?Release@LoadProgressManager@@QAEXXZ,127,text_if0,,,
-options,005da3f0,?Unlock_Movie@OptionsClass@@QAEXPBD@Z,125,text_if0,,,
-options,005da470,?Fill_Movie_List@OptionsClass@@QAEXPAUHWND__@@@Z,287,text_if0,,,
-saveload,006554a0,?Save_Game@@YI_NPBDPBG_N@Z,1040,text_if0,,,
-saveload,006558b0,?Put_All@@YI_NPAUIStream@@H@Z,4055,text_if0,,,
-score,00667840,??0ScoreFontClass@@QAE@XZ,43,text_if0,,,
-score,00667870,??0ScoreFontClass@@QAE@HHPBXPAVConvertClass@@@Z,61,text_if0,,,
-score,006678b0,??1ScoreFontClass@@UAE@XZ,76,text_if0,,,
-score,00667900,?Load_Sounds@ScoreFontClass@@QAEXXZ,344,text_if0,,,
-score,00667dc0,??0ScoreFullFontClass@@QAE@PAVConvertClass@@@Z,192,text_if0,,,
-score,00667e80,??0ScoreBigFontClass@@QAE@PAVConvertClass@@@Z,192,text_if0,,,
 srfcache,0068c600,?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z,1046,text_if0,,,
-unittype,0070ab40,?Read_INI@UnitTypeClass@@UAE_NABVCCINIClass@@@Z,2013,text_if0,,,
-voxel,00718060,?Init_Voxel_Matrices@@YIXXZ,3290,text_if0,,,
-vqalib_drawer,00777c90,?Select_Frame@@YIJPAU_VQAHandleP@@@Z,921,text_if0,,,
 wolstart,0073a300,?Wonline_Main@@YIH_N@Z,884,text_if0,,,
 foot,004cbb40,?Search_For_Tiberium_Weighted@FootClass@@QAE?AVCell@@H@Z,1467,unbound,??0?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@QAE@HPBV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z,,unbound callee
 map,0056c870,??_G?$VectorClass@W4PassabilityType@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@W4PassabilityType@@@@6B@,,unbound data
@@ -463,7 +400,6 @@ map,0056c8c0,??_G?$DynamicVectorClass@W4PassabilityType@@@@UAEPAXI@Z,73,unbound,
 netshare,005cd770,??0?$DynamicVectorClass@PBVMultiMission@@@@QAE@IPBQBVMultiMission@@@Z,93,unbound,??_7?$VectorClass@PBVMultiMission@@@@6B@,,unbound data
 netshare,005cd900,??_G?$VectorClass@PBVMultiMission@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@PBVMultiMission@@@@6B@,,unbound data
 netshare,005cd950,??_G?$DynamicVectorClass@PBVMultiMission@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@PBVMultiMission@@@@6B@,,unbound data
-scenario,00663350,?Write_Waypoints@ScenarioClass@@QBEXAAVCCINIClass@@@Z,143,unbound,_?WAYNAME@?1??Write_Waypoints@ScenarioClass@@QBEXAAVCCINIClass@@@Z@4QBDB,,unbound data
 teamtype,006bed50,?Suggested_New_Team@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z,1282,unbound,??0?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@QAE@IPBV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z,,unbound callee
 wdtmap,0072baa0,??_G?$VectorClass@VCentroid@WorldDominationTour@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@VCentroid@WorldDominationTour@@@@6B@,,unbound data
 wonline,00744090,?Pick_Lobby@@YIH_N@Z,1404,unbound,??_C@_0O@KJFF@Territory?$CF02d?$AA@,,unbound data
