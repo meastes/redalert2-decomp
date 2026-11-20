@@ -1262,7 +1262,7 @@ bool ShipLocomotionClass::While_Moving(bool just_started) // RA2: as above
 /// <returns>bool; Should this routine be called again because the start was delayed?</returns>
 bool ShipLocomotionClass::Start_Of_Move(bool & stop_processing, bool retry, bool force_straight) // RA2: ra2-decomp's twin text
 {
-	FacingType		facing = LinkedTo->Path[0];				// Direction movement will commence. // RA2: as above
+	FacingType facing = LinkedTo->Path[0];				// Direction movement will commence. // RA2: as above
 
 	if (!Is_Moving() && facing == FACING_NONE) { // RA2: as above
 		IsTurretLockedDown = false; // RA2: as above
@@ -1836,12 +1836,12 @@ bool ShipLocomotionClass::Start_Of_Move(bool & stop_processing, bool retry, bool
 				}
 
 			} else {
-				memcpy(&LinkedTo->Path[0], &LinkedTo->Path[2], sizeof(LinkedTo->Path[0]) * (CONQUER_PATH_MAX-2)); // RA2: as above
+				memcpy(&LinkedTo->Path[0], &LinkedTo->Path[2], sizeof(LinkedTo->Path[0]) * (CONQUER_PATH_MAX - 2)); // RA2: as above
 				LinkedTo->Path[CONQUER_PATH_MAX-2] = FACING_NONE; // RA2: as above
 				LinkedTo->IsPlanningToLook = true; // RA2: as above
 			}
 		} else {
-			memcpy(&LinkedTo->Path[0], &LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * (CONQUER_PATH_MAX-1)); // RA2: as above
+			memcpy(&LinkedTo->Path[0], &LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * (CONQUER_PATH_MAX - 1)); // RA2: as above
 		}
 
 		LinkedTo->Path[CONQUER_PATH_MAX-1] = FACING_NONE; // RA2: as above
