@@ -27,7 +27,6 @@ void Init_Vocs(CCINIClass &ini); // RA2: 0x00714540; reads the rules through a n
 void Free_Vocs(void); // RA2: 0x00714860
 
 int Sound_Effect(VocType voc, float volume=1, int=0); // RA2: no such routine; callers play through VocClass::PlayGlobal
-int Voice_Sound_Effect(VocType voc, float volume=1);
 int Sound_Effect(VocType voc, Coord const & coord);
 VocClass * VocClass_From_Name(char const * name);
 char const * Voc_Name(VocType voc); // RA2: 0x00714A00
