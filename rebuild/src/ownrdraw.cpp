@@ -2805,6 +2805,7 @@ inline int __cdecl Last_Step(int const *order, int pieces) // RA2: as above
     return steps; // RA2: as above
 }
 
+#ifdef RA2_NON_MATCHING // exact form, count-sensitive
 void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
 {
     WinData *record = Get_Record(dialog); // RA2: as above
@@ -2999,6 +3000,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse) // RA2: as above
         SendMessageA(dialog, 0x4ed, 0, 0); // RA2: as above
     }
 }
+#endif
 
 }
 
@@ -8341,6 +8343,7 @@ struct TrackBarState { // RA2: as above
     int click_suppress; // RA2: as above
 };
 
+#ifdef RA2_NON_MATCHING // exact form, count-sensitive
 LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: as above
 {
     bool play_click = true;
@@ -8673,6 +8676,7 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 
     return 0; // RA2: as above
 }
+#endif
 
 }
 
