@@ -9529,15 +9529,14 @@ void __fastcall Draw_Bits(Rect const * area, Surface * surface) // RA2: as above
 }
 
 
-bool __fastcall Get_Back_Art(); // RA2: as above
-void __fastcall Draw_Interface_Frame(Surface *surface, Rect const &window, bool arg3); // RA2: as above
-void __fastcall Draw_Dialog_Background_Shapes(Surface *surface, Rect const &window, ConvertClass *drawer, ShapeSet const *shape640, // RA2: as above
-                                 ShapeSet const *shape); // RA2: as above
-void __fastcall Draw_Lobby_Back(Surface *surface, Rect const &window); // RA2: as above
-void __fastcall Draw_Chat_Back(Surface *surface, Rect const &window); // RA2: as above
-void __fastcall Draw_Setup_Back(Surface *surface, Rect const &window); // RA2: as above
-void __fastcall Draw_Framed_Back(Surface *surface, Rect const &window, bool arg3); // RA2: as above
-void *Get_Popup_Drawer(); // RA2: as above
+bool __fastcall Is_Interface_Art_Loaded(void); // RA2: 0x6F3460 (txtlabel2.cpp)
+void __fastcall Draw_Interface_Frame(Surface * surface, Rect const & window, bool arg3); // RA2: 0x6F3650 (txtlabel2.cpp)
+void __fastcall Draw_Dialog_Backdrop(Surface * surface, Rect const & window, ConvertClass * drawer, ShapeSet * shape640, ShapeSet * shape); // RA2: 0x6F3930 (txtlabel2.cpp)
+void __fastcall Draw_Slide_MP_Button(Surface * surface, Rect const & window); // RA2: 0x6F3A60 (txtlabel2.cpp)
+void __fastcall Draw_Slide_Top(Surface * surface, Rect const & window); // RA2: 0x6F3AC0 (txtlabel2.cpp)
+void __fastcall Draw_Score_Top(Surface * surface, Rect const & window); // RA2: 0x6F3B20 (txtlabel2.cpp)
+void __fastcall Draw_Sidebar_Art(Surface * surface, Rect const & window, bool tabs); // RA2: 0x6F4620 (txtlabel2.cpp)
+ConvertClass * __cdecl Get_Dialog_Drawer(void); // RA2: 0x6F2230 (txtlabel2.cpp)
 
 namespace OwnerDraw { // RA2: as above
 
@@ -9547,7 +9546,7 @@ static inline void __cdecl Lookup(unsigned int const &key, WinData *&record) // 
 }
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 548 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 536 bytes differ: Is_Chat_Dialog's lookup calls keyHash (0x602020) where the executable expands it; the root is a little short of IL for that budget (two probe statements flip it), TibSun's Draw_Dialog_Back forms tried; Art_Popup_Back* are txtlabel2's ArtPopupBack* (globals.h declares the other spelling)
 void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
 {
     using namespace OwnerDraw;
@@ -9578,22 +9577,22 @@ void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
             }
             if (record->ButtonKind == 1) { // RA2: as above
                 if (Session.Is_In_Game()) { // RA2: as above
-                    Draw_Framed_Back(surface, full, false); // RA2: as above
+					Draw_Sidebar_Art(surface, full, false); // RA2: as above
                 } else {
-                    if (Get_Back_Art()) { // RA2: as above
+					if (Is_Interface_Art_Loaded()) { // RA2: as above
                         Draw_Interface_Frame(surface, full, !record->IsWaiting); // RA2: as above
                         drawer = (ConvertClass *)Control_Drawer(window); // RA2: as above
-                        ShapeSet const *shape640 = (ShapeSet const *)Control_Shape_640(window); // RA2: as above
-                        ShapeSet const *shape = (ShapeSet const *)Control_Shape(window); // RA2: as above
-                        Draw_Dialog_Background_Shapes(surface, full, drawer, shape640, shape); // RA2: as above
+						ShapeSet * shape640 = (ShapeSet *)Control_Shape_640(window); // RA2: as above
+						ShapeSet * shape = (ShapeSet *)Control_Shape(window); // RA2: as above
+						Draw_Dialog_Backdrop(surface, full, drawer, shape640, shape); // RA2: as above
                         if (record->IsLobbyArt) { // RA2: as above
-                            Draw_Chat_Back(surface, full); // RA2: as above
+							Draw_Slide_Top(surface, full); // RA2: as above
                         }
                         if (record->IsLobbyFrame) { // RA2: as above
-                            Draw_Lobby_Back(surface, full); // RA2: as above
+							Draw_Slide_MP_Button(surface, full); // RA2: as above
                         }
                         if (Is_Chat_Dialog(window)) { // RA2: as above
-                            Draw_Setup_Back(surface, full); // RA2: as above
+							Draw_Score_Top(surface, full); // RA2: as above
                         }
                     }
                 }
@@ -9612,7 +9611,7 @@ void __fastcall Dialog_On_WM_PAINT(HWND window) // RA2: as above
                 } else {
                     shape = Art_Popup_Back; // RA2: as above
                 }
-                drawer = (ConvertClass *)Get_Popup_Drawer(); // RA2: as above
+				drawer = Get_Dialog_Drawer(); // RA2: as above
                 Draw_Shape(*surface, *drawer, (ShapeSet const *)shape, 0, Point2D(0, 0), to, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
             } else {
                 Surface *back = SurfaceCache.GetSurface(OwnerDraw::Dialog_Back_Name, 0); // RA2: as above
