@@ -145,28 +145,28 @@ void IonBlastClass::AI()
 				Rule->IonCannonWarhead, 0, 0);
 		}
 
-		Cell const &center = Position.As_Cell();
+		Cell const & center = Position.As_Cell();
 
 		for (int x_offset = -3; x_offset < 4; x_offset++) {
 			for (int y_offset = -3; y_offset < 4; y_offset++) {
-				CellClass &cell = Map[center + Cell(x_offset, y_offset)];
-				ObjectClass *occupier = cell.Cell_Occupier();
+				CellClass & cell = Map[center + Cell(x_offset, y_offset)];
+				ObjectClass * occupier = cell.Cell_Occupier();
 
 				while (occupier != 0) {
 					if (occupier->Fetch_RTTI() == RTTI_INFANTRY ||
 						occupier->Fetch_RTTI() == RTTI_UNIT) {
-						FootClass *foot = (FootClass *)occupier;
+						FootClass * foot = (FootClass *)occupier;
 						Point2D occupier_point;
 						TacticalMap->Coord_To_Pixel(
 							occupier->Get_Coord(), occupier_point);
 
 						Point2D diff = occupier_point - point;
 						int screen_dist = (int)fastmath::sqrt(
-							(double)diff.Y * diff.Y +
-							(double)diff.X * diff.X) + 8;
+											  (double)diff.Y * diff.Y +
+											  (double)diff.X * diff.X) + 8;
 
 						if (screen_dist < 128) {
-							char *displacement =
+							char * displacement =
 								(char *)BlastSurfaces[Lifetime]->Lock(
 									Point2D(screen_dist + 128, 64));
 
@@ -177,10 +177,10 @@ void IonBlastClass::AI()
 								foot->IonBlastYDrawOffset = 2 * draw_offset;
 							}
 
-							VoxelLibrary *voxel;
+							VoxelLibrary * voxel;
 							if (foot->TClass->Voxel.VoxLib != NULL &&
 								(voxel = foot->TClass->Voxel.VoxLib,
-								 !voxel->Load_Failed()) &&
+									!voxel->Load_Failed()) &&
 								*displacement >= 0) {
 								Coord blast_coord = Position;
 								Coord occupier_coord = occupier->Get_Coord();
@@ -225,9 +225,9 @@ void IonBlastClass::AI()
 									float c3 = facing.X;
 									float s3 = facing_sin;
 									if (fabs(c2 * forwards - s2 * sideways -
-											 normal.X) > 0.0002 ||
+											normal.X) > 0.0002 ||
 										fabs(c3 * sideways + s3 * forwards -
-											 normal.Y) > 0.0002) {
+											normal.Y) > 0.0002) {
 										sideways = -sideways;
 									}
 
@@ -235,25 +235,25 @@ void IonBlastClass::AI()
 										blast_dist + WaveAmplitudeFalloff;
 									double height =
 										(fastmath::sin(
-											(blast_dist -
-											 (double)Lifetime * WavePhaseSpeed +
-											 38.0) * WaveFrequency) * 3.5 + 3.0) *
+											 (blast_dist -
+												 (double)Lifetime * WavePhaseSpeed +
+												 38.0) * WaveFrequency) * 3.5 + 3.0) *
 										WaveAmplitudeFalloff;
 									double slope =
 										((fastmath::cos(
-											(blast_dist -
-											 (double)Lifetime * WavePhaseSpeed +
-											 38.0) * WaveFrequency) *
-										  WaveFrequency *
-										  WaveAmplitudeFalloff * 3.5) *
-										 decay - height) /
+											  (blast_dist -
+												  (double)Lifetime * WavePhaseSpeed +
+												  38.0) * WaveFrequency) *
+											 WaveFrequency *
+											 WaveAmplitudeFalloff * 3.5) *
+												decay - height) /
 										(decay * decay);
 
 									foot->AngleRotatedSideways =
 										(float)(sideways * slope * WaveRockScale);
 									foot->AngleRotatedForwards =
 										(float)(-(forwards * slope *
-												  WaveRockScale));
+											WaveRockScale));
 								}
 							}
 						}

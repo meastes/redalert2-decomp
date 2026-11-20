@@ -6439,7 +6439,7 @@ int TechnoClass::Get_Z_Fudge_Cliff(void) const
 // RA2: Overlay_Is_Rock and Get_Z_Adjust are ra2-decomp's twin text
 static inline bool Overlay_Is_Rock(int overlay)
 {
-	OverlayTypeClass *otype = OverlayTypes[overlay];
+	OverlayTypeClass * otype = OverlayTypes[overlay];
 	return otype->IsARock;
 }
 
@@ -6457,9 +6457,9 @@ int TechnoClass::Get_Z_Adjust(void) const
 	Cell cell = PositionCell;
 	CellClass *cptr = &Map[cell];
 	if (RTTI == RTTI_UNIT) {
-		UnitClass const *unit = static_cast<UnitClass const *>(this);
+		UnitClass const * unit = static_cast<UnitClass const *>(this);
 		if (unit->IsTethered) {
-			BuildingClass *building = (BuildingClass *)unit->Radio_Link(0);
+			BuildingClass * building = (BuildingClass *)unit->Radio_Link(0);
 			if (building->RTTI == RTTI_BUILDING && building->Get_Mission() == MISSION_UNLOAD) {
 				return zadjust2 - 3;
 			}
@@ -6531,7 +6531,7 @@ int TechnoClass::Get_Z_Adjust(void) const
 					for (int j = 0; j < ARRAY_SIZE(cptrs); j++) {
 						IsometricTileType ittype = cptrs[j]->ITType;
 						int subtile;
-						IsometricTileTypeClass *iptr;
+						IsometricTileTypeClass * iptr;
 						if (ittype == ISOTILE_NONE || ittype == ISOTILE_NONE_LEGACY) {
 							iptr = IsometricTileTypes[TILE_CLEAR];
 							subtile = 0;

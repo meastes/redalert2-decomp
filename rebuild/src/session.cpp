@@ -1584,7 +1584,7 @@ MultiMission::MultiMission(INIClass const & ini, char const * name)
 	MaxPlayers = ini.Get_Int(name, "MaxPlayers", MaxPlayers);
 	char disks[0x80];
 	if (ini.Get_String(name, "CD", "", disks, 0x80)) {
-		char *token = strtok(disks, ",");
+		char * token = strtok(disks, ",");
 		while (token && *token) {
 			Disks.Add((DiskID)atoi(token));
 			token = strtok(0, ",");
