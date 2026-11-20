@@ -1140,7 +1140,7 @@ VectorClass<ButtonFadeEffect *>::VectorClass(int size, ButtonFadeEffect * const 
 	*/
 	if (size) {
 		if (array) {
-			Vector = new((void*)array) ButtonFadeEffect *[size];
+			Vector = new ((void *)array) ButtonFadeEffect *[size];
 		} else {
 			Vector = new ButtonFadeEffect *[size];
 			IsAllocated = true;
@@ -1161,7 +1161,7 @@ VectorClass<CrossDissolveEffect *>::VectorClass(int size, CrossDissolveEffect * 
 	*/
 	if (size) {
 		if (array) {
-			Vector = new((void*)array) CrossDissolveEffect *[size];
+			Vector = new ((void *)array) CrossDissolveEffect *[size];
 		} else {
 			Vector = new CrossDissolveEffect *[size];
 			IsAllocated = true;

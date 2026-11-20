@@ -11669,7 +11669,7 @@ VectorClass<MapRegionClass *>::VectorClass(int size, MapRegionClass * const * ar
 	*/
 	if (size) {
 		if (array) {
-			Vector = new((void*)array) MapRegionClass *[size];
+			Vector = new ((void *)array) MapRegionClass *[size];
 		} else {
 			Vector = new MapRegionClass *[size];
 			IsAllocated = true;
@@ -11690,7 +11690,7 @@ VectorClass<Rect>::VectorClass(int size, Rect const * array) :
 	*/
 	if (size) {
 		if (array) {
-			Vector = new((void*)array) Rect[size];
+			Vector = new ((void *)array) Rect[size];
 		} else {
 			Vector = new Rect[size];
 			IsAllocated = true;
@@ -11768,7 +11768,7 @@ bool IndexClass<int, MapRegionClass *>::Increase_Table_Size(int amount)
 		/*
 		**	Make the new table the current one (and delete the old one).
 		*/
-		delete [] IndexTable;
+		delete[] IndexTable;
 		IndexTable = table;
 		IndexSize += amount;
 		Invalidate_Archive();
