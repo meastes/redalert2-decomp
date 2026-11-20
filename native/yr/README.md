@@ -350,9 +350,24 @@ the longer a game runs (each a trap, as on the Mac).
   Enhancements -> Game interface size 1.5x -> Ok -> a skirmish: the new game's sidebar surface 400 of 600
   rows, play split with a 252-point column in an 884-wide window, the mapping check, the column drawn to
   the bottom and the command bar along the map's bottom, the in-game menu shown whole; a run with the
-  defaults unchanged. Still RA2's only, needing its own YR work: **HD vehicles** (RA2's 815-line module
-  on RA2's voxel renderer, its passes, Bit_Blit and caches; gamemd.exe's renderer differs and parts are
-  drafts) and Map zoom below 1x (see the lane N19 section). The YR page leaves the HD vehicles row off. Mod is the host's row and is shown in both games; widescreen on the Mac has no
+  defaults unchanged.
+  **HD vehicles** is Yuri's Revenge's too (lane N19): `glue/yr_hd_vehicles.cpp` is RA2's
+  link/native_hd_vehicles.cpp (C16, C17, C23) on the YR tree's classes, hooked by 10 fixups and two glue
+  lines. The YR tree's renderer is TibSun's, the same shape as RA2's: VoxelDrawSystem's _Render (0x007542F0,
+  0x00754510) runs the sub-pixel passes after its 1x draw (Yr_Hd_Voxel_Replay is its loops), VoxelLibrary::
+  Render_Object 0x00756590 and Render_Shadow 0x00756860 take the passes' start offsets (after the tree's
+  x87_ftol rewrite), Bit_Blit 0x004373B0 is renamed Bit_Blit_Core_Native and wrapped (YR's Bit_Blit takes a
+  tint: the Nx rows go through the blitter's Blit_Copy_Tinted then), DSurface::Blit_From 0x004BB0D0's Blt
+  carries the Nx pixels, the voxel and shadow caches are off while it is on (Techno_Draw_Voxel 0x00706640,
+  Techno_Draw_Voxel_Shadow 0x00706BD0), the renderers name their owner (techno_native.inc's
+  Techno_Render_Voxel_Object, Techno_Render_Voxel_Shadow 0x00707280), and the setting is taken where N18 takes
+  the zoom (Start_Scenario, Get_All); 3x falls back to 2x in a network game (Session.Type). One difference in
+  the code: YR's depth and alpha buffers hand the blitters addresses (Get_Buffer_Offset, Wrap_Overflow), so
+  an Nx row's depth and alpha values are laid from the row's own place in the buffer and put back after the
+  row (RA2's used the buffer's head). The host's overlay is shared. ctest `yr-native-hd-vehicles`
+  (yr/tests/yr_hd_vehicles.py): a skirmish at 2x with Map zoom 1.5x and one at 3x, the view scrolled: every
+  count has renders and Nx blits, vehicles shown at Nx (about 8,000 screen pixels), mismatched 0. The YR
+  page now shows every row. Not carried over yet: Map zoom below 1x (the lane N19 section: the plan). Mod is the host's row and is shown in both games; widescreen on the Mac has no
   row and is RA2's (YR's shell runs in its own 800x600 mode).
 * **Long games had one opponent.** The skirmish setup's map 0 (The Alamo) is a two-player map, and
   the setup closes every slot past the first opponent: lane Y6's ten-minute Mac runs and lane Y7's
@@ -1535,5 +1550,5 @@ redraws its command bar only once the mouse passes over it.
    and the port loading one the installed game wrote (yr-native-save picks it up from the data folder).
 6. (lane Y8) Map zoom, Zoom gestures, Game interface size and HD vehicles for Yuri's Revenge: a YR
    copy of each native/link module and its fixups in the YR units (lane Y8 section: why). Map zoom and
-   the gestures from 1x up (lane N18) and Game interface size (lane N19) are done; HD vehicles and Map
-   zoom below 1x remain (lane N19's plan below).
+   the gestures from 1x up (lane N18), Game interface size and HD vehicles (lane N19) are done; Map zoom
+   below 1x remains (lane N19's plan below).
