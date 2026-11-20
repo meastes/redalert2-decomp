@@ -2869,11 +2869,17 @@ range do not count, and any reference inside the stretch resets the count. The w
   defined in the class flipped sidebar SelectClass::Action 0x6809F0 (4 bytes; the known count-sensitive row);
   declared in the class and defined `inline` in techtype.cpp, their only user, as ra2-decomp lays them out, 98
   includers keep every row and planmgr's parked count-sensitive Planning_Update 0x614010 is exact again.
-- HouseTypeClass::Read_INI 0x4F9550, still parked, measured with the Prefix reference in: the unit list reader has
-  35 to 42 budget units too many (a charged 42 at the top is exact but for the probe; 96 works, 150 does not), or
-  equally one more inline site after the unit reader with 41 to about 160 more root budget (one trailing site and
-  six to twenty 8-unit pads give the image's list; none to four pads leave one infantry copy called). Yuri's
-  Revenge's matched twin (ours plus `ini.Reset()`) is 2,325 B against our 2,320 and the image's 2,275, so by size
-  it is in our state (not checked against its image): RA2's root then differs from the twin text itself. il_lab sizes there: TypeList operator= 54 (DynamicVectorClass's 64, VectorClass's 188), copy
-  constructor 62 (DVC copy 88), ~TypeList 50 (Clear 76), Add 142, TypeList() 58 (DVC constructor 80, VectorClass
-  constructor 136), CountryName(char const *) about 72, its operator= 56, Delete_Index 106.
+- A coined stand-in class costs what its members cost, not what the original's did. HouseTypeClass::Read_INI
+  0x4F9550 sat 35 to 42 budget units over the image at its unit list reader through several lanes (a charged 42 at the top
+  was exact but for the probe; or one trailing site with 41 to 160 more root budget). ParentCountry was
+  ra2-decomp's CountryName, a struct written to reproduce the stores; the tree's own TStringID<24> (IniName's type:
+  same 25 bytes, same constructor code) has an operator= that returns by value, whose copy the compiler drops from
+  the code but counts in the size, and with it the call list is the image's and the unit is whole (90 rows).
+  When a root is a few tens of units off and holds an assignment or construction of a small helper class, ask
+  whether the tree already has the real class for that member before measuring: il_lab there read
+  CountryName(char const *) about 72 and its operator= 56, TypeList operator= 54 (DynamicVectorClass's 64,
+  VectorClass's 188), copy constructor 62 (DVC copy 88), ~TypeList 50 (Clear 76), Add 142, TypeList() 58,
+  Delete_Index 106. Name() is nearer the image than IniName in that root (IniName needs a spend of 150 to 204).
+- A count-sensitive row can sit on a single count: with houstype.h one struct lighter, sidebar SelectClass::Action
+  is 4 bytes off at +0 and exact at every probe from +1 to +16 declarations, while queue's parked 0x62A360 came
+  back at the same change. Probe both directions and run countsens before deciding what a header change costs.
