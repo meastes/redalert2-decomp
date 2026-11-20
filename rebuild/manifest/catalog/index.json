@@ -2164,7 +2164,7 @@
       },
       {
         "path": "rebuild/include/techtype.h",
-        "sha256": "2c6f653fe58fa61ec237c7d1713885649c709d0fe5878ab87c96ca5b4ebb1f1b"
+        "sha256": "7ccb45768e89c65ae71cd9be0bdb84044dcd0bda6e54c8cdd466af1116389e0c"
       },
       {
         "path": "rebuild/include/teleport.h",
@@ -4020,7 +4020,7 @@
     ["rebuild-pk", 18],
     ["rebuild-pkpipe", 9],
     ["rebuild-pkstraw", 8],
-    ["rebuild-planmgr", 321],
+    ["rebuild-planmgr", 322],
     ["rebuild-polygon", 2],
     ["rebuild-power", 30],
     ["rebuild-preview", 25],
@@ -4098,7 +4098,7 @@
     ["rebuild-team", 111],
     ["rebuild-teamtype", 41],
     ["rebuild-techno", 255],
-    ["rebuild-techtype", 52],
+    ["rebuild-techtype", 54],
     ["rebuild-teleport", 46],
     ["rebuild-temporal", 50],
     ["rebuild-terrain", 42],
@@ -5134,7 +5134,7 @@
     "rebuild-pk": "73dc2deb0e6ce68dea5695d2a5a03df10695747a56d6c82a52f7b3378cb1e64d",
     "rebuild-pkpipe": "f54e81c8684b65847aec7c7d312c6b596dd8ccf224ceeebeafaa14438592e992",
     "rebuild-pkstraw": "548d90ef1de52ab383eb04a6d207bdd7211e6ed1d124a8652470444016bf5fed",
-    "rebuild-planmgr": "aaacbae63954957309c4a845b687df92b3f2311f245f665393aa568b40df7cc3",
+    "rebuild-planmgr": "c32570b1587b1a11c90ad8a43f973958c963804ef63c27543674192dc700fc99",
     "rebuild-polygon": "cfbec028d052920a9a1ecbfe016ae7955ccfb5f556e44668c59e38c558c7adf3",
     "rebuild-power": "22639887e33dfebdf363bcb04ed3bce33fa7a2b5b2b96fb32717ae169c588eb4",
     "rebuild-preview": "d518631984f2961ec35446db195d2b1fa22de277f9d8a2519bcaca020b6f28db",
@@ -5212,7 +5212,7 @@
     "rebuild-team": "16f01738e0c98ced844d7a5e650aaf6a7cb0e01c6d3e1059e1eb02e699674410",
     "rebuild-teamtype": "521f7a01102ad46481801b08d5e8e8961c0835de36193b672ec14bcf341ea5d4",
     "rebuild-techno": "70fee5384411e8092894ef480217399091a836fa84c1f607fe063ef2dc3ededd",
-    "rebuild-techtype": "f884c958eb50a6e14c0be7aae0a597b4984913cbf4683cb96d25c0659c053aa5",
+    "rebuild-techtype": "44e1a998812e8b248f0fccbf5c78f1e4d6458e12d5b933657822ced4d08f0a50",
     "rebuild-teleport": "1bcb1b450aef5da008a763477f64f62eb6bbceffb1b9939ede93c0141ffc2e1a",
     "rebuild-temporal": "7877bff332526c36851553ff8b1d2d4f68d72ee91ebc5d2f1c891810930baab9",
     "rebuild-terrain": "7391fec93b80a097a1b4bf40a26347480557962866b0c35b6e38fbeb013f35db",
