@@ -129276,14 +129276,7 @@
    "_$S187": "00a76661",
    "_$S193": "00a76660"
   },
-  "partial_ok": true,
-  "count_sensitive": {
-   "00614010": {
-    "windows": "globals.h at lane M1's state (BriefingButton and OptionsButton declared as RadarClass static members, their two global externs gone) with plain probe declarations at its end: +0 off (4 bytes: two loads swapped), +1 +2 +3 +4 +6 +8 exact; the old globals.h (the two externs): exact",
-    "header": "globals.h (lane M1, 2026-11-20: the two shape buttons moved into RadarClass, as their guarded destructors evidence)",
-    "note": "lane M1 probe 2026-11-20: (a) displacing content is two externs that named the buttons as globals the image does not hold; (b) planmgr.cpp uses neither button; (c) the unchanged text is exact on the old header and with any probe declaration added"
-   }
-  }
+  "partial_ok": true
  },
  "taction": {
   "core": [

@@ -2831,3 +2831,49 @@ range do not count, and any reference inside the stretch resets the count. The w
   `_offsets` (0x7D2B58) is followed in the image by the statics of Closest_Free_Spot, which is parked, so the
   object lays Clear_Icon's tables 36 bytes early, pads the next one by 4, and the per-symbol data compare refuses
   the section. Such a row lands with the parked neighbour whose statics lie between, not alone.
+
+## Later inline sites of a long reader, and specializations left behind (found in the rebuild (lane FH1))
+
+- Found in the rebuild (lane FH1): in a long root an early nested site sits on a knife edge that every later inline
+  site of the root moves. TechnoTypeClass::Read_INI 0x6DAF60 (12,659 B): the image calls VectorClass<int>::Clear
+  for the temporaries of five of the six Voice list statements and the DynamicVectorClass<int> copy at +0x1A06,
+  where the draft expanded them. The destructor's nested share is what is left divided by every inline site after
+  it in the root (hundreds here), against a Clear of about 76 units (il_lab, read in houstype), so one site more
+  or less later in the function flips a statement. A charged probe at the top needs 192 units for the first
+  statement and 372 for three (lane F2); the same effect is ten inline sites the draft spelled
+  by hand, all in ra2-decomp's twin text at the same places: the unit's own `_Scale_To_256` for the Speed= clamp
+  (one site: the first Clear and the copy), the eight recoil statements as `setter(ini.Get_Int(..., getter()))`
+  through TurretControl's accessors where main's coined Get_Recoil helpers had one site each (eight more sites:
+  three Clears), and the unit's own out-of-line `Has_Turret_Weapons()` at the art section's turret test (the last).
+  Count sites before measuring: list the twin's callee vocabulary against the draft's
+  (`grep -o '[A-Za-z_:]*(' | sort | uniq -c`), and read every callee the twin has and the draft lacks.
+- An accessor that Yuri's Revenge keeps out of line at the end of a unit, among the template copies, is the class's
+  own inline member in RA2 (TurretControl's eight at 0x717A30-0x717AD0, the VoxelLibrary load test at 0x717AE0):
+  the larger YR root ran out of budget and called them, RA2's expands them all and emits none.
+- The scheduling of a member store against the next statement's loads says how the value arrived. With ccini.h's
+  `Get_VocType(section, entry, (VocType)member)` each sound member was stored before the next default was loaded;
+  the image loads the next default first and stores just before the call. ra2-decomp's unit-local
+  `Read_Sound(ini, section, key, int fallback)` (int in, int out, no enum conversion at the store) gives the
+  image's order at all twenty statements. The opposite case is HouseTypeClass::Read_INI 0x4F9550: the image
+  stores Prefix before loading FirepowerBias, and `Prefix = prefix[0];` lets the store slide down; only a store
+  through a reference keeps it (ra2-decomp's `char & p = Prefix; p = prefix[0];`; memcpy, a pointer cast and
+  `*prefix` do not), which says the original assigned through something that took Prefix by reference.
+- An explicit specialization written to emit one out-of-line template row while its only natural emitter was
+  parked must leave when the emitter opens. techtype carried `template<> VectorClass<ParticleSystemTypeClass const *>
+  ::operator=` so that 0x6DF8C0 had a body; a specialization defined after its first use is always called, so the
+  TypeList copy constructor 0x6DF9E0 that Read_INI emits compiled with a call where the image expands the
+  assignment (135 of 136 bytes off). Without the specialization the template's own member expands there and
+  Read_INI's two out-of-line calls emit 0x6DF8C0. When a newly opened row's template copy differs by an inner call,
+  search the unit for `template<>` first.
+- Where an inline member's body lives can move a count-sensitive row elsewhere. TurretControl's eight accessors
+  defined in the class flipped sidebar SelectClass::Action 0x6809F0 (4 bytes; the known count-sensitive row);
+  declared in the class and defined `inline` in techtype.cpp, their only user, as ra2-decomp lays them out, 98
+  includers keep every row and planmgr's parked count-sensitive Planning_Update 0x614010 is exact again.
+- HouseTypeClass::Read_INI 0x4F9550, still parked, measured with the Prefix reference in: the unit list reader has
+  35 to 42 budget units too many (a charged 42 at the top is exact but for the probe; 96 works, 150 does not), or
+  equally one more inline site after the unit reader with 41 to about 160 more root budget (one trailing site and
+  six to twenty 8-unit pads give the image's list; none to four pads leave one infantry copy called). Yuri's
+  Revenge's matched twin (ours plus `ini.Reset()`) is 2,325 B against our 2,320 and the image's 2,275, so by size
+  it is in our state (not checked against its image): RA2's root then differs from the twin text itself. il_lab sizes there: TypeList operator= 54 (DynamicVectorClass's 64, VectorClass's 188), copy
+  constructor 62 (DVC copy 88), ~TypeList 50 (Clear 76), Add 142, TypeList() 58 (DVC constructor 80, VectorClass
+  constructor 136), CountryName(char const *) about 72, its operator= 56, Delete_Index 106.
