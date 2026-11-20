@@ -2739,3 +2739,20 @@ range do not count, and any reference inside the stretch resets the count. The w
   list appears at a small K, the original has that many more inline sites after the helper (or as much less budget):
   look for wrappers and for the unit's own functions written out by hand in the rest of the body. If no K helps,
   the cause is not a later site (a deeper wrapper level, the 35000 cap, or the text).
+
+## Explicit zero initializers of class members in a constructor's budget (found in the rebuild (lane F2))
+
+- Found in the rebuild (lane F2): a member whose default constructor zeroes it and the same member written out with
+  zero arguments in the initializer list compile to the same stores, but they are different inline sites of the
+  root. `RGBClass(void) : Red(0), Green(0), Blue(0) {}` at a member the list omits is an implicit site with no
+  arguments; `RadColor(0, 0, 0)` is a call of the three-argument constructor whose three converted arguments are
+  counted in the root's size S (budget 2*S). RulesClass::RulesClass 0x640B80 was 7 to 12 units short of expanding
+  VectorClass<int>'s constructor at its last vector member (FillEarliestTeamProbability); ra2-decomp's twin lists
+  `RadColor(0, 0, 0)`, `LineTrailColorOverride(0, 0, 0)` and `ChronoBeamColor(0, 0, 0)` where main's and mischa85's
+  texts leave the three colours to the default constructor. With those three initializers the constructor is exact
+  (7,768 B) and the two VectorClass constructor copies behind it (0x654960, 0x6549B0) bind; nothing else changed.
+- Reading it from the image: zero stores to a class member in the middle of the list, in member order, where the
+  member's type has both a zeroing default constructor and a value constructor, do not say which was written. When
+  a long constructor is a few units short at a late site, compare the reference twins' initializer lists for
+  members our list omits before measuring anything else; main matched this row only because its vector chain was
+  a unit smaller per member (both size parameters unsigned), which hid the three missing initializers.
