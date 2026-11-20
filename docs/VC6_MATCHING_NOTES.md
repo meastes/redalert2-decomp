@@ -2701,3 +2701,32 @@ range do not count, and any reference inside the stretch resets the count. The w
   the callees above it before reshaping the root: an explicit cast is one unit, and a reference cast at every call
   site of one table (`table.remove((unsigned int const &)window)`) or inside a template member (`hashFunc((K &)key)`)
   repeats that unit in every caller and callee of the family.
+- Found in the rebuild (Fable trial): a constructor with a long initializer list is a root whose member
+  constructor sites share one budget of 2*S, each decided with what is left divided by the sites still to come.
+  RulesClass::RulesClass 0x640B80 (533 entries, 83 vector members): the image expands TypeList's and
+  DynamicVectorClass's constructors at every member, calls VectorClass's at 82 of them and expands it only at the
+  last vector member, where few sites remain. The chain here is TypeList<int>() 58, DynamicVectorClass<int> 78,
+  VectorClass<int>(int, T const *) 138 units; the rebuild's root is 7 to 12 units short at that last member (two
+  probe stores in the body flip it, one does not, sixteen expand the member before it too).
+- What does not move such a budget: the spelling of constant initializers. TibSun's and ra2-decomp's forms
+  (`1.0/60.0`, `M_PI/2`, enumerators for `(CrateType)2`, `0` for `(char)0`) and integer literals for 66 double
+  members (`TunnelSpeed(1)`) left the call list unchanged: constants are folded before the size is taken.
+- What does: an implicit integral conversion of a parameter handed on to a base constructor is counted.
+  `DynamicVectorClass(unsigned size, ...) : VectorClass<T>(size, array)` over `VectorClass(int size, ...)` is a unit or
+  two larger than the same text with an `int` parameter, and over 83 chains that alone closes the RulesClass
+  constructor (probe: exact, rules 152/156). It is not the answer: the signed parameter loses the same rows the
+  unsigned VectorClass parameter loses (house 2, palette 1, smartdeform Commit_Deform_Grid, vein
+  Build_Growth_Queue), and RA95, TibSun, ra2-decomp and mischa85 all declare it unsigned. Those rows fix the
+  chain's size as it stands, so the constructor's missing 7 to 12 units are in its own root, not in the chain.
+- Found in the rebuild (Fable trial): an inline wrapper spelled out by hand costs its site. The nested budget of a
+  site is what is left divided by the inline sites from it to the end of the body, so a free inline call later in
+  the body lowers the share of every nested site before it without emitting anything. Westwood's
+  `Random_Pick(a, b)` (ccrand.h: `return(T(Scen->RandomNumber((int)a, (int)b)));`) is such a site; a draft that
+  calls `Scen->RandomNumber(a, b)` directly compiles the same call and has none. MultiplayerGameMode::
+  GenerateStartingUnits 0x5B8060: the image calls the infantry vector's Clear out of line at the early return and
+  expands the unit vector's destructor right after it (the later site has fewer sites after it, so a larger share);
+  three extra inline sites after the return (probe) reproduce it, and the two picks written through Random_Pick are
+  exact. MapClass::Collapse_Cliff 0x562F50, hard on main (Ob2Apply519 reshaped a callee for it): its six draws
+  through Random_Pick are exact with nothing else changed. When the image calls a small inline helper early in a
+  body that our text expands, count the later statements that Westwood would have written through an inline
+  wrapper (ccrand.h's Random_Pick, Sim_Random_Pick, Percent_Chance, Probability_Of) before reshaping anything.
