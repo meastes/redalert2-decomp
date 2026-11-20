@@ -303,6 +303,28 @@ def content_bound(regions):
     return unplaced_objects(regions, data_bindings.CONTENT)
 
 
+def evidenced_inline_asm(regions):
+    """((rows, body bytes) of every catalogued row flagged inline_asm: evidenced, (rows, body bytes) of those
+    whose blocks are reached through a file-static or inline helper of their unit (DECISIONS, review session
+    and user 2026-11-20; canonical.module_inline_asm_blocks with helpers)). Evidenced inline assembly is its
+    own ledger category: no C/C++ credit."""
+    from canonical import module_inline_asm_blocks, _block_helper
+    flagged = [r for r in regions if r.get('inline_asm') == 'evidenced']
+    by_source = {}
+    for r in regions:
+        by_source.setdefault(r['source'], []).append(r)
+    helper = []
+    for source in sorted({r['source'] for r in flagged}):
+        rows = by_source[source]
+        if len(rows) < 2:
+            continue
+        text = (R.ROOT / source).read_text(errors='replace')
+        attributed = module_inline_asm_blocks(text, rows, helpers=True)
+        helper += [r for r in rows if any(_block_helper(b) for b in attributed[r['entry']])]
+    return ((len(flagged), sum(r['body_bytes'] for r in flagged)),
+            (len(helper), sum(r['body_bytes'] for r in helper)))
+
+
 def unplaced_objects(regions, kind=None):
     """(symbols, bytes) of the zero-initialised objects catalogued units leave unplaced and unreferenced
     (data_bound_by: unplaced-unreferenced; DECISIONS, user 2026-11-18): no address, nothing earned. Bytes are
@@ -398,6 +420,8 @@ def main(quiet=False):
     measures['unplaced_symbols'], measures['unplaced_bytes'] = unplaced_objects(cat['regions'])
     measures['layout_symbols'], measures['pending_ranges'], measures['pending_bytes'] = layout_and_pending(cat['regions'])
     measures['content_symbols'], measures['content_bytes'] = content_bound(cat['regions'])
+    (measures['inline_asm_rows'], measures['inline_asm_bytes']), \
+        (measures['helper_asm_rows'], measures['helper_asm_bytes']) = evidenced_inline_asm(cat['regions'])
     measures['count_sensitive_rows'], measures['count_sensitive_bytes'] = count_sensitive()
     level = function_level(cat['regions'])
     measures['function_level_rows'], measures['function_level_bytes'] = level['function']
@@ -464,6 +488,10 @@ def main(quiet=False):
     print('Data bound by content (data_bound_by: content; pointer tables, every byte compared; declarations a '
           'hypothesis; zero .text credit by themselves): %d symbols, %d bytes' % (measures['content_symbols'],
                                                                                   measures['content_bytes']))
+    print('Evidenced inline assembly (inline_asm: evidenced, cited TibSun __asm; its own ledger category, no C/C++ '
+          'credit): %d rows, %d body bytes' % (measures['inline_asm_rows'], measures['inline_asm_bytes']))
+    print('  of which reached through a file-static or inline helper of the unit (the archive\'s own helper): '
+          '%d rows, %d body bytes' % (measures['helper_asm_rows'], measures['helper_asm_bytes']))
     print('Gate (inherited, to be evidenced): #define GEOMETRY_H in sources %d; #pragma auto_inline(off) %d; '
           'extern "C" in sources %d' % (measures['inherited_geometry_define'], measures['inherited_auto_inline_off'],
                                          measures['extern_c_in_sources']))
