@@ -158706,11 +158706,6 @@
     "windows": "plain probe declarations at the end of data.h on lane B3's headers: +0..+5 both off; +6 +8 Trackbar_Proc exact, Slide_Dialog off; +12 both exact; +16 Slide_Dialog exact, Trackbar_Proc off. On the old headers (rebuild-trial 508acfa81) both exact; any one of the seven headers below gaining its declaration alone flips Trackbar_Proc",
     "header": "_mixfile.h (LanguageMix), data.h (LanguageResources), globals.h (Init_Direct3D), misc.h (set_control_word), init.h (Get_Performance_Profile), stringtable.h (Message_Box_Wide), txtlabel2.h (Free_All_Art), ownrdraw.h (OwnerDraw::Shutdown): lane B3, the declarations RA2's WinMain and Prog_End need",
     "note": "lane B3 2026-11-20 under the owner rule (evidenced content is never held back for a count-sensitive row; precedents sidebar 006809f0, queue 0062a360): (b)(i) neither function uses the new declarations; (ii) windows above; (c) the unchanged text is exact on the old headers"
-   },
-   "005fb270": {
-    "windows": "plain probe declarations at the end of data.h, main 1f2c3fa1c headers. Old ownrdraw text (Combo_Drop_Proc guarded): +0 +2..+6 +12 exact, +1 +8 +16 off. With Combo_Drop_Proc compiled (TibSun (void)SolidBrush statement): +1..+5 exact, +0 +6 +8 +12 +16 off (8 bytes: two frame slots trade places)",
-    "header": "data.h (probe site); the flip follows the declaration count before the function, not any declaration it uses",
-    "note": "lane B4 2026-11-20 under the review ruling landing Combo_Drop_Proc 0x5EAD20: (b)(i) Trackbar_Proc uses nothing Combo_Drop_Proc adds (one statement and its two statics); (ii) on the old text unrelated plain declarations alone move it in and out of exactness (windows above); (c) the unchanged text is exact on main's headers with Combo_Drop_Proc guarded"
    }
   }
  },
