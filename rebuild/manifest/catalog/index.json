@@ -3673,7 +3673,8 @@
     "rebuild-netshare",
     "population-2782",
     "population-2956",
-    "rebuild-strtable"
+    "rebuild-strtable",
+    "rebuild-tab"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -4008,6 +4009,7 @@
     ["rebuild-super", 44],
     ["rebuild-suprtype", 30],
     ["rebuild-swizzle", 29],
+    ["rebuild-tab", 57],
     ["rebuild-tactical", 143],
     ["rebuild-taction", 165],
     ["rebuild-tag", 45],
@@ -5084,6 +5086,7 @@
     "rebuild-super": "06031875c78edc4a8f4550b97e7741dd2ce5fdf98a20278d5dd83aea4744dc26",
     "rebuild-suprtype": "1223f38fe74c815e3b9dabb3ad9b82b1598f3f366fb28bdb7d5ca8e5654a7c39",
     "rebuild-swizzle": "cd59f43911e8fad345baa406d7575c34dd445ff110543f87e5ca3514f8c566fc",
+    "rebuild-tab": "4e365e98b1183f9caea1933c081ad1a8326ec837f60e61e87233c49fc356f6bb",
     "rebuild-tactical": "aad7b9ee02f4d6ce30576ec862be10ebe37da1ea5c6ac4f5ee7247125ac10f5e",
     "rebuild-taction": "78db6ce44fd840ae19ba3acd95d9bb5e7e6d119ac8ba43fe78f7d4346b257695",
     "rebuild-tag": "a0ad1600ff6a0d97bcaae12e20209e67b3440f5f14f666dd98a5b1bd708b32e9",
