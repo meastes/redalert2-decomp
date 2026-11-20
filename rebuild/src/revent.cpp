@@ -23,7 +23,6 @@
 #include "rules.h"
 #include "vector.h"
 
-Cell EmptyRadarEventCell(0,0); // RA2: at 0x00AB67A8, the empty cell the ring is filled with and compared against (static initializer 0x0063B4A0)
 
 DynamicVectorClass<RadarEventClass *> RadarEventClass::RadarEvents;
 
@@ -48,7 +47,7 @@ struct RadarEventTypeStruct { // RA2: one row of the table at 0x007A8D58
 	bool CanSuppress; // RA2: +12, read inline by the suppression test
 };
 
-RadarEventTypeStruct RadarEventTypes[15] = { // RA2: initial values as stored in the executable
+const RadarEventTypeStruct RadarEventTypes[15] = { // RA2: in the executable's .rdata (0x007A8D58), so const
 	{8, 200, 400, true}, // RA2: as above
 	{8, 200, 400, false}, // RA2: as above
 	{8, 200, 400, false}, // RA2: as above
@@ -605,7 +604,7 @@ void Record_Event_Cell(Cell const & cell) // RA2: not in TibSun, at 0x0063C6C0
 Cell Recall_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C6F0
 {
 	if (RecentRadarEventNewest == -1) { // RA2: as above
-		return EmptyRadarEventCell; // RA2: as above
+		return CELL_NONE; // RA2: as above
 	}
 	RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
 	return RecentRadarEventCells[RecentRadarEventNewest]; // RA2: as above
@@ -619,13 +618,13 @@ Cell Recall_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C6F0
 Cell Recall_Previous_Radar_Event_Cell(void) // RA2: not in TibSun, at 0x0063C720
 {
 	if (RecentRadarEventNewest == -1) { // RA2: as above
-		return EmptyRadarEventCell; // RA2: as above
+		return CELL_NONE; // RA2: as above
 	}
 	int previous = RecentRadarEventCurrent - 1; // RA2: as above
 	if (previous < 0) { // RA2: as above
 		previous += 8; // RA2: as above
 	}
-	if (RecentRadarEventCells[previous] == EmptyRadarEventCell) { // RA2: as above
+	if (RecentRadarEventCells[previous] == CELL_NONE) { // RA2: as above
 		Cell result = RecentRadarEventCells[RecentRadarEventNewest]; // RA2: as above
 		RecentRadarEventCurrent = RecentRadarEventNewest; // RA2: as above
 		return result; // RA2: as above
@@ -644,6 +643,6 @@ void Reset_Radar_Event_Cells(void) // RA2: not in TibSun, at 0x0063C790
 	RecentRadarEventNewest = -1; // RA2: as above
 	RecentRadarEventCurrent = -1; // RA2: as above
 	for (int i = 0; i < 8; i++) { // RA2: as above
-		RecentRadarEventCells[i] = EmptyRadarEventCell; // RA2: as above
+		RecentRadarEventCells[i] = CELL_NONE; // RA2: as above
 	}
 }
