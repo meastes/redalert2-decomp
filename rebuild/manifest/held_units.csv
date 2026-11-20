@@ -1,2 +1,1 @@
 unit,worker,rows,exact_rows,exact_bytes,blocker_count,blockers,held_reason
-scenario,,78,66,27111,1,"build: Unsupported allocatable data section .rdata #2 in accepted.obj (['.rdata', '_?TIME_SCALE@?1??Adjust_To_CPU_Timing@@YIHH@",worker

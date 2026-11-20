@@ -3691,8 +3691,7 @@ static inline Point2D Header_Point(CellClass & cell)
 /// <param name="mplayer">Is the scenario being saved as a multiplayer map?</param>
 bool ScenarioClass::Write_INI(CCINIClass & ini, bool mplayer) const
 {
-	static char const * VARIABLE_NAMES = "VariableNames"; // RA2: RA2's form
-	static char const * BASIC = "Basic"; // RA2: as above
+	static char const * const BASIC = "Basic"; // RA2: RA2's form
 	ini.Clear(BASIC);
 	ini.Clear(BASIC, "CivEvac");
 	if (strlen(Scen->BriefingCSF) != 0) { // RA2: as above
@@ -3746,17 +3745,7 @@ bool ScenarioClass::Write_INI(CCINIClass & ini, bool mplayer) const
 	ini.Put_Bool(BASIC, "FreeRadar", IsFreeRadar); // RA2: as above
 	ini.Put_Int(BASIC, "InitTime", InitTime);
 
-	ini.Clear(VARIABLE_NAMES); // RA2: as above
-	for (int index = 0; index < 50; index++) { // RA2: as above
-		ScenarioClass::ScenarioFlagType const &variable = LocalFlags[index]; // RA2: as above
-		if (variable.VariableName[0] != 0) { // RA2: as above
-			char entry[12]; // RA2: as above
-			char value[128]; // RA2: as above
-			wsprintfA(entry, "%d", index); // RA2: as above
-			wsprintfA(value, "%s,%d", (char *)&variable, variable.Value != 0); // RA2: as above
-			ini.Put_String(VARIABLE_NAMES, entry, value); // RA2: as above
-		}
-	}
+	Write_Local_INI(ini); // RA2: the local variable names (the image's one "VariableNames" pointer at 0x007A9200 serves both)
 
 	ini.Put_Time("Ranking", "ParTimeEasy", ParTimeEasy); // RA2: as above
 	ini.Put_Time("Ranking", "ParTimeMedium", ParTimeMedium); // RA2: as above
