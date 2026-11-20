@@ -304,7 +304,7 @@ void ScenarioClass::Reset(void)
 	ElapsedTimer.Stop();
 	PauseTimer = 0; // RA2: the pause timer (+0x620) and its count (+0x62C) are reset here
 	PauseTimer.Stop(); // RA2: as above
-	Unknown_62C = 0; // RA2: as above
+	HoldCount = 0; // RA2: as above
 	IsGamePaused = false; // RA2: as above
 	MissionTimer = 0;
 	MissionTimer.Stop();
@@ -606,7 +606,7 @@ void Hold_Scenario(int seconds) // RA2: at 0x65C1F0
 		Scen->IsGamePaused = true;
 	}
 
-	if (Scen->Unknown_62C == 0) {
+	if (Scen->HoldCount == 0) {
 		Audio_Pause_All();
 
 		if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH) {
@@ -625,7 +625,7 @@ void Hold_Scenario(int seconds) // RA2: at 0x65C1F0
 			UnlockInputFrame = 0;
 		}
 	}
-	Scen->Unknown_62C++;
+	Scen->HoldCount++;
 }
 
 
@@ -635,11 +635,11 @@ void Hold_Scenario(int seconds) // RA2: at 0x65C1F0
 /// </summary>
 void Release_Scenario(void) // RA2: at 0x65C310
 {
-	if (Scen->Unknown_62C == 0) {
+	if (Scen->HoldCount == 0) {
 		return;
 	}
-	Scen->Unknown_62C--;
-	if (Scen->Unknown_62C != 0) {
+	Scen->HoldCount--;
+	if (Scen->HoldCount != 0) {
 		return;
 	}
 
@@ -1013,7 +1013,6 @@ bool Read_Scenario(char const * fname)
  * HISTORY:                                                                                    *
  *   10/07/1992 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ (adopted text)
 void Fill_In_Data(void)
 {
 	/*
@@ -1158,7 +1157,6 @@ void Fill_In_Data(void)
 	Set_Frame_Rate_Limit(Rule->DetailMinFrameRateNormal); // RA2: the detail limits of the rules are applied (0x53D820)
 	Set_Buffer_Zone_Width(Rule->DetailBufferZoneWidth); // RA2: 0x53D830
 }
-#endif
 
 
 
@@ -1224,7 +1222,6 @@ void Post_Load_Game(void)
  *   03/21/1992 JLB : Changed buffer allocations, so changes memset code.                      *
  *   07/13/1995 JLB : End count down moved here.                                               *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ (adopted text)
 void Clear_Scenario(void)
 {
 	int index;
@@ -1340,7 +1337,6 @@ void Clear_Scenario(void)
 
 	Scen->UniqueID = 1000 * 1000;
 }
-#endif
 
 
 
@@ -2713,7 +2709,6 @@ void Assign_Houses(void)
 /// them for everyone playing has the shortfall made up with random spots on open ground.
 /// </summary>
 /// <returns>Returns with the list of cells that players may be started from.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 790 bytes differ (adopted text)
 DynamicVectorClass<Cell> Build_Start_Waypoint_List(char) // RA2: 0x65FFF0; the argument is passed (MultiplayerGameMode 0x005B7C00 loads it) and not used
 {
 	DynamicVectorClass<Cell> waypts;
@@ -2760,7 +2755,6 @@ DynamicVectorClass<Cell> Build_Start_Waypoint_List(char) // RA2: 0x65FFF0; the a
 
 	return(waypts);
 }
-#endif
 
 
 /// <summary>
@@ -3022,10 +3016,7 @@ static Cell const Clip_Scatter(Cell const & cell, int maxdist)
 		}
 	}
 
-	Cell result;
-	result.X = x;
-	result.Y = y;
-	return(result);
+	return(Cell(x, y));
 }
 
 
@@ -3128,7 +3119,6 @@ static Cell const Clip_Move(Cell const & cell, FacingType facing, int dist)
  * HISTORY:                                                                                    *
  *   06/09/1995 BRR : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 913 bytes differ (adopted text)
 int Scan_Place_Object(ObjectClass * obj, Cell const & cell, int start) // RA2: the locals are declared where they are first needed
 {
 	if (Map.In_Radar(cell)) { // RA2: In_Radar (0x54AAB0), not In_Local_Radar
@@ -3186,7 +3176,6 @@ int Scan_Place_Object(ObjectClass * obj, Cell const & cell, int start) // RA2: t
 
 	return(false);
 }
-#endif
 
 
 
@@ -3924,7 +3913,6 @@ AbstractClass * ScenarioClass::Get_Waypoint_Target(WAYPOINT waypoint) const
 /// </summary>
 /// <returns>Returns with the coordinate of the waypoint.</returns>
 /// <remarks>Only call this routine for a waypoint that has been placed on the map.</remarks>
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ (adopted text)
 Coord ScenarioClass::Get_Waypoint_Coord(WAYPOINT waypoint) const
 {
 	CellClass const * cell = &Map[Waypoint[waypoint]];
@@ -3935,28 +3923,24 @@ Coord ScenarioClass::Get_Waypoint_Coord(WAYPOINT waypoint) const
 	}
 	return(coord);
 }
-#endif
 
 
 /// <summary>
 /// Removes every waypoint from the scenario.
 /// This routine is used when the scenario is being torn down to make room for another.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ (adopted text)
 void ScenarioClass::Clear_All_Waypoints(void)
 {
 	for (int index = 0; index < ARRAY_SIZE(Waypoint); index++) {
 		Waypoint[index] = CELL_NONE;
 	}
 }
-#endif
 
 
 /// <summary>
 /// Has this waypoint been placed on the map?
 /// </summary>
 /// <returns>bool; Does the waypoint refer to a real cell?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (adopted text)
 bool ScenarioClass::Is_Valid_Waypoint(WAYPOINT waypoint) const
 {
 	if (waypoint < ARRAY_SIZE(Waypoint) &&
@@ -3967,14 +3951,12 @@ bool ScenarioClass::Is_Valid_Waypoint(WAYPOINT waypoint) const
 	}
 	return(false);
 }
-#endif
 
 
 /// <summary>
 /// Reads the waypoint list from an INI database.
 /// The cells named are also flagged as waypoints so that the editor can display them.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 9 bytes differ (adopted text)
 void ScenarioClass::Read_Waypoints(CCINIClass const & ini)
 {
 	char buf[20];
@@ -3993,14 +3975,12 @@ void ScenarioClass::Read_Waypoints(CCINIClass const & ini)
 		}
 	}
 }
-#endif
 
 
 /// <summary>
 /// Writes the placed waypoints to an INI database.
 /// Waypoints the designer never placed are not recorded.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 12 bytes differ (adopted text)
 void ScenarioClass::Write_Waypoints(CCINIClass & ini) const
 {
 	static char const * const WAYNAME = "Waypoints";
@@ -4014,18 +3994,15 @@ void ScenarioClass::Write_Waypoints(CCINIClass & ini) const
 		}
 	}
 }
-#endif
 
 
 /// <summary>
 /// Removes a single waypoint from the scenario.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ (adopted text)
 void ScenarioClass::Clear_Waypoint(WAYPOINT waypoint)
 {
 	Waypoint[waypoint] = CELL_NONE;
 }
-#endif
 
 
 /// <summary>
@@ -4054,7 +4031,6 @@ CellClass * ScenarioClass::Get_Waypoint_CellClass(WAYPOINT waypoint) const
 /// </summary>
 /// <returns>Returns with the name of the first unused waypoint, or an empty string if
 /// every waypoint has been placed.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (adopted text)
 char const * ScenarioClass::First_Unused_Waypoint_Name(void) const
 {
 	for (int index = 0; index < ARRAY_SIZE(Waypoint); index++) {
@@ -4064,5 +4040,28 @@ char const * ScenarioClass::First_Unused_Waypoint_Name(void) const
 	}
 	return("");
 }
-#endif
 
+
+/// <summary>
+/// Fetches the CD the current game is played from.
+/// A campaign names its CD; a multiplayer game takes the side of the first player's country, a
+/// random country counting as the first.
+/// </summary>
+/// <returns>Returns with the CD number required.</returns>
+int Required_CD_Number(void) // RA2: ra2-decomp's twin is YR's 0x68BFE0
+{
+	int result = 0;
+
+	if (!Session.Type) {
+		if (Scen->Campaign != CAMPAIGN_NONE) {
+			result = Campaigns[Scen->Campaign]->CDNumber;
+		}
+	} else {
+		int country = Session.Players[0]->Slot.Country;
+		if (country == -3) {
+			country = 0;
+		}
+		result = HouseTypes[country]->Side;
+	}
+	return(result);
+}
