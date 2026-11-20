@@ -10260,7 +10260,6 @@ namespace OwnerDraw { // RA2: as above
 
 template<class T> inline T Max_Of(T a, T b) { return a < b ? b : a; } // RA2: as above
 
-#ifdef RA2_NON_MATCHING // not exact: calls OwnerDraw::Blend_Color out of line, which no row of the original has
 void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text, int caret, // RA2: as above
                                               BitFont *font, unsigned int color, int *scroll, int ime, // RA2: as above
 	int password, int frame, int shown) // RA2: as above
@@ -10391,7 +10390,6 @@ void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text
     }
     Caret_Hidden = 0; // RA2: as above
 }
-#endif
 
 }
 

@@ -93065,7 +93065,7 @@
     "entry": "00663490",
     "body": 79,
     "padding": 1,
-    "symbol": "?unknown_player_value_00663490@seed_00663490@@YAIXZ",
+    "symbol": "?Required_CD_Number@@YIHXZ",
     "main_symbol": "?unknown_player_value_00663490@seed_00663490@@YAIXZ",
     "main_source": "src/recovered/scenario.cpp"
    },
@@ -93105,7 +93105,8 @@
    "_RAD_60": "00ab6e98",
    "_RAD_90": "00ab6e70",
    "_RECT_NONE": "00ab6e78",
-   "_?BASIC@?1??Write_INI@ScenarioClass@@QBE_NAAVCCINIClass@@_N@Z@4QBDB": "007a9204"
+   "_?BASIC@?1??Write_INI@ScenarioClass@@QBE_NAAVCCINIClass@@_N@Z@4QBDB": "007a9204",
+   "_?WAYNAME@?1??Write_Waypoints@ScenarioClass@@QBEXAAVCCINIClass@@@Z@4QBDB": "007a9218"
   },
   "partial_ok": true
  },
