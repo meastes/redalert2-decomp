@@ -2317,7 +2317,7 @@ inline void Register_Dirty(Rect const & area)
 /// <param name="forced">Should the destruction be forced, leaving no survivors?</param>
 /// <param name="offset">Pointer to the REFRESH_EOL terminated list of cell offsets that
 /// make up the building's footprint.</param>
-void BuildingClass::Do_Destruction(TechnoClass *last_contact, TechnoClass *source, bool forced, Cell const *offset) // RA2: ra2-decomp's twin text
+void BuildingClass::Do_Destruction(TechnoClass * last_contact, TechnoClass * source, bool forced, Cell const * offset) // RA2: ra2-decomp's twin text
 {
 	/*
 	**	Destroy all attached objects.
@@ -2656,7 +2656,7 @@ ResultType BuildingClass::Take_Damage(int & damage, int distance, WarheadTypeCla
 						**	damage level has occurred.
 						*/
 						if (warhead->IsSparky) {
-							switch (Random_Pick(0, 5+Class->Height()+Class->Width())) { // RA2: as above
+							switch (Random_Pick(0, 5 + Class->Height() + Class->Width())) { // RA2: as above
 								case 0:
 									break;
 

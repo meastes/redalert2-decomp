@@ -8710,8 +8710,8 @@ void HouseClass::Calculate_Enemy_Predictions(void)
 }
 
 
-static FacingType const wall_step_facings[4] = {FACING_E, FACING_E, FACING_S, FACING_S}; // RA2: the direction each side is walked (ra2-decomp's twin text)
-static FacingType const wall_adjacent_facings[4] = {FACING_N, FACING_S, FACING_W, FACING_E}; // RA2: and the neighbour each side is checked against
+static FacingType const wall_step_facings[4] = { FACING_E, FACING_E, FACING_S, FACING_S }; // RA2: the direction each side is walked (ra2-decomp's twin text)
+static FacingType const wall_adjacent_facings[4] = { FACING_N, FACING_S, FACING_W, FACING_E }; // RA2: and the neighbour each side is checked against
 
 /// <summary>
 /// Plans a perimeter wall around the computer's base.
