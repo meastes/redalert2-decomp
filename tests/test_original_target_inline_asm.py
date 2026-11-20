@@ -423,7 +423,9 @@ bool XSurface::Fill(int color)
 """
 FILL_RECT2, FILL_RECT3, FILL = 0x774390, 0x7743c0, 0x774e20
 HELPER_FLAG = dict(inline_asm='evidenced', inline_asm_citation=['TibSun xsurface.cpp:8'])
-XSURFACE_ROWS = [dict(entry=FILL_RECT2, symbol_prefix='?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z'),
+# The 2-argument Fill_Rect calls the 3-argument one qualified (a direct call /Ob2 may expand, wherever it is
+# defined), so it reaches the helper too; Fill's unqualified call to the virtual member is a dispatch.
+XSURFACE_ROWS = [dict(entry=FILL_RECT2, symbol_prefix='?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z', **HELPER_FLAG),
                  dict(entry=FILL_RECT3, symbol_prefix='?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z', **HELPER_FLAG),
                  dict(entry=FILL, symbol_prefix='?Fill@XSurface@@UAE_NH@Z')]
 
@@ -444,7 +446,7 @@ class HelperInlineAsmTests(unittest.TestCase):
                                                   unit=unit) for row in rows}
 
     def test_fill_rect_shape_is_accepted_on_the_row_that_expands_the_helper(self):
-        self.assertEqual(self.validate(XSURFACE), {FILL_RECT2: 0, FILL_RECT3: 1, FILL: 0})
+        self.assertEqual(self.validate(XSURFACE), {FILL_RECT2: 1, FILL_RECT3: 1, FILL: 0})
         blocks = module_inline_asm_blocks(XSURFACE, XSURFACE_ROWS, helpers=True)[FILL_RECT3]
         self.assertEqual([b[3] for b in blocks], ['surface_quick_fill'])
 
@@ -473,6 +475,12 @@ class HelperInlineAsmTests(unittest.TestCase):
             rows[1].pop(key)
         with self.assertRaisesRegex(ValueError, 'without inline_asm: evidenced'):
             self.validate(XSURFACE, rows)
+        # The 2-argument Fill_Rect, defined before the function it calls, reaches the helper all the same.
+        rows = [dict(r) for r in XSURFACE_ROWS]
+        for key in HELPER_FLAG:
+            rows[0].pop(key)
+        with self.assertRaisesRegex(ValueError, 'without inline_asm: evidenced'):
+            self.validate(XSURFACE, rows)
         # A second caller (qualified, defined after the helper's caller, so VC6 may expand it) needs it too.
         second = XSURFACE + '\nvoid XSurface::Clear(void)\n{\n\tXSurface::Fill_Rect(r, r, 0);\n}\n'
         rows = XSURFACE_ROWS + [dict(entry=0x774f00, symbol_prefix='?Clear@XSurface@@QAEXXZ')]
@@ -485,7 +493,24 @@ class HelperInlineAsmTests(unittest.TestCase):
                                  '\nstatic void *relay(void *b)\n{\n\treturn surface_quick_fill(b, 1, 0);\n}\n'
                                  '\nbool XSurface::Fill_Rect(Rect const & cliprect')
         relay = relay.replace('surface_quick_fill(buffer, width, color << 16 | color)', 'relay(buffer)')
-        self.assertEqual(self.validate(relay), {FILL_RECT2: 0, FILL_RECT3: 1, FILL: 0})
+        self.assertEqual(self.validate(relay), {FILL_RECT2: 1, FILL_RECT3: 1, FILL: 0})
+
+    def test_row_reaching_through_a_later_defined_function_needs_the_flag(self):
+        # Clear is defined before Paint and Paint after the helper's caller; /Ob2 may expand Paint into Clear.
+        later = XSURFACE.replace('\nbool XSurface::Fill_Rect(Rect const & cliprect',
+                                 '\nvoid XSurface::Clear(void)\n{\n\tPaint(0);\n}\n'
+                                 '\nbool XSurface::Fill_Rect(Rect const & cliprect') + \
+            '\nvoid XSurface::Paint(int color)\n{\n\tsurface_quick_fill(0, 1, color);\n}\n'
+        rows = XSURFACE_ROWS + [dict(entry=0x774f00, symbol_prefix='?Clear@XSurface@@QAEXXZ'),
+                                dict(entry=0x774f40, symbol_prefix='?Paint@XSurface@@QAEXH@Z', **HELPER_FLAG)]
+        with self.assertRaisesRegex(ValueError, 'without inline_asm: evidenced'):
+            self.validate(later, rows)
+        rows[-2] = dict(rows[-2], **HELPER_FLAG)
+        self.assertEqual(self.validate(later, rows)[0x774f00], 1)
+        # An unqualified call to a virtual member is a dispatch: not followed.
+        virtual = [dict(r, symbol_prefix=r['symbol_prefix'].replace('QAEXH@Z', 'UAEXH@Z')) for r in rows]
+        virtual[-2] = {k: v for k, v in virtual[-2].items() if k not in HELPER_FLAG}
+        self.assertEqual(self.validate(later, virtual)[0x774f00], 0)
 
     def test_asm_in_a_non_static_function_of_another_unit_is_refused(self):
         exported = XSURFACE.replace('static void *surface_quick_fill', 'void *surface_quick_fill')
@@ -497,8 +522,7 @@ class HelperInlineAsmTests(unittest.TestCase):
             self.validate(XSURFACE, unit='blit.cpp')
 
     def test_helper_no_row_reaches_is_refused(self):
-        # (Fill stays out too: without the 3-argument row nothing shows Fill_Rect is virtual, so Fill would reach it.)
-        rows = [r for r in XSURFACE_ROWS if r['entry'] == FILL_RECT2]
+        rows = [dict(entry=0x775000, symbol_prefix='?Other@XSurface@@QAEXXZ')]
         with self.assertRaisesRegex(ValueError, 'no row reaches the asm helper'):
             module_inline_asm_blocks(XSURFACE, rows, helpers=True)
 

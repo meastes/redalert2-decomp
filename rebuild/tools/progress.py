@@ -75,6 +75,7 @@ line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m
             content_symbols=m['content_symbols'], content_bytes=m['content_bytes'],
             inline_asm_rows=m['inline_asm_rows'], inline_asm_bytes=m['inline_asm_bytes'],
             helper_asm_rows=m['helper_asm_rows'], helper_asm_bytes=m['helper_asm_bytes'],
+            asm_unflagged_rows=m['asm_unflagged_rows'], asm_unflagged_bytes=m['asm_unflagged_bytes'],
             count_sensitive_rows=m['count_sensitive_rows'], count_sensitive_bytes=m['count_sensitive_bytes'],
             # Function-level beside the whole-unit count (review session, 2026-11-20; a separate column, no credit
             # change): each function checked on its own, as ra2-decomp reports (rebuild_census.function_level).
@@ -83,6 +84,9 @@ line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m
             tree='rebuild-trial')
 path = R.MANIFEST / 'progress.csv'
 rows = list(csv.DictReader(open(path))) if path.exists() else []
+# Series breaks are marked on the row where they start (the 2026-11-18T16:07Z one is in the README).
+line['note'] = '' if any(r.get('inline_asm_rows') for r in rows) else (
+    'series break: source_share_of_text leaves out evidenced inline asm (conquer, lcw: 1,187 B were in it before)')
 rows.append({k: str(v) for k, v in line.items()})
 with open(path, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(line), restval=''); w.writeheader(); w.writerows(rows)

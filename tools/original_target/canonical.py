@@ -406,10 +406,11 @@ def module_inline_asm_blocks(text, rows, helpers=False):
     if not helper_blocks:
         return attributed
     # Reachability, per definition: the definitions of the file whose name a body names by token, counting
-    # each file-local function (static/inline: expanded wherever it is) and each other function defined
-    # earlier in the file (VC6 /Ob2 may expand a function already seen; a later one it cannot) that the
-    # reference can be (its address, or a call with as many arguments as it has parameters), closed
-    # transitively. A bare name stands for every definition with that last component (a member called
+    # each file-local function and every other function of the file wherever it is defined (VC6 /Ob2 can
+    # expand a later-defined function too: Set_Match_State, review 2026-11-20) that the reference can be
+    # (its address, or a call; a call's argument count filters only where both counts are known), closed
+    # transitively; an unqualified call from a member to a member whose every matching row is virtual is a
+    # dispatch through `this` and is not followed. A bare name stands for every definition with that last component (a member called
     # unqualified inside its class's functions): over-counting only adds flags, it never drops one.
     by_name = {}
     for index, f in enumerate(functions):
@@ -440,8 +441,7 @@ def module_inline_asm_blocks(text, rows, helpers=False):
             for other in candidates:
                 if other in local:
                     found.add(other)
-                elif functions[other][2] < function[1] and \
-                        (arguments is None or arity[other] is None or arity[other] == arguments) and \
+                elif (arguments is None or arity[other] is None or arity[other] == arguments) and \
                         not (call and not qualified and other in virtual and '::' in (function[0] or '')):
                     found.add(other)
         refers.append(found)
