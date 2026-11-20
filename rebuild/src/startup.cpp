@@ -653,7 +653,7 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 	int		argc;       //Command line argument count
 	char *	argv[20];   //Pointers to command line arguments
 	char	path_to_exe[132];
-	wchar_t	buffer[512]; // RA2: wide, for the string table's text
+	wchar_t buffer[512]; // RA2: wide, for the string table's text
 
 	ProgramInstance = instance;
 
@@ -761,12 +761,12 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		//
 		// Attempt to open the mutex
 		//
-		AutoPlayMutex = ::OpenMutex (MUTEX_ALL_ACCESS, FALSE, AUTOPLAY_GUID);
+		AutoPlayMutex = ::OpenMutex(MUTEX_ALL_ACCESS, FALSE, AUTOPLAY_GUID);
 		if (AutoPlayMutex != NULL) {
-			DebugString( "Waiting for Autoplay to quit!\n");
-			if (::WaitForSingleObject (AutoPlayMutex, 30000) == WAIT_FAILED) {
-				DebugString ("Failed waiting for AutoPlayMutex\n");
-				::CloseHandle (AutoPlayMutex);
+			DebugString("Waiting for Autoplay to quit!\n");
+			if (::WaitForSingleObject(AutoPlayMutex, 30000) == WAIT_FAILED) {
+				DebugString("Failed waiting for AutoPlayMutex\n");
+				::CloseHandle(AutoPlayMutex);
 				AutoPlayMutex = NULL;
 			}
 		}
@@ -777,18 +777,18 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		 * TibSun needs both of these mutexs before it is allowed to run.
 		 */
 		if (AutoPlayMutex == NULL) {
-			AutoPlayMutex = CreateMutex (NULL, FALSE, AUTOPLAY_GUID);
-			if (GetLastError () == ERROR_ALREADY_EXISTS) {
-				CloseHandle (AutoPlayMutex);
+			AutoPlayMutex = CreateMutex(NULL, FALSE, AUTOPLAY_GUID);
+			if (GetLastError() == ERROR_ALREADY_EXISTS) {
+				CloseHandle(AutoPlayMutex);
 				AutoPlayMutex = NULL;
-				Sleep (2500);
+				Sleep(2500);
 			} else {
 				DebugString("Create AutoPlayMutex.\n");
 			}
 		}
 	} while (AutoPlayMutex == NULL);
 
-	DebugString ("Got AutoPlayMutex okay.\n");
+	DebugString("Got AutoPlayMutex okay.\n");
 
 	_controlfp(_RC_CHOP, MCW_RC);
 	set_control_word();
@@ -889,8 +889,8 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		**	If there is not enough disk space free, don't allow the product to run.
 		*/
 		if (Disk_Space_Available() < INIT_FREE_DISK_SPACE) {
-			swprintf (buffer, StringTable::LoadString("TXT_CRITICALLY_LOW", NULL, "D:\\Ra2\\Startup.CPP", 1831), (INIT_FREE_DISK_SPACE) / (1024 * 1024));
-			int reply = Message_Box_Wide(NULL, buffer, StringTable::LoadString("TXT_SHORT_TITLE", NULL, "D:\\Ra2\\Startup.CPP", 1832), MB_ICONQUESTION|MB_YESNO);
+			swprintf(buffer, StringTable::LoadString("TXT_CRITICALLY_LOW", NULL, "D:\\Ra2\\Startup.CPP", 1831), (INIT_FREE_DISK_SPACE) / (1024 * 1024));
+			int reply = Message_Box_Wide(NULL, buffer, StringTable::LoadString("TXT_SHORT_TITLE", NULL, "D:\\Ra2\\Startup.CPP", 1832), MB_ICONQUESTION | MB_YESNO);
 			if (reply == IDNO) {
 				OleUninitialize();
 				return(EXIT_FAILURE);
@@ -1042,7 +1042,7 @@ int CALLBACK WinMain ( HINSTANCE instance , HINSTANCE , char * command_line , in
 		Mono_Window_Init(ProgramInstance, MainWindow, WindowedMode); // RA2
 		Planning_Reset(); // RA2
 
-		Rect sidebar_rect(0,0,SidebarWidth,VisibleRect.Height);
+		Rect sidebar_rect(0, 0, SidebarWidth, VisibleRect.Height);
 		Rect tile_rect(0,0,VisibleRect.Width-sidebar_rect.Width, sidebar_rect.Height);
 		Rect composite_rect(0,0,VisibleRect.Width-sidebar_rect.Width, sidebar_rect.Height);
 
