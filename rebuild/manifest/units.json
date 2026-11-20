@@ -82196,7 +82196,7 @@
     "entry": "006c0c40",
     "body": 32,
     "padding": 0,
-    "symbol": "_$E301",
+    "symbol": "_$E300",
     "main_symbol": "_$E83",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -82204,7 +82204,7 @@
     "entry": "006c0c60",
     "body": 21,
     "padding": 11,
-    "symbol": "_$E298",
+    "symbol": "_$E297",
     "main_symbol": "_$E80",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -82212,7 +82212,7 @@
     "entry": "006c0c80",
     "body": 37,
     "padding": 11,
-    "symbol": "_$E306",
+    "symbol": "_$E305",
     "main_symbol": "_$E88",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -82220,7 +82220,7 @@
     "entry": "006c0cb0",
     "body": 21,
     "padding": 11,
-    "symbol": "_$E304",
+    "symbol": "_$E303",
     "main_symbol": "_$E86",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -84181,8 +84181,6 @@
   ],
   "references": {
    "?search_compfunc@?$IndexClass@HPAUEntry@StaticBufferClass@@@@CAHPBX0@Z": "006d98d0",
-   "_$E298": "006c0c60",
-   "_$E304": "006c0cb0",
    "_?_pattern@?1??Draw_Target_Laser@TechnoClass@@QBEXXZ@4PA_NA": "007f7114",
    "_BRIDGE_LEPTON_HEIGHT": "00ac01b0",
    "_CELL_DIAG_SLOPE_ANGLE": "00ac0198",
@@ -84199,7 +84197,6 @@
    "_RAD_60": "00ac0158",
    "_RAD_90": "00ac0130",
    "_RECT_NONE": "00ac0138",
-   "_$S299": "00ac0128",
    "?Load@TechnoClass@@UAGJPAUIStream@@@Z": "006d6850",
    "?Save@TechnoClass@@UAGJPAUIStream@@H@Z": "006d6a80",
    "?Init@TechnoClass@@UAEXXZ": "006c1c50",
@@ -84350,7 +84347,8 @@
    "?Get_Z_Adjust@TechnoClass@@UBEHXZ": "006cfea0",
    "?Draw_Pre_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "006c3b30",
    "?CreateGap@TechnoClass@@UAEXXZ": "006c83f0",
-   "?DestroyGap@TechnoClass@@UAEXXZ": "006c86f0"
+   "?DestroyGap@TechnoClass@@UAEXXZ": "006c86f0",
+   "_$S298": "00ac0128"
   },
   "partial_ok": true
  },
@@ -93043,7 +93041,7 @@
   },
   "partial_ok": true,
   "held_reason": "worker",
-  "held_note": "codex2; catalog: emitted functions with no row or binding: _?_backgrounds@?1??Pick_Load_Background_Name@@YIPBDAAVPoint2D@@@Z@4PAY0N@DA"
+  "held_note": "blockers reassigned to Mac lane M1, 2026-11-20; catalog: emitted functions with no row or binding: _?_backgrounds@?1??Pick_Load_Background_Name@@YIPBDAAVPoint2D@@@Z@4PAY0N@DA"
  },
  "team": {
   "core": [
@@ -96539,9 +96537,8 @@
    "_RECT_NONE": "00ab6320"
   },
   "partial_ok": true,
-  "holder": "codex2",
   "held_reason": "worker",
-  "held_note": "codex2; catalog: initializers not exact rows: _$E193"
+  "held_note": "blockers reassigned to Mac lane M1, 2026-11-20; catalog: initializers not exact rows: _$E193"
  },
  "display": {
   "core": [
@@ -101863,9 +101860,8 @@
    "source_sha256": "1da6ba7774e0ebfaa033680b3991bfc62e2bf15bc8eceee9aea8435ac6f97abd",
    "reason": "Unaccounted emitted code section bytes"
   },
-  "holder": "codex1",
   "held_reason": "worker",
-  "held_note": "codex1; catalog: unguarded drafts: ?Class_Of@BulletClass@@UBEPBVObjectTypeClass@@XZ"
+  "held_note": "blockers reassigned to Mac lane M1, 2026-11-20; catalog: unguarded drafts: ?Class_Of@BulletClass@@UBEPBVObjectTypeClass@@XZ"
  },
  "astar": {
   "core": [
@@ -112130,9 +112126,8 @@
    "source_sha256": "10ecf1c3f5b049c349cb1a9dd1656dabdac19941519a610717396953451aa87b",
    "reason": "Unsupported allocatable data section .rdata #61 in accepted.obj (['.rdata', '??_7JumpjetLocomotionClass@@6BILocomotion@@@']): +0c ?Link_To_Object@LocomotionClass@@UAGJPAX@Z bound 0053d010, original 00"
   },
-  "holder": "codex1",
   "held_reason": "worker",
-  "held_note": "codex1; catalog: whole-file build refused: Unsupported allocatable data section .rdata #61 in accepted.obj (['.rdata', '??_7JumpjetLocomo"
+  "held_note": "blockers reassigned to Mac lane M1, 2026-11-20; catalog: whole-file build refused: Unsupported allocatable data section .rdata #61 in accepted.obj (['.rdata', '??_7JumpjetLocomo"
  },
  "abstype": {
   "symbol_overrides": {
@@ -124561,7 +124556,7 @@
     "entry": "004b1750",
     "body": 23,
     "padding": 9,
-    "symbol": "_$E41",
+    "symbol": "_$E40",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/ebolt.cpp"
    },
@@ -124569,7 +124564,7 @@
     "entry": "004b1770",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E78",
+    "symbol": "_$E76",
     "main_symbol": "_$E46",
     "main_source": "src/recovered/ebolt.cpp"
    },
@@ -124577,7 +124572,7 @@
     "entry": "004b17b0",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E75",
+    "symbol": "_$E74",
     "main_symbol": "_$E44",
     "main_source": "src/recovered/ebolt.cpp"
    },
@@ -124673,7 +124668,7 @@
     "entry": "004b25e0",
     "body": 3,
     "padding": 13,
-    "symbol": "??0CoordStruct@@QAE@XZ",
+    "symbol": "??0Coord@@QAE@XZ",
     "main_symbol": "??0CoordStruct@@QAE@XZ",
     "main_source": "src/recovered/ebolt.cpp"
    },
@@ -124775,7 +124770,6 @@
    }
   ],
   "references": {
-   "_$E75": "004b17b0",
    "_BRIDGE_LEPTON_HEIGHT": "00853068",
    "_CELL_DIAG_SLOPE_ANGLE": "00853038",
    "_CELL_LEPTON_DIAG": "00853010",
@@ -124794,7 +124788,7 @@
   },
   "partial_ok": true,
   "held_reason": "worker",
-  "held_note": "codex2; catalog: emitted functions with no row or binding: _$S76"
+  "held_note": "blockers reassigned to Mac lane M1, 2026-11-20; catalog: emitted functions with no row or binding: _$S76"
  },
  "radsite": {
   "core": [
@@ -131403,7 +131397,7 @@
     "entry": "006fa3d0",
     "body": 45,
     "padding": 3,
-    "symbol": "_$E298",
+    "symbol": "_$E297",
     "main_symbol": "_$E45",
     "main_source": "src/recovered/unit.cpp"
    },
@@ -131547,7 +131541,7 @@
     "entry": "006fdfb0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E301",
+    "symbol": "_$E300",
     "main_symbol": "_$E48",
     "main_source": "src/recovered/unit.cpp"
    },
@@ -132162,7 +132156,6 @@
   ],
   "references": {
    "??_C@_05MLML@Units?$AA@": "007f8f6c",
-   "_$E301": "006fdfb0",
    "_?$S300@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
    "_?$S302@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
    "_?_offsets@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4PAVCell@@A": "00ad04e8",
@@ -132249,11 +132242,9 @@
    "?Approach_Target@UnitClass@@UAEXXZ": "00705070",
    "?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z": "007005b0",
    "?Unit_Blit_Voxel@UnitClass@@UBEXAAVSurface@@VPoint2D@@V?$TRect@H@@H@Z": "006ff3e0",
-   "_$E302": "006fdfb0",
    "_?$S301@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
    "_?$S303@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
    "?IsUnderEMP@UnitClass@@UBE_NXZ": "0070a240",
-   "_$E300": "006fdfb0",
    "_?$S299@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
    "_?$S301@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578"
   },
@@ -147374,7 +147365,6 @@
    "_RECT_NONE": "00a6e758",
    "?Unknown_Virtual_0@LoadProgressManager@@UAE_NHH@Z": "00536ea0"
   },
-  "holder": "codex2",
   "partial_ok": true,
   "parked_rows": [
    {
@@ -147443,7 +147433,7 @@
   ],
   "note": "Source extern declarations and RA2_GEOMETRY_H switch omitted; use existing headers with rect then geometry original initializer order13. Missing API callers and Draw helpers guarded; bounds unchanged.",
   "held_reason": "worker",
-  "held_note": "codex2; catalog: emitted functions with no row or binding: ?Suffix800@@3PBDB ?Suffix640@@3PBDB ?ObserverShapeName@@3PBDB ?USShapeName@@3P"
+  "held_note": "blockers reassigned to Mac lane M1, 2026-11-20; catalog: emitted functions with no row or binding: ?Suffix800@@3PBDB ?Suffix640@@3PBDB ?ObserverShapeName@@3PBDB ?USShapeName@@3P"
  },
  "startup": {
   "core": [
