@@ -606,7 +606,11 @@
       "source": "rebuild/src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7816080,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "inline_asm": "evidenced",
+      "inline_asm_citation": [
+        "TibSun xsurface.cpp:806"
+      ]
     },
     {
       "entry": 7816128,
