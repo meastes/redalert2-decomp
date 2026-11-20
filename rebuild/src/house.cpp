@@ -10620,7 +10620,7 @@ VectorClass<DiscreteDistributionClass<BuildingTypeClass>::DIST_OBJ>::VectorClass
 	*/
 	if (size) {
 		if (array) {
-			Vector = new((void*)array) DiscreteDistributionClass<BuildingTypeClass>::DIST_OBJ[size];
+			Vector = new ((void *)array) DiscreteDistributionClass<BuildingTypeClass>::DIST_OBJ[size];
 		} else {
 			Vector = new DiscreteDistributionClass<BuildingTypeClass>::DIST_OBJ[size];
 			IsAllocated = true;
