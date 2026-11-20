@@ -138526,7 +138526,7 @@
     "entry": "007424c0",
     "body": 2185,
     "padding": 7,
-    "symbol": "?Connect_To_Server@@YI_NPAUServer@@@Z",
+    "symbol": "?Connect_To_Server@@YI_NPAUServer@WOL@@@Z",
     "main_symbol": "?Unknown_007424c0@@YI_NPAUServer@WOL@@@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140986,7 +140986,8 @@
    "??_C@_06GOGO@Europe?$AA@": "007fe6b4",
    "??_C@_0M@KMBL@A?5territory?$AA@": "007fe6a8",
    "??_C@_0N@PBDL@NorthAmerica?$AA@": "007fe6bc",
-   "??_C@_0O@KJFF@Territory?$CF02d?$AA@": "007fe6cc"
+   "??_C@_0O@KJFF@Territory?$CF02d?$AA@": "007fe6cc",
+   "??_C@_0BG@KNCE@TXT_CONNECTING_SERVER?$AA@": "007fe4d0"
   },
   "partial_ok": true,
   "parked_rows": [
