@@ -5310,7 +5310,6 @@ started: // RA2: as above
 #endif
 
 
-#ifdef RA2_NON_MATCHING // not exact: 19 bytes differ (adopted text)
 int Pick_Lobby(bool require_room) // RA2: 0x00744090, not in TibSun: chooses the lobby channel to join. In a World Domination Tour game it is the one that carries the player's territory; else the lobby that was joined last, else the lobby with the fewest players that still has room; the index in the channel list, -1 when there is none
 {
 	int count = g_UserChannels.length(); // RA2: as above
@@ -5397,7 +5396,6 @@ int Pick_Lobby(bool require_room) // RA2: 0x00744090, not in TibSun: chooses the
 	}
 	return(best); // RA2: as above
 }
-#endif
 
 bool Leave_Current_Channel(unsigned int event, bool block) // RA2: 0x00744610, not in TibSun: leaves the channel the chat is in, waits up to 15 seconds for the server to confirm; true when no channel is left
 {
