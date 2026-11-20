@@ -816,7 +816,7 @@ void Dropship_Screen(void)
 			if (dissolve_index < cross_dissolves.Count()) {
 				int preceding_count = 0;
 				do {
-					CrossDissolveEffect *effect = cross_dissolves[dissolve_index];
+					CrossDissolveEffect * effect = cross_dissolves[dissolve_index];
 					bool overlap_drawn = false;
 					bool draw_background = true;
 
