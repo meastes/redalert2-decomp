@@ -396,11 +396,11 @@
       },
       {
         "path": "rebuild/include/beaconpacket.h",
-        "sha256": "ef39ba0342abe751fd8c82b137dbb0c928e015d3e6480a8aa3fe6b9980711953"
+        "sha256": "b1fc5fdc31da3145a6ef5ffab9bbe4d2340c76e4fdf33833048d47c777c5a05f"
       },
       {
         "path": "rebuild/include/beacontextpacket.h",
-        "sha256": "96798fe13e360833b611607239ca4d242fca1999a83d258376ccaed1bd75b6fb"
+        "sha256": "42594ce1883ee6001611e4821c2c61f3ea733cf9bf729f1e1c154acb52c450c3"
       },
       {
         "path": "rebuild/include/bench.h",
@@ -864,7 +864,7 @@
       },
       {
         "path": "rebuild/include/eventkeyword.h",
-        "sha256": "957045389d01bcdb38beee11fde98fd303ed3317e0cfe065d70f31eee63f0f69"
+        "sha256": "fa301d51a31c9f81df88af6303189051238c9f532b1a5e4707c181192f282287"
       },
       {
         "path": "rebuild/include/except.h",
@@ -892,7 +892,7 @@
       },
       {
         "path": "rebuild/include/fame.h",
-        "sha256": "577792a623a99fd95b42dfc86c8e9a2012e98994c1e1dccc8e60543192633eae"
+        "sha256": "0cdcad83b81e91299a5b6b1ddff08ac4a9033db21c7c95692b4cbbe7223d7995"
       },
       {
         "path": "rebuild/include/fastmath.h",
@@ -936,15 +936,15 @@
       },
       {
         "path": "rebuild/include/fontfileheader.h",
-        "sha256": "67be64c68cf088b0187df3a6a269fa650ed1a8b83a4b37715bb7897c7515ae5a"
+        "sha256": "ee8aaaadba2f5696ec3f423d49f4c4781a218eb5ecec9cfcd83121d3e7325f2f"
       },
       {
         "path": "rebuild/include/fontrange.h",
-        "sha256": "9cb0080210788c5b631a18738eda729a4556623bcc0c453daf918b4e04cd1d10"
+        "sha256": "8336599f9f101cdbbd358d30bb4278173060a4c1b84d7ae6d22ff8f49c534572"
       },
       {
         "path": "rebuild/include/fontshortheader.h",
-        "sha256": "e0658934ab989588a1a8ea843c19aa34c7aa7f3ca03b2126c71eb7a1195beda8"
+        "sha256": "4f0468c6a4f64514d513e16a97756190a81f04e4f7e504974e67f1a3f4d023ad"
       },
       {
         "path": "rebuild/include/foot.h",
@@ -1460,7 +1460,7 @@
       },
       {
         "path": "rebuild/include/movieentry.h",
-        "sha256": "1c7046d089eb6cdafccb61f8ecfb9ceba8f90ac5453b12779755e0c2ba623b83"
+        "sha256": "3a3c7ee0457b9de9f85d3f67a5569cbd951134b363074650df9288b242a692d8"
       },
       {
         "path": "rebuild/include/movies.h",
@@ -1924,7 +1924,7 @@
       },
       {
         "path": "rebuild/include/scoretextsound.h",
-        "sha256": "53f879697c55522b26e00d42c207d4b6198f733d5db97b87f52f62328ad07289"
+        "sha256": "74c983eb56b29223bea1b9eef19e85b00706f8fb0c88fd0f96c8ac2c93e993f2"
       },
       {
         "path": "rebuild/include/script.h",
@@ -4943,7 +4943,7 @@
     "rebuild-audlists": "e65f52a47cf3c92e87e35d8b789631484a3dbd6ecedca9176f0e8d1e78e6b830",
     "rebuild-audmpool": "82ac6e484c727721487d12180f3c1bb7783928189fb997b2281750d18e16b6ca",
     "rebuild-audplay": "bb4ed02a5e167a68c6fb916718d7ec45d7801262917a998b0be97c92e09fb1f9",
-    "rebuild-audsrc": "b5e8acd0b49c6d3e121a849cbf21b96cb30718d497343084b218b1ff88b176e3",
+    "rebuild-audsrc": "62cba87e11e17846ddeaf8a14fc53df438e25c91ac2abea77067a3230a3df0ab",
     "rebuild-audstrm": "fff7a1676d4e2cb1648442426dface898f28612b3b5d96d9c5db474394924fa4",
     "rebuild-audtimer": "fd1c3887f0a4575bcdc4ff6e9bb3341dd34be507f5eceb8dd3175895adbb0d25",
     "rebuild-b64pipe": "9a3d45065840fe74ab6185fd276253a7764b536dcb5d5ebc40e9ae78f0dc6895",
@@ -5148,7 +5148,7 @@
     "rebuild-netdlg2": "6c176cdfe28f2a288bb6f643002c77246d372053b692fb40418be2739d5485ee",
     "rebuild-netshare": "8522e91e28c54217f501dacba498fc68ee6e858ff9fc55d371ab2ae83454628c",
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
-    "rebuild-nulldlg": "c9a7eb65d543189767ded5db7e17f45a58f07fea1f3d643a01f6b0b6cfdadfa0",
+    "rebuild-nulldlg": "d380f347a0544358aaee609753f5892023d17ca1bb631b598e5fed7016702c65",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
     "rebuild-object": "317c1acdac1d13b0accd61ae520c4624b28164d66671b0624787c46c6cb6b96e",
     "rebuild-objtype": "f128bd31224f1119e7567b7151061943c7708244faf87276d08becd2e0629d98",
@@ -5197,11 +5197,11 @@
     "rebuild-rndstraw": "c78f6d52924f2b4555ef0a68153773948c522b68525c2ed9db03d02e6bb0fe40",
     "rebuild-rocket": "8b5e40cb337901d3c617d55412d479253ff1bcaedf9d6047345c15a40fdb20ac",
     "rebuild-rules": "31b0af3ad05544c6a55b077889bbaf450b96ea62bb66bbf1e0bfe0f02f5313a0",
-    "rebuild-saveload": "9a657611524670ee3de9a82a76a6581af23a49c91fa4f6a7c4c1ef6b8a50e340",
+    "rebuild-saveload": "52993194baa1d81b789ed20a746c328e0fbd8de24e2358e849be1ce8bcc6940e",
     "rebuild-savever": "df518d8c0e5f4b4580d59390cb99bccee8c56173f1ab8048358c694678e1e6bf",
     "rebuild-scenario": "add793ef0151cf8778d2bba94a4403d2ac6d632f5421eb2f6e388181f2933635",
     "rebuild-scheme": "6315da047e510fbea0a07633c90c11b628846b95f0436455a260d56ab0135806",
-    "rebuild-score": "6170520b6e381a91b5d3e98ee48da5357ef1ba5d8e19eeda330ccd4fb510054d",
+    "rebuild-score": "f782efdc0ed01fddc6952e34e3f8b83c4d7e766db4588573214560efca18a552",
     "rebuild-script": "4806df2ce308b9b7a74f664c2dd45578a47992a44c33f8470ffb4a39a59d652a",
     "rebuild-scroll": "dc8861b3def7fa51228ae770b46ba822fef753aebd084c808ca53384eaadd284",
     "rebuild-sendfile": "a772f5aea5750b68055376d22e45119894d0d018f88ada9c958b411c7b336118",
@@ -5290,7 +5290,7 @@
     "rebuild-vqalib-audio": "b247fd75befacd58b606aea347fe2859822ea0b1356f878571af201f7b1ad6d2",
     "rebuild-vqalib-buffer-": "c08f0bd05c38a23d4d2df5732bda18b4c25a6f73f336e6364e968edcf0b10d4a",
     "rebuild-vqalib-config": "9e3840b3812e0a34ee8f0ea1289ba35ed8e3347a205dd496ca85e001b89a040e",
-    "rebuild-vqalib-drawer": "4365e489d466ce9336f930be907b9686fefe6eb6faa895b36a36175d16c13930",
+    "rebuild-vqalib-drawer": "a884207224b9962a6cb77a22d505f0cb039f7d4d46e5ea83f04cdaf44d07c8ed",
     "rebuild-vqalib-dstream": "ab8aaf0fa8072b06d54afe5a6231a1d40f64d98691b96fb55b7d6c9c64300fb1",
     "rebuild-vqalib-loader": "d4b1b6521e48369a54f9061e49fac3e028e3fa302fd9edd41ec6b0a3d017da0e",
     "rebuild-vqalib-task": "09cdf23fbaa232ca07945bcfa402e5ea5fe05253b138de8d3441e4ec85de5d82",

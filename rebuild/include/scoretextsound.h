@@ -5,6 +5,6 @@
 #pragma once
 
 struct ScoreTextSoundStruct {
-	void * mSound;
-	bool mAllocated;
+		void * mSound;
+		bool mAllocated;
 };

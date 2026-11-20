@@ -5,11 +5,11 @@
 #pragma once
 
 struct FontShortHeaderType {
-	int Magic;
-	int FontWidth;
-	int Stride;
-	int FontHeight;
-	int Lines;
-	int Count;
-	int SymbolDataSize;
+		int Magic;
+		int FontWidth;
+		int Stride;
+		int FontHeight;
+		int Lines;
+		int Count;
+		int SymbolDataSize;
 };

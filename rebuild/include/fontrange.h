@@ -5,8 +5,8 @@
 #pragma once
 
 struct FontRangeType {
-	unsigned short Symbol;
-	unsigned short Reserved;
-	int First;
-	int Last;
+		unsigned short Symbol;
+		unsigned short Reserved;
+		int First;
+		int Last;
 };

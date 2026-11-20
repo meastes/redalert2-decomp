@@ -3,9 +3,9 @@
 #pragma once
 
 struct MovieEntry {
-	char const * Name;
-	char const * Label;
-	int Side;
+		char const * Name;
+		char const * Label;
+		int Side;
 };
 
 extern MovieEntry IntroMovieEntry;
