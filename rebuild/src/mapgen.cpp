@@ -5518,7 +5518,7 @@ void MapGeneratorClass::Seed_Land_Type0(void) // RA2: RA2's form of Seed_Land_Ty
 
 	while (regions.Count() > 0) { // RA2: as above
 		Rect region = regions[0]; // RA2: as above
-		int count = (int)(((unsigned int)RMGRandom() * DAT_007ED898 * 0.05 + DAT_007ED990) * (region.Width * region.Height * 2)); // RA2: ra2-decomp's twin text (src/mapgen.cpp:3977): the 1/UINT_MAX scale (0x7A5DD0) and the 0.45 floor (0x7A5ED0) as named memory constants
+		int count = (int)(((unsigned int)RMGRandom() * RMGRandomScale * 0.05 + RMGRegionFillFloor) * (region.Width * region.Height * 2)); // RA2: ra2-decomp's twin text (src/mapgen.cpp:3977): the 1/UINT_MAX scale (0x7A5DD0) and the 0.45 floor (0x7A5ED0) as named memory constants
 		Point2D center; // RA2: assigned member by member
 		center.X = region.Width / 2 + region.Height / 2 + region.Y + region.X + 1; // RA2: as above
 		center.Y = region.Height / 2 - region.Width / 2 - region.X + Map.PlayRect.Width + region.Y; // RA2: as above
