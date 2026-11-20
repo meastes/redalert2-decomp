@@ -337,10 +337,10 @@ void VoxelAnimClass::AI(void) // RA2: ra2-decomp's twin text
 		 */
 		if (is_water && !is_above_bridge) {
 			if (Class->IsMeteor) {
-				new AnimClass(Rule->SplashList[Rule->SplashList.Count() - 1], Coord(Position) + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+				new AnimClass(Rule->SplashList[Rule->SplashList.Count() - 1], Coord(Position) + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 			} else {
 				new AnimClass(Rule->Wake, Coord(Position), 0, 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
-				new AnimClass(Rule->SplashList[0], Coord(Position) + Coord(0, 0, 10), 0, 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+				new AnimClass(Rule->SplashList[0], Coord(Position) + Coord(0, 0, 10), 0, 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 			}
 
 		/*
@@ -348,7 +348,7 @@ void VoxelAnimClass::AI(void) // RA2: ra2-decomp's twin text
 		 * and deal the blast damage.
 		 */
 		} else if (Class->ExpireAnim != NULL) {
-			new AnimClass(Class->ExpireAnim, Coord((int)MyCoord.X, (int)MyCoord.Y, (int)MyCoord.Z), 0, 1, ShapeFlags_Type(SHAPE_ZGRAD|SHAPE_WIN_REL|SHAPE_CENTER), -30);
+			new AnimClass(Class->ExpireAnim, Coord((int)MyCoord.X, (int)MyCoord.Y, (int)MyCoord.Z), 0, 1, ShapeFlags_Type(SHAPE_ZGRAD | SHAPE_WIN_REL | SHAPE_CENTER), -30);
 			Explosion_Damage(Get_Bounce_Coord(), Class->Damage, 0, Class->Warhead, 1);
 			Combat_Lighting(Get_Bounce_Coord(), Class->Damage, Class->Warhead, 0, 0);
 		}
@@ -430,7 +430,7 @@ void VoxelAnimClass::AI(void) // RA2: ra2-decomp's twin text
 	 * Emit the trailer animation every other frame.
 	 */
 	if (Class->TrailerAnim != NULL && (Frame % 2) == 0) {
-		new AnimClass(Class->TrailerAnim, Coord((int)MyCoord.X, (int)MyCoord.Y, (int)(MyCoord.Z * CELL_LEPTON_DIAG * (1.0 / (ISO_TILE_PIXEL_W * 0.8660254037844)) + 0.5)), 1, 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+		new AnimClass(Class->TrailerAnim, Coord((int)MyCoord.X, (int)MyCoord.Y, (int)(MyCoord.Z * CELL_LEPTON_DIAG * (1.0 / (ISO_TILE_PIXEL_W * 0.8660254037844)) + 0.5)), 1, 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 	}
 
 	/*

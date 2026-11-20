@@ -842,7 +842,7 @@ void EventClass::Execute(void) // RA2: ra2-decomp's twin text
 				Scen->Special = Data.Options.Data;
 
 				swprintf(txt, StringTable::LoadString("TXT_SPECIAL_WARNING", NULL, "D:\\Ra2\\Event.CPP", 950), house->UIName);
-				Session.Messages.Add_Message(NULL, 0, txt, house->Scheme, TextPrintType(TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_FULLSHADOW), 1200, false);
+				Session.Messages.Add_Message(NULL, 0, txt, house->Scheme, TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), 1200, false);
 				Map.Flag_To_Redraw();
 			}
 			break;
@@ -1188,7 +1188,7 @@ void EventClass::Execute(void) // RA2: ra2-decomp's twin text
 				str = StringTable::LoadString("TXT_PLAYER_CHANGED_SPEED", NULL, "D:\\Ra2\\Event.CPP", 1401);
 				if (str != NULL && wcslen(str) != 0) {
 					swprintf(msg, str, house->UIName);
-					Session.Messages.Add_Message(NULL, 0, msg, house->Scheme, TextPrintType(TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_FULLSHADOW), Rule->MessageDelay * TICKS_PER_MINUTE, false);
+					Session.Messages.Add_Message(NULL, 0, msg, house->Scheme, TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), Rule->MessageDelay * TICKS_PER_MINUTE, false);
 				}
 			}
 			break;
@@ -1342,7 +1342,7 @@ void EventClass::Execute(void) // RA2: ra2-decomp's twin text
 				str = StringTable::LoadString("TXT_PLAYER_CHANGED_LATENCY", NULL, "D:\\Ra2\\Event.CPP", 1718);
 				if (str != NULL && wcslen(str) != 0) {
 					swprintf(msg, str, house->UIName);
-					Session.Messages.Add_Message(NULL, 0, msg, house->Scheme, TextPrintType(TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_FULLSHADOW), Rule->MessageDelay * TICKS_PER_MINUTE, false);
+					Session.Messages.Add_Message(NULL, 0, msg, house->Scheme, TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), Rule->MessageDelay * TICKS_PER_MINUTE, false);
 				}
 			}
 			break;
