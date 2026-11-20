@@ -105650,7 +105650,7 @@
     "entry": "004bfb90",
     "body": 34,
     "padding": 14,
-    "symbol": "??8?$UnknownComPtr@UIFlyControl@@$1?unknown_uuid_7d80a8@@3UGUID@@B@@QBE_NH@Z",
+    "symbol": "??8?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@QAE_NH@Z",
     "main_symbol": "??8?$UnknownComPtr@UIFlyControl@@$1?unknown_uuid_7d80a8@@3UGUID@@B@@QBE_NH@Z",
     "main_source": "src/recovered/fly.cpp"
    },
@@ -105674,7 +105674,7 @@
     "entry": "004bfc20",
     "body": 117,
     "padding": 11,
-    "symbol": "?Query_From@?$UnknownComPtr@UIFlyControl@@$1?unknown_uuid_7d80a8@@3UGUID@@B@@QAEJABQAVFootClass@@@Z",
+    "symbol": "?_QueryInterface@?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@AAEJABQAVFootClass@@@Z",
     "main_symbol": "?Query_From@?$UnknownComPtr@UIFlyControl@@$1?unknown_uuid_7d80a8@@3UGUID@@B@@QAEJABQAVFootClass@@@Z",
     "main_source": "src/recovered/fly.cpp"
    },
@@ -105744,7 +105744,8 @@
    "_?_dropship_pitch_rate@?O@??Process_Landing@FlyLocomotionClass@@QAE_NXZ@4NB": "007a0ff8",
    "?QueryInterface@LocomotionClass@@W3AGJABU_GUID@@PAPAX@Z": "004bfca0",
    "?AddRef@LocomotionClass@@W3AGKXZ": "004bfcb0",
-   "?Release@LocomotionClass@@W3AGKXZ": "004bfcc0"
+   "?Release@LocomotionClass@@W3AGKXZ": "004bfcc0",
+   "?_QueryInterface@?$_com_ptr_t@V?$_com_IIID@UIFlyControl@@$1?_GUID_820f501c_4f39_11d2_9b70_00104b972fe8@@3U__s_GUID@@A@@@@AAEJABQAVFootClass@@@Z": "004bfc20"
   },
   "partial_ok": true
  },
