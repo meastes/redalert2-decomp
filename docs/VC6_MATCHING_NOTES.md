@@ -2668,3 +2668,36 @@ range do not count, and any reference inside the stretch resets the count. The w
   lists the declarations the tree carries with no RA2 body (rebuild/manifest/declared_never_defined.csv); a
   declaration leaves its header when its last user calls the image's routine instead (DECISIONS, "Members declared
   in adopted Tiberian Sun headers that RA2 never defines").
+
+## Measuring a nested inline budget in the unit itself (found in the rebuild (Fable trial), lane FT1)
+
+- Found in the rebuild (Fable trial): a callee's IL size can be read inside its own unit, with the unit's headers and
+  spellings, by `rebuild/tools/il_lab.py`: a small root `{ Spend(); f; }` has the floor budget 1000, the inline
+  `Spend` (constant stores: 12 empty, 6 per array element, 4 per scalar) is charged first, and f expands iff its
+  size fits what is left. ownrdraw, 2026-11-20, to 2 units: Dictionary keyHash 48, a node's scalar deleting
+  destructor 50, ~WinData 50, ??_GWideWstring 50, getPointer 132, WinData::operator= 132, Set_Wide_Text 116,
+  NodeList::Remove_Node 140, shrink 248, remove(key, value) 378, remove(key) 62, Restore_Child 106. Sweeping the
+  spend past f's own size lists the thresholds of f's nested sites in order, in f's own budget units.
+- A compiler-generated scalar deleting destructor (`delete node` of a class with a non-trivial member) is an
+  ordinary charged site (50 here, over the free limit of 40), with the implicit destructor and the member's
+  destructor decided inside it: the image's `call ~WinData; push node; call operator delete` at one delete and a
+  whole expanded destructor at another are the same source statement under two budgets.
+- An accepted nested site charges its parent's remaining budget, so the states of one body are not ordered by "more
+  budget, more expansion". Dictionary<K, WinData>::remove(key, value), as its body's budget grows: (A) the second
+  delete calls ??_G; (B) from 744 it expands ??_G and calls ~WinData; (C) from 754 the first shrink's keyHash is
+  accepted and its 48 units send the second delete back to a ??_G call; (D) from 792 both are expanded. The image's
+  OwnerDraw::Combo_Drop_Proc 0x5EAD20 is state B, a 10-unit window; the rebuild's text sat one unit under it.
+  The sums of the measured sizes miss these thresholds by 2 to 34 units once nested bodies are accepted: measure the
+  thresholds, do not add sizes.
+- Padding the top of a long root is not a ruler for a late site. Earlier nested sites of the root flip as its budget
+  grows, so the budget reaching a late site is a sawtooth: in Combo_Drop_Proc 24 `GetFocus();` statements left the
+  late remove in state A and 25 put it in D, while 16 to 18 global stores put it in C; state B was never reached that
+  way. To measure the gap at a late nested site, shrink the nearest enclosing callee in a scratch copy instead
+  (delete trailing statements that are not inline sites): only that site's budget moves, by the removed size over the
+  product of the enclosing N. Removing Restore_Child's last call statement (6 units) reached state B, and removing
+  all four trailing statements (about 44 units) stayed in it: with a divisor of about four between Restore_Child and
+  the innermost body (inferred from these two points, not measured), the deficit is one or two units of that body.
+- When a late site is within a unit or two of its window, look for spelling differences that cost single units in
+  the callees above it before reshaping the root: an explicit cast is one unit, and a reference cast at every call
+  site of one table (`table.remove((unsigned int const &)window)`) or inside a template member (`hashFunc((K &)key)`)
+  repeats that unit in every caller and callee of the family.
