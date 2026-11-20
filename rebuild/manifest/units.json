@@ -13704,7 +13704,7 @@
     "entry": "006386b0",
     "body": 3,
     "padding": 13,
-    "symbol": "?Get_Date_Time@FileClass@@UAEKXZ",
+    "symbol": "?Get_Date_Time@FileClass@@UAEIXZ",
     "main_symbol": "?Get_Date_Time@FileClass@@UAEKXZ",
     "main_source": "src/recovered/rawfile.cpp"
    },
@@ -13712,7 +13712,7 @@
     "entry": "006386c0",
     "body": 5,
     "padding": 11,
-    "symbol": "?Set_Date_Time@FileClass@@UAE_NK@Z",
+    "symbol": "?Set_Date_Time@FileClass@@UAE_NI@Z",
     "main_symbol": "?Set_Date_Time@FileClass@@UAE_NK@Z",
     "main_source": "src/recovered/rawfile.cpp"
    },
@@ -26836,7 +26836,7 @@
     "entry": "00411270",
     "body": 5,
     "padding": 11,
-    "symbol": "?Can_Lock@Surface@@UAE_NHH@Z",
+    "symbol": "?Can_Lock@Surface@@UBE_NHH@Z",
     "main_symbol": "?Can_Lock@Surface@@UAE_NHH@Z",
     "main_source": "src/recovered/classes/Surface/Can_Lock.cpp"
    },
@@ -26844,7 +26844,7 @@
     "entry": "00411280",
     "body": 5,
     "padding": 11,
-    "symbol": "?Unknown_Slot26@Surface@@UAE_NUPoint2D@@@Z",
+    "symbol": "?entry_64@Surface@@UBE_NVPoint2D@@@Z",
     "main_symbol": "?Unknown_Slot26@Surface@@UAE_NUPoint2D@@@Z",
     "main_source": "src/recovered/classes/Surface/Unknown_Slot26.cpp"
    },
@@ -26860,7 +26860,7 @@
     "entry": "004112c0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Get_Width@Surface@@UAEHXZ",
+    "symbol": "?Get_Width@Surface@@UBEHXZ",
     "main_symbol": "?Get_Width@Surface@@UAEHXZ",
     "main_source": "src/recovered/classes/Surface/Get_Width.cpp"
    },
@@ -26868,7 +26868,7 @@
     "entry": "004112d0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Get_Height@Surface@@UAEHXZ",
+    "symbol": "?Get_Height@Surface@@UBEHXZ",
     "main_symbol": "?Get_Height@Surface@@UAEHXZ",
     "main_source": "src/recovered/classes/Surface/Get_Height.cpp"
    },
@@ -26900,7 +26900,7 @@
     "entry": "00411310",
     "body": 3,
     "padding": 13,
-    "symbol": "?Is_Direct_Draw@XSurface@@UAE_NXZ",
+    "symbol": "?Is_Direct_Draw@XSurface@@UBE_NXZ",
     "main_symbol": "?Is_Direct_Draw@XSurface@@UAE_NXZ",
     "main_source": "src/recovered/classes/XSurface/Is_Direct_Draw.cpp"
    },
@@ -26916,7 +26916,7 @@
     "entry": "00411340",
     "body": 3,
     "padding": 13,
-    "symbol": "?Is_Direct_Draw@Surface@@UAE_NXZ",
+    "symbol": "?Is_Direct_Draw@Surface@@UBE_NXZ",
     "main_symbol": "?Is_Direct_Draw@Surface@@UAE_NXZ",
     "main_source": "src/recovered/classes/Surface/Is_Direct_Draw.cpp"
    },
@@ -26940,7 +26940,7 @@
     "entry": "004113b0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Bytes_Per_Pixel@BSurface@@UAEHXZ",
+    "symbol": "?Bytes_Per_Pixel@BSurface@@UBEHXZ",
     "main_symbol": "?Bytes_Per_Pixel@BSurface@@UAEHXZ",
     "main_source": "src/recovered/classes/BSurface/Bytes_Per_Pixel.cpp"
    },
@@ -43420,7 +43420,7 @@
     "entry": "00688c00",
     "body": 6,
     "padding": 10,
-    "symbol": "?Size_Of@SmudgeTypeClass@@UBEHXZ",
+    "symbol": "?Fetch_Object_Size@SmudgeTypeClass@@UBEHXZ",
     "main_symbol": "?Size_Of@SmudgeTypeClass@@UBEHXZ",
     "main_source": "src/recovered/classes/SmudgeTypeClass/Size_Of.cpp"
    },
@@ -94628,7 +94628,7 @@
     "entry": "0045ecf0",
     "body": 3,
     "padding": 13,
-    "symbol": "?unknown_identity_0045ecf0@@YIII@Z",
+    "symbol": "??0Cell@@QAE@XZ",
     "main_symbol": "?unknown_identity_0045ecf0@@YIII@Z",
     "main_source": "src/recovered/builtype.cpp"
    },
@@ -122181,7 +122181,7 @@
     "entry": "0063ed30",
     "body": 6,
     "padding": 10,
-    "symbol": "?Size@RocketLocomotionClass@@UAEHXZ",
+    "symbol": "?Fetch_Object_Size@RocketLocomotionClass@@UBEHXZ",
     "main_symbol": "?Size@RocketLocomotionClass@@UAEHXZ",
     "main_source": "src/recovered/rocket.cpp"
    },
@@ -140184,7 +140184,7 @@
     "entry": "00766060",
     "body": 7,
     "padding": 9,
-    "symbol": "?Set_Empty@WolIntArray@@QAEXXZ",
+    "symbol": "?clear@?$ArrayList@I@@QAEXXZ",
     "main_symbol": "?Set_Empty@WolIntArray@@QAEXXZ",
     "main_source": "src/recovered/wonline/WolIntArray_Set_Empty.cpp"
    },
