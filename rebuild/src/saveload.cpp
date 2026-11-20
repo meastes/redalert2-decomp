@@ -177,7 +177,7 @@ _COM_SMARTPTR_TYPEDEF(ILinkStream, __uuidof(ILinkStream));
 void __fastcall Free_Interface_Art(void); // RA2: 0x006F30F0, defined in txtlabel2.cpp
 HRESULT __fastcall Static_Sounds_Save(IStream * stream); // RA2: 0x00714A90, defined in voc.cpp
 HRESULT __fastcall Static_Sounds_Load(IStream * stream); // RA2: 0x00714B80, defined in voc.cpp
-bool Put_All(IStream *stream, int save_net);
+bool Put_All(IStream * stream, int save_net);
 
 
 HRESULT Load_Vector(IStream * stream)
@@ -582,7 +582,7 @@ static int Reconcile_Players(void)
 
 
 #ifdef RA2_NON_MATCHING // not exact: 1902 bytes differ (text_if0 bucket; RA2 save sequence)
-bool Put_All(IStream *stream, int save_net)
+bool Put_All(IStream * stream, int save_net)
 {
 
 	/*

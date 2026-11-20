@@ -119,17 +119,17 @@ int __fastcall AudioFormatReadWaveFile(FileClass * file, AudioFormat * format, i
 
 	if (file) {
 		struct {
-			unsigned long form;
-			unsigned long length;
-			unsigned long type;
+				unsigned long form;
+				unsigned long length;
+				unsigned long type;
 		} rh;
 
 		file->Seek(0, 0);
 
 		if (file->Read(&rh, sizeof(rh)) == sizeof(rh) && rh.form == 0x46464952 && rh.type == 0x45564157) {
 			struct {
-				unsigned long type;
-				unsigned long length;
+					unsigned long type;
+					unsigned long length;
 			} chunk;
 
 			while (file->Read(&chunk, sizeof(chunk)) == sizeof(chunk)) {

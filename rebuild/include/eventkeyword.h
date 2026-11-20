@@ -7,6 +7,6 @@
 // RA2: an audio keyword and its value; each table ends with a NULL name.
 struct EventKeyword
 {
-	char const * Name;
-	int Value;
+		char const * Name;
+		int Value;
 };

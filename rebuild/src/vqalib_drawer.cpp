@@ -240,7 +240,7 @@ long Select_Frame(VQAHandleP * vqap)
                 }
             }
             if (vqap->Config.DrawerCallback && vqap->Config.DrawerCallback(0, frame->FrameNum)) return VQAERR_EOF;
-            frame->PrevFlags = frame->Flags; // RA2: publish the previous flags before releasing the frame.
+			frame->PrevFlags = frame->Flags; // RA2: publish the previous flags before releasing the frame.
             frame->Flags = 0;
             frame = frame->Next;
             drawer->CurFrame = frame;

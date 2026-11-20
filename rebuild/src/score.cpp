@@ -120,7 +120,7 @@ bool StillUpdating;
 #define FETCH(label, line) StringTable::LoadString(label, NULL, "D:\\Ra2\\Score.CPP", line)
 #define PRINT(string, xp, yp, font) Alloc_Object(obj = new ScorePrintClass(string, xp, yp, font, false))
 #define WAIT() Wait_For_Print(obj)
-#define LOAD(var, name) file.Open(name); ShapeSet const *var = (ShapeSet const *)Load_Alloc_Data(file); file.Close();
+#define LOAD(var, name) file.Open(name); ShapeSet const * var = (ShapeSet const *)Load_Alloc_Data(file); file.Close();
 #define WIPE(shape, xp, yp) Draw_Shape(*HiddenSurface, *Drawer, shape, i, Point2D(xp, yp), HiddenSurface->Get_Rect(), SHAPE_WIN_REL)
 
 void ScoreClass::Presentation()
@@ -129,7 +129,7 @@ void ScoreClass::Presentation()
 	int index;
 	int total;
 	int x, y;
-	wchar_t const *str;
+	wchar_t const * str;
 	ScoreAnimClass *obj;
 	CCFileClass file;
 	Fame hallfame[9];
@@ -141,8 +141,8 @@ void ScoreClass::Presentation()
 	Theme.Stop();
 	Theme.Play_Song((ThemeType)Theme.From_Name("SCORE"));
 
-	file.Open( "SIDEFNT3.PAL");
-	unsigned char *fontpal = (unsigned char *)Load_Alloc_Data(file);
+	file.Open("SIDEFNT3.PAL");
+	unsigned char * fontpal = (unsigned char *)Load_Alloc_Data(file);
 	file.Close();
 	for (i = 0; i < 256; i++) {
 		CCPalette[i] = RGBClass(fontpal[i * 3] << 2, fontpal[i * 3 + 1] << 2, fontpal[i * 3 + 2] << 2);
@@ -150,7 +150,7 @@ void ScoreClass::Presentation()
 	Color = DSurface::Build_Hicolor_Pixel(fontpal[204] << 2, fontpal[205] << 2, fontpal[206] << 2);
 	delete fontpal;
 
-	ConvertClass *drawer = new ConvertClass(CCPalette, CCPalette, *VisibleSurface, 1, 0);
+	ConvertClass * drawer = new ConvertClass(CCPalette, CCPalette, *VisibleSurface, 1, 0);
 	SurfacePtr = new DSurface(HiddenSurface->Get_Width(), HiddenSurface->Get_Height(), false);
 	SurfacePtr->Fill(0);
 	Load_Title_Screen("SCORE.PCX", SurfacePtr, &CCPalette);
@@ -316,10 +316,10 @@ void ScoreClass::Presentation()
 	for (i = 0; i < 9; i++) {
 		PRINT(hallfame[i].name, XPos + 7, YPos + 242 + i * 16, FullFont);
 		if (hallfame[i].score) {
-			char *scorestr = maststr + i * 32;
+			char * scorestr = maststr + i * 32;
 			sprintf(scorestr, "%d%%", hallfame[i].score);
 			PRINT(scorestr, XPos + 109, YPos + 242 + i * 16, FullFont);
-			char *levelstr = scorestr + 16;
+			char * levelstr = scorestr + 16;
 			sprintf(levelstr, "%02d", hallfame[i].level);
 			PRINT(levelstr, XPos + 151, YPos + 242 + i * 16, FullFont);
 			WAIT();
@@ -334,14 +334,14 @@ void ScoreClass::Presentation()
 	if (index < 9) {
 		Input_Name(hallfame[index].name, XPos + 7, YPos + 242 + index * 16);
 	} else {
-		wchar_t const *str = FETCH("TXT_CLICK_CONTINUE", 749);
+		wchar_t const * str = FETCH("TXT_CLICK_CONTINUE", 749);
 		x = XPos + (640 - FullFont->String_Width(str)) / 2;
 		y = YPos - FullFont->Height / 2 + 357;
 		PRINT(str, x, y, FullFont);
 		Cycle_Wait_Click(true);
 	}
 	Keyboard->Clear();
-	if (file.Open( "HALLFAME.DAT", FileClass::WRITE)) {
+	if (file.Open("HALLFAME.DAT", FileClass::WRITE)) {
 		file.Write(hallfame, sizeof(hallfame));
 		file.Close();
 	}

@@ -728,7 +728,7 @@ GameType Select_Serial_Dialog()
 {
 	int rc = -1;
 	int retval = -1;
-	SerialSettingsType *settings;
+	SerialSettingsType * settings;
 
 	HWND dialog = OwnerDraw::Begin_Dialog(IDD_SELECT_SERIAL, Select_Serial_Dialog_Proc, 0);
 	if (dialog) {
@@ -752,30 +752,58 @@ GameType Select_Serial_Dialog()
 			}
 
 			switch (rc) {
-			case IDC_SERIAL_DIAL:
-				ShowWindow(dialog, SW_HIDE);
-				UpdateWindow(MainWindow);
-				if (PhoneEdit().Dialog() == true) {
-					if (Session.PhoneBook[Session.CurPhoneIdx]->Settings.Port == 0) {
-						settings = &Session.SerialDefaults;
-					} else {
-						settings = &Session.PhoneBook[Session.CurPhoneIdx]->Settings;
+				case IDC_SERIAL_DIAL:
+					ShowWindow(dialog, SW_HIDE);
+					UpdateWindow(MainWindow);
+					if (PhoneEdit().Dialog() == true) {
+						if (Session.PhoneBook[Session.CurPhoneIdx]->Settings.Port == 0) {
+							settings = &Session.SerialDefaults;
+						} else {
+							settings = &Session.PhoneBook[Session.CurPhoneIdx]->Settings;
+						}
+						if (SerialPort) {
+							delete SerialPort;
+						}
+						SerialPort = new WinModemClass;
+						if (NullModem.Init(settings->Port, settings->IRQ, settings->ModemName, settings->Baud, 0, 8, 1)) {
+							if (settings->CallWaitStringIndex == CALL_WAIT_CUSTOM) {
+								strcpy(DialString, settings->CallWaitString);
+							} else {
+								OwnerDraw::WideToCharString(DialString, Session.CallWaitStrings[settings->CallWaitStringIndex], -1);
+							}
+							strcat(DialString, Session.PhoneBook[Session.CurPhoneIdx]->Number);
+							if (Dial_Modem(settings, false)) {
+								Session.ModemType = MODEM_DIALER;
+								Session.Type = GAME_MODEM;
+								if (ModemHost().Dialog()) {
+									retval = 1;
+									break;
+								}
+								Session.Type = GAME_NORMAL;
+								retval = 0;
+							}
+							NullModem.Change_IRQ_Priority(0);
+						} else {
+							WWMessageBox(L" ").Process(StringTable::LoadString("TXT_SELECT_SETTINGS", 0, "D:\\Ra2\\NullDlg.CPP", 0x16A6),
+								StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16A6), 0, 0, false);
+						}
 					}
+					ShowWindow(dialog, SW_SHOW);
+					break;
+
+				case IDC_SERIAL_ANSWER:
+					ShowWindow(dialog, SW_HIDE);
+					UpdateWindow(MainWindow);
+					settings = &Session.SerialDefaults;
 					if (SerialPort) {
 						delete SerialPort;
 					}
 					SerialPort = new WinModemClass;
 					if (NullModem.Init(settings->Port, settings->IRQ, settings->ModemName, settings->Baud, 0, 8, 1)) {
-						if (settings->CallWaitStringIndex == CALL_WAIT_CUSTOM) {
-							strcpy(DialString, settings->CallWaitString);
-						} else {
-							OwnerDraw::WideToCharString(DialString, Session.CallWaitStrings[settings->CallWaitStringIndex], -1);
-						}
-						strcat(DialString, Session.PhoneBook[Session.CurPhoneIdx]->Number);
-						if (Dial_Modem(settings, false)) {
-							Session.ModemType = MODEM_DIALER;
+						if (Answer_Modem(settings, false)) {
+							Session.ModemType = MODEM_ANSWERER;
 							Session.Type = GAME_MODEM;
-							if (ModemHost().Dialog()) {
+							if (ModemGuest().Dialog()) {
 								retval = 1;
 								break;
 							}
@@ -784,92 +812,64 @@ GameType Select_Serial_Dialog()
 						}
 						NullModem.Change_IRQ_Priority(0);
 					} else {
-						WWMessageBox(L" ").Process(StringTable::LoadString("TXT_SELECT_SETTINGS", 0, "D:\\Ra2\\NullDlg.CPP", 0x16A6),
-							StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16A6), 0, 0, false);
+						WWMessageBox(L" ").Process(StringTable::LoadString("TXT_SELECT_SETTINGS", 0, "D:\\Ra2\\NullDlg.CPP", 0x16C9),
+							StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16C9), 0, 0, false);
 					}
-				}
-				ShowWindow(dialog, SW_SHOW);
-				break;
+					ShowWindow(dialog, SW_SHOW);
+					break;
 
-			case IDC_SERIAL_ANSWER:
-				ShowWindow(dialog, SW_HIDE);
-				UpdateWindow(MainWindow);
-				settings = &Session.SerialDefaults;
-				if (SerialPort) {
-					delete SerialPort;
-				}
-				SerialPort = new WinModemClass;
-				if (NullModem.Init(settings->Port, settings->IRQ, settings->ModemName, settings->Baud, 0, 8, 1)) {
-					if (Answer_Modem(settings, false)) {
-						Session.ModemType = MODEM_ANSWERER;
-						Session.Type = GAME_MODEM;
-						if (ModemGuest().Dialog()) {
-							retval = 1;
-							break;
+				case IDC_SERIAL_NULLMODEM:
+					ShowWindow(dialog, SW_HIDE);
+					UpdateWindow(MainWindow);
+					if (NullModem.Init(Session.SerialDefaults.Port, Session.SerialDefaults.IRQ, Session.SerialDefaults.ModemName, Session.SerialDefaults.Baud, 0, 8, 1)) {
+						switch (Test_Null_Modem()) {
+							case 1:
+								Session.ModemType = MODEM_NULL_HOST;
+								Session.Type = GAME_NULL_MODEM;
+								if (ModemHost().Dialog() == 1) {
+									retval = 2;
+									break;
+								}
+								Session.Type = GAME_NORMAL;
+								break;
+							case 2:
+								Session.ModemType = MODEM_NULL_JOIN;
+								Session.Type = GAME_NULL_MODEM;
+								if (ModemGuest().Dialog() == 1) {
+									retval = 2;
+									break;
+								}
+								Session.Type = GAME_NORMAL;
+								break;
+							case 3:
+								WWMessageBox(L" ").Process(StringTable::LoadString("TXT_MODEM_OR_LOOPBACK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16EC),
+									StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16EC), 0, 0, false);
+								break;
 						}
-						Session.Type = GAME_NORMAL;
-						retval = 0;
-					}
-					NullModem.Change_IRQ_Priority(0);
-				} else {
-					WWMessageBox(L" ").Process(StringTable::LoadString("TXT_SELECT_SETTINGS", 0, "D:\\Ra2\\NullDlg.CPP", 0x16C9),
-						StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16C9), 0, 0, false);
-				}
-				ShowWindow(dialog, SW_SHOW);
-				break;
-
-			case IDC_SERIAL_NULLMODEM:
-				ShowWindow(dialog, SW_HIDE);
-				UpdateWindow(MainWindow);
-				if (NullModem.Init(Session.SerialDefaults.Port, Session.SerialDefaults.IRQ, Session.SerialDefaults.ModemName, Session.SerialDefaults.Baud, 0, 8, 1)) {
-					switch (Test_Null_Modem()) {
-					case 1:
-						Session.ModemType = MODEM_NULL_HOST;
-						Session.Type = GAME_NULL_MODEM;
-						if (ModemHost().Dialog() == 1) {
-							retval = 2;
-							break;
+						if (retval == -1) {
+							NullModem.Change_IRQ_Priority(0);
+							ShowWindow(dialog, SW_SHOW);
 						}
-						Session.Type = GAME_NORMAL;
-						break;
-					case 2:
-						Session.ModemType = MODEM_NULL_JOIN;
-						Session.Type = GAME_NULL_MODEM;
-						if (ModemGuest().Dialog() == 1) {
-							retval = 2;
-							break;
-						}
-						Session.Type = GAME_NORMAL;
-						break;
-					case 3:
-						WWMessageBox(L" ").Process(StringTable::LoadString("TXT_MODEM_OR_LOOPBACK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16EC),
-							StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16EC), 0, 0, false);
-						break;
-					}
-					if (retval == -1) {
-						NullModem.Change_IRQ_Priority(0);
+					} else {
+						WWMessageBox(L" ").Process(StringTable::LoadString("TXT_SELECT_SETTINGS", 0, "D:\\Ra2\\NullDlg.CPP", 0x16F5),
+							StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16F5), 0, 0, false);
 						ShowWindow(dialog, SW_SHOW);
 					}
-				} else {
-					WWMessageBox(L" ").Process(StringTable::LoadString("TXT_SELECT_SETTINGS", 0, "D:\\Ra2\\NullDlg.CPP", 0x16F5),
-						StringTable::LoadString("TXT_OK", 0, "D:\\Ra2\\NullDlg.CPP", 0x16F5), 0, 0, false);
+					break;
+
+				case IDC_SERIAL_SETTINGS_BTN:
+					ShowWindow(dialog, SW_HIDE);
+					UpdateWindow(MainWindow);
+					if (SerialEdit().Dialog(&Session.SerialDefaults)) {
+						Session.Write_MultiPlayer_Settings();
+					}
+					Select_Serial_On_INITDIALOG(dialog);
 					ShowWindow(dialog, SW_SHOW);
-				}
-				break;
+					break;
 
-			case IDC_SERIAL_SETTINGS_BTN:
-				ShowWindow(dialog, SW_HIDE);
-				UpdateWindow(MainWindow);
-				if (SerialEdit().Dialog(&Session.SerialDefaults)) {
-					Session.Write_MultiPlayer_Settings();
-				}
-				Select_Serial_On_INITDIALOG(dialog);
-				ShowWindow(dialog, SW_SHOW);
-				break;
-
-			default:
-				retval = 0;
-				break;
+				default:
+					retval = 0;
+					break;
 			}
 			rc = -1;
 		}

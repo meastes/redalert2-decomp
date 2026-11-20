@@ -7,11 +7,11 @@
 
 #pragma pack(push, 1)
 struct BeaconTextPacket {
-	int Command;
-	char Name[43];
-	char Slot;
-	char House;
-	wchar_t Text[128];
-	char Rest[455 - 305];
+		int Command;
+		char Name[43];
+		char Slot;
+		char House;
+		wchar_t Text[128];
+		char Rest[455 - 305];
 };
 #pragma pack(pop)

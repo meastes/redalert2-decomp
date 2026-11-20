@@ -4,8 +4,8 @@
 #pragma once
 
 struct Fame {
-	char name[0x68];
-	int score;
-	int level;
-	int side;
+		char name[0x68];
+		int score;
+		int level;
+		int side;
 };

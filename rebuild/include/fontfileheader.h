@@ -5,13 +5,13 @@
 #pragma once
 
 struct FontFileHeaderType {
-	int Magic;
-	int FontWidth;
-	int Stride;
-	int FontHeight;
-	int Lines;
-	int RangeCount;
-	int SymbolDataSize;
-	int RangeOffset;
-	int BitmapOffset;
+		int Magic;
+		int FontWidth;
+		int Stride;
+		int FontHeight;
+		int Lines;
+		int RangeCount;
+		int SymbolDataSize;
+		int RangeOffset;
+		int BitmapOffset;
 };
