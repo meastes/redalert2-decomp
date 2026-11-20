@@ -11,7 +11,6 @@ house,004e4110,?AI@HouseClass@@UAEXXZ,3544,calls_differ,HouseClass::Update_Spy_S
 houstype,004f9550,?Read_INI@HouseTypeClass@@UAE_NABVCCINIClass@@@Z,2275,calls_differ,DynamicVectorClass::Add,,"orig-only 3, ours-only 2, unresolved 0"
 mapgen,0056e100,?Create_Region_From_Cell@MapRegionClass@@SIPAV1@PAVCellClass@@@Z,1678,calls_differ,TPoint2D::??H,,"orig-only 4, ours-only 2, unresolved 0"
 netshare,005cb8d0,?Change_Scenario_Slots@@YIXPAUHWND__@@HH@Z,1243,calls_differ,Is_Current_Channel_Flag_8,,"orig-only 8, ours-only 2, unresolved 0"
-ownrdraw,005fee70,?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z,1281,calls_differ,Draw_Sidebar_Art,,"orig-only 7, ours-only 1, unresolved 7"
 particle,00608bb0,?Gas_Behavior_AI@ParticleClass@@QAEXXZ,1601,calls_differ,Coord::Coord,,"orig-only 5, ours-only 0, unresolved 0"
 planmgr,00618c00,?Planning_Draw_Filled_Techno@@YIXPAVTechnoClass@@@Z,2076,calls_differ,Tactical::Coord_To_Pixel,,"orig-only 11, ours-only 7, unresolved 0"
 planmgr,00619420,?Planning_Draw_Node@@YIXPAVPlanningNodeClass@@@Z,994,calls_differ,PlanningNodeClass::Member_Owner,,"orig-only 5, ours-only 6, unresolved 0"
@@ -239,11 +238,10 @@ mapgen,0058a1b0,?Generate_Rural_Roads@MapGeneratorClass@@QAE_NABVCell@@@Z,1321,i
 multiplayer,005b8060,?GenerateStartingUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@AAH@Z,954,inline_call,VectorClass::Clear,orig_calls,?Clear@?$VectorClass@PAVInfantryTypeClass@@@@UAEXXZ
 netshare,005c5ff0,?LBSaveSelections@@YIXPAUHWND__@@AAV?$Dictionary@VWideWstring@@_N@@@Z,793,inline_call,005cda50,orig_calls,005cda50
 object,005d34e0,?Render@ObjectClass@@UBE_NAAV?$TRect@H@@_N1@Z,502,inline_call,Intersect,ours_calls,?Intersect@@YI?BV?$TRect@H@@ABV1@0PAH1@Z
-ownrdraw,005dee00,_$E173,369,inline_call,GWideWstring::??_,orig_calls,??_GWideWstring@@QAEPAXI@Z
 ownrdraw,005e0760,?Is_Tested_Control@@YI_NIPAUHWND__@@@Z,1594,inline_call,Is_Listed_Kind,orig_calls,?Is_Listed_Kind@@YIIH@Z
 ownrdraw,005e4780,?Enable_Animated_Control@OwnerDraw@@YGHPAUHWND__@@J@Z,2468,inline_call,Dictionary::keyHash,orig_calls,?keyHash@?$Dictionary@IUWinData@OwnerDraw@@@@AAEIABI@Z
 ownrdraw,005ead20,?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,7636,inline_call,??3@YAXPAX@Z,orig_calls,??3@YAXPAX@Z
-ownrdraw,005edd30,?Restore_Child@OwnerDraw@@YGHPAUHWND__@@J@Z,548,inline_call,GWideWstring::??_,orig_calls,??_GWideWstring@@QAEPAXI@Z
+ownrdraw,005fee70,?Dialog_On_WM_PAINT@@YIXPAUHWND__@@@Z,1281,inline_call,Dictionary::keyHash,ours_calls,?keyHash@?$Dictionary@IUWinData@OwnerDraw@@@@AAEIABI@Z
 palette,00605850,??8?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UBE_NABV0@@Z,79,inline_call,004e12a0,orig_calls,004e12a0
 palette,00605a20,?ID@?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,86,inline_call,004e1290,orig_calls,004e1290
 palette,00605d30,?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z,70,inline_call,004e1290,orig_calls,004e1290
@@ -780,8 +778,6 @@ campscor,00466a50,?Presentation@CampaignScoreClass@@UAEXV?$DynamicVectorClass@PA
 map,00567d20,?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z,885,register_order,,,"+1e2 mov bp, word ptr [eax*4 + 0xa6f218] | orig mov bp, si"
 mapgen,0057c4f0,?Seed_Land_Type0@MapGeneratorClass@@QAEXXZ,645,register_order,,,"+175 shl ecx, 1 | orig fadd qword ptr [0x7a5ed0]"
 netshare,005c8dd0,?Set_Slot_Names@@YIXPBG@Z,920,register_order,,,"+2b mov ebp, dword ptr [0xa72d30] | orig mov ebx, dword ptr [0xa72d2c]"
-netshare,005c94b0,?Is_Observer_Slot_Occupied@@YI_NXZ,92,register_order,,,"+1 mov ebx, dword ptr [0xa72d44] | orig mov ebx, dword ptr [0xa72d30]"
-netshare,005c9510,?Is_Channel_Full@@YI_NXZ,186,register_order,,,"+20 mov ebx, dword ptr [0xa72d44] | orig mov ebx, dword ptr [0xa72d30]"
 partsys,0060b670,?Spark_AI@ParticleSystemClass@@AAEXXZ,1277,register_order,,,"+a push ebp | orig mov ebx, ecx"
 sidebar,0067f800,?Draw_It@StripClass@SidebarClass@@QAEX_N@Z,2760,register_order,,,"+494 mov edx, dword ptr [0] | orig mov edx, dword ptr [0x8323b0]"
 sidebar,006819a0,?Reposition_Sidebar@SidebarClass@@UAEXXZ,1314,register_order,,,"+ef mov edx, dword ptr [0x839638] | orig mov edx, dword ptr [0x839630]"
