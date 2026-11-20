@@ -38,6 +38,9 @@ void Sound_Resume_All(void); // RA2: 0x007144F0
 float __fastcall Volume_At(Coord const & coord, int * panning, AudioEventType * type); // RA2: 0x00713F30; the volume (0 to 1) and panning of a sound at a location
 void __fastcall Controller_Set_Voc(AudioController * controller, int voc); // RA2: 0x00714D10; points a controller at a sound effect's event type
 
+extern int StaticSoundCount; // RA2: 0x00AD0848; the static sounds playing now (the audio events dump prints it)
+extern int StaticSoundMaximum; // RA2: 0x00AD084C; the most static sounds played at once
+
 
 /***************************************************************************
 **	Controls what special effects may occur on the sound effect.

@@ -2356,7 +2356,7 @@
       },
       {
         "path": "rebuild/include/voc.h",
-        "sha256": "ca374d81c5da8d4279b47d3b9f7daaa738ea9c1f329c5ff73be73cc6911b0316"
+        "sha256": "c33ff342c268edcbf95c5c81aeea4316435f003cdeb2a7b0de9103f2a6d315ce"
       },
       {
         "path": "rebuild/include/voc.hh",
@@ -2408,7 +2408,7 @@
       },
       {
         "path": "rebuild/include/vqalib/unvq.h",
-        "sha256": "cc530d09379347a323d235874676d38257d16333593da2bf9cc40f6fd066e52a"
+        "sha256": "070c0921bd31bbaf7044db70fab313dccd074c33246924a5b6305677ac37febb"
       },
       {
         "path": "rebuild/include/vqalib/video.h",
@@ -2436,7 +2436,7 @@
       },
       {
         "path": "rebuild/include/vqalib/vqaplayp.h",
-        "sha256": "f2260a8ace41d2cec14ccd2c5247b15517f3d38311df0c04d84fa7029306dbf9"
+        "sha256": "54ee18913c549ff08b8f496e79b8fafdd29decbdcf5bc239ca6090702eb2b6e9"
       },
       {
         "path": "rebuild/include/vqoption.h",
@@ -3670,7 +3670,7 @@
     ["rebuild-audcache", 12],
     ["rebuild-audchanl", 22],
     ["rebuild-auddev", 44],
-    ["rebuild-audevent", 79],
+    ["rebuild-audevent", 84],
     ["rebuild-audio", 31],
     ["rebuild-audlevel", 7],
     ["rebuild-audlists", 16],
@@ -3805,7 +3805,7 @@
     ["rebuild-findpath", 15],
     ["rebuild-findpath2", 18],
     ["rebuild-flasher", 1],
-    ["rebuild-fly", 55],
+    ["rebuild-fly", 58],
     ["rebuild-fog", 51],
     ["rebuild-foot", 170],
     ["rebuild-fuse", 15],
@@ -4082,7 +4082,7 @@
     ["rebuild-vqalib-drawer", 12],
     ["rebuild-vqalib-dstream", 2],
     ["rebuild-vqalib-loader", 13],
-    ["rebuild-vqalib-task", 14],
+    ["rebuild-vqalib-task", 19],
     ["rebuild-vqalib-timer", 4],
     ["rebuild-vqalib-unvq", 5],
     ["rebuild-vqalib-unvqtran", 5]
@@ -4770,7 +4770,7 @@
     "rebuild-audcache": "0c9dff68b31982c1a23956267214262b9eb14a85cacc0fe7676d4aeb5063851e",
     "rebuild-audchanl": "1a427d2df0602c0f787b7164eeb7815e9472eb3dae4824e134ecd24bc28985e6",
     "rebuild-auddev": "067bfa2c887cae7a4ab1d27d515455692f2504adb134e6b52d2689eccd45dba5",
-    "rebuild-audevent": "9e3c56ae91b90b7966d6f6ce48fb02ac095560ea3ae5c5b20cb4fdae5df06834",
+    "rebuild-audevent": "0c3bce85ee698f9a988ed2325fedd9fbd37898ac1d7ecebd2775d6ba621bb688",
     "rebuild-audfile": "578927a80f8c9ed11a161338d1d378230c3f0fa73e7a819fe5b1ee1755d9da8c",
     "rebuild-audio": "579842542a2edf1a9bef97fc80a0ddb2aef92acfb912e7e5ac1b56fd9bf3dd3b",
     "rebuild-audlevel": "2839ddebdbf7b9e8cd29c97e21f31070223866fd2ccac8e11f61836d1e635ee4",
@@ -4848,7 +4848,7 @@
     "rebuild-diskswap": "916678dbb7284cbb25f58385f4cee0e2852c2fac8727cdd263b05717e0fbaacf",
     "rebuild-dllver": "093ce47cea5ac1d8823ca10116ab5b228c640f9fd20acc1ddd9a33303188c9db",
     "rebuild-draw": "d3763bcc7ec9061d61dc3135b2de1be2b6c6608389f137e2d3bc1da504c8eda6",
-    "rebuild-drive": "e111bcedf5a14b732321affd547a5fe440874bf8271143407f43ecb693c53f4c",
+    "rebuild-drive": "fb1eaae736b7657a683f12aec4e1db15fe91d0ca4477c4ba3540a541c2a3fd33",
     "rebuild-drop": "9d9034a2b9f10c6d37d7de75db7986cb8b06dc629b07f70f450fc24e50c89b5e",
     "rebuild-droppod": "dcdd5c11fa280e1a83a3c431284730771a291e73f78b206fd0e1a6ef38feae20",
     "rebuild-dropship": "dae65e9097d3ad4d8e6456757a5c46f1cf3f45779649259d28d4419b0e1574fe",
@@ -4871,7 +4871,7 @@
     "rebuild-findpath2": "0dfa6ff4811a2cefd361618473ad6655292007d24eaad47eeae21002a80a5a8b",
     "rebuild-firewall": "f223186428c35a12d2e99f76efd0f9bde4e397aee3ec217712751c5ea5bd6af4",
     "rebuild-flasher": "0d9bffc9c3ff4eef63e9f84b3c65cceeee31ba159a599c4ece26e21b41f3dc5c",
-    "rebuild-fly": "69794ce426439efde7836f5465a8d82c0672f3bb5724c23a7420ea21278906da",
+    "rebuild-fly": "ddfbb1c57ee766e3db5f4b387e439da28800bc0dfb8d16ab4386255cd91e9217",
     "rebuild-fog": "3b5ec6b8b3fb049f5f10c1ca5bf9d25d31603b78dfb5a2093de53fcb4f147a81",
     "rebuild-foot": "a50e64a39a0f37ecf055321f6c241b037d102dcb813df7a14084369776035e5b",
     "rebuild-fuse": "5d104ce0e15eb66d9cc3108f17958d09772dd57d334f13912f02d47018fab3b7",
@@ -4933,7 +4933,7 @@
     "rebuild-lzostraw": "65f573540b348193af72e2c57442d0d0fea569d75e3aaa1d3171351d441a4e67",
     "rebuild-mainloop": "5d188f8200edb9c1f01e8061664fdfaac121e9434897e824dd88bb829edaf6e3",
     "rebuild-mainopt": "4393c6e6bd4eaf4e204d310100f0c33961da8a3b5743ffcedc4e01ae747e0c6b",
-    "rebuild-map": "92824b6ff6f5c8568f6ea6dba29b1e0f8474d0e387b2f4fc4f9003017f817e58",
+    "rebuild-map": "c2f9ae8944b9045d8a787549965052bdab3e92fc632172b199ecac3c56e5c910",
     "rebuild-mapgen": "a78da08dcc66321bc8f432ff72d9474c523a39db456649f2da826c013ebe0f6a",
     "rebuild-mapsel": "49a71e5fa7d6a65ff4eb0a64545c1b6fd6b1bff753814a678973aa729599521f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
@@ -4994,7 +4994,7 @@
     "rebuild-pk": "73dc2deb0e6ce68dea5695d2a5a03df10695747a56d6c82a52f7b3378cb1e64d",
     "rebuild-pkpipe": "f54e81c8684b65847aec7c7d312c6b596dd8ccf224ceeebeafaa14438592e992",
     "rebuild-pkstraw": "548d90ef1de52ab383eb04a6d207bdd7211e6ed1d124a8652470444016bf5fed",
-    "rebuild-planmgr": "83a32ee1060060b04aa19561286ba8fea9e6335c0f02231da7aca5239176191f",
+    "rebuild-planmgr": "e166c52eaca51dd5e22bd6175cccc4e274900181ced3b09790d239d805714f50",
     "rebuild-polygon": "cfbec028d052920a9a1ecbfe016ae7955ccfb5f556e44668c59e38c558c7adf3",
     "rebuild-power": "22639887e33dfebdf363bcb04ed3bce33fa7a2b5b2b96fb32717ae169c588eb4",
     "rebuild-preview": "d518631984f2961ec35446db195d2b1fa22de277f9d8a2519bcaca020b6f28db",
@@ -5031,7 +5031,7 @@
     "rebuild-shapebtn": "de134a64058ee6cdafd41e7401f5e012f66b44dd41f1b953f1c514de2bb2c53b",
     "rebuild-shapipe": "ed12a8bc00fde0e34ba5dcdbc5dfe1aa4218419c96b96c1981468b8cb59f55c8",
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
-    "rebuild-ship": "c1d8b88648a373b9d03162b16ca2fb444444cd7608f6c81e422c2f66402289db",
+    "rebuild-ship": "3fa7ddf31f2f0d04c14e920462e5beeca3b27d2fd41645d5e9d88050f88f03f0",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
     "rebuild-sidebar": "946f164ae73ed4ad816fb9ac0c377a3fe55bb120da64cc7e46ec66a3845ff970",
     "rebuild-skirmish": "fd4aea65e1283945a14d9922a04c5cbb31256c539af0507082e01ca9ee973f86",
@@ -5087,7 +5087,7 @@
     "rebuild-txtlabel": "f890ccd2ef194f8f242c33e27cf694ef82fbd55dbb87e4a49faf04e308b2bbb1",
     "rebuild-txtlabel2": "317e5ac8fc0b7e7fe6450b6753c9170869ad07d7a9d1596c20d72d955b239dfd",
     "rebuild-uicmnds": "e3c9b8fc21d9f1771b35a855485c6141f98bd1bb5d3d29e062bf20244a0e4023",
-    "rebuild-unit": "c09a2de691c8e44e1144b0466c649c53ed9ba64b1848efabb64a6fada55a59dd",
+    "rebuild-unit": "ddd85f2f36a5f37573ddf040062d81daa571e25f514cfe8a6703af5f420e18d0",
     "rebuild-unittype": "e1c5f18c9ace2e752748e89b9609c9edb621dab6fea3254f1c39f97567b7c2b2",
     "rebuild-unvqtblc": "8c3b853dc5b5399fb56ca2678005f9b12c68bae980f0cfa66db571040ee50e61",
     "rebuild-utracker": "2b29d211f2cd41eeacd0aff43fd9957a9b04c2055fba6f2c66106e1d23f78767",
@@ -5108,10 +5108,10 @@
     "rebuild-vqalib-audio": "b247fd75befacd58b606aea347fe2859822ea0b1356f878571af201f7b1ad6d2",
     "rebuild-vqalib-buffer-": "c08f0bd05c38a23d4d2df5732bda18b4c25a6f73f336e6364e968edcf0b10d4a",
     "rebuild-vqalib-config": "9e3840b3812e0a34ee8f0ea1289ba35ed8e3347a205dd496ca85e001b89a040e",
-    "rebuild-vqalib-drawer": "ef2ee0965ad8870ec4b65227d4642f1f0e0a9f00e579f78884dc07e3f1413c50",
+    "rebuild-vqalib-drawer": "515c2cd6f19500bea475c6154f4668ce395b83518ceb8fda410c051095ea569b",
     "rebuild-vqalib-dstream": "ab8aaf0fa8072b06d54afe5a6231a1d40f64d98691b96fb55b7d6c9c64300fb1",
-    "rebuild-vqalib-loader": "35ece36bfdfc4db41f47c1174633928974fd927715b94f56f850ca6ea067cbf0",
-    "rebuild-vqalib-task": "238ee6f2113e0f881e4f81c6fc077d1109840e737370846ad150209c2a810149",
+    "rebuild-vqalib-loader": "7654ce31c6c53baf3e16e199f67229a9e06c578a7efd3f400825b8d040e0f953",
+    "rebuild-vqalib-task": "43f54814b1ade2b3f99259d0026483419da869190e94996145b047d521c66599",
     "rebuild-vqalib-timer": "9764c922ef4f6074a27ffe21f67b56b26daf91cddc821cb9047e5f6a8c257651",
     "rebuild-vqalib-unvq": "db4c0fef68b3357501504d1c269cc228e6763c097e067806db531053b16d1fd8",
     "rebuild-vqalib-unvqtran": "91bc9f22f88b85aeea41067ff6cdbb370ff7615f37d3e6b790755c52bf475cc2",
