@@ -147,7 +147,7 @@ long DrawFrame_MCGA(VQAHandle * vqa)
     return result;
 }
 
-static inline long VQA_CalcFramesSinceDrawn(VQAHandleP *vqap) // RA2: ra2-decomp's unit-local helper
+static inline long VQA_CalcFramesSinceDrawn(VQAHandleP * vqap) // RA2: ra2-decomp's unit-local helper
 {
 	VQAConfig * config;
 	VQADrawer * drawer;
@@ -183,7 +183,7 @@ static inline long VQA_CalcFramesSinceDrawn(VQAHandleP *vqap) // RA2: ra2-decomp
 	return to_loop_end + from_loop_start + 1;
 }
 
-static inline long VQA_SetCurrentFrameAsLast(VQAHandleP *vqap) // RA2: as above
+static inline long VQA_SetCurrentFrameAsLast(VQAHandleP * vqap) // RA2: as above
 {
 	VQADrawer * drawer;
 
@@ -194,7 +194,7 @@ static inline long VQA_SetCurrentFrameAsLast(VQAHandleP *vqap) // RA2: as above
 	return(VQAERR_NONE);
 }
 
-static inline void VQA_SetPreviousFrameNode(VQAHandleP *vqap) // RA2: as above
+static inline void VQA_SetPreviousFrameNode(VQAHandleP * vqap) // RA2: as above
 {
 	VQADrawer * drawer;
 
@@ -205,7 +205,7 @@ static inline void VQA_SetPreviousFrameNode(VQAHandleP *vqap) // RA2: as above
 }
 
 
-long Select_Frame(VQAHandleP *vqap)
+long Select_Frame(VQAHandleP * vqap)
 {
 	VQADrawer    *drawer;
 	VQAConfig    *config;
