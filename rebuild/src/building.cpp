@@ -3947,7 +3947,7 @@ void BuildingClass::Grand_Opening(bool captured)
 			Coord coordinate = Get_Coord(); // RA2: as above
 			Map.RevealArea3(coordinate, 0, LastSightRange + 3, 0); // RA2: as above
 		}
-		Submit_Radar_Event(RadarEventType(12), Cell(Get_Coord())); // RA2: as above
+		Submit_Radar_Event(RADAREVENT_SUPERWEAPON_DETECTED, Cell(Get_Coord())); // RA2: as above
 	}
 
 	if (!House->Is_Player_Control() && MuteSWLaunches == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == -1 || !SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
@@ -4681,7 +4681,7 @@ bool BuildingClass::Captured(HouseClass * newowner, bool announce) // RA2: annou
 						}
 					}
 				} else {
-					if (Submit_Radar_Event(RadarEventType(10), Get_Cell())) { // RA2: as above
+					if (Submit_Radar_Event(RADAREVENT_BUILDING_CAPTURED, Get_Cell())) { // RA2: as above
 						Queue_Speech("EVA_BuildingCaptured", -1, -1); // RA2: as above
 					}
 				}
@@ -5956,7 +5956,7 @@ int BuildingClass::Do_MISSION_REPAIR(void)
 					switch (Transmit_Message(RADIO_REPAIR)) { // RA2: as above
 						case RADIO_ALL_DONE: // RA2: as above
 							if (House->Is_Player_Control()) { // RA2: the player hears and sees the unit leave repaired
-								if (Submit_Radar_Event(RadarEventType(8), Get_Cell())) { // RA2: as above
+								if (Submit_Radar_Event(RADAREVENT_UNIT_REPAIRED, Get_Cell())) { // RA2: as above
 									Queue_Speech("EVA_UnitRepaired", -1, -1); // RA2: as above
 								}
 								VocClass::PlayAt(Rule->HealCrateSound, Get_Coord(), 0); // RA2: as above
@@ -6215,7 +6215,7 @@ int BuildingClass::Do_MISSION_REPAIR(void)
 						*/
 						default:
 							{
-								if (IsOwnedByPlayer && Submit_Radar_Event(RadarEventType(8), Get_Cell())) Queue_Speech("EVA_UnitRepaired", -1, -1); // RA2: as above
+							if (IsOwnedByPlayer && Submit_Radar_Event(RADAREVENT_UNIT_REPAIRED, Get_Cell())) Queue_Speech("EVA_UnitRepaired", -1, -1); // RA2: as above
 								End_Anim(BANIM_PRODUCTION);
 								End_Anim(BANIM_SPECIAL_TWO);
 								Begin_Anim(BANIM_SPECIAL_THREE, HealthRatio <= Rule->ConditionYellow, false, 0); // RA2: as above
@@ -11062,7 +11062,7 @@ void BuildingClass::Spied_By(HouseClass * house)
 {
 	bool visible = false; // RA2: whether the spying is announced (a radar event was submitted for this cell)
 	if (House->Is_Player_Control() || house->Is_Player_Control()) { // RA2: as above
-		if (Submit_Radar_Event(RadarEventType(9), Get_Cell())) { // RA2: as above
+		if (Submit_Radar_Event(RADAREVENT_BUILDING_INFILTRATED, Get_Cell())) { // RA2: as above
 			visible = true; // RA2: as above
 		}
 	}
@@ -11540,7 +11540,7 @@ void BuildingClass::Update_Garrison_Owner(void) // RA2: not in TibSun, at 0x4533
 		if (House != civilian) { // RA2: as above
 			if (House->Is_Player_Control()) { // RA2: as above
 				VocClass::PlayGlobal(Rule->BuildingAbandonedSound, 1.0f, 0x2000, 0); // RA2: as above
-				if (Submit_Radar_Event(RadarEventType(15), Get_Cell())) { // RA2: as above
+				if (Submit_Radar_Event(RADAREVENT_GARRISON_ABANDONED, Get_Cell())) { // RA2: as above
 					Queue_Speech("EVA_StructureAbandoned", -1, -1); // RA2: as above
 				}
 			}

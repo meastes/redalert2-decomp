@@ -58,7 +58,7 @@ def blockers(unit, info):
     resolve_u = R.resolver(unit, info)
     loose = [s['name'] for s in coff._functions if s['name'] not in exact_names and
              not s['name'].startswith(('??_G', '??_E')) and resolve_u(s['name'])[0] is None]
-    unplaced = {n for n, k in (info.get('data_bound_by') or {}).items() if k in ('unplaced-unreferenced', 'layout')}
+    unplaced = {n for n, k in (info.get('data_bound_by') or {}).items() if k in ('unplaced-unreferenced', 'layout', 'content')}
     for i, s in enumerate(coff.sections, 1):
         if s['flags'] & 0xc0 and not s['flags'] & 0x1020 and not s['name'].startswith(('.CRT', '.debug', '.drectve')):
             loose += [n['name'] for n in coff.symbols.values() if n['section'] == i and n['storage'] in (2, 3)
