@@ -141,7 +141,7 @@ bool __fastcall Is_Owner_Tested_Control(unsigned int key, HWND window); // RA2: 
 unsigned int __fastcall Count_Free_Buttons(HWND window); // RA2: as above
 void __fastcall Assign_All_Control_Sounds(HWND window); // RA2: as above
 int __fastcall Dialog_Box(int resource, int (__stdcall *proc)(struct HWND__ *, unsigned int, unsigned int, long), bool Show); // RA2: as above
-int __fastcall OD_Draw_Text(unsigned int color, BitFont *font, Rect const &area, wchar_t const *text, int length, int x_alignment, int y_alignment, Surface *surface, int unknown9); // RA2: as above
+int __fastcall OD_Draw_Text(unsigned int color, BitFont * font, Rect const & area, wchar_t const * text, int length, int x_alignment, int y_alignment, Surface * surface, int shown); // RA2: as above
 void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x5E8710
 int __fastcall Dialog_ID_Of_Window(HWND window); // RA2: 0x5EAB00
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x5FEE70
@@ -294,7 +294,7 @@ void __fastcall End_Dialog(HWND window); // RA2: as above
 void __fastcall Display_Dialog(HWND window); // RA2: as above
 bool Dialog_Message_Handler(); // RA2: as above
 HWND __fastcall Custom_Message_Box(unsigned short const *text, unsigned short const *button, bool *cancelled); // RA2: as above
-void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text, int caret, BitFont *font, unsigned int color, int *scroll, int ime, int password, int frame, int unknown9); // RA2: as above
+void __fastcall Draw_Edit_Text(Surface * surface, Rect & rect, wchar_t const * text, int caret, BitFont * font, unsigned int color, int * scroll, int ime, int password, int frame, int shown); // RA2: as above
 int __fastcall Controlled_Dialog(int resource,DLGPROC procedure,DialogControl *control); // RA2: as above
 bool __fastcall Control_Test(HWND window); // RA2: as above
 }
@@ -9269,7 +9269,7 @@ float __fastcall Glow_Factor(int value) // RA2: as above
 
 
 int __fastcall OD_Draw_Text(unsigned int color, BitFont *font, Rect const &area, wchar_t const *text, // RA2: as above
-    int length, int x_alignment, int y_alignment, Surface *surface, int unknown9) // RA2: as above
+	int length, int x_alignment, int y_alignment, Surface * surface, int shown) // RA2: as above
 {
     if (!GameInFocus) return 0; // RA2: as above
     if (!surface) surface = AlternateSurface; // RA2: as above
@@ -9298,7 +9298,7 @@ int __fastcall OD_Draw_Text(unsigned int color, BitFont *font, Rect const &area,
     font->Set_Clip(1); // RA2: as above
     font->Set_Bounds((LTRBStruct *)&clip); // RA2: as above
     font->Set_Color((unsigned short)pixel); // RA2: as above
-    int end = BitText::Instance->Print(font, surface, text, x, y, length, unknown9); // RA2: as above
+	int end = BitText::Instance->Print(font, surface, text, x, y, length, shown); // RA2: as above
     return end - x; // RA2: as above
 }
 
@@ -10263,7 +10263,7 @@ template<class T> inline T Max_Of(T a, T b) { return a < b ? b : a; } // RA2: as
 #ifdef RA2_NON_MATCHING // not exact: calls OwnerDraw::Blend_Color out of line, which no row of the original has
 void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text, int caret, // RA2: as above
                                               BitFont *font, unsigned int color, int *scroll, int ime, // RA2: as above
-                                              int password, int frame, int unknown9) // RA2: as above
+	int password, int frame, int shown) // RA2: as above
 {
     wchar_t buffer[0x800]; // RA2: as above
     int caret_x = -1; // RA2: as above
@@ -10334,7 +10334,7 @@ void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text
         surface->Fill_Rect(area, 0); // RA2: as above
     }
     if (lead) { // RA2: as above
-        int width = OD_Draw_Text(color, font, rect, text, lead, 0, 0, surface, unknown9); // RA2: as above
+		int width = OD_Draw_Text(color, font, rect, text, lead, 0, 0, surface, shown); // RA2: as above
         rect.X += width; // RA2: as above
         rect.Width -= width; // RA2: as above
         if (rect.Width < 0) { // RA2: as above
@@ -10352,7 +10352,7 @@ void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text
             composed -= rest; // RA2: as above
         }
         if (composed > 0) { // RA2: as above
-            int width = OD_Draw_Text(Tab_Text_Color, font, rect, text, composed, 0, 0, surface, unknown9); // RA2: as above
+			int width = OD_Draw_Text(Tab_Text_Color, font, rect, text, composed, 0, 0, surface, shown); // RA2: as above
             rect.X += width; // RA2: as above
             rect.Width -= width; // RA2: as above
             if (rect.Width < 0) { // RA2: as above
@@ -10363,7 +10363,7 @@ void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text
         if (rest >= 0) { // RA2: as above
             caret_x = rect.X; // RA2: as above
             if (rest) { // RA2: as above
-                int width = OD_Draw_Text(Tab_Text_Color, font, rect, text, rest, 0, 0, surface, unknown9); // RA2: as above
+				int width = OD_Draw_Text(Tab_Text_Color, font, rect, text, rest, 0, 0, surface, shown); // RA2: as above
                 rect.X += width; // RA2: as above
                 rect.Width -= width; // RA2: as above
                 if (rect.Width < 0) { // RA2: as above
@@ -10376,7 +10376,7 @@ void __fastcall Draw_Edit_Text(Surface *surface, Rect &rect, wchar_t const *text
         caret_x = rect.X; // RA2: as above
     }
     if (after) { // RA2: as above
-        int width = OD_Draw_Text(color, font, rect, text, after, 0, 0, surface, unknown9); // RA2: as above
+		int width = OD_Draw_Text(color, font, rect, text, after, 0, 0, surface, shown); // RA2: as above
         rect.X += width; // RA2: as above
         rect.Width -= width; // RA2: as above
         if (rect.Width < 0) { // RA2: as above
