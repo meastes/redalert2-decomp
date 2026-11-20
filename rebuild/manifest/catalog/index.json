@@ -224,7 +224,7 @@
       },
       {
         "path": "rebuild/include/alphashp.h",
-        "sha256": "08b4d65be090350fa45d7f8aa185d3dfc9b044b9214cf64d2a5464d593dc2083"
+        "sha256": "d874906cfa83936419e6f306b93bcda1c7672ed7958f3ef452df0b334e938dd3"
       },
       {
         "path": "rebuild/include/always.h",
@@ -388,7 +388,7 @@
       },
       {
         "path": "rebuild/include/beacon.h",
-        "sha256": "970fe7d78c96136f34488f32b67e953d8390e7a47aba9087a929aaf3e03efc61"
+        "sha256": "0c20f07cb8185c2abe19b993cf1fdab4be93ae9d361c9d5e5c05a186818790b3"
       },
       {
         "path": "rebuild/include/bench.h",
@@ -3943,7 +3943,7 @@
     ["rebuild-nullconn", 8],
     ["rebuild-nulldlg", 24],
     ["rebuild-nullmgr", 56],
-    ["rebuild-object", 110],
+    ["rebuild-object", 111],
     ["rebuild-objtype", 57],
     ["rebuild-obscure", 1],
     ["rebuild-options", 32],
@@ -4004,7 +4004,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 69],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 105],
+    ["rebuild-sidebar", 106],
     ["rebuild-skirmish", 23],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -5034,7 +5034,7 @@
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
     "rebuild-nulldlg": "9c89a847c262930af4e84b3a312e906df3c1efa167c254078912292c8b1db1f1",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
-    "rebuild-object": "48fd24581fe1ec407642554555f9b5da601ebb28cc0ed88e6cc1ed62bf4e3b93",
+    "rebuild-object": "873c75be8765a72dec643714a17f0dfb90de62e5788fe4140044d7c4b7a04890",
     "rebuild-objtype": "f128bd31224f1119e7567b7151061943c7708244faf87276d08becd2e0629d98",
     "rebuild-obscure": "263d1ecb29d59da2e646f484116f7d7bd886e6d5f0f9fa961e74417affd7bf3e",
     "rebuild-options": "e9eab26fba122e4d41a4e2b31cb005582e43c82046a64e547e4cedc20095df59",
@@ -5095,7 +5095,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "65614e74b2b99fcd5b0112eac3f031460ebd3fd51cd5790c251e793c92d93f97",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "d468a333f802df24c506dbe786df45a7b3c9e39e983adfaa4938c6ef954f92c7",
+    "rebuild-sidebar": "5d61539c5d960f109cdec6b024b8baa379ce4b5fee4662695221bc4246f56393",
     "rebuild-skirmish": "fd4aea65e1283945a14d9922a04c5cbb31256c539af0507082e01ca9ee973f86",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "661a8c37c4d21379fa83c2fb6c5144495a86574767e22c7130fa6810694df987",
