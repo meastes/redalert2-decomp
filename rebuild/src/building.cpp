@@ -6002,31 +6002,31 @@ int BuildingClass::Do_MISSION_REPAIR(void) // RA2: ra2-decomp's twin text (src/b
 		switch (Status) {
 			case 0:
 				{
-					if (!HasAnyLink()) {
+				if (!HasAnyLink()) {
 						End_Anim(BANIM_PRODUCTION);
 						End_Anim(BANIM_SPECIAL_TWO);
-						Begin_Anim(BANIM_SPECIAL_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
-						Begin_Anim(BANIM_ACTIVE_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
-						QueueMission(MISSION_GUARD, true);
+					Begin_Anim(BANIM_SPECIAL_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
+					Begin_Anim(BANIM_ACTIVE_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
+					QueueMission(MISSION_GUARD, true);
 						return(1);
 					}
 					IsReadyToCommence = false;
-					int distance = 100;
-					FootClass * tech = (FootClass *)Radio_Link(0);
+				int distance = 100;
+				FootClass * tech = (FootClass *)Radio_Link(0);
 					IPersistPtr persist(tech->Locomotion);
 					CLSID clsid;
 					persist->GetClassID(&clsid);
-					if (clsid == CLSID_HoverLocomotion) {
-						distance = 200;
+				if (clsid == CLSID_HoverLocomotion) {
+					distance = 200;
 					}
-					if (clsid == CLSID_ShipLocomotion) {
-						distance = 200;
+				if (clsid == CLSID_ShipLocomotion) {
+					distance = 200;
 					}
-					if (Transmit_Message(RADIO_NEED_TO_MOVE) == RADIO_ROGER && DistanceToDockingCoord(Radio_Link(0)) < distance) {
-						Status = 1;
-						return(TICKS_PER_SECOND/4);
+				if (Transmit_Message(RADIO_NEED_TO_MOVE) == RADIO_ROGER && DistanceToDockingCoord(Radio_Link(0)) < distance) {
+					Status = 1;
+					return(TICKS_PER_SECOND / 4);
 					}
-					if (!House->Ion_Sensitives_Should_Be_Offline()) {
+				if (!House->Ion_Sensitives_Should_Be_Offline()) {
 						tech->Locomotion->Power_On();
 					}
 					break;
@@ -6034,89 +6034,89 @@ int BuildingClass::Do_MISSION_REPAIR(void) // RA2: ra2-decomp's twin text (src/b
 
 			case 1:
 				{
-					if (!HasAnyLink()) {
-						if (Anim_Active(BANIM_PRODUCTION) || Anim_Active(BANIM_SPECIAL_TWO)) {
-							Begin_Anim(BANIM_SPECIAL_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
-							Begin_Anim(BANIM_ACTIVE_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
+				if (!HasAnyLink()) {
+					if (Anim_Active(BANIM_PRODUCTION) || Anim_Active(BANIM_SPECIAL_TWO)) {
+						Begin_Anim(BANIM_SPECIAL_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
+						Begin_Anim(BANIM_ACTIVE_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
 							End_Anim(BANIM_PRODUCTION);
 							End_Anim(BANIM_SPECIAL_TWO);
 						}
-						if (!Anim_Active(BANIM_SPECIAL_THREE)) {
-							IsReadyToCommence = true;
-							QueueMission(MISSION_GUARD, true);
+					if (!Anim_Active(BANIM_SPECIAL_THREE)) {
+						IsReadyToCommence = true;
+						QueueMission(MISSION_GUARD, true);
 						}
-						return(1);
+					return(1);
 					}
-					if (Anim_Active(BANIM_PRODUCTION)) {
+				if (Anim_Active(BANIM_PRODUCTION)) {
 						return(1);
 					}
 
-					FootClass * radio = (FootClass *)Radio_Link(0);
-					if (DistanceToDockingCoord(Radio_Link(0)) < 200) {
+				FootClass * radio = (FootClass *)Radio_Link(0);
+				if (DistanceToDockingCoord(Radio_Link(0)) < 200) {
 						if (radio->Locomotion->Is_Powered()) {
-							if (!radio->Locomotion->Is_Moving()) {
+						if (!radio->Locomotion->Is_Moving()) {
 								radio->Locomotion->Power_Off();
 							}
-							return(1);
+						return(1);
+					}
+					if (!radio->Locomotion->Is_Powered()) {
+						if (((FootClass *)Radio_Link(0))->NavCom != NULL) {
+							((FootClass *)Radio_Link(0))->Abort_Motion();
 						}
-						if (!radio->Locomotion->Is_Powered()) {
-							if (((FootClass *)Radio_Link(0))->NavCom != NULL) {
-								((FootClass *)Radio_Link(0))->Abort_Motion();
-							}
 						}
 					}
 
 					if (Transmit_Message(RADIO_NEED_TO_MOVE) == RADIO_ROGER) {
-						TechnoClass * client = Radio_Link(0);
+					TechnoClass * client = Radio_Link(0);
 						bool damaged = client->HealthRatio < Rule->ConditionGreen;
-						bool manual_reload = client->Techno_Type_Class()->IsManualReload;
+					bool manual_reload = client->Techno_Type_Class()->IsManualReload;
 						RadioMessageType msg = Transmit_Message(RADIO_REPAIR);
 						bool roger = msg == RADIO_ROGER;
 						bool all_done = msg == RADIO_ALL_DONE;
-						if (!damaged && !manual_reload || !roger && !all_done) {
-							if (client->HealthRatio == Rule->ConditionGreen) {
-								if (!((FootClass *)client)->Locomotion->Is_Powered()) {
-									FootClass * mover = As_Foot(Radio_Link(0));
-									mover->Locomotion->Power_On();
-									if (mover->ArchiveTarget != NULL && !mover->House->Is_Human_Player()) {
+					if (!damaged && !manual_reload || !roger && !all_done) {
+						if (client->HealthRatio == Rule->ConditionGreen) {
+							if (!((FootClass *)client)->Locomotion->Is_Powered()) {
+								FootClass * mover = As_Foot(Radio_Link(0));
+								mover->Locomotion->Power_On();
+								if (mover->ArchiveTarget != NULL && !mover->House->Is_Human_Player()) {
+									mover->QueueMission(MISSION_MOVE, false);
+									mover->Assign_Destination(mover->ArchiveTarget, true);
+									mover->ArchiveTarget = NULL;
+									mover->QueueUpToEnter = NULL;
+									Transmit_Message(RADIO_OVER_OUT);
+								} else {
+									Cell exit = Find_Exit_Cell(Radio_Link(0));
+									if (ArchiveTarget != NULL) {
+										exit = Target_Cell(ArchiveTarget);
+									}
+									if (exit != CELL_NONE) {
 										mover->QueueMission(MISSION_MOVE, false);
-										mover->Assign_Destination(mover->ArchiveTarget, true);
+										mover->Assign_Destination(&Map[exit], true);
 										mover->ArchiveTarget = NULL;
-										mover->QueueUpToEnter = NULL;
 										Transmit_Message(RADIO_OVER_OUT);
-									} else {
-										Cell exit = Find_Exit_Cell(Radio_Link(0));
-										if (ArchiveTarget != NULL) {
-											exit = Target_Cell(ArchiveTarget);
-										}
-										if (exit != CELL_NONE) {
-											mover->QueueMission(MISSION_MOVE, false);
-											mover->Assign_Destination(&Map[exit], true);
-											mover->ArchiveTarget = NULL;
-											Transmit_Message(RADIO_OVER_OUT);
-											mover->QueueUpToEnter = NULL;
-										}
+										mover->QueueUpToEnter = NULL;
+									}
 									}
 								}
 							}
 						} else {
-							if (client->IsUseless && !client->House->Is_Human_Player()) {
-								client->Sell_Back(1);
-								Status = 0;
-								IsReadyToCommence = true;
-							} else {
-								if (IsOwnedByPlayer) Queue_Speech("EVA_Repairing", -1, -1);
-								Status = 2;
-								Begin_Anim(BANIM_SPECIAL_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
+						if (client->IsUseless && !client->House->Is_Human_Player()) {
+							client->Sell_Back(1);
+							Status = 0;
+							IsReadyToCommence = true;
+						} else {
+							if (IsOwnedByPlayer) Queue_Speech("EVA_Repairing", -1, -1);
+							Status = 2;
+							Begin_Anim(BANIM_SPECIAL_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
 								End_Anim(BANIM_ACTIVE_ONE);
-								End_Anim(BANIM_IDLE);
+							End_Anim(BANIM_IDLE);
 								IsReadyToCommence = false;
 								BuildingStage.Set_Stage(0);
 								BuildingStage.Set_Rate(1);
 							}
 						}
-					} else if (!House->Ion_Sensitives_Should_Be_Offline() && !((FootClass *)Radio_Link(0))->Locomotion->Is_Powered()) {
-						((FootClass *)Radio_Link(0))->Locomotion->Power_On();
+				} else if (!House->Ion_Sensitives_Should_Be_Offline() && !((FootClass *)Radio_Link(0))->Locomotion->Is_Powered()) {
+					((FootClass *)Radio_Link(0))->Locomotion->Power_On();
 					}
 				}
 				break;
@@ -6158,11 +6158,11 @@ int BuildingClass::Do_MISSION_REPAIR(void) // RA2: ra2-decomp's twin text (src/b
 						case RADIO_ALL_DONE:
 						default:
 							{
-								if (IsOwnedByPlayer) {
-									if (Submit_Radar_Event(RADAREVENT_UNIT_REPAIRED, Get_Cell())) {
-										Queue_Speech("EVA_UnitRepaired", -1, -1);
-									}
+							if (IsOwnedByPlayer) {
+								if (Submit_Radar_Event(RADAREVENT_UNIT_REPAIRED, Get_Cell())) {
+									Queue_Speech("EVA_UnitRepaired", -1, -1);
 								}
+							}
 								End_Anim(BANIM_PRODUCTION);
 								End_Anim(BANIM_SPECIAL_TWO);
 								Begin_Anim(BANIM_SPECIAL_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
