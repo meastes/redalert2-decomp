@@ -2941,3 +2941,21 @@ range do not count, and any reference inside the stretch resets the count. The w
   +14..+24; +6, +7 and +17..+24), so the text is exact at +17, or at +6 with the sum written table first. Main's
   accepted body had the count from its coined Length helper (three named doubles at each of three sites). A probe
   result of this kind names a deficit of named locals, not a form: nothing lands from it.
+- A constructor's argument scheduling can count the inline member-constructor sites before it. TechnoTypeClass's
+  constructor 0x6D9B40 is 15 bytes off: the two pushes and the lea of Prerequisite's VectorClass<int> constructor
+  sit one member store early among ten constant stores. Measured with a scratch wrapper class in the header
+  (restored): any one scalar member before +0x544 given a class type with an inline one-argument constructor makes
+  the row exact, the first member of the list as well as the one next to the vector; a member after that point
+  moves other stores, and two or more wrapped members overshoot. An explicit default initializer (`Prerequisite()`,
+  as the TibSun archive's constructor of the same signature has it), the order of the initializer list and an
+  inline function inside an initializer do nothing. Main matched it by making GuardRange a coined `Leptons` class;
+  every member type before Prerequisite equals both reference headers, so which member it is stays open. When a
+  long constructor differs only in where a later call's arguments are scheduled, count member-constructor sites
+  with arguments before spending time on the stores next to the call.
+- Look for the author's idiom in the same unit before calling a local coined. The train block of While_Moving needs
+  LinkedTo in a local across the loop's calls; main wrote `FootClass * train = LinkedTo`. The TibSun archive's and
+  ra2-decomp's Stop_Moving of the same unit test a train as `if (LinkedTo->TClass->IsTrain) { UnitClass *unit =
+  (UnitClass *)LinkedTo; if (!unit->IsFollowing) {`; the same three statements in While_Moving, with the loop's
+  Take_Damage through `unit` and everything else as the archive's While_Moving has it, are exact in both copies.
+  It is still not reference text at that place (the archive's While_Moving has the combined test), so it is recorded
+  as a variation with its support, not landed.
