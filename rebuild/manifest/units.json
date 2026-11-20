@@ -140494,7 +140494,7 @@
     "entry": "007670f0",
     "body": 107,
     "padding": 5,
-    "symbol": "?Get_Pointer_007670f0@WolLadderCache@@QBE_NABVWstring@@PAPAULadder@WOL@@@Z",
+    "symbol": "?getPointer@?$Dictionary@VWstring@@ULadder@WOL@@@@QAEDABVWstring@@PAPAULadder@WOL@@@Z",
     "main_symbol": "?Get_Pointer_007670f0@WolLadderCache@@QBE_NABVWstring@@PAPAULadder@WOL@@@Z",
     "main_source": "src/recovered/classes/WolLadderCache/Get_Pointer.cpp"
    },
@@ -140980,7 +140980,9 @@
    "?remove@?$ArrayList@I@@QAEDH@Z": "007681a0",
    "??_C@_0DF@POMM@Received?5private?5preview?5request@": "007fdf98",
    "??_C@_0FP@EJBK@Got?5private?5options?5from?5?$CFs?3?5Hou@": "007fdfd0",
-   "_?$S394@?4??Initialize_WDT_Sounds@@YIXXZ@4EA": "00b29734"
+   "_?$S394@?4??Initialize_WDT_Sounds@@YIXXZ@4EA": "00b29734",
+   "?getPointer@?$Dictionary@VWstring@@ULadder@WOL@@@@QAEDABVWstring@@PAPAULadder@WOL@@@Z": "007670f0",
+   "??_C@_0CE@GAPJ@Poke_The_Host?5?9?5Host?5address?5is?5@": "007ff904"
   },
   "partial_ok": true,
   "parked_rows": [
