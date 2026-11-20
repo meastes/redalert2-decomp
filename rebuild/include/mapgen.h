@@ -715,3 +715,5 @@ int Do_Random_Map_Dialog(bool (*callback)());
 
 extern MapRegionClass::CellData *RMGCellData;
 extern unsigned int MapCellStride;
+extern const double DAT_007ED898; // RA2: 0x7A5DD0, 1/UINT_MAX (ra2-decomp's name for its twin's slot)
+extern const double DAT_007ED990; // RA2: 0x7A5ED0, 0.45 (ra2-decomp's name for its twin's slot)
