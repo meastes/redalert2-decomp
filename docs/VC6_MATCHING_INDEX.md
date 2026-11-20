@@ -281,4 +281,4 @@ diff class matches your row (`notes_index.py --section <title>` prints one), not
 - L2662-2671 Adopted Tiberian Sun text and routines RA2 lacks (found in the rebuild, lane R45) (1): Found in the rebuild (lane R45):
 - L2672-2742 Measuring a nested inline budget in the unit itself (found in the rebuild (Fable trial), lane FT1) (11): Found in the rebuild (Fable trial):
 - L2743-2759 Explicit zero initializers of class members in a constructor's budget (found in the rebuild (lane F2)) (2): Found in the rebuild (lane F2):
-- L2760-2812 Twin statements, inline predicates and charged probes (found in the rebuild (lane F2)) (6): Found in the rebuild (lane F2):
+- L2760-2820 Twin statements, inline predicates and charged probes (found in the rebuild (lane F2)) (7): Found in the rebuild (lane F2):

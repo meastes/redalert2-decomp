@@ -2810,3 +2810,11 @@ range do not count, and any reference inside the stretch resets the count. The w
   constructor temporary and x first; the image has the first shape there and the second in other units, and
   ra2-decomp keeps both bodies too. One name with two bodies is a ruling, not a draft: the row stays parked with
   the exact candidate recorded.
+- The trailing-site count names the wrappers. InfantryClass::Assign_Destination 0x501CE0 answered the probe at K=3,
+  and ra2-decomp's twin has exactly three inline calls our draft spelled out: `As_Unit(target)` and
+  `As_Building(target)` (their cast.h: a null test and an RTTI test around the cast) and
+  `Begin_Piggyback_Locomotion(Locomotion, piggy, walk)` (their piggyback.h). With the two headers adopted the row
+  is exact. The same checked casts were already in the tree as unit-local helpers (team `_As_Cell`, unit
+  `Unit_As_Cell`/`Unit_As_Building`/`Unit_As_Unit`, building `Techno_As_Foot`, written as conditional
+  expressions); the shared if/return bodies replace all five with no row lost, so one shared definition serves
+  both spellings' rows.
