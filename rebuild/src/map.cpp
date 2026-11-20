@@ -10526,7 +10526,6 @@ void MapClass::Shutdown(void)
 /// standing on the tile is retargeted, and a shower of rubble is thrown over the wreckage.
 /// </summary>
 /// <param name="cptr">Cell holding the destroyable cliff tile that came down.</param>
-#ifdef RA2_NON_MATCHING // not exact: 1634 bytes differ (main carry through the Subzone_Of helper)
 void MapClass::Collapse_Cliff(CellClass * cptr)
 {
 	if (cptr->ITType == IsometricTileTypeClass::DestroyableCliffs + DESTROYABLE_CLIFFS_COUNT-2) {
@@ -10618,7 +10617,7 @@ void MapClass::Collapse_Cliff(CellClass * cptr)
 				Cell cell = Cell(x, y);
 				AnimTypeClass * type = NULL;
 				for (int i = 0; i < 2; i++) {
-					switch (Scen->RandomNumber(0, 2)) {
+					switch (Random_Pick(0, 2)) {
 						case 0:
 							type = med1;
 							break;
@@ -10631,7 +10630,7 @@ void MapClass::Collapse_Cliff(CellClass * cptr)
 							type = sml1;
 							break;
 					}
-					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Scen->RandomNumber(-12, 12), Scen->RandomNumber(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
+					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Random_Pick(-12, 12), Random_Pick(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
 				}
 			}
 		}
@@ -10729,7 +10728,7 @@ void MapClass::Collapse_Cliff(CellClass * cptr)
 				Cell cell = Cell(x, y);
 				AnimTypeClass * type = NULL;
 				for (int i = 0; i < 2; i++) {
-					switch (Scen->RandomNumber(0, 2)) {
+					switch (Random_Pick(0, 2)) {
 						case 0:
 							type = med1;
 							break;
@@ -10742,13 +10741,12 @@ void MapClass::Collapse_Cliff(CellClass * cptr)
 							type = sml1;
 							break;
 					}
-					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Scen->RandomNumber(-12, 12), Scen->RandomNumber(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
+					AnimClass * anim = new AnimClass(type, Coord(cell, Map[cell].Height * LEVEL_LEPTON_H) + Coord(Random_Pick(-12, 12), Random_Pick(-8, 8), 0), Random_Pick(0, 2), 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
 				}
 			}
 		}
 	}
 }
-#endif
 
 
 /// <summary>
