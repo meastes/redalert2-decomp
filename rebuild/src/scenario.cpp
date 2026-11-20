@@ -177,6 +177,7 @@
 #include "bench.hh"
 #include "wstring.h"
 #include "mpscore.h"
+#include "stlscore.h" // RA2: the single player score screen (0x69A640)
 
 void Audio_Pause_All(void); // RA2
 void Audio_Resume_All(void); // RA2
@@ -193,7 +194,6 @@ ConvertClass * Get_Splash_Bar_Drawer(void); // RA2: 0x6F2490
 static inline int Player_Side(void); // RA2: defined below, with the other RA2 helpers
  // RA2: the multiplayer score screen (YR: MPScoreScreen, ctor 0x5AAA20); 0x5AAA40 shows it (placeholder name)
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0 (init.cpp declares it the same way)
-class UnknownScore_0069A640 { public: UnknownScore_0069A640(void); void Presentation_0069A650(void); }; // RA2: the single player score screen (ctor 0x69A640, Presentation 0x69A650; names_proposed: UnknownScore_0069A640::Presentation_0069A650)
 void Clear_Radar_Events(void); // RA2: 0x0063C640, clears the radar events (revent.cpp)
 void Show_Credits(void); // RA2: 0x4B37C0 (init.cpp declares it the same way; TibSun: Show_Who_Was_Responsible)
 void __fastcall Free_Interface_Art(void); // RA2: 0x006F30F0, frees the interface art (txtlabel2.cpp defines it, saveload.cpp declares it the same way)
@@ -211,7 +211,6 @@ static Cell const Clip_Scatter(Cell const & cell, int maxdist);
 static Cell const Clip_Move(Cell const & cell, FacingType facing, int dist);
 
 static void Multiplayer_Last_Minute_Fixups(bool official = true);
-static char const * Pick_Load_Background_Name(Point2D & text_pos);
 
 
 /***********************************************************************************************
@@ -802,103 +801,6 @@ bool Wait_For_Players_To_Load(void)
 
 
 
-/// <summary>
-/// Fetches the artwork to display while a scenario loads.
-/// The picture is chosen to suit the player's side and the current screen resolution, and
-/// one of the pair available is taken at random so that the loading screen is not always
-/// the same one.
-/// </summary>
-/// <param name="pos">Filled in with the position the loading text belongs at.</param>
-/// <returns>Returns with the filename of the backdrop picture to display.</returns>
-char const * Pick_Load_Background_Name(Point2D & pos)
-{
-	static char _backgrounds[12][13] = {
-		"LOAD400C.PCX",
-		"LOAD400D.PCX",
-		"LOAD400A.PCX",
-		"LOAD400B.PCX",
-		"LOAD480C.PCX",
-		"LOAD480D.PCX",
-		"LOAD480A.PCX",
-		"LOAD480B.PCX",
-		"LOAD600C.PCX",
-		"LOAD600D.PCX",
-		"LOAD600A.PCX",
-		"LOAD600B.PCX"
-	};
-
-	int player = 0;
-
-	if (Session.Type == GAME_NORMAL) {
-		if (Scen->Campaign != CAMPAIGN_NONE) {
-			CampaignClass * campaign = Campaigns[Scen->Campaign];
-			player = campaign->CDNumber;
-
-			if (player > 1) {
-				player = 0;
-				if (strstr(campaign->ScenarioName, "GDI") == 0) {
-					player = 1;
-				}
-			}
-		}
-	} else {
-		player = Session.Players[player]->Player.House;
-	}
-
-	int choice = (player << 1) + Random_Pick(0, 1);
-
-	if (VisibleRect.Width == 640) {
-		if (VisibleRect.Height == 480) {
-			if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH) {
-				pos = Point2D(440, 189);
-			} else {
-				pos = Point2D(570, 180);
-			}
-			if (player == 1) {
-				pos += Point2D(-4, 10);
-			} else {
-				pos += Point2D(-4, 3);
-			}
-
-			return(_backgrounds[choice + 4]);
-		}
-	}
-
-	if (VisibleRect.Width >= 800 && VisibleRect.Height >= 600) {
-		if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH) {
-			pos = Point2D(550, 236);
-		} else {
-			pos = Point2D(715, 230);
-		}
-
-		int x_adjust = (VisibleRect.Width - 800) / 2;
-		int y_adjust = (VisibleRect.Height- 600) / 2;
-
-		pos += Point2D(x_adjust, y_adjust);
-
-		if (player == 1) {
-			pos += Point2D(-4, 10);
-		} else {
-			pos += Point2D(-4, 3);
-		}
-
-		return(_backgrounds[choice + 8]);
-	}
-
-	if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH) {
-		pos = Point2D(440, 158);
-	} else {
-		pos = Point2D(570, 155);
-	}
-
-	if (player == 1) {
-		pos += Point2D(-4, 10);
-	} else {
-		pos += Point2D(-4, 3);
-	}
-
-	return(_backgrounds[choice]);
-}
 
 
 /***********************************************************************************************
@@ -1551,7 +1453,7 @@ void Do_Win(void)
 		Keyboard->Clear();
 
 		if (!Scen->IsSkipScore) {
-			UnknownScore_0069A640().Presentation_0069A650(); // RA2: 0x69A640, 0x69A650 (in place of ScoreClass::Presentation)
+			STLScoreScreen().Present(); // RA2: 0x69A640, 0x69A650 (in place of ScoreClass::Presentation)
 		}
 
 		if (Scen->PostScoreMovie != VQ_NONE) {
