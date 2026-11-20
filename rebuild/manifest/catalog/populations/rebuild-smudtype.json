@@ -2631,6 +2631,32 @@
       "source_quality_family": "rebuild"
     },
     {
+      "entry": 6851584,
+      "method": "00688c00",
+      "body_bytes": 6,
+      "body_sha256": "66890b19023067c741121832d726efebcbc33f1665e180565077d3d06a078465",
+      "padding_bytes": 10,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "bb928379849515847f45aa049c60f465153177f81e8afc0a8bfa252b606c8dfb",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Fetch_Object_Size@SmudgeTypeClass@@UBEHXZ",
+      "symbol_prefix": "?Fetch_Object_Size@SmudgeTypeClass@@UBEHXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr"
+      ],
+      "relocations": [],
+      "source_sha256": "a7c64b68fe094fa4ddd2b902ded055447f5bb4b036decb99e06a7063f9ab22cf",
+      "source": "rebuild/src/smudtype.cpp",
+      "population": "rebuild-smudtype",
+      "source_order": 6851584,
+      "source_quality_family": "rebuild"
+    },
+    {
       "entry": 6851600,
       "method": "00688c10",
       "body_bytes": 7,
