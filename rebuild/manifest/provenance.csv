@@ -3449,6 +3449,7 @@ drive,004a0d30,?Force_Track@DriveLocomotionClass@@UAGXHUCoordStruct@@@Z,344,a,mi
 drive,004a0e90,?Stop_Driver@DriveLocomotionClass@@QAE_NXZ,71,a,mischa85,yes,,,
 drive,004a0ee0,?Start_Driver@DriveLocomotionClass@@QAE_NABVCoord@@@Z,236,a,mischa85,yes,,,
 drive,004a0fd0,?Do_Turn@DriveLocomotionClass@@UAGXUDirStruct@@@Z,34,a,mischa85,yes,,,
+drive,004a2670,?Start_Of_Move@DriveLocomotionClass@@AAE_NAA_N_N1@Z,8373,a,"ship's exact Start_Of_Move text in this tree (gibbo101/ra2-decomp's twin text, pinned 449afe204dc646482e69e3f411cef244774286c1) with the class name changed and the warp test placed before the spawn-manager test, the one place the two original bodies differ",yes,15,"lane FT1: the original bodies of 0x4A2670 and 0x6785C0 compared instruction by instruction (2,583 lines each) differ only in the order of the warp and spawn-manager tests, the recursive calls, TrackControl and Mark_Track; replaces the adopted TibSun draft (8,071 B differing)",
 drive,004a4730,?Lay_Track@DriveLocomotionClass@@AAEXXZ,1,a,mischa85,yes,,,
 drive,004a4740,?Smooth_Turn@DriveLocomotionClass@@AAE?AVPoint2D@@ABV2@AAW4Dir256@@@Z,124,a,mischa85,yes,,,
 drive,004a47c0,?Incoming@DriveLocomotionClass@@QAE_NVCell@@@Z,22,a,mischa85,yes,,,
