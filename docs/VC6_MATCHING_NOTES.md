@@ -2730,3 +2730,12 @@ range do not count, and any reference inside the stretch resets the count. The w
   through Random_Pick are exact with nothing else changed. When the image calls a small inline helper early in a
   body that our text expands, count the later statements that Westwood would have written through an inline
   wrapper (ccrand.h's Random_Pick, Sim_Random_Pick, Percent_Chance, Probability_Of) before reshaping anything.
+- Found in the rebuild (Fable trial): the same holds for a unit's own out-of-line function whose body a draft
+  spells out by hand. RulesClass::Initialize 0x6433A0 read [Maximums] inline with a static of its own while the unit
+  defines Heap_Maximums; written as the call (which /Ob2 expands, as ra2-decomp's twin has it) the root is smaller
+  and the later CCINIClass constructor calls GenericNode's constructor out of line, as the image does.
+- A cheap direction test for a row whose image calls a helper that our text expands: add K empty inline calls
+  (`static inline void Site(void) {}`) before the function's last statement in a scratch copy. If the image's call
+  list appears at a small K, the original has that many more inline sites after the helper (or as much less budget):
+  look for wrappers and for the unit's own functions written out by hand in the rest of the body. If no K helps,
+  the cause is not a later site (a deeper wrapper level, the 35000 cap, or the text).
