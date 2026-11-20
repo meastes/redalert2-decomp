@@ -80,7 +80,7 @@
       },
       {
         "path": "rebuild/include/_mixfile.h",
-        "sha256": "db2f624d88e0bc22d8d9b7e31af0f67bf3cf217ef5055da8dfc8fa29fe24f52c"
+        "sha256": "4d90f730f1fa07fd6e52d5fefef2415b5396722f0768846013f5548dc7b128e8"
       },
       {
         "path": "rebuild/include/_mono.h",
@@ -311,8 +311,12 @@
         "sha256": "7411808146e25c68e0b4ec6d1c7fae413653b81ad470cf4e2109ce8b6c6d137c"
       },
       {
+        "path": "rebuild/include/audfile.h",
+        "sha256": "e5c096ad99a01e58bfaf9cf277f5dd76ea20252db2aeb66abe90250519e5cfae"
+      },
+      {
         "path": "rebuild/include/audio.h",
-        "sha256": "952d3d09cc7affad1ca9aff93a3e1f996a1cfc50e23af14ce126541788f9aa0c"
+        "sha256": "1e35268fe3905d67e520833b6ec5f51d18466ec4b51e283f7cdc1bf22d21c1ac"
       },
       {
         "path": "rebuild/include/audioctl.h",
@@ -647,6 +651,10 @@
         "sha256": "b86524b747794ed25812035ef4515379b1a880d732a61833c86dbff72fab3b01"
       },
       {
+        "path": "rebuild/include/copyprotection.h",
+        "sha256": "080d02cbfc709bdb0c3c62a421b7b78c6c24dc635ac317f553a5f0b90952a8b5"
+      },
+      {
         "path": "rebuild/include/counter.h",
         "sha256": "cb5296f3c29ddaba3e1ac5c9df63f480b60fd8af45d4b274a58623e320f4b90c"
       },
@@ -692,7 +700,7 @@
       },
       {
         "path": "rebuild/include/data.h",
-        "sha256": "5191c10c9f476075af122ce5cf77688968805a313373dff81873190da9a84abd"
+        "sha256": "8ef432f25efcef28cfa9787f03a692bec557e8dacdb8a2ab3131d779de4f963c"
       },
       {
         "path": "rebuild/include/dbgprint.h",
@@ -952,7 +960,7 @@
       },
       {
         "path": "rebuild/include/globals.h",
-        "sha256": "191dc0a1c86a277191c06fc7ef08cb2a274901a9645fb31790f461dab77b1a7a"
+        "sha256": "ce7751484324a1aff4956cd32347a7dbdabc826d89f112471d068109d4812a44"
       },
       {
         "path": "rebuild/include/goptions.h",
@@ -1100,7 +1108,7 @@
       },
       {
         "path": "rebuild/include/init.h",
-        "sha256": "8dc97b50442de6db88e82f38a693c652e390bdfdd71ae4d12b956719602f8157"
+        "sha256": "a7c2ee4eceffe10a554ada47b711897d53d1cd8425b287927fe62927f0b71afe"
       },
       {
         "path": "rebuild/include/inline.h",
@@ -1356,7 +1364,7 @@
       },
       {
         "path": "rebuild/include/misc.h",
-        "sha256": "1fa7d43f752aeb3fe0aec8baeceb2859cdc50e0a903e31bc102abeac30dac655"
+        "sha256": "e17c7fdbcda470fb958ce9f05408b19109c038a2b8f2316307eea6767f88167f"
       },
       {
         "path": "rebuild/include/missile.h",
@@ -1388,7 +1396,7 @@
       },
       {
         "path": "rebuild/include/mono.h",
-        "sha256": "4214f34daf0c3e8dc36ca8cfea65622584b62eb276ca56cfd0694a3f99c7ef6f"
+        "sha256": "41829fa66f5ac90a81dca4445c29e35e50531983398c99fab06c1c8b0b73c5fb"
       },
       {
         "path": "rebuild/include/motlib.h",
@@ -1396,7 +1404,7 @@
       },
       {
         "path": "rebuild/include/mouse.h",
-        "sha256": "40a342c465b1854df3ce6a89ff2eb0113b57d72cd71d8554d0b4865f02e7d314"
+        "sha256": "f2f2b92ce7c0e57baec60498f2e1d8770fcfc0a4ec8f1be17990b302311f76c4"
       },
       {
         "path": "rebuild/include/mouse.hh",
@@ -1492,7 +1500,7 @@
       },
       {
         "path": "rebuild/include/multiplayer.h",
-        "sha256": "0e4e27ea6c344b9f151663780ec3d08ac2e85ce8e927d7d76c630ca1602b0d5c"
+        "sha256": "df8c6aa2f442b98853f8a9cfb4dc7ebd9df187b8b759e5bb2ba5f4a53c77fa20"
       },
       {
         "path": "rebuild/include/mzone.hh",
@@ -1576,7 +1584,7 @@
       },
       {
         "path": "rebuild/include/ownrdraw.h",
-        "sha256": "12857b6ab25aa05c4540e0df32772ff1188cea3598666875bee22c13df5a3f3b"
+        "sha256": "c16e71ea344f1c4848c5b64ef94b8d06fac3b60e7664321a62bd7546d8a7ea3e"
       },
       {
         "path": "rebuild/include/ownrpaint.h",
@@ -1588,7 +1596,7 @@
       },
       {
         "path": "rebuild/include/palette.h",
-        "sha256": "a7e7140f684432cba044bd4b966a31a6f54d3fbc26422823139b4205446a9cd6"
+        "sha256": "b2036c6605d59745e0f2c271e709fecb38f03c6e6493a0014e27ddcac7c5b5a1"
       },
       {
         "path": "rebuild/include/parasite.h",
@@ -2040,7 +2048,7 @@
       },
       {
         "path": "rebuild/include/stringtable.h",
-        "sha256": "5cdb75e3875d4176f6a04fb5d585305972504488dad44055e0e0f2f2a6233824"
+        "sha256": "363f2e36260e51bcd0ea9516dddbd270e5aec58c49d1ed69258cdac84f553be7"
       },
       {
         "path": "rebuild/include/struct.hh",
@@ -2056,7 +2064,7 @@
       },
       {
         "path": "rebuild/include/sun.h",
-        "sha256": "e95876f9d1d30268e090f403048b55615ff4e48d382812aa03b4918bfa44c061"
+        "sha256": "69961c3279e26d5cf2f0766746206b0e6a87d0af335381da7c0025092ad381c6"
       },
       {
         "path": "rebuild/include/super.h",
@@ -2260,7 +2268,7 @@
       },
       {
         "path": "rebuild/include/txtlabel2.h",
-        "sha256": "da78e5199303c18888bbde388c0f065e81888117bbeb3a22cfb1904e87181757"
+        "sha256": "09c927cea2df88c7ddfbd41f821894e7f9d742c53aa417c6ef4211034ef2b5af"
       },
       {
         "path": "rebuild/include/typelist.h",
@@ -2269,6 +2277,10 @@
       {
         "path": "rebuild/include/types.h",
         "sha256": "30414eeb89a83734d3dedaf2e9546745c9ccd8cc1b2215e60a0e5cfa66d8bf73"
+      },
+      {
+        "path": "rebuild/include/uicmnds.h",
+        "sha256": "570d389a69b8626885419edc955395cc3376eb319ac06cde6164362f7c8a3296"
       },
       {
         "path": "rebuild/include/unholyalliance.h",
@@ -2560,7 +2572,7 @@
       },
       {
         "path": "rebuild/include/wwmouse.h",
-        "sha256": "a06866279fc70c11ea7c2574220527c42f6e2a3e3a36afc64027f41fd9f9fab8"
+        "sha256": "e0df50a7dfafaf2b7d55d20f48506ece14c553de25065235f8beecb4df3fd991"
       },
       {
         "path": "rebuild/include/xmouse.h",
@@ -3955,7 +3967,7 @@
     ["rebuild-overlay", 34],
     ["rebuild-overtype", 36],
     ["rebuild-ovrlight", 35],
-    ["rebuild-ownrdraw", 224],
+    ["rebuild-ownrdraw", 223],
     ["rebuild-packet", 13],
     ["rebuild-palette", 72],
     ["rebuild-parasite", 50],
@@ -4009,7 +4021,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 69],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 105],
+    ["rebuild-sidebar", 106],
     ["rebuild-skirmish", 23],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -4020,7 +4032,7 @@
     ["rebuild-special", 19],
     ["rebuild-sprite", 2],
     ["rebuild-srfcache", 13],
-    ["rebuild-startup", 478],
+    ["rebuild-startup", 479],
     ["rebuild-statbtn", 9],
     ["rebuild-stats", 19],
     ["rebuild-stbuffer", 5],
@@ -5052,7 +5064,7 @@
     "rebuild-overtype": "2f752f5d91262f672156f617aaaed118736768360d7b0b4a5256ea4771d45563",
     "rebuild-ovrlight": "8c9e27e3cc0013ebc9b2324b96270abbe57646d118c1309dd74a1f7d982a84b4",
     "rebuild-ownertalk": "bd7b249813a73aecfada59f646f97926c057c50cd228fb006cf37a3700d38670",
-    "rebuild-ownrdraw": "0e644bc0d8701d808f96ab112cd9b92a8acfccd5d63f91252cb8264891e3a09f",
+    "rebuild-ownrdraw": "8eab8622bff621c1f1c0aacaa70be8011750ee854f42fe7f41bfc48e022e25a8",
     "rebuild-packet": "f3317c513a29308a53943ff9df787b15971697e88b58a7fdae965f88dbcd591a",
     "rebuild-palette": "e635b88d79c305c56c7f452be79aad469e8c001966709c92040d086a809d2b3a",
     "rebuild-parasite": "f86cd4646651afef9d2c4c61e610ba83dcf39009e4a91985974ddfcd49fd6134",
@@ -5105,7 +5117,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "65614e74b2b99fcd5b0112eac3f031460ebd3fd51cd5790c251e793c92d93f97",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "2cd1e44c2cead8038254c27f714153ec5f11431dffaa82ec2aa0b49f4c1edc87",
+    "rebuild-sidebar": "2147e247d16fe228356c820a39c8fa8cbedb7a3257cedc80f9ac0b276d58c830",
     "rebuild-skirmish": "fd4aea65e1283945a14d9922a04c5cbb31256c539af0507082e01ca9ee973f86",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "661a8c37c4d21379fa83c2fb6c5144495a86574767e22c7130fa6810694df987",
@@ -5116,7 +5128,7 @@
     "rebuild-special": "9bf9ecb5971a882993e83368384b2a2677c249925334b6397a979880210bcb9a",
     "rebuild-sprite": "be55bd1ac43feadfeb8a3b5d5fd8026329881c92769fc3f813e05fc93a14e7e3",
     "rebuild-srfcache": "940a951d49b05d541f95a6d618f350adbbb1adbf617085791a76693d0320b4df",
-    "rebuild-startup": "991b1c7361b47401d8eedef3f4aed1226968982cf50a206f54adafcaab34aedc",
+    "rebuild-startup": "818703ec3e378c2c76f21c3b7a539c351a32f488848d5022da49cda480d69aa4",
     "rebuild-statbtn": "96773107668b1bdb3523c670ceb302fd6baf477989cbd4692997cbeb0db0da32",
     "rebuild-stats": "61d4919a5a3f0fda16272a0b9311272875fdc7ce0728781c62a703241a969f58",
     "rebuild-stbuffer": "ab7b7a3b8ab495b70622b0334490df69411deebc9275993cf1d80632ac267922",
