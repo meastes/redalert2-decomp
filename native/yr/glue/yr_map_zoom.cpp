@@ -23,12 +23,14 @@
 #include "_tactica.h"
 #include "_surface.h"
 #include "surface.h"
+#include "dsurface.h"
 #include "tactical.h"
 #include "display.h"
 #include "_map.h"
 #include "gscreen.h"
 #include <stdio.h>
 
+extern Rect VisibleRect;                          // the screen
 extern Rect TacticalRect;                         // the view rectangle Set_View_Dimensions keeps (DSurface::ViewBounds)
 Rect __fastcall Get_Title_Screen_Area(void);      // the tactical rectangle for the screen (gamemd.exe 0x0072AD20, txtlabel2.cpp)
 
@@ -159,11 +161,16 @@ int Yr_Sidebar_X(int view_right)
 {
     return zoomed ? full_right : view_right;
 }
-// The sidebar's rectangle's height (SidebarClass's layout, native fixup) runs from the view's bottom
-// edge: the tactical rectangle's while zoomed.
+// The sidebar's rectangle's height (SidebarClass's layout, native fixups) runs from the view's bottom
+// edge: the tactical rectangle's while zoomed, less the rows the sidebar surface is shorter than the
+// screen (Game interface size, lane N19: glue/yr_interface_size.cpp), so its strips and scroll buttons
+// lie inside the surface.
 int Yr_Sidebar_Bottom(int view_bottom)
 {
-    return zoomed ? full_bottom : view_bottom;
+    int bottom = zoomed ? full_bottom : view_bottom;
+    if (SidebarSurface != NULL && SidebarSurface->Get_Height() < VisibleRect.Height)
+        bottom -= VisibleRect.Height - SidebarSurface->Get_Height();
+    return bottom;
 }
 
 // CCToolTip's placement (native fixup, after a tip is placed): a tip placed for the map side (its area

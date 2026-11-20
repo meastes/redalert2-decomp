@@ -316,7 +316,7 @@ the longer a game runs (each a trap, as on the Mac).
   Enhanced and Cancel in the right-hand column. The page (`Yr_Run_Enhancements`) runs RA2's page
   logic on the YR dialog code and lists the rows Yuri's Revenge uses: Fullscreen, Vertical sync,
   Picture scaling, Menu fill (all the host's), Queue five with Shift and Controls (lane N18: Map zoom and
-  the zoom row too). The settings are
+  the zoom row too; lane N19: Game interface size). The settings are
   the app's own file, so on iOS YR.app keeps its own choices.
 * **Not shared, and why** (updated by lane N18, 2026-11-19). Map zoom and the zoom row (Trackpad and
   wheel zoom, Wheel zoom or Pinch zoom by platform) are now Yuri's Revenge's too: `glue/yr_map_zoom.cpp`
@@ -329,14 +329,30 @@ the longer a game runs (each a trap, as on the Mac).
   applied each loop frame (yr_app_hooks.cpp). Not carried over: RA2's render scale (zooming out below 1x
   draws a game screen twice the window's, with its own in-play dialog layout), so the gestures zoom
   between 1x and 3x. ctest `yr-native-map-zoom`.
-  Still RA2's only, each needing its own YR work: **Game interface size** (YR's FUN_0072FC60 lays out
-  the sidebar column and the command bar from one height, and the in-play dialogs place their buttons
-  and draw the column from the same rectangles: ownrdraw.cpp's compact dialogs and FUN_0072F540, so a
-  shorter sidebar surface needs a separate column height in that layout and a full-height relayout
-  around the in-play dialogs, RA2's Native_Dialog_Screen; plus the three surface allocations and a
-  new game's reallocation) and **HD vehicles** (RA2's 815-line module on RA2's voxel renderer, its
-  passes, Bit_Blit and caches; gamemd.exe's renderer differs and parts are drafts). The YR page leaves
-  those two rows off. Mod is the host's row and is shown in both games; widescreen on the Mac has no
+  **Game interface size** is Yuri's Revenge's too (lane N19, 2026-11-19): `glue/yr_interface_size.cpp`
+  is RA2's link/native_enhancements.cpp (C3, C7) on the YR tree's classes, hooked by 5 fixups and two glue
+  lines. The sidebar surface is made Yr_Sidebar_Height rows tall (the host's ra2_enh_sidebar_height: the
+  screen's height over the size, at least 360) at its three allocations (WinMain 0x006BB9A0's
+  startup_winmain.inc, Change_Display_Mode 0x00560BF0, Get_All 0x0067E730); SidebarClass 0x006A5130's two
+  layouts size the sidebar from Yr_Sidebar_Bottom (N18's, now less the rows the surface is shorter), so the
+  cameo strips and scroll buttons lie inside it; the host's split layout (shared) shows the column larger.
+  Where YR differs from RA2: its interface art layout FUN_0072FC60 places the in-play command bar
+  (TabClass's DAT_00B0FC58..6C) and the in-play dialogs' column (ownrdraw.cpp, FUN_0072F540) from the
+  screen's height, while the sidebar in play is laid out from SidebarRect; so that layout keeps the
+  screen's height: the command bar stays at the bottom, the in-play dialogs (shown whole while up) draw
+  their column to the bottom, and no full-height relayout around them is needed (RA2's
+  Native_Dialog_Screen exists for its render scale and its shortened art layout). A new game at an
+  unchanged screen size (the menus' 800x600 = the game's) changes no mode, so Start_Scenario 0x00683AB0's
+  and Toggle_Display_Mode 0x006842F0's mode checks also change the mode (to the same size) when the
+  sidebar surface's rows differ from what the size asks now (Yr_Sidebar_Remake): Change_Display_Mode
+  makes the surfaces, the view, the sidebar layout and its buttons again (RA2's Native_Sidebar_New_Game).
+  ctest `yr-native-interface-size` (yr/tests/yr_interface_size.py): from a fresh settings folder, Options ->
+  Enhancements -> Game interface size 1.5x -> Ok -> a skirmish: the new game's sidebar surface 400 of 600
+  rows, play split with a 252-point column in an 884-wide window, the mapping check, the column drawn to
+  the bottom and the command bar along the map's bottom, the in-game menu shown whole; a run with the
+  defaults unchanged. Still RA2's only, needing its own YR work: **HD vehicles** (RA2's 815-line module
+  on RA2's voxel renderer, its passes, Bit_Blit and caches; gamemd.exe's renderer differs and parts are
+  drafts) and Map zoom below 1x (see the lane N19 section). The YR page leaves the HD vehicles row off. Mod is the host's row and is shown in both games; widescreen on the Mac has no
   row and is RA2's (YR's shell runs in its own 800x600 mode).
 * **Long games had one opponent.** The skirmish setup's map 0 (The Alamo) is a two-player map, and
   the setup closes every slot past the first opponent: lane Y6's ten-minute Mac runs and lane Y7's
@@ -1518,4 +1534,6 @@ redraws its command bar only once the mouse passes over it.
 5. (lane Y10) Yuri's Revenge's saves: the installed gamemd.exe on Windows loading a save the port wrote,
    and the port loading one the installed game wrote (yr-native-save picks it up from the data folder).
 6. (lane Y8) Map zoom, Zoom gestures, Game interface size and HD vehicles for Yuri's Revenge: a YR
-   copy of each native/link module and its fixups in the YR units (lane Y8 section: why).
+   copy of each native/link module and its fixups in the YR units (lane Y8 section: why). Map zoom and
+   the gestures from 1x up (lane N18) and Game interface size (lane N19) are done; HD vehicles and Map
+   zoom below 1x remain (lane N19's plan below).

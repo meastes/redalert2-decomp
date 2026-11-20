@@ -1714,6 +1714,36 @@
    "old": "\t\t\t\tposition.y += 16;\n\t\t\t\tif (position.y + text->TextHeight - trect->Height - trect->Y > 0) {\n\t\t\t\t\tposition.y = position.y - text->TextHeight - 16;\n\t\t\t\t}\n\t\t\t}\n",
    "new": "\t\t\t\tposition.y += 16;\n\t\t\t\tif (position.y + text->TextHeight - trect->Height - trect->Y > 0) {\n\t\t\t\t\tposition.y = position.y - text->TextHeight - 16;\n\t\t\t\t}\n\t\t\t}\n\t\t\tint tip_x = position.x, tip_y = position.y;   /* NATIVE (lane N18) */\n\t\t\tYr_Tooltip_Zoom(trect == &TacticalRect, &tip_x, &tip_y, text->TextWidth, text->TextHeight);\n\t\t\tposition.x = tip_x;\n\t\t\tposition.y = tip_y;\n",
    "why": "Native addition (lane N18, Map zoom and Zoom gestures, Red Alert 2's lanes C4/C16 carried to Yuri's Revenge; not original behaviour): CCToolTip::Update 0x00478BA0, after it placed a tip: a tip placed for the map side that does not lie in the zoomed view (a command bar button's) is moved into the view at the same place on screen (Yr_Tooltip_Zoom)."
+  },
+  {
+   "file": "src/mainopt.cpp",
+   "old": "\tAllocate_Surfaces(VisibleRect, Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, SidebarWidth, VisibleRect.Height), false);\n",
+   "new": "\tint Yr_Sidebar_Height(int screen_height);   // NATIVE (lane N19): glue/yr_interface_size.cpp\n\tAllocate_Surfaces(VisibleRect, Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, SidebarWidth, Yr_Sidebar_Height(VisibleRect.Height)), false);\n",
+   "why": "Native addition (lane N19, Game interface size, Red Alert 2's lanes C3/C7 carried to Yuri's Revenge; not original behaviour): Change_Display_Mode 0x00560BF0 makes the sidebar surface Yr_Sidebar_Height rows tall (the screen's height over the interface size; the screen's own height at 1x), so the host can show the sidebar column larger than the map (host.cpp, the split layout). The tile and composite surfaces keep the screen's height."
+  },
+  {
+   "file": "src/saveload.cpp",
+   "old": "\tAllocate_Surfaces(VisibleRect, Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, SidebarWidth, VisibleRect.Height), false);\n",
+   "new": "\tint Yr_Sidebar_Height(int screen_height);   // NATIVE (lane N19): glue/yr_interface_size.cpp\n\tAllocate_Surfaces(VisibleRect, Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, temp.Width, VisibleRect.Height), Rect(0, 0, SidebarWidth, Yr_Sidebar_Height(VisibleRect.Height)), false);\n",
+   "why": "Native addition (lane N19, Game interface size, Red Alert 2's lanes C3/C7 carried to Yuri's Revenge; not original behaviour): Get_All 0x0067E730 (a load) makes the sidebar surface Yr_Sidebar_Height rows tall, as Change_Display_Mode does."
+  },
+  {
+   "file": "src/scenario.cpp",
+   "old": "\tif (VisibleRect.Width != Options.ScreenWidth || VisibleRect.Height != Options.ScreenHeight) {\n",
+   "new": "\tif (VisibleRect.Width != Options.ScreenWidth || VisibleRect.Height != Options.ScreenHeight || Yr_Sidebar_Remake(Options.ScreenHeight)) {\n",
+   "why": "Native addition (lane N19, Game interface size, Red Alert 2's lanes C3/C7 carried to Yuri's Revenge; not original behaviour): Start_Scenario 0x00683AB0 and Toggle_Display_Mode 0x006842F0 (in game) change the display mode when the screen's size differs from the game's; a new game whose screen keeps its size also changes it (to the same size) when the sidebar surface's rows differ from what the interface size asks now (Yr_Sidebar_Remake), so Change_Display_Mode makes the surfaces, the view and the sidebar's layout again. Never at 1x with a 1x surface."
+  },
+  {
+   "file": "src/scenario.cpp",
+   "old": "// FUNCTION: GAMEMD 0x00683AB0\n",
+   "new": "bool Yr_Sidebar_Remake(int screen_height);   // NATIVE (lane N19): glue/yr_interface_size.cpp\n// FUNCTION: GAMEMD 0x00683AB0\n",
+   "why": "Native addition (lane N19, Game interface size, Red Alert 2's lanes C3/C7 carried to Yuri's Revenge; not original behaviour): the declaration for the mode checks below."
+  },
+  {
+   "file": "src/sidebar.cpp",
+   "old": "\t\tSidebarRect.Height = bounds.Y + DAT_007F5BFC + bounds.Height - 158;\n",
+   "new": "\t\tSidebarRect.Height = Yr_Sidebar_Bottom(bounds.Y + bounds.Height) + DAT_007F5BFC - 158;\n",
+   "why": "Native addition (lane N19, Game interface size, Red Alert 2's lanes C3/C7 carried to Yuri's Revenge; not original behaviour): SidebarClass 0x006A5130's full layout sizes the sidebar from the tactical rectangle's bottom edge (the command bar's top, the sidebar running to the screen's bottom): Yr_Sidebar_Bottom answers it less the rows the sidebar surface is shorter than the screen (Game interface size), so the cameo strips and the scroll buttons are laid out inside the surface (as its other branch, lane N18's fixup)."
   }
  ]
 }
