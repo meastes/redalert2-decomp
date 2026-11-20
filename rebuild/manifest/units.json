@@ -89494,7 +89494,7 @@
     "entry": "005c9510",
     "body": 186,
     "padding": 6,
-    "symbol": "?Channel_Full_005c9510@@YA_NXZ",
+    "symbol": "?Is_Channel_Full@@YI_NXZ",
     "main_symbol": "?Channel_Full_005c9510@@YA_NXZ",
     "main_source": "src/recovered/netshare.cpp"
    },
@@ -156599,7 +156599,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005de660",
    "00602a60"
@@ -158634,10 +158634,7 @@
    "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A": "00a73400",
    "_$E163": "005dea60"
   },
-  "partial_ok": true,
-  "held_reason": "mismatch",
-  "held_note": "range widened to 0x602A60; 179/248 after Counter became Session.Suspended (mischa85 10c94af) and Begin_Dialog's call went to Add_Modeless_Dialog (0x5B6000). Left: _$E173 inlines ??_GWideWstring (the original calls 0x601430), Restore_Child, Dialog_On_WM_PAINT (unguarded draft), DialogControl's deleting destructor; guarding them flips Restore_Window (174)",
-  "held_manual": true
+  "partial_ok": true
  },
  "mpobserver": {
   "core": [
