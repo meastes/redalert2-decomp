@@ -9290,7 +9290,11 @@ bool Receive_Host_Map_Preview(void) // RA2: 0x00750D10, not in TibSun: a guest o
 	return(false); // RA2: as above
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 429 bytes differ (main's text, ra2-decomp's twin for the local-owner test): the executable calls ArrayList<User>::get 0x00766020 out of line in the first owner check; one more inline call site after it in this body gives that (inline budget, docs/VC6_MATCHING_NOTES.md), no natural source for it is known
+static inline int Current_Channel_Type(void) // RA2: as in ra2-decomp's twin
+{
+	return(g_CurrentChannel.type);
+}
+
 void Poke_The_Host(void) // RA2: 0x00750F60, its own debug text names it: a guest of an internet game channel sends the host a NET_PING through the global channel so the host learns its address
 {
 	if (Session.Type != GAME_INTERNET) { // RA2: as above
@@ -9299,7 +9303,7 @@ void Poke_The_Host(void) // RA2: 0x00750F60, its own debug text names it: a gues
 			if (Local_User_Is_Channel_Owner()) { // RA2: expanded here; the host does not poke itself
 				return; // RA2: as above
 			}
-			if (WolOptionsLocked == 0 && g_CurrentChannel.type != 0) { // RA2: as above
+			if (WolOptionsLocked == 0 && Current_Channel_Type() != 0) { // RA2: as above
 				User user; // RA2: as above
 				g_UserList.get(user, 0); // RA2: as above
 				user.next = NULL; // RA2: as above
@@ -9320,7 +9324,6 @@ void Poke_The_Host(void) // RA2: 0x00750F60, its own debug text names it: a gues
 		}
 	}
 }
-#endif
 
 void Init_WDT(void) // RA2: 0x00751120, no caller; an empty function where TibSun's wonline.cpp defines Init_WDT, right after Poke_The_Host and before the World Domination Tour dialogs (TibSun's Select_WDT_Location follows here too); RA2 builds no territory lobbies
 {
@@ -11020,7 +11023,11 @@ void __fastcall Update_Buddy_Buttons(HWND dialog) // RA2: 0x007561C0, enables th
 	EnableWindow(GetDlgItem(dialog, 0x5C2), Selected_Buddy_Unavailable()); // RA2: as above
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 521 bytes differ (adopted text)
+static inline void Set_Text(HWND window, wchar_t const * text) // RA2: as in ra2-decomp's twin
+{
+	SendMessage(window, 0x4B2, 0, (LPARAM)text);
+}
+
 void __fastcall Update_Buddy_Profile(HWND dialog) // RA2: 0x007562B0, shows the chosen buddy's name and ladder record (rung, points, wins, losses, disconnects)
 {
 	HWND label = GetDlgItem(dialog, 0x6EF); // RA2: as above
@@ -11030,39 +11037,38 @@ void __fastcall Update_Buddy_Profile(HWND dialog) // RA2: 0x007562B0, shows the 
 	HWND losses = GetDlgItem(dialog, 0x6F1); // RA2: as above
 	HWND disconnects = GetDlgItem(dialog, 0x701); // RA2: as above
 	if (g_SelectedBuddy.length() == 0) {
-		SendMessageA(label, 0x4B2, 0, (LPARAM)L""); // RA2: as above
-		SendMessageA(rung, 0x4B2, 0, (LPARAM)L""); // RA2: as above
-		SendMessageA(points, 0x4B2, 0, (LPARAM)L""); // RA2: as above
-		SendMessageA(wins, 0x4B2, 0, (LPARAM)L""); // RA2: as above
-		SendMessageA(losses, 0x4B2, 0, (LPARAM)L""); // RA2: as above
-		SendMessageA(disconnects, 0x4B2, 0, (LPARAM)L""); // RA2: as above
+		Set_Text(label, L""); // RA2: as above
+		Set_Text(rung, L""); // RA2: as above
+		Set_Text(points, L""); // RA2: as above
+		Set_Text(wins, L""); // RA2: as above
+		Set_Text(losses, L""); // RA2: as above
+		Set_Text(disconnects, L""); // RA2: as above
 		return;
 	}
 	WideWstring format(StringTable::LoadString("GUI:UserProfileLabel", NULL, "D:\\Ra2\\wonline.cpp", 24700)); // RA2: as above
 	wchar_t * text = new wchar_t[format.length() + g_SelectedBuddy.length() + 1]; // RA2: as above
 	swprintf(text, (wchar_t const *)format.get(), g_SelectedBuddy.get()); // RA2: as above
 	HWND title = GetDlgItem(dialog, 0x6EF); // RA2: as above
-	SendMessageA(title, 0x4B2, 0, (LPARAM)text); // RA2: as above
+	Set_Text(title, text); // RA2: as above
 	delete [] text;
 	Ladder ladder; // RA2: as above
 	memset(&ladder, 0, sizeof(ladder)); // RA2: as above
 	Wstring key = static_cast<Wstring const &>(g_SelectedBuddy).toLower(); // RA2: as above
 	if (g_GeneralLadderDict.getValue(key, ladder)) {
-		SendMessageA(rung, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.rung).text()); // RA2: as above
-		SendMessageA(points, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.points).text()); // RA2: as above
-		SendMessageA(wins, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.wins).text()); // RA2: as above
-		SendMessageA(losses, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.losses).text()); // RA2: as above
-		SendMessageA(disconnects, 0x4B2, 0, (LPARAM)WideWstring_FromInt(ladder.disconnects).text()); // RA2: as above
+		Set_Text(rung, WideWstring_FromInt(ladder.rung).text()); // RA2: as above
+		Set_Text(points, WideWstring_FromInt(ladder.points).text()); // RA2: as above
+		Set_Text(wins, WideWstring_FromInt(ladder.wins).text()); // RA2: as above
+		Set_Text(losses, WideWstring_FromInt(ladder.losses).text()); // RA2: as above
+		Set_Text(disconnects, WideWstring_FromInt(ladder.disconnects).text()); // RA2: as above
 	} else {
 		WideWstring unknown(StringTable::LoadString("GUI:UnknownStats", NULL, "D:\\Ra2\\wonline.cpp", 24717)); // RA2: as above
-		SendMessageA(rung, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
-		SendMessageA(points, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
-		SendMessageA(wins, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
-		SendMessageA(losses, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
-		SendMessageA(disconnects, 0x4B2, 0, (LPARAM)unknown.text()); // RA2: as above
+		Set_Text(rung, unknown.text()); // RA2: as above
+		Set_Text(points, unknown.text()); // RA2: as above
+		Set_Text(wins, unknown.text()); // RA2: as above
+		Set_Text(losses, unknown.text()); // RA2: as above
+		Set_Text(disconnects, unknown.text()); // RA2: as above
 	}
 }
-#endif
 
 long g_BuddyFindTime; // RA2: when the last buddy find request was sent
 long g_BuddyRefreshTime; // RA2: when the buddies' channels were last asked for
