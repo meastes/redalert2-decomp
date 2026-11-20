@@ -288,7 +288,6 @@ void __fastcall Draw_Dimmed_Back(Rect const &area, HWND window, int alpha); // R
 void __fastcall Draw_Progress_Fill(Rect const &area, Surface *surface, int color, int fraction); // RA2: as above
 void __fastcall Shade_Edges(Rect const &area, Surface &surface, int left_width, int top_height); // RA2: as above
 void __fastcall Draw_Bits(Rect const *area, Surface *surface); // RA2: as above
-void __fastcall Free_Control_Surface(unsigned int key); // RA2: as above
 BOOL __stdcall Add_Window(HWND window, WindowList *list); // RA2: as above
 int Release_Mouse_For_Dialog(); // RA2: as above
 int Capture_Mouse_After_Dialog(); // RA2: as above
@@ -9648,19 +9647,15 @@ namespace OwnerDraw { // RA2: as above
 }
 
 
-namespace OwnerDraw { // RA2: as above
-
-inline void __fastcall Free_Control_Surface(unsigned int key) // RA2: as above
+void On_WM_NCDESTROY(HWND window) // RA2: 0x5FF380 (ra2-decomp's twin 0x6223C0)
 {
     WinData *record = 0; // RA2: as above
-    Control_Table.getPointer(key, &record); // RA2: as above
+	Control_Table.getPointer((unsigned int const &)window, &record); // RA2: as above
     if (record && record->Back) { // RA2: as above
         delete record->Back; // RA2: as above
         record->Back = 0; // RA2: as above
         --Surface_Count; // RA2: as above
     }
-}
-
 }
 
 
@@ -10194,7 +10189,7 @@ inline WinData &WinData::operator=(WinData const &other) // RA2: as above
 
 namespace OwnerDraw { // RA2: as above
 
-inline WinData & WinData::Copy(WinData const & other) // RA2: as above
+WinData::WinData(WinData const & other) // RA2: 0x6006E0 (ra2-decomp's twin 0x623730), never called
 {
     TextNode *list = Nodes; // RA2: as above
     wchar_t *text = Text; // RA2: as above
@@ -10246,7 +10241,6 @@ inline WinData & WinData::Copy(WinData const & other) // RA2: as above
         wcscpy(node->Data, source_list->Data); // RA2: as above
     }
     }
-    return *this; // RA2: as above
 }
 
 }
