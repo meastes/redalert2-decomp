@@ -79522,7 +79522,8 @@
    "__waterfall_chance": "007a5b68",
    "_?_random_weight@?1??Get_Angle_Score@MapRegionClass@@QAENABVCell@@0N@Z@4NB": "007a5be0",
    "??_7?$DynamicVectorClass@V?$TRect@H@@@@6B@": "007a5edc",
-   "__real@8@3ffde666666666666800": "007a5ed0",
+   "?RMGRegionFillFloor@@3NB": "007a5ed0",
+   "?RMGRandomScale@@3NB": "007a5dd0",
    "_?_raise_chance@?FM@??Seed_River@MapGeneratorClass@@QAE_NABVCell@@N_N@Z@4NB": "007a5cb0",
    "??_C@_0L@BPAO@Random?5Map?$AA@": "007e1608",
    "??_C@_0M@FHFI@RandMap?4Map?$AA@": "007e15fc",
@@ -132273,7 +132274,9 @@
    "_?$S299@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
    "_?$S301@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
    "_?$S302@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
-   "_?$S304@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578"
+   "_?$S304@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
+   "?_AddRef@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ": "00453ea0",
+   "?_AddRef@?$_com_ptr_t@V?$_com_IIID@UIPiggyback@@$1?_GUID_92fea800_a184_11d1_b70a_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ": "0069ed20"
   },
   "partial_ok": true,
   "build_refused": {
