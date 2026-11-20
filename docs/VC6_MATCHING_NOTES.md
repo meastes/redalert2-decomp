@@ -2818,3 +2818,16 @@ range do not count, and any reference inside the stretch resets the count. The w
   `Unit_As_Cell`/`Unit_As_Building`/`Unit_As_Unit`, building `Techno_As_Foot`, written as conditional
   expressions); the shared if/return bodies replace all five with no row lost, so one shared definition serves
   both spellings' rows.
+- ra2-decomp's unit sources carry their inline wrappers beside the functions that use them (39 `static inline`
+  helpers in their wonline.cpp alone). Three wonline rows fell to them in minutes: Update_Buddy_Profile 0x7562B0
+  (seventeen `Set_Text(window, text)` calls for hand-written SendMessage(0x4B2) lines), Poke_The_Host 0x750F60
+  (`Current_Channel_Type()`, the guard's "one more inline call site"), and with them the out-of-line
+  Dictionary<Wstring, Ladder>::getPointer under its own name. For a parked row with a twin, list the twin unit's
+  `static inline` definitions above the function first (Connect_To_Server's twin has six: Strip_Server_Prefix,
+  Pick_Locale, Set_Locale_Entry, Apply_Locale, Check_Locale, Wait_For_Event).
+- A guard whose difference is only immediates of zero (`push 0` for `push 0x7FE6CC`) is unbound references, not
+  text: open it and run `rebuild.py check UNIT --learn` (Pick_Lobby 0x744090, 19 bytes, five references).
+- A function-local static of a newly exact row can strand the unit's data section: CellClass::Wall_Update's
+  `_offsets` (0x7D2B58) is followed in the image by the statics of Closest_Free_Spot, which is parked, so the
+  object lays Clear_Icon's tables 36 bytes early, pads the next one by 4, and the per-symbol data compare refuses
+  the section. Such a row lands with the parked neighbour whose statics lie between, not alone.
