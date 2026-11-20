@@ -38,17 +38,17 @@
     "_RECT_NONE": 10944640,
     "?RandomMapGen@@3VMapGeneratorClass@@A": 10943848,
     "??0MapGeneratorClass@@QAE@XZ": 5730320,
-    "_$E258": 5690592,
+    "_$E260": 5690592,
     "_atexit": 7874954,
     "??1MapGeneratorClass@@QAE@XZ": 5730736,
     "?RMGRandom@@3VRandom2Class@@A": 10945984,
     "??0Random2Class@@QAE@I@Z": 6522768,
     "?RMGGaussian@@3VNormalDistribution@@A": 10943824,
     "?Random_Fraction@@YINXZ": 5740400,
-    "_$E269": 5690736,
+    "_$E271": 5690736,
     "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A": 10943784,
     "??_7?$DynamicVectorClass@PAVMapRegionClass@@@@6B@": 8019344,
-    "_$S270": 10943808,
+    "_$S272": 10943808,
     "??_7?$VectorClass@PAVMapRegionClass@@@@6B@": 8019376,
     "??3@YAXPAX@Z": 7871803,
     "?MapCellStride@@3IA": 8710148,
@@ -638,8 +638,8 @@
     "__real@8@400a8000000000000000": 8020080,
     "?In_Radar@MapClass@@QBE_NABVCell@@@Z": 5548720,
     "?Place_Neutral_Tech_Building@MapRegionClass@@QAEXXZ": 5729488,
-    "_$E280": 5813280,
-    "_$E281": 5822832,
+    "_$E282": 5813280,
+    "_$E283": 5822832,
     "??0DirtRoadLink@@QAE@XZ": 5812512,
     "??_H@YGXPAXIHP6EX0@Z@Z": 4239056,
     "??0DirtRoadTile@@QAE@ABUDirtRoadLink@@0@Z": 5812816,
@@ -770,10 +770,10 @@
     "_$E35": 5690496,
     "_$E45": 5690528,
     "??_I@YGXPAXIHP6EX0@Z@Z": 4239104,
-    "_$E260": 5690560,
-    "_$E263": 5690608,
-    "_$E266": 5690624,
-    "_$E272": 5690672,
+    "_$E262": 5690560,
+    "_$E265": 5690608,
+    "_$E268": 5690624,
+    "_$E274": 5690672,
     "??_G?$DynamicVectorClass@PAVMapRegionClass@@@@UAEPAXI@Z": 5827664,
     "??_7type_info@@6B@": 8066532,
     "??_G?$VectorClass@PAVMapRegionClass@@@@UAEPAXI@Z": 5827584,
@@ -933,7 +933,7 @@
     "??0DirtRoadTile@@QAE@ABUDirtRoadLink@@000@Z": 5813056,
     "??0DirtRoadTile@@QAE@XZ": 5813200,
     "??1DirtRoadTile@@QAE@XZ": 5813216,
-    "_$E283": 5813248,
+    "_$E285": 5813248,
     "?Dirt_Road_Tile_Index@@YIHW4IsometricTileType@@@Z": 5822880,
     "?Init_Dirt_Roads@@YIXXZ": 5822928,
     "?Get_Forest_Score@MapGeneratorClass@@QBENABVCell@@0@Z": 5792448,
@@ -1943,8 +1943,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E260",
-      "symbol_prefix": "_$E260",
+      "symbol": "_$E262",
+      "symbol_prefix": "_$E262",
       "options": [
         "/O2",
         "/Ob2",
@@ -1973,7 +1973,7 @@
         {
           "offset": 11,
           "kind": 6,
-          "symbol": "_$E258",
+          "symbol": "_$E260",
           "target": 5690592,
           "addend": 0,
           "resolved": 5690592
@@ -2014,8 +2014,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E258",
-      "symbol_prefix": "_$E258",
+      "symbol": "_$E260",
+      "symbol_prefix": "_$E260",
       "options": [
         "/O2",
         "/Ob2",
@@ -2069,8 +2069,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E263",
-      "symbol_prefix": "_$E263",
+      "symbol": "_$E265",
+      "symbol_prefix": "_$E265",
       "options": [
         "/O2",
         "/Ob2",
@@ -2124,8 +2124,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E266",
-      "symbol_prefix": "_$E266",
+      "symbol": "_$E268",
+      "symbol_prefix": "_$E268",
       "options": [
         "/O2",
         "/Ob2",
@@ -2203,8 +2203,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E272",
-      "symbol_prefix": "_$E272",
+      "symbol": "_$E274",
+      "symbol_prefix": "_$E274",
       "options": [
         "/O2",
         "/Ob2",
@@ -2217,7 +2217,7 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "_$E269",
+          "symbol": "_$E271",
           "target": 5690736,
           "addend": 0,
           "resolved": 5690736
@@ -2322,8 +2322,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E269",
-      "symbol_prefix": "_$E269",
+      "symbol": "_$E271",
+      "symbol_prefix": "_$E271",
       "options": [
         "/O2",
         "/Ob2",
@@ -2336,7 +2336,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "_$S270",
+          "symbol": "_$S272",
           "target": 10943808,
           "addend": 0,
           "resolved": 10943808
@@ -2368,7 +2368,7 @@
         {
           "offset": 35,
           "kind": 6,
-          "symbol": "_$S270",
+          "symbol": "_$S272",
           "target": 10943808,
           "addend": 0,
           "resolved": 10943808
@@ -46893,8 +46893,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E283",
-      "symbol_prefix": "_$E283",
+      "symbol": "_$E285",
+      "symbol_prefix": "_$E285",
       "options": [
         "/O2",
         "/Ob2",
@@ -46907,7 +46907,7 @@
         {
           "offset": 1,
           "kind": 20,
-          "symbol": "_$E280",
+          "symbol": "_$E282",
           "target": 5813280,
           "addend": 0,
           "resolved": 27
@@ -46915,7 +46915,7 @@
         {
           "offset": 6,
           "kind": 6,
-          "symbol": "_$E281",
+          "symbol": "_$E283",
           "target": 5822832,
           "addend": 0,
           "resolved": 5822832
@@ -46956,8 +46956,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E280",
-      "symbol_prefix": "_$E280",
+      "symbol": "_$E282",
+      "symbol_prefix": "_$E282",
       "options": [
         "/O2",
         "/Ob2",
@@ -52099,8 +52099,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E281",
-      "symbol_prefix": "_$E281",
+      "symbol": "_$E283",
+      "symbol_prefix": "_$E283",
       "options": [
         "/O2",
         "/Ob2",
