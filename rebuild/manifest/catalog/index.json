@@ -224,7 +224,7 @@
       },
       {
         "path": "rebuild/include/alphashp.h",
-        "sha256": "d874906cfa83936419e6f306b93bcda1c7672ed7958f3ef452df0b334e938dd3"
+        "sha256": "08b4d65be090350fa45d7f8aa185d3dfc9b044b9214cf64d2a5464d593dc2083"
       },
       {
         "path": "rebuild/include/always.h",
@@ -388,7 +388,7 @@
       },
       {
         "path": "rebuild/include/beacon.h",
-        "sha256": "0c20f07cb8185c2abe19b993cf1fdab4be93ae9d361c9d5e5c05a186818790b3"
+        "sha256": "970fe7d78c96136f34488f32b67e953d8390e7a47aba9087a929aaf3e03efc61"
       },
       {
         "path": "rebuild/include/bench.h",
@@ -952,7 +952,7 @@
       },
       {
         "path": "rebuild/include/globals.h",
-        "sha256": "d13cd65514870e64e0e81f3cb9d68e090ff1cba98fbe1fb21d39e08cb16f24ef"
+        "sha256": "191dc0a1c86a277191c06fc7ef08cb2a274901a9645fb31790f461dab77b1a7a"
       },
       {
         "path": "rebuild/include/goptions.h",
@@ -2560,7 +2560,7 @@
       },
       {
         "path": "rebuild/include/wwmouse.h",
-        "sha256": "0e6c578ea7ab7952cb5f174bb3435e4fbbc3f2a3c9ceb5f3261671ab839926e9"
+        "sha256": "a06866279fc70c11ea7c2574220527c42f6e2a3e3a36afc64027f41fd9f9fab8"
       },
       {
         "path": "rebuild/include/xmouse.h",
@@ -3742,7 +3742,7 @@
     ["rebuild-animfile", 21],
     ["rebuild-animtype", 37],
     ["rebuild-app", 27],
-    ["rebuild-astar", 72],
+    ["rebuild-astar", 71],
     ["rebuild-b64pipe", 2],
     ["rebuild-b64straw", 1],
     ["rebuild-bar", 7],
@@ -3899,7 +3899,7 @@
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 22],
     ["rebuild-map", 298],
-    ["rebuild-mapgen", 265],
+    ["rebuild-mapgen", 264],
     ["rebuild-mapsel", 27],
     ["rebuild-matrix3d", 42],
     ["rebuild-mech", 32],
@@ -3943,7 +3943,7 @@
     ["rebuild-nullconn", 8],
     ["rebuild-nulldlg", 24],
     ["rebuild-nullmgr", 56],
-    ["rebuild-object", 111],
+    ["rebuild-object", 110],
     ["rebuild-objtype", 57],
     ["rebuild-obscure", 1],
     ["rebuild-options", 32],
@@ -4004,7 +4004,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 69],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 106],
+    ["rebuild-sidebar", 105],
     ["rebuild-skirmish", 23],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -4108,7 +4108,7 @@
     ["rebuild-wsproto", 49],
     ["rebuild-wspudp", 49],
     ["rebuild-wstring", 109],
-    ["rebuild-wwmouse", 37],
+    ["rebuild-wwmouse", 38],
     ["rebuild-xpipe", 4],
     ["rebuild-xstraw", 3],
     ["rebuild-xsurface", 42],
@@ -4817,7 +4817,7 @@
     "rebuild-animfile": "2ae4c014295ab2eac0ed0e131bd3e697659abc532ef2b70b6f8fcdaaa9f6a22f",
     "rebuild-animtype": "859d759cd07cbe19ae5a7cd0914a0465121b5da3be1c354e97ad3dd8787e0690",
     "rebuild-app": "9d22986228555879fcd361df5eab1f62a46952683f6db86fa8c6823a404928d2",
-    "rebuild-astar": "6a00cc8437edd7de27640e58d3eda45a0d01294eecd0c75e78f7c848d7b51496",
+    "rebuild-astar": "79ce9e3169ad6c6fdc8ec840aec2e565cad9d86b1e3e2da854dd4d53ca78af7d",
     "rebuild-atracker": "12991f6d102024248ccaeba63d312e1d71beff584588f613497ab25f510b7535",
     "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
     "rebuild-audbag": "5ad5699b1dc547602159a6765a376f4db6ff32451bb1a7c9c6f1d80044e05ba4",
@@ -4991,8 +4991,8 @@
     "rebuild-mainloop": "5d188f8200edb9c1f01e8061664fdfaac121e9434897e824dd88bb829edaf6e3",
     "rebuild-mainopt": "282362cde5bc4f0c7b24064d5b825625c7f681cc7fda343f1b2e52f36d52d0a1",
     "rebuild-map": "962540870916fd8c1bf78c8e5124f83d88e1cc7cbd8def6ff0408d0a2eb895ee",
-    "rebuild-mapgen": "222db96bffa1a81ebdd027ba98a78ba9ee3551e1633f60a1e6d409e936ae9dce",
-    "rebuild-mapsel": "56219a0224d52ff1f5ace50d59fdff4eacc20ee22825a63b4411abbf346172bc",
+    "rebuild-mapgen": "6c309ed7eed7b54aff1fe1db9279d34a6f19a2d370fccc49c1b356b8fbf8269e",
+    "rebuild-mapsel": "ead56c11db7257648c2c0a14403fab29e4e86c2502b7c8ea4d52d8ec35b7891f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "78e550739dbd6bb7a88f16cadaec4a64482f04bf9e584d8e096097588a6ef336",
     "rebuild-milsectmr": "deab72b0cafbde05be0bbdba8e2961355beb0456076b82a486362f60d0e9b731",
@@ -5015,7 +5015,7 @@
     "rebuild-mpobserver": "6b93f4ec54a65490aca5dd1cc38fbff09c5b047c732b1075d3fc7fffea81d287",
     "rebuild-mpscore": "2ad8ae286bca22d372540cb108c078ea8af9672865ed9de9ee1cb123398e3267",
     "rebuild-mpsiege": "73ed5184fb8738229576763769a2f0bc4533156242945aa445cc79bf639c5155",
-    "rebuild-mpsiegeteam": "1f791015d84d5f7b6af69cdc0ccffac6ce2e6ff53e08f0283f2cf4aeaa5e868e",
+    "rebuild-mpsiegeteam": "23c938dd68fc35f535f4fee590ded6d40c587e34894da3be8c24cfd9f9237f6f",
     "rebuild-mpu": "de57c83d93ca78416d3dc61da0f873bcdac033709b562d2156ea8d36cc855744",
     "rebuild-mpunholyalliance": "b18996c517201cb879bee1f4a4bb9ad8d27d92521abdc5d18b340cfdcd8a5880",
     "rebuild-msanim": "c51cbbc37da4feaba6edc81409a2837c6254834a1381cf724414be380e5e672b",
@@ -5030,11 +5030,11 @@
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
     "rebuild-netdlg2": "6c176cdfe28f2a288bb6f643002c77246d372053b692fb40418be2739d5485ee",
-    "rebuild-netshare": "7075380711d47b8906586cbd362441db9805f7fbab3e84b1f15d86fd87224440",
+    "rebuild-netshare": "7e93406676cfb77832d849cf0e25f2b4bfd26e42cd59f3e31d5f173081fe3d6e",
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
     "rebuild-nulldlg": "9c89a847c262930af4e84b3a312e906df3c1efa167c254078912292c8b1db1f1",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
-    "rebuild-object": "873c75be8765a72dec643714a17f0dfb90de62e5788fe4140044d7c4b7a04890",
+    "rebuild-object": "48fd24581fe1ec407642554555f9b5da601ebb28cc0ed88e6cc1ed62bf4e3b93",
     "rebuild-objtype": "f128bd31224f1119e7567b7151061943c7708244faf87276d08becd2e0629d98",
     "rebuild-obscure": "263d1ecb29d59da2e646f484116f7d7bd886e6d5f0f9fa961e74417affd7bf3e",
     "rebuild-options": "e9eab26fba122e4d41a4e2b31cb005582e43c82046a64e547e4cedc20095df59",
@@ -5095,7 +5095,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "65614e74b2b99fcd5b0112eac3f031460ebd3fd51cd5790c251e793c92d93f97",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "5d61539c5d960f109cdec6b024b8baa379ce4b5fee4662695221bc4246f56393",
+    "rebuild-sidebar": "2cd1e44c2cead8038254c27f714153ec5f11431dffaa82ec2aa0b49f4c1edc87",
     "rebuild-skirmish": "fd4aea65e1283945a14d9922a04c5cbb31256c539af0507082e01ca9ee973f86",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "661a8c37c4d21379fa83c2fb6c5144495a86574767e22c7130fa6810694df987",
@@ -5117,7 +5117,7 @@
     "rebuild-strtable": "c4495c14cf817c6a1a84121a5f360d4bbab13fc9d1afc424d340b0013e8f3260",
     "rebuild-subtitle": "901ed09fd694e50ae68dce77d678ed1b11c76dc065b742d32071f188ed79545d",
     "rebuild-subtitle2": "7783e6fd3ce5baca54972400683603efdbf81dee47fb2e15803e055aa5fe70ce",
-    "rebuild-super": "e82a4ea7a642959006650ee2a0bd90bcbf76a395f7b5fae276f72c8fa2860093",
+    "rebuild-super": "2ab9bb81b9aea2056c6d43725566e7cf16e7731581f36fbdf6103d9792c8414f",
     "rebuild-suprtype": "1223f38fe74c815e3b9dabb3ad9b82b1598f3f366fb28bdb7d5ca8e5654a7c39",
     "rebuild-swizzle": "cd59f43911e8fad345baa406d7575c34dd445ff110543f87e5ca3514f8c566fc",
     "rebuild-tab": "4e365e98b1183f9caea1933c081ad1a8326ec837f60e61e87233c49fc356f6bb",
@@ -5209,7 +5209,7 @@
     "rebuild-wsproto": "6816616c274716a61470c80c4a6dc0582ac7a76edd9cb62be03f6da7ebe1be99",
     "rebuild-wspudp": "5d00d4129f0158e6072772b2f165b399e5c05800bbf434158a089c93f7a2ab2d",
     "rebuild-wstring": "57dcf399d9d271be45a34298f6ac3dd318096f04580a46422ab1d59cbe5af804",
-    "rebuild-wwmouse": "b32e8fd21080ddfec4d71698009fdde1db219dd73dc6f474386715915fc874da",
+    "rebuild-wwmouse": "71da74cd29533fe522267cdea1b1779d36a675e3eaf9501c103d95b51d3c4e7d",
     "rebuild-xpipe": "2caebc1eeb26858cd0edc03e6850263f2577b7bfeda54ffd37bec5e7bad152e0",
     "rebuild-xstraw": "16d56a9d72adb37b434965552106723fb99b3abe910c40f2457ef7418ca32472",
     "rebuild-xsurface": "098b3e62254606d1b188f2920376b9bc7013d10f76017f2155e9559474abee20",
