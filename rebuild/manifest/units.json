@@ -94024,7 +94024,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00454cf0",
    "0045f120"
@@ -94751,10 +94751,7 @@
   "build_refused": {
    "source_sha256": "52739bd85375745ab5f73e64a48602b5f3d6a7ffee8da0773f83338a01862410",
    "reason": "Unaccounted emitted code section bytes"
-  },
-  "held_reason": "mismatch",
-  "held_note": "not tooling: the uncovered section is _$E230 (0x454EF0, OccupyLists' dynamic initializer, 4,389 bytes), which differs (842 bytes) and an initializer cannot be guarded. Ours stops inlining one Cell expansion early (vector constructor iterator for the Cell() tail of BSIZE row 18, then out-of-line Cell(x,y) from 0x84F6D4) where the original zero-fills and inlines one more. Range widened to 0x45F120 (78/85)",
-  "held_manual": true
+  }
  },
  "dsurface": {
   "core": [
