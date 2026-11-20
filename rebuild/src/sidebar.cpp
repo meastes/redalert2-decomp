@@ -205,7 +205,6 @@ bool SidebarClass::IsToEraseSidebarMouse = false;
 ShapeSet const * SidebarClass::StripClass::DarkenShapes; // RA2: 0xAB9480
 
 void Print_Cameo_Text(wchar_t const * string, Point2D const & point, Rect const & cliprect, int maxlinelen); // RA2: wide text; the flag is a global
-extern bool IsCameoTextShown; // RA2: 0x8373C0
 /// <summary>
 /// Default constructor for the sidebar background gadget.
 /// This gadget exists to cover the sidebar so that the mouse reverts to its normal shape
