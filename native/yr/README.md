@@ -1530,6 +1530,36 @@ redraws its command bar only once the mouse passes over it.
   `Primary` tag (also on main, lane N1's build): not investigated. The campaign dialog's Difficulty label reads
   `MISSING:''` on its right end. The rocket locomotor's Process (0x006622C0) is still a trap (not reached by the chains).
 
+## Lane N19 (2026-11-19): Game interface size and HD vehicles; the plan for Map zoom below 1x
+
+Game interface size and HD vehicles are Yuri's Revenge's too (the "Not shared, and why" item above;
+ctests `yr-native-interface-size`, `yr-native-hd-vehicles`). Map zoom below 1x (Zoom gestures zooming out
+past 1x, Red Alert 2's lane C16 render scale) is not carried over; it is a lane of its own. The plan, from
+Red Alert 2's pieces (link/native_map_zoom.cpp, port/fixups.json rows naming Native_Render_Size,
+Native_Dialog_Screen and Native_View_Asked) and the YR tree's twins:
+
+1. The render scale only for the game's mode. YR runs its menus in their own 800x600 shell mode
+   (Options.ShellWidth x ShellHeight) and changes to Options.ScreenWidth x ScreenHeight at Start_Scenario
+   0x00683AB0 and Toggle_Display_Mode 0x006842F0; RA2 scaled at WinMain's RA2.INI read and Set_Display_Mode.
+   Scale in Change_Display_Mode 0x00560BF0's top only for the game's size ((w - 168) * 2 + 168 by
+   (h - 32) * 2 + 32, Zoom gestures on, 800x600 or more), and make the mode checks compare against the scaled
+   size (the original compares VisibleRect with Options.ScreenWidth/Height: a scaled screen would change mode
+   at every check), e.g. one Yr_Game_Mode_Size(&w, &h) the three checks and the change ask. The host's side
+   (ra2_enh_set_render_scale, update_layout_scaled, ra2_enh_sidebar_height's render-scale branch) is shared.
+2. The zoom: kZoomMin 0.5 and the game's zoom the player's times the render scale (yr_map_zoom.cpp, as RA2's
+   apply_zoom/Native_Map_View), Native_View_Asked's twin at Tactical::Set_Tactical_Position (the start
+   centred on the point asked before the larger screen's map edge moved it).
+3. The in-play dialogs at the window's size: RA2 wraps Special_Dialog 0x00481850's loop; YR's twin is
+   conquer.cpp's `while (Game::SpecialDialog != SDLG_NONE)` loop (around line 223 of the pinned tree): for
+   its time VisibleRect/Options' screen size is the window's and the two interface art layouts are made
+   again for it (YR: FUN_00730720 = FUN_00730530 + FUN_0072FC60, and the backdrop layout FUN_0072E1B0), then
+   restored; ra2_enh_set_dialog_screen tells the host. Unlike RA2, Game interface size needs no part of this
+   (YR's art layout keeps the screen's height: see above).
+4. The score screen (Do_Win/Do_Lose) is already shown whole (N18's Yr_Map_Zoom_End).
+5. Test: yr_map_zoom.py's zoom steps extended below 1x (0.5x: the view twice the tactical area's pixels at
+   the art's own size), a mapping check, the in-game menu's dump at the window's layout; then the Duo
+   (in-game menu, Abort, Save/Load, Diplomacy at 0.5x).
+
 ## Next
 
 0. The Windows builds on a real PC (RA2YRNative.exe with its two DLLs and SDL3.dll is on the user's PC, lane P1;
