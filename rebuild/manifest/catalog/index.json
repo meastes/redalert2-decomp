@@ -2143,6 +2143,10 @@
         "sha256": "3b6d8a4888997be437043403a0a24afe26be778b89a35b9c6be2b2c70b7ad278"
       },
       {
+        "path": "rebuild/include/targetcell.h",
+        "sha256": "6e4d1bf68bbe512cf46eac4b847cd00cd697514ae1bcf61717d8ceab637a0612"
+      },
+      {
         "path": "rebuild/include/taskforc.h",
         "sha256": "051ce1e6f7dfa2062228a981b38379a448c6d214ef4ec53d8e16f4e4f73696a5"
       },
@@ -3782,7 +3786,7 @@
     ["rebuild-abuffer", 26],
     ["rebuild-ahandle", 16],
     ["rebuild-ahtoi", 1],
-    ["rebuild-atracker", 29],
+    ["rebuild-atracker", 30],
     ["rebuild-aircraft", 146],
     ["rebuild-airctype", 37],
     ["rebuild-aitrig", 42],
@@ -4890,7 +4894,7 @@
     "rebuild-animtype": "859d759cd07cbe19ae5a7cd0914a0465121b5da3be1c354e97ad3dd8787e0690",
     "rebuild-app": "05497f8a51f1a24ada08a4c88a858e88ff37f0c141a7735d888586a4d2438bb9",
     "rebuild-astar": "6ad2d893ffa7c1db01eea92d9877f1efab7156af918090b6697aba55e77bb7a0",
-    "rebuild-atracker": "0bd7b065c9c915ee9bb636e64950d9ee791d369df658120d08a28ccd99bd9c88",
+    "rebuild-atracker": "2abef82aea0daa38fb00774152f5588e04a4c38136c7f96ed24431a6e81426ee",
     "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
     "rebuild-audbag": "5ad5699b1dc547602159a6765a376f4db6ff32451bb1a7c9c6f1d80044e05ba4",
     "rebuild-audcache": "0c9dff68b31982c1a23956267214262b9eb14a85cacc0fe7676d4aeb5063851e",
