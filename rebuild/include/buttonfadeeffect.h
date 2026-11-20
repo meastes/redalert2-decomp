@@ -14,18 +14,18 @@
 
 struct ButtonFadeEffect
 {
-	unsigned int StartTime;
-	int CandidateIndex;
-	float Alpha;
-	float Direction;
-	bool StopAtLow;
+		unsigned int StartTime;
+		int CandidateIndex;
+		float Alpha;
+		float Direction;
+		bool StopAtLow;
 
-	ButtonFadeEffect(unsigned int start_time, int candidate_index, float alpha, float direction, bool stop_at_low) :
-		StartTime(start_time),
-		CandidateIndex(candidate_index),
-		Alpha(alpha),
-		Direction(direction),
-		StopAtLow(stop_at_low)
-	{
-	}
+		ButtonFadeEffect(unsigned int start_time, int candidate_index, float alpha, float direction, bool stop_at_low) :
+			StartTime(start_time),
+			CandidateIndex(candidate_index),
+			Alpha(alpha),
+			Direction(direction),
+			StopAtLow(stop_at_low)
+		{
+		}
 };

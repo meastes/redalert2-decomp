@@ -14272,7 +14272,7 @@ void MapClass::Recalc_Ice_Cells(void)
 
 // RA2: the subzone connection storage retains its constructor out of line.
 template<>
-DynamicVectorClass<SubzoneConnectionStruct>::DynamicVectorClass(unsigned size, SubzoneConnectionStruct const *array)
+DynamicVectorClass<SubzoneConnectionStruct>::DynamicVectorClass(unsigned size, SubzoneConnectionStruct const * array)
 	: VectorClass<SubzoneConnectionStruct>(size, array)
 {
 	GrowthStep = 10;
@@ -14302,7 +14302,7 @@ bool VectorClass<PassabilityType>::Resize(int newsize, PassabilityType const * a
 		if (!array) {
 			newptr = new PassabilityType[newsize];
 		} else {
-			newptr = new((void*)array) PassabilityType[newsize];
+			newptr = new ((void *)array) PassabilityType[newsize];
 		}
 		IsValid = true;
 		if (!newptr) {

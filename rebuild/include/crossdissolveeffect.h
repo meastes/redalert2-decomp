@@ -25,28 +25,28 @@ class Blitter;
  */
 struct CrossDissolveEffect
 {
-	Rect FromRect;
-	Rect ToRect;
-	Rect DestRect;
-	BSurface *FromSurface;
-	BSurface *ToSurface;
-	int Alpha;
-	unsigned int StartTime;
-	Blitter const *FromBlitter;
-	Blitter const *ToBlitter;
-	bool WasDrawn;
+		Rect FromRect;
+		Rect ToRect;
+		Rect DestRect;
+		BSurface * FromSurface;
+		BSurface * ToSurface;
+		int Alpha;
+		unsigned int StartTime;
+		Blitter const * FromBlitter;
+		Blitter const * ToBlitter;
+		bool WasDrawn;
 
-	CrossDissolveEffect(Rect const &from_rect, Rect const &to_rect, Rect const &dest_rect, BSurface *from_surface, BSurface *to_surface, Blitter const *from_blitter, Blitter const *to_blitter) :
-		FromRect(from_rect),
-		ToRect(to_rect),
-		DestRect(dest_rect),
-		FromSurface(from_surface),
-		ToSurface(to_surface),
-		Alpha(0),
-		StartTime(::timeGetTime()),
-		FromBlitter(from_blitter),
-		ToBlitter(to_blitter),
-		WasDrawn(false)
-	{
-	}
+		CrossDissolveEffect(Rect const & from_rect, Rect const & to_rect, Rect const & dest_rect, BSurface * from_surface, BSurface * to_surface, Blitter const * from_blitter, Blitter const * to_blitter) :
+			FromRect(from_rect),
+			ToRect(to_rect),
+			DestRect(dest_rect),
+			FromSurface(from_surface),
+			ToSurface(to_surface),
+			Alpha(0),
+			StartTime(::timeGetTime()),
+			FromBlitter(from_blitter),
+			ToBlitter(to_blitter),
+			WasDrawn(false)
+		{
+		}
 };

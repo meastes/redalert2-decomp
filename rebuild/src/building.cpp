@@ -12078,7 +12078,7 @@ VectorClass<Reestablish *>::VectorClass(int size, Reestablish * const * array) :
 	*/
 	if (size) {
 		if (array) {
-			Vector = new((void*)array) Reestablish *[size];
+			Vector = new ((void *)array) Reestablish *[size];
 		} else {
 			Vector = new Reestablish *[size];
 			IsAllocated = true;
