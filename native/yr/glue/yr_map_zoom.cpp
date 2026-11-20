@@ -40,6 +40,7 @@ extern "C" __attribute__((weak)) double ra2_enh_map_zoom(void) { return 1.0; }
 extern "C" __attribute__((weak)) void ra2_enh_map_view(int, int, int, int, int, int, int, int) {}
 extern "C" __attribute__((weak)) void ra2_enh_map_show(double, double, double, double) {}
 extern "C" void ra2_enh_in_play(int on);
+void Yr_Hd_Vehicles_Start();   // glue/yr_hd_vehicles.cpp: HD vehicles taken when a game starts or loads (lane N19)
 
 namespace {
 double game_zoom = 1.0;      // the zoom of the game running (taken at its start or load)
@@ -196,6 +197,7 @@ void Yr_Tooltip_Zoom(bool map_side, int *x, int *y, int width, int height)
 void Yr_Map_Zoom_Load()
 {
     ra2_enh_in_play(0);
+    Yr_Hd_Vehicles_Start();
     game_zoom = ra2_enh_map_zoom();
 }
 
@@ -210,6 +212,7 @@ void Yr_Map_Zoom_Leave()
 // the tactical rectangle), centred on what the game shows now.
 void Yr_Map_Zoom_Start()
 {
+    Yr_Hd_Vehicles_Start();
     game_zoom = ra2_enh_map_zoom();
     if (game_zoom == view_zoom) return;
     Rect tactical = Get_Title_Screen_Area();
