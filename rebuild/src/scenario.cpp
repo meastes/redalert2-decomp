@@ -304,7 +304,7 @@ void ScenarioClass::Reset(void)
 	ElapsedTimer.Stop();
 	PauseTimer = 0; // RA2: the pause timer (+0x620) and its count (+0x62C) are reset here
 	PauseTimer.Stop(); // RA2: as above
-	Unknown_62C = 0; // RA2: as above
+	HoldCount = 0; // RA2: as above
 	IsGamePaused = false; // RA2: as above
 	MissionTimer = 0;
 	MissionTimer.Stop();
@@ -606,7 +606,7 @@ void Hold_Scenario(int seconds) // RA2: at 0x65C1F0
 		Scen->IsGamePaused = true;
 	}
 
-	if (Scen->Unknown_62C == 0) {
+	if (Scen->HoldCount == 0) {
 		Audio_Pause_All();
 
 		if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH) {
@@ -625,7 +625,7 @@ void Hold_Scenario(int seconds) // RA2: at 0x65C1F0
 			UnlockInputFrame = 0;
 		}
 	}
-	Scen->Unknown_62C++;
+	Scen->HoldCount++;
 }
 
 
@@ -635,11 +635,11 @@ void Hold_Scenario(int seconds) // RA2: at 0x65C1F0
 /// </summary>
 void Release_Scenario(void) // RA2: at 0x65C310
 {
-	if (Scen->Unknown_62C == 0) {
+	if (Scen->HoldCount == 0) {
 		return;
 	}
-	Scen->Unknown_62C--;
-	if (Scen->Unknown_62C != 0) {
+	Scen->HoldCount--;
+	if (Scen->HoldCount != 0) {
 		return;
 	}
 
