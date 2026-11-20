@@ -492,7 +492,7 @@
       },
       {
         "path": "rebuild/include/builtype.h",
-        "sha256": "936c7e4aea6a9d3a06b0f418e69d058d1189f870e5722aa989880374ba1beae7"
+        "sha256": "0fdad0aa4714c0665d59d9f976a82feb398a7fac2e87702a54e8790fa568565a"
       },
       {
         "path": "rebuild/include/bullet.h",
@@ -3674,7 +3674,8 @@
     "population-2782",
     "population-2956",
     "rebuild-strtable",
-    "rebuild-tab"
+    "rebuild-tab",
+    "rebuild-builtype"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3750,6 +3751,7 @@
     ["rebuild-buff", 8],
     ["rebuild-buffer", 4],
     ["rebuild-building", 254],
+    ["rebuild-builtype", 81],
     ["rebuild-bullettype", 32],
     ["rebuild-campaign", 24],
     ["rebuild-campscor", 35],
@@ -4826,6 +4828,7 @@
     "rebuild-buff": "0434ec1361751702332b397c1d14a9f6b497d2cc7c5743f6623bd49639719508",
     "rebuild-buffer": "df377f8392a175ffa7a1164fa166cb3974815004525399688cbd846ea4fe09fe",
     "rebuild-building": "14245b2e3e754290966214a6e5e0adaccc8941724d5282bd1d6bba0f1a7d9ef4",
+    "rebuild-builtype": "87ae511c9666c23d032fe74010f94f53decd6d8f1f5f7c6d95d7d3e77fbd2c40",
     "rebuild-bullettype": "19529c5aad79d6edcbf4ce03015f427fd34058654fef727bcf9f5a414ffc4ee3",
     "rebuild-campaign": "3f0d750ac8c2d8337c09dd549a62ffdd9d53ef98a030a0614f362dffdac0126b",
     "rebuild-campscor": "1b18de9bd176d4373c5fed186f3497fd782984ce36bee77b06f5673f920a8f97",
