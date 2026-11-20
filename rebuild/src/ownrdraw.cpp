@@ -10629,12 +10629,12 @@ namespace OwnerDraw { // RA2: as above
 
 void WinData::Set_Wide_Text(wchar_t const *text) // RA2: as above
 {
-    if (Text) { // RA2: as above
-        operator delete(Text); // RA2: as above
-        Text = 0; // RA2: as above
+    if (Text != NULL) { // RA2: as above
+        delete [] Text; // RA2: as above
+        Text = NULL; // RA2: as above
     }
-    if (text && *text) { // RA2: as above
-        Text = (wchar_t *)operator new(wcslen(text) * 2 + 2); // RA2: as above
+    if (text != NULL && *text != L'\0') { // RA2: as above
+        Text = new wchar_t[wcslen(text) + 1]; // RA2: as above
         wcscpy(Text, text); // RA2: as above
     }
 }
