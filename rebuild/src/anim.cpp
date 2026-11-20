@@ -1485,7 +1485,7 @@ static inline int _Flat_Distance(Coord b, Coord a)
 /// sequence once it arrives or runs out of anywhere to go.
 /// </summary>
 /// <remarks>Only call this routine once per animation per game logic loop.</remarks>
-#ifdef RA2_NON_MATCHING // not exact: 1697 bytes differ (adopted text)
+#ifdef RA2_NON_MATCHING // not exact: 886 bytes differ, in the one Move_Coord expansion (ra2-decomp's twin text with this unit's _Flat_Distance and _Direction). Exact, and the unit whole, with ra2-decomp's unit-local `_Move_Coord` (y before x, a named result instead of Coord's constructor) in place of inline.h's Move_Coord; that would be a fourth unit-local copy of a shared helper (structure budget 3), so it waits for a ruling
 void AnimClass::Flaming_Guy_AI(void)
 {
 	if (!IsFlamingGuyEnd) {
@@ -1493,11 +1493,7 @@ void AnimClass::Flaming_Guy_AI(void)
 	}
 
 	if (FlamingGuyCoords != COORD_NONE && !IsFlamingGuyEnd) {
-		Coord coord = PositionCoord;
-		coord.Z = 0;
-		Coord target = FlamingGuyCoords;
-		target.Z = 0;
-		if ((coord - target).Length() <= 18) { // RA2: the length of the offset between the two flat coordinates
+		if (_Flat_Distance(FlamingGuyCoords, PositionCoord) <= 18) { // RA2: the length of the offset between the two flat coordinates
 			if (!IsFalling) {
 				Coord nextcoord = Next_Flaming_Guy_Coord();
 				bool sink = (Map[FlamingGuyCoords].Land_Type() == LAND_WATER || Map[FlamingGuyCoords].Land_Type() == LAND_BEACH) && HeightAGL <= LEVEL_LEPTON_H; // RA2: beach sinks the victim as well
@@ -1522,7 +1518,7 @@ void AnimClass::Flaming_Guy_AI(void)
 			}
 		} else {
 			int z = PositionCoord.Z;
-			DirType direction = DirType().Direction(Center_Coord(), FlamingGuyCoords);
+			DirType direction = _Direction(this, FlamingGuyCoords);
 			Coord newcoord = Move_Coord(PositionCoord, direction, 18);
 			if (z <= Map.Get_Height_GL(newcoord) + 2 * LEVEL_LEPTON_H) {
 				newcoord.Z = Map.Get_Height_GL(newcoord);
