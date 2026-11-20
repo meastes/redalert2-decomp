@@ -1312,7 +1312,7 @@
       },
       {
         "path": "rebuild/include/map.h",
-        "sha256": "d77333282053a76d2835072b1705c632a5ff8f4bdff1afaaf8c3937059b26ba0"
+        "sha256": "c0722e03acd0622e606bc51d4cd8158e43344d44ffb664890a42e2faff3b30e6"
       },
       {
         "path": "rebuild/include/mapedit.h",
@@ -2128,7 +2128,7 @@
       },
       {
         "path": "rebuild/include/teamtype.h",
-        "sha256": "ddade1093f50df09d01b35efb638ff78f4464bebe30ea3beb40d3f1be040f8ee"
+        "sha256": "bbbc4d4fc51b2ff1336876cfae677adfb6b9724f536c0e52b9c8365242a81b05"
       },
       {
         "path": "rebuild/include/techno.h",
@@ -2436,7 +2436,7 @@
       },
       {
         "path": "rebuild/include/vqalib/vqaplayp.h",
-        "sha256": "54ee18913c549ff08b8f496e79b8fafdd29decbdcf5bc239ca6090702eb2b6e9"
+        "sha256": "b0da40bedf22d3b2a4b1d587ffbf69c01da547b482d4544502713fb722b6860c"
       },
       {
         "path": "rebuild/include/vqoption.h",
@@ -3869,7 +3869,7 @@
     ["rebuild-lzostraw", 4],
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 20],
-    ["rebuild-map", 297],
+    ["rebuild-map", 298],
     ["rebuild-mapgen", 264],
     ["rebuild-mapsel", 27],
     ["rebuild-matrix3d", 42],
@@ -4082,7 +4082,7 @@
     ["rebuild-vqalib-config", 1],
     ["rebuild-vqalib-drawer", 12],
     ["rebuild-vqalib-dstream", 2],
-    ["rebuild-vqalib-loader", 13],
+    ["rebuild-vqalib-loader", 23],
     ["rebuild-vqalib-task", 19],
     ["rebuild-vqalib-timer", 4],
     ["rebuild-vqalib-unvq", 5],
@@ -4935,7 +4935,7 @@
     "rebuild-lzostraw": "65f573540b348193af72e2c57442d0d0fea569d75e3aaa1d3171351d441a4e67",
     "rebuild-mainloop": "5d188f8200edb9c1f01e8061664fdfaac121e9434897e824dd88bb829edaf6e3",
     "rebuild-mainopt": "4393c6e6bd4eaf4e204d310100f0c33961da8a3b5743ffcedc4e01ae747e0c6b",
-    "rebuild-map": "659b076b115710a1f498cc5c39981fd0b111cd3862a67744caa59c9f77c71796",
+    "rebuild-map": "e5ab9862c55385313b9da3cc2cdb90425d805446cec7847694d69f3902d9200a",
     "rebuild-mapgen": "5757828a1a12da7acf473b3b1649fab9bd2f8487cad8b513e656dca5710bd746",
     "rebuild-mapsel": "56219a0224d52ff1f5ace50d59fdff4eacc20ee22825a63b4411abbf346172bc",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
@@ -5066,7 +5066,7 @@
     "rebuild-target": "96e32e934b2890956b3d752045a48c7e1094022b916d63a63797563707790c5c",
     "rebuild-taskforc": "30c634c817a740fe103c0dcab50a535e81fe0ea1ac48c7f43ad2072789436118",
     "rebuild-team": "5034286d27fa520f746c44514afa881ba529d1009aa1867d13c51ec9cca8daaf",
-    "rebuild-teamtype": "6af56db679d9f20aa9a8fc30896c9dc745613e44b5aaf79678352233d2fec112",
+    "rebuild-teamtype": "521f7a01102ad46481801b08d5e8e8961c0835de36193b672ec14bcf341ea5d4",
     "rebuild-techno": "451c660e04bb8f1555cbb9e3cde38ece99682021a39070a11590343ac7425408",
     "rebuild-techtype": "da70b491004562271f5604ea093051bf206e15d70909f988874b9fb93e0831ac",
     "rebuild-teleport": "1bcb1b450aef5da008a763477f64f62eb6bbceffb1b9939ede93c0141ffc2e1a",
@@ -5112,8 +5112,8 @@
     "rebuild-vqalib-config": "9e3840b3812e0a34ee8f0ea1289ba35ed8e3347a205dd496ca85e001b89a040e",
     "rebuild-vqalib-drawer": "515c2cd6f19500bea475c6154f4668ce395b83518ceb8fda410c051095ea569b",
     "rebuild-vqalib-dstream": "ab8aaf0fa8072b06d54afe5a6231a1d40f64d98691b96fb55b7d6c9c64300fb1",
-    "rebuild-vqalib-loader": "7654ce31c6c53baf3e16e199f67229a9e06c578a7efd3f400825b8d040e0f953",
-    "rebuild-vqalib-task": "43f54814b1ade2b3f99259d0026483419da869190e94996145b047d521c66599",
+    "rebuild-vqalib-loader": "d4b1b6521e48369a54f9061e49fac3e028e3fa302fd9edd41ec6b0a3d017da0e",
+    "rebuild-vqalib-task": "09cdf23fbaa232ca07945bcfa402e5ea5fe05253b138de8d3441e4ec85de5d82",
     "rebuild-vqalib-timer": "9764c922ef4f6074a27ffe21f67b56b26daf91cddc821cb9047e5f6a8c257651",
     "rebuild-vqalib-unvq": "db4c0fef68b3357501504d1c269cc228e6763c097e067806db531053b16d1fd8",
     "rebuild-vqalib-unvqtran": "91bc9f22f88b85aeea41067ff6cdbb370ff7615f37d3e6b790755c52bf475cc2",
