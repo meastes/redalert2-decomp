@@ -105,3 +105,8 @@ The YR lanes after them, Y13 to Y16, and lane P1 did the rest shown below.
   cursors, 66 read). fixups.json gives both the original's size. Checked: ctest `yr-native-deployers` (GGI, GI, DESO
   deploy and undeploy, SCHP deploys, the mission's 10 GGIs deploy; fails on the old build). Needs a user check on the
   Duo: the first Allied mission's GGIs deploy and fight.
+- Pass (user, Duo, 2026-11-19, reported to the owner): Yuri's Revenge Guardian GIs deploy and undeploy (lane N13's fix
+  confirmed); the bottom toolbar's (the command bar's) buttons all work.
+- Requests (user, Duo, 2026-11-19), lane N18: in Yuri's Revenge (1) the main menu's buttons do not slide out when
+  Enhancements is chosen, (2) the Enhancements page lacks most of Red Alert 2's rows, (3) the Internet button should be
+  disabled as in Red Alert 2.
