@@ -1496,6 +1496,7 @@ symbol,address,evidence
 ?DrawVeterancyPips@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,0x006D5440,slot +3ec of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot250@TechnoClass@@UAEXABUPoint2D@@ABVRect@@@Z
 ?Draw_Action_Line@FootClass@@UBEX_NH@Z,0x004CA8B0,slot +3d0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot243@FootClass@@UAEX_NH@Z
 ?Draw_Action_Line@TechnoClass@@UBEX_NH@Z,0x00453BE0,slot +3d0 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453be0@@QAEXII@Z
+?Draw_All@AlphaShapeClass@@SIXABV?$TRect@H@@@Z,0x0041F5E0,main src/recovered/alphashp.cpp:343 (AlphaShapeClass::Draw_All 0x41F5E0 never matched; Tactical::Draw_Shroud 0x6A7820 calls it with the area in ECX)
 ?Draw_All@GadgetClass@@UAEX_N@Z,0x004CF260,slot +2c of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Draw_All@GadgetClass@@UAEX_N@Z
 ?Draw_Current@CCToolTip@@UAEX_N@Z,0x0046E230,slot +10 of ??_7CCToolTip@@6B@ at 007af518; main row ?Refresh@CCToolTip@@UAEX_N@Z
 ?Draw_Dashed_Line@XSurface@@UAEHABVPoint2D@@0IQA_NH@Z,0x00773C30,slot +4c of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_Dashed_Line@XSurface@@UAEHABUPoint2D@@0HPB_NH@Z
@@ -2538,6 +2539,7 @@ symbol,address,evidence
 ?Read_INI@DisplayClass@@UAEXABVCCINIClass@@@Z,0x0049CFD0,slot +80 of ??_7RadarClass@@6B@ at 007a871c; main row ?Read_INI_0049CFD0@DisplayClass@@QAEXAAVCCINIClass@@@Z
 ?Read_INI@ObjectTypeClass@@UAE_NABVCCINIClass@@@Z,0x005D7810,slot +68 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Read_INI@ObjectTypeClass@@UAE_NAAVCCINIClass@@@Z
 ?Read_INI@TechnoTypeClass@@UAE_NABVCCINIClass@@@Z,0x006DAF60,slot +64 of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Read_INI@TechnoTypeClass@@UAE_NAAVCCINIClass@@@Z
+?Read_Text_File@@YIHXZ,0x006F9790,main src/recovered/uicmnds2.cpp Read_Text_File_006f9790 (StringTable::LoadFile 0x6F8E30 calls it; no independent bound yet)
 ?Ready_To_Commence@MissionClass@@UAE_NXZ,0x004CDDE0,slot +1ec of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4cdde0@@QAEEXZ
 ?Rearm_Delay@TechnoClass@@UBEHH@Z,0x006C9C00,slot +2f0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot187@TechnoClass@@UAEHH@Z
 ?ReceiveGunner@FootClass@@UAEXPAV1@@Z,0x004CD060,slot +464 of ??_7InfantryClass@@6BIPersistStream@@@ at 007a353c; main row ?get@Leaf_4cd060@@QAEXI@Z
