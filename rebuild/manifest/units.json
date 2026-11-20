@@ -157068,7 +157068,7 @@
     "entry": "005e4780",
     "body": 2468,
     "padding": 12,
-    "symbol": "?unknown_5e4780@OwnerDraw@@YGHPAUHWND__@@J@Z",
+    "symbol": "?Enable_Animated_Control@OwnerDraw@@YGHPAUHWND__@@J@Z",
     "main_symbol": "?unknown_5e4780@OwnerDraw@@YGHPAUHWND__@@J@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157612,7 +157612,7 @@
     "entry": "005ead20",
     "body": 7636,
     "padding": 12,
-    "symbol": "?unknown_combo_drop_proc_5ead20@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "symbol": "?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_combo_drop_proc_5ead20@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157774,7 +157774,7 @@
     "entry": "005f9fb0",
     "body": 4152,
     "padding": 8,
-    "symbol": "?unknown_scroll_bar_proc_5f9fb0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "symbol": "?Scroll_Bar_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_scroll_bar_proc_5f9fb0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157782,7 +157782,7 @@
     "entry": "005faff0",
     "body": 638,
     "padding": 2,
-    "symbol": "?unknown_progress_proc_5faff0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "symbol": "?Progress_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_progress_proc_5faff0@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157806,7 +157806,7 @@
     "entry": "005fc330",
     "body": 716,
     "padding": 4,
-    "symbol": "?unknown_hotkey_proc_5fc330@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "symbol": "?Hotkey_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_symbol": "?unknown_hotkey_proc_5fc330@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157814,7 +157814,7 @@
     "entry": "005fc600",
     "body": 535,
     "padding": 9,
-    "symbol": "?Get_Keyboard_Key_String@OwnerDraw@@YIXGPAG@Z",
+    "symbol": "?Hotkey_Text@OwnerDraw@@YIXGPAG@Z",
     "main_symbol": "?GetKeyboardKeyString@OwnerDraw@@YIXGPAG@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157822,7 +157822,7 @@
     "entry": "005fc820",
     "body": 118,
     "padding": 10,
-    "symbol": "?unknown_5fc820@OwnerDraw@@YAXXZ",
+    "symbol": "?Init_Color_Masks@OwnerDraw@@YIXXZ",
     "main_symbol": "?unknown_5fc820@OwnerDraw@@YAXXZ",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157838,7 +157838,7 @@
     "entry": "005fd290",
     "body": 1397,
     "padding": 11,
-    "symbol": "?unknown_draw_edge_glow_5fd290@OwnerDraw@@YI_NPAVSurface@@ABUPoint2D@@1HH@Z",
+    "symbol": "?Draw_Edge_Glow@OwnerDraw@@YI_NPAVSurface@@ABVPoint2D@@1HH@Z",
     "main_symbol": "?unknown_draw_edge_glow_5fd290@OwnerDraw@@YI_NPAVSurface@@ABUPoint2D@@1HH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157846,7 +157846,7 @@
     "entry": "005fd810",
     "body": 336,
     "padding": 0,
-    "symbol": "?unknown_draw_edge_glows_5fd810@OwnerDraw@@YIXPAVSurface@@ABVRect@@HHHHHH@Z",
+    "symbol": "?Draw_Edge_Glows@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HHHHHH@Z",
     "main_symbol": "?unknown_draw_edge_glows_5fd810@OwnerDraw@@YIXPAVSurface@@ABVRect@@HHHHHH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157854,7 +157854,7 @@
     "entry": "005fd960",
     "body": 223,
     "padding": 1,
-    "symbol": "?unknown_draw_arrow_5fd960@OwnerDraw@@YIXPAVSurface@@ABVRect@@HH_N@Z",
+    "symbol": "?Draw_Arrow@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HH_N@Z",
     "main_symbol": "?unknown_draw_arrow_5fd960@OwnerDraw@@YIXPAVSurface@@ABVRect@@HH_N@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157862,7 +157862,7 @@
     "entry": "005fda40",
     "body": 87,
     "padding": 9,
-    "symbol": "?unknown_5fda40@OwnerDraw@@YIHK@Z",
+    "symbol": "?Color_To_Pixel@OwnerDraw@@YIHK@Z",
     "main_symbol": "?unknown_5fda40@OwnerDraw@@YIHK@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157870,7 +157870,7 @@
     "entry": "005fdaa0",
     "body": 121,
     "padding": 7,
-    "symbol": "?unknown_5fdaa0@OwnerDraw@@YIKG@Z",
+    "symbol": "?Pixel_To_Color@OwnerDraw@@YIKG@Z",
     "main_symbol": "?unknown_5fdaa0@OwnerDraw@@YIKG@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157886,7 +157886,7 @@
     "entry": "005fdcb0",
     "body": 646,
     "padding": 10,
-    "symbol": "?unknown_draw_button_frame_5fdcb0@OwnerDraw@@YIXPAVSurface@@ABVRect@@H@Z",
+    "symbol": "?Draw_Button_Frame@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@H@Z",
     "main_symbol": "?unknown_draw_button_frame_5fdcb0@OwnerDraw@@YIXPAVSurface@@ABVRect@@H@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157894,7 +157894,7 @@
     "entry": "005fdf40",
     "body": 223,
     "padding": 1,
-    "symbol": "?unknown_draw_text_5fdf40@OwnerDraw@@YIHPAVSurface@@PBGPAURECT@@PAVBitFontClass@@KH@Z",
+    "symbol": "?Draw_Text_In_Rect@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KH@Z",
     "main_symbol": "?unknown_draw_text_5fdf40@OwnerDraw@@YIHPAVSurface@@PBGPAURECT@@PAVBitFontClass@@KH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157910,7 +157910,7 @@
     "entry": "005fe130",
     "body": 126,
     "padding": 2,
-    "symbol": "?unknown_5fe130@OwnerDraw@@YIMH@Z",
+    "symbol": "?Glow_Factor@OwnerDraw@@YIMH@Z",
     "main_symbol": "?unknown_5fe130@OwnerDraw@@YIMH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157942,7 +157942,7 @@
     "entry": "005fe7c0",
     "body": 489,
     "padding": 7,
-    "symbol": "?unknown_5fe7c0@OwnerDraw@@YIXABVRect@@PAVSurface@@HH@Z",
+    "symbol": "?Draw_Progress_Fill@OwnerDraw@@YIXABV?$TRect@H@@PAVSurface@@HH@Z",
     "main_symbol": "?unknown_5fe7c0@OwnerDraw@@YIXABVRect@@PAVSurface@@HH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157966,7 +157966,7 @@
     "entry": "005fed10",
     "body": 341,
     "padding": 11,
-    "symbol": "?unknown_draw_bits_5fed10@OwnerDraw@@YIXPBVRect@@PAVSurface@@@Z",
+    "symbol": "?Draw_Bits@OwnerDraw@@YIXPBV?$TRect@H@@PAVSurface@@@Z",
     "main_symbol": "?unknown_draw_bits_5fed10@OwnerDraw@@YIXPBVRect@@PAVSurface@@@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -157998,7 +157998,7 @@
     "entry": "005ff430",
     "body": 365,
     "padding": 3,
-    "symbol": "?unknown_add_window_5ff430@OwnerDraw@@YGHPAUHWND__@@PAVUnknownWindowList@1@@Z",
+    "symbol": "?Add_Window@OwnerDraw@@YGHPAUHWND__@@PAVWindowList@1@@Z",
     "main_symbol": "?unknown_add_window_5ff430@OwnerDraw@@YGHPAUHWND__@@PAVUnknownWindowList@1@@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158006,7 +158006,7 @@
     "entry": "005ff5a0",
     "body": 42,
     "padding": 6,
-    "symbol": "?unknown_5ff5a0@OwnerDraw@@YAHXZ",
+    "symbol": "?Release_Mouse_For_Dialog@OwnerDraw@@YIHXZ",
     "main_symbol": "?unknown_5ff5a0@OwnerDraw@@YAHXZ",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158014,7 +158014,7 @@
     "entry": "005ff5d0",
     "body": 55,
     "padding": 9,
-    "symbol": "?unknown_5ff5d0@OwnerDraw@@YAHXZ",
+    "symbol": "?Capture_Mouse_After_Dialog@OwnerDraw@@YIHXZ",
     "main_symbol": "?unknown_5ff5d0@OwnerDraw@@YAHXZ",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158142,7 +158142,7 @@
     "entry": "00600560",
     "body": 87,
     "padding": 9,
-    "symbol": "?Set_Text_600560@WinData@OwnerDraw@@QAEXPBD@Z",
+    "symbol": "?Set_Text@WinData@OwnerDraw@@QAEXPBD@Z",
     "main_symbol": "?Set_Text_600560@WinData@OwnerDraw@@QAEXPBD@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -158334,7 +158334,7 @@
     "entry": "00601260",
     "body": 427,
     "padding": 5,
-    "symbol": "?unknown_control_test_601260@OwnerDraw@@YI_NPAUHWND__@@@Z",
+    "symbol": "?Control_Test@OwnerDraw@@YI_NPAUHWND__@@@Z",
     "main_symbol": "?unknown_control_test_601260@OwnerDraw@@YI_NPAUHWND__@@@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
