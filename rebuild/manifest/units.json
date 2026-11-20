@@ -133979,14 +133979,7 @@
    "?Mouse_Leave@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681650",
    "?ButtonHelpBuffer@@3PAGA": "00ab9274"
   },
-  "partial_ok": true,
-  "count_sensitive": {
-   "006809f0": {
-    "windows": "old palette.h (rebuild-trial 0311c0849) with plain probe declarations after Generate_Palette: +0 +1 exact, +2..+6 +8 +10 +12 off, +16 exact; rules r2178 palette.h: +0..+6 +8 +10 +12 off, +16 exact",
-    "header": "palette.h (rules r2178: SchemeLibrary_Add/SchemeLibrary_Free and the HSVClass forward declaration moved from rules.cpp)",
-    "note": "c2land probe 2026-11-19 (owner rule, DECISIONS third part): (a) displacing content is rules.cpp's own scheme-library prototypes moved to their header; (b)(i) sidebar.cpp uses neither function nor HSVClass; (ii) windows above on both header states; (c) the unchanged text is exact on the old header. Third count-sensitive parking of this row (R20 DoType, chunk 21 queue.h)."
-   }
-  }
+  "partial_ok": true
  },
  "event": {
   "core": [
@@ -147588,7 +147581,7 @@
     "entry": "0068db40",
     "body": 61,
     "padding": 3,
-    "symbol": "_$E341",
+    "symbol": "_$E352",
     "main_symbol": "_$E43",
     "main_source": "src/recovered/startup.cpp"
    },
@@ -147596,7 +147589,7 @@
     "entry": "0068db80",
     "body": 59,
     "padding": 5,
-    "symbol": "_$E339",
+    "symbol": "_$E350",
     "main_symbol": "_$E41",
     "main_source": "src/recovered/startup.cpp"
    },
@@ -147700,7 +147693,7 @@
     "entry": "00691450",
     "body": 136,
     "padding": 8,
-    "symbol": "?CreateInstance@IUnknownPtr@@QAEJABUGUID@@PAUIUnknown@@K@Z",
+    "symbol": "?CreateInstance@?$_com_ptr_t@V?$_com_IIID@UIUnknown@@$1?_GUID_00000000_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@QAEJABU_GUID@@PAUIUnknown@@K@Z",
     "main_symbol": "?CreateInstance@IUnknownPtr@@QAEJABUGUID@@PAUIUnknown@@K@Z",
     "main_source": "src/recovered/startup.cpp"
    },
@@ -151260,7 +151253,7 @@
     "entry": "006983e0",
     "body": 13,
     "padding": 3,
-    "symbol": "??1IUnknownPtr@@QAE@XZ",
+    "symbol": "?_Release@?$_com_ptr_t@V?$_com_IIID@UIUnknown@@$1?_GUID_00000000_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@AAEXXZ",
     "main_symbol": "??1IUnknownPtr@@QAE@XZ",
     "main_source": "src/recovered/classes/IUnknownPtr/Destructor.cpp"
    },
@@ -151373,7 +151366,29 @@
    "?ID@?$VectorClass@K@@UAEHABK@Z": "00698510",
    "?ID@?$VectorClass@K@@UAEHPBK@Z": "00698550",
    "_IID_IUnknown": "007afce0",
-   "_$E339": "0068db80"
+   "_$E350": "0068db80",
+   "?AppMutex@@3PAXA": "00abd47c",
+   "?AutoPlayMutex@@3PAXA": "00abd480",
+   "?dwRegisterTiberianSun@@3KA": "00abd484",
+   "?VideoBackBufferAllowed@@3_NA": "007f4cc4",
+   "?EndGameGraphicsPalette@@3PAXA": "00a41670",
+   "?CameoDrawer@@3PAVConvertClass@@A": "008323b0",
+   "?PreviewSurface@@3PAVSurface@@A": "00839968",
+   "?Scores01Mix@@3PAVMixFileClass@@A": "008374d8",
+   "?Sounds01Mix@@3PAVMixFileClass@@A": "008374fc",
+   "?LanguageMix@@3PAVMixFileClass@@A": "008374bc",
+   "?UnkBuffer@@3PAVBuffer@@A": "00a35e20",
+   "$T131522": "007ab990",
+   "__controlfp": "00785049",
+   "_set_control_word": "0077f0f4",
+   "_RegisterTheseDLLs": "007ab988",
+   "?Keys@@3QBDB": "0079aa70",
+   "??_C@_0NK@BKGB@Unable?5to?5initialize?5?8ra2?4csf?8?0?5@": "007f4ea8",
+   "?Mono_Window_Init@@YIXPAUHINSTANCE__@@PAUHWND__@@_N@Z": "0059d780",
+   "?Init_Direct3D@@YAJXZ": "004b1340",
+   "?Is_Bit2_Clear@WOLOptionsClass@@QAE_NXZ": "004ff2d0",
+   "?NoExceptionHandler@@3_NA": "00a4168c",
+   "?Mono_Window_Shutdown@@YIXXZ": "0059d900"
   },
   "partial_ok": true,
   "parked_rows": [
@@ -158634,7 +158649,14 @@
    "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A": "00a73400",
    "_$E163": "005dea60"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "count_sensitive": {
+   "005e5150": {
+    "windows": "plain probe declarations at the end of data.h on lane B3's headers: +0..+5 both off; +6 +8 Trackbar_Proc exact, Slide_Dialog off; +12 both exact; +16 Slide_Dialog exact, Trackbar_Proc off. On the old headers (rebuild-trial 508acfa81) both exact; any one of the seven headers below gaining its declaration alone flips Trackbar_Proc",
+    "header": "_mixfile.h (LanguageMix), data.h (LanguageResources), globals.h (Init_Direct3D), misc.h (set_control_word), init.h (Get_Performance_Profile), stringtable.h (Message_Box_Wide), txtlabel2.h (Free_All_Art), ownrdraw.h (OwnerDraw::Shutdown): lane B3, the declarations RA2's WinMain and Prog_End need",
+    "note": "lane B3 2026-11-20 under the owner rule (evidenced content is never held back for a count-sensitive row; precedents sidebar 006809f0, queue 0062a360): (b)(i) neither function uses the new declarations; (ii) windows above; (c) the unchanged text is exact on the old headers"
+   }
+  }
  },
  "mpobserver": {
   "core": [
