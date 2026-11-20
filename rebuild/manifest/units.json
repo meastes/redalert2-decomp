@@ -13704,7 +13704,7 @@
     "entry": "006386b0",
     "body": 3,
     "padding": 13,
-    "symbol": "?Get_Date_Time@FileClass@@UAEKXZ",
+    "symbol": "?Get_Date_Time@FileClass@@UAEIXZ",
     "main_symbol": "?Get_Date_Time@FileClass@@UAEKXZ",
     "main_source": "src/recovered/rawfile.cpp"
    },
@@ -13712,7 +13712,7 @@
     "entry": "006386c0",
     "body": 5,
     "padding": 11,
-    "symbol": "?Set_Date_Time@FileClass@@UAE_NK@Z",
+    "symbol": "?Set_Date_Time@FileClass@@UAE_NI@Z",
     "main_symbol": "?Set_Date_Time@FileClass@@UAE_NK@Z",
     "main_source": "src/recovered/rawfile.cpp"
    },
@@ -13741,7 +13741,9 @@
    "?Close@RAMFileClass@@UAEXXZ": "00638600",
    "?Get_Date_Time@RAMFileClass@@UAEIXZ": "00638630",
    "?Set_Date_Time@RAMFileClass@@UAE_NI@Z": "00638640",
-   "?Error@RAMFileClass@@UAEXHHPBD@Z": "00638650"
+   "?Error@RAMFileClass@@UAEXHHPBD@Z": "00638650",
+   "?Get_Date_Time@FileClass@@UAEIXZ": "006386b0",
+   "?Set_Date_Time@FileClass@@UAE_NI@Z": "006386c0"
   },
   "partial_ok": true
  },
@@ -26836,7 +26838,7 @@
     "entry": "00411270",
     "body": 5,
     "padding": 11,
-    "symbol": "?Can_Lock@Surface@@UAE_NHH@Z",
+    "symbol": "?Can_Lock@Surface@@UBE_NHH@Z",
     "main_symbol": "?Can_Lock@Surface@@UAE_NHH@Z",
     "main_source": "src/recovered/classes/Surface/Can_Lock.cpp"
    },
@@ -26844,7 +26846,7 @@
     "entry": "00411280",
     "body": 5,
     "padding": 11,
-    "symbol": "?Unknown_Slot26@Surface@@UAE_NUPoint2D@@@Z",
+    "symbol": "?entry_64@Surface@@UBE_NVPoint2D@@@Z",
     "main_symbol": "?Unknown_Slot26@Surface@@UAE_NUPoint2D@@@Z",
     "main_source": "src/recovered/classes/Surface/Unknown_Slot26.cpp"
    },
@@ -26860,7 +26862,7 @@
     "entry": "004112c0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Get_Width@Surface@@UAEHXZ",
+    "symbol": "?Get_Width@Surface@@UBEHXZ",
     "main_symbol": "?Get_Width@Surface@@UAEHXZ",
     "main_source": "src/recovered/classes/Surface/Get_Width.cpp"
    },
@@ -26868,7 +26870,7 @@
     "entry": "004112d0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Get_Height@Surface@@UAEHXZ",
+    "symbol": "?Get_Height@Surface@@UBEHXZ",
     "main_symbol": "?Get_Height@Surface@@UAEHXZ",
     "main_source": "src/recovered/classes/Surface/Get_Height.cpp"
    },
@@ -26900,7 +26902,7 @@
     "entry": "00411310",
     "body": 3,
     "padding": 13,
-    "symbol": "?Is_Direct_Draw@XSurface@@UAE_NXZ",
+    "symbol": "?Is_Direct_Draw@XSurface@@UBE_NXZ",
     "main_symbol": "?Is_Direct_Draw@XSurface@@UAE_NXZ",
     "main_source": "src/recovered/classes/XSurface/Is_Direct_Draw.cpp"
    },
@@ -26916,7 +26918,7 @@
     "entry": "00411340",
     "body": 3,
     "padding": 13,
-    "symbol": "?Is_Direct_Draw@Surface@@UAE_NXZ",
+    "symbol": "?Is_Direct_Draw@Surface@@UBE_NXZ",
     "main_symbol": "?Is_Direct_Draw@Surface@@UAE_NXZ",
     "main_source": "src/recovered/classes/Surface/Is_Direct_Draw.cpp"
    },
@@ -26940,7 +26942,7 @@
     "entry": "004113b0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Bytes_Per_Pixel@BSurface@@UAEHXZ",
+    "symbol": "?Bytes_Per_Pixel@BSurface@@UBEHXZ",
     "main_symbol": "?Bytes_Per_Pixel@BSurface@@UAEHXZ",
     "main_source": "src/recovered/classes/BSurface/Bytes_Per_Pixel.cpp"
    },
@@ -26962,7 +26964,20 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00839d50"
+   "_RECT_NONE": "00839d50",
+   "?Lock@BSurface@@UBEPAXVPoint2D@@@Z": "00411370",
+   "?Unlock@XSurface@@UBE_NXZ": "004112f0",
+   "?Can_Lock@Surface@@UBE_NHH@Z": "00411270",
+   "?entry_64@Surface@@UBE_NVPoint2D@@@Z": "00411280",
+   "?Is_Locked@XSurface@@UBE_NXZ": "00411300",
+   "?Bytes_Per_Pixel@BSurface@@UBEHXZ": "004113b0",
+   "?Stride@BSurface@@UBEHXZ": "004113c0",
+   "?Get_Rect@Surface@@UBE?AV?$TRect@H@@XZ": "00411290",
+   "?Get_Width@Surface@@UBEHXZ": "004112c0",
+   "?Get_Height@Surface@@UBEHXZ": "004112d0",
+   "?Is_Direct_Draw@XSurface@@UBE_NXZ": "00411310",
+   "?Lock@XSurface@@UBEPAXVPoint2D@@@Z": "004112e0",
+   "?Is_Direct_Draw@Surface@@UBE_NXZ": "00411340"
   }
  },
  "empulse": {
@@ -43420,7 +43435,7 @@
     "entry": "00688c00",
     "body": 6,
     "padding": 10,
-    "symbol": "?Size_Of@SmudgeTypeClass@@UBEHXZ",
+    "symbol": "?Fetch_Object_Size@SmudgeTypeClass@@UBEHXZ",
     "main_symbol": "?Size_Of@SmudgeTypeClass@@UBEHXZ",
     "main_source": "src/recovered/classes/SmudgeTypeClass/Size_Of.cpp"
    },
@@ -43465,7 +43480,9 @@
    "?Create_And_Place@SmudgeTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "00688030",
    "?Create_One_Of@SmudgeTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": "006880a0",
    "?Draw_It@SmudgeTypeClass@@UBEXABVPoint2D@@ABV?$TRect@H@@HHABVCell@@@Z": "006880d0",
-   "?Fetch_RTTI@SmudgeTypeClass@@UBE?AW4RTTIType@@XZ": "00688bf0"
+   "?Fetch_RTTI@SmudgeTypeClass@@UBE?AW4RTTIType@@XZ": "00688bf0",
+   "?Fetch_Object_Size@SmudgeTypeClass@@UBEHXZ": "00688c00",
+   "?Fetch_Heap_ID@SmudgeTypeClass@@UBEHXZ": "00688c10"
   }
  },
  "audfile": {
@@ -96577,7 +96594,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "00498760",
    "0049ee00"
@@ -96787,7 +96804,7 @@
     "entry": "00499060",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E73",
+    "symbol": "_$E277",
     "main_symbol": "_$E73",
     "main_source": "src/recovered/display.cpp"
    },
@@ -96803,7 +96820,7 @@
     "entry": "004991c0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E75",
+    "symbol": "_$E279",
     "main_symbol": "_$E75",
     "main_source": "src/recovered/display.cpp"
    },
@@ -97307,7 +97324,7 @@
     "entry": "0049ed00",
     "body": 3,
     "padding": 13,
-    "symbol": "?get@Leaf_49ed00@@QAEXI@Z",
+    "symbol": "?Draw_It@GScreenClass@@UAEX_N@Z",
     "main_symbol": "?get@Leaf_49ed00@@QAEXI@Z",
     "main_source": "src/recovered/display.cpp"
    },
@@ -97315,7 +97332,7 @@
     "entry": "0049ed10",
     "body": 3,
     "padding": 13,
-    "symbol": "?Is_Scrolling@MapClass@@UAE_NXZ",
+    "symbol": "?Is_Scrolling@MapClass@@UBE_NXZ",
     "main_symbol": "?Is_Scrolling@MapClass@@UAE_NXZ",
     "main_source": "src/recovered/display.cpp"
    },
@@ -97403,7 +97420,48 @@
    "_RECT_NONE": "00852600",
    "?Action@TacticalClass@DisplayClass@@MAEHIAAW4KeyNumType@@@Z": "0049ae70",
    "_$S266": "008525f2",
-   "_$S272": "008525f1"
+   "_$S272": "008525f1",
+   "_$E274": "004989a0",
+   "_$E280": "00498a30",
+   "_$S275": "008525f2",
+   "_$S281": "008525f1",
+   "_$E286": "00499060",
+   "_$E288": "004991c0",
+   "_?$S285@?7??Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z@4EA": "00852838",
+   "_?$S287@?7??Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z@4EA": "008525f0",
+   "_$E294": "00499060",
+   "_$E296": "004991c0",
+   "_?$S293@?7??Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z@4EA": "00852838",
+   "_?$S295@?7??Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z@4EA": "008525f0",
+   "?UnusedState@DisplayClass@@0HA": 8726064,
+   "?Draw_It@GScreenClass@@UAEX_N@Z": "0049ed00",
+   "?Is_Scrolling@MapClass@@UBE_NXZ": "0049ed10",
+   "_$E277": "00499060",
+   "_$E279": "004991c0",
+   "_?$S276@?7??Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z@4EA": "00852838",
+   "_?$S278@?7??Set_Copy_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z@4EA": "008525f0",
+   "?Get_ID@GadgetClass@@UBEIXZ": "0049ecd0",
+   "?One_Time@DisplayClass@@UAEXXZ": "00498b70",
+   "?Init_Clear@DisplayClass@@UAEXXZ": "00498be0",
+   "?Init_IO@DisplayClass@@UAEXXZ": "00498c50",
+   "?AI@DisplayClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": "00499a20",
+   "?Load@DisplayClass@@UAEJPAUIStream@@@Z": "0049e810",
+   "?Save@DisplayClass@@UAEJPAUIStream@@@Z": "0049e840",
+   "?Read_INI@DisplayClass@@UAEXABVCCINIClass@@@Z": "0049cfd0",
+   "?Help_Text@DisplayClass@@UAEPBDH@Z": "0049e610",
+   "?Reposition_Sidebar@DisplayClass@@UAEXXZ": "0049e7d0",
+   "?Abort_Drag_Select@DisplayClass@@UAEXXZ": "0049ebf0",
+   "?Map_Cell@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z": "00499bb0",
+   "?RevealFogShroud@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@_N@Z": "00499fc0",
+   "?Fog_Map_Cell@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z": "0049a0f0",
+   "?Shadow_Map_Cell@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z": "0049a370",
+   "?Scroll_Map@DisplayClass@@UAE_NW4FacingType@@AAH_N@Z": "00499b60",
+   "?Set_View_Dimensions@DisplayClass@@UAEXABV?$TRect@H@@@Z": "00498c80",
+   "?Mouse_Right_Press@DisplayClass@@MAEXABVPoint2D@@@Z": "0049af80",
+   "?Mouse_Left_Press@DisplayClass@@MAEXABVPoint2D@@@Z": "0049c490",
+   "?Mouse_Left_Held@DisplayClass@@MAEXABVPoint2D@@@Z": "0049c500",
+   "?Mouse_Left_Release@DisplayClass@@MAEXABVCoord@@ABVCell@@PAVObjectClass@@W4ActionType@@_N@Z": "0049bb20",
+   "?Mouse_Right_Release@DisplayClass@@MAEXABVPoint2D@@@Z": "0049af90"
   },
   "partial_ok": true,
   "held_reason": "worker",
@@ -132238,7 +132296,10 @@
    "_$E302": "006fdfb0",
    "_?$S301@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
    "_?$S303@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578",
-   "?IsUnderEMP@UnitClass@@UBE_NXZ": "0070a240"
+   "?IsUnderEMP@UnitClass@@UBE_NXZ": "0070a240",
+   "_$E300": "006fdfb0",
+   "_?$S299@?BO@??Goto_Clear_Spot@UnitClass@@QAE_NXZ@4EA": "00ad04b8",
+   "_?$S301@?1??Draw_It@UnitClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z@4EA": "00ad0578"
   },
   "partial_ok": true,
   "holder": "codex1",
