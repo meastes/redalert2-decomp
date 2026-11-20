@@ -113185,21 +113185,7 @@
    }
   ],
   "references": {},
-  "partial_ok": true,
-  "parked_rows": [
-   {
-    "entry": "00777c90",
-    "symbol": "?Select_Frame@@YIJPAU_VQAHandleP@@@Z",
-    "body": 921,
-    "best_differing": 763,
-    "note": "Guarded non-exact draft; no credit; original bytes remain",
-    "class": "c",
-    "text_source": "seed/layout only",
-    "draft": "build/class-work/codex2/drawer-frame-link-probes/last_link_from_frame.cpp",
-    "result": "build/class-work/codex2/drawer-frame-link-probes/last_link_from_frame.json",
-    "guard": "#if 0"
-   }
-  ]
+  "partial_ok": true
  },
  "vqalib_unvq": {
   "symbol_overrides": {},
