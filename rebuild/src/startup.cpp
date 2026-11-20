@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright 2025 Electronic Arts Inc.
  * Copyright 2026 OpenTS contributors
+ * Copyright 2026 ra2-decomp contributors
  *
  * Contains material derived from Electronic Arts source code.
  * Modified by OpenTS contributors, 2026.
@@ -58,12 +59,14 @@
 #include "app.h"
 #include "assert.h"
 #include "blight.h"
+#include "bomb.h"
 #include "brain.h"
 #include "building.h"
 #include "builtype.h"
 #include "bullet.h"
 #include "bullettype.h"
 #include "campaign.h"
+#include "capmgr.h"
 #include "cd.h"
 #include "cdcntrl.h"
 #include "cell.h"
@@ -107,22 +110,27 @@
 #include "overlay.h"
 #include "overtype.h"
 #include "ovrlight.h"
+#include "parasite.h"
 #include "particle.h"
 #include "partsys.h"
 #include "playcd.h"
 #include "psystype.h"
 #include "ptype.h"
+#include "radsite.h"
+#include "rocket.h"
 #include "rules.h"
 #include "scenario.h"
 #include "scheme.h"
 #include "script.h"
 #include "session.h"
 #include "shapeset.h"
+#include "ship.h"
 #include "side.h"
 #include "sidebar.h"
 #include "smudge.h"
 #include "smudtype.h"
 #include "sun.h"
+#include "spawnmanager.h"
 #include "super.h"
 #include "suprtype.h"
 #include "surface.h"
@@ -133,6 +141,7 @@
 #include "taskforc.h"
 #include "team.h"
 #include "teamtype.h"
+#include "temporal.h"
 #include "teleport.h"
 #include "terrain.h"
 #include "terrtype.h"
@@ -1486,3 +1495,81 @@ void Emergency_Exit(void)
 }
 
 
+/*
+**	The class factories, one for each class registered with OLE, in the order of registration
+**	(ra2-decomp's startup.cpp instantiates them the same way).
+*/
+template class TClassFactory<CStreamClass>;
+template class TClassFactory<WaveClass>;
+template class TClassFactory<TerrainTypeClass>;
+template class TClassFactory<TerrainClass>;
+template class TClassFactory<SuperWeaponTypeClass>;
+template class TClassFactory<SuperClass>;
+template class TClassFactory<Tactical>;
+template class TClassFactory<CellClass>;
+template class TClassFactory<EMPulseClass>;
+template class TClassFactory<LightSourceClass>;
+template class TClassFactory<SideClass>;
+template class TClassFactory<TiberiumClass>;
+template class TClassFactory<TubeClass>;
+template class TClassFactory<CampaignClass>;
+template class TClassFactory<BuildingLightClass>;
+template class TClassFactory<WaypointPathClass>;
+template class TClassFactory<TemporalClass>;
+template class TClassFactory<SpawnManagerClass>;
+template class TClassFactory<CaptureManagerClass>;
+template class TClassFactory<ParasiteClass>;
+template class TClassFactory<BombClass>;
+template class TClassFactory<RadSiteClass>;
+template class TClassFactory<TEventClass>;
+template class TClassFactory<VoxelAnimTypeClass>;
+template class TClassFactory<VoxelAnimClass>;
+template class TClassFactory<TActionClass>;
+template class TClassFactory<TriggerClass>;
+template class TClassFactory<TriggerTypeClass>;
+template class TClassFactory<ScriptClass>;
+template class TClassFactory<ScriptTypeClass>;
+template class TClassFactory<TagClass>;
+template class TClassFactory<TagTypeClass>;
+template class TClassFactory<TeamClass>;
+template class TClassFactory<TeamTypeClass>;
+template class TClassFactory<TaskForceClass>;
+template class TClassFactory<UnitTypeClass>;
+template class TClassFactory<BuildingTypeClass>;
+template class TClassFactory<AircraftTypeClass>;
+template class TClassFactory<InfantryTypeClass>;
+template class TClassFactory<BulletTypeClass>;
+template class TClassFactory<IsometricTileTypeClass>;
+template class TClassFactory<OverlayTypeClass>;
+template class TClassFactory<SmudgeTypeClass>;
+template class TClassFactory<UnitClass>;
+template class TClassFactory<BuildingClass>;
+template class TClassFactory<AircraftClass>;
+template class TClassFactory<InfantryClass>;
+template class TClassFactory<AnimClass>;
+template class TClassFactory<AnimTypeClass>;
+template class TClassFactory<HouseTypeClass>;
+template class TClassFactory<HouseClass>;
+template class TClassFactory<DriveLocomotionClass>;
+template class TClassFactory<JumpjetLocomotionClass>;
+template class TClassFactory<HoverLocomotionClass>;
+template class TClassFactory<RocketLocomotionClass>;
+template class TClassFactory<TunnelLocomotionClass>;
+template class TClassFactory<WalkLocomotionClass>;
+template class TClassFactory<DropPodLocomotionClass>;
+template class TClassFactory<FlyLocomotionClass>;
+template class TClassFactory<TeleportLocomotionClass>;
+template class TClassFactory<MechLocomotionClass>;
+template class TClassFactory<ShipLocomotionClass>;
+template class TClassFactory<BulletClass>;
+template class TClassFactory<FactoryClass>;
+template class TClassFactory<WarheadTypeClass>;
+template class TClassFactory<WeaponTypeClass>;
+template class TClassFactory<ParticleClass>;
+template class TClassFactory<ParticleTypeClass>;
+template class TClassFactory<ParticleSystemClass>;
+template class TClassFactory<ParticleSystemTypeClass>;
+template class TClassFactory<AITriggerTypeClass>;
+template class TClassFactory<NeuronClass>;
+template class TClassFactory<FoggedObjectClass>;
+template class TClassFactory<AlphaShapeClass>;
