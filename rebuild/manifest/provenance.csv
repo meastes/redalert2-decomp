@@ -9558,6 +9558,7 @@ ownertalk,006400f0,?Resize@?$DynamicVectorClass@PAUConnectionListStruct@OwnerTal
 ownertalk,006401a0,?ID@?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@UAEHABQAUConnectionListStruct@OwnerTalkClass@@@Z,38,a,mischa85,yes,,released by lane R4 tooling,
 ownertalk,006401d0,??_G?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,released by lane R4 tooling,
 ownertalk,00640220,??_G?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@UAEPAXI@Z,73,a,mischa85,yes,,released by lane R4 tooling,
+ownrdraw,005ead20,?Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,7636,a,"TibSun archive code/ownrdraw.cpp ComboDropWinCtrlProc (its (void)SolidBrush statement, line 263) over the adopted body",rematch,,lane FT1 candidate (rebuild-fable-combo 3a6fe1d40) landed by lane B4 under the review ruling 2026-11-20 (DECISIONS: a statement the reference text has at the same place is adopted text); statics bound at 0xA73438 (guard) and 0xA733E0 (brush),
 packet,00602a60,??1PacketClass@@QAE@XZ,41,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used,
 packet,00602a90,?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z,16,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used,
 packet,00602aa0,??0PacketClass@@QAE@PAD@Z,270,a,mischa85,yes,0.154,Address-suffixed names 0; calibration not used,

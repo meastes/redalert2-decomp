@@ -4801,10 +4801,10 @@ inline int __cdecl Get_Item_Text(HWND owner, int const &index, wchar_t *text, in
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: calls ?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ, OwnerDraw::WinData::Copy_List out of line, which no row of the original has
 LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: as above
 {
     static void *solid_brush = CreateSolidBrush(0x306030); // RA2: as above
+	(void)solid_brush; // RA2: the reference text's own statement here: TibSun archive code/ownrdraw.cpp:263, ComboDropWinCtrlProc (adopted text)
     RECT rect;
     Get_Display_Rect(window, &rect);
     RECT client;
@@ -5194,7 +5194,6 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
     }
     return DefWindowProcA(window, message, wparam, lparam); // RA2: as above
 }
-#endif
 
 }
 
@@ -8343,7 +8342,6 @@ struct TrackBarState { // RA2: as above
     int click_suppress; // RA2: as above
 };
 
-#ifdef RA2_NON_MATCHING // exact form, count-sensitive
 LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: as above
 {
     bool play_click = true;
@@ -8676,7 +8674,6 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 
     return 0; // RA2: as above
 }
-#endif
 
 }
 
