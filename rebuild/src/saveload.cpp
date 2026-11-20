@@ -206,7 +206,7 @@ HRESULT Load_Vector(IStream * stream)
 /// <returns>Returns with S_OK, or the failure code of the first object that refused to
 /// save.</returns>
 template<class T>
-HRESULT Save_Vector(IStream * stream, const DynamicVectorClass<T> &list)
+HRESULT Save_Vector(IStream * stream, const DynamicVectorClass<T> & list)
 {
 	int count;
 	int index;
@@ -355,7 +355,7 @@ CRCEngine Object_CRCs(void)
  *   12/28/1994 BR : Created.                                              *
  *   02/27/1996 JLB : Uses simpler game control value save operation.      *
  *=========================================================================*/
-bool Save_Game(const char *file_name, wchar_t const * descr, bool ) // RA2: the body is ra2-decomp's twin text (src/saveload.cpp, Save_Game)
+bool Save_Game(const char * file_name, wchar_t const * descr, bool) // RA2: the body is ra2-decomp's twin text (src/saveload.cpp, Save_Game)
 {
 	WCHAR name[64];
 
@@ -787,14 +787,14 @@ bool Put_All(IStream * stream, int save_net)
 		return(false);
 	}
 	{
-	int count = TimedSuperWeapons.Count();
-	res = stream->Write(&count, sizeof(count), NULL);
-	if (SUCCEEDED(res)) {
-		for (int i = 0; i < count; i++) {
-			SuperClass * ptr = TimedSuperWeapons[i];
-			res = stream->Write(&ptr, sizeof(ptr), NULL);
-			if (FAILED(res)) {
-				break;
+		int count = TimedSuperWeapons.Count();
+		res = stream->Write(&count, sizeof(count), NULL);
+		if (SUCCEEDED(res)) {
+			for (int i = 0; i < count; i++) {
+				SuperClass * ptr = TimedSuperWeapons[i];
+				res = stream->Write(&ptr, sizeof(ptr), NULL);
+				if (FAILED(res)) {
+					break;
 			}
 		}
 	}
