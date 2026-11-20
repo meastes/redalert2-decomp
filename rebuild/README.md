@@ -322,3 +322,6 @@ the adopted text does.
   every pending unit of `units.json` from a catalog run's "left out" lines (worker, header, tooling,
   mismatch, binding, owner) and prints the breakdown by kind with bytes; header and tooling notes are set by
   hand with `--note` and kept until the unit lands.
+  The catalog also refuses a unit whose compiler-output rows (`_$` atexit destructors, which are not in the
+  .CRT$XCU table and cannot be guarded) differ, the test `tools/held_units.py` makes: the whole-file build would
+  refuse their section as unaccounted code (lane B4's finding; lane M1, 2026-11-20).

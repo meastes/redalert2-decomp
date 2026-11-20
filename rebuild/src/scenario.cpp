@@ -74,7 +74,7 @@
 #include "_tactica.h"
 #include "_timer.h"
 #include "_tooltip.h"
-#include "_wsproto.h"
+#include "_WSProto.h"
 #include "addon.h"
 #include "aircraft.h"
 #include "aitrig.h"
