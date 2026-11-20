@@ -1424,11 +1424,11 @@
       },
       {
         "path": "rebuild/include/modemgst.h",
-        "sha256": "52abfe403275f1ce1df809f721517c1d5c32c79ab894e3e0331b312ece9a1351"
+        "sha256": "b0b02e9945b2f63a8098231d786b7934da4d35b609e74f51ecb03ee1f03e7294"
       },
       {
         "path": "rebuild/include/modemhst.h",
-        "sha256": "4c28955283564ca868e1466d35d1fd2aed10fe660cc96a59be6b5d6497399241"
+        "sha256": "7b07deba2325fb62d913a4b14a2be358fb6b2bbc33aef25f739f372ce8aa9c96"
       },
       {
         "path": "rebuild/include/modemreg.h",
@@ -1944,7 +1944,7 @@
       },
       {
         "path": "rebuild/include/serialed.h",
-        "sha256": "da002707c7045d2b739484d719996e4fd5586eea2b2093e927f851c16b873b04"
+        "sha256": "98afdcac13addcce2f076dcf31ab1c0695fa7d25ae430d6b971be0a4fb946882"
       },
       {
         "path": "rebuild/include/session.h",
@@ -4035,7 +4035,7 @@
     ["rebuild-netdlg2", 44],
     ["rebuild-netshare", 126],
     ["rebuild-nullconn", 8],
-    ["rebuild-nulldlg", 24],
+    ["rebuild-nulldlg", 26],
     ["rebuild-nullmgr", 56],
     ["rebuild-object", 111],
     ["rebuild-objtype", 57],
@@ -5020,7 +5020,7 @@
     "rebuild-drive": "34db945b3bcd68a1c921d2e05226d049f94176f5260cc5b9c65b3e07431195f9",
     "rebuild-drop": "9d9034a2b9f10c6d37d7de75db7986cb8b06dc629b07f70f450fc24e50c89b5e",
     "rebuild-droppod": "dcdd5c11fa280e1a83a3c431284730771a291e73f78b206fd0e1a6ef38feae20",
-    "rebuild-dropship": "8f1b3e8416266dd46933252fc00eefd7f4ddf091767eaf239093de5a6f894309",
+    "rebuild-dropship": "2d35ee6eea020298baf4e8fc57bac66785a740ff3cd6d466ce7dd09014966c93",
     "rebuild-drv-dsnd": "538bceb287b59f723fd7db7582fd04f70e66cefa29e08c938ad8873b2bb2bb9e",
     "rebuild-dsurface": "5d3dc79c2f4a3b8dda92ea01bc7073f09d2fcfc3a5ad01b6b6944699e1c8d63d",
     "rebuild-ebolt": "fa99a24d2bf6475a9e4ba762a445eb278b913965898151f65c9562f92c4d198f",
@@ -5148,7 +5148,7 @@
     "rebuild-netdlg2": "6c176cdfe28f2a288bb6f643002c77246d372053b692fb40418be2739d5485ee",
     "rebuild-netshare": "8522e91e28c54217f501dacba498fc68ee6e858ff9fc55d371ab2ae83454628c",
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
-    "rebuild-nulldlg": "d380f347a0544358aaee609753f5892023d17ca1bb631b598e5fed7016702c65",
+    "rebuild-nulldlg": "b3b2e93d52a86eb233f81004861638146019787ecc6bb86c0f39a950ca96dce0",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
     "rebuild-object": "317c1acdac1d13b0accd61ae520c4624b28164d66671b0624787c46c6cb6b96e",
     "rebuild-objtype": "f128bd31224f1119e7567b7151061943c7708244faf87276d08becd2e0629d98",
