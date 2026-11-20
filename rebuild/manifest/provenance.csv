@@ -5624,6 +5624,7 @@ houstype,004f90f0,??0HouseTypeClass@@QAE@PBD@Z,600,b,old tree,edit,15,the RA2 mu
 houstype,004f9350,??0HouseTypeClass@@QAE@ABVNoInitClass@@@Z,76,b,old tree,edit,2,ParentCountry(x) as in ra2-decomp and main,
 houstype,004f93a0,??1HouseTypeClass@@UAE@XZ,290,a,mischa85,yes,,,
 houstype,004f94d0,?From_Name@HouseTypeClass@@SI?AW4HousesType@@PBD@Z,116,a,mischa85,yes,,,
+houstype,004f9550,?Read_INI@HouseTypeClass@@UAE_NABVCCINIClass@@@Z,2275,b,ra2-decomp,edit,,"ParentCountry as the tree's TStringID<24> (IniName's type) in place of the coined CountryName; TGet_TypeList for the coined list readers; lane FH1 (Fable high), 2026-11-20","Prefix store through `char & p = Prefix; p = prefix[0];`: a pass-through reference in form, taken from ra2-decomp's matched twin at the same place (another decompilation's matched form, not the author's text); supported by the TibSun archive's own idiom in this same function (`int & house = (int &)House;` a few statements on). Without it 23 bytes differ. Review ruling 2026-11-20; reversible"
 houstype,004f9e40,?Compute_CRC@HouseTypeClass@@UBEXAAVCRCEngine@@@Z,265,a,mischa85,yes,,,
 houstype,004f9f50,?IsDirty@HouseTypeClass@@UAGJXZ,5,a,mischa85,yes,,,
 houstype,004f9f60,?Load@HouseTypeClass@@UAGJPAUIStream@@@Z,485,b,":Load each list, swizzled):old tree",edit,10,"main form (lists emptied, base Load, placement new, TypeList",
@@ -13424,7 +13425,7 @@ techtype,006df840,??_G?$TypeList@PBVParticleSystemTypeClass@@@@UAEPAXI@Z,73,a,mi
 techtype,006df890,??0?$DynamicVectorClass@PBVVoxelAnimTypeClass@@@@QAE@ABVNoInitClass@@@Z,11,a,mischa85,edit,,,
 techtype,006df8a0,??0?$DynamicVectorClass@H@@QAE@ABVNoInitClass@@@Z,11,a,mischa85,edit,,,
 techtype,006df8b0,??0?$DynamicVectorClass@PBVBuildingTypeClass@@@@QAE@ABVNoInitClass@@@Z,11,a,mischa85,edit,,,
-techtype,006df8c0,??4?$VectorClass@PBVParticleSystemTypeClass@@@@QAEAAV0@ABV0@@Z,108,a,Existing adopted vector.h assignment ordinary specialization for canonical const ParticleSystemTypeClass pointers,yes,4,r2266 DELIVERY TechType particle-system vector assignment;NEW rebuild1a/108body;all51protected;full frozenbounds/padding/references exact;data/code/catalog/expandedStructure including87declared-never-defined PASS;no header/helper/new-address-name/calibration;no first-ever main credit,
+techtype,006df8c0,??4?$VectorClass@PBVParticleSystemTypeClass@@@@QAEAAV0@ABV0@@Z,108,a,Existing adopted vector.h assignment ordinary specialization for canonical const ParticleSystemTypeClass pointers,yes,4,"emitted by the VectorClass template itself (the unit's explicit operator= specialisation removed, lane FH1, 2026-11-20)",
 techtype,006df930,??0?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@QAE@IPBQBVParticleSystemTypeClass@@@Z,93,a,mischa85,edit,,,
 techtype,006df990,?Add@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@QAE_NABQBVParticleSystemTypeClass@@@Z,80,a,mischa85,edit,,,
 techtype,006dfa70,?Delete_Index@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NH@Z,49,a,mischa85,edit,,,
