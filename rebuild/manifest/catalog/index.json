@@ -224,7 +224,7 @@
       },
       {
         "path": "rebuild/include/alphashp.h",
-        "sha256": "08b4d65be090350fa45d7f8aa185d3dfc9b044b9214cf64d2a5464d593dc2083"
+        "sha256": "d874906cfa83936419e6f306b93bcda1c7672ed7958f3ef452df0b334e938dd3"
       },
       {
         "path": "rebuild/include/always.h",
@@ -388,7 +388,7 @@
       },
       {
         "path": "rebuild/include/beacon.h",
-        "sha256": "970fe7d78c96136f34488f32b67e953d8390e7a47aba9087a929aaf3e03efc61"
+        "sha256": "0c20f07cb8185c2abe19b993cf1fdab4be93ae9d361c9d5e5c05a186818790b3"
       },
       {
         "path": "rebuild/include/bench.h",
@@ -3742,7 +3742,7 @@
     ["rebuild-animfile", 21],
     ["rebuild-animtype", 37],
     ["rebuild-app", 27],
-    ["rebuild-astar", 71],
+    ["rebuild-astar", 72],
     ["rebuild-b64pipe", 2],
     ["rebuild-b64straw", 1],
     ["rebuild-bar", 7],
@@ -3899,7 +3899,7 @@
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 22],
     ["rebuild-map", 298],
-    ["rebuild-mapgen", 264],
+    ["rebuild-mapgen", 265],
     ["rebuild-mapsel", 27],
     ["rebuild-matrix3d", 42],
     ["rebuild-mech", 32],
@@ -3943,7 +3943,7 @@
     ["rebuild-nullconn", 8],
     ["rebuild-nulldlg", 24],
     ["rebuild-nullmgr", 56],
-    ["rebuild-object", 110],
+    ["rebuild-object", 111],
     ["rebuild-objtype", 57],
     ["rebuild-obscure", 1],
     ["rebuild-options", 32],
@@ -4004,7 +4004,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 69],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 105],
+    ["rebuild-sidebar", 106],
     ["rebuild-skirmish", 23],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -4817,7 +4817,7 @@
     "rebuild-animfile": "2ae4c014295ab2eac0ed0e131bd3e697659abc532ef2b70b6f8fcdaaa9f6a22f",
     "rebuild-animtype": "859d759cd07cbe19ae5a7cd0914a0465121b5da3be1c354e97ad3dd8787e0690",
     "rebuild-app": "9d22986228555879fcd361df5eab1f62a46952683f6db86fa8c6823a404928d2",
-    "rebuild-astar": "79ce9e3169ad6c6fdc8ec840aec2e565cad9d86b1e3e2da854dd4d53ca78af7d",
+    "rebuild-astar": "6a00cc8437edd7de27640e58d3eda45a0d01294eecd0c75e78f7c848d7b51496",
     "rebuild-atracker": "12991f6d102024248ccaeba63d312e1d71beff584588f613497ab25f510b7535",
     "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
     "rebuild-audbag": "5ad5699b1dc547602159a6765a376f4db6ff32451bb1a7c9c6f1d80044e05ba4",
@@ -4991,7 +4991,7 @@
     "rebuild-mainloop": "5d188f8200edb9c1f01e8061664fdfaac121e9434897e824dd88bb829edaf6e3",
     "rebuild-mainopt": "282362cde5bc4f0c7b24064d5b825625c7f681cc7fda343f1b2e52f36d52d0a1",
     "rebuild-map": "962540870916fd8c1bf78c8e5124f83d88e1cc7cbd8def6ff0408d0a2eb895ee",
-    "rebuild-mapgen": "6c309ed7eed7b54aff1fe1db9279d34a6f19a2d370fccc49c1b356b8fbf8269e",
+    "rebuild-mapgen": "222db96bffa1a81ebdd027ba98a78ba9ee3551e1633f60a1e6d409e936ae9dce",
     "rebuild-mapsel": "ead56c11db7257648c2c0a14403fab29e4e86c2502b7c8ea4d52d8ec35b7891f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "78e550739dbd6bb7a88f16cadaec4a64482f04bf9e584d8e096097588a6ef336",
@@ -5034,7 +5034,7 @@
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
     "rebuild-nulldlg": "9c89a847c262930af4e84b3a312e906df3c1efa167c254078912292c8b1db1f1",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
-    "rebuild-object": "48fd24581fe1ec407642554555f9b5da601ebb28cc0ed88e6cc1ed62bf4e3b93",
+    "rebuild-object": "873c75be8765a72dec643714a17f0dfb90de62e5788fe4140044d7c4b7a04890",
     "rebuild-objtype": "f128bd31224f1119e7567b7151061943c7708244faf87276d08becd2e0629d98",
     "rebuild-obscure": "263d1ecb29d59da2e646f484116f7d7bd886e6d5f0f9fa961e74417affd7bf3e",
     "rebuild-options": "e9eab26fba122e4d41a4e2b31cb005582e43c82046a64e547e4cedc20095df59",
@@ -5095,7 +5095,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "65614e74b2b99fcd5b0112eac3f031460ebd3fd51cd5790c251e793c92d93f97",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "2cd1e44c2cead8038254c27f714153ec5f11431dffaa82ec2aa0b49f4c1edc87",
+    "rebuild-sidebar": "91d951c15f6709a65e1487d65cbc15d1ab3179adb91b9f84c4bcebee19d52a38",
     "rebuild-skirmish": "fd4aea65e1283945a14d9922a04c5cbb31256c539af0507082e01ca9ee973f86",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "661a8c37c4d21379fa83c2fb6c5144495a86574767e22c7130fa6810694df987",
