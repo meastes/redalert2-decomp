@@ -204,8 +204,9 @@ int enh_shown[32];
 int enh_count = 0;
 void Enh_Pick_Rows()
 {
-	static char const * const ra2_only[] = {"Game interface size", "Map zoom", "Trackpad and wheel zoom",
-		"Wheel zoom", "Pinch zoom", "HD vehicles"};	// the zoom row's label names the platform's input
+	// Map zoom and the zoom row (its label names the platform's input) are Yuri's Revenge's too (lane
+	// N18, glue/yr_map_zoom.cpp).
+	static char const * const ra2_only[] = {"Game interface size", "HD vehicles"};
 	enh_count = 0;
 	for (int i = 0; i < ra2_enh_rows() && enh_count < kEnhRows; ++i) {
 		bool skip = false;
