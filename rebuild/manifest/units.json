@@ -81435,7 +81435,7 @@
     "entry": "00453cc0",
     "body": 42,
     "padding": 6,
-    "symbol": "?Clear@?$DynamicVectorClass@PAUReestablishRecord@@@@UAEXXZ",
+    "symbol": "?Clear@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAEXXZ",
     "main_symbol": "?Clear@?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@UAEXXZ",
     "main_source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/Clear.cpp"
    },
@@ -81443,7 +81443,7 @@
     "entry": "00453cf0",
     "body": 27,
     "padding": 5,
-    "symbol": "?ID@?$DynamicVectorClass@PAUReestablishRecord@@@@UAEHPBQAUReestablishRecord@@@Z",
+    "symbol": "?ID@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAEHPBQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?ID@?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@UAEHPBQAVParticleSystemTypeClass@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/ID_pointer.cpp"
    },
@@ -81451,7 +81451,7 @@
     "entry": "00453d10",
     "body": 13,
     "padding": 3,
-    "symbol": "?GetItem@?$VectorClass@PAUReestablishRecord@@@@UBEPAUReestablishRecord@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@PBVParticleSystemTypeClass@@@@UBEPBVParticleSystemTypeClass@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAVParticleSystemTypeClass@@@@UBEPAVParticleSystemTypeClass@@H@Z",
     "main_source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Fetch.cpp"
    },
@@ -81563,7 +81563,7 @@
     "entry": "00453ed0",
     "body": 62,
     "padding": 2,
-    "symbol": "??8?$VectorClass@PAVParticleSystemTypeClass@@@@UBE_NABV0@@Z",
+    "symbol": "??8?$VectorClass@PBVParticleSystemTypeClass@@@@UBE_NABV0@@Z",
     "main_symbol": "??8?$VectorClass@PAVParticleSystemTypeClass@@@@UBE_NABV0@@Z",
     "main_source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/operator_equal.cpp"
    },
@@ -81571,7 +81571,7 @@
     "entry": "00453f10",
     "body": 174,
     "padding": 2,
-    "symbol": "?Resize@?$VectorClass@PAVParticleSystemTypeClass@@@@UAE_NHPBQAVParticleSystemTypeClass@@@Z",
+    "symbol": "?Resize@?$VectorClass@PBVParticleSystemTypeClass@@@@UAE_NHPBQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?Resize@?$VectorClass@PAVParticleSystemTypeClass@@@@UAE_NHPBQAVParticleSystemTypeClass@@@Z",
     "main_source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Resize.cpp"
    },
@@ -81579,7 +81579,7 @@
     "entry": "00453fc0",
     "body": 39,
     "padding": 9,
-    "symbol": "?Clear@?$VectorClass@PAVParticleSystemTypeClass@@@@UAEXXZ",
+    "symbol": "?Clear@?$VectorClass@PBVParticleSystemTypeClass@@@@UAEXXZ",
     "main_symbol": "?Clear@?$VectorClass@PAVParticleSystemTypeClass@@@@UAEXXZ",
     "main_source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Clear.cpp"
    },
@@ -81587,7 +81587,7 @@
     "entry": "00453ff0",
     "body": 51,
     "padding": 13,
-    "symbol": "?ID@?$VectorClass@PAVParticleSystemTypeClass@@@@UAEHABQAVParticleSystemTypeClass@@@Z",
+    "symbol": "?ID@?$VectorClass@PBVParticleSystemTypeClass@@@@UAEHABQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?ID@?$VectorClass@PAVParticleSystemTypeClass@@@@UAEHABQAVParticleSystemTypeClass@@@Z",
     "main_source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/ID_object.cpp"
    },
@@ -81595,7 +81595,7 @@
     "entry": "00454030",
     "body": 27,
     "padding": 5,
-    "symbol": "?ID@?$VectorClass@PAVParticleSystemTypeClass@@@@UAEHPBQAVParticleSystemTypeClass@@@Z",
+    "symbol": "?ID@?$VectorClass@PBVParticleSystemTypeClass@@@@UAEHPBQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?ID@?$VectorClass@PAVParticleSystemTypeClass@@@@UAEHPBQAVParticleSystemTypeClass@@@Z",
     "main_source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/ID_pointer.cpp"
    },
@@ -81603,7 +81603,7 @@
     "entry": "00454050",
     "body": 176,
     "padding": 0,
-    "symbol": "?Resize@?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@UAE_NHPBQAVParticleSystemTypeClass@@@Z",
+    "symbol": "?Resize@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAE_NHPBQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?Resize@?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@UAE_NHPBQAVParticleSystemTypeClass@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/Resize.cpp"
    },
@@ -81611,7 +81611,7 @@
     "entry": "00454100",
     "body": 38,
     "padding": 10,
-    "symbol": "?ID@?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@UAEHABQAVParticleSystemTypeClass@@@Z",
+    "symbol": "?ID@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAEHABQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?ID@?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@UAEHABQAVParticleSystemTypeClass@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/ID_object.cpp"
    },
@@ -81851,7 +81851,7 @@
     "entry": "00454ad0",
     "body": 74,
     "padding": 6,
-    "symbol": "?get@Storage_454ad0@@QAEPAXIPAI@Z",
+    "symbol": "??0?$VectorClass@PBVParticleSystemTypeClass@@@@QAE@HPBQBVParticleSystemTypeClass@@@Z",
     "main_symbol": "?get@Storage_454ad0@@QAEPAXIPAI@Z",
     "main_source": "src/recovered/building.cpp"
    },
@@ -82046,7 +82046,21 @@
    "?Clear@?$VectorClass@PAVFoggedObjectClass@@@@UAEXXZ": "00454950",
    "?ID@?$VectorClass@PAVFoggedObjectClass@@@@UAEHABQAVFoggedObjectClass@@@Z": "00454980",
    "?ID@?$VectorClass@PAVFoggedObjectClass@@@@UAEHPBQAVFoggedObjectClass@@@Z": "004549c0",
-   "?Fire_Direction@BuildingClass@@UBE?AVDirType@@XZ": "004491e0"
+   "?Fire_Direction@BuildingClass@@UBE?AVDirType@@XZ": "004491e0",
+   "??_C@_05HAKN@FIRE3?$AA@": "007cf7b8",
+   "_?_facings@?CH@??Do_Destruction@BuildingClass@@UAEXPAVTechnoClass@@0_NPBVCell@@@Z@4PAW4FacingType@@A": "007cf660",
+   "?Turret_Coord@BuildingClass@@UBE?AVCoord@@H@Z": "0044ebf0",
+   "?Do_Destruction@BuildingClass@@UAEXPAVTechnoClass@@0_NPBVCell@@@Z": "0043e270",
+   "??8?$VectorClass@PBVParticleSystemTypeClass@@@@UBE_NABV0@@Z": "00453ed0",
+   "?Resize@?$VectorClass@PBVParticleSystemTypeClass@@@@UAE_NHPBQBVParticleSystemTypeClass@@@Z": "00453f10",
+   "?Clear@?$VectorClass@PBVParticleSystemTypeClass@@@@UAEXXZ": "00453fc0",
+   "?ID@?$VectorClass@PBVParticleSystemTypeClass@@@@UAEHABQBVParticleSystemTypeClass@@@Z": "00453ff0",
+   "?ID@?$VectorClass@PBVParticleSystemTypeClass@@@@UAEHPBQBVParticleSystemTypeClass@@@Z": "00454030",
+   "?GetItem@?$VectorClass@PBVParticleSystemTypeClass@@@@UBEPBVParticleSystemTypeClass@@H@Z": "00453d10",
+   "?Resize@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAE_NHPBQBVParticleSystemTypeClass@@@Z": "00454050",
+   "?Clear@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAEXXZ": "00453cc0",
+   "?ID@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAEHABQBVParticleSystemTypeClass@@@Z": "00454100",
+   "?ID@?$DynamicVectorClass@PBVParticleSystemTypeClass@@@@UAEHPBQBVParticleSystemTypeClass@@@Z": "00453cf0"
   },
   "partial_ok": true
  },
@@ -84352,7 +84366,10 @@
    "_?_techno_zadj_ramp1@?1??Get_Z_Adjust@TechnoClass@@UBEHXZ@4HA": "007f7124",
    "_?_techno_zadj_ramp2@?1??Get_Z_Adjust@TechnoClass@@UBEHXZ@4HA": "007f7128",
    "_?_techno_zadj_rock@?1??Get_Z_Adjust@TechnoClass@@UBEHXZ@4HA": "007f712c",
-   "?Get_Z_Adjust@TechnoClass@@UBEHXZ": "006cfea0"
+   "?Get_Z_Adjust@TechnoClass@@UBEHXZ": "006cfea0",
+   "?Draw_Pre_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "006c3b30",
+   "?CreateGap@TechnoClass@@UAEXXZ": "006c83f0",
+   "?DestroyGap@TechnoClass@@UAEXXZ": "006c86f0"
   },
   "partial_ok": true
  },
@@ -95536,7 +95553,7 @@
     "entry": "005be6b0",
     "body": 1889,
     "padding": 15,
-    "symbol": "?Join_Dialog_Proc_005be6b0@@YGJPAUHWND__@@IIJ@Z",
+    "symbol": "?MPlayer_Game_List_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z",
     "main_symbol": "?Join_Dialog_Proc_005be6b0@@YGJPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/netdlg2.cpp"
    },
