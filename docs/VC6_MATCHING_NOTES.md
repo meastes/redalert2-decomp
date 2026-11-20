@@ -2756,3 +2756,57 @@ range do not count, and any reference inside the stretch resets the count. The w
   a long constructor is a few units short at a late site, compare the reference twins' initializer lists for
   members our list omits before measuring anything else; main matched this row only because its vector chain was
   a unit smaller per member (both size parameters unsigned), which hid the three missing initializers.
+
+## Twin statements, inline predicates and charged probes (found in the rebuild (lane F2))
+
+- Found in the rebuild (lane F2): before measuring a row that is a few budget units off, read the matched or
+  near twin's text of the same function for calls our draft spells out by hand. Each of these was the whole cause:
+  an inline predicate (`Road_Tile_Set(tile)` for `tile != ISOTILE_NONE`, seven sites in
+  MapGeneratorClass::Generate_Rural_Roads 0x58A1B0, the K=2 trailing-site lead); inline.h's
+  `Distance(coord1, coord2)` for `(a - b).Length()` (Explosion_Damage 0x47E2C0: the image's three calls of
+  TPoint3D<int>'s constructor are operator-'s result inside the charged wrapper); `groups.Delete_All()` for
+  `groups.Clear()` (the image's virtual Clear followed by Resize(len) is Delete_All's body); and a constructor's
+  base-initializer form (`Coord(Point2D const & pt, LEPTON z) : BASECLASS(pt.X, pt.Y, z) {}` as ra2-decomp has it,
+  against the TibSun archive's member assignments: the same stores when expanded, a call of TPoint3D<int>'s
+  constructor where the budget is short, Tactical::Draw_Shroud 0x6A7820). That header form was rechecked over all 280
+  includers of coord.h: no exact row lost, and Tactical::Draw_Tile_Shadows 0x6A8240, whose text already equalled its
+  matched twin, became exact with it.
+- A charged probe measures a deficit that out-of-line pads cannot. An inline function of constant stores
+  (12 + 6 per array store, so 42 at the least: 40 and under is free) called at the top of the root charges that
+  many units before every later site, whatever the root's budget; `GetFocus();` pads only raise 2*S, which is
+  nothing while the root sits on the 1000 floor. Sweep the spend upward until the image's call list appears, then
+  add pads to the smallest working spend: when a pad of 8 budget units takes the list away again the root is above
+  the floor, and spend minus pads brackets the deficit (HouseTypeClass::Read_INI 0x4F9550: a spend of 42 gives the
+  image's list, two pads lose it again, so the original has 27 to 34 fewer budget units at the second list reader).
+  Trailing-site probes (K empty inline calls) must stand after the site in question; sites before it do not count
+  in its N.
+- il_lab.py read at a finer step lists a reader's states in order. TGet_TypeList<UnitTypeClass> in houstype (size
+  216): the list's Add is called and both TypeList copies expanded from 756 to 811, Add expanded and the copies
+  called from 812 to 959. The image's second reader is in the first state and ours in the second, one step apart:
+  a deficit of a few units at the reader's own level, which is 27 to 34 at the root because the reader's share is
+  what is left divided by the ten or so sites after it. TechnoTypeClass::Read_INI 0x6DAF60 shows the same family
+  (five of six Get_VocType_List statements call VectorClass<int>::Clear in the image; a top spend of 192 fixes
+  the first, 372 three of them).
+- A callee of 41 to 46 units is not free. TPoint2D<int>::operator== measures 46 in infantry (il_lab), DirType::
+  Direction 98 with the comparison nested at 144, Move_Coord 90, Coord(int, int, int) 42 to 44 and TPoint3D<int>'s
+  constructor inside it 46 to 48. DirType::Direction's `if (coord1 == coord2) Facing = 0;` leaves a call whose
+  result is dropped when the comparison is refused: the image has it in FlyLocomotionClass::Nearing_Target,
+  HoverLocomotionClass::Process and Motion_AI and twice in InfantryClass::Start_Driver. In Start_Driver the image
+  refuses the comparison at both statements while expanding everything inside Move_Coord beside it; no budget at
+  the root gives that (30 trailing sites refuse the comparison and Coord's constructor together), so the
+  original's Direction sits one inline level deeper there, as hover's Motion_AI already has it through a
+  unit-local `Facing_To` (ra2-decomp's name). A plain `Facing_To(Center_Coord(), headto)` in infantry overshoots
+  (DirType::Direction itself is called), so the wrapper's own shape is still open.
+- Found in the rebuild (lane F2): the order in which an expanded TPoint3D<int>::Length converts its three members
+  (fild X, Y, Z or Y, Z, X, with the products taken in the reverse order) is not fixed by Length's text. In
+  Explosion_Damage three expansions of the same `(a - b).Length()` give Y, Z, X at the two cell sites and X, Y, Z
+  at the third; the image has X, Y, Z at all three. Not the wrapper's spelling (Distance or Distance_To at any of
+  the three), not the declaration count (12 extra function types), not the root budget (pads). A fourth Distance
+  site later in the function (probe) turns the first inline sites to X, Y, Z, and removing the third leaves the
+  first two as they were: the order follows the other expansions of Length in the function. Rows that carry a
+  second Length with named locals (`Length_YZX`, the rocket's two Ground_Distance twins) are probably this effect.
+- An adopted twin can bring a unit-local helper that the structure budget counts. AnimClass::Flaming_Guy_AI
+  0x423120 is exact with ra2-decomp's `_Move_Coord` (y before x, a named result) where inline.h's Move_Coord gives a
+  constructor temporary and x first; the image has the first shape there and the second in other units, and
+  ra2-decomp keeps both bodies too. One name with two bodies is a ruling, not a draft: the row stays parked with
+  the exact candidate recorded.
