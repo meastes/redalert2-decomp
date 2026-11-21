@@ -2844,8 +2844,8 @@ int CellClass::Reduce_Wall(int damage)
  *=============================================================================================*/
 int CellClass::Spot_Index(Coord const & coord)
 {
-	int x = coord.X & (CELL_LEPTON_W-1); // RA2: keep the sub-cell X and Y for the quadrant test
-	int y = coord.Y & (CELL_LEPTON_H-1);
+	int x = coord.X & (CELL_LEPTON_W - 1); // RA2: keep the sub-cell X and Y for the quadrant test
+	int y = coord.Y & (CELL_LEPTON_H - 1);
 	Point2D rel(x, y);		// Sub coordinate value within cell.
 
 	/*
@@ -2863,8 +2863,8 @@ int CellClass::Spot_Index(Coord const & coord)
 	**	from left to right, top to bottom.
 	*/
 	int index = 0;
-	if (x > CELL_LEPTON/2) index |= 0x01;
-	if (y > CELL_LEPTON/2) index |= 0x02;
+	if (x > CELL_LEPTON / 2) index |= 0x01;
+	if (y > CELL_LEPTON / 2) index |= 0x02;
 	if (index == 0) return(0);
 	return(index+1);
 }
@@ -2949,8 +2949,8 @@ Coord CellClass::Closest_Free_Spot(Coord const & xcoord, bool any, bool bridge) 
 	};
 
 	// RA2: placement rounds negative coordinates down to the cell boundary.
-	int x = xcoord.X - (xcoord.X & (CELL_LEPTON_W-1));
-	int y = xcoord.Y - (xcoord.Y & (CELL_LEPTON_H-1));
+	int x = xcoord.X - (xcoord.X & (CELL_LEPTON_W - 1));
+	int y = xcoord.Y - (xcoord.Y & (CELL_LEPTON_H - 1));
 	Coord coord(x, y, xcoord.Z);
 
 	/*
