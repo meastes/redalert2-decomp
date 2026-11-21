@@ -110,9 +110,9 @@ RANDMAP_HOST_LOBBY = ['s3+15000 click @ctl=1450', 's4+2500 click @ctl=1411', 's5
                       's5+40000 click @ctl=1733', 's6+20000 click 834 346', 's6+24000 click 834 346']
 
 
-# Lane N22 (--mode ROW, coverage_runs.py n22-coop / n22-unholy): before Bravo joins, the host screen's Choose Map, the
-# game type list's row ROW (0x6EB: Battle, Free For All, Cooperative, Unholy Alliance, ...; 18 pixels a row), the
-# map list's first row (0x553) and Use Map (0x6C5).
+# Lane N22 (--mode ROW, coverage_runs.py n22-coop): before Bravo joins, the host screen's Choose Map, the game type
+# list's row ROW (0x6EB, 18 pixels a row: row 2 is Cooperative, 3 Megawealth, 4 Duel), the map list's first row (0x553)
+# and Use Map (0x6C5).
 def mode_host_lobby(row):
     return ['s3+2500 click @ctl=1450', 's4+3000 click 300 %d' % (280 + 18 * row), 's4+4500 click 540 280',
             's4+6000 click @ctl=1733']
