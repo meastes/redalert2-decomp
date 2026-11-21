@@ -3621,6 +3621,13 @@ Found in the rebuild (lane F14, high): two inline_call rows worked from prepared
   statements larger flips them (OnFind expands `shrinkVector` with three more call statements).
   `#pragma auto_inline(off)` around a template member's definition in a header does nothing (the members are
   instantiated where the pragma no longer holds); to probe "never expanded", change the member's size instead.
+- Tell a frame miss from an inline miss before working a "calls agree" row: disassemble both, replace every
+  `[esp + n]` and the frame size by one token and compare. planmgr Planning_Draw_Techno 0x6182F0 (1,665 bytes
+  counted) is then the image instruction for instruction; all of the difference is displacement sizes from a
+  frame of 0x178 against 0x174. Its three flags show the shape: the image keeps has_nodes and the attack-move
+  flag in one dword (0x12, 0x13), ours gives each its own. Where a declaration stands (function top, block, or
+  apart from its assignment) does not move them, and every statement form that changes the frame here does it by
+  changing which members expand.
 - Wonline_Main_Dialog_Proc 0x7469C0: the image expands the placement new of `ArrayList<int>::add` and calls
   `growVector` twice beside it at four sites. Under main's helper chain the placement new is at depth 9 (a call,
   as "Inline depth limit" says); one helper level less, in eight combinations, expands the placement new and
