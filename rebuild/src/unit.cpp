@@ -2636,7 +2636,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                 if (Locomotion->Is_Moving()) return 10;
                 Cell current=Get_Cell();
                 CellClass &current_cell=Map[current];
-                if (!NavCom && current_cell.Land_Type()==LAND_WATER) {
+				if (!NavCom && current_cell.Land_Type() == LAND_WATER) {
                     Cell destination=Map.Nearby_Location(Get_Cell(),SPEED_WHEEL,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
                     Assign_Destination(&Map[destination],true);
                     return 10;
@@ -2653,7 +2653,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                     Status=1;
                     return 1;
                 }
-                QueueMission(MISSION_GUARD,false);
+				QueueMission(MISSION_GUARD, false);
                 break;
             }
             case 1:
@@ -2686,7 +2686,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                         placed=passenger->Unlimbo(position,direction.As_Dir256());
                         --ScenarioInit;
                         if (placed) {
-                            passenger->QueueMission(MISSION_MOVE,false);
+							passenger->QueueMission(MISSION_MOVE, false);
                             if (prefer_far) passenger->Assign_Destination(&Map[far_cell],true);
                             else passenger->Assign_Destination(&Map[near_cell],true);
                             if (Team) Team->Add(passenger);
@@ -2698,7 +2698,7 @@ int UnitClass::Do_MISSION_UNLOAD()
             } else Status=4;
             break;
             case 4:
-            QueueMission(MISSION_GUARD,false);
+				QueueMission(MISSION_GUARD, false);
             IsMissionUnloadStandby=true;
             break;
         }
@@ -2715,7 +2715,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                 } else if (!Try_To_Deploy() && NavCom) IsDeploying=false;
                 break;
                 case 0:
-                Transmit_Message(RADIO_OVER_OUT);
+					Transmit_Message(RADIO_OVER_OUT);
                 Path[0]=FACING_NONE;
                 Status=1;
                 // Initial setup falls through into the movement check.
@@ -2724,8 +2724,8 @@ int UnitClass::Do_MISSION_UNLOAD()
                     Try_To_Deploy();
                     if (IsActive) {
                         if (IsDeploying) Status=2;
-                        else if (!House->Is_Human_Player() && Session.Type) QueueMission(MISSION_HUNT,false);
-                        else QueueMission(MISSION_GUARD,false);
+						else if (!House->Is_Human_Player() && Session.Type) QueueMission(MISSION_HUNT, false);
+						else QueueMission(MISSION_GUARD, false);
                     }
 				} else if (MissionQueue != -1 && MissionQueue != MISSION_UNLOAD) Commence();
                 break;
@@ -2733,7 +2733,7 @@ int UnitClass::Do_MISSION_UNLOAD()
             }
         } else {
             if (Class->IsSimpleDeployer) {
-                QueueMission(MISSION_GUARD,false);
+				QueueMission(MISSION_GUARD, false);
                 Commence();
             }
             return FootClass::Do_MISSION_UNLOAD();
@@ -2759,7 +2759,7 @@ int UnitClass::Do_MISSION_UNLOAD()
         Set_Rate(1);
         if (Class->IsToHarvest) {
             BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
-            if (building) building->Begin_Anim(BANIM_PRE_PRODUCTION,building->HealthRatio<=Rule->ConditionYellow,false,0);
+			if (building) building->Begin_Anim(BANIM_PRE_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0);
         }
         Status=3;
     } else {
@@ -2771,21 +2771,21 @@ int UnitClass::Do_MISSION_UNLOAD()
                         if (Locomotion->Is_Moving()) Stop_Driver();
                         if (Ready_To_Commence()) Commence();
                     } else {
-                        QueueMission(MISSION_HARVEST,false);
-                        if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);Commence(); }
+						QueueMission(MISSION_HARVEST, false);
+						if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);Commence(); }
                     }
                 } else {
                     BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
                     bool active=false;
-                    if (building && building->Class->IsRefinery) active=building->Anims[BANIM_PRODUCTION]!=0;
+					if (building && building->Class->IsRefinery) active = building->Anims[BANIM_PRODUCTION] != 0;
                     if (active) return 1;
                     IsDumping=false;
 					if (NavCom && MissionQueue != -1 && MissionQueue != MISSION_HARVEST) {
                         if (Locomotion->Is_Moving()) Stop_Driver();
                         if (Ready_To_Commence()) Commence();
                     } else {
-                        QueueMission(MISSION_HARVEST,false);
-                        if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);Commence(); }
+						QueueMission(MISSION_HARVEST, false);
+						if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);Commence(); }
                     }
                 }
                 break;
@@ -2793,8 +2793,8 @@ int UnitClass::Do_MISSION_UNLOAD()
             case 3: {
                 BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
                 if (!building) {
-                    if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);
-                    QueueMission(MISSION_HARVEST,true);
+					if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);
+					QueueMission(MISSION_HARVEST, true);
                     int delay=Current_Mission_Control().Normal_Delay();
                     return delay+Random_Pick(0,2);
                 } else {
@@ -2813,7 +2813,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                             TPoint3D<int> const &o=type->RefinerySmokeOffsetTwo; Coord offset=o;
                             building->ParticleSystems[6]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0,smoke.Count()-1)]),building->Get_Coord()+offset,0,building,COORD_NONE);
                         }
-                        if (!building->Anims[BANIM_SPECIAL_ONE]) building->Begin_Anim(BANIM_SPECIAL_ONE,building->HealthRatio<=Rule->ConditionYellow,false,0);
+						if (!building->Anims[BANIM_SPECIAL_ONE]) building->Begin_Anim(BANIM_SPECIAL_ONE, building->HealthRatio <= Rule->ConditionYellow, false, 0);
                         int slot=Storage.First_Used_Slot();
                         HouseClass *owner=building->Owner_HouseClass();
                         int purifiers=owner->NumOrePurifiers;
@@ -2832,19 +2832,19 @@ int UnitClass::Do_MISSION_UNLOAD()
                                 Set_Stage(0);
                             }
                         } else {
-                            if (building->Class->IsRefinery) building->Begin_Anim(BANIM_PRODUCTION,building->HealthRatio<=Rule->ConditionYellow,false,0);
+							if (building->Class->IsRefinery) building->Begin_Anim(BANIM_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0);
                             Status=4;
                             if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
                             if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
-                            if (building->Anims[BANIM_SPECIAL_ONE]) building->End_Anim(BANIM_SPECIAL_ONE);
+							if (building->Anims[BANIM_SPECIAL_ONE]) building->End_Anim(BANIM_SPECIAL_ONE);
                         }
                     }
 					if (NavCom && MissionQueue != -1 && MissionQueue != MISSION_HARVEST) {
-                        if (building->Class->IsRefinery) building->Begin_Anim(BANIM_PRODUCTION,building->HealthRatio<=Rule->ConditionYellow,false,0);
+						if (building->Class->IsRefinery) building->Begin_Anim(BANIM_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0);
                         Status=4;
                         if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
                         if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
-                        if (building->Anims[BANIM_SPECIAL_ONE]) building->End_Anim(BANIM_SPECIAL_ONE);
+						if (building->Anims[BANIM_SPECIAL_ONE]) building->End_Anim(BANIM_SPECIAL_ONE);
                     }
                     return 1;
                 }
@@ -4633,7 +4633,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	**	cannot proceed. This is accomplished with a radio message to this effect.
 	*/
 	if (HasAnyLink() && Class->MaxPassengers > 0 && Radio_Link(0)->Fetch_RTTI() == RTTI_INFANTRY) {
-		if(target && (target->AbstractFlags & ABSTRACT_TECHNO) && !ContainsLink((TechnoClass *)target)) Transmit_Message(RADIO_OVER_OUT);
+		if (target && (target->AbstractFlags & ABSTRACT_TECHNO) && !ContainsLink((TechnoClass *)target)) Transmit_Message(RADIO_OVER_OUT);
 	}
 
 	/*
@@ -4655,7 +4655,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
         if(refinery && Class->IsToHarvest) {
             if(refinery->ParticleSystems[5]) refinery->ParticleSystems[5]->Delete_Me();
             if(refinery->ParticleSystems[6]) refinery->ParticleSystems[6]->Delete_Me();
-            if(refinery->Anims[BANIM_SPECIAL_ONE]) refinery->End_Anim(BANIM_SPECIAL_ONE);
+			if (refinery->Anims[BANIM_SPECIAL_ONE]) refinery->End_Anim(BANIM_SPECIAL_ONE);
         }
     }
 
@@ -4689,11 +4689,11 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 					*/
 					if (b->Class->IsCanUnitRepair) {
 						if(HealthRatio<Rule->ConditionGreen) {target=0;QueueUpToEnter=b;}
-                        else {Transmit_Message(RADIO_OVER_OUT);target=0;}
+                        else {Transmit_Message(RADIO_OVER_OUT);target = 0;}
 					}
 				} else {
 					AbstractClass * oldnav = NavCom;
-					if (Transmit_Message(RADIO_DOCKING,b) != 1) {
+					if (Transmit_Message(RADIO_DOCKING, b) != 1) {
 						Transmit_Message(RADIO_OVER_OUT);
 						if (b->Class->IsCanUnitRepair) {
 							Assign_Archive_Target(target);
@@ -4715,11 +4715,11 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 					if (techno->HasAnyLink()) {
 						Assign_Archive_Target(target);
 					} else {
-						if (Transmit_Message(RADIO_HELLO,techno) == 1) {
+						if (Transmit_Message(RADIO_HELLO, techno) == 1) {
 							if (Transmit_Message(RADIO_DOCKING) == 1) {
                             // RA2 retains the destination and continues after the handshake.
                         } else
-							Transmit_Message(RADIO_OVER_OUT);
+								Transmit_Message(RADIO_OVER_OUT);
 						}
 					}
 				}
@@ -4748,7 +4748,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 			target = tcell;
 			immediate = false;
 			if (tcell != 0 && tcell->IsUnderBridge && !Is_Moving_Onto_Bridge()) {
-				Cell nearby = Map.Nearby_Location(tcell->CellID,SPEED_TRACK,Map.Get_Cell_Zone(tcell->CellID, Class->MZone, false),Class->MZone,false,Point2D(1, 1),false,true,false,false,Cell(0,0),0);
+				Cell nearby = Map.Nearby_Location(tcell->CellID, SPEED_TRACK, Map.Get_Cell_Zone(tcell->CellID, Class->MZone, false), Class->MZone, false, Point2D(1, 1), false, true, false, false, Cell(0, 0), 0);
 				if (nearby != CELL_NONE) {
 					target = &Map[nearby];
 				}
@@ -4839,7 +4839,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
                         } else {
                             Locomotion->Stop_Moving();
                             Set_Mission(MISSION_NONE);
-                            QueueMission(MISSION_ENTER,false);
+							QueueMission(MISSION_ENTER, false);
                             IsMoveToSkipped=true;
                             UnlimboingInfantry=true;
                         }
@@ -4919,7 +4919,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 			**	Establish radio contact protocol. If the facility responds correctly,
 			**	then remain in radio contact and proceed toward the desired destination.
 			*/
-			if (Transmit_Message(RADIO_HELLO,b) == 1) {
+			if (Transmit_Message(RADIO_HELLO, b) == 1) {
 				if (Transmit_Message(RADIO_DOCKING) == 1) {
 					FootClass::Assign_Destination(target, immediate);
 					Path[0] = FACING_NONE;
@@ -4961,13 +4961,13 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 		Fetch_RTTI() == RTTI_UNIT && (Class->IsToHarvest || Class->IsToVeinHarvest) &&
 		Get_Mission() != MISSION_UNLOAD) {
 
-		if (Radio_Link(0) != b && !b->HasAnyLink() && Transmit_Message(RADIO_HELLO,b) == 1 &&
+		if (Radio_Link(0) != b && !b->HasAnyLink() && Transmit_Message(RADIO_HELLO, b) == 1 &&
 			Get_Mission() != MISSION_ENTER && Get_Mission() != MISSION_HARVEST) {
-			QueueMission(MISSION_ENTER,false);
+			QueueMission(MISSION_ENTER, false);
 			target = 0;
 		} else {
 			if (target != 0 && target->Fetch_RTTI() == RTTI_BUILDING && Radio_Link(0) != target) {
-				Cell nearby = Map.Nearby_Location(Cell(b->Get_Coord()),SPEED_WHEEL,Map.Get_Cell_Zone(Cell(b->Get_Coord()), Class->MZone, false),Class->MZone,false,Point2D(1, 1),false,true,false,false,Cell(0,0),0);
+				Cell nearby = Map.Nearby_Location(Cell(b->Get_Coord()), SPEED_WHEEL, Map.Get_Cell_Zone(Cell(b->Get_Coord()), Class->MZone, false), Class->MZone, false, Point2D(1, 1), false, true, false, false, Cell(0, 0), 0);
 				if (nearby != CELL_NONE) {
 					target = &Map[nearby];
 				} else {
