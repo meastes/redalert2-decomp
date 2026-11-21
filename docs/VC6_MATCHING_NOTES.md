@@ -3510,3 +3510,9 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   statements before measuring further.
 - Scratch compiles through `tailmap.compile_text` share one source path per unit; run variants of one unit one
   after another, never in parallel (parallel runs silently score each other's text).
+- Probe sites must stand after the disputed call to count (N runs from the call to the end); before it only a
+  charged pad moves anything. mapgen Create_Region_From_Cell 0x56E100: empty sites at the top change nothing,
+  a pad of 48 units makes `TPoint2D<short>::operator!=` a call and one of 144 gives the image's whole call list
+  (`VectorClass<Cell>::Clear` from the destructor at both returns), 300 overshoots: the image has about
+  100..190 units more charged before the returns. A pad sweep is not monotonic past its window, so step it
+  finely (48 units) before reading a bracket.
