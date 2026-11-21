@@ -2179,11 +2179,11 @@ void UnitClass::Per_Cell_Process(PCPType reason)
 		UpdateSight(false, false, false, 0);
 		Map.RevealArea3(Get_Coord(), 0, LastSightRange + 3, 0);
 		if (!IsDumping && Ready_To_Commence()) Commence();
-		if (Class->IsToHarvest && Get_Mission() != MISSION_UNLOAD && CurrentMission != 7 && MissionQueue != 7 && !IsDumping) {
+		if (Class->IsToHarvest && Get_Mission() != MISSION_UNLOAD && CurrentMission != MISSION_ENTER && MissionQueue != MISSION_ENTER && !IsDumping) {
 			RadioClass * radio = Radio_Link(0);
 			if (radio && radio->What_Am_I() == 6 && ((BuildingClass *)radio)->Class->IsRefinery) Transmit_Message(RADIO_OVER_OUT);
 		}
-		if (Class->IsToVeinHarvest && Get_Mission() != MISSION_UNLOAD && CurrentMission != 7 && MissionQueue != 7 && !IsDumping) {
+		if (Class->IsToVeinHarvest && Get_Mission() != MISSION_UNLOAD && CurrentMission != MISSION_ENTER && MissionQueue != MISSION_ENTER && !IsDumping) {
 			RadioClass * radio = Radio_Link(0);
 			if (radio && radio->What_Am_I() == 6 && ((BuildingClass *)radio)->Class->IsWeeder) Transmit_Message(RADIO_OVER_OUT);
 		}
@@ -2191,7 +2191,7 @@ void UnitClass::Per_Cell_Process(PCPType reason)
 		CellClass * current_cell = &Map[Get_Coord()];
 		LandType land = current_cell->Land_Type();
 		if (!Locomotion->Is_Moving() && Can_Enter_Cell(current_cell, FACING_NONE, -1, 0, true) == 7 && (!IsOnBridge || !current_cell->IsUnderBridge) && !IsSinking) {
-			if (CurrentMission != 7) {
+			if (CurrentMission != MISSION_ENTER) {
 				new AnimClass(Combat_Anim(Strength, Rule->C4Warhead, land, Get_Coord()), Get_Coord(), 0, 1, (ShapeFlags_Type)0x2600, Get_Explosion_Z(Get_Coord()));
 				int damage = Strength;
 				Combat_Lighting(Center_Coord(), damage, Rule->C4Warhead, 0, 0);
@@ -2230,7 +2230,7 @@ bool UnitClass::Render(Rect & rect, bool forced, bool extras_only) const
 {
 	if (IsTethered) {
 		TechnoClass *contact = Radio_Link(0); // RA2: RA2's form
-		if (contact->Fetch_RTTI() == RTTI_BUILDING && (contact->Get_Mission() == MISSION_UNLOAD || contact->MissionQueue == 16)) { // RA2: as above
+		if (contact->Fetch_RTTI() == RTTI_BUILDING && (contact->Get_Mission() == MISSION_UNLOAD || contact->MissionQueue == MISSION_UNLOAD)) { // RA2: as above
 			DelayTimerClass *state = &contact->Door; // RA2: as above
 			if (state->Is_Count_Up_Active() || state->Is_Count_Down_Active() || state->Is_Count_Up_Complete() || state->Is_Count_Down_Complete()) { // RA2: as above
 				return(false); // RA2: as above
@@ -2727,7 +2727,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                         else if (!House->Is_Human_Player() && Session.Type) QueueMission((MissionType)15,false);
                         else QueueMission((MissionType)5,false);
                     }
-                } else if (MissionQueue!=-1 && MissionQueue!=16) Commence();
+				} else if (MissionQueue != -1 && MissionQueue != MISSION_UNLOAD) Commence();
                 break;
                 default: break;
             }
@@ -2767,7 +2767,7 @@ int UnitClass::Do_MISSION_UNLOAD()
             case 4: {
                 if (Class->IsToVeinHarvest) {
                     IsDumping=false;
-                    if (NavCom && MissionQueue!=-1 && MissionQueue!=10) {
+					if (NavCom && MissionQueue != -1 && MissionQueue != MISSION_HARVEST) {
                         if (Locomotion->Is_Moving()) Stop_Driver();
                         if (Ready_To_Commence()) Commence();
                     } else {
@@ -2780,7 +2780,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                     if (building && building->Class->IsRefinery) active=building->Anims[8]!=0;
                     if (active) return 1;
                     IsDumping=false;
-                    if (NavCom && MissionQueue!=-1 && MissionQueue!=10) {
+					if (NavCom && MissionQueue != -1 && MissionQueue != MISSION_HARVEST) {
                         if (Locomotion->Is_Moving()) Stop_Driver();
                         if (Ready_To_Commence()) Commence();
                     } else {
@@ -2839,7 +2839,7 @@ int UnitClass::Do_MISSION_UNLOAD()
                             if (building->Anims[10]) building->End_Anim((BAnimType)10);
                         }
                     }
-                    if (NavCom && MissionQueue!=-1 && MissionQueue!=10) {
+					if (NavCom && MissionQueue != -1 && MissionQueue != MISSION_HARVEST) {
                         if (building->Class->IsRefinery) building->Begin_Anim((BAnimType)8,building->HealthRatio<=Rule->ConditionYellow,false,0);
                         Status=4;
                         if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
@@ -4632,14 +4632,14 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	**	Transport vehicles must tell all passengers that are about to load, that they
 	**	cannot proceed. This is accomplished with a radio message to this effect.
 	*/
-	if (HasAnyLink() && Class->MaxPassengers > 0 && Radio_Link(0)->Fetch_RTTI() == 15) {
+	if (HasAnyLink() && Class->MaxPassengers > 0 && Radio_Link(0)->Fetch_RTTI() == RTTI_INFANTRY) {
 		if(target && (target->AbstractFlags & 1) && !ContainsLink((TechnoClass *)target)) Transmit_Message((RadioMessageType)3);
 	}
 
 	/*
 	 * If tethered to a carryall while sleeping, untether before moving.
 	 */
-	if (target != 0 && HasAnyLink() && Get_Mission() == 0 && IsTethered && Radio_Link(0)->Fetch_RTTI() == 2) {
+	if (target != 0 && HasAnyLink() && Get_Mission() == MISSION_SLEEP && IsTethered && Radio_Link(0)->Fetch_RTTI() == RTTI_AIRCRAFT) {
 		AircraftClass * a = (AircraftClass *)Radio_Link(0);
 		if (a->Class->IsCarryall) {
 			a->Assign_Destination(0, true);
@@ -4649,7 +4649,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	}
 
 	BuildingClass * b = As_Building(target);
-    if(Get_Mission()==16 || MissionQueue==16) {
+	if (Get_Mission() == MISSION_UNLOAD || MissionQueue == MISSION_UNLOAD) {
         Cell unload_cell=Get_Cell()+AdjacentCell[6];
         BuildingClass *refinery=(BuildingClass *)Map[unload_cell].Cell_Building();
         if(refinery && Class->IsToHarvest) {
@@ -4662,7 +4662,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	/*
 	**	Handle entry logic here.
 	*/
-	if (Get_Mission() == 7 || MissionQueue == 7) {
+	if (Get_Mission() == MISSION_ENTER || MissionQueue == MISSION_ENTER) {
 
 		/*
 		**	If not already in radio contact (presumed with the transport), then
@@ -4671,10 +4671,10 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 		*/
 		if (!HasAnyLink()) {
 			TechnoClass *destination_techno=Dynamic_Cast<TechnoClass *>(target);
-            if(destination_techno && destination_techno->Fetch_RTTI()==1) {
+			if (destination_techno && destination_techno->Fetch_RTTI() == RTTI_UNIT) {
 				QueueUpToEnter = As_Unit(target);
                 Assign_Archive_Target(0);target=0;
-            } else if (b != 0 && b->Fetch_RTTI()==6) {
+			} else if (b != 0 && b->Fetch_RTTI() == RTTI_BUILDING) {
 
 				/*
 				**	Determine if the transport is already in radio contact. If so, then just move
@@ -4827,7 +4827,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
         persist->GetClassID(&tclsid);
         bool drive=true;
         if(contact) {
-            if(contact->Fetch_RTTI()==6) {
+			if (contact->Fetch_RTTI() == RTTI_BUILDING) {
 				BuildingClass * building = As_Building(contact);
 				CellClass * cell = As_Cell(target);
                 if(building->Class->IsDockUnload && cell && !cell->Cell_Unit(false)) {
@@ -4958,15 +4958,15 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	 * clicked target is that building (and the houses are allied).
 	 */
 	if (b != 0 && Class->Dock.Count() > 0 && Unit_Type_Has_Dock(Class, b->Class) &&
-		Fetch_RTTI() == 1 && (Class->IsToHarvest || Class->IsToVeinHarvest) &&
-		Get_Mission() != 16) {
+		Fetch_RTTI() == RTTI_UNIT && (Class->IsToHarvest || Class->IsToVeinHarvest) &&
+		Get_Mission() != MISSION_UNLOAD) {
 
 		if (Radio_Link(0) != b && !b->HasAnyLink() && Transmit_Message((RadioMessageType)2,b) == 1 &&
-			Get_Mission() != 7 && Get_Mission() != 10) {
+			Get_Mission() != MISSION_ENTER && Get_Mission() != MISSION_HARVEST) {
 			QueueMission((MissionType)7,false);
 			target = 0;
 		} else {
-			if (target != 0 && target->Fetch_RTTI() == 6 && Radio_Link(0) != target) {
+			if (target != 0 && target->Fetch_RTTI() == RTTI_BUILDING && Radio_Link(0) != target) {
 				Cell nearby = Map.Nearby_Location(Cell(b->Get_Coord()),(SpeedType)2,Map.Get_Cell_Zone(Cell(b->Get_Coord()), Class->MZone, false),Class->MZone,false,Point2D(1, 1),false,true,false,false,Cell(0,0),0);
 				if (nearby != CELL_NONE) {
 					target = &Map[nearby];
@@ -4986,7 +4986,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 		if (!(cellptr->IsUnderBridge)) {
 			ObjectClass * occupier = cellptr->Cell_Occupier();
 			while (occupier != 0) {
-				if (occupier != this && occupier->Fetch_RTTI() == 6 && ((BuildingClass *)occupier)->Class->IsCanUnitRepair) {
+				if (occupier != this && occupier->Fetch_RTTI() == RTTI_BUILDING && ((BuildingClass *)occupier)->Class->IsCanUnitRepair) {
 					Locomotion->Power_On();
 					break;
 				}
@@ -5378,7 +5378,7 @@ void UnitClass::Scatter(Coord const &threat, bool forced, bool nokidding)
         if (Current_Mission_Control().IsParalyzed) {
             return;
         }
-        if ((Fetch_RTTI() != 1 || !IsDumping)
+		if ((Fetch_RTTI() != RTTI_UNIT || !IsDumping)
             && (NavCom == 0 || (nokidding && !IsRotating))
             && (TarCom == 0 || forced || Random_Pick(1, 4) == 1)) {
             int facing;
@@ -6814,7 +6814,7 @@ void UnitClass::Visceroid_AI()
             direction = (direction + 1) & 7;
             Cell const &neighbor = Adjacent_Cell(position, (FacingType)direction);
             ObjectClass *object = Map[neighbor].Cell_Occupier();
-            if (object && object->Fetch_RTTI() == 1 && ((UnitClass *)object)->Class->IsSmallVisceroid) {
+			if (object && object->Fetch_RTTI() == RTTI_UNIT && ((UnitClass *)object)->Class->IsSmallVisceroid) {
                 UnitClass *other = (UnitClass *)object;
                 if (other->NavCom || other->TarCom) return;
                 other->Assign_Destination(this, true);
