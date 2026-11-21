@@ -12176,7 +12176,6 @@ bool MapClass::Rebuild_Cliffs_At(Cell const & cell)
 /// <param name="to_subzone">The subzone being moved into.</param>
 /// <returns>Returns with the threat value. Levels that carry no threat rating return
 /// zero.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 16 bytes differ (adopted text)
 int MapClass::Region_Threat(HouseClass * house, int level, int from_subzone, int to_subzone)
 {
 	switch (level) {
@@ -12237,15 +12236,17 @@ int MapClass::Region_Threat(HouseClass * house, int level, int from_subzone, int
 				facing = FACING_N;
 			}
 
-			int from_threat1 = house->Regions[Cell_Region(RegionQuadrantOffsets[FromRegionQuadrants[facing][0]] + Cell(from_block_x, from_block_y))].Threat_Value();
-			int from_threat2 = house->Regions[Cell_Region(RegionQuadrantOffsets[FromRegionQuadrants[facing][1]] + Cell(from_block_x, from_block_y))].Threat_Value();
+			Cell from_cell(from_block_x, from_block_y); // RA2: ra2-decomp's identical twin (0x585F40) names both block cells
+			Cell to_cell(to_block_x, to_block_y);
+			int from_threat1 = house->Regions[Cell_Region(RegionQuadrantOffsets[FromRegionQuadrants[facing][0]] + from_cell)].Threat_Value();
+			int from_threat2 = house->Regions[Cell_Region(RegionQuadrantOffsets[FromRegionQuadrants[facing][1]] + from_cell)].Threat_Value();
 			int from_threat = from_threat1;
 			if (from_threat1 >= from_threat2) {
 				from_threat = from_threat2;
 			}
 
-			int to_threat1 = house->Regions[Cell_Region(RegionQuadrantOffsets[ToRegionQuadrants[facing][0]] + Cell(to_block_x, to_block_y))].Threat_Value();
-			int to_threat2 = house->Regions[Cell_Region(RegionQuadrantOffsets[ToRegionQuadrants[facing][1]] + Cell(to_block_x, to_block_y))].Threat_Value();
+			int to_threat1 = house->Regions[Cell_Region(RegionQuadrantOffsets[ToRegionQuadrants[facing][0]] + to_cell)].Threat_Value();
+			int to_threat2 = house->Regions[Cell_Region(RegionQuadrantOffsets[ToRegionQuadrants[facing][1]] + to_cell)].Threat_Value();
 			if (to_threat1 >= to_threat2) {
 				to_threat1 = to_threat2;
 			}
@@ -12255,7 +12256,6 @@ int MapClass::Region_Threat(HouseClass * house, int level, int from_subzone, int
 	}
 	return(0);
 }
-#endif
 
 
 
