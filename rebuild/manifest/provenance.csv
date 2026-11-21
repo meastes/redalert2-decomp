@@ -10725,6 +10725,7 @@ rocket,0063dbb0,?Destination@RocketLocomotionClass@@UAG?AUCoordStruct@@XZ,36,a,m
 rocket,0063dbe0,?Position_At@RocketLocomotionClass@@AAE?AVCoord@@H@Z,261,a,mischa85,edit,,,
 rocket,0063dcf0,?Reached_Target@RocketLocomotionClass@@AAE_NPBURocketStruct@@@Z,288,a,mischa85,edit,,,
 rocket,0063de10,?Pitch_To_Target@RocketLocomotionClass@@AAENXZ,127,a,mischa85,edit,,,
+rocket,0063de90,?Process@RocketLocomotionClass@@UAGEXZ,2368,b,"existing tree methods (Point2D copy, Dot_Product)",rematch,6.6,Astra r2368. Baseline 1030 differing bytes. Pitch_To_Target takes the ground length through the existing Point2D (copied from the coordinate difference) and Point2D::Dot_Product: that inline site is the one the original holds after the dive (lane F5's probe). Applied on main's text (lane F5's ObjectClass::Distance form kept; the packet's older Distance_To helper change not needed). Normal 2368/2368; rocket 30 to 31 exact.,
 rocket,0063e7d0,?Detonate@RocketLocomotionClass@@AAEXXZ,678,a,mischa85,edit,,,
 rocket,0063ea80,?Move_To@RocketLocomotionClass@@UAGXUCoordStruct@@@Z,202,a,mischa85,edit,,,
 rocket,0063eb50,?Stop_Moving@RocketLocomotionClass@@UAGXXZ,3,a,mischa85,edit,,,
