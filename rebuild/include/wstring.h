@@ -47,7 +47,7 @@ public:
 	void			removeSpaces(void);
 	void			trimLeading(Wstring const& delim); // RA2
 	void			trimTrailing(Wstring const& delim); // RA2
-	char const *	c_str(void) const { return str; } // RA2: inline, as ra2-decomp's wstring.h has it
+	char const * c_str(void) const { return str; } // RA2: inline, as ra2-decomp's wstring.h has it
 	char*			get(void) const;
 	char			get(unsigned int index);
 	char*			text(void) const; // RA2
