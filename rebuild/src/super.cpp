@@ -609,7 +609,7 @@ bool SuperClass::Can_Place() // RA2: is not const (0x0069D820)
 /// <param name="cell">The cell that was designated as the target.</param>
 /// <param name="player">Is this for a player owned super weapon? If so, then the
 /// targeting cursor gets cleared.</param>
-void SuperClass::Place(Cell const &cell, bool player) // RA2: does each weapon type's effect here (0x0069D850)
+void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon type's effect here (0x0069D850)
 {
 	switch (Class->Type) {
 	case SUPER_CHRONO_SPHERE: // RA2: as above
