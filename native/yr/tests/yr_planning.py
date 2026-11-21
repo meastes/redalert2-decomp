@@ -15,16 +15,17 @@ glue/yr_app_hooks.cpp) and harness orders (glue/yr_harness.cpp select/plan/plans
              tank's; Player_Assign_Mission, the click's path): three planned waypoints (nodes);
   frame 160  plans: planning mode on, three nodes;
   frame 170-178  (lane N23) the mouse on the second node and a left click there (`@node=1`): the next to last node
-             of the path cannot close a loop, so planning mode refuses the press (FUN_0063A5A0's InvalidNodeX)
-             instead of the map planning it again as the path's fourth waypoint; planloop at 181: the path has
-             three nodes;
+             of the path cannot close a loop, so planning mode refuses the press (FUN_0063A5A0's InvalidNodeX;
+             the refusal flag is cleared each frame, so only its effect is checked: planloop at 181, the path
+             still has three nodes; the old build's map click on a planned node planned nothing either);
   frame 182-192  the mouse on the first node (it becomes the hovered node; FUN_0063AB60 keeps the normal cursor),
              the left button down (FUN_0063A5A0 picks the node up; planloop at 188: picked 0) and up
              (FUN_0063A8E0 connects the paths to it: a closed loop; planloop at 192-196: loop start 0 over 3
              nodes, still three nodes);
   frame 200  PlanningMode clicked again: the plan is committed (planning mode off) and the tanks set out;
   frame 300  plans and where: planning mode off, the first tank moved from where it was at frame 100.
-Before lane N23 both presses fell through to the map: nothing was picked up and no loop closed.
+On the build before lane N23 (FUN_0063AB60 / FUN_0063A5A0 returning false) the first node is hovered but not
+picked up and no loop is closed: the test fails there.
 
   yr_planning.py --binary <yr-native> --data-dir <game folder> --work <dir>
 Skipped (77) without the installed game (gamemd.exe in --data-dir) and for the Windows build.
@@ -111,7 +112,7 @@ def main():
         if loops[0][4] != 3:
             failures.append('the path is not the three planned nodes: %s' % (loops[0],))
         if loops[1][4] != 3:
-            failures.append('the press on the second node was not refused (the map planned it again): %s' % (loops[1],))
+            failures.append('the press on the second node changed the path: %s' % (loops[1],))
         if loops[2][1] != 0:
             failures.append('the first node is not the hovered node with the mouse on it: %s' % (loops[2],))
         if loops[3][0] != 0:
