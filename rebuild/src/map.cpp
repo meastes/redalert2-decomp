@@ -6160,7 +6160,7 @@ void MapClass::Repair_Bridge(Cell const & cell)
 
 
 // Adjacent_Cell_L: text adopted from ra2-decomp src/map.cpp (file-local there; its DestroyConcreteBridgeAt and DestroyWoodBridgeAt match through it)
-static inline Cell Adjacent_Cell_L(Cell const &cell, FacingType facing)
+static inline Cell Adjacent_Cell_L(Cell const & cell, FacingType facing)
 {
 	return (AdjacentCell[(int)facing & 7] + cell);
 }
