@@ -6236,7 +6236,7 @@ void MapClass::Destroy_Bridge2_Near(Cell const &cell) // RA2: RA2's form
 
 destroy_span: // RA2: as above
 	{
-		step = Facing_Sub(shared_direction, FACING_180); // RA2: as above
+	step = Facing_Sub(shared_direction, FACING_180); // RA2: as above
 		Cell end = spancell; // RA2: as above
 		int hits; // RA2: as above
 		for (hits = 0; hits < 3; ++hits) { // RA2: as above
