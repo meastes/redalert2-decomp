@@ -1311,6 +1311,37 @@ keys type their characters only with `RA2_NATIVE_SCRIPT_AS_USER=1`. ctests
 32 bits there), the Options page's check boxes reach RA2.INI, and the in-game commands with the
 diplomacy screen run to their frame target.
 
+### Mission soak (lane N25)
+
+`tests/mission_soak.py` (ctests `mission-soak-ra2-allied`, `-ra2-soviet`, `-yr-allied`, `-yr-soviet`,
+label `soak`, outside the default gate) plays every campaign mission of a side headless: mission n is
+reached through the menus with missions 1 to n-1 won by `RA2_NATIVE_FORCE_END`, then played (no forced
+end) for 4,000 game frames with scripted orders, twice with one seed, and the two runs compared. The
+harness side is `link/harness_soak.cpp` (RA2) and the soak part of `yr/glue/yr_harness.cpp` (YR), the
+same lines in both, all test scaffolding:
+
+- `RA2_NATIVE_SOAK=<period>`: `soak-mission` at each scenario start; `soak-trigger <frame> gone|new|tripped`
+  as the live triggers change (a volatile trigger that sprang leaves the list; a persistent one that springs
+  and resets in one frame is not seen); `soak-timer`, `soak-house ... defeated`; `soak-digest` every
+  `<period>` game frames (a hash of every techno's type, house, place, strength and mission, the houses'
+  money, and a hash of the scenario's random generator).
+- `RA2_NATIVE_SOAK_SEED=<n>`: the custom seed Init_Random takes instead of GetTickCount (RA2 CustomSeed,
+  set at Select_Game's seam; YR DAT_00A8ED98, set by a static initialiser, which runs after the original data).
+- `RA2_NATIVE_SOAK_SPEED=<0-6>`: a campaign's frame delay. Main_Loop fixes single play at 2 ticks (30 frames
+  a second) unless `-SPEEDCONTROL`'s flag is set; the harness sets the flag and the delay, so a soak runs
+  at several hundred frames a second.
+- `RA2_NATIVE_SOAK_END=<frames>[@<n>]`: the n-th scenario of the run ends the run (milestone `soak-end`,
+  `--run-to=soak-end`) at that game frame, or when it is won or lost.
+- `RA2_NATIVE_SOAK_DUMP=<from>[-<to>]`: every techno at those frames (to find what a desync changed).
+- `RA2_NATIVE_ORDERS` takes `+<n>[/<p>] <order>`: n game frames into each scenario, then every p frames.
+  RA2's scripted orders gained `deploy <ID|*>` (an MCV unpacks, mission 16).
+
+Runs with one seed at one speed give the same digests. Runs at different speeds do not (Allied 1: a
+DMISL's mission differs from game frame 70 between speed 0 and the normal 2): something in play is timed
+in wall-clock ticks. The original has such timers (SystemTimerClass: the scenario's pause timer, the
+elapsed time, the talk bubbles); which one this is has not been found yet, so the soak compares runs at
+the same speed only.
+
 ## Layers
 
 1. **Native view** (`tools/native_units.py`, run at configure time). Reads the
