@@ -1747,11 +1747,11 @@ void TeamClass::Coordinate_Move(void)
 				if (Coordinate_Conscript(unit)) {
 					finished = false;
 				}
-				if (unit->Get_Mission() == 0x10 || unit->MissionQueue == 0x10) { // RA2: as above
+				if (unit->Get_Mission() == MISSION_UNLOAD || unit->MissionQueue == MISSION_UNLOAD) { // RA2: as above
 					finished = false;
 				}
 				if (_Is_It_Breathing(unit) && (unit->IsInitiated || unit->Fetch_RTTI() == RTTI_AIRCRAFT) // RA2: as above
-					&& unit->Get_Mission() != 0x10 && unit->MissionQueue != 0x10) { // RA2: as above
+					&& unit->Get_Mission() != MISSION_UNLOAD && unit->MissionQueue != MISSION_UNLOAD) { // RA2: as above
 					int stray = Stray_Distance(); // RA2: as above
 					if (unit->In_Air()) { // RA2: as above
 						stray *= 2; // RA2: as above
@@ -2672,7 +2672,7 @@ void TeamClass::TMission_DEPLOY(TeamMissionClass * mission, bool)
 		if (_Is_It_Breathing(unit) && (unit->IsInitiated || unit->Fetch_RTTI() == RTTI_AIRCRAFT)) { // RA2: as above
 			bool mcv = unit->Fetch_RTTI() == RTTI_UNIT && ((UnitClass *)unit)->Class->DeploysInto != 0; // RA2: as above
 			bool deployer = unit->Fetch_RTTI() == RTTI_UNIT && (((UnitClass *)unit)->Class)->IsSimpleDeployer; // RA2: as above
-			bool infantry = unit->Fetch_RTTI() == 0xF && ((InfantryClass *)unit)->Is_Deployer(); // RA2: as above
+			bool infantry = unit->Fetch_RTTI() == RTTI_INFANTRY && ((InfantryClass *)unit)->Is_Deployer(); // RA2: as above
 			if (mcv) { // RA2: as above
 				finished = false; // RA2: as above
 				if (unit->Get_Mission() != MISSION_UNLOAD) { // RA2: as above
