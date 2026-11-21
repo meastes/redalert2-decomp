@@ -372,6 +372,9 @@ def main():
     ap.add_argument('--hd', default='3', help='HD vehicles chosen in all three games (0: off; the cap checks need 3)')
     ap.add_argument('--background', action='store_true', help='Bravo plays as the iOS app: resign, backgrounds, no broadcast (C22)')
     ap.add_argument('--extras', action='store_true', help='coverage runs (N10): a beacon placed and deleted in the game')
+    ap.add_argument('--desync', type=int, default=0, help='coverage runs (N22): at this frame Alpha alone gets a tank '
+                    '(RA2_NATIVE_ORDERS spawn), so the games part: passes when one of them reports it (Print_CRCs, SYNC*.TXT) '
+                    'and neither faults')
     ap.add_argument('--wine-prefix-b', default='')
     ap.add_argument('--wine', default='')
     a = ap.parse_args()
@@ -400,6 +403,8 @@ def main():
     alpha = Instance('Alpha', a.binary, work, a.data_dir, a.game_exe, host_script(a.frames, a.extras), hd=a.hd)
     bravo = Instance('Bravo', a.binary_b or a.binary, work, a.data_dir, a.game_exe, joiner_script(a.frames, a.background), prefix=prefix,
                      ios_like=a.background, hd=a.hd)
+    if a.desync:
+        alpha.env['RA2_NATIVE_ORDERS'] = '%d spawn MTNK 2 2' % a.desync
     # Alpha leaves at its frame count; Bravo, told the host has gone, is then closed (20 s on).
     # Alpha's wait follows its own frames (finish_paced): a loaded machine plays the pair slower.
     try:
@@ -424,6 +429,22 @@ def main():
             problems.append('%s: exit %s, %d bad lines%s' % (inst.name, inst.code, len(bad), (': ' + bad[0][:120]) if bad else ''))
         if 'Starting scnenario' not in inst.out:
             problems.append('%s never reached the game' % inst.name)
+    if a.desync:
+        # Lane N22: the out-of-sync path (Execute_DoList's CRC check, Print_CRCs and its object CRCs, the
+        # TXT_OUT_OF_SYNC box), not the rest of the pair's checks.
+        import glob
+        logs = glob.glob(os.path.join(work, 'Alpha', '**', 'SYNC*.TXT'), recursive=True) + glob.glob(
+            os.path.join(work, 'Bravo', '**', 'SYNC*.TXT'), recursive=True)
+        print('lan-pair: desync at frame %d: %d sync logs %s' % (a.desync, len(logs), [os.path.relpath(x, work) for x in logs]))
+        # (the out-of-sync box stops the games: a stalled wait is expected, a fault is not)
+        problems = [x for x in problems if not re.match(r'\w+: exit timeout, 0 bad lines$', x)]
+        if not logs:
+            problems.append('no sync log written after the desync')
+        if problems:
+            print('lan-pair: FAILED (%s)' % '; '.join(problems))
+            return 1
+        print('lan-pair: passed')
+        return 0
     if a.background:
         problems += background_problems(alpha.out, bravo.out)
     # HD vehicles in a network game (C22): 3x chosen, 2x played; the skirmish keeps 3x.
