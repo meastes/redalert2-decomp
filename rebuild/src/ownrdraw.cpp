@@ -146,7 +146,6 @@ void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x5E8710
 int __fastcall Dialog_ID_Of_Window(HWND window); // RA2: 0x5EAB00
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x5FEE70
 void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: as above
-void __fastcall Blend_Rect(Rect *area, Surface *surface, int color, int alpha); // RA2: as above
 BOOL __stdcall Redraw_Window(HWND window, RECT *rect); // RA2: as above
 void __fastcall Show_Dialog(HWND dialog, int kind); // RA2: as above
 void __fastcall Move_Window(HWND window, int x, int y); // RA2: as above
@@ -306,7 +305,6 @@ bool __fastcall Main_Loop(); // RA2: as above
 void __stdcall Set_Paint_Disabled_Children(struct HWND__ *window, int unknown2); // RA2: as above
 
 
-void __fastcall Inflate_Rect(Rect & rect, int amount); // RA2: 0x6F1B00 (progress.cpp)
 
 namespace OwnerDraw { // RA2: as above
 
@@ -387,6 +385,13 @@ void Init_Default_Colors() // RA2: as above
     Brown_Color = 0x443716; // RA2: as above
 }
 
+}
+
+
+// RA2: the ra2-decomp column copy constructor is defined in the owner-draw unit.
+OwnerDraw::ColumnData::ColumnData(ColumnData & that)
+	: xPos(that.xPos), width(that.width), cells(that.cells)
+{
 }
 
 
