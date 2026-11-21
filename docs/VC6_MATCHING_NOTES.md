@@ -3288,6 +3288,7 @@ places: the first line of the unit (before every header) and the function's own 
   (505 bytes off without it). Its `description` local leaves the same 6 bytes at +0..+5; its
   `memcpy(&address, node, sizeof(address))` compiles to the tree's bytes with the same window (-1, +0); its loop
   text (slot_name, player_name, stricmp written out) is 143 bytes off at every count.
+- Landed as a set (lane O10, owner ruling): with the workers' delivered texts the set's fragile rows changed again. All six with r2459's Blend_Rect line after Resize_Dialog_To_Screen cost Encode_Game_Options; the six alone cost SelectClass::Action and loaddlg LoadOptionsClass::Dialog 0x53B770 (9 B, off only when D, H, C and P are all in); the six with codex1 r2486's form (Inflate_Rect in rect.h, Blend_Rect in ownrdraw.h, four unit-local copies removed) keep the pair's Encode_Game_Options, Action and Dialog and cost Print_CRCs and Pick_Lobby 0x744090, both with DoType windows on both header states (probes at the end of rect.h), so those two park. A fourth row's measurement on old texts says little about the final set: measure the final texts together.
 
 ## A name local in place of an accessor removes the pending sites that keep a nested template a call (found in the rebuild (lane F9, high))
 Found in the rebuild (lane F9, high): AnimTypeClass::Read_INI 0x425690 and the out-of-line TFind_Or_Make<AnimTypeClass>

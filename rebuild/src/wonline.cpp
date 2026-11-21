@@ -787,7 +787,6 @@ static inline bool Same_Player_Name(wchar_t const * first, wchar_t const * secon
 /// house, and color, into a single comma-separated string for transmission over WOL.
 /// </summary>
 /// <param name="out">Buffer that receives the encoded options string.</param>
-void Encode_Game_Options(char * out); // RA2: the definition is not exact yet
 void Encode_Game_Options(char * out)
 {
 	static char useroptions[512];
@@ -1801,7 +1800,6 @@ void Refresh_Game_List(void)
 	if (dialog == WS_Top_Window()) SetFocus(GetDlgItem(dialog, 0x540));
 }
 
-#ifdef RA2_NON_MATCHING // exact form, count-sensitive (windows and probe in units.json; HouseClass::Production_Status_Changed, the TibSun archive's inline member, came into house.h)
 void Draw_Player_List(int keep_selection, bool force)
 {
 	HWND win = GameoptWindow();
@@ -2088,7 +2086,6 @@ void Draw_Player_List(int keep_selection, bool force)
 	SendDlgItemMessageA(win, 0x53E, OD_DISABLEPAINT, 0, 0);
 	InvalidateRect(GetDlgItem(win, 0x53E), NULL, 0);
 }
-#endif
 
 
 
@@ -5311,6 +5308,7 @@ started: // RA2: as above
 }
 
 
+#ifdef RA2_NON_MATCHING // exact form, count-sensitive (windows and probe in units.json; the five never-defined CCINIClass Put_ declarations left ccini.h and Inflate_Rect and Blend_Rect moved into rect.h and ownrdraw.h with five other evidenced header changes)
 int Pick_Lobby(bool require_room) // RA2: 0x00744090, not in TibSun: chooses the lobby channel to join. In a World Domination Tour game it is the one that carries the player's territory; else the lobby that was joined last, else the lobby with the fewest players that still has room; the index in the channel list, -1 when there is none
 {
 	int count = g_UserChannels.length(); // RA2: as above
@@ -5397,6 +5395,7 @@ int Pick_Lobby(bool require_room) // RA2: 0x00744090, not in TibSun: chooses the
 	}
 	return(best); // RA2: as above
 }
+#endif
 
 bool Leave_Current_Channel(unsigned int event, bool block) // RA2: 0x00744610, not in TibSun: leaves the channel the chat is in, waits up to 15 seconds for the server to confirm; true when no channel is left
 {
