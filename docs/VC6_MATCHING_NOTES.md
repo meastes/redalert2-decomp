@@ -3461,3 +3461,43 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   128`), not `Coord_Snap`; eight natural spellings of it leave `TPoint3D<int>(int, int, int)` expanded inside
   `Move_Coord`, so the level ra2-decomp supplies with its pass-through `_Move_Coord` is still unexplained (Red
   Alert's COORD.CPP has an out-of-line `Coord_Move` at that place; the image has none in coord's range).
+
+## Counting sites with empty probes, and a callee too small to refuse (found in the rebuild (lane F13, high))
+
+- Count sites before measuring charge. An empty `static inline void Probe_Site(void) {}` called k times late in
+  the root adds k sites and no charge (measurement only, never landed). hover Process 0x4FBFC0: k = 0 expands
+  `Coord::As_Cell` inside the expanded `Start()` and calls `Cell(int, int)`; k = 1 calls `As_Cell` and expands the
+  cell comparison; k = 2 calls both, the image's list. Lane F11's charged pads (240..288 units at the top) and
+  two sites after `Start()` are the same shortfall; the site count is the smaller statement of it.
+- One of the two sites was a conversion the siblings spell out: `Point2D(a).Distance_To(Point2D(b))` (jumpjet,
+  aircraft, object, techno, missile) against the archive's `Distance_To(HeadToCoord)` in hover. An explicit
+  temporary of the argument's own class is an inline site; an implicit base-class reference is none.
+- A wrong virtual hides in a draft that is far off for other reasons: hover Process called `Docking_Coord`
+  (slot 0xA4) where the image calls slot 0x4C, `AbstractClass::Destination_Coord(TechnoClass *)`. Compare the
+  slot offsets of every virtual call in the diff before reading register differences.
+- A two-coordinate level changes operand order where no flat spelling does. hover Process reads `HeadToCoord.Y`
+  into ebx before the position's temporary and `HeadToCoord.X` after it; twelve flat spellings of the 2D
+  distance do not, and a probe `(Coord const & from, Coord const & to) {return(Point2D(from).Distance_To(
+  Point2D(to)));}` gives the site exactly. No reference has such a function (main coined one per unit, in hover
+  and in fly); the row stays parked.
+- An X-and-Y-only copy of a coordinate before `Facing.Current()`, with only X and Y stored back, is a 2D twin of
+  `Move_Coord` over `Point2D` (hover Process; frame 0x4C and the block order come right with a probe twin). Not
+  in the archive, ra2-decomp or mischa85.
+- A callee of 40 units or less is never refused, so an out-of-line call to one is a statement about its body.
+  0x4BFB30 (`abs(Facing) >= abs(rvalue.Facing)`, 36 B) has one caller in the image, fly Nearing_Target, and sits
+  among the refused inline copies at the end of fly's object. il_lab (fly): `DirType::operator>=` with the
+  references' one-line body is free (expanded at every budget, also inside `Is_Complete_Turn`, 68 units, beside
+  `operator-`, about 52), so neither pads nor sites can make it a call. Bodies with the same meaning and more
+  nodes (`if (...) return(true); return(false);`, two named ints) are charged, and then three more sites after
+  the call give the image's call. The original's body was therefore wordier than both references'; which
+  wording is not evidenced, so nothing landed.
+- To tell a free callee from a charged one with `il_lab.py`: put the callee's caller in the spec (here
+  `Lab_B = Lab_D1.Is_Complete_Turn(Lab_D2, Lab_D3);`) and read the range just above the caller's own size; a
+  callee that never appears as a call there is free.
+- Pads that flip nothing mean the root is not the level that refuses. particle Gas_Behavior_AI 0x608BB0: the
+  image calls `Coord(int, int, int)` twice, `Vector3::operator+=`, `Vector3(float, float, float)` and
+  `Vector3::operator*=`; charged pads of 372 to 912 units at the top of the root leave all five expanded. The
+  image expands the `Vector3` constructor twice and then refuses three small sites in a row: the remainder of
+  one nested level, not of a root. The block probably stood inside a declared-inline function (not tested).
+- Scratch compiles through `tailmap.compile_text` share one source path per unit; run variants of one unit one
+  after another, never in parallel (parallel runs silently score each other's text).
