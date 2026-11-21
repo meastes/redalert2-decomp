@@ -208,6 +208,13 @@ SCENARIOS = [
         '120 click @GAWEAP', '130 keydown Left_Option', '133 move @GAWEAP+5,0', '137 move @GAWEAP+6,1',
         '141 move @GAWEAP+6,2', '145 move @MTNK', '149 move @MTNK', '153 keyup Left_Option',
     ]),
+    # Lane N22: the Next Object and Previous Object keys (KEYBOARD.INI in the run's write folder binds them to N and
+    # M): DisplayClass::Next_Object and Prev_Object ask every object of the ground, air and top layers whether it is
+    # the player's army (ObjectClass slot 24); the trees and animations there keep the default, ObjectClass::
+    # Is_Players_Army, and are passed over.
+    skirmish('n22-next', 500, order='both', seconds=200,
+             script=['100 key N', '110 key N', '120 key N', '130 key M', '140 key M', '150 key N'],
+             files={'KEYBOARD.INI': '[Hotkey]\nNextObject=78\nPreviousObject=77\n'}),
     # Lane N4: the skirmish's Choose Map (control 0x5AA), its Create Random Map (0x583), the random map dialog's
     # Preview (0x620: the map generated) and its accept (0x6C5).
     menus('n4-randmap', ['s1+1500 ' + SINGLE_PLAYER, 's2+1500 ' + SKIRMISH, 's3+2500 click @ctl=1450',
