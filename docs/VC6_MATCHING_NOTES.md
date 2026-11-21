@@ -3411,11 +3411,18 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   place of `sub esp, 8` does not answer to the sum's text. TechnoClass::Railgun_Beam_Damage 0x6D6ED0 (19 bytes): the
   image reserves the slot after the third product, ours after the second; `x*x + z*z + y*y`, `x*x + y*y + z*z`,
   `y*y + z*z + x*x`, the twin's `y*y + (x*x + z*z)`, a named `double sum` and a float-returning root all give the
-  same bytes (reading the members without the three double locals changes the loads instead). Main's accepted text
-  is the same helper; what differs is outside the helper.
+  same bytes (reading the members without the three double locals changes the loads instead), and so do the
+  helper declared `__cdecl`, the helper placed as main has it, and 0 to 63 probe structs before the function.
+  Main's accepted text is the same helper; what differs is outside the helper.
 - Twelve commutative sums over one table do not map one to one onto their spellings. LaserDrawClass::Draw_It
-  0x5334F0: with the function statics masked the tree's text is one load pair from the image (the second
-  antialiased line's start X: the image loads the table entry first). Each of the twelve single flips is worse or
-  inert (four are inert: both sums of the second multiplying line and of the first shaded line), flipping the
-  differing sum itself moves the difference to its neighbour, and the twin's twelve orders are 41 bytes further
-  off. A masked diff (statics normalised) is the first step for a row whose first difference is an unbound static.
+  0x5334F0: with the function statics masked the tree's text is one load pair from the image, in the second
+  antialiased glow line. Arguments are evaluated right to left, so the end sum is the first in the code; read the
+  frame offsets of the two points before naming a site (the first reading here had them reversed, and the sums
+  looked cross-coupled). Four sums are inert (both of the second multiplying line and of the first shaded line; the
+  last shaded line's pair moves together); all 256 orders of the other eight were compiled and none is exact, ten
+  tying at one exchanged load pair. For the differing line, `start + g, end + g` has the start sum right and the
+  end sum's loads exchanged; `start + g, g + end` (the twin's order for the line) has the end sum right and the
+  start sum's loads exchanged; `g + start, g + end` is another body, 16 bytes shorter. Named points for the line change the frame, so the image passes temporaries. What is left under
+  the twin's order is one commutation of a sum whose operands are both loads: lane F10's global tie, not a
+  spelling. A masked diff (statics normalised) is the first step for a row whose first difference is an unbound
+  static, and a full search of the live sums costs about a second a pattern.
