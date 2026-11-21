@@ -105,10 +105,9 @@ wdtsel,00730310,??1?$rc_ptr@VTerritory@WorldDominationTour@@@@UAE@XZ,11,exact_wh
 wdtsel,00730330,??C?$rc_ptr@VMap@WorldDominationTour@@@@QBEPAVMap@WorldDominationTour@@XZ,4,exact_when_open,,,exact with the guards open (the guard may protect another row)
 wonline,00765e90,?add@?$ArrayList@UUser@WOL@@@@QAEDAAUUser@WOL@@H@Z,390,exact_when_open,,,exact with the guards open (the guard may protect another row)
 wonline,00766400,?clear@?$Dictionary@VWstring@@UChannel@WOL@@@@QAEXXZ,276,exact_when_open,,,exact with the guards open (the guard may protect another row)
-wonline,00766f90,?add@?$ArrayList@I@@QAEDAAIH@Z,346,exact_when_open,,,exact with the guards open (the guard may protect another row)
 wonline,00767bb0,?getPointer@?$Dictionary@VWstring@@I@@QAEDABVWstring@@PAPAI@Z,107,exact_when_open,,,exact with the guards open (the guard may protect another row)
 wonline,00767cf0,?getPointer@?$Dictionary@VWstring@@UChannel@WOL@@@@QAEDABVWstring@@PAPAUChannel@WOL@@@Z,110,exact_when_open,,,exact with the guards open (the guard may protect another row)
-wonline,00768290,?growVector@?$ArrayList@I@@AAEDXZ,143,exact_when_open,,,exact with the guards open (the guard may protect another row)
+wonline,00768290,?growVector@?$ArrayList@H@@AAEDXZ,143,exact_when_open,,,exact with the guards open (the guard may protect another row)
 building,0043ee70,?Take_Damage@BuildingClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,2501,inline_body,,,instructions 741 vs original 740
 dropship,004a6b90,?Dropship_Screen@@YIXXZ,10797,inline_body,,,instructions 2964 vs original 2962
 foot,004c8ff0,?AI@FootClass@@UAEXXZ,2184,inline_body,,,instructions 651 vs original 637
@@ -120,7 +119,6 @@ map,0056a9f0,??4AbstractClass@@QAEAAV0@ABV0@@Z,39,inline_body,,,instructions 14 
 sidebar,0067dc90,?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z,1315,inline_body,,,instructions 366 vs original 365
 team,006b7ad0,?AI@TeamClass@@UAEXXZ,3460,inline_body,,,instructions 1250 vs original 1249
 techno,006d24e0,?Techno_Render_Voxel_Object@TechnoClass@@QBE?AUSurfaceRegion@@ABUVoxelDataStruct@@ABVMatrix3D@@ABVPoint2D@@ABV?$TRect@H@@HW4ShapeFlags_Type@@H@Z,814,inline_body,,,instructions 253 vs original 238
-wonline,00743720,?Run_Lobby_Session@@YIHPAUHWND__@@_N@Z,2404,inline_body,,,instructions 728 vs original 726
 wonline,0074a710,?Wonline_Game_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,7899,inline_body,,,instructions 2464 vs original 2463
 blight,00433970,?AI@BuildingLightClass@@UAEXXZ,1818,inline_call,fastmath::sqrt,orig_calls,?sqrt@fastmath@@YANN@Z
 building,004440e0,?Docking_Coord@BuildingClass@@UBE?AVCoord@@PAVTechnoClass@@@Z,463,inline_call,ObjectClass::Docking_Coord,orig_calls,?Docking_Coord@ObjectClass@@UBE?AVCoord@@PAVTechnoClass@@@Z
@@ -171,8 +169,6 @@ ionblast,00522540,?get@Leaf_522540@@QAEXXZ,23,no_draft,,,
 laser,00533c70,_$E50,1,no_draft,,,
 map,0056aa20,??Y?$TPoint2D@F@@QAEABV0@ABV0@@Z,23,no_draft,,,
 missile,005940b0,??HDirType@@QBE?AV0@ABV0@@Z,28,no_draft,,,
-mpu,005abf60,?RDTSC@@YIXXZ,14,no_draft,,,
-mpu,005abf70,?Get_RDTSC_CPU_Speed@@YIHXZ,450,no_draft,,,
 ownrdraw,005f00c0,?unknown_modal_list_atexit_5f00c0@@YAXXZ,23,no_draft,,,
 ownrdraw,005f00e0,?unknown_active_messages_atexit_5f00e0@@YAXXZ,291,no_draft,,,
 ownrdraw,00601490,?Clear_Vector@?$WolArrayList@UUnknownListEntry_6017c0@@@@QAEXXZ,68,no_draft,,,
@@ -227,5 +223,4 @@ netshare,005cd770,??0?$DynamicVectorClass@PBVMultiMission@@@@QAE@IPBQBVMultiMiss
 netshare,005cd900,??_G?$VectorClass@PBVMultiMission@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@PBVMultiMission@@@@6B@,,unbound data
 netshare,005cd950,??_G?$DynamicVectorClass@PBVMultiMission@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@PBVMultiMission@@@@6B@,,unbound data
 ship,00676f60,?While_Moving@ShipLocomotionClass@@AAE_N_N@Z,5720,unbound,__ship_sinking_scale,,unbound data
-teamtype,006bed50,?Suggested_New_Team@TeamTypeClass@@SI?AV?$TypeList@PBVTeamTypeClass@@@@PAVHouseClass@@_N@Z,1282,unbound,??0?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@QAE@IPBV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z,,unbound callee
 wdtmap,0072baa0,??_G?$VectorClass@VCentroid@WorldDominationTour@@@@UAEPAXI@Z,73,unbound,??_7?$VectorClass@VCentroid@WorldDominationTour@@@@6B@,,unbound data
