@@ -2377,6 +2377,8 @@ symbol,address,evidence
 ?Load@RadioClass@@UAGJPAUIStream@@@Z,0x00636C60,slot +18 of ??_7RadioClass@@6BIPersistStream@@@ at 007a88e4; main row ?Load@RadioClass@@UAGJPAUIStream@@@Z
 ?Load@SidebarClass@@UAEJPAUIStream@@@Z,0x00682290,slot +78 of ??_7TabClass@@6BSidebarClass@@@ at 007a64e4; main row ?get@Leaf_682290@@QAEII@Z
 ?Load_Caption@LoadOptionsClass@@UBEPBGXZ,0x0053C970,slot +14 of ??_7LoadOptionsClass@@6B@ at 007a581c; main row _recover_53c970
+?LobbyExtraSlot@@3HA,0x00A72D5C,inferred: netshare rows 005cb8d0 005cb8d0 005cb8d0 005cb8d0 differ only at its sites
+?LobbySlotCount@@3HA,0x007E6DE4,inferred: netshare rows 005cb8d0 005cb8d0 005cb8d0 005cb8d0 differ only at its sites
 ?Lock@BSurface@@UBEPAXVPoint2D@@@Z,0x00411370,slot +60 of ??_7BSurface@@6B@ at 0079aef4; main row ?Lock@BSurface@@UAEPAXUPoint2D@@@Z
 ?Lock@LocomotionClass@@UAGXXZ,0x004A65D0,slot +b4 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Lock@LocomotionClass@@UAGXXZ
 ?Lock@XSurface@@UBEPAXVPoint2D@@@Z,0x004112E0,slot +60 of ??_7XSurface@@6B@ at 0079af88; main row ?Lock@XSurface@@UAEPAXUPoint2D@@@Z
