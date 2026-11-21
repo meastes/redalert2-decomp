@@ -3288,3 +3288,44 @@ places: the first line of the unit (before every header) and the function's own 
   (505 bytes off without it). Its `description` local leaves the same 6 bytes at +0..+5; its
   `memcpy(&address, node, sizeof(address))` compiles to the tree's bytes with the same window (-1, +0); its loop
   text (slot_name, player_name, stricmp written out) is 143 bytes off at every count.
+
+## A name local in place of an accessor removes the pending sites that keep a nested template a call (found in the rebuild (lane F9, high))
+Found in the rebuild (lane F9, high): AnimTypeClass::Read_INI 0x425690 and the out-of-line TFind_Or_Make<AnimTypeClass>
+0x426890 (128 B), and what holds the 92 rows that are exact only with their guards open.
+- The image's Read_INI expands TGet_Class and AnimTypeClass::Find_Or_Make at "Next" and "Spawns" and calls
+  TFind_Or_Make<AnimTypeClass> out of line at both. The tree read the section name once
+  (`char const * section = Name();`) and passed the local to its 63 INI calls; with that text both TGet_Class and a
+  direct TFind_Or_Make expand the template at both sites (2,060 bytes off), which is why the unit carried a coined
+  static inline lookup and an external stand-in for the instance. With the archive's and ra2-decomp's text,
+  `Name()` at every call, the 63 pending accessor sites keep the depth-3 TFind_Or_Make a call, the instance is
+  emitted and both rows are exact from findmake.h (the UICmnds206 rule: the sites still pending later in the caller
+  decide a nested expansion, not definition order; Find_Or_Make itself is defined after Read_INI and still
+  expands there).
+- Recipe: when a root expands a helper the image calls only through a coined stand-in, list the inline accessors
+  the reference text calls per statement that the draft has folded into one local (`Name()`, `Count()`,
+  `Length()`); restore them before trying budget pads. A free accessor emits the same bytes as the local (the
+  compiler keeps `this + 0x24` in a register either way) and only its pending sites differ.
+- A guard labelled "no independent bound yet" can hide an exact function. Main records its never-matched functions
+  with their extent in manifests/original_target/non_exact.json and no catalog row; of the 67 such guards (31 units)
+  opened alone and compared with the image over that extent, one was exact as it stood: MapGeneratorClass's
+  constructor 0x577010 (404 B, main's best 86.79). Its bound is the row every frozen pass holds plus the 12-byte
+  NOP gap row of seeded-pass5-aligned, between two exact rows of the unit (`frozen_bound` in units.json, the
+  session 0x673090 precedent). Re-run the comparison after header landings; the nearest now are
+  MapClass::Damage_Low_Bridge_EW/_NS (5 bytes each of 1,302) and radar Update_Diplomacy_Row 0x634670 (6 bytes).
+- What holds an "exact with the guards open" row is almost never the row. Of 92 rows in 20 units, 2 are variation
+  candidates whose guard could come off as it stands (drive While_Moving, saveload Put_All), 1 is a
+  declaration-count row (sidebar Reposition_Sidebar), and 89 are template or inline copies that only a parent
+  which is not exact emits; no unit showed a COMDAT-order or instance-move cause. The bytes at stake are the
+  parent's: read the bucket by parent (`rebuild/tools/guardprobe.py UNIT`), not by row.
+- One Union site, three functions. The whole difference of builtype Get_Draw_Rect 0x45E290 and of
+  MapClass::Damage_Low_Bridge_EW 0x55DEF0 and _NS 0x55E410 is the same five bytes: which right edge of the
+  expanded Union's `result.X+result.Width < rect2.X+rect2.Width` is loaded first (rect2's in the image).
+  Union's text is the archive's and ra2-decomp's and its out-of-line copy 0x45EFE0 is exact; a header form that
+  turned the compare (lane R52) was worse.
+- Dropship_Screen 0x4A6B90's five operand-order sites do not move with file-scope declarations: 0 to 66 probe
+  structs on the function's own line or on the first line of the unit leave all 34 differing lines as they are.
+  A row with operand-order sites is not thereby a declaration-count row; sweep one full period before parking it
+  as one.
+- WDT_Write_Map_Ini 0x72A880 sits on an inline-budget edge: two dead locals at its top, or the uncalled
+  Territory_Of_Color 0x72A870 used for its two colour comparisons, expand the VectorCursor constructor that the
+  image calls. A dead-local survey of its one lea tie reads the budget, not the tie.
