@@ -1768,9 +1768,9 @@
    "notes": "string table labels GUI:LoadMissionMenu, GUI:SaveMissionMenu, GUI:DeleteMissionMenu, TXT_GAME_WAS_SAVED; Scout1125 (M15)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "LoadOptionsClass vtable slot 5 (the load/save/delete dialog's captions); the in-game save and load ran through other slots",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenarios n22-load (the single-player menu's Load Saved Game: Select_Game's LoadOptionsClass::Dialog 0x0053B770 in the load style, its title from Load_Menu_Name) and n22-saves (the in-game menu's Save Game, its Save and the message after it: Save_Menu_Name, Saved_Message; then Delete Game: Delete_Menu_Name); all four names reached on a LoadOptionsClass itself (MapSeedClass overrides them; the earlier load runs used the harness's resume path, which skips Dialog)",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-load, n22-saves"
   },
   {
    "entry": "0x0047A410",
@@ -3583,9 +3583,9 @@
    "notes": "same body as operator long; Scout1208 (M26)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the original's 160 callers are compiled natively against the inline operator long (shared/system_timer.hpp, 554 native call sites), so this out-of-line copy keeps two native callers: Register_Game_Start_Time 0x0069A130 (SystemTimerClass::operator()) and unknown_restart_timer 0x0069A160 (UnknownTimeSource_0069a160::Value), neither on a path the runs took",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the port",
+   "reach_reason": "both native callers run only in an Internet (Westwood Online) game, session type 4: Register_Game_Start_Time (0x0069A130) is called once, by Main_Game (0x00481D65) under Session.Type == 4; unknown_restart_timer (0x0069A160)'s 11 calls (Process_Game_End 0x0053F987/0x0053FA15, Queue_AI_Multiplayer 0x00623E7C/0x0062459E/0x00624763/0x006247A6, Kick_Player_Now 0x006277F6, Execute_DoList 0x00628D12, Enqueue_Event 0x0062E782/0x0062E829) are each behind a session type 4 test (the matched src/recovered/mainloop.cpp and queue.cpp); the port has no Westwood Online, so its session type is never 4. The original's other callers reach the inline operator long natively",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (the calls of 0x0069A130 and 0x0069A160; scratch scripts) with manifests/function_map.csv and the matched src/recovered/conquer/Main_Game.cpp, mainloop.cpp and queue.cpp"
   },
   {
    "entry": "0x00770400",
@@ -3763,9 +3763,9 @@
    "notes": "Scout1209 (r5): unknown_restart_timer 0x0069A160's name for the system clock",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the original's 160 callers are compiled natively against the inline operator long (shared/system_timer.hpp, 554 native call sites), so this out-of-line copy keeps two native callers: Register_Game_Start_Time 0x0069A130 (SystemTimerClass::operator()) and unknown_restart_timer 0x0069A160 (UnknownTimeSource_0069a160::Value), neither on a path the runs took",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the port",
+   "reach_reason": "both native callers run only in an Internet (Westwood Online) game, session type 4: Register_Game_Start_Time (0x0069A130) is called once, by Main_Game (0x00481D65) under Session.Type == 4; unknown_restart_timer (0x0069A160)'s 11 calls (Process_Game_End 0x0053F987/0x0053FA15, Queue_AI_Multiplayer 0x00623E7C/0x0062459E/0x00624763/0x006247A6, Kick_Player_Now 0x006277F6, Execute_DoList 0x00628D12, Enqueue_Event 0x0062E782/0x0062E829) are each behind a session type 4 test (the matched src/recovered/mainloop.cpp and queue.cpp); the port has no Westwood Online, so its session type is never 4. The original's other callers reach the inline operator long natively",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (the calls of 0x0069A130 and 0x0069A160; scratch scripts) with manifests/function_map.csv and the matched src/recovered/conquer/Main_Game.cpp, mainloop.cpp and queue.cpp"
   },
   {
    "entry": "0x006729F0",
@@ -3834,9 +3834,9 @@
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the LAN/network dialogs (IPX_Options_Proc and Net2ReadyToGo: Tab in a network dialog); the LAN-pair run did not take this branch",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-tab: the main menu's Network (the LAN lobby, Join_Dialog_Proc 0x005BE6B0), a click in its chat line (0x540) and Tab, Tab, Shift+Tab: the owner-drawn edit line (OwnerDraw 0x005F2120) sends its dialog 0x4DB and Join_Dialog_Proc moves the focus to the next (previous) tab stop (0x005BEB4E -> 0x005DEF80); its other callers are the Network options dialog (Main_Options_Proc2 0x00542D60) and four Westwood Online dialogs",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-tab; the senders of 0x4DB read in game.exe"
   },
   {
    "entry": "0x005C9320",
@@ -3850,9 +3850,9 @@
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the LAN/network dialogs (Send_Player_List, Find_Owner_User, Compare_Users, Show_Wait_Window, Store_Slot_Pings); the LAN-pair run did not take this branch",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the port",
+   "reach_reason": "all 11 calls in game.exe are Westwood Online code (src/recovered/wonline.cpp: 0x0073C480, Handle_User_Leave, Update_Channel_Player_Limit, WOL_Game_Options_Proc, Wonline_Guest_Dialog, Users_To_Session_Players, 0x0074E070, Store_Slot_Pings); the LAN dialogs named before do not call it. The port has no Westwood Online",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every call of 0x005C9320; scratch scripts) with manifests/function_map.csv"
   },
   {
    "entry": "0x005C9370",

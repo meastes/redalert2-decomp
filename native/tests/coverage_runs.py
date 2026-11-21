@@ -235,6 +235,10 @@ SCENARIOS = [
         '100 key Escape', 'd1+2500 click @ctl=1311', 'd2+3000 click @ctl=1735', 'd3+2000 click @ctl=1454',
         '500 key Escape', 'd4+2500 click @ctl=1312', 'd5+3000 click @ctl=1320', 'd5+4000 click @ctl=1736',
         'd6+2000 click @ctl=1454']),
+    # Lane N22: Tab in the LAN lobby (the main menu's Network): the owner-drawn edit line with the focus sends the
+    # dialog 0x4DB, and Join_Dialog_Proc moves the focus to the next tab stop (0x005DEF80).
+    menus('n22-tab', ['s1+1000 click 834 388', 's2+2500 click @ctl=1344', 's2+3000 key Tab', 's2+3500 key Tab',
+                      's2+4000 click @ctl=1344', 's2+4500 keydown Left_Shift', 's2+4600 key Tab', 's2+4800 keyup Left_Shift'], 40),
     # Lane N6: the random map dialog's Save seed button (0x6C3) after a preview opens the seed list's save dialog
     # (MapSeedClass, a LoadOptionsClass kind: MapSeedClass::Save_Menu_Name). It saved nothing: 0x527 is the dialog's
     # list and 0x686 its Back (lane N8; n8-seeds below saves, loads and deletes a seed).
