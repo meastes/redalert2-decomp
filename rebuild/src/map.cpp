@@ -3278,7 +3278,7 @@ ObjectClass * MapClass::Close_Object(Coord const & coord) const
 		Cell newcell = Cell(cell + _offsets[index]); // RA2: as above
 		if (In_Radar(newcell)) {
 			for (ObjectClass * o = (*this)[newcell].Cell_Occupier(); o != NULL; o = o->Next) { // RA2: as above
-				if (!(o->AbstractFlags & 1) || ((TechnoClass *)o)->IsOwnedByPlayer || ((TechnoClass *)o)->Cloak != CLOAKED) { // RA2: as above
+				if (!(o->AbstractFlags & ABSTRACT_TECHNO) || ((TechnoClass *)o)->IsOwnedByPlayer || ((TechnoClass *)o)->Cloak != CLOAKED) { // RA2: as above
 					int d=-1;
 					if (o->RTTI == RTTI_BUILDING) {
 						d = Distance(coord, (Coord)newcell);
