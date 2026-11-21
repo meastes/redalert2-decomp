@@ -3367,7 +3367,8 @@ r2491 to r2495). Nothing landed: the form is a perturbation, not the text.
   `delete []`, the typed shape buffer, `KeyNumType input`) leaves all 34 lines as they are; the archive's
   `!Count() ? -1 :` guard and `if (a || b) a = true;` change bytes. So Red Alert 2's own text holds some 45 or more
   signedness conversions that the tree's does not (types of values the function mixes, not one statement), and no
-  reference shows where. Before spending on a row with operand-order ties, count how the candidate fix changes
+  reference shows where. Not its own locals: each of the function's 81 `int` and `static const int` declarations
+  made unsigned alone either changes bytes beyond the ties (38, the image fixes them signed) or changes nothing (43). Before spending on a row with operand-order ties, count how the candidate fix changes
   unsigned arithmetic: a fix that works only by adding conversions everywhere is this counter.
 - Reading it: `rebuild/tools/tailmap.compile_text` on a scratch copy with the guard open, one edit list per variant,
   about one second a compile; sweep the number of converted sites in source order from both ends before reading any
