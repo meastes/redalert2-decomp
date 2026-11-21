@@ -3495,3 +3495,14 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   late `Reached(0)` (44 units): the text is 16 to 34 units richer than the image before the fifth dot. Sizes just
   over the free limit (Has_Planned_Nodes 44, Owner_Is_Mission 42, Should_Draw_Active_Action 46, Reached 44) are
   where a one-unit difference in a header (a member's type, a cast) changes a whole charge; list them first.
+- A dword zeroed at entry and never read again is a temporary-construction flag whose condition folded
+  (wdtsel Selection::Select_Territory_At 0x72E650): `c ? f() : T()` builds f's result in a temporary,
+  copy-constructs the destination and destroys the temporary, and keeps the flag's entry store when c is
+  constant. No spelling of a plain initialisation gives the copy (direct, functional cast, reference then copy,
+  declare then assign: 174 to 180 bytes). Here only main's `true ?` reaches it and no independent reference has the
+  condition, so the row and its dependent Handle_Click 0x72E430 are on the variation list; look for an inline
+  predicate or a parameter with a constant argument before calling such a flag unreachable.
+- A draft that spells out a test the unit has a member for loses the member's locals: map
+  Pick_Random_Tile_Variant 0x55D640 was one register swap from the image with the diamond test written as four
+  comparisons, and exact with the matched twin's `Map.In_Radar(cell)` (expanded; the member reads the cell into
+  x and y first). The twin's other forms with the test spelled out stayed at 694 bytes.
