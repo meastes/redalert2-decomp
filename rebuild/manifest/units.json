@@ -120221,7 +120221,8 @@
    "?Compute_CRC@TeamTypeClass@@UBEXAAVCRCEngine@@@Z": "006bfe70",
    "?Read_INI@TeamTypeClass@@UAE_NABVCCINIClass@@@Z": "006bf330",
    "?Write_INI@TeamTypeClass@@UBE_NAAVCCINIClass@@@Z": "006bf770",
-   "?Fetch_RTTI@TeamTypeClass@@UBE?AW4RTTIType@@XZ": "006c0250"
+   "?Fetch_RTTI@TeamTypeClass@@UBE?AW4RTTIType@@XZ": "006c0250",
+   "??0?$VectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@QAE@HPBV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z": "006c09a0"
   },
   "partial_ok": true
  },
@@ -140227,7 +140228,7 @@
     "entry": "00766060",
     "body": 7,
     "padding": 9,
-    "symbol": "?clear@?$ArrayList@I@@QAEXXZ",
+    "symbol": "?clear@?$ArrayList@H@@QAEXXZ",
     "main_symbol": "?Set_Empty@WolIntArray@@QAEXXZ",
     "main_source": "src/recovered/wonline/WolIntArray_Set_Empty.cpp"
    },
@@ -140491,7 +140492,7 @@
     "entry": "00766f90",
     "body": 346,
     "padding": 6,
-    "symbol": "?add@?$ArrayList@I@@QAEDAAIH@Z",
+    "symbol": "?add@?$ArrayList@H@@QAEDAAHH@Z",
     "main_symbol": "?Insert_00766f90@WolIntArray@@QAE_NABHH@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140659,7 +140660,7 @@
     "entry": "007681a0",
     "body": 190,
     "padding": 2,
-    "symbol": "?remove@?$ArrayList@I@@QAEDH@Z",
+    "symbol": "?remove@?$ArrayList@H@@QAEDH@Z",
     "main_symbol": "?Remove_007681a0@WolIntArray@@QAE_NH@Z",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140667,7 +140668,7 @@
     "entry": "00768260",
     "body": 34,
     "padding": 14,
-    "symbol": "?get@?$ArrayList@I@@QBEDAAIH@Z",
+    "symbol": "?get@?$ArrayList@H@@QBEDAAHH@Z",
     "main_symbol": "?Get@UnknownList_768260@@QAE_NPAPAXH@Z",
     "main_source": "src/recovered/awaiting_join/nested_class_members/unknown_list_get_00768260.cpp"
    },
@@ -140675,7 +140676,7 @@
     "entry": "00768290",
     "body": 143,
     "padding": 1,
-    "symbol": "?growVector@?$ArrayList@I@@AAEDXZ",
+    "symbol": "?growVector@?$ArrayList@H@@AAEDXZ",
     "main_symbol": "?Grow_00768290@WolIntArray@@QAE_NXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -140723,7 +140724,7 @@
    "??_C@_09JOJJ@TXT_LOB_4?$AA@": "007fd7ac",
    "??_C@_09MLHM@TXT_LOB_3?$AA@": "007fd7b8",
    "??_C@_09MLLH@TXT_LOB_6?$AA@": "007fd794",
-   "?clear@?$ArrayList@I@@QAEXXZ": "00766060",
+   "?clear@?$ArrayList@H@@QAEXXZ": "00766060",
    "?clear@?$ArrayList@VWstring@@@@QAEXXZ": "007661c0",
    "?clear@?$Dictionary@VWstring@@I@@QAEXXZ": "007662f0",
    "?shrink@?$Dictionary@VWstring@@UChannel@@@@AAEXXZ": "00768010",
@@ -140981,8 +140982,8 @@
    "??_C@_0L@GOAI@TXT_FINDOK?$AA@": "007fe1b4",
    "?growVector@?$ArrayList@UServer@WOL@@@@AAEDXZ": "00768110",
    "?add@?$ArrayList@UChannel@WOL@@@@QAEDAAUChannel@WOL@@H@Z": "00766c20",
-   "?get@?$ArrayList@I@@QBEDAAIH@Z": "00768260",
-   "?remove@?$ArrayList@I@@QAEDH@Z": "007681a0",
+   "?get@?$ArrayList@H@@QBEDAAHH@Z": "00768260",
+   "?remove@?$ArrayList@H@@QAEDH@Z": "007681a0",
    "??_C@_0DF@POMM@Received?5private?5preview?5request@": "007fdf98",
    "??_C@_0FP@EJBK@Got?5private?5options?5from?5?$CFs?3?5Hou@": "007fdfd0",
    "?getPointer@?$Dictionary@VWstring@@ULadder@WOL@@@@QAEDABVWstring@@PAPAULadder@WOL@@@Z": "007670f0",
