@@ -1233,9 +1233,9 @@
    "source": "seed decompile 0x004C2030",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "TechnoClass::What_Action over a fogged cell (0x006CCE70); fogged objects exist only under fog of war, which no Red Alert 2 menu turns on (probably unreachable; not proven)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "TechnoClass::What_Action (0x006CCE70, 0x006CCE7B) calls it on the fogged objects listed for the cell under the mouse. FoggedObjectClass objects exist only under fog of war, which the shipped game never turns on: they are made only by BuildingClass::Make_Fogged (0x00452C70, from BuildingClass::Unlimbo 0x0043DA70 and CellClass::Fog_Cell 0x0047BD91, both behind the scenario's FogOfWar bit, Scen+0 bit 12, tested at 0x0043D9F5 and 0x0047BC80) and by the class factory when a save holds one (0x006981EC); Fog_Cell's other callers (Map Init_Fog_System 0x0065F924, DisplayClass Encroach_Fog from LogicClass::AI and Environment_AI) are behind the same bit. The bit is set only from Special.FogOfWar: Read_Scenario_INI (0x0065EB40) clears it in a campaign and copies the session's fog flag (0x00A3D33F) in a multiplayer game, and SpecialClass::Read_INI reads FogOfWar= only in a campaign; the session flag is written by Init_Rules from rules.ini [MultiplayerDialogSettings] FogOfWar=no, cleared by the skirmish dialog and the World Domination Tour, saved and put back by MPCooperative (slots 34, 37), and set otherwise only by the modem dialogs (ModemHost/ModemGuest, reached only through Select_Serial_Dialog 0x005CDF00, which has no caller, or Select_Game's modem branch, entered only with session type 1 or 2, which only Select_Serial_Dialog and the load of a saved modem game set) and Westwood Online. Every map in maps01.mix, maps02.mix, multi.mix and the installed .mmx maps has FogOfWar=no (130 [Basic] sections, 130 FogOfWar=no)",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (calls of the FoggedObjectClass constructors and Make_Fogged with their guards, every reference to 0x00A3D33F, Session.Type writes; scratch scripts) with manifests/function_map.csv and mischa85 names.csv, the shipped rules.ini, and FogOfWar= in the map text of maps01.mix, maps02.mix, multi.mix and the installed .mmx maps"
   },
   {
    "entry": "0x00405A00",
@@ -1332,9 +1332,9 @@
    "notes": "vtable slot of the blitter (entry address not bound in the catalog); the sidebar build clock reaches the 50% forward blit (Scout1111)",
    "behaviour_verdict": "same (the original 0x004870E0 calls the forward slot with the same arguments and 0)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the blitter's backward slot: a translucent shape drawn right to left (mirrored); the runs drew the sidebar clock only forwards",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "a Blitter's backward slot (slot 2, +8) is called only by Bit_Blit (0x00434B40: 0x00434D7A, 0x00434EF9; the other calls through +8 after seven pushes are Surface slot 2 in Movie_Blit_To_Screen_Hidden and WWMouseClass), and only when Prep_For_Blit (0x007753B0) reports an overlapping copy, which it does only when the destination and source are one surface. This blitter converts 8-bit palette indices (one byte read per pixel) to 16-bit pixels, so its source and destination are always two surfaces of different pixel sizes: its Bit_Blit callers (CC_Draw_Shape with the shape frame's surface, Blit_Block with a voxel, cameo, title or cursor image, UnitClass slot 312 with the 8-bit voxel buffer) never pass the destination as the source. The original's slot calls the forward slot (behaviour verdict), as the rewrite",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every call through +8 preceded by seven argument pushes, the callers of Bit_Blit 0x00434B40/0x00434AE0 and Prep_For_Blit; scratch scripts) with manifests/function_map.csv and the matched src/recovered/blit.cpp, draw.cpp, unit.cpp and xsurface.cpp"
   },
   {
    "entry": null,
@@ -1348,9 +1348,9 @@
    "notes": "vtable slot of the blitter (entry address not bound in the catalog); the sidebar build clock reaches the 50% forward blit (Scout1111)",
    "behaviour_verdict": "same (the original 0x00487170 calls the forward slot)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the blitter's backward slot (as the 50% row)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "a Blitter's backward slot (slot 2, +8) is called only by Bit_Blit (0x00434B40: 0x00434D7A, 0x00434EF9; the other calls through +8 after seven pushes are Surface slot 2 in Movie_Blit_To_Screen_Hidden and WWMouseClass), and only when Prep_For_Blit (0x007753B0) reports an overlapping copy, which it does only when the destination and source are one surface. This blitter converts 8-bit palette indices (one byte read per pixel) to 16-bit pixels, so its source and destination are always two surfaces of different pixel sizes: its Bit_Blit callers (CC_Draw_Shape with the shape frame's surface, Blit_Block with a voxel, cameo, title or cursor image, UnitClass slot 312 with the 8-bit voxel buffer) never pass the destination as the source. The original's slot calls the forward slot (behaviour verdict), as the rewrite",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every call through +8 preceded by seven argument pushes, the callers of Bit_Blit 0x00434B40/0x00434AE0 and Prep_For_Blit; scratch scripts) with manifests/function_map.csv and the matched src/recovered/blit.cpp, draw.cpp, unit.cpp and xsurface.cpp"
   },
   {
    "entry": null,
@@ -1364,9 +1364,9 @@
    "notes": "vtable slot of the blitter (entry address not bound in the catalog); the sidebar build clock reaches the 50% forward blit (Scout1111)",
    "behaviour_verdict": "same (the original 0x00487050 calls the forward slot)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the blitter's backward slot (as the 50% row)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "a Blitter's backward slot (slot 2, +8) is called only by Bit_Blit (0x00434B40: 0x00434D7A, 0x00434EF9; the other calls through +8 after seven pushes are Surface slot 2 in Movie_Blit_To_Screen_Hidden and WWMouseClass), and only when Prep_For_Blit (0x007753B0) reports an overlapping copy, which it does only when the destination and source are one surface. This blitter converts 8-bit palette indices (one byte read per pixel) to 16-bit pixels, so its source and destination are always two surfaces of different pixel sizes: its Bit_Blit callers (CC_Draw_Shape with the shape frame's surface, Blit_Block with a voxel, cameo, title or cursor image, UnitClass slot 312 with the 8-bit voxel buffer) never pass the destination as the source. The original's slot calls the forward slot (behaviour verdict), as the rewrite",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every call through +8 preceded by seven argument pushes, the callers of Bit_Blit 0x00434B40/0x00434AE0 and Prep_For_Blit; scratch scripts) with manifests/function_map.csv and the matched src/recovered/blit.cpp, draw.cpp, unit.cpp and xsurface.cpp"
   },
   {
    "entry": "0x006F8A00",
@@ -2503,9 +2503,9 @@
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "ObjectClass slot (Is_Players_Army) default slot inherited by AnimClass, BuildingLightClass, BulletClass, IsometricTileClass, OverlayClass, ParticleClass, ParticleSystemClass, SmudgeClass, TerrainClass, VoxelAnimClass, VeinholeMonsterClass, WaveClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-next: the Next Object and Previous Object keys (bound to N and M by the run's own KEYBOARD.INI) in a skirmish: NextObjectCommandClass::Execute (0x0051B8B0) and PreviousObjectCommandClass::Execute call DisplayClass::Next_Object (0x0049A5D0) and Prev_Object (0x0049A670), which ask every object of the ground, air and top layers for slot 24 (+0x60); the trees and animations there keep the default (0x00423D10, xor al,al: false, as the rewrite) and are passed over. The other named callers' receivers are technos (TechnoClass 0x006C1320 overrides it)",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n22-next and report; game.exe's calls through +0x60 read with the function names of mischa85 names.csv"
   },
   {
    "entry": "0x00423D20",
@@ -2653,9 +2653,9 @@
    "notes": "Scout1177 M22 default slot in live vtables (coverage ranking)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "ObjectTypeClass slot (Get_Ownable) default slot inherited by AnimTypeClass, BulletTypeClass, IsometricTileTypeClass, OverlayTypeClass, ParticleSystemTypeClass, ParticleTypeClass, SmudgeTypeClass, TerrainTypeClass, VoxelAnimTypeClass; reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "the default (0x00426760, or eax,-1) is kept by the non-techno type classes (Anim, Bullet, IsometricTile, Overlay, ParticleSystem, Particle, Smudge, Terrain, VoxelAnim); TechnoTypeClass overrides slot 28 (0x006DACF0). game.exe has 89 calls through +0x70; the only ones on an ObjectTypeClass are ObjectTypeClass::Who_Can_Build_Me (slot 37, 0x005D5FC0) on itself (0x005D5FCD) and on the factory building's type (0x005D6075, a BuildingTypeClass); TechnoClass::Get_Ownable (0x006D3E40) jumps to it on Techno_Type_Class(). Every receiver of Who_Can_Build_Me (calls through +0x94 on types) is a techno type: Fetch_Techno_Type (0x00482C00: building, unit, infantry and aircraft types only) in HouseClass::Begin_Production, Factory_Producing_This and SidebarClass::StripClass::Recalc; Techno_Type_Class() (+0x80) in BuildingClass::Abandon_Orphaned_Production, Detach_All and HouseClass::Update_Factories; a building's type in AI_Takeover; a task force's members in Can_Create_Team; and ObjectClass::Who_Can_Build_Me (slot 94, +0x178, no override; Class_Of()->Who_Can_Build_Me), whose callers pass FactoryClass::Get_Object()'s techno (HouseClass 0x004E6950, StripClass::Recalc 0x00680FA7). The other +0x70/+0x94 calls are on surfaces, gadgets, list boxes, COM locomotors, the game mode (Do_Win, Do_Lose, Multiplayer_Last_Minute_Fixups: 0x00A3D29C), ObjectClass slots 28 and 37 (ScrollClass::What_Action) and Westwood Online; no jmp or register call through either slot, no direct call or reference to 0x00426760 outside the vtables",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (call/jmp [reg+0x70] and [reg+0x94] and [reg+0x178] instructions with the receiver's setup read at each site, register calls loaded from those slots, direct references, .rdata vtable entries from manifests/rtti_classes.json; scratch scripts) with the function names of mischa85 names.csv"
   },
   {
    "entry": "0x006D4880",
@@ -3094,9 +3094,9 @@
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "LayerClass slot 9 default slot inherited by LogicClass (the Logic object); reached only when a caller makes that virtual call on one of those objects, which no test or coverage run did",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "LayerClass slot 9 (+0x24; TibSun layer.h's One_Time, empty: 0x0040CB00 ret) has no caller: the only LayerClass objects are the Map's five layers (0x00852578, vptr 0x0079E868 written only by their initialiser 0x00498980) and the Logic (0x00832470, LogicClass vptr 0x0079A8EC written only at 0x0040CA9C); every code reference to them (Submit, Remove, Init_Clear's Clear through +0x0C, Load, Save, Next_Object, Prev_Object, All_To_Look, Draw_Objects, Main_Loop's Logic.AI, Clear_Scenario, Detach_This_From_All, the CRC and sync dumps) uses other members, RA2's Init_Game makes no Logic.One_Time() call, and no direct call or reference to 0x0040CB00 exists outside the two vtables",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every instruction referencing 0x00852578-0x008525F0 and 0x00832470/0x00832474, the vptr writes, direct references to 0x0040CB00; scratch scripts) with manifests/rtti_classes.json and TibSun layer.h"
   },
   {
    "entry": "0x004C2040",
@@ -3109,9 +3109,9 @@
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "FoggedObjectClass vtable slot: fogged objects exist only under fog of war, which no Red Alert 2 menu turns on (probably unreachable; not proven)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "a FoggedObjectClass vtable slot. FoggedObjectClass objects exist only under fog of war, which the shipped game never turns on: they are made only by BuildingClass::Make_Fogged (0x00452C70, from BuildingClass::Unlimbo 0x0043DA70 and CellClass::Fog_Cell 0x0047BD91, both behind the scenario's FogOfWar bit, Scen+0 bit 12, tested at 0x0043D9F5 and 0x0047BC80) and by the class factory when a save holds one (0x006981EC); Fog_Cell's other callers (Map Init_Fog_System 0x0065F924, DisplayClass Encroach_Fog from LogicClass::AI and Environment_AI) are behind the same bit. The bit is set only from Special.FogOfWar: Read_Scenario_INI (0x0065EB40) clears it in a campaign and copies the session's fog flag (0x00A3D33F) in a multiplayer game, and SpecialClass::Read_INI reads FogOfWar= only in a campaign; the session flag is written by Init_Rules from rules.ini [MultiplayerDialogSettings] FogOfWar=no, cleared by the skirmish dialog and the World Domination Tour, saved and put back by MPCooperative (slots 34, 37), and set otherwise only by the modem dialogs (ModemHost/ModemGuest, reached only through Select_Serial_Dialog 0x005CDF00, which has no caller, or Select_Game's modem branch, entered only with session type 1 or 2, which only Select_Serial_Dialog and the load of a saved modem game set) and Westwood Online. Every map in maps01.mix, maps02.mix, multi.mix and the installed .mmx maps has FogOfWar=no (130 [Basic] sections, 130 FogOfWar=no)",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (calls of the FoggedObjectClass constructors and Make_Fogged with their guards, every reference to 0x00A3D33F, Session.Type writes; scratch scripts) with manifests/function_map.csv and mischa85 names.csv, the shipped rules.ini, and FogOfWar= in the map text of maps01.mix, maps02.mix, multi.mix and the installed .mmx maps"
   },
   {
    "entry": "0x004052F0",
@@ -3244,9 +3244,9 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "OverlayClass::Save on a save with overlay objects (the scenario's overlays are saved as packs instead)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "OverlayClass::Save (IPersistStream slot 6, 0x005DBCE0) is referenced only by the OverlayClass vtable (0x007A780C) and runs only when the save code hands an OverlayClass to OleSaveToStream. Put_All saves 32 object vectors, each through one template helper (0x00658140-0x00659140: QueryInterface for IPersistStream, then OleSaveToStream, ole32's and the port's alike calling Save) passed the vector in edx (0x006563E9-0x006567F6), and the Overlays vector (0x00A40C00) is not among them: its only code references are OverlayClass's constructor and destructor, Delete_All_Objects, Post_Read_Vein_Fixups and its static initialiser. Layers and other objects save overlay pointers as pointers (LayerClass::Save 0x00534A10 writes the count and the pointer values), and the cells' overlays are saved as the map's overlay packs; no direct call to 0x005DBCE0",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (Save_Game/Put_All's helper calls and their vector arguments, every code reference to 0x00A40C00-0x00A40C14, references to 0x005DBCE0 in code and data; scratch scripts) with mischa85 names.csv and manifests/rtti_classes.json"
   },
   {
    "entry": "0x005A6280",
@@ -3472,9 +3472,9 @@
    "notes": "pass-6a decompile; Scout1191 (M24)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "FoggedObjectClass::Compute_CRC: fogged objects need fog of war (probably unreachable; not proven)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "called for each fogged object when a CRC is taken. FoggedObjectClass objects exist only under fog of war, which the shipped game never turns on: they are made only by BuildingClass::Make_Fogged (0x00452C70, from BuildingClass::Unlimbo 0x0043DA70 and CellClass::Fog_Cell 0x0047BD91, both behind the scenario's FogOfWar bit, Scen+0 bit 12, tested at 0x0043D9F5 and 0x0047BC80) and by the class factory when a save holds one (0x006981EC); Fog_Cell's other callers (Map Init_Fog_System 0x0065F924, DisplayClass Encroach_Fog from LogicClass::AI and Environment_AI) are behind the same bit. The bit is set only from Special.FogOfWar: Read_Scenario_INI (0x0065EB40) clears it in a campaign and copies the session's fog flag (0x00A3D33F) in a multiplayer game, and SpecialClass::Read_INI reads FogOfWar= only in a campaign; the session flag is written by Init_Rules from rules.ini [MultiplayerDialogSettings] FogOfWar=no, cleared by the skirmish dialog and the World Domination Tour, saved and put back by MPCooperative (slots 34, 37), and set otherwise only by the modem dialogs (ModemHost/ModemGuest, reached only through Select_Serial_Dialog 0x005CDF00, which has no caller, or Select_Game's modem branch, entered only with session type 1 or 2, which only Select_Serial_Dialog and the load of a saved modem game set) and Westwood Online. Every map in maps01.mix, maps02.mix, multi.mix and the installed .mmx maps has FogOfWar=no (130 [Basic] sections, 130 FogOfWar=no)",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (calls of the FoggedObjectClass constructors and Make_Fogged with their guards, every reference to 0x00A3D33F, Session.Type writes; scratch scripts) with manifests/function_map.csv and mischa85 names.csv, the shipped rules.ini, and FogOfWar= in the map text of maps01.mix, maps02.mix, multi.mix and the installed .mmx maps"
   },
   {
    "entry": "0x00448400",
