@@ -3496,8 +3496,17 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   callee that never appears as a call there is free.
 - Pads that flip nothing mean the root is not the level that refuses. particle Gas_Behavior_AI 0x608BB0: the
   image calls `Coord(int, int, int)` twice, `Vector3::operator+=`, `Vector3(float, float, float)` and
-  `Vector3::operator*=`; charged pads of 372 to 912 units at the top of the root leave all five expanded. The
-  image expands the `Vector3` constructor twice and then refuses three small sites in a row: the remainder of
-  one nested level, not of a root. The block probably stood inside a declared-inline function (not tested).
+  `Vector3::operator*=`. Charged pads at the top of the root: up to 1092 units flip nothing, 1812 gives the
+  image's calls inside `Slope_Vector` with the three root sites still expanded, 2292 refuses `Slope_Vector`
+  itself. No pad refuses three small root sites while a large callee decided after them still expands.
+- The same statements in two functions with the same refused callees are one inline function. Spark_Behavior_AI
+  0x609540 holds Gas_Behavior_AI's RA2 block word for word (`old_coord`, `position += velocity`, `coord2`, the
+  bridge and blocked tests) and the image makes the same out-of-line calls in both; Railgun_Behavior_AI, which
+  has `Coord pos(...)` and `PrecisePosition += velocity` at its root, expands both. A probe level around the block (results by reference) makes
+  `TPoint3D<int>(int, int, int)` a call inside both `Coord` constructors, and with 8 to 16 empty sites after it
+  `operator+=`, `operator*=` and the second `Coord` constructor are calls: the image's family, not yet its list.
+  The archive's text is flat in both functions, so the level is RA2's own and has no reference name. When a
+  parked function's budget cannot be explained at the root, search the unit for a second function with the same
+  statements before measuring further.
 - Scratch compiles through `tailmap.compile_text` share one source path per unit; run variants of one unit one
   after another, never in parallel (parallel runs silently score each other's text).
