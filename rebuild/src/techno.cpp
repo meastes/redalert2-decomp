@@ -3144,13 +3144,13 @@ AbstractClass * TechnoClass::Greatest_Threat(ThreatType method, Coord const & co
 	int zone = -1;
 	++TargetScan;
 	if (Techno_Type_Class()->IsNoAutoFire && House->Is_Human_Player()) return 0;
-	if (!(method & 1) && Fetch_RTTI() != 6 && Fetch_RTTI() != 2) {
+	if (!(method & 1) && Fetch_RTTI() != RTTI_BUILDING && Fetch_RTTI() != RTTI_AIRCRAFT) {
 		zone = Map.Get_Cell_Zone(Center_Coord().As_Cell(), Techno_Type_Class()->MZone, true);
 	}
-	if (Fetch_RTTI() == 15) {
+	if (Fetch_RTTI() == RTTI_INFANTRY) {
 		if (Combat_Damage(-1) < 0) method = ThreatType((method & 3) | 0x4008);
 		else if (static_cast<InfantryClass const *>(this)->Class->IsEngineer) method = ThreatType(method & ~0x18);
-	} else if (Fetch_RTTI() == 1) {
+	} else if (Fetch_RTTI() == RTTI_UNIT) {
 		if (Combat_Damage(-1) < 0) method = ThreatType((method & 3) | 0x4010);
 	}
 	int mask = 0;
@@ -3271,7 +3271,7 @@ AbstractClass * TechnoClass::Greatest_Threat(ThreatType method, Coord const & co
 		for (index = 0; index < Technos.Count(); ++index) {
 			TechnoClass * object = Technos[index];
 			int value = 0;
-			if ((!House->Is_Ally(object) || Combat_Damage(-1) < 0 || (!House->Is_Human_Player() && this && Fetch_RTTI() == 15 && (this && Fetch_RTTI() == 15 ? static_cast<InfantryClass const *>(this) : 0)->Class->IsEngineer)) && object->Layer == LAYER_GROUND && (!onlyenemy || object->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(object->House)) && Evaluate_Object(method, mask, -1, object, value, zone, coord) && value > best_value) {best_object = object;best_value = value;}
+			if ((!House->Is_Ally(object) || Combat_Damage(-1) < 0 || (!House->Is_Human_Player() && this && Fetch_RTTI() == RTTI_INFANTRY && (this && Fetch_RTTI() == RTTI_INFANTRY ? static_cast<InfantryClass const *>(this) : 0)->Class->IsEngineer)) && object->Layer == LAYER_GROUND && (!onlyenemy || object->House->HeapID == House->Enemy) && (!(method & 0x4000) || House->Is_Ally(object->House)) && Evaluate_Object(method, mask, -1, object, value, zone, coord) && value > best_value) {best_object = object;best_value = value;}
 		}
 	}
 	return (ObjectClass *)best_object;
@@ -3417,26 +3417,26 @@ void TechnoClass::AI(void)
 	Cell where(Center_Coord().As_Cell());
 	CellClass & cell = Map[where];
 	bool draw_behind;
-	if (Fetch_RTTI() == 6) {
+	if (Fetch_RTTI() == RTTI_BUILDING) {
 		if (static_cast<BuildingClass *>(this)->Class->CanBeHidden) draw_behind = cell.OccupyHeightsCoveringMe > 1;
 		else draw_behind = false;
 	} else draw_behind = cell.OccupyHeightsCoveringMe != 0;
-	if (draw_behind && !(this && Fetch_RTTI() == 2)) {
+	if (draw_behind && !(this && Fetch_RTTI() == RTTI_AIRCRAFT)) {
 		Draw_Behind_Marker(point, &window);
 	} else if (BehindAnim) {
-		if (Fetch_RTTI() != 6) AnimPtrTracker.Delete(this);
+		if (Fetch_RTTI() != RTTI_BUILDING) AnimPtrTracker.Delete(this);
 		BehindAnim->Delete_Me();
 		BehindAnim = 0;
 	}
 	if (!House->Is_Human_Player() && TarCom && House->Is_Ally(TarCom)) {
-		bool infantry = Fetch_RTTI() == 15;
-		bool building = TarCom->Fetch_RTTI() == 6;
+		bool infantry = Fetch_RTTI() == RTTI_INFANTRY;
+		bool building = TarCom->Fetch_RTTI() == RTTI_BUILDING;
 		bool can_enter = infantry && building && static_cast<BuildingClass *>(TarCom)->CanBeOccupiedBy((InfantryClass *)this);
 		bool engineer = infantry && static_cast<InfantryClass *>(this)->Class->IsEngineer;
 		bool assault = Get_Class_Weapon_Data(1)->Weapon && Get_Class_Weapon_Data(1)->Weapon->WarheadPtr->ElectricAssault && building && static_cast<BuildingClass *>(TarCom)->Class->Overpowerable;
 		if (!engineer && !assault && !can_enter) Assign_Target(0);
 	}
-	if ((int)Frame % 16 == 0 && CurrentMission != 8 && CurrentMission != 17) {
+	if ((int)Frame % 16 == 0 && CurrentMission != MISSION_CAPTURE && CurrentMission != MISSION_SABOTAGE) {
 		int fire_error = GetFireErrorWithoutRange(TarCom, What_Weapon_Should_I_Use(TarCom));
 		if (TarCom && (fire_error == 5 || fire_error == 6)) Assign_Target(0);
 	}
@@ -3453,13 +3453,13 @@ void TechnoClass::AI(void)
 	if (Door.Has_Ended()) Door.End_Count();
 	if (Cooldown) --Cooldown;
 	if (TarCom && ShouldLoseTargetNow) {
-		if (CurrentMission == 0 || CurrentMission == 7 || CurrentMission == 13 || CurrentMission == 14 || CurrentMission == 16 || CurrentMission == 18 || CurrentMission == 19 || CurrentMission == 20 || CurrentMission == 22 || CurrentMission == 23 || CurrentMission == 28 || CurrentMission == 24) Assign_Target(0);
+		if (CurrentMission == MISSION_SLEEP || CurrentMission == MISSION_ENTER || CurrentMission == MISSION_STOP || CurrentMission == MISSION_AMBUSH || CurrentMission == MISSION_UNLOAD || CurrentMission == MISSION_CONSTRUCTION || CurrentMission == MISSION_DECONSTRUCTION || CurrentMission == MISSION_REPAIR || CurrentMission == MISSION_MISSILE || CurrentMission == MISSION_HARMLESS || CurrentMission == MISSION_WAIT || CurrentMission == MISSION_OPEN) Assign_Target(0);
 	}
 	MissionClass::AI();
 	if (TargetingTimer.Value() == 0) {
 		if (MegaMissionIsAttackMove()) {
 			UpdateAttackMove();
-		} else if ((CurrentMission == 2 || CurrentMission == 10 || CurrentMission == 5) && Should_Scan_For_Target()) {
+		} else if ((CurrentMission == MISSION_MOVE || CurrentMission == MISSION_HARVEST || CurrentMission == MISSION_GUARD) && Should_Scan_For_Target()) {
 			LastTargetScanFrame = Frame;
 			AbstractClass * target = TarCom;
 			Coord coord = PositionCoord;
@@ -3478,11 +3478,11 @@ void TechnoClass::AI(void)
 	if (Cloak == 2 && !Map[Center_Coord()].Is_Cloaked(House->HeapID)) Try_To_Cloak();
 	if (Session.Type == 0 && !House->Is_Player_Control() && TarCom && !House->Is_Ally(TarCom) && Combat_Damage(-1) < 0) Assign_Target(0);
 	if (TarCom && Session.Type != 0 && House->IsHuman && Combat_Damage(-1) < 0 && !House->Is_Ally(TarCom)) Assign_Target(0);
-	if (TarCom && TarCom->Fetch_RTTI() == 2) {
+	if (TarCom && TarCom->Fetch_RTTI() == RTTI_AIRCRAFT) {
 		ObjectClass * aircraft = static_cast<ObjectClass *>(TarCom);
-		if (Fetch_RTTI() == 1 && Combat_Damage(-1) < 0 && (aircraft->HeightAGL > 0 || Map[aircraft->Get_Coord()].Cell_Building())) Assign_Target(0);
+		if (Fetch_RTTI() == RTTI_UNIT && Combat_Damage(-1) < 0 && (aircraft->HeightAGL > 0 || Map[aircraft->Get_Coord()].Cell_Building())) Assign_Target(0);
 	}
-	if (Fetch_RTTI() != 2 && TarCom && !Is_In_Team()) {
+	if (Fetch_RTTI() != RTTI_AIRCRAFT && TarCom && !Is_In_Team()) {
 		FootClass * foot = 0;
 		if (Is_Foot_Object(this)) foot = static_cast<FootClass *>(this);
 		if (!foot || !foot->NavCom) {
@@ -3495,11 +3495,11 @@ void TechnoClass::AI(void)
 			}
 		}
 	}
-	if (Fetch_RTTI() != 6) StageClass::Graphic_Logic();
+	if (Fetch_RTTI() != RTTI_BUILDING) StageClass::Graphic_Logic();
 	unsigned old_flash = FlashCount;
 	bool was_flash_on = (old_flash & 2) == 2;
 	if (FlasherClass::Process()) Mark(MARK_CHANGE);
-	if (old_flash && old_flash != FlashCount && Fetch_RTTI() == 6 && was_flash_on != ((FlashCount & 2) == 2)) {
+	if (old_flash && old_flash != FlashCount && Fetch_RTTI() == RTTI_BUILDING && was_flash_on != ((FlashCount & 2) == 2)) {
 		TacticalMap->Register_Dirty_Area(Get_Render_Rect(), false);
 		static_cast<BuildingClass *>(this)->Update_Anim_Appearance();
 	}
@@ -3518,7 +3518,7 @@ void TechnoClass::AI(void)
 	}
 	Update_Radar_Position(false);
 	if (StunDuration > 0 && --StunDuration == 0) {
-		if (Fetch_RTTI() == 6) {
+		if (Fetch_RTTI() == RTTI_BUILDING) {
 			BuildingClass * building = static_cast<BuildingClass *>(this);
 			if (building && !building->Class->IsInvisibleInGame) { building->Power_On(); if (building->Class->IsRadar) House->RecalcRadar = true; }
 		} else {
@@ -4012,7 +4012,7 @@ FireErrorType TechnoClass::Can_Fire(AbstractClass * target, int which, bool chec
 	}
 	if (IsFalling) goto ILLEGAL;
 	if (IsUnderEMP()) {
-		if (Fetch_RTTI() != 1) goto CANT;
+		if (Fetch_RTTI() != RTTI_UNIT) goto CANT;
 		UnitClass const * unit = static_cast<UnitClass const *>(this);
 		if (!unit->Class->IsLargeVisceroid && !unit->Class->IsSmallVisceroid) goto CANT;
 	}
@@ -4037,10 +4037,10 @@ FireErrorType TechnoClass::Can_Fire(AbstractClass * target, int which, bool chec
 			if (target->On_Ground() && !water && Techno_Type_Class()->LandTargeting == 1) return FIRE_ILLEGAL;
 		} else {
 			if (!target->In_Air() && !weapon->Bullet->IsAntiGround) return FIRE_ILLEGAL;
-			if (target->Fetch_RTTI() == 0xb && ((CellClass *)(target->Fetch_RTTI() == RTTI_CELL ? target : 0))->Land_Type() != LAND_WATER && ((CellClass *)(target->Fetch_RTTI() == RTTI_CELL ? target : 0))->Land_Type() != LAND_BEACH && Techno_Type_Class()->LandTargeting == 1) goto ILLEGAL;
+			if (target->Fetch_RTTI() == RTTI_CELL && ((CellClass *)(target->Fetch_RTTI() == RTTI_CELL ? target : 0))->Land_Type() != LAND_WATER && ((CellClass *)(target->Fetch_RTTI() == RTTI_CELL ? target : 0))->Land_Type() != LAND_BEACH && Techno_Type_Class()->LandTargeting == 1) goto ILLEGAL;
 		}
 		check_rearm = true;
-		if (which == 0 && this && Fetch_RTTI() == 1) {
+		if (which == 0 && this && Fetch_RTTI() == RTTI_UNIT) {
 			UnitClass const * unit = static_cast<UnitClass const *>(this);
 			int burst = BurstIndex % weapon->Burst;
 			if (burst < 2 && unit->Class->FiringSyncFrame[burst] != -1 && unit->FiringSyncDelay != -1) {
@@ -4054,7 +4054,7 @@ FireErrorType TechnoClass::Can_Fire(AbstractClass * target, int which, bool chec
 		if (weapon->UseSparkParticles && ParticleSystems[1]) return FIRE_REARM;
 		if (weapon->IsSonic && Wave) return FIRE_REARM;
 		if (Ammo == 0) return FIRE_AMMO;
-		if (weapon->DecloakToFire && Cloak != 0 && (Fetch_RTTI() != 2 || Cloak == 2)) return FIRE_CLOAKED;
+		if (weapon->DecloakToFire && Cloak != 0 && (Fetch_RTTI() != RTTI_AIRCRAFT || Cloak == 2)) return FIRE_CLOAKED;
 		if (Techno_Type_Class()->IsHunterSeeker) return FIRE_RANGE;
 		if (weapon->WarheadPtr->Parasite && this && (AbstractFlags & 4)) {
 			foot = (target->AbstractFlags & 4) ? static_cast<FootClass *>(target) : 0;
@@ -5817,7 +5817,7 @@ ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadTypeClass
 		House->Add_Anger((int)(type->Raw_Cost() * (incoming / Techno_Type_Class()->MaxStrength)), attacker->House);
 	}
 	if (result == 4) {
-		if (Fetch_RTTI() == 6 && warhead && warhead->CausesDelayKill) {
+		if (Fetch_RTTI() == RTTI_BUILDING && warhead && warhead->CausesDelayKill) {
 			BuildingClass * building = As_Building(this);
 			if (building->Class->EligibleForDelayKill) {
 				int delay = warhead->DelayKillFrames;
@@ -5961,7 +5961,7 @@ ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadTypeClass
 				if (foot) {
 					if (Current_Mission_Control().IsScatter) {
 						if (!IsTethered) {
-							if (!foot->Locomotion->Is_Moving() && !TarCom && !foot->NavCom && Fetch_RTTI() != 2) {
+							if (!foot->Locomotion->Is_Moving() && !TarCom && !foot->NavCom && Fetch_RTTI() != RTTI_AIRCRAFT) {
 								if (!House->Is_Human_Player() || Rule->IsScatter || Has_Ability(ABILITY_SCATTER)) {
 									Scatter(COORD_NONE, true, false);
 								}
@@ -7045,8 +7045,8 @@ void TechnoClass::Draw_Voxel(VoxelDataStruct const & voxeldata, int frame, int k
 			case 5: return;
 		}
 	}
-	if ((IsBeingWarpedOut() || IsWarpingIn()) && (Fetch_RTTI() != 1 || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags |= 0x2004;
-	if (House->Is_Player_Control() && IsDisguised() && (Fetch_RTTI() != 1 || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags = GetDisguiseFlags(flags);
+	if ((IsBeingWarpedOut() || IsWarpingIn()) && (Fetch_RTTI() != RTTI_UNIT || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags |= 0x2004;
+	if (House->Is_Player_Control() && IsDisguised() && (Fetch_RTTI() != RTTI_UNIT || !((UnitClass const *)this)->IsCompositingToEightBitSurface)) flags = GetDisguiseFlags(flags);
 	flags = (flags | 0x800) & ~negflags;
 	Rect window = cliprect;
 	brightness = Apparent_Brightness(brightness);
@@ -7065,7 +7065,7 @@ void TechnoClass::Draw_Voxel(VoxelDataStruct const & voxeldata, int frame, int k
 	SurfaceRegion region = Techno_Render_Voxel_Object(voxeldata, transform, draw_point, window, frame, ShapeFlags_Type(flags), brightness);
 	int height = region.Bounds.Height;
 	int width = region.Bounds.Width;
-	if (Fetch_RTTI() == 1) UnitCompositeDirtyRect = Union(UnitCompositeDirtyRect, Rect(region.Point.X + draw_point.X, region.Point.Y + draw_point.Y, width, height));
+	if (Fetch_RTTI() == RTTI_UNIT) UnitCompositeDirtyRect = Union(UnitCompositeDirtyRect, Rect(region.Point.X + draw_point.X, region.Point.Y + draw_point.Y, width, height));
 	if (key == -1) return;
 	StaticBufferClass::Entry * data = VoxelStaticBuffer.Add(*VoxelDrawSystem::Get_Surface(), region);
 	if (!data || !cache->Add_Index(key, data)) {
