@@ -2556,9 +2556,9 @@ bool InfantryClass::Start_Driver(Coord & headto)
 	/*
 	**	Convert the head to coordinate to a legal sub-position location.
 	*/
-	headto = Map[headto].Closest_Free_Spot(Move_Coord(headto, Direction(headto)+((DIR_S << 8)-1), CELL_LEPTON / 2 - 4), false, Map[headto].IsUnderBridge); // RA2: Red Alert's Direction(headto), ObjectClass::Direction
+	headto = Map[headto].Closest_Free_Spot(Move_Coord(headto, Direction(headto) + ((DIR_S << 8) - 1), CELL_LEPTON / 2 - 4), false, Map[headto].IsUnderBridge); // RA2: Red Alert's Direction(headto), ObjectClass::Direction
 	if (headto == COORD_NONE && Can_Enter_Cell(&Map[old]) == MOVE_OK) {
-		headto = Map[old].Closest_Free_Spot(Move_Coord(old, Direction(headto)+((DIR_S << 8)-1), CELL_LEPTON / 2), true, Map[old].IsUnderBridge);
+		headto = Map[old].Closest_Free_Spot(Move_Coord(old, Direction(headto) + ((DIR_S << 8) - 1), CELL_LEPTON / 2), true, Map[old].IsUnderBridge);
 	}
 
 	/*
