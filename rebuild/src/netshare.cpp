@@ -1728,23 +1728,13 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 /// A list box that keeps wide text answers message 0x4CF; the others hand out their narrow text,
 /// which is widened here.
 /// </summary>
-inline bool List_Row_Is_Wide(HWND listbox, int index) // RA2: whether the list box keeps its text wide (message 0x4CF)
+static inline void LBGetText(HWND listbox, int index, wchar_t * wide, char * narrow) // RA2: ra2-decomp's file-local helper of the same name (src/netshare.cpp)
 {
-	return(SendMessage(listbox, WM_USER + 207, index, 0) != 0);
-}
-
-inline void List_Row_Wide_Text(HWND listbox, int index, wchar_t * wide, char * narrow)
-{
-	SendMessage(listbox, OD_GETTEXTA, index, (LPARAM)narrow);
-	Char_To_Wide(wide, narrow, -1);
-}
-
-inline void Get_List_Row_Text(HWND listbox, int index, wchar_t * wide, char * narrow)
-{
-	if (List_Row_Is_Wide(listbox, index)) {
+	if (SendMessage(listbox, WM_USER + 207, index, 0) != 0) {
 		SendMessage(listbox, OD_GETTEXTW, index, (LPARAM)wide);
 	} else {
-		List_Row_Wide_Text(listbox, index, wide, narrow);
+		SendMessage(listbox, OD_GETTEXTA, index, (LPARAM)narrow);
+		Char_To_Wide(wide, narrow, -1);
 	}
 }
 
@@ -1766,7 +1756,6 @@ inline void Select_List_Row_Text(HWND listbox, wchar_t const * text) // RA2: the
 /// </summary>
 /// <param name="listbox">The list box to record the selection of.</param>
 /// <param name="lbdict">The dictionary to record the selected entries into.</param>
-#ifdef RA2_NON_MATCHING // not exact: 203 bytes differ (adopted text)
 void LBSaveSelections(HWND listbox, Dictionary<WideWstring,bool> & lbdict) // RA2: 0x005C5FF0, the dictionary and the key are wide
 {
 	int count = ListBox_GetCount(listbox);
@@ -1774,25 +1763,17 @@ void LBSaveSelections(HWND listbox, Dictionary<WideWstring,bool> & lbdict) // RA
 	wchar_t wide[1024]; // RA2: the item text is fetched wide, through the narrow text when the list box has no wide text
 	char buffer[1024]; // RA2: as above
 
-	if (count) {
-		int style = GetWindowLong(listbox, GWL_STYLE);
-		if (style & LBS_MULTIPLESEL) {
-			for (int i = 0; i < count; i++) {
-				if (ListBox_GetSel(listbox, i) != 0) {
-					Get_List_Row_Text(listbox, i, wide, buffer); // RA2: as above
-					key = wide; // RA2: as above
-					bool value = true;
-					lbdict.add(key, value);
-				}
-			}
-		} else if (!(style & LBS_NOSEL)) {
-			int index = ListBox_GetCurSel(listbox);
-			if (index >= 0) {
-				wide[0] = '\0'; // RA2: as above
-				if (SendMessage(listbox, WM_USER + 207, index, 0)) { // RA2: the text of the item is fetched wide, through the narrow text when the list box has no wide text
-					SendMessage(listbox, OD_GETTEXTW, index, (LPARAM)wide); // RA2: message 0x4B6, as Get_List_Item_Wide_Text
+	if (count == 0) {
+		return;
+	}
+	int style = GetWindowLong(listbox, GWL_STYLE);
+	if (style & LBS_MULTIPLESEL) {
+		for (int i = 0; i < count; i++) {
+			if (ListBox_GetSel(listbox, i) != 0) {
+				if (SendMessage(listbox, WM_USER + 207, i, 0)) { // RA2: the text of the item is fetched wide, through the narrow text when the list box has no wide text (written out here, as ra2-decomp's twin has it)
+					SendMessage(listbox, OD_GETTEXTW, i, (LPARAM)wide); // RA2: message 0x4B6, as Get_List_Item_Wide_Text
 				} else {
-					SendMessage(listbox, OD_GETTEXTA, index, (LPARAM)buffer); // RA2: message 0x4B7, as Get_List_Item_Text
+					SendMessage(listbox, OD_GETTEXTA, i, (LPARAM)buffer); // RA2: message 0x4B7, as Get_List_Item_Text
 					Char_To_Wide(wide, buffer, -1); // RA2: 0x006FA0C0
 				}
 				key = wide; // RA2: as above
@@ -1800,9 +1781,17 @@ void LBSaveSelections(HWND listbox, Dictionary<WideWstring,bool> & lbdict) // RA
 				lbdict.add(key, value);
 			}
 		}
+	} else if (!(style & LBS_NOSEL)) {
+		int index = ListBox_GetCurSel(listbox);
+		if (index >= 0) {
+			wide[0] = '\0'; // RA2: as above
+			LBGetText(listbox, index, wide, buffer); // RA2: as above
+			key = wide; // RA2: as above
+			bool value = true;
+			lbdict.add(key, value);
+		}
 	}
 }
-#endif
 
 
 /// <summary>
