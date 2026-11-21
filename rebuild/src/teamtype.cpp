@@ -373,7 +373,7 @@ SUGGESTED_TEAM_LIST TeamTypeClass::Suggested_New_Team(HouseClass * house, bool)
 		if (team->House == house && (team->IsReforming || !team->IsMoving)) {
 			int j = 0;
 			if (j < best.Count()) {
-				TeamTypeClass *cls = team->Class;
+				TeamTypeClass * cls = team->Class;
 				while (true) {
 					if (cls == best[j]) {
 						best.Clear();
