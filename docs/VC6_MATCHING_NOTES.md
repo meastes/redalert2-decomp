@@ -3432,7 +3432,8 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   measures 58 units (il_lab, infantry), `DirType::Direction` 98 inside it and `operator==` 46 inside that: alone the
   comparison is a call for budgets of 156..201, with `+ DirType` after it 254..345 (the wrapper's body is divided
   by the sites that follow it in the caller).
-- With the member hover Motion_AI is exact without ra2-decomp's unit-local `Facing_To` wrapper, and the comparison
+- With the member hover Motion_AI is exact without ra2-decomp's unit-local `Facing_To` wrapper, anim stays whole
+  without its `_Direction(object, to)` wrapper (the member with the object as a parameter), and the comparison
   sites of hover Process, fly Nearing_Target and both statements of Start_Driver are the image's. Start_Driver's
   first `DirType::Direction` was then 4 units short (`(1000 - 58) / 10 = 94` against 98): one inline site too many
   after it. The archive's `Clear_Occupy_Bit(PositionCoord)` reads a property (`Get_Coord()`, an inline site);
