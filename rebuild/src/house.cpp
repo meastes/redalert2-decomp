@@ -3199,7 +3199,7 @@ bool HouseClass::Manual_Place(BuildingClass * builder,  BuildingClass * object)
 		Map.IsPowerMode = false; // RA2: placing also leaves power, waypoint, beacon and targetting mode
 		Map.IsWaypointMode = false; // RA2: as above
 		Map.IsBeaconMode = false; // RA2: as above
-		Map.IsTargettingMode = (SuperWeaponType)-1; // RA2: as above
+		Map.IsTargettingMode = SUPER_NONE; // RA2: as above
 
 		Map.PendingObject = object->Class;
 		Map.PendingObjectPtr = object;

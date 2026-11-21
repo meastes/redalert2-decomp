@@ -2047,7 +2047,7 @@ FireErrorType InfantryClass::Can_Fire(AbstractClass * target, int which, bool ig
 				return(FIRE_ILLEGAL);
 			}
 			WarheadTypeClass const * warhead = weapon->WarheadPtr; // RA2: no Ivan bomb on a target that already carries one
-			if (warhead != NULL && warhead->IvanBomb && target != NULL && (target->AbstractFlags & 2) && ((ObjectClass *)target)->AttachedBomb != NULL) { // RA2: as above
+			if (warhead != NULL && warhead->IvanBomb && target != NULL && (target->AbstractFlags & ABSTRACT_OBJECT) && ((ObjectClass *)target)->AttachedBomb != NULL) { // RA2: as above
 				return(FIRE_ILLEGAL);
 			}
 		}
@@ -2743,7 +2743,7 @@ AbstractClass * InfantryClass::Greatest_Threat(ThreatType threat, Coord const & 
 		AbstractClass * victim = NavCom; // RA2: the flag test goes through a local that is only set for a non-NULL target
 		bool active; // RA2: as above
 		if (victim != NULL) { // RA2: as above
-			active = (victim->AbstractFlags & 1); // RA2: as above
+			active = (victim->AbstractFlags & ABSTRACT_TECHNO); // RA2: as above
 		}
 		if (victim != NULL && active && ((TechnoClass *)NavCom)->Considered_Vehicle() && !((TechnoClass *)NavCom)->Techno_Type_Class()->IsTrain && Distance(NavCom) < 15 * CELL_LEPTON) { // RA2: the flags test instead of Is_Techno
 			return(NavCom);
@@ -3891,7 +3891,7 @@ void InfantryClass::Firing_AI(void)
 				case FIRE_ILLEGAL:
 					if (Combat_Damage(primary) < 0) {
 						AbstractClass * targ = TarCom; // RA2: the target is tested for infantry by its flags and type
-						if (targ != NULL && (targ->AbstractFlags & 2) && targ->Fetch_RTTI() == RTTI_INFANTRY) { // RA2: as above
+						if (targ != NULL && (targ->AbstractFlags & ABSTRACT_OBJECT) && targ->Fetch_RTTI() == RTTI_INFANTRY) { // RA2: as above
 							if (!(((ObjectClass *)targ)->Get_Health_Ratio() < Rule->ConditionGreen)) { // RA2: as above
 								Assign_Target(NULL);
 							}
@@ -4967,7 +4967,7 @@ void InfantryClass::Enter_Occupiable(BuildingClass * building)
 bool InfantryClass::Unknown_Virtual_0(int code, int)
 {
 	if ((Class->BalloonHover || Class->JumpJet) && code == 0x117B && HasAnyLink()) {
-		Transmit_Message((RadioMessageType)8);
+		Transmit_Message(RADIO_UNLOADED);
 		if (ArchiveTarget != NULL && ArchiveTarget != NavCom) {
 			Assign_Destination(ArchiveTarget, true);
 			return(true);

@@ -390,15 +390,15 @@ void Set_Lobby_Music(bool online)
 	if (online) {
 		if (!Theme.Still_Playing()) {
 			Theme.Stop();
-			Theme.Queue_Song((ThemeType)-2);
+			Theme.Queue_Song(THEME_PICK_ANOTHER);
 			return;
 		}
 		if (Theme.What_Is_Playing() == Theme.From_Name("INTRO")) {
 			Theme.Stop();
-			Theme.Queue_Song((ThemeType)-2);
+			Theme.Queue_Song(THEME_PICK_ANOTHER);
 		}
 	} else {
-		Theme.Queue_Song((ThemeType)-3);
+		Theme.Queue_Song(THEME_QUIET);
 	}
 }
 
@@ -670,7 +670,7 @@ void Apply_WOL_Settings(void)
 			Restart_Lobby_Music();
 		}
 	} else if (!music) {
-		Theme.Queue_Song((ThemeType)-3);
+		Theme.Queue_Song(THEME_QUIET);
 	}
 }
 
@@ -7123,7 +7123,7 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 				bool checked=SendMessageA((HWND)lparam,0xf0,0,0)==1;
 				if(checked && !Theme.Still_Playing()) Restart_Lobby_Music();
 				else if(checked) { if(Theme.What_Is_Playing()==Theme.From_Name("INTRO")) Restart_Lobby_Music(); }
-				else if(!checked) Theme.Queue_Song((ThemeType)-3);
+				else if(!checked) Theme.Queue_Song(THEME_QUIET);
 				break;
 			}
 			break;
@@ -9541,7 +9541,7 @@ void Start_Test_Network_Game(void) // RA2: 0x007516C0, not in TibSun, no caller:
 	Session.Options.Bases = true; // RA2: as above
 	Session.Options.CTF = false; // RA2: as above
 	Session.Options.AIPlayers = 0; // RA2: as above
-	Session.Options.AIDifficulty = (DiffType)0; // RA2: as above
+	Session.Options.AIDifficulty = DIFF_EASY; // RA2: as above
 	Session.Options.ShortGame = true; // RA2: as above
 	Session.Options.SWAllowed = true; // RA2: as above
 	Session.Options.BuildOffAlly = false; // RA2: as above

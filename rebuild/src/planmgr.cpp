@@ -1932,7 +1932,7 @@ bool __fastcall Planning_Can_Add(void) // RA2: 0x00615ED0; whether the selected 
 			ObjectClass * object = CurrentObject[i]; // RA2: as above
 			bool techno; // RA2: as above
 			if (object != NULL) { // RA2: as above
-				techno = object->AbstractFlags & 1; // RA2: as above
+				techno = object->AbstractFlags & ABSTRACT_TECHNO; // RA2: as above
 			}
 			if (object != NULL && techno) { // RA2: as above
 				PlanningTokenClass * token = ((TechnoClass *)object)->Get_Planning_Token(); // RA2: as above
@@ -2175,7 +2175,7 @@ int __cdecl Planning_Selection_Kind(void) // RA2: 0x00616B40; what the selected 
 		ObjectClass * object = CurrentObject[i]; // RA2: as above
 		bool techno; // RA2: as above
 		if (object != NULL) { // RA2: as above
-			techno = object->AbstractFlags & 1; // RA2: as above
+			techno = object->AbstractFlags & ABSTRACT_TECHNO; // RA2: as above
 		}
 		TechnoClass * candidate = (object != NULL && techno) ? (TechnoClass *)object : NULL; // RA2: as above
 		if (candidate == NULL || !candidate->CanUseWaypoint()) { // RA2: as above
@@ -2490,7 +2490,7 @@ int __fastcall Planning_Selection_Node_State(PlanningNodeClass * node) // RA2: 0
 		ObjectClass * object = CurrentObject[i]; // RA2: as above
 		bool techno; // RA2: as above
 		if (object != NULL) { // RA2: as above
-			techno = object->AbstractFlags & 1; // RA2: as above
+			techno = object->AbstractFlags & ABSTRACT_TECHNO; // RA2: as above
 		}
 		if (object != NULL && techno) { // RA2: as above
 			PlanningTokenClass * token = ((TechnoClass *)object)->Get_Planning_Token(); // RA2: as above

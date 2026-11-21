@@ -548,7 +548,7 @@ int TechnoClass::What_Weapon_Should_I_Use(AbstractClass * target) const
 	if (Fetch_RTTI() == RTTI_AIRCRAFT && ((AircraftClass const *)this)->IsKamikaze) { // RA2: as above
 		return(1);
 	}
-	if (!(target->AbstractFlags & 1)) { // RA2: only technos are weighed against the armor
+	if (!(target->AbstractFlags & ABSTRACT_TECHNO)) { // RA2: only technos are weighed against the armor
 		return(0);
 	}
 	ObjectClass const * object = (ObjectClass const *)target; // RA2: as above
@@ -583,7 +583,7 @@ int TechnoClass::What_Weapon_Should_I_Use(AbstractClass * target) const
 /// </summary>
 int TechnoClass::SelectNavalTargeting(AbstractClass * target) const // RA2: not in TibSun, at 0x6C15D0
 {
-	bool active = target != NULL && (target->AbstractFlags & 1);
+	bool active = target != NULL && (target->AbstractFlags & ABSTRACT_TECHNO);
 	if (!active) {
 		return(-1);
 	}
@@ -736,7 +736,7 @@ Coord TechnoClass::Fire_Coord(int which) const
 	double angle; // RA2: as above
 	FootClass const * foot = static_cast<FootClass const *>(this); // RA2: as above
 
-	if (foot != NULL && (AbstractFlags & 4) && foot->Locomotion != NULL) { // RA2: as above
+	if (foot != NULL && (AbstractFlags & ABSTRACT_FOOT) && foot->Locomotion != NULL) { // RA2: as above
 		matrix = foot->Locomotion->Draw_Matrix(NULL); // RA2: as above
 		angle = Turret_Facing().As_Radian32() - PrimaryFacing.Current().As_Radian32(); // RA2: as above
 	} else {
@@ -772,7 +772,7 @@ Coord TechnoClass::Turret_Coord(int which) const
 	double angle; // RA2: as above
 	FootClass const * foot = static_cast<FootClass const *>(this); // RA2: as above
 
-	if (foot != NULL && (AbstractFlags & 4) && foot->Locomotion != NULL) { // RA2: as above
+	if (foot != NULL && (AbstractFlags & ABSTRACT_FOOT) && foot->Locomotion != NULL) { // RA2: as above
 		matrix = foot->Locomotion->Draw_Matrix(NULL);
 		angle = Turret_Facing().As_Radian32() - PrimaryFacing.Current().As_Radian32(); // RA2: as above
 	} else {
@@ -1272,7 +1272,7 @@ RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageTyp
 					EstimatedHealth += step; // RA2: the estimate follows
 					bool foot; // RA2: a parasite that is eating this object is made to let go
 					if (this != NULL) { // RA2: as above
-						foot = (AbstractFlags & 4); // RA2: as above
+						foot = (AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 					}
 					if (this != NULL && foot && ((FootClass *)this)->ParasiteEatingMe != NULL) { // RA2: as above
 						((FootClass *)this)->ParasiteEatingMe->ParasiteImUsing->SuppressionTimer = 50; // RA2: as above
@@ -1922,7 +1922,7 @@ bool TechnoClass::Limbo(void)
 		House->Tracking_Active_Remove(this, false);
 		if (Risk() > 0) { // RA2: the risk is read once; the threat lent is taken back
 			CellClass * cell; // RA2: the threat this object lent is taken back (ThreatPosed, not the risk)
-			if (this != NULL && (AbstractFlags & 4)) { // RA2: a foot, by its flag
+			if (this != NULL && (AbstractFlags & ABSTRACT_FOOT)) { // RA2: a foot, by its flag
 				cell = &Map[((FootClass *)this)->LastAdjacencyCell]; // RA2: as above
 				if (cell != NULL) { // RA2: as above
 					cell->Adjust_Threat(Owner(), -(int)ThreatPosed); // RA2: as above
@@ -2979,7 +2979,7 @@ bool TechnoClass::Evaluate_Cell(ThreatType method, int mask, Cell const & cell, 
 			if (!tentative) { // RA2: as above
 				tech = NULL; // RA2: as above
 			} else { // RA2: as above
-				if (tentative->AbstractFlags & 1) { // RA2: as above
+				if (tentative->AbstractFlags & ABSTRACT_TECHNO) { // RA2: as above
 					tech = static_cast<TechnoClass *>((ObjectClass *)tentative); // RA2: as above
 				} else {
 					tech = NULL; // RA2: as above
@@ -3523,7 +3523,7 @@ void TechnoClass::AI(void)
 			if (building && !building->Class->IsInvisibleInGame) { building->Power_On(); if (building->Class->IsRadar) House->RecalcRadar = true; }
 		} else {
 			bool is_foot = false;
-			if (this) is_foot = (AbstractFlags & 4);
+			if (this) is_foot = (AbstractFlags & ABSTRACT_FOOT);
 			if (is_foot) {
 				FootClass * foot = static_cast<FootClass *>(this);
 				if (foot->Locomotion) foot->Locomotion->Power_On();
@@ -4000,7 +4000,7 @@ FireErrorType TechnoClass::Can_Fire(AbstractClass * target, int which, bool chec
 	if (IsBeingWarpedOut()) goto ILLEGAL;
 	if (IsSinking) goto ILLEGAL;
 	if (IsWarpingSomethingOut() && TemporalImUsing && target == TemporalImUsing->Target) return FIRE_REARM;
-	techno = (target->AbstractFlags & 1) ? static_cast<TechnoClass *>(target) : 0;
+	techno = (target->AbstractFlags & ABSTRACT_TECHNO) ? static_cast<TechnoClass *>(target) : 0;
 	cellptr = reinterpret_cast<CellClass *>(&Map[target->Center_Coord()]);
 	if (techno) {
 		if (techno->IsInLimbo) goto ILLEGAL;
@@ -4056,12 +4056,12 @@ FireErrorType TechnoClass::Can_Fire(AbstractClass * target, int which, bool chec
 		if (Ammo == 0) return FIRE_AMMO;
 		if (weapon->DecloakToFire && Cloak != 0 && (Fetch_RTTI() != RTTI_AIRCRAFT || Cloak == 2)) return FIRE_CLOAKED;
 		if (Techno_Type_Class()->IsHunterSeeker) return FIRE_RANGE;
-		if (weapon->WarheadPtr->Parasite && this && (AbstractFlags & 4)) {
-			foot = (target->AbstractFlags & 4) ? static_cast<FootClass *>(target) : 0;
+		if (weapon->WarheadPtr->Parasite && this && (AbstractFlags & ABSTRACT_FOOT)) {
+			foot = (target->AbstractFlags & ABSTRACT_FOOT) ? static_cast<FootClass *>(target) : 0;
 			if (!static_cast<FootClass const *>(this)->ParasiteImUsing->CanInfect(foot)) return FIRE_ILLEGAL;
 		}
 		parasite = weapon->WarheadPtr->Parasite;
-		if (parasite && (target->AbstractFlags & 4) && Frame < static_cast<FootClass *>(target)->LastBeParasitedStartFrame) return FIRE_ILLEGAL;
+		if (parasite && (target->AbstractFlags & ABSTRACT_FOOT) && Frame < static_cast<FootClass *>(target)->LastBeParasitedStartFrame) return FIRE_ILLEGAL;
 		if (techno) {
 			if (parasite && techno->Unknown_Virtual_32C()) return FIRE_ILLEGAL;
 			if (weapon->WarheadPtr->MindControl && !reinterpret_cast<CaptureManagerClass *>(CaptureManager)->Can_Capture(techno)) return FIRE_ILLEGAL;
@@ -4149,7 +4149,7 @@ void TechnoClass::Assign_Target(AbstractClass * target)
 		*/
 		if (target == this) {
 			target = &Map[(Coord const &)PositionCoord];
-		} else if (target->AbstractFlags & 2) { // RA2: only objects are tested; the flag byte says object, not As_Object()
+		} else if (target->AbstractFlags & ABSTRACT_OBJECT) { // RA2: only objects are tested; the flag byte says object, not As_Object()
 
 			/*
 			**	Make sure that the target is not already dead.
@@ -4406,7 +4406,7 @@ void TechnoClass::Rad_Zap(AbstractClass * target, int kind) // RA2: not in TibSu
 	}
 
 	Coord dest;
-	bool object = target != NULL && (target->AbstractFlags & 2);
+	bool object = target != NULL && (target->AbstractFlags & ABSTRACT_OBJECT);
 	if (!object) {
 		dest = target->As_Coord();
 	} else {
@@ -5707,7 +5707,7 @@ bool TechnoClass::Captured(HouseClass * newowner, bool announce) // RA2: signatu
 		if (!IsInLimbo) {
 			bool foot; // RA2: as above
 			if (this != NULL) { // RA2: the foot test by flag, with its local
-				foot = (AbstractFlags & 4); // RA2: as above
+				foot = (AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 			}
 			bool moving = this != NULL && foot; // RA2: as above
 			if (!moving) { // RA2: as above
@@ -5948,7 +5948,7 @@ ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadTypeClass
 						Override_Mission(MISSION_ATTACK, target, 0);
 					}
 				}
-				FootClass * foot = (this && (AbstractFlags & 4) ? static_cast<FootClass *>(this) : 0);
+				FootClass * foot = (this && (AbstractFlags & ABSTRACT_FOOT) ? static_cast<FootClass *>(this) : 0);
 				if (foot) {
 					if (!TarCom && !foot->NavCom) {
 						if (Rule->IsScatter || Has_Ability(ABILITY_SCATTER)) {
@@ -5957,7 +5957,7 @@ ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadTypeClass
 					}
 				}
 			} else {
-				FootClass * foot = (this && (AbstractFlags & 4) ? static_cast<FootClass *>(this) : 0);
+				FootClass * foot = (this && (AbstractFlags & ABSTRACT_FOOT) ? static_cast<FootClass *>(this) : 0);
 				if (foot) {
 					if (Current_Mission_Control().IsScatter) {
 						if (!IsTethered) {
@@ -7329,7 +7329,7 @@ void TechnoClass::Detach(AbstractClass const * target, bool all)
 
 	bool techno; // RA2: the techno flag of the target is tested by byte, with a local
 	if (!all && target != NULL) { // RA2: as above
-		techno = (target->AbstractFlags & 1); // RA2: as above
+		techno = (target->AbstractFlags & ABSTRACT_TECHNO); // RA2: as above
 	}
 	if (!all && target != NULL && techno) { // RA2: as above
 		CellClass * cptr = &Map[target->Center_Coord()];
@@ -7673,7 +7673,7 @@ void TechnoClass::Base_Is_Attacked(TechnoClass const * enemy)
 
 	bool is_foot; // RA2: the foot test is kept in a local, left unset for a null enemy
 	if (enemy != NULL) { // RA2: as above
-		is_foot = (enemy->AbstractFlags & 4); // RA2: as above
+		is_foot = (enemy->AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 	}
 	if (enemy != NULL && is_foot && ((FootClass *)enemy)->BaseAttackTimer != 0) { // RA2: as above
 		return;
@@ -7806,7 +7806,7 @@ void TechnoClass::Base_Is_Attacked(TechnoClass const * enemy)
 
 	if (risktotal > desired) { // RA2: as above
 		if (enemy != NULL) { // RA2: the foot test is repeated
-			is_foot = (enemy->AbstractFlags & 4); // RA2: as above
+			is_foot = (enemy->AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 		}
 		if (enemy != NULL && is_foot) { // RA2: as above
 			((FootClass *)enemy)->BaseAttackTimer = (int)(Rule->BaseDefenseDelay * 900.0); // RA2: minutes of 900 ticks
@@ -7906,7 +7906,7 @@ bool TechnoClass::Is_Allowed_To_Retaliate(TechnoClass const * source, WarheadTyp
 	*/
 	bool foot; // RA2: the foot flag is tested by byte, with a local
 	if (this != NULL) { // RA2: as above
-		foot = (AbstractFlags & 4); // RA2: as above
+		foot = (AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 	}
 	if (this != NULL && foot && ((FootClass const *)this)->Team != NULL && ((FootClass const *)this)->Team->Class->IsSuicide) { // RA2: as above
 		return(false);
@@ -7920,7 +7920,7 @@ bool TechnoClass::Is_Allowed_To_Retaliate(TechnoClass const * source, WarheadTyp
 		AbstractClass * target = TarCom; // RA2: as above
 		bool techno; // RA2: as above
 		if (target != NULL) { // RA2: as above
-			techno = (target->AbstractFlags & 2); // RA2: as above
+			techno = (target->AbstractFlags & ABSTRACT_OBJECT); // RA2: as above
 		}
 		if (target != NULL && techno && Target_Threat((TechnoClass *)target, COORD_NONE) > Target_Threat((TechnoClass *)source, COORD_NONE)) { // RA2: as above
 			return(false);
@@ -7932,7 +7932,7 @@ bool TechnoClass::Is_Allowed_To_Retaliate(TechnoClass const * source, WarheadTyp
 	*/
 	bool foot2; // RA2: as above
 	if (this != NULL) { // RA2: as above
-		foot2 = (AbstractFlags & 4); // RA2: as above
+		foot2 = (AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 	}
 	if (this != NULL && foot2 && source == ((FootClass const *)this)->ParasiteEatingMe) { // RA2: as above
 		return(false);
@@ -8258,7 +8258,7 @@ bool TechnoClass::Should_Scan_For_Target(void) // RA2: not in TibSun, at 0x6D418
 	bool foot;
 	bool foot2;
 	if (TarCom == NULL && !House->Is_Human_Player() && this != NULL) {
-		if (this != NULL) foot = (AbstractFlags & 4) != 0;
+		if (this != NULL) foot = (AbstractFlags & ABSTRACT_FOOT) != 0;
 		if (foot && ((FootClass *)this)->Team != NULL) {
 			TeamTypeClass const * team_type = ((FootClass *)this)->Team->Class;
 			if (!team_type->IsSuicide && team_type->IsAggressive && CurrentMission == MISSION_MOVE) {
@@ -8271,7 +8271,7 @@ bool TechnoClass::Should_Scan_For_Target(void) // RA2: not in TibSun, at 0x6D418
 	}
 	if (CurrentMission == MISSION_MOVE && Techno_Type_Class()->BalloonHover) {
 		foot2 = false;
-		if (this != NULL) foot2 = (AbstractFlags & 4) != 0;
+		if (this != NULL) foot2 = (AbstractFlags & ABSTRACT_FOOT) != 0;
 		if (!foot2) {
 			return(false);
 		}
@@ -8328,7 +8328,7 @@ bool TechnoClass::Scan_For_Target(void) // RA2: not in TibSun, at 0x6D4310
 		LastTargetScanFrame = Frame;
 		AbstractClass * target = TarCom;
 		Coord coord = PositionCoord;
-		result = Target_Something_Nearby(coord, (ThreatType)1);
+		result = Target_Something_Nearby(coord, THREAT_RANGE);
 		if (result && TarCom != target) {
 			ShouldLoseTargetNow = true;
 		}
@@ -8526,7 +8526,7 @@ bool TechnoClass::Target_Something_Nearby(Coord const & coord, ThreatType threat
 			int weapon = What_Weapon_Should_I_Use(TarCom); // RA2: the damage the shot is expected to do is booked on the target
 			TechnoClass * techno = (TechnoClass *)target; // RA2: as above
 			if (techno != NULL) { // RA2: as above
-				techno = (techno->AbstractFlags & 1) ? techno : NULL; // RA2: as above
+				techno = (techno->AbstractFlags & ABSTRACT_TECHNO) ? techno : NULL; // RA2: as above
 			}
 			WeaponTypeClass const * wtype = Get_Class_Weapon_Data(weapon)->Weapon; // RA2: as above
 			if (techno != NULL && wtype != NULL && !wtype->Bullet->IsInaccurate) { // RA2: as above
@@ -9325,7 +9325,7 @@ void TechnoClass::Rocking_AI(void)
 		float angle = (float)DEG_TO_RAD(45);
 
 		bool foot; // RA2: the foot flag is tested by byte, with a local
-		if (this != NULL) foot = (AbstractFlags & 4); // RA2: as above
+		if (this != NULL) foot = (AbstractFlags & ABSTRACT_FOOT); // RA2: as above
 		if (this != NULL && foot && ((FootClass *)this)->IsCrushing) { // RA2: as above
 			angle = (float)DEG_TO_RAD(18);
 		}
@@ -10185,7 +10185,7 @@ bool TechnoClass::Enter_Object_Nearby(void)
 	}
 	if (((ObjectClass *)QueueUpToEnter)->IsActive) { // RA2: as above
 		AbstractClass *contact = QueueUpToEnter; // RA2: as above
-		if (contact != 0 && (contact->AbstractFlags & 1)) { // RA2: as above
+		if (contact != 0 && (contact->AbstractFlags & ABSTRACT_TECHNO)) { // RA2: as above
 			TechnoClass *techno = (TechnoClass *)contact; // RA2: as above
 			if (Transmit_Message(RADIO_HELLO, techno) == RADIO_ROGER) { // RA2: as above
 				if (Transmit_Message(RADIO_CAN_LOAD, techno) == RADIO_ROGER) { // RA2: as above
@@ -10224,7 +10224,7 @@ bool TechnoClass::Move_To_Object_Nearby(void)
 {
 	TechnoClass * techno = QueueUpToEnter; // RA2: Move_To_Object_Nearby at 0x6D8080 matches only so
 	if (techno != NULL) { // RA2: as above
-		if ((techno->AbstractFlags & 1) && techno->IsActive) { // RA2: as above
+		if ((techno->AbstractFlags & ABSTRACT_TECHNO) && techno->IsActive) { // RA2: as above
 			Cell cell = Nearby_Location(techno); // RA2: as above
 			if (cell != CELL_NONE) { // RA2: as above
 				Assign_Destination(&Map[cell], true); // RA2: as above
@@ -10277,7 +10277,7 @@ void TechnoClass::Update_Radar_Position(bool force_update)
 	if (detected != DETECTED_NONE && visible) { // RA2
 		bool foot;
 		if (this != NULL) {
-			foot = (AbstractFlags & 4) != 0; // RA2
+			foot = (AbstractFlags & ABSTRACT_FOOT) != 0; // RA2
 		}
 		if (this == NULL || !foot || ((FootClass *)this)->CurrentTube < TUBE_FIRST) { // RA2
 			Submit_Radar_Event(RADAREVENT_ENEMY_SENSED, Get_Coord().As_Cell()); // RA2: no speech
@@ -10783,7 +10783,7 @@ bool TechnoClass::CanDisguiseAs(AbstractClass * target) const // RA2: not in Tib
 		&& OverlayTypes[((CellClass *)target)->Overlay]->IsARock) {
 		return(true);
 	}
-	if (target != NULL && (target->AbstractFlags & 2) && ((ObjectClass *)target)->IsDisguised() && ((ObjectClass *)target)->GetDisguiseHouse(true) == NULL) {
+	if (target != NULL && (target->AbstractFlags & ABSTRACT_OBJECT) && ((ObjectClass *)target)->IsDisguised() && ((ObjectClass *)target)->GetDisguiseHouse(true) == NULL) {
 		return(true);
 	}
 	return(false);
