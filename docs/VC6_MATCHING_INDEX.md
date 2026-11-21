@@ -294,4 +294,4 @@ diff class matches your row (`notes_index.py --section <title>` prints one), not
 - L3334-3376 The global tie counts signedness conversions, not index operators (found in the rebuild (lane F10, high)) (5): What the unsigned index does is add one same-size signed/unsigned conversion to the function's IL per expansi…
 - L3377-3421 A mixed-order member sum comes from a table-first helper called through a reference local, and equal locals tie by object, not by count (found in the rebuild (lane F12, high)) (5): A two-member sum whose members take opposite operand orders is not an operand spelling.
 - L3422-3464 A tiny comparison kept out of line at the top of a function is a missing accessor level (found in the rebuild (lane F11, high)) (9): The image keeps five calls to `TPoint2D<int>::operator==` (0x4BFB60, 46 units) in four functions:
-- L3465-3518 Counting sites with empty probes, and a callee too small to refuse (found in the rebuild (lane F13, high)) (11): Count sites before measuring charge.
+- L3465-3524 Counting sites with empty probes, and a callee too small to refuse (found in the rebuild (lane F13, high)) (12): Count sites before measuring charge.

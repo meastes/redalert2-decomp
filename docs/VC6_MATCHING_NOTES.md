@@ -3516,3 +3516,9 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   (`VectorClass<Cell>::Clear` from the destructor at both returns), 300 overshoots: the image has about
   100..190 units more charged before the returns. A pad sweep is not monotonic past its window, so step it
   finely (48 units) before reading a bracket.
+- Fewer free sites late can mean less budget later: the expansions between them and the end divide by a
+  smaller N, take more, and leave less for the last sites. Create_Region_From_Cell's pop with the count read
+  as a member (`cells[cells.ActiveCount - 1]`, probe only: the member is protected) instead of through
+  `Count()` gives the image's loop head and makes `operator!=` near the end a call (1024 -> 555 bytes off).
+  A shared index where the image computes `count - 1` twice (`[ecx+edx*4-4]`, then `lea eax, [edx-1]`) is the
+  sign that the image did not go through the accessor.
