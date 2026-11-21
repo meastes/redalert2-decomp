@@ -3121,3 +3121,14 @@ range do not count, and any reference inside the stretch resets the count. The w
 - A probe helper that replaces statements also shrinks the root: an inline absolute value of the dive's pitch
   difference (one site in the right place) removes three statements from Process and overshoots to the K=2 state.
   Judge a candidate site by the exact function, not by the site count it adds.
+- The same trailing-site reading holds in a second unit: BuildingClass::Captured 0x444660 (3,359 B) is the
+  original's instruction for instruction with two or three empty inline sites before its last return (nine bytes
+  left: three unbound literals), and one is not enough. Two shared-header explanations were tested and fail on
+  building's own exact rows: a larger Length (through a named double result) and three other bodies for
+  ObjectClass::Distance(Coord const &) each flip exact rows there and do not give Captured's calls. The missing
+  sites are in each function's own text.
+- A lead, not a finding: the trailing-site count equals the `new` plus `delete` expressions after the nest in
+  rocket Process (1) and Captured (2), and those of the whole function in mapgen Generate_Rural_Roads (2; their
+  place against its nest not checked); it fails in infantry Assign_Destination (0 against 3). Routing `new` through an inline pass-through operator new (scratch only) makes
+  rocket Process exact; nothing shows what a `delete` would carry. Test it on a row with several of each before
+  believing it.
