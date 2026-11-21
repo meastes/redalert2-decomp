@@ -708,7 +708,7 @@ double MapRegionClass::Get_Angle_Score(const Cell & cell1, const Cell & cell2, d
 /// <returns>Returns with the region created. NULL is returned when the patch was
 /// dissolved rather than kept.</returns>
 #ifdef RA2_NON_MATCHING // not exact: 1024 bytes differ (adopted text)
-MapRegionClass *MapRegionClass::Create_Region_From_Cell(CellClass *cptr) // RA2: RA2's form (0x56E100): green-LAT ground counts as water-like and the wipes call Clear_Region_Cells
+MapRegionClass * MapRegionClass::Create_Region_From_Cell(CellClass * cptr) // RA2: RA2's form (0x56E100): green-LAT ground counts as water-like and the wipes call Clear_Region_Cells
 {
 	int i;
 	int region_id = MapRegionClass::TotalCount;
