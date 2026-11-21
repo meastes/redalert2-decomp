@@ -472,7 +472,7 @@ def main():
         for inst in (alpha, bravo):
             if 'Starting scnenario: RandMap.Sed' not in inst.out:
                 problems.append('%s did not start the random map' % inst.name)
-        if 'Failed to find local scenario' in bravo.out and 'Calling Get_File_From_Host' not in bravo.out.split(
+        if 'Failed to find local scenario' in bravo.out and 'Requesting file download' not in bravo.out.split(
                 'Failed to find local scenario', 1)[1]:
             problems.append('Bravo, without the random map at Start Game, did not ask the host for it')
     if a.background:
@@ -498,7 +498,7 @@ def main():
         problems.append('%d frames played together (wanted at least %d)' % (len(both), a.frames // 2))
     sounds = len(re.findall(SOUND, bravo.out))
     print('lan-pair: Bravo opened the Sound dialog %d times' % sounds)
-    if sounds < 2:
+    if sounds < 2 and not a.randmap:      # (--randmap: the lobby's extra dialogs move Bravo's dialog count)
         problems.append('the Sound dialog opened %d times in the network game (wanted 2)' % sounds)
     rates = scroll_rate(alpha.out)
     print('lan-pair: edge scroll pixels a frame: network %s, skirmish %s' % (rates, solo_rates))

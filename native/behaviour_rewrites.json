@@ -2952,11 +2952,11 @@
    "file": "native/link/behaviour_m22_misc.cpp",
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
-   "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "four callers: Update_Network_Dialog_Preview (0x005C7769) and two Westwood Online paths call it only in an Internet game (session type 4); the LAN one, Start_Joined_Game (0x005BE538), only on a guest that lacks the host's map when that map is official (ScenarioIsOfficial): two copies of the installed game hold the same official maps. Lane N22's coverage run n22-lanrand (lan_pair.py --randmap: the host picks a generated random map after Bravo joins; Bravo downloads it through Get_File_From_Host) did not reach it, as a random map is not official; reachable only with a guest whose installation is missing an official map",
-   "reach_checked_by": "N1 2026-11-17 (game.exe references); N22 2026-11-21: the callers' conditions in the matched src/recovered/netdlg2.cpp and netshare.cpp, coverage run n22-lanrand"
+   "behaviour_verdict": "fixed (lane N22: compared against \"RandMap_Sed\", the data label, instead of the original's string \"RandMap.Sed\" at 0x007E16E8)",
+   "behaviour_checked_by": "N22 2026-11-21: the original's instructions (0x00672140: _stricmp with 0x007E16E8) and bytes at 0x007E16E8; LAN random map game with ctest native-lan-random-map",
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-lanrand (lan_pair.py --randmap: the LAN host makes a random map after Bravo has joined): at Start Game Bravo has no RandMap.Sed and the map is official, so Start_Joined_Game (0x005BE538) asks whether it is the random map before fetching it. The rewrite compared the name with \"RandMap_Sed\" (the data label of the string at 0x007E16E8, not its text \"RandMap.Sed\"), so the port answered no and Bravo was told it could not play the map (TXT_UNABLE_PLAY_WAAUGH) and the game never began; fixed by lane N22, ctest native-lan-random-map (both games play the random map for 3,000 frames, Bravo having downloaded it)",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-lanrand; the string read in game.exe; ctest native-lan-random-map"
   },
   {
    "entry": "0x006715C0",
@@ -3260,9 +3260,9 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-coop (lan_pair.py --mode 2: the LAN host's Choose Map, the game type list's Cooperative row, the first map C1M1C.MAP, Use Map, Bravo joins and accepts, Start Game): the Cooperative mode object is the session's mode in the lobby and the game, which both play for 2,000 frames",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-coop"
   },
   {
    "entry": "0x005A31F0",
@@ -3275,9 +3275,9 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-coop (lan_pair.py --mode 2: the LAN host's Choose Map, the game type list's Cooperative row, the first map C1M1C.MAP, Use Map, Bravo joins and accepts, Start Game): the Cooperative mode object is the session's mode in the lobby and the game, which both play for 2,000 frames",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-coop"
   },
   {
    "entry": "0x005A46B0",
@@ -3290,9 +3290,9 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-coop (lan_pair.py --mode 2: the LAN host's Choose Map, the game type list's Cooperative row, the first map C1M1C.MAP, Use Map, Bravo joins and accepts, Start Game): the Cooperative mode object is the session's mode in the lobby and the game, which both play for 2,000 frames",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-coop"
   },
   {
    "entry": "0x005A3F70",
@@ -3306,8 +3306,8 @@
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
    "reach": "reviewed",
-   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach_reason": "MPCooperative vtable slot 16 (the team combo box's fill); lane N22's n22-coop played a two-player LAN Cooperative game (every other MPCooperative slot reached, DrawTeamDropdown among them) without a team combo being filled through this slot",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-coop"
   },
   {
    "entry": "0x005A5340",
@@ -3320,9 +3320,9 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-coop (lan_pair.py --mode 2: the LAN host's Choose Map, the game type list's Cooperative row, the first map C1M1C.MAP, Use Map, Bravo joins and accepts, Start Game): the Cooperative mode object is the session's mode in the lobby and the game, which both play for 2,000 frames",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-coop"
   },
   {
    "entry": "0x005A62A0",
@@ -3335,9 +3335,9 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MPCooperative vtable slot: the Cooperative game mode object is made with the other modes at start-up (0x005B91D1) but its slots run only while that mode is the session's mode; no test starts a cooperative game",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-coop (lan_pair.py --mode 2: the LAN host's Choose Map, the game type list's Cooperative row, the first map C1M1C.MAP, Use Map, Bravo joins and accepts, Start Game): the Cooperative mode object is the session's mode in the lobby and the game, which both play for 2,000 frames",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run and report n22-coop"
   },
   {
    "entry": "0x005AC390",
