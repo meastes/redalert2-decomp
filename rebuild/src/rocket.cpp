@@ -134,7 +134,8 @@ double RocketLocomotionClass::Pitch_To_Target(void) // RA2: 0x0063DE10
 {
 	Coord pos = LinkedTo->PositionCoord;
 	Coord diff = MovingDestination - pos;
-	float flat = fastmath::sqrt((double)(diff.X * diff.X + diff.Y * diff.Y));
+	Point2D ground(diff);
+	float flat = fastmath::sqrt((double)ground.Dot_Product(ground));
 	if (flat > 0.0) {
 		return(fastmath::atan((double)(diff.Z / flat)));
 	}
@@ -176,10 +177,6 @@ static inline DirType Direction_To(ObjectClass * object, Coord const & to) // RA
 
 
 /// <returns>bool; Is the rocket still flying?</returns>
-// RA2: every instruction is the original's once the function holds one more inline call site after the dive's
-// Pitch_To_Target (a probe with an empty inline there is exact): the original then calls TPoint3D<int>::Length
-// at the cruise test and the three-component constructor in the dive out of line. The site itself is not found.
-#ifdef RA2_NON_MATCHING // not exact: 1030 bytes differ (adopted text)
 boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE90
 {
 	RocketStruct const * data; // RA2: the V3 rocket's data for the V3, the Dreadnought missile's for every other aircraft type
@@ -296,7 +293,6 @@ boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE9
 	}
 	return(Is_Moving());
 }
-#endif
 
 
 /// <summary>
