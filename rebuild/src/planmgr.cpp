@@ -2663,7 +2663,7 @@ static inline bool Should_Draw_Active_Action(TechnoClass * techno, bool has_node
 		&& (has_nodes || techno->IsSelected);
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 1665 bytes differ (both waypoint renderers use the same node and active-order predicates; all 50 direct calls agree)
+#ifdef RA2_NON_MATCHING // not exact: 1665 bytes differ (both waypoint renderers use the same node and active-order predicates; all 50 direct calls agree and every instruction is the image's but for its stack offsets: the frame is 0x178 against 0x174, the attack-move flag not beside has_nodes)
 void __fastcall Planning_Draw_Techno(TechnoClass * techno)
 {
 	PlanningTokenClass * token = techno->Get_Planning_Token();
