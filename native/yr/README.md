@@ -1636,9 +1636,11 @@ the loaded game at 2x); yr_save_roundtrip.py with Zoom gestures, Map zoom 1.5x, 
    test and the node search (the tree's Hit_Test and Find_Node_At) and shows each refusal once with the scold sound
    ("InvalidNodeX", "NoAircraft", "NoBuildings", "NoUnknowns"). ctest `yr-native-planning` gained the mouse part
    (harness orders `centermap`, `planloop`; script point `@node=N`, the N-th planned node, glue/yr_harness.cpp and
-   glue/yr_app_hooks.cpp): three waypoints; a press on the second (next to last) is refused and plans nothing; the
-   mouse on the first makes it the hovered node, the press picks it up, the release closes the path into a loop
-   (loop start 0 over 3 nodes); the commit; the tanks set out. On the old build both presses planned more waypoints.
+   glue/yr_app_hooks.cpp): three waypoints; a press on the second (next to last) leaves the path as it was (the
+   refusal; the old build's map click there changed nothing either, so this part is a guard, not a discriminator);
+   the mouse on the first makes it the hovered node, the press picks it up, the release closes the path into a loop
+   (loop start 0 over 3 nodes); the commit; the tanks set out. On the old build the node is hovered but never
+   picked up and no loop closes (the test fails there).
 2. **The 89 functions still missing at the Mac link** (gen-yr/link_closure.json; each symbol's referencing object from
    `nm -u` over closure_inputs.txt, each caller's guard read in the unit and in gamemd.exe: call and pointer
    references over .text and data, the writes to its guard globals). None is reached in skirmish, LAN or either
