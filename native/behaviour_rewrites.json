@@ -3393,9 +3393,9 @@
    "notes": "forwards to the recovered CRCEngine body at the same address (one class, two names); Scout1191 (M24)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "CRCEngine::operator()(char) from the Compute_CRC methods: sync CRCs, taken in network games when a CRC check is due; the LAN-pair run did not take it",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-desync (lan_pair.py --desync 1200: in a two-game LAN pair the host alone gets a tank at frame 1200): Execute_DoList's CRC check (0x00628880) finds the frames differ and calls Print_CRCs (0x0062A360), which takes every object's Compute_CRC through WWCRCEngine (the only callers: the object Compute_CRC methods, which only Print_CRCs and the unreferenced Game_CRC 0x00654C90 call; the per-frame Compute_Game_CRC hashes coordinates); both games wrote SYNC<n>.TXT and showed the out-of-sync box, no fault",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n22-desync and report; the callers read in game.exe (Print_CRCs 0x0062A360, Execute_DoList's CRC check)"
   },
   {
    "entry": "0x00493E80",
@@ -3409,9 +3409,9 @@
    "notes": "forwards to CRCEngine (same address); Scout1191 (M24)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "CRCEngine::operator()(bool) from the Compute_CRC methods (as 0x00493DF0)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-desync (lan_pair.py --desync 1200: in a two-game LAN pair the host alone gets a tank at frame 1200): Execute_DoList's CRC check (0x00628880) finds the frames differ and calls Print_CRCs (0x0062A360), which takes every object's Compute_CRC through WWCRCEngine (the only callers: the object Compute_CRC methods, which only Print_CRCs and the unreferenced Game_CRC 0x00654C90 call; the per-frame Compute_Game_CRC hashes coordinates); both games wrote SYNC<n>.TXT and showed the out-of-sync box, no fault",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n22-desync and report; the callers read in game.exe (Print_CRCs 0x0062A360, Execute_DoList's CRC check)"
   },
   {
    "entry": "0x00493FC0",
@@ -3425,9 +3425,9 @@
    "notes": "forwards to CRCEngine (same address); Scout1191 (M24)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "CRCEngine::operator()(void const *, int) (as 0x00493DF0; also INIClass::Clear)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-desync (lan_pair.py --desync 1200: in a two-game LAN pair the host alone gets a tank at frame 1200): Execute_DoList's CRC check (0x00628880) finds the frames differ and calls Print_CRCs (0x0062A360), which takes every object's Compute_CRC through WWCRCEngine (the only callers: the object Compute_CRC methods, which only Print_CRCs and the unreferenced Game_CRC 0x00654C90 call; the per-frame Compute_Game_CRC hashes coordinates); both games wrote SYNC<n>.TXT and showed the out-of-sync box, no fault (INIClass::Clear's calls go to CRCEngine, the same address, which every run reaches)",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n22-desync and report; the callers read in game.exe (Print_CRCs 0x0062A360, Execute_DoList's CRC check)"
   },
   {
    "entry": "0x006E9380",
@@ -3731,9 +3731,9 @@
    "notes": "Scout1209 (r3): heap tie order; an empty height list keeps the height (the original indexes past it)",
    "behaviour_verdict": "same except the empty height list guard (the original reads past an empty list): the heap's insert and sift-down compare strictly as the original's (0x0056F14D, 0x0058F090)",
    "behaviour_checked_by": "C16 audit 2026-11-15: static check of the heap against the original's instructions; not reached in the coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet (MapRegionClass::Make_Ice_Regions)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-wetmap: Choose Map > Create Random Map, Surprise Me (0x621: Theater, MapType 1-4, time, resources and size drawn at random), Preview, OK, Start Game: the drawn map type was wet (3 or 4) in both runs, so MapGeneratorClass's region steps ran MapRegionClass::Make_Ice_Regions (0x005704C0) and Split_Region (0x005706E2), and the generated map played to the time limit without a fault",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n22-wetmap (twice) and report"
   },
   {
    "entry": "0x006F7020",
@@ -3927,9 +3927,9 @@
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the version dialog, Print_CRCs/Write_Sync_File (a desync) and Dump_Exception_Info (a crash)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario n22-desync (lan_pair.py --desync 1200): Print_CRCs (0x0062A360, 0x0062A466) writes the build line at the head of SYNC<n>.TXT (\"Release Build: 39 by gsmallwoo - 06/06/2001 - 16:26:10\" in both games' logs); its other callers are the version dialog (0x00516C40, whose opener 0x00516E70 has no caller), the per-slot sync dump 0x0062DBA0 and Dump_Exception",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run n22-desync and report; the callers read in game.exe (Print_CRCs 0x0062A360, Execute_DoList's CRC check)"
   },
   {
    "entry": "0x00738100",
@@ -4004,9 +4004,9 @@
    "notes": "Scout1209 (r14): reachable from the random map dialog (Write_Scenario_INI 0x0065F980)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "ScriptTypeClass::Write_All from Write_Scenario_INI, which only Do_Random_Map calls: the random map generator: Choose Map (dialog 107) > Create Random Map (control 0x583, Scenario_Dialog 0x005C6AD1) > CreateRandomMap 0x005C84E0 > Do_Random_Map_Dialog; no test generates a random map yet",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "its one caller, Write_Scenario_INI (0x0065F980, at 0x0065FB33), calls it only with Debug_Map (0x00A40D13) set or its flag argument false, and Write_Scenario_INI's one caller, the random map dialog's OK (Map_Seed_Dialog_Proc 0x0057823B), runs it only with Debug_Map set. Debug_Map is cleared by Parse_Command_Line (0x0051512E) and set otherwise only inside MapGeneratorClass::Generate_Lights (0x0058AA0F, restored at 0x0058AD81 before it returns), which writes no scenario; the coverage runs n4-randmap and n22-wetmap press that OK and never reach Write_Scenario_INI",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (references to 0x00668EA0 and 0x0065F980, every write of 0x00A40D13; scratch scripts) with manifests/function_map.csv and the matched src/recovered/mapgen.cpp and scenario.cpp; coverage runs of every scenario"
   },
   {
    "entry": "0x006F8A50",
