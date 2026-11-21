@@ -173,14 +173,13 @@ static inline DirType Direction_To(ObjectClass * object, Coord const & to) // RA
 	return(Direction(object->Center_Coord(), to));
 }
 
-static inline int Distance_To(ObjectClass * object, Coord const & to) // RA2: inline in 0x0063DE90
-{
-	return(Distance(object->Center_Coord(), to));
-}
 
 
 /// <returns>bool; Is the rocket still flying?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 1032 bytes differ (adopted text)
+// RA2: every instruction is the original's once the function holds one more inline call site after the dive's
+// Pitch_To_Target (a probe with an empty inline there is exact): the original then calls TPoint3D<int>::Length
+// at the cruise test and the three-component constructor in the dive out of line. The site itself is not found.
+#ifdef RA2_NON_MATCHING // not exact: 1030 bytes differ (adopted text)
 boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE90
 {
 	RocketStruct const * data; // RA2: the V3 rocket's data for the V3, the Dreadnought missile's for every other aircraft type
@@ -237,8 +236,7 @@ boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE9
 					exploded = true;
 					break;
 				}
-				int distance = Ground_Distance2(MovingDestination, LinkedTo);
-				double ratio = (double)distance / CruiseDistance;
+				double ratio = (double)Ground_Distance2(MovingDestination, LinkedTo) / CruiseDistance;
 				double rest = 1.0 - ratio;
 				CurrentPitch = Pitch_To_Target() * rest + data->PitchFinal * ratio * 1.5707963267948966;
 			} else {
@@ -252,7 +250,7 @@ boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE9
 				Coord coord = LinkedTo->PositionCoord;
 				int height = coord.Z - dest.Z;
 				dest.Z = LinkedTo->PositionCoord.Z;
-				if (Distance_To(LinkedTo, dest) <= height) {
+				if (LinkedTo->Distance(dest) <= height) {
 					MissionState = 5;
 				}
 			}
@@ -271,8 +269,7 @@ boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE9
 					if (diff < 0.0) {
 						CurrentPitch -= data->TurnRate;
 					} else {
-						float rate = data->TurnRate;
-						CurrentPitch += rate;
+						CurrentPitch += data->TurnRate;
 					}
 				} else {
 					CurrentPitch += diff;
@@ -288,8 +285,7 @@ boolean STDMETHODCALLTYPE RocketLocomotionClass::Process(void) // RA2: 0x0063DE9
 		TrailerTimer = 3; // RA2: a trail animation every three frames
 	}
 	if (CurrentSpeed > 0.0) {
-		Coord coord = Position_At((int)CurrentSpeed);
-		LinkedTo->Set_Coord(coord); // RA2: moves the rocket along its facing and pitch
+		LinkedTo->Set_Coord(Position_At((int)CurrentSpeed)); // RA2: moves the rocket along its facing and pitch
 		Cell cell = LinkedTo->Get_Cell();
 		if (cell != LinkedTo->LastFlightMapCoords && LinkedTo->IsActive) {
 			AircraftTracker.Update(LinkedTo, LinkedTo->LastFlightMapCoords, cell);
