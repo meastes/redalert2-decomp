@@ -3400,13 +3400,21 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   `lea ebx, [eax + edi]` operand order in its user-list walk at every count tried, and Draw_Player_List 0x73FEE0
   flips by count (the patch is kept in private/dossiers/f12_lobby_entries_separate.patch). One function's tie under
   the array form and another's under the separate form: settle the reader of two entries first.
-- The expanded DynamicVectorClass::Add growth sum (`add G,L` or `add L,G`) is not a file-scope declaration count
-  either: wonline's Add_Test_Player_Ol_Cruddy 0x7513E0, Add_Test_Player_Potato 0x7514D0, Add_Test_Player_Potato_Too
-  0x7515B0 (image `add ecx, eax`, sum in the GrowthStep register) and Apply_Endpoint_Map 0x75C570 (image the other
-  way) keep their 2 bytes at every one of 0 to 63 probe structs, and a standalone vector object in place of
-  `Session.Players` changes nothing. Their text is main's and the twin's word for word, and main's unit had no Add
-  switch; the Scout1065 note (a whole-function count) still describes them, and nothing in the function's own text
-  is left to differ.
+- A unit-local explicit specialisation of a template member reaches every later site of that type in the unit.
+  wonline's Add_Test_Player_Ol_Cruddy 0x7513E0, Add_Test_Player_Potato 0x7514D0 and Add_Test_Player_Potato_Too
+  0x7515B0 (2 bytes each: the image's growth sum is `add ecx, eax`, in the GrowthStep register) have main's and the
+  twin's text word for word, do not move with 0 to 63 probe structs, and do not move with a standalone vector object
+  in place of `Session.Players`. The cause is 3,500 lines above them: `template<> inline bool
+  DynamicVectorClass<NodeNameType *>::Add` (the named `new_length` form, lane R21, written for Host_Game 0x7459A0's
+  one growth sum, which the image has the other way round). Without it the three are exact and Host_Game is 8 bytes
+  off (`add ecx, eax` for the image's `add eax, ecx`); main matched all four with one Add, so the image's two
+  orientations are the whole-function count of the Scout1065 note, not two bodies. When a small function's inlined
+  template member differs and its text is the reference's, grep the unit for `template<>` before sweeping counts.
+  Not changed here: parking Host_Game also unemits three rows only it references (Close_Wait_Window 0x74D780, the
+  WonlineStringDialogControl constructor 0x765AA0, CreateGameDialogControl's deleting destructor 0x765AC0), 2,361 B
+  for 719 B; link2.cpp and objtype.cpp carry the same kind of specialisation. Apply_Endpoint_Map 0x75C570 (2 bytes,
+  the reverse orientation on a `DynamicVectorClass<MultiMission *>` with no specialisation) keeps its bytes at every
+  one of 0 to 63 probe structs.
 - A flat floating-point sum handed to a double parameter is sorted before the argument slot is reserved, so the
   place of `sub esp, 8` does not answer to the sum's text. TechnoClass::Railgun_Beam_Damage 0x6D6ED0 (19 bytes): the
   image reserves the slot after the third product, ours after the second; `x*x + z*z + y*y`, `x*x + y*y + z*z`,
