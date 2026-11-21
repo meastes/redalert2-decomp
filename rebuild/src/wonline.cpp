@@ -7123,7 +7123,7 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 				bool checked=SendMessageA((HWND)lparam,0xf0,0,0)==1;
 				if(checked && !Theme.Still_Playing()) Restart_Lobby_Music();
 				else if(checked) { if(Theme.What_Is_Playing()==Theme.From_Name("INTRO")) Restart_Lobby_Music(); }
-				else if(!checked) Theme.Queue_Song(THEME_QUIET);
+				else if (!checked) Theme.Queue_Song(THEME_QUIET);
 				break;
 			}
 			break;

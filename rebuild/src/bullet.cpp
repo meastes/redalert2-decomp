@@ -1322,7 +1322,7 @@ void BulletClass::Detonate(Coord const &position)
         if (Payback != 0 && Payback->CaptureManager != 0) {
             ObjectClass *object = TarCom == 0 ? 0 :
                 (TarCom->AbstractFlags & ABSTRACT_OBJECT ? static_cast<ObjectClass *>(TarCom) : 0);
-            bool target_house = TarCom != 0 && (TarCom->AbstractFlags & ABSTRACT_TECHNO) &&
+			bool target_house = TarCom != 0 && (TarCom->AbstractFlags & ABSTRACT_TECHNO) &&
                 static_cast<TechnoClass *>(TarCom)->House->Is_Player_Control();
             if (object != 0 && object->IsActive && object->Tag != 0) {
 				object->Tag->Spring(TEVENT_ATTACKED, object, CELL_NONE, false, Payback);
@@ -1353,7 +1353,7 @@ void BulletClass::Detonate(Coord const &position)
             Payback->TemporalImUsing->Fire(target);
         }
     } else if (Warhead->BombDisarm) {
-        if (TarCom != 0 && (TarCom->AbstractFlags & ABSTRACT_OBJECT)) {
+		if (TarCom != 0 && (TarCom->AbstractFlags & ABSTRACT_OBJECT)) {
             ObjectClass *object = static_cast<ObjectClass *>(TarCom);
             if (object->AttachedBomb != 0) object->AttachedBomb->Disarm();
         }
