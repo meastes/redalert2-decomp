@@ -1,2 +1,3 @@
 unit,entry,function,bytes,class,first_try,minutes,note
 smudge,,SmudgeTypeClass::Prep_For_Add (smudtype.h),0,,yes,5,"declared, never defined (TibSun's scenario-editor static; no RA2 body, no caller): declaration removed; inc.sh 16 units unchanged; declared-never-defined 60 -> 59"
+overtype,,OverlayTypeClass::Prep_For_Add (overtype.h),0,,yes,5,"declared, never defined (TibSun scenario-editor static; no RA2 body, no caller): declaration removed; inc.sh 40 units unchanged; declared-never-defined 59 -> 58"
