@@ -788,7 +788,6 @@ static inline bool Same_Player_Name(wchar_t const * first, wchar_t const * secon
 /// </summary>
 /// <param name="out">Buffer that receives the encoded options string.</param>
 void Encode_Game_Options(char * out); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (adopted text)
 void Encode_Game_Options(char * out)
 {
 	static char useroptions[512];
@@ -841,7 +840,6 @@ void Encode_Game_Options(char * out)
 
 	strcat(out, useroptions);
 }
-#endif
 
 /// <summary>
 /// Combines the rules, AI, and art CRCs into a single hash used to verify that all players

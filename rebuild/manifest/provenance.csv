@@ -15912,6 +15912,7 @@ wonline,0073c890,?Write_WOL_Settings@@YIXXZ,252,a,mischa85,edit,,,
 wonline,0073c990,?Apply_WOL_Settings@@YIXXZ,184,a,mischa85,edit,,,
 wonline,0073ca50,?Send_Chat_Message@@YIHABVWideWstring@@@Z,296,a,mischa85,edit,,,
 wonline,0073cb80,?Send_Chat_Action@@YIHABVWideWstring@@@Z,296,a,mischa85,edit,,,
+wonline,0073ccb0,?Encode_Game_Options@@YIXPAD@Z,797,b,old tree,edit,3,"Lane F6. The unchanged text (6 bytes off since the earlier header landings: the frame homes of address, port and ping) is exact again with HouseClass::Production_Status_Changed in house.h and Draw_Player_List under its count-sensitive guard; guard taken off (guardprobe.py: can come off, no row lost).",the max players read into a named local before the sprintf: main's accepted form
 wonline,0073cfd0,?GetINIHash@@YIHXZ,22,a,mischa85,edit,,,
 wonline,0073cff0,?Encode_Channel_ExInfo@@YIXPAD@Z,114,a,mischa85,edit,,,
 wonline,0073d070,?Parse_Channel_ExInfo@@YIXPADPAH1111PAVWstring@@@Z,217,a,mischa85,edit,,,
