@@ -401,7 +401,7 @@ void PlanningNodeClass::Promote_Events(void) // RA2: 0x00611440
 	int count = PlanningMembers.Count(); // RA2: as above
 	for (int i = 0; i < count; i++) { // RA2: as above
 		EventClass * packet = PlanningMembers[i]->Packet; // RA2: as above
-		if (packet->Data.MegaMission.Mission == 2) packet->Data.MegaMission.Mission = 0x1d; // RA2: as above
+		if (packet->Data.MegaMission.Mission == MISSION_MOVE) packet->Data.MegaMission.Mission = MISSION_ATTACK_MOVE; // RA2: as above
 	}
 }
 
@@ -978,7 +978,7 @@ bool PlanningTokenClass::Get_F1C(void) // RA2: 0x00611720
 
 bool PlanningTokenClass::Owner_Is_Mission(void) // RA2: 0x006132F0
 {
-	return OwnerUnit->CurrentMission == 0x1c || OwnerUnit->MissionQueue == 0x1c; // RA2: as above
+	return OwnerUnit->CurrentMission == MISSION_WAIT || OwnerUnit->MissionQueue == MISSION_WAIT; // RA2: as above
 }
 
 bool PlanningTokenClass::Has_Started(void) // RA2: 0x00613310

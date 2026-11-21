@@ -1091,7 +1091,7 @@ bool BulletClass::Unlimbo(Coord const &source, TVelocity3D<double> const &veloci
                 Velocity.Set_Speed(0.0);
             }
         }
-        int arm = TarCom != 0 && TarCom->Fetch_RTTI() == 2 ? 0 : Class->Arming;
+		int arm = TarCom != 0 && TarCom->Fetch_RTTI() == RTTI_AIRCRAFT ? 0 : Class->Arming;
         Fuse.Arm_Fuse(Coord(PositionCoord), target, arm, 0x7fffffff);
         if (Class->ROT > 0) {
             Velocity.Set_Speed(1.0);
