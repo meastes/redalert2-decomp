@@ -1741,9 +1741,9 @@
    "notes": "same family as the darken row; Scout1125 (M15)",
    "behaviour_verdict": "same (0x00487D20 25%: palette * 3 + dest, 0x00487B80 75%: palette + dest * 3, each quarter masked; the backward slots 0x00487DC0/0x00487C20/0x00487CF0 call the forward slot)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the depth-reading translucent blitters (25%/75% forward and backward, 50% backward): shapes with depth drawn translucent; no run drew one",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "The 25% and 75% depth-writing translucent blitters are ConvertClass::Blitters[23] and [21] (stored at +0x64 and +0x5C by Create_Blitters 0x00483B00, vtables 0x0079E2CC and 0x0079E2EC; nothing else reads those slots). Select_Blitter 0x00485AA0 returns them only for flags with translucency 2 or 6, depth write 0x4000, and neither remap 0x10 nor alpha 0x800. No drawing call passes such flags: of Select_Blitter's callers, the voxel paths (Render_Voxel_Object, the voxel shadows, Unit_Blit_Voxel, BulletClass::Draw_Voxel, VoxelAnimClass::Draw_It) pass 0, 0x800, 0x2001, 0x28xx and add only translucency, the dropship screen 0 and 0x40; Draw_Shape 0x0049EEA0 passes its flags on (adding only remap), and its callers' flags are constants without that combination (every immediate pushed at the flags argument in game.exe: 0x400, 0x600, 0xE00, 0x4E00, 0x2E00, 0x4601, ...) or computed: TechnoClass::Techno_Draw_Object always adds 0x800 (its callers' removed flags are 0, 0x2800 and 0x2820 for the 8-bit composite, which also drops depth write), AnimClass::Draw_It adds 0x800 unless darkened and never 0x4000 (ShapeFlags 0x600, 0x2600, 0x1600, 0x604), TerrainClass 0x2E00/0x4E00, particles 0x28xx, the placement cursors 0x10600/0x20600/0x10606/0x20606, the menu animations 0/0x200 with fade stages 0x400-0x406. The backward slots are called only by Bit_Blit for a surface copied onto itself (lane N22: these blitters convert 8-bit shapes to 16-bit). The darkened depth-writing blitter, Blitters[19], is reached (the shadow frames, flags | 0x601: darken is tested after translucency and without the alpha test)",
+   "reach_checked_by": "N24 2026-11-21: static check of game.exe (the blitters' vtable stores, Select_Blitter's callers, the flags pushed for Draw_Shape) and of every CC_Draw_Shape and Select_Blitter call's flags in src/recovered and native/link (scratch scripts)"
   },
   {
    "entry": "0x0053B190",
@@ -3365,9 +3365,9 @@
    "notes": "Scout1177 M22 8-bit transparent copy",
    "behaviour_verdict": "same for lengths >= 0 (a negative length would run the original's counter round; no caller passes one)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "the 8-bit transparent blitter (vtable slot after Mouse's): only 8-bit surfaces use it, and the game draws 16-bit surfaces",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "A BlitTrans<unsigned char> is made only by XSurface::Copy_From (0x00774F00/0x00775060, Bit_Blit_Trans expanded) and Bit_Blit_Trans 0x007755C0 (no caller) when the destination has 1 byte a pixel and the copy is transparent. The only transparent copies in game.exe (calls through the surface slots +0x08/+0x0C with trans set; every other passes 0) are Movie_Blit_To_Screen_Hidden 0x005A0EC0 (into HiddenSurface) and BinkClass::Draw_Subtitle 0x00430A30 (into the movie's target, which BinkCopyToBuffer fills in the 16-bit surface format); both destinations are 16-bit. The game's 8-bit surfaces (EightBitSurface for SHP vehicles with a turret, of which rules.ini has none; the dropship screen's images, 8-bit PCX pictures, spotlight masks, depth shapes) are only sources or shape-drawing targets",
+   "reach_checked_by": "N24 2026-11-21: static check of game.exe (the BlitTrans<unsigned char> vtable 0x007AFCB4's three stores, Copy_From's direct callers, every surface slot call's trans argument) and src/recovered's Copy_From calls; rules.ini and art.ini for SHP turret vehicles"
   },
   {
    "entry": "(741 entries)",
