@@ -349,13 +349,11 @@ SCENARIOS = [
     dict(name='n22-lanrand', harness='lan_pair.py', args=['--randmap', '--hd', '0', '--binary', '{binary}', '--data-dir',
                                                           '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '3000'],
          env={}, seconds=1200),
-    # Lane N22: a LAN game of the Cooperative (row 2) and Unholy Alliance (row 4; row 3 is Megawealth) game types (lan_pair.py --mode): the
-    # mode objects' slots (MPCooperative, UnholyAlliance::CheckStartConditions at Start Game).
+    # Lane N22: a LAN game of the Cooperative game type (lan_pair.py --mode 2, the host's game type list's third row):
+    # the mode object's slots (MPCooperative). Rows 3, 4 and 7 gave Megawealth, Duel and a Battle map: Unholy Alliance
+    # was not found in the LAN list.
     dict(name='n22-coop', harness='lan_pair.py', args=['--mode', '2', '--hd', '0', '--binary', '{binary}', '--data-dir',
                                                        '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '2000'],
-         env={}, seconds=900),
-    dict(name='n22-unholy', harness='lan_pair.py', args=['--mode', '4', '--hd', '0', '--binary', '{binary}', '--data-dir',
-                                                         '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '2000'],
          env={}, seconds=900),
     # The game binary's own self tests (test scaffolding, not a game path): the VQA player's
     # reset around a mod's .VQA movie and the drawing checks.
