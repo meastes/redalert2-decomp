@@ -82110,7 +82110,8 @@
    "?Clear@?$VectorClass@PAVReestablish@@@@UAEXXZ": "004545a0",
    "?ID@?$VectorClass@PAVReestablish@@@@UAEHABQAVReestablish@@@Z": "004545d0",
    "?ID@?$VectorClass@PAVReestablish@@@@UAEHPBQAVReestablish@@@Z": "00454610",
-   "?GetItem@?$VectorClass@PAVReestablish@@@@UBEPAVReestablish@@H@Z": "00453e30"
+   "?GetItem@?$VectorClass@PAVReestablish@@@@UBEPAVReestablish@@H@Z": "00453e30",
+   "??_C@_0BC@LGBI@EVA_StructureSold?$AA@": "007cf9d4"
   },
   "partial_ok": true
  },
@@ -101610,7 +101611,7 @@
     "entry": "00462c50",
     "body": 2757,
     "padding": 11,
-    "symbol": "?unknown_func_462c50@BulletClass@@QAEXXZ",
+    "symbol": "?Shrapnel@BulletClass@@QAEXXZ",
     "main_symbol": "?unknown_func_462c50@BulletClass@@QAEXXZ",
     "main_source": "src/recovered/bullet.cpp"
    },
@@ -116885,7 +116886,8 @@
    "_RAD_90": "00850430",
    "_RECT_NONE": "00850438",
    "?Presentation@CampaignScoreClass@@UAEXV?$DynamicVectorClass@PAUMPlayerScoreType@@@@H_NHPBG@Z": "00466a50",
-   "?Presentation@CampaignEndScoreClass@@UAEXV?$DynamicVectorClass@PAUMPlayerScoreType@@@@HHHPBG@Z": "00467a20"
+   "?Presentation@CampaignEndScoreClass@@UAEXV?$DynamicVectorClass@PAUMPlayerScoreType@@@@HHHPBG@Z": "00467a20",
+   "_ScoreCount": "0085050c"
   },
   "partial_ok": true
  },
