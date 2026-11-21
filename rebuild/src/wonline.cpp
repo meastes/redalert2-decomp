@@ -6394,7 +6394,7 @@ int __stdcall Wonline_Main_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LP
 				User user;
 				memset(&user,0,sizeof(user));
 				strcpy((char *)user.name,"0");
-				g_pChat->RequestPrivateUnicodeMessage(&user,text.get());
+				g_pChat->RequestPrivateUnicodeMessage(&user, text.get());
 			} else Lobby_Chat_Printf(-1,StringTable::LoadString("TXT_NOSQUAD",0,"D:\\Ra2\\wonline.cpp",0x2c74));
 			return 0;
 		}
@@ -6654,7 +6654,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 					}
 				}
 				if(!recipient_is_player) {
-					g_pChat->RequestUnicodePage(&user,text.get());
+					g_pChat->RequestUnicodePage(&user, text.get());
 					SMessagePrintf(ColorMe,L"[%hs] %s",g_NickName,text.get());
 				} else {
 					SMessagePrintf(-1,StringTable::LoadString("TXT_OBSERVER_CANT_PAGE",0,"D:\\Ra2\\wonline.cpp",0x30ed));
@@ -6691,7 +6691,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 					SetFocus(edit);
 					User user;
 					strcpy((char *)user.name,"0");
-					if(text.length()>0) g_pChat->RequestUnicodePage(&user,text.get());
+					if (text.length() > 0) g_pChat->RequestUnicodePage(&user, text.get());
 					else SMessagePrintf(-1,StringTable::LoadString("TXT_ENTER_MESSAGE",0,"D:\\Ra2\\wonline.cpp",0x311a));
 				}
 			}
