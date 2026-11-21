@@ -3419,3 +3419,37 @@ Found in the rebuild (lane F12, high): the register_order bucket of `rebuild/man
   inert (four are inert: both sums of the second multiplying line and of the first shaded line), flipping the
   differing sum itself moves the difference to its neighbour, and the twin's twelve orders are 41 bytes further
   off. A masked diff (statics normalised) is the first step for a row whose first difference is an unbound static.
+
+## A family of small members is one coupled budget system: adopt the twin's forms for all of it, and read free limits before reshaping (found in the rebuild (lane F15, high))
+
+- Found in the rebuild (lane F15, high): a row that is only expansions of small members (planmgr
+  Planning_Draw_Remembered 0x618090: a colour, `Frame_Lead_Box`, `Frame_Lead_Box_Outer`) is decided by the IL
+  sizes of the whole chain under it, and every member of that chain is also a root or a site of other exact rows.
+  `rebuild/tools/il_lab.py` over the chain gives the sizes in one compile (Planning_Pixel 56, both frames 96,
+  Lead_Box_Rect 62, Lead_Box_Rect2 54, Lead_Rect 72, Lead_Pixel 60, Lead_Coord 58, the centered rectangle 82,
+  Planning_Inflate 112, Planning_Coord_Pixel 68); with them the rule of the "Nested inline sites" section predicts
+  every threshold il_lab prints: the first frame expands both inflates iff its body gets
+  Lead_Box_Rect + 2 * (Lead_Rect + Planning_Inflate) = 430, and it got (1000 - 56 - 96) / 2 = 424.
+- The standalone rows hold each size to a unit or two, so no single form can be moved: Frame_Lead_Box as a root
+  refuses the centered rectangle with 80 left against 82, Draw_Lead_Box refuses Planning_Coord_Pixel with 66 left
+  against 68. A lighter Lead_Rect or Lead_Box_Rect alone fixes the first frame and breaks two standalone rows.
+- ra2-decomp's texts of the same family (YR, all matched there) differ from the tree's in six places, and only
+  the six together satisfy every row here: Lead_Coord through `Get_Packet()` (an out-of-line accessor of the unit
+  is a site: 58 -> 62), the centered rectangle's `Point2D corner; corner = center;` (82 -> 92), Lead_Rect
+  `return Planning_Centered_Rect(pixel, 8);` (72 -> 64), Lead_Box_Rect `Rect rect = Lead_Rect();` (62 -> 54), the
+  pixel packer with three `unsigned char` locals for the shift counts (56 -> 76), and a file-local `Shrink_Rect`
+  in place of `Planning_Inflate(rect, -1)` in the three lead box members (the same instructions, a site of 96
+  against 112). Any five
+  leave a row off. When a twin family is matched as a whole, adopt its forms as a whole before measuring a single
+  one: the twin's sizes are a consistent solution of the same system.
+- A draft that calls a sibling the image expands may be a mapping error, not a budget one: the twin's
+  FUN_0063D480 is the filled dot (Planning_Fill_Dot 0x61A210), and the draft of Planning_Draw_Filled_Techno
+  0x618C00 called the outline dot at eight sites. With the right callee, the twin's `RGB_Pixel` wrapper (one more
+  level over the three-int Build_Hicolor_Pixel keeps 0x432D90 a call) and the twin's Fill_Dot text (68 units;
+  main's alias locals made it 98) 51 of 53 direct calls agree.
+- Measuring the rest with a charged spend at the top of the root (an inline of 12 + 6k units of global array
+  stores; `rebuild/tools/inline_probe.py --source` aligns the calls): spends of 40 or less are free and only raise
+  the root by the call statement, so the first usable point is 42. Here 42 reproduces every call and 48 loses the
+  late `Reached(0)` (44 units): the text is 16 to 34 units richer than the image before the fifth dot. Sizes just
+  over the free limit (Has_Planned_Nodes 44, Owner_Is_Mission 42, Should_Draw_Active_Action 46, Reached 44) are
+  where a one-unit difference in a header (a member's type, a cast) changes a whole charge; list them first.
