@@ -1957,9 +1957,10 @@
    "notes": "reached by an aircraft taking off (the win loop, frame ~19k); Scout1133 (M16)",
    "behaviour_verdict": "same (as the recovered copies 0x00509860 / 0x004A4D10: Release through slot 2 of what is held; this instance's own copy is not located)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions (of the sibling copies); not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "an aircraft taking off (the win loop at frame ~19k, Scout1133); the instance has no symbol the coverage report can find (template instance, out-of-line copy not located), so no run can credit it",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "reached in a coverage run",
+   "reach_reason": "tests/coverage_runs.py scenario supers-save: each super weapon used on an enemy, then a save and its load (the planes the super weapons send fly; the run's input does nothing else with aircraft); the row now names the instance's mangled symbol (UnknownComPtr<UnknownFlyInterface, &unknown_uuid_7d80a8>::Release_Held), so the coverage report can credit it",
+   "reach_checked_by": "N22 2026-11-21: coverage build (-fsanitize-coverage=func,trace-pc-guard -fno-inline), coverage_runs.py run (every scenario) and report; the symbol read with nm from the coverage binary",
+   "symbol": "__ZN13UnknownComPtrI19UnknownFlyInterfaceXadL_Z19unknown_uuid_7d80a8EEE12Release_HeldEv"
   },
   {
    "entry": "0x0058FE10",
@@ -2938,9 +2939,9 @@
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same (the CRT's _isctype(c, _SPACE) in the C locale: 8 for the six space characters, else 0)",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "StringTable::LoadFile/ReadFile, Read_Text_Entry and the CRT's _winput: the text-file string loaders (the game reads ra2.csf through another path) and wide scanf",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "in the port its only callers are the string table's text-file reader (src/recovered/uicmnds2.cpp: Strip_Line in String_Table_Init 0x006F8E30, Unknown_Read_Text_Entry 0x006F92A0, Read_Text_File 0x006F9790); the CRT's scanf internals that call it in game.exe (0x0078B1E7) are the host C library's in the port. String_Table_Init (from WinMain 0x00690049 with ra2's table name, and the two Set_Text_Option command-line handlers) reads a text table only when Read_CSF_Header finds no .csf: the installation's language.mix holds ra2.csf, which every run loads (the menus' strings), so the text branch never runs",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (calls of 0x00784AA8, String_Table_Init's callers and its CSF/text branch; scratch scripts) with manifests/function_map.csv, the matched src/recovered/uicmnds2.cpp, and grep of native/ for the rewrite's callers"
   },
   {
    "entry": "0x00672140",
@@ -2968,9 +2969,9 @@
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "Main_Loop calls it for the session's object trap, a debugging aid set from the debug keys; release play never sets it",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "Main_Loop (0x0053FC3F) calls it once Frame reaches Session.TrapFrame (+0x3054), which stays 0x7FFFFFFF unless SessionClass's RA2.INI reader takes [SyncBug] Frame=, and it does so only with Session.Play (+0x2368 bit 1) set. Play is set only at 0x00513956 in Select_Game, for an attract-mode start (-ATTRACT, bit 2, Parse_Command_Line 0x005154E0) whose main menu times out with RECORD.BIN present; the game writes RECORD.BIN only with Session.Record (bit 0), which every instruction only clears (0x00514508, Main_Game, Select_Game), and the installation has none. The original body is a bare ret (0x006715C0), as the rewrite",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every reference to 0x00A3F600 with its bit operation, the call at 0x0053FC3F; scratch scripts) with manifests/function_map.csv and the matched src/recovered/init.cpp, session.cpp and mainloop.cpp"
   },
   {
    "entry": "0x005D5F40",
@@ -3067,9 +3068,9 @@
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "MouseClass::Load and MapClass::One_Time on a branch the runs did not take",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "never called: game.exe has no call or jump to 0x0054F240; its four references (MapClass::One_Time 0x0054812E/0x005481FC, MouseClass::Load 0x0059F796/0x0059F861) store it as the hash function (+4) of the map's zone-adjacency and subzone-connection HashTableClass tables, and nothing calls a table's hash through that field: every use of those tables (MapClass's zone and subzone builders through Add_Object, which works out the bucket inline from the key and value, the A* readers 0x00429DD1/0x00429E17/0x0042A942 and the Clear and destructor loops, which index the buckets directly) leaves it alone, and the only calls through +4 followed by the bucket modulo (cdq/idiv) are the colour-scheme table's (0x00603380-0x006050C0). The matched src/recovered/map.cpp and mouse.cpp make the same uses",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (references to 0x0054F240 in code and data, the calls through +4 followed by cdq/idiv, the references to the Map's table fields; scratch scripts) with manifests/function_map.csv and the matched src/recovered/map.cpp"
   },
   {
    "entry": "0x0040CAF0",
@@ -3440,9 +3441,9 @@
    "notes": "pass-6a decompile: AbstractClass size + Debris count*4 + 4; Scout1191 (M24)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "TiberiumClass COM slot (GetSizeMax): only a COM stream sizing the object calls it; the save code does not",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "IPersistStream::GetSizeMax (slot 7, +0x1C), referenced only by the vtable. TiberiumClass objects are made only by its constructor (from the [Tiberiums] list) and its load, and reached only through the Tiberiums vector (0x00AC0B30): every code reference to its elements reads fields or calls Compute_CRC (+0x34: Print_CRCs, Game_CRC); Put_All saves them through the shared helper (QueryInterface, then OleSaveToStream, which calls GetClassID and Save, never GetSizeMax); the destructor passes the object to Detach_This_From_All (0x006ECB90), which switches on its Kind_Of (+0x2C), and coverage run n4-randmap (the random map generator rebuilds the theater's tiberiums) ran TiberiumClass::~TiberiumClass and that detach without reaching this slot",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every reference to 0x00AC0B30-0x00AC0B40 with the virtual calls after it, the TiberiumClass vtable 0x007AD8B0 and its writers, Put_All's helpers; scratch scripts) with manifests/function_map.csv, and the coverage build's runs of every scenario (coverage_runs.py)"
   },
   {
    "entry": "0x006EA9E0",
@@ -3456,9 +3457,9 @@
    "notes": "returns ArrayIndex (+0x98); Scout1191 (M24)",
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
-   "reach": "reviewed",
-   "reach_reason": "TiberiumClass vtable slot 16 (Fetch_Heap_ID)",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach": "unreachable in the base game",
+   "reach_reason": "AbstractClass slot 16 (+0x40), referenced only by the vtable (0x007AD8F0). TiberiumClass objects are made only by its constructor (from the [Tiberiums] list) and its load, and reached only through the Tiberiums vector (0x00AC0B30): every code reference to its elements reads fields or calls Compute_CRC (+0x34: Print_CRCs, Game_CRC); Put_All saves them through the shared helper (QueryInterface, then OleSaveToStream, which calls GetClassID and Save, never GetSizeMax); the destructor passes the object to Detach_This_From_All (0x006ECB90), which switches on its Kind_Of (+0x2C), and coverage run n4-randmap (the random map generator rebuilds the theater's tiberiums) ran TiberiumClass::~TiberiumClass and that detach without reaching this slot",
+   "reach_checked_by": "N22 2026-11-21: static check of game.exe (every reference to 0x00AC0B30-0x00AC0B40 with the virtual calls after it, the TiberiumClass vtable 0x007AD8B0 and its writers, Put_All's helpers; scratch scripts) with manifests/function_map.csv, and the coverage build's runs of every scenario (coverage_runs.py)"
   },
   {
    "entry": "0x004C1F80",
