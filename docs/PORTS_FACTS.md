@@ -431,10 +431,13 @@ platform layer. It earns no exact-match credit.
   every pair the same. Yuri's Revenge: 14 of 14 run to frame 4,000, no fault, every pair the same. Found and fixed:
   the Yuri's Revenge harness's `deploy` order remembered a unit by its address across scenarios, and a later
   mission's enemy submarine allocated at that address was deployed (the two runs of Allied 5 and Allied 7 parted);
-  test scaffolding only, no game fault. Open: Red Alert 2's Allied 1 at the normal campaign speed and at full speed
-  part at frame 70 (a Dreadnought missile's attack starts 32 frames later at the normal speed), so something in play
-  is timed by the wall clock; the original has such timers (SystemTimerClass), which one has not been found. No
-  comparison with the original under Wine: the original carries no digest.
+  test scaffolding only, no game fault. Red Alert 2's Allied 1 at the normal campaign speed and at full speed part
+  at frame 62, not from the clock but from the speed setting: the harness's speed is Options.GameSpeed
+  (0x00A40B18), and normalized animations take their rate from it (Normalize_Delay), so an explosion (TWLT036)
+  lives longer at speed 0; LogicClass::AI's loop then skips the next object for a frame, a Dreadnought missile
+  misses its frame-64 fire check and drops its target 32 frames earlier. Original behaviour (the original's loop and
+  rates), and network games share one speed, so no LAN desync. Not compared under Wine: the original carries no
+  digest, and the cause is in matched original code.
 - No signed or notarised builds: no TestFlight, no Mac notarisation, no Windows code signing.
   Gatekeeper and SmartScreen will warn.
 

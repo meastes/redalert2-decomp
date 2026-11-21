@@ -25,7 +25,8 @@
 // RA2_NATIVE_SOAK_SPEED=<0-6>: a single-player game's frame delay (Main_Loop keeps it at 2 ticks,
 // 30 frames per second, unless -SPEEDCONTROL set GameControlsShown 0x00A40D84; the harness sets
 // that flag and the delay unknown_a40b18 as a network game's speed would), so a soak runs as fast
-// as the machine draws (0). Only the wall-clock wait changes, not the game's logic.
+// as the machine draws (0). unknown_a40b18 is Options.GameSpeed (0x00A40B18): normalized animations
+// take their rate from it, so a run at another speed is another game (lane N25: Allied 1 parts at frame 62).
 #include "shared/trigger.hpp"
 #include "shared/techno.hpp"
 #include "shared/techno_type.hpp"
@@ -35,6 +36,12 @@
 #include "shared/queue.hpp"
 #include "shared/unknown_globals.hpp"
 #include "shared/main_loop.hpp"
+#include "shared/frame_rate.hpp"
+#include "shared/display.hpp"
+#include "shared/tactical.hpp"
+#include "shared/spawn_manager.hpp"
+#include "shared/logic.hpp"
+#include "shared/anim.hpp"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,6 +51,7 @@ extern "C" void ra2port_progress(const char *milestone, const char *detail);
 class TechnoClass;
 extern DynamicVectorClass<TechnoClass *> Technos;   // 0x00A40C20 (shared/logic.hpp)
 
+extern "C" { void *volatile soak_watch_address = 0; void *volatile soak_watch_object = 0; }
 namespace {
 // Copies the scenario's file name; true when it differs from the one kept (no <string.h> here:
 // the port's prelude declares the C library's string functions with the game's types).
@@ -137,18 +145,74 @@ void Digest(int frame)
     unsigned rng = 2166136261u;
     unsigned char const *bytes = (unsigned char const *)&Scen->RandomNumber;
     for (unsigned i = 0; i < sizeof Scen->RandomNumber; ++i) rng = Mix(rng, bytes[i]);
-    fprintf(stderr, "soak-digest %d %08x technos %d player %d credits %d rng %08x\n", frame, hash, Technos.Count(), player,
-            PlayerPtr ? PlayerPtr->Balance : -1, rng);
+    Point2D view = TacticalMap ? TacticalMap->Get_Relative_Tactical_Position() : Point2D();
+    fprintf(stderr, "soak-digest %d %08x technos %d player %d credits %d rng %08x view %d,%d\n", frame, hash, Technos.Count(),
+            player, PlayerPtr ? PlayerPtr->Balance : -1, rng, view.X, view.Y);
 }
 void Dump(int frame)
 {
+    {
+        // the logic list's objects in order (kind, and the type of animations): its loop skips the object after
+        // one that leaves the list during its AI
+        char kinds[4096];
+        int n = snprintf(kinds, sizeof kinds, "soak-logic %d %d:", frame, Logic.Count());
+        for (int i = 0; i < Logic.Count() && n < (int)sizeof kinds - 40; ++i) {
+            ObjectClass *object = Logic[i];
+            int k = object ? object->Kind_Of() : -1;
+            if (k == 4) n += snprintf(kinds + n, sizeof kinds - n, " a:%s", ((AnimClass *)object)->Class ? ((AnimClass *)object)->Class->ID.Buffer : "?");
+            else n += snprintf(kinds + n, sizeof kinds - n, " %d", k);
+        }
+        fprintf(stderr, "%s\n", kinds);
+    }
+    // RA2_NATIVE_SOAK_TRAP=<frame>,<index> (diagnostics, a debugger's watchpoint): at that frame the address of
+    // techno #index's TarCom goes to soak_watch_address and the process stops with SIGTRAP.
+    static int trap_frame = -2, trap_index = -1;
+    if (trap_frame == -2) {
+        trap_frame = -1;
+        if (char const *env = getenv("RA2_NATIVE_SOAK_TRAP")) {
+            trap_frame = atoi(env);
+            for (char const *p = env; *p; ++p) if (*p == ',') trap_index = atoi(p + 1);
+        }
+    }
+    if (frame == trap_frame && trap_index >= 0 && trap_index < Technos.Count() && Technos[trap_index]) {
+        soak_watch_address = &Technos[trap_index]->TarCom;
+        soak_watch_object = Technos[trap_index];
+        fprintf(stderr, "soak-trap %p\n", (void *)soak_watch_address);
+        __builtin_debugtrap();
+    }
     for (int i = 0; i < Technos.Count(); ++i) {
         TechnoClass *techno = Technos[i];
         if (techno == 0) continue;
         TechnoTypeClass *type = techno->Techno_Type_Class();
-        fprintf(stderr, "soak-techno %d #%d %s h%d %d,%d,%d s%d m%d k%d\n", frame, i, type ? type->ID.Buffer : "?",
+        fprintf(stderr, "soak-techno %d #%d %s h%d %d,%d,%d s%d m%d k%d q%d st%d t%ld\n", frame, i, type ? type->ID.Buffer : "?",
                 techno->House ? techno->House->ArrayIndex : -1, techno->Coord.X, techno->Coord.Y, techno->Coord.Z,
-                techno->Strength, techno->Mission, techno->Kind_Of());
+                techno->Strength, techno->Mission, techno->Kind_Of(), techno->MissionQueue, techno->Status,
+                (long)techno->Timer);
+        if (techno->TarCom) {
+            AbstractClass *target = techno->TarCom;
+            int k = target->Kind_Of();
+            char const *id = "";
+            if (k == 1 || k == 2 || k == 6 || k == 15) {
+                TechnoTypeClass *tt = ((TechnoClass *)target)->Techno_Type_Class();
+                id = tt ? tt->ID.Buffer : "?";
+            }
+            int weapon = techno->What_Weapon_Should_I_Use(target);
+            fprintf(stderr, "soak-tarcom %d #%d k%d %s %p fire %d w%d air %d p%d%d%d%d%d\n", frame, i, k, id, (void *)target,
+                    techno->unknown_slot217(target, weapon), weapon, target->In_Air(), techno->unknown_25c[0] != 0,
+                    techno->unknown_25c[1] != 0, techno->unknown_25c[2] != 0, techno->unknown_25c[3] != 0,
+                    techno->unknown_25c[4] != 0);
+        }
+        if (SpawnManagerClass *spawn = techno->SpawnManager) {
+            char nodes[256] = "";
+            int n = 0;
+            for (int k = 0; k < spawn->SpawnedNodes.Count() && n < 200; ++k) {
+                SpawnControl *node = spawn->SpawnedNodes[k];
+                n += snprintf(nodes + n, sizeof nodes - n, " %d/%ld", node->Status, (long)node->Timer);
+            }
+            fprintf(stderr, "soak-spawn %d #%d status %d update %ld spawn %ld dest %d target %d nodes%s\n", frame, i,
+                    spawn->Status, (long)spawn->UpdateTimer, (long)spawn->SpawnTimer, spawn->Destination != 0,
+                    spawn->Target != 0, nodes);
+        }
     }
 }
 }  // namespace
@@ -188,6 +252,14 @@ void Native_Harness_Soak(int loop_frame)
         GameControlsShown = true;
         unknown_a40b18 = speed;
     }
+    static int fps = -2;
+    if (fps == -2) {
+        // RA2_NATIVE_SOAK_FPS=<n> (diagnostics): the measured frame rate (FPSCounter_CurrentFrameRate 0x00A6EB1C,
+        // which Sync_Delay sets once a second) held at n.
+        char const *env = getenv("RA2_NATIVE_SOAK_FPS");
+        fps = env && *env ? atoi(env) : -1;
+    }
+    if (fps >= 0) FPSCounter_CurrentFrameRate = (unsigned)fps;
     if (period < 0 || Scen == 0) return;
     int frame = Frame;
     bool renamed = Take_Name(scenario, Scen->FileName, sizeof scenario);

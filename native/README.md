@@ -1336,11 +1336,18 @@ same lines in both, all test scaffolding:
 - `RA2_NATIVE_ORDERS` takes `+<n>[/<p>] <order>`: n game frames into each scenario, then every p frames.
   RA2's scripted orders gained `deploy <ID|*>` (an MCV unpacks, mission 16).
 
-Runs with one seed at one speed give the same digests. Runs at different speeds do not (Allied 1: a
-DMISL's mission differs from game frame 70 between speed 0 and the normal 2): something in play is timed
-in wall-clock ticks. The original has such timers (SystemTimerClass: the scenario's pause timer, the
-elapsed time, the talk bubbles); which one this is has not been found yet, so the soak compares runs at
-the same speed only.
+Runs with one seed at one speed give the same digests. Runs at different speeds do not, and should
+not: the speed is the game's setting, not only a wait. `unknown_a40b18` is Options.GameSpeed (0x00A40B18,
+offset 0), which Main_Loop forces to 2 in a campaign, and normalized animations (`Normalized=yes`, the
+explosions among them) take their rate from it (OptionsClass::Normalize_Delay 0x005D9760). Allied 1, lane
+N25: at speed 0 an explosion (TWLT036) lasts longer, LogicClass::AI's object loop skips the object after
+one that leaves the list during its AI (the original's loop), so a Dreadnought missile misses its frame-64
+fire check, and its target is dropped 32 frames earlier (TechnoClass::AI's `Frame % 16` Can_Fire check).
+Nothing there reads the clock; network games share one speed. Diagnostics for such a hunt:
+`RA2_NATIVE_SOAK_DUMP` also lists spawn managers, targets with their fire error, and the logic list;
+`RA2_NATIVE_SOAK_TRAP=<frame>,<index>` stops at that frame (SIGTRAP) with techno #index's TarCom address in
+`soak_watch_address` and the object in `soak_watch_object`, for a debugger's watchpoint or breakpoint
+condition; `RA2_NATIVE_SOAK_FPS=<n>` holds the measured frame rate (the detail checks).
 
 ## Layers
 
