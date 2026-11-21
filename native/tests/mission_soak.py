@@ -11,8 +11,9 @@ their score screen's Continue. Mission n is then played (no forced end) until it
 or is won or lost (RA2_NATIVE_SOAK_END=<frames>@<n>: the run ends at milestone soak-end). The orders, relative to
 each scenario's start (RA2_NATIVE_ORDERS "+<n>[/<p>] <order>"): the MCV deploys at frame 30, and from frame 1,200
 every 1,200 frames the player's combat units hunt (the AI attack teams' order), so the enemy's defences, the
-mission's reinforcements and its scripted teams meet the player's forces. The game runs as fast as the machine
-draws (RA2_NATIVE_SOAK_SPEED=0) with a fixed seed (RA2_NATIVE_SOAK_SEED), and with --twice each mission is
+mission's reinforcements and its scripted teams meet the player's forces. The game runs at game speed 0, as fast as
+the machine draws (RA2_NATIVE_SOAK_SPEED=0; a campaign normally forces speed 2, and the speed sets normalized
+animations' rates, so runs are compared at one speed only) with a fixed seed (RA2_NATIVE_SOAK_SEED), and with --twice each mission is
 played twice: the two runs' digests (every techno's type, house, place, strength and mission, the houses'
 money and the scenario's random generator, every 250 frames) and trigger lines must be the same.
 
