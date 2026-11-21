@@ -165,7 +165,6 @@ super,0069d850,?Place@SuperClass@@QAEXABVCell@@_N@Z,4388,unbound,?_AddRef@?$_com
 taction,006adae0,??RTActionClass@@QAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z,7752,calls_differ,TActionClass::TAction_STOP_AI_TRIGGERS,,"orig-only 4, ours-only 1, unresolved 0"
 techno,006c1f10,??0TechnoClass@@QAE@ABVNoInitClass@@@Z,409,inline_call,DynamicVectorClass::Add,ours_calls,?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z
 techno,006c2c40,?Draw_Post_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,3341,inline_call,CDTimerClass::Value,orig_calls,?Value@?$CDTimerClass@VSystemTimerClass@@@@QBEHXZ
-uicmnds,006f6d00,?Select_All_Combatants@@YIX_N@Z,725,inline_call,Show_Player_Message,orig_calls,?Show_Player_Message@@YIXPBGH@Z
 uicmnds,006f7b80,?Select_By_Health@@YIX_N@Z,614,inline_call,??2@YAPAXI@Z,orig_calls,??2@YAPAXI@Z
 uicmnds,006f7ec0,?Select_By_Rank@@YIX_N@Z,624,inline_call,??2@YAPAXI@Z,orig_calls,??2@YAPAXI@Z
 wave,007221d0,?Load@WaveClass@@UAGJPAUIStream@@@Z,349,inline_call,DynamicVectorClass::DynamicVectorClass,orig_calls,??0?$DynamicVectorClass@PAVCellClass@@@@QAE@IPBQAVCellClass@@@Z
