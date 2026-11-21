@@ -345,6 +345,18 @@ SCENARIOS = [
     dict(name='n22-desync', harness='lan_pair.py', args=['--desync', '1200', '--hd', '0', '--binary', '{binary}', '--data-dir',
                                                          '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '3000'],
          env={}, seconds=900),
+    # Lane N22: a LAN game on a generated random map (lan_pair.py --randmap: the host makes it after Bravo has joined).
+    dict(name='n22-lanrand', harness='lan_pair.py', args=['--randmap', '--hd', '0', '--binary', '{binary}', '--data-dir',
+                                                          '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '3000'],
+         env={}, seconds=1200),
+    # Lane N22: a LAN game of the Cooperative (row 2) and Unholy Alliance (row 3) game types (lan_pair.py --mode): the
+    # mode objects' slots (MPCooperative, UnholyAlliance::CheckStartConditions at Start Game).
+    dict(name='n22-coop', harness='lan_pair.py', args=['--mode', '2', '--hd', '0', '--binary', '{binary}', '--data-dir',
+                                                       '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '2000'],
+         env={}, seconds=900),
+    dict(name='n22-unholy', harness='lan_pair.py', args=['--mode', '3', '--hd', '0', '--binary', '{binary}', '--data-dir',
+                                                         '{data}', '--game-exe', '{exe}', '--work', '{work}', '--frames', '2000'],
+         env={}, seconds=900),
     # The game binary's own self tests (test scaffolding, not a game path): the VQA player's
     # reset around a mod's .VQA movie and the drawing checks.
     dict(name='vqa-selftest', args=[], env=dict(RA2_NATIVE_VQA_SELFTEST='1'), seconds=120),

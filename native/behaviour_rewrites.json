@@ -2955,8 +2955,8 @@
    "behaviour_verdict": "same",
    "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs",
    "reach": "reviewed",
-   "reach_reason": "the LAN/network dialogs (Find_Owner_User, Net2ReadyToGo, Update_Network_Dialog_Preview; Open_Buddy_Dialog online); the LAN-pair run did not take this branch",
-   "reach_checked_by": "N1 2026-11-17: game.exe references (rel32 calls/jumps, imm32 and .rdata vtable slots, RTTI vtables) and the callers named by mischa85 names.csv"
+   "reach_reason": "four callers: Update_Network_Dialog_Preview (0x005C7769) and two Westwood Online paths call it only in an Internet game (session type 4); the LAN one, Start_Joined_Game (0x005BE538), only on a guest that lacks the host's map when that map is official (ScenarioIsOfficial): two copies of the installed game hold the same official maps. Lane N22's coverage run n22-lanrand (lan_pair.py --randmap: the host picks a generated random map after Bravo joins; Bravo downloads it through Get_File_From_Host) did not reach it, as a random map is not official; reachable only with a guest whose installation is missing an official map",
+   "reach_checked_by": "N1 2026-11-17 (game.exe references); N22 2026-11-21: the callers' conditions in the matched src/recovered/netdlg2.cpp and netshare.cpp, coverage run n22-lanrand"
   },
   {
    "entry": "0x006715C0",
