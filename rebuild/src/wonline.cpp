@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright 2025 Electronic Arts Inc.
  * Copyright 2026 OpenTS contributors
+ * Copyright 2026 ra2-decomp contributors
  *
  * Contains material derived from Electronic Arts source code.
  * Modified by OpenTS contributors, 2026.
@@ -2735,11 +2736,15 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			return(S_OK);
 		}
 		STDMETHOD(OnChannelTopic)(HRESULT, struct Channel *, const char *) { return(S_OK); }
-#ifdef RA2_NON_MATCHING // not exact: 210 bytes differ; the original builds a Wstring of the text before the visibility test and destroys it after (Is_User_Message_Shown taking it as an unused Wstring const & gives the exact body, but that parameter flips Draw_Player_List, which is count-sensitive)
 		STDMETHOD(OnPrivateAction)(HRESULT r, struct User * user, const char * action)
 		{
 			if (!g_PlayingNetGame && SUCCEEDED(r)) {
-				if (Is_User_Message_Shown(user)) {
+				bool allowed;
+				{
+					Wstring narrow(action); // RA2: the narrow text is copied around the visibility test and freed after it, as the original does (ra2-decomp's statement at the same place)
+					allowed = Is_User_Message_Shown(user);
+				}
+				if (allowed) {
 					WideWstring wide = Wstring_ToWide(action);
 					if (_stricmp(Session.Handle, (char *)user->name)) {
 						Lobby_Chat_Printf(ColorPrivAction, L"%hs %s", user->name, wide.get());
@@ -2748,9 +2753,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#else
-		STDMETHOD(OnPrivateAction)(HRESULT r, struct User * user, const char * action);
-#endif
 
 		STDMETHOD(OnPrivateUnicodeAction)(HRESULT r, struct User * user, const unsigned short * action)
 		{
@@ -2768,11 +2770,15 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#ifdef RA2_NON_MATCHING // not exact: 209 bytes differ; the original builds a Wstring of the text before the visibility test and destroys it after (Is_User_Message_Shown taking it as an unused Wstring const & gives the exact body, but that parameter flips Draw_Player_List, which is count-sensitive)
 		STDMETHOD(OnPublicAction)(HRESULT r, struct Channel *, struct User * user, const char * action)
 		{
 			if (!g_PlayingNetGame && SUCCEEDED(r)) {
-				if (Is_User_Message_Shown(user)) {
+				bool allowed;
+				{
+					Wstring narrow(action); // RA2: the narrow text is copied around the visibility test and freed after it, as the original does (ra2-decomp's statement at the same place)
+					allowed = Is_User_Message_Shown(user);
+				}
+				if (allowed) {
 					WideWstring wide = Wstring_ToWide(action);
 					if (_stricmp(Session.Handle, (char *)user->name)) {
 						Lobby_Chat_Printf(ColorAction, L"%hs %s", user->name, wide.get());
@@ -2781,9 +2787,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#else
-		STDMETHOD(OnPublicAction)(HRESULT r, struct Channel *, struct User * user, const char * action);
-#endif
 
 		STDMETHOD(OnPublicUnicodeAction)(HRESULT r, struct Channel *, struct User * user, const unsigned short * action)
 		{
@@ -2944,7 +2947,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 #else
 		STDMETHOD(OnUserList)(HRESULT r, struct Channel *, struct User * user);
 #endif
-#ifdef RA2_NON_MATCHING // not exact: 265 bytes differ; the original builds a Wstring of the text before the visibility test and destroys it after (Is_User_Message_Shown taking it as an unused Wstring const & gives the exact body, but that parameter flips Draw_Player_List, which is count-sensitive)
 		STDMETHOD(OnPublicMessage)(HRESULT r, struct Channel *, struct User * user, const char * text)
 		{
 			if (!g_PlayingNetGame && SUCCEEDED(r)) {
@@ -2954,7 +2956,12 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 					}
 					return(S_OK);
 				}
-				if (!Is_User_Message_Shown(user)) return(S_OK);
+				bool allowed;
+				{
+					Wstring narrow(text); // RA2: the narrow text is copied around the visibility test and freed after it, as the original does (ra2-decomp's statement at the same place)
+					allowed = Is_User_Message_Shown(user);
+				}
+				if (!allowed) return(S_OK);
 				WideWstring wide = Wstring_ToWide(text);
 
 				/*
@@ -2968,9 +2975,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#else
-		STDMETHOD(OnPublicMessage)(HRESULT r, struct Channel *, struct User * user, const char * text);
-#endif
 
 		STDMETHOD(OnPublicUnicodeMessage)(HRESULT r, struct Channel *, struct User * user, const unsigned short * text)
 		{
@@ -2987,7 +2991,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#ifdef RA2_NON_MATCHING // not exact: 295 bytes differ; the original builds a Wstring of the text before the visibility test and destroys it after (Is_User_Message_Shown taking it as an unused Wstring const & gives the exact body, but that parameter flips Draw_Player_List, which is count-sensitive)
 		STDMETHOD(OnPrivateMessage)(HRESULT r, struct User * user, const char * text)
 		{
 			if (!g_PlayingNetGame && SUCCEEDED(r)) {
@@ -2999,7 +3002,12 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 					DebugString("Received message from non-channel owner %s: %s\n", user->name, text);
 					return(S_OK);
 				}
-				if (!Is_User_Message_Shown(user)) return(S_OK);
+				bool allowed;
+				{
+					Wstring narrow(text); // RA2: the narrow text is copied around the visibility test and freed after it, as the original does (ra2-decomp's statement at the same place)
+					allowed = Is_User_Message_Shown(user);
+				}
+				if (!allowed) return(S_OK);
 				WideWstring wide = Wstring_ToWide(text);
 
 				/*
@@ -3013,9 +3021,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#else
-		STDMETHOD(OnPrivateMessage)(HRESULT r, struct User * user, const char * text);
-#endif
 
 		STDMETHOD(OnPrivateUnicodeMessage)(HRESULT r, struct User * user, const unsigned short * text)
 		{
