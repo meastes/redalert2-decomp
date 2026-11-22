@@ -1524,7 +1524,7 @@
       },
       {
         "path": "rebuild/include/msgbox.h",
-        "sha256": "18e455187450ccebd5b27091ffcf55bc6b73057352a55e337ec22b2c12a78a7d"
+        "sha256": "682fa758ce1922ace1ca27a8796cc07f56dec2017a91d66bac2a6ae8925f1e60"
       },
       {
         "path": "rebuild/include/msglist.h",
@@ -1964,7 +1964,7 @@
       },
       {
         "path": "rebuild/include/shapeset.h",
-        "sha256": "c1e2edd9b941d6e5b58519dff99d149145096e3aed64e46c4f195ad9933e471a"
+        "sha256": "3a333ddee5aa74541040a2810325b7a1a259e974e5e6f5fd5fedb1d3cd41caac"
       },
       {
         "path": "rebuild/include/shapipe.h",
@@ -5020,9 +5020,9 @@
     "rebuild-diskswap": "916678dbb7284cbb25f58385f4cee0e2852c2fac8727cdd263b05717e0fbaacf",
     "rebuild-display": "6aa96a0be817627f707d454b488f16a69d00fa9961c866aebbc5e346ef5beb83",
     "rebuild-dllver": "093ce47cea5ac1d8823ca10116ab5b228c640f9fd20acc1ddd9a33303188c9db",
-    "rebuild-draw": "d3763bcc7ec9061d61dc3135b2de1be2b6c6608389f137e2d3bc1da504c8eda6",
+    "rebuild-draw": "88749b800d06ab58db0c7e1b30fc36234c96ef99489ee24cdef3c93053dc055b",
     "rebuild-drive": "e8f5c8b59ca781d48c8614ad96311b019dd8223110376efe54259fa3890c0944",
-    "rebuild-drop": "9d9034a2b9f10c6d37d7de75db7986cb8b06dc629b07f70f450fc24e50c89b5e",
+    "rebuild-drop": "41d5e8a16ecc09ef3efe87fa831287866dfc4aee961eab315e05e97cbc23c0ec",
     "rebuild-droppod": "dcdd5c11fa280e1a83a3c431284730771a291e73f78b206fd0e1a6ef38feae20",
     "rebuild-dropship": "9073bb9553389b88499a5e9953d0256aadce9fe5f602761f534bb9c8a0c866d1",
     "rebuild-drv-dsnd": "538bceb287b59f723fd7db7582fd04f70e66cefa29e08c938ad8873b2bb2bb9e",
@@ -5072,7 +5072,7 @@
     "rebuild-infantry": "cda674144bbd1af149c15312f358e155cf92f7805092800915713ae2b1f5fb7b",
     "rebuild-infatype": "637d0f71f683abbba1ae6659e3b9bb866527726178a41c2981968189c62621f1",
     "rebuild-ini": "4b1854d9cb7b6d1aa714dcd82c8f3d26a73c18993b5e8f820f5b37eb3dc9d677",
-    "rebuild-init": "a0f3f859bef6afc40fb298becb24fdd50e92bd7c8f29f8cebd52e767254892b8",
+    "rebuild-init": "f3c028069ac0cd4c0f7fe3873dde3ebd5c0aea663c54e136d3a894de9e0e5ca5",
     "rebuild-interpal": "32b0e31641b86087fe9ccd7f704214463ffb4138c6dee0f10f6885c97ce26bff",
     "rebuild-intro": "1d822f350bcb9e26415ed7b831a4760e2ffaeab2fd37970a8c39578d7f292073",
     "rebuild-ion": "79fd96f34597c3e64fba0447592fc0fb8c0e02d191a369788d17bb24d7852427",
@@ -5138,7 +5138,7 @@
     "rebuild-mpsiegeteam": "23c938dd68fc35f535f4fee590ded6d40c587e34894da3be8c24cfd9f9237f6f",
     "rebuild-mpu": "e6c69b6433908643108218b3b0997e7033a6d4e975290b59b35584baf4d33abb",
     "rebuild-mpunholyalliance": "0ee93f7c1e9bda46c718a587f2b82da4de0b5acd3086d067d280c9eb67963540",
-    "rebuild-msanim": "c51cbbc37da4feaba6edc81409a2837c6254834a1381cf724414be380e5e672b",
+    "rebuild-msanim": "c43e48b1e35a17444ac4c7edc630c457edd6275b398fe7fe7f34529e8b024743",
     "rebuild-mschoice": "e665108beef1baf9df7e98eae1d4cd674e7e0de74ab675b7d93e33e65feba6f4",
     "rebuild-msengine": "d077958804a23939d23bc143c88c1bff25d08ef57d95a491d3f14ad649e0d5c0",
     "rebuild-msfont": "de8c3ee3462c05b3027493c4dd1d2883d7464871c8e85f2088a4d3ad870d932c",
@@ -5150,14 +5150,14 @@
     "rebuild-multiplayerteam": "7693dbdedf971663b635fbb067afbe19aab5b1c75b48b41aba6370e039ada69a",
     "rebuild-netdlg": "6f2d33340c3f24f63573461eac4fcdc4720b84bb04d5d89843ee6ed77b1aef67",
     "rebuild-netdlg2": "6c176cdfe28f2a288bb6f643002c77246d372053b692fb40418be2739d5485ee",
-    "rebuild-netshare": "5409ac8a73e13e96d4a1b8e8a82f0da76cb62d590e204ab2320164e156f05463",
+    "rebuild-netshare": "d067dd1da0f71dd1bb994983b952b029d01884a4a19fdaedebde7f518a868a9a",
     "rebuild-nullconn": "ff8e980a283e3a151ba3e9e3751bbba1ebb11d98ed243ffd15142c18c1cc72fd",
     "rebuild-nulldlg": "32f32f4d6472684993a737ffe5a9be3af2e6058535a00a571243b20e6317e671",
     "rebuild-nullmgr": "c4d017747a5212529ae6898d791b161f60e0fbd89fd9579e15fee3254efed1ef",
     "rebuild-object": "e2fc2714911379dc64ceb1f62c89f985cdc28cf8c6aa1674e90e0c9485b82cd6",
     "rebuild-objtype": "e4284cd8bee9eb6eda519c3b0c0184f123c96b71cdd1525fc158a0ae8cea2568",
     "rebuild-obscure": "263d1ecb29d59da2e646f484116f7d7bd886e6d5f0f9fa961e74417affd7bf3e",
-    "rebuild-options": "c74e854dec2ec3c3667213b726fef653796a3a547f5295077234b08ac3fc1cb9",
+    "rebuild-options": "84c93fed4e3658c541eef49cbea5929731f09aa1599e1c786b2fadec3303a013",
     "rebuild-overlay": "1112d02701d838f62e408a93b0e71e2edd5a20a63ae2102f329e428aa17b94f5",
     "rebuild-overtype": "61d3d4e690d8005fc84e701f03c6aaf4d5d300ae1c2809ea9164219527cfe1a1",
     "rebuild-ovrlight": "cf6bc4a8e46c8356240095fa3233ca4a6ac7bca4a030405d0adf90924522e05d",
