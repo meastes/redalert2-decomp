@@ -15113,6 +15113,7 @@ wave,00722400,?Class_Of@WaveClass@@UBEPBVObjectTypeClass@@XZ,3,a,mischa85,yes,,,
 wave,00722410,?Unlimbo@WaveClass@@UAE_NABVCoord@@W4Dir256@@@Z,182,a,mischa85,yes,,,
 wave,007224d0,?Limbo@WaveClass@@UAE_NXZ,89,a,mischa85,yes,,,
 wave,00722530,?Draw_It@WaveClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,116,a,mischa85,yes,,,
+wave,007225b0,?Draw_Sonic@WaveClass@@QAEXABVPoint2D@@ABV?$TRect@H@@@Z,1777,a,"ra2-decomp's matched Yuri's Revenge twin (src/wave.cpp:508 WaveClass::Draw_Sonic, GAMEMD 0x75FA90, its commit 22b24d7 of 2026-11-20), whole",yes,5,"lane F24: exact on the first compile of the twin's text in place of the tree's draft (main's best 86.89): the locals declared ahead of the lock test and at the top of the drawing block and assigned later, MIN/MAX for the span ends, the second loop stepping zval, y and index in its header. Row added with the image-derived bound (image_bounds.csv 007225b0-00722ca1, 1777 B + 15 pad)","twin text where the archive differs: the whole body is ra2-decomp's src/wave.cpp WaveClass::Draw_Sonic (YR 0x75FA90, matched there); its declare-first locals and MIN/MAX span ends are not the archive's forms (TibSun wave.cpp Draw_Sonic); lane F24"
 wave,00723220,?AI@WaveClass@@UAEXXZ,169,a,mischa85,yes,,,
 wave,007232d0,?Sonic_AI@WaveClass@@AAEXXZ,106,a,mischa85,yes,,,
 wave,00723340,?Laser_AI@WaveClass@@AAEXXZ,31,a,mischa85,yes,,,
