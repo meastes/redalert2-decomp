@@ -375,6 +375,10 @@
         "sha256": "a7edb2d1f860edfdadda5b6eea5a429210f96867901b72434c710e93b8021bb9"
       },
       {
+        "path": "rebuild/include/ballistic.h",
+        "sha256": "29505764c38597aa661fbb5d7eb197f4b275c4645b1af5db1da29b3964f3e46d"
+      },
+      {
         "path": "rebuild/include/banim.hh",
         "sha256": "797f8dbd64b112d13a200d6c4d223f328509b5964237c3cf504ca5eedcc145ef"
       },
@@ -2388,7 +2392,7 @@
       },
       {
         "path": "rebuild/include/vector3.h",
-        "sha256": "de7c5b3a4da1a7c65bf6ebc62018b2bd202f18558a8dd30f5341466200a6712e"
+        "sha256": "96e3fc70a5e90df7d57ad8bbf9f67498d4775abb2e01bbd666d04e8853f62e74"
       },
       {
         "path": "rebuild/include/vector3i.h",
@@ -3781,7 +3785,8 @@
     "population-3295",
     "population-2901",
     "population-3406",
-    "population-4322"
+    "population-4322",
+    "population-3477"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -3852,7 +3857,7 @@
     ["rebuild-blowpipe", 3],
     ["rebuild-blwstraw", 2],
     ["rebuild-bomb", 40],
-    ["rebuild-bounce", 18],
+    ["rebuild-bounce", 23],
     ["rebuild-brain", 35],
     ["rebuild-buff", 8],
     ["rebuild-buffer", 4],
@@ -4050,7 +4055,7 @@
     ["rebuild-packet", 13],
     ["rebuild-palette", 75],
     ["rebuild-parasite", 50],
-    ["rebuild-particle", 38],
+    ["rebuild-particle", 39],
     ["rebuild-partsys", 41],
     ["rebuild-phoneed", 26],
     ["rebuild-pipe", 4],
@@ -4537,6 +4542,7 @@
     "population-3459": "5b0afb0ef27e282a826893cd108f37683d3946df27bfb8ed94cdffef87d92126",
     "population-3469": "733f2f7a8778a207adbe0a206c09c3de3aa7741c131f16efea015232f216e301",
     "population-3470": "0c1b7d466f4ad062a060dfa25da2480cabbb931d0df6a4a395c58cec983daee4",
+    "population-3477": "899b44965cb1527fd884e813ce0cac0219d7f82c184c55a544585a48aa06c46d",
     "population-3479": "4274242b35da99520f542a293821e48087763d3038553af1fdb6b346451ed679",
     "population-3480": "1c741adfcc474a4db5c741825a46cddd791ec5c1aa1d6d920c8c166c5b37dac7",
     "population-3481": "d7a45eb3cab16e35c42b25f87de124b55986909bbd0937a72a92a932e69b6ebe",
@@ -4967,7 +4973,7 @@
     "rebuild-blowpipe": "537b1d58dd70023b23d7d58a36881e6621f6fcffe485a6ef78ec5086d8877aba",
     "rebuild-blwstraw": "1571d59022c6299122f1b0b8b1196e065774f3676c1f8a3d155d3a9c5e970cec",
     "rebuild-bomb": "535b56a9a7bba0cb603c94e7b0cba2d1276ac79c8564f76b8f39cbd7ab69c927",
-    "rebuild-bounce": "ff9f811aea2e102766858626dcd8c98930d4dfd00f65bcddadea1484c224f888",
+    "rebuild-bounce": "ca76a9a682e2b136a9efa614a9b3b790ee61190caac7706c8838d8f8646b1222",
     "rebuild-brain": "4ce1782e7d3f83f632bd1f5dfeee6e318e7cf4f185dfd49e8eec815078a504b5",
     "rebuild-buff": "0434ec1361751702332b397c1d14a9f6b497d2cc7c5743f6623bd49639719508",
     "rebuild-buffer": "df377f8392a175ffa7a1164fa166cb3974815004525399688cbd846ea4fe09fe",
@@ -5111,7 +5117,7 @@
     "rebuild-mainloop": "0e263d10f4b06452ec47d862a20149d47e7cc0748c1a0f2dd886c158cd022b3f",
     "rebuild-mainopt": "4086231600ceafe7db553df35eeb65e2196c2c02ccb6e4247b48ba48ecf38f7f",
     "rebuild-map": "6b11619c68264b82781ad07fc0999c1565261acb77578d1a53a5978a8bfd49fc",
-    "rebuild-mapgen": "d482dde3304261fe490ece5cb9d3010af0cd83de3e82a9b47db8451e27e3322d",
+    "rebuild-mapgen": "2f1daf85a778b7a64d150d8315c0999f8f05fb1df688441f7b7370b239a95324",
     "rebuild-mapsel": "ead56c11db7257648c2c0a14403fab29e4e86c2502b7c8ea4d52d8ec35b7891f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "78e550739dbd6bb7a88f16cadaec4a64482f04bf9e584d8e096097588a6ef336",
@@ -5166,7 +5172,7 @@
     "rebuild-packet": "f3317c513a29308a53943ff9df787b15971697e88b58a7fdae965f88dbcd591a",
     "rebuild-palette": "ef9a9bb182900aeda6aeb5a38ac025a5b17432a181a086b9477e7b2c113b214c",
     "rebuild-parasite": "e97e0d51f42896c03d11e4f4e29dc0e4d7de83a8263b6ffc657d21305d2e3457",
-    "rebuild-particle": "684cba0efcc24a2dc63a76b534288c8cb52e5f998b4eece7a8e8988389f07c6e",
+    "rebuild-particle": "c93b7f1e6788e59a70754d2221729f24c804eef386b5a1601e8db7a4c80361a2",
     "rebuild-partsys": "63224a7a785f4693f8f403ee7f2a4fd2339ccb69d04a9773917760f7e2aab510",
     "rebuild-phoneed": "4475e936ed3159cfea87ebf7fddb0cec689e24c155b6696c9eb66500dbfdf45f",
     "rebuild-pipe": "e26d7311dba2cdd2a64ba8dfd3b3f00a8b2d52a90df0856dbd15106c0531edc8",
