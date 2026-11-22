@@ -9255,8 +9255,7 @@ void TechnoClass::RemoveSight(bool incremental, bool dontmap, bool for_house, Ho
 /// </summary>
 /// <param name="coord">Where the jolt came from.</param>
 /// <param name="force">How violent the jolt was.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
-void TechnoClass::Rock(Coord const & coord, float force)
+void TechnoClass::Rock(Coord const & coord, float force) // RA2: 0x006D5F40, ra2-decomp's twin text (Yuri's Revenge 0x0070B280) in this tree's names; RA2 has no third parameter and always halves the forward rock
 {
 	if (TClass->Voxel.VoxLib != NULL && !TClass->Voxel.VoxLib->Load_Failed()) {
 		Coord pos = PositionCoord;
@@ -9266,11 +9265,11 @@ void TechnoClass::Rock(Coord const & coord, float force)
 		vec1.Z = pos.Z - coord.Z;
 		Vector3 vec2 = vec1;
 
-		float theta = PrimaryFacing.Current().As_Radian();
+		double theta = PrimaryFacing.Current().As_Radian();
 		float sangle = fastmath::sin(theta);
-		float cangle = fastmath::cos(theta);
+		Vector3 facing(fastmath::cos(theta), sangle, 0.0f);
 
-		float dist1 = vec1.Length();
+		float dist1 = (float)fastmath::sqrt((double)vec1.X * vec1.X + (double)vec1.Y * vec1.Y + (double)vec1.Z * vec1.Z);
 
 		float scale = (0.04f - dist1 * 0.000025f) * force / TClass->Weight;
 
@@ -9280,22 +9279,30 @@ void TechnoClass::Rock(Coord const & coord, float force)
 			}
 
 			vec2.Z = 0.0;
-			vec1 = Normalize(vec2);
+			double len = fastmath::sqrt(vec2.X * vec2.X + vec2.Y * vec2.Y);
 
-			dist1 = vec1.X * cangle + vec1.Y * sangle;
-			vec2.X = -(vec1.Z * sangle);
-			vec2.Y = +(vec1.Z * cangle);
-			vec2.Z = ((vec1.X * sangle) - (vec1.Y * cangle));
-			float dist2 = vec2.Length();
-			if (fabs(cangle * dist1 - sangle * dist2 - vec1.X) > 0.0002 || fabs(cangle * dist2 + sangle * dist1 - vec1.Y) > 0.0002) {
+			Vector3 normal;
+			if (len != 0.0) {
+				normal = vec2 / len;
+			} else {
+				normal = vec2;
+			}
+
+			float forward = normal * facing;
+			Vector3 side = Vector3::Cross_Product(normal, facing);
+			float dist2 = (float)fastmath::sqrt((double)side.X * side.X + (double)side.Y * side.Y + (double)side.Z * side.Z);
+			float c2 = facing.X;
+			float s2 = sangle;
+			float c3 = facing.X;
+			float s3 = sangle;
+			if (fabs(c2 * forward - s2 * dist2 - normal.X) > 0.0002 || fabs(c3 * dist2 + s3 * forward - normal.Y) > 0.0002) {
 				dist2 = -dist2;
 			}
-			RockingForwardsPerFrame = dist1 * scale / 2.0f;
+			RockingForwardsPerFrame = forward * scale * 0.5f;
 			RockingSidewaysPerFrame = -(dist2 * scale);
 		}
 	}
 }
-#endif
 
 
 /// <summary>
