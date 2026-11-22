@@ -142,7 +142,7 @@ astar,00427370,AStarClass::Find_Path_Regular,2506,no_row,main best 78.55%,e,"no 
 building,,BuildingClass::Charge_Turret,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,
 building,,BuildingClass::Charging_AI,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,
 building,,BuildingClass::Discharge_Turret,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,
-building,,BuildingClass::Exit_Object,0,unplaced,5824,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,
+building,,BuildingClass::Exit_Object,0,unplaced,4888,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,
 building,,BuildingClass::Get_Collateral_Damage,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,
 building,00445620,BuildingClass::Do_MISSION_GUARD,788,calls_differ,735,e,stays a flagged draft,,yes,,
 building,00448400,BuildingClass::Do_MISSION_MISSILE,0,no_row,,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,
