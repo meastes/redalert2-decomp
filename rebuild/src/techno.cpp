@@ -5396,7 +5396,7 @@ bool TechnoClass::Can_Deploy_Now(void) const
 	CellClass const * cell = &Map[Get_Cell()];
 	if (cell && cell->Is_Near_Tunnel_NW()) return(false);
 	switch (Fetch_RTTI()) {
-	case RTTI_UNIT:
+		case RTTI_UNIT:
 		{
 			UnitClass const * unit = (UnitClass const *)this;
 			UnitTypeClass const * type = unit->Class;
@@ -5422,10 +5422,10 @@ bool TechnoClass::Can_Deploy_Now(void) const
 			return(true);
 		}
 
-	case RTTI_BUILDING:
+		case RTTI_BUILDING:
 		return(false);
 
-	case RTTI_INFANTRY:
+		case RTTI_INFANTRY:
 		{
 			InfantryClass const * infantry = (InfantryClass const *)this;
 			if (!infantry->Has_Undeploy_Delay() || (!infantry->Is_Deploying() && infantry->Doing != DO_UNDEPLOY)) {
@@ -5434,8 +5434,8 @@ bool TechnoClass::Can_Deploy_Now(void) const
 			return(false);
 		}
 
-	default:
-		return(!IsUnderEMP() && Techno_Type_Class()->Max_Passengers() != 0);
+		default:
+			return(!IsUnderEMP() && Techno_Type_Class()->Max_Passengers() != 0);
 	}
 }
 #endif
