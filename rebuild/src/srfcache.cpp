@@ -459,42 +459,42 @@ bool SurfaceCacheClass::DrawNullsub(Rect const & rect, Surface & tosurface, Surf
 /// <param name="x">Horizontal scroll offset into the source.</param>
 /// <param name="y">Vertical scroll offset into the source.</param>
 /// <returns>True on success, false if a surface lock failed.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0068cce0 has no row); 394 of 408 bytes differ against the frozen image bound (image_bounds.csv) (emitted 416 bytes), 2026-11-22 (lane O32)
 bool SurfaceCacheClass::Draw(Rect const & rect, Surface & tosurface, Surface & fromsurface, int x, int y)
 {
-	unsigned short *tbuf = (unsigned short *)tosurface.Lock();
-	if (tbuf == NULL) {
+	unsigned short * dest = (unsigned short *)tosurface.Lock();
+	if (dest == NULL) {
 		return(false);
 	}
-
-	unsigned short *fbuf = (unsigned short *)fromsurface.Lock();
-	if (fbuf == NULL) {
+	unsigned short const * src = (unsigned short const *)fromsurface.Lock();
+	if (src == NULL) {
 		tosurface.Unlock();
 		return(false);
 	}
+
+	int dest_pitch = tosurface.Stride() / 2;
+	int src_pitch = fromsurface.Stride() / 2;
+	Rect image = fromsurface.Get_Rect();
+	Rect trect = tosurface.Get_Rect();
 
 	/*
 	 * When the source is larger than the rectangle, start sampling at its
 	 * centering margin so the middle of the image shows through.
 	 */
-	int twidth = tosurface.Stride() / 2;
-	int fwidth = fromsurface.Stride() / 2;
-	Rect frect = fromsurface.Get_Rect();
-	Rect trect = tosurface.Get_Rect();
-	int ox = (frect.Width - rect.Width) / 2 <= 0 ? 0 : (frect.Width - rect.Width) / 2;
-	int oy = (frect.Height - rect.Height) / 2 <= 0 ? 0 : (frect.Height - rect.Height) / 2;
-	for (int ny = 0; ny < rect.Height; ny++) {
-		unsigned short *t = tbuf + rect.X + twidth * (rect.Y + ny);
-		for (int nx = 0; nx < rect.Width; nx++) {
-			*t = fbuf[fwidth * ((oy + y + ny) % frect.Height) + (ox + x + nx) % frect.Width];
-			t++;
+	int row = rect.Height;
+	int x_margin = MAX((image.Width - rect.Width) / 2, 0);
+	int y_margin = MAX((image.Height - row) / 2, 0);
+	for (row = 0; row < rect.Height; ++row) {
+		int offset = (rect.Y + row) * dest_pitch + rect.X;
+		for (int column = 0; column < rect.Width; ++column) {
+			int src_row = (y_margin + y + row) % image.Height;
+			int src_column = (x_margin + x + column) % image.Width;
+			dest[offset + column] = src[src_row * src_pitch + src_column];
 		}
 	}
 	fromsurface.Unlock();
 	tosurface.Unlock();
 	return(true);
 }
-#endif
 
 
 
