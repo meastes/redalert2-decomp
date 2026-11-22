@@ -844,7 +844,7 @@ BOOL CALLBACK Rules_Choice_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 			switch (LOWORD(wparam)) { // RA2: as above
 				case IDCANCEL: // RA2: as above
 				case 0x4A4: // RA2: the OK button
-					if (HIWORD(wparam) == 0) { // RA2: as above
+					if (HIWORD(wparam) == BN_CLICKED) { // RA2: as above
 						HWND list = GetDlgItem(window, 0x4A3); // RA2: as above
 						EndDialog(window, SendMessage(list, LB_GETCURSEL, 0, 0)); // RA2: as above
 						DestroyWindow(window); // RA2: as above
@@ -1061,7 +1061,7 @@ BOOL CALLBACK Movie_List_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 					break; // RA2: as above
 
 				case 0x744: // RA2: as above
-					if (HIWORD(wparam) == 0) { // RA2: as above
+					if (HIWORD(wparam) == BN_CLICKED) { // RA2: as above
 						chosen = true; // RA2: as above
 					} // RA2: as above
 					break; // RA2: as above
