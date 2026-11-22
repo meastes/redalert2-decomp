@@ -7033,7 +7033,7 @@ LRESULT __stdcall New_Edit_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 		if (message == WM_GETTEXTLENGTH) {
 			return data->Buffer->length();
 		}
-		WideWstring *query_text = data->Buffer;
+		WideWstring * query_text = data->Buffer;
 		if (message == WM_USER + 179) {
 			wcsncpy((wchar_t *)lparam, query_text->get(), wparam);
 			((wchar_t *)lparam)[wparam - 1] = 0;
@@ -7104,9 +7104,9 @@ LRESULT __stdcall New_Edit_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 				text_rect.Height = display_rect.bottom - display_rect.top + 1;
 				Caret_Hidden = data->IsCaretHidden;
 				Draw_Edit_Text(AlternateSurface, text_rect, data->Buffer->get(),
-				data->Caret, data->Font, Text_Color,
-				&data->Scroll, data->ImeState,
-				(data->Style & ES_PASSWORD) != 0, 0, 0);
+					data->Caret, data->Font, Text_Color,
+					&data->Scroll, data->ImeState,
+					(data->Style & ES_PASSWORD) != 0, 0, 0);
 				ValidateRect(window, NULL);
 			}
 			if (message == WM_CONTEXTMENU) {
@@ -7180,8 +7180,8 @@ LRESULT __stdcall New_Edit_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 		}
 		if (ch) {
 			if ((!data->Excluded || !wcschr(data->Excluded, ch)) &&
-			(!data->MaxLength || (int)data->Buffer->length() < data->MaxLength) &&
-			ch > 31 && (!data->IsAsciiOnly || ch < 256)) {
+				(!data->MaxLength || (int)data->Buffer->length() < data->MaxLength) &&
+				ch > 31 && (!data->IsAsciiOnly || ch < 256)) {
 				data->Buffer->insert(ch, data->Caret++);
 				changed = 1;
 			}

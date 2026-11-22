@@ -294,129 +294,129 @@ void __cdecl UnVQ2_4x2_Table(unsigned char * codebook, unsigned char * pointers,
 		count &= 0xFFFF0FFFu;
 		src += 1;
 		switch (tag) {
-		case 0x0000u: {
-			unsigned short w = HicolorTable[*src];
-			unsigned int v = (w << 16) | w;
-			src += 1;
-			memset32(dst, v, 2u * count);
-			memset32(dst + 2u * bufwidth, v, 2u * count);
-			dst += 8u * count;
-		} break;
-		case 0x1000u: {
-			dst += 8u * count;
-		} break;
-		case 0x2000u: {
-			const unsigned char * cb = codebook + ((unsigned int)*src << 5);
-			src += 1;
-			for (unsigned int r = 0; r < 2; r++) {
-				unsigned int lo = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
-				cb += 4;
-				unsigned int i;
-				unsigned char * p1 = dst;
-				for (i = 0; i < count; i++) {
-					*(unsigned int *)p1 = lo;
-					p1 += 8;
-				}
-				unsigned int hi = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
-				cb += 12;
-				unsigned char * p2 = dst + 4;
-				for (i = 0; i < count; i++) {
-					*(unsigned int *)p2 = hi;
-					p2 += 8;
-				}
-				dst += 2u * bufwidth;
-			}
-			dst += (count * 8u) - block_row_stride;
-		} break;
-		case 0x3000u: {
-			unsigned short cb_index = *src;
-			const unsigned char * cb = codebook + 32u * cb_index;
-			unsigned int r;
-			src += 1;
-			for (r = 0; r < 2; ++r) {
-				unsigned char * rowp = dst;
-				unsigned int c;
-				for (c = 0; c < 4; ++c) {
-					unsigned short px = *(const unsigned short *)cb;
-					if ((px & 0x8000u) == 0) {
-						unsigned char * p = rowp;
-						unsigned int i;
-						for (i = 0; i < count; ++i) {
-							*(unsigned short *)p = px;
-							p += 8;
-						}
-					}
-					rowp += 2;
-					cb += 2;
-				}
-				cb += 8;
-				dst += 2u * bufwidth;
-			}
-			dst += 8u * count - block_row_stride;
-		} break;
-		case 0x5000u: {
-			unsigned int i;
-			for (i = 0; i < count; i++) {
-				unsigned int step = 4u * (bufwidth >> 1);
-				unsigned int j;
-				unsigned int v;
-				unsigned int r = 2;
-				unsigned char * p;
+			case 0x0000u: {
 				unsigned short w = HicolorTable[*src];
-				v = (w << 16) | w;
+				unsigned int v = (w << 16) | w;
 				src += 1;
-				p = dst;
-				for (j = 0; j < r; j++) {
-					*(unsigned int *)(p + 0) = v;
-					*(unsigned int *)(p + 4) = v;
-					p += step;
-				}
-				dst += 8;
-			}
-		} break;
-		case 0x6000u: {
-			unsigned int i;
-			for (i = 0; i < count; i++) {
-				unsigned int step = 4u * (bufwidth >> 1);
+				memset32(dst, v, 2u * count);
+				memset32(dst + 2u * bufwidth, v, 2u * count);
+				dst += 8u * count;
+			} break;
+			case 0x1000u: {
+				dst += 8u * count;
+			} break;
+			case 0x2000u: {
 				const unsigned char * cb = codebook + ((unsigned int)*src << 5);
 				src += 1;
-				unsigned char * p = dst;
-				for (unsigned int r = 0; r < 2; ++r) {
-					unsigned int lo;
-					unsigned int hi;
-					lo = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
+				for (unsigned int r = 0; r < 2; r++) {
+					unsigned int lo = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
 					cb += 4;
-					*(unsigned int *)(p + 0) = lo;
-					hi = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
-					cb += 12;
-					*(unsigned int *)(p + 4) = hi;
-					p += step;
+					unsigned int i;
+					unsigned char * p1 = dst;
+					for (i = 0; i < count; i++) {
+						*(unsigned int *)p1 = lo;
+						p1 += 8;
 				}
-				dst += 8;
+					unsigned int hi = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
+					cb += 12;
+					unsigned char * p2 = dst + 4;
+					for (i = 0; i < count; i++) {
+						*(unsigned int *)p2 = hi;
+						p2 += 8;
+				}
+					dst += 2u * bufwidth;
 			}
-		} break;
-		case 0x7000u: {
-			unsigned int i;
-			for (i = 0; i < count; ++i) {
+				dst += (count * 8u) - block_row_stride;
+			} break;
+			case 0x3000u: {
 				unsigned short cb_index = *src;
 				const unsigned char * cb = codebook + 32u * cb_index;
+				unsigned int r;
 				src += 1;
-				unsigned char * p = dst;
-				for (unsigned int r = 0; r < 2; ++r) {
-					unsigned char * q = p;
-					for (unsigned int c = 0; c < 4; ++c) {
+				for (r = 0; r < 2; ++r) {
+					unsigned char * rowp = dst;
+					unsigned int c;
+					for (c = 0; c < 4; ++c) {
 						unsigned short px = *(const unsigned short *)cb;
 						if ((px & 0x8000u) == 0) {
-							*(unsigned short *)q = px;
+							unsigned char * p = rowp;
+							unsigned int i;
+							for (i = 0; i < count; ++i) {
+								*(unsigned short *)p = px;
+								p += 8;
 						}
-						q += 2;
-						cb += 2;
 					}
-					p += 2u * bufwidth;
+						rowp += 2;
+						cb += 2;
 				}
-				dst += 8;
+					cb += 8;
+					dst += 2u * bufwidth;
 			}
-		} break;
+				dst += 8u * count - block_row_stride;
+			} break;
+			case 0x5000u: {
+				unsigned int i;
+				for (i = 0; i < count; i++) {
+					unsigned int step = 4u * (bufwidth >> 1);
+					unsigned int j;
+					unsigned int v;
+					unsigned int r = 2;
+					unsigned char * p;
+					unsigned short w = HicolorTable[*src];
+					v = (w << 16) | w;
+					src += 1;
+					p = dst;
+					for (j = 0; j < r; j++) {
+						*(unsigned int *)(p + 0) = v;
+						*(unsigned int *)(p + 4) = v;
+						p += step;
+					}
+					dst += 8;
+				}
+			} break;
+			case 0x6000u: {
+				unsigned int i;
+				for (i = 0; i < count; i++) {
+					unsigned int step = 4u * (bufwidth >> 1);
+					const unsigned char * cb = codebook + ((unsigned int)*src << 5);
+					src += 1;
+					unsigned char * p = dst;
+					for (unsigned int r = 0; r < 2; ++r) {
+						unsigned int lo;
+						unsigned int hi;
+						lo = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
+						cb += 4;
+						*(unsigned int *)(p + 0) = lo;
+						hi = ((unsigned int)*(const unsigned short *)(cb + 2) << 16) | *(const unsigned short *)(cb + 0);
+						cb += 12;
+						*(unsigned int *)(p + 4) = hi;
+						p += step;
+					}
+					dst += 8;
+				}
+			} break;
+			case 0x7000u: {
+				unsigned int i;
+				for (i = 0; i < count; ++i) {
+					unsigned short cb_index = *src;
+					const unsigned char * cb = codebook + 32u * cb_index;
+					src += 1;
+					unsigned char * p = dst;
+					for (unsigned int r = 0; r < 2; ++r) {
+						unsigned char * q = p;
+						for (unsigned int c = 0; c < 4; ++c) {
+							unsigned short px = *(const unsigned short *)cb;
+							if ((px & 0x8000u) == 0) {
+								*(unsigned short *)q = px;
+							}
+							q += 2;
+							cb += 2;
+						}
+						p += 2u * bufwidth;
+					}
+					dst += 8;
+				}
+			} break;
 		}
 		if (dst == row_end) {
 			row_base += block_row_stride;
