@@ -981,7 +981,7 @@ bool Load_Game(const char *file_name)
 	**	Open the file
 	*/
 	IStoragePtr storage;
-	MultiByteToWideChar(CP_ACP,0,file_name, -1, name, (sizeof(name)/sizeof(WCHAR)));
+	MultiByteToWideChar(CP_ACP, 0, file_name, -1, name, (sizeof(name) / sizeof(WCHAR)));
 
 	if (FAILED(StgOpenStorage(name, 0, STGM_SHARE_DENY_WRITE, 0, 0, &storage))) {
 		return(false);
