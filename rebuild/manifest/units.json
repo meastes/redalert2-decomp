@@ -77755,6 +77755,15 @@
     "main_source": "src/recovered/mapgen.cpp"
    },
    {
+    "entry": "00576420",
+    "body": 993,
+    "padding": 15,
+    "symbol": "?Generate_Starting_Points@@YI_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00576810",
     "body": 1204,
     "padding": 12,
@@ -79681,7 +79690,8 @@
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHABV?$TRect@H@@@Z": "0058e6c0",
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHPBV?$TRect@H@@@Z": "0058e720",
    "?GetItem@?$VectorClass@V?$TRect@H@@@@UBE?AV?$TRect@H@@H@Z": "0058dde0",
-   "__real@8@4001a000000000000000": "007a5d40"
+   "__real@8@4001a000000000000000": "007a5d40",
+   "__real@8@3ff9f5c28f5c28f5c000": "007a5e10"
   },
   "partial_ok": true,
   "data_bound_by": {
@@ -80348,6 +80358,15 @@
     "symbol": "?Do_MISSION_REPAIR@BuildingClass@@UAEHXZ",
     "main_symbol": "?Do_MISSION_REPAIR@BuildingClass@@UAEHXZ",
     "main_source": "src/recovered/building.cpp"
+   },
+   {
+    "entry": "00448400",
+    "body": 3036,
+    "padding": 4,
+    "symbol": "?Do_MISSION_MISSILE@BuildingClass@@UAEHXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00448fe0",
@@ -116064,6 +116083,15 @@
     "main_source": "src/recovered/alphashp.cpp"
    },
    {
+    "entry": "0041f1c0",
+    "body": 1048,
+    "padding": 8,
+    "symbol": "?Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0041f950",
     "body": 112,
     "padding": 0,
@@ -116191,7 +116219,8 @@
    "_RAD_45": "0083c660",
    "_RAD_60": "0083c620",
    "_RAD_90": "0083c5f8",
-   "_RECT_NONE": "0083c600"
+   "_RECT_NONE": "0083c600",
+   "_?_tilemask@?1??Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z@4QBEB": "0079b850"
   }
  },
  "quat": {
