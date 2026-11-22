@@ -3788,7 +3788,8 @@
     "population-4322",
     "population-3477",
     "image-bounds",
-    "population-3534"
+    "population-3534",
+    "rebuild-pcx"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -4059,6 +4060,7 @@
     ["rebuild-parasite", 50],
     ["rebuild-particle", 39],
     ["rebuild-partsys", 41],
+    ["rebuild-pcx", 2],
     ["rebuild-phoneed", 26],
     ["rebuild-pipe", 4],
     ["rebuild-pixelfx", 8],
@@ -5177,7 +5179,8 @@
     "rebuild-palette": "df74fd0faacf0d40ccd36dba26284afd761e5cdb905e6ca0c4fe732410c80a0f",
     "rebuild-parasite": "6da50e01d54567202c4ba0a849b7808a6d60fc09ee9382736516d6443a488972",
     "rebuild-particle": "c93b7f1e6788e59a70754d2221729f24c804eef386b5a1601e8db7a4c80361a2",
-    "rebuild-partsys": "88c2596b342740b28e3a98b052cb87c4231a1b5ddaa6ce58ad6a9ac3234eefdb",
+    "rebuild-partsys": "040123befef0e7eaab8695d24599b83dfb5dc4acd07ddbe17de7074764372780",
+    "rebuild-pcx": "95973b3bb471f68e611891a8426f5dbdcf7a08c02b4640ae4ce07f14afa92bd6",
     "rebuild-phoneed": "52d4a3c82a9623641811fbd941ba6e89c21d0ea86686a585363eb0763bac38f0",
     "rebuild-pipe": "e26d7311dba2cdd2a64ba8dfd3b3f00a8b2d52a90df0856dbd15106c0531edc8",
     "rebuild-pixelfx": "9ecad45b05e441846c93c9778ca9041f20859a076d8f53ebff8915ed3d520113",
