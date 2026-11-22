@@ -2090,6 +2090,21 @@ void Set_Wait_Window_Text(LPARAM text); // RA2: 0x0074D750, defined below
 void __fastcall Change_Slot_Type(HWND dialog, int id, int data, int mode); // RA2: 0x005CBF20, defined in netshare.cpp
 int __fastcall Assign_Slot(NodeNameType * entry); // RA2: 0x005C9170, defined in netshare.cpp
 NodeNameType * __fastcall Find_Lobby_Name(wchar_t const * name); // RA2: 0x005C8B20, defined in netshare.cpp
+namespace OwnerDraw { BOOL __stdcall Set_Paint_Disabled(HWND window, LPARAM lparam); } // RA2: 0x005ECF40, defined in ownrdraw.cpp
+bool __fastcall Can_Join_Channel(Channel const * channel, bool check, bool observer); // RA2: 0x00755CD0, defined below
+void Clear_Vector(DynamicVectorClass<NodeNameType *> * vector); // RA2: 0x005A7480, defined in mplayer.cpp
+void __fastcall Clear_Slot_Lists(void); // RA2: 0x005C8A70, defined in netshare.cpp
+void __fastcall Reset_Slots(void); // RA2: 0x005C8A90, defined in netshare.cpp
+BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0074C660, defined below
+void __fastcall Show_Dialog(HWND dialog, int id); // RA2: 0x005FF7E0, defined in ownrdraw.cpp
+extern int g_PlayerPings[8]; // RA2: 0x00B292AC, defined below
+void Update_Channel_Player_Limit(void); // RA2: 0x00749F20, defined below
+void __fastcall Kick_Channel_User(Wstring const & name); // RA2: 0x0075CA60, defined below
+void __fastcall Apply_Endpoint_Map(char const * text); // RA2: 0x0075C570, defined below
+void __fastcall Handle_Mode_Selection(void); // RA2: 0x005C34F0, defined in netshare.cpp
+bool __fastcall Is_Host(void); // RA2: 0x005C86A0, defined in netshare.cpp
+void __fastcall Send_User_Pings(void); // RA2: 0x0075B1B0, defined below
+void Request_All_User_Pings(void); // RA2: 0x0075AF80, defined below
 
 #include "multiplayer.h" // RA2: the game mode decides who may play and observe (OnPrivateGameOptions)
 
@@ -2717,7 +2732,360 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 
 			return(S_OK);
 		}
-		STDMETHOD(OnChannelJoin)(HRESULT res, Channel *channel, User *user);
+#ifdef RA2_NON_MATCHING // not exact: 17 bytes differ in 16 instructions, one byte shorter (1871 by position); ra2-decomp's twin text (Yuri's Revenge 0x007A5890, matched there) in this tree's names with RA2's statements; calls, frame and every other instruction equal. In the expanded ArrayList<User>::add the memmove source is formed in place (add ecx, edx) where the executable takes a new register (lea eax, [edx + ecx]), and three scratch registers after it follow. The order moves with the number of memory references in the function (scratch probes: 29 to 33 more load-and-store statements after the insertion give every instruction of the executable); no reference form found for them
+		STDMETHOD(OnChannelJoin)(HRESULT result, Channel * channel, User * user) // RA2: somebody (the player included) joined a channel, or a join failed (ra2-decomp's twin text, Yuri's Revenge 0x007A5890, in this tree's names)
+		{
+			if (result == 0x8004006C) {
+				return(S_OK);
+			}
+			int i;
+			int players;
+			wchar_t joinname[64];
+			joinname[0] = 0;
+			if (channel) {
+				Char_To_Wide(joinname, (char *)channel->name, -1);
+				if (strncmp((char *)channel->name, "Lob_33_", 7) == 0) {
+					int lobby = atol((char *)channel->name + strlen("Lob_33_"));
+					int d = lobby / 8;
+					int m = lobby % 8;
+					if (d == 0) {
+						swprintf(joinname, L"%s", g_Lobbies[m]);
+					} else {
+						swprintf(joinname, L"%s %d", g_Lobbies[m], d + 1);
+					}
+				}
+			}
+			if (result < 0) {
+				if (result == 0x80040070) {
+					Channel * chan = NULL;
+					for (i = 0; i < g_UserChannels.length(); i++) {
+						g_UserChannels.getPointer(&chan, i);
+						if (strcmp((char *)g_PendingChannel.name, (char *)chan->name) == 0) {
+							g_UserChannels.remove(i);
+							break;
+						}
+					}
+					for (i = 0; i < g_GameChannelList.length(); i++) {
+						g_GameChannelList.getPointer(&chan, i);
+						if (strcmp((char *)g_PendingChannel.name, (char *)chan->name) == 0) {
+							g_GameChannelList.remove(i);
+							break;
+						}
+					}
+					if (Is_Tournament_Session()) {
+						Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_GAME_CLOSED", NULL, "D:\\Ra2\\wonline.cpp", 0x128A));
+						SetEvent(g_WaitEventHandles[5]);
+					} else {
+						ODMessageBox(StringTable::LoadString("TXT_GAME_CLOSED", NULL, "D:\\Ra2\\wonline.cpp", 0x128D), 0, Wait_Callback_Thunk, false);
+					}
+				} else if (result == 0x80040071) {
+					if (Is_Tournament_Session()) {
+						Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_BADPASS", NULL, "D:\\Ra2\\wonline.cpp", 0x1294));
+						SetEvent(g_WaitEventHandles[5]);
+					} else {
+						ODMessageBox(StringTable::LoadString("TXT_BADPASS", NULL, "D:\\Ra2\\wonline.cpp", 0x1297), 0, Wait_Callback_Thunk, false);
+					}
+				} else if (result == 0x8004006E) {
+					if (Is_Tournament_Session()) {
+						Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_CHANNEL_FULL", NULL, "D:\\Ra2\\wonline.cpp", 0x129E));
+						SetEvent(g_WaitEventHandles[5]);
+					} else {
+						ODMessageBox(StringTable::LoadString("TXT_CHANNEL_FULL", NULL, "D:\\Ra2\\wonline.cpp", 0x12A1), 0, Wait_Callback_Thunk, false);
+						if (g_PendingChannel.type == 0) {
+							SetEvent(g_WaitEventHandles[5]);
+						}
+					}
+				} else if (result == 0x80040072) {
+					ODMessageBox(StringTable::LoadString("TXT_JOINBAN", NULL, "D:\\Ra2\\wonline.cpp", 0x12AA), 0, Wait_Callback_Thunk, false);
+					SetEvent(g_WaitEventHandles[5]);
+					g_LobbyNumber++;
+				} else {
+					Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_CANT_JOINCHAN", NULL, "D:\\Ra2\\wonline.cpp", 0x12B1), result);
+					SetEvent(g_WaitEventHandles[5]);
+				}
+				g_JoinLobbyNow = (g_PendingChannel.type != 0);
+				g_IsChannelCreator = 0;
+				g_CurrentChannel.name[0] = 0;
+				memset(&g_PendingChannel, 0, sizeof(Channel));
+				Close_Wait_Window(2);
+				g_PendingChannel.name[0] = 0;
+				Refresh_Game_List();
+				Draw_Player_List(0, false);
+				SetEvent(g_WaitEventHandles[10]);
+				HWND main = WS_Find_Dialog(0x113);
+				if (main) {
+					ShowWindow(main, SW_SHOW);
+					OwnerDraw::Set_Paint_Disabled(main, 0);
+				}
+				return(S_OK);
+			}
+
+			g_PendingChannel.name[0] = 0;
+			if (user->flags & 0x8000) {
+				memcpy(&g_CurrentChannel, channel, sizeof(Channel));
+				memset(&g_PendingChannel, 0, sizeof(Channel));
+				Close_Wait_Window(2);
+				g_ChannelCount++;
+				DebugString("Joined Channel\n");
+				if (!Is_Tournament_Session()) {
+					Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_JOINED_S", NULL, "D:\\Ra2\\wonline.cpp", 0x12E1), joinname);
+				}
+				if (channel->type == 0) {
+					g_LobbyNumber = atol((char *)channel->name + strlen("Lob_33_"));
+					HWND main = WS_Find_Dialog(0x113);
+					if (main) {
+						EnableWindow(GetDlgItem(main, 0x53D), TRUE);
+						bool join = false;
+						bool observe = false;
+						HWND list = GetDlgItem(main, 0x6EE);
+						int index = SendMessage(list, LB_GETCURSEL, 0, 0);
+						if (index != LB_ERR) {
+							index = SendMessage(list, LB_GETITEMDATA, index, 0);
+							if (index >= 0 && index < g_GameChannelList.length()) {
+								Channel choice;
+								memset(&choice, 0, sizeof(choice));
+								g_GameChannelList.get(choice, index);
+								join = Can_Join_Channel(&choice, false, false);
+								observe = Can_Join_Channel(&choice, false, true);
+							}
+						}
+						EnableWindow(GetDlgItem(main, 0x6EE), TRUE);
+						EnableWindow(GetDlgItem(main, 0x62D), join || observe);
+						EnableWindow(GetDlgItem(main, 0x62B), TRUE);
+						EnableWindow(GetDlgItem(main, 0x689), TRUE);
+						EnableWindow(GetDlgItem(main, 0x558), TRUE);
+						EnableWindow(GetDlgItem(main, 0x61F), TRUE);
+						EnableWindow(GetDlgItem(main, 0x686), TRUE);
+						SetFocus(GetDlgItem(main, 0x540));
+					}
+				}
+				if (channel->type == 33) {
+					Session.MPGameMode = First_Game_Mode();
+					Session.ScenarioMaxPlayers = 8;
+					LobbyObserverSlot = 7;
+					if (Session.MPGameMode) {
+						Session.MPGameMode->vt_entry_24();
+					}
+					Clear_Vector(&Session.Players);
+					Clear_Slot_Lists();
+					Reset_Slots();
+					NodeNameType * node = new NodeNameType;
+					memset(node, 0, sizeof(NodeNameType));
+					wcscpy(node->Name, Narrow_To_Wide((char *)user->name));
+					node->Address = User_To_IPX_Address(user);
+					node->Set_Country(-2);
+					node->Set_Color(-2);
+					if (!Is_Tournament_Session() && ObserverMode) {
+						node->Set_Country(-3);
+						node->Slot.SpectatorFlag = -1;
+					}
+					Session.Players.Add(node);
+					Session.GameName[0] = 0;
+					if (!Is_Tournament_Session()) {
+						Darken_Surface(NULL, true);
+						HWND dlg = WS_Create_Dialog(ProgramInstance, 0xC9, MainWindow, WOL_Guest_Dialog_Proc, FALSE);
+						Show_Dialog(dlg, 0xC9);
+						HWND main = WS_Find_Dialog(0x113);
+						if (main) {
+							ShowWindow(main, SW_HIDE);
+							OwnerDraw::Set_Paint_Disabled(main, 0);
+						}
+						SendMessage(dlg, 0x4A9, 0, 1);
+						ShowWindow(dlg, SW_NORMAL);
+						memset(g_PlayerPings, -1, 8 * sizeof(int));
+						if (user->squadID != 0 && strlen((char *)user->squadabbrev) == 0) {
+							g_SquadInfoRequests++;
+							g_pChat->RequestSquadInfo(user->squadID);
+						}
+					}
+				}
+			} else {
+				if (g_CurrentChannel.type == 33) {
+					VocClass::PlayGlobal(Rule->PlayerJoined, 1.0f, 0x2000, 0);
+				}
+				if (channel->type != 0 && (g_GameStartRequested || WolOptionsLocked != 0 || g_StartGameReceived)) {
+					g_pChat->RequestUserKick(user);
+					return(S_OK);
+				}
+				if (user->squadID != 0 && strlen((char *)user->squadabbrev) == 0) {
+					g_SquadInfoRequests++;
+					g_pChat->RequestSquadInfo(user->squadID);
+				}
+				{
+					Wstring ladder_name;
+					ladder_name.set((char *)user->name);
+					ladder_name.toLower();
+					if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+						Wstring name;
+						bool found = false;
+						for (i = 0; i < g_WDTTeamLookupQueue.length(); i++) {
+							g_WDTTeamLookupQueue.get(name, i);
+							if (name == ladder_name) {
+								found = true;
+								break;
+							}
+						}
+						if (!found) {
+							g_WDTTeamLookupQueue.addHead(ladder_name);
+						}
+					}
+					if (!g_UserLocales.contains(ladder_name)) {
+						Wstring name;
+						bool found = false;
+						for (i = 0; i < g_UserLocaleLookupQueue.length(); i++) {
+							g_UserLocaleLookupQueue.get(name, i);
+							if (name == ladder_name) {
+								found = true;
+								break;
+							}
+						}
+						if (!found) {
+							g_UserLocaleLookupQueue.addHead(ladder_name);
+						}
+					}
+					if (!g_ActiveLadder->contains(ladder_name)) {
+						g_pNetUtil->RequestLadderList(g_LadderAddress, g_LadderPort, ladder_name.get(), g_GameSKU & 0xFFFF00, -1, 0, 0);
+					}
+				}
+				if (channel->type != 0) {
+					for (i = 1; i < sizeof(g_UserInfo) / sizeof(ChannelUserInfo); i++) {
+						g_UserInfo[i].accepted = 0;
+						EnableWindow(GetDlgItem(GameoptWindow(), 0x59F), TRUE);
+					}
+					if (!g_IsChannelCreator) {
+						HWND dialog = WS_Find_Dialog(0xC9);
+						Enable_Player_Combos(dialog, true);
+					}
+					Enable_Start_Button();
+				}
+			}
+
+			int index = g_UserList.length();
+			User temp_user;
+			for (i = 0; i < g_UserList.length(); i++) {
+				g_UserList.get(temp_user, i);
+				if (Compare_Users(user, &temp_user) < 0) {
+					index = i;
+					break;
+				}
+			}
+			User newuser = *user;
+			newuser.next = NULL;
+			g_UserList.add(newuser, index);
+			if (!(user->flags & 0x8000) && channel->type == 0 && Is_Tournament_Session()) {
+				Wstring name((char *)user->name);
+				g_PingQueue.addTail(name);
+				if (g_PingsPending.length() == 0) {
+					Service_Pending_Player_Pings();
+				}
+			}
+			players = g_UserList.length();
+			int userinfoindex = 0;
+			if (channel->type != 0) {
+				{
+					Wstring name((char *)user->name);
+					userinfoindex = Player_Name_To_Index(name);
+				}
+				memmove(&g_UserInfo[userinfoindex + 1], g_UserInfo + userinfoindex, sizeof(ChannelUserInfo) * (15 - userinfoindex));
+				memset(&g_UserInfo[userinfoindex], 0, sizeof(ChannelUserInfo));
+				strcpy(g_UserInfo[userinfoindex].name, (char *)user->name);
+				if (g_IsChannelCreator == 1) {
+					if (!Is_Tournament_Session()) {
+						Update_Channel_Player_Limit();
+					}
+					if (Is_All_Slots_Filled() && Is_Observer_Slot_Full()) {
+						Wstring name((char *)user->name);
+						Kick_Channel_User(name);
+					} else {
+						int color = 0;
+						int taken = 0;
+						while (true) {
+							g_UserInfo[userinfoindex].color = color;
+							taken = 0;
+							for (i = 0; i < players; i++) {
+								if (i != userinfoindex && g_UserInfo[i].color == color) {
+									color++;
+									taken = 1;
+								}
+							}
+							if (taken == 0) {
+								break;
+							}
+						}
+						NodeNameType * node = new NodeNameType;
+						memset(node, 0, sizeof(NodeNameType));
+						wcscpy(node->Name, Narrow_To_Wide((char *)user->name));
+						node->Address = User_To_IPX_Address(user);
+						if (Session.MPGameMode) {
+							node->Set_Country(Session.MPGameMode->DefaultCountry());
+						} else {
+							node->Set_Country(-2);
+						}
+						node->Set_Color(-2);
+						if (!Is_Tournament_Session() && Is_All_Slots_Filled()) {
+							node->Set_Country(-3);
+							node->Set_Color(-2);
+							node->Slot.SpectatorFlag = -1;
+						}
+						if ((user->flags & 0x8000) && !Is_Tournament_Session() && ObserverMode) {
+							node->Set_Country(-3);
+							node->Set_Color(-2);
+							node->Slot.SpectatorFlag = -1;
+						}
+						Session.Players.Add(node);
+						Assign_Slot(node);
+						if (Is_Tournament_Session() && channel->type != 0) {
+							if (Online_Session_State != 2) {
+								Net2DecodeGameopt(g_MatchStartText, NULL);
+							} else {
+								Apply_Endpoint_Map(strchr(g_MatchStartText, ':'));
+							}
+							for (i = 0; i < Session.Scenarios.Count(); i++) {
+								char const * filename = Session.Scenarios[i]->Get_Filename();
+								if (stricmp(Session.ScenarioFileName, filename) == 0) {
+									Set_Scenario_Info_From_Index(i);
+									break;
+								}
+							}
+							if (i >= Session.Scenarios.Count()) {
+								Set_Scenario_Info_From_Index(0);
+							}
+						}
+						Enable_Start_Button();
+						Handle_Mode_Selection();
+						char options[3];
+						options[0] = 'O';
+						options[1] = (LobbyObserverSlot < 0 ? 8 : LobbyObserverSlot) + '0';
+						options[2] = 0;
+						DebugString("Sending observer slot of %c\n", options[1]);
+						g_pChat->RequestPublicGameOptions(options);
+						Send_Player_List();
+						Send_Lobby_Options(true, false);
+						if (Is_Host()) {
+							Send_User_Pings();
+							Request_All_User_Pings();
+						}
+					}
+				} else if (!(user->flags & 0x8000)) {
+					NodeNameType * node = new NodeNameType;
+					memset(node, 0, sizeof(NodeNameType));
+					wcscpy(node->Name, Narrow_To_Wide((char *)user->name));
+					node->Address = User_To_IPX_Address(user);
+					node->Set_Country(-2);
+					node->Set_Color(-2);
+					Session.Players.Add(node);
+					HWND dialog = WS_Find_Dialog(0xC9);
+					Enable_Player_Combos(dialog, true);
+					Enable_Start_Button();
+				}
+			}
+			SetEvent(g_WaitEventHandles[4]);
+			Draw_Player_List(0, false);
+			return(S_OK);
+		}
+#else
+		STDMETHOD(OnChannelJoin)(HRESULT result, Channel * channel, User * user);
+#endif
 		STDMETHOD(OnChannelLeave)(HRESULT r, struct Channel *, struct User * user)
 		{
 			if (FAILED(r)) {
@@ -2796,7 +3164,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			}
 			return(S_OK);
 		}
-#ifdef RA2_NON_MATCHING // not exact: 30 bytes differ (main's text in TibSun's names; the function static ladder_request_keys is unbound while the row differs): the inlined DynamicVectorClass<NodeNameType *>::Add sums Length() + GrowthStep into eax where the executable sums into ecx (the same open form as the other Session.Players.Add sites), and the expanded Player_Name_To_Index forms the user address as [eax + edi] where the executable has [edi + eax]
 		STDMETHOD(OnUserList)(HRESULT r, struct Channel *, struct User * user)
 		{
 			if (g_PlayingNetGame) return(S_OK);
@@ -2936,9 +3303,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			Draw_Player_List(0, false);
 			return(S_OK);
 		}
-#else
-		STDMETHOD(OnUserList)(HRESULT r, struct Channel *, struct User * user);
-#endif
 		STDMETHOD(OnPublicMessage)(HRESULT r, struct Channel *, struct User * user, const char * text)
 		{
 			if (!g_PlayingNetGame && SUCCEEDED(r)) {
@@ -5862,27 +6226,6 @@ static inline void Show_Game_Options(void) // RA2: opens the game options dialog
 	}
 }
 
-/*
-**	RA2: this unit's Add of the player list holds the new length in a variable (the executable forms it in the register
-**	that held Length(): 0x007459A0 + 1204), as link2.cpp and objtype.cpp have it for their vectors.
-*/
-template<> inline bool DynamicVectorClass<NodeNameType *>::Add(NodeNameType * const & object) // RA2: as above
-{
-	if (ActiveCount >= Length()) { // RA2: as above
-		if ((IsAllocated || !VectorMax) && GrowthStep > 0) { // RA2: as above
-			int new_length = Length(); // RA2: as above
-			new_length += GrowthStep; // RA2: as above
-			if (!Resize(new_length)) { // RA2: as above
-				return(false); // RA2: as above
-			}
-		} else {
-			return(false); // RA2: as above
-		}
-	}
-	(*this)[ActiveCount++] = object; // RA2: as above
-	return(true); // RA2: as above
-}
-
 bool __fastcall Host_Game(void) // RA2: 0x007459A0, not in TibSun: hosts a game: asks for the game's settings (the create game dialog 0xC3, unless it is an Internet tournament game), makes the host the first player of the lobby, asks the chat service for the game channel and opens the game options dialog (0xC2); true when the channel was created
 {
 	Wstring password; // RA2: the key of the game channel
@@ -5988,7 +6331,19 @@ bool __fastcall Host_Game(void) // RA2: 0x007459A0, not in TibSun: hosts a game:
 	}
 	User * user = NULL; // RA2: as above
 	g_UserList.getPointer(&user, index); // RA2: as above
-	host->Address = User_To_IPX_Address(user); // RA2: expanded here
+	{ // RA2: the address of the host from its IP, built in place (main's exact text; TibSun writes the same statements out where it fills a player's address)
+		NetNumType net;
+		NetNodeType node;
+		memset(net, 0, sizeof(net));
+		memset(node, 0, sizeof(node));
+		unsigned int ip_addr = ntohl(user->ipaddr);
+		node[3] = ip_addr & 0xff;
+		node[2] = (ip_addr >> 8) & 0xff;
+		node[1] = (ip_addr >> 16) & 0xff;
+		node[0] = (ip_addr >> 24) & 0xff;
+		IPXAddressClass address(net, node, 0);
+		host->Address = address;
+	}
 	Show_Game_Options(); // RA2: expanded here
 	return(true); // RA2: as above
 }
@@ -9414,7 +9769,6 @@ void Add_Test_Player_Ol_Cruddy(void); // RA2: 0x007513E0, below (not exact yet)
 void Add_Test_Player_Potato(void); // RA2: 0x007514D0, below (not exact yet)
 void Add_Test_Player_Potato_Too(void); // RA2: 0x007515B0, below (not exact yet)
 
-#ifdef RA2_NON_MATCHING // not exact: 2 bytes differ in each (adopted text; main's text is the same): the inlined DynamicVectorClass::Add sums Length() + GrowthStep into eax where the executable sums into ecx (add ecx, eax), as most of its other Session.Players.Add sites do; no source form found yet
 // Add_Test_Player_Ol_Cruddy, Add_Test_Player_Potato and Add_Test_Player_Potato_Too: text adopted from mischa85/RedAlert2 src/wonline.cpp
 void Add_Test_Player_Ol_Cruddy(void) // RA2: 0x007513E0, not in TibSun: a test player "Ol Cruddy" at 10.2.81.82 is added to the session (house 0, color 3), as a stand-in for a real opponent; called by Start_Test_Network_Game
 {
@@ -9482,7 +9836,6 @@ void Add_Test_Player_Potato_Too(void) // RA2: 0x007515B0, not in TibSun: a test 
 	++Session.NumPlayers; // RA2: as above
 	Session.HostAddress = player->Address; // RA2: the host
 }
-#endif
 
 void Start_Test_Network_Game(void) // RA2: 0x007516C0, not in TibSun, no caller: starts a three player test game against the fixed test players without a server (the test machines STEVE-T3 and STEVE-T2 add them in their own order; STEVE-T3 sets the frame rate)
 {
