@@ -5459,7 +5459,7 @@ BOOL __stdcall Subclass_Control(HWND window, LPARAM lparam) // RA2: as above
         data->Set_Wide_Text(0); // RA2: as above
     }
     data->Reserved_2C = 0; // RA2: as above
-    SendMessageA(window, OD_SUBCLASSED, 0, 0); // RA2: as above
+	SendMessageA(window, OD_SUBCLASSED, 0, 0); // RA2: as above
     return TRUE; // RA2: as above
 }
 
@@ -6874,7 +6874,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
     }
 	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
 	if ((message == WM_KEYUP || message == WM_KEYDOWN) && wparam == 9) return 0; // RA2: as above
-    if(message==OD_SUBCLASSED) { // RA2: as above
+	if (message == OD_SUBCLASSED) { // RA2: as above
         RECT winrect,client,parentrect; // RA2: as above
         GetWindowRect(window,&winrect); // RA2: as above
         GetClientRect(window,&client); // RA2: as above
@@ -6892,14 +6892,14 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         return 0; // RA2: as above
     }
 	if (message == WM_SETFOCUS) { // RA2: as above
-        SendMessageA(window,EM_SETSEL,(WPARAM)-1,-1); // RA2: as above
-        if(!data->IsEditFocus)PostMessageA(window,OD_REFOCUS,0,0); // RA2: as above
+		SendMessageA(window, EM_SETSEL, (WPARAM)-1, -1); // RA2: as above
+		if (!data->IsEditFocus) PostMessageA(window, OD_REFOCUS, 0, 0); // RA2: as above
         goto invalidate; // RA2: as above
     }
-    if(message==0x4b5 || message==0x4b3 || message==WM_GETTEXTLENGTH) { // RA2: as above
+	if (message == 0x4b5 || message == 0x4b3 || message == WM_GETTEXTLENGTH) { // RA2: as above
         wide[0]=0; // RA2: as above
         Edit_Text(window,wide,0x800,0); // RA2: as above
-        if(message==WM_GETTEXTLENGTH)return wcslen(wide); // RA2: as above
+		if (message == WM_GETTEXTLENGTH) return wcslen(wide); // RA2: as above
         if(message==0x4b3) { // RA2: as above
             wcsncpy((unsigned short *)lparam,wide,wparam); // RA2: as above
             ((unsigned short *)lparam)[wparam-1]=0; // RA2: as above
@@ -6909,22 +6909,22 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         ((char *)lparam)[wparam-1]=0; // RA2: as above
         return strlen((char *)lparam); // RA2: as above
     }
-    if(message==0x4b4 || message==OD_SETTEXTW) { // RA2: as above
+	if (message == 0x4b4 || message == OD_SETTEXTW) { // RA2: as above
         narrow[0]=0; // RA2: as above
         if(data->Text)WideCharToMultiByte(0,0,data->Text,-1,narrow,0x800,0,0); // RA2: as above
-        return CallWindowProcA(previous,window,WM_SETTEXT,0,(LPARAM)narrow); // RA2: as above
+		return CallWindowProcA(previous, window, WM_SETTEXT, 0, (LPARAM)narrow); // RA2: as above
     }
 	if (message == WM_CHAR) { // RA2: as above
         if(wparam==0xd) { // RA2: as above
 			if (style & ES_MULTILINE) { // RA2: as above
-                unsigned int length=CallWindowProcA(previous,window,WM_GETTEXTLENGTH,0,0)+3; // RA2: as above
+				unsigned int length = CallWindowProcA(previous, window, WM_GETTEXTLENGTH, 0, 0) + 3; // RA2: as above
                 char *text=new char[length]; // RA2: as above
-                CallWindowProcA(previous,window,WM_GETTEXT,length,(LPARAM)text); // RA2: as above
+				CallWindowProcA(previous, window, WM_GETTEXT, length, (LPARAM)text); // RA2: as above
                 strcat(text,"\r\n"); // RA2: as above
-                CallWindowProcA(previous,window,WM_SETTEXT,0,(LPARAM)text); // RA2: as above
+				CallWindowProcA(previous, window, WM_SETTEXT, 0, (LPARAM)text); // RA2: as above
                 delete [] text; // RA2: as above
 				unsigned int id = GetWindowLongA(window, GWL_ID) & 0xffff; // RA2: as above
-                SendMessageA(GetParent(window),WM_COMMAND,id|0x5010000,(LPARAM)window); // RA2: as above
+				SendMessageA(GetParent(window), WM_COMMAND, id | 0x5010000, (LPARAM)window); // RA2: as above
                 return 0; // RA2: as above
             }
         } else if(wparam==9) { // RA2: as above
@@ -6937,7 +6937,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         }
         goto call_previous; // RA2: as above
     }
-    if(message==OD_ACTIVATE) { // RA2: as above
+	if (message == OD_ACTIVATE) { // RA2: as above
         int pending=data->Position; // RA2: as above
         data->IsEditFocus=1; // RA2: as above
         if(pending) { // RA2: as above
@@ -6969,7 +6969,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
             data->Font,Text_Color,&data->EditScroll,data->Reserved_38,((unsigned int)text_style>>5)&1,0,0); // RA2: as above
         ValidateRect(window,0); // RA2: as above
     }
-    if(message==WM_CONTEXTMENU)return 1; // RA2: as above
+	if (message == WM_CONTEXTMENU) return 1; // RA2: as above
 	if (message == WM_MOUSEMOVE) return 1; // RA2: as above
 	if (message == WM_KEYDOWN || message == WM_KEYUP || message == WM_SYSKEYDOWN || message == WM_SYSKEYUP || message == WM_SYSCHAR || message == WM_SYSDEADCHAR || message == WM_KILLFOCUS || message == WM_LBUTTONDOWN) { // RA2: as above
 invalidate: // RA2: as above
