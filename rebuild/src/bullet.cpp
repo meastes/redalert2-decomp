@@ -575,7 +575,7 @@ void BulletClass::AI(void)
 			int bridge_height = Map.Get_Height_GL(coord) + BRIDGE_LEPTON_HEIGHT;
 			if (coord.Z > Class->DetonationAltitude || HeightAGL < 0 ||
 				((Map[coord].IsUnderBridge || Map[old_coord].IsUnderBridge) &&
-				 ((coord.Z >= bridge_height) != (old_coord.Z >= bridge_height)))) {
+					((coord.Z >= bridge_height) != (old_coord.Z >= bridge_height)))) {
 				impact = IMPACT_NORMAL;
 				forced = true;
 			}

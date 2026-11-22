@@ -1120,7 +1120,7 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 
 	if (!reset_cells) {
 		cellcount = 0;
-		cells_base = (CellClass *) new char[sizeof(CellClass) * w * h];//new CellClass[w * h];
+		cells_base = (CellClass *)new char[sizeof(CellClass) * w * h];//new CellClass[w * h];
 		cells = cells_base;
 		Reset_Iterator();
 		cptr = Iterate();

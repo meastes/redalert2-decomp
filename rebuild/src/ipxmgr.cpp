@@ -1216,13 +1216,13 @@ int IPXManagerClass::Service(void)
 							if (Session.Players.Count() != 0) {
 								DebugString("NAT Alert - port number fiddling detected!\n");
 								if ((unsigned)packetlen >= 16 && packet->Code != ConnectionClass::PACKET_ACK && (unsigned)packetlen >= 63) {
-									int *message = (int *)(CurDataBuf+16);
+									int * message = (int *)(CurDataBuf + 16);
 									if (*message == NET_IM_STILL_HERE || *message == NET_PORT_PROBE || *message == NET_PING) {
 										char name[22];
 										memset(name, 0, sizeof(name));
-										strncpy(name, (char *)(message+1), 20);
+										strncpy(name, (char *)(message + 1), 20);
 										for (i = 0; i < Session.Players.Count(); ++i) {
-											wchar_t *wide_name = Session.Players[i]->Name;
+											wchar_t * wide_name = Session.Players[i]->Name;
 											if (!_stricmp(Wide_To_Narrow(wide_name), name)) {
 												if (!Session.Players[i]->Address.Is_Same_Node(address) || Session.Players[i]->Address.Get_Port() != port) {
 													DebugString("Player %s is having his port translated to %d\n", name, port);
@@ -1237,7 +1237,7 @@ int IPXManagerClass::Service(void)
 													Session.Slots[Session.Player_To_Slot(i)]->Address = address;
 													Session.Slots[Session.Player_To_Slot(i)]->Address.Set_Port(port);
 													for (int connection = 0; connection < NumConnections; ++connection) {
-														wchar_t *connection_name = Connection[connection]->Name;
+														wchar_t * connection_name = Connection[connection]->Name;
 														if (!_stricmp(Wide_To_Narrow(connection_name), name)) {
 															Connection[connection]->Address = address;
 															Connection[connection]->Address.Set_Port(port);
@@ -1275,10 +1275,10 @@ int IPXManagerClass::Service(void)
 						if (packet->Code == ConnectionClass::PACKET_ACK) MulticastChannel->Receive_Packet(packet, packetlen);
 						else if (NumConnections > 0) {
 							switch (packet->Code) {
-							case ConnectionClass::PACKET_DATA_ACK: DebugString("Adding DATA_ACK packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
-							case ConnectionClass::PACKET_DATA_NOACK: DebugString("Adding DATA_NOACK packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
-							case ConnectionClass::PACKET_ACK: DebugString("Adding ACK packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
-							default: DebugString("Adding ??? packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
+								case ConnectionClass::PACKET_DATA_ACK: DebugString("Adding DATA_ACK packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
+								case ConnectionClass::PACKET_DATA_NOACK: DebugString("Adding DATA_NOACK packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
+								case ConnectionClass::PACKET_ACK: DebugString("Adding ACK packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
+								default: DebugString("Adding ??? packet %d from %s ; %d to multicast queue\n", packet->PacketID, address.As_String(), port); break;
 							}
 							if (!Connection[0]->Receive_Packet(packet, packetlen)) {
 								packetlen = 0;
@@ -1303,7 +1303,7 @@ int IPXManagerClass::Service(void)
 							}
 						} else {
 							if (Session.Type == GAME_INTERNET && !ScenarioInit && Frame > 8 && !Session.ViaPacketRouter && (unsigned)packetlen > 15 && packet->Code == ConnectionClass::PACKET_DATA_NOACK) {
-								EventClass *event = (EventClass *)((char *)packet+sizeof(CommHeaderType));
+								EventClass * event = (EventClass *)((char *)packet + sizeof(CommHeaderType));
 								if (event->Type == EventClass::FRAMESYNC) {
 									int id = event->ID;
 									for (int player = 1; player < Session.Players.Count(); ++player) {
@@ -1333,7 +1333,7 @@ int IPXManagerClass::Service(void)
 					}
 				}
 			}
-	next_packet:
+		next_packet:
 			;
 		} while (packetlen);
 	}
