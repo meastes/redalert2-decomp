@@ -299,7 +299,8 @@ bool __fastcall Control_Test(HWND window); // RA2: as above
 }
 
 namespace OwnerDraw { extern unsigned short Blue_Mask; } // RA2: as above
-namespace OwnerDraw { extern unsigned short Red_Green_Masks[2]; } // RA2: as above
+namespace OwnerDraw { extern unsigned short Red_Mask; } // RA2: as above
+namespace OwnerDraw { extern unsigned short Green_Mask; } // RA2: as above
 bool Is_In_Main_Loop(); // RA2: as above
 bool __fastcall Main_Loop(); // RA2: as above
 void __stdcall Set_Paint_Disabled_Children(struct HWND__ *window, int unknown2); // RA2: as above
@@ -8825,17 +8826,18 @@ void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t * text) // RA2: as ab
 
 namespace OwnerDraw { // RA2: as above
 
-unsigned short Red_Green_Masks[2]; // RA2: as above
+unsigned short Red_Mask = 0; // RA2: as above
+unsigned short Green_Mask = 0; // RA2: as above
 unsigned short Blue_Mask = 0; // RA2: as above
 
 void Init_Color_Masks() // RA2: as above
 {
-    Red_Green_Masks[0] = 0xff; // RA2: as above
-    Red_Green_Masks[0] >>= DSurface::Get_Red_Left(); // RA2: as above
-    Red_Green_Masks[0] <<= DSurface::Get_Red_Right(); // RA2: as above
-    Red_Green_Masks[1] = 0xff; // RA2: as above
-    Red_Green_Masks[1] >>= DSurface::Get_Green_Left(); // RA2: as above
-    Red_Green_Masks[1] <<= DSurface::Get_Green_Right(); // RA2: as above
+	Red_Mask = 0xff; // RA2: as above
+	Red_Mask >>= DSurface::Get_Red_Left(); // RA2: as above
+	Red_Mask <<= DSurface::Get_Red_Right(); // RA2: as above
+	Green_Mask = 0xff; // RA2: as above
+	Green_Mask >>= DSurface::Get_Green_Left(); // RA2: as above
+	Green_Mask <<= DSurface::Get_Green_Right(); // RA2: as above
     Blue_Mask = 0xff; // RA2: as above
     Blue_Mask >>= DSurface::Get_Blue_Left(); // RA2: as above
     Blue_Mask <<= DSurface::Get_Blue_Right(); // RA2: as above
@@ -9454,8 +9456,8 @@ void __fastcall Shade_Edges(Rect const &area, Surface &surface, int left_width, 
             for (int x = area.X; x < area.X + left_width; ++x) { // RA2: as above
                 unsigned short pixel = pixels[index]; // RA2: as above
 
-                pixels[index] = ((pixel >> 1) & ((Red_Green_Masks[0] >> 1) & (unsigned int)Red_Green_Masks[0])) | // RA2: as above
-                                ((pixel >> 1) & ((Red_Green_Masks[1] >> 1) & Red_Green_Masks[1])) | // RA2: as above
+				pixels[index] = ((pixel >> 1) & ((Red_Mask >> 1) & Red_Mask)) | // RA2: as above
+					((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) | // RA2: as above
                                 ((pixel >> 1) & (Blue_Mask >> 1)); // RA2: as above
 
                 index++;
@@ -9468,8 +9470,8 @@ void __fastcall Shade_Edges(Rect const &area, Surface &surface, int left_width, 
             for (int x = area.X + left_width; x < area.Width + area.X; ++x) { // RA2: as above
                 unsigned short pixel = pixels[index]; // RA2: as above
 
-                pixels[index] = ((pixel >> 1) & ((Red_Green_Masks[0] >> 1) & (unsigned int)Red_Green_Masks[0])) | // RA2: as above
-                                ((pixel >> 1) & ((Red_Green_Masks[1] >> 1) & Red_Green_Masks[1])) | // RA2: as above
+				pixels[index] = ((pixel >> 1) & ((Red_Mask >> 1) & Red_Mask)) | // RA2: as above
+					((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) | // RA2: as above
                                 ((pixel >> 1) & (Blue_Mask >> 1)); // RA2: as above
 
                 index++;

@@ -1840,6 +1840,7 @@ symbol,address,evidence
 ?Get_Z_Gradient@TechnoClass@@UBE?AW4ZGradientType@@XZ,0x00453B70,slot +2c8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453b70@@QAEIXZ
 ?Greatest_Threat@FootClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x004C8420,slot +370 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ?unknown_slot219@FootClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
 ?Greatest_Threat@TechnoClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x006C6530,slot +370 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot219@TechnoClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
+?Green_Mask@OwnerDraw@@3GA,0x00A763DE,inferred: ownrdraw rows 005ed180 005ed180 005ed180 005fc820 differ only at its sites
 ?Group_Box_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005FC020,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Grow_Water_Region@MapGeneratorClass@@QAE_NHMABV?$TRect@H@@ABVCell@@_N@Z,0x005820B0,inferred: mapgen row 0057ff20 (Place_Waterfall) differs only at its site
 ?Has_Finished@MSAnim@@UBE_NXZ,0x005AFC80,slot +1c of ??_7MSFrameAnim@@6B@ at 007af1bc; main row ?Has_Finished@MSAnim@@UAE_NXZ
@@ -2563,6 +2564,7 @@ symbol,address,evidence
 ?Receive_Message@RadioClass@@UAE?AW4RadioMessageType@@PAV1@W42@AAH@Z,0x00636900,slot +180 of ??_7RadioClass@@6BIPersistStream@@@ at 007a88e4; main row ?Receive_Message@RadioClass@@UAEHPAV1@HAAPAVAbstractClass@@@Z
 ?Record_The_Kill@ObjectClass@@UAEXPAVTechnoClass@@@Z,0x005D2C50,slot +e0 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Record_The_Kill@ObjectClass@@UAEXPAVTechnoClass@@@Z
 ?Record_The_Kill@TechnoClass@@UAEXPAV1@@Z,0x006CED90,slot +e0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Record_The_Kill@TechnoClass@@UAEXPAV1@@Z
+?Red_Mask@OwnerDraw@@3GA,0x00A763DC,inferred: ownrdraw rows 005ed180 005ed180 005ed180 005fc820 differ only at its sites
 ?Reduce_Ammunition@TechnoClass@@UAEXXZ,0x006D7E00,slot +340 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Reduce_Ammunition@TechnoClass@@UAEXXZ
 ?RefreshMegaMission@FootClass@@UAE_NXZ,0x004CDD70,slot +460 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot279@FootClass@@UAE_NXZ
 ?RefreshMegaMission@TechnoClass@@UAE_NXZ,0x006D8FC0,slot +460 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_6d8fc0@@QAE_NXZ
