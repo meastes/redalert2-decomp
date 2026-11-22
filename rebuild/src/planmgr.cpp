@@ -1828,14 +1828,18 @@ void __cdecl Planning_Clear_Drawn(void) // RA2: 0x00615BC0; empties the list of 
 }
 
 // RA2: the node searches below are ra2-decomp's twin text
-static inline PlanningNodeClass * Find_Node_At(DynamicVectorClass<PlanningNodeClass *> const & nodes, Point2D const & point) // RA2: a plain loop (ra2-decomp writes it do-while; every row that expands it is exact with either, and Planning_Left_Press keeps the executable's single loop only with this one)
+static inline PlanningNodeClass * Find_Node_At(DynamicVectorClass<PlanningNodeClass *> const & nodes, Point2D const & point)
 {
-	int count = nodes.Count();
-	for (int i = 0; i < count; i++) {
-		PlanningNodeClass * node = nodes[i];
-		if (node->Hit_Test(point.X, point.Y)) return node;
+	int count = nodes.Count(); // RA2: as above
+	int i = 0; // RA2: as above
+	if (count > 0) { // RA2: as above
+		do {
+			PlanningNodeClass * node = nodes[i]; // RA2: as above
+			if (node->Hit_Test(point.X, point.Y)) return node; // RA2: as above
+			++i; // RA2: as above
+		} while (i < count);
 	}
-	return NULL;
+	return NULL; // RA2: as above
 }
 
 void __cdecl Planning_Hover(void) // RA2: 0x00615C00; the planning mode's mouse hover: the drawn node under the mouse, unless it is not the player's to use
@@ -2384,7 +2388,7 @@ Coord __fastcall Planning_Event_Or_Object_Coord(EventClass const & event, Abstra
 bool __fastcall Planning_Idle_Mover(TechnoClass * techno); // RA2: 0x00618BB0
 
 bool __stdcall Planning_Left_Press(Point2D xy); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 17 bytes differ in 8 instructions, same length (847 before with two int parameters and the do-while search); ra2-decomp's twin text (Yuri's Revenge 0x0063A5A0) in this tree's names. Calls, frame and registers are the executable's. Left: in the three expanded Planning_Refuse copies the executable loads the pan value before pushing the controller argument (mov edx, 0x2000; push 0), as Planning_Refuse's own body does, where ours pushes first, and one return sets al before the register pops; an instruction scheduling difference no root statement form moved
+#ifdef RA2_NON_MATCHING // not exact: 847 bytes differ by position, ours 54 instructions longer; ra2-decomp's twin text (Yuri's Revenge 0x0063A5A0) in this tree's names, the parameter a Point2D as the twin has it. The twin's do-while Find_Node_At peels its first pass here where the executable has one loop. With Find_Node_At as a plain for loop (a form no reference has; variation_candidates.csv) 17 bytes in 8 instructions are left, calls, frame and registers the executable's. Those 17: in the three expanded Planning_Refuse copies the executable loads the pan value before pushing the controller argument (mov edx, 0x2000; push 0), as Planning_Refuse's own body does, where ours pushes first, and one return sets al before the register pops; an instruction scheduling difference no root statement form moved
 bool __stdcall Planning_Left_Press(Point2D xy) // RA2: 0x00617340; planning mode's left button press on the tactical view: takes the node under the mouse as the picked one (the path starts there), else refuses a selection or a node planning mode cannot take; true when planning mode used the press (ra2-decomp's twin text, Yuri's Revenge 0x0063A5A0)
 {
 	if (!Planning_Is_Active()) return false;
