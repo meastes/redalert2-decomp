@@ -3814,3 +3814,22 @@ Found in the rebuild (lane F20, high):
   sites sit at different shares of one budget, so a single root spend cannot answer both; the next thing to
   measure is each expanded Refresh_Buddy_Status copy on its own (N_i at the timer case and at the refresh
   button).
+
+## A twin text newer than the dossier is the first thing to try; missing nested calls are the root's other inline sites (found in the rebuild (lane F24, high))
+
+Found in the rebuild (lane F24, high):
+
+- Before working a parked row from its dossier, look at the reference checkouts' history for the function
+  (`git log -L<start>,<end>:src/<unit>.cpp` in private/reference/ra2-decomp, or its "Record the Nth set" commits):
+  ra2-decomp lands matched Yuri's Revenge twins daily, and a dossier or twin table written before such a commit
+  still ranks hand-made leads. map MapClass::Reset_Subzone 0x563D80 (1,287 bytes) and techno
+  TechnoClass::Draw_Link_Line 0x6D0990 (1,059 bytes) were exact on the first compile of twin texts two days old.
+- Reset_Subzone shows what "the image calls a nested constructor, an operator= and a Clear that ours expands"
+  means when the statement itself is right. `track->Add(SubzoneTrackingStruct())` is the same in the archive's
+  text and in the twin's; under the archive's text VC6 expands the struct's constructor down to
+  VectorClass's, the struct's operator= and the temporary's Clear, and under the twin's it keeps
+  DynamicVectorClass<SubzoneConnectionStruct>(unsigned, T const *), SubzoneTrackingStruct::operator= and
+  VectorClass::Clear as calls, as the image does. The twin differs only elsewhere in the root: `set->Clear()` for
+  the open-coded bucket loop, `Rect bounds(0, 0, w, w)`, `Cell(X, Y)` at two uses, `Cell_Region(Cell(X, Y))`, a
+  bucket reference, `SubzoneConnectionStruct conn(id)`. A lead that says "write the assignment through the outer
+  type" is then the wrong edit: count the root's accessor and constructor sites against the twin first.

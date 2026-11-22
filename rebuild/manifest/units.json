@@ -83161,6 +83161,15 @@
     "main_source": "src/recovered/techno.cpp"
    },
    {
+    "entry": "006d0990",
+    "body": 1059,
+    "padding": 13,
+    "symbol": "?Draw_Link_Line@TechnoClass@@QBEXVCoord@@0VRGBClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006d0dc0",
     "body": 1508,
     "padding": 12,
@@ -84506,7 +84515,10 @@
    "?Draw_Pre_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "006c3b30",
    "?CreateGap@TechnoClass@@UAEXXZ": "006c83f0",
    "?DestroyGap@TechnoClass@@UAEXXZ": "006c86f0",
-   "_$S301": "00ac0128"
+   "_$S301": "00ac0128",
+   "__real@8@3ffb8000000000000000": "007acff0",
+   "__real@8@40038000000000000000": "007acff8",
+   "__real@8@40088000000000000000": "007acfe8"
   },
   "partial_ok": true
  },
@@ -136096,6 +136108,15 @@
     "symbol": "?Reset_All_Subzones@MapClass@@QAEXXZ",
     "main_symbol": "?Reset_All_Subzones@MapClass@@QAEXXZ",
     "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00563d80",
+    "body": 1287,
+    "padding": 9,
+    "symbol": "?Reset_Subzone@MapClass@@QAEXH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00564b20",

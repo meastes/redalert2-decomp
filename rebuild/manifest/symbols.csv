@@ -2930,6 +2930,7 @@ symbol,address,evidence
 ?Stun@TechnoClass@@UAEXXZ,0x006C9A90,slot +34c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot210@TechnoClass@@UAEXXZ
 ?Submit@LayerClass@@UAE_NPBVObjectClass@@_N@Z,0x005348A0,slot +20 of ??_7LayerClass@@6B@ at 0079e864; main row ?Submit@LayerClass@@UAE_NPAVObjectClass@@_N@Z
 ?Submit@LogicClass@@UAE_NPBVObjectClass@@_N@Z,0x0053E330,slot +20 of ??_7LogicClass@@6B@ at 0079a8e8; main row ?Submit@LogicClass@@UAE_NPAVObjectClass@@_N@Z
+?Subzone_Span@MapClass@@QAEHPAUCellSubzoneStruct@@HHABV?$TRect@H@@ABVCell@@@Z,0x00564290,inferred: map rows 00563d80 differ only at its sites
 ?Swap@CD@@UAE_NW4DiskID@@@Z,0x0046E750,slot +08 of ??_7CD@@6B@ at 0079d868; main row ?Swap_Disk@CD@@UAE_NH@Z
 ?TFind_Or_Make@@YIPAVVoxelAnimTypeClass@@PBDABV?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@@Z,0x0070EF40,inferred: vanimtype rows 0070e470 differ only at its sites
 ?TGet_Class@@YIPBVAircraftTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x006540B0,inferred: rules rows 00647f40 00647f40 differ only at its sites
