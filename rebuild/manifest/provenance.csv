@@ -13281,6 +13281,7 @@ techno,006cc5d0,?What_Action@TechnoClass@@UBE?AW4ActionType@@PBVObjectClass@@_N@
 techno,006ccce0,?What_Action@TechnoClass@@UBE?AW4ActionType@@ABVCell@@_N1@Z,1451,a,mischa85,edit,,,
 techno,006cd290,?Can_Player_Move@TechnoClass@@UBE_NXZ,97,a,mischa85,edit,,,
 techno,006cd300,?Can_Attack_Now@TechnoClass@@UBE_NXZ,63,a,mischa85,edit,,,
+techno,006cd340,?Can_Deploy_Now@TechnoClass@@UBE_NXZ,747,a,"ra2-decomp's matched Yuri's Revenge twin (src/techno.cpp TechnoClass::Can_Deploy_Now, GAMEMD 0x700D50, at 1e9ffea) with this tree's names and RA2's tests",edit,25,"lane O42: no row before (guarded draft 684 B off main's extent). The twin's text with this tree's names (Get_Cell() for PositionCell, Can_Always_Undeploy for FUN_00465D30, Has_Undeploy_Delay/Is_Deploying/Is_Deployer, Techno_Type_Class()) less YR's additions the image lacks (bunker link, Arm, the separate parasite and mind-control tests: RA2 has one test, ParasiteEatingMe with a construction-yard DeploysInto): 25 B; the last cell test written as the return the image makes (sete), the Westwood ? true : false idiom: exact. Image-derived bound 006cd340-006cd62b (747 B + 5 pad). Calibration: no",
 techno,006cd630,?Can_Player_Fire@TechnoClass@@UBE_NXZ,59,a,mischa85,edit,,,
 techno,006cd670,?Is_Weapon_Equipped@TechnoClass@@UBE_NXZ,26,a,mischa85,edit,,,
 techno,006cd690,?Can_Repair@TechnoClass@@UBE_NXZ,71,a,mischa85,edit,,,
