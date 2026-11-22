@@ -4028,6 +4028,17 @@ Found in the rebuild (lane F27, high):
 - Before reading a spend off a helper's spelling, check that the helper is charged at all: a callee of 40
   units or less is free and its size never reaches the root (the twin's Is_Techno spelling changes nothing
   here, lane F24's probe); only charged callees and the site count move this kind of row.
+- A charged spend that leaves no code: `inline void Pad(int x) {if (x) {a[0]=0; a[1]=0; a[2]=0; a[3]=0; a[4]=0;}}`
+  called as `Pad(0);` is charged its whole IL size (it is over 40 units) and folds to nothing, so a probed
+  function can come out exact and the rest of its diff can be read. MapRegionClass::Create_Region_From_Cell
+  0x56E100: two or three such spends leave the last return's Clear expanded, four bring a Cell constructor
+  out of line; the image's spend lies in a window about 40 units wide between them. At a last return the
+  divisor is 1: a destructor called there is always spend, never sites.
+- "The first of eleven like statements calls, the rest expand" (MapGeneratorClass::Read_RMG_INI 0x579960,
+  `list = ini->Get_IntList(section, name, list);`) is the same division read from the other end: each
+  statement's nested operator= gets root / (sites left), which grows as the sites run out. Four to seven
+  more call statements in the root (8 budget units each, the root being over the 1000 floor) reproduce every
+  decision of the image; three or eight do not. A row like that is a root-length row.
 - The floating-point order of the same function (the square root's argument reserved after the third
   product) needs the three-argument Vector3::Cross_Product into declared vectors and the twin's sum order
   y * y + (x * x + z * z); the by-value cross products give the other order whatever the helper says, and
