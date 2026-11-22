@@ -3526,7 +3526,6 @@ int SubzoneHash(unsigned int const & key)
  *   09/25/1995 JLB : Created.                                                                 *
  *   10/05/1996 JLB : Examines crushable walls.                                                *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 17 bytes differ (TibSun end_zone kept; reusing begin_zone for the end zone gives 4)
 int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 {
 	CellZoneStruct * begin = data;
@@ -3534,6 +3533,7 @@ int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 	int passability = data->Passability;
 	bool nopass = passability == PASSABLE_NO;
 	int cell_height = data->Height;
+	ZONE_PAIR_HASH_SET::ObjectType connection;
 
 	/*
 	**	Find the full extent of the current span by first scanning leftward
@@ -3550,7 +3550,9 @@ int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 
 	int begin_zone = begin->ZoneID;
 	if (begin_zone != 0 && (abs(begin->Height - cell_height) < 2 || nopass) && begin_zone != LastAdjacentZone && begin_zone != (unsigned short)zone) {
-		ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(begin_zone, (unsigned short)zone));
+		connection.Key = (unsigned short)zone | ((unsigned int)begin_zone << 16);
+		connection.Value = connection.Key;
+		ZoneAdjacency->Add_Object(((unsigned short)zone & 0xF) | ((begin_zone & 0xF) << 4), connection);
 		LastAdjacentZone = begin_zone;
 	}
 
@@ -3568,10 +3570,12 @@ int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 		end++;
 	}
 
-	int end_zone = end->ZoneID;
-	if (end_zone != 0 && (abs(end->Height - cell_height) < 2 || nopass) && end_zone != LastAdjacentZone && end_zone != (unsigned short)zone) {
-		ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(end_zone, (unsigned short)zone));
-		LastAdjacentZone = end_zone;
+	begin_zone = end->ZoneID;
+	if (begin_zone != 0 && (abs(end->Height - cell_height) < 2 || nopass) && begin_zone != LastAdjacentZone && begin_zone != (unsigned short)zone) {
+		connection.Key = (unsigned short)zone | ((unsigned int)begin_zone << 16);
+		connection.Value = connection.Key;
+		ZoneAdjacency->Add_Object(((unsigned short)zone & 0xF) | ((begin_zone & 0xF) << 4), connection);
+		LastAdjacentZone = begin_zone;
 	}
 
 	int filled = end - begin - 1;
@@ -3610,7 +3614,9 @@ int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 			}
 		} else {
 			if (zzone != (unsigned short)zone && zzone != LastAdjacentZone && (abs(fbegin->Height - adjacent->Height) < 2 || nopass)) {
-				ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(zzone, (unsigned short)zone));
+				connection.Key = (unsigned short)zone | ((unsigned int)zzone << 16);
+				connection.Value = connection.Key;
+				ZoneAdjacency->Add_Object(((unsigned short)zone & 0xF) | ((zzone & 0xF) << 4), connection);
 				LastAdjacentZone = zzone;
 			}
 			fbegin++;
@@ -3641,7 +3647,9 @@ int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 			}
 		} else {
 			if (id != (unsigned short)zone && id != LastAdjacentZone && (abs(fbegin2->Height - adjacent->Height) < 2 || nopass)) {
-				ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(id, (unsigned short)zone));
+				connection.Key = (unsigned short)zone | ((unsigned int)id << 16);
+				connection.Value = connection.Key;
+				ZoneAdjacency->Add_Object(((unsigned short)zone & 0xF) | ((id & 0xF) << 4), connection);
 				LastAdjacentZone = id;
 			}
 			fbegin2++;
@@ -3650,7 +3658,6 @@ int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
 
 	return(filled);
 }
-#endif
 
 
 /// <summary>

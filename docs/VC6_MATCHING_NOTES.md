@@ -3833,3 +3833,13 @@ Found in the rebuild (lane F24, high):
   the open-coded bucket loop, `Rect bounds(0, 0, w, w)`, `Cell(X, Y)` at two uses, `Cell_Region(Cell(X, Y))`, a
   bucket reference, `SubzoneConnectionStruct conn(id)`. A lead that says "write the assignment through the outer
   type" is then the wrong edit: count the root's accessor and constructor sites against the twin first.
+- A row on the variation list can still have an ordinary route once its twin is matched: map MapClass::Zone_Span
+  0x54F250 (1,386 bytes; main reached it only through a threaded Add specialisation with a dummy flag) is exact with
+  the twin's text, which fills one `ObjectType connection` local by hand and calls the two-argument
+  `Add_Object(bucket_index, object)`. Check the twin's history before treating a variation row as closed.
+- Vector3::Cross_Product's two forms differ in budget, not only in code: in techno Railgun_Beam_Damage 0x6D6ED0 the
+  three-argument form (`Vector3 cross; Vector3::Cross_Product(off, delta, &cross);`) gives the image's
+  floating-point order where the by-value form leaves 19 bytes, and it also frees enough of the root's budget that
+  the local vector's destructor at the return is expanded where the image calls it (0x40CCB0). Two things were
+  being traded against each other in one statement; the row needs the three-argument form plus the charged sites
+  the original has elsewhere.
