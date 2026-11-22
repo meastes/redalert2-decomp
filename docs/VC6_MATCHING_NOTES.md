@@ -2650,6 +2650,40 @@ range do not count, and any reference inside the stretch resets the count. The w
   Do_Reinforcements 0x639970), the original reaches the callee through a different helper level or form (lanes R15, R17).
 - In a chain of `||` tests that each build an offset, the last operand before the Center_Coord call is the one
   expanded: a sixth test in AircraftClass::Fire_At 0x415790 moves the expansion to it (lane R12).
+- Found in the rebuild (lane F22, high): two texts with the same final instructions can share frame slots
+  differently: a store repeated in both arms of an `if`/`else` is merged into one again, yet the layout changes
+  (not isolated in a lab; the likely cause is the variable's reference count at layout time). WOL_Wait_Callback
+  0x73E100 was 23 bytes of slot numbers only (601 = 601 instructions, every call agreeing) with its two lookup blocks
+  written alike. ra2-decomp's twin writes the second block's link `if (last_user == NULL) { list = new_user; last_user
+  = new_user; } else { last_user->next = new_user; last_user = new_user; }` and the first with the archive's single
+  trailing assignment; the code is the same 601 instructions either way, and with the twin's form the image's
+  sharing follows (both Wstring names in one slot, the ping handle with the first list).
+  When a slot-only miss has two sibling blocks, read the twin for a statement repeated in both arms of one of them.
+- Found in the rebuild (lane F22, high): which of two `memory + register` sums of a compare is loaded first in an
+  expanded helper is a tie the caller's locals decide, not the helper's text. Union's `result.X+result.Width <
+  rect2.X+rect2.Width` (trect.h, the same text in TibSun, ra2-decomp, mischa85 and Red Alert) loads rect2's sum first
+  out of line (0x45EFE0) and wherever one sum is register plus register; where both are memory plus register the
+  order moved with the caller's tail in BuildingTypeClass::Get_Draw_Rect 0x45E290 (ra2-decomp's named `Rect
+  drawrect` filled member by member: the image; two int locals passed to a Rect temporary: the other order, 5 bytes;
+  the archive's `Rect(x, y, rect.Width, rect.Height)`: 17). File-scope declaration counts (lane F9) and named ints
+  added inside one arm (Damage_Low_Bridge_EW 0x55DEF0 probes, still 5 bytes) do not move it. A YR twin that is matched
+  with the same text can show the other order at the same site (YR 0x57BCF0), so check the twin's image before
+  taking its text as evidence for the order.
+- Found in the rebuild (lane F22, high): two expansions of one member in one function can order the same subtraction
+  chain differently, and no spelling of the member reaches the odd one. SidebarClass::Activate 0x67E210 expands the
+  row count in both arms; the if arm, where a second chain shares Height and StripTop in registers, subtracts
+  StripTop before the side's extra as Get_Row_Count 0x6820A0 does out of line; the else arm's lone chain subtracts
+  the extra first. Seventeen member and open-coded spellings of the twin's shape and five spellings of the two row
+  members leave our else arm in the out-of-line order (58 bytes, three instructions). Find which arm a chain
+  difference is in from the calls around it before reading the dossier's hunk as the first site in source order.
+- Found in the rebuild (lane F22, high): a helper whose out-of-line body is exact two ways is decided by its callers'
+  sites. MapClass::Spring_Low_Bridge2_Destroyed_EW 0x55FB90 is the image with `while (Is_Low_Bridge2(tmp))` and with
+  the range test written in place (`overlay = Map[tmp].Overlay; } while (overlay >= 0xCD && overlay <= 0xE8)`,
+  ra2-decomp's shape for the first kind): the image expands the predicate inside it either way. But the predicate
+  form is small enough to be expanded into Damage_Low_Bridge2_EW 0x55F020 (the predicate then left as a call, 34
+  calls for 27, 1,214 bytes off), while the in-place form stays a call there as in the image (5 bytes left). When a
+  draft shows a callee's inner calls where the image has one call to the callee, respell the callee's inner helper
+  uses in place before spending the caller's budget.
 
 ## Literals, function statics and data order (found in the rebuild, lanes R10, R22, R25)
 
