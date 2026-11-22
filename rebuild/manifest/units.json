@@ -77755,6 +77755,15 @@
     "main_source": "src/recovered/mapgen.cpp"
    },
    {
+    "entry": "00576420",
+    "body": 993,
+    "padding": 15,
+    "symbol": "?Generate_Starting_Points@@YI_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00576810",
     "body": 1204,
     "padding": 12,
@@ -79681,7 +79690,8 @@
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHABV?$TRect@H@@@Z": "0058e6c0",
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHPBV?$TRect@H@@@Z": "0058e720",
    "?GetItem@?$VectorClass@V?$TRect@H@@@@UBE?AV?$TRect@H@@H@Z": "0058dde0",
-   "__real@8@4001a000000000000000": "007a5d40"
+   "__real@8@4001a000000000000000": "007a5d40",
+   "__real@8@3ff9f5c28f5c28f5c000": "007a5e10"
   },
   "partial_ok": true,
   "data_bound_by": {
