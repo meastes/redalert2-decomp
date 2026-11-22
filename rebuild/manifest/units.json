@@ -96994,6 +96994,15 @@
     "main_source": "src/recovered/display.cpp"
    },
    {
+    "entry": "004994d0",
+    "body": 832,
+    "padding": 0,
+    "symbol": "?Set_Cursor_Pos@DisplayClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00499810",
     "body": 169,
     "padding": 7,
@@ -99778,6 +99787,15 @@
     "symbol": "?Preview_Tile_Color@IsometricTileTypeClass@@QAEGHH_N@Z",
     "main_symbol": "?Preview_Tile_Color@IsometricTileTypeClass@@QBEGHH_N@Z",
     "main_source": "src/recovered/isotype.cpp"
+   },
+   {
+    "entry": "0052e390",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?Preview_Tile@IsometricTileTypeClass@@QAEPAGHH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0052e3d0",
@@ -145768,6 +145786,15 @@
     "symbol": "?Remove@SurfaceCacheClass@@QAEXPBD@Z",
     "main_symbol": "?Unload_Image_0068cb30@SurfaceCacheClass@@QAEXPBD@Z",
     "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068cce0",
+    "body": 408,
+    "padding": 8,
+    "symbol": "?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0068ce80",
