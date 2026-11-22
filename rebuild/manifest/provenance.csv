@@ -689,6 +689,7 @@ alphashp,0041f060,?Load@AlphaShapeClass@@UAGJPAUIStream@@@Z,94,a,mischa85,edit,0
 alphashp,0041f0c0,?Save@AlphaShapeClass@@UAGJPAUIStream@@H@Z,33,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used,
 alphashp,0041f0f0,?Detach@AlphaShapeClass@@UAEXPBVAbstractClass@@_N@Z,18,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used,
 alphashp,0041f110,?Update_All@AlphaShapeClass@@SIXXZ,170,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used,
+alphashp,0041f1c0,?Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z,1048,a,"ra2-decomp's matched Yuri's Revenge twin (src/alphashp.cpp AlphaShapeClass::Draw_In_Area, GAMEMD 0x420F40, at 1e9ffea), its loop whole with this tree's ShapeSet names; mischa85's mask table kept",yes,20,"lane O39: no row before (main best 4x); the twin's loop (offset and origin points, pixel declared once, the shape pointer advanced in place) in place of mischa85's, exact once abuffer.h is included unguarded (the parked draft had it under the guard) and the mask table is learned at 0x79B850. Image-derived bound 0041f1c0-0041f5d7 (1048 B + 8 pad). Calibration: no",
 alphashp,0041f950,?Calculate_Brightness_Table@AlphaShapeClass@@SIXXZ,112,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used,
 alphashp,0041f9c0,??_GAlphaShapeClass@@UAEPAXI@Z,207,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used,
 alphashp,0041fa90,?Clear@?$DynamicVectorClass@PAVAlphaShapeClass@@@@UAEXXZ,42,a,mischa85,edit,0.171,Address-suffixed names 0; calibration not used,
