@@ -5408,55 +5408,51 @@ bool TechnoClass::Can_Attack_Now(void) const
 /// overrides all of that, but nothing at all may deploy against a tunnel mouth.
 /// </summary>
 /// <returns>bool; Can the object deploy now?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (006cd340 has no row); 684 bytes differ against main's function-map extent
 bool TechnoClass::Can_Deploy_Now(void) const
 {
-	CellClass const * cell = &Map[Get_Cell()];
-	if (cell && cell->Is_Near_Tunnel_NW()) return(false);
+	Cell cell = Get_Cell();
+	CellClass * cellptr = &Map[cell];
+	if (cellptr != NULL && cellptr->Is_Near_Tunnel_NW()) return(false);
+
 	switch (Fetch_RTTI()) {
-		case RTTI_UNIT:
-		{
-			UnitClass const * unit = (UnitClass const *)this;
-			UnitTypeClass const * type = unit->Class;
-			if (IsUnderEMP() || unit->CurrentTube >= TUBE_FIRST) return(false);
-			if (!type->DeploysInto && !type->Max_Passengers() && !type->IsSimpleDeployer) return(false);
-			if (type->DeploysInto && type->DeploysInto->IsConstructionYard && unit->ParasiteEatingMe) return(false);
-			if (type->Max_Passengers() > 0) {
-				if (IsOnBridge) return(false);
-				Cell center = Get_Cell();
-				CellClass * here = &Map[center];
-				if (here) {
-					CellClass * south = &Map[Adjacent_Cell(center, FACING_S)];
-					CellClass * north = &Map[Adjacent_Cell(center, FACING_N)];
-					CellClass * east = &Map[Adjacent_Cell(center, FACING_E)];
-					CellClass * west = &Map[Adjacent_Cell(center, FACING_W)];
-					if (here->IsUnderBridge || south && south->IsUnderBridge ||
-						west && west->IsUnderBridge || east && east->IsUnderBridge ||
-						north && north->IsUnderBridge) return(false);
-				}
-				if (House->IsHuman && here->Land_Type() == LAND_WATER) return(false);
-				if (Get_Cell_Ptr()->Cell_Building()) return(false);
-			}
-			return(true);
-		}
-
 		case RTTI_BUILDING:
-		return(false);
-
-		case RTTI_INFANTRY:
-		{
-			InfantryClass const * infantry = (InfantryClass const *)this;
-			if (!infantry->Has_Undeploy_Delay() || (!infantry->Is_Deploying() && infantry->Doing != DO_UNDEPLOY)) {
-				return(infantry->Is_Deployer());
+			return(((BuildingClass const *)this)->Class->Can_Always_Undeploy());
+		case RTTI_UNIT: {
+			UnitClass const * unit = (UnitClass const *)this;
+			if (IsUnderEMP() || unit->CurrentTube >= TUBE_FIRST) return(false);
+			if (unit->Class->DeploysInto == NULL && unit->Class->Max_Passengers() == 0 && !unit->Class->IsSimpleDeployer) return(false);
+			if (unit->Class->DeploysInto != NULL && unit->Class->DeploysInto->IsConstructionYard && unit->ParasiteEatingMe != NULL) return(false); // RA2: one test where YR has a parasite and a mind-control test
+			if (unit->Class->Max_Passengers() > 0) {
+				if (IsOnBridge) return(false);
+				Cell here = Get_Cell();
+				CellClass * hereptr = &Map[here];
+				if (hereptr != NULL) {
+					CellClass * south = &Map[Adjacent_Cell(here, FACING_S)];
+					CellClass * north = &Map[Adjacent_Cell(here, FACING_N)];
+					CellClass * east = &Map[Adjacent_Cell(here, FACING_E)];
+					CellClass * west = &Map[Adjacent_Cell(here, FACING_W)];
+					if (hereptr->IsUnderBridge ||
+						south != NULL && south->IsUnderBridge ||
+						west != NULL && west->IsUnderBridge ||
+						east != NULL && east->IsUnderBridge ||
+						north != NULL && north->IsUnderBridge) return(false);
+				}
+				if (House->IsHuman && hereptr->Land_Type() == LAND_WATER) return(false);
+				return(Get_Cell_Ptr()->Cell_Building() == NULL ? true : false); // RA2: no bunker exception (YR adds one); the archive's ? true : false idiom, the image's sete (judgment flag)
 			}
-			return(false);
+			break;
 		}
-
+		case RTTI_INFANTRY: {
+			InfantryClass const * infantry = (InfantryClass const *)this;
+			if (infantry->Has_Undeploy_Delay() && (infantry->Is_Deploying() || infantry->Doing == DO_UNDEPLOY)) return(false);
+			return(infantry->Is_Deployer());
+		}
 		default:
-			return(!IsUnderEMP() && Techno_Type_Class()->Max_Passengers() != 0);
+			if (IsUnderEMP() || Techno_Type_Class()->Max_Passengers() == 0) return(false);
+			break;
 	}
+	return(true);
 }
-#endif
 
 
 /***********************************************************************************************
