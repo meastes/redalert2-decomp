@@ -92797,6 +92797,15 @@
     "main_source": "src/recovered/scenario.cpp"
    },
    {
+    "entry": "0065b780",
+    "body": 171,
+    "padding": 5,
+    "symbol": "??0ScenarioClass@@QAE@ABVNoInitClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0065b830",
     "body": 1087,
     "padding": 1,
@@ -119694,6 +119703,15 @@
     "main_source": "src/recovered/gdlgsupp.cpp"
    },
    {
+    "entry": "004d2080",
+    "body": 449,
+    "padding": 15,
+    "symbol": "?Fill_Color_Combo@@YIXPAUHWND__@@H@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "004d2250",
     "body": 169,
     "padding": 7,
@@ -128595,6 +128613,15 @@
     "main_source": "src/recovered/planmgr.cpp"
    },
    {
+    "entry": "00617340",
+    "body": 818,
+    "padding": 14,
+    "symbol": "?Planning_Left_Press@@YG_NVPoint2D@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00617680",
     "body": 466,
     "padding": 14,
@@ -128926,7 +128953,7 @@
     "entry": "0061a8e0",
     "body": 58,
     "padding": 6,
-    "symbol": "?unknown_rect_contains_0061a8e0@Owner_0061a8e0@seed_0061a8e0@@QAEIPAH@Z",
+    "symbol": "?Is_Point_Within@?$TRect@H@@QBE_NABV?$TPoint2D@H@@@Z",
     "main_symbol": "?unknown_rect_contains_0061a8e0@Owner_0061a8e0@seed_0061a8e0@@QAEIPAH@Z",
     "main_source": "src/recovered/planmgr.cpp"
    },
@@ -129593,7 +129620,8 @@
    "_$S175": "00a76641",
    "_$S181": "00a76640",
    "_$S187": "00a76661",
-   "_$S193": "00a76660"
+   "_$S193": "00a76660",
+   "??_C@_0BN@GEHP@MSG?3PlanningModeInvalidNodeX?$AA@": "007ebeec"
   },
   "partial_ok": true,
   "count_sensitive": {
@@ -139894,6 +139922,15 @@
     "main_source": "src/recovered/wonline.cpp"
    },
    {
+    "entry": "0075be10",
+    "body": 1343,
+    "padding": 1,
+    "symbol": "?Start_Match@@YI_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0075c350",
     "body": 287,
     "padding": 1,
@@ -141364,7 +141401,16 @@
    "?_timer@?1??OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@4@PBD@Z@4V?$BasicTimerClass@VSystemTimerClass@@@@A": "00b2b408",
    "??_C@_0BA@GKEN@R?$CFd?0?$CFd?0?$CFx?0?$CFx?0?$CFx?$AA@": "007fdec4",
    "?ladder_request_keys@?3??OnUserList@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@4@@Z@4PADA": "00b2b420",
-   "?IsColorChangePending@@3HA": "00a72d08"
+   "?IsColorChangePending@@3HA": "00a72d08",
+   "??_C@_07KJDK@?8s_game?$AA@": "008002d0",
+   "??_C@_0BE@CAPC@WOL?3MatchJoinedGame?$AA@": "0080027c",
+   "??_C@_0BG@FFOM@WOL?3MatchCreatingGame?$AA@": "0080030c",
+   "??_C@_0BH@IJPE@WOL?3MatchBadParameters?$AA@": "00800248",
+   "??_C@_0BI@IGMK@WOL?3MatchWaitingForJoin?$AA@": "008002f4",
+   "??_C@_0BK@KKII@WOL?3MatchErrorJoiningGame?$AA@": "00800260",
+   "??_C@_0BL@MMJA@WOL?3MatchErrorCreatingGame?$AA@": "008002d8",
+   "??_C@_0BN@HPDK@WOL?3MatchGameChannelNotFound?$AA@": "00800290",
+   "??_C@_0BO@IDGM@WOL?3MatchAttemptingToFindGame?$AA@": "008002b0"
   },
   "partial_ok": true,
   "parked_rows": [
