@@ -10108,10 +10108,10 @@ HWND __fastcall Custom_Message_Box(unsigned short const *text, unsigned short co
     if (dialog) { // RA2: as above
         SetWindowLongA(dialog, DWL_USER, (LONG)cancelled); // RA2: as above
         HWND label = GetDlgItem(dialog, 0x5b0); // RA2: as above
-        SendMessageA(label, OD_SETTEXTW, 0, (LPARAM)text); // RA2: as above
+		SendMessageA(label, OD_SETTEXTW, 0, (LPARAM)text); // RA2: as above
         if (button) { // RA2: as above
             HWND item = GetDlgItem(dialog, 0x5c0); // RA2: as above
-            SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)button); // RA2: as above
+			SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)button); // RA2: as above
             EnableWindow(item, TRUE); // RA2: as above
             ShowWindow(item, SW_SHOW); // RA2: as above
         }
@@ -10210,7 +10210,7 @@ namespace OwnerDraw { // RA2: as above
 void __fastcall Set_Custom_Message_Box_Text(HWND dialog, wchar_t const * text) // RA2: as above
 {
     HWND item = GetDlgItem(dialog, 0x5B0); // RA2: as above
-    SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)text); // RA2: as above
+	SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)text); // RA2: as above
     UpdateWindow(dialog); // RA2: as above
 }
 
@@ -10473,7 +10473,7 @@ bool __fastcall Prompt_Dialog(unsigned short const *text) // RA2: as above
     HWND dialog = OwnerDraw::Begin_Dialog(0x10d, Choice_Dialog_Proc, 0); // RA2: as above
     if (dialog) { // RA2: as above
         HWND item = GetDlgItem(dialog, 0x5b0); // RA2: as above
-        SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)text); // RA2: as above
+		SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)text); // RA2: as above
         SetWindowLongA(dialog, DWL_USER, (LONG)&result); // RA2: as above
         OwnerDraw::Display_Dialog(dialog); // RA2: as above
         while (result < 0) { // RA2: as above
