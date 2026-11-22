@@ -1700,7 +1700,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						span_count = 1;
 						while (first_col + span_count < ISO_DRAW_WIDTH && _tilemask[cell_offset + first_col + span_count] != 32) {
 							++span_count;
-							}
+						}
 						break;
 					}
 				}
