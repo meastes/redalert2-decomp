@@ -3679,8 +3679,6 @@ Found in the rebuild (lane F14, high): two inline_call rows worked from prepared
   statements inside the paradrop (4 units each) leave the constructor a call from ten on and not at nine: the
   original's paradrop body is 37 to 40 units larger than ours, one size class, not a cast or two.
 
-  and it does not move `Coord(Cell const &, int)` 0x61EA80 in Do_Reinforcements 0x639970.
-
 ## A block two functions share may be another unit's inline; a spelled-out one-liner against a nested one; a named count against two Count() sites (found in the rebuild (lane F18, high))
 
 - Pull the references before fitting a level by measurement. The level lane F13 measured in particle
