@@ -3827,6 +3827,13 @@ Found in the rebuild (lane F20, high):
   callees expanded between them and at the statements after the second, not at the function's total. Opening
   the first statement's inline (`Remove_Target_Anims()` written out as the archive has it) overshoots at once:
   the teardown's cursor constructor and `operator->` expand where the image calls them, so that level is right.
+  Measured afterwards: the pattern is two fewer candidate sites between the destructors and a slightly wordier
+  root. With the second file's name read without its inline accessor at both places (main's direct member read;
+  the member is private here, probed with access opened) one to six pad statements give the image's pair and
+  none does not; the archive's `if (anim != NULL) { delete anim; }` in place of the pads leaves 2 bytes, the X
+  operands of the target sum. One accessor site less (a named reference) is not enough, and passing `target.X`
+  directly together with the member `Target` makes the root less wordy and loses the pair again. A redundant
+  test the archive writes before a `delete` changes no code and still counts in the root's size.
 - A root that refuses small charged members can still show a fully expanded distance later. BulletClass::AI
   0x45F710: from the ballistic branch on the image expands Coord's constructor but calls TPoint3D's inside it
   (+0xCE2), calls `TVelocity3D::operator+=` (0x4642A0), the next `Coord(int, int, int)` whole (0x434820) and
