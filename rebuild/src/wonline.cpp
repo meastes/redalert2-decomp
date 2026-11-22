@@ -7070,40 +7070,40 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 	long result=OwnerDraw::Default_Dialog_Proc(window,message,wparam,lparam);
 	if(result) return result;
 	switch(message) {
-	case WM_DESTROY:
+		case WM_DESTROY:
 		GameActive=true;
 		return 0;
-	case WM_PAINT:
+		case WM_PAINT:
 		Dialog_On_WM_PAINT(window);
 		Slide_Pending_Dialog(window);
 		ValidateRect(window,0);
 		return 0;
-	case WM_DRAWITEM:
+		case WM_DRAWITEM:
 		Dialog_On_WM_DRAWITEM(lparam);
 		return 1;
-	case WM_COMMAND:
+		case WM_COMMAND:
 		switch((int)(wparam&0xffff)) {
 		case 1: {
 			g_NewAllowPage=0;
 			HWND item=GetDlgItem(window,0x5f5);
-			if(item) g_NewAllowPage=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewAllowPage = SendMessageA(item, BM_GETCHECK, 0, 0);
 			g_NewAllowFind=0;
 			item=GetDlgItem(window,0x5f7);
-			if(item) g_NewAllowFind=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewAllowFind = SendMessageA(item, BM_GETCHECK, 0, 0);
 			g_NewLangFilter=0;
 			item=GetDlgItem(window,0x5f6);
-			if(item) g_NewLangFilter=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewLangFilter = SendMessageA(item, BM_GETCHECK, 0, 0);
 			g_NewLobbyMusic=0;
 			item=GetDlgItem(window,0x5f8);
-			if(item) g_NewLobbyMusic=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewLobbyMusic = SendMessageA(item, BM_GETCHECK, 0, 0);
 			item=GetDlgItem(window,0x5f9);
-			if(item) g_NewShowAllChannels=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewShowAllChannels = SendMessageA(item, BM_GETCHECK, 0, 0);
 			g_NewDisplayAsian=0;
 			item=GetDlgItem(window,0x5fa);
-			if(item) g_NewDisplayAsian=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewDisplayAsian = SendMessageA(item, BM_GETCHECK, 0, 0);
 			g_NewDisplayLatin=0;
 			item=GetDlgItem(window,0x5fb);
-			if(item) g_NewDisplayLatin=SendMessageA(item,BM_GETCHECK,0,0);
+					if (item) g_NewDisplayLatin = SendMessageA(item, BM_GETCHECK, 0, 0);
 			operator delete(g_OptionsDialogMemory);
 			g_OptionsDialogMemory=0;
 			WS_Destroy_Dialog(window,1);
@@ -7116,7 +7116,7 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 			return 0;
 		case 0x5f8:
 			if((short)(wparam>>16)==1||(short)(wparam>>16)==0) {
-				bool checked=SendMessageA((HWND)lparam,BM_GETCHECK,0,0)==BST_CHECKED;
+						bool checked = SendMessageA((HWND)lparam, BM_GETCHECK, 0, 0) == BST_CHECKED;
 				if(checked && !Theme.Still_Playing()) Restart_Lobby_Music();
 				else if(checked) { if(Theme.What_Is_Playing()==Theme.From_Name("INTRO")) Restart_Lobby_Music(); }
 				else if (!checked) Theme.Queue_Song(THEME_QUIET);
@@ -7128,23 +7128,23 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 			Darken_Surface(0,true);
 			GameActive=false;
 			SoundControlsClass().Dialog();
-			ShowWindow(window,SW_SHOW);
+					ShowWindow(window, SW_SHOW);
 			OwnerDraw::Set_Paint_Disabled(window,0);
 			return 0;
 		}
 		}
 		break;
-	case OD_SUBCLASSED:
-		if(g_AllowPage) SendDlgItemMessageA(window,0x5f5,BM_SETCHECK,BST_CHECKED,0);
-		if(g_AllowFind) SendDlgItemMessageA(window,0x5f7,BM_SETCHECK,BST_CHECKED,0);
-		if(g_LangFilter) SendDlgItemMessageA(window,0x5f6,BM_SETCHECK,BST_CHECKED,0);
-		if(g_LobbyMusic) SendDlgItemMessageA(window,0x5f8,BM_SETCHECK,BST_CHECKED,0);
-		if(g_ShowAllChannels) SendDlgItemMessageA(window,0x5f9,BM_SETCHECK,BST_CHECKED,0);
-		if(g_DisplayAsian) SendDlgItemMessageA(window,0x5fa,BM_SETCHECK,BST_CHECKED,0);
-		if(g_DisplayLatin) SendDlgItemMessageA(window,0x5fb,BM_SETCHECK,BST_CHECKED,0);
+		case OD_SUBCLASSED:
+			if (g_AllowPage) SendDlgItemMessageA(window, 0x5f5, BM_SETCHECK, BST_CHECKED, 0);
+			if (g_AllowFind) SendDlgItemMessageA(window, 0x5f7, BM_SETCHECK, BST_CHECKED, 0);
+			if (g_LangFilter) SendDlgItemMessageA(window, 0x5f6, BM_SETCHECK, BST_CHECKED, 0);
+			if (g_LobbyMusic) SendDlgItemMessageA(window, 0x5f8, BM_SETCHECK, BST_CHECKED, 0);
+			if (g_ShowAllChannels) SendDlgItemMessageA(window, 0x5f9, BM_SETCHECK, BST_CHECKED, 0);
+			if (g_DisplayAsian) SendDlgItemMessageA(window, 0x5fa, BM_SETCHECK, BST_CHECKED, 0);
+			if (g_DisplayLatin) SendDlgItemMessageA(window, 0x5fb, BM_SETCHECK, BST_CHECKED, 0);
 		break;
 	case 0x4ed:
-		ShowWindow(window,SW_HIDE);
+			ShowWindow(window, SW_HIDE);
 		OwnerDraw::Set_Paint_Disabled(window,1);
 		return 0;
 	}
@@ -7985,7 +7985,7 @@ BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         }
         return 0;
     }
-    case OD_SUBCLASSED: {
+	case OD_SUBCLASSED: {
         SetFocus(GetDlgItem(window,0x540));
         SendDlgItemMessageA(window,0x3ed,0x49c,0,(LPARAM)SurfaceCache.SurfaceCacheClass::GetSurface("wouact.pcx",0));
         SendDlgItemMessageA(window,0x3ed,0x4aa,0,(LPARAM)SurfaceCache.SurfaceCacheClass::GetSurface("wodact.pcx",0));
