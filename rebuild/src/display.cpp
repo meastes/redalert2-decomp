@@ -658,80 +658,54 @@ done: // RA2: as above
  *   06/08/1994 JLB : If position is -1, then follow mouse.                                    *
  *   02/28/1995 JLB : Forces placement cursor to fit on map.                                   *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (004994d0 has no row); main: best 78.48, tried 5 times (register, frame, layout)
 Cell DisplayClass::Set_Cursor_Pos(Cell const & xpos)
 {
-	Cell	prevpos;			// Last position of cursor (for jump-back reasons).
-	Cell	pos = xpos;
+	Cell result;
+	Cell pos = xpos;
 
-	/*
-	**	Follow the mouse position if no cell number is provided.
-	*/
 	if (pos == CELL_NONE) {
-		Point2D tl = TacticalRect.TopLeft;
-		if (TacticalRect.Is_Point_Within(MouseCursor->Get_Mouse_Point())) {
-			Point2D mouse = MouseCursor->Get_Mouse_Point();
-			Cell click = Map.Click_Cell_Calc(mouse);
-			if (click != CELL_NONE) {
-				pos = click;
+		Point2D const & current = MouseCursor->Get_Mouse_Point();
+		Rect bounds = TacticalRect;
+		if (bounds.Is_Point_Within(current)) {
+			result = Map.Click_Cell_Calc(Get_Mouse_Point());
+			if (result != CELL_NONE) {
+				pos = result;
 			}
 		} else {
-			Point2D mouse = MouseCursor->Get_Mouse_Point();
-			mouse -= tl;
-			pos = TacticalMap->Pixel_To_Cell(mouse);
+			pos = TacticalMap->Pixel_To_Cell(Get_Mouse_Point() - bounds.TopLeft);
 		}
-
 	}
 
 	if (CursorSize == NULL) {
-		prevpos = ZoneCell;
+		result = ZoneCell;
 		ZoneCell = pos;
-		return(prevpos);
+		return(result);
 	}
 
-	/*
-	**	Adjusts the position so that the placement cursor is never part way off the
-	**	tactical map.
-	*/
+	Cell cursor;
 	if (!Debug_Map) {
-		pos = TacticalMap->Clamp_Cursor_To_Tactical(pos + ZoneOffset, CursorSize) - ZoneOffset;
+		cursor = TacticalMap->Clamp_Cursor_To_Tactical(pos + ZoneOffset, CursorSize) - ZoneOffset;
+	} else {
+		cursor = pos;
 	}
 
-	/*
-	**	This checks to see if NO animation or drawing is to occur and, if so,
-	**	exits.
-	*/
-	if (pos == ZoneCell) return(pos);
+	if (cursor == ZoneCell) return(cursor);
 
-	prevpos = ZoneCell;
-
-	/*
-	**	If the cursor is visible, then handle the graphic update.
-	**	Otherwise, just update the global position of the cursor.
-	*/
+	result = ZoneCell;
 	if (CursorSize != NULL) {
-
-		/*
-		**	Erase the old cursor (if it exists) AND the cursor is moving.
-		*/
-		if (pos != ZoneCell && ZoneCell != CELL_NONE) {
+		if (cursor != ZoneCell && ZoneCell != CELL_NONE) {
 			Cursor_Mark(ZoneCell+ZoneOffset, false);
 		}
-
-		/*
-		**	Render the cursor (could just be animation).
-		*/
-		if (pos != CELL_NONE) {
-			Cursor_Mark(pos+ZoneOffset, true);
+		if (cursor != CELL_NONE) {
+			Cursor_Mark(cursor + ZoneOffset, true);
 		}
 	}
-	ZoneCell = pos;
+	ZoneCell = cursor;
 	ProximityCheck = Passes_Proximity_Check(PendingObject, PendingHouse, CursorSize, ZoneCell+ZoneOffset);
 	ShroudCheck = Passes_Shroud_Check(PendingObject, PendingHouse, CursorSize, ZoneCell+ZoneOffset);
 
-	return(prevpos);
+	return(result);
 }
-#endif
 
 
 /***********************************************************************************************
