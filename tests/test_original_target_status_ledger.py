@@ -140,3 +140,39 @@ class StructureLinesTests(unittest.TestCase):
     def test_no_structure_rows_without_a_census(self):
         catalog = dict(regions=[region(0x401000, 100, 4)])
         self.assertNotIn('| Structure:', status.render(catalog, TEXT, []))
+
+
+class RebuildCleanLineTests(unittest.TestCase):
+    """The rebuild's 'exact with no judgment call' row beside its headline (user-approved process change,
+    2026-11-22, lane O37), read from the last row of rebuild/manifest/progress.csv."""
+    BASE = dict(time_utc='2026-11-22T20:00Z', units='2', functions_exact='10', bytes_exact='1000', a_functions='8',
+                a_bytes='800', b_functions='1', b_bytes='100', c_functions='1', c_bytes='100', workers_functions='0',
+                workers_bytes='0', source_share_of_text='5.000%', reproduced_text='6.000%', duplicates='0',
+                externs_landed='0', externs_all='0', address_suffixed='0', parked_functions='3', parked_bytes='300',
+                parked_large_functions='0', parked_large_bytes='0', judgment_rows='2', judgment_bytes='200',
+                count_sensitive_rows='1', count_sensitive_bytes='64', function_level_functions='12',
+                function_level_source_share_of_text='5.500%', function_level_reproduced_text='6.500%',
+                tree='rebuild-trial')
+    CLEAN = dict(clean_functions='8', clean_source_share_of_text='4.000%', clean_function_level_functions='9',
+                 clean_function_level_source_share_of_text='4.250%', judgment_any_rows='3', judgment_any_bytes='1234',
+                 header_dependent_rows='1', header_dependent_bytes='34')
+
+    def lines(self, row):
+        import csv, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'rebuild/manifest/progress.csv'
+            path.parent.mkdir(parents=True)
+            with path.open('w', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=list(row)); w.writeheader(); w.writerow(row)
+            return status.rebuild_lines(1000, 100, 50, 5, repository=d)
+
+    def test_clean_row_follows_the_source_headline(self):
+        lines = self.lines(dict(self.BASE, **self.CLEAN))
+        headline = [i for i, l in enumerate(lines) if l.startswith('| C/C++ built from source |')][0]
+        self.assertEqual(lines[headline + 1],
+                         '| C/C++ built from source, exact with no judgment call | | **4.250% function-level** '
+                         '(4.000% whole-unit) of .text; left out: judgment calls 3 rows / 1,234 B (of which '
+                         'header-form dependents 1 / 34 B), count-sensitive 1 rows / 64 B |')
+
+    def test_rows_before_the_clean_columns_render_without_it(self):
+        self.assertFalse([l for l in self.lines(dict(self.BASE)) if 'no judgment call' in l])
