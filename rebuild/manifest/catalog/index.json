@@ -2200,7 +2200,7 @@
       },
       {
         "path": "rebuild/include/techno.h",
-        "sha256": "2bb7c806143ff693b02cbd3609ae8179abeb460d702334cb83592a57d490b608"
+        "sha256": "fc76ee505902e0ec9c6b5a99eb9913436f28c248fdc07669a2f572d7b716bdcd"
       },
       {
         "path": "rebuild/include/techtype.h",
@@ -2340,7 +2340,7 @@
       },
       {
         "path": "rebuild/include/uicmnds.h",
-        "sha256": "570d389a69b8626885419edc955395cc3376eb319ac06cde6164362f7c8a3296"
+        "sha256": "55798fd5d89d1bf51ec96818076b16cddd78303cf970c9dcfaf725f6892ea2ab"
       },
       {
         "path": "rebuild/include/unholyalliance.h",
@@ -3909,7 +3909,7 @@
     ["rebuild-dialog", 13],
     ["rebuild-dib", 4],
     ["rebuild-diskswap", 3],
-    ["rebuild-display", 96],
+    ["rebuild-display", 97],
     ["rebuild-dllver", 1],
     ["rebuild-draw", 4],
     ["rebuild-drive", 77],
@@ -4979,7 +4979,7 @@
     "rebuild-brain": "4ce1782e7d3f83f632bd1f5dfeee6e318e7cf4f185dfd49e8eec815078a504b5",
     "rebuild-buff": "0434ec1361751702332b397c1d14a9f6b497d2cc7c5743f6623bd49639719508",
     "rebuild-buffer": "df377f8392a175ffa7a1164fa166cb3974815004525399688cbd846ea4fe09fe",
-    "rebuild-building": "28b9f4cd1fc54d7e7cc2dbc1d297c579437c5c77de27bca6089b35afb8a25790",
+    "rebuild-building": "3901a53754f78ff9a74a39e196a78f75534de99502828a7a18f2d1a83b0bc99d",
     "rebuild-builtype": "4935d8c0dcbd35ef3ae30c0a22fcfd1ca9b41f1aec65780a7b03dce7363a6486",
     "rebuild-bullet": "b7b2e40e32b893f30e63da15abe19a33417c4bb3a81df18ee1a902fb4ababe9d",
     "rebuild-bullettype": "19529c5aad79d6edcbf4ce03015f427fd34058654fef727bcf9f5a414ffc4ee3",
@@ -5026,7 +5026,7 @@
     "rebuild-dialog": "600e8dea51c3797aa086b781dbc60314254bd7f1a909cc9ba17338e86bb34944",
     "rebuild-dib": "14c8365fd413b27ae38b0061e6469a2053d873326495941f96b316936299d9d9",
     "rebuild-diskswap": "916678dbb7284cbb25f58385f4cee0e2852c2fac8727cdd263b05717e0fbaacf",
-    "rebuild-display": "6aa96a0be817627f707d454b488f16a69d00fa9961c866aebbc5e346ef5beb83",
+    "rebuild-display": "8f5d10765159c7ee328e861aab8710f82caadaff152a707c57822fa97e4ceaf4",
     "rebuild-dllver": "093ce47cea5ac1d8823ca10116ab5b228c640f9fd20acc1ddd9a33303188c9db",
     "rebuild-draw": "88749b800d06ab58db0c7e1b30fc36234c96ef99489ee24cdef3c93053dc055b",
     "rebuild-drive": "e8f5c8b59ca781d48c8614ad96311b019dd8223110376efe54259fa3890c0944",
@@ -5118,13 +5118,13 @@
     "rebuild-lzostraw": "65f573540b348193af72e2c57442d0d0fea569d75e3aaa1d3171351d441a4e67",
     "rebuild-mainloop": "c4fa0e6b0ca2e6d7215b75a5387dc969aae27a06618f2c0bb90a2b633cdd4f93",
     "rebuild-mainopt": "de29a192b9bd956d770ea0016b45357055d9f6ddfd20c7a1a56d068f5d4cd34c",
-    "rebuild-map": "26af04f0ac3dd16249ab0239ab2d5dd4e5ac1cd3b4ce406cd1e4a4367dd1b7a7",
-    "rebuild-mapgen": "9ae27fe04c7b663ea964b9b6bd9b5269d262217445d1051c3825b2b23844249a",
+    "rebuild-map": "48b2eef96d70e40540bc625619cdc0c6679979243b16298232af81657fb4e3ea",
+    "rebuild-mapgen": "43769435d4000c8abe98e06963340bbe94c965a34bb55d93448877b6cd8bdb4a",
     "rebuild-mapsel": "ead56c11db7257648c2c0a14403fab29e4e86c2502b7c8ea4d52d8ec35b7891f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "08900ed7660653eecf1273b0d29b1b4fc5d6246fb715b602c56188b7e03253eb",
     "rebuild-milsectmr": "deab72b0cafbde05be0bbdba8e2961355beb0456076b82a486362f60d0e9b731",
-    "rebuild-missile": "51bceef22d72a88f0704613de2326c54f17c8f7282fbecd7c2df7ba96b9ff87e",
+    "rebuild-missile": "3217cdddd5b80b9c17c38820e02fb9ba20c8a93edcd75393464d8a2e94994015",
     "rebuild-mission": "20116874606b6b4cb9ae860e994d5842b1e1099eca483e2e8b7e1e12b0d66fbf",
     "rebuild-mixfile": "02f6405c10739ae38cb8e9bab3898c53a9dd6be6a24f7fbedc3cba8f08ada05b",
     "rebuild-modemgst": "86b5e7908ddc925725d0074accbc173872aba4439778ac679e1bf5b2b02d6df4",
@@ -5225,7 +5225,7 @@
     "rebuild-shastraw": "60ff6ca54a83fbcaad9078be4ab3dc3cd2c4491d334d361b70ae854cf5c9dccc",
     "rebuild-ship": "c5059be608f5e3c6f84e44b9baaa153bf8ffb88654e0c894287ad4471c96433a",
     "rebuild-side": "3e73ef9d7a4bc68f6cdb364f4976bdf3c1d3b3acbd274d4bf38125332429e903",
-    "rebuild-sidebar": "c5e73da86bc56e04f2eabff6485ceecd30b3fa757bea1ec8229b58ed112fc94d",
+    "rebuild-sidebar": "3386adef2b6bd7e813ba769748ed225fa10abd2fcb5d013f457dba7be166879d",
     "rebuild-skirmish": "e89cf670ecb85a64a7e5954e6778b0ca6ded96714c724748c5f2d17584b91c9a",
     "rebuild-slider": "c18f62ab11fb0a123adf02aee5c02bbb9a337912ad4dfa70d554f80104bb4607",
     "rebuild-smartdeform": "4cfe2d01d7ca0eb759f3346e15c7920ff214f15a1f664eeb8445d811d3240b37",
@@ -5281,7 +5281,7 @@
     "rebuild-txtlabel": "f890ccd2ef194f8f242c33e27cf694ef82fbd55dbb87e4a49faf04e308b2bbb1",
     "rebuild-txtlabel2": "db4191cc81989651df80b79e0d54f4419cba3be005a968b80fe1aa6214b99caa",
     "rebuild-uicmnds": "0def58e1f20eebf528f814de0dbef0ea6e0859bef54fb37eaac9ea2ebde30673",
-    "rebuild-unit": "9fa115b7ff7366d62e890e0ffde70846bc4d8856cb1e11255fff90337f8823ab",
+    "rebuild-unit": "b4641379679b7676bda0f46e5f1505fe7ce5687a307fc53a5a0388207050ca4c",
     "rebuild-unittype": "8297f5af91b69dd21f8f139ec9b5fd22fa2c6471a4b540d4374e06a8e7325d06",
     "rebuild-unvqtblc": "8c3b853dc5b5399fb56ca2678005f9b12c68bae980f0cfa66db571040ee50e61",
     "rebuild-utracker": "2b29d211f2cd41eeacd0aff43fd9957a9b04c2055fba6f2c66106e1d23f78767",
