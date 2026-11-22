@@ -135,7 +135,7 @@ int __fastcall AudioFormatReadWaveFile(FileClass * file, AudioFormat * format, i
 
 			while (file->Read(&chunk, sizeof(chunk)) == sizeof(chunk)) {
 				switch (chunk.type) {
-				case mmioFOURCC('f', 'm', 't', ' '):
+					case mmioFOURCC('f', 'm', 't', ' '):
 					if (chunk.length < 0x12) {
 						wformat = (WAVEFORMATEX *)malloc(0x12);
 						memset(wformat, 0, 0x12);
@@ -146,10 +146,10 @@ int __fastcall AudioFormatReadWaveFile(FileClass * file, AudioFormat * format, i
 					file->Read(wformat, chunk.length);
 					wformat->cbSize = (unsigned short)chunk.length;
 					continue;
-				case mmioFOURCC('d', 'a', 't', 'a'):
+					case mmioFOURCC('d', 'a', 't', 'a'):
 					break;
 				default:
-					file->Seek(chunk.length, SEEK_CUR);
+						file->Seek(chunk.length, SEEK_CUR);
 					continue;
 				}
 
