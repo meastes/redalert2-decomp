@@ -3849,6 +3849,54 @@ Found in the rebuild (lane F20, high):
   measure is each expanded Refresh_Buddy_Status copy on its own (N_i at the timer case and at the refresh
   button).
 
+## Two sites that answer a root spend in the wrong order; a spent root that still expands a distance; bind a parked draft's template copies first (found in the rebuild (lane F23, high))
+
+- When two sites of the same nested callee differ from the image, probe the root before choosing forms, and read
+  the order in which they flip. wdtsel Do_Target_Anim 0x72E780: the image expands `~CDFileClass` inside the first
+  `CCFileClass file` destructor (+0x285) and calls it (0x51AD10) at the second (+0x38F); ours calls it at both.
+  Out-of-line call statements at the top (8 units of root budget each): one, two: no change; four: the second
+  site expands and the first stays a call; eight: both expand. The later site has fewer candidate sites after
+  it, so it gets the larger share and flips first: no root spend gives "first expanded, second called". That
+  pattern needs more charge between the two sites or more candidate sites after the second, so look at the
+  callees expanded between them and at the statements after the second, not at the function's total. Opening
+  the first statement's inline (`Remove_Target_Anims()` written out as the archive has it) overshoots at once:
+  the teardown's cursor constructor and `operator->` expand where the image calls them, so that level is right.
+  Measured afterwards: the pattern is two fewer candidate sites between the destructors and a slightly wordier
+  root. With the second file's name read without its inline accessor at both places (main's direct member read;
+  the member is private here, probed with access opened) one to six pad statements give the image's pair and
+  none does not; the archive's `if (anim != NULL) { delete anim; }` in place of the pads leaves 2 bytes, the X
+  operands of the target sum. One accessor site less (a named reference) is not enough, and passing `target.X`
+  directly together with the member `Target` makes the root less wordy and loses the pair again. A redundant
+  test the archive writes before a `delete` changes no code and still counts in the root's size.
+- A root that refuses small charged members can still show a fully expanded distance later. BulletClass::AI
+  0x45F710: from the ballistic branch on the image expands Coord's constructor but calls TPoint3D's inside it
+  (+0xCE2), calls `TVelocity3D::operator+=` (0x4642A0), the next `Coord(int, int, int)` whole (0x434820) and
+  Vector3's constructor and `operator*=`; the two distances after that (+0x1212, +0x163A) are expanded
+  completely, differences stored member by member with no `operator-` or constructor call. By the decision rule
+  a spent root refuses `operator-` inside `Distance_To`, so those two are not the archive's `Distance_To`
+  chain: they are written out in the body or go through a helper whose pieces are all free (HouseClass::
+  Where_To_Place_Building's cloak-generator distance has the same shape). Size such a site by what the root
+  refused just before it before restoring the archive's accessor there.
+- The archive's accessor level at an early site can be right and still score worse until the spend before it
+  is right. The same function's rate-of-turn test with `Center_Coord().Distance_To(target_coord)` (archive
+  bullet.cpp:457) turns the site from all-expanded into Length called and the constructor expanded; the image
+  has the constructor called and Length expanded, which the same text gives once nine `TPoint3D<int>(0, 0, 0);`
+  pads stand at the top (one, two, four and six: no change). So the text before the test is seven to nine
+  constructor expansions cheaper than the image's; the accessor goes back in together with whatever supplies
+  that, not alone.
+- Before reading a parked draft's byte count, bind the template copies only it calls. With its guard open the
+  unit's object emits them; where a copy is byte-identical to the bound row at the address the image calls
+  (wdtsel: `VectorClass<MSAnim *>(int, T const *)` 0x730470 and `VectorCursor<MSSfxEntry *>(V &, int)` 0x730340,
+  both rows on main, the first under a seed name), the name goes to symbols.csv with that evidence and the
+  draft's remaining difference is code alone (six hunks became three).
+- HouseClass::Where_To_Place_Building 0x4F03C0: with main's body in the tree's names the frame size and every
+  call agree and the miss is one place in a tie: the sixteen Cell temporaries of the two static tables and the
+  `base_cell + offset + scan_offsets[facing]` temporary take the same slots in another order, most of them one
+  place off (image 0x80, 0x5C, 0xB4, 0xB0, 0x7C ..; ours 0x80, 0x58, 0xB4, 0xB0, 0x5C ..). Copy-initialised
+  Cells and Coords change the frame size and score worse. A shifted tie order with the same slot set points at
+  one temporary's reference count or creation place (the Scout680 rule), which a /FAs variable map shows
+  directly; spellings of the statements do not reach it.
+
 ## A 16-bit global is loaded as a dword only where the compiler knows its place: extern scalars stay 16-bit, extern array elements widen (found in the rebuild (lane F25, high))
 
 Found in the rebuild (lane F25, high):
