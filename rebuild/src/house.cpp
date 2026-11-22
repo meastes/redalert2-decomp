@@ -5289,7 +5289,7 @@ void HouseClass::Tracking_Add(TechnoClass const * techno)
 	((TechnoClass *)techno)->CountedAsOwned = true; // RA2: RA2's form
 	if (!techno->Techno_Type_Class()->IsInsignificant) { // RA2: as above
 		switch (techno->Fetch_RTTI()) {
-		case RTTI_BUILDING: { // RA2: as above
+			case RTTI_BUILDING: { // RA2: as above
 			if (techno->Considered_Vehicle()) {
 				CurUnits++;
 			} else {
@@ -5300,21 +5300,21 @@ void HouseClass::Tracking_Add(TechnoClass const * techno)
 			BuildingTotals.Increment_Unit_Total(index); // RA2: as above
 			break;
 		}
-		case RTTI_AIRCRAFT: { // RA2: as above
+			case RTTI_AIRCRAFT: { // RA2: as above
 			CurAircraft++;
 			int index = techno->Techno_Type_Class()->Fetch_Heap_ID(); // RA2: as above
 			AQuantity.Increment(index); // RA2: as above
 			AircraftTotals.Increment_Unit_Total(index); // RA2: as above
 			break;
 		}
-		case RTTI_INFANTRY: { // RA2: as above
+			case RTTI_INFANTRY: { // RA2: as above
 			int index = techno->Techno_Type_Class()->Fetch_Heap_ID(); // RA2: as above
 			CurInfantry++;
 			IQuantity.Increment(index); // RA2: as above
 			InfantryTotals.Increment_Unit_Total(index); // RA2: as above
 			break;
 		}
-		case RTTI_UNIT: { // RA2: as above
+			case RTTI_UNIT: { // RA2: as above
 			CurUnits++;
 			int index = techno->Techno_Type_Class()->Fetch_Heap_ID(); // RA2: as above
 			UQuantity.Increment(index); // RA2: as above
@@ -9845,7 +9845,7 @@ bool HouseClass::Is_Build_Limited(TechnoTypeClass const * type) const
 		queued = factory->Total(type); // RA2: as above
 	}
 	switch (type->Fetch_RTTI()) { // RA2: as above
-	case RTTI_UNITTYPE: // RA2: as above
+		case RTTI_UNITTYPE: // RA2: as above
 		if (type->BuildLimit <= 0) { // RA2: as above
 			if (queued + PUQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) { // RA2: as above
 				return true; // RA2: as above
@@ -9857,7 +9857,7 @@ bool HouseClass::Is_Build_Limited(TechnoTypeClass const * type) const
 			}
 		}
 		break; // RA2: as above
-	case RTTI_INFANTRYTYPE: { // RA2: as above
+		case RTTI_INFANTRYTYPE: { // RA2: as above
 		if (type->BuildLimit <= 0) { // RA2: as above
 			if (queued + PIQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) { // RA2: as above
 				return true; // RA2: as above
@@ -9879,7 +9879,7 @@ bool HouseClass::Is_Build_Limited(TechnoTypeClass const * type) const
 		}
 		break; // RA2: as above
 	}
-	case RTTI_BUILDINGTYPE: // RA2: as above
+		case RTTI_BUILDINGTYPE: // RA2: as above
 		if (type->BuildLimit <= 0) { // RA2: as above
 			if (queued + PBQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) { // RA2: as above
 				return true; // RA2: as above
@@ -9891,7 +9891,7 @@ bool HouseClass::Is_Build_Limited(TechnoTypeClass const * type) const
 			}
 		}
 		break; // RA2: as above
-	case RTTI_AIRCRAFTTYPE: // RA2: as above
+		case RTTI_AIRCRAFTTYPE: // RA2: as above
 		if (((AircraftTypeClass *)type)->IsAirportBound) { // RA2: as above
 			int owned = 0; // RA2: as above
 			int queued_aircraft = 0; // RA2: as above
