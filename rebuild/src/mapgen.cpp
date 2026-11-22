@@ -1080,7 +1080,7 @@ void MapRegionClass::Increase_Height(char cell_height)
 /// neighbor instead. A region marked unsplittable is left well alone.
 /// </summary>
 /// <returns>bool; Was the region split?</returns>
-#ifdef RA2_NON_MATCHING // not exact: against the image bound (4,012 B) 2,544 bytes differ (was 3,204), 1,290 instructions to 1,250, instruction match 70.55 (88.11 with stack offsets ignored); lane O24: height change through Increase_Height and the dry-map height filter (main); left: frame 0x98 to 0xA0, the original keeps operator+ (adjacent-region loop), Get_Region and ~MapRegionClass out of line; main: best 70.68, tried 7 times (bound, frame, order, inlining)
+#ifdef RA2_NON_MATCHING // not exact: against the image bound (4,012 B) 1,701 bytes differ (was 3,204), 1,272 instructions to 1,250, instruction match 81.21 (93.42 with stack offsets ignored), frame 0xA0 as the original; lane O24: height change through Increase_Height, the dry-map height filter (main) and From_ID (TibSun); left: the original keeps operator+ in the adjacent-region loop and Get_Region in the inlined Increase_Height out of line; main: best 70.68, tried 7 times (bound, frame, order, inlining)
 bool MapRegionClass::Split_Region(void)
 {
 	int i, j;
@@ -1229,13 +1229,7 @@ bool MapRegionClass::Split_Region(void)
 
 		for (j = 0; j < MapRegionClass::TotalCount; j++) {
 			if (adjacent[j]) {
-				MapRegionClass * other = NULL;
-				for (int k = 0; k < MapRegionClass::MapRegions.Count(); k++) {
-					if (MapRegionClass::MapRegions[k]->ID == j) {
-						other = MapRegionClass::MapRegions[k];
-						break;
-					}
-				}
+				MapRegionClass * other = From_ID(j);
 
 				if (!other->Discardable) {
 					if (other->CellCount > max_count && !other->ContainsWater) {
