@@ -3849,6 +3849,34 @@ Found in the rebuild (lane F20, high):
   measure is each expanded Refresh_Buddy_Status copy on its own (N_i at the timer case and at the refresh
   button).
 
+## A twin text newer than the dossier is the first thing to try; missing nested calls are the root's other inline sites (found in the rebuild (lane F24, high))
+
+Found in the rebuild (lane F24, high):
+
+- Before working a parked row from its dossier, look at the reference checkouts' history for the function
+  (`git log -L<start>,<end>:src/<unit>.cpp` in private/reference/ra2-decomp, or its "Record the Nth set" commits):
+  ra2-decomp lands matched Yuri's Revenge twins daily, and a dossier or twin table written before such a commit
+  still ranks hand-made leads. map MapClass::Reset_Subzone 0x563D80 (1,287 bytes) and techno
+  TechnoClass::Draw_Link_Line 0x6D0990 (1,059 bytes) were exact on the first compile of twin texts two days old.
+- Reset_Subzone shows what "the image calls a nested constructor, an operator= and a Clear that ours expands"
+  means when the statement itself is right. `track->Add(SubzoneTrackingStruct())` is the same in the archive's
+  text and in the twin's; under the archive's text VC6 expands the struct's constructor down to
+  VectorClass's, the struct's operator= and the temporary's Clear, and under the twin's it keeps
+  DynamicVectorClass<SubzoneConnectionStruct>(unsigned, T const *), SubzoneTrackingStruct::operator= and
+  VectorClass::Clear as calls, as the image does. The twin differs only elsewhere in the root: `set->Clear()` for
+  the open-coded bucket loop, `Rect bounds(0, 0, w, w)`, `Cell(X, Y)` at two uses, `Cell_Region(Cell(X, Y))`, a
+  bucket reference, `SubzoneConnectionStruct conn(id)`. A lead that says "write the assignment through the outer
+  type" is then the wrong edit: count the root's accessor and constructor sites against the twin first.
+- A row on the variation list can still have an ordinary route once its twin is matched: map MapClass::Zone_Span
+  0x54F250 (1,386 bytes; main reached it only through a threaded Add specialisation with a dummy flag) is exact with
+  the twin's text, which fills one `ObjectType connection` local by hand and calls the two-argument
+  `Add_Object(bucket_index, object)`. Check the twin's history before treating a variation row as closed.
+- Vector3::Cross_Product's two forms differ in budget, not only in code: in techno Railgun_Beam_Damage 0x6D6ED0 the
+  three-argument form (`Vector3 cross; Vector3::Cross_Product(off, delta, &cross);`) gives the image's
+  floating-point order where the by-value form leaves 19 bytes, and it also frees enough of the root's budget that
+  the local vector's destructor at the return is expanded where the image calls it (0x40CCB0). Two things were
+  being traded against each other in one statement; the row needs the three-argument form plus the charged sites
+  the original has elsewhere.
 ## Two sites that answer a root spend in the wrong order; a spent root that still expands a distance; bind a parked draft's template copies first (found in the rebuild (lane F23, high))
 
 - When two sites of the same nested callee differ from the image, probe the root before choosing forms, and read

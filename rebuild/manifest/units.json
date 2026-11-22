@@ -83178,6 +83178,15 @@
     "main_source": "src/recovered/techno.cpp"
    },
    {
+    "entry": "006d0990",
+    "body": 1059,
+    "padding": 13,
+    "symbol": "?Draw_Link_Line@TechnoClass@@QBEXVCoord@@0VRGBClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006d0dc0",
     "body": 1508,
     "padding": 12,
@@ -84523,7 +84532,10 @@
    "?Draw_Pre_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z": "006c3b30",
    "?CreateGap@TechnoClass@@UAEXXZ": "006c83f0",
    "?DestroyGap@TechnoClass@@UAEXXZ": "006c86f0",
-   "_$S301": "00ac0128"
+   "_$S301": "00ac0128",
+   "__real@8@3ffb8000000000000000": "007acff0",
+   "__real@8@40038000000000000000": "007acff8",
+   "__real@8@40088000000000000000": "007acfe8"
   },
   "partial_ok": true
  },
@@ -96999,6 +97011,15 @@
     "main_source": "src/recovered/display.cpp"
    },
    {
+    "entry": "004994d0",
+    "body": 832,
+    "padding": 0,
+    "symbol": "?Set_Cursor_Pos@DisplayClass@@QAE?AVCell@@ABV2@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00499810",
     "body": 169,
     "padding": 7,
@@ -99792,6 +99813,15 @@
     "symbol": "?Preview_Tile_Color@IsometricTileTypeClass@@QAEGHH_N@Z",
     "main_symbol": "?Preview_Tile_Color@IsometricTileTypeClass@@QBEGHH_N@Z",
     "main_source": "src/recovered/isotype.cpp"
+   },
+   {
+    "entry": "0052e390",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?Preview_Tile@IsometricTileTypeClass@@QAEPAGHH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0052e3d0",
@@ -107374,6 +107404,15 @@
     "symbol": "?Draw_It@WaveClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
     "main_symbol": "?Draw_It@WaveClass@@UAEXABUPoint2D@@ABVRect@@@Z",
     "main_source": "src/recovered/wave.cpp"
+   },
+   {
+    "entry": "007225b0",
+    "body": 1777,
+    "padding": 15,
+    "symbol": "?Draw_Sonic@WaveClass@@QAEXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00723220",
@@ -136118,6 +136157,15 @@
     "main_source": "src/recovered/map.cpp"
    },
    {
+    "entry": "00563d80",
+    "body": 1287,
+    "padding": 9,
+    "symbol": "?Reset_Subzone@MapClass@@QAEXH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00564b20",
     "body": 62,
     "padding": 2,
@@ -145015,6 +145063,15 @@
     "main_source": "src/recovered/vqalib_task.cpp"
    },
    {
+    "entry": "0077c7d0",
+    "body": 167,
+    "padding": 9,
+    "symbol": "?VQA_Reset@@YIXPAU_VQAHandle@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0077c880",
     "body": 22,
     "padding": 10,
@@ -145758,6 +145815,15 @@
     "symbol": "?Remove@SurfaceCacheClass@@QAEXPBD@Z",
     "main_symbol": "?Unload_Image_0068cb30@SurfaceCacheClass@@QAEXPBD@Z",
     "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068cce0",
+    "body": 408,
+    "padding": 8,
+    "symbol": "?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0068ce80",
