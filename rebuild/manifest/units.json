@@ -108797,6 +108797,15 @@
     "main_source": "src/recovered/ipxmgr.cpp"
    },
    {
+    "entry": "00525f60",
+    "body": 2691,
+    "padding": 13,
+    "symbol": "?Service@IPXManagerClass@@UAEHXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005269f0",
     "body": 56,
     "padding": 8,
@@ -109062,7 +109071,22 @@
    "?Lobby_Num_Receive@IPXManagerClass@@UAEHXZ": "00526aa0",
    "?Avg_Response_Time@IPXManagerClass@@UAEIH@Z": "00526c10",
    "?Store_Stats@IPXManagerClass@@UAEXXZ": "00526c90",
-   "?Mono_Debug_Print@IPXManagerClass@@UAEXHH@Z": "005277b0"
+   "?Mono_Debug_Print@IPXManagerClass@@UAEXHH@Z": "005277b0",
+   "??_C@_0BM@FHJ@Reecive?5buffer?5overflow?5?$CFd?6?$AA@": "007de0fc",
+   "??_C@_0BM@KMFP@Receive?5buffer?5overflow?5?$CFd?6?$AA@": "007de118",
+   "??_C@_0CA@FIDK@Multicast?5channel?5has?5gone?5bad?6?$AA@": "007de084",
+   "??_C@_0CE@KCEH@Error?5?9?5Connection?5?$CFd?5has?5gone?5b@": "007de060",
+   "??_C@_0CF@NJLG@Set?5address?5for?5connection?5?$CFd?5to@": "007de25c",
+   "??_C@_0CJ@GHHE@GlobalChannel?5recive?5buffer?5over@": "007de0d0",
+   "??_C@_0CJ@MGKD@RouterChannel?5recive?5buffer?5over@": "007de0a4",
+   "??_C@_0CM@DKLM@Adding?5packet?5from?5?$CFs?5?$DL?5?$CFd?5to?5gl@": "007de2e0",
+   "??_C@_0CM@PDEC@NAT?5Alert?5?9?5port?5number?5fiddling@": "007de2b4",
+   "??_C@_0CP@PONL@Player?5?$CFs?5is?5having?5his?5port?5tra@": "007de284",
+   "??_C@_0DG@GNPP@Adding?5?$DP?$DP?$DP?5packet?5?$CFd?5from?5?$CFs?5?$DL?5?$CF@": "007de1e8",
+   "??_C@_0DG@PFJH@Adding?5ACK?5packet?5?$CFd?5from?5?$CFs?5?$DL?5?$CF@": "007de1b0",
+   "??_C@_0DL@BHNN@Adding?5DATA_ACK?5packet?5?$CFd?5from?5?$CF@": "007de134",
+   "??_C@_0DL@CJLA@Frame?5?$CFd?0?5Router?5apparently?5chan@": "007de220",
+   "??_C@_0DN@NBLK@Adding?5DATA_NOACK?5packet?5?$CFd?5from@": "007de170"
   },
   "partial_ok": true
  },
