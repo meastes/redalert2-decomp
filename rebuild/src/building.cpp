@@ -5088,65 +5088,71 @@ bool BuildingClass::Clear_Weapons_Factory_Bib(void)
  * HISTORY:                                                                                    *
  *   06/25/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 735 bytes differ (Attack transition, depot customers and idle delays restored)
+#ifdef RA2_NON_MATCHING // not exact: 789 bytes differ (ra2-decomp's Yuri's Revenge text less its gattling and bunker parts; every call the image's but TPoint3D<int>::Length, expanded here and called there, which also aligns the frame; 280 against 252 instructions), 2026-11-22 (lane F25)
 int BuildingClass::Do_MISSION_GUARD(void)
 {
 	if (Is_Weapon_Equipped()) {
 		IsReadyToCommence = true;
 		if (!Class->IsEMPulseCannon) {
-			bool may_attack = Class->SuperWeapon == SUPER_NONE;
-			if (!may_attack) {
-				BuildingTypeClass const * aux = SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding;
-				may_attack = aux != NULL && House->ABQuantity.Value(aux->HeapID) == 0;
+			bool idle = false;
+			if (Class->SuperWeapon != -1 && SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding && House->ABQuantity.Value(SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding->HeapID) == 0) {
+				idle = true;
+			} else if (Class->SuperWeapon == -1) {
+				idle = true;
 			}
-			if (may_attack && (!Class->CanBeOccupied || Occupants.Count() > 0) && TarCom != NULL) {
-				Assign_Mission(MISSION_ATTACK);
-				Commence();
-				return(1);
-			}
-		}
-		return(Current_Mission_Control().AA_Delay() + Random_Pick(0, 2));
-	}
-	if (Class->IsHasStupidGuardMode) {
-		return(100);
-	}
-
-	enum { INITIAL_ENTRY, IDLE };
-	switch (Status) {
-		case INITIAL_ENTRY:
-			Begin_Mode(BSTATE_IDLE);
-			Status = IDLE;
-			break;
-
-		case IDLE:
-			if (Class->IsCanUnitRepair || Class->IsCanUnitReload) {
-				// RA2: A customer may be in any radio slot of a service depot.
-				for (int index = 0; index < RadioLinks.Length(); index++) {
-					TechnoClass * customer = Radio_Link(index);
-					if (customer != NULL && customer->Is_Techno() && customer->Get_Mission() == MISSION_ENTER) {
-						Coord distance = Center_Coord() - customer->Center_Coord();
-						if (distance.Length() < CELL_LEPTON / 4 && Transmit_Message(RADIO_NEED_TO_MOVE, customer) == RADIO_ROGER) {
-							Assign_Mission(MISSION_REPAIR);
-							return(1);
-						}
+			if (idle) {
+				if (!Class->CanBeOccupied || GetOccupantCount() > 0) {
+					if (TarCom != NULL) {
+						QueueMission(MISSION_ATTACK, false);
+						Commence();
+						return(1);
 					}
 				}
 			}
-			if (Class->IsWeaponsFactory) {
-				Clear_Weapons_Factory_Bib();
-			}
-			break;
-	}
+		}
+	} else {
+		if (Class->IsHasStupidGuardMode) {
+			return(100);
+		}
 
-	if (Class->IsCanUnitReload && HasAnyLink() && Transmit_Message(RADIO_PREPARED) != RADIO_ROGER
-			&& Transmit_Message(RADIO_NEED_TO_MOVE) == RADIO_ROGER) {
-		Assign_Mission(MISSION_REPAIR);
+		switch (Status) {
+			case 0:
+				Begin_Mode(BSTATE_IDLE);
+				Status = 1;
+				break;
+
+			case 1:
+				if (Class->IsCanUnitRepair || Class->IsCanUnitReload) { // RA2: no bunkers
+					for (int index = 0; index < RadioLinks.Length(); index++) {
+						TechnoClass * contact = Radio_Link(index); // RA2: a customer may be in any radio slot of a service depot
+						if (contact != NULL && contact->Is_Techno() && contact->Mission == MISSION_ENTER && Distance_To(contact) < CELL_LEPTON / 4) {
+							if (Transmit_Message(RADIO_NEED_TO_MOVE, contact) == RADIO_ROGER) {
+								QueueMission(MISSION_REPAIR, false);
+								return(1);
+							}
+						}
+					}
+				}
+				if (Class->IsWeaponsFactory) {
+					Clear_Weapons_Factory_Bib();
+				}
+				break;
+
+			default:
+				break;
+		}
+
+		if (Class->IsCanUnitReload && HasAnyLink()) {
+			if (Transmit_Message(RADIO_PREPARED) != RADIO_ROGER && Transmit_Message(RADIO_NEED_TO_MOVE) == RADIO_ROGER) {
+				QueueMission(MISSION_REPAIR, false);
+			}
+		}
+		if (Class->IsCanUnitRepair) {
+			return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2));
+		}
+		return(Current_Mission_Control().Normal_Delay() * 3 + Random_Pick(0, 2));
 	}
-	int delay = Current_Mission_Control().Normal_Delay();
-	if (!Class->IsCanUnitRepair) {
-		delay *= 3;
-	}
-	return(delay + Random_Pick(0, 2));
+	return(Current_Mission_Control().AA_Delay() + Random_Pick(0, 2));
 }
 #endif
 
