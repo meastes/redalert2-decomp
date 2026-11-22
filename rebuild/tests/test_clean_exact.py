@@ -19,15 +19,15 @@ class CleanExactTests(unittest.TestCase):
 
     def test_nothing_flagged_keeps_the_headline(self):
         out = C.clean_exact(self.WHOLE, self.FUNCTION, set(), set(), self.ASM, self.BODY)
-        self.assertEqual(out['whole'], (3, 184, 154))
-        self.assertEqual(out['function'], (5, 244, 214))
+        self.assertEqual(out['whole'], (3, 184, 148))           # source bytes: body only, no padding, no asm
+        self.assertEqual(out['function'], (5, 244, 200))
         self.assertEqual((out['judgment'], out['sensitive']), ((0, 0), (0, 0)))
 
     def test_judgment_and_count_sensitive_rows_are_left_out_of_both_levels(self):
         out = C.clean_exact(self.WHOLE, self.FUNCTION, {'00401000', '00403000', '00999000'}, {'00404000'},
                             self.ASM, self.BODY)
-        self.assertEqual(out['whole'], (2, 80, 50))            # b and e; e's asm body leaves the source bytes
-        self.assertEqual(out['function'], (2, 80, 50))
+        self.assertEqual(out['whole'], (2, 80, 48))            # b and e; source bytes are b's body (e is asm)
+        self.assertEqual(out['function'], (2, 80, 48))
         self.assertEqual(out['judgment'], (2, 116))            # body bytes; the unknown entry counts nothing
         self.assertEqual(out['sensitive'], (1, 36))
 

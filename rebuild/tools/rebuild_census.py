@@ -195,10 +195,14 @@ def function_level(regions):
     function-level: each function checked on its own, as ra2-decomp reports: the catalog's rows, plus every
     row of a unit in units.json that the unit's current check finds exact (held units included), every
     count-sensitive row (exact in its probed window) and every row tailmap records as exact_when_open
-    (exact with its guard open; manifest/tail_buckets.csv). Rows count once; bytes are body plus padding.
-    Returns dict(whole=(rows, bytes), function=(rows, bytes), parts={part: (rows, bytes)})."""
+    (exact with its guard open; manifest/tail_buckets.csv). Rows count once; bytes are body plus padding, and
+    the body bytes alone are returned beside them (lane O41, 2026-11-22: C/C++ is counted in body bytes with
+    padding on its own line, as on main).
+    Returns dict(whole=(rows, bytes), function=(rows, bytes), parts={part: (rows, bytes)}, whole_body=body
+    bytes, function_body=body bytes, whole_entries={entry: bytes}, function_entries={entry: bytes})."""
     import csv
     whole = {'%08x' % r['entry']: r['full_extent_bytes'] for r in regions}
+    body = {'%08x' % r['entry']: r['body_bytes'] for r in regions}
     units = R.load_json(R.UNITS, {})
     extent = {}
     checked, sensitive = set(), set()
@@ -207,6 +211,7 @@ def function_level(regions):
         status = {r['entry']: r['status'] for r in last['results']} if last else {}
         for r in info['rows']:
             extent[r['entry']] = r['body'] + (r.get('padding') or 0)
+            body.setdefault(r['entry'], r['body'])
             if status.get(r['entry']) == 'exact':
                 checked.add(r['entry'])
         sensitive |= set(info.get('count_sensitive') or {})
@@ -223,6 +228,7 @@ def function_level(regions):
     entries = dict(whole)
     entries.update((e, extent[e]) for e in seen - set(whole))
     return dict(whole=(len(whole), sum(whole.values())), function=(len(seen), function_bytes), parts=parts,
+                whole_body=sum(body[e] for e in whole), function_body=sum(body[e] for e in seen),
                 whole_entries=whole, function_entries=entries)
 
 
@@ -317,13 +323,15 @@ def clean_exact(whole, function, judgment, sensitive, asm_body, body):
     count-sensitive entries (exact only in a probed declaration-count window); ASM_BODY: {entry: body} of the
     evidenced inline-asm rows (left out of the source share, as in source_share_of_text); BODY: {entry: body}.
     Returns dict(whole=(rows, bytes, source bytes), function=(rows, bytes, source bytes),
-    judgment=(rows, body bytes), sensitive=(rows, body bytes)), the last two over the function-level set."""
+    judgment=(rows, body bytes), sensitive=(rows, body bytes)), the last two over the function-level set.
+    Source bytes are C/C++ body bytes (lane O41, 2026-11-22): the kept rows' body bytes without padding and
+    without evidenced inline asm, the measure of main's "Matched C/C++ body bytes"; bytes stay body plus padding."""
     flagged = set(judgment) | set(sensitive)
     out = {}
     for name, level in (('whole', whole), ('function', function)):
         kept = set(level) - flagged
         size = sum(level[e] for e in kept)
-        out[name] = (len(kept), size, size - sum(asm_body.get(e, 0) for e in kept))
+        out[name] = (len(kept), size, sum(body.get(e, 0) - asm_body.get(e, 0) for e in kept))
     j = set(function) & set(judgment)
     s = (set(function) & set(sensitive)) - j
     out['judgment'] = (len(j), sum(body.get(e, 0) for e in j))
@@ -576,6 +584,7 @@ def main(quiet=False):
     measures['header_form_parked_rows'], measures['header_form_parked_bytes'] = header_form_parked()
     level = function_level(cat['regions'])
     measures['function_level_rows'], measures['function_level_bytes'] = level['function']
+    measures['whole_body_bytes'], measures['function_level_body_bytes'] = level['whole_body'], level['function_body']
     clean = clean_measures(cat['regions'], level)
     measures['clean_whole_rows'], measures['clean_whole_bytes'], measures['clean_whole_source_bytes'] = clean['whole']
     measures['clean_function_rows'], measures['clean_function_bytes'], measures['clean_function_source_bytes'] = \
@@ -640,12 +649,15 @@ def main(quiet=False):
           '%d bytes; function-level (each function checked on its own, as ra2-decomp reports) %d rows, %d bytes (%s)' % (
               level['whole'] + level['function'] + ('; '.join('+%d rows %d B %s' % (n, b, k)
                                                               for k, (n, b) in level['parts'].items()),)))
-    print('Exact with no judgment call (reported, not gated; user 2026-11-22): whole-unit %d rows, %d bytes; '
-          'function-level %d rows, %d bytes; left out of the function-level set: judgment calls %d rows, %d body '
+    print('C/C++ body bytes of those (no padding; evidenced inline asm included, main\'s measure leaves it out): '
+          'whole-unit %d, function-level %d' % (level['whole_body'], level['function_body']))
+    print('Exact with no judgment call (reported, not gated; user 2026-11-22): whole-unit %d rows, %d bytes (C/C++ '
+          'body %d); function-level %d rows, %d bytes (C/C++ body %d); left out of the function-level set: judgment calls %d rows, %d body '
           'bytes (provenance judgment notes, with %d rows %d B listed as dependents of a flagged header form), '
           'count-sensitive %d rows, %d body bytes' % (
-              measures['clean_whole_rows'], measures['clean_whole_bytes'], measures['clean_function_rows'],
-              measures['clean_function_bytes'], measures['judgment_any_rows'], measures['judgment_any_bytes'],
+              measures['clean_whole_rows'], measures['clean_whole_bytes'], measures['clean_whole_source_bytes'],
+              measures['clean_function_rows'], measures['clean_function_bytes'], measures['clean_function_source_bytes'],
+              measures['judgment_any_rows'], measures['judgment_any_bytes'],
               measures['header_dependent_rows'], measures['header_dependent_bytes'],
               measures['clean_sensitive_rows'], measures['clean_sensitive_bytes']))
     print('Unplaced unreferenced objects (data_bound_by: unplaced-unreferenced; earn nothing): %d symbols, %d bytes' % (
