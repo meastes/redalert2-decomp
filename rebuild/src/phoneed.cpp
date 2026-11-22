@@ -704,7 +704,7 @@ void PhoneEntryEdit::Save(void)
 
 	handle = GetDlgItem(_Dialog, IDC_PHONE_CUSTOM);
 	if (handle) {
-		custom = Button_GetCheck(handle) == 1;
+		custom = Button_GetCheck(handle) == BST_CHECKED;
 	} else {
 		custom = false;
 	}
