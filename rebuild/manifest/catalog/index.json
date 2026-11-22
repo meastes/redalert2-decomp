@@ -1632,7 +1632,7 @@
       },
       {
         "path": "rebuild/include/ownrdraw.h",
-        "sha256": "033f18d1d540f0ba1c285171247b8a1971b37638b9be0907db8cf35806d340fd"
+        "sha256": "e874e83366bf3db569a65917ee082cfbc216e0bdaebc745c03f5c949bca9cb96"
       },
       {
         "path": "rebuild/include/ownrpaint.h",
@@ -3921,7 +3921,7 @@
     ["rebuild-ebolt", 39],
     ["rebuild-edit", 10],
     ["rebuild-effects", 20],
-    ["rebuild-egos", 21],
+    ["rebuild-egos", 20],
     ["rebuild-emember", 15],
     ["rebuild-empulse", 42],
     ["rebuild-enviro", 21],
@@ -5040,7 +5040,7 @@
     "rebuild-ebolt": "fa99a24d2bf6475a9e4ba762a445eb278b913965898151f65c9562f92c4d198f",
     "rebuild-edit": "f883e1dba56298aa7f1ba44f23bb91fa233658f7fd940d0585f700ef9e365c41",
     "rebuild-effects": "57fa24ed8839fba2559905d2aeebb36ddd9db90f9767ae37d2513b12953656ab",
-    "rebuild-egos": "c89d6d3acfc32597cc5b42d4e624c2c710ee55b89536357c9fea3e554737366f",
+    "rebuild-egos": "c09104445c4c814bc82cb374623f1a1427869a189df53e1d586d078c9931d34f",
     "rebuild-emember": "6dfb49f771349791ace4c1d46e05ddb4b2b05f8cf15ad2bfdd1d847d34890bc8",
     "rebuild-empulse": "997d0c66aedc75dcce4be253047f03034ded3e6459911fbcd122bb823d61d153",
     "rebuild-enviro": "c6bae9948c7907f24b03eb81da1c542283065393460cc56ef11aa6d7c4694db4",
@@ -5172,7 +5172,7 @@
     "rebuild-overtype": "61d3d4e690d8005fc84e701f03c6aaf4d5d300ae1c2809ea9164219527cfe1a1",
     "rebuild-ovrlight": "cf6bc4a8e46c8356240095fa3233ca4a6ac7bca4a030405d0adf90924522e05d",
     "rebuild-ownertalk": "bd7b249813a73aecfada59f646f97926c057c50cd228fb006cf37a3700d38670",
-    "rebuild-ownrdraw": "139dca405f67f60c923e66b30c0c9656ca3d5dac3b6f489b80382b5898accac3",
+    "rebuild-ownrdraw": "fc3e490cefacc40354c13c9bc287e2b41276530a5f41527d9d8472b83d4abacc",
     "rebuild-packet": "f3317c513a29308a53943ff9df787b15971697e88b58a7fdae965f88dbcd591a",
     "rebuild-palette": "df74fd0faacf0d40ccd36dba26284afd761e5cdb905e6ca0c4fe732410c80a0f",
     "rebuild-parasite": "6da50e01d54567202c4ba0a849b7808a6d60fc09ee9382736516d6443a488972",
