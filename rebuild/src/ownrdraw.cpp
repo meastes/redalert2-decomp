@@ -4914,7 +4914,7 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
     if (Combo_Owner) { // RA2: as above
         Control_Table.getPointer((unsigned int const &)Combo_Owner, &master); // RA2: as above
     }
-    if (message != 0x146 && message != 0x154 && message != WM_VSCROLL) { // RA2: as above
+	if (message != 0x146 && message != 0x154 && message != WM_VSCROLL) { // RA2: as above
         int item_count = SendMessageA(Combo_Owner, 0x146, 0, 0); // RA2: as above
         int item_height = SendMessageA(Combo_Owner, 0x154, 0, 0); // RA2: as above
         if (item_height <= 1) {
@@ -5934,7 +5934,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			SetFocus((HWND)wparam);
 		}
         if (data && !data->Reserved_38) { IME_Cancel_Composition(); data->Reserved_38 = 1; } // RA2: as above
-    } else if (message == WM_KILLFOCUS) { // RA2: as above
+	} else if (message == WM_KILLFOCUS) { // RA2: as above
         data->Reserved_38 = 0; // RA2: as above
 	} else if (message == WM_SHOWWINDOW) { // RA2: as above
 		if (wparam == 0 && data) { // RA2: as above
@@ -6010,7 +6010,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
             }
         }
     }
-    if (message == WM_MOUSEMOVE) { // RA2: as above
+	if (message == WM_MOUSEMOVE) { // RA2: as above
         HWND parent = GetParent(window);
         HWND status = GetDlgItem(parent, 0x695); // RA2: as above
         if (status) { // RA2: as above
@@ -6260,7 +6260,7 @@ cleanup:
         }
     }
     if (show_tooltip) Show_Tooltip(true); // RA2: as above
-    if (message == WM_INITDIALOG) { // RA2: as above
+	if (message == WM_INITDIALOG) { // RA2: as above
         result = 0;
     }
     return result; // RA2: as above
@@ -6879,7 +6879,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         SetFocus(MainWindow);
     }
     LONG style=GetWindowLongA(window,-16); // RA2: as above
-    if((message==WM_KEYUP || message==WM_KEYDOWN) && wparam==9)return 0; // RA2: as above
+	if ((message == WM_KEYUP || message == WM_KEYDOWN) && wparam == 9) return 0; // RA2: as above
     if(message==0x497) { // RA2: as above
         RECT winrect,client,parentrect; // RA2: as above
         GetWindowRect(window,&winrect); // RA2: as above
@@ -6897,7 +6897,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         }
         return 0; // RA2: as above
     }
-    if(message==WM_SETFOCUS) { // RA2: as above
+	if (message == WM_SETFOCUS) { // RA2: as above
         SendMessageA(window,0xb1,(WPARAM)-1,-1); // RA2: as above
         if(!data->IsEditFocus)PostMessageA(window,0x4b0,0,0); // RA2: as above
         goto invalidate; // RA2: as above
@@ -6920,7 +6920,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         if(data->Text)WideCharToMultiByte(0,0,data->Text,-1,narrow,0x800,0,0); // RA2: as above
         return CallWindowProcA(previous,window,0xc,0,(LPARAM)narrow); // RA2: as above
     }
-    if(message==WM_CHAR) { // RA2: as above
+	if (message == WM_CHAR) { // RA2: as above
         if(wparam==0xd) { // RA2: as above
             if(style&4) { // RA2: as above
                 unsigned int length=CallWindowProcA(previous,window,0xe,0,0)+3; // RA2: as above
@@ -6953,12 +6953,12 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         if(data->HadTabStop)SetWindowLongA(window,-16,style|0x10000); // RA2: as above
         return 0; // RA2: as above
     }
-    if(message==WM_PAINT || message==WM_ERASEBKGND) { // RA2: as above
+	if (message == WM_PAINT || message == WM_ERASEBKGND) { // RA2: as above
         RECT display,update; // RA2: as above
         Get_Display_Rect(window,&display); // RA2: as above
         GetClassNameA(GetParent(window),class_name,16); // RA2: as above
         bool combo=strcmp(class_name,"ComboBox")==0; // RA2: as above
-        if(message==WM_PAINT && GetUpdateRect(window,&update,0)) { // RA2: as above
+		if (message == WM_PAINT && GetUpdateRect(window, &update, 0)) { // RA2: as above
             update.left+=display.left; // RA2: as above
             update.right+=display.left; // RA2: as above
             update.top+=display.top; // RA2: as above
@@ -6976,8 +6976,8 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         ValidateRect(window,0); // RA2: as above
     }
     if(message==0x7b)return 1; // RA2: as above
-    if(message==WM_MOUSEMOVE)return 1; // RA2: as above
-    if(message==WM_KEYDOWN || message==WM_KEYUP || message==WM_SYSKEYDOWN || message==WM_SYSKEYUP || message==WM_SYSCHAR || message==0x107 || message==WM_KILLFOCUS || message==WM_LBUTTONDOWN) { // RA2: as above
+	if (message == WM_MOUSEMOVE) return 1; // RA2: as above
+	if (message == WM_KEYDOWN || message == WM_KEYUP || message == WM_SYSKEYDOWN || message == WM_SYSKEYUP || message == WM_SYSCHAR || message == 0x107 || message == WM_KILLFOCUS || message == WM_LBUTTONDOWN) { // RA2: as above
 invalidate: // RA2: as above
         GetClassNameA(GetParent(window),class_name,32); // RA2: as above
         if(strcmp(class_name,"ComboBox")==0)InvalidateRect(GetParent(window),0,0); // RA2: as above
@@ -8271,7 +8271,7 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
         break;
     case 0x201: // RA2: as above
     case 0x203: { // RA2: as above
-        if (message == WM_LBUTTONDOWN) { // RA2: as above
+		if (message == WM_LBUTTONDOWN) { // RA2: as above
             message_result = 1;
             SetCapture(window);
             SetTimer(window, 0, 500, 0); // RA2: as above
@@ -8288,7 +8288,7 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
         click.x = (unsigned short)lparam; // RA2: as above
         click.y = (unsigned short)(((unsigned long)lparam >> 16) & 0xffff); // RA2: as above
         int repeat = 1; // RA2: as above
-        if (message == WM_LBUTTONDBLCLK) { // RA2: as above
+		if (message == WM_LBUTTONDBLCLK) { // RA2: as above
             repeat = 2; // RA2: as above
         }
         down_pressed = 0;
@@ -8321,7 +8321,7 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
                             grip_bottom = grip_top + grip_height;
                             scroll_code = 5; // RA2: as above
                             position = range * (grip_top - 22) / travel;
-                        } else if (message == WM_LBUTTONDOWN) { // RA2: as above
+						} else if (message == WM_LBUTTONDOWN) { // RA2: as above
                             dragging = 1;
                         }
                     }
@@ -8652,7 +8652,7 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 
     case 0x201: // RA2: as above
     case 0x203: { // RA2: as above
-        if (message == WM_LBUTTONDOWN) { // RA2: as above
+		if (message == WM_LBUTTONDOWN) { // RA2: as above
             message_result = 1;
             SetCapture(window);
         } else {
@@ -8664,7 +8664,7 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
         int ypos = (unsigned short)((unsigned int)lparam >> 16); // RA2: as above
         if (ypos > client_rect.bottom - 18) {
             if (xpos >= grip_left && xpos < grip_right) {
-                if (message == WM_LBUTTONDOWN) { // RA2: as above
+				if (message == WM_LBUTTONDOWN) { // RA2: as above
                     dragging = 1;
                 }
             } else {
@@ -10143,7 +10143,7 @@ int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
     if (result) { // RA2: as above
         return result; // RA2: as above
     }
-    if (message == WM_COMMAND && wparam == 0x5c0) { // RA2: as above
+	if (message == WM_COMMAND && wparam == 0x5c0) { // RA2: as above
         bool *cancelled = (bool *)GetWindowLongA(window, DWL_USER); // RA2: as above
         if (cancelled) {
             Keyboard->Put((KeyNumType)0x1b); // RA2: as above
@@ -10504,7 +10504,7 @@ int __stdcall Choice_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
         return result; // RA2: as above
     }
     int *choice = (int *)GetWindowLongA(window, DWL_USER); // RA2: as above
-    if (message == WM_COMMAND) { // RA2: as above
+	if (message == WM_COMMAND) { // RA2: as above
         int id = wparam & 0xffff; // RA2: as above
         if (id >= 0x5c0 && id <= 0x5c1) { // RA2: as above
             *choice = id;
