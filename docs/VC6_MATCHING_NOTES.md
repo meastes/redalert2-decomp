@@ -2632,6 +2632,11 @@ range do not count, and any reference inside the stretch resets the count. The w
 - Found in the rebuild (lane F21, high): a bool function returning `a || b` builds the result as 0/1 in eax (`xor eax,
   eax` / `mov eax, 1`), the same body an int function with `return(1)`/`return(0)` gives; callers then test `al`.
   IonStormClass::Is_Ion_Storm_Pending 0x51FC30: the int body with a second bool prototype for callers was never needed.
+- Found in the rebuild (lane F21, high): `x == false` costs a root one IL unit more than `!x` with the same code, and
+  one unit can decide the last site: TechnoClass(NoInitClass) 0x6C1F10 expands Technos.Add as the image does with
+  `if (found == false)` and calls it with the references' `if (!found)` (93 bytes). Such a form is a hand-made
+  variation when no reference has it (variation_candidates.csv), but it sizes the deficit: when one out-of-line call
+  statement of padding flips a site, look for a one-token difference before a missing statement.
 - Found in the rebuild (lane F21, high): an explicit specialization of a template member is an ordinary function for
   the inliner, so it falls under the auto-inline size cap that template members escape. map.cpp's `template<> bool
   VectorClass<PassabilityType>::Resize` (written so 0x56BCD0 has a body while its only emitter, Zone_Reset, is parked)
