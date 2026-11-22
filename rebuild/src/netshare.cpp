@@ -1052,7 +1052,7 @@ int __fastcall Get_Slot_Control_Id(int slot); // RA2: 0x005C97A0, as above
 /// <param name="name">Name of the player the options came from.</param>
 /// <returns>bool; Did the scenario change?</returns>
 bool __fastcall Net2DecodeGameopt(char const * text, char const * sender); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005c3ff0 has no row); against the frozen image bound (image_bounds.csv) 7793 bytes differ, instruction score 81.46 (shape 96.66; 65.10 before lane O22), 2026-11-22
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005c3ff0 has no row); against the frozen image bound (image_bounds.csv) 7781 bytes differ, instruction score 82.12 (shape 96.83; 65.10 before lane O22), 2026-11-22
 /*
  * If the host is forcing a color reassignment, then this flag will be true. It is set when
  * the host accepts the game options and cleared once the assignment has been processed, and
@@ -1536,7 +1536,12 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 	}
 	{
 		unsigned int address = 0; // RA2: as above
-		for (char *name = strtok(NULL, ",:"); name != NULL; name = strtok(NULL, ",:")) { // RA2: as above
+		for (;;) { // RA2: as above
+			token = strtok(NULL, ",:"); // RA2: as above
+			if (token == NULL) { // RA2: as above
+				break; // RA2: as above
+			}
+			char * name = token; // RA2: TibSun's DecodePubGameopt keeps the handle so (char * handle = token;)
 			if (strcmp(name, "@") == 0) { // RA2: as above
 				break; // RA2: as above
 			}
