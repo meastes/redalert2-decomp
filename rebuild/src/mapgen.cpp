@@ -2967,7 +2967,7 @@ bool Generate_Starting_Points(void); // RA2: the definition is not exact yet
 // FUNCTION: GAMEMD 0x00594B50
 bool Generate_Starting_Points(void)
 {
-	MZoneType map_zones[5] = {MZONE_AMPHIBIOUS, MZONE_AMPHIBIOUS, MZONE_AMPHIBIOUS, MZONE_NORMAL, MZONE_NORMAL};
+	MZoneType map_zones[5] = { MZONE_AMPHIBIOUS, MZONE_AMPHIBIOUS, MZONE_AMPHIBIOUS, MZONE_NORMAL, MZONE_NORMAL };
 	int region_size_threshold = MAX(400.0, (double)RandomMapGen.LocalWidth * RandomMapGen.LocalHeight * 0.03);
 	int cell_index = Map.Zone_Reset();
 	MZoneType mzone = map_zones[RandomMapGen.SeedData.MapType];
@@ -3001,7 +3001,7 @@ bool Generate_Starting_Points(void)
 	int assigned = 0;
 	int players = RandomMapGen.SeedData.NumPlayers;
 	for (i = 0; i < regions.Count(); i++) {
-		MapRegionClass *region = regions[i];
+		MapRegionClass * region = regions[i];
 		running += region->CellCount;
 		int count;
 		if (i == regions.Count() - 1) {
