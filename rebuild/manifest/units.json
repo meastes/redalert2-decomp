@@ -140120,6 +140120,15 @@
     "main_source": "src/recovered/wonline.cpp"
    },
    {
+    "entry": "0075f530",
+    "body": 5780,
+    "padding": 12,
+    "symbol": "?OnChannelJoin@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00760c00",
     "body": 2402,
     "padding": 14,
@@ -140795,7 +140804,7 @@
     "entry": "00766dc0",
     "body": 150,
     "padding": 10,
-    "symbol": "?Shrink_00766dc0@WolChannelArray@@QAE_NXZ",
+    "symbol": "?shrinkVector@?$ArrayList@UChannel@WOL@@@@AAEDXZ",
     "main_symbol": "?Shrink_00766dc0@WolChannelArray@@QAE_NXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
@@ -141322,7 +141331,10 @@
    "??_C@_0BG@KNCE@TXT_CONNECTING_SERVER?$AA@": "007fe4d0",
    "_?$S395@?4??Initialize_WDT_Sounds@@YIXXZ@4EA": "00b29734",
    "??_B?1??OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z@51": "00b2b400",
-   "?_timer@?1??OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@4@PBD@Z@4V?$BasicTimerClass@VSystemTimerClass@@@@A": "00b2b408"
+   "?_timer@?1??OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@4@PBD@Z@4V?$BasicTimerClass@VSystemTimerClass@@@@A": "00b2b408",
+   "??_C@_0BA@GKEN@R?$CFd?0?$CFd?0?$CFx?0?$CFx?0?$CFx?$AA@": "007fdec4",
+   "?ladder_request_keys@?3??OnUserList@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@4@@Z@4PADA": "00b2b420",
+   "?IsColorChangePending@@3HA": "00a72d08"
   },
   "partial_ok": true,
   "parked_rows": [
