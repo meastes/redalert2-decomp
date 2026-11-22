@@ -823,7 +823,7 @@ int __stdcall Campaign_End_Score_Dialog_Proc(HWND window, UINT message, WPARAM w
 			}
 			break;
 
-		case WM_USER + 0x97: // RA2: 0x497, sent to the dialog once it is up
+		case OD_SUBCLASSED: // RA2: 0x497, sent to the dialog once it is up
 		{
 			HWND item = GetDlgItem(window, CAMPSCORE_END_ANIM); // RA2: as above
 			PostMessage(item, WM_USER + 0xD7, 0, (LPARAM)window); // RA2: as above
