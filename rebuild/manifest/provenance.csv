@@ -14457,6 +14457,7 @@ unvqtblc,0070b690,?Hicolor_Init_Table@@YI_NH@Z,320,a,mischa85,yes,0.600,Address-
 unvqtblc,0070b7d0,?Hicolor_Clear_Table@@YIXXZ,29,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used,
 unvqtblc,0070b7f0,?Hicolor_Translate@@YIXPAXH@Z,34,a,mischa85,yes,0.600,Address-suffixed names 0; calibration not used,
 unvqtblc,0070b820,?UnVQ2_4x4_Table@@YAXPAE00KKK@Z,916,b,old tree,yes,0.600,Address-suffixed names 0; calibration not used,
+unvqtblc,0070bbc0,?UnVQ2_4x2_Table@@YAXPAE00KKK@Z,922,a,"ra2-decomp's matched Yuri's Revenge twin (src/unvqtblc.cpp UnVQ2_4x2_Table, GAMEMD 0x748750, at 1e9ffea), whole",yes,5,"lane O39: no draft and no row before; exact on the first compile of the twin's text, placed between UnVQ2_4x4_Table and UnVQ1_4x4_Table as in the image, with the image-derived bound (0070bbc0-0070bf59, 922 B + 6 pad). Calibration: no",
 unvqtblc,0070bf60,?UnVQ1_4x4_Table@@YAXPAE00KKK@Z,312,b,old tree,yes,0.600,Address-suffixed names 0; calibration not used,
 utracker,0070c440,??0UnitTrackerClass@@QAE@XZ,49,a,mischa85,yes,0.8,,
 utracker,0070c480,??1UnitTrackerClass@@QAE@XZ,1,a,mischa85,yes,0.8,,
