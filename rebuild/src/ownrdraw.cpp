@@ -6311,7 +6311,7 @@ namespace OwnerDraw { // RA2: as above
 **	RA2: the window procedure of the owner-drawn (BS_OWNERDRAW) buttons: plain buttons from the b?e_ art,
 **	or the campaign, network and cancel button shapes by the record's button kind, which can flash.
 */
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005f0320 has no row)
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005f0320 has no row); 980 bytes differ against main's function-map extent
 LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: as above
 {
 	static char last_look = 'u'; // RA2: as above
@@ -6335,9 +6335,16 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 	}
 	int state = data->ItemState; // RA2: as above
 	LONG style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
-	unsigned long color = Text_Color; // RA2: as above
 
 	switch (message) {
+		case WM_LBUTTONDOWN:
+		case WM_LBUTTONDBLCLK:
+			if (data->IsDisabled) { // RA2: as above
+				return(0);
+			}
+			VocClass::PlayGlobal(Rule->GUIMainButtonSound, 1.0f, 0x2000, 0); // RA2: as above
+			break;
+
 		case WM_ACTIVATE:
 		case WM_KILLFOCUS:
 		case WM_MOUSEACTIVATE:
@@ -6349,7 +6356,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 				return(0);
 			}
 			Rect rect = origin;
-			color = Text_Color; // RA2: as above
+			unsigned long color = Text_Color; // RA2: as above
 			if (!data->Back) { // RA2: as above
 				BSurface * captured = new BSurface(client.right + 1, client.bottom + 1, 2); // RA2: as above
 				data->Back = captured; // RA2: as above
@@ -6365,7 +6372,55 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 				source.Height = client.bottom + 1; // RA2: as above
 				captured->Blit_From(destination, *AlternateSurface, source, false, true); // RA2: as above
 			}
-			if (data->ButtonKind == 0) { // RA2: as above
+			if (data->ButtonKind != 0) { // RA2: as above
+				ConvertClass * drawer = 0; // RA2: as above
+				ShapeSet * shape = 0; // RA2: as above
+				int frame = 0;
+				if (data->ButtonKind == 1) { // RA2: as above
+					drawer = (ConvertClass *)Get_Alternate_Drawer(); // RA2: as above
+					shape = Slide_Button_Shape; // RA2: as above
+					frame = 2; // RA2: as above
+					if (state & 1) {
+						frame = 4; // RA2: as above
+					} else if (data->IsFlashLit) { // RA2: as above
+						frame = 3; // RA2: as above
+					}
+				} else if (data->ButtonKind == 2) { // RA2: as above
+					drawer = (ConvertClass *)Get_Network_Drawer(); // RA2: as above
+					shape = Button_Strip_Shape; // RA2: as above
+					if (state & 1) {
+						frame = 1; // RA2: as above
+					} else if (data->IsFlashLit) {
+						frame = 2; // RA2: as above
+					}
+				} else if (data->ButtonKind == 3) { // RA2: as above
+					drawer = (ConvertClass *)Get_Cancel_Drawer(); // RA2: as above
+					shape = Cancel_Button_Shape; // RA2: as above
+					if (state & 1) {
+						frame = 1; // RA2: as above
+					} else if (data->IsFlashLit) {
+						frame = 2; // RA2: as above
+					}
+				}
+				if (style & WS_DISABLED) {
+					int pixel;
+					if (Session.Is_In_Game()) {
+						if (Scen->IsGDI) {
+							pixel = DSurface::Build_Hicolor_Pixel(Allied_Disabled_Color);
+						} else {
+							pixel = DSurface::Build_Hicolor_Pixel(Soviet_Disabled_Color);
+						}
+					} else {
+						pixel = DSurface::Build_Hicolor_Pixel(Menu_Disabled_Color);
+					}
+					color = Pixel_To_Color((unsigned short)pixel); // RA2: as above
+				}
+				Point2D point = Point_Copy((Point2D const *)&rect); // RA2: as above
+				Rect window_rect = AlternateSurface->Get_Rect(); // RA2: as above
+				if (drawer && shape) { // RA2: as above
+					Draw_Shape(*AlternateSurface, *drawer, shape, frame, point, window_rect, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
+				}
+			} else {
 				if (data->Image) { // RA2: as above
 					Surface * image = data->Image; // RA2: as above
 					if ((state & 1) && data->AlternateImage) image = data->AlternateImage; // RA2: as above
@@ -6373,9 +6428,8 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					source.Y = source.X = 0; // RA2: as above
 					AlternateSurface->Blit_From(rect, *image, source, false, true); // RA2: as above
 				} else {
-					bool pressed = (state & 1) != 0; // RA2: as above
 					char updown = 'u';
-					if (pressed) updown = 'd'; // RA2: as above
+					if (state & 1) updown = 'd'; // RA2: as above
 					if (style & WS_DISABLED) {
 						updown = 'u';
 					} else if (updown == 'd' && last_look == 'u') { // RA2: as above
@@ -6385,13 +6439,13 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					int widths[2] = {7, 7};
 					int margins[2] = {10, 10};
 					int heights[2] = {24, 30};
-					unsigned index = 0; // RA2: as above
+					int index = 0; // RA2: as above
 					for (unsigned i = 0; i < 2; i++) { // RA2: as above
 						if (heights[i] > rect.Height && i != 0) break; // RA2: as above
 						index = i;
 					}
-					int width = widths[index]; // RA2: as above
 					int height = heights[index];
+					int width = widths[index]; // RA2: as above
 					int margin = margins[index];
 					if (data->Back) { // RA2: as above
 						Rect source, destination; // RA2: as above
@@ -6407,7 +6461,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 						InvalidateRect(window, 0, 0); // RA2: as above
 					}
 					origin.Y += (rect.Height - height) / 2;
-					if (pressed) origin.Y += 2; // RA2: as above
+					if (state & 1) origin.Y += 2; // RA2: as above
 					char name[40]; // RA2: as above
 					sprintf(name, "b%c%c_li%d.pcx", updown, 'e', height); // RA2: as above
 					Surface * image = SurfaceCache.GetSurface(name, 0); // RA2: as above
@@ -6440,52 +6494,6 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					source.X = 0; // RA2: as above
 					AlternateSurface->Blit_From(destination, *image, source, false, true); // RA2: as above
 				}
-			} else {
-				ConvertClass * drawer = 0; // RA2: as above
-				ShapeSet * shape = 0; // RA2: as above
-				int frame = 0;
-				if (data->ButtonKind == 1) { // RA2: as above
-					drawer = (ConvertClass *)Get_Alternate_Drawer(); // RA2: as above
-					shape = Slide_Button_Shape; // RA2: as above
-					frame = 2; // RA2: as above
-					if (state & 1) {
-						frame = 4; // RA2: as above
-					} else if (data->IsFlashLit) { // RA2: as above
-						frame = 3; // RA2: as above
-					}
-				} else if (data->ButtonKind == 2) { // RA2: as above
-					drawer = (ConvertClass *)Get_Network_Drawer(); // RA2: as above
-					shape = Button_Strip_Shape; // RA2: as above
-					if (state & 1) {
-						frame = 1; // RA2: as above
-					} else {
-						frame = data->IsFlashLit ? 2 : 0; // RA2: as above
-					}
-				} else if (data->ButtonKind == 3) { // RA2: as above
-					drawer = (ConvertClass *)Get_Cancel_Drawer(); // RA2: as above
-					shape = Cancel_Button_Shape; // RA2: as above
-					if (state & 1) {
-						frame = 1; // RA2: as above
-					} else {
-						frame = data->IsFlashLit ? 2 : 0; // RA2: as above
-					}
-				}
-				if (style & WS_DISABLED) {
-					RGBClass const * disabled; // RA2: as above
-					if (!Session.Is_In_Game()) { // RA2: as above
-						disabled = &Menu_Disabled_Color; // RA2: as above
-					} else if (!Scen->IsGDI) { // RA2: as above
-						disabled = &Soviet_Disabled_Color; // RA2: as above
-					} else {
-						disabled = &Allied_Disabled_Color; // RA2: as above
-					}
-					color = Pixel_To_Color((unsigned short)DSurface::Build_Hicolor_Pixel(*disabled)); // RA2: as above
-				}
-				Point2D point = Point_Copy((Point2D const *)&rect); // RA2: as above
-				Rect window_rect = AlternateSurface->Get_Rect(); // RA2: as above
-				if (drawer && shape) { // RA2: as above
-					Draw_Shape(*AlternateSurface, *drawer, shape, frame, point, window_rect, ShapeFlags_Type(0x400), 0, 0, ZGradientType(0), 1000, 0, 0, Point2D(0, 0)); // RA2: as above
-				}
 			}
 			if (!data->Image && data->Text) { // RA2: as above
 				RECT unused_client; // RA2: as above
@@ -6494,7 +6502,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 				text_rect.left = origin.X; // RA2: as above
 				text_rect.top = origin.Y + 1; // RA2: as above
 				text_rect.right = origin.Width + origin.X - 2; // RA2: as above
-				text_rect.bottom = origin.Height + origin.Y - 2; // RA2: as above
+				text_rect.bottom = origin.Height + origin.Y; // RA2: as above
 				if (state & 1) {
 					text_rect.left += 2; // RA2: as above
 					text_rect.top += 4; // RA2: as above
@@ -6513,28 +6521,20 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 			InvalidateRect(window, 0, TRUE); // RA2: as above
 			break;
 
-		case WM_LBUTTONDOWN:
-		case WM_LBUTTONDBLCLK:
-			if (data->IsDisabled) { // RA2: as above
-				return(0);
-			}
-			VocClass::PlayGlobal(Rule->GUIMainButtonSound, 1.0f, 0x2000, 0); // RA2: as above
-			break;
-
-		case WM_USER + 220: // RA2: lparam 1 starts the flashing, anything else stops it
-			data = Get_Record(window); // RA2: as above
-			if (lparam == 1) { // RA2: as above
-				if (!data->IsFlashing) { // RA2: as above
-					data->IsFlashing = true; // RA2: as above
-					SetTimer(window, 0, 1000, 0); // RA2: as above
-				}
-			} else if (data->IsFlashing) { // RA2: as above
+		case WM_USER + 220: { // RA2: lparam 1 starts the flashing, anything else stops it
+			Control_Table.getPointer((unsigned int const &)window, &data); // RA2: as above
+			BOOL flash = (lparam == 1);
+			if (flash && !data->IsFlashing) {
+				data->IsFlashing = true; // RA2: as above
+				SetTimer(window, 0, 1000, 0); // RA2: as above
+			} else if (!flash && data->IsFlashing) {
 				data->IsFlashing = false; // RA2: as above
 				data->IsFlashLit = false; // RA2: as above
 				KillTimer(window, 0);
 				InvalidateRect(window, 0, TRUE); // RA2: as above
 			}
 			break;
+		}
 	}
 	return(CallWindowProcA(previous, window, message, wparam, lparam)); // RA2: as above
 }
