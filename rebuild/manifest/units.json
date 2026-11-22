@@ -82199,7 +82199,8 @@
    "??_C@_0BF@PPPA@EVA_BuildingCaptured?$AA@": "007cf924",
    "??_C@_0BJ@MGEB@EVA_TechBuildingCaptured?$AA@": "007cf93c",
    "_?$S307@?1??Find_Unit_Repair_Facility@@YIPAVBuildingClass@@PAVHouseClass@@PAVTechnoClass@@@Z@4EA": "0084ed48",
-   "_?$S308@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8"
+   "_?$S308@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
+   "??_C@_08POLJ@PULSBALL?$AA@": "007cfa14"
   },
   "partial_ok": true
  },
@@ -97132,6 +97133,15 @@
     "symbol": "?Mouse_Right_Release@DisplayClass@@MAEXABVPoint2D@@@Z",
     "main_symbol": "?Mouse_Right_Release@DisplayClass@@UAEXABUPoint2D@@@Z",
     "main_source": "src/recovered/display.cpp"
+   },
+   {
+    "entry": "0049b0f0",
+    "body": 2608,
+    "padding": 0,
+    "symbol": "?Mouse_Left_Up@DisplayClass@@MAEXABVCell@@_NPAVObjectClass@@W4ActionType@@1@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0049bb20",
@@ -134153,7 +134163,8 @@
    "?Mouse_Leave@SelectClass@StripClass@SidebarClass@@UAEXXZ": "00681650",
    "?ButtonHelpBuffer@@3PAGA": "00ab9274",
    "_$S189": "00ab9270",
-   "_$S195": "00ab9271"
+   "_$S195": "00ab9271",
+   "??0StageClass@@QAE@XZ": "00682520"
   },
   "partial_ok": true
  },
