@@ -6793,7 +6793,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005a6e70",
    "005a71c0"
@@ -64929,7 +64929,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005a2610",
    "005a6e70"
@@ -82627,6 +82627,15 @@
     "symbol": "?Draw_Pre_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
     "main_symbol": "?unknown_slot65@TechnoClass@@UAEXHH@Z",
     "main_source": "src/recovered/techno.cpp"
+   },
+   {
+    "entry": "006c3f00",
+    "body": 1407,
+    "padding": 1,
+    "symbol": "?Draw_Health_Bar@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@_N@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "006c4480",
@@ -109600,7 +109609,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005b6a40",
    "005b9930"
@@ -159266,7 +159275,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005aa530",
    "005aa830"
@@ -159484,7 +159493,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005ac140",
    "005ac540"
@@ -159698,7 +159707,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005ab3b0",
    "005abbd0"
@@ -160367,7 +160376,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "catalogued",
+  "status": "pending",
   "range": [
    "005a74b0",
    "005a7530"
