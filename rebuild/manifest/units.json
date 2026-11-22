@@ -9243,6 +9243,15 @@
     "main_source": "src/recovered/classes/EgoClass/Copy_Background.cpp"
    },
    {
+    "entry": "004b37c0",
+    "body": 2924,
+    "padding": 4,
+    "symbol": "?Show_Credits@@YIXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "004b4330",
     "body": 42,
     "padding": 6,
@@ -9352,7 +9361,14 @@
    "?Clear@?$VectorClass@PAVEgoClass@@@@UAEXXZ": "004b4480",
    "?ID@?$VectorClass@PAVEgoClass@@@@UAEHABQAVEgoClass@@@Z": "004b44b0",
    "?ID@?$VectorClass@PAVEgoClass@@@@UAEHPBQAVEgoClass@@@Z": "004b44f0",
-   "?CreditsText@@3PAGA": "0085311c"
+   "?CreditsText@@3PAGA": "0085311c",
+   "??_C@_07JBC@CREDITS?$AA@": "007d64a4",
+   "??_C@_09EEKE@LightGold?$AA@": "007d64f8",
+   "??_C@_0BA@PGBN@D?3?2Ra2?2Egos?4CPP?$AA@": "007d64ac",
+   "??_C@_0M@ONIL@CREDITS?4TXT?$AA@": "007d6504",
+   "??_C@_1BI@NKIG@?$AA?$HL?$AAB?$AAa?$AAd?$AA?5?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$HN?$AA?$AA@": "007d64bc",
+   "??_C@_1CA@OMJE@?$AA?$HL?$AAM?$AAi?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAL?$AAa?$AAb?$AAe?$AAl?$AA?$HN?$AA?$AA@": "007d64d4",
+   "_?speed@?1??Show_Credits@@YIXXZ@4HA": "007d6430"
   },
   "partial_ok": true
  },
