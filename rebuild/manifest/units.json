@@ -80350,6 +80350,15 @@
     "main_source": "src/recovered/building.cpp"
    },
    {
+    "entry": "00448400",
+    "body": 3036,
+    "padding": 4,
+    "symbol": "?Do_MISSION_MISSILE@BuildingClass@@UAEHXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00448fe0",
     "body": 206,
     "padding": 2,
@@ -114365,6 +114374,15 @@
     "main_source": "src/recovered/unvqtblc.cpp"
    },
    {
+    "entry": "0070bbc0",
+    "body": 922,
+    "padding": 6,
+    "symbol": "?UnVQ2_4x2_Table@@YAXPAE00KKK@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0070bf60",
     "body": 312,
     "padding": 8,
@@ -131259,6 +131277,15 @@
     "main_source": "src/recovered/queue.cpp"
    },
    {
+    "entry": "00626cb0",
+    "body": 741,
+    "padding": 11,
+    "symbol": "?Draw_Sync_Bars@@YIXPAUHWND__@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00626fa0",
     "body": 59,
     "padding": 5,
@@ -145748,7 +145775,7 @@
    "0068bc50",
    "0068d8a0"
   ],
-  "mischa85": "tibsun: functions compiled from src/srfcache.cpp, without gaps; matched except ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z; one placed by the gap; ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z placed at their function starts; ?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z not placed; ?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z not placed; ?DrawTrans@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1F@Z not placed; ?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAX_NHH@Z not placed",
+  "mischa85": "tibsun: functions compiled from src/srfcache.cpp, without gaps; matched except ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z; one placed by the gap; ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z placed at their function starts; ?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z not placed; ?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z not placed; ?DrawTrans@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1F@Z not placed; ?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z not placed",
   "main_options": [
    [
     "/O2",
@@ -145877,6 +145904,15 @@
     "symbol": "?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z",
     "main_symbol": "?unknown_return_false_0068cf80@seed_0068cf80@@YGEHHH@Z",
     "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068cf90",
+    "body": 1441,
+    "padding": 15,
+    "symbol": "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0068d540",
