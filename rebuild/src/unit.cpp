@@ -6481,9 +6481,9 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 
 	if (Class->NoSpawnAlt && SpawnManager->CountDockedSpawns() == 0) {
 		key |= 0x10000;
-		Draw_Voxel(drawclass->AuxVoxel, frame, key, &drawclass->VoxelIndex, rect, drawpoint, Get_Isometric_View_Matrix() * main_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+		Draw_Voxel(drawclass->AuxVoxel, frame, key, &drawclass->VoxelIndex, rect, drawpoint, Get_Isometric_View_Matrix() * main_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 	} else {
-		Draw_Voxel(drawclass->Voxel, frame, key, &drawclass->VoxelIndex, rect, drawpoint, Get_Isometric_View_Matrix() * main_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+		Draw_Voxel(drawclass->Voxel, frame, key, &drawclass->VoxelIndex, rect, drawpoint, Get_Isometric_View_Matrix() * main_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 	}
 
 	int tkey = key;
@@ -6541,14 +6541,14 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 			} else {
 				draw_barrel = false;
 				if (has_barrel) {
-					Draw_Voxel(drawclass->ChargerBarrels[charger], 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+					Draw_Voxel(drawclass->ChargerBarrels[charger], 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 				}
 			}
 
-			Draw_Voxel(drawclass->ChargerTurrets[charger], frame, tkey, &drawclass->AuxVoxelIndex, cliprect, drawpoint, turret_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+			Draw_Voxel(drawclass->ChargerTurrets[charger], frame, tkey, &drawclass->AuxVoxelIndex, cliprect, drawpoint, turret_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 
 			if (draw_barrel && has_barrel) {
-				Draw_Voxel(drawclass->ChargerBarrels[charger], 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+				Draw_Voxel(drawclass->ChargerBarrels[charger], 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 			}
 		} else {
 			bool draw_barrel;
@@ -6558,16 +6558,16 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 				draw_barrel = false;
 				voxl = &drawclass->AuxVoxel2;
 				if (voxl->VoxLib != NULL && voxl->MotLib != NULL) {
-					Draw_Voxel(*voxl, 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+					Draw_Voxel(*voxl, 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 				}
 			}
 
-			Draw_Voxel(drawclass->AuxVoxel, frame, tkey, &drawclass->AuxVoxelIndex, cliprect, drawpoint, turret_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+			Draw_Voxel(drawclass->AuxVoxel, frame, tkey, &drawclass->AuxVoxelIndex, cliprect, drawpoint, turret_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 
 			if (draw_barrel) {
 				voxl = &drawclass->AuxVoxel2;
 				if (voxl->VoxLib != NULL && voxl->MotLib != NULL) {
-					Draw_Voxel(*voxl, 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA|SHAPE_ZGRAD));
+					Draw_Voxel(*voxl, 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 				}
 			}
 		}

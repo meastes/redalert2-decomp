@@ -2917,7 +2917,7 @@ MoveType AircraftClass::Can_Enter_Cell(CellClass const * cell, FacingType, int c
 		active = (occupier->AbstractFlags & ABSTRACT_TECHNO); // RA2: as above
 	}
 	if ((occupier == 0 || !active || occupier->House->Is_Ally(House) // RA2: as above
-		 || (occupier->Cloak != CLOAKED && ScenarioInit == 0 // RA2: as above
+			|| (occupier->Cloak != CLOAKED && ScenarioInit == 0 // RA2: as above
 			 && (occupier->Fetch_RTTI() != RTTI_BUILDING || !((BuildingClass *)occupier)->Class->IsInvisible))) // RA2: as above
 		&& !cell->Is_Clear_To_Move(SPEED_WINGED, 0, 0, -1, MZONE_NORMAL, -1, 1)) { // RA2: as above
 		return(MOVE_NO);
