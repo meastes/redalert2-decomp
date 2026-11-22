@@ -15100,6 +15100,7 @@ wave,00722040,?Sonic_Add_Cell@WaveClass@@AAEXABVCell@@@Z,116,a,mischa85,yes,,,
 wave,007220c0,?Lerp@@YI?AVCoord@@ABV1@0M@Z,114,a,mischa85,yes,,,
 wave,00722140,?Lerp@@YI?AVPoint2D@@ABV1@0M@Z,76,a,mischa85,yes,,,
 wave,00722190,?Detach@WaveClass@@UAEXPBVAbstractClass@@_N@Z,56,a,mischa85,yes,,,
+wave,007221d0,?Load@WaveClass@@UAGJPAUIStream@@@Z,349,a,mischa85,edit,10,"lane F21: the archive's text; exact with ra2-decomp's ActiveWave block in wave.h","header form: the six active wave points as ra2-decomp's nested ActiveWaveStruct block (the TibSun archive has six separate members); see header_judgments.csv include/wave.h"
 wave,00722330,?Save@WaveClass@@UAGJPAUIStream@@H@Z,101,a,mischa85,yes,,,
 wave,007223a0,?GetClassID@WaveClass@@UAGJPAU_GUID@@@Z,56,a,mischa85,yes,,,
 wave,007223e0,?Fetch_Object_Size@WaveClass@@UBEHXZ,6,a,mischa85,yes,,,
