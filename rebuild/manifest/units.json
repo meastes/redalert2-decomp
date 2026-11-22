@@ -89468,6 +89468,15 @@
     "main_source": "src/recovered/netshare.cpp"
    },
    {
+    "entry": "005c69e0",
+    "body": 1920,
+    "padding": 0,
+    "symbol": "?Scenario_DlgProc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005c7160",
     "body": 133,
     "padding": 11,
@@ -132925,6 +132934,15 @@
     "main_source": "src/recovered/radbeam.cpp"
    },
    {
+    "entry": "00635c30",
+    "body": 456,
+    "padding": 8,
+    "symbol": "?Compute_Pulse_Step@RadBeam@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00635e00",
     "body": 370,
     "padding": 14,
@@ -132947,6 +132965,15 @@
     "symbol": "?Update_Swing@RadBeam@@QAEXXZ",
     "main_symbol": "?unknown_636020@RadBeam@@QAEXXZ",
     "main_source": "src/recovered/radbeam.cpp"
+   },
+   {
+    "entry": "00636130",
+    "body": 429,
+    "padding": 3,
+    "symbol": "?Compute_Swing_Step@RadBeam@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "006362e0",
@@ -133072,7 +133099,10 @@
    "?Resize@?$VectorClass@PAVRadBeam@@@@UAE_NHPBQAVRadBeam@@@Z": "00636380",
    "?Clear@?$VectorClass@PAVRadBeam@@@@UAEXXZ": "00636430",
    "?ID@?$VectorClass@PAVRadBeam@@@@UAEHABQAVRadBeam@@@Z": "00636460",
-   "?ID@?$VectorClass@PAVRadBeam@@@@UAEHPBQAVRadBeam@@@Z": "006364a0"
+   "?ID@?$VectorClass@PAVRadBeam@@@@UAEHPBQAVRadBeam@@@Z": "006364a0",
+   "_DegreesToRadians": "007ee398",
+   "__real@8@4006b400000000000000": "007a88a0",
+   "__real@8@4007b400000000000000": "007a8898"
   },
   "partial_ok": true
  },
@@ -158566,6 +158596,15 @@
     "symbol": "?Show_Dialog@@YIXPAUHWND__@@H@Z",
     "main_symbol": "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ffb00",
+    "body": 1482,
+    "padding": 6,
+    "symbol": "?Default_Dialog_Proc@OwnerDraw@@YIHPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "006000d0",
