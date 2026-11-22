@@ -2392,7 +2392,7 @@
       },
       {
         "path": "rebuild/include/vector3.h",
-        "sha256": "96e3fc70a5e90df7d57ad8bbf9f67498d4775abb2e01bbd666d04e8853f62e74"
+        "sha256": "1965d6074e04a8015fbb90cd463d7822c21bd2d4b6dfcac5fd54a2e5362e3205"
       },
       {
         "path": "rebuild/include/vector3i.h",
@@ -3824,7 +3824,7 @@
     ["rebuild--timer", 6],
     ["rebuild--voxel", 6],
     ["rebuild--warhead", 28],
-    ["rebuild-abstract", 47],
+    ["rebuild-abstract", 48],
     ["rebuild-abstype", 21],
     ["rebuild-abuffer", 26],
     ["rebuild-ahandle", 16],
@@ -3918,7 +3918,7 @@
     ["rebuild-dsurface", 55],
     ["rebuild-ebolt", 39],
     ["rebuild-edit", 10],
-    ["rebuild-effects", 19],
+    ["rebuild-effects", 20],
     ["rebuild-egos", 20],
     ["rebuild-emember", 15],
     ["rebuild-empulse", 42],
@@ -4925,7 +4925,7 @@
     "rebuild--timer": "e938ee70f19d5ffa7ff02026632215d57e8ed8a6fd8366e467450e7a4808e819",
     "rebuild--voxel": "d1f6eb35ad7685d305f40207c61fa1b2e79d9bc21d24835e0abbd1bc70dccb95",
     "rebuild--warhead": "d5fcf4cee4216c535f15edcd9dcf45f47fea7a5ef227916d09f1d367dd47d930",
-    "rebuild-abstract": "5a45af14d5dd84112005e155b7bdf2a3622d36d7c93d9d3611cf8cd819faad9e",
+    "rebuild-abstract": "e6dfb926a0186f347a2ff305fe687f3cf42a258733dbccdb903c2b4d9bdd5ddc",
     "rebuild-abstype": "bdf2ccfabb149ff3dda87be8dfbce3c5312495738a21ee33ad979ccdbd7bc3e9",
     "rebuild-abuffer": "ab5565e22f13eee604f9886988cea09ccf973ab7538a3fc2aa45795431877e75",
     "rebuild-ahandle": "97ce00463b2ef391eca0c272403c1cd67d1bb9084aaf9272d5803745fdcb4131",
@@ -5035,7 +5035,7 @@
     "rebuild-dsurface": "5d3dc79c2f4a3b8dda92ea01bc7073f09d2fcfc3a5ad01b6b6944699e1c8d63d",
     "rebuild-ebolt": "fa99a24d2bf6475a9e4ba762a445eb278b913965898151f65c9562f92c4d198f",
     "rebuild-edit": "f883e1dba56298aa7f1ba44f23bb91fa233658f7fd940d0585f700ef9e365c41",
-    "rebuild-effects": "1afa77ca0607503551b20d80f8f37623f7b389450e83cdb59d1d8d1ce9fd3a60",
+    "rebuild-effects": "57fa24ed8839fba2559905d2aeebb36ddd9db90f9767ae37d2513b12953656ab",
     "rebuild-egos": "c09104445c4c814bc82cb374623f1a1427869a189df53e1d586d078c9931d34f",
     "rebuild-emember": "6dfb49f771349791ace4c1d46e05ddb4b2b05f8cf15ad2bfdd1d847d34890bc8",
     "rebuild-empulse": "997d0c66aedc75dcce4be253047f03034ded3e6459911fbcd122bb823d61d153",
