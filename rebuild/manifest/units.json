@@ -145748,7 +145748,7 @@
    "0068bc50",
    "0068d8a0"
   ],
-  "mischa85": "tibsun: functions compiled from src/srfcache.cpp, without gaps; matched except ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z; one placed by the gap; ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z placed at their function starts; ?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z not placed; ?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z not placed; ?DrawTrans@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1F@Z not placed; ?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAX_NHH@Z not placed",
+  "mischa85": "tibsun: functions compiled from src/srfcache.cpp, without gaps; matched except ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z; one placed by the gap; ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z and ?CachePCX@SurfaceCacheClass@@QAE_NPBDHH@Z placed at their function starts; ?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z not placed; ?Draw@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1HH@Z not placed; ?DrawTrans@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1F@Z not placed; ?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z not placed",
   "main_options": [
    [
     "/O2",
@@ -145877,6 +145877,15 @@
     "symbol": "?DrawNullsub@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1@Z",
     "main_symbol": "?unknown_return_false_0068cf80@seed_0068cf80@@YGEHHH@Z",
     "main_source": "src/recovered/srfcache.cpp"
+   },
+   {
+    "entry": "0068cf90",
+    "body": 1441,
+    "padding": 15,
+    "symbol": "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0068d540",
