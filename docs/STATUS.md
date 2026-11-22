@@ -9,13 +9,14 @@ the native port is in progress. Per-batch evidence through A15 is in
 
 <!-- generated:status -->
 
-| Tree (built and gated separately; numbers side by side, never added) | `src/` (exact-match record) | `rebuild/` (clean tree in progress; last gated landing 2026-11-22T01:01Z) |
+| Tree (built and gated separately; numbers side by side, never added) | `src/` (exact-match record) | `rebuild/` (clean tree in progress; last gated landing 2026-11-22T20:23Z) |
 | --- | ---: | ---: |
-| Reproduced .text | 93.54% | **88.924% function-level** (88.015% whole-unit) |
-| C/C++ built from source | 86.86% of .text | **86.041% function-level** (85.132% whole-unit) of .text |
-| Accepted | 17,910 regions | 17,497 functions in 437 units; function-level 17,597 functions |
-| Rebuild provenance (rebuild/README.md) | | adopted 16,617 fn / 2,795,343 B; reshaped from src/ 176 / 174,356 B; fresh 163 / 19,920 B; Windows workers 541 / 222,240 B |
-| Rebuild structure | | duplicates 0, externs 5 landed / 5 all, address-suffixed 0; parked 193 functions / 181,867 B (>=1 KB: 51 / 163,503 B); judgment 35 rows / 55,140 B; count-sensitive 3 rows / 16,625 B |
+| Reproduced .text | 93.54% | **89.637% function-level** (88.828% whole-unit) |
+| C/C++ built from source | 86.86% of .text | **86.754% function-level** (85.945% whole-unit) of .text |
+| C/C++ built from source, exact with no judgment call | | **83.924% function-level** (83.464% whole-unit) of .text; left out: judgment calls 49 rows / 93,196 B (of which header-form dependents 5 / 19,887 B), count-sensitive 2 rows / 13,136 B |
+| Accepted | 17,910 regions | 17,514 functions in 437 units; function-level 17,607 functions |
+| Rebuild provenance (rebuild/README.md) | | adopted 16,625 fn / 2,802,415 B; reshaped from src/ 177 / 178,980 B; fresh 163 / 19,920 B; Windows workers 549 / 241,216 B |
+| Rebuild structure | | duplicates 0, externs 5 landed / 5 all, address-suffixed 0; parked 182 functions / 163,813 B (>=1 KB: 47 / 146,799 B); judgment 44 rows / 73,309 B; count-sensitive 2 rows / 13,136 B |
 | Rebuild evidenced inline assembly (cited TibSun `__asm`; not C/C++ credit) | | 8 rows / 2,555 B |
 | Rebuild evidenced inline assembly reached through a file-static helper of its unit | | 2 rows / 789 B |
 | Rebuild asm bytes not yet flagged (main flags them; header-template attribution to fix) | | 0 rows / 0 B |
