@@ -900,7 +900,7 @@
       },
       {
         "path": "rebuild/include/fastmath.h",
-        "sha256": "d54a656cb32338b4b53f1c17f468aea68b544a8423e87b95b28575d3710a015b"
+        "sha256": "40562aacb17f3373a7f1d69118893f7076fa6bba04c4d1dfa6b1a5fe163c6f4e"
       },
       {
         "path": "rebuild/include/fear.hh",
@@ -1156,7 +1156,7 @@
       },
       {
         "path": "rebuild/include/inline.h",
-        "sha256": "816818544f006d10236e41c1b29a9a38748a2ef921b377c65188da38fc906026"
+        "sha256": "9169823a5b58edf736a9b576d422e0d15a4f635b775a53660f17250e7b104e34"
       },
       {
         "path": "rebuild/include/int.h",
@@ -2408,7 +2408,7 @@
       },
       {
         "path": "rebuild/include/velocity.h",
-        "sha256": "aeb82db86a5f81dd47723951fd289d4a24b1a338c146218e302135704700e924"
+        "sha256": "9244c42de59370d848955770330a7f5bccf806cfbef029982ab0ae074948dae9"
       },
       {
         "path": "rebuild/include/version.h",
@@ -3863,7 +3863,7 @@
     ["rebuild-brain", 35],
     ["rebuild-buff", 8],
     ["rebuild-buffer", 4],
-    ["rebuild-building", 287],
+    ["rebuild-building", 288],
     ["rebuild-builtype", 85],
     ["rebuild-bullet", 63],
     ["rebuild-bullettype", 32],
@@ -4981,7 +4981,7 @@
     "rebuild-brain": "4ce1782e7d3f83f632bd1f5dfeee6e318e7cf4f185dfd49e8eec815078a504b5",
     "rebuild-buff": "0434ec1361751702332b397c1d14a9f6b497d2cc7c5743f6623bd49639719508",
     "rebuild-buffer": "df377f8392a175ffa7a1164fa166cb3974815004525399688cbd846ea4fe09fe",
-    "rebuild-building": "3901a53754f78ff9a74a39e196a78f75534de99502828a7a18f2d1a83b0bc99d",
+    "rebuild-building": "126b65b62d7382334fc08ef1505f7544439f06dd6c0ee194f4254c6a42042dd6",
     "rebuild-builtype": "eff66daf019634cbfb4d1560014c8b15ca87b5621da5fe150e33f47bcdcb4f2e",
     "rebuild-bullet": "b7b2e40e32b893f30e63da15abe19a33417c4bb3a81df18ee1a902fb4ababe9d",
     "rebuild-bullettype": "19529c5aad79d6edcbf4ce03015f427fd34058654fef727bcf9f5a414ffc4ee3",
