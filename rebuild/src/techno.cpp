@@ -6672,46 +6672,55 @@ void TechnoClass::Draw_Action_Line(Coord from, Coord to, RGBClass color, unsigne
 /// <summary>
 /// Draws a link line between two spots in 32 pieces whose brightness runs along the line over time.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (006d0990 has no row); 1033 bytes differ against main's function-map extent; main: best 86.96, tried 6 times (frame, register, inline)
-void TechnoClass::Draw_Link_Line(Coord start, Coord end, RGBClass color) const // RA2: not in TibSun, at 0x6D0990
+void TechnoClass::Draw_Link_Line(Coord src, Coord dst, RGBClass color) const // RA2: not in TibSun, at 0x6D0990
 {
+	RGBClass segment_color;
 	RGBClass white(255, 255, 255);
-	Point2D start_point;
-	Point2D end_point;
-	TacticalMap->Coord_To_Pixel(start, start_point);
-	TacticalMap->Coord_To_Pixel(end, end_point);
-	start_point.Y += TacticalRect.Y;
-	end_point.Y += TacticalRect.Y;
-	int pixel = DSurface::Build_Hicolor_Pixel(color);
-	CompositeSurface->Fill_Rect(Intersect(Line_End_Rect(start_point), TacticalRect), pixel);
-	CompositeSurface->Fill_Rect(Intersect(Line_End_Rect(end_point), TacticalRect), pixel);
+	Point2D from;
+	Point2D to;
+	TacticalMap->Coord_To_Pixel(src, from);
+	TacticalMap->Coord_To_Pixel(dst, to);
+	from.Y += TacticalRect.Y;
+	to.Y += TacticalRect.Y;
+	int pixel = DSurface::Build_Hicolor_Pixel(color.Get_Red(), color.Get_Green(), color.Get_Blue());
+	CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), from)), pixel);
+	CompositeSurface->Fill_Rect(Intersect(TacticalRect, Moved_Rect(Rect(-2, -2, 3, 3), to)), pixel);
 	Rect clip = TacticalRect;
-	int phase = (timeGetTime() >> 4) << 3;
-	Coord last = start;
-	for (int i = 1, j = 31, k = 8; k <= 256; i++, j--, k += 8) {
-		Coord next;
-		next.X = (end.X * i + start.X * j) / 32;
-		next.Y = (end.Y * i + start.Y * j) / 32;
-		double t = (i - 16.0) * 0.0625;
-		int z = (end.Z * i + start.Z * j) / 32;
-		double arc = -(t * t);
-		next.Z = (int)(z + (arc + 1.0) * 512.0);
-		TacticalMap->Coord_To_Pixel(last, start_point);
-		TacticalMap->Coord_To_Pixel(next, end_point);
-		start_point.Y += TacticalRect.Y;
-		end_point.Y += TacticalRect.Y;
-		if (Clip_Line_To_Rect(start_point, end_point, clip)) {
-			RGBClass shade = color;
-			unsigned ratio = (k - phase) & 0x1F8;
-			if (ratio < 0xF9 && ratio != 0) {
-				shade.Adjust(ratio, white);
+	unsigned time = timeGetTime() >> 4;
+	int i = 1;
+	int inverse = 31;
+	Coord previous = src;
+	Coord next;
+	while (i <= 32) {
+		int weighted_x = src.X * inverse + dst.X * i;
+		next.X = weighted_x / 32;
+		int weighted_y = src.Y * inverse + dst.Y * i;
+		next.Y = weighted_y / 32;
+		int weighted_z = src.Z * inverse + dst.Z * i;
+		next.Z = weighted_z / 32;
+		double t = i;
+		t -= 16.0;
+		t /= 16.0;
+		double height = -t * t;
+		height += 1.0;
+		next.Z += height * 512.0;
+		TacticalMap->Coord_To_Pixel(previous, from);
+		TacticalMap->Coord_To_Pixel(next, to);
+		from.Y += TacticalRect.Y;
+		to.Y += TacticalRect.Y;
+		if (Clip_Line_To_Rect(from, to, clip)) {
+			segment_color = color;
+			unsigned phase = ((i - time) * 8) & 0x1F8;
+			if (phase <= 248 && phase != 0) {
+				segment_color.Adjust(phase, white);
 			}
-			CompositeSurface->Draw_Line(start_point, end_point, DSurface::Build_Hicolor_Pixel(shade));
+			CompositeSurface->Draw_Line(from, to, DSurface::Build_Hicolor_Pixel(segment_color));
 		}
-		last = next;
+		i++;
+		inverse--;
+		previous = next;
 	}
 }
-#endif
 
 
 /// <summary>
