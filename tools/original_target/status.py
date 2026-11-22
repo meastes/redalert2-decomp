@@ -613,6 +613,20 @@ def rebuild_pair(r, function_key, unit_key, suffix=''):
     return '{}{}'.format(r[unit_key], suffix)
 
 
+def rebuild_clean_lines(r):
+    """The rebuild's 'exact with no judgment call' row (user-approved process change, 2026-11-22, lane O37): the
+    source figures with every flagged row left out (provenance judgment notes, dependents of a flagged header form,
+    count-sensitive rows), with what was left out; none for rows written before the clean columns."""
+    if not r.get('clean_function_level_source_share_of_text'):
+        return []
+    return ['| C/C++ built from source, exact with no judgment call | | **{} function-level** ({} whole-unit) of .text;'
+            ' left out: judgment calls {:,} rows / {:,} B (of which header-form dependents {:,} / {:,} B), '
+            'count-sensitive {:,} rows / {:,} B |'.format(
+                r['clean_function_level_source_share_of_text'], r['clean_source_share_of_text'],
+                int(r['judgment_any_rows']), int(r['judgment_any_bytes']), int(r['header_dependent_rows']),
+                int(r['header_dependent_bytes']), int(r['count_sensitive_rows']), int(r['count_sensitive_bytes']))]
+
+
 def rebuild_lines(text, reproduced, body, regions, repository=REPOSITORY):
     """Main's tree and the rebuild tree (rebuild/, on main since 2026-11-19) side by side, never added.
     The rebuild's numbers are the last gated-landing row of rebuild/manifest/progress.csv."""
@@ -634,6 +648,7 @@ def rebuild_lines(text, reproduced, body, regions, repository=REPOSITORY):
                 r, 'function_level_reproduced_text', 'reproduced_text')),
             '| C/C++ built from source | {:.2f}% of .text | {} |'.format(100.0 * body / text, rebuild_pair(
                 r, 'function_level_source_share_of_text', 'source_share_of_text', ' of .text')),
+            ] + rebuild_clean_lines(r) + [
             '| Accepted | {:,} regions | {:,} functions in {:,} units{} |'.format(regions, int(r['functions_exact']),
                 int(r['units']), '; function-level {:,} functions'.format(int(r['function_level_functions']))
                 if r.get('function_level_functions') else ''),
