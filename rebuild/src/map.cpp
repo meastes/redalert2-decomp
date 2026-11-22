@@ -9643,7 +9643,7 @@ bool MapClass::Damage_Low_Bridge2(Cell const & cell) // RA2: 0x55EDB0, as Damage
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0055f020 has no row); main: best 98.73, tried 4 times (inline, frame)
+#ifdef RA2_NON_MATCHING // not exact: 5 bytes differ against the image-derived bound 0055f020 (1308 B, same size): the first Union's right-edge compare evaluates its operands in the other order (as in the first kind's Damage_Low_Bridge_EW); main: best 98.73, tried 4 times (inline, frame)
 bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Damage_Low_Bridge_EW for the second low bridge kind
 {
 	CellClass * cellptr1 = &Map[cell]; // RA2: as above
@@ -9715,7 +9715,7 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 #endif
 
 
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0055f540 has no row); main: best 98.73, tried 4 times (inline, frame)
+#ifdef RA2_NON_MATCHING // not exact: 5 bytes differ against the image-derived bound 0055f540 (1308 B, same size): the first Union's right-edge compare evaluates its operands in the other order (as in the first kind's Damage_Low_Bridge_NS); main: best 98.73, tried 4 times (inline, frame)
 bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Damage_Low_Bridge_NS for the second low bridge kind
 {
 	CellClass * cellptr1 = &Map[cell]; // RA2: as above
@@ -9747,9 +9747,9 @@ bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Dam
 			Damage_Low_Bridge2_Piece_NS(cell - Cell(0, 1)); // RA2: as above
 			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, 1)); // RA2: as above
 		} else if (otype < 0xDF) { // RA2: as above
-			cellptr2->Overlay = (OverlayType)0x142; // RA2: as above
-			cellptr3->Overlay = (OverlayType)0x142; // RA2: as above
-			cellptr1->Overlay = (OverlayType)0x142; // RA2: as above
+			cellptr2->Overlay = (OverlayType)0xE8; // RA2: as above
+			cellptr3->Overlay = (OverlayType)0xE8; // RA2: as above
+			cellptr1->Overlay = (OverlayType)0xE8; // RA2: as above
 			Map.Radar_Background(cellptr2->CellID); // RA2: as above
 			Map.Radar_Background(cellptr3->CellID); // RA2: as above
 			Map.Radar_Background(cellptr1->CellID); // RA2: as above
@@ -9790,16 +9790,19 @@ bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Dam
 void MapClass::Spring_Low_Bridge2_Destroyed_NS(Cell cell) // RA2: 0x55FA60, as Spring_Low_Bridge_Destroyed_NS for the second low bridge kind
 {
 	Cell tmp = cell; // RA2: as above
+	OverlayType overlay; // RA2: the overlay range read in line, as in the first kind's twin and YR's (ra2-decomp 0x57DAF0/0x57DC20)
 	do { // RA2: as above
 		tmp = Adjacent_Cell(tmp, FACING_N); // RA2: as above
-	} while (Is_Low_Bridge2(tmp)); // RA2: as above
+		overlay = Map[tmp].Overlay; // RA2: as above
+	} while (overlay >= 0xCD && overlay <= 0xE8); // RA2: as above
 
 	Cell start = Adjacent_Cell(tmp, FACING_S); // RA2: as above
 
 	tmp = cell; // RA2: as above
 	do { // RA2: as above
 		tmp = Adjacent_Cell(tmp, FACING_S); // RA2: as above
-	} while (Is_Low_Bridge2(tmp)); // RA2: as above
+		overlay = Map[tmp].Overlay; // RA2: as above
+	} while (overlay >= 0xCD && overlay <= 0xE8); // RA2: as above
 
 	Cell end = Adjacent_Cell(tmp, FACING_N); // RA2: as above
 
@@ -9810,16 +9813,19 @@ void MapClass::Spring_Low_Bridge2_Destroyed_NS(Cell cell) // RA2: 0x55FA60, as S
 void MapClass::Spring_Low_Bridge2_Destroyed_EW(Cell cell) // RA2: 0x55FB90, as Spring_Low_Bridge_Destroyed_EW for the second low bridge kind
 {
 	Cell tmp = cell; // RA2: as above
+	OverlayType overlay; // RA2: the overlay range read in line, as in the first kind's twin and YR's (ra2-decomp 0x57DAF0/0x57DC20)
 	do { // RA2: as above
 		tmp = Adjacent_Cell(tmp, FACING_W); // RA2: as above
-	} while (Is_Low_Bridge2(tmp)); // RA2: as above
+		overlay = Map[tmp].Overlay; // RA2: as above
+	} while (overlay >= 0xCD && overlay <= 0xE8); // RA2: as above
 
 	Cell start = Adjacent_Cell(tmp, FACING_E); // RA2: as above
 
 	tmp = cell; // RA2: as above
 	do { // RA2: as above
 		tmp = Adjacent_Cell(tmp, FACING_E); // RA2: as above
-	} while (Is_Low_Bridge2(tmp)); // RA2: as above
+		overlay = Map[tmp].Overlay; // RA2: as above
+	} while (overlay >= 0xCD && overlay <= 0xE8); // RA2: as above
 
 	Cell end = Adjacent_Cell(tmp, FACING_W); // RA2: as above
 
