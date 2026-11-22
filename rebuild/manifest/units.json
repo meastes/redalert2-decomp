@@ -116074,6 +116074,15 @@
     "main_source": "src/recovered/alphashp.cpp"
    },
    {
+    "entry": "0041f1c0",
+    "body": 1048,
+    "padding": 8,
+    "symbol": "?Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0041f950",
     "body": 112,
     "padding": 0,
@@ -116201,7 +116210,8 @@
    "_RAD_45": "0083c660",
    "_RAD_60": "0083c620",
    "_RAD_90": "0083c5f8",
-   "_RECT_NONE": "0083c600"
+   "_RECT_NONE": "0083c600",
+   "_?_tilemask@?1??Draw_In_Area@AlphaShapeClass@@SIXABVPoint2D@@ABV?$TRect@H@@@Z@4QBEB": "0079b850"
   }
  },
  "quat": {
