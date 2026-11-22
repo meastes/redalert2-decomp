@@ -3036,7 +3036,7 @@ symbol,address,evidence
 ?g_AccountBirthMonth@@3VWstring@@A,0x00B269A8,inferred: wonline rows 0073be00 differ only at its sites
 ?g_AccountBirthYear@@3VWstring@@A,0x00B297C4,inferred: wonline rows 0073be60 differ only at its sites
 ?g_AccountDialogUpdating@@3_NA,0x00B2ACA8,main: account_dialog_updating_b2aca8 (wonline rows 007540a0); ra2-decomp DAT_00B77EA0 in the twin
-?g_AccountEmail@@3VWstring@@A,0x00B29CE4,inferred: wonline rows 0073bdd0 differ only at its sites
+?g_BirthdateEmail@@3VWstring@@A,0x00B29CE4,"mischa85 names.csv (inferred from its matched wonline.cpp); wonline rows 0073bdd0 differ only at its sites"
 ?g_AccountExtra@@3VWstring@@A,0x00B297BC,inferred: wonline rows 0073bf50 differ only at its sites
 ?g_AccountInputEvents@@3HA,0x00B2AC98,inferred: wonline rows 007498e0 007498e0 differ only at its sites
 ?g_AccountName@@3VWstring@@A,0x00B2A640,inferred: wonline rows 0073be90 differ only at its sites
