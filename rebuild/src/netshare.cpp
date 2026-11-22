@@ -2131,91 +2131,91 @@ static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mod
 int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005C69E0, ra2-decomp's twin text (Yuri's Revenge 0x005E6920) in this tree's names
 {
 	switch (message) {
-	case WM_DRAWITEM:
-		Dialog_On_WM_DRAWITEM(lparam);
+		case WM_DRAWITEM:
+			Dialog_On_WM_DRAWITEM(lparam);
 		// Fall through: both messages have been handled.
-	case WM_ERASEBKGND:
-		return(TRUE);
+		case WM_ERASEBKGND:
+			return(TRUE);
 
-	case WM_PAINT:
-		Dialog_On_WM_PAINT(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
-		if (MultiplayerMapPreview) MultiplayerMapPreview->Blit_Preview(window);
-		Slide_Pending_Dialog(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
-		ValidateRect(window, NULL);
-		break;
-
-	case WM_NCDESTROY:
-		On_WM_NCDESTROY(window);
-		break;
-
-	case WM_COMMAND:
-		switch (LOWORD(wparam)) {
-		case IDC_CANCEL:
-			WS_Destroy_Dialog(window, 2);
+		case WM_PAINT:
+			Dialog_On_WM_PAINT(window); // RA2: the dialog is painted by the owner draw paint (0x005FEE70), not OwnerDraw::Draw_Dialog_Back
+			if (MultiplayerMapPreview) MultiplayerMapPreview->Blit_Preview(window);
+			Slide_Pending_Dialog(window); // RA2: a dialog waiting to slide in does so now (0x005E5F20)
+			ValidateRect(window, NULL);
 			break;
-		case IDC_CREATE_RANDOM_MAP: {
-			OwnerDraw::WS_Save_Dialog_Values(window); // RA2: the dialog's values are saved before it is hidden (0x005E5FC0)
-			ShowWindow(window, SW_HIDE);
-			int scenario = CreateRandomMap();
-			if (scenario != -1) {
-				MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
-				if (mode) {
-					Populate_Scenario_List(window, mode);
+
+		case WM_NCDESTROY:
+			On_WM_NCDESTROY(window);
+			break;
+
+		case WM_COMMAND:
+			switch (LOWORD(wparam)) {
+				case IDC_CANCEL:
+					WS_Destroy_Dialog(window, 2);
+					break;
+				case IDC_CREATE_RANDOM_MAP: {
+					OwnerDraw::WS_Save_Dialog_Values(window); // RA2: the dialog's values are saved before it is hidden (0x005E5FC0)
+					ShowWindow(window, SW_HIDE);
+					int scenario = CreateRandomMap();
+					if (scenario != -1) {
+						MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
+						if (mode) {
+							Populate_Scenario_List(window, mode);
 				}
-				Select_Scenario_Index(window, scenario);
-				Set_Scenario_Info_From_Index(scenario);
-				if (!MultiplayerMapPreview->Get_Preview_Surface()) Update_Network_Dialog_Preview(window);
-				Session.Options.ScenarioIndex = OriginalScenario;
-				Set_Scenario_Info_From_Index(OriginalScenario);
-				bool accepted = Accept_Map_Selection(window);
-				Darken_Surface(NULL, true);
-				if (accepted) break;
+						Select_Scenario_Index(window, scenario);
+						Set_Scenario_Info_From_Index(scenario);
+						if (!MultiplayerMapPreview->Get_Preview_Surface()) Update_Network_Dialog_Preview(window);
+						Session.Options.ScenarioIndex = OriginalScenario;
+						Set_Scenario_Info_From_Index(OriginalScenario);
+						bool accepted = Accept_Map_Selection(window);
+						Darken_Surface(NULL, true);
+						if (accepted) break;
 			}
-			OwnerDraw::Play_Dialog_Move_In(window);
-			ShowWindow(window, SW_SHOW);
-			break;
+					OwnerDraw::Play_Dialog_Move_In(window);
+					ShowWindow(window, SW_SHOW);
+					break;
 		}
-		case 1733: // RA2: the accept button
-			Accept_Map_Selection(window);
-			break;
-		case 1771: // RA2: the game mode list
-			if (!MapListBusy && HIWORD(wparam) == LBN_SELCHANGE) {
-				MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
-				if (mode) {
-					WideWstring error;
-					if (mode->vt_entry_0C(&error)) {
-						mode->AssignTeams();
-						Populate_Scenario_List(window, mode);
-						Enable_Random_Scenario(window, mode);
-						Select_Scenario_By_Name(window, PickedScenarioDescription);
-						Save_Scenario_Name();
-						ModeWarningShown = false;
-					} else {
-						if (!ModeWarningShown) {
-							ODMessageBox(error.get(), 0, NULL, false);
-							ModeWarningShown = true;
+				case 1733: // RA2: the accept button
+					Accept_Map_Selection(window);
+					break;
+				case 1771: // RA2: the game mode list
+					if (!MapListBusy && HIWORD(wparam) == LBN_SELCHANGE) {
+						MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
+						if (mode) {
+							WideWstring error;
+							if (mode->vt_entry_0C(&error)) {
+								mode->AssignTeams();
+								Populate_Scenario_List(window, mode);
+								Enable_Random_Scenario(window, mode);
+								Select_Scenario_By_Name(window, PickedScenarioDescription);
+								Save_Scenario_Name();
+								ModeWarningShown = false;
+							} else {
+								if (!ModeWarningShown) {
+									ODMessageBox(error.get(), 0, NULL, false);
+									ModeWarningShown = true;
 						}
-						SendDlgItemMessage(window, 1771, LB_SETCURSEL, 0, 0);
+								SendDlgItemMessage(window, 1771, LB_SETCURSEL, 0, 0);
 					}
 				}
 			}
+					break;
+		}
 			break;
-		}
-		break;
 
-	case 0x4EC:
-		Dialog_On_OD_4EC(window);
-		break;
+		case 0x4EC:
+			Dialog_On_OD_4EC(window);
+			break;
 
-	case 0x4E9: { // RA2: the tool tip of a mode in the list
-		MapTipRequest * request = (MapTipRequest *)lparam;
-		int id = GetDlgCtrlID(request->Window);
-		request->Text = (wchar_t const *)NULL;
-		if (id == 1771 && request->Item != -1) {
-			MultiplayerGameMode * mode = (MultiplayerGameMode *)SendDlgItemMessage(window, id, LB_GETITEMDATA, request->Item, 0);
-			if (mode) request->Text = mode->CSFTooltip.text();
+		case 0x4E9: { // RA2: the tool tip of a mode in the list
+			MapTipRequest * request = (MapTipRequest *)lparam;
+			int id = GetDlgCtrlID(request->Window);
+			request->Text = (wchar_t const *)NULL;
+			if (id == 1771 && request->Item != -1) {
+				MultiplayerGameMode * mode = (MultiplayerGameMode *)SendDlgItemMessage(window, id, LB_GETITEMDATA, request->Item, 0);
+				if (mode) request->Text = mode->CSFTooltip.text();
 		}
-		return(TRUE);
+			return(TRUE);
 	}
 
 	case OD_SUBCLASSED: {
