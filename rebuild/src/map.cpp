@@ -9643,7 +9643,7 @@ bool MapClass::Damage_Low_Bridge2(Cell const & cell) // RA2: 0x55EDB0, as Damage
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: 5 bytes differ against the image-derived bound 0055f020 (1308 B, same size): the first Union's right-edge compare evaluates its operands in the other order (as in the first kind's Damage_Low_Bridge_EW); main: best 98.73, tried 4 times (inline, frame)
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0055f020 has no row); main: best 98.73, tried 4 times (inline, frame); 5 of 1308 bytes differ against the frozen image bound (image_bounds.csv): the load order of the two right edges in the expanded Union, 2026-11-22 (lane F22)
 bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Damage_Low_Bridge_EW for the second low bridge kind
 {
 	CellClass * cellptr1 = &Map[cell]; // RA2: as above
@@ -9715,7 +9715,7 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 #endif
 
 
-#ifdef RA2_NON_MATCHING // not exact: 5 bytes differ against the image-derived bound 0055f540 (1308 B, same size): the first Union's right-edge compare evaluates its operands in the other order (as in the first kind's Damage_Low_Bridge_NS); main: best 98.73, tried 4 times (inline, frame)
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0055f540 has no row); main: best 98.73, tried 4 times (inline, frame); 5 of 1308 bytes differ against the frozen image bound (image_bounds.csv): the load order of the two right edges in the expanded Union, 2026-11-22 (lane F22)
 bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Damage_Low_Bridge_NS for the second low bridge kind
 {
 	CellClass * cellptr1 = &Map[cell]; // RA2: as above
@@ -9790,7 +9790,7 @@ bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Dam
 void MapClass::Spring_Low_Bridge2_Destroyed_NS(Cell cell) // RA2: 0x55FA60, as Spring_Low_Bridge_Destroyed_NS for the second low bridge kind
 {
 	Cell tmp = cell; // RA2: as above
-	OverlayType overlay; // RA2: the overlay range read in line, as in the first kind's twin and YR's (ra2-decomp 0x57DAF0/0x57DC20)
+	OverlayType overlay; // RA2: the range is tested in place, as ra2-decomp's twin writes the first kind (its Spring_Low_Bridge_Destroyed_NS/_EW)
 	do { // RA2: as above
 		tmp = Adjacent_Cell(tmp, FACING_N); // RA2: as above
 		overlay = Map[tmp].Overlay; // RA2: as above
@@ -9813,7 +9813,7 @@ void MapClass::Spring_Low_Bridge2_Destroyed_NS(Cell cell) // RA2: 0x55FA60, as S
 void MapClass::Spring_Low_Bridge2_Destroyed_EW(Cell cell) // RA2: 0x55FB90, as Spring_Low_Bridge_Destroyed_EW for the second low bridge kind
 {
 	Cell tmp = cell; // RA2: as above
-	OverlayType overlay; // RA2: the overlay range read in line, as in the first kind's twin and YR's (ra2-decomp 0x57DAF0/0x57DC20)
+	OverlayType overlay; // RA2: the range is tested in place, as ra2-decomp's twin writes the first kind (its Spring_Low_Bridge_Destroyed_NS/_EW)
 	do { // RA2: as above
 		tmp = Adjacent_Cell(tmp, FACING_W); // RA2: as above
 		overlay = Map[tmp].Overlay; // RA2: as above
