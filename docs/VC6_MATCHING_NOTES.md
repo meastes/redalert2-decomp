@@ -3664,9 +3664,17 @@ Found in the rebuild (lane F14, high): two inline_call rows worked from prepared
   expanded Length converting Y, Z, X as the image does (lane F2's note: the order follows the function's other
   expansions, here it follows the right call list). A flip that needs more than thirty call statements reads either
   as 264 to 288 units of root budget or as the root crossing the 1000 floor only there (2 * S passes 1000 near
-  K=33); the two cannot be told apart from the root alone, and one inline site less after the disputed one
-  (three single probes) does not flip it.
+  K=33). Three more probes tell them apart: the site does not answer to what the root spent before it (it stays
+  a call without the first distance, without `contacts.Add` and without `Delete_All`), and with one inline site
+  less after it (`Coord(Position)` for the `Get_Coord()` property at the sound, the same bytes) the flip moves to
+  K=17..24. So the root is above the floor, a site after the disputed one is worth 12 to 16 call statements, and
+  the image is about three sites lighter after the second distance or 132 to 144 units larger at the root. Pads
+  at the end of the root and a site count after the disputed call, taken together, give both numbers in six
+  compiles; `Scen->RandomNumber` in place of an expanded `Random_Pick` is told from it by the argument order
+  (the expanded helper's call comes before the outer call's pushes).
 - `if (x < 0 || x > 3) x = 0;` on an int and the archive's `switch` over the four values with a default compile to
   the same object here (the signed pair `jl` / `jle`), and the same inline decisions: reinf's `_Create_Paradrop` has
   the archive's Create_Air_Reinforcement as its ancestor (reinf.cpp:841), whose switch is the form main's text has,
-  and it does not move `Coord(Cell const &, int)` 0x61EA80 in Do_Reinforcements 0x639970.
+  and it does not move `Coord(Cell const &, int)` 0x61EA80 in Do_Reinforcements 0x639970. Out-of-line call
+  statements inside the paradrop (4 units each) leave the constructor a call from ten on and not at nine: the
+  original's paradrop body is 37 to 40 units larger than ours, one size class, not a cast or two.
