@@ -3877,6 +3877,13 @@ Found in the rebuild (lane F24, high):
   the local vector's destructor at the return is expanded where the image calls it (0x40CCB0). Two things were
   being traded against each other in one statement; the row needs the three-argument form plus the charged sites
   the original has elsewhere.
+- Sizing a missing-site count with discarded accessor statements: in Railgun_Beam_Damage, with the twin's whole text,
+  one or two extra `coord.As_Cell();` statements ahead of the loop (scratch probes, never a landing form) make the
+  function exact, and three or more break it again: the window is two sites wide, so the original has one or two
+  more charged sites than the twin's Yuri's Revenge text. A member-returning accessor does not count (an if/else
+  over Cell_Bridge_Occupier() and Cell_Occupier() in place of Cell_Occupier(bool) changes nothing), and an extra
+  level inside an already expanded helper did not count here either (Percent_Chance written through Random_Pick,
+  at either site or both). Probe with a callee that computes something, and expect the window to be narrow.
 ## Two sites that answer a root spend in the wrong order; a spent root that still expands a distance; bind a parked draft's template copies first (found in the rebuild (lane F23, high))
 
 - When two sites of the same nested callee differ from the image, probe the root before choosing forms, and read
@@ -3924,6 +3931,34 @@ Found in the rebuild (lane F24, high):
   Cells and Coords change the frame size and score worse. A shifted tie order with the same slot set points at
   one temporary's reference count or creation place (the Scout680 rule), which a /FAs variable map shows
   directly; spellings of the statements do not reach it.
+
+## A 16-bit global is loaded as a dword only where the compiler knows its place: extern scalars stay 16-bit, extern array elements widen (found in the rebuild (lane F25, high))
+
+Found in the rebuild (lane F25, high):
+
+- Under /G5 VC6 reads an `unsigned short` global with a 32-bit load (`mov eax, dword ptr [g]`, then
+  `and r, 0xffff` or a 32-bit `and`) when it may read four bytes there, and with a 16-bit load (`mov ax, word
+  ptr [g]`, zero-extended as `xor r, r` / `mov r16, ax`) when it may not. What decides is the declaration the
+  unit sees, not the use: (a) an `extern unsigned short g;` scalar is never widened; (b) element 0 of an
+  `extern unsigned short g[];` array is widened (element 1, two bytes in, is not); (c) a scalar the unit itself
+  defines with an initialiser is widened when it lies at a multiple of four in the unit's data and not when it
+  lies two bytes in; (d) defined without an initialiser the first two masks lost seven ownrdraw rows (measured as rows, not
+  load by load).
+- So the load width of one global across the image tells how it is declared. Survey every reference to the
+  address (raw search for the four address bytes, the 0x66 prefix before the opcode): OwnerDraw's three colour
+  masks at 0xA763DC / DE / E0 are read as dwords at DC and E0 only inside ownrdraw's own functions (20 sites),
+  never at DE, and never in egos (Show_Credits) or srfcache, which only expand the inline Blend_Color. That is
+  three scalars defined together with initialisers in ownrdraw.cpp and declared `extern` in the header; the
+  tree's two-entry array for the first two (main's form, mischa85's copy of it) reproduced ownrdraw's rows but
+  widened the DC load in every other unit that expands Blend_Color.
+- egos Show_Credits 0x4B37C0 (2,924 B; main's best 99.54 in ten tries, "frame, register, order"): the 22
+  differing instructions were all this one load in the two expanded Blend_Color copies (and the scheduling that
+  follows from it). With the three scalars the function is exact as it stood; ownrdraw keeps 229 rows, srfcache
+  16, and the other 39 includers of ownrdraw.h do not move. The `(unsigned int)` cast main carried on the red
+  mask in Shade_Edges' two halving expressions does nothing and is gone.
+- When a parked row's residue is `mov r, dword ptr [g]` + `and r, 0xffff` against a 16-bit load of the same
+  address (or the reverse), look at the declaration of g before the expression: array or scalar, defined here or
+  extern, initialised or not.
 ## A product of two calls follows the callees' declaration order; an inline's return form reschedules the caller's other blocks; test a header form on every exact includer before choosing it (found in the rebuild (lane F26, high))
 
 Found in the rebuild (lane F26, high):
