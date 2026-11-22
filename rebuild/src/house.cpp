@@ -3108,7 +3108,7 @@ bool HouseClass::Place_Object(RTTIType type, int id, bool naval, Cell const & ce
 			BuildingClass * builder = tech->Who_Can_Build_Me(false, true); // RA2: the builder's creation sound
 			if (builder && builder->Fetch_RTTI() == RTTI_BUILDING) {
 				int sound = builder->Class->CreateUnitSound;
-				if (sound != -1) VocClass::PlayIndexAtPos(sound, tech->PositionCoord, 0);
+				if (sound != VOC_NONE) VocClass::PlayIndexAtPos(sound, tech->PositionCoord, 0);
 			}
 		}
 	}
@@ -3125,7 +3125,7 @@ bool HouseClass::Place_Object(RTTIType type, int id, bool naval, Cell const & ce
 /// <param name="product">The object that just rolled off the production line.</param>
 void HouseClass::Just_Built(TechnoClass * product)
 {
-	int sound = -1; // RA2: the creation sound of the product, played at its location below
+	int sound = VOC_NONE; // RA2: the creation sound of the product, played at its location below
 	IsBuiltSomething = true;
 
 	TechnoTypeClass const * ttype = product->Techno_Type_Class(); // RA2: the type through the virtual accessor
@@ -3154,10 +3154,10 @@ void HouseClass::Just_Built(TechnoClass * product)
 			sound = Rule->CreateAircraftSound; // RA2: as above
 			break;
 	}
-	if (ttype->CreateSound != -1) { // RA2: the type's own sound wins
+	if (ttype->CreateSound != VOC_NONE) { // RA2: the type's own sound wins
 		sound = ttype->CreateSound; // RA2: as above
 	}
-	if (sound != -1) { // RA2: as above
+	if (sound != VOC_NONE) { // RA2: as above
 		Coord coord = product->Position; // RA2: as above
 		VocClass::PlayAt(sound, coord); // RA2: as above
 	}

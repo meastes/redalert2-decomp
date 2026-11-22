@@ -2453,11 +2453,11 @@ bool InfantryClass::Do_Action(DoType todo, bool force, bool randomize)
 
 	if (todo != Doing && (Doing == DO_NOTHING || force || MasterDoControls[Doing].Interrupt)) {
 		if (todo == DO_DEPLOY) { // RA2: the deploy and undeploy sounds
-			if (Techno_Type_Class()->DeploySound != -1) { // RA2: as above
+			if (Techno_Type_Class()->DeploySound != VOC_NONE) { // RA2: as above
 				VocClass::PlayAt(Techno_Type_Class()->DeploySound, PositionCoord); // RA2: as above
 			}
 		} else if (todo == DO_UNDEPLOY) { // RA2: as above
-			if (Techno_Type_Class()->UndeploySound != -1) { // RA2: as above
+			if (Techno_Type_Class()->UndeploySound != VOC_NONE) { // RA2: as above
 				VocClass::PlayAt(Techno_Type_Class()->UndeploySound, PositionCoord); // RA2: as above
 			}
 		}
