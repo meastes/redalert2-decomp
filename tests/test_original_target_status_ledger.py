@@ -188,8 +188,8 @@ class RebuildCategoryLineTests(unittest.TestCase):
                          '| C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) '
                          '| 100 B, 10.00% | **90 B, 9.00% function-level** (80 B, 8.00% whole-unit); gap to main '
                          '0.0 KB (0.0 KB whole-unit) |')
-        self.assertEqual(self.line(lines, '| Frozen padding'), '| Frozen padding of accepted rows | 20 B | 12 '
-                         'function-level (10 whole-unit) B |')
+        self.assertEqual(self.line(lines, '| Frozen padding'), '| Frozen padding of accepted rows | 20 B | 12 B '
+                         'function-level (10 B whole-unit) |')
 
     def test_clean_row_needs_the_body_only_columns(self):
         lines = self.lines(dict(self.BASE, **dict(self.BODY, **self.CLEAN)))
@@ -202,6 +202,12 @@ class RebuildCategoryLineTests(unittest.TestCase):
         self.assertTrue(self.line(lines, '| C/C++ bodies, exact with no judgment call').endswith(
             '| from the next gated landing |'))
         self.assertIn('function-level from the next gated landing', self.line(lines, '| C/C++ bodies matched'))
+
+    def test_clean_row_shows_body_bytes_when_the_row_has_them(self):
+        row = dict(self.BASE, **dict(self.BODY, **dict(self.CLEAN, clean_c_body_bytes='40',
+                                                         clean_function_level_c_body_bytes='42')))
+        self.assertIn('**42 B, 4.250% function-level** (40 B, 4.000% whole-unit) of .text; left out',
+                      self.line(self.lines(row), '| C/C++ bodies, exact with no judgment call'))
 
     def test_judgment_line_names_both_definitions(self):
         line = self.line(self.lines(dict(self.BASE, **dict(self.BODY, **self.CLEAN))), '| Judgment calls')

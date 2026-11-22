@@ -105,8 +105,10 @@ line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m
             # header_dependent_* come from header forms only (rebuild_census.clean_exact).
             clean_functions=m['clean_whole_rows'], clean_bytes=m['clean_whole_bytes'],
             clean_source_share_of_text='%.3f%%' % (100.0 * m['clean_whole_source_bytes'] / TEXT),
+            clean_c_body_bytes=m['clean_whole_source_bytes'],
             clean_function_level_functions=m['clean_function_rows'], clean_function_level_bytes=m['clean_function_bytes'],
             clean_function_level_source_share_of_text='%.3f%%' % (100.0 * m['clean_function_source_bytes'] / TEXT),
+            clean_function_level_c_body_bytes=m['clean_function_source_bytes'],
             judgment_any_rows=m['judgment_any_rows'], judgment_any_bytes=m['judgment_any_bytes'],
             header_dependent_rows=m['header_dependent_rows'], header_dependent_bytes=m['header_dependent_bytes'],
             tree='rebuild-trial')

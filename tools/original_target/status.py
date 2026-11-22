@@ -660,17 +660,20 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
                                                                                     pct(whole_repro), whole_repro)
         body_cell = '**{:,} B, {} function-level** ({:,} B, {} whole-unit); gap to main {} ({} whole-unit)'.format(
             fl_body, pct(fl_body), cat['body'], pct(cat['body']), kb(main['body'] - fl_body), kb(main['body'] - cat['body']))
-        pad_cell = '{:,} function-level ({:,} whole-unit)'.format(fl_pad, cat['padding'])
+        pad_cell = '{:,} B function-level ({:,} B whole-unit)'.format(fl_pad, cat['padding'])
     else:
         repro_cell = '{} whole-unit ({:,} B); function-level from the next gated landing'.format(pct(whole_repro),
                                                                                                  whole_repro)
         body_cell = '{:,} B, {} whole-unit; gap to main {}; function-level from the next gated landing'.format(
             cat['body'], pct(cat['body']), kb(main['body'] - cat['body']))
-        pad_cell = '{:,} whole-unit'.format(cat['padding'])
+        pad_cell = '{:,} B whole-unit'.format(cat['padding'])
     if r.get('clean_function_level_source_share_of_text') and level:
-        clean_cell = ('**{} function-level** ({} whole-unit) of .text; left out: judgment calls {:,} rows / {:,} B (of '
+        fl_b, w_b = (('{:,} B, '.format(int(r['clean_function_level_c_body_bytes'])),
+                      '{:,} B, '.format(int(r['clean_c_body_bytes']))) if r.get('clean_c_body_bytes') else ('', ''))
+        clean_cell = ('**{}{} function-level** ({}{} whole-unit) of .text; left out: judgment calls {:,} rows / {:,} B (of '
                       'which header-form dependents {:,} / {:,} B), count-sensitive {:,} rows / {:,} B').format(
-            r['clean_function_level_source_share_of_text'], r['clean_source_share_of_text'], int(r['judgment_any_rows']),
+            fl_b, r['clean_function_level_source_share_of_text'], w_b, r['clean_source_share_of_text'],
+            int(r['judgment_any_rows']),
             int(r['judgment_any_bytes']), int(r['header_dependent_rows']), int(r['header_dependent_bytes']),
             int(r['count_sensitive_rows']), int(r['count_sensitive_bytes']))
     else:
@@ -685,7 +688,7 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
              '| {} |'.format(main['body'], pct(main['body']), body_cell),
              '| Evidenced inline assembly (cited TibSun `__asm`; not C/C++ credit) | {:,} B | {:,} B in {:,} rows '
              '(whole-unit) |'.format(main['evidenced_inline_asm'], cat['evidenced_inline_asm'], cat['inline_asm_rows']),
-             '| Frozen padding of accepted rows | {:,} B | {} B |'.format(main['padding'], pad_cell),
+             '| Frozen padding of accepted rows | {:,} B | {} |'.format(main['padding'], pad_cell),
              '| Linked library members (the same archive members in both builds) | {:,} B | {:,} B |'.format(
                  lib_bytes, lib_bytes),
              '| Assembled handwritten assembly (the same adopted TibSun .asm procedures in both builds) | {:,} B '
