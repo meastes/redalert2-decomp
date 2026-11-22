@@ -93,7 +93,7 @@ int CALLBACK Restate_Mission_Dialog_Proc(HWND window, UINT message, WPARAM wpara
 		case OD_SUBCLASSED:
 			{
 				HWND item = GetDlgItem(window, 0x6e7);
-				SendMessage(item, OD_SETTEXTW, 0, (LPARAM)RestateText);
+			SendMessage(item, OD_SETTEXTW, 0, (LPARAM)RestateText);
 			}
 			break;
 	}
