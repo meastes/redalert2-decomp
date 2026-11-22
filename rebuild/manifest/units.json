@@ -128437,6 +128437,15 @@
     "main_source": "src/recovered/planmgr.cpp"
    },
    {
+    "entry": "00616a50",
+    "body": 239,
+    "padding": 1,
+    "symbol": "?Planning_Convert_Loop_Moves@@YIXPAVTechnoClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00616b40",
     "body": 131,
     "padding": 13,
@@ -129565,7 +129574,14 @@
    "_$S187": "00a76661",
    "_$S193": "00a76660"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "count_sensitive": {
+   "00614010": {
+    "header": "none: planmgr.cpp's own definition of Planning_Convert_Loop_Moves 0x616A50 (ra2-decomp's twin text, src/planmgr.cpp:2192 FUN_00639CB0, with the twin's Node_At form), which lands exact (lane F27, 2026-11-22; owner ruling: land Convert_Loop_Moves, park Planning_Update under DECISIONS 91)",
+    "note": "lane O40 probe 2026-11-22: (a) the displacing change is evidenced content (the twin's text); (b)(i) Planning_Update uses nothing Convert_Loop_Moves adds (any definition of it flips Planning_Update the same way, lane F27); (ii) windows above; (c) the unchanged text was exact while the neighbour was undefined. The difference is one load-order tie (4 bytes: mov eax,[esp+0x10] and mov ecx,[esp+0x1c] exchanged)",
+    "windows": "probe declarations after Planning_Update's declaration in planning.h, Convert_Loop_Moves defined: +8 +12 exact; +1 +2 +3 +4 +6 +16 off"
+   }
+  }
  },
  "taction": {
   "core": [
