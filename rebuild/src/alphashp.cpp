@@ -306,12 +306,12 @@ void AlphaShapeClass::Draw_In_Area(Point2D const & point, Rect const & cliprect)
 					AlphaBuffer->Get_Buffer_Width() - right + left;
 				int mask_skip = ISO_TILE_PIXEL_W - r4.Width;
 
-				const unsigned char *maskptr =
+				const unsigned char * maskptr =
 					&_tilemask[ISO_TILE_PIXEL_W * offset.Y + offset.X];
-				unsigned char *shapeptr =
+				unsigned char * shapeptr =
 					(unsigned char *)shape->Get_Data(0);
 
-				unsigned short *alphaptr =
+				unsigned short * alphaptr =
 					(unsigned short *)AlphaBuffer->Get_Buffer_Offset(
 						Point2D(left, top - TacticalRect.Y));
 
@@ -331,13 +331,13 @@ void AlphaShapeClass::Draw_In_Area(Point2D const & point, Rect const & cliprect)
 							}
 							alphaptr++;
 							alphaptr = (unsigned short *)
-								AlphaBuffer->Wrap_Overflow((unsigned)alphaptr);
+										   AlphaBuffer->Wrap_Overflow((unsigned)alphaptr);
 						}
 						shapeptr += shape_skip;
 						maskptr += mask_skip;
 						alphaptr += alpha_skip;
 						alphaptr = (unsigned short *)
-							AlphaBuffer->Wrap_Overflow((unsigned)alphaptr);
+									   AlphaBuffer->Wrap_Overflow((unsigned)alphaptr);
 					}
 				} else {
 					for (int i = top; i < bottom; i++) {
