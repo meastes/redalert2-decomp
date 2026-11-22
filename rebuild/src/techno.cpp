@@ -4698,7 +4698,7 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 				int spread = Scen->RandomNumber(Rule->BallisticScatter / 2, Rule->BallisticScatter);
 				DirType facing(Random_Double(0.0, M_PI * 2));
 				displacement = Move_Coord(displacement, facing, spread);
-			  } else {
+			} else {
 				float length = Vector3((float)displacement.X, (float)displacement.Y, (float)displacement.Z).Length();
 				int spread = Random_Pick(0, Rule->BallisticScatter);
 				spread *= (int)length;
@@ -4736,7 +4736,7 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 			RadialFireSegment++;
 			if (RadialFireSegment >= segments) {
 				RadialFireSegment = 0;
-			  }
+			}
 		} else {
 			velocity.Set_Yaw(dir);
 		}
@@ -4753,9 +4753,9 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 		} else if (bullet->Class->IsVoxel) {
 			if (target->Center_Coord().Z < Center_Coord().Z) {
 				pitch = DirType(DIR_S);
-			  } else {
+			} else {
 				pitch = DirType(DIR_E);
-			  }
+			}
 		} else {
 			int abs_z = abs(height);
 			if (abs_z > 200) {
