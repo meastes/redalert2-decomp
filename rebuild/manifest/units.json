@@ -1483,7 +1483,7 @@
     "entry": "004f0e10",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E67",
+    "symbol": "_$E234",
     "main_symbol": "_$E67",
     "main_source": "src/recovered/house.cpp"
    },
@@ -1491,7 +1491,7 @@
     "entry": "004f0e20",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E66",
+    "symbol": "_$E233",
     "main_symbol": "_$E66",
     "main_source": "src/recovered/house.cpp"
    },
@@ -15889,7 +15889,8 @@
    "_RAD_45": "008530e0",
    "_RAD_60": "008530b8",
    "_RAD_90": "00853090",
-   "_RECT_NONE": "00853098"
+   "_RECT_NONE": "00853098",
+   "_RECT_NONE_2": "00853108"
   }
  },
  "ipxconn": {
@@ -16344,7 +16345,7 @@
     "entry": "0040fef0",
     "body": 23,
     "padding": 9,
-    "symbol": "?get@Leaf_40fef0@@QAEXXZ",
+    "symbol": "_$E49",
     "main_symbol": "?get@Leaf_40fef0@@QAEXXZ",
     "main_source": "src/recovered/unidentified/seed_views/0040fef0.cpp"
    },
@@ -16649,7 +16650,8 @@
    "?As_Coord@AbstractClass@@UBE?AVCoord@@XZ": "004102e0",
    "?AI@AbstractClass@@UAEXXZ": "00410310",
    "_$E7": "0x0040fd00",
-   "_$E2": "0x0040fcf0"
+   "_$E2": "0x0040fcf0",
+   "_RECT_NONE_2": "00839c78"
   },
   "partial_ok": true
  },
@@ -17089,7 +17091,7 @@
   "status": "catalogued",
   "range": [
    "00436a80",
-   "004370e0"
+   "00437740"
   ],
   "mischa85": "tibsun: functions compiled from src/bounce.cpp, matched, without gaps; ?AI@BounceClass@@QAE?AW4BounceResultType@@XZ not placed",
   "main_options": [
@@ -17245,6 +17247,51 @@
     "symbol": "?Get_Remaining_Motion@BounceClass@@QBENXZ",
     "main_symbol": "?Get_Remaining_Motion@BounceClass@@QBENXZ",
     "main_source": "src/recovered/bounce.cpp"
+   },
+   {
+    "entry": "004370e0",
+    "body": 1448,
+    "padding": 8,
+    "symbol": "?AI@BounceClass@@QAE?AW4BounceResultType@@XZ",
+    "main_symbol": "",
+    "main_source": "",
+    "frozen_bound": {
+     "population": "population-54",
+     "kind": "ordinary function main never bounded",
+     "note": "BounceClass::AI (mischa85 names.csv; anim's call); seeded-pass5-aligned row 1448 bytes + its 8-byte gap row; bounded by bounce's exact rows Get_Remaining_Motion (ends 0x4370E0) and Vector3::Vector3(float, float, float) (0x437690); main has it non-exact, best 99.77 (lane F18, the session 0x673090 precedent)"
+    }
+   },
+   {
+    "entry": "00437690",
+    "body": 25,
+    "padding": 7,
+    "symbol": "??0Vector3@@QAE@MMM@Z",
+    "main_symbol": "?Set_00437690@Vector3@@QAEAAU1@MMM@Z",
+    "main_source": "src/recovered/classes/Vector3/Set.cpp"
+   },
+   {
+    "entry": "004376b0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "??XVector3@@QAEAAV0@M@Z",
+    "main_symbol": "?Scale_004376b0@Vector3@@QAEAAU1@M@Z",
+    "main_source": "src/recovered/classes/Vector3/Scale.cpp"
+   },
+   {
+    "entry": "004376e0",
+    "body": 33,
+    "padding": 15,
+    "symbol": "??YVector3@@QAEAAV0@ABV0@@Z",
+    "main_symbol": "?Add_004376e0@Vector3@@QAEAAU1@ABU1@@Z",
+    "main_source": "src/recovered/classes/Vector3/Add.cpp"
+   },
+   {
+    "entry": "00437710",
+    "body": 45,
+    "padding": 3,
+    "symbol": "?Length@Vector3@@QBEMXZ",
+    "main_symbol": "?Length@Vector3@@QBEMXZ",
+    "main_source": "src/recovered/bounce.cpp"
    }
   ],
   "references": {
@@ -17262,7 +17309,10 @@
    "_RAD_45": "0084ec58",
    "_RAD_60": "0084ec30",
    "_RAD_90": "0084ec08",
-   "_RECT_NONE": "0084ec10"
+   "_RECT_NONE": "0084ec10",
+   "__real@8@4000a000000000000000": "0079ca78",
+   "__real@8@bff2d1b71758e2196800": "0079caa0",
+   "__real@8@bff39d495182a9930800": "0079ca98"
   },
   "partial_ok": true
  },
@@ -50430,13 +50480,14 @@
     "entry": "00432270",
     "body": 23,
     "padding": 9,
-    "symbol": "?get@Leaf_432270@@QAEXXZ",
+    "symbol": "_$E25",
     "main_symbol": "?get@Leaf_432270@@QAEXXZ",
     "main_source": "src/recovered/bittext.cpp"
    }
   ],
   "references": {
-   "_RECT_NONE": "0084e9c0"
+   "_RECT_NONE": "0084e9c0",
+   "_RECT_NONE_2": "0084e9d8"
   },
   "partial_ok": true
  },
@@ -110553,7 +110604,7 @@
     "entry": "0060d0f0",
     "body": 23,
     "padding": 9,
-    "symbol": "?get@Leaf_60d0f0@@QAEXXZ",
+    "symbol": "_$E152",
     "main_symbol": "?get@Leaf_60d0f0@@QAEXXZ",
     "main_source": "src/recovered/unidentified/seed_views/0060d0f0.cpp"
    }
@@ -110588,7 +110639,8 @@
    "__FireStepY": "007eb8a4",
    "__FireStepX": "007eb884",
    "?Fetch_RTTI@ParticleSystemClass@@UBE?AW4RTTIType@@XZ": "0060d010",
-   "?Class_Of@ParticleSystemClass@@UBEPBVObjectTypeClass@@XZ": "0060d020"
+   "?Class_Of@ParticleSystemClass@@UBEPBVObjectTypeClass@@XZ": "0060d020",
+   "_RECT_NONE_2": "00a765a0"
   },
   "partial_ok": true
  },
@@ -110774,6 +110826,19 @@
     "symbol": "?Smoke_Behavior_AI@ParticleClass@@QAEXXZ",
     "main_symbol": "?Smoke_Behavior_AI@ParticleClass@@QAEXXZ",
     "main_source": "src/recovered/particle.cpp"
+   },
+   {
+    "entry": "00609540",
+    "body": 1069,
+    "padding": 3,
+    "symbol": "?Spark_Behavior_AI@ParticleClass@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "frozen_bound": {
+     "population": "population-54",
+     "kind": "ordinary function main never bounded",
+     "note": "ParticleClass::Spark_Behavior_AI (mischa85 names.csv; Behavior_AI's one call at 0x609CC8); seeded-pass5-aligned row 1069 bytes + its 3-byte gap row; bounded by particle's exact rows Smoke_Behavior_AI (ends 0x609540) and Fire_Behavior_AI (0x609970); main has it non-exact, best 66.45 (lane F18, the session 0x673090 precedent)"
+    }
    },
    {
     "entry": "00609970",
@@ -124472,9 +124537,11 @@
     "entry": "00522540",
     "body": 23,
     "padding": 0,
-    "symbol": "?get@Leaf_522540@@QAEXXZ",
+    "symbol": "_$E178",
     "main_symbol": "?get@Leaf_522540@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/00522540.cpp"
+    "main_source": "src/recovered/unidentified/seed_views/00522540.cpp",
+    "gap_padding": 9,
+    "gap_population": "population-106"
    }
   ],
   "references": {
@@ -124503,7 +124570,8 @@
    "?Clear@?$VectorClass@PAVIonBlastClass@@@@UAEXXZ": "005222f0",
    "?ID@?$VectorClass@PAVIonBlastClass@@@@UAEHABQAVIonBlastClass@@@Z": "00522320",
    "?ID@?$VectorClass@PAVIonBlastClass@@@@UAEHPBQAVIonBlastClass@@@Z": "00522360",
-   "_$S172": "00a51948"
+   "_$S172": "00a51948",
+   "_RECT_NONE_2": "00a51fc0"
   },
   "partial_ok": true
  },
@@ -152484,7 +152552,7 @@
     "entry": "006ac7a0",
     "body": 1,
     "padding": 15,
-    "symbol": "?unknown_empty_006ac7a0@seed_006ac7a0@@YAXXZ",
+    "symbol": "_$E298",
     "main_symbol": "?unknown_empty_006ac7a0@seed_006ac7a0@@YAXXZ",
     "main_source": "src/recovered/tactical.cpp"
    },
