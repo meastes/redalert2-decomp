@@ -5771,13 +5771,13 @@ bool MapGeneratorClass::Cell_In_Generation_Shape(Cell const & cell, Rect const &
 
 /// <summary>
 /// RA2: grows a patch of land (clear tiles in the water) of about count cells as a priority-queue flood fill from
-/// the seed point, or from a random clear unclaimed cell when the seed is (0,0). Candidate cells are scored by their
+/// the seed point, or from a random unclaimed water cell when the seed is (0,0). Candidate cells are scored by their
 /// distance from a point that wanders off by a normal sample of the wander scale every step -- or, when weighted,
 /// by Direction_Weighted_Cell_Distance -- so the patch comes out ragged. The cells taken become the working region;
 /// the region's shores are then built. If the shores cannot be built, the region is flooded again.
 /// </summary>
 /// <returns>The number of cells taken, or 0 when no seed was found or the region was flooded again.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0057d3a0 has no row); main: best 74.41, tried 3 times
+#ifdef RA2_NON_MATCHING // not exact: 2499 bytes differ against the image-derived bound 0057d3a0 (2415 B; ours 2576 B); calls as the image except one Heapify the image keeps out of line in the last Extract_Min (ours expands it); main: best 74.41, tried 3 times
 int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const & seed, bool shaped, Cell const & center, double wander, bool weighted)
 {
 	if (count <= 400) {
@@ -5788,27 +5788,27 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 	PriorityQueueClass<CellNode> * queue = new PriorityQueueClass<CellNode>(heap_size);
 
 	/*
-	 * Without a seed, pick a clear cell that no region has claimed yet.
+	 * Without a seed, pick a water cell that no region has claimed yet.
 	 */
 	Cell start;
 	if (seed.X == 0 && seed.Y == 0) {
 		int tries = 0;
 		do {
+			unsigned int x_max = Map.PlayRect.Width - 1;
+			unsigned int x;
 			do {
-				unsigned int x;
-				do {
-					x = (unsigned int)RMG_RANDOM_DOUBLE2(Map.PlayRect.Width);
-				} while (x > (unsigned int)Map.PlayRect.Width - 1);
-				unsigned int y;
-				do {
-					y = (unsigned int)RMG_RANDOM_DOUBLE2(Map.PlayRect.Height);
-				} while (y > (unsigned int)Map.PlayRect.Height - 1);
-				start = Cell(x + 1 + y, Map.PlayRect.Width - x + y);
-				if (++tries >= 200) {
-					return(0);
-				}
-			} while (RMGCellData == NULL || MapRegionClass::Get_Cell_Data(start).RegionID != 0);
-		} while (!Map[start].Is_Tile_Clear());
+				x = (unsigned int)(RMG_RANDOM_DOUBLE(x_max + 1));
+			} while (x > x_max);
+			unsigned int y_max = Map.PlayRect.Height - 1;
+			unsigned int y;
+			do {
+				y = (unsigned int)(RMG_RANDOM_DOUBLE(y_max + 1));
+			} while (y > y_max);
+			start = Cell(1, Map.PlayRect.Width) + Cell(x, -x) + Cell(y, y);
+			if (++tries >= 200) {
+				break;
+			}
+		} while ((RMGCellData != NULL && MapRegionClass::Get_Cell_Data(start).RegionID != 0) || !Map[start].Is_Tile_With_Water());
 		if (tries >= 200) {
 			return(0);
 		}
@@ -5822,12 +5822,12 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 	float weight_x = 0.0f;
 	float weight_y = 0.0f;
 	if (!(bounds == RECT_NONE)) {
-		if (bounds.Height < bounds.Width) {
+		if (bounds.Width > bounds.Height) {
 			weight_x = 1.0f;
-			weight_y = (float)bounds.Width / (float)bounds.Height * 1.2;
+			weight_y = (double)bounds.Width / bounds.Height * 1.2;
 		} else {
 			weight_y = 1.0f;
-			weight_x = (float)bounds.Height / (float)bounds.Width * 1.2;
+			weight_x = (double)bounds.Height / bounds.Width * 1.2;
 		}
 	}
 
@@ -5844,8 +5844,10 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 	queue->Insert(nodes[0]);
 	CellNode * node = queue->Extract_Min();
 
-	double inverse_x = 1.0 / ((double)bounds.Width * 0.5 * (double)bounds.Width * 0.5);
-	double inverse_y = 1.0 / ((double)bounds.Height * 0.5 * (double)bounds.Height * 0.5);
+	double half_width = bounds.Width * 0.5;
+	double inverse_x = 1.0 / (half_width * half_width);
+	double half_height = bounds.Height * 0.5;
+	double inverse_y = 1.0 / (half_height * half_height);
 
 	while (spread_count < count && node != NULL) {
 		if (RMGCellData != NULL) {
@@ -5858,17 +5860,17 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 			Cell adjacent = Adjacent_Cell(node->Element, (FacingType)facing);
 			if (My_In_Radar(adjacent)) {
 				MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(adjacent);
-				if (data.RegionID == 0 && data.SpreadID != WorkingRegionID && Map[adjacent].Is_Tile_Clear() && marker_index < heap_size &&
+				if (data.RegionID == 0 && data.SpreadID != WorkingRegionID && Map[adjacent].Is_Tile_With_Water() && marker_index < heap_size &&
 					Cell_In_Generation_Shape(adjacent, bounds, shaped, inverse_x, inverse_y)) {
 
 					newnode->Element = adjacent;
-					Cell wander_cell((int)wander_x, (int)wander_y);
-					if (!weighted) {
+					Cell wander_cell((int)(wander_x + 0.5), (int)(wander_y + 0.5));
+					if (weighted) {
+						newnode->Score = Direction_Weighted_Cell_Distance(wander_cell, adjacent, bounds, center, weight_x, weight_y);
+					} else {
 						int dx = adjacent.X - wander_cell.X;
 						int dy = adjacent.Y - wander_cell.Y;
 						newnode->Score = fastmath::sqrt((double)(dx * dx + dy * dy)) + RMG_RANDOM_DOUBLE(5.0);
-					} else {
-						newnode->Score = Direction_Weighted_Cell_Distance(wander_cell, adjacent, bounds, center, weight_x, weight_y);
 					}
 					marker_index++;
 					data.SpreadID = WorkingRegionID;
@@ -5890,7 +5892,7 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 	while (remaining != NULL) {
 		CellClass & cell = Map[remaining->Element];
 		MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(remaining->Element);
-		if (data.RegionID == 0 && cell.Is_Tile_Clear()) {
+		if (data.RegionID == 0 && cell.Is_Tile_With_Water()) {
 			cell.ITType = ISOTILE_CLEAR;
 			data.RegionID = WorkingRegionID;
 		}
@@ -5901,7 +5903,7 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 	delete [] nodes;
 	delete queue;
 
-	bool built = Map.Build_All_Shores(WorkingRegionID, 1) != 0;
+	bool built = Map.Build_All_Shores(WorkingRegionID, true);
 
 	Map.Reset_Iterator();
 	CellClass * cptr = Map.Iterate();
@@ -5913,29 +5915,31 @@ int MapGeneratorClass::Spread_Land(int count, Rect const & bounds, Point2D const
 		cptr = Map.Iterate();
 	}
 
-	if (built) {
-		WorkingRegionID++;
-		return(spread_count);
+	if (!built) {
+
+		/*
+		 * The shores would not fit: flood the region again.
+		 */
+		IsometricTileType tile = IsometricTileTypeClass::WaterSet;
+		int id = WorkingRegionID;
+		Map.Reset_Iterator();
+		cptr = Map.Iterate();
+		while (cptr != NULL) {
+			MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(cptr->CellID);
+			if (data.RegionID == id) {
+				data.RegionID = 0;
+				data.CanExpand = false;
+				cptr->ITType = tile;
+				cptr->SubTile = 0;
+				cptr->Height = CellHeight;
+			}
+			cptr = Map.Iterate();
+		}
+		return(0);
 	}
 
-	/*
-	 * The shores would not fit: flood the region again.
-	 */
-	int id = WorkingRegionID;
-	Map.Reset_Iterator();
-	cptr = Map.Iterate();
-	while (cptr != NULL) {
-		MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(cptr->CellID);
-		if (data.RegionID == id) {
-			data.RegionID = 0;
-			data.CanExpand = false;
-			cptr->ITType = IsometricTileTypeClass::WaterSet;
-			cptr->SubTile = 0;
-			cptr->Height = CellHeight;
-		}
-		cptr = Map.Iterate();
-	}
-	return(0);
+	WorkingRegionID++;
+	return(spread_count);
 }
 #endif
 
