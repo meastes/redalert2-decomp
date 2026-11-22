@@ -137275,7 +137275,7 @@
    "0073bff0": "_$E378",
    "0074fcb0": "?Find_Local_Address@@YI_NPAVIPXAddressClass@@@Z",
    "00750330": "?Negotiate_Scenario_Transfer@@YIH_N@Z",
-   "00750d10": "?Receive_Host_Map_Preview@@YI_NXZ",
+   "00750d10": "?Handle_Preview_Download@@YI_NXZ",
    "00750f60": "?Poke_The_Host@@YIXXZ",
    "00751120": "?Init_WDT@@YIXXZ",
    "00751130": "?Select_WDT_Location@@YIHXZ",
@@ -138523,6 +138523,15 @@
     "main_source": "src/recovered/wonline.cpp"
    },
    {
+    "entry": "0073e100",
+    "body": 1994,
+    "padding": 6,
+    "symbol": "?WOL_Wait_Callback@@YI_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0073e8d0",
     "body": 1455,
     "padding": 1,
@@ -139158,7 +139167,7 @@
     "entry": "00750d10",
     "body": 589,
     "padding": 3,
-    "symbol": "?Receive_Host_Map_Preview@@YI_NXZ",
+    "symbol": "?Handle_Preview_Download@@YI_NXZ",
     "main_symbol": "?Receive_Host_Map_Preview_00750d10@@YI_NXZ",
     "main_source": "src/recovered/wonline.cpp"
    },
