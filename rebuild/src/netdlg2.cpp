@@ -1839,43 +1839,43 @@ LRESULT CALLBACK Options_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 			Fill_Options_Dialog(window, 1); // RA2: as above
 			return(0);
 			case WM_HSCROLL: // RA2: as above
-			if (GetDlgItem(window, IDC_GAME_SPEED_SLIDER) == (HWND)lparam) { // RA2: as above
-				Session.Options.GameSpeed = 6 - SendDlgItemMessage(window, IDC_GAME_SPEED_SLIDER, TBM_GETPOS, 0, 0); // RA2: as above
+				if (GetDlgItem(window, IDC_GAME_SPEED_SLIDER) == (HWND)lparam) { // RA2: as above
+					Session.Options.GameSpeed = 6 - SendDlgItemMessage(window, IDC_GAME_SPEED_SLIDER, TBM_GETPOS, 0, 0); // RA2: as above
 			}
-			if (GetDlgItem(window, IDC_CREDITS) == (HWND)lparam) { // RA2: as above
-				Session.Options.Credits = SendDlgItemMessage(window, IDC_CREDITS, TBM_GETPOS, 0, 0); // RA2: as above
+				if (GetDlgItem(window, IDC_CREDITS) == (HWND)lparam) { // RA2: as above
+					Session.Options.Credits = SendDlgItemMessage(window, IDC_CREDITS, TBM_GETPOS, 0, 0); // RA2: as above
 			}
-			if (GetDlgItem(window, IDC_UNITCOUNT) == (HWND)lparam) { // RA2: as above
-				Session.Options.UnitCount = SendDlgItemMessage(window, IDC_UNITCOUNT, TBM_GETPOS, 0, 0); // RA2: as above
+				if (GetDlgItem(window, IDC_UNITCOUNT) == (HWND)lparam) { // RA2: as above
+					Session.Options.UnitCount = SendDlgItemMessage(window, IDC_UNITCOUNT, TBM_GETPOS, 0, 0); // RA2: as above
 			}
 			return(0);
 			case WM_COMMAND: // RA2: as above
 			switch ((unsigned short)wparam) { // RA2: as above
-			case IDC_SHORT_GAME: // RA2: as above
+				case IDC_SHORT_GAME: // RA2: as above
 				Session.Options.ShortGame = false;
-						if (SendDlgItemMessage(window, IDC_SHORT_GAME, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+					if (SendDlgItemMessage(window, IDC_SHORT_GAME, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.ShortGame = true;
 					if (!Session.Options.Bases) {
 						Session.Options.Bases = true;
-								SendDlgItemMessage(window, IDC_BASES, BM_SETCHECK, BST_CHECKED, 0); // RA2: as above
+							SendDlgItemMessage(window, IDC_BASES, BM_SETCHECK, BST_CHECKED, 0); // RA2: as above
 					}
 				}
 				return(0);
-			case IDC_CRATES: // RA2: as above
+				case IDC_CRATES: // RA2: as above
 				Session.Options.Goodies = false;
-						if (SendDlgItemMessage(window, IDC_CRATES, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+					if (SendDlgItemMessage(window, IDC_CRATES, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.Goodies = true;
 				}
 				return(0);
-			case IDC_REDEPLOY_MCV: // RA2: as above
+				case IDC_REDEPLOY_MCV: // RA2: as above
 				Session.Options.MCVRedeploy = false;
-						if (SendDlgItemMessage(window, IDC_REDEPLOY_MCV, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+					if (SendDlgItemMessage(window, IDC_REDEPLOY_MCV, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.MCVRedeploy = true;
 				}
 				return(0);
-			case IDC_BRIDGE_DESTROY: // RA2: as above
+				case IDC_BRIDGE_DESTROY: // RA2: as above
 				Session.Options.BridgeDestruction = false;
-						if (SendDlgItemMessage(window, IDC_BRIDGE_DESTROY, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+					if (SendDlgItemMessage(window, IDC_BRIDGE_DESTROY, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.BridgeDestruction = true;
 				}
 				return(0);
@@ -2729,7 +2729,7 @@ LRESULT CALLBACK MPlayer_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wpa
 	}
 	case WM_COMMAND:
 		switch ((unsigned short)wparam) { // RA2: as above
-		case IDCANCEL: // RA2: as above
+			case IDCANCEL: // RA2: as above
 			if (!Net2OptionsLocked) { // RA2: as above
 				_netresponse = 2;
 				return(0);
@@ -2771,21 +2771,21 @@ LRESULT CALLBACK MPlayer_Guest_Dialog_Proc(HWND window, UINT message, WPARAM wpa
 				return(0);
 			}
 			break;
-		case IDC_INPUT: // RA2: as above
+			case IDC_INPUT: // RA2: as above
 			Limit_Name_Text((HWND)lparam); // RA2: as above
-			if ((unsigned short)(wparam >> 16) == EN_MAXTEXT) { // RA2: as above
+				if ((unsigned short)(wparam >> 16) == EN_MAXTEXT) { // RA2: as above
 				Send_Chat_Message(window, ColorMe, ColorUser); // RA2: as above
 				return(0);
 			}
 			break;
-		case IDC_ACCEPT: // RA2: as above
+			case IDC_ACCEPT: // RA2: as above
 			if (Session.Players.Count() != 0) { // RA2: as above
 				Session.Players[0]->Player.Status = 1;
 				char text[64]; // RA2: as above
 				sprintf(text, "A1"); // RA2: as above
 				Send_Host_Option(text); // RA2: as above
 				Enable_Player_Combos(window, false); // RA2: as above
-				HWND button = GetDlgItem(window, IDC_ACCEPT); // RA2: as above
+					HWND button = GetDlgItem(window, IDC_ACCEPT); // RA2: as above
 				EnableWindow(button, FALSE); // RA2: as above
 				InvalidateRect(button, NULL, FALSE); // RA2: as above
 				SendMessage(button, 0x4DC, 0, 0); // RA2: as above
