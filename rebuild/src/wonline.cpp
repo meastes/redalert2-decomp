@@ -650,7 +650,7 @@ void Write_WOL_Settings(void)
 static inline void Restart_Lobby_Music(void)
 {
 	Theme.Stop();
-	Theme.Queue_Song((ThemeType)-2);
+	Theme.Queue_Song((ThemeType)THEME_PICK_ANOTHER);
 }
 
 void Apply_WOL_Settings(void)
@@ -6837,7 +6837,7 @@ LRESULT CALLBACK Create_Game_Dialog_Proc(HWND window,UINT message,WPARAM wparam,
 			return 0;
 		}
 		break;
-	case 0x497: {
+	case OD_SUBCLASSED: {
 		HWND password=GetDlgItem(window,0x72c);
 		SendMessageA(password,0x4d1,1,0);
 		password=GetDlgItem(window,0x72c);
@@ -6900,7 +6900,7 @@ LRESULT CALLBACK Wonline_Password_Dialog_Proc(HWND window,UINT message,WPARAM wp
 			return 0;
 		}
 		break;
-	case 0x497: {
+	case OD_SUBCLASSED: {
 		HWND edit=GetDlgItem(window,0x72c);
 		SendMessageA(edit,0x4d1,1,0);
 		edit=GetDlgItem(window,0x72c);
@@ -7070,40 +7070,40 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 	long result=OwnerDraw::Default_Dialog_Proc(window,message,wparam,lparam);
 	if(result) return result;
 	switch(message) {
-	case 2:
+	case WM_DESTROY:
 		GameActive=true;
 		return 0;
-	case 0xf:
+	case WM_PAINT:
 		Dialog_On_WM_PAINT(window);
 		Slide_Pending_Dialog(window);
 		ValidateRect(window,0);
 		return 0;
-	case 0x2b:
+	case WM_DRAWITEM:
 		Dialog_On_WM_DRAWITEM(lparam);
 		return 1;
-	case 0x111:
+	case WM_COMMAND:
 		switch((int)(wparam&0xffff)) {
 		case 1: {
 			g_NewAllowPage=0;
 			HWND item=GetDlgItem(window,0x5f5);
-			if(item) g_NewAllowPage=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewAllowPage=SendMessageA(item,BM_GETCHECK,0,0);
 			g_NewAllowFind=0;
 			item=GetDlgItem(window,0x5f7);
-			if(item) g_NewAllowFind=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewAllowFind=SendMessageA(item,BM_GETCHECK,0,0);
 			g_NewLangFilter=0;
 			item=GetDlgItem(window,0x5f6);
-			if(item) g_NewLangFilter=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewLangFilter=SendMessageA(item,BM_GETCHECK,0,0);
 			g_NewLobbyMusic=0;
 			item=GetDlgItem(window,0x5f8);
-			if(item) g_NewLobbyMusic=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewLobbyMusic=SendMessageA(item,BM_GETCHECK,0,0);
 			item=GetDlgItem(window,0x5f9);
-			if(item) g_NewShowAllChannels=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewShowAllChannels=SendMessageA(item,BM_GETCHECK,0,0);
 			g_NewDisplayAsian=0;
 			item=GetDlgItem(window,0x5fa);
-			if(item) g_NewDisplayAsian=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewDisplayAsian=SendMessageA(item,BM_GETCHECK,0,0);
 			g_NewDisplayLatin=0;
 			item=GetDlgItem(window,0x5fb);
-			if(item) g_NewDisplayLatin=SendMessageA(item,0xf0,0,0);
+			if(item) g_NewDisplayLatin=SendMessageA(item,BM_GETCHECK,0,0);
 			operator delete(g_OptionsDialogMemory);
 			g_OptionsDialogMemory=0;
 			WS_Destroy_Dialog(window,1);
@@ -7116,7 +7116,7 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 			return 0;
 		case 0x5f8:
 			if((short)(wparam>>16)==1||(short)(wparam>>16)==0) {
-				bool checked=SendMessageA((HWND)lparam,0xf0,0,0)==1;
+				bool checked=SendMessageA((HWND)lparam,BM_GETCHECK,0,0)==BST_CHECKED;
 				if(checked && !Theme.Still_Playing()) Restart_Lobby_Music();
 				else if(checked) { if(Theme.What_Is_Playing()==Theme.From_Name("INTRO")) Restart_Lobby_Music(); }
 				else if (!checked) Theme.Queue_Song(THEME_QUIET);
@@ -7128,23 +7128,23 @@ int CALLBACK WOL_Options_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPAR
 			Darken_Surface(0,true);
 			GameActive=false;
 			SoundControlsClass().Dialog();
-			ShowWindow(window,5);
+			ShowWindow(window,SW_SHOW);
 			OwnerDraw::Set_Paint_Disabled(window,0);
 			return 0;
 		}
 		}
 		break;
-	case 0x497:
-		if(g_AllowPage) SendDlgItemMessageA(window,0x5f5,0xf1,1,0);
-		if(g_AllowFind) SendDlgItemMessageA(window,0x5f7,0xf1,1,0);
-		if(g_LangFilter) SendDlgItemMessageA(window,0x5f6,0xf1,1,0);
-		if(g_LobbyMusic) SendDlgItemMessageA(window,0x5f8,0xf1,1,0);
-		if(g_ShowAllChannels) SendDlgItemMessageA(window,0x5f9,0xf1,1,0);
-		if(g_DisplayAsian) SendDlgItemMessageA(window,0x5fa,0xf1,1,0);
-		if(g_DisplayLatin) SendDlgItemMessageA(window,0x5fb,0xf1,1,0);
+	case OD_SUBCLASSED:
+		if(g_AllowPage) SendDlgItemMessageA(window,0x5f5,BM_SETCHECK,BST_CHECKED,0);
+		if(g_AllowFind) SendDlgItemMessageA(window,0x5f7,BM_SETCHECK,BST_CHECKED,0);
+		if(g_LangFilter) SendDlgItemMessageA(window,0x5f6,BM_SETCHECK,BST_CHECKED,0);
+		if(g_LobbyMusic) SendDlgItemMessageA(window,0x5f8,BM_SETCHECK,BST_CHECKED,0);
+		if(g_ShowAllChannels) SendDlgItemMessageA(window,0x5f9,BM_SETCHECK,BST_CHECKED,0);
+		if(g_DisplayAsian) SendDlgItemMessageA(window,0x5fa,BM_SETCHECK,BST_CHECKED,0);
+		if(g_DisplayLatin) SendDlgItemMessageA(window,0x5fb,BM_SETCHECK,BST_CHECKED,0);
 		break;
 	case 0x4ed:
-		ShowWindow(window,0);
+		ShowWindow(window,SW_HIDE);
 		OwnerDraw::Set_Paint_Disabled(window,1);
 		return 0;
 	}
@@ -7985,7 +7985,7 @@ BOOL CALLBACK WOL_Guest_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         }
         return 0;
     }
-    case 0x497: {
+    case OD_SUBCLASSED: {
         SetFocus(GetDlgItem(window,0x540));
         SendDlgItemMessageA(window,0x3ed,0x49c,0,(LPARAM)SurfaceCache.SurfaceCacheClass::GetSurface("wouact.pcx",0));
         SendDlgItemMessageA(window,0x3ed,0x4aa,0,(LPARAM)SurfaceCache.SurfaceCacheClass::GetSurface("wodact.pcx",0));
@@ -8141,8 +8141,8 @@ LRESULT CALLBACK Wonline_Wait_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 			KillTimer(window, 0x45); // RA2: as above
 		}
 		break; // RA2: as above
-	case 0x497: // RA2: the dialog was made
-		SendMessage(window, 0x4A9, 0, 1); // RA2: as above
+	case OD_SUBCLASSED: // RA2: the dialog was made
+		SendMessage(window, OD_SETTOP, 0, 1); // RA2: as above
 		SetTimer(window, 0x45, g_WaitDialogDelay, NULL); // RA2: as above
 		OwnerDraw::Set_Dialog_Waiting(window); // RA2: as above
 		break; // RA2: as above
@@ -8272,12 +8272,12 @@ LRESULT CALLBACK Player_Readiness_Dialog_Proc(HWND window, UINT message, WPARAM 
 		case 0x761: case 0x762: case 0x764: case 0x765: // RA2: as above
 		case 0x766: case 0x767: case 0x768: case 0x769: // RA2: the check boxes of the players
 			if (g_PlayerReady[wparam - 0x761]) { // RA2: ticked by the program: it stays ticked
-				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == 0) { // RA2: as above
-					SendDlgItemMessage(window, wparam, BM_SETCHECK, 1, 0); // RA2: as above
+				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == BST_UNCHECKED) { // RA2: as above
+					SendDlgItemMessage(window, wparam, BM_SETCHECK, BST_CHECKED, 0); // RA2: as above
 				}
 			} else {
-				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == 1) { // RA2: as above
-					SendDlgItemMessage(window, wparam, BM_SETCHECK, 0, 0); // RA2: as above
+				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+					SendDlgItemMessage(window, wparam, BM_SETCHECK, BST_UNCHECKED, 0); // RA2: as above
 					return(0); // RA2: as above
 				}
 			}
@@ -8286,7 +8286,7 @@ LRESULT CALLBACK Player_Readiness_Dialog_Proc(HWND window, UINT message, WPARAM 
 	case WM_CTLCOLORMSGBOX: case WM_CTLCOLOREDIT: case WM_CTLCOLORLISTBOX: case WM_CTLCOLORBTN: // RA2: as above
 	case WM_CTLCOLORDLG: case WM_CTLCOLORSCROLLBAR: case WM_CTLCOLORSTATIC: // RA2: as above
 		return((long)GetStockObject(BLACK_BRUSH)); // RA2: the controls are painted on black
-	case 0x497: // RA2: the dialog was made
+	case OD_SUBCLASSED: // RA2: the dialog was made
 		for (int i = 0; i < 8; ++i) { // RA2: as above
 			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[i]); // RA2: as above
 			memset(g_PlayerChecked, 0, 8); // RA2: as above
@@ -8296,10 +8296,10 @@ LRESULT CALLBACK Player_Readiness_Dialog_Proc(HWND window, UINT message, WPARAM 
 		}
 		for (int player = 0; player < Session.Players.Count(); ++player) { // RA2: as above
 			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[player]); // RA2: as above
-			SendMessage(control, 0x4B2, 0, (LPARAM)Session.Players[player]->Name); // RA2: the name of the player
-			SendMessage(control, BM_SETCHECK, 0, 0); // RA2: as above
+			SendMessage(control, OD_SETTEXTW, 0, (LPARAM)Session.Players[player]->Name); // RA2: the name of the player
+			SendMessage(control, BM_SETCHECK, BST_UNCHECKED, 0); // RA2: as above
 		}
-		SendMessage(window, 0x4A9, 0, 1); // RA2: as above
+		SendMessage(window, OD_SETTOP, 0, 1); // RA2: as above
 		OwnerDraw::Set_Dialog_Waiting(window); // RA2: as above
 		ShowWindow(window, SW_SHOW); // RA2: as above
 		break; // RA2: as above
@@ -9359,7 +9359,7 @@ BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 		case WM_DRAWITEM:
 			Dialog_On_WM_DRAWITEM(lparam); // RA2: as above
 			return(TRUE);
-		case 0x497: { // RA2: the dialog is subclassed: the list takes the locales, last first
+		case OD_SUBCLASSED: { // RA2: the dialog is subclassed: the list takes the locales, last first
 			SendDlgItemMessageA(window, 0x3F0, LB_RESETCONTENT, 0, 0); // RA2: as above
 			int count = 0; // RA2: as above
 			g_pChat->GetLocaleCount(&count); // RA2: as above
@@ -9912,7 +9912,7 @@ LRESULT CALLBACK Wonline_Mode_Menu_Dialog_Proc(HWND window, UINT message, WPARAM
 			break;
 		}
 		break;
-	case 0x497: { // RA2: the dialog is subclassed: the legend's pictures
+	case OD_SUBCLASSED: { // RA2: the dialog is subclassed: the legend's pictures
 		HWND image_control = GetDlgItem(window, 0x746); // RA2: as above
 		Surface * image = SurfaceCache.GetSurface("gt18.pcx", NULL); // RA2: as above
 		if (image_control && image) {
@@ -10014,7 +10014,7 @@ LRESULT CALLBACK Wonline_Profile_Mode_Menu_Dialog_Proc(HWND window, UINT message
 			break;
 		}
 		break;
-	case 0x497: { // RA2: the dialog is subclassed: the legend's pictures
+	case OD_SUBCLASSED: { // RA2: the dialog is subclassed: the legend's pictures
 		if (g_NickName.length() > 0) { // RA2: the persona's profile fills the dialog
 			rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName); // RA2: as above
 			if (profile.Get()) {
@@ -10321,7 +10321,7 @@ LRESULT CALLBACK Wonline_Profile_Login_Dialog_Proc(HWND window, UINT message, WP
 		ShowWindow(window, SW_HIDE); // RA2: as above
 		OwnerDraw::Set_Paint_Disabled(window, 1); // RA2: as above
 		return(0);
-	case 0x497: { // RA2: the dialog is subclassed: the personas the chat API remembers, the countries, sides, colors and servers
+	case OD_SUBCLASSED: { // RA2: the dialog is subclassed: the personas the chat API remembers, the countries, sides, colors and servers
 		HWND nicknames = GetDlgItem(window, 0x628); // RA2: as above
 		Clear_ComboBox(nicknames); // RA2: as above
 		SendMessageA(nicknames, CB_LIMITTEXT, 9, 0); // RA2: as above
@@ -11261,7 +11261,7 @@ BOOL CALLBACK Buddy_Message_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 			break;
 		}
 		break;
-	case 0x497: {
+	case OD_SUBCLASSED: {
 		HWND edit = GetDlgItem(window, 0x540); // RA2: as above
 		SendMessageA(edit, EM_LIMITTEXT, 0x78, 0); // RA2: as above
 		SendMessageA(edit, 0x4B2, 0, (LPARAM)L""); // RA2: as above
@@ -11369,7 +11369,7 @@ BOOL CALLBACK Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			break;
 		}
 		break;
-	case 0x497: {
+	case OD_SUBCLASSED: {
 		HWND edit = GetDlgItem(window, 0x540); // RA2: as above
 		SendMessageA(edit, EM_LIMITTEXT, 0x78, 0); // RA2: as above
 		SendMessageA(edit, 0x4B2, 0, (LPARAM)L""); // RA2: as above
@@ -11426,7 +11426,7 @@ LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 		}
 		}
 		break;
-	case 0x497: {
+	case OD_SUBCLASSED: {
 		HWND edit = GetDlgItem(window, 0x540); // RA2: as above
 		SendMessageA(edit, EM_LIMITTEXT, 9, 0); // RA2: as above
 		SendMessageA(edit, 0x4D1, 1, 0); // RA2: as above
@@ -12428,7 +12428,7 @@ BOOL CALLBACK Wonline_Waiting_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 			return(FALSE);
 		}
 		break;
-	case 0x497:
+	case OD_SUBCLASSED:
 		SetTimer(window, 0, 2000, NULL); // RA2: as above
 		return(FALSE);
 	}
@@ -12662,7 +12662,7 @@ BOOL CALLBACK Add_Match_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 			return(FALSE);
 		}
 		break;
-	case 0x497:
+	case OD_SUBCLASSED:
 		{
 			swprintf(buffer, StringTable::LoadString("WOL:AddBuddyQuery", NULL, "D:\\Ra2\\wonline.cpp", 0x69B7), g_MatchOpponent.get()); // RA2: as above
 			HWND item = GetDlgItem(window, 0x71B); // RA2: as above
