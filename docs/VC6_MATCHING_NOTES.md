@@ -2614,6 +2614,21 @@ range do not count, and any reference inside the stretch resets the count. The w
   Swizzle_Pointer calls ahead of the loops turn the constructor into a call as in the original (lane R25, scratch only).
   So the original's caller was wordier before that site; look for its missing statements or calls in the reference
   texts, never for padding.
+- Found in the rebuild (lane F21, high): the missing sites of such a row can be a member grouping in the class, not a
+  statement of the caller. WaveClass::Load 0x7221D0 (305 bytes off through six lanes) is exact with the twin's
+  wave.h: ra2-decomp declares the six active wave points as one nested block (`struct ActiveWaveStruct { Point2D
+  StartMiddle; .. } ActiveWave;`) where the archive has six Point2D members. Six empty Point2D constructors are free
+  sites; the block's compiler-made default constructor is one site of its own ahead of AffectedCells in the expanded
+  WaveClass(NoInitClass), and DynamicVectorClass<CellClass *>'s constructor 0x7246D0 is then called as in the image.
+  When comparing a twin's header, compare the member declarations structurally (nesting, grouping), not only for
+  added or missing members: lane R42 had recorded this header as "differs only by YR members".
+- Found in the rebuild (lane F21, high): an explicit specialization of a template member is an ordinary function for
+  the inliner, so it falls under the auto-inline size cap that template members escape. map.cpp's `template<> bool
+  VectorClass<PassabilityType>::Resize` (written so 0x56BCD0 has a body while its only emitter, Zone_Reset, is parked)
+  makes the instantiated DynamicVectorClass<PassabilityType>::Resize 0x56BE10 a 64-byte call where the image expands
+  the base Resize (176 B); without the specialization both come out exact from vector.h once Zone_Reset's guard is
+  open. It is the techtype 0x6DF8C0 case in "Later inline sites of a long reader, and specializations left behind": the
+  specialization leaves when the emitter opens.
 - Tell the budget from depth or helper shape with a pad probe (`rebuild/tools/inline_probe.py --pad`): when a few
   expansions of padding at the top of the caller flip the site (Tactical::Draw_Fence_Placement 0x6A5D70: one
   Adjacent_Cell), it is the budget; when 0..12 never flip it (HoverLocomotionClass::Process 0x4FBFC0, reinf

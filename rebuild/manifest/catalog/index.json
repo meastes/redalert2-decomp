@@ -2528,7 +2528,7 @@
       },
       {
         "path": "rebuild/include/wave.h",
-        "sha256": "94cc287566817c8348247002f405490d14bcf41a9346f76884db248c49cff0c8"
+        "sha256": "bef358dbf8c292e751baf4280ae05ab66894285c2728e713cd365a50d4995e1d"
       },
       {
         "path": "rebuild/include/wave.hh",
@@ -4185,7 +4185,7 @@
     ["rebuild-vqoption", 5],
     ["rebuild-walk", 49],
     ["rebuild-warhead", 27],
-    ["rebuild-wave", 45],
+    ["rebuild-wave", 46],
     ["rebuild-waypoint", 63],
     ["rebuild-wdtcampaign", 49],
     ["rebuild-wdtconflict", 58],
@@ -5312,7 +5312,7 @@
     "rebuild-vqoption": "4374013e7ae8c25dcfa841db2aa2bfa59268513bda90a0a781850dbd3a8f3159",
     "rebuild-walk": "1a75bcc5fdd6320366f6a36c2dabaa702cbf985b6f1a02331b71727a55ff25d9",
     "rebuild-warhead": "51404f0c842f38fc8249638aed286e13544c2580fabd226fb001e518679fb6a0",
-    "rebuild-wave": "9d9347878d69dc314483966a9e1d7531854d0fd927b0e45f3953c7cde900e09b",
+    "rebuild-wave": "d6c0ae9db5cb0e7005cea743dbd30489de0ea1b9a943ab359a3452a35aa5281b",
     "rebuild-waypoint": "b327b7edc386984eab1acaf837d7bf37ea7e27045513813dece46fdd1aa33f7b",
     "rebuild-wdtcampaign": "2c610a4e2263998bad91b4eaa88af7a13e755da04a298267a0bfe2f85cb06e1f",
     "rebuild-wdtconflict": "351031ef28a562f2c665c87d57646071f0917580be00d75ea456d5163cf73384",
