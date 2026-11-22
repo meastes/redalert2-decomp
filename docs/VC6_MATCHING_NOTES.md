@@ -3999,3 +3999,70 @@ Found in the rebuild (lane F26, high):
 - Seen while probing, cause not looked into: a scratch copy of the inline placed late in building.cpp refused
   `return(DirType(x));` ("cast to function type is illegal") and took `return DirType(x);`; the parenthesised
   form compiles at the header's own place.
+
+## A destructor called at an early return and expanded at the last one is the site count, not the spend; the missing site can be a cast helper (found in the rebuild (lane F27, high))
+
+Found in the rebuild (lane F27, high):
+
+- TechnoClass::Railgun_Beam_Damage 0x6D6ED0 (1,521 B) holds a DynamicVectorClass local. The image calls
+  VectorClass<ObjectClass *>::Clear 0x40CCB0 at the early return inside the loop and expands the same Clear
+  at the last return. Both destructors are free and identical, so the spend up to each cannot explain it
+  alone: a nested body is decided with (root budget left) / N, N the inline sites from that one to the end
+  of the root, itself included. At the last return N is 1; at the early return N counts every site of the
+  function's tail. "Called early, expanded late" therefore reads as a budget that is just under
+  N x size(Clear) at the early return.
+- Two probes tell the two readings apart in one compile each (scratch only, never landing forms): an empty
+  inline function called once after the loop (one more site, no spend) and a few constant stores added
+  inside a charged helper ahead of the return (spend, no site). Here both flipped the call: one site after
+  the early return, or 1 to 4 IL units before it (stores of 4 and 6 units inside the length helper). Lane
+  F24's reading "one or two charged As_Cell sites short" was the same window from its far end; the near
+  end is four units, so a row like this is close to any small header difference.
+- The missing site was the fallback target's cast. The archive writes `dynamic_cast<ObjectClass *>(abstract)`
+  there; RA2 has the object flag test, which ra2-decomp's twin text writes out
+  (`abstract != NULL && (abstract->AbstractFlags & 2) ? static_cast<ObjectClass *>(abstract) : NULL`) and
+  which is, word for word, the body ra2-decomp's object.h gives the archive's As_Object(AbstractClass *).
+  `ObjectClass *obj = As_Object(abstract);` is one inline site, expands to the same bytes, and makes the
+  function exact. Recipe (lane F6's, for casts): when a trailing-site probe gives one site, look for a
+  spelled-out null-and-flag test after the disputed nest and for the reference header's inline whose whole
+  body is that expression (cast.h As_Techno / As_Foot, object.h As_Object).
+- Before reading a spend off a helper's spelling, check that the helper is charged at all: a callee of 40
+  units or less is free and its size never reaches the root (the twin's Is_Techno spelling changes nothing
+  here, lane F24's probe); only charged callees and the site count move this kind of row.
+- A charged spend that leaves no code: `inline void Pad(int x) {if (x) {a[0]=0; a[1]=0; a[2]=0; a[3]=0; a[4]=0;}}`
+  called as `Pad(0);` is charged its whole IL size (it is over 40 units) and folds to nothing, so a probed
+  function can come out exact and the rest of its diff can be read. MapRegionClass::Create_Region_From_Cell
+  0x56E100: two or three such spends leave the last return's Clear expanded, four bring a Cell constructor
+  out of line; the image's spend lies in a window about 40 units wide between them. At a last return the
+  divisor is 1: a destructor called there is always spend, never sites.
+- "The first of eleven like statements calls, the rest expand" (MapGeneratorClass::Read_RMG_INI 0x579960,
+  `list = ini->Get_IntList(section, name, list);`) is the same division read from the other end: each
+  statement's nested operator= gets root / (sites left), which grows as the sites run out. Four to seven
+  more call statements in the root (8 budget units each, the root being over the 1000 floor) reproduce every
+  decision of the image; three or eight do not. A row like that is a root-length row.
+- The floating-point order of the same function (the square root's argument reserved after the third
+  product) needs the three-argument Vector3::Cross_Product into declared vectors and the twin's sum order
+  y * y + (x * x + z * z); the by-value cross products give the other order whatever the helper says, and
+  the tree's x, z, y sum leaves two bytes (two double slots exchanged).
+
+## An argument held across a later argument's call was computed in an earlier statement; of two member stores before a call the first is the one deferred (found in the rebuild (lane F28, high))
+
+- Arguments are evaluated last first and each result is pushed at once: `f(fmt, g(a), g(a))` compiles to call,
+  push, call, push. Where the image has call, `mov ebp, eax`, call, `push eax`, `push ebp`, the value pushed
+  second was computed before the argument list began: a named value in an earlier statement. Wait_For_Players_To_Load
+  0x65C520 (676 B): the first name's conversion named (`char const * narrow = Wide_To_Narrow(name);`) takes the
+  parked draft from 201 to 77 bytes, and the drop loop's entry test turns from `cmp eax, 1` into the image's
+  `cmp eax, ebx` (the slot's register) with it. Its comma step is in the image's order too: `inc ebx`, `inc esi`
+  is `slot++, i++`.
+- Two member assignments to a local whose address the next call takes (`probe.X = a; probe.Y = b; f(probe, true)`):
+  when both values are loads, VC6 stores the second assignment's member before the argument pushes and defers the
+  first one's store until after them. So the member stored after the pushes was assigned first in the source.
+  MapClass::Subzone_Span 0x564290: the right-hand probes store X early and Y late, which is `probe.Y = y;
+  probe.X = end_x;`; the archive's `probe = Cell(x, y)` is a temporary plus a dword copy the image does not have.
+- A register variable that has a home slot is reloaded from it after each block that borrows its register
+  (Subzone_Span: seed in ebp, the scan position in edi; the reload sits at the join, or at a loop's latch when
+  the loop body borrows the register and the loop top reads the variable). One store after the loop that changes
+  the variable means one variable: a second store of the same register there is a second variable holding a copy
+  (the archive's `begin_x = x`).
+- A relocation-masked instruction diff (unbound fields given a marker base, absolute addresses folded, jumps as
+  labels) reads the register and layout residue of an unbound parked draft before any binding work; byte counts
+  of such drafts mostly count relocation fields.
