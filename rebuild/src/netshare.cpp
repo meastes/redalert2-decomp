@@ -1413,7 +1413,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 	bool same_scenario = true; // RA2: as above
 	token = strtok(NULL, ","); // RA2: as above
 	WideWstring scenario_name(Session.Type == GAME_INTERNET && Is_Tournament_Session() // RA2: as above
-		? WideWstring(L"") : Wide_From_7_Bit(Wstring(token))); // RA2: as above
+			? WideWstring(L"") : Wide_From_7_Bit(Wstring(token))); // RA2: as above
 	token = strtok(NULL, ","); // RA2: as above
 	int old_count = Session.ScenarioMaxPlayers; // RA2: as above
 	if (token != NULL) { // RA2: as above
@@ -1454,7 +1454,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 		found = false; // RA2: as above
 		same_scenario = false; // RA2: as above
 		for (int i = 0; i < Session.Scenarios.Count(); i++) { // RA2: as above
-			char const *filename = Session.Scenarios[i]->Get_Filename();
+			char const * filename = Session.Scenarios[i]->Get_Filename();
 			if (_stricmp(Session.ScenarioFileName, filename) == 0) { // RA2: as above
 				CCFileClass file(filename); // RA2: as above
 				if (file.Is_Available(false) && file.Size() == Session.ScenarioFileLength) { // RA2: as above

@@ -1835,10 +1835,10 @@ LRESULT CALLBACK Options_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 {
 	if (!Net2OptionsLocked) { // RA2: as above
 		switch (message) {
-		case OD_SUBCLASSED: // RA2: as above
+			case OD_SUBCLASSED: // RA2: as above
 			Fill_Options_Dialog(window, 1); // RA2: as above
 			return(0);
-		case WM_HSCROLL: // RA2: as above
+			case WM_HSCROLL: // RA2: as above
 			if (GetDlgItem(window, 0x529) == (HWND)lparam) { // RA2: as above
 				Session.Options.GameSpeed = 6 - SendDlgItemMessage(window, 0x529, 0x400, 0, 0); // RA2: as above
 			}
@@ -1849,45 +1849,45 @@ LRESULT CALLBACK Options_Dialog_Proc(HWND window, UINT message, WPARAM wparam, L
 				Session.Options.UnitCount = SendDlgItemMessage(window, 0x54F, 0x400, 0, 0); // RA2: as above
 			}
 			return(0);
-		case WM_COMMAND: // RA2: as above
+			case WM_COMMAND: // RA2: as above
 			switch ((unsigned short)wparam) { // RA2: as above
 			case 0x54E: // RA2: as above
 				Session.Options.ShortGame = false;
-				if (SendDlgItemMessage(window, 0x54E, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+						if (SendDlgItemMessage(window, 0x54E, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.ShortGame = true;
 					if (!Session.Options.Bases) {
 						Session.Options.Bases = true;
-						SendDlgItemMessage(window, 0x54B, BM_SETCHECK, BST_CHECKED, 0); // RA2: as above
+								SendDlgItemMessage(window, 0x54B, BM_SETCHECK, BST_CHECKED, 0); // RA2: as above
 					}
 				}
 				return(0);
 			case 0x54D: // RA2: as above
 				Session.Options.Goodies = false;
-				if (SendDlgItemMessage(window, 0x54D, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+						if (SendDlgItemMessage(window, 0x54D, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.Goodies = true;
 				}
 				return(0);
 			case 0x3E8: // RA2: as above
 				Session.Options.MCVRedeploy = false;
-				if (SendDlgItemMessage(window, 0x3E8, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+						if (SendDlgItemMessage(window, 0x3E8, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.MCVRedeploy = true;
 				}
 				return(0);
 			case 0x624: // RA2: as above
 				Session.Options.BridgeDestruction = false;
-				if (SendDlgItemMessage(window, 0x624, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+						if (SendDlgItemMessage(window, 0x624, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.BridgeDestruction = true;
 				}
 				return(0);
 			case 0x69D: // RA2: as above
 				Session.Options.BuildOffAlly = false; // RA2: as above
-				if (SendDlgItemMessage(window, 0x69D, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+						if (SendDlgItemMessage(window, 0x69D, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.BuildOffAlly = true; // RA2: as above
 				}
 				return(0);
 			case 0x69A: // RA2: as above
 				Session.Options.SWAllowed = false; // RA2: as above
-				if (SendDlgItemMessage(window, 0x69A, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
+						if (SendDlgItemMessage(window, 0x69A, BM_GETCHECK, 0, 0) == BST_CHECKED) { // RA2: as above
 					Session.Options.SWAllowed = true; // RA2: as above
 				}
 				return(0);
