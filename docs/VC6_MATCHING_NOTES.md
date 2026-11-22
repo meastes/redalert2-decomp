@@ -3843,3 +3843,10 @@ Found in the rebuild (lane F24, high):
   the local vector's destructor at the return is expanded where the image calls it (0x40CCB0). Two things were
   being traded against each other in one statement; the row needs the three-argument form plus the charged sites
   the original has elsewhere.
+- Sizing a missing-site count with discarded accessor statements: in Railgun_Beam_Damage, with the twin's whole text,
+  one or two extra `coord.As_Cell();` statements ahead of the loop (scratch probes, never a landing form) make the
+  function exact, and three or more break it again: the window is two sites wide, so the original has one or two
+  more charged sites than the twin's Yuri's Revenge text. A member-returning accessor does not count (an if/else
+  over Cell_Bridge_Occupier() and Cell_Occupier() in place of Cell_Occupier(bool) changes nothing), and an extra
+  level inside an already expanded helper did not count here either (Percent_Chance written through Random_Pick,
+  at either site or both). Probe with a callee that computes something, and expect the window to be narrow.
