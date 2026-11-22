@@ -836,7 +836,7 @@
     "??_C@_0L@HADO@bits_a?4pcx?$AA@": 8303984,
     "?SurfaceCacheConvertPalette@@YIXPAE@Z": 6864096,
     "_rand": 7882410,
-    "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAX_NHH@Z": 6868880,
+    "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z": 6868880,
     "_memmove": 7877264,
     "?Mouse_Release_Depth@@3HA": 10970128,
     "?Fetch_Resource@@YIPBXPBD0@Z": 4805856,
@@ -30905,7 +30905,7 @@
         {
           "offset": 198,
           "kind": 20,
-          "symbol": "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAX_NHH@Z",
+          "symbol": "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z",
           "target": 6868880,
           "addend": 0,
           "resolved": 582070
@@ -30929,7 +30929,7 @@
         {
           "offset": 294,
           "kind": 20,
-          "symbol": "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAX_NHH@Z",
+          "symbol": "?DrawMasked@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@11PAXHHH@Z",
           "target": 6868880,
           "addend": 0,
           "resolved": 581974
