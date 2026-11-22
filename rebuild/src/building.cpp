@@ -6423,7 +6423,7 @@ int BuildingClass::Do_MISSION_MISSILE(void)
 				return(4 * TICKS_PER_SECOND);
 
 			case FIRE: {
-					Coord ucoord;
+				Coord ucoord;
 					WeaponTypeClass const * weap = PrimaryWeapon;
 					CellClass * targ = &Map[House->EMPDest];
 					CellClass * targ2 = &Map[House->EMPDest];
@@ -6443,7 +6443,7 @@ int BuildingClass::Do_MISSION_MISSILE(void)
 						velocity.Set_Yaw(yaw);
 						velocity.Set_Speed(speed);
 
-						ucoord = Turret_Coord();
+					ucoord = Turret_Coord();
 						Coord disp = targ2->Center_Coord() - ucoord;
 						int distance2 = disp.X * disp.X + disp.Y * disp.Y;
 
@@ -6460,17 +6460,17 @@ int BuildingClass::Do_MISSION_MISSILE(void)
 						velocity.Set_Pitch(pitch);
 
 						if (valid && bullet->Unlimbo(ucoord, velocity)) {
-							if (Is_Turret_Equipped() && Techno_Type_Class()->TurretRecoil) { // RA2: the recoil replaces IsInRecoilState
-								TurretRecoil.Fire();
-								BarrelRecoil.Fire();
+						if (Is_Turret_Equipped() && Techno_Type_Class()->TurretRecoil) { // RA2: the recoil replaces IsInRecoilState
+							TurretRecoil.Fire();
+							BarrelRecoil.Fire();
 							}
-							VocClass::PlayAt(weap->Sound.Pick(NonCriticalRandomNumber), Fire_Coord(0)); // RA2
+						VocClass::PlayAt(weap->Sound.Pick(NonCriticalRandomNumber), Fire_Coord(0)); // RA2
 							Status = DONE;
 							return(1);
 						} else {
 							bullet->Release();
 							Begin_Mode(BSTATE_IDLE);	// keep the door closed.
-							QueueMission(MISSION_GUARD, false);
+						QueueMission(MISSION_GUARD, false);
 							return(4 * TICKS_PER_SECOND);
 						}
 					}
