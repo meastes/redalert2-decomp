@@ -2622,6 +2622,16 @@ range do not count, and any reference inside the stretch resets the count. The w
   WaveClass(NoInitClass), and DynamicVectorClass<CellClass *>'s constructor 0x7246D0 is then called as in the image.
   When comparing a twin's header, compare the member declarations structurally (nesting, grouping), not only for
   added or missing members: lane R42 had recorded this header as "differs only by YR members".
+- Found in the rebuild (lane F21, high): a never-referenced empty function in a unit is a lead for its parked rows. RA2
+  emptied SuperClass::Deactivate_Firestorm(int, bool) but kept the definition (0x69E980, `ret 8`, at the archive's
+  place between Place and Is_Charging) and its two calls in Discharged 0x69D090, which /Ob2 expands to nothing: no
+  call in the image, but two sites' worth of root size. A draft that drops such calls "because the image does not make
+  them" comes out a few call statements short of the budget and loses a late nested expansion (163 bytes there; exact
+  with the archive's calls restored). Check the stack-argument count of an unreferenced `ret N` stub against the
+  archive function defined at the same place in the unit before naming it a hook.
+- Found in the rebuild (lane F21, high): a bool function returning `a || b` builds the result as 0/1 in eax (`xor eax,
+  eax` / `mov eax, 1`), the same body an int function with `return(1)`/`return(0)` gives; callers then test `al`.
+  IonStormClass::Is_Ion_Storm_Pending 0x51FC30: the int body with a second bool prototype for callers was never needed.
 - Found in the rebuild (lane F21, high): an explicit specialization of a template member is an ordinary function for
   the inliner, so it falls under the auto-inline size cap that template members escape. map.cpp's `template<> bool
   VectorClass<PassabilityType>::Resize` (written so 0x56BCD0 has a body while its only emitter, Zone_Reset, is parked)
