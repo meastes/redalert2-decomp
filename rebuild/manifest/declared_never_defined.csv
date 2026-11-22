@@ -30,5 +30,4 @@ WWFontClass::Get_Width,member,include/wwfont.h,65,"name shared by 9 scopes, call
 WWFontClass::Print,member,include/wwfont.h,67,"name shared by 4 scopes, calls not resolved",
 WWFontClass::String_Pixel_Bounds,member,include/wwfont.h,64,"name shared by 2 scopes, calls not resolved",
 WWFontClass::String_Pixel_Width,member,include/wwfont.h,63,"name shared by 3 scopes, calls not resolved",
-WWMessageBox::_Process,member,include/msgbox.h,62,include/msgbox.h (header),
 WindowsVersionInfo::As_String,member,include/winfix.h,80,"name shared by 2 scopes, calls not resolved",
