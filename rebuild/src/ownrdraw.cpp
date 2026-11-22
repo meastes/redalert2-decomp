@@ -6911,7 +6911,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
     }
 	if (message == 0x4b4 || message == OD_SETTEXTW) { // RA2: as above
         narrow[0]=0; // RA2: as above
-        if(data->Text)WideCharToMultiByte(0,0,data->Text,-1,narrow,0x800,0,0); // RA2: as above
+        if(data->Text)WideCharToMultiByte(CP_ACP,0,data->Text,-1,narrow,0x800,0,0); // RA2: as above
 		return CallWindowProcA(previous, window, WM_SETTEXT, 0, (LPARAM)narrow); // RA2: as above
     }
 	if (message == WM_CHAR) { // RA2: as above
@@ -6999,7 +6999,7 @@ int __fastcall Edit_Text(HWND window, wchar_t *text, int size, int *caret) // RA
         start = (unsigned long)CallWindowProcA(proc, window, EM_GETSEL, (WPARAM)&selection_start, (LPARAM)&selection_end) >> 16; // RA2: as above
     }
     *text = 0;
-    MultiByteToWideChar(0, 0, buffer, -1, text, size); // RA2: as above
+    MultiByteToWideChar(CP_ACP, 0, buffer, -1, text, size); // RA2: as above
     if (caret) { // RA2: as above
         *caret = _mbsnbcnt((unsigned char *)buffer, start);
     }
