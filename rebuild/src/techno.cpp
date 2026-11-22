@@ -2608,7 +2608,6 @@ static inline bool Can_Capture_Passive_Target(TechnoClass const * attacker, Tech
 	return(true);
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 4 bytes differ against the image-derived bound 006c5570 (2998 B; ours 2998 B), only the call to Area_Modify at 0x6C5270, which no check binds (that draft is 31 bytes off); ra2-decomp's twin text adopted (Can_Capture_Passive_Target twice, the range test in each distance branch, GetFireErrorWithoutRange, the null test beside the limbo test, Random_Pick, the type asked again for Risk and MaxStrength); the base-defense building is a looked-up local (flag it if this lands); main: best 91.81, tried 10 times (order, register, frame)
 bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, TechnoClass const * object, int & value, int zone, Coord const & coord) const
 {
 	assert(object != NULL);
@@ -2938,7 +2937,6 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	BEnd(BENCH_EVAL_OBJECT);
 	return(false);
 }
-#endif
 
 
 /***********************************************************************************************
