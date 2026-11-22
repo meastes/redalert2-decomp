@@ -60112,7 +60112,7 @@
     "entry": "0051fc30",
     "body": 27,
     "padding": 5,
-    "symbol": "?Is_Ion_Storm_Pending@IonStormClass@@SIHXZ",
+    "symbol": "?Is_Ion_Storm_Pending@IonStormClass@@SI_NXZ",
     "main_symbol": "?Is_Storm_Pending_0051FC30@@YIHXZ",
     "main_source": "src/recovered/ion.cpp"
    },
@@ -108945,7 +108945,7 @@
   "status": "catalogued",
   "range": [
    "0069c3b0",
-   "0069ed90"
+   "0069edd0"
   ],
   "mischa85": "tibsun: functions compiled from src/super.cpp, without gaps; matched except ?Discharged@SuperClass@@QAE_N_NABVCell@@@Z and ?Place@SuperClass@@QAEXABVCell@@_N@Z; three placed by the gap; five copies the compiler emitted after the last function",
   "main_options": [
@@ -109232,7 +109232,7 @@
     "entry": "0069e980",
     "body": 3,
     "padding": 13,
-    "symbol": "?Unused_Super_Hook@@YGXHH@Z",
+    "symbol": "?Deactivate_Firestorm@SuperClass@@QBEXH_N@Z",
     "main_symbol": "?unknown_empty_0069e980@@YGXHH@Z",
     "main_source": "src/recovered/super.cpp"
    },
@@ -109354,6 +109354,14 @@
     "padding": 15,
     "symbol": "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NABQAVAbstractClass@@@Z",
     "main_symbol": "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NABQAVAbstractClass@@@Z",
+    "main_source": "src/recovered/super.cpp"
+   },
+   {
+    "entry": "0069ed90",
+    "body": 49,
+    "padding": 15,
+    "symbol": "?Delete_Index@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NH@Z",
+    "main_symbol": "?Delete@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NH@Z",
     "main_source": "src/recovered/super.cpp"
    }
   ],
