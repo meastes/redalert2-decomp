@@ -83690,6 +83690,15 @@
     "main_source": "src/recovered/techno.cpp"
    },
    {
+    "entry": "006d5f40",
+    "body": 745,
+    "padding": 7,
+    "symbol": "?Rock@TechnoClass@@UAEXABVCoord@@M@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006d6230",
     "body": 892,
     "padding": 4,
@@ -84582,7 +84591,10 @@
    "_$S301": "00ac0128",
    "__real@8@3ffb8000000000000000": "007acff0",
    "__real@8@40038000000000000000": "007acff8",
-   "__real@8@40088000000000000000": "007acfe8"
+   "__real@8@40088000000000000000": "007acfe8",
+   "__real@4@3fefd1b7170000000000": "007ad008",
+   "__real@4@3ffaa3d70a0000000000": "007ad004",
+   "__real@4@3ffacccccd0000000000": "007ad000"
   },
   "partial_ok": true
  },
