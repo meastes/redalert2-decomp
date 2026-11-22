@@ -158097,6 +158097,15 @@
     "main_source": "src/recovered/ownrdraw.cpp"
    },
    {
+    "entry": "005f0f40",
+    "body": 2495,
+    "padding": 1,
+    "symbol": "?Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005f1900",
     "body": 2075,
     "padding": 5,
@@ -158956,9 +158965,22 @@
    "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A": "00a73688",
    "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A": "00a73400",
    "_?$S179@?1??Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4EA": "00a73438",
-   "_?solid_brush@?1??Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PAXA": "00a733e0"
+   "_?solid_brush@?1??Combo_Drop_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PAXA": "00a733e0",
+   "??_C@_05LDDM@Title?$AA@": "007eae34",
+   "??_C@_0N@BMPA@tab_tm?$CFc?4pcx?$AA@": "007eae24",
+   "??_C@_0N@DCGF@tab_tl?$CFc?4pcx?$AA@": "007eae14",
+   "??_C@_0N@EIOP@tab_tr?$CFc?4pcx?$AA@": "007eae04",
+   "_?string1@?1??Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PADA": "00a736d4",
+   "_?string2@?1??Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PAGA": "00a76160"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "count_sensitive": {
+   "005fb270": {
+    "windows": "forward struct declarations at the place of ODColorBits (before Tab_Proc), union absent, Tab_Proc guarded: +1 +2 +8 +12 +16 exact; +3 +4 +6 off. With the union (file scope or block scope): off",
+    "header": "none: ownrdraw.cpp's file-scope union ODColorBits (ra2-decomp's src/ownrdraw.cpp, used by OwnerDraw::SysTabHandler, matched there 2026-11-22 in 2bf8d31), which Tab_Proc 0x5F0F40 needs (lane O39, 2026-11-22; owner ruling: land Tab_Proc, park Trackbar_Proc under DECISIONS 91)",
+    "note": "lane O39 probe 2026-11-22: (a) the displacing change is evidenced content (the twin's union); (b)(i) Trackbar_Proc uses nothing the union adds; (ii) windows above; (c) the unchanged text was exact before (c2land run 41). Trackbar_Proc has no function statics"
+   }
+  }
  },
  "mpobserver": {
   "core": [
