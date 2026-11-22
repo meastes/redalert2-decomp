@@ -82699,6 +82699,15 @@
     "main_source": "src/recovered/techno.cpp"
    },
    {
+    "entry": "006c5570",
+    "body": 2998,
+    "padding": 10,
+    "symbol": "?Evaluate_Object@TechnoClass@@QBE_NW4ThreatType@@HHPBV1@AAHHABVCoord@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006c6130",
     "body": 542,
     "padding": 2,
@@ -90447,6 +90456,15 @@
     "symbol": "?Assign_Target@InfantryClass@@UAEXPAVAbstractClass@@@Z",
     "main_symbol": "?unknown_slot220@InfantryClass@@UAEXPAVAbstractClass@@@Z",
     "main_source": "src/recovered/infantry.cpp"
+   },
+   {
+    "entry": "005025c0",
+    "body": 1876,
+    "padding": 12,
+    "symbol": "?Tunnel_AI@InfantryClass@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00502d20",
