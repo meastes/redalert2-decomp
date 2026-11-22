@@ -78112,6 +78112,15 @@
     "main_source": "src/recovered/mapgen.cpp"
    },
    {
+    "entry": "0057d3a0",
+    "body": 2415,
+    "padding": 1,
+    "symbol": "?Spread_Land@MapGeneratorClass@@QAEHHABV?$TRect@H@@ABVPoint2D@@_NABVCell@@N2@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0057dd10",
     "body": 72,
     "padding": 8,
@@ -78262,6 +78271,15 @@
     "symbol": "?Build_Region_Border_Cell_List@MapGeneratorClass@@QAEPAV?$DynamicVectorClass@VCell@@@@H@Z",
     "main_symbol": "?Build_Region_Border_Cell_List@MapGeneratorClass@@QAEPAV?$DynamicVectorClass@VCell@@@@H@Z",
     "main_source": "src/recovered/mapgen.cpp"
+   },
+   {
+    "entry": "005820b0",
+    "body": 2230,
+    "padding": 10,
+    "symbol": "?Grow_Water_Region@MapGeneratorClass@@QAE_NHMABV?$TRect@H@@ABVCell@@_N@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00582970",
@@ -78771,7 +78789,7 @@
     "entry": "0058b400",
     "body": 17,
     "padding": 15,
-    "symbol": "_$E286",
+    "symbol": "_$E288",
     "main_symbol": "_$E119",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -78779,7 +78797,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E283",
+    "symbol": "_$E285",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -78787,7 +78805,7 @@
     "entry": "0058d970",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E284",
+    "symbol": "_$E286",
     "main_symbol": "_$E117",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79646,7 +79664,8 @@
    "?Clear@?$VectorClass@V?$TRect@H@@@@UAEXXZ": "0058e690",
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHABV?$TRect@H@@@Z": "0058e6c0",
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHPBV?$TRect@H@@@Z": "0058e720",
-   "?GetItem@?$VectorClass@V?$TRect@H@@@@UBE?AV?$TRect@H@@H@Z": "0058dde0"
+   "?GetItem@?$VectorClass@V?$TRect@H@@@@UBE?AV?$TRect@H@@H@Z": "0058dde0",
+   "__real@8@4001a000000000000000": "007a5d40"
   },
   "partial_ok": true,
   "data_bound_by": {
