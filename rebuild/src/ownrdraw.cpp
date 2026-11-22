@@ -9827,8 +9827,8 @@ void __fastcall Display_Dialog(HWND window) // RA2: as above
 
 void __fastcall Show_Dialog(HWND dialog, int kind) // RA2: 0x005FF7E0, ra2-decomp's UI::RegisterWindow (Yuri's Revenge 0x00622820): the controls are subclassed, then the dialog is set up for its kind
 {
-    using namespace OwnerDraw;
-    Subclass_Dialog(dialog, 0);
+	using namespace OwnerDraw;
+	Subclass_Dialog(dialog, 0);
     Resize_Dialogs(dialog); // RA2: as above
     Set_Dialog_Kind(dialog, kind); // RA2: as above
     if (!Session.Is_In_Game()) { // RA2: as above
