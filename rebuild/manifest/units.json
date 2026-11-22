@@ -118043,7 +118043,7 @@
   "status": "catalogued",
   "range": [
    "00541f60",
-   "00543cf0"
+   "00543fe0"
   ],
   "mischa85": "tibsun: functions compiled from src/mainopt.cpp, without gaps; matched except ?Main_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
   "main_options": [
@@ -118231,6 +118231,15 @@
     "symbol": "?Test_Display_Mode_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_symbol": "?Confirm_Mode_Proc@@YGHPAUHWND__@@IIJ@Z",
     "main_source": "src/recovered/mainopt.cpp"
+   },
+   {
+    "entry": "00543cf0",
+    "body": 737,
+    "padding": 15,
+    "symbol": "?Display_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    }
   ],
   "references": {
@@ -118264,7 +118273,12 @@
    "_DetailLabels": "007dfd80",
    "_DifficultyLabels": "007dfd8c",
    "_ScrollLabels": "007dfd98",
-   "_InitialResolution": "007dfdb4"
+   "_InitialResolution": "007dfdb4",
+   "??_C@_0N@IJDA@?$CFd?5x?5?$CFd?5x?516?$AA@": "007dfdf4",
+   "_?_current_mode@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4HA": "007dfdbc",
+   "_?_initialized@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4_NA": "007dfdc4",
+   "_?_modes@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4PAHA": "00a6ed14",
+   "_?_previous_mode@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4HA": "007dfdc0"
   },
   "partial_ok": true
  },
