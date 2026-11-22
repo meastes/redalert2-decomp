@@ -107480,6 +107480,15 @@
     "bound": "image-derived"
    },
    {
+    "entry": "00722cb0",
+    "body": 1382,
+    "padding": 10,
+    "symbol": "?Draw_Laser@WaveClass@@QAEXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00723220",
     "body": 169,
     "padding": 7,
@@ -121050,6 +121059,15 @@
     "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/vanim.cpp"
+   },
+   {
+    "entry": "0070c800",
+    "body": 1308,
+    "padding": 4,
+    "symbol": "??0VoxelAnimClass@@QAE@PBVVoxelAnimTypeClass@@ABVCoord@@PAVHouseClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0070cd20",
