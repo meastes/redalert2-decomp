@@ -8832,12 +8832,12 @@ unsigned short Blue_Mask = 0; // RA2: as above
 
 void Init_Color_Masks() // RA2: as above
 {
-    Red_Mask = 0xff; // RA2: as above
-    Red_Mask >>= DSurface::Get_Red_Left(); // RA2: as above
-    Red_Mask <<= DSurface::Get_Red_Right(); // RA2: as above
-    Green_Mask = 0xff; // RA2: as above
-    Green_Mask >>= DSurface::Get_Green_Left(); // RA2: as above
-    Green_Mask <<= DSurface::Get_Green_Right(); // RA2: as above
+	Red_Mask = 0xff; // RA2: as above
+	Red_Mask >>= DSurface::Get_Red_Left(); // RA2: as above
+	Red_Mask <<= DSurface::Get_Red_Right(); // RA2: as above
+	Green_Mask = 0xff; // RA2: as above
+	Green_Mask >>= DSurface::Get_Green_Left(); // RA2: as above
+	Green_Mask <<= DSurface::Get_Green_Right(); // RA2: as above
     Blue_Mask = 0xff; // RA2: as above
     Blue_Mask >>= DSurface::Get_Blue_Left(); // RA2: as above
     Blue_Mask <<= DSurface::Get_Blue_Right(); // RA2: as above
@@ -9456,8 +9456,8 @@ void __fastcall Shade_Edges(Rect const &area, Surface &surface, int left_width, 
             for (int x = area.X; x < area.X + left_width; ++x) { // RA2: as above
                 unsigned short pixel = pixels[index]; // RA2: as above
 
-                pixels[index] = ((pixel >> 1) & ((Red_Mask >> 1) & (unsigned int)Red_Mask)) | // RA2: as above
-                                ((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) | // RA2: as above
+				pixels[index] = ((pixel >> 1) & ((Red_Mask >> 1) & Red_Mask)) | // RA2: as above
+					((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) | // RA2: as above
                                 ((pixel >> 1) & (Blue_Mask >> 1)); // RA2: as above
 
                 index++;
@@ -9470,8 +9470,8 @@ void __fastcall Shade_Edges(Rect const &area, Surface &surface, int left_width, 
             for (int x = area.X + left_width; x < area.Width + area.X; ++x) { // RA2: as above
                 unsigned short pixel = pixels[index]; // RA2: as above
 
-                pixels[index] = ((pixel >> 1) & ((Red_Mask >> 1) & (unsigned int)Red_Mask)) | // RA2: as above
-                                ((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) | // RA2: as above
+				pixels[index] = ((pixel >> 1) & ((Red_Mask >> 1) & Red_Mask)) | // RA2: as above
+					((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) | // RA2: as above
                                 ((pixel >> 1) & (Blue_Mask >> 1)); // RA2: as above
 
                 index++;

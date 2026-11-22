@@ -303,7 +303,7 @@ extern COLORREF ODColorUnused1;
 #define OD_DRAW_CHAR_FLAG_VERTICAL_CENTER 4
 
 
-namespace OwnerDraw { extern unsigned short Red_Mask; } // RA2: 0xA763DC, the red channel mask of the 16-bit pixel format (ownrdraw.cpp defines the three masks; ra2-decomp's ODRComponentMask)
+namespace OwnerDraw { extern unsigned short Red_Mask; } // RA2: 0xA763DC, the red channel mask of the 16-bit pixel format (ownrdraw.cpp defines the three masks)
 namespace OwnerDraw { extern unsigned short Green_Mask; } // RA2: 0xA763DE, the green channel mask
 namespace OwnerDraw { extern unsigned short Blue_Mask; } // RA2: 0xA763E0, the blue channel mask
 namespace OwnerDraw { void Shutdown(void); } // RA2: 0x005EAC20, frees what the owner-drawn controls hold
