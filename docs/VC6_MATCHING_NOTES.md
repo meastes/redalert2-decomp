@@ -2676,6 +2676,14 @@ range do not count, and any reference inside the stretch resets the count. The w
   the extra first. Seventeen member and open-coded spellings of the twin's shape and five spellings of the two row
   members leave our else arm in the out-of-line order (58 bytes, three instructions). Find which arm a chain
   difference is in from the calls around it before reading the dossier's hunk as the first site in source order.
+- Found in the rebuild (lane F22, high): a helper whose out-of-line body is exact two ways is decided by its callers'
+  sites. MapClass::Spring_Low_Bridge2_Destroyed_EW 0x55FB90 is the image with `while (Is_Low_Bridge2(tmp))` and with
+  the range test written in place (`overlay = Map[tmp].Overlay; } while (overlay >= 0xCD && overlay <= 0xE8)`,
+  ra2-decomp's shape for the first kind): the image expands the predicate inside it either way. But the predicate
+  form is small enough to be expanded into Damage_Low_Bridge2_EW 0x55F020 (the predicate then left as a call, 34
+  calls for 27, 1,214 bytes off), while the in-place form stays a call there as in the image (5 bytes left). When a
+  draft shows a callee's inner calls where the image has one call to the callee, respell the callee's inner helper
+  uses in place before spending the caller's budget.
 
 ## Literals, function statics and data order (found in the rebuild, lanes R10, R22, R25)
 
