@@ -14,7 +14,15 @@ Flex, first that applies (the others that also apply go to `also`):
   d  another named allowance (named in `flex_note`): unbound = binding of references this check has not
      bound (the bytes differ only at those references)
   e  none known: stays a flagged draft (or has no draft yet: `draft` = no)
-Writes rebuild/manifest/flex_menu.csv; the totals per flex are rows whose unit is "(total)"."""
+Writes rebuild/manifest/flex_menu.csv; the totals per flex are rows whose unit is "(total)".
+
+The gap between the function-level and the whole-unit counts (rebuild_census.function_level; owner,
+2026-11-21) is itemised in the same file: each function counted at function level but not built (columns
+gap_reason / allowance) and rows whose unit is "(gap)" with the totals per reason. A guard-open exact row is
+sized with guardprobe.py (--probe runs it for the units concerned; the outputs are kept under
+build/r/flex/<unit>.txt and reused while the unit's source is unchanged). Allowance = what would have to be
+allowed for the function to be compiled into the build rather than only counted: nothing; a count-holding
+declaration; a mask; an unverified reference."""
 import csv
 import collections
 import re
@@ -52,6 +60,52 @@ def score(label):
     if m:
         return 'main best %s%%' % m.group(1)
     return ''
+
+
+def probe(unit, entries):
+    """{entry: (guard lines that make it exact alone, {guard line: (loses, added not exact)})} from guardprobe."""
+    import hashlib, subprocess
+    info = R.load_json(R.UNITS, {})[unit]
+    key = hashlib.sha256((R.ROOT / info['source']).read_bytes()).hexdigest()[:16]
+    out = R.WORK / 'flex' / ('%s.%s.txt' % (unit, key))
+    if not out.exists():
+        if '--probe' not in sys.argv:
+            return None
+        out.parent.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run([sys.executable, '-B', str(R.REBUILD / 'tools/guardprobe.py'), unit] + sorted(entries),
+                           capture_output=True, text=True)
+        out.write_text(r.stdout + r.stderr)
+    text = out.read_text()
+    gl = {}
+    for m in re.finditer(r'^guard line (\d+) .*?: gains \d+ \(\d+ B\), loses (\d+), added not exact (\d+)', text, re.M):
+        gl[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+    rows = {}
+    for m in re.finditer(r'^  ([0-9a-f]{8})\s+\d+ .*?(guards \[([\d, ]*)\]|none alone.*)$', text, re.M):
+        rows[m.group(1)] = ([g.strip() for g in (m.group(3) or '').split(',') if g.strip()], gl)
+    return rows
+
+
+def gap_of(r, probes):
+    """(reason, allowance) for a function counted at function level but not built, else ('', '')."""
+    if r['bucket'] == 'count_sensitive':
+        return 'exact form parked count-sensitive', 'a count-holding declaration'
+    if r['bucket'] != 'exact_when_open':
+        return '', ''
+    p = (probes.get(r['unit']) or {}).get(r['entry'])
+    if p is None:
+        return 'guard-open exact (not probed)', 'unknown until probed'
+    gs, gl = p
+    if not gs:
+        return 'guard-open exact only with several guards open together', 'a mask'
+    loses, added = gl.get(gs[0], (0, 0))
+    if added == 0 and loses == 0:
+        if r['flex'] == 'a':
+            return 'guard-open exact, its own guard could come off, held as a hand-made variation', \
+                'nothing (but its text is a hand-made variation: the user\'s word)'
+        return 'guard-open exact, its own guard could come off as it stands', 'nothing'
+    if added:
+        return 'exact only inside a parked parent (guard-open exact)', 'a mask'
+    return 'guard-open exact, opening its guard loses %d rows' % loses, 'a count-holding declaration'
 
 
 def main():
@@ -153,8 +207,26 @@ def main():
                 seen.append(f)
         r.update(flex=flex[0][0], flex_note=flex[0][1], also=' '.join(seen[1:]), best=score(r['label']))
 
+    want = collections.defaultdict(set)
+    for r in rows:
+        if r['bucket'] == 'exact_when_open':
+            want[r['unit']].add(r['entry'])
+    probes = {u: probe(u, e) for u, e in sorted(want.items())}
+    extent = {}
+    for u, info in units.items():
+        for x in info['rows']:
+            extent[x['entry']] = x['body'] + (x.get('padding') or 0)
+    gap = collections.OrderedDict()
+    for r in rows:
+        r['gap_reason'], r['allowance'] = gap_of(r, probes)
+        if r['gap_reason']:
+            g = gap.setdefault((r['gap_reason'], r['allowance']), [0, 0])
+            g[0] += 1; g[1] += extent.get(r['entry'], r['bytes'])
+    unbound = [r for r in rows if r['bucket'] == 'unbound']
+
     rows.sort(key=lambda r: (r['flex'], r['unit'], r['entry'], r['function']))
-    cols = ['unit', 'entry', 'function', 'bytes', 'bucket', 'best', 'flex', 'flex_note', 'also', 'draft']
+    cols = ['unit', 'entry', 'function', 'bytes', 'bucket', 'best', 'flex', 'flex_note', 'also', 'draft',
+            'gap_reason', 'allowance']
     tot = collections.OrderedDict((f, [0, 0]) for f in 'abcde')
     for r in rows:
         tot[r['flex']][0] += 1
@@ -171,10 +243,25 @@ def main():
                                 bucket='', best='', flex=k, flex_note='', also='', draft=''))
             w.writerow(dict(unit='(total)', function='no draft yet: %d functions' % len(nod),
                             bytes=sum(r['bytes'] for r in nod), flex='e', draft='no'))
+            for (reason, allow), (n, b) in gap.items():
+                w.writerow(dict(unit='(gap)', function='%d functions' % n, bytes=b, gap_reason=reason, allowance=allow))
+            w.writerow(dict(unit='(gap)', function='%d functions' % sum(v[0] for v in gap.values()),
+                            bytes=sum(v[1] for v in gap.values()), gap_reason='total: function-level minus whole-unit'))
+            w.writerow(dict(unit='(gap)', function='0 functions', bytes=0, gap_reason='exact but unbound / data not bound',
+                            allowance='an unverified reference'))
+            w.writerow(dict(unit='(not counted)', function='%d functions' % len(unbound), bytes=sum(r['bytes'] for r in unbound),
+                            bucket='unbound', gap_reason='differ only at unbound references: counted at neither level',
+                            allowance='an unverified reference'))
     for k, (n, b) in tot.items():
         print('flex %s: %4d functions %8d B' % (k, n, b))
     print('no draft yet (within e): %d functions %d B' % (len(nod), sum(r['bytes'] for r in nod)))
     print('rows %d' % len(rows))
+    print('gap (function-level minus whole-unit; bytes with padding):')
+    for (reason, allow), (n, b) in gap.items():
+        print('  %4d functions %7d B  %s  -> allowance: %s' % (n, b, reason, allow))
+    print('  %4d functions %7d B  total' % (sum(v[0] for v in gap.values()), sum(v[1] for v in gap.values())))
+    print('  not counted at either level: unbound %d functions %d B -> an unverified reference' % (
+        len(unbound), sum(r['bytes'] for r in unbound)))
 
 
 if __name__ == '__main__':
