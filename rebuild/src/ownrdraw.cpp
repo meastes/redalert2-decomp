@@ -6018,7 +6018,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
             if (wcscmp(text.get(), (wchar_t const *)L"") == 0) { // RA2: as above
                 text = Get_Control_Tip_Text(parent, (int)window); // RA2: as above
                 if (wcscmp(text.get(), (wchar_t const *)L"") == 0) { // RA2: as above
-                    text = Control_Tooltip((unsigned int)parent, window); // RA2: as above
+					text = Control_Tooltip((unsigned int)parent, window); // RA2: as above
                 }
             }
             SendMessageA(status, 0x4B2, 0, (LPARAM)text.text()); // RA2: as above
@@ -6238,8 +6238,8 @@ cleanup:
                     char class_name[128];
                     GetClassNameA(window, class_name, sizeof(class_name)); // RA2: as above
                     if (strcmp(class_name, "ComboBox") == 0) {
-                        Inflate_Rect(source, -1, -1); // RA2: as above
-                        Inflate_Rect(destination, -1, -1); // RA2: as above
+						Inflate_Rect(source, -1, -1); // RA2: as above
+						Inflate_Rect(destination, -1, -1); // RA2: as above
                     }
                     VisibleSurface->Lock();
                     AlternateSurface->Lock();
