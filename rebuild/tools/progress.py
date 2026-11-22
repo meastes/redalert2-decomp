@@ -86,6 +86,17 @@ line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m
             # whole-unit source_share_of_text / reproduced_text; the whole-file build stays the gate.
             function_level_source_share_of_text='%.3f%%' % (100.0 * (m['function_level_bytes'] - asm_b) / TEXT),
             function_level_reproduced_text='%.3f%%' % (100.0 * (m['function_level_bytes'] + LIBRARY + ASSEMBLY) / TEXT),
+            # Exact with no judgment call (user-approved process change, 2026-11-22, lane O37): the two headline
+            # figures from source with every flagged row left out (judgment notes in provenance.csv, rows listed as
+            # dependents of a flagged header form in header_judgments.csv, and count-sensitive rows), bytes body
+            # plus padding; judgment_any_* are the flagged rows of the function-level set (body bytes), of which
+            # header_dependent_* come from header forms only (rebuild_census.clean_exact).
+            clean_functions=m['clean_whole_rows'], clean_bytes=m['clean_whole_bytes'],
+            clean_source_share_of_text='%.3f%%' % (100.0 * m['clean_whole_source_bytes'] / TEXT),
+            clean_function_level_functions=m['clean_function_rows'], clean_function_level_bytes=m['clean_function_bytes'],
+            clean_function_level_source_share_of_text='%.3f%%' % (100.0 * m['clean_function_source_bytes'] / TEXT),
+            judgment_any_rows=m['judgment_any_rows'], judgment_any_bytes=m['judgment_any_bytes'],
+            header_dependent_rows=m['header_dependent_rows'], header_dependent_bytes=m['header_dependent_bytes'],
             tree='rebuild-trial')
 path = R.MANIFEST / 'progress.csv'
 rows = list(csv.DictReader(open(path))) if path.exists() else []
