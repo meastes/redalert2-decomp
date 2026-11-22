@@ -4297,7 +4297,7 @@ ActionType BuildingClass::What_Action(ObjectClass const * object, bool disallow_
 				position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
 				position.Z = 0;
 				if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
-				if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) { action = ACTION_NOMOVE; goto result_action; }
+				if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != PASSABLE_LAND) { action = ACTION_NOMOVE; goto result_action; }
 			}
 		}
 	}
@@ -4348,7 +4348,7 @@ ActionType BuildingClass::What_Action(Cell const & cell, bool check_fog, bool di
 				position.Y = cell.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2;
 				position.Z = 0;
 				if (!Is_In_Same_Zone(position)) action = ACTION_NOMOVE;
-				if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != 0) {
+				if (Map[cell].IsUnderBridge ? false : Map[cell].Passability != PASSABLE_LAND) {
 					action = ACTION_NOMOVE;
 					goto owner_action;
 				}
