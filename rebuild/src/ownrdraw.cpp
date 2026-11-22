@@ -5283,7 +5283,7 @@ BOOL __stdcall Replace_Edit(HWND window, LPARAM) // RA2: as above
 {
     unsigned int style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
 	SetWindowLongA(window, GWL_USERDATA, 0); // RA2: as above
-    if ((style & WS_VISIBLE) && !(style & WS_DISABLED)) { // RA2: as above
+	if ((style & WS_VISIBLE) && !(style & WS_DISABLED)) { // RA2: as above
         char name[128]; // RA2: as above
         GetClassNameA(window, name, sizeof(name)); // RA2: as above
         if (strcmp(name, "Edit") == 0) { // RA2: as above
@@ -5294,9 +5294,9 @@ BOOL __stdcall Replace_Edit(HWND window, LPARAM) // RA2: as above
             Get_Display_Rect(parent, &parent_rect);
             int x = rect.left - parent_rect.left; // RA2: as above
             int y = rect.top - parent_rect.top; // RA2: as above
-            DWORD list_style = (WS_CHILD | LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT); // RA2: as above
-            if (style & WS_TABSTOP) { // RA2: as above
-                list_style = (WS_CHILD | WS_TABSTOP | LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT); // RA2: as above
+			DWORD list_style = (WS_CHILD | LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT); // RA2: as above
+			if (style & WS_TABSTOP) { // RA2: as above
+				list_style = (WS_CHILD | WS_TABSTOP | LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT); // RA2: as above
             }
             HWND list = CreateWindowExA(0, "ListBox", 0, list_style, x, y, // RA2: as above
                                         rect.right - rect.left, rect.bottom - rect.top, parent, 0, ProgramInstance, 0); // RA2: as above
@@ -5414,13 +5414,13 @@ BOOL __stdcall Subclass_Control(HWND window, LPARAM lparam) // RA2: as above
         custom_proc = Tab_Proc; // RA2: as above
         kind = 0xa; // RA2: as above
     } else if (strcmp(class_name, "Button") == 0) { // RA2: as above
-        if ((style & (unsigned char)BS_GROUPBOX) == (unsigned char)BS_GROUPBOX) { // RA2: as above
+		if ((style & (unsigned char)BS_GROUPBOX) == (unsigned char)BS_GROUPBOX) { // RA2: as above
             custom_proc = Group_Box_Proc; // RA2: as above
-        } else if ((style & (unsigned char)BS_OWNERDRAW) == (unsigned char)BS_OWNERDRAW) { // RA2: as above
+		} else if ((style & (unsigned char)BS_OWNERDRAW) == (unsigned char)BS_OWNERDRAW) { // RA2: as above
             custom_proc = Owner_Button_Proc; // RA2: as above
-        } else if ((style & (unsigned char)BS_AUTOCHECKBOX) == (unsigned char)BS_AUTOCHECKBOX) { // RA2: as above
+		} else if ((style & (unsigned char)BS_AUTOCHECKBOX) == (unsigned char)BS_AUTOCHECKBOX) { // RA2: as above
             custom_proc = Checkbox_Proc; // RA2: as above
-        } else if ((style & (unsigned char)BS_AUTORADIOBUTTON) == (unsigned char)BS_AUTORADIOBUTTON) { // RA2: as above
+		} else if ((style & (unsigned char)BS_AUTORADIOBUTTON) == (unsigned char)BS_AUTORADIOBUTTON) { // RA2: as above
             custom_proc = Button_Proc; // RA2: as above
         }
         kind = 0; // RA2: as above
@@ -5430,7 +5430,7 @@ BOOL __stdcall Subclass_Control(HWND window, LPARAM lparam) // RA2: as above
     } else {
         custom_proc = Default_Proc; // RA2: as above
     }
-    WNDPROC original_proc = (WNDPROC)SetWindowLongA(window, GWL_WNDPROC, (LONG)Control_Proc); // RA2: as above
+	WNDPROC original_proc = (WNDPROC)SetWindowLongA(window, GWL_WNDPROC, (LONG)Control_Proc); // RA2: as above
     if (!Window_Table.contains(window)) { // RA2: as above
         Window_Table.add(window, custom_proc); // RA2: as above
     }
@@ -6885,7 +6885,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
             data->Position=1; // RA2: as above
             SetFocus(MainWindow);
         }
-        if(style&WS_TABSTOP) { // RA2: as above
+		if (style & WS_TABSTOP) { // RA2: as above
             data->HadTabStop=1; // RA2: as above
 			SetWindowLongA(window, GWL_STYLE, style & ~WS_TABSTOP); // RA2: as above
         }
@@ -6916,7 +6916,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
     }
 	if (message == WM_CHAR) { // RA2: as above
         if(wparam==0xd) { // RA2: as above
-            if(style&ES_MULTILINE) { // RA2: as above
+			if (style & ES_MULTILINE) { // RA2: as above
                 unsigned int length=CallWindowProcA(previous,window,0xe,0,0)+3; // RA2: as above
                 char *text=new char[length]; // RA2: as above
                 CallWindowProcA(previous,window,0xd,length,(LPARAM)text); // RA2: as above
