@@ -3118,7 +3118,7 @@ int __fastcall Action_Flags(int action) // RA2: not in TibSun, at 0x006B2DF0
 {
 	int flags = 0;
 	switch (action) {
-		case 14: case 32: case 60: case 61: case 62: case 91: case 111:
+		case TACTION_CHANGE_HOUSE: case TACTION_DESTROY_OBJECT: case TACTION_SELL_ATTACHED: case TACTION_TURN_OFF_ATTACHED: case TACTION_TURN_ON_ATTACHED: case TACTION_GO_BERZERK: case TACTION_EJECT_OCCUPANTS:
 			flags = 2;
 			break;
 
