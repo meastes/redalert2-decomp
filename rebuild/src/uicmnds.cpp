@@ -126,7 +126,7 @@ void __fastcall Show_Player_Message(wchar_t const * text, int delay)
 	if (PlayerPtr != NULL) {
 		color = PlayerPtr->Scheme;
 	}
-	Session.Messages.Add_Message(NULL, 0, text, color, TextPrintType(0x4046), delay, true);
+	Session.Messages.Add_Message(NULL, 0, text, color, TextPrintType(TPF_6PT_GRAD | TPF_FULLSHADOW | TPF_USE_GRAD_PAL), delay, true);
 }
 
 /// <summary>
@@ -134,7 +134,7 @@ void __fastcall Show_Player_Message(wchar_t const * text, int delay)
 /// </summary>
 int Message_Style(void)
 {
-	return 0x4046;
+	return TPF_6PT_GRAD | TPF_FULLSHADOW | TPF_USE_GRAD_PAL;
 }
 
 /// <summary>
