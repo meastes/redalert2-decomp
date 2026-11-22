@@ -1125,10 +1125,10 @@ void Tactical::Render(Surface & surface, bool fullredraw, int drawpass)
 		int xstart = (xoffset >= 0) ? 0 : -xoffset;
 
 		Rect sourcerect(TacticalDimensions.X + xstart, TacticalDimensions.Y + ystart,
-					width, height);
+			width, height);
 		Rect destrect(TacticalDimensions.X + ((xoffset <= 0) ? 0 : xoffset),
 					TacticalDimensions.Y + ((yoffset <= 0) ? 0 : yoffset),
-					width, height);
+			width, height);
 
 		if (xoffset != 0 || yoffset != 0) {
 			if (drawpass == DRAW_PASS_PAN || drawpass == DRAW_PASS_FULL) {
