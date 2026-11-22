@@ -50225,7 +50225,7 @@
   "status": "catalogued",
   "range": [
    "00431020",
-   "00432290"
+   "00432270"
   ],
   "mischa85": "source: functions compiled from src/bitfont.cpp, matched, without gaps; one copy the compiler emitted after the last function",
   "main_options": [
@@ -50491,19 +50491,10 @@
     "symbol": "??_GBitFont@@UAEPAXI@Z",
     "main_symbol": "??_GBitFontClass@@UAEPAXI@Z",
     "main_source": "src/recovered/bitfont.cpp"
-   },
-   {
-    "entry": "00432270",
-    "body": 23,
-    "padding": 9,
-    "symbol": "_$E25",
-    "main_symbol": "?get@Leaf_432270@@QAEXXZ",
-    "main_source": "src/recovered/bittext.cpp"
    }
   ],
   "references": {
-   "_RECT_NONE": "0084e9c0",
-   "_RECT_NONE_2": "0084e9d8"
+   "_RECT_NONE": "0084e9c0"
   },
   "partial_ok": true
  },
@@ -89468,6 +89459,15 @@
     "main_source": "src/recovered/netshare.cpp"
    },
    {
+    "entry": "005c69e0",
+    "body": 1920,
+    "padding": 0,
+    "symbol": "?Scenario_DlgProc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005c7160",
     "body": 133,
     "padding": 11,
@@ -124433,7 +124433,7 @@
   "status": "catalogued",
   "range": [
    "00520fa0",
-   "00522557"
+   "00522540"
   ],
   "mischa85": "tibsun: functions compiled from src/ionblast.cpp, without gaps; matched except ?AI@IonBlastClass@@QAEXXZ and ?One_Time@IonBlastClass@@SIXXZ and ?Draw_It@IonBlastClass@@QAEXXZ; three placed by the gap; ?AI@IonBlastClass@@QAEXXZ and ?Draw_It@IonBlastClass@@QAEXXZ and ?One_Time@IonBlastClass@@SIXXZ placed at their function starts",
   "main_options": [
@@ -124771,16 +124771,6 @@
     "symbol": "?Delete_Index@?$DynamicVectorClass@PAVIonBlastClass@@@@QAE_NH@Z",
     "main_symbol": "?Delete@?$DynamicVectorClass@PAVIonBlastClass@@@@QAE_NH@Z",
     "main_source": "src/recovered/ionblast.cpp"
-   },
-   {
-    "entry": "00522540",
-    "body": 23,
-    "padding": 0,
-    "symbol": "_$E178",
-    "main_symbol": "?get@Leaf_522540@@QAEXXZ",
-    "main_source": "src/recovered/unidentified/seed_views/00522540.cpp",
-    "gap_padding": 9,
-    "gap_population": "population-106"
    }
   ],
   "references": {
@@ -124809,8 +124799,7 @@
    "?Clear@?$VectorClass@PAVIonBlastClass@@@@UAEXXZ": "005222f0",
    "?ID@?$VectorClass@PAVIonBlastClass@@@@UAEHABQAVIonBlastClass@@@Z": "00522320",
    "?ID@?$VectorClass@PAVIonBlastClass@@@@UAEHPBQAVIonBlastClass@@@Z": "00522360",
-   "_$S172": "00a51948",
-   "_RECT_NONE_2": "00a51fc0"
+   "_$S172": "00a51948"
   },
   "partial_ok": true
  },
@@ -132949,6 +132938,15 @@
     "main_source": "src/recovered/radbeam.cpp"
    },
    {
+    "entry": "00635c30",
+    "body": 456,
+    "padding": 8,
+    "symbol": "?Compute_Pulse_Step@RadBeam@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00635e00",
     "body": 370,
     "padding": 14,
@@ -132971,6 +132969,15 @@
     "symbol": "?Update_Swing@RadBeam@@QAEXXZ",
     "main_symbol": "?unknown_636020@RadBeam@@QAEXXZ",
     "main_source": "src/recovered/radbeam.cpp"
+   },
+   {
+    "entry": "00636130",
+    "body": 429,
+    "padding": 3,
+    "symbol": "?Compute_Swing_Step@RadBeam@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "006362e0",
@@ -133096,7 +133103,10 @@
    "?Resize@?$VectorClass@PAVRadBeam@@@@UAE_NHPBQAVRadBeam@@@Z": "00636380",
    "?Clear@?$VectorClass@PAVRadBeam@@@@UAEXXZ": "00636430",
    "?ID@?$VectorClass@PAVRadBeam@@@@UAEHABQAVRadBeam@@@Z": "00636460",
-   "?ID@?$VectorClass@PAVRadBeam@@@@UAEHPBQAVRadBeam@@@Z": "006364a0"
+   "?ID@?$VectorClass@PAVRadBeam@@@@UAEHPBQAVRadBeam@@@Z": "006364a0",
+   "_DegreesToRadians": "007ee398",
+   "__real@8@4006b400000000000000": "007a88a0",
+   "__real@8@4007b400000000000000": "007a8898"
   },
   "partial_ok": true
  },
@@ -158590,6 +158600,15 @@
     "symbol": "?Show_Dialog@@YIXPAUHWND__@@H@Z",
     "main_symbol": "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z",
     "main_source": "src/recovered/ownrdraw.cpp"
+   },
+   {
+    "entry": "005ffb00",
+    "body": 1482,
+    "padding": 6,
+    "symbol": "?Default_Dialog_Proc@OwnerDraw@@YIHPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "006000d0",
