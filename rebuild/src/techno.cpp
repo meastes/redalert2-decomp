@@ -2478,11 +2478,11 @@ void TechnoClass::Draw_It(int x, int y, int /*WindowNumberType*/ window) const
  * HISTORY:                                                                                    *
  *   08/23/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+#ifdef RA2_NON_MATCHING // not exact: 31 bytes differ against the image-derived bound 006c5270 (761 B; ours 761 B), all in the last newcell block (cell + Cell(radius, y): the image loads the cell pointer first and adds y + cell.Y); ra2-decomp's weapon test adopted; the same register allocation is ra2-decomp's own dead end (data/attempts.csv, 0x006F79A0, 96.8% after about 60 forms)
 double TechnoClass::Area_Modify(Cell const & cell) const
 {
-//	assert(PrimaryWeapon != NULL);
-	if (PrimaryWeapon == NULL || !PrimaryWeapon->IsSupressed) return(1);
+	WeaponDataStruct const * weapon_data = GetTurretWeapon(); // RA2: ra2-decomp's form (src/techno.cpp, Area_Modify)
+	if (weapon_data == NULL || weapon_data->Weapon == NULL || !weapon_data->Weapon->IsSupressed) return(1);
 
 	int crange = Rule->SupressRadius / CELL_LEPTON;
 	double odds = 1;
@@ -2587,7 +2587,28 @@ double TechnoClass::Area_Modify(Cell const & cell) const
  *   10/05/1995 JLB : Gives greater weight to designated enemy house targets.                  *
  *   02/16/1996 JLB : Added additional threat checks.                                          *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (006c5570 has no row); 2861 bytes differ against main's function-map extent; main: best 91.81, tried 10 times (order, register, frame)
+/*
+**	RA2: may an AI infantryman still pick this passive or insignificant building? Only to capture it
+**	(an engineer) or to occupy it, never in a campaign or while defending the base. From ra2-decomp
+**	(src/techno.cpp, Can_Capture_Passive_Target), inline twice in Evaluate_Object.
+*/
+static inline bool Can_Capture_Passive_Target(TechnoClass const * attacker, TechnoClass const * object)
+{
+	if (attacker->House->Is_Human_Player() || object->RTTI != RTTI_BUILDING || attacker->RTTI != RTTI_INFANTRY) return(false);
+
+	bool defending_base = false;
+	if (((FootClass *)attacker)->Team != NULL && ((FootClass *)attacker)->Team->Class->IsBaseDefense) {
+		defending_base = true;
+	}
+
+	bool needs_engineer = ((BuildingClass *)object)->Class->NeedsEngineer && ((InfantryClass *)attacker)->Class->IsEngineer && object->House != attacker->House;
+	bool can_occupy = ((InfantryClass *)attacker)->Class->Occupier && ((BuildingClass *)object)->CanBeOccupiedBy((InfantryClass *)attacker);
+
+	if (Session.Type == GAME_NORMAL || defending_base || (!needs_engineer && !can_occupy)) return(false);
+	return(true);
+}
+
+#ifdef RA2_NON_MATCHING // not exact: 4 bytes differ against the image-derived bound 006c5570 (2998 B; ours 2998 B), only the call to Area_Modify at 0x6C5270, which no check binds (that draft is 31 bytes off); ra2-decomp's twin text adopted (Can_Capture_Passive_Target twice, the range test in each distance branch, GetFireErrorWithoutRange, the null test beside the limbo test, Random_Pick, the type asked again for Risk and MaxStrength); the base-defense building is a looked-up local (flag it if this lands); main: best 91.81, tried 10 times (order, register, frame)
 bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, TechnoClass const * object, int & value, int zone, Coord const & coord) const
 {
 	assert(object != NULL);
@@ -2595,11 +2616,10 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	BStart(BENCH_EVAL_OBJECT);
 
 	bool engineer = Is_Renovator();
-	if (!object) return(false);
 	int which = What_Weapon_Should_I_Use((TechnoClass *)object);
 	WeaponTypeClass const * weapon = Get_Class_Weapon_Data(which)->Weapon;
 	if (!(method & (THREAT_CAPTURE | THREAT_OCCUPIABLE | THREAT_TECH_BUILDINGS)) &&
-		Can_Fire((TechnoClass *)object, which) == FIRE_ILLEGAL) {
+		GetFireErrorWithoutRange((TechnoClass *)object, which) == FIRE_ILLEGAL) { // RA2: ra2-decomp's call
 		return(false);
 	}
 	if (object->EstimatedHealth <= 0 && TClass->VHPScan == 2) return(false);
@@ -2610,7 +2630,7 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	/*
 	**	An object in limbo can never be a valid target.
 	*/
-	if (object->IsInLimbo || object->Strength == 0) {
+	if (object == NULL || object->IsInLimbo || object->Strength == 0) { // RA2: the null test here (ra2-decomp)
 		BEnd(BENCH_EVAL_OBJECT);
 		return(false);
 	}
@@ -2699,12 +2719,14 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 		double x = object->Center_Coord().X - Center_Coord().X;
 		double y = object->Center_Coord().Y - Center_Coord().Y;
 		dist = (int)fastmath::sqrt(x * x + y * y);
+		if (range > 0 && dist > range) return(false);
 	} else {
-		dist = Distance_To(object);
-	}
-	if (range > 0 && dist > range) {
-		BEnd(BENCH_EVAL_OBJECT);
-		return(false);
+		Coord separation = Center_Coord() - object->Center_Coord(); // RA2: ra2-decomp's form (src/techno.cpp, Evaluate_Object)
+		double y = separation.Y;
+		double z = separation.Z;
+		double x = separation.X;
+		dist = (int)fastmath::sqrt(x * x + z * z + y * y);
+		if (range > 0 && dist > range) return(false);
 	}
 
 	if (range == 0) {
@@ -2751,17 +2773,12 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 		return(false);		// Legality failure.
 	}
 
-	// RA2: AI engineers and occupiers may still select eligible neutral buildings.
-	if ((Session.Type != GAME_NORMAL && object->House->Class->IsMultiplayPassive) ||
-		(tclass->IsInsignificant && (otype != RTTI_BUILDING || object->House->Class->IsMultiplayPassive))) {
-		if (House->Is_Human_Player() || otype != RTTI_BUILDING || RTTI != RTTI_INFANTRY) return(false);
-		InfantryClass * infantry = (InfantryClass *)this;
-		BuildingClass const * building = (BuildingClass const *)object;
-		bool capture = building->Class->NeedsEngineer && infantry->Class->IsEngineer && object->House != House;
-		bool occupy = infantry->Class->Occupier && building->CanBeOccupiedBy(infantry);
-		if (Session.Type == GAME_NORMAL || (infantry->Team && infantry->Team->Class->IsBaseDefense) || (!capture && !occupy)) {
-			return(false);
-		}
+	// RA2: AI engineers and occupiers may still select eligible neutral buildings (ra2-decomp's two tests).
+	if (Session.Type != GAME_NORMAL && object->House->Class->IsMultiplayPassive) {
+		if (!Can_Capture_Passive_Target(this, object)) return(false);
+	}
+	if (tclass->IsInsignificant && (object->RTTI != RTTI_BUILDING || object->House->Class->IsMultiplayPassive)) {
+		if (!Can_Capture_Passive_Target(this, object)) return(false);
 	}
 
 	if (tclass->IsTrain && RTTI == RTTI_INFANTRY && ((InfantryClass *)this)->Class->IsVehicleThief) {
@@ -2777,8 +2794,9 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	**	Special case so that SAM site doesn't fire on aircraft that are landed.
 	*/
 	if (object->IsDisguisedAs(House) && !TClass->DetectDisguise) {
-		if (!object->DisguiseBlinkTimer.Value() || House->Is_Human_Player()) return(false);
-		if (Sim_Random_Pick(0, 99) > Rule->DisabledDisguiseDetectionPercent[House->Difficulty]) return(false);
+		if (!object->DisguiseBlinkTimer.Value() || House->Is_Human_Player() || Random_Pick(0, 99) > Rule->DisabledDisguiseDetectionPercent[House->Difficulty]) { // RA2: ra2-decomp's test (the scenario's generator)
+			return(false);
+		}
 	}
 
 	if (method & THREAT_CIVILIANS) {
@@ -2804,7 +2822,7 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	if ((!Is_Foot() || !((FootClass *)this)->Team) && House->Is_Human_Player() &&
 		!object->Considered_Vehicle() && otype == RTTI_BUILDING) {
 		WeaponDataStruct const * armed = object->GetTurretWeapon();
-		if ((!armed || !armed->Weapon || !tclass->Risk) && !engineer) return(false);
+		if ((!armed || !armed->Weapon || !object->TClass->Risk) && !engineer) return(false); // RA2: the type asked again (ra2-decomp's Risk())
 	}
 
 	if (engineer) {
@@ -2836,7 +2854,7 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	if (TClass->VHPScan == 1) {
 		if (object->EstimatedHealth <= 0) {
 			value /= 2;
-		} else if (object->EstimatedHealth <= tclass->MaxStrength / 2) {
+		} else if (object->EstimatedHealth <= object->TClass->MaxStrength / 2) { // RA2: the type asked again (ra2-decomp)
 			value *= 2;
 		}
 	} // RA2: no IsWebby, ProneStruggleTimer (not in RA2's layout)
@@ -2888,9 +2906,13 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	*/
 	if (method & THREAT_BASE_DEFENSE) {
 		WeaponDataStruct const * armed = GetTurretWeapon();
-		if (!armed || !armed->Weapon || otype != RTTI_BUILDING ||
-			(((BuildingClass const *)object)->Class->CanBeOccupied && !((BuildingClass const *)object)->GetOccupantCount())) {
+		if (!armed || !armed->Weapon || otype != RTTI_BUILDING) {
 			value = 0;
+		} else {
+			BuildingClass const * building = As_Building(object); // RA2: an empty garrison is no defense
+			if (building->Class->CanBeOccupied && !building->GetOccupantCount()) {
+				value = 0;
+			}
 		}
 	}
 
