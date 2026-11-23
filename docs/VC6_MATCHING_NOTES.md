@@ -4483,3 +4483,53 @@ Found in the rebuild (lane F39, high), in planmgr:
 - A twin text that is exact for its own row can still cost a caller: Planning_Close_Loop in ra2-decomp's text
   (Set_Loop, the unselect loop written out) is exact and small enough to be expanded in Planning_Path_Add, where the
   image calls it (353 bytes). Test a helper's twin text against every row that reaches it, not its own row.
+
+
+## A written-out flag block in a twin is a plain function of the unit expanded; two missing sites can be a reference's accessors; read "N empty sites" rows as sizes first (found in the rebuild (lane F41, high))
+
+Found in the rebuild (lane F41, high). The lane re-read the "N more empty inline sites" rows with the calibrated size model
+(lane tools in build/r/f41: v.py applies named edit sets to any unit, header edits included and restored, and prints the
+call list against the image's with a frame-insensitive diff; callers.py lists the image's call sites of an address by row;
+fmap.py lists a listing's frame objects with reference counts).
+
+- BuildingClass::Do_MISSION_GUARD 0x445620 (788 B, exact). The root is over the 1000 floor, so its own text sets the budget
+  (B = 2S): cutting about 28 units of root text, before or after the decision, refused TPoint3D<int>::Length as the image
+  does, where earlier lanes had read "one to five empty sites after Distance_To". The twin's block
+  `bool idle = false; if (A && B) idle = true; else if (C) idle = true; if (idle)` is the expansion of
+  BuildingClass::Fetch_Super_Weapon 0x452800, a plain function of the unit under the auto-inline size, and the TibSun
+  archive has the call at that point (`Fetch_Super_Weapon() == SUPER_NONE`): the root's text is lighter and the helper is a
+  charged site ahead of the decision. A flag set in two arms and tested once is how a decompiled twin shows an expanded
+  bool or enum function; find the function by listing the small image functions that call the same callee with the same
+  test (callers.py), then look for the archive's call. A plain function defined later in the file is expanded like one
+  defined before.
+- Two coined forms were exact for the same row before the evidenced one was found (an inline one-argument wrapper over
+  `QueueMission(mission, false)`, an inline helper holding the test). Exact under a probe is not evidence of the form: at
+  every false site of building.cpp the wrapper flips three exact rows.
+- UnitClass::Tunnel_AI 0x6FAA30 and InfantryClass::Tunnel_AI 0x5025C0: the two sites lane F35 counted are ra2-decomp's tube
+  accessors (`Cell Get_Exit() const`, `int Get_Count() const`, declared in its tube.h, out of line in Yuri's Revenge, no
+  copy in RA2's image, so inline here). ra2-decomp's hover statement
+  `(Map.Get_Height_GL(tube->Get_Exit()) - ...) / tube->Get_Count()` gives the image's copied cells, the refused Length,
+  every instruction and the frame size in one statement, where the archive's block with a reused `tube_cell` gave the
+  instructions only with probe sites. By-value accessors make the cell temporaries share the height step's slot;
+  reference-returning ones leave the frame 8 bytes short. Casts such as `(Cell)tunnel->Exit` and `Cell(tube->Exit)` in an
+  exact row are the trace of a by-value accessor: look in the references' headers for a declared member before reading
+  the sites as unknown. What is left in both rows is slot sharing among 12-byte objects (see the log rows).
+- In a root over the floor an empty probe site is not neutral: each call statement adds 4 units of text, 8 of budget. Six
+  probe sites after `speed` in the infantry row raised the budget and expanded Move_Coord's constructors; the same six at
+  the end of the root gave the image. Place count probes where they do not sit ahead of the decisions they should starve,
+  and read a count that works only at the end as "sites late or less text", not as a number of sites.
+- A missing spend is told from a missing site with graded pads in the first initialiser or statement: the ScenarioClass
+  NoInit constructor 0x65B780 is exact with any charged pad of 41 to 251 there and unchanged by free pads of 23 to 35, so
+  it lacks a spend, not a site. Weighting each helper by one and two scalar stores (4 and 8 units) finds the helper just
+  under the free 40: CDTimerClass's NoInit constructor is 33 to 36, and six of them charged are the image's calls. The
+  Yuri's Revenge twin gets the same spend from two class arrays RA2 does not have, so a twin that matches there can still
+  be one spend short here: compare the member lists before the text.
+- A plain member the image never calls (no rel32 call or jump) and still emits was expanded at every use. For
+  SidebarClass::First_Used_Column 0x681980 (70 units, charged) and Update_Column_Availability 0x67CA50 (198 against about
+  170) that leaves a contradiction the size model does not resolve with any reference form: the standalone member has no
+  room for a 70-unit charge and Recalc needs the member 26 units lighter. rebuild/tools/il_lab.py measures a plain member
+  when the scratch copy declares it inline (build/r/f41/sbvar.py).
+- Three sites of one helper in a large root (netshare Scenario_DlgProc): with a = sites between the first two, b between
+  the last two, the image's "middle refused, outer two expanded" needs spends between S2 and S3 below T times b and room at
+  S1, which pads and count probes at three places each confirm (a pad between S1 and S2 refuses S3 first; sites anywhere
+  between S2 and S3 behave alike). Write the inequalities before sweeping counts.
