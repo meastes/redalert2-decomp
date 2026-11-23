@@ -4178,3 +4178,34 @@ Found in the rebuild (lane F32, high); nothing landed, the probes are diagnostic
 - Scheduling inside an expanded copy that differs from the same body standalone (Planning_Refuse's `push 0`
   against `mov edx, 0x2000`) was not moved by counts (locals, stores), by the callee's text, by nesting or by
   cutting the root down to one copy: every copy expanded in that root has the other order.
+
+## An out-of-line constructor the image calls is the source form; site probes placed between two decisions; callee-saved registers follow use counts (found in the rebuild (lane F34, high))
+
+Found in the rebuild (lane F34, high); nothing landed as bytes, the probes are diagnostic only:
+
+- UnitClass::Tunnel_AI 0x6FAA30 and InfantryClass::Tunnel_AI 0x5025C0: the "DirType::Direction calls out of line" were
+  never Direction: the callee 0x423EF0 is RA2's own `DirType(Coord const & from, Coord const & to)` constructor
+  (anim.cpp). `DirType direction = DirType(Center_Coord(), LastTubeCoord);` gives the call and the image's copy of
+  the temporary. When a draft expands a helper where the image calls something, look up what the callee is before
+  reading it as a budget miss.
+- A value the image holds in a scratch-saved register across exactly one call and then drops was not a named local:
+  `(Map.Get_Height_GL(exit) - Map.Get_Height_GL(enter)) / height_step` evaluates the right operand first and keeps it
+  in ebx; the named `enter_height` took the frame slot and pushed `distance` into the register.
+- A self-copy of a member the statement does not change (`mov eax, [edi+8]` ... `mov [ebp+8], eax`) is an
+  assignment from a sum (`a = a + Coord(dx, dy, 0)`), not `+=`.
+- Where a probe's empty inline sites go matters as much as how many: in Tunnel_AI sites at the end of the root starve
+  the later operator+ before they starve the first distance's Length (both have them after), while sites between the
+  two decisions lower only the first one's share. Put the probe between the decision that must fall and the one that
+  must stand. Five or more there give every instruction of the image; the frame then tells whether the real sites own
+  locals (eight bytes short here, so they do).
+- BuildingClass::Do_MISSION_GUARD 0x445620: one to five empty sites after Distance_To, or about 100 units of charged
+  inline before it, are exact byte for byte. Checks made on the way: a non-inline function of the unit is a site only
+  under the auto-inline cap (Clear_Weapons_Factory_Bib is not until cut to six statements; GetOccupantCount is);
+  `DebugString` is only an empty inline where dbgprint.h's stub wins, in building.cpp it is the real 0x4068F0;
+  Red Alert's `::Distance(Center_Coord(), coord)` member form is cheaper than TibSun's Distance_To level, so it expands
+  more, not less.
+- Callee-saved registers go by use count: Net2SetHouseAndColor 0x5BCCF0 keeps the search key in ebp through its loop
+  and loads `house` at first use only when `house` has one use fewer than the twin's three (diagnostic); in
+  Wait_For_Players_To_Load 0x65C520 the image's esi, edi, ebp are i, name, held value in falling use count. When two
+  register parameters swap homes, count the uses of each in the draft against what the image needs before trying
+  shapes; a use the image does not show (a debug stub's argument, an assert) is the usual missing one.
