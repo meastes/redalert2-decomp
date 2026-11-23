@@ -4533,6 +4533,7 @@ fmap.py lists a listing's frame objects with reference counts).
   the last two, the image's "middle refused, outer two expanded" needs spends between S2 and S3 below T times b and room at
   S1, which pads and count probes at three places each confirm (a pad between S1 and S2 refuses S3 first; sites anywhere
   between S2 and S3 behave alike). Write the inequalities before sweeping counts.
+
 ## A held variation row closes when the twin matches; a register pair one reference apart; a charged comparison refused by sites between; home slots that follow reload order (found in the rebuild (lane F40, high))
 
 Found in the rebuild (lane F40, high):
@@ -4590,3 +4591,41 @@ Found in the rebuild (lane F42, high); nothing exact, one draft moved:
 - A near twin compiled whole can be byte-neutral in every form (wonline Negotiate_Scenario_Transfer 0x750330: ten
   forms, the same two loads): then the tie is not in the function's text and the row waits for a header or a
   count reading, not for more statement forms.
+
+
+## A sweep for unit functions written out by hand: what the image shows, what it does not decide; a member read named before a call (found in the rebuild (lane F44, high))
+
+Found in the rebuild (lane F44, high). The lane swept every parked row for blocks that are a small function of the unit
+expanded (lane F41's Fetch_Super_Weapon case), with a detector instead of reading drafts one by one (scratch,
+build/r/f44/sweep.py: the operand sequence of each unit function of 12 to 220 bytes, searched in order inside each parked
+row's image body; sites found plus direct calls against the times the draft names the function).
+
+- The detector finds real cases, and most are byte-neutral. A twin's or main's hand-written copy of a helper compiles to
+  the helper's expansion when its statements are the helper's: Request_All_User_Pings twice in
+  Wonline_Game_Options_Dialog_Proc, Clear_Cell_Data_Spreads in Create_Urban_Area, Exit_New_Object in Exit_Object,
+  Is_Real_Player_Entry in Set_Slot_Names. The call pays only when the row's residue is a size or budget decision (Do_MISSION_GUARD);
+  when the residue is a register or operand-order tie the call form is the same bytes or one tie further away.
+- Hits of two or three operands are false more often than not: sibling accessors share a lookup prefix, and a sibling
+  function shares its prologue. Read a hit only when the function has four or more operands in it or when the tree has no
+  other use of it.
+- After an expanded void helper the statement that follows decides where its early exits land. In the dialog procedure the
+  image sends the helper's two early exits to the shared `return 0` block and gives the loop's fall-through its own copy:
+  that is `Helper(); goto shared;` at both sites; `return 0;` or `break;` at either site merges the copies differently
+  and shortens one conditional jump by four bytes.
+- An operand-order tie can answer to which named objects the root has. Replacing the two hand-written ping loops by the call
+  removed ten locals from the root and flipped `lea esi, [eax + ecx]` to `[ecx + eax]` in an unrelated g_UserList.get
+  earlier in the function; one to eight unused locals moved nothing. The Session.Players and vector Add ties
+  (Negotiate_Scenario_Transfer, OnUserList, Apply_Endpoint_Map, dropship) may be of this kind: look for a block in the
+  root that is a helper expanded, or a helper call that the original wrote out, before trying statement forms at the site.
+- A member read named before a call exchanges two callee-saved registers. gdlgsupp Fill_Color_Combo 0x4D2080 was 34 bytes
+  off for four lanes with the entry pointer and the item index in each other's register; `wchar_t const * name =
+  ColorEntries[i].Name; index = SendMessage(item, 0x4C2, 0, (LPARAM)name);` is exact. The unit's exact sibling
+  Fill_Side_Combo has that form for the same step. When a twin has a literal where RA2 reads a member, RA2's statement has
+  no reference text: take the form of the nearest exact sibling in the same file first.
+- A function the image never references and the tree never uses is not evidence by itself: the image keeps hundreds of
+  unreferenced functions (the link had no unreferenced-function removal), so "needs a use" (lane F39) holds only inside a
+  unit whose other helpers are all accounted for.
+- voxel Init_Voxel_Matrices 0x718060: the same exchange (offset and pointer in each other's register) goes away with the
+  archive's two references in the light vector loop, leaving one read through the pointer where the image indexes the
+  array. Before trying statement forms on an esi/edi or ebx/ebp exchange in a loop, diff the loop against the archive for
+  references and named member reads that the draft wrote as indexed expressions.
