@@ -4438,3 +4438,28 @@ build/r/f38/emit.py, emit2.py, cap.py, cap2.py, cap3.py).
   no braces, one loop variable, the shutter shape as a scalar with or without ra2-decomp's `((short *)shape)[3]`
   (6 units of the 25 or so; TibSun has four separate shape statics where this tree has one SidebarShapes array).
   Forced in (inline, probe only) Recalc is 22 instruction lines off, so the member's missing form is still unknown.
+
+## A held variation row closes when the twin matches; a register pair one reference apart; a charged comparison refused by sites between; home slots that follow reload order (found in the rebuild (lane F40, high))
+
+Found in the rebuild (lane F40, high):
+
+- When a twin matches a function that sits on variation_candidates.csv, read its text for every held form before
+  anything else. ra2-decomp's Drive While_Moving (961b13a) has all three forms held since lane F2 session 2 word for
+  word (the train test with the unit in a local, `&Map[Coord(coord)]`, the arrival test through a `Cell` local): drive
+  0x4A1000 and, with the sibling's forms and the twin's `target` local, ship 0x676F60 are exact (11,456 B). A sibling's
+  private constants (`_ship_sinking`) bind by `check --learn` once the row differs only at them.
+- netdlg2 MPlayer_Host_Dialog_Proc 0x5BEFE0 (61 B): the exchange of message and lparam is lparam against the tool
+  tip's `pt.x`, one reference apart. One more real reference to lparam below the top call, or one fewer to `pt.x`,
+  gives the image's registers; the set-up case's zero register is not what decides (with no zero register the pair
+  stays, and dropping lparam at the set-up call moves the zero register instead). Extra tests of message at the top
+  change the prologue, which is why "more reads" seemed to do nothing. No reference has a code-free reference there.
+- fly Nearing_Target 0x4BE720: a comparison under the free limit is never refused, whatever the sites after it;
+  ra2-decomp's `abs(As_Int()) >= abs(rvalue.As_Int())` makes DirType::operator>= a charged site, and then four empty
+  sites between the strafe test and the turn statement give the image's whole call list and every instruction from
+  there to the end. Sites after the later direction, or spend before both, flip the later (larger) direction first:
+  to refuse an early small site and keep a later large one, the missing sites lie between the two. A heavier body of
+  the small callee does not do it.
+- map Zone_Reset 0x54EBD0 (1,165 -> 12 B in the twin's text matched the same night): what is left is two home slots
+  and the order of their two reloads after an inner loop (this and zone_degree). The slots follow the reload order,
+  and neither follows reference counts (three more references to one of them, inside or outside loops, change
+  nothing). Read such a pair as an order of eviction in the inner loop, not as a frame sort.

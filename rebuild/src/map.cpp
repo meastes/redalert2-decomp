@@ -3318,7 +3318,7 @@ ObjectClass * MapClass::Close_Object(Coord const & coord) const
  * HISTORY:                                                                                    *
  *   09/22/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0054ebd0 has no row); 1158 bytes differ against main's function-map extent
+#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0054ebd0 has no row); 12 of 1646 bytes differ against main's function-map extent, 2026-11-23 (lane F40): ra2-decomp's matched twin text (8a10b56: the continue, the second bucket loop as a for over Count(), the n loop); left: the home slots of this and zone_degree and their two reloads after the neighbour loop come in the other order
 int MapClass::Zone_Reset(void)
 {
 	int i;
@@ -3373,15 +3373,16 @@ int MapClass::Zone_Reset(void)
 
 	for (i = ZoneConnections.Count() - 1; i >= 0; i--) {
 
-		if (ZoneConnections[i].IsPassable) {
-			int from_zone = Get_Cell_Zone_ID(ZoneConnections[i].From);
-			int to_zone = Get_Cell_Zone_ID(ZoneConnections[i].To);
-			if (to_zone != from_zone) {
-				if (to_zone < from_zone) {
-					swap(to_zone, from_zone);
-				}
-				ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(from_zone, to_zone));
+		if (!ZoneConnections[i].IsPassable) {
+			continue;
+		}
+		int from_zone = Get_Cell_Zone_ID(ZoneConnections[i].From);
+		int to_zone = Get_Cell_Zone_ID(ZoneConnections[i].To);
+		if (to_zone != from_zone) {
+			if (to_zone < from_zone) {
+				swap(to_zone, from_zone);
 			}
+			ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(from_zone, to_zone));
 		}
 	}
 
@@ -3417,10 +3418,9 @@ int MapClass::Zone_Reset(void)
 
 	for (i = 0; i < 256; i++) {
 		ZONE_PAIR_HASH_SET::BucketType & bucket = ZoneAdjacency->Buckets[i];
-		j = bucket.Count();
-		if (j > 0) {
+		if (bucket.Count() > 0) {
 			ZONE_PAIR_HASH_SET::ObjectType * obj = &bucket[0];
-			do {
+			for (j = bucket.Count(); j > 0; j--) {
 				unsigned int value = obj->Value;
 				unsigned short zone1 = LOWORD(value);
 				unsigned short zone2 = HIWORD(value);
@@ -3429,7 +3429,7 @@ int MapClass::Zone_Reset(void)
 				zone_degree[zone1]++;
 				zone_degree[zone2]++;
 				obj++;
-			} while (--j);
+			}
 		}
 	}
 
@@ -3447,8 +3447,8 @@ int MapClass::Zone_Reset(void)
 		unsigned short * nzone = new unsigned short[ZoneCount];
 		Zones[mzone] = nzone;
 
-		for (j = 0; j < ZoneCount; j++) {
-			nzone[j] = table[zone_passability[j]] != TRAVERSAL_PASSABLE;
+		for (int n = 0; n < ZoneCount; n++) {
+			nzone[n] = table[zone_passability[n]] != TRAVERSAL_PASSABLE;
 		}
 
 		for (int zone_index = 0; zone_index < ZoneCount; zone_index++) {
