@@ -227,7 +227,6 @@ ownrdraw,005e9410,Adjust_Control_Position,1938,no_row,main best 99.79%,e,"no row
 ownrdraw,005ee460,Control_Proc,7252,no_row,4898,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,+5 rows / 1120 B (template or inline copies only it emits),,,,
 ownrdraw,005f00c0,unknown_modal_list_atexit_5f00c0,23,no_draft,,e,no draft yet,,no,,,,,,,
 ownrdraw,005f00e0,unknown_active_messages_atexit_5f00e0,291,no_draft,,e,no draft yet,,no,,,,,,,
-ownrdraw,005f0320,Owner_Button_Proc,3096,no_row,980,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 ownrdraw,005f22a0,New_Edit_Proc,2215,no_row,1510,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 ownrdraw,005ffb00,OwnerDraw::Default_Dialog_Proc,1482,no_row,1419,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 ownrdraw,00601410,Leaf_601410::get,21,not_emitted,,e,stays a flagged draft,,yes,,,,E,,not tested,21
