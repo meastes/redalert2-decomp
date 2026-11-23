@@ -6793,7 +6793,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005a6e70",
    "005a71c0"
@@ -64929,7 +64929,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005a2610",
    "005a6e70"
@@ -67476,7 +67476,7 @@
     "entry": "005d45b0",
     "body": 74,
     "padding": 6,
-    "symbol": "?Is_Red_Health@ObjectClass@@QBEHXZ",
+    "symbol": "?Is_Red_Health@ObjectClass@@QBE_NXZ",
     "main_symbol": "?Is_Red_HP@ObjectClass@@QBEHXZ",
     "main_source": "src/recovered/object.cpp"
    },
@@ -67484,7 +67484,7 @@
     "entry": "005d4600",
     "body": 112,
     "padding": 0,
-    "symbol": "?Is_Yellow_Health@ObjectClass@@QBEHXZ",
+    "symbol": "?Is_Yellow_Health@ObjectClass@@QBE_NXZ",
     "main_symbol": "?Is_Yellow_HP@ObjectClass@@QBEHXZ",
     "main_source": "src/recovered/object.cpp"
    },
@@ -91124,6 +91124,15 @@
     "main_source": "src/recovered/infantry.cpp"
    },
    {
+    "entry": "00509580",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00509590",
     "body": 214,
     "padding": 10,
@@ -109617,7 +109626,7 @@
    "/Gy",
    "/Gr"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005b6a40",
    "005b9930"
@@ -159661,7 +159670,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005ac140",
    "005ac540"
@@ -159875,7 +159884,7 @@
    "/Gr",
    "/GR"
   ],
-  "status": "pending",
+  "status": "catalogued",
   "range": [
    "005ab3b0",
    "005abbd0"
