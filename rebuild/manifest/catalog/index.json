@@ -2164,7 +2164,7 @@
       },
       {
         "path": "rebuild/include/tactical.h",
-        "sha256": "6866557ca74c72c5c24743290c60a3bc6aa250bd69d323f10959445b2e4d68e6"
+        "sha256": "f0daae33b33a7cdec07fe95b4ac2be510110ce9a610ba2a1deb05f636fd23b87"
       },
       {
         "path": "rebuild/include/taction.h",
@@ -5104,7 +5104,7 @@
     "rebuild-grphmimg": "c0e72bbe8a9da9b847cef98e98b82dd89cdc70c9dbcaff24a2f39b06ce116154",
     "rebuild-grphmitm": "9e3f858c5a5bdb280bdee1d1fd92ec3a91497569886e5acd2e21df8e48dc7319",
     "rebuild-grphmsct": "14b526bbce348886057653361821088e783fb6573855802ec1856941fc0ae6d4",
-    "rebuild-gscreen": "b0f127a85fe1f48dbf1a7189b8e5147a4453dba85c04beebc72230f54f6048c8",
+    "rebuild-gscreen": "dc51e037bf0f188f386d5d7336c5119494323058d820bf71f1d08191771c4d77",
     "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
     "rebuild-house": "0eac69a9153b253d3ef982a23d7a227b36845c270462e718aa32c93de3d271dd",
     "rebuild-houstype": "af12b20c782e16f3f5c25405b4e4f8b1a6e5596475cf81cde60735bf12ce7f96",
@@ -5134,7 +5134,7 @@
     "rebuild-lcwpipe": "51a0a0d461180d893fb1a9efc6a5164e67408180bdc0975307f613b653047c3a",
     "rebuild-lcwstraw": "fbf37781bbb9836a1f9cca2e10c5271d595e57986e80faae38dce1cbe1e166f1",
     "rebuild-lcwuncmp": "caea9117993b3cc7d1a67d12ea9273cf4bfaa05f7de1f4dd19bd3355b5c860fd",
-    "rebuild-ldprgmgr": "c9461563cba86c790e53bad97f88025346d97fbaa14c6a58a6ca7a7e21c2bac6",
+    "rebuild-ldprgmgr": "a9690cf5f76a95796d7cb0d33e2819ec234ba90d75075664f5eb97dd132b9c77",
     "rebuild-light": "1a1da7f4d73a85ebc37dc5168de35fce3bb34bd2618e87e17fe9827428e3cad6",
     "rebuild-lightcalc": "4f431d04bd9ff535ff2a848a18e61b85230db21aeb2a99169acafe95f36511d9",
     "rebuild-lightcon": "3c5ae01a48ff5bf862b3b9ff1ccee5194a6b469ae6a8a9c62cf9cc14e925d1e3",
@@ -5152,7 +5152,7 @@
     "rebuild-mainloop": "f58bad94a5d420a04a80a6c08176baee7e0808f3758f459269f4583123052ce4",
     "rebuild-mainopt": "f4401d4c9aae6d39ce2584bc2cf4a838d47bd028b92b70b3d4f0057ad1ce2915",
     "rebuild-map": "a24eb508bd5b7ef186e5b24a3af70b698b80013483b7b3c2053edf079c12ee16",
-    "rebuild-mapgen": "af32129351a79e48b7fc74d54a307ce88b5827f806294b223ea1920a01f99e76",
+    "rebuild-mapgen": "903cfba02d2aeaba2afeb4c7f2f080fe6b96fbbf3850f54f220bae6e592809bb",
     "rebuild-mapsel": "ead56c11db7257648c2c0a14403fab29e4e86c2502b7c8ea4d52d8ec35b7891f",
     "rebuild-matrix3d": "8c0cdca830c32d16f12b9fdb6fbdbf01880d1708d7343573a560d34eceff59b7",
     "rebuild-mech": "08900ed7660653eecf1273b0d29b1b4fc5d6246fb715b602c56188b7e03253eb",
@@ -5285,7 +5285,7 @@
     "rebuild-suprtype": "1223f38fe74c815e3b9dabb3ad9b82b1598f3f366fb28bdb7d5ca8e5654a7c39",
     "rebuild-swizzle": "cd59f43911e8fad345baa406d7575c34dd445ff110543f87e5ca3514f8c566fc",
     "rebuild-tab": "5997f0fd913b00b3db3e224f5dd3bf436aad1ef381ee8d304afa30742fad4cbf",
-    "rebuild-tactical": "ff1970d333efde18224abfe164e05e0a6cbef4929ef1bc8b0db479a3cf3c39ea",
+    "rebuild-tactical": "096143afdf1e0992b2a038b19357caabed2e5559ec4d8393ee6556e25e7a0a69",
     "rebuild-taction": "71a0fa2b1d87f4d6b7975dffafd206afe30351c2659866543ab247ce07df079e",
     "rebuild-tag": "b6c8a62c64ea2e8c6e23b9d00e341610507b40446e33193fd463a0cbc78ec09d",
     "rebuild-tagtype": "e12dcfe3ce588f5ff6faf6fe6115f5be9e5ce1e91f681ec5873dbf01f67d7482",
@@ -5313,7 +5313,7 @@
     "rebuild-tube": "13a586b13e4f48342bff530f1fb0414826666e44b34cec1297f4a2b1e242c740",
     "rebuild-tunnel": "7f352dd963f5caa8c5193efd060d8832d5cc92500e9c02cd6bb3cb253fad4fd1",
     "rebuild-txtlabel": "f890ccd2ef194f8f242c33e27cf694ef82fbd55dbb87e4a49faf04e308b2bbb1",
-    "rebuild-txtlabel2": "db4191cc81989651df80b79e0d54f4419cba3be005a968b80fe1aa6214b99caa",
+    "rebuild-txtlabel2": "9d378884f83d33ca20b2967f2f5a03782acfa80078281252f651f4107e751567",
     "rebuild-uicmnds": "81f9710147c97e742e3516a2ce14912bd1bc6121b1c181bc4002f9b42f47bba9",
     "rebuild-unit": "c9a8f3193d628943be609e20764d3445196824f885aa9638030c62cda2650b17",
     "rebuild-unittype": "8297f5af91b69dd21f8f139ec9b5fd22fa2c6471a4b540d4374e06a8e7325d06",
