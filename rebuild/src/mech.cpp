@@ -308,7 +308,7 @@ void MechLocomotionClass::Movement_AI(bool continue_moving) // RA2: defined here
 			 */
 			if (can_enter != MOVE_OK &&
 				!((can_enter == MOVE_DESTROYABLE || can_enter == MOVE_FRIENDLY_DESTROYABLE) &&
-				  LinkedTo->TClass->IsCrusher && what_cell->Overlay == OVERLAY_SANDBAG_WALL)) {
+					LinkedTo->TClass->IsCrusher && what_cell->Overlay == OVERLAY_SANDBAG_WALL)) {
 
 				LinkedTo->Stop_Movement_Animation();
 
