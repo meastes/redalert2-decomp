@@ -308,7 +308,6 @@ wdtsel,0072e780,WorldDominationTour::Selection::Do_Target_Anim,1531,calls_differ
 wonline,0073e100,WOL_Wait_Callback,0,no_draft (no_main_row),,e,no draft yet,,no,,,,,,,
 wonline,00758750,Buddy_Dialog_Proc,2935,calls_differ,1728,e,stays a flagged draft,,yes,,,+1 rows / 288 B (template or inline copies only it emits),,,,
 wonline,00759370,Run_Online_Menu,2687,calls_differ,34,e,stays a flagged draft,,yes,,,+2 rows / 224 B (template or inline copies only it emits),,,,
-wonline,0075c570,Apply_Endpoint_Map,698,register_order,2,e,stays a flagged draft,,yes,,,,A,structure,yes,698
 wonline,00766dc0,WolChannelArray::Shrink_00766dc0,150,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00766e60,?growVector@?$ArrayList@UUser@WOL@@@@AAEDXZ,148,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767550,?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@@Z,29,no_draft,,e,no draft yet,,no,,,,,,,
