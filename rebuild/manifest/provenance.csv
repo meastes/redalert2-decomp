@@ -16198,6 +16198,7 @@ wonline,0075bc40,?Report_Match_Player_Ping@@YIXXZ,455,a,ra2-decomp,edit,10,"ra2-
 wonline,0075be10,?Start_Match@@YI_NXZ,1343,a,"ra2-decomp's matched Yuri's Revenge twin (src/wonline.cpp:11088 FUN_007A1BB0, GAMEMD 0x7A1BB0) in this tree's names",edit,12,"lane F29: new row (image-derived bound), no draft in the tree before. The twin's statements whole; RA2's differences: the second player is the seventh field of the match text (five skipped fields, seven in Yuri's Revenge), RA2's line numbers and callees (Start_Network_Session, Report_Match_Player_Ping, Set_Match_State, Host_Game, Request_Game_Channel_List, Wait_Channel_List, Join_Game_Channel). 30 bytes on the first compile (the two extra fields), exact after; nine strings bound by check --learn",
 wonline,0075c350,?Wonline_Waiting_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,287,a,ra2-decomp,edit,5,YR twin 0x7A2110; the two test start commands bound to their pool strings,
 wonline,0075c470,?Set_Player_Endpoint@@YIXPBD000@Z,245,a,ra2-decomp,yes,5,YR twin 0x7A2230 with main's locals,
+wonline,0075c570,?Apply_Endpoint_Map@@YIXPBD@Z,698,a,ra2-decomp,yes,10,YR twin 0x7A2330 (ra2-decomp b998750); replaces main's coined Add specialisation (main_forms group A),
 wonline,0075c830,?Wonline_Map_Download_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,303,a,ra2-decomp,edit,5,YR twin 0x7A2600,
 wonline,0075c960,?Wol_Send_Start_Reminder@@YIXXZ,21,a,ra2-decomp,yes,2,YR twin 0x7A2730,
 wonline,0075c980,?Wol_Handle_Start_Reminder@@YIXXZ,114,a,ra2-decomp,yes,2,YR twin 0x7A2750,
