@@ -463,22 +463,16 @@ void ParticleSystemClass::Spark_AI(void)
 /// either side, so that the column spreads as it rises. Fresh particles are emitted on the
 /// spawn interval, which lengthens as the system tires until it finally retires.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 1099 of 1240 bytes differ by position against the image bound (0060bb70; ours 1328 B): the image's three particle sites are the members Spawn_Particle (twice: Add called inside it, the result tested again) and Spawn_Held_Particle (Add expanded), the archive's text has them written out; the object test is ra2-decomp's file-local Is_Object, the foot test cast.h's As_Foot. Left: ours expands Add inside both Spawn_Particle sites (four more inline sites anywhere after them, or about 16 charged spends before, give the image's calls) and the dying particle's registers (lane F33, 2026-11-23)
-#include "cast.h"
-
-static inline bool Is_Object(AbstractClass const * a)
-{
-	if (a == NULL) return(false);
-	unsigned char flag = (a->AbstractFlags >> 1) & 1;
-	return(flag != 0);
-}
-
+#ifdef RA2_NON_MATCHING // not exact: 1088 bytes differ against the image-derived bound 0060bb70 (1240 B; ours 1328 B), 2026-11-23 (lane F36): no dynamic cast (the foot flag tested), both dying-particle spawns through Spawn_Particle and the last through Spawn_Held_Particle; the image calls DynamicVectorClass<ParticleClass *>::Add in the first two and expands the third, which this text gives only with 20 to 28 charged spends ahead or 12 or more inline sites after (probes); main: best 54.23
 void ParticleSystemClass::Smoke_AI(void)
 {
 	int i;
 
-	if (Is_Object(Source) && Source->What_Am_I() != RTTI_BUILDING) {
-		Set_Coord(Source->Center_Coord() + CoordOffset);
+	if (Source != NULL) { // RA2: the object test is the abstract flag read into a byte temporary, no cast
+		unsigned char const & object = (Source->AbstractFlags >> 1) & 1; // RA2: as above
+		if (object && Source->What_Am_I() != RTTI_BUILDING) { // RA2: as above
+			Set_Coord(Source->Center_Coord() + CoordOffset); // RA2: as above
+		}
 	}
 
 	for (i = 0; i < SystemParticles.Count(); i++) {
@@ -517,7 +511,7 @@ void ParticleSystemClass::Smoke_AI(void)
 				ncoord.Y = y + yrand;
 				ncoord.Z = z;
 				ncoord.X = x + xrand;
-				ParticleClass * npart = Spawn_Particle(next, ncoord); // RA2: the archive's new, test and Add are this member (the image calls Add inside it and tests the result again)
+				ParticleClass * npart = Spawn_Particle(next, ncoord); // RA2: through the unit's Spawn_Particle, as Spark_AI and Railgun_AI go through Spawn_Held_Particle
 				if (npart != NULL) {
 					npart->Speed = spart->Speed;
 					npart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
@@ -540,14 +534,14 @@ void ParticleSystemClass::Smoke_AI(void)
 	}
 
 	if (!IsMarkedForDeletion && IsActive && (Frame % (int)SpawnFrames) == 0) {
-		FootClass * foot = As_Foot(Source);
+		FootClass * foot = Source != NULL && (Source->AbstractFlags & 4) ? (FootClass *)Source : NULL;
 		if (foot == NULL || foot->CurrentTube < 0) {
 			int xrand = Scen->RandomNumber();
 			int yrand = Scen->RandomNumber();
 			int range = Class->SpawnRadius + 1;
 			Coord scoord = Get_Coord() + Coord(xrand % range, yrand % range, 10);
 
-			ParticleClass * npart = Spawn_Held_Particle(scoord, SpawnCoord); // RA2: the archive's type test, new and Add are this member
+			ParticleClass * npart = Spawn_Held_Particle(scoord, SpawnCoord);
 			if (npart != NULL) {
 				if (SpawnFrames > Class->SpawnTranslucencyCutoff) {
 					npart->Translucency += 25;
