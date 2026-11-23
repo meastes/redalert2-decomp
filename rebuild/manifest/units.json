@@ -103065,6 +103065,15 @@
     "main_source": "src/recovered/astar.cpp"
    },
    {
+    "entry": "00427370",
+    "body": 2506,
+    "padding": 6,
+    "symbol": "?Find_Path_Regular@AStarClass@@AAEPAUPathStruct@@ABVCell@@0PAVFootClass@@PAW4FacingType@@H_N@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00427d40",
     "body": 327,
     "padding": 9,
@@ -103566,7 +103575,11 @@
    "?Clear@?$DynamicVectorClass@G@@UAEXXZ": "0042ae60",
    "?ID@?$DynamicVectorClass@G@@UAEHABG@Z": "0042b3a0",
    "?ID@?$DynamicVectorClass@G@@UAEHPBG@Z": "0042ae90",
-   "_?$S154@?1??Build_Final_Path@AStarClass@@AAEPAUPathStruct@@PAURegularOpenNode@2@PAW4FacingType@@@Z@4EA": "0084e7d4"
+   "_?$S154@?1??Build_Final_Path@AStarClass@@AAEPAUPathStruct@@PAURegularOpenNode@2@PAW4FacingType@@@Z@4EA": "0084e7d4",
+   "_?_offsets@?BJ@??Find_Path_Regular@AStarClass@@AAEPAUPathStruct@@ABVCell@@0PAVFootClass@@PAW4FacingType@@H_N@Z@4QBHB": "0079c484",
+   "_?NoneCell@?DI@??Find_Path_Regular@AStarClass@@AAEPAUPathStruct@@ABVCell@@0PAVFootClass@@PAW4FacingType@@H_N@Z@4PAVCellClass@@A": "0084e808",
+   "__real@8@3fff8126e978d4fdf000": "0079c4d0",
+   "_?_facing_costs@?1??Find_Path_Regular@AStarClass@@AAEPAUPathStruct@@ABVCell@@0PAVFootClass@@PAW4FacingType@@H_N@Z@4PAMA": "007cf0dc"
   },
   "partial_ok": true
  },
