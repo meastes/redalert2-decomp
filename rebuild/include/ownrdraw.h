@@ -533,6 +533,8 @@ namespace OwnerDraw { extern int Caret_Hidden; } // RA2: 0xA763EC, the caret bli
 namespace OwnerDraw { extern char const * Dialog_Back_Name; } // RA2: as above
 extern HWND Dropdown_Window; // RA2: the open drop-down list (ownrdraw.cpp defines it)
 extern HWND Dropdown_Owner; // RA2: the combo box that owns it
+extern int LowResWidth; // RA2: 0x007ADD68 (640), the width a dialog's layout is drawn for; ra2-decomp reads it as a scalar (DAT_007F5BE0 in UI::RegisterWindow), globals.h names the same storage ScreenWidths[0]
+extern int LowResHeight; // RA2: 0x007ADD74 (480), ra2-decomp's DAT_007F5BEC; ScreenHeights[0]
 
 void __fastcall Resize_Dialog_To_Screen(HWND dialog, Point2D * old_size); // RA2: 0x5E9F00
 
