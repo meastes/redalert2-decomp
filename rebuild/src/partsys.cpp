@@ -517,7 +517,7 @@ void ParticleSystemClass::Smoke_AI(void)
 				ncoord.Y = y + yrand;
 				ncoord.Z = z;
 				ncoord.X = x + xrand;
-				ParticleClass *npart = Spawn_Particle(next, ncoord); // RA2: the archive's new, test and Add are this member (the image calls Add inside it and tests the result again)
+				ParticleClass * npart = Spawn_Particle(next, ncoord); // RA2: the archive's new, test and Add are this member (the image calls Add inside it and tests the result again)
 				if (npart != NULL) {
 					npart->Speed = spart->Speed;
 					npart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
@@ -527,7 +527,7 @@ void ParticleSystemClass::Smoke_AI(void)
 				pcoord.X = x - xrand;
 				pcoord.Y = y - yrand;
 				pcoord.Z = z;
-				ParticleClass *ppart = Spawn_Particle(next, pcoord);
+				ParticleClass * ppart = Spawn_Particle(next, pcoord);
 				if (ppart != NULL) {
 					ppart->Speed = spart->Speed;
 					ppart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
@@ -540,14 +540,14 @@ void ParticleSystemClass::Smoke_AI(void)
 	}
 
 	if (!IsMarkedForDeletion && IsActive && (Frame % (int)SpawnFrames) == 0) {
-		FootClass *foot = As_Foot(Source);
+		FootClass * foot = As_Foot(Source);
 		if (foot == NULL || foot->CurrentTube < 0) {
 			int xrand = Scen->RandomNumber();
 			int yrand = Scen->RandomNumber();
 			int range = Class->SpawnRadius + 1;
 			Coord scoord = Get_Coord() + Coord(xrand % range, yrand % range, 10);
 
-			ParticleClass *npart = Spawn_Held_Particle(scoord, SpawnCoord); // RA2: the archive's type test, new and Add are this member
+			ParticleClass * npart = Spawn_Held_Particle(scoord, SpawnCoord); // RA2: the archive's type test, new and Add are this member
 			if (npart != NULL) {
 				if (SpawnFrames > Class->SpawnTranslucencyCutoff) {
 					npart->Translucency += 25;
