@@ -752,7 +752,7 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
              '| Rebuild judgment calls by kind (function-level, rows/body bytes; i reference form chosen by caller '
              'evidence, ii sibling-image helper form, iii author idiom unreferenced at the line, iv-a twin or reference '
              'text at this or a sibling site, iv-b looked-up local no reference has, v image-derived or frozen bound, vi '
-             'header-form dependent, vii other; kinds tagged in provenance.csv and header_judgments.csv) | | {} |'.format(
+             'header-form dependent, joined two references joined at one site, vii other; kinds tagged in provenance.csv and header_judgments.csv) | | {} |'.format(
                  kind_cell),
              '| Judgment calls, one definition for both trees (main\'s: the manifest flags {}; in the rebuild, the '
              'accepted rows whose provenance.csv judgment note, or a header_judgments.csv form they depend on, names '

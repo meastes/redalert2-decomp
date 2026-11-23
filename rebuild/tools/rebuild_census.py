@@ -305,10 +305,13 @@ HEX_ENTRY = re.compile(r'\b(?:0x)?(?=[0-9A-Fa-f]*[0-9])([0-9A-Fa-f]{6,8})\b')
 #   v     image-derived or frozen bounds only (the text itself is not a judgment)
 #   vi    header-form dependents: rows with no note of their own that rest on a header_judgments.csv form
 #         (a provenance note tagged [vi] points at such a form too)
-#   vii   anything else (coined helpers, composites, held structure items, choices the image does not fix)
+#   joined statements from two references of the lineage joined at one site; strong only when the note says why
+#         each side's form cannot stand whole (review spot-check, owner 2026-11-23; non-soft)
+#   vii   anything else (coined helpers, composites, choices the image does not fix); held items not in the tree
+#         belong in variation_candidates.csv, not header_judgments.csv (their dependents are not judgment rows)
 # SOFT_KINDS rest on a choice and are left out of "exact with no soft judgment"; a header-form dependent is soft when
 # any form it rests on is of a soft kind. An untagged note counts as vii (soft) and is listed as unclassified.
-JUDGMENT_KINDS = ('i', 'ii', 'iii', 'iv-a', 'iv-b', 'v', 'vi', 'vii')
+JUDGMENT_KINDS = ('i', 'ii', 'iii', 'iv-a', 'iv-b', 'v', 'vi', 'joined', 'vii')
 SOFT_KINDS = frozenset(('iii', 'iv-b', 'vii'))
 KIND_PREFIX = re.compile(r'\s*\[(%s)\]\s*' % '|'.join(re.escape(k) for k in sorted(JUDGMENT_KINDS, key=len, reverse=True)))
 
