@@ -4284,3 +4284,37 @@ that the references dropped?
   default-constructs RandomNumber, PauseTimer and the three type lists, so the missing site is not one of their `(x)`
   initialisers, and SpecialClass has no NoInit constructor in any reference. For Nearing_Target the refused
   `operator>=` (0x4BFB30, its only call in the image) does not answer to empty sites at three places (1 to 8).
+
+## A twin's helper forms come with its function text; every text of a unit carrying one source line is one function body; a count window can come back with evidenced forms (found in the rebuild (lane F37, high))
+
+Found in the rebuild (lane F37, high), in planmgr:
+
+- ra2-decomp's new planning matches name the helper forms they rest on ("real forms"). The node search takes the
+  coordinate before the id (`Planning_Find_Node(int house, Coord coord, int id)`, by-value `Coord`, `Lead_At(coord)`,
+  `Get_Id()`): the same register convention, another argument evaluation order at every caller, and small enough to
+  be expanded where the image expands it. The tree's `CoordStruct` form with its `Coord(coord)` copy was too large for
+  that, which is why main needed an inline copy of the search. When a twin text lands in a later commit, read the
+  commit's other hunks first: the helper changes are the content.
+- With the twin's search, `Lead_At` (`Coord c; c = Lead_Coord(); return c == coord;`) and `Planning_Remove_Node`
+  (`next->Rebuild()`, `Member_Owner`), Planning_Update 0x614010, parked as "exact form, count-sensitive" since lane
+  F27, is exact again (countsens.py took the guard off). The window moved with the search or Remove_Node form, not with
+  `Lead_At` alone and not with the prototype that moved. Evidenced forms are not picked for a window, but each one that
+  lands is a reason to run countsens.py on the unit.
+- Planning_Execute 0x614BA0 went from 516 to 272 bytes in the twin's whole text and is exact in two diagnostic states:
+  (a) the selected node stored directly plus one to six empty inline sites anywhere between `Commit_Plans` and the
+  delete arm's search (after the search or in the last arm they do not help); (b) the text as it stands with
+  ra2-decomp's `Member_Owner` (`return member->Get_Owner();`). Form (b) costs Planning_Add_Order and
+  Planning_Connect_Selection (their last decided site expands where the image calls it), so the family's budget is
+  still one or two pending sites short somewhere the three functions share; `Member_Owner` with a named local is the
+  heavier form the other rows need.
+- Every `StringTable::LoadString` in the unit's code (15 functions, 20 sites) pushes the same file and line
+  (PlanMgr.cpp, 3231). `__LINE__` is the line of one function body, so all of them are expansions of one function,
+  Planning_Message 0x616FB0, and ra2-decomp's `LoadString` written in place inside its refusal helper cannot be the
+  author's text even though it compiles to the same out-of-line bytes. As a budget form it differs: in place the
+  message body is charged to the root (Planning_Add_Order's twin text is then exact with the tree's `Member_Owner`,
+  and Planning_Update loses its third refused site), nested it is charged to the helper's share. A line number shared
+  by several call sites is direct evidence of the nesting; check it before adopting an in-place form from a reference.
+- Tool notes: build/r/f37/tryall.py compares every row of a unit for a set of substituted bodies and reports the rows
+  that change; pair2.py pairs the unit's functions with the twin's by size sequence and lists the pairs whose
+  statement skeletons differ (75 of 214 in planmgr; most are names and literals, a dozen are real form differences:
+  Member_Owner, Order_Kind, Event_Result, Refuse_Order by reference, Selection_Node_State, the draw helpers).
