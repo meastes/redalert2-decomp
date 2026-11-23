@@ -4592,6 +4592,42 @@ Found in the rebuild (lane F42, high); nothing exact, one draft moved:
   forms, the same two loads): then the tie is not in the function's text and the row waits for a header or a
   count reading, not for more statement forms.
 
+## Slot sharing left over is statement scope: a statement temporary against a named local, if/else against an early return; read a twin's attempt log as well as its source (found in the rebuild (lane F43, high))
+
+Found in the rebuild (lane F43, high). Lane tools in build/r/f43: tmap.py lists each frame symbol of an /FAs listing with the
+source lines that use it; frame.py (lane F35's) maps the image's slots onto those names when the instructions are equal.
+
+- UnitClass::Tunnel_AI 0x6FAA30 (1,730 B, exact) was 222 bytes of slot sharing with every instruction right. Reading the
+  two maps side by side named both causes. (1) The image keeps `coord` in a slot it shares with temporaries and puts the two
+  Cell_Coord results into the 8-byte slots. A named function-level `coord` whose address reaches a call (`Map[coord]`) is
+  live over its block and shares with nothing; the same value as a temporary of the statement
+  (`Map[Adjacent_Cell(LastTubeCoord, tube_dir)].Cell_Coord() - ...`) is live only there, and then the two Cell_Coord
+  temporaries conflict with it and fall to the 8-byte slots. The instructions do not change. (2) An object of a later
+  arm sharing with the wrong member of an earlier pair (the occupier vector with the else arm's new_coord where the image
+  has the first arm's) and a late local one slot off came from an early `return;` out of the first arm of what the archive
+  writes as if/else. With the same code bytes, `if (a) {...; return;} rest` and `if (a) {...} else {rest}` give different
+  liveness to everything after. When only slots are left, compare the block structure with the archive's before
+  simulating the placement order.
+- What did not give it: named or reference-bound locals for the two cell coordinates (copies appear), a block around the
+  statements (the frame shrinks), the local declared in the inner block (the empty constructor site moves and a nested
+  constructor call expands).
+- ra2-decomp's data/attempts.csv describes banked forms that are not in its source yet ("held for a ruling", branch names,
+  "matches only with ..."). Two of the lane's forms came from such rows (the adjacent cell as a statement temporary, the
+  inner-block reading of the tunnel mouths). Read the rows of the target's twin address after every pull; a described form
+  is a hypothesis to compile, cited by the row's date.
+- A declaration the archive has whose one use a later edit folded into another statement still counts as an inline site
+  (an empty constructor). Without the archive's `Coord coord;` the first distance's TPoint3D constructor expands. It landed
+  flagged, cited to the archive's line.
+- DriveLocomotionClass::Draw_Matrix 0x4A0050 and the ship's twin: a named Matrix3D built from a call result shares a frame
+  slot with other temporaries, the same value as a plain temporary of the product does not (frame 0x1c4 against the image's
+  0x224). What is left is the order in which five expansions of one accessor chain get budget: the image fills the first
+  chain of each Get_Slope_Matrix expansion before the second, ours the second first at every root size (pads of 1 to 32
+  stores step through i c c c i, i c c i i, i c i i i, all). A sweep that never passes through the image's pattern says
+  the two chains' relative cost is wrong, not the root's budget.
+- Planning_Execute 0x614BA0: three decisions each bound one site count (after Commit_Plans not lower, after the expanded
+  Planning_Path_Add not higher, after the second search one lower), read with a single empty site at five places with and
+  without one site removed. A root under the 1000 floor does not answer to text pads at all; try 1 to 16 dead stores first
+  to know which kind of root it is.
 
 ## A sweep for unit functions written out by hand: what the image shows, what it does not decide; a member read named before a call (found in the rebuild (lane F44, high))
 
