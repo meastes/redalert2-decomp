@@ -4285,11 +4285,38 @@ that the references dropped?
   initialisers, and SpecialClass has no NoInit constructor in any reference. For Nearing_Target the refused
   `operator>=` (0x4BFB30, its only call in the image) does not answer to empty sites at three places (1 to 8).
 
+## A twin matched since the last map is the first compile; a helper's nested call is told from a root call by spend probes (found in the rebuild (lane F36, high))
+
+Found in the rebuild (lane F36, high):
+
+- CellClass::Reduce_Tiberium 0x475DB0 (556 B) stood at 397 bytes with a draft that reused the parameter as the result.
+  ra2-decomp matched its identical Yuri's Revenge twin a few hours after the queue's twin map was made; the twin's whole
+  text (a named `reducer` set on both arms, one return) was exact on the first compile. Before working a queue, diff
+  ra2-decomp's data/manifest.csv between the map's commit and its head (`git diff MAPREV HEAD -- data/manifest.csv`):
+  every added line is a row to compile first.
+- ParticleSystemClass::Smoke_AI 0x60BB70: the image calls DynamicVectorClass<ParticleClass *>::Add at two sites and
+  expands it at the third. Spend probes tell where such a call lives: with `new` and Add written in the root, no number
+  of charged pads makes Add a call (a depth-1 site is expanded whatever is left); through the unit's plain member
+  Spawn_Particle, which the compiler expands on its own, the nested Add becomes a call with 20 to 28 pads ahead or 12 or
+  more empty sites after, exactly the image's split. A result the image keeps in a memory local, passes by address and
+  then copies into a second variable is that helper's local and its return value. Look for the unit's own small
+  members (here Spawn_Particle and Spawn_Held_Particle, which the exact Spark_AI and Railgun_AI already use) before
+  reading "called early, expanded late" as a budget of the root's own text.
+- A `shr reg, n; and reg, 1` flag read stored to a byte temporary before its test is the body of an Is_Techno-style
+  accessor (`unsigned char flag = (AbstractFlags >> n) & 1; return(flag != 0);`); `test byte ptr [..], mask` after a null
+  test is cast.h's As_Foot form. The two are different helpers in the same function.
+- OwnerDraw::Owner_Button_Proc 0x5F0320 (same size, 87 masked hunks) has one cause at its first instruction: which of
+  ebx, edi, esi take the previous procedure, the origin's width and its height. The zero register of WM_PAINT, the
+  slot shared by colour and shape and the frame number held in eax all follow from ebx being free there. The origin
+  constructor, declaration orders and extra uses did not move the three.
+- order_search.py needs a units.json row: for a no-row function add an image-derived row in the working copy, run it,
+  and restore units.json.
+
 ## A record fetched into its own pointer against a second pointer; a new twin text is pulled before anything else; one reference more or less decides who gets the callee-saved register (found in the rebuild (lane F33, high))
 
 Found in the rebuild (lane F33, high):
 
-- Check the reference pull first. Of the lane's seven exact rows, three were on the first compile of a twin text
+- Check the reference pull first. Of the lane's exact rows, three were on the first compile of a twin text
   ra2-decomp had matched the same night: map Repair_Bridge 0x555A60 (2,743 B, a group-A row that was exact in main
   only with coined helpers), cell Reduce_Tiberium 0x475DB0 (556 B) and, with RA2's own statements kept,
   netdlg2 Net2SetHouseAndColor 0x5BCCF0 (403 B). The twin list a pull prints covers only rows that have a
