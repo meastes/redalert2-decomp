@@ -136024,6 +136024,15 @@
     "main_source": "src/recovered/map.cpp"
    },
    {
+    "entry": "0054ebd0",
+    "body": 1646,
+    "padding": 2,
+    "symbol": "?Zone_Reset@MapClass@@QAEHXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0054f240",
     "body": 16,
     "padding": 0,
@@ -138098,7 +138107,9 @@
    "?Resize@?$VectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAE_NHPBU?$HashObject@IUSubzoneConnectionStruct@@@@@Z": "0056c6d0",
    "?Clear@?$VectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAEXXZ": "0056c7d0",
    "?ID@?$VectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAEHABU?$HashObject@IUSubzoneConnectionStruct@@@@@Z": "0056c800",
-   "?ID@?$VectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAEHPBU?$HashObject@IUSubzoneConnectionStruct@@@@@Z": "0056c840"
+   "?ID@?$VectorClass@U?$HashObject@IUSubzoneConnectionStruct@@@@@@UAEHPBU?$HashObject@IUSubzoneConnectionStruct@@@@@Z": "0056c840",
+   "??_7?$DynamicVectorClass@W4PassabilityType@@@@6B@": "007a5ab8",
+   "??_7?$VectorClass@W4PassabilityType@@@@6B@": "007a5a98"
   },
   "partial_ok": true
  },

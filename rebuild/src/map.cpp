@@ -268,31 +268,7 @@ double Random_Fraction(void);
 
 
 
-/// <summary>
-/// RA2
-/// </summary>
-static inline void Reveal_Radius(int & height, int & radius) // RA2: as above
-{
-	if (radius > 11) { // RA2: as above
-		radius = 11; // RA2: as above
-	} else if (radius < 3) { // RA2: as above
-		radius = 3; // RA2: as above
-	}
 
-	if (height < 0) { // RA2: as above
-		height = 0; // RA2: as above
-		goto base; // RA2: as above
-	}
-	if (height > 8) { // RA2: as above
-		height = 8; // RA2: as above
-	}
-	if (height == 0) { // RA2: as above
-base: // RA2: as above
-		radius = MapClass::RadiusCount[radius]; // RA2: as above
-	} else {
-		radius = MapClass::RadiusCount[radius] - MapClass::RadiusCount[height - 1]; // RA2: as above
-	}
-}
 
 
 
@@ -3318,7 +3294,6 @@ ObjectClass * MapClass::Close_Object(Coord const & coord) const
  * HISTORY:                                                                                    *
  *   09/22/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0054ebd0 has no row); 12 of 1646 bytes differ against main's function-map extent, 2026-11-23 (lane F40): ra2-decomp's matched twin text (8a10b56: the continue, the second bucket loop as a for over Count(), the n loop); left: the home slots of this and zone_degree and their two reloads after the neighbour loop come in the other order
 int MapClass::Zone_Reset(void)
 {
 	int i;
@@ -3487,7 +3462,6 @@ int MapClass::Zone_Reset(void)
 
 	return(bestzone);
 }
-#endif
 
 
 /// <summary>
@@ -14258,130 +14232,6 @@ DynamicVectorClass<SubzoneConnectionStruct>::DynamicVectorClass(unsigned size, S
 
 
 template<>
-bool VectorClass<PassabilityType>::Resize(int newsize, PassabilityType const * array)
-{
-	if (newsize) {
-
-		/*
-		**	Allocate a new vector of the size specified. The default constructor
-		**	will be called for every object in this vector.
-		*/
-		PassabilityType * newptr;
-
-		/*
-		**	Either create a new memory block for the object array or initialize
-		**	an existing block as indicated by the array parameter. When creating a new
-		**	memory block, flag that the vector object is currently in an invalid
-		**	state. This is necessary because the default constructor for the object
-		**	elements may look to the vector to fetch their ID number.
-		*/
-		IsValid = false;
-		if (!array) {
-			newptr = new PassabilityType[newsize];
-		} else {
-			newptr = new ((void *)array) PassabilityType[newsize];
-		}
-		IsValid = true;
-		if (!newptr) {
-			return(false);
-		}
-
-		/*
-		**	If there is an old vector, then it must be copied (as much as is feasible)
-		**	to the new vector.
-		*/
-		if (Vector != NULL) {
-
-			/*
-			**	Copy as much of the old vector into the new vector as possible. This
-			**	presumes that there is a functional assignment operator for each
-			**	of the objects in the vector.
-			*/
-			int copycount = (newsize < VectorMax) ? newsize : VectorMax;
-			for (int index = 0; index < copycount; index++) {
-				newptr[index] = Vector[index];
-			}
-
-			/*
-			**	Delete the old vector. This might cause the destructors to be called
-			**	for all of the old elements. This makes the implementation of suitable
-			**	assignment operator very important. The default assignment operator will
-			**	only work for the simplest of objects.
-			*/
-			if (IsAllocated) {
-				delete[] Vector;
-				Vector = 0;
-			}
-		}
-
-		/*
-		**	Assign the new vector data to this class.
-		*/
-		Vector = newptr;
-		VectorMax = newsize;
-		IsAllocated = (Vector && !array);
-
-	} else {
-
-		/*
-		**	Resizing to zero is the same as clearing the vector.
-		*/
-		Clear();
-	}
-	return(true);
-}
-
-template<>
-void VectorClass<PassabilityType>::Clear(void)
-{
-	if (Vector && IsAllocated) {
-		delete[] Vector;
-		Vector = 0;
-	}
-	IsAllocated = false;
-	VectorMax = 0;
-}
-
-
-template<>
-bool VectorClass<PassabilityType>::operator == (VectorClass<PassabilityType> const & vector) const
-{
-	if (VectorMax == vector.Length()) {
-		for (int index = 0; index < VectorMax; index++) {
-			if (Vector[index] != vector[index]) {
-				return(false);
-			}
-		}
-		return(true);
-	}
-	return(false);
-}
-
-template<>
-int VectorClass<PassabilityType>::ID(PassabilityType const & object)
-{
-	if (!IsValid) return(0);
-
-	for (int index = 0; index < VectorMax; index++) {
-		if ((*this)[index] == object) {
-			return(index);
-		}
-	}
-	return(-1);
-}
-
-
-template<>
-int DynamicVectorClass<PassabilityType>::ID(PassabilityType const & object)
-{
-	for (int index = 0; index < Count(); index++) {
-		if ((*this)[index] == object) return(index);
-	}
-	return(-1);
-}
-
-
-template<>
 bool DynamicVectorClass<SUBZONE_CONNECTION_HASH_SET::ObjectType>::Add(SUBZONE_CONNECTION_HASH_SET::ObjectType const & object)
 {
 	if (ActiveCount >= Length()) {
@@ -14411,13 +14261,6 @@ bool DynamicVectorClass<SUBZONE_CONNECTION_HASH_SET::ObjectType>::Add(SUBZONE_CO
 	return(true);
 }
 
-
-template<>
-int VectorClass<PassabilityType>::ID(PassabilityType const * ptr)
-{
-	if (!IsValid) return(0);
-	return(((unsigned int)ptr - (unsigned int)&(*this)[0]) / sizeof(PassabilityType));
-}
 
 template<>
 bool HashTableClass<unsigned int, SubzoneConnectionStruct>::Add_Object(int bucket_index, ObjectType const & object)
