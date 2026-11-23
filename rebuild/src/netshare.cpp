@@ -22,6 +22,7 @@
 #include "data.h"
 #include "dbgprint.h"
 #include "globals.h"
+#include "narrow.h" // RA2: Narrow_Text, ra2-decomp 61ba2ad
 #include "firewall.h" // RA2: FirewallHelperClass
 #include "goptions.h"
 #include "ipxmgr.h"
@@ -2632,8 +2633,8 @@ bool Set_Scenario_Info_From_Index(int index)
 /// have all answered, the compressed image is handed to the remote file sender.
 /// </summary>
 /// <remarks>Only the game host should call this routine.</remarks>
-void __fastcall Send_Map_Preview(MapPreviewClass * preview); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: against the image bound (1,325 B) 1,131 bytes differ by position (was 1,247; ra2-decomp's twin text, Yuri's Revenge 0x005E7EB0, in this tree's names): the constant 0 takes ebx for the whole function where the image keeps the packet length 455 in ebx through the two message loops and clears ebx only for the file block, so the row is one use of the constant 0 over, or one of 455 short, ahead of the file block; the node test written `== true` (3 bytes off, a compare the image does not make) is held on variation_candidates.csv (lanes F45, O58)
+void __fastcall Send_Map_Preview(MapPreviewClass * preview);
+// RA2: the text is ra2-decomp's twin (Yuri's Revenge 0x005E7EB0) in this tree's names, with the two player names of the debug lines converted through Narrow_Text (narrow.h, ra2-decomp 61ba2ad), which the twin uses in session.cpp and scenario.cpp and not here (flagged)
 void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, TibSun's Send_Preview_To_Guests takes no preview; it is called when a guest asks for the preview
 {
 	CDTimerClass<SystemTimerClass> response_timer;
@@ -2674,12 +2675,12 @@ void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, 
 							}
 							DebugString(
 								"Player %s has different local and external IPs - no preview download possible\n",
-								Wide_To_Narrow(
+								Narrow_Text(
 									Session.Players[peer]->Name));
 						} else {
 							DebugString(
 								"Player %s has a NAT - no preview download possible\n",
-								Wide_To_Narrow(
+								Narrow_Text(
 									Session.Players[peer]->Name));
 						}
 						goto no_preview;
@@ -2778,7 +2779,6 @@ void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, 
 		}
 	}
 }
-#endif
 
 
 /// <summary>
