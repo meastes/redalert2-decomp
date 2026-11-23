@@ -4625,3 +4625,7 @@ row's image body; sites found plus direct calls against the times the draft name
 - A function the image never references and the tree never uses is not evidence by itself: the image keeps hundreds of
   unreferenced functions (the link had no unreferenced-function removal), so "needs a use" (lane F39) holds only inside a
   unit whose other helpers are all accounted for.
+- voxel Init_Voxel_Matrices 0x718060: the same exchange (offset and pointer in each other's register) goes away with the
+  archive's two references in the light vector loop, leaving one read through the pointer where the image indexes the
+  array. Before trying statement forms on an esi/edi or ebx/ebp exchange in a loop, diff the loop against the archive for
+  references and named member reads that the draft wrote as indexed expressions.
