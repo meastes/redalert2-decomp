@@ -89884,6 +89884,15 @@
     "main_source": "src/recovered/netshare.cpp"
    },
    {
+    "entry": "005c7ef0",
+    "body": 1325,
+    "padding": 3,
+    "symbol": "?Send_Map_Preview@@YIXPAVMapPreviewClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005c8420",
     "body": 177,
     "padding": 15,
@@ -90649,7 +90658,12 @@
    "?ColorAction@@3KB": "007a7370",
    "?ColorPrivAction@@3KB": "007a736c",
    "?ColorPriv@@3KB": "007a7368",
-   "?expand@?$Dictionary@VWideWstring@@_N@@AAEXXZ": "005cda50"
+   "?expand@?$Dictionary@VWideWstring@@_N@@AAEXXZ": "005cda50",
+   "??_C@_0CA@DIKN@Creating?5low?9res?5preview?5image?6?$AA@": "007e719c",
+   "??_C@_0CC@OLL@Sending?5public?5options?5string?5?$CFs@": "007e71f0",
+   "??_C@_0DD@FMAM@Waiting?5for?5?$CFd?5players?5to?5signal@": "007e71bc",
+   "??_C@_0DE@JGDI@Player?5?$CFs?5has?5a?5NAT?5?9?5no?5preview@": "007e7264",
+   "??_C@_0EP@CBDM@Player?5?$CFs?5has?5different?5local?5an@": "007e7214"
   },
   "partial_ok": true
  },
@@ -93255,6 +93269,15 @@
     "main_source": "src/recovered/scenario.cpp"
    },
    {
+    "entry": "0065c520",
+    "body": 676,
+    "padding": 12,
+    "symbol": "?Wait_For_Players_To_Load@@YI_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0065c7d0",
     "body": 1527,
     "padding": 9,
@@ -93707,7 +93730,11 @@
    "_RAD_90": "00ab6e70",
    "_RECT_NONE": "00ab6e78",
    "_?BASIC@?1??Write_INI@ScenarioClass@@QBE_NAAVCCINIClass@@_N@Z@4QBDB": "007a9204",
-   "_?WAYNAME@?1??Write_Waypoints@ScenarioClass@@QBEXAAVCCINIClass@@@Z@4QBDB": "007a9218"
+   "_?WAYNAME@?1??Write_Waypoints@ScenarioClass@@QBEXAAVCCINIClass@@@Z@4QBDB": "007a9218",
+   "??_C@_0CN@LDAF@Carrier?5Detect?5is?5false?4?5Abortin@": "007f1f3c",
+   "??_C@_0DI@OCKB@Player?5?$CFs?5failed?5to?5make?5it?5into@": "007f1f04",
+   "__real@8@3ffeffbe76c8b4395800": "007a9220",
+   "__real@8@3ffeffdf3b645a1cb000": "007a9228"
   },
   "partial_ok": true
  },
