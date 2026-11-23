@@ -1223,9 +1223,9 @@ bool DriveLocomotionClass::While_Moving(bool just_started)
 								break;
 
 							case MOVE_CLOSED_GATE: { // RA2: the twin's gate statements
-									Cell gate = c.As_Cell();
-									Map.Try_Open_Gate(LinkedTo, gate);
-								}
+								Cell gate = c.As_Cell();
+								Map.Try_Open_Gate(LinkedTo, gate);
+							}
 								break;
 
 							case MOVE_TEMP: {

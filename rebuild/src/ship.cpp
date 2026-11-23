@@ -1089,9 +1089,9 @@ bool ShipLocomotionClass::While_Moving(bool just_started) // RA2: as above
 								break; // RA2: as above
 
 							case MOVE_CLOSED_GATE: { // RA2: the twin's gate statements
-									Cell gate = c.As_Cell();
-									Map.Try_Open_Gate(LinkedTo, gate);
-								}
+								Cell gate = c.As_Cell();
+								Map.Try_Open_Gate(LinkedTo, gate);
+							}
 								break; // RA2: as above
 
 							case MOVE_TEMP: { // RA2: as above
