@@ -40,6 +40,7 @@ static HWND MonoWindow; // RA2: 0x00A70F10, the dialog the pages are drawn on
 static HFONT MonoFont; // RA2: 0x00A70F14, the Courier font of the dialog
 
 void Mono_Window_Create(void); // RA2: 0x0059DB30, creates the modeless mono window when the first page is shown
+BOOL CALLBACK Mono_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 void Mono_Clear_All_Pages(void); // RA2: 0x0059DAD0
 
 
@@ -145,6 +146,49 @@ void Mono_Clear_All_Pages(void) // RA2: 0x0059DAD0
 	for (int page = 0; page < MonoClass::MAX_MONO_PAGES; page++) {
 		MonoPages[page]->Clear();
 	}
+}
+
+
+void Mono_Window_Create(void)
+{
+	MonoWindow = CreateDialogParamA(MonoInstance, MAKEINTRESOURCE(248), MonoParent, Mono_Dialog_Proc, 0);
+	Add_Audio_File_Window(MonoWindow);
+	HDC dc = GetDC(MonoWindow);
+
+	LOGFONT lf;
+	lf.lfHeight = -MulDiv(8, GetDeviceCaps(dc, LOGPIXELSY), 72);
+	lf.lfWidth = 0;
+	lf.lfEscapement = 0;
+	lf.lfOrientation = 0;
+	lf.lfWeight = 0;
+	lf.lfItalic = 0;
+	lf.lfUnderline = 0;
+	lf.lfStrikeOut = 0;
+	lf.lfCharSet = 0;
+	lf.lfOutPrecision = 0;
+	lf.lfClipPrecision = 0;
+	lf.lfQuality = 0;
+	lf.lfPitchAndFamily = 0;
+	strcpy(lf.lfFaceName, "Courier");
+	MonoFont = CreateFontIndirect(&lf);
+	HGDIOBJ old = SelectObject(dc, MonoFont);
+	GetTextMetrics(dc, &MonoMetrics);
+	SelectObject(dc, old);
+	MonoBackColor = GetSysColor(COLOR_BTNFACE);
+	MonoTextColor = GetSysColor(COLOR_WINDOWTEXT);
+
+	RECT rect;
+	rect.left = 0;
+	rect.top = 0;
+	rect.right = MonoMetrics.tmMaxCharWidth * (MonoClass::COLUMNS - 1) + 20;
+	rect.bottom = (MonoMetrics.tmHeight + MonoMetrics.tmExternalLeading) * MonoClass::LINES + 20;
+	AdjustWindowRect(&rect, WS_CAPTION, FALSE);
+	RECT parent;
+	GetWindowRect(MonoParent, &parent);
+	MoveWindow(MonoWindow, parent.right + 5, 0, rect.right - rect.left, rect.bottom - rect.top, TRUE);
+	ShowWindow(MonoWindow, SW_HIDE);
+	SetFocus(MonoParent);
+	ReleaseDC(MonoWindow, dc);
 }
 
 

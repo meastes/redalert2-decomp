@@ -33020,6 +33020,14 @@
     "main_source": "src/recovered/motlib.cpp"
    },
    {
+    "entry": "0059db30",
+    "body": 426,
+    "padding": 6,
+    "symbol": "?Mono_Window_Create@@YIXXZ",
+    "main_symbol": "?Mono_Window_Create@@YIXXZ",
+    "main_source": "src/recovered/motlib.cpp"
+   },
+   {
     "entry": "0059e160",
     "body": 48,
     "padding": 0,
@@ -33208,7 +33216,8 @@
    "_RAD_45": "00a70e90",
    "_RAD_60": "00a70e30",
    "_RAD_90": "00a70e08",
-   "_RECT_NONE": "00a70e10"
+   "_RECT_NONE": "00a70e10",
+   "?Mono_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": "0059dce0"
   },
   "note": "Range widened to 0x59D590-0x59EB60 (owner ruling with review agreement, lane C1D; DECISIONS 'unit boundary settled by data layout'): the 13 head initializers (RECT_NONE, geometry.h's twelve; modemreg ends at 0x59D590) and the mono window functions 0x59D780-0x59DB30 that main and ra2-decomp label motlib: MonoWindowAllowed 0xA70F08, MonoWindowRequested 0xA70F09 and MonoClass::Enabled 0xA70F0A share one 4-byte slot, the window, MonoClass and geometry statics interleave in one .bss block, YR packs them the same way. Mono_Window_Create 0x59DB30 held (its callback declaration moves Print_CRCs by 4 B); Mono_Dialog_Proc 0x59DCE0 (1,148 B) is mono's, not yet drafted"
  },
