@@ -5564,7 +5564,7 @@
   "status": "catalogued",
   "range": [
    "00622090",
-   "006220d0"
+   "00622160"
   ],
   "mischa85": "tibsun: functions compiled from src/quarry.cpp, matched, without gaps; ?Name_From_Quarry@@YIPBDW4QuarryType@@@Z not placed",
   "main_options": [
@@ -5584,6 +5584,22 @@
     "symbol": "?Quarry_From_Name@@YI?AW4QuarryType@@PBD@Z",
     "main_symbol": "?unknown_quarry_from_name@@YIHPBD@Z",
     "main_source": "src/recovered/quarry/unknown_quarry_from_name.cpp"
+   },
+   {
+    "entry": "006220d0",
+    "body": 8,
+    "padding": 8,
+    "symbol": "?Name_From_Quarry@@YIPBDW4QuarryType@@@Z",
+    "main_symbol": "?Name_From_Quarry@seed_006220d0@@YIPAEH@Z",
+    "main_source": "src/recovered/quarry/Name_From_Quarry.cpp"
+   },
+   {
+    "entry": "006220e0",
+    "body": 116,
+    "padding": 12,
+    "symbol": "?Quarry_To_Threat@@YI?AW4ThreatType@@H@Z",
+    "main_symbol": "?Quarry_To_Threat@@YIHH@Z",
+    "main_source": "src/recovered/unowned/Quarry_To_Threat.cpp"
    }
   ],
   "references": {
@@ -5892,7 +5908,7 @@
   "status": "catalogued",
   "range": [
    "006eef10",
-   "006eef80"
+   "006eefe0"
   ],
   "mischa85": "tibsun: functions compiled from src/trim.cpp, matched, without gaps",
   "main_options": [
@@ -5911,6 +5927,14 @@
     "padding": 9,
     "symbol": "?strtrim@@YIPADPAD@Z",
     "main_symbol": "?strtrim@@YIPADPAD@Z",
+    "main_source": "src/recovered/trim.cpp"
+   },
+   {
+    "entry": "006eef80",
+    "body": 95,
+    "padding": 1,
+    "symbol": "?wcstrim@@YIPAGPAG@Z",
+    "main_symbol": "?wcstrim@@YIPAGPAG@Z",
     "main_source": "src/recovered/trim.cpp"
    }
   ],
@@ -143761,7 +143785,7 @@
   "status": "catalogued",
   "range": [
    "004fef50",
-   "004ff200"
+   "004ff450"
   ],
   "mischa85": "tibsun: functions compiled from src/hsv.cpp, matched, without gaps; _$E3 not placed",
   "main_options": [
@@ -143850,6 +143874,46 @@
     "padding": 5,
     "symbol": "??9@YI_NAAVHSVClass@@0@Z",
     "main_symbol": "?unknown_endless_loop_check_004ff1f0@@YA_NXZ",
+    "main_source": "src/recovered/hsv.cpp"
+   },
+   {
+    "entry": "004ff200",
+    "body": 176,
+    "padding": 0,
+    "symbol": "?Load@WOLOptionsClass@@QAE_NXZ",
+    "main_symbol": "?Read_004ff200@WolRegistryOptions@@QAE_NXZ",
+    "main_source": "src/recovered/hsv.cpp"
+   },
+   {
+    "entry": "004ff2b0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Is_Bit0_Clear@WOLOptionsClass@@QAE_NXZ",
+    "main_symbol": "?unknown_004ff2b0@WolRegistryOptions@@QBE_NXZ",
+    "main_source": "src/recovered/hsv.cpp"
+   },
+   {
+    "entry": "004ff2c0",
+    "body": 9,
+    "padding": 7,
+    "symbol": "?Is_Bit1_Clear@WOLOptionsClass@@QAE_NXZ",
+    "main_symbol": "?unknown_004ff2c0@WolRegistryOptions@@QBE_NXZ",
+    "main_source": "src/recovered/hsv.cpp"
+   },
+   {
+    "entry": "004ff2d0",
+    "body": 10,
+    "padding": 6,
+    "symbol": "?Is_Bit2_Clear@WOLOptionsClass@@QAE_NXZ",
+    "main_symbol": "?unknown_004ff2d0@WolRegistryOptions@@QBE_NXZ",
+    "main_source": "src/recovered/hsv.cpp"
+   },
+   {
+    "entry": "004ff2e0",
+    "body": 368,
+    "padding": 0,
+    "symbol": "?Save@WOLOptionsClass@@QAE_NK@Z",
+    "main_symbol": "?Write_004ff2e0@WolRegistryOptions@@QAE_NI@Z",
     "main_source": "src/recovered/hsv.cpp"
    }
   ],
