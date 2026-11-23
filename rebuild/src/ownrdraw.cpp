@@ -3253,7 +3253,7 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     int id = GetDlgCtrlID(control); // RA2: as above
     Rect *selected = 0; // RA2: as above
     if (kind == 0x94) { // RA2: as above
-        if (VideoModeWidth < ScreenWidths[1]) return false; // RA2: as above
+        if (VideoModeWidth < MedResWidth) return false; // RA2: as above
         if (id == 0x6ea) selected = new Rect(0x1e,0x1a,0x23a,0x87); // RA2: as above
         else if (id == 0x6eb) selected = new Rect(0x52,0xbb,0x1d4,0x6c); // RA2: as above
         else if (id == 0x6ec) selected = new Rect(0x62,0x12a,0x1bc,0x95); // RA2: as above
@@ -3264,7 +3264,7 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     }
     else if (kind == 0x103) { // RA2: as above
         if (id != 0x72b) return false; // RA2: as above
-        if (VideoModeWidth >= ScreenWidths[1]) { // RA2: as above
+        if (VideoModeWidth >= MedResWidth) { // RA2: as above
             if (Scen->IsGDI) selected = new Rect(0x68,0x8e,0x1a8,0xdc); // RA2: as above
             else selected = new Rect(0x67,0x82,0x1a8,0xe6); // RA2: as above
         } else {
@@ -3274,7 +3274,7 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     }
     else if (kind == 0xbc7) { // RA2: as above
         if (id != 0x72b) return false; // RA2: as above
-        if (VideoModeWidth >= ScreenWidths[1]) { // RA2: as above
+        if (VideoModeWidth >= MedResWidth) { // RA2: as above
             if (Scen->IsGDI) selected = new Rect(0x68,0x8e,0x1a8,0xdc); // RA2: as above
             else selected = new Rect(0x67,0x82,0x1a8,0xe6); // RA2: as above
         } else {
@@ -3284,26 +3284,26 @@ bool __fastcall Select_Control_Rect(HWND dialog,HWND control,Rect *bounds) // RA
     }
     else if (kind == 0xbc) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
+        if (VideoModeWidth == LowResWidth) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
+        else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
         else return false; // RA2: as above
     }
     else if (kind == 0xbd) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
+        if (VideoModeWidth == LowResWidth) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
+        else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
         else return false; // RA2: as above
     }
     else if (kind == 0xc2) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
+        if (VideoModeWidth == LowResWidth) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
+        else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
         else return false; // RA2: as above
     }
     else if (kind == 0xc9) { // RA2: as above
         if (id != 0x72f) return false; // RA2: as above
-        if (VideoModeWidth == ScreenWidths[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
-        else if (VideoModeWidth == ScreenWidths[1] || VideoModeWidth == ScreenWidths[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
+        if (VideoModeWidth == LowResWidth) selected = new Rect(0x34,0x4e,0x18c,0x8f); // RA2: as above
+        else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84,0x8a,0x18c,0x8f); // RA2: as above
         else return false; // RA2: as above
     }
     else return false; // RA2: as above
@@ -4298,13 +4298,13 @@ void __fastcall Adjust_Control_Position(HWND window) // RA2: as above
     } else if (kind == 0x103) { // RA2: as above
         if (id == 0x6f3 || id == 0x6f4 || id == 0x69f || id == 0x6f6 || id == 0x6ef || id == 0x6f1 || id == 0x6f0 || id == 0x6f2) { // RA2: as above
             if (VideoModeWidth >= Base_Screen_Width) { // RA2: as above
-                y -= (Base_Screen_Height - ScreenHeights[0]) / 2; // RA2: as above
+                y -= (Base_Screen_Height - LowResHeight) / 2; // RA2: as above
             }
         }
     } else if (kind == 0xbc7) { // RA2: as above
         if (id == 0x733 || id == 0x735 || id == 0x732 || id == 0x3ea || id == 0x73c || id == 0x411 || id == 0x412 || id == 0x73d || id == 0x419 || id == 0x41a || id == 0x73e || id == 0x6a3 || id == 0x6a4 || id == 0x73f || id == 0x6a5 || id == 0x6a7 || id == 0x740 || id == 0x6a6 || id == 0x6a8 || id == 0x736 || id == 0x73a || id == 0x73b || id == 0x737 || id == 0x739 || id == 0x738) { // RA2: as above
             if (VideoModeWidth >= Base_Screen_Width) { // RA2: as above
-                y -= (Base_Screen_Height - ScreenHeights[0]) / 2; // RA2: as above
+                y -= (Base_Screen_Height - LowResHeight) / 2; // RA2: as above
             }
         }
     }
