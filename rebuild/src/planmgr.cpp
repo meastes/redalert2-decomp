@@ -2775,6 +2775,9 @@ void __fastcall Planning_Draw_Filled_Techno(TechnoClass * techno)
 	if (frame != -1) Planning_Draw_Midpoint_Shape(source, target, path_color, fill, frame); // RA2: as above
 }
 
+int __fastcall Planning_Guard_Frame(TechnoClass * techno);
+
+#ifdef RA2_NON_MATCHING // not exact: 604 of 2230 bytes differ: ra2-decomp's twin text (Yuri's Revenge 0x0063B550) less its separate source point, the popped order copied with =; the twin's frame conditional calls both frame functions and costs two expansions the image has (Planning_Draw_Dot and the lead pixel's conversion). Exact with the guard test written in place (held, owner 2026-11-23: variation_candidates.csv)
 void __fastcall Planning_Draw_Techno(TechnoClass * techno) // RA2: 0x006182F0; ra2-decomp's twin text (Yuri's Revenge 0x0063B550) less its separate source point, with RA2's guard frame read in place
 {
 	PlanningTokenClass * token = techno->Get_Planning_Token();
@@ -2807,12 +2810,7 @@ void __fastcall Planning_Draw_Techno(TechnoClass * techno) // RA2: 0x006182F0; r
 		}
 		Planning_Draw_Dot(center, color);
 		Planning_Draw_Thick_Line(center, action, 3, color);
-		int frame = -1;
-		if (!mega_mission || attack_move) {
-			if (techno->Get_Mission() == MISSION_GUARD_AREA) frame = Cursor_Start_Frame_76();
-		} else {
-			frame = Planning_Mega_Frame(techno);
-		}
+		int frame = (mega_mission && !attack_move) ? Planning_Mega_Frame(techno) : Planning_Guard_Frame(techno);
 		if (frame != -1) Planning_Draw_Midpoint(center, action, color);
 		Planning_Draw_Dot(action, color);
 		if (attack_move) {
@@ -2841,6 +2839,7 @@ void __fastcall Planning_Draw_Techno(TechnoClass * techno) // RA2: 0x006182F0; r
 	int frame = Planned_Waypoint_Frame(node->Get_Event_For(techno));
 	if (frame != -1) Planning_Draw_Midpoint(center, target, color);
 }
+#endif
 
 void __fastcall Planning_Draw_Node(PlanningNodeClass * node) // RA2: 0x00619420; draws the lines from the nodes before this one (and from its own loop) to it as solid lines, and its box
 {
