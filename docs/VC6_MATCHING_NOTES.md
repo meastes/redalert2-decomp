@@ -4665,3 +4665,23 @@ row's image body; sites found plus direct calls against the times the draft name
   archive's two references in the light vector loop, leaving one read through the pointer where the image indexes the
   array. Before trying statement forms on an esi/edi or ebx/ebp exchange in a loop, diff the loop against the archive for
   references and named member reads that the draft wrote as indexed expressions.
+
+## An expanded helper's parameters can decide an operand-order tie; a zero register against a second constant; a loop offset that starts at zero (found in the rebuild (lane F45, high))
+
+Found in the rebuild (lane F45, high); nothing exact, two causes found:
+
+- wonline Negotiate_Scenario_Transfer 0x750330: bisect an operand-order tie by deleting blocks before trying forms. Deleting
+  the guest branch or the host tail whole gave the image's `[esi + eax + 4]`; no single statement of either did; writing the
+  expanded Set_Connection_Status(i, 0) out by hand in the same loop did, alone. The two parameter temporaries of a call
+  expanded inside the loop are enough to turn the base and index of an unrelated load there. No reference writes the helper
+  out, so the form is held; when a tie sits in a loop that also holds an expanded helper, test the helper written out first
+  to learn whether the tie is the loop's temporaries, then look for evidenced ways to the same count.
+- netshare Send_Map_Preview 0x5C7EF0: `mov ebx, 455` in the middle of a function and `xor ebx, ebx` only near the end is two
+  constants competing for one free register, decided by uses. A form that seems to fix a block's layout (`== true` on a bool
+  call) may only be removing one use of 0: check the image's own compare (test al, al) before reading the form as the
+  author's. The row is one use of 0 over or one of 455 short ahead of the last block.
+- voxel Init_Voxel_Matrices 0x718060: a loop offset that starts at 0 shares the register of a zero pushed before the loop
+  (`xor edi, edi` ahead of four `Set(0, 0, 0, 1)` calls, then `mov [i], edi`). The offset and pointer exchange is therefore
+  set where that zero is allocated, ahead of the loop; 96 forms of the loop body leave it.
+- A sweep of small statement forms through v.py costs about 2.5 seconds a form: write the product of the axes as edit sets
+  and read the distinct scores first (build/r/f45/vxsweep.py).
