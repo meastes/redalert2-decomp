@@ -2633,7 +2633,7 @@ bool Set_Scenario_Info_From_Index(int index)
 /// </summary>
 /// <remarks>Only the game host should call this routine.</remarks>
 void __fastcall Send_Map_Preview(MapPreviewClass * preview); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: against the image bound (1,325 B) 3 bytes differ (ra2-decomp's twin text, Yuri's Revenge 0x005E7EB0, in this tree's names; the node test written `== true`, which no reference has and the image does not make: the image tests al and jumps when it is clear, this draft compares it with 1; with the twin's plain test the constant 0 takes ebx for the whole function where the image keeps the packet length 455 in ebx through the two message loops and clears ebx only for the file block (1,131 bytes by position), so the row is one use of the constant 0 over, or one of 455 short, ahead of the file block; the form is on variation_candidates.csv, lane F45)
+#ifdef RA2_NON_MATCHING // not exact: against the image bound (1,325 B) 1,131 bytes differ by position (was 1,247; ra2-decomp's twin text, Yuri's Revenge 0x005E7EB0, in this tree's names): the constant 0 takes ebx for the whole function where the image keeps the packet length 455 in ebx through the two message loops and clears ebx only for the file block, so the row is one use of the constant 0 over, or one of 455 short, ahead of the file block; the node test written `== true` (3 bytes off, a compare the image does not make) is held on variation_candidates.csv (lanes F45, O58)
 void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, TibSun's Send_Preview_To_Guests takes no preview; it is called when a guest asks for the preview
 {
 	CDTimerClass<SystemTimerClass> response_timer;
@@ -2669,7 +2669,7 @@ void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, 
 						if (flags == 0 || (flags & 1)) {
 							if (Session.SlotAddresses[slot].
 								Is_Same_Node(
-									Session.Players[peer]->Address) == true) {
+									Session.Players[peer]->Address)) {
 								goto next_peer;
 							}
 							DebugString(
