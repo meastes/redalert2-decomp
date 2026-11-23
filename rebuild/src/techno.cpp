@@ -1755,7 +1755,7 @@ void TechnoClass::Draw_Pre_Render(Point2D const & point, Rect const & cliprect) 
 void TechnoClass::Draw_Health_Bar(Point2D const & xpoint, Rect const & cliprect, bool sensed_underground) const // RA2: 0x006C3F00, ra2-decomp's twin text (Yuri's Revenge 0x006F64A0) without YR's CanBeOccupied pips and PixelSelectionBracketDelta, RA2's pip shapes 15-17
 {
 	if (RTTI == RTTI_BUILDING) {
-		HeightAGL;
+		Get_Height_AGL();
 
 		Point3D dim = TClass->Lepton_Dimensions();
 		Coord coord = dim - dim / 2;
