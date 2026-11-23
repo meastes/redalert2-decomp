@@ -132249,7 +132249,13 @@
    "_?$S246@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
    "_?$S247@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0"
   },
-  "partial_ok": true
+  "partial_ok": true,
+  "count_watch": {
+   "0062a360": {
+    "windows": "forward struct declarations at the end of globals.h (lane F38, unified six scalars): +0 exact, +1 to +5 off (8 B), +6 to +8 exact",
+    "note": "exact but count-sensitive by nature (owner 2026-11-23): Print_CRCs and wonline Encode_Game_Options 0x73CCB0 (parked, windows in wonline count_sensitive: +0 off, +1 to +8 exact) trade places on one extra declaration in globals.h or an earlier header; countsens.py reports this row on every run"
+   }
+  }
  },
  "unit": {
   "core": [
