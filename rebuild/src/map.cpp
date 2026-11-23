@@ -9611,11 +9611,10 @@ bool MapClass::Damage_Low_Bridge2(Cell const & cell) // RA2: 0x55EDB0, as Damage
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: against the image bound (1,308 B) 5 bytes differ (the load order of the two right edges in the expanded Union, 2026-11-22, lane F22; unchanged with the unconsumed kill flag removed and the second bridge set's overlay constants); main: best 98.73, tried 4 times (inline, frame)
 bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Damage_Low_Bridge_EW for the second low bridge kind
 {
 	CellClass * cellptr1 = &Map[cell]; // RA2: as above
-	CellClass * cellptr2 = &Map[cell - Cell(0, 1)]; // RA2: as above
+	CellClass * cellptr2 = &Map[cell + Cell(0, -1)]; // RA2: as above
 	CellClass * cellptr3 = &Map[cell + Cell(0, 1)]; // RA2: as above
 
 	OverlayType otype = cellptr1->Overlay; // RA2: as above
@@ -9629,7 +9628,7 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 19); // RA2: as above
 			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 19); // RA2: as above
 			cellptr1->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 19); // RA2: as above
-			Damage_Low_Bridge2_Piece_EW(cell - Cell(1, 0)); // RA2: as above
+			Damage_Low_Bridge2_Piece_EW(cell + Cell(-1, 0)); // RA2: as above
 		} else if (otype == OVERLAY_LOWBRIDGE2_21) { // RA2: as above
 			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 21); // RA2: as above
 			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 21); // RA2: as above
@@ -9639,7 +9638,7 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 6); // RA2: as above
 			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 6); // RA2: as above
 			cellptr1->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 6); // RA2: as above
-			Damage_Low_Bridge2_Piece_EW(cell - Cell(1, 0)); // RA2: as above
+			Damage_Low_Bridge2_Piece_EW(cell + Cell(-1, 0)); // RA2: as above
 			Damage_Low_Bridge2_Piece_EW(cell + Cell(1, 0)); // RA2: as above
 		} else if (otype < OVERLAY_LOWBRIDGE2_10) { // RA2: as above
 			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 26); // RA2: as above
@@ -9648,7 +9647,7 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 			Map.Radar_Background(cellptr2->CellID); // RA2: as above
 			Map.Radar_Background(cellptr3->CellID); // RA2: as above
 			Map.Radar_Background(cellptr1->CellID); // RA2: as above
-			Damage_Low_Bridge2_Piece_EW(cell - Cell(1, 0)); // RA2: as above
+			Damage_Low_Bridge2_Piece_EW(cell + Cell(-1, 0)); // RA2: as above
 			Damage_Low_Bridge2_Piece_EW(cell + Cell(1, 0)); // RA2: as above
 			Spring_Low_Bridge2_Destroyed_EW(cell); // RA2: as above
 			didwork = true; // RA2: as above
@@ -9678,49 +9677,45 @@ bool MapClass::Damage_Low_Bridge2_EW(Cell const & cell) // RA2: 0x55F020, as Dam
 
 	return(didwork); // RA2: as above
 }
-#endif
 
 
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0055f540 has no row); main: best 98.73, tried 4 times (inline, frame); 5 of 1308 bytes differ against the frozen image bound (image_bounds.csv): the load order of the two right edges in the expanded Union, 2026-11-22 (lane F22)
 bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Damage_Low_Bridge_NS for the second low bridge kind
 {
 	CellClass * cellptr1 = &Map[cell]; // RA2: as above
-	CellClass * cellptr2 = &Map[cell - Cell(1, 0)]; // RA2: as above
+	CellClass * cellptr2 = &Map[cell + Cell(-1, 0)]; // RA2: as above
 	CellClass * cellptr3 = &Map[cell + Cell(1, 0)]; // RA2: as above
 
 	OverlayType otype = cellptr1->Overlay; // RA2: as above
-	bool kill = false; // RA2: as above
 	bool didwork = false; // RA2: as above
 
 	Rect draw_rect = Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect()); // RA2: as above
 	Rect recalc_rect(0, 0, 0, 0); // RA2: as above
 
 	do { // RA2: as above
-		if (otype == 0xE3) { // RA2: as above
-			cellptr2->Overlay = (OverlayType)0xE4; // RA2: as above
-			cellptr3->Overlay = (OverlayType)0xE4; // RA2: as above
-			cellptr1->Overlay = (OverlayType)0xE4; // RA2: as above
+		if (otype == OVERLAY_LOWBRIDGE2_23) { // RA2: as above
+			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 23); // RA2: as above
+			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 23); // RA2: as above
+			cellptr1->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 23); // RA2: as above
 			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, 1)); // RA2: as above
-		} else if (otype == 0xE5) { // RA2: as above
-			cellptr2->Overlay = (OverlayType)0xE6; // RA2: as above
-			cellptr3->Overlay = (OverlayType)0xE6; // RA2: as above
-			cellptr1->Overlay = (OverlayType)0xE6; // RA2: as above
-			Damage_Low_Bridge2_Piece_NS(cell - Cell(0, 1)); // RA2: as above
-		} else if (otype < 0xDC) { // RA2: as above
-			cellptr2->Overlay = (OverlayType)0xDC; // RA2: as above
-			cellptr3->Overlay = (OverlayType)0xDC; // RA2: as above
-			cellptr1->Overlay = (OverlayType)0xDC; // RA2: as above
-			Damage_Low_Bridge2_Piece_NS(cell - Cell(0, 1)); // RA2: as above
+		} else if (otype == OVERLAY_LOWBRIDGE2_25) { // RA2: as above
+			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 25); // RA2: as above
+			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 25); // RA2: as above
+			cellptr1->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 25); // RA2: as above
+			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, -1)); // RA2: as above
+		} else if (otype < (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 15)) { // RA2: as above
+			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 15); // RA2: as above
+			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 15); // RA2: as above
+			cellptr1->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 15); // RA2: as above
+			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, -1)); // RA2: as above
 			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, 1)); // RA2: as above
-		} else if (otype < 0xDF) { // RA2: as above
-			cellptr2->Overlay = (OverlayType)0xE8; // RA2: as above
-			cellptr3->Overlay = (OverlayType)0xE8; // RA2: as above
-			cellptr1->Overlay = (OverlayType)0xE8; // RA2: as above
+		} else if (otype < OVERLAY_LOWBRIDGE2_19) { // RA2: as above
+			cellptr2->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 27); // RA2: as above
+			cellptr3->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 27); // RA2: as above
+			cellptr1->Overlay = (OverlayType)(OVERLAY_LOWBRIDGE2_01 + 27); // RA2: as above
 			Map.Radar_Background(cellptr2->CellID); // RA2: as above
 			Map.Radar_Background(cellptr3->CellID); // RA2: as above
 			Map.Radar_Background(cellptr1->CellID); // RA2: as above
-			kill = true; // RA2: as above
-			Damage_Low_Bridge2_Piece_NS(cell - Cell(0, 1)); // RA2: as above
+			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, -1)); // RA2: as above
 			Damage_Low_Bridge2_Piece_NS(cell + Cell(0, 1)); // RA2: as above
 			Spring_Low_Bridge2_Destroyed_NS(cell); // RA2: as above
 			didwork = true; // RA2: as above
@@ -9750,7 +9745,6 @@ bool MapClass::Damage_Low_Bridge2_NS(Cell const & cell) // RA2: 0x55F540, as Dam
 
 	return(didwork); // RA2: as above
 }
-#endif
 
 
 void MapClass::Spring_Low_Bridge2_Destroyed_NS(Cell cell) // RA2: 0x55FA60, as Spring_Low_Bridge_Destroyed_NS for the second low bridge kind
