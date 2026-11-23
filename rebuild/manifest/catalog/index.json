@@ -1467,6 +1467,10 @@
         "sha256": "1b33b58f5a47c36c4ddba64ed48e5ccb5907f73065881fa80fcfee4ea4873eb2"
       },
       {
+        "path": "rebuild/include/movepoint.h",
+        "sha256": "309313da59d7ccab2573d7166460e120ccb59ba588e315166257a5b2bb8fa0a7"
+      },
+      {
         "path": "rebuild/include/movie.h",
         "sha256": "9325a0d012c5883424042f3f7f11eba117d1faf365dd9ef25a0bdc949bae1733"
       },
@@ -4233,7 +4237,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 37],
     ["rebuild-wolstart", 15],
-    ["rebuild-wonline", 417],
+    ["rebuild-wonline", 418],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -5112,7 +5116,7 @@
     "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
     "rebuild-house": "efe685618954a09499f6c1bad04ffcd4620e4801728ced1b312e6032952f0a45",
     "rebuild-houstype": "af12b20c782e16f3f5c25405b4e4f8b1a6e5596475cf81cde60735bf12ce7f96",
-    "rebuild-hover": "416a75a327ea361b096a2e48939cb23e16a74b7491495c47b499df405a128643",
+    "rebuild-hover": "70620ddc43391495c8b45ca535dc1db39ea73ad45b488342b45516977e860a76",
     "rebuild-hsv": "f03de23da5fb422025a04ef5c59a3d30560eb5be31e0f14cd707189f5507e9b2",
     "rebuild-infantry": "334e52813f841df986335edf55967db55be14913954aab7c2902dec240c88ca6",
     "rebuild-infatype": "de3ee549a64d1c10048691ad0408061c076da1cb98db8d2a388c785a79eae48d",
@@ -5370,7 +5374,7 @@
     "rebuild-winstub": "acd25c275a32541c9395238918cbea0e80738ba84b64ca8881a29899d9fa35be",
     "rebuild-wolpersonainformation": "732ee2dd524c68e6d310aea4062a795b06557eac5d8b3692e849b82ff9e2ded1",
     "rebuild-wolstart": "cac7159c8dd1d72f42c765f912ebcb08ddf7a0a5fd27e8fba39354b69ef41c2c",
-    "rebuild-wonline": "492b4046f0fe43a205ff1688a51606878496a25d9a66fea1fae2e5a28ca3db6a",
+    "rebuild-wonline": "96db893c8eec77013dd602be4f2a1056edf43c769519d7fa44b63b8e89ca3324",
     "rebuild-worlddom": "ec9ca0fada2026d5788736d5cb5c0b0aab1aac41f0b7cd746dce02a41b7a98b4",
     "rebuild-writepcx": "bb502f4a93e2bc386cb02d8aa64d0831044fe5d9f1847cd64b81f2cf0809209f",
     "rebuild-wspipx": "aba10eb69e7ae7f3247dfb97de8eb305ecfd89ae6a3efe76f132eac38f0ad683",
