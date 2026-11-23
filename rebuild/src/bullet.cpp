@@ -709,7 +709,7 @@ void BulletClass::AI(void)
 				impact = IMPACT_NORMAL;
 				forced = true;
 			}
-bounced:
+		bounced:
 			coord = Coord((int)position.X, (int)position.Y, (int)position.Z);
 		}
 

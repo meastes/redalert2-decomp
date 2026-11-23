@@ -1936,7 +1936,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 									} else {
 										{
 											unsigned char * destrow = (unsigned char *)IsoDrawData.DestPtr;
-											unsigned short *zrow = IsoDrawData.DepthPtr;
+											unsigned short * zrow = IsoDrawData.DepthPtr;
 											/*
 											 * Blended fog: where the tile pixel wins the depth test,
 											 * darken the surface pixel and clear its depth to zero.
