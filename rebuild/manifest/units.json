@@ -9,7 +9,7 @@
   ],
   "status": "catalogued",
   "range": [
-   "004bbf00",
+   "004bbee0",
    "004bbf20"
   ],
   "mischa85": "tibsun: functions compiled from src/flasher.cpp, matched, without gaps",
@@ -23,6 +23,14 @@
   ],
   "rows": [
    {
+    "entry": "004bbee0",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E4",
+    "main_symbol": "?get@Leaf_4bbee0@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/004bbee0.cpp"
+   },
+   {
     "entry": "004bbf00",
     "body": 27,
     "padding": 5,
@@ -31,7 +39,9 @@
     "main_source": "src/recovered/flasher.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_RECT_NONE": "00865db0"
+  }
  },
  "facing": {
   "source": "rebuild/src/facing.cpp",
@@ -19372,7 +19382,7 @@
   ],
   "status": "catalogued",
   "range": [
-   "00468f50",
+   "00468f30",
    "004694c0"
   ],
   "mischa85": "tibsun: functions compiled from src/ccfile.cpp, matched, without gaps",
@@ -19385,6 +19395,14 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "00468f30",
+    "body": 23,
+    "padding": 9,
+    "symbol": "_$E2",
+    "main_symbol": "?get@Leaf_468f30@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/00468f30.cpp"
+   },
    {
     "entry": "00468f50",
     "body": 51,
@@ -19498,7 +19516,9 @@
     "main_source": "src/recovered/ccfile.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_RECT_NONE": "00850718"
+  }
  },
  "ipxaddr": {
   "core": [
@@ -40746,7 +40766,7 @@
   "status": "catalogued",
   "range": [
    "0076aa90",
-   "0076b9e0"
+   "0076ba00"
   ],
   "mischa85": "tibsun: functions compiled from src/wsproto.cpp, matched, without gaps",
   "main_options": [
@@ -41012,6 +41032,22 @@
     "padding": 14,
     "symbol": "?Get_Host_Name@WinsockInterfaceClass@@UAE_NPADH@Z",
     "main_symbol": "?Get_Host_Name@WinsockInterfaceClass@@UAE_NPADH@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076b9e0",
+    "body": 7,
+    "padding": 9,
+    "symbol": "?Set_Packet_Loss_Percent@@YIXH@Z",
+    "main_symbol": "?unknown_76b9e0@WinsockInterfaceClass@@SIXH@Z",
+    "main_source": "src/recovered/wsproto.cpp"
+   },
+   {
+    "entry": "0076b9f0",
+    "body": 6,
+    "padding": 10,
+    "symbol": "?Get_Packet_Loss_Percent@@YAHXZ",
+    "main_symbol": "?Get_Packet_Loss_Percent@WinsockInterfaceClass@@SAHXZ",
     "main_source": "src/recovered/wsproto.cpp"
    },
    {
@@ -42362,7 +42398,7 @@
   "status": "catalogued",
   "range": [
    "00497340",
-   "00498160"
+   "004981a0"
   ],
   "mischa85": "tibsun: functions compiled from src/dialog.cpp, matched, without gaps",
   "main_options": [
@@ -42478,10 +42514,19 @@
     "symbol": "?Plain_Text_Print@@YI?AVPoint2D@@PBGPAVSurface@@PBV?$TRect@H@@PBV1@IIW4TextPrintType@@HH@Z",
     "main_symbol": "?Plain_Text_Print_Wide@@YI?AUPoint2D@@PBGPAVSurface@@PBVRect@@PAU1@IIIHH@Z",
     "main_source": "src/recovered/dialog.cpp"
+   },
+   {
+    "entry": "00498160",
+    "body": 52,
+    "padding": 12,
+    "symbol": "?Font_Palette@@YIPAEH@Z",
+    "main_symbol": "?unknown_fill_buffer_498160@@YIPAEH@Z",
+    "main_source": "src/recovered/dialog.cpp"
    }
   ],
   "references": {
-   "_RECT_NONE": "00852490"
+   "_RECT_NONE": "00852490",
+   "_?_fpalette@?1??Font_Palette@@YIPAEH@Z@4PAEA": "00852480"
   }
  },
  "bomb": {
@@ -115049,7 +115094,7 @@
   "status": "catalogued",
   "range": [
    "004d2a20",
-   "004d2a60"
+   "004d2ba0"
   ],
   "mischa85": "tibsun: functions compiled from src/getcpu.cpp, matched, without gaps",
   "main_options": [
@@ -115069,9 +115114,38 @@
     "symbol": "?Get_CPU_Type@@YIXAAHAA_NPADH@Z",
     "main_symbol": "?Get_CPU_Info@@YIXPAHPAEPADI@Z",
     "main_source": "src/recovered/getcpu.cpp"
+   },
+   {
+    "entry": "004d2a60",
+    "body": 276,
+    "padding": 12,
+    "symbol": "?Get_CPU_Type@@YIHXZ",
+    "main_symbol": "?Get_CPU_Type@@YAHXZ",
+    "main_source": "src/recovered/getcpu.cpp"
+   },
+   {
+    "entry": "004d2b80",
+    "body": 29,
+    "padding": 3,
+    "symbol": "?Get_CPU_Type_Name@@YIPBDXZ",
+    "main_symbol": "?Get_CPU_Type_Name@@YIPBDXZ",
+    "main_source": "src/recovered/getcpu/Get_CPU_Type_Name.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_?names@?1??Get_CPU_Type_Name@@YIPBDXZ@4QBQBDB": "007d8838",
+   "??_C@_07PCHH@Unknown?$AA@": "007d88cc",
+   "??_C@_03CFKI@486?$AA@": "007d88a8",
+   "??_C@_07FOGL@Pentium?$AA@": "007d88a0",
+   "??_C@_0M@NPJM@Pentium?5Pro?$AA@": "007d8894",
+   "??_C@_0L@HIHP@Pentium?5II?$AA@": "007d8888",
+   "??_C@_0M@KAJH@Pentium?5III?$AA@": "007d887c",
+   "??_C@_07LOED@Celeron?$AA@": "007d8874",
+   "??_C@_09JKPM@Pentium?54?$AA@": "007d8868",
+   "??_C@_03ILNB@AMD?$AA@": "007d8864",
+   "??_C@_05NJMG@Cyrix?$AA@": "007d885c"
+  },
+  "partial_ok": true
  },
  "mpu": {
   "core": [
