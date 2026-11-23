@@ -329,7 +329,7 @@ PathStruct * AStarClass::Find_Path_Regular(Cell const & from, Cell const & to, F
 			int facing_diff = foot->PrimaryFacing.Current().As_Dir8() - face;
 			int abs_diff = abs(facing_diff);
 			if (abs_diff > FACING_E && abs_diff < FACING_W && face != FACING_COUNT) {
-				CellClass * & neighbor = from_pptr[_offsets[face]]; // RA2: the adjacent map slot
+				CellClass *& neighbor = from_pptr[_offsets[face]]; // RA2: the adjacent map slot
 				int neighbor_index = neighbor->CellID.X + MapCellStride * neighbor->CellID.Y;
 				if (CurrentCellHeight > neighbor->Height + 1) {
 					RegularBridgeVisited[neighbor_index] = UniqueID;
