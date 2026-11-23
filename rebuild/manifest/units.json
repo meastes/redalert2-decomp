@@ -83072,6 +83072,15 @@
     "main_source": "src/recovered/techno.cpp"
    },
    {
+    "entry": "006c5270",
+    "body": 761,
+    "padding": 7,
+    "symbol": "?Area_Modify@TechnoClass@@QBENABVCell@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006c5570",
     "body": 2998,
     "padding": 10,
@@ -89884,15 +89893,6 @@
     "main_source": "src/recovered/netshare.cpp"
    },
    {
-    "entry": "005c7ef0",
-    "body": 1325,
-    "padding": 3,
-    "symbol": "?Send_Map_Preview@@YIXPAVMapPreviewClass@@@Z",
-    "main_symbol": "",
-    "main_source": "",
-    "bound": "image-derived"
-   },
-   {
     "entry": "005c8420",
     "body": 177,
     "padding": 15,
@@ -90658,12 +90658,7 @@
    "?ColorAction@@3KB": "007a7370",
    "?ColorPrivAction@@3KB": "007a736c",
    "?ColorPriv@@3KB": "007a7368",
-   "?expand@?$Dictionary@VWideWstring@@_N@@AAEXXZ": "005cda50",
-   "??_C@_0CA@DIKN@Creating?5low?9res?5preview?5image?6?$AA@": "007e719c",
-   "??_C@_0CC@OLL@Sending?5public?5options?5string?5?$CFs@": "007e71f0",
-   "??_C@_0DD@FMAM@Waiting?5for?5?$CFd?5players?5to?5signal@": "007e71bc",
-   "??_C@_0DE@JGDI@Player?5?$CFs?5has?5a?5NAT?5?9?5no?5preview@": "007e7264",
-   "??_C@_0EP@CBDM@Player?5?$CFs?5has?5different?5local?5an@": "007e7214"
+   "?expand@?$Dictionary@VWideWstring@@_N@@AAEXXZ": "005cda50"
   },
   "partial_ok": true
  },
