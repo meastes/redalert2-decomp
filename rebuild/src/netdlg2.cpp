@@ -608,56 +608,64 @@ int Net2GetAccept(char const * who) // RA2: as above
 /// </summary>
 /// <param name="who">The name of the player to adjust.</param>
 /// <returns>Returns with TRUE if the player's house actually changed.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 int Net2SetHouseAndColor(char const * who, int house, int color) // RA2: 0x005BCCF0; a player's side and color changed (by the host's message): the lobby dialog's boxes follow
 {
-	int slot = -1; // RA2: as above
-	for (int i = 0; i < 8; i++) { // RA2: as above
-		if (_stricmp(Wide_To_Narrow(Session.Slots[i]->Name), who) == 0) { // RA2: as above
-			slot = i; // RA2: as above
+	int offset = -1;
+	NodeNameType * node;
+	for (int i = 0; i < 8; i++) {
+		node = Session.Slots[i]; // RA2: the entry is named in the search too (the twin reads Session.Slots[i]->Name in place)
+		char * name = Wide_To_Narrow(node->Name);
+		if (_stricmp(name, who) == 0) {
+			offset = i;
 			break;
 		}
 	}
-	int changed = 0; // RA2: as above
-	if (slot == -1) { // RA2: as above
+
+	int retval = 0;
+	if (offset == -1) {
 		return(0);
 	}
-	HWND dialog = WS_Find_Dialog(0xBC); // RA2: as above
-	if (dialog == NULL) { // RA2: as above
-		dialog = WS_Find_Dialog(0xBD); // RA2: as above
+
+	HWND dialog = WS_Find_Dialog(0xbc);
+	if (dialog == NULL) {
+		dialog = WS_Find_Dialog(0xbd);
 	}
-	NodeNameType * node = Session.Slots[slot]; // RA2: as above
-	if (node->Get_Country() != house) { // RA2: as above
-		node->Set_Country(house); // RA2: as above
-		changed = 1; // RA2: as above
+
+	node = Session.Slots[offset];
+	if (node->Get_Country() != house) {
+		retval = 1;
+		node->Set_Country(house);
 	}
-	int side_id = Player_Side_Combo_ID(slot); // RA2: as above
-	bool observer_side = Side_Combo_Data(dialog, side_id, -1) == -3; // RA2: as above
-	if (house == -3) { // RA2: as above
-		if (!observer_side) { // RA2: as above
-			Fill_Observer_Combo(dialog, side_id); // RA2: as above
-			SendMessage(GetDlgItem(dialog, Get_Slot_Control_Id(slot)), 0x4F1, 0, 1); // RA2: as above
-			int color_id = Player_Color_Combo_ID(slot); // RA2: as above
-			Fill_Random_Color_Combo(dialog, color_id); // RA2: as above
-			Select_Color_Combo(dialog, color_id, 8); // RA2: as above
+
+	int id = Player_Side_Combo_ID(offset);
+	bool random = Side_Combo_Data(dialog, id, -1) == -3;
+	if (house == -3) {
+		if (!random) {
+			Fill_Observer_Combo(dialog, id);
+			int box = Get_Slot_Control_Id(offset);
+			SendMessage(GetDlgItem(dialog, box), 0x4f1, 0, 1);
+			id = Player_Color_Combo_ID(offset);
+			Fill_Random_Color_Combo(dialog, id);
+			Select_Color_Combo(dialog, id, 8);
 		}
-	} else if (observer_side) { // RA2: as above
-		Fill_Side_Combo(dialog, side_id); // RA2: as above
-		SendMessage(GetDlgItem(dialog, Get_Slot_Control_Id(slot)), 0x4F1, 0, 0); // RA2: as above
-		int color_id = Player_Color_Combo_ID(slot); // RA2: as above
-		Fill_Color_Combo(dialog, color_id); // RA2: as above
-		Select_Color_Combo(dialog, color_id, -2); // RA2: as above
+	} else if (random) {
+		Fill_Side_Combo(dialog, id);
+		int box = Get_Slot_Control_Id(offset);
+		SendMessage(GetDlgItem(dialog, box), 0x4f1, 0, 0);
+		id = Player_Color_Combo_ID(offset);
+		Fill_Color_Combo(dialog, id);
+		Select_Color_Combo(dialog, id, -2);
 	}
-	if (Session.Slots[slot]->Get_Color() != color) { // RA2: as above
-		node->Set_Color(color); // RA2: as above
+
+	if (Session.Slots[offset]->Get_Color() != color) {
+		node->Set_Color(color);
 	}
-	if (Session.Slots[slot] == Session.Players[0]) { // RA2: as above
+	if (Session.Slots[offset] == Session.Players[0]) {
 		Session.PrefColor = color;
 	}
-	Net2DisplayUsers();
-	return(changed); // RA2: as above
+	Net2DisplayUsersFull(false);
+	return(retval);
 }
-#endif
 
 
 /// <summary>
