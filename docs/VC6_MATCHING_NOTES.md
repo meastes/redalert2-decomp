@@ -4148,3 +4148,33 @@ Found in the rebuild (lane F29, high):
 - A parameter type change in a class header (MultiplayerGameMode slot 0x0C to `WideWstring *`) renames a
   vtable slot's symbol: graft every includer of the header, not only the units whose sources changed, or the
   whole-file build refuses the vtable's data section.
+
+## An operand-order tie that counts the function's distinct static addresses, dead ones included; read a three-site budget with every call in the filter (found in the rebuild (lane F32, high))
+
+Found in the rebuild (lane F32, high); nothing landed, the probes are diagnostic only:
+
+- CChatEventSink::OnChannelJoin 0x75F530 (17 bytes: `add ecx, edx` against `lea eax, [edx + ecx]` in the expanded
+  ArrayList<User>::add). F29's "memory references" are distinct static addresses named in the function's own text,
+  and they need no code: k dead reads `ProbeM[k];` of an extern array give every instruction of the image at
+  k = 45..47, 61..67, 93..95 and 125..127 and leave 2 to 14 lines elsewhere above 44. One unit per distinct address
+  (also under `if (0)`; a block-local initialised from one about two; a string literal about a third); the same
+  address again, reads through a pointer parameter, locals, empty blocks and constant casts count nothing. The
+  counter is the function's own: the same reads in the next member function, every other guarded body of the unit
+  compiled, and 1 to 64 `struct P;` lines at the unit's first line or just above the class do not move it. So
+  before reading such a tie as a declaration window, put code-free reads of distinct globals in the function and
+  in its neighbour: only the first moves this kind.
+- A code-free probe is the cleaner ruler for it: F29's load-and-store statements gave 29..33 and added bytes each
+  (they seem to weigh about a unit and a half); dead reads give the thresholds with the listing otherwise equal, so "exact" can be
+  read off the diff.
+- netshare Scenario_DlgProc 0x5C69E0: when a budget row has several sites of one helper, put every call the
+  helper can make in the probe's filter (constructor of each level, Clear, the plain callee). With the vector
+  constructors in it, no site count at one place gives the image: sites after the mode list turn the random map
+  site with or before it, sites at the top only expand the last select, spends take the last site first. The image
+  has the middle site poorest (constructor called, Clear expanded) and the draft has it richest, which a root-wide
+  count cannot do; the difference is in that case's own text.
+- An accepted text on main is a reference for a helper's form: Planning_Pick_Node 0x616070 on main is the plain
+  for loop the rebuild held as coined for Planning_Left_Press 0x617340. Look at main's text of the function a
+  twin's file-local helper stands for before listing the plain form as a variation.
+- Scheduling inside an expanded copy that differs from the same body standalone (Planning_Refuse's `push 0`
+  against `mov edx, 0x2000`) was not moved by counts (locals, stores), by the callee's text, by nesting or by
+  cutting the root down to one copy: every copy expanded in that root has the other order.
