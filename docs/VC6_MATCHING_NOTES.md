@@ -4592,6 +4592,42 @@ Found in the rebuild (lane F42, high); nothing exact, one draft moved:
   forms, the same two loads): then the tie is not in the function's text and the row waits for a header or a
   count reading, not for more statement forms.
 
+## Slot sharing left over is statement scope: a statement temporary against a named local, if/else against an early return; read a twin's attempt log as well as its source (found in the rebuild (lane F43, high))
+
+Found in the rebuild (lane F43, high). Lane tools in build/r/f43: tmap.py lists each frame symbol of an /FAs listing with the
+source lines that use it; frame.py (lane F35's) maps the image's slots onto those names when the instructions are equal.
+
+- UnitClass::Tunnel_AI 0x6FAA30 (1,730 B, exact) was 222 bytes of slot sharing with every instruction right. Reading the
+  two maps side by side named both causes. (1) The image keeps `coord` in a slot it shares with temporaries and puts the two
+  Cell_Coord results into the 8-byte slots. A named function-level `coord` whose address reaches a call (`Map[coord]`) is
+  live over its block and shares with nothing; the same value as a temporary of the statement
+  (`Map[Adjacent_Cell(LastTubeCoord, tube_dir)].Cell_Coord() - ...`) is live only there, and then the two Cell_Coord
+  temporaries conflict with it and fall to the 8-byte slots. The instructions do not change. (2) An object of a later
+  arm sharing with the wrong member of an earlier pair (the occupier vector with the else arm's new_coord where the image
+  has the first arm's) and a late local one slot off came from an early `return;` out of the first arm of what the archive
+  writes as if/else. With the same code bytes, `if (a) {...; return;} rest` and `if (a) {...} else {rest}` give different
+  liveness to everything after. When only slots are left, compare the block structure with the archive's before
+  simulating the placement order.
+- What did not give it: named or reference-bound locals for the two cell coordinates (copies appear), a block around the
+  statements (the frame shrinks), the local declared in the inner block (the empty constructor site moves and a nested
+  constructor call expands).
+- ra2-decomp's data/attempts.csv describes banked forms that are not in its source yet ("held for a ruling", branch names,
+  "matches only with ..."). Two of the lane's forms came from such rows (the adjacent cell as a statement temporary, the
+  inner-block reading of the tunnel mouths). Read the rows of the target's twin address after every pull; a described form
+  is a hypothesis to compile, cited by the row's date.
+- A declaration the archive has whose one use a later edit folded into another statement still counts as an inline site
+  (an empty constructor). Without the archive's `Coord coord;` the first distance's TPoint3D constructor expands. It landed
+  flagged, cited to the archive's line.
+- DriveLocomotionClass::Draw_Matrix 0x4A0050 and the ship's twin: a named Matrix3D built from a call result shares a frame
+  slot with other temporaries, the same value as a plain temporary of the product does not (frame 0x1c4 against the image's
+  0x224). What is left is the order in which five expansions of one accessor chain get budget: the image fills the first
+  chain of each Get_Slope_Matrix expansion before the second, ours the second first at every root size (pads of 1 to 32
+  stores step through i c c c i, i c c i i, i c i i i, all). A sweep that never passes through the image's pattern says
+  the two chains' relative cost is wrong, not the root's budget.
+- Planning_Execute 0x614BA0: three decisions each bound one site count (after Commit_Plans not lower, after the expanded
+  Planning_Path_Add not higher, after the second search one lower), read with a single empty site at five places with and
+  without one site removed. A root under the 1000 floor does not answer to text pads at all; try 1 to 16 dead stores first
+  to know which kind of root it is.
 
 ## A sweep for unit functions written out by hand: what the image shows, what it does not decide; a member read named before a call (found in the rebuild (lane F44, high))
 
@@ -4630,39 +4666,22 @@ row's image body; sites found plus direct calls against the times the draft name
   array. Before trying statement forms on an esi/edi or ebx/ebp exchange in a loop, diff the loop against the archive for
   references and named member reads that the draft wrote as indexed expressions.
 
-## Slot sharing left over is statement scope: a statement temporary against a named local, if/else against an early return; read a twin's attempt log as well as its source (found in the rebuild (lane F43, high))
+## An expanded helper's parameters can decide an operand-order tie; a zero register against a second constant; a loop offset that starts at zero (found in the rebuild (lane F45, high))
 
-Found in the rebuild (lane F43, high). Lane tools in build/r/f43: tmap.py lists each frame symbol of an /FAs listing with the
-source lines that use it; frame.py (lane F35's) maps the image's slots onto those names when the instructions are equal.
+Found in the rebuild (lane F45, high); nothing exact, two causes found:
 
-- UnitClass::Tunnel_AI 0x6FAA30 (1,730 B, exact) was 222 bytes of slot sharing with every instruction right. Reading the
-  two maps side by side named both causes. (1) The image keeps `coord` in a slot it shares with temporaries and puts the two
-  Cell_Coord results into the 8-byte slots. A named function-level `coord` whose address reaches a call (`Map[coord]`) is
-  live over its block and shares with nothing; the same value as a temporary of the statement
-  (`Map[Adjacent_Cell(LastTubeCoord, tube_dir)].Cell_Coord() - ...`) is live only there, and then the two Cell_Coord
-  temporaries conflict with it and fall to the 8-byte slots. The instructions do not change. (2) An object of a later
-  arm sharing with the wrong member of an earlier pair (the occupier vector with the else arm's new_coord where the image
-  has the first arm's) and a late local one slot off came from an early `return;` out of the first arm of what the archive
-  writes as if/else. With the same code bytes, `if (a) {...; return;} rest` and `if (a) {...} else {rest}` give different
-  liveness to everything after. When only slots are left, compare the block structure with the archive's before
-  simulating the placement order.
-- What did not give it: named or reference-bound locals for the two cell coordinates (copies appear), a block around the
-  statements (the frame shrinks), the local declared in the inner block (the empty constructor site moves and a nested
-  constructor call expands).
-- ra2-decomp's data/attempts.csv describes banked forms that are not in its source yet ("held for a ruling", branch names,
-  "matches only with ..."). Two of the lane's forms came from such rows (the adjacent cell as a statement temporary, the
-  inner-block reading of the tunnel mouths). Read the rows of the target's twin address after every pull; a described form
-  is a hypothesis to compile, cited by the row's date.
-- A declaration the archive has whose one use a later edit folded into another statement still counts as an inline site
-  (an empty constructor). Without the archive's `Coord coord;` the first distance's TPoint3D constructor expands. It landed
-  flagged, cited to the archive's line.
-- DriveLocomotionClass::Draw_Matrix 0x4A0050 and the ship's twin: a named Matrix3D built from a call result shares a frame
-  slot with other temporaries, the same value as a plain temporary of the product does not (frame 0x1c4 against the image's
-  0x224). What is left is the order in which five expansions of one accessor chain get budget: the image fills the first
-  chain of each Get_Slope_Matrix expansion before the second, ours the second first at every root size (pads of 1 to 32
-  stores step through i c c c i, i c c i i, i c i i i, all). A sweep that never passes through the image's pattern says
-  the two chains' relative cost is wrong, not the root's budget.
-- Planning_Execute 0x614BA0: three decisions each bound one site count (after Commit_Plans not lower, after the expanded
-  Planning_Path_Add not higher, after the second search one lower), read with a single empty site at five places with and
-  without one site removed. A root under the 1000 floor does not answer to text pads at all; try 1 to 16 dead stores first
-  to know which kind of root it is.
+- wonline Negotiate_Scenario_Transfer 0x750330: bisect an operand-order tie by deleting blocks before trying forms. Deleting
+  the guest branch or the host tail whole gave the image's `[esi + eax + 4]`; no single statement of either did; writing the
+  expanded Set_Connection_Status(i, 0) out by hand in the same loop did, alone. The two parameter temporaries of a call
+  expanded inside the loop are enough to turn the base and index of an unrelated load there. No reference writes the helper
+  out, so the form is held; when a tie sits in a loop that also holds an expanded helper, test the helper written out first
+  to learn whether the tie is the loop's temporaries, then look for evidenced ways to the same count.
+- netshare Send_Map_Preview 0x5C7EF0: `mov ebx, 455` in the middle of a function and `xor ebx, ebx` only near the end is two
+  constants competing for one free register, decided by uses. A form that seems to fix a block's layout (`== true` on a bool
+  call) may only be removing one use of 0: check the image's own compare (test al, al) before reading the form as the
+  author's. The row is one use of 0 over or one of 455 short ahead of the last block.
+- voxel Init_Voxel_Matrices 0x718060: a loop offset that starts at 0 shares the register of a zero pushed before the loop
+  (`xor edi, edi` ahead of four `Set(0, 0, 0, 1)` calls, then `mov [i], edi`). The offset and pointer exchange is therefore
+  set where that zero is allocated, ahead of the loop; 96 forms of the loop body leave it.
+- A sweep of small statement forms through v.py costs about 2.5 seconds a form: write the product of the axes as edit sets
+  and read the distinct scores first (build/r/f45/vxsweep.py).
