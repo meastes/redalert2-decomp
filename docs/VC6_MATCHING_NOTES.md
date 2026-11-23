@@ -4397,3 +4397,47 @@ Found in the rebuild (lane F37, high), in planmgr:
   that change; pair2.py pairs the unit's functions with the twin's by size sequence and lists the pairs whose
   statement skeletons differ (75 of 214 in planmgr; most are names and literals, a dozen are real form differences:
   Member_Owner, Order_Kind, Event_Result, Refuse_Order by reference, Selection_Node_State, the draw helpers).
+
+## A twin draft is measured with every statement of the twin back in; a statement form can cross the free inline size; functions the image never calls must each have a use (found in the rebuild (lane F39, high))
+
+Found in the rebuild (lane F39, high), in planmgr:
+
+- Planning_Draw_Techno 0x6182F0 (2,230 B) had been parked for three lanes as "the twin's text less its separate
+  source point". With ra2-decomp's Planning_Draw_Dot (both Rects initialised: 604 to 440 bytes) and the dropped
+  statements back (`Point2D source; source.X = center.X; source.Y = center.Y;`, `source = action;`, the last block
+  drawing from `source`) it is exact on the first compile. The two decisions that were left (a conversion nested in
+  Lead_Pixel refused, Get_Event_For expanded) were the root's budget: a root this large has B = 2S, so every
+  statement of the root's own text is two units of budget, and a named `EventClass` copy in the last block (probe)
+  moved the same two decisions. When a draft is "the twin's text less X", put X back before reading its budget, and
+  read a nested refusal in a large root as root text missing, not as a site count.
+- The held variation for the same row (the guard frame test written in place) would have left Planning_Guard_Frame
+  0x61A290 without a single use. A function of the unit that the image never calls (lane tool build/r/f39/uncalled.py:
+  no rel32 call or jump and no data pointer to it) exists only as expansions, so each one needs a use in the source,
+  and a form that removes the last use is ruled out by the image. The same list names real helpers a draft may be
+  missing: Planning_Add_To_Nodes 0x615B60 has no call in our source or in the twin's.
+- A statement form that compiles to the same bytes can cross the 40-unit free size. Planning_Recount 0x616D00 with
+  `PlanningUnitCounts[house]++;` is free; with `PlanningUnitCounts[house] = PlanningUnitCounts[house] + 1;` (also
+  with a named value, or under `bool valid = ...; if (valid)`) it measures 48 and is charged. That one charge is
+  what ra2-decomp's whole Planning_Add_Order text needs here (Last_Node is then called, as in the image), with the
+  twin's by-reference Planning_Order_Kind, Planning_Event_Result and Planning_Refuse_Order: every row of the unit
+  exact, Planning_Update included. Held on variation_candidates.csv (no reference has the form for this function; its
+  only effect is the budget), with a ready patch; it would replace main's three coined helpers in that function.
+  Found by adding two scalar stores to each helper the root expands (build/r/f39/heavy.py) and reading the root's
+  call list against the image's (cs.sh): the one helper whose extra weight gives the image's list is the one sitting
+  just under the free size.
+- Sizes measured in the unit itself (build/r/f39/size.py: k charged code-free pads, then the call; pad
+  `inline void Pad(int x) {if (x) {n array stores, m scalar stores}}` measures 6n + 4m + 23, free up to 40; root
+  budget 1000): Member_Owner 48 with its named owner local, 44 in ra2-decomp's `return member->Get_Owner();`,
+  Last_Node 61, Node_At 141. Calibrate the pads first by counting how many of each size a root accepts; assumed
+  sizes were off by one unit per pad and hid a 22-unit error.
+- Planning_Execute 0x614BA0 (272 B) read against the image call by call: the first search copy expands Lead_At and
+  calls Member_Owner, the second calls Lead_At and expands Member_Owner, the root expands its own Member_Owner and
+  calls Node_At. Ours differs only inside the second copy: its nested Member_Owner (48) is refused, and the 48 units
+  left over let Node_At in. The nested share is (R - s)//N, N the sites from the search to the end of the root, and
+  it is exact with one site fewer after the search and the sites before it unchanged (probe: the selected node stored
+  directly plus one empty site ahead of the delete arm). Lighter text ahead of the search (6 to 12 units) does not
+  move it. With the 44-unit Member_Owner the share fits here, but the same form expands the search's Member_Owner in
+  Planning_Add_Order, where the image calls it, in main's text and in the twin's alike.
+- A twin text that is exact for its own row can still cost a caller: Planning_Close_Loop in ra2-decomp's text
+  (Set_Loop, the unselect loop written out) is exact and small enough to be expanded in Planning_Path_Add, where the
+  image calls it (353 bytes). Test a helper's twin text against every row that reaches it, not its own row.
