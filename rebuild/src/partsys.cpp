@@ -463,16 +463,22 @@ void ParticleSystemClass::Spark_AI(void)
 /// either side, so that the column spreads as it rises. Fresh particles are emitted on the
 /// spawn interval, which lengthens as the system tires until it finally retires.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (0060bb70 has no row); main: best 54.23, tried 8 times (inline, frame, register)
+#ifdef RA2_NON_MATCHING // not exact: 1099 of 1240 bytes differ by position against the image bound (0060bb70; ours 1328 B): the image's three particle sites are the members Spawn_Particle (twice: Add called inside it, the result tested again) and Spawn_Held_Particle (Add expanded), the archive's text has them written out; the object test is ra2-decomp's file-local Is_Object, the foot test cast.h's As_Foot. Left: ours expands Add inside both Spawn_Particle sites (four more inline sites anywhere after them, or about 16 charged spends before, give the image's calls) and the dying particle's registers (lane F33, 2026-11-23)
+#include "cast.h"
+
+static inline bool Is_Object(AbstractClass const * a)
+{
+	if (a == NULL) return(false);
+	unsigned char flag = (a->AbstractFlags >> 1) & 1;
+	return(flag != 0);
+}
+
 void ParticleSystemClass::Smoke_AI(void)
 {
 	int i;
 
-	if (Source != NULL) { // RA2: the object test is the abstract flag read into a byte temporary, no cast
-		unsigned char const & object = (Source->AbstractFlags >> 1) & 1; // RA2: as above
-		if (object && Source->What_Am_I() != RTTI_BUILDING) { // RA2: as above
-			Set_Coord(Source->Center_Coord() + CoordOffset); // RA2: as above
-		}
+	if (Is_Object(Source) && Source->What_Am_I() != RTTI_BUILDING) {
+		Set_Coord(Source->Center_Coord() + CoordOffset);
 	}
 
 	for (i = 0; i < SystemParticles.Count(); i++) {
@@ -511,22 +517,18 @@ void ParticleSystemClass::Smoke_AI(void)
 				ncoord.Y = y + yrand;
 				ncoord.Z = z;
 				ncoord.X = x + xrand;
-				ParticleClass *npart = new ParticleClass(next, ncoord, COORD_NONE, NULL); // RA2: no spawn point and no owning system are passed
+				ParticleClass *npart = Spawn_Particle(next, ncoord); // RA2: the archive's new, test and Add are this member (the image calls Add inside it and tests the result again)
 				if (npart != NULL) {
-					SystemParticles.Add(npart);
-					if (npart != NULL) {
-						npart->Speed = spart->Speed;
-						npart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
-					}
+					npart->Speed = spart->Speed;
+					npart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
 				}
 
 				Coord pcoord;
 				pcoord.X = x - xrand;
 				pcoord.Y = y - yrand;
 				pcoord.Z = z;
-				ParticleClass *ppart = new ParticleClass(next, pcoord, COORD_NONE, NULL); // RA2: as above
+				ParticleClass *ppart = Spawn_Particle(next, pcoord);
 				if (ppart != NULL) {
-					SystemParticles.Add(ppart);
 					ppart->Speed = spart->Speed;
 					ppart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
 				}
@@ -538,24 +540,21 @@ void ParticleSystemClass::Smoke_AI(void)
 	}
 
 	if (!IsMarkedForDeletion && IsActive && (Frame % (int)SpawnFrames) == 0) {
-		FootClass *foot = Source->As_FootClass();
+		FootClass *foot = As_Foot(Source);
 		if (foot == NULL || foot->CurrentTube < 0) {
 			int xrand = Scen->RandomNumber();
 			int yrand = Scen->RandomNumber();
 			int range = Class->SpawnRadius + 1;
 			Coord scoord = Get_Coord() + Coord(xrand % range, yrand % range, 10);
 
-			if (Class->HoldsWhat != PARTICLE_NONE) {
-				ParticleClass *npart = new ParticleClass(ParticleTypes[Class->HoldsWhat], scoord, SpawnCoord, this);
-				if (npart != NULL) {
-					SystemParticles.Add(npart);
-					if (SpawnFrames > Class->SpawnTranslucencyCutoff) {
-						npart->Translucency += 25;
-					}
-					npart->Speed = npart->Speed - (SpawnFrames - Class->SpawnFrames) * 0.35f;
-					if (npart->Speed < 2.0) {
-						npart->Speed = 2.0;
-					}
+			ParticleClass *npart = Spawn_Held_Particle(scoord, SpawnCoord); // RA2: the archive's type test, new and Add are this member
+			if (npart != NULL) {
+				if (SpawnFrames > Class->SpawnTranslucencyCutoff) {
+					npart->Translucency += 25;
+				}
+				npart->Speed = npart->Speed - (SpawnFrames - Class->SpawnFrames) * 0.35f;
+				if (npart->Speed < 2.0) {
+					npart->Speed = 2.0;
 				}
 			}
 		}
