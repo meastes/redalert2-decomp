@@ -891,6 +891,10 @@
         "sha256": "a5fc4df398082ca87dd73bcc25058cc732864c941d0d8bd44f77570625d1e8fe"
       },
       {
+        "path": "rebuild/include/facing_offset.h",
+        "sha256": "69dc5485abb8619d4679b854f3e95bbefc335f868a7b86bba69a2dc8f02f4b21"
+      },
+      {
         "path": "rebuild/include/factory.h",
         "sha256": "297c1279c20598fb5b23a7baab63a680e8efad889108b6416ecbcd90357c786c"
       },
@@ -4970,7 +4974,7 @@
     "rebuild-animfile": "2ae4c014295ab2eac0ed0e131bd3e697659abc532ef2b70b6f8fcdaaa9f6a22f",
     "rebuild-animtype": "5a078568f29f8e44b284294aa1267b988c85a8e988016b69759bbfa401fe8eb0",
     "rebuild-app": "05497f8a51f1a24ada08a4c88a858e88ff37f0c141a7735d888586a4d2438bb9",
-    "rebuild-astar": "26582d97a6c65f98c9225be87e6d548e95380f433ea20f716280476fb7ea8f3b",
+    "rebuild-astar": "3ab38e733e52f8b7d574403b3004069ac4e34eb4245384558fff7359f3cc821e",
     "rebuild-atracker": "2abef82aea0daa38fb00774152f5588e04a4c38136c7f96ed24431a6e81426ee",
     "rebuild-audattr": "c4b544d28d9dd16e916b21233c8d4e62a12eb1090f766ddac4e78ce95441b55e",
     "rebuild-audbag": "003a84236c781e333ad64aa1cec4decb210d7cd362d512b1a01ca3780a63d8f7",
@@ -5102,7 +5106,7 @@
     "rebuild-grphmsct": "14b526bbce348886057653361821088e783fb6573855802ec1856941fc0ae6d4",
     "rebuild-gscreen": "b0f127a85fe1f48dbf1a7189b8e5147a4453dba85c04beebc72230f54f6048c8",
     "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
-    "rebuild-house": "631c4581d1bc9c031c32f469a575f8409ba195034a7dc4d5581ab5b73fc05b8c",
+    "rebuild-house": "181553c1252fa1f570434e4a1c8bde165979efa0df607703682f4731296f9aff",
     "rebuild-houstype": "af12b20c782e16f3f5c25405b4e4f8b1a6e5596475cf81cde60735bf12ce7f96",
     "rebuild-hover": "05f05088e709a1eb3c3bea1ae7d866c625fd8f85dc0ad9f9b1855ebc4d4590d8",
     "rebuild-hsv": "f03de23da5fb422025a04ef5c59a3d30560eb5be31e0f14cd707189f5507e9b2",
