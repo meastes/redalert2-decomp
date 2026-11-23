@@ -4179,6 +4179,32 @@ Found in the rebuild (lane F32, high); nothing landed, the probes are diagnostic
   against `mov edx, 0x2000`) was not moved by counts (locals, stores), by the callee's text, by nesting or by
   cutting the root down to one copy: every copy expanded in that root has the other order.
 
+## A matched twin of the same size is taken whole before any operand search; an operand-order tie can follow the function's expression count, dead expressions included (found in the rebuild (lane F31, high))
+
+- LaserDrawClass::Draw_It 0x5334F0 (1,906 B) stood at 12 bytes through four lanes and a 256-order operand search of
+  the tree's draft. ra2-decomp's matched Yuri's Revenge twin has the same 1,906 bytes; its text taken whole was exact on
+  the first compile. It differs in three places at once (no named direction before `As_Facing()`, the outer colour
+  tested member by member instead of through `operator==` on a temporary, and its own operand order at each glow sum),
+  and no single one of them reads as the cause from the diff. When a twin is matched and has the image's size, compile
+  its whole text under the tree's names before reading the residue. A relocation-masked diff of zero hunks with
+  unbound function statics is an exact row waiting for bindings: name the atexit thunk rows as the object names them
+  (the `_$E` counter moves when a guarded function is opened), then `check --learn` binds the statics.
+- Damage_Low_Bridge_EW 0x55DEF0 (5 bytes, one load order in the expanded Union): the order follows how many expression
+  nodes the function holds after inlining, counting ones the optimiser later deletes. In place of one deleted
+  Damage_Low_Bridge_Piece statement, a dead inline that only copies two members keeps the image's order; the same
+  inline with one subtraction gives ours; `Cell(cell.X - 1, 0)` (one load, one subtraction) keeps the image. Dead
+  scalar assignments (`kill = true`) do not count. The text is three to four simple call statements over the
+  threshold. The inline decision for the later Unions is a second, separate measure that moves the other way (calls
+  and no-op statements add room, expanded sites spend it), so a row can sit in a narrow window of both. Probe with dead
+  inline helpers of graded size (never landing forms): the smallest helper that flips the order back sizes the gap.
+- `&Map[Cell(cell.X, cell.Y - 1)]` and `&Map[cell - Cell(0, 1)]` compile to the same lookup instructions; they differ
+  only in inline sites and nodes. Passing `cell - Cell(1, 0)` to a `Cell const &` parameter is two temporaries (the
+  operator's TPoint2D<short> and the converted Cell, a dword copy); `Cell(cell.X - 1, cell.Y)` is one.
+- A variable that is a copy of another (`begin_x = x`) can take the register with a home slot while the source
+  variable's first web is coalesced into it; the image then reloads that register from the copy's home after each block
+  that borrows it and the source needs no home (MapClass::Subzone_Span 0x564290). The top-of-function stores come in
+  declaration order, which tells whether such a copy is declared at all.
+
 ## An out-of-line constructor the image calls is the source form; site probes placed between two decisions; callee-saved registers follow use counts (found in the rebuild (lane F34, high))
 
 Found in the rebuild (lane F34, high); nothing landed as bytes, the probes are diagnostic only:
