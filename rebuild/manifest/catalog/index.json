@@ -312,7 +312,7 @@
       },
       {
         "path": "rebuild/include/audfile.h",
-        "sha256": "07e282189cb4edd52bf153346acf776014476fdb6917f25b22e0faa7088a1ead"
+        "sha256": "795e023b70933cc9bece26059b161df03d514762d0703d7228e82f51f2cdbde2"
       },
       {
         "path": "rebuild/include/audio.h",
@@ -2407,6 +2407,10 @@
         "sha256": "03b32ca05e18b41d591fec305fc2fddf9a390296507ff2d724a4d3bb0c5123ae"
       },
       {
+        "path": "rebuild/include/vcursor.h",
+        "sha256": "82c4ba5191319f2f99bb3b800ef456a195af43704f00d89c1b5ad5198cd2dee0"
+      },
+      {
         "path": "rebuild/include/vector.h",
         "sha256": "5f7557cb119384a3289665f6be8222bdb51cd02735c5c27127e22088ca039ed5"
       },
@@ -4046,7 +4050,7 @@
     ["rebuild-modemgst", 33],
     ["rebuild-modemhst", 50],
     ["rebuild-modemreg", 4],
-    ["rebuild-mono", 44],
+    ["rebuild-mono", 45],
     ["rebuild-motlib", 6],
     ["rebuild-mouse", 34],
     ["rebuild-movie", 26],
@@ -5177,7 +5181,7 @@
     "rebuild-modemgst": "a1305af38a5f440ef0a807f680f12735abb26d02e35a551dfb587aaa2a4add77",
     "rebuild-modemhst": "bdfed0c76b827cd051b07d2e679a5cddd3b8a9570a07937f79f444b9a1d4f800",
     "rebuild-modemreg": "3b3fab90e01761f79fcb70c1d454462cd09fec75f8a3998ad07a537e43114df8",
-    "rebuild-mono": "85333b4958af0b8465ea909a7e24b1e0c2d0f5bcfe6f5465714e3bcac861faa3",
+    "rebuild-mono": "e05a8067e7330c657e11a287960915925604b5869264402a85e1e452d3e7f12c",
     "rebuild-motlib": "27eba88969c647607290eb70612554ef91a8b3c894c2789661906a932e352dc2",
     "rebuild-mouse": "82d18b56b72a1cacb4c53d73afb59713a3259e07f505084897bbc47ddb04ad20",
     "rebuild-movie": "682b187c9377c734a91405a584a8986d2dcb9ff79d7594e0032e60a5d0985c45",
@@ -5370,7 +5374,7 @@
     "rebuild-wdtmap": "8659e51ca38e84871a2975540a5031e9ea341b6fe8e4da87b215f501723f8d09",
     "rebuild-wdtnet": "cfee81330b80296c0311a24b863835e18b89334617f2d2de90e2e413b0229e99",
     "rebuild-wdtprops": "54ed0aad8e5d908da468e802e8c22e46c97a2327f69d8c148166eeb6f668feaf",
-    "rebuild-wdtsel": "a5e142b45b4aefc3cf2819ff2a41d4f3c5a33058824a95a620375755bc9f8bdb",
+    "rebuild-wdtsel": "d0b912d50aaca37b026e264b9c8e3ad49f7836829695c025670492a0725c37fd",
     "rebuild-wdtstate": "ab73a156dd361a5e5a8e9ac882f67d7cd3ece9abe93803c824e5dc644bad8146",
     "rebuild-wdtterr": "0ee3543436b97395d68649c163c6fa3655e7c44f18c6a71312a105dcd9190f8e",
     "rebuild-wdtvoice": "cb2358e5971f8f3f41ee9e334950a8d3f825312097a28b95e2e4a48dda8f177e",
