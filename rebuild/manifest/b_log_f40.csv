@@ -1,0 +1,4 @@
+unit,entry,function,bytes,class,first_try,minutes,note
+drive,004a1000,DriveLocomotionClass::While_Moving,5736,twin,exact,4,"held variation row closed: ra2-decomp's matched twin (961b13a) has all three held forms word for word (the third as `poscell`); its `unit` and gate statements adopted too; flagged for the two mischa85 forms no matched reference has (enter reference, As_Dir8)"
+ship,00676f60,ShipLocomotionClass::While_Moving,5720,twin (sibling),exact,3,"Drive's twin forms at the sibling's same places, flagged (owner ruling); two constants bound by --learn"
+wdtsel,0072d560,"Selection::Selection (judgment cleared, no new bytes)",1072,twin,exact,3,"ra2-decomp 08cfecb uses Load_Selection_Text at the two sites; four of its other forms adopted, all exact; 1,072 B of judgment cleared"
