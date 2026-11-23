@@ -511,7 +511,7 @@ void ParticleSystemClass::Smoke_AI(void)
 				ncoord.Y = y + yrand;
 				ncoord.Z = z;
 				ncoord.X = x + xrand;
-				ParticleClass *npart = Spawn_Particle(next, ncoord); // RA2: through the unit's Spawn_Particle, as Spark_AI and Railgun_AI go through Spawn_Held_Particle
+				ParticleClass * npart = Spawn_Particle(next, ncoord); // RA2: through the unit's Spawn_Particle, as Spark_AI and Railgun_AI go through Spawn_Held_Particle
 				if (npart != NULL) {
 					npart->Speed = spart->Speed;
 					npart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
@@ -521,7 +521,7 @@ void ParticleSystemClass::Smoke_AI(void)
 				pcoord.X = x - xrand;
 				pcoord.Y = y - yrand;
 				pcoord.Z = z;
-				ParticleClass *ppart = Spawn_Particle(next, pcoord);
+				ParticleClass * ppart = Spawn_Particle(next, pcoord);
 				if (ppart != NULL) {
 					ppart->Speed = spart->Speed;
 					ppart->Translucency = spart->Translucency + (Scen->RandomNumber() % 6 != 0 ? 25 : 0);
@@ -534,14 +534,14 @@ void ParticleSystemClass::Smoke_AI(void)
 	}
 
 	if (!IsMarkedForDeletion && IsActive && (Frame % (int)SpawnFrames) == 0) {
-		FootClass *foot = Source != NULL && (Source->AbstractFlags & 4) ? (FootClass *)Source : NULL;
+		FootClass * foot = Source != NULL && (Source->AbstractFlags & 4) ? (FootClass *)Source : NULL;
 		if (foot == NULL || foot->CurrentTube < 0) {
 			int xrand = Scen->RandomNumber();
 			int yrand = Scen->RandomNumber();
 			int range = Class->SpawnRadius + 1;
 			Coord scoord = Get_Coord() + Coord(xrand % range, yrand % range, 10);
 
-			ParticleClass *npart = Spawn_Held_Particle(scoord, SpawnCoord);
+			ParticleClass * npart = Spawn_Held_Particle(scoord, SpawnCoord);
 			if (npart != NULL) {
 				if (SpawnFrames > Class->SpawnTranslucencyCutoff) {
 					npart->Translucency += 25;
