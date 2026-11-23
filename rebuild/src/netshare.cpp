@@ -2723,13 +2723,13 @@ void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, 
 			Call_Back();
 			length = sizeof(response);
 			if (Ipx.Get_Global_Message(
-				&response, &length,
-				&sender_address, &product_id)) {
+					&response, &length,
+					&sender_address, &product_id)) {
 				if (response.Command == NET_PREVIEW_ACK) {
 					for (int j = 1;
 						j < Session.Players.Count(); j++) {
 						if (sender_address.Is_Same_Node(
-							Session.Players[j]->Address)) { // RA2: the node addresses are compared, not the whole address
+								Session.Players[j]->Address)) { // RA2: the node addresses are compared, not the whole address
 							if (!responses[j]) {
 								responses[j] = true;
 								num_responses++;
@@ -2754,7 +2754,7 @@ void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, 
 			lzopipe.Put_To(&bpipe);
 			int comp_size = lzopipe.Put(image, size);
 			comp_size += lzopipe.End();
-			delete [] image; // RA2: the paletted preview is released
+			delete[] image; // RA2: the paletted preview is released
 
 			DebugString(
 				"Compressed preview image is %d bytes\n",
@@ -2767,7 +2767,7 @@ void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, 
 			file.Write(&size, sizeof(size));
 			file.Write(buffer, comp_size);
 			file.Close();
-			delete [] buffer;
+			delete[] buffer;
 
 			DebugString(
 				"Calling Send_Remote_File to send the preview\n");
