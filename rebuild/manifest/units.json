@@ -123405,7 +123405,7 @@
     "entry": "00533c70",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E50",
+    "symbol": "_$E148",
     "main_symbol": "_$E50",
     "main_source": "src/recovered/laser.cpp"
    },
@@ -123421,7 +123421,7 @@
     "entry": "00534340",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E148",
+    "symbol": "_$E150",
     "main_symbol": "?unknown_empty_00534340@@YAXXZ",
     "main_source": "src/recovered/laser.cpp"
    },
@@ -123523,7 +123523,6 @@
    }
   ],
   "references": {
-   "_?$S145@?1??Draw_House_Color@LaserDrawClass@@QAEXXZ@4EA": "00a6e5f8",
    "_?_house_offsets@?1??Draw_House_Color@LaserDrawClass@@QAEXXZ@4PAVPoint2D@@A": "00a6e618",
    "_BRIDGE_LEPTON_HEIGHT": "00a6e6c0",
    "_CELL_DIAG_SLOPE_ANGLE": "00a6e610",
@@ -123551,7 +123550,10 @@
    "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHABQAVLaserDrawClass@@@Z": "005344d0",
    "?ID@?$VectorClass@PAVLaserDrawClass@@@@UAEHPBQAVLaserDrawClass@@@Z": "00534510",
    "_$S143": "00a6e538",
-   "_?$S147@?1??Draw_House_Color@LaserDrawClass@@QAEXXZ@4EA": "00a6e5f8"
+   "_$E150": "00534340",
+   "_?$S149@?1??Draw_House_Color@LaserDrawClass@@QAEXXZ@4EA": "00a6e5f8",
+   "_?$S147@?7??Draw_It@LaserDrawClass@@QAEXXZ@4EA": "00a6e539",
+   "_?_glow_offsets@?7??Draw_It@LaserDrawClass@@QAEXXZ@4PAVPoint2D@@A": "00a6e558"
   },
   "partial_ok": true
  },
