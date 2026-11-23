@@ -2721,10 +2721,10 @@ int CellClass::Reduce_Tiberium(int levels)
 			OverlayData -= levels;
 			reducer = levels;
 		} else {
-			reducer = OverlayData;
+			reducer = OverlayData; // RA2: the cell gives up what it had
 			Overlay = OVERLAY_NONE;
 			OverlayData = 0;
-			Recalc_Attributes();
+			Recalc_Attributes(); // RA2: no passability comparison and no zone update afterwards
 			Map.Flag_Background_Update(CellID);
 			tiberium->Clear_Spread_State(CellID);
 			for (int facing = FACING_FIRST; facing < FACING_COUNT; facing++) {
