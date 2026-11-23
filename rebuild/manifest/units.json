@@ -106673,7 +106673,7 @@
   "status": "catalogued",
   "range": [
    "004fb6e0",
-   "004fef20"
+   "004fef50"
   ],
   "mischa85": "tibsun: functions compiled from src/hover.cpp, without gaps; matched except ?Process@HoverLocomotionClass@@UAGEXZ and ?While_Moving@HoverLocomotionClass@@AAE?AW4MoveType@@_N@Z and ?Start_Of_Move@HoverLocomotionClass@@AAEXH@Z; four placed by the gap; ?Mark_All_Occupation_Bits@HoverLocomotionClass@@UAGXH@Z not placed; ?Is_Moving_Here@HoverLocomotionClass@@UAGEUCoordStruct@@@Z not placed",
   "main_options": [
@@ -107077,6 +107077,14 @@
     "symbol": "??_GLocomotionClass@@UAEPAXI@Z",
     "main_symbol": "??_GLocomotionClass@@UAEPAXI@Z",
     "main_source": "src/recovered/hover.cpp"
+   },
+   {
+    "entry": "004fef20",
+    "body": 35,
+    "padding": 13,
+    "symbol": "??8?$TPoint2D@F@@QBE_NABV0@@Z",
+    "main_symbol": "?Equal_004fef20@Cell@@QBEHABV1@@Z",
+    "main_source": "src/recovered/classes/Cell/Equal.cpp"
    }
   ],
   "references": {
@@ -124890,7 +124898,7 @@
   "status": "catalogued",
   "range": [
    "004123e0",
-   "00413770"
+   "00413800"
   ],
   "mischa85": "source: functions compiled from src/atracker.cpp, without gaps; matched except ?Append_Radius_Bins@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z; one placed by the gap",
   "main_options": [
@@ -125142,6 +125150,22 @@
     "symbol": "?Update@AircraftTrackerClass@@QAEXPAVTechnoClass@@VCell@@1@Z",
     "main_symbol": "?Update_00413600@AircraftTrackerClass@@QAEXPAVTechnoClass@@VCell@@1@Z",
     "main_source": "src/recovered/classes/AircraftTrackerClass/Update.cpp"
+   },
+   {
+    "entry": "00413770",
+    "body": 54,
+    "padding": 10,
+    "symbol": "?As_Cell@Coord@@QBE?AVCell@@XZ",
+    "main_symbol": "?As_Cell_00413770@Div256PairSource_00413770@@QBEPAUSignedWordPair@@PAU2@@Z",
+    "main_source": "src/recovered/awaiting_join/member_views/CopyDiv256PairAsSignedWords_00413770.cpp"
+   },
+   {
+    "entry": "004137b0",
+    "body": 80,
+    "padding": 0,
+    "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+    "main_symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+    "main_source": "src/recovered/ahandle2.cpp"
    }
   ],
   "references": {
@@ -126548,7 +126572,7 @@
   ],
   "status": "catalogued",
   "range": [
-   "00480b20",
+   "00480b00",
    "00480c30"
   ],
   "mischa85": "No source/module-map row; assigned class c. Bounds from main frozen combuf2 module map, cross-checked against frozen catalog.",
@@ -126562,6 +126586,16 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "00480b00",
+    "body": 23,
+    "padding": 0,
+    "symbol": "_$E2",
+    "main_symbol": "?get@Leaf_480b00@@QAEXXZ",
+    "main_source": "src/recovered/unidentified/seed_views/00480b00.cpp",
+    "gap_padding": 9,
+    "gap_population": "population-106"
+   },
    {
     "entry": "00480b20",
     "body": 27,
@@ -126587,7 +126621,9 @@
     "main_source": "src/recovered/combuf2.cpp"
    }
   ],
-  "references": {}
+  "references": {
+   "_RECT_NONE": "00850d00"
+  }
  },
  "voxel": {
   "core": [
@@ -170940,5 +170976,70 @@
    "_RAD_90": "00839b40"
   },
   "note": "new unit (lane O52, the underscore-file ruling of lane R23): the global object DynamicVectorClass<WeaponTypeClass *> Weapons; positive source TibSun's code/_weapon.cpp and ra2-decomp's src/_weapon.cpp (geometry.h's twelve header statics, the object's initializer and atexit destructor, then the vector's template copies, in this order), linked between _warhead and abstract in the alphabetical run of underscore objects; mischa85 leaves the span unassigned (unk_0040F3C0). Evidence that 0x40F720-0x40FCD0 is its own object: (1) the image's .CRT$XCU table holds a second complete run of geometry.h's twelve header-static initializers (entries 185-196, 0x40F720-0x40F8D0) after _warhead's run (172-184), then this object's own initializer (197, 0x40F8F0), then abstract's run (198, 0x40FCD0): one object cannot initialise the same header statics twice; (2) data: its twelve statics and Weapons lie in their own contiguous .bss block 0x839B40-0x839BBF (Weapons 0x839B90), after _warhead's (statics from 0x839AD0, Warheads 0x839B00) and before abstract's WinVersion (0x839BC0); its vector vtable 0x79AD5C follows _warhead's 0x79AD0C in .rdata; (3) padding: the span starts 16-aligned right after _warhead's last row and ends at abstract's first initializer; (4) mischa85's unit map leaves it unassigned (unk_0040F3C0, absence) and main's module map assigns these rows to no module (main files them under header_statics/after_warhead and classes/WeaponTypeClass); (5) TibSun code/_weapon.cpp and ra2-decomp src/_weapon.cpp are this file, alphabetically between _warhead and abstract"
+ },
+ "mssfx": {
+  "core": [
+   "005b69b0",
+   "005b6a00"
+  ],
+  "symbol_overrides": {},
+  "source": "rebuild/src/mssfx.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr"
+  ],
+  "status": "catalogued",
+  "range": [
+   "005b69b0",
+   "005b6a00"
+  ],
+  "mischa85": "none: mischa85's map leaves 0x5B69B0-0x5B6A00 to no module (unk_005B6210 gap); the unit between msgloop and mstimer by the image (it exactly fills the gap: msgloop ends 0x5B69B0, mstimer starts 0x5B6A00), the archive's mssfx.cpp and ra2-decomp's mssfx unit (YR 0x5D5820/0x5D5850/0x5D5860: constructor, destructor, Play, the same three members); link order alphabetical (msgloop, mssfx, mstimer)",
+  "main_options": [
+   [
+    "/O1",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ],
+   [
+    "/O2",
+    "/Ob2",
+    "/G5",
+    "/Gy"
+   ]
+  ],
+  "rows": [
+   {
+    "entry": "005b69b0",
+    "body": 43,
+    "padding": 5,
+    "symbol": "??0MSSfx@@QAE@PBD0@Z",
+    "main_symbol": "?MSSfx_Constructor_005b69b0@Owner_005b69b0@seed_005b69b0@@QAEPAIIH@Z",
+    "main_source": "src/recovered/mssfx/MSSfx_Constructor.cpp"
+   },
+   {
+    "entry": "005b69e0",
+    "body": 14,
+    "padding": 0,
+    "symbol": "??1MSSfx@@QAE@XZ",
+    "main_symbol": "?MSSfx_Destructor_005b69e0@seed_005b69e0@@YIXPAH@Z",
+    "main_source": "src/recovered/mssfx/MSSfx_Destructor.cpp",
+    "gap_padding": 2,
+    "gap_population": "population-106"
+   },
+   {
+    "entry": "005b69f0",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Play@MSSfx@@QAEXH@Z",
+    "main_symbol": "?MSSfx_Play_005b69f0@seed_005b69f0@@YGXH@Z",
+    "main_source": "src/recovered/mssfx/MSSfx_Play.cpp"
+   }
+  ],
+  "references": {},
+  "note": "new unit (owner ruling, lane C1D, codex1 r2761): MSSfx constructor, destructor and Play; positive sources TibSun code/mssfx.cpp and ra2-decomp src/mssfx.cpp (the same three members in one file, YR 0x5D5820-0x5D5860); the span 0x5B69B0-0x5B6A00 exactly fills the gap between msgloop's last row and mstimer's first, with no interleaving; link order alphabetical (msgloop, mssfx, mstimer); mischa85 leaves it unassigned (unk_005B6210, absence); main files the rows under src/recovered/mssfx with no rebuild unit. The destructor's padding (2 nops) is a correction of main's zero-padding frozen bound (kind v), from the aligned split of main's own pass"
  }
 }
