@@ -64,6 +64,20 @@ class JudgmentKindTests(unittest.TestCase):
         self.assertEqual(C.judgment_text('[iii] inliner: return;'), 'inliner: return;')
         self.assertEqual(C.judgment_text(' plain '), 'plain')
 
+    def test_joined_kind_is_read_and_not_soft(self):
+        self.assertEqual(C.judgment_kind('[joined] TibSun statements + twin term'), 'joined')
+        kinds, unclassified = C.classify_judgments([{'entry': '00401000', 'judgment': '[joined] x'}], [], {'00401000'})
+        self.assertEqual((kinds, unclassified), ({'00401000': ('joined', False)}, []))
+
+    def test_tree_header_judgments_hold_no_held_items(self):
+        # A held structure item is not in the tree, so the rows it would flip rest on no judgment: it belongs in
+        # variation_candidates.csv, not header_judgments.csv (owner, 2026-11-23: OwnerDraw::WinData, codex1 r2703).
+        import csv
+        path = Path(__file__).resolve().parents[1] / 'manifest' / 'header_judgments.csv'
+        for r in csv.DictReader(path.open(encoding='utf-8')):
+            self.assertNotRegex(C.judgment_text(r['judgment']), r'^(structure item, )?held\b', r['member'])
+            self.assertIsNotNone(C.judgment_kind(r['judgment']), r['member'])
+
     def test_classification(self):
         kinds, unclassified = C.classify_judgments(self.PROV, self.HEADER, self.KNOWN)
         self.assertEqual(kinds, {'00401000': ('iv-a', False), '00402000': ('iv-b', True),

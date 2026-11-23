@@ -14,7 +14,7 @@ JUDGMENT  --judgment=ENTRY:NOTE flags a judgment call (AGENTS.md Decision policy
           looked-up value kept in a form chosen for the match), with its evidence (a twin's text or main's
           accepted form); --judgment=ENTRY: clears it. A row's flag is kept when the unit is rewritten.
           The census counts the flagged rows and their bytes. NOTE starts with its kind in brackets
-          ("[iv-a] twin statement ..."; kinds i, ii, iii, iv-a, iv-b, v, vi, vii as listed in rebuild_census.py,
+          ("[iv-a] twin statement ..."; kinds i, ii, iii, iv-a, iv-b, v, vi, joined, vii as listed in rebuild_census.py,
           lane O63); an untagged note counts as vii (soft) and is listed as unclassified."""
 import csv, json, sys
 import rebuild as R
