@@ -7611,6 +7611,51 @@
       "source_order": 7537728,
       "source_quality_family": "rebuild",
       "bound_population": "population-09"
+    },
+    {
+      "entry": 7537856,
+      "method": "7304c0",
+      "body_bytes": 74,
+      "body_sha256": "3b1548180ac4df81d8cc5eb00131451d631be21e28bb3088a0196b59c46352d9",
+      "padding_bytes": 6,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "99d04de622de04d0a6c2cd6144f840b1d7aed89826b7b8a5735109074d2d0736",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "??0?$VectorClass@PAVMSSfxEntry@@@@QAE@HPBQAVMSSfxEntry@@@Z",
+      "symbol_prefix": "??0?$VectorClass@PAVMSSfxEntry@@@@QAE@HPBQAVMSSfxEntry@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 26,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAVMSSfxEntry@@@@6B@",
+          "target": 8023880,
+          "addend": 0,
+          "resolved": 8023880
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 334621
+        }
+      ],
+      "source_sha256": "e325f6852692f19e8116b0dd30d6d53360a097ea7cc9981beee8f6f7151e20f1",
+      "source": "rebuild/src/wdtsel.cpp",
+      "population": "rebuild-wdtsel",
+      "source_order": 7537856,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-16"
     }
   ]
 }
