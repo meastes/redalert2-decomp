@@ -312,7 +312,7 @@
       },
       {
         "path": "rebuild/include/audfile.h",
-        "sha256": "e5c096ad99a01e58bfaf9cf277f5dd76ea20252db2aeb66abe90250519e5cfae"
+        "sha256": "07e282189cb4edd52bf153346acf776014476fdb6917f25b22e0faa7088a1ead"
       },
       {
         "path": "rebuild/include/audio.h",
@@ -3819,7 +3819,8 @@
     "population-3714",
     "population-2393",
     "population-3420",
-    "rebuild-mssfx"
+    "rebuild-mssfx",
+    "population-274"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -4045,7 +4046,7 @@
     ["rebuild-modemgst", 33],
     ["rebuild-modemhst", 50],
     ["rebuild-modemreg", 4],
-    ["rebuild-mono", 21],
+    ["rebuild-mono", 44],
     ["rebuild-motlib", 6],
     ["rebuild-mouse", 34],
     ["rebuild-movie", 26],
@@ -4480,6 +4481,7 @@
     "population-2718": "3675c10c179935e6b22ea745b737ec8a5c3ef311f2f0351b69d745b216f8d6aa",
     "population-2727": "93a8515fbc08cfe0a21594fa4059b3e9321119e5acdcae3f72eadeee392591c2",
     "population-2737": "8d533ecc1101920fe4e37ef4fc78c8940099b32a5f8c1854e980495477ac44c8",
+    "population-274": "63f4927fc50f5c4bc3ba884e6a7bf931ccde59713efe01ed38a7f4d6e4cef859",
     "population-2754": "ad9d580574d722fd1a51a7af86e27cffe1d1112f36d5b4f859198e4ea3dd3ca7",
     "population-2755": "61d3710e3e890372924dd0169e024ad1cfa5b81e8a04ea13426fc548b4156061",
     "population-2774": "261176a6d40eb5679bf96a6ca1555f0be777d063ae440cc2d58f3a368106e72f",
@@ -5175,7 +5177,7 @@
     "rebuild-modemgst": "a1305af38a5f440ef0a807f680f12735abb26d02e35a551dfb587aaa2a4add77",
     "rebuild-modemhst": "bdfed0c76b827cd051b07d2e679a5cddd3b8a9570a07937f79f444b9a1d4f800",
     "rebuild-modemreg": "3b3fab90e01761f79fcb70c1d454462cd09fec75f8a3998ad07a537e43114df8",
-    "rebuild-mono": "badf98ae06df41db3af148fee28d38cccbd63630523ae675571a595a15cae5bb",
+    "rebuild-mono": "85333b4958af0b8465ea909a7e24b1e0c2d0f5bcfe6f5465714e3bcac861faa3",
     "rebuild-motlib": "27eba88969c647607290eb70612554ef91a8b3c894c2789661906a932e352dc2",
     "rebuild-mouse": "82d18b56b72a1cacb4c53d73afb59713a3259e07f505084897bbc47ddb04ad20",
     "rebuild-movie": "682b187c9377c734a91405a584a8986d2dcb9ff79d7594e0032e60a5d0985c45",
