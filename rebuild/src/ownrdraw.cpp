@@ -6307,10 +6307,6 @@ LRESULT __stdcall Default_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 ConvertClass * __cdecl Get_Sidebar_Art_Drawer(void); // RA2: 0x6F45F0, the side's button palette (ra2-decomp's GetSideButtonConvert)
 ConvertClass * __cdecl Get_Main_Button_Drawer(void); // RA2: 0x6F2250
 ConvertClass * __cdecl Get_Button_Anim_Drawer(void); // RA2: 0x6F34C0
-extern void * ArtMainButton; // RA2: 0xAC10C0, the main menu button shapes (txtlabel2.cpp)
-extern RGBClass TealColor; // RA2: 0xAC1008, the caption of a disabled button on the Allied side (txtlabel2.cpp)
-extern RGBClass DarkRedColor2; // RA2: 0xAC1100, the same on the Soviet side
-extern RGBClass DarkRedColor1; // RA2: 0xAC109C, the same outside a game
 
 namespace OwnerDraw { // RA2: as above
 
