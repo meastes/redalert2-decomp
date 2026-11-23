@@ -5930,9 +5930,9 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		if (specific_proc == Owner_Button_Proc || specific_proc == List_Proc) { // RA2: as above
 			SetFocus((HWND)wparam);
 		}
-        if (data && !data->ImeState) { IME_Cancel_Composition(); data->ImeState = 1; } // RA2: as above
+		if (data && !data->ImeState) { IME_Cancel_Composition(); data->ImeState = 1; } // RA2: as above
 	} else if (message == WM_KILLFOCUS) { // RA2: as above
-        data->ImeState = 0; // RA2: as above
+		data->ImeState = 0; // RA2: as above
 	} else if (message == WM_SHOWWINDOW) { // RA2: as above
 		if (wparam == 0 && data) { // RA2: as above
 			(*(int *)((char *)data + 0x1FC)) = 0; // RA2: as above
@@ -6898,7 +6898,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window,UINT message,WPARAM wparam,LPARA
         Rect text(display.left,display.top,display.right-display.left+1,display.bottom-display.top+1); // RA2: as above
 		LONG text_style = GetWindowLongA(window, GWL_STYLE); // RA2: as above
         Draw_Edit_Text(AlternateSurface,text,Edit_Buffer,caret, // RA2: as above
-            data->Font,Text_Color,&data->EditScroll,data->ImeState,((unsigned int)text_style>>5)&1,0,0); // RA2: as above
+			data->Font, Text_Color, &data->EditScroll, data->ImeState, ((unsigned int)text_style >> 5) & 1, 0, 0); // RA2: as above
         ValidateRect(window,0); // RA2: as above
     }
 	if (message == WM_CONTEXTMENU) return 1; // RA2: as above
@@ -10044,7 +10044,7 @@ WinData::WinData() // RA2: as above
     SkipTests = 0xb; // RA2: as above
     Font = BitFont::Instance; // RA2: as above
     WideText = new WideWstring; // RA2: as above
-    Caret = 0; // RA2: as above
+	Caret = 0; // RA2: as above
     Reserved_5C = 0; // RA2: as above
     TypingSound = -1; // RA2: as above
 }
