@@ -7587,6 +7587,8 @@ map,0055ea50,?Spring_Low_Bridge_Destroyed_EW@MapClass@@AAEXVCell@@@Z,287,a,misch
 map,0055eb70,?Get_Low_Bridge2_EW_Neighbor_Mask@MapClass@@CIHABVCell@@@Z,290,a,mischa85,yes,,,
 map,0055eca0,?Get_Low_Bridge2_NS_Neighbor_Mask@MapClass@@CIHABVCell@@@Z,266,a,mischa85,yes,,,
 map,0055edb0,?Damage_Low_Bridge2@MapClass@@QAE_NABVCell@@@Z,618,a,mischa85,yes,,,
+map,0055f020,?Damage_Low_Bridge2_EW@MapClass@@AAE_NABVCell@@@Z,1308,b,TibSun and ra2-decomp signed offsets in bridge lookups and damage calls,miss,6,"codex1 r2707: exact 0/1308 from 5 (image-derived bound)","the neighbour cells as cell + Cell(-1, 0) / cell + Cell(0, -1): TibSun's and ra2-decomp's spelling at other bridge sites (map.cpp:3069 ff.), not at this function's twin (which writes cell - Cell(0, 1)); flagged as reference text at another site"
+map,0055f540,?Damage_Low_Bridge2_NS@MapClass@@AAE_NABVCell@@@Z,1308,b,TibSun and ra2-decomp signed offsets in bridge lookups and damage calls,miss,6,"codex1 r2707: exact 0/1308 from 5 (image-derived bound)","the neighbour cells as cell + Cell(-1, 0) / cell + Cell(0, -1): TibSun's and ra2-decomp's spelling at other bridge sites (map.cpp:3069 ff.), not at this function's twin (which writes cell - Cell(0, 1)); flagged as reference text at another site"
 map,0055fa60,?Spring_Low_Bridge2_Destroyed_NS@MapClass@@AAEXVCell@@@Z,295,a,mischa85,yes,,,
 map,0055fb90,?Spring_Low_Bridge2_Destroyed_EW@MapClass@@AAEXVCell@@@Z,295,a,mischa85,yes,,,
 map,0055fcc0,?Damage_Low_Bridge_Piece_EW@MapClass@@AAEXABVCell@@@Z,1325,a,mischa85,yes,,,
