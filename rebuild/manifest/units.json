@@ -101989,7 +101989,9 @@
    "?Release@ShipLocomotionClass@@W3AGKXZ": "0067ac00",
    "?AddRef@ShipLocomotionClass@@UAGKXZ": "0067ab40",
    "?Release@ShipLocomotionClass@@UAGKXZ": "0067ab50",
-   "?Fetch_Object_Size@ShipLocomotionClass@@UBEHXZ": "0067ab80"
+   "?Fetch_Object_Size@ShipLocomotionClass@@UBEHXZ": "0067ab80",
+   "__ship_sinking": "007a96c0",
+   "__ship_sinking_scale": "007a96c8"
   },
   "partial_ok": true
  },
