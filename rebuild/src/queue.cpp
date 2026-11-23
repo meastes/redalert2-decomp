@@ -3108,7 +3108,7 @@ int Extract_Compressed_Events(void * buf, int bufsize)
 						}
 
 						if (numunits) {
-							xTargetClass *list = &MegamissionUnitLists[index][units]; // RA2: as above
+							xTargetClass * list = &MegamissionUnitLists[index][units]; // RA2: as above
 							do {
 								if ( !DoList.Add( eventdata ) ) {
 									return(-1);
@@ -3144,7 +3144,7 @@ int Extract_Compressed_Events(void * buf, int bufsize)
 							DebugString("Frame %d:Empty megamission decoded from slot %d. Player %d\n", Frame, eventdata.Data.MegaMission.Slot, house); // RA2: as above
 						}
 						if (numunits) { // RA2: as above
-							xTargetClass const *src = &MegamissionUnitLists[index][units]; // RA2: as above
+							xTargetClass const * src = &MegamissionUnitLists[index][units]; // RA2: as above
 							do { // RA2: as above
 								if ( !DoList.Add( eventdata ) ) { // RA2: as above
 									return(-1); // RA2: as above
@@ -3190,7 +3190,7 @@ int Extract_Compressed_Events(void * buf, int bufsize)
 
 			if (leftover) {
 				event = (EventClass *)(((char *)buf) + pos);
-				datasize = EventClass::EventLength[ event->Type ];
+				datasize = EventClass::EventLength[event->Type];
 				if (event->Type == EventClass::MEGAMISSION) {
 					datasize += sizeof(numunits);
 				}
