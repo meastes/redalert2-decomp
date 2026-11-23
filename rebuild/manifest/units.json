@@ -5681,7 +5681,7 @@
   "status": "catalogued",
   "range": [
    "004b8970",
-   "004b89c0"
+   "004b89d0"
   ],
   "mischa85": "tibsun: functions compiled from src/expand.cpp, matched, without gaps; ?Expansion_Dialog@@YI_NXZ not placed",
   "main_options": [
@@ -5700,6 +5700,14 @@
     "symbol": "?Expansion_Present@@YI_NXZ",
     "main_symbol": "?Expansion_Data_Available_004b8970@@YI_NXZ",
     "main_source": "src/recovered/expand/Expansion_Data_Available.cpp"
+   },
+   {
+    "entry": "004b89c0",
+    "body": 3,
+    "padding": 13,
+    "symbol": "?Expansion_Dialog@@YI_NXZ",
+    "main_symbol": "?unknown_true_004b89c0@@YI_NXZ",
+    "main_source": "src/recovered/expand/unknown_true.cpp"
    }
   ],
   "references": {},
@@ -14628,7 +14636,7 @@
   "status": "catalogued",
   "range": [
    "004983e0",
-   "00498750"
+   "00498760"
   ],
   "mischa85": "tibsun: functions compiled from src/diskswap.cpp, matched, without gaps; ?Request_Disk@DiskSwap@@UAE_NW4DiskID@@@Z not placed",
   "main_options": [
@@ -14670,6 +14678,14 @@
     "symbol": "?Swap@DiskSwap@@UAE_NW4DiskID@@@Z",
     "main_symbol": "?DiskSwap_Swap@@YG_NH@Z",
     "main_source": "src/recovered/diskswap/unknown_ask_insert_disk.cpp"
+   },
+   {
+    "entry": "00498750",
+    "body": 5,
+    "padding": 11,
+    "symbol": "?Request_Disk@DiskSwap@@UAE_NW4DiskID@@@Z",
+    "main_symbol": "?unknown_disk_available_00498750@@YG_NH@Z",
+    "main_source": "src/recovered/diskswap/unknown_disk_available.cpp"
    }
   ],
   "references": {
@@ -125606,6 +125622,15 @@
     "symbol": "?Update_All@IonBlastClass@@SIXXZ",
     "main_symbol": "?Update_All@IonBlastClass@@SAXXZ",
     "main_source": "src/recovered/ionblast.cpp"
+   },
+   {
+    "entry": "00521a90",
+    "body": 541,
+    "padding": 3,
+    "symbol": "?One_Time@IonBlastClass@@SIXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00521cb0",
