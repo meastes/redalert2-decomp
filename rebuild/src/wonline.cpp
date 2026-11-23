@@ -787,12 +787,12 @@ static inline bool Same_Player_Name(wchar_t const * first, wchar_t const * secon
 /// house, and color, into a single comma-separated string for transmission over WOL.
 /// </summary>
 /// <param name="out">Buffer that receives the encoded options string.</param>
-#ifdef RA2_NON_MATCHING // exact form, count-sensitive (windows and probe in units.json; the three screen widths and heights became six scalars in globals.h, ra2-decomp's form)
 void Encode_Game_Options(char * out)
 {
 	static char useroptions[512];
 
-	Wstring name = Session.Options.ScenarioDescription ? Wstring_FromWide(Session.Options.ScenarioDescription) : "";
+	wchar_t const * description = Session.Options.ScenarioDescription;
+	Wstring name = description ? Wstring_FromWide(description) : "";
 
 	int max_players = Session.ScenarioMaxPlayers;
 
@@ -840,7 +840,6 @@ void Encode_Game_Options(char * out)
 
 	strcat(out, useroptions);
 }
-#endif
 
 /// <summary>
 /// Combines the rules, AI, and art CRCs into a single hash used to verify that all players
