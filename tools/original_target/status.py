@@ -617,7 +617,7 @@ def main_only(main_catalog, rebuild_catalog):
     """(functions, body bytes) of main's accepted rows whose entry has no row in the rebuild catalog: matched in
     src-final (main), not yet in the rebuild (lane O50, 2026-11-22; the line stays until it reaches zero)."""
     have = {r['entry'] for r in rebuild_catalog['regions']}
-    rows = [r for r in main_catalog['regions'] if r['entry'] not in have]
+    rows = [r for r in main_catalog['regions'] if r.get('entry') is not None and r['entry'] not in have]
     return len(rows), sum(r['body_bytes'] for r in rows)
 
 
