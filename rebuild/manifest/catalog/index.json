@@ -1644,7 +1644,7 @@
       },
       {
         "path": "rebuild/include/ownrdraw.h",
-        "sha256": "a854f5a279b50c7709b72aca935557104bad284d93bb981f2e89a97eaeca4167"
+        "sha256": "44ddefbdc2d3be6de9113fff24d968eb3fa884d8b3efb5a15fe7d4281e53442e"
       },
       {
         "path": "rebuild/include/ownrpaint.h",
@@ -4075,7 +4075,7 @@
     ["rebuild-overlay", 34],
     ["rebuild-overtype", 36],
     ["rebuild-ovrlight", 35],
-    ["rebuild-ownrdraw", 232],
+    ["rebuild-ownrdraw", 233],
     ["rebuild-packet", 13],
     ["rebuild-palette", 75],
     ["rebuild-parasite", 50],
@@ -4097,7 +4097,7 @@
     ["rebuild-ptype", 32],
     ["rebuild-quarry", 3],
     ["rebuild-quat", 16],
-    ["rebuild-queue", 69],
+    ["rebuild-queue", 70],
     ["rebuild-radar", 103],
     ["rebuild-radbeam", 50],
     ["rebuild-radio", 34],
@@ -5203,7 +5203,7 @@
     "rebuild-overtype": "61d3d4e690d8005fc84e701f03c6aaf4d5d300ae1c2809ea9164219527cfe1a1",
     "rebuild-ovrlight": "e6e9b77b8f2acb37e5a70145f7ce6a054191c153989e95a3afdd9766e500c786",
     "rebuild-ownertalk": "bd7b249813a73aecfada59f646f97926c057c50cd228fb006cf37a3700d38670",
-    "rebuild-ownrdraw": "2355fd0b2aea608c0065f502cfeecc5b7bece4bcc33281a270b6ccd0fde292d1",
+    "rebuild-ownrdraw": "e97ade488521c45822af127152198d0a1ecbb54474ce66a8231c7a6b3f270356",
     "rebuild-packet": "f3317c513a29308a53943ff9df787b15971697e88b58a7fdae965f88dbcd591a",
     "rebuild-palette": "155441bacf172f7d3e9ed4bcd48319dedfb8e206846dbc90eaa70a8e1ba470e0",
     "rebuild-parasite": "6da50e01d54567202c4ba0a849b7808a6d60fc09ee9382736516d6443a488972",
@@ -5225,7 +5225,7 @@
     "rebuild-ptype": "8f18d7926776e7fe5ce91d2dd4ae3c846f320cc140c8796ef6b8e64c636b5f03",
     "rebuild-quarry": "44ebc8e30dca3c376254c09815ed517b453e6bba01aca524bcc1ed5f5cdf9d5c",
     "rebuild-quat": "73189df90d8fb6d11aef9597243543cc672a8bacfa9db84b4b733e8ee898fb02",
-    "rebuild-queue": "6c9bf5980a21706289345b43a20283586459a0deab2628877a339ec26d16f848",
+    "rebuild-queue": "6776692b680f8ac897d31214f3cc79da7ad19f37bc2e4a2ad4074fb5e7a2496e",
     "rebuild-radar": "9086ec45f3f0fe75fc837ff2a2f204fe448dbf4e00b3de330215db7e219ac303",
     "rebuild-radbeam": "33d7c8a5e250f5ab967c2e2799514eb6aac5674799a26077c7ffe969a180c72f",
     "rebuild-radio": "9398082c7a600d8ff1be3f1c84f91eea78aa6d9e6e75dc3a86cd06a737485239",

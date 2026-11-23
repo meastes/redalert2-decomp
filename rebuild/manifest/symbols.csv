@@ -2397,6 +2397,8 @@ symbol,address,evidence
 ?Logic@MapClass@@UAEXXZ,0x0054E300,slot +6c of ??_7RadarClass@@6B@ at 007a871c; main row ?unknown_slot27@MapClass@@UAEXXZ
 ?Look@ObjectClass@@UAEX_N0@Z,0x005D2C90,slot +11c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Look@ObjectClass@@UAEX_N0@Z
 ?Look@TechnoClass@@UAEX_N0@Z,0x006D5AA0,slot +11c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Look@TechnoClass@@UAEX_N0@Z
+?LowResHeight@@3HA,0x007ADD74,inferred: ownrdraw rows 005ff7e0 005ffb00 005ffb00 differ only at its sites
+?LowResWidth@@3HA,0x007ADD68,inferred: ownrdraw rows 005ff7e0 005ffb00 005ffb00 differ only at its sites
 ?MPlayer_Game_List_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x005BE6B0,inferred: netdlg2 rows 005bd070 005bd070 005bd070 differ only at its sites
 ?MPlayer_Host_Dialog_Proc@@YGJPAUHWND__@@IIJ@Z,0x005BEFE0,inferred: netdlg2 rows 005bd070 differ only at its sites
 ?Main_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x00542590,inferred: mainopt rows 00542460 differ only at its sites
