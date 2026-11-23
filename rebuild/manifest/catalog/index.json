@@ -891,6 +891,10 @@
         "sha256": "a5fc4df398082ca87dd73bcc25058cc732864c941d0d8bd44f77570625d1e8fe"
       },
       {
+        "path": "rebuild/include/facing_offset.h",
+        "sha256": "bee0d8f6f812e3ccda12f3225c8dae2fbac943cadf4b8b7dc17a457d3e67c190"
+      },
+      {
         "path": "rebuild/include/factory.h",
         "sha256": "297c1279c20598fb5b23a7baab63a680e8efad889108b6416ecbcd90357c786c"
       },
@@ -5102,7 +5106,7 @@
     "rebuild-grphmsct": "14b526bbce348886057653361821088e783fb6573855802ec1856941fc0ae6d4",
     "rebuild-gscreen": "b0f127a85fe1f48dbf1a7189b8e5147a4453dba85c04beebc72230f54f6048c8",
     "rebuild-hicolor": "763646bcf46df7666a8dcd0755cc16f51ed320341b1ee96c9470e9dfc6ef73a7",
-    "rebuild-house": "631c4581d1bc9c031c32f469a575f8409ba195034a7dc4d5581ab5b73fc05b8c",
+    "rebuild-house": "181553c1252fa1f570434e4a1c8bde165979efa0df607703682f4731296f9aff",
     "rebuild-houstype": "af12b20c782e16f3f5c25405b4e4f8b1a6e5596475cf81cde60735bf12ce7f96",
     "rebuild-hover": "05f05088e709a1eb3c3bea1ae7d866c625fd8f85dc0ad9f9b1855ebc4d4590d8",
     "rebuild-hsv": "f03de23da5fb422025a04ef5c59a3d30560eb5be31e0f14cd707189f5507e9b2",
