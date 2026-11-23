@@ -1599,246 +1599,246 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 	}
 
 	switch (message) {
-	case WM_NCHITTEST: { // RA2: the tool tip of the control under the cursor
-		HWND tip = GetDlgItem(window, 0x695);
-		if (tip == NULL) {
-			break;
-		}
-		POINT pt;
-		pt.x = LOWORD(lparam);
-		pt.y = HIWORD(lparam);
-		RECT rect;
-		GetWindowRect(window, &rect);
-		pt.x -= rect.left;
-		pt.y -= rect.top;
-		wchar_t const * text = L"";
-		HWND child = ChildWindowFromPointEx(window, pt, CWP_SKIPINVISIBLE);
-		if (child) {
-			char const * label = OwnerDraw::Control_Tooltip_Label((unsigned int)window, child);
-			if (label) {
-				text = StringTable::LoadString(label, NULL, "D:\\Ra2\\netdlg2.cpp", 2704);
-			}
-		}
-		SendMessage(tip, 0x4b2, 0, (LPARAM)text);
-		break;
-	}
-
-	case WM_DRAWITEM:
-		Dialog_On_WM_DRAWITEM(lparam);
-		return(1);
-
-	case WM_PAINT:
-		Dialog_On_WM_PAINT(window);
-		if (MultiplayerMapPreview) {
-			MultiplayerMapPreview->Blit_Preview(window);
-		}
-		if (Progress.Has_Dialog()) {
-			Progress.Display_Progress();
-		}
-		Slide_Pending_Dialog(window);
-		ValidateRect(window, NULL);
-		break;
-
-	case WM_DESTROY:
-		if (Progress.Has_Dialog()) {
-			Progress.Clear_Dialog();
-		}
-		break;
-
-	case WM_COMMAND:
-		switch (LOWORD(wparam)) {
-		case IDCANCEL:
-			if (Net2OptionsLocked) {
+		case WM_NCHITTEST: { // RA2: the tool tip of the control under the cursor
+			HWND tip = GetDlgItem(window, 0x695);
+			if (tip == NULL) {
 				break;
+				}
+			POINT pt;
+			pt.x = LOWORD(lparam);
+			pt.y = HIWORD(lparam);
+			RECT rect;
+			GetWindowRect(window, &rect);
+			pt.x -= rect.left;
+			pt.y -= rect.top;
+			wchar_t const * text = L"";
+			HWND child = ChildWindowFromPointEx(window, pt, CWP_SKIPINVISIBLE);
+			if (child) {
+				char const * label = OwnerDraw::Control_Tooltip_Label((unsigned int)window, child);
+				if (label) {
+					text = StringTable::LoadString(label, NULL, "D:\\Ra2\\netdlg2.cpp", 2704);
+					}
+				}
+			SendMessage(tip, 0x4b2, 0, (LPARAM)text);
+			break;
 			}
+
+		case WM_DRAWITEM:
+			Dialog_On_WM_DRAWITEM(lparam);
+			return(1);
+
+		case WM_PAINT:
+			Dialog_On_WM_PAINT(window);
 			if (MultiplayerMapPreview) {
-				delete MultiplayerMapPreview;
-				MultiplayerMapPreview = NULL;
+				MultiplayerMapPreview->Blit_Preview(window);
 			}
-			Save_Lobby_Options(window, &Session.LAN);
-			_netresponse = IDCANCEL;
+			if (Progress.Has_Dialog()) {
+				Progress.Display_Progress();
+			}
+			Slide_Pending_Dialog(window);
+			ValidateRect(window, NULL);
 			break;
 
-		case 0x411: case 0x412: case 0x413: case 0x414: case 0x415: case 0x416: case 0x417: case 0x418:
-			if (HIWORD(wparam) != 1) {
-				break;
-			}
-			if (Net2OptionsLocked) {
-				break;
-			}
-			if (Is_Host()) {
-				int node = Combo_Selected_Data(window, LOWORD(wparam), -1);
-				Change_Slot_Type(window, LOWORD(wparam), node, 2);
+		case WM_DESTROY:
+			if (Progress.Has_Dialog()) {
+				Progress.Clear_Dialog();
 			}
 			break;
 
-		case 0x540:
-			Limit_Name_Text((HWND)lparam);
-			if (HIWORD(wparam) == EN_MAXTEXT) {
-				Send_Chat_Message(window, ColorMe, ColorUser);
+		case WM_COMMAND:
+			switch (LOWORD(wparam)) {
+				case IDCANCEL:
+					if (Net2OptionsLocked) {
+						break;
+					}
+					if (MultiplayerMapPreview) {
+						delete MultiplayerMapPreview;
+						MultiplayerMapPreview = NULL;
+					}
+					Save_Lobby_Options(window, &Session.LAN);
+					_netresponse = IDCANCEL;
+					break;
+
+				case 0x411: case 0x412: case 0x413: case 0x414: case 0x415: case 0x416: case 0x417: case 0x418:
+					if (HIWORD(wparam) != 1) {
+						break;
+					}
+					if (Net2OptionsLocked) {
+						break;
+					}
+					if (Is_Host()) {
+						int node = Combo_Selected_Data(window, LOWORD(wparam), -1);
+						Change_Slot_Type(window, LOWORD(wparam), node, 2);
+					}
+					break;
+
+				case 0x540:
+					Limit_Name_Text((HWND)lparam);
+					if (HIWORD(wparam) == EN_MAXTEXT) {
+						Send_Chat_Message(window, ColorMe, ColorUser);
+					}
+					break;
+
+				case 0x588:
+					EnableWindow(GetDlgItem(window, 0x588), FALSE);
+					Net2OptionsLocked = true;
+					Save_Lobby_Options(window, &Session.LAN);
+					_netresponse = 0x588;
+					break;
+
+				case 0x510: case 0x513: case 0x514:
+				case 0x51e: case 0x51f: case 0x520: case 0x521:
+				case 0x6a1:
+					if (HIWORD(wparam) == 1 && !Net2OptionsLocked) {
+						Set_Slot_Country(window, LOWORD(wparam));
+						Send_Lobby_Options(true, false);
+						Net2DisplayUsersFull(false);
+					}
+					break;
+
+				case 0x522: case 0x523: case 0x524: case 0x525: case 0x526: case 0x527: case 0x528:
+				case 0x6a2:
+					if (HIWORD(wparam) == 1 && !Net2OptionsLocked) {
+						Set_Slot_Color(window, LOWORD(wparam));
+						Send_Lobby_Options(true, false);
+						Net2DisplayUsersFull(false);
+					}
+					break;
+
+				case 0x5aa: { // RA2: choose another map
+					if (Net2OptionsLocked) {
+						break;
+					}
+					int scenario = Session.Options.ScenarioIndex;
+					bool was_skirmish = (Session.MPGameMode == NULL) || Session.MPGameMode->IsSkirmishAllowed();
+					bool was_observer = (Session.MPGameMode == NULL) || Session.MPGameMode->vt_entry_A0();
+					OwnerDraw::WS_Save_Dialog_Values(window);
+					ShowWindow(window, SW_HIDE);
+					IsRandomMap = false;
+					if (Scenario_Dialog(MainWindow) == 2) {
+						Session.Options.ScenarioIndex = scenario;
+						Set_Scenario_Info_From_Index(scenario);
+						Update_Network_Dialog_Preview(window);
+						IsRandomMap = true;
+						ShowWindow(window, SW_SHOW);
+						Load_Random_Map_Preview(window);
+						Send_Lobby_Options(true, false);
+						InvalidateRect(window, NULL, FALSE);
+						break;
+					}
+					if (!Set_Scenario_Info_From_Index(Session.Options.ScenarioIndex)) {
+						Session.Options.ScenarioIndex = scenario;
+					} else {
+						Change_Scenario_Slots(window, scenario, Session.Options.ScenarioIndex);
+					}
+					IsRandomMap = true;
+					ShowWindow(window, SW_SHOW);
+					Set_Skirmish_Dialog_Text(window);
+					Load_Random_Map_Preview(window);
+					bool is_skirmish = (Session.MPGameMode == NULL) || Session.MPGameMode->IsSkirmishAllowed();
+					bool is_observer = (Session.MPGameMode == NULL) || Session.MPGameMode->vt_entry_A0();
+					if (was_observer && !is_observer) {
+						Clear_Observer_Slots(window);
+					}
+					if (was_skirmish && !is_skirmish && Reset_AI_Slots(window)) {
+						Session.Options.AIPlayers = 0;
+						Send_Slot_Names();
+						Net2DisplayUsersFull(false);
+						Send_Lobby_Options(true, false);
+						break;
+					}
+					Net2DisplayUsersFull(true);
+					break;
+				}
+
+				default:
+					return(0);
 			}
 			break;
 
-		case 0x588:
-			EnableWindow(GetDlgItem(window, 0x588), FALSE);
-			Net2OptionsLocked = true;
-			Save_Lobby_Options(window, &Session.LAN);
-			_netresponse = 0x588;
-			break;
-
-		case 0x510: case 0x513: case 0x514:
-		case 0x51e: case 0x51f: case 0x520: case 0x521:
-		case 0x6a1:
-			if (HIWORD(wparam) == 1 && !Net2OptionsLocked) {
-				Set_Slot_Country(window, LOWORD(wparam));
-				Send_Lobby_Options(true, false);
-				Net2DisplayUsersFull(false);
+		case 0x497: {
+			VerNum.Init_Clipping();
+			srand(NonCriticalRandomNumber(1, 0x7fff));
+			Seed = rand();
+			Center_Window_Within_Window(window);
+			Fill_Side_Combos(window);
+			Init_Color_Entries();
+			Fill_Color_Combos(window);
+			Select_Player_Side(window, Session.LocalSlot);
+			Select_Player_Color(window, Session.LocalSlot);
+			Net2DisplayUsersFull(false);
+			Load_Lobby_Options(window, &Session.LAN);
+			if (Session.MPGameMode && !Session.MPGameMode->vt_entry_A0()) {
+				LobbyObserverSlot = -1;
+				ObserverMode = 0;
+				Update_Observer_Buttons(NULL);
+				Session.Slots[0]->Slot.SpectatorFlag = 0;
+				Session.Slots[0]->Set_Country(Session.MPGameMode->DefaultCountry());
+				Session.Slots[0]->Set_Color(-2);
+				Fill_Color_Combos(window);
 			}
-			break;
-
-		case 0x522: case 0x523: case 0x524: case 0x525: case 0x526: case 0x527: case 0x528:
-		case 0x6a2:
-			if (HIWORD(wparam) == 1 && !Net2OptionsLocked) {
-				Set_Slot_Color(window, LOWORD(wparam));
-				Send_Lobby_Options(true, false);
-				Net2DisplayUsersFull(false);
+			Update_Slot_Controls(window, 0, true);
+			Change_Scenario_Slots(window, -1, Session.Options.ScenarioIndex);
+			if (LobbyObserverSlot == 0 && Session.MPGameMode && Session.MPGameMode->vt_entry_A0()) {
+				Session.Slots[0]->Set_Country(-3);
+				Session.Slots[0]->Slot.SpectatorFlag = -1;
 			}
-			break;
-
-		case 0x5aa: { // RA2: choose another map
-			if (Net2OptionsLocked) {
-				break;
-			}
-			int scenario = Session.Options.ScenarioIndex;
-			bool was_skirmish = (Session.MPGameMode == NULL) || Session.MPGameMode->IsSkirmishAllowed();
-			bool was_observer = (Session.MPGameMode == NULL) || Session.MPGameMode->vt_entry_A0();
-			OwnerDraw::WS_Save_Dialog_Values(window);
-			ShowWindow(window, SW_HIDE);
-			IsRandomMap = false;
-			if (Scenario_Dialog(MainWindow) == 2) {
-				Session.Options.ScenarioIndex = scenario;
-				Set_Scenario_Info_From_Index(scenario);
-				Update_Network_Dialog_Preview(window);
-				IsRandomMap = true;
-				ShowWindow(window, SW_SHOW);
-				Load_Random_Map_Preview(window);
-				Send_Lobby_Options(true, false);
-				InvalidateRect(window, NULL, FALSE);
-				break;
-			}
-			if (!Set_Scenario_Info_From_Index(Session.Options.ScenarioIndex)) {
-				Session.Options.ScenarioIndex = scenario;
-			} else {
-				Change_Scenario_Slots(window, scenario, Session.Options.ScenarioIndex);
-			}
-			IsRandomMap = true;
-			ShowWindow(window, SW_SHOW);
+			Refresh_Slot_Images(window);
+			Set_Item_Text(window, Session.MPGameMode);
 			Set_Skirmish_Dialog_Text(window);
 			Load_Random_Map_Preview(window);
-			bool is_skirmish = (Session.MPGameMode == NULL) || Session.MPGameMode->IsSkirmishAllowed();
-			bool is_observer = (Session.MPGameMode == NULL) || Session.MPGameMode->vt_entry_A0();
-			if (was_observer && !is_observer) {
-				Clear_Observer_Slots(window);
+			Options_Dialog_Proc(window, 0x497, wparam, lparam);
+			Net2DisplayGameList();
+			break;
 			}
-			if (was_skirmish && !is_skirmish && Reset_AI_Slots(window)) {
-				Session.Options.AIPlayers = 0;
-				Send_Slot_Names();
-				Net2DisplayUsersFull(false);
-				Send_Lobby_Options(true, false);
+
+		case WM_HSCROLL:
+		case WM_VSCROLL:
+			if (Net2OptionsLocked) {
 				break;
 			}
-			Net2DisplayUsersFull(true);
+			Session.Options.GameSpeed = 6 - SendDlgItemMessage(window, 0x529, 0x400, 0, 0);
+			Session.Options.Credits = SendDlgItemMessage(window, 0x402, 0x400, 0, 0);
+			Session.Options.UnitCount = SendDlgItemMessage(window, 0x54f, 0x400, 0, 0);
 			break;
-		}
+
+		case 0x49b: { // RA2: the text of the edit control that was asked for
+			HWND item = GetDlgItem(window, wparam);
+			SendMessage(item, 0x4b3, 0x7f, lparam);
+			return(0);
+			}
 
 		default:
 			return(0);
-		}
-		break;
 
-	case 0x497: {
-		VerNum.Init_Clipping();
-		srand(NonCriticalRandomNumber(1, 0x7fff));
-		Seed = rand();
-		Center_Window_Within_Window(window);
-		Fill_Side_Combos(window);
-		Init_Color_Entries();
-		Fill_Color_Combos(window);
-		Select_Player_Side(window, Session.LocalSlot);
-		Select_Player_Color(window, Session.LocalSlot);
-		Net2DisplayUsersFull(false);
-		Load_Lobby_Options(window, &Session.LAN);
-		if (Session.MPGameMode && !Session.MPGameMode->vt_entry_A0()) {
-			LobbyObserverSlot = -1;
-			ObserverMode = 0;
-			Update_Observer_Buttons(NULL);
-			Session.Slots[0]->Slot.SpectatorFlag = 0;
-			Session.Slots[0]->Set_Country(Session.MPGameMode->DefaultCountry());
-			Session.Slots[0]->Set_Color(-2);
-			Fill_Color_Combos(window);
-		}
-		Update_Slot_Controls(window, 0, true);
-		Change_Scenario_Slots(window, -1, Session.Options.ScenarioIndex);
-		if (LobbyObserverSlot == 0 && Session.MPGameMode && Session.MPGameMode->vt_entry_A0()) {
-			Session.Slots[0]->Set_Country(-3);
-			Session.Slots[0]->Slot.SpectatorFlag = -1;
-		}
-		Refresh_Slot_Images(window);
-		Set_Item_Text(window, Session.MPGameMode);
-		Set_Skirmish_Dialog_Text(window);
-		Load_Random_Map_Preview(window);
-		Options_Dialog_Proc(window, 0x497, wparam, lparam);
-		Net2DisplayGameList();
-		break;
-	}
-
-	case WM_HSCROLL:
-	case WM_VSCROLL:
-		if (Net2OptionsLocked) {
+		case 0x4ec:
+			Dialog_On_OD_4EC(window);
 			break;
-		}
-		Session.Options.GameSpeed = 6 - SendDlgItemMessage(window, 0x529, 0x400, 0, 0);
-		Session.Options.Credits = SendDlgItemMessage(window, 0x402, 0x400, 0, 0);
-		Session.Options.UnitCount = SendDlgItemMessage(window, 0x54f, 0x400, 0, 0);
-		break;
 
-	case 0x49b: { // RA2: the text of the edit control that was asked for
-		HWND item = GetDlgItem(window, wparam);
-		SendMessage(item, 0x4b3, 0x7f, lparam);
-		return(0);
-	}
-
-	default:
-		return(0);
-
-	case 0x4ec:
-		Dialog_On_OD_4EC(window);
-		break;
-
-	case 0x4e9: { // RA2: the tool tip text of a combo box item
-		ToolTipTextRequest * request = (ToolTipTextRequest *)lparam;
-		request->Text = (wchar_t const *)NULL;
-		if (request->Window && request->Item != -1) {
-			int id = GetDlgCtrlID(request->Window);
-			if (Control_Slot(id) == -1) {
-				if (Side_Combo_Player(id) == -1) {
-					if (Color_Combo_Player(id) != -1) {
-						request->Text = Color_Name(Color_Combo_Data(window, id, request->Item));
+		case 0x4e9: { // RA2: the tool tip text of a combo box item
+			ToolTipTextRequest * request = (ToolTipTextRequest *)lparam;
+			request->Text = (wchar_t const *)NULL;
+			if (request->Window && request->Item != -1) {
+				int id = GetDlgCtrlID(request->Window);
+				if (Control_Slot(id) == -1) {
+					if (Side_Combo_Player(id) == -1) {
+						if (Color_Combo_Player(id) != -1) {
+							request->Text = Color_Name(Color_Combo_Data(window, id, request->Item));
+						}
+					} else {
+						int side = Side_Combo_Data(window, id, request->Item);
+						if (side != -1) {
+							request->Text = Side_Name(side);
+						}
 					}
 				} else {
-					int side = Side_Combo_Data(window, id, request->Item);
-					if (side != -1) {
-						request->Text = Side_Name(side);
-					}
+					request->Text = Entry_Type_Name((NodeNameType *)Combo_Selected_Data(window, id, request->Item));
 				}
-			} else {
-				request->Text = Entry_Type_Name((NodeNameType *)Combo_Selected_Data(window, id, request->Item));
 			}
-		}
-	}
+			}
 
-	case WM_ERASEBKGND:
-		return(1);
+		case WM_ERASEBKGND:
+			return(1);
 	}
 
 	return(0);
