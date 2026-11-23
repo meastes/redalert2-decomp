@@ -4764,3 +4764,33 @@ Found in the rebuild (lane F48, high); one name landed, no row:
 - SidebarClass::AI 0x67DC90 does not answer to the count (0 to 23 dead locals: 480 bytes or worse). Its
   paging-down block comes out right with a conditional-expression inline in Page and its up block does not (the
   flag sinks below the TopIndex test); lane F33's if-and-return helper remains the only exact form.
+
+## A twin's inline wrapper lands where the twin uses it, not where it happens to help; a spilled local with a zero register is one reference short; a whole-function register exchange is one reference over (found in the rebuild (lane F49, high))
+
+Found in the rebuild (lane F49, high); two rows and one header landed:
+
+- narrow.h's `Narrow_Text` (ra2-decomp 61ba2ad) is an inline over the conversion function, so both names of an argument
+  list are converted before the call. scenario Wait_For_Players_To_Load 0x65C520 was exact at the first compile with the
+  twin's whole text (77 bytes after 45 forms without it), and the twin's two session functions keep their bytes with its
+  forms. The wrapper also turns netshare Send_Map_Preview 0x5C7EF0 exact, by what it does to a register choice, at two
+  lines where the twin's own matched text of that function calls the conversion directly: that is a helper overriding
+  the twin at its own site, and it is held (owner ruling, variation kind C). Before using a twin's helper at another
+  site, read the twin's text of that function first.
+- A header from a twin that carries its own prototype of a function the tree already declares is adopted without the
+  prototype (include the declaring header instead), and included only by the units that use it; count-sensitive rows in
+  other units then cannot move (queue Print_CRCs stayed exact).
+- techno Area_Modify 0x6C5270: a guard note that calls a row "the twin's own dead end" goes stale; the twin was matched
+  ten days earlier with one reference local (`Rect const & bounds = Map.MapRect;`). Check the twin's manifest for the
+  address before believing a guard.
+- techno Laser_Zap 0x6C9DF0: `xor ebp, ebp` with a local kept in memory, where the image keeps the local in a register
+  and has no zero register, is the local losing its register to later values. A second assignment of the local, or one
+  compare with 0 fewer on a register candidate (the clamp test, the target's NULL test), gives the image's code; zeros
+  pushed as arguments and a constructor's zero bytes do not count. Spellings that fold to the same tree (`a = p - q`
+  against `a = p; a -= q`, `+=` on a known zero) do not add a reference.
+- reinf Do_Chrono_Reinforcements 0x63A880: esi and edi exchanged for a whole function with every instruction equal is
+  the rank of two values (the loop's object against the inner loop's cell pointer). Removing any one reference to the
+  object turned every other instruction right; a do-while, a separate pointer for a later loop and reorderings that keep
+  the references do not.
+- xsurface Plot_Line 0x773F00: the archive's text is itself a reconstruction; where the image keeps a value in one stack
+  slot and steps it there (start.X in the steep loop), the source read it once ahead of the branch, and main's old
+  draft may already have that shape (155 -> 9 bytes).
