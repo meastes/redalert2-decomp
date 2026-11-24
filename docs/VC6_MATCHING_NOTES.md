@@ -5173,3 +5173,8 @@ by a substring, image-bound rows, call list and instruction diff per variant), b
   `__asm` block, and the block is the stretch whose registers are loaded from named frame slots and whose loops close
   with `dec / jg`. Check the frame before drafting loops: with no archive `__asm` at that point the row has no C++
   form under the rules (ra2-decomp keeps such functions as MASM in src/ra2asm).
+- map Can_Repair_Bridge 0x569320: a reference's banked near-miss can be worth more than its score line says. The
+  twin's flag-free text took the draft from 1,332 bytes to three instructions in one compile (an `if (found)` in
+  place of a switch on the flag, `while (true)` with the two arms joined by `search = next`). In this function
+  `for (;;)` is not `while (true)` (one more call), and a declared-then-assigned Cell costs an inline site (the
+  default constructor) that turns a lookup into a call: keep the twin's initialised declarations.
