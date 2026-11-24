@@ -5178,3 +5178,53 @@ by a substring, image-bound rows, call list and instruction diff per variant), b
   place of a switch on the flag, `while (true)` with the two arms joined by `search = next`). In this function
   `for (;;)` is not `while (true)` (one more call), and a declared-then-assigned Cell costs an inline site (the
   default constructor) that turns a lookup into a call: keep the twin's initialised declarations.
+
+## A swap by reference shows a parameter's type; one array against separate globals shows in hoisted loads; x87 operand orders follow the count of local symbols (found in the rebuild (lane F59, high))
+
+Found in the rebuild (lane F59, high); two drafts placed from ra2-decomp's banked texts (4,371 to 3,479 and 1,745 to 11
+bytes), one nine-lane row measured exact under a held global form. Lane tools in build/r/f59: v.py (F58's, with a
+frame-slot-blind instruction diff, the hunk positions per variant, regex edits and byte-exact manifest edits), pat.py
+and refs2.py (a byte pattern or the loads of one global across the image, with the row that holds each), da.py.
+
+- techno TechnoClass::Fire_At 0x6CA890: read a diff with the frame slots masked before counting it. The draft's 531
+  differing lines were 133 once `[esp + n]` was blind: one inline decision and a handful of operand orders, with every
+  slot displaced by one frame-size step.
+- Which helper spelling restores a refused inline is measured one site at a time: of the bank's nine As_Foot and
+  As_Building uses, the single pair `As_Foot(target) != NULL` / `As_Foot(target)->...` keeps Horizontal_Speed out of
+  line; the others compile to the same bytes or re-read the flags after a call (the image tests them once).
+- The x87 order of a sum of squares, of `X *= scale` (scale duplicated against the member loaded first) and the
+  operand an `and` writes all follow the function's count of local symbols. One unit each: a referenced int local
+  (a dead store counts, an unreferenced int does not), a class local, an inline expansion; a constructor with a base
+  constructor is two. The states come in windows, not a period (0-2, 3-5, 6-7, 8, 9-12, 13, 14-29 here), and from 30
+  on the same count turns an inline decision. Survey with referenced ints, which cost no inline budget; class-typed
+  probes refuse a helper before the window is found.
+- Read the same site in the twin's image before treating an order as text: Yuri's Revenge sums the flak vector X, Y,
+  Z where RA2 has Z, X, Y under the same source, so no spelling of Length is the answer.
+- netshare Change_Slot_Type 0x5CBF20: a `swap(a, b)` of a parameter and a local decides which of the two is cached in
+  a register, and through that whether the compiler can prove a later equality. With the entry as an int and a cast
+  local the function returned early from the refused branch and 393 lines differed; with the parameter itself a
+  pointer, 18. A draft that differs in whole-function register roles around a by-reference helper has a parameter or
+  local of the wrong type or one copy too many.
+- A name's signature in one reference (mischa85's inferred int) is checked against the other reference's text and
+  the image bound's twin name before a draft is scored on it.
+- Loads of several globals hoisted ahead of an expanded predicate come in an order that tells one array from
+  separate variables. With `LobbyEntries[7]` the three loads ahead of Is_Real_Player_Entry are reversed and the
+  count loop's registers rotated; as seven globals (the twin's declarations) both sites are the image's, their
+  declaration order and names do not matter, and Set_Slot_Names 0x5C8DD0 is exact with the twin's own text. Under
+  the array the tree's rows had needed "read once into locals" forms to be exact.
+- A global form is measured on every row that reads it before it is believed: the same change turns
+  CChatEventSink::OnPrivateGameOptions 0x761C50 by one byte, a `lea` operand order that follows the parity of the
+  function's distinct data symbols (one lobby symbol: exact; two: turned; three: exact). Two rows that disagree
+  about one declaration are a held form, with both figures, for a ruling.
+- VC6 drops a compare the left side of an `||` has already decided: `x == A || (P(x) && ...)` with P testing
+  `x != A` compiles without the second test. A written-out predicate that omits one entry of the helper's list is
+  the helper after such an `||`.
+- map Can_Repair_Bridge 0x569320: bind a guarded draft's function statics (`_?_x@?1??Function@...`, with the
+  leading underscore, in the unit's references) before reading its score: 12 bytes were 3. The image's frame is
+  coloured by lifetime (offset, the search cell and four later walk cells share one slot; a dead reference
+  parameter's home holds a local), so a slot miss is an interference miss: the image's search cell does not
+  interfere with offset. Scopes, declaration order, named temporaries and added locals do not change that here, and
+  one referenced local is enough to turn an inline decision in this function.
+- Landing order: format (fmtnew) before the catalog graft. A line formatted after the graft leaves the catalog
+  with the old source hash and the owner's whole-file build stops with "Source hash drift"; the lane's own build
+  passes only because it ran before the format step.
