@@ -395,7 +395,7 @@ int CellClass::Preview_Cell_Color(unsigned char & unknown, bool terrainonly) con
 	BuildingClass *obj = (BuildingClass *)Cell_Building(); // RA2: RA2's form
 
 	if (!terrainonly && obj != 0 && !obj->Class->IsInvisible && !obj->Class->IsInvisibleInGame && Building_Visual(obj) != VISUAL_HIDDEN) {
-		ColorScheme *scheme = ColorSchemes[obj->House->Scheme];
+		ColorScheme * scheme = ColorSchemes[obj->House->Scheme];
 		unsigned int color = scheme->Converter->Convert_Pixel(scheme->Color);
 		return (color << 16) | color;
 	}
@@ -406,7 +406,7 @@ int CellClass::Preview_Cell_Color(unsigned char & unknown, bool terrainonly) con
 		return (color << 16) | color;
 	}
 
-	IsometricTileTypeClass *ittype;
+	IsometricTileTypeClass * ittype;
 	int icon;
 	if (ITType != ISOTILE_NONE) {
 		ittype = IsometricTileTypes[ITType];
@@ -428,8 +428,8 @@ int CellClass::Preview_Cell_Color(unsigned char & unknown, bool terrainonly) con
 		icon = Clear_Icon(IsometricTileTypeClass::ClearTile, ittype->NumTileTypesInSet);
 	}
 
-	IsometricTileTypeClass *next = ittype->Next_Tile_From_Set(icon);
-	unsigned short *tile = next->Preview_Tile((unsigned char)SubTile, Height);
+	IsometricTileTypeClass * next = ittype->Next_Tile_From_Set(icon);
+	unsigned short * tile = next->Preview_Tile((unsigned char)SubTile, Height);
 	return (tile[0] << 16) | tile[1];
 }
 
@@ -573,11 +573,11 @@ TechnoClass * CellClass::Cell_Techno(Point2D const & xy, bool bridge, TechnoClas
 {
 	ObjectClass *object; // RA2: RA2's form
 	Coord click;
-	TechnoClass *close = 0;
+	TechnoClass * close = 0;
 	int distance = 0;
 
 	click = Coord(xy.X * 7, xy.Y * 7, 0);
-	ObjectClass *occupier = bridge ? BridgeOccupierPtr : OccupierPtr;
+	ObjectClass * occupier = bridge ? BridgeOccupierPtr : OccupierPtr;
 	if (occupier != 0) {
 		object = occupier;
 		while (object != 0) {
@@ -585,7 +585,7 @@ TechnoClass * CellClass::Cell_Techno(Point2D const & xy, bool bridge, TechnoClas
 			if (object != 0) {
 				techno = object->AbstractFlags & ABSTRACT_TECHNO;
 			}
-			if (object != 0 && techno && object != (ObjectClass *) notthis) {
+			if (object != 0 && techno && object != (ObjectClass *)notthis) {
 				Coord coord = object->Center_Coord();
 				// Westwood's Coord_Fraction(coord) - click.
 				Coord fraction = Coord(coord.X & 0xFF, coord.Y & 0xFF, coord.Z) - click;
@@ -774,7 +774,7 @@ bool CellClass::Is_Clear_To_Build(SpeedType loco, BuildingTypeClass * what, Hous
 				return(false);
 			}
 		} else if (what->IsLaserFencePost || what->IsGate) {
-			ObjectClass *obj = Cell_Object();
+			ObjectClass * obj = Cell_Object();
 			if (obj != 0) {
 				if (obj->RTTI != RTTI_BUILDING) {
 					return(false);
@@ -820,7 +820,7 @@ bool CellClass::Is_Clear_To_Build(SpeedType loco, BuildingTypeClass * what, Hous
 	**	purposes. In normal game mode, all overlays are not buildable.
 	*/
 	if (Overlay != OVERLAY_NONE) {
-		HouseClass *owner = 0;
+		HouseClass * owner = 0;
 		if (Owner >= HOUSE_FIRST) {
 			owner = Houses[Owner];
 		}
@@ -1360,14 +1360,14 @@ void CellClass::Destroy_Bridge(void)
 	if (!Debug_Map) {
 		ObjectClass *occupier = OccupierPtr; // RA2: RA2's form
 		while (occupier != NULL) {
-			ObjectClass *next = occupier->Next;
+			ObjectClass * next = occupier->Next;
 			occupier->Take_Damage(occupier->Strength, 0, Rule->C4Warhead, NULL, true, true);
 			occupier = next;
 		}
 
 		occupier = BridgeOccupierPtr;
 		while (occupier != NULL) {
-			ObjectClass *next = occupier->Next;
+			ObjectClass * next = occupier->Next;
 			occupier->Fall_From_Height();
 			occupier = next;
 		}
@@ -1475,7 +1475,7 @@ void CellClass::Set_Under_Bridge(FacingType facing, bool state)
 	}
 	Map.Radar_Background(across2->CellID);
 
-	CellClass *across3 = &across2->Adjacent_Cell(facing);
+	CellClass * across3 = &across2->Adjacent_Cell(facing);
 	across3->IsBridgeSurface = state;
 
 	CellClass *back = (CellClass *)&((CellClass const *)this)->Adjacent_Cell(Facing_Sub(facing, FACING_180)); // RA2: the const overload again, opposite facing
@@ -1495,7 +1495,7 @@ void CellClass::Set_Under_Bridge(FacingType facing, bool state)
 	Map.Radar_Background(back->CellID);
 
 	if (facing == FACING_W) {
-		CellClass *back2 = &back->Adjacent_Cell(FACING_E);
+		CellClass * back2 = &back->Adjacent_Cell(FACING_E);
 		back2->BridgeDeckCell = state ? this : NULL;
 		back2->IsOvershadowed = state;
 	}
@@ -1568,7 +1568,7 @@ void CellClass::Set_Under_Rail_Bridge(FacingType facing, bool state)
 	}
 	Map.Radar_Background(across2->CellID);
 
-	CellClass *across3 = &across2->Adjacent_Cell(facing);
+	CellClass * across3 = &across2->Adjacent_Cell(facing);
 	across3->IsBridgeSurface = state;
 
 	CellClass *back = (CellClass *)&((CellClass const *)this)->Adjacent_Cell(Facing_Sub(facing, FACING_180)); // RA2: the const overload again, opposite facing
@@ -1588,7 +1588,7 @@ void CellClass::Set_Under_Rail_Bridge(FacingType facing, bool state)
 	Map.Radar_Background(back->CellID);
 
 	if (facing == FACING_W) {
-		CellClass *back2 = &back->Adjacent_Cell(FACING_E);
+		CellClass * back2 = &back->Adjacent_Cell(FACING_E);
 		back2->BridgeDeckCell = state ? this : NULL;
 		back2->IsOvershadowed = state;
 	}
@@ -1821,9 +1821,9 @@ bool CellClass::Draw_Placement_Cursor(Point2D const & xpoint, Rect const & clipr
 					ok = false;
 				}
 			} else if (((BuildingTypeClass *)Map.PendingObject)->PowersUpBuilding[0] != '\0') {
-				BuildingClass *building = (BuildingClass *)Cell_Object(Point2D(0, 0), false);
+				BuildingClass * building = (BuildingClass *)Cell_Object(Point2D(0, 0), false);
 				if (building != NULL && building->RTTI == RTTI_BUILDING) {
-					BuildingTypeClass *ptype = (BuildingTypeClass *)Map.PendingObject;
+					BuildingTypeClass * ptype = (BuildingTypeClass *)Map.PendingObject;
 					if (building->Can_Upgrade(ptype, PlayerPtr)) {
 						ok = true;
 					}
@@ -1976,8 +1976,8 @@ void CellClass::Draw_Fog_Shape(Point2D const & drawpoint, Rect const & cliprect,
 	int right = cliprect.X + cliprect.Width < drawpoint.X + shaperect.X + shaperect.Width ? cliprect.X + cliprect.Width : drawpoint.X + shaperect.X + shaperect.Width;
 	int shape_skip = drawpoint.X - right + shaperect.X + shaperect.Width + src_x;
 	int depth_skip = left - right + AlphaBuffer->Get_Buffer_Width();
-	unsigned char const *shapeptr = (unsigned char const *)shapes->Get_Data(shapenum);
-	unsigned short *depth = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(left, top - TacticalRect.Y));
+	unsigned char const * shapeptr = (unsigned char const *)shapes->Get_Data(shapenum);
+	unsigned short * depth = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(left, top - TacticalRect.Y));
 	shapeptr += src_x + src_y * shaperect.Width;
 	if (&depth[right - left + (bottom - top) * AlphaBuffer->Get_Buffer_Width() + 2] >= (unsigned short *)AlphaBuffer->Get_Buffer_End()) {
 		for (int i = top; i < bottom; i++) {
@@ -3364,8 +3364,8 @@ bool CellClass::Goodie_Check(FootClass * object)
 			HouseClass * house = object->House;
 			UnitTypeClass const * base_unit = house->Get_First_Ownable(Rule->BaseUnit);
 			if (house->CurBuildings == 0 &&
-					house->Available_Money() > 1500 &&
-					house->UQuantity.Value(base_unit->HeapID) == 0 &&
+				house->Available_Money() > 1500 &&
+				house->UQuantity.Value(base_unit->HeapID) == 0 &&
 					Session.Options.Bases) {
 				powerup = CRATE_UNIT;
 				force_mcv = true;
@@ -3521,8 +3521,8 @@ bool CellClass::Goodie_Check(FootClass * object)
 				*/
 				if (utp == NULL && (object->House->BQuantity.Value(Rule->BuildRefinery[0]->HeapID) > 0 ||
 						object->House->BQuantity.Value(Rule->BuildRefinery[1]->HeapID) > 0) &&
-						object->House->UQuantity.Value(Rule->HarvesterUnit[0]->HeapID) == 0 &&
-						object->House->UQuantity.Value(Rule->HarvesterUnit[1]->HeapID) == 0) {
+					object->House->UQuantity.Value(Rule->HarvesterUnit[0]->HeapID) == 0 &&
+					object->House->UQuantity.Value(Rule->HarvesterUnit[1]->HeapID) == 0) {
 					utp = object->House->Get_First_Ownable(Rule->HarvesterUnit);
 				}
 
@@ -3541,7 +3541,7 @@ bool CellClass::Goodie_Check(FootClass * object)
 					bool is_base = Rule->BaseUnit.Is_In_List(utp);
 					bool human = object->House->Is_Human_Player();
 					if (utp->IsCrateGoodie && (Session.Options.Bases || !is_base) &&
-							(!Session.Options.Bases || !is_base || human || force_mcv)) {
+						(!Session.Options.Bases || !is_base || human || force_mcv)) {
 						break;
 					}
 					utp = NULL;
@@ -3616,7 +3616,7 @@ crate_money:
 					Explosion_Damage(frag_coord, damage, NULL, Rule->C4Warhead);
 					AnimTypeClass const * anim = Combat_Anim(damage, Rule->C4Warhead, LAND_CLEAR, frag_coord);
 					new AnimClass(anim, frag_coord, 0, 1,
-						ShapeFlags_Type(SHAPE_CENTER|SHAPE_WIN_REL|SHAPE_ZGRAD), Get_Explosion_Z(frag_coord));
+						ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL | SHAPE_ZGRAD), Get_Explosion_Z(frag_coord));
 					Combat_Lighting(frag_coord, damage, Rule->C4Warhead, 0, 0); // RA2: the five argument form
 				}
 				break;
@@ -3646,7 +3646,7 @@ crate_money:
 					ObjectClass * obj = DisplayClass::Layer[LAYER_GROUND][i];
 
 					if (obj != NULL && obj->IsDown && obj->Is_Techno() &&
-							Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius) {
+						Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius) {
 						((TechnoClass *)obj)->IsCloakable = true;
 					}
 				}
@@ -3663,8 +3663,8 @@ crate_money:
 					ObjectClass * obj = DisplayClass::Layer[LAYER_GROUND][i];
 
 					if (obj != NULL && obj->IsDown && obj->Is_Techno() &&
-							Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
-							((TechnoClass *)obj)->Techno_Type_Class()->IsTrainable) {
+						Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
+						((TechnoClass *)obj)->Techno_Type_Class()->IsTrainable) {
 						for (int count = 0; count < data; count++) {
 							VeterancyClass * vet = &((TechnoClass *)obj)->Veterancy;
 							if (vet->Is_Veteran()) vet->Set_Elite(true);
@@ -3708,7 +3708,7 @@ crate_money:
 					}
 				}
 				if (sindex != -1 && object->House->SuperWeapon[super->HeapID]->Enable(true, false, false) &&
-						object->IsOwnedByPlayer) {
+					object->IsOwnedByPlayer) {
 					Map.Add(RTTI_SPECIAL, super->HeapID);
 				} // RA2: no Map, Column (not in RA2's layout)
 				break;
@@ -3720,8 +3720,8 @@ crate_money:
 					ObjectClass * obj = DisplayClass::Layer[LAYER_GROUND][index];
 
 					if (obj != NULL && obj->Is_Techno() &&
-							Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
-							((TechnoClass *)obj)->ArmorBias == 1) {
+						Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
+						((TechnoClass *)obj)->ArmorBias == 1) {
 						double val = ((TechnoClass *)obj)->ArmorBias * data;
 						((TechnoClass *)obj)->ArmorBias = val;
 						if (obj->Owner_HouseClass()->Is_Player_Control()) tospeak = true;
@@ -3739,9 +3739,9 @@ crate_money:
 					ObjectClass * obj = DisplayClass::Layer[LAYER_GROUND][index];
 
 					if (obj && obj->Is_Foot() &&
-							Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
-							((FootClass *)obj)->SpeedBias == 1 &&
-							obj->Fetch_RTTI() != RTTI_AIRCRAFT) {
+						Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
+						((FootClass *)obj)->SpeedBias == 1 &&
+						obj->Fetch_RTTI() != RTTI_AIRCRAFT) {
 						double val = ((FootClass *)obj)->SpeedBias * data;
 						((FootClass *)obj)->SpeedBias = val;
 						if (((FootClass *)obj)->House->IsPlayerControl) tospeak = true;
@@ -3759,8 +3759,8 @@ crate_money:
 					ObjectClass * obj = DisplayClass::Layer[LAYER_GROUND][index];
 
 					if (obj && obj->Is_Techno() &&
-							Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
-							((TechnoClass *)obj)->FirepowerBias == 1) {
+						Distance(Cell_Coord(), obj->Center_Coord()) < Rule->CrateRadius &&
+						((TechnoClass *)obj)->FirepowerBias == 1) {
 						double val = ((TechnoClass *)obj)->FirepowerBias * data;
 						((TechnoClass *)obj)->FirepowerBias = val;
 						if (obj->Owner_HouseClass()->Is_Player_Control()) tospeak = true;
@@ -4678,9 +4678,9 @@ FacingType CellClass::Bounce_Direction(Coord const & xorigin) const
 	int dy = CellID.Y - origin.Y;
 
 	static FacingType const facing_lookup[9] = { // RA2: Bounce_Direction at 0x479AC0 matches only so
-		FACING_NW, FACING_N,    FACING_NE,
-		FACING_W,  FACING_NONE, FACING_E,
-		FACING_SW, FACING_S,    FACING_SE
+		FACING_NW, FACING_N, FACING_NE,
+		FACING_W, FACING_NONE, FACING_E,
+		FACING_SW, FACING_S, FACING_SE
 	};
 	FacingType base_direction = facing_lookup[(CellID.X - origin.X) + 3 * (CellID.Y - origin.Y) + 4];
 

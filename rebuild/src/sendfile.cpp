@@ -65,7 +65,7 @@ int __fastcall Get_Timeout(int gametype); // RA2: 0x0066AEA0, defined below
 class Surface; // RA2: for Darken_Surface
 void __fastcall Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, dims the screen behind the dialog, defined in init.cpp
 
-#define RESPONSE_TIMEOUT	TIMER_MINUTE
+#define RESPONSE_TIMEOUT TIMER_MINUTE
 #define FILE_PACKET_BUFFER_SIZE	0x1E7 // RA2: the receive buffer of Receive_Remote_File
 
 namespace OwnerDraw { // RA2: WideToCharString lives in the OwnerDraw namespace (0x006FA0F0, as modemgst.cpp)
@@ -96,11 +96,11 @@ int __fastcall Get_Timeout(int gametype) // RA2: 0x0066AEA0, not in TibSun
 	//DebugString ("RA95 - In Get_Scenario_From_Host\n");
 	switch (gametype) {
 	case GAME_IPX: // RA2: 3
-		DebugString("GetTimeout: GAME_IPX (%d)\n", RESPONSE_TIMEOUT);
-		return(RESPONSE_TIMEOUT);
+			DebugString("GetTimeout: GAME_IPX (%d)\n", RESPONSE_TIMEOUT);
+			return(RESPONSE_TIMEOUT);
 	case GAME_INTERNET: // RA2: 4
-		DebugString("GetTimeout: GAME_INTERNET (%d)\n", RESPONSE_TIMEOUT * 3);
-		return(RESPONSE_TIMEOUT * 3);
+			DebugString("GetTimeout: GAME_INTERNET (%d)\n", RESPONSE_TIMEOUT * 3);
+			return(RESPONSE_TIMEOUT * 3);
 	}
 	DebugString("GetTimeout: RESPONSE_TIMEOUT(%d)\n", RESPONSE_TIMEOUT);
 	return(RESPONSE_TIMEOUT);
@@ -114,14 +114,14 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 {
 	unsigned int file_length = 0;
 
-	SerialPacketType 	send_packet;
-	SerialPacketType 	receive_packet;
-	GlobalPacketType	net_send_packet;
-	GlobalPacketType	net_receive_packet;
+	SerialPacketType send_packet;
+	SerialPacketType receive_packet;
+	GlobalPacketType net_send_packet;
+	GlobalPacketType net_receive_packet;
 	int					packet_len; // RA2: an int, the length is passed on to the Get_Message functions
-	unsigned short		product_id;
+	unsigned short product_id;
 
-	IPXAddressClass	sender_address;
+	IPXAddressClass sender_address;
 
 	DebugString("Getting file from host\n");
 
@@ -135,18 +135,18 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 	**	Send the scenario request using guaranteed delivery.
 	*/
 	if (gametype == GAME_MODEM || gametype == GAME_NULL_MODEM) {
-		memset ((void*)&send_packet, 0, sizeof (send_packet));
+		memset((void *)&send_packet, 0, sizeof(send_packet));
 		send_packet.Command = SERIAL_REQ_SCENARIO;
-		NullModem.Send_Message (&send_packet, sizeof(send_packet), 1);
+		NullModem.Send_Message(&send_packet, sizeof(send_packet), 1);
 		while (NullModem.Num_Send() > 0 && response_timer) {
 			Call_Back();
 		}
 	} else {
-		memset ((void*)&net_send_packet, 0, sizeof (net_send_packet));
+		memset((void *)&net_send_packet, 0, sizeof(net_send_packet));
 		net_send_packet.Command = NET_REQ_SCENARIO;
 		OwnerDraw::WideToCharString(net_send_packet.Name, Session.Players[0]->Name, -1); // RA2: the request carries the player's name, the host answers by name in an Internet game
 		if (Session.Type == GAME_IPX) { // RA2: a LAN game sends to the host's address, an Internet game to the channel owner's name
-			Ipx.Send_Global_Message (&net_send_packet, sizeof (net_send_packet),
+			Ipx.Send_Global_Message(&net_send_packet, sizeof(net_send_packet),
 				1, &(Session.HostAddress), 0, 0); // RA2: port and packet ID zero
 		} else {
 			User * host = Find_Owner_User();
@@ -170,12 +170,12 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 	**	Wait for host to respond with a file info packet
 	*/
 	response_timer = RESPONSE_TIMEOUT;
-	if (gametype == GAME_MODEM || gametype == GAME_NULL_MODEM){
+	if (gametype == GAME_MODEM || gametype == GAME_NULL_MODEM) {
 		do {
 			Call_Back();
 
 			if (NullModem.Get_Message ((void*)&receive_packet, &packet_len) > 0 && receive_packet.Command == SERIAL_FILE_INFO) { // RA2: one condition
-				strcpy (return_name, receive_packet.ScenarioInfo.ShortFileName);
+				strcpy(return_name, receive_packet.ScenarioInfo.ShortFileName);
 				file_length = receive_packet.ScenarioInfo.FileLength;
 				DebugString("Host responded with file info\n");
 				DebugString("File name is %s\n", return_name);
@@ -193,7 +193,7 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 					from_host = host != NULL && _stricmp((char const *)host->name, net_receive_packet.Name) == 0;
 				}
 				if (net_receive_packet.Command == NET_FILE_INFO && from_host) {
-					strcpy (return_name, net_receive_packet.ScenarioInfo.ShortFileName);
+					strcpy(return_name, net_receive_packet.ScenarioInfo.ShortFileName);
 					file_length = net_receive_packet.ScenarioInfo.FileLength;
 					DebugString("Host responded with file info\n");
 					DebugString("File name is %s\n", return_name);
@@ -220,14 +220,14 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 
 	response_timer = RESPONSE_TIMEOUT;
 	if (gametype == GAME_MODEM || gametype == GAME_NULL_MODEM) {
-		memset ((void*)&send_packet, 0, sizeof (send_packet));
+		memset((void *)&send_packet, 0, sizeof(send_packet));
 		send_packet.Command = SERIAL_FILE_INFO_ACK;
-		NullModem.Send_Message (&send_packet, sizeof(send_packet), 1);
+		NullModem.Send_Message(&send_packet, sizeof(send_packet), 1);
 		while (NullModem.Num_Send() > 0 && response_timer) {
 			Call_Back();
 		}
 	} else {
-		memset ((void*)&net_send_packet, 0, sizeof (net_send_packet));
+		memset((void *)&net_send_packet, 0, sizeof(net_send_packet));
 		net_send_packet.Command = NET_FILE_INFO_ACK;
 		strcpy(net_send_packet.Name, Wide_To_Narrow(Session.Players[0]->Name)); // RA2: the ack carries the player's name
 		if (Session.Type == GAME_INTERNET) {
@@ -236,7 +236,7 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 				Ipx.Send_Global_Message_To_Name(&net_send_packet, sizeof(net_send_packet), 1, Narrow_To_Wide((char const *)host->name));
 			}
 		} else {
-			Ipx.Send_Global_Message (&net_send_packet, sizeof (net_send_packet),
+			Ipx.Send_Global_Message(&net_send_packet, sizeof(net_send_packet),
 				1, &(Session.HostAddress), 0, 0);
 		}
 		while (Ipx.Global_Num_Send() > 0 && response_timer) {
@@ -278,9 +278,9 @@ bool __fastcall Get_File_From_Host(char *return_name, int gametype, bool show_pr
 bool __fastcall Receive_Remote_File(char *file_name, unsigned int file_length, int gametype, bool show_progress) // RA2: 0x0066B520, the game type and the progress flag; the old header declaration had a CRC argument instead
 {
 	CDTimerClass<SystemTimerClass> response_timer;		// timeout timer for waiting for responses
-	IPXAddressClass	sender_address;
-	unsigned short		product_id;
-	int					packet_len;
+	IPXAddressClass sender_address;
+	unsigned short product_id;
+	int packet_len;
 	bool return_code = false;
 	RemoteFileTransferType * receive_packet = (RemoteFileTransferType *)new char[FILE_PACKET_BUFFER_SIZE]; // RA2: a buffer of 487 bytes, big enough for any packet of the transfer
 
@@ -380,8 +380,8 @@ bool __fastcall Receive_Remote_File(char *file_name, unsigned int file_length, i
 		Ipx.Restore_Timing();
 	}
 	save_file.Write(buffer, file_length);
-	delete [] buffer;
-	delete [] received;
+	delete[] buffer;
+	delete[] received;
 	if (return_code) {
 		DebugString("File download completed OK\n");
 	} else {
@@ -393,7 +393,7 @@ bool __fastcall Receive_Remote_File(char *file_name, unsigned int file_length, i
 		save_file.Delete();
 		DebugString("Partial file deleted\n");
 	}
-	delete [] (char *)receive_packet;
+	delete[] (char *)receive_packet;
 	return(return_code);
 }
 
@@ -648,10 +648,10 @@ bool __fastcall Find_Local_Scenario (char *filename, unsigned int length, char *
 	if (_stricmp(filename, "RandMap.Sed") != 0) { // RA2: strcmpi in TibSun, the random map is never a local scenario
 		for (int index = 0; index < Session.Scenarios.Count(); index++) {
 			if (_stricmp(Session.Scenarios[index]->Get_Filename(), filename) == 0) { // RA2: a case-insensitive compare
-				CCFileClass file (Session.Scenarios[index]->Get_Filename());
+				CCFileClass file(Session.Scenarios[index]->Get_Filename());
 
 				if (!file.Is_Available() && checkcd == true) {
-					MultiMission *mm = Session.Scenarios[index];
+					MultiMission * mm = Session.Scenarios[index];
 					if (!mm->Is_On_CD(CD::Get_Current_Disk(60))) { // RA2: a timeout of 60
 						CD::Set_Required_Disk(mm->On_Which_CD());
 					}
@@ -670,9 +670,9 @@ bool __fastcall Find_Local_Scenario (char *filename, unsigned int length, char *
 					INIClass ini;
 					ini.Load(file, false);
 					char digest_buffer[32];
-					ini.Get_String ("Digest", "1", "No digest here mate. Nope.", digest_buffer, sizeof (digest_buffer) );
-					if (digest == NULL || *digest == '\0' || !strcmp (digest, digest_buffer)) {
-						strcpy (filename, Session.Scenarios[index]->Get_Filename());
+					ini.Get_String("Digest", "1", "No digest here mate. Nope.", digest_buffer, sizeof(digest_buffer));
+					if (digest == NULL || *digest == '\0' || !strcmp(digest, digest_buffer)) {
+						strcpy(filename, Session.Scenarios[index]->Get_Filename());
 						return(true);
 					}
 				}

@@ -165,7 +165,7 @@ void Set_Type_Select_Mode(unsigned mode); // RA2: 0x006F6780 (uicmnds.cpp, not i
  *=============================================================================================*/
 ObjectClass::ObjectClass(void) : // RA2: at 0x005D22E0
 	BASECLASS(),
-	Riser(0,0,0),
+	Riser(0, 0, 0),
 	Next(NULL),
 	Tag(NULL),
 	AttachedBomb(NULL), // RA2: +0x38, cleared
@@ -238,7 +238,7 @@ ObjectClass::~ObjectClass(void)
 
 
 struct ObjectLineTrail : public ObjectClass { // RA2: file-local data-free class that carries ObjectClass::Clear_Line_Trail (0x005D2710), so object.h gets no new declaration
-	void Clear_Line_Trail(void);
+		void Clear_Line_Trail(void);
 };
 
 

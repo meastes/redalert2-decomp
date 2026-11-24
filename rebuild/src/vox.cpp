@@ -119,7 +119,7 @@ void Flush_Speech(void) // RA2: 0x007157B0; drops every waiting speech, marking 
 		delete SpeechPending;
 		SpeechPending = 0;
 	}
-	VoxSpeech *speech;
+	VoxSpeech * speech;
 	while ((speech = (VoxSpeech *)ListFirstItem(&SpeechUrgentList)) != 0) {
 		ListNodeRemove(speech);
 		speech->Vox->State = VOXSTATE_IDLE;
@@ -151,7 +151,7 @@ void __fastcall Queue_Speech(int index, int type, int priority) // RA2: 0x007158
 {
 	if (SpeechStream != 0 && index >= 0 && index < Voxs.Count()
 			&& SpeechHold == 0) {
-		VoxClass *vox = Voxs[index];
+		VoxClass * vox = Voxs[index];
 		if (vox != SpeechPlaying) {
 			if (type == -1) {
 				type = vox->Type;
@@ -160,7 +160,7 @@ void __fastcall Queue_Speech(int index, int type, int priority) // RA2: 0x007158
 				priority = vox->Priority;
 			}
 			if (SpeechPlaying != 0 && type == VOXSPEECH_INTERRUPT) {
-				VoxSpeech *speech;
+				VoxSpeech * speech;
 				while ((speech = (VoxSpeech *)ListFirstItem(&SpeechQueuedList)) != 0) {
 					ListNodeRemove(speech);
 					speech->Vox->State = VOXSTATE_IDLE;
@@ -169,7 +169,7 @@ void __fastcall Queue_Speech(int index, int type, int priority) // RA2: 0x007158
 				Speech_Stop(true);
 				SpeechDelay = 0;
 			}
-			VoxSpeech *speech = Speech_Find(vox);
+			VoxSpeech * speech = Speech_Find(vox);
 			if (speech == 0 || speech->Type != type) {
 				Speech_Enqueue(vox, type, priority);
 			}
@@ -180,7 +180,7 @@ void __fastcall Queue_Speech(int index, int type, int priority) // RA2: 0x007158
 
 void __fastcall Speech_Enqueue(VoxClass *vox, int type, int priority) // RA2: 0x007159D0; makes a waiting speech: queued interrupts and the queue lists by priority and critical ones wait, any other is kept as the one pending speech when nothing else waits and it outranks the pending one, else dropped
 {
-	VoxSpeech *speech = new VoxSpeech;
+	VoxSpeech * speech = new VoxSpeech;
 	ListNodeInit(speech);
 	speech->Vox = vox;
 	speech->Priority = priority;
@@ -206,9 +206,9 @@ void __fastcall Speech_Enqueue(VoxClass *vox, int type, int priority) // RA2: 0x
 
 VoxSpeech *__fastcall Speech_Find(VoxClass *vox) // RA2: 0x00715AC0; the waiting speech of a VoxClass: the critical list, the pending speech, the queue lists from critical down, then the queued interrupts
 {
-	VoxSpeech *speech;
+	VoxSpeech * speech;
 	for (speech = (VoxSpeech *)ListFirstItem(&SpeechUrgentList); speech != 0;
-			speech = (VoxSpeech *)ListNextItem(speech)) {
+		speech = (VoxSpeech *)ListNextItem(speech)) {
 		if (speech->Vox == vox) {
 			return speech;
 		}
@@ -218,14 +218,14 @@ VoxSpeech *__fastcall Speech_Find(VoxClass *vox) // RA2: 0x00715AC0; the waiting
 	}
 	for (int priority = VOXPRIORITY_CRITICAL; priority >= VOXPRIORITY_LOW; priority--) {
 		for (speech = (VoxSpeech *)ListFirstItem(&SpeechLists[priority]); speech != 0;
-				speech = (VoxSpeech *)ListNextItem(speech)) {
+			speech = (VoxSpeech *)ListNextItem(speech)) {
 			if (speech->Vox == vox) {
 				return speech;
 			}
 		}
 	}
 	for (speech = (VoxSpeech *)ListFirstItem(&SpeechQueuedList); speech != 0;
-			speech = (VoxSpeech *)ListNextItem(speech)) {
+		speech = (VoxSpeech *)ListNextItem(speech)) {
 		if (speech->Vox == vox) {
 			return speech;
 		}
@@ -258,7 +258,7 @@ void Speech_Service(void) // RA2: 0x00715BA0; when the stream is free and the ga
 	}
 	int type = 0;
 	int priority = 0;
-	VoxSpeech *speech = (VoxSpeech *)ListFirstItem(&SpeechQueuedList);
+	VoxSpeech * speech = (VoxSpeech *)ListFirstItem(&SpeechQueuedList);
 	if (speech != 0) {
 		ListNodeRemove(speech);
 		if (SpeechPending != 0) {
@@ -291,7 +291,7 @@ void Speech_Service(void) // RA2: 0x00715BA0; when the stream is free and the ga
 	if (speech == 0) {
 		return;
 	}
-	VoxClass *vox = speech->Vox;
+	VoxClass * vox = speech->Vox;
 	speech->Get(&type, &priority);
 	delete speech;
 	if (vox == 0) {
@@ -351,7 +351,7 @@ bool Is_Speaking(void) // RA2: 0x00715E20; services the queue, then whether the 
 void __fastcall Speech_Cancel(int index) // RA2: 0x00715E80; drops every waiting speech of the VoxClass at an index
 {
 	if (index >= 0 && index < Voxs.Count()) {
-		VoxSpeech *speech;
+		VoxSpeech * speech;
 		while ((speech = Speech_Find(Voxs[index])) != 0) {
 			if (speech->prev != speech) {
 				ListNodeRemove(speech);
@@ -408,35 +408,35 @@ int __fastcall Play_Taunt(char taunt) // RA2: 0x00715FB0; plays taunt 1 to 8 (lo
 		return(0);
 	}
 	switch ((taunt >> 4) & 0xf) {
-	case 0:
-		sprintf(name, "taunts\\tauam%02i.wav", number);
+		case 0:
+			sprintf(name, "taunts\\tauam%02i.wav", number);
 		break;
-	case 1:
-		sprintf(name, "taunts\\tauko%02i.wav", number);
+		case 1:
+			sprintf(name, "taunts\\tauko%02i.wav", number);
 		break;
-	case 2:
-		sprintf(name, "taunts\\taufr%02i.wav", number);
+		case 2:
+			sprintf(name, "taunts\\taufr%02i.wav", number);
 		break;
-	case 3:
-		sprintf(name, "taunts\\tauge%02i.wav", number);
+		case 3:
+			sprintf(name, "taunts\\tauge%02i.wav", number);
 		break;
-	case 4:
-		sprintf(name, "taunts\\taubr%02i.wav", number);
+		case 4:
+			sprintf(name, "taunts\\taubr%02i.wav", number);
 		break;
-	case 5:
-		sprintf(name, "taunts\\tauli%02i.wav", number);
+		case 5:
+			sprintf(name, "taunts\\tauli%02i.wav", number);
 		break;
-	case 6:
-		sprintf(name, "taunts\\tauir%02i.wav", number);
+		case 6:
+			sprintf(name, "taunts\\tauir%02i.wav", number);
 		break;
-	case 7:
-		sprintf(name, "taunts\\taucu%02i.wav", number);
+		case 7:
+			sprintf(name, "taunts\\taucu%02i.wav", number);
 		break;
-	case 8:
-		sprintf(name, "taunts\\tauru%02i.wav", number);
+		case 8:
+			sprintf(name, "taunts\\tauru%02i.wav", number);
 		break;
-	default:
-		return(0);
+		default:
+			return(0);
 	}
 	return AudioStreamerPlayWAV(AuxStream, name, 0);
 }
@@ -513,7 +513,7 @@ void __fastcall VoxClass::Process(CCINIClass &ini) // RA2: 0x007163F0; makes (or
 		for (int index = 0; index < count; index++) {
 			char name[200];
 			if (ini.Get_String("DialogList", ini.Get_Entry("DialogList", index), "", name, sizeof(name))) {
-				VoxClass *vox;
+				VoxClass * vox;
 				int vox_index = Vox_From_Name(name);
 				if (vox_index == VOX_NONE) {
 					vox = new VoxClass(name);
@@ -621,7 +621,7 @@ long __fastcall Speech_Load(IStream *stream) // RA2: 0x007167D0; stops the speec
 		return result;
 	}
 	for (result = stream->Read(&marker, sizeof(marker), 0); SUCCEEDED(result);
-			result = stream->Read(&marker, sizeof(marker), 0)) {
+		result = stream->Read(&marker, sizeof(marker), 0)) {
 		if (marker == 0x566F7845) {
 			break;
 		}
@@ -629,9 +629,9 @@ long __fastcall Speech_Load(IStream *stream) // RA2: 0x007167D0; stops the speec
 			return (HRESULT)0x80004005L;
 		}
 		struct {
-			int Index;
-			int Type;
-			int Priority;
+				int Index;
+				int Type;
+				int Priority;
 		} entry;
 		result = stream->Read(&entry, sizeof(entry), 0);
 		if (FAILED(result)) {

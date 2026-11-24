@@ -1398,9 +1398,9 @@ void FlyLocomotionClass::Land(void)
 {
 	if (LinkedTo->Get_Mission() == MISSION_ENTER || !LinkedTo->Next_Planning_Node()) { // RA2: RA2's form
 		if (LinkedTo->Fetch_RTTI() == RTTI_AIRCRAFT) {
-			AircraftClass *aircraft = (AircraftClass *)LinkedTo;
+			AircraftClass * aircraft = (AircraftClass *)LinkedTo;
 			if (aircraft->Class->IsAirportBound) {
-				CellClass *cell = (CellClass *)aircraft->Get_Cell_Ptr();
+				CellClass * cell = (CellClass *)aircraft->Get_Cell_Ptr();
 				if (!LinkedTo->ContainsLink((TechnoClass *)cell->Cell_Building())) {
 					aircraft->Enter_Idle_Mode(false, true);
 					return;

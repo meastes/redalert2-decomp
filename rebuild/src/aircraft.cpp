@@ -292,7 +292,7 @@ void AircraftClass::Init(void)
 	TechnoClass::Init(); // RA2: RA2's form
 	if (Class != 0) {
 		if (House != 0) {
-			DynamicVectorClass<TechnoTypeClass *> &types = (DynamicVectorClass<TechnoTypeClass *> &)House->Class->VeteranAircraft;
+			DynamicVectorClass<TechnoTypeClass *> & types = (DynamicVectorClass<TechnoTypeClass *> &)House->Class->VeteranAircraft;
 			for (int index = 0; index < types.Count(); index++) {
 				if (types[index] == Class) {
 					Veterancy.Set_Veteran(true);
@@ -427,7 +427,7 @@ bool AircraftClass::Unlimbo(Coord const & coord, Dir256 dir)
 		if (!IsALoaner && Map.In_Local_Radar(coord)) {
 			placed.Z = Map.Get_Height_GL(coord);
 		} else {
-			AircraftTypeClass *type = Class;
+			AircraftTypeClass * type = Class;
 			placed.Z = Map.Get_Height_GL(coord) + type->Flight_Level();
 		}
 	}
@@ -1896,7 +1896,7 @@ bool AircraftClass::Enter_Idle_Mode(bool initial, bool resume_waypoint)
 				} else if (!In_Air() || (NavCom && CurrentMission == MISSION_ENTER) || Class->Dock.Count() <= 0 ||
 					(!IsLocked && Team)) {
 				} else {
-					TechnoClass *dock = TryNearestDockBuilding((TypeList<BuildingTypeClass *> *)&Class->Dock, 0, 0);
+					TechnoClass * dock = TryNearestDockBuilding((TypeList<BuildingTypeClass *> *)&Class->Dock, 0, 0);
 					Assign_Destination(0, true);
 					if (dock && Transmit_Message(RADIO_HELLO, dock) == RADIO_ROGER) {
 						Assign_Destination(dock, true);
@@ -1916,13 +1916,13 @@ bool AircraftClass::Enter_Idle_Mode(bool initial, bool resume_waypoint)
 				return(false);
 			}
 		}
-select_destination:
+	select_destination:
 		Assign_Destination(Good_LZ(), true);
 		mission = MISSION_MOVE;
 	}
 choose_mission:
 	if (!Ammo && Is_Weapon_Equipped() && !HasAnyLink()) {
-		TechnoClass *dock = TryNearestDockBuilding((TypeList<BuildingTypeClass *> *)&Class->Dock, 0, 0);
+		TechnoClass * dock = TryNearestDockBuilding((TypeList<BuildingTypeClass *> *)&Class->Dock, 0, 0);
 		if (dock) {
 			Assign_Destination(dock, true);
 			Assign_Target(0);
@@ -2911,7 +2911,7 @@ MoveType AircraftClass::Can_Enter_Cell(CellClass const * cell, FacingType, int c
 	if (Team != 0 && Team->Is_Leaving_Map() && !Map.In_Local_Radar(cell, 1)) { // RA2: RA2's form
 		return(MOVE_OK);
 	}
-	TechnoClass *occupier = (TechnoClass *)cell->Cell_Occupier();
+	TechnoClass * occupier = (TechnoClass *)cell->Cell_Occupier();
 	bool active;
 	if (occupier != 0) {
 		active = (occupier->AbstractFlags & ABSTRACT_TECHNO);

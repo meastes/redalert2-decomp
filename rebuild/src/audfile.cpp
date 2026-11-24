@@ -48,13 +48,13 @@ struct AudioFileRecordHeader {
 };
 
 struct AudioFileCursorRecord {
-	AudioFileRecordHeader Header;
+		AudioFileRecordHeader Header;
 	int X; // RA2: +0x0C
 	int Y; // RA2: +0x10
 };
 
 struct AudioFileMessageRecord {
-	AudioFileRecordHeader Header;
+		AudioFileRecordHeader Header;
 	MSG Message; // RA2: +0x0C; its window is the index of the window in the table
 };
 
@@ -221,7 +221,7 @@ void __fastcall Audio_File_Shutdown(void) // RA2: 0x00522930
 	}
 
 	if (AudioFileWindows != NULL) {
-		delete [] AudioFileWindows;
+		delete[] AudioFileWindows;
 		AudioFileWindows = NULL;
 	}
 	AudioFileWindowCount = 0;

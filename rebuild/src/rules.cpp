@@ -3462,7 +3462,7 @@ int RulesClass::Get_Rule_Unique_ID(void)
 	int id = RuleINI->Get_Unique_ID();
 	int count = MultiplayerGameMode::GetModeCount(); // RA2: RA2's form
 	for (int index = 1; index <= count; index++) {
-		MultiplayerGameMode *session = MultiplayerGameMode::Get(index);
+		MultiplayerGameMode * session = MultiplayerGameMode::Get(index);
 		if (session != 0) {
 			id += session->GetINI()->Get_Unique_ID();
 		}

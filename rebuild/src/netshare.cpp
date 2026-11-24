@@ -1075,35 +1075,35 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 	static bool _last_goodies; // RA2: 0x00A72D57
 
 	bool changed = false;
-	char *copy = strdup(text);
+	char * copy = strdup(text);
 	if (copy[0] == 'Z') {
 		switch (copy[1]) {
-		case '1': {
-			for (int i = 0; i < 8; i++) {
-				if (_stricmp(sender, Wide_To_Narrow(Session.Slots[i]->Name)) == 0) {
-					char receiver[64];
-					strcpy(receiver, copy + 3);
-					Register_Connection_State(sender, receiver, copy[2] - '0');
+			case '1': {
+				for (int i = 0; i < 8; i++) {
+					if (_stricmp(sender, Wide_To_Narrow(Session.Slots[i]->Name)) == 0) {
+						char receiver[64];
+						strcpy(receiver, copy + 3);
+						Register_Connection_State(sender, receiver, copy[2] - '0');
 				}
 			}
-			free(copy);
-			return(false);
+				free(copy);
+				return(false);
 		}
-		case '2':
-			Store_Player_Port(sender, (unsigned short)atol(copy + 2));
-			free(copy);
-			return(false);
-		case '3':
-			if (!Local_User_Is_Channel_Owner()) {
-				HWND dialog = WS_Find_Dialog(IDD_WOL_GUEST);
-				HWND preview = GetDlgItem(dialog, 0x3F2);
-				if (preview != NULL) {
-					ShowWindow(preview, SW_SHOWNORMAL);
-					ShowWindow(GetDlgItem(dialog, 0x468), SW_HIDE);
-					SendMessageA(preview, OD_SETTEXTW, 0, (LPARAM)StringTable::LoadString("TXT_NAT_NO_PREVIEW", NULL, "D:\\Ra2\\netshare.cpp", 1214));
+			case '2':
+				Store_Player_Port(sender, (unsigned short)atol(copy + 2));
+				free(copy);
+				return(false);
+			case '3':
+				if (!Local_User_Is_Channel_Owner()) {
+					HWND dialog = WS_Find_Dialog(IDD_WOL_GUEST);
+					HWND preview = GetDlgItem(dialog, 0x3F2);
+					if (preview != NULL) {
+						ShowWindow(preview, SW_SHOWNORMAL);
+						ShowWindow(GetDlgItem(dialog, 0x468), SW_HIDE);
+						SendMessageA(preview, OD_SETTEXTW, 0, (LPARAM)StringTable::LoadString("TXT_NAT_NO_PREVIEW", NULL, "D:\\Ra2\\netshare.cpp", 1214));
 				}
 			}
-			break;
+				break;
 		}
 		free(copy);
 		return(false);
@@ -1122,7 +1122,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 				wchar_t name[256];
 				wcscpy(name, Narrow_To_Wide(copy + 2));
 				if (name[0] != 0) {
-					NodeNameType *entry;
+					NodeNameType * entry;
 					{
 						WideWstring wide(name);
 						entry = Find_Lobby_Entry_By_Name(wide);
@@ -1181,7 +1181,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 			int time = 0;
 			int unknown = 0;
 			MPlayerScoreType scores[2];
-			char *token = strtok(copy + 2, ",");
+			char * token = strtok(copy + 2, ",");
 			if (token != NULL) {
 				index = atol(token);
 			}
@@ -1236,8 +1236,8 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 				}
 				list.Add(value);
 			}
-			char *first = strtok(NULL, ",");
-			char *second = strtok(NULL, ",");
+			char * first = strtok(NULL, ",");
+			char * second = strtok(NULL, ",");
 			for (int mode = 0; mode <= MultiplayerGameMode::GetModeCount(); mode++) {
 				if (MultiplayerGameMode::Get(mode) != NULL) {
 					DebugString("Setting Campaign info for Mode %d: %s\n", mode,
@@ -1314,15 +1314,15 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 		if (WS_Find_Dialog(IDD_WOL_GAMEOPT) != 0 || WS_Find_Dialog(IDD_MPLAYER_HOST) != 0) {
 			int state;
 			switch (copy[1]) {
-			case '1':
-				state = 1;
-				break;
-			case '2':
-				state = 2;
-				break;
+				case '1':
+					state = 1;
+					break;
+				case '2':
+					state = 2;
+					break;
 			default:
-				state = 0;
-				break;
+					state = 0;
+					break;
 			}
 			Set_Player_Map_State(sender, state);
 		}
@@ -1331,7 +1331,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 	}
 	if (copy[0] == 'P') {
 		DebugString("Got Ping game options string. %s\n", copy);
-		char const *p = copy + 3;
+		char const * p = copy + 3;
 		if (Session.Type == GAME_INTERNET) {
 			while (*p != 0) {
 				char name[64];
@@ -1365,7 +1365,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 		SendDlgItemMessageA(GameoptWindow(), IDC_USERS, OD_DISABLEPAINT, 0, 1);
 	}
 	DebugString("Decoding game options %s\n", text);
-	char *token = strtok(copy, ",");
+	char * token = strtok(copy, ",");
 	if (token != NULL) {
 		Seed = atol(token);
 	}
@@ -1436,14 +1436,14 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 		strncpy(Session.ScenarioFileName, token, 0x202);
 		strcpy(Scen->ScenarioName, Session.ScenarioFileName);
 	}
-	char *digest = strtok(NULL, ":");
+	char * digest = strtok(NULL, ":");
 	if (digest != NULL) {
 		if (strcmp(Session.ScenarioDigest, digest) != 0) {
 			same_scenario = false;
 		}
 		strncpy(Session.ScenarioDigest, digest, 0x21);
 	}
-	MultiplayerGameMode *mode = MultiplayerGameMode::Get(Session.Options.MPModeIndex);
+	MultiplayerGameMode * mode = MultiplayerGameMode::Get(Session.Options.MPModeIndex);
 	if (dialog_id == IDD_MPLAYER_GUEST || dialog_id == IDD_WOL_GUEST) {
 		Change_Slot_Count(GameoptWindow(), old_count, Session.ScenarioMaxPlayers,
 			mode);
@@ -1453,7 +1453,7 @@ bool __fastcall Net2DecodeGameopt(char const * text, char const * sender) // RA2
 		found = false;
 		same_scenario = false;
 		for (int i = 0; i < Session.Scenarios.Count(); i++) {
-			MultiMission *scenario = Session.Scenarios[i];
+			MultiMission * scenario = Session.Scenarios[i];
 			if (_stricmp(Session.ScenarioFileName, scenario->Get_Filename()) == 0) {
 				CCFileClass file(scenario->Get_Filename());
 				if (file.Is_Available(false) && file.Size() == Session.ScenarioFileLength) {

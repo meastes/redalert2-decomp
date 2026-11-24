@@ -56,7 +56,7 @@ static inline void _Add_System(ParticleSystemClass * system) // RA2: systems are
 /// </summary>
 static inline Vector3 Normalize_Direction(const Vector3 & vec) // RA2: the executable normalizes through an inline layer of its own
 {
-	float len = (float)fastmath::sqrt(vec.Z*vec.Z + vec.Y*vec.Y + vec.X*vec.X);
+	float len = (float)fastmath::sqrt(vec.Z * vec.Z + vec.Y * vec.Y + vec.X * vec.X);
 	if (len != 0.0) {
 		return(vec / len);
 	}
@@ -332,12 +332,12 @@ void ParticleSystemClass::Gas_AI(void)
 	}
 
 	for (index = SystemParticles.Count() - 1; index >= 0; index--) {
-		ParticleClass *particle = SystemParticles[index];
+		ParticleClass * particle = SystemParticles[index];
 		if (particle->IsToDie) {
 			ParticleTypeClass const *type = particle->Class; // RA2: the class kept in a local
 			if (type->NextParticle != PARTICLE_NONE) {
 				Coord position = particle->PositionCoord; // RA2: the position copied by value
-				ParticleTypeClass *next = ParticleTypes[type->NextParticle];
+				ParticleTypeClass * next = ParticleTypes[type->NextParticle];
 				Coord coord = position + type->NextParticleOffset;
 				ParticleClass *spawned = new ParticleClass(next, coord, COORD_NONE, NULL); // RA2: no owning system is passed
 				if (spawned != NULL) {

@@ -893,7 +893,7 @@ bool SidebarClass::Page(bool up, int column)
 	if (column == -1) {
 		column = ActiveTabIndex;
 	}
-	StripClass &strip = Column[column];
+	StripClass & strip = Column[column];
 	int amount = Max_Visible();
 	if (strip.Scroll(up, amount)) {
 		Flag_To_Redraw();
@@ -921,7 +921,7 @@ bool SidebarClass::Page(bool up, int column)
 void SidebarClass::Draw_It(bool complete)
 {
 	DirtyRect = RECT_NONE;
-	Surface *old = LogicalSurface;
+	Surface * old = LogicalSurface;
 	LogicalSurface = SidebarSurface;
 	bool drawn = false;
 	Rect window(0, 0, SidebarSurface->Get_Width(), SidebarSurface->Get_Height());
@@ -1046,7 +1046,7 @@ void SidebarClass::Blit_Sidebar(bool complete)
 			}
 			VisibleSurface->Blit_From(
 				Rect(scrnpt.x + (Options.IsSidebarOnRight ? TacticalRect.Width : 0), scrnpt.y + SidebarRect.Y,
-					 SidebarRect.Width, SidebarSurface->Get_Height() - SidebarRect.Y),
+					SidebarRect.Width, SidebarSurface->Get_Height() - SidebarRect.Y),
 				*SidebarSurface, Rect(0, SidebarRect.Y, SidebarRect.Width, SidebarRect.Height), false, true);
 		} else if (IsToBlitSidebar) {
 			Rect sb_rect = SidebarSurface->Get_Rect();
@@ -1056,7 +1056,7 @@ void SidebarClass::Blit_Sidebar(bool complete)
 		} else {
 			VisibleSurface->Blit_From(
 				Rect(scrnpt.x + DirtyRect.X + (Options.IsSidebarOnRight ? TacticalRect.Width : 0),
-					 scrnpt.y + DirtyRect.Y, DirtyRect.Width, DirtyRect.Height),
+					scrnpt.y + DirtyRect.Y, DirtyRect.Width, DirtyRect.Height),
 				*SidebarSurface, DirtyRect, false, true);
 		}
 		IsToEraseSidebarMouse = true;
@@ -1101,14 +1101,14 @@ void SidebarClass::Select_Tab(int index)
 	if (index == ActiveTabIndex) {
 		return;
 	}
-	ShapeButtonClass &old_button = TabButton[ActiveTabIndex];
+	ShapeButtonClass & old_button = TabButton[ActiveTabIndex];
 	old_button.Turn_Off();
-	StripClass &old = Column[ActiveTabIndex];
+	StripClass & old = Column[ActiveTabIndex];
 	old.Deactivate();
 	ActiveTabIndex = index;
-	ShapeButtonClass &button = TabButton[ActiveTabIndex];
+	ShapeButtonClass & button = TabButton[ActiveTabIndex];
 	button.Turn_On();
-	StripClass &current = Column[ActiveTabIndex];
+	StripClass & current = Column[ActiveTabIndex];
 	current.Activate();
 	Update_Build_Buttons();
 	IsForceCompleteRedraw = true;
@@ -1504,7 +1504,7 @@ void SidebarClass::StripClass::Init_Buttons(int id)
 	for (int row = 0; row < rows; row++) {
 		for (int column = 0; column < 2; column++) {
 			int index = row * 2 + column;
-			SelectClass &button = SelectButton[ID * 60 + index];
+			SelectClass & button = SelectButton[ID * 60 + index];
 			button.ID = 202;
 			button.X = Map.Column[ID].X + CameoWidth * column;
 			button.Y = Map.Column[ID].Y + CameoHeight * row + 1;
@@ -1572,10 +1572,10 @@ void SidebarClass::StripClass::Remove_Buttons()
  *=============================================================================================*/
 bool SidebarClass::StripClass::Is_Before(RTTIType type, int id, RTTIType other_type, int other_id)
 {
-	TechnoTypeClass *techno = (TechnoTypeClass *)Fetch_Techno_Type(type, id);
-	TechnoTypeClass *other = (TechnoTypeClass *)Fetch_Techno_Type(other_type, other_id);
-	wchar_t const *name;
-	wchar_t const *other_name;
+	TechnoTypeClass * techno = (TechnoTypeClass *)Fetch_Techno_Type(type, id);
+	TechnoTypeClass * other = (TechnoTypeClass *)Fetch_Techno_Type(other_type, other_id);
+	wchar_t const * name;
+	wchar_t const * other_name;
 	if (other_type == RTTI_NONE) {
 		return(true);
 	}
@@ -1584,8 +1584,8 @@ bool SidebarClass::StripClass::Is_Before(RTTIType type, int id, RTTIType other_t
 	bool other_super = other_type == RTTI_SPECIAL || other_type == RTTI_SUPERWEAPON || other_type == RTTI_SUPERWEAPONTYPE;
 	if (super) {
 		if (other_super) {
-			SuperWeaponTypeClass *weapon = SuperWeaponTypes[id];
-			SuperWeaponTypeClass *other_weapon = SuperWeaponTypes[other_id];
+			SuperWeaponTypeClass * weapon = SuperWeaponTypes[id];
+			SuperWeaponTypeClass * other_weapon = SuperWeaponTypes[other_id];
 			if (weapon->RechargeTime < other_weapon->RechargeTime) {
 				return(true);
 			}
@@ -2027,7 +2027,7 @@ bool SidebarClass::StripClass::AI(KeyNumType & input, Point2D const & xy) // RA2
 /// </summary>
 /// <param name="id">The cameo slot, counted from the top of the strip as it is displayed.</param>
 /// <returns>Returns with a pointer to the help text, or NULL if that slot is empty.</returns>
-wchar_t const *SidebarClass::StripClass::Help_Text(int gadget_index)
+wchar_t const * SidebarClass::StripClass::Help_Text(int gadget_index)
 {
 	int index = gadget_index + TopIndex * 2;
 	if (!GameActive || index >= BuildableCount || BuildableCount >= 75) {
@@ -2287,14 +2287,14 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 					**	unavailable.
 					*/
 					if (darken) {
-						Draw_Shape(*SidebarSurface, *SidebarDrawer, DarkenShapes, 0, Point2D(x, y), window, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_DARKEN));
+						Draw_Shape(*SidebarSurface, *SidebarDrawer, DarkenShapes, 0, Point2D(x, y), window, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_DARKEN));
 					}
 
 					/*
 					**	RA2: a cameo flashes (darkened every other half second) until its flash frame is past.
 					*/
 					if (Buildables[index].FlashEndFrame > Frame && Frame % 16 > 8) {
-						Draw_Shape(*SidebarSurface, *SidebarDrawer, DarkenShapes, 0, Point2D(x, y), window, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_TRANSLUCENT50));
+						Draw_Shape(*SidebarSurface, *SidebarDrawer, DarkenShapes, 0, Point2D(x, y), window, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_TRANSLUCENT50));
 					}
 
 					if (name != NULL) {

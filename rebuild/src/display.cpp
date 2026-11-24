@@ -481,7 +481,7 @@ void DisplayClass::Set_Cursor_Shape(Cell const * list)
 void DisplayClass::Set_Copy_Cursor_Shape(Cell const * list) // RA2: RA2's form
 {
 	if (CopyCursorSize) {
-		Mark_Foundation_Copy(CopyZoneCell+CopyZoneOffset, false);
+		Mark_Foundation_Copy(CopyZoneCell + CopyZoneOffset, false);
 	}
 	CopyZoneOffset = CELL_NONE;
 
@@ -493,7 +493,7 @@ void DisplayClass::Set_Copy_Cursor_Shape(Cell const * list) // RA2: RA2's form
 		Cell dim = Get_Occupy_Dimensions(CopyCursorSize);
 		dim -= Cell(1,1);
 		CopyZoneOffset = -dim / 2;
-		Mark_Foundation_Copy(CopyZoneCell+CopyZoneOffset, true);
+		Mark_Foundation_Copy(CopyZoneCell + CopyZoneOffset, true);
 	} else {
 		CopyCursorSize = 0;
 	}
@@ -1552,7 +1552,7 @@ Cell DisplayClass::Calculated_Cell(SourceType dir, Cell const & waypoint, Cell c
 	if (trycell != CELL_NONE) {
 		int left = trypoint.X - LocalRect.X;
 		x = (left < LocalRect.X + (LocalRect.Width - trypoint.X)
-			? left : LocalRect.X + (LocalRect.Width - trypoint.X)) * 2;
+					? left : LocalRect.X + (LocalRect.Width - trypoint.X)) * 2;
 		y = trypoint.Y - 2 * LocalRect.Y;
 		y = min(y, -trypoint.Y + 2 * (LocalRect.Y + LocalRect.Height));
 

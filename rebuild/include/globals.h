@@ -511,16 +511,16 @@ extern int Surface_Count;
 extern unsigned short Edit_Buffer[0x1400];
 extern int Mouse_Release_Depth;
 extern bool Session_Busy;
-extern void* DialogControl_Vtable;
-extern char const *Dialog_Back_Name;
-extern char const *Listed_Kind_Art_Name;
+extern void * DialogControl_Vtable;
+extern char const * Dialog_Back_Name;
+extern char const * Listed_Kind_Art_Name;
 extern void * ArtMainButton; // RA2: 0xAC10C0, the main menu button shapes (txtlabel2.cpp)
 extern RGBClass DarkRedColor1; // RA2: 0xAC109C, a disabled button's caption outside a game (txtlabel2.cpp)
 extern RGBClass DarkRedColor2; // RA2: 0xAC1100, the same on the Soviet side (txtlabel2.cpp)
 extern RGBClass TealColor; // RA2: 0xAC1008, the same on the Allied side (txtlabel2.cpp)
-extern void *Art_Popup_Back;
-extern void *Art_Popup_Back_Allied;
-extern void *Art_Popup_Back_Soviet;
+extern void * Art_Popup_Back;
+extern void * Art_Popup_Back_Allied;
+extern void * Art_Popup_Back_Soviet;
 extern int Counter; // RA2: 0x00A3FABC, nonzero while a modal loop runs (Dialog_Message_Handler then leaves the message to it)
 
 extern QueueClass<EventClass, 256> MegaMissionQueue;

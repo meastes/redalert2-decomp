@@ -96,7 +96,7 @@ OwnerTalkClass::~OwnerTalkClass(void) // RA2: 0x0063F0C0
 /// </summary>
 bool OwnerTalkClass::Send_Player_List(void) // RA2: 0x0063F130
 {
-	TalkPacketType packet = {0};
+	TalkPacketType packet = { 0 };
 	CDTimerClass<SystemTimerClass> timer;
 
 	if (!IsRouterRunning) {
@@ -433,7 +433,7 @@ int OwnerTalkClass::Update_Master(void) // RA2: 0x0063FBA0
 /// </summary>
 void OwnerTalkClass::Send_Shutdown(void) // RA2: 0x0063FC90
 {
-	TalkPacketType packet = {0};
+	TalkPacketType packet = { 0 };
 	CDTimerClass<SystemTimerClass> timer;
 
 	if (IsRouterRunning && RouterProcess != NULL) {
@@ -478,7 +478,7 @@ bool OwnerTalkClass::Wait_For_Router_Shutdown(unsigned long timeout, bool force)
 /// </summary>
 void OwnerTalkClass::Send_Remove_Player(int id) // RA2: 0x0063FE20
 {
-	TalkPacketType packet = {0};
+	TalkPacketType packet = { 0 };
 
 	for (int i = 0; i < Connections.Count(); i++) {
 		ConnectionListStruct * entry = Connections[i];
@@ -500,7 +500,7 @@ void OwnerTalkClass::Send_Remove_Player(int id) // RA2: 0x0063FE20
 /// </summary>
 void OwnerTalkClass::Send_Port_Blitz(char port) // RA2: 0x0063FEB0
 {
-	TalkPacketType packet = {0};
+	TalkPacketType packet = { 0 };
 
 	if (IsRouterRunning) {
 		packet.Command = 6;

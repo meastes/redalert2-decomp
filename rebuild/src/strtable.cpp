@@ -51,17 +51,17 @@ int StrOption = 1; // RA2: 0x007F8CE8; initialized to 1: a text file is allowed 
 CSFLanguages StringLanguage = CSF_UNKNOWN; // RA2: 0x007F8DA0; initialized to 10, the language before a file is read
 
 CSFLanguage Languages[11] = { // RA2: 0x007F8CF0; the table ends with the entry for CSF_UNKNOWN, which has no codes
-	{CSF_US, "US", "us", "e"},
+	{ CSF_US, "US", "us", "e" },
 	{CSF_UK, "UK", "uk", "e"}, // RA2: the strings of the UK language are the English ones
-	{CSF_GERMAN, "German", "ge", "g"},
-	{CSF_FRENCH, "French", "fr", "f"},
-	{CSF_SPANISH, "Spanish", "sp", "s"},
-	{CSF_ITALIAN, "Italian", "it", "i"},
-	{CSF_JAPANESE, "Japanese", "ja", "j"},
+	{ CSF_GERMAN, "German", "ge", "g" },
+	{ CSF_FRENCH, "French", "fr", "f" },
+	{ CSF_SPANISH, "Spanish", "sp", "s" },
+	{ CSF_ITALIAN, "Italian", "it", "i" },
+	{ CSF_JAPANESE, "Japanese", "ja", "j" },
 	{CSF_JABBERWOCKIE, "Jabberwockie", "jb", "e"}, // RA2: the test language reads like English
-	{CSF_KOREAN, "Korean", "ko", "k"},
-	{CSF_CHINESE, "Chinese", "ch", "c"},
-	{CSF_UNKNOWN, "Unknown", NULL, NULL}
+	{ CSF_KOREAN, "Korean", "ko", "k" },
+	{ CSF_CHINESE, "Chinese", "ch", "c" },
+	{ CSF_UNKNOWN, "Unknown", NULL, NULL }
 };
 
 char NarrowBuffers[8][1024]; // RA2: 0x00AC136C; the eight results Wide_To_Narrow hands out in turn
@@ -383,17 +383,17 @@ void __fastcall Read_Text_Entry(FILE * file, char * source, char * text, char * 
 		switch (state) {
 		case 0: // RA2: before the name
 			if (iswspace(character) || character == '=') { // RA2: white space and = are skipped
-				continue;
+					continue;
 			}
 			state = 1; // RA2: the name starts; falls into the next case
 		case 1: // RA2: inside the name
-			if ((character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z') || (character >= '0' && character <= '9') || character == '_') {
-				*label++ = character;
-				length++;
+				if ((character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z') || (character >= '0' && character <= '9') || character == '_') {
+					*label++ = character;
+					length++;
 			} else {
 				state = 2; // RA2: anything else ends the name; the rest of the line is skipped
 			}
-			break;
+				break;
 		}
 	}
 }

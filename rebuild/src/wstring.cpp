@@ -935,7 +935,7 @@ WideWstring::WideWstring(void) :str(NULL)
 /// <summary>
 /// RA2: Constructs a wide string from a block of text.
 /// </summary>
-WideWstring::WideWstring(wchar_t const* string) :str(NULL)
+WideWstring::WideWstring(wchar_t const * string) :str(NULL)
 {
 	*this = string; // RA2: copies through the assignment
 }
@@ -944,7 +944,7 @@ WideWstring::WideWstring(wchar_t const* string) :str(NULL)
 /// <summary>
 /// RA2: Constructs a copy of another wide string.
 /// </summary>
-WideWstring::WideWstring(WideWstring const& other) :str(NULL)
+WideWstring::WideWstring(WideWstring const & other) :str(NULL)
 {
 	if (other.str != NULL)
 	{
@@ -960,7 +960,7 @@ WideWstring::WideWstring(WideWstring const& other) :str(NULL)
 WideWstring::~WideWstring(void)
 {
 	if (str)
-		delete(str);
+		delete (str);
 	str = NULL;
 }
 
@@ -968,7 +968,7 @@ WideWstring::~WideWstring(void)
 /// <summary>
 /// RA2: Compares against a block of text for equality.
 /// </summary>
-bool WideWstring::operator==(wchar_t const* other) const
+bool WideWstring::operator==(wchar_t const * other) const
 {
 	if ((str == NULL) && (other == NULL))
 		return(true);
@@ -983,7 +983,7 @@ bool WideWstring::operator==(wchar_t const* other) const
 /// <summary>
 /// RA2: Compares against another wide string for equality.
 /// </summary>
-bool WideWstring::operator==(WideWstring const& other) const
+bool WideWstring::operator==(WideWstring const & other) const
 {
 	if ((str == NULL) && (other.str == NULL))
 		return(true);
@@ -998,7 +998,7 @@ bool WideWstring::operator==(WideWstring const& other) const
 /// <summary>
 /// RA2: Compares against a block of text for inequality.
 /// </summary>
-bool WideWstring::operator!=(wchar_t const* other) const
+bool WideWstring::operator!=(wchar_t const * other) const
 {
 	if ((str == NULL) && (other == NULL))
 		return(false);
@@ -1016,7 +1016,7 @@ bool WideWstring::operator!=(wchar_t const* other) const
 /// <summary>
 /// RA2: Compares against another wide string for inequality.
 /// </summary>
-bool WideWstring::operator!=(WideWstring const& other) const
+bool WideWstring::operator!=(WideWstring const & other) const
 {
 	if ((str == NULL) && (other.str == NULL))
 		return(false);
@@ -1034,7 +1034,7 @@ bool WideWstring::operator!=(WideWstring const& other) const
 /// <summary>
 /// RA2: Replaces the text with an owned copy of a block of text.
 /// </summary>
-WideWstring& WideWstring::operator=(wchar_t const* other)
+WideWstring & WideWstring::operator=(wchar_t const * other)
 {
 	set(other);
 	return(*this);
@@ -1044,7 +1044,7 @@ WideWstring& WideWstring::operator=(wchar_t const* other)
 /// <summary>
 /// RA2: Replaces the text with an owned copy of another wide string.
 /// </summary>
-WideWstring& WideWstring::operator=(WideWstring const& other)
+WideWstring & WideWstring::operator=(WideWstring const & other)
 {
 	if ((str == NULL) && (other.str == NULL)) // RA2: compares the pointers and wcscmp here instead of operator==
 		return(*this);
@@ -1060,9 +1060,9 @@ WideWstring& WideWstring::operator=(WideWstring const& other)
 /// <summary>
 /// RA2: Appends a block of text.
 /// </summary>
-char WideWstring::cat(wchar_t const* s)
+char WideWstring::cat(wchar_t const * s)
 {
-	wchar_t* oldStr;
+	wchar_t * oldStr;
 	unsigned int len;
 
 	if (s == NULL)
@@ -1083,7 +1083,7 @@ char WideWstring::cat(wchar_t const* s)
 	wcscat(str, s);
 
 	if (oldStr)
-		delete(oldStr);
+		delete (oldStr);
 
 	return(TRUE);
 }
@@ -1092,9 +1092,9 @@ char WideWstring::cat(wchar_t const* s)
 /// <summary>
 /// RA2: Appends a fixed number of characters of a block of text.
 /// </summary>
-char WideWstring::cat(unsigned int size, wchar_t const* s)
+char WideWstring::cat(unsigned int size, wchar_t const * s)
 {
-	wchar_t* oldStr;
+	wchar_t * oldStr;
 	unsigned int len;
 
 	oldStr = str;
@@ -1113,7 +1113,7 @@ char WideWstring::cat(unsigned int size, wchar_t const* s)
 		wcsncat(str, s, size);
 
 	if (oldStr)
-		delete(oldStr);
+		delete (oldStr);
 
 	return(TRUE);
 }
@@ -1122,7 +1122,7 @@ char WideWstring::cat(unsigned int size, wchar_t const* s)
 /// <summary>
 /// RA2: Appends another wide string.
 /// </summary>
-char WideWstring::cat(WideWstring const& other)
+char WideWstring::cat(WideWstring const & other)
 {
 	return(cat(other.get()));
 }
@@ -1131,7 +1131,7 @@ char WideWstring::cat(WideWstring const& other)
 /// <summary>
 /// RA2: Appends a block of text.
 /// </summary>
-WideWstring& WideWstring::operator+=(wchar_t const* string)
+WideWstring & WideWstring::operator+=(wchar_t const * string)
 {
 	cat(string);
 	return(*this);
@@ -1141,7 +1141,7 @@ WideWstring& WideWstring::operator+=(wchar_t const* string)
 /// <summary>
 /// RA2: Appends another wide string.
 /// </summary>
-WideWstring& WideWstring::operator+=(WideWstring const& other)
+WideWstring & WideWstring::operator+=(WideWstring const & other)
 {
 	cat(other);
 	return(*this);
@@ -1151,7 +1151,7 @@ WideWstring& WideWstring::operator+=(WideWstring const& other)
 /// <summary>
 /// RA2: Joins the text and a block of text.
 /// </summary>
-WideWstring WideWstring::operator+(wchar_t const* string) const
+WideWstring WideWstring::operator+(wchar_t const * string) const
 {
 	WideWstring temp = *this;
 	temp.cat(string);
@@ -1162,7 +1162,7 @@ WideWstring WideWstring::operator+(wchar_t const* string) const
 /// <summary>
 /// RA2: Joins the text and another wide string.
 /// </summary>
-WideWstring WideWstring::operator+(WideWstring const& s) const
+WideWstring WideWstring::operator+(WideWstring const & s) const
 {
 	WideWstring temp = *this;
 	temp.cat(s);
@@ -1175,7 +1175,7 @@ WideWstring WideWstring::operator+(WideWstring const& s) const
 /// </summary>
 wchar_t WideWstring::remove(int pos, int count)
 {
-	wchar_t* s;
+	wchar_t * s;
 	int len;
 
 	len = (int)wcslen(str);
@@ -1195,7 +1195,7 @@ wchar_t WideWstring::remove(int pos, int count)
 	str[pos + count - 1] = 0;
 	wcscpy(s, str);
 	wcscat(s, &(str[pos + count]));
-	delete(str);
+	delete (str);
 	str = s;
 
 	return(TRUE);
@@ -1246,7 +1246,7 @@ void WideWstring::removeSpaces(void)
 /// <summary>
 /// RA2: Removes the leading characters found in delim.
 /// </summary>
-void WideWstring::trimLeading(WideWstring const& delim)
+void WideWstring::trimLeading(WideWstring const & delim)
 {
 	unsigned int i = 0;
 
@@ -1266,7 +1266,7 @@ void WideWstring::trimLeading(WideWstring const& delim)
 /// <summary>
 /// RA2: Removes the trailing characters found in delim.
 /// </summary>
-void WideWstring::trimTrailing(WideWstring const& delim)
+void WideWstring::trimTrailing(WideWstring const & delim)
 {
 	unsigned int i = length();
 
@@ -1287,7 +1287,7 @@ void WideWstring::trimTrailing(WideWstring const& delim)
 void WideWstring::clear(void)
 {
 	if (str)
-		delete(str);
+		delete (str);
 	str = NULL;
 }
 
@@ -1308,7 +1308,7 @@ void WideWstring::setSize(int size)
 /// <summary>
 /// RA2: Copies into a space padded cell of len characters.
 /// </summary>
-void WideWstring::cellCopy(wchar_t* dest, unsigned int len) const
+void WideWstring::cellCopy(wchar_t * dest, unsigned int len) const
 {
 	unsigned int i;
 
@@ -1322,10 +1322,10 @@ void WideWstring::cellCopy(wchar_t* dest, unsigned int len) const
 /// <summary>
 /// RA2: The text, or an empty string for none.
 /// </summary>
-wchar_t* WideWstring::get(void) const
+wchar_t * WideWstring::get(void) const
 {
 	if (!str)
-		return((wchar_t*)L"");
+		return((wchar_t *)L"");
 	return(str);
 }
 
@@ -1344,10 +1344,10 @@ wchar_t WideWstring::get(unsigned int index)
 /// <summary>
 /// RA2: The text, or an empty string for none.
 /// </summary>
-wchar_t* WideWstring::text(void) const
+wchar_t * WideWstring::text(void) const
 {
 	if (!str)
-		return((wchar_t*)L"");
+		return((wchar_t *)L"");
 	return(str);
 }
 
@@ -1386,7 +1386,7 @@ unsigned int WideWstring::length(void) const
 /// <summary>
 /// RA2: Inserts a block of text at a position.
 /// </summary>
-char WideWstring::insert(wchar_t const* instring, unsigned int pos)
+char WideWstring::insert(wchar_t const * instring, unsigned int pos)
 {
 	if (str == NULL)
 		return(set(instring));
@@ -1394,7 +1394,7 @@ char WideWstring::insert(wchar_t const* instring, unsigned int pos)
 	if (pos > wcslen(str))
 		pos = wcslen(str);
 
-	wchar_t* newstr = new wchar_t[wcslen(str) + wcslen(instring) + 1];
+	wchar_t * newstr = new wchar_t[wcslen(str) + wcslen(instring) + 1];
 	memset(newstr, 0, (wcslen(str) + wcslen(instring) + 1) * 2); // RA2: the sizes count bytes
 	wcscpy(newstr, str);
 
@@ -1403,7 +1403,7 @@ char WideWstring::insert(wchar_t const* instring, unsigned int pos)
 
 	memmove(newstr + pos, instring, wcslen(instring) * 2);
 
-	delete(str);
+	delete (str);
 	str = newstr;
 	return(TRUE);
 }
@@ -1414,7 +1414,7 @@ char WideWstring::insert(wchar_t const* instring, unsigned int pos)
 /// </summary>
 char WideWstring::insert(wchar_t k, unsigned int pos)
 {
-	wchar_t* s;
+	wchar_t * s;
 	unsigned int len;
 	wchar_t c[2];
 
@@ -1429,7 +1429,7 @@ char WideWstring::insert(wchar_t k, unsigned int pos)
 	if (pos > len)
 		pos = len;
 
-	s = (wchar_t*)new wchar_t[(len + 2)];
+	s = (wchar_t *)new wchar_t[(len + 2)];
 
 	c[0] = str[pos];
 	str[pos] = 0;
@@ -1439,7 +1439,7 @@ char WideWstring::insert(wchar_t k, unsigned int pos)
 	c[0] = k;
 	wcscat(s, c);
 	wcscat(s, &(str[pos]));
-	delete(str);
+	delete (str);
 	str = s;
 	return(TRUE);
 }
@@ -1448,10 +1448,10 @@ char WideWstring::insert(wchar_t k, unsigned int pos)
 /// <summary>
 /// RA2: Replaces every occurrence of replaceThis with withThis.
 /// </summary>
-char WideWstring::replace(wchar_t const* replaceThis, wchar_t const* withThis)
+char WideWstring::replace(wchar_t const * replaceThis, wchar_t const * withThis)
 {
 	WideWstring dest;
-	wchar_t* foundStr, * src;
+	wchar_t *foundStr, *src;
 	unsigned int len;
 
 	src = get();
@@ -1468,7 +1468,7 @@ char WideWstring::replace(wchar_t const* replaceThis, wchar_t const* withThis)
 			}
 			if (!dest.cat(withThis))
 				return(FALSE);
-			src = (wchar_t*)((unsigned int)foundStr + wcslen(replaceThis) * 2);
+			src = (wchar_t *)((unsigned int)foundStr + wcslen(replaceThis) * 2);
 		}
 		else
 		{
@@ -1485,7 +1485,7 @@ char WideWstring::replace(wchar_t const* replaceThis, wchar_t const* withThis)
 /// <summary>
 /// RA2: Sets the text to an owned copy of a block of text.
 /// </summary>
-wchar_t WideWstring::set(wchar_t const* s)
+wchar_t WideWstring::set(wchar_t const * s)
 {
 	unsigned int len;
 
@@ -1519,7 +1519,7 @@ char WideWstring::set(wchar_t c, unsigned int index)
 /// <summary>
 /// RA2: Sets the text from a fixed number of characters.
 /// </summary>
-wchar_t WideWstring::set(unsigned int size, wchar_t const* string)
+wchar_t WideWstring::set(unsigned int size, wchar_t const * string)
 {
 	unsigned int len;
 
@@ -1611,7 +1611,7 @@ char WideWstring::truncate(wchar_t c)
 	if (str == NULL)
 		return(FALSE);
 
-	wchar_t* cptr = wcschr(str, c);
+	wchar_t * cptr = wcschr(str, c);
 	if (cptr == NULL)
 		return(FALSE);
 	len = (int)(cptr - str);
@@ -1623,7 +1623,7 @@ char WideWstring::truncate(wchar_t c)
 /// <summary>
 /// RA2: Gets the token after an offset (see Wstring::getToken).
 /// </summary>
-int WideWstring::getToken(int offset, wchar_t const* delim, WideWstring& out) const
+int WideWstring::getToken(int offset, wchar_t const * delim, WideWstring & out) const
 {
 	int i;
 	int start;
@@ -1654,7 +1654,7 @@ int WideWstring::getToken(int offset, wchar_t const* delim, WideWstring& out) co
 /// <summary>
 /// RA2: Gets the line after an offset (see Wstring::getLine).
 /// </summary>
-int WideWstring::getLine(int offset, WideWstring& out) const
+int WideWstring::getLine(int offset, WideWstring & out) const
 {
 	int i;
 	int start;
@@ -1739,13 +1739,13 @@ unsigned int __fastcall Bit_Unstuff_String(unsigned char* source, wchar_t* dest,
 /// <summary>
 /// RA2: Widens a narrow string: the text goes through a scratch buffer into the result.
 /// </summary>
-WideWstring __fastcall Wstring_ToWide(Wstring const& string)
+WideWstring __fastcall Wstring_ToWide(Wstring const & string)
 {
 	int len = string.length();
-	wchar_t* buffer = new wchar_t[len + 1];
+	wchar_t * buffer = new wchar_t[len + 1];
 	Char_To_Wide(buffer, string.get(), len);
 	WideWstring wide(buffer);
-	delete(buffer);
+	delete (buffer);
 	return(wide);
 }
 
@@ -1753,13 +1753,13 @@ WideWstring __fastcall Wstring_ToWide(Wstring const& string)
 /// <summary>
 /// RA2: Narrows a wide string: the text goes through a scratch buffer into the result.
 /// </summary>
-Wstring __fastcall Wstring_Narrow(WideWstring const& wide)
+Wstring __fastcall Wstring_Narrow(WideWstring const & wide)
 {
 	int len = wide.length();
-	char* buffer = new char[len + 1];
+	char * buffer = new char[len + 1];
 	OwnerDraw::WideToCharString(buffer, wide.get(), len);
 	Wstring narrow(buffer);
-	delete(buffer);
+	delete (buffer);
 	return(narrow);
 }
 
@@ -1767,7 +1767,7 @@ Wstring __fastcall Wstring_Narrow(WideWstring const& wide)
 /// <summary>
 /// RA2: Joins a block of text and a wide string.
 /// </summary>
-WideWstring __fastcall operator+(wchar_t const* a, WideWstring const& b)
+WideWstring __fastcall operator+(wchar_t const * a, WideWstring const & b)
 {
 	return(WideWstring(a).operator+(b));
 }
@@ -1776,7 +1776,7 @@ WideWstring __fastcall operator+(wchar_t const* a, WideWstring const& b)
 /// <summary>
 /// RA2: Joins two wide strings.
 /// </summary>
-WideWstring __fastcall operator+(WideWstring const& a, WideWstring const& b)
+WideWstring __fastcall operator+(WideWstring const & a, WideWstring const & b)
 {
 	WideWstring tmp(a);
 	tmp.cat(b.get());
@@ -1787,7 +1787,7 @@ WideWstring __fastcall operator+(WideWstring const& a, WideWstring const& b)
 /// <summary>
 /// RA2: Checks whether the text holds any of the characters.
 /// </summary>
-bool WideWstring::containsAny(wchar_t const* chars) const
+bool WideWstring::containsAny(wchar_t const * chars) const
 {
 	if (chars != NULL && str != NULL)
 	{
@@ -1801,7 +1801,7 @@ bool WideWstring::containsAny(wchar_t const* chars) const
 /// <summary>
 /// RA2: Checks whether the text holds any of the characters.
 /// </summary>
-bool WideWstring::containsAny(WideWstring const& chars) const
+bool WideWstring::containsAny(WideWstring const & chars) const
 {
 	return(containsAny(chars.get()));
 }
@@ -1810,13 +1810,13 @@ bool WideWstring::containsAny(WideWstring const& chars) const
 /// <summary>
 /// RA2: Packs the 16 bit characters into a string of 7 bit characters (Bit_Stuff).
 /// </summary>
-Wstring __fastcall Wstring_FromWide(WideWstring const& wide)
+Wstring __fastcall Wstring_FromWide(WideWstring const & wide)
 {
 	int bits = (wide.length() + 1) * 16;
-	unsigned char* buffer = new unsigned char[(bits + 6) / 7];
-	Bit_Stuff((unsigned char*)wide.get(), buffer, bits);
-	Wstring packed((char*)buffer);
-	delete(buffer);
+	unsigned char * buffer = new unsigned char[(bits + 6) / 7];
+	Bit_Stuff((unsigned char *)wide.get(), buffer, bits);
+	Wstring packed((char *)buffer);
+	delete (buffer);
 	return(packed);
 }
 
@@ -1824,13 +1824,13 @@ Wstring __fastcall Wstring_FromWide(WideWstring const& wide)
 /// <summary>
 /// RA2: Unpacks a string of 7 bit characters into 16 bit characters (Bit_Unstuff_String).
 /// </summary>
-WideWstring __fastcall Wide_From_7_Bit(Wstring const& string)
+WideWstring __fastcall Wide_From_7_Bit(Wstring const & string)
 {
 	int bytes = (string.length() + 1) * 7 / 8;
 	int count = (bytes + 1) / 2;
-	wchar_t* buffer = new wchar_t[count + 1];
-	Bit_Unstuff_String((unsigned char*)string.get(), buffer, count);
+	wchar_t * buffer = new wchar_t[count + 1];
+	Bit_Unstuff_String((unsigned char *)string.get(), buffer, count);
 	WideWstring wide(buffer);
-	delete(buffer);
+	delete (buffer);
 	return(wide);
 }

@@ -275,7 +275,7 @@ static inline void Do_Record_Playback()
 	int tgt;
 	int i;
 	Point2D coord;
-	ObjectClass *obj;
+	ObjectClass * obj;
 	unsigned int sum;
 	unsigned int sum2;
 	unsigned int ltgt;
@@ -749,7 +749,7 @@ void Keyboard_Process(KeyNumType & input)
 	**	KN_1, for example, will yield TRUE if in fact the "1" key was pressed.
 	*/
 	KeyNumType key = KeyNumType(input & ~KN_RLSE_BIT); // RA2 0x005406E0: Message_Input first, then the commands through the three extra CommandClass slots
-	KeyNumType plain = KeyNumType(key & ~(WWKEY_SHIFT_BIT|WWKEY_ALT_BIT|WWKEY_CTRL_BIT|WWKEY_VK_BIT));
+	KeyNumType plain = KeyNumType(key & ~(WWKEY_SHIFT_BIT | WWKEY_ALT_BIT | WWKEY_CTRL_BIT | WWKEY_VK_BIT));
 
 	CommandClass const * cmd = HotkeyCommands[plain];
 	if (cmd == NULL) {
@@ -960,7 +960,7 @@ void Message_Input(KeyNumType &input)
 			}
 			input = KN_NONE;
 			int color = Session.Color_Index_To_Scheme(Session.PrefColor);
-			TextLabelClass *label = Session.Messages.Add_Edit(color, TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), txt, 0, beacon ? 10000 : -1);
+			TextLabelClass * label = Session.Messages.Add_Edit(color, TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), txt, 0, beacon ? 10000 : -1);
 			if (beacon) {
 				if (label) {
 					label->SkipDraw = true;
@@ -1015,7 +1015,7 @@ void Message_Input(KeyNumType &input)
 
 	if ((rc == 3 || rc == 4) && Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH) {
 		if (Session.Type == GAME_NULL_MODEM || Session.Type == GAME_MODEM) {
-			SerialPacketType *packet = (SerialPacketType *)NullModem.BuildBuf;
+			SerialPacketType * packet = (SerialPacketType *)NullModem.BuildBuf;
 			if (rc == 3 || rc == 4) {
 				packet->Command = SERIAL_MESSAGE;
 			}
@@ -1046,7 +1046,7 @@ void Message_Input(KeyNumType &input)
 						if (page == 1) {
 							int n = 0;
 							wcscpy(command, StringTable::LoadString("TXT_PAGE_COMMAND", 0, RA2_SOURCE, 1984));
-							wchar_t *p = &message[wcslen(command)];
+							wchar_t * p = &message[wcslen(command)];
 							while (*p != 0 && wcsncmp(p, L" ", 1) == 0) {
 								p++;
 							}
@@ -1071,7 +1071,7 @@ void Message_Input(KeyNumType &input)
 									Session.Color_Index_To_Scheme(Session.PrefColor), TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), (int)(Rule->MessageDelay * TICKS_PER_MINUTE), false);
 							}
 							if (rc == 4) {
-								wchar_t *buf = Session.Messages.Get_Edit_Buf();
+								wchar_t * buf = Session.Messages.Get_Edit_Buf();
 								if (buf) {
 									swprintf(prefix, StringTable::LoadString("TXT_FROM", 0, RA2_SOURCE, 2024), PlayerPtr->UIName);
 									swprintf(rest, L"%s%s %s", command, name, buf);
@@ -1097,7 +1097,7 @@ void Message_Input(KeyNumType &input)
 							bool shortform = false;
 							wcscpy(command, StringTable::LoadString("TXT_REPLY_COMMAND", 0, RA2_SOURCE, 2054));
 							wcscpy(command2, StringTable::LoadString("TXT_REPLY_COMMAND_SHORT", 0, RA2_SOURCE, 2055));
-							wchar_t *p;
+							wchar_t * p;
 							if (wcsncmp(message, command, wcslen(command)) == 0) {
 								p = &message[wcslen(command)];
 							} else {
@@ -1121,7 +1121,7 @@ void Message_Input(KeyNumType &input)
 									Session.Color_Index_To_Scheme(Session.PrefColor), TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), (int)(Rule->MessageDelay * TICKS_PER_MINUTE), false);
 							}
 							if (rc == 4) {
-								wchar_t *buf = Session.Messages.Get_Edit_Buf();
+								wchar_t * buf = Session.Messages.Get_Edit_Buf();
 								if (buf) {
 									swprintf(edit, StringTable::LoadString("TXT_FROM", 0, RA2_SOURCE, 2094), PlayerPtr->UIName);
 									if (shortform) {
@@ -1164,7 +1164,7 @@ void Message_Input(KeyNumType &input)
 				count = Houses.Count();
 				if (Session.MultiplayerObserver && (ChatTarget == 1 || ChatTarget == 2)) {
 					for (i = 0; i < count; i++) {
-						HouseClass *house = Houses[i];
+						HouseClass * house = Houses[i];
 						if (house && house->Class->IsMultiplay
 							&& ((!Session.PlayerChatEnabled[i] && ChatTarget == 1)
 								|| (!Houses[Session.Players[0]->Player.ID]->Is_Ally(house) && ChatTarget == 2))) {
@@ -1182,7 +1182,7 @@ void Message_Input(KeyNumType &input)
 			**	Network game: fill in a GlobalPacketType & send it.
 			*/
 				for (i = 0; i < count; i++) {
-					HouseClass *house = Houses[i];
+					HouseClass * house = Houses[i];
 					if (house && house->Class->IsMultiplay
 						&& ((Session.PlayerChatEnabled[i] && ChatTarget == 1)
 							|| (Houses[Session.Players[0]->Player.ID]->Is_Ally(house) && ChatTarget == 2)
@@ -1191,7 +1191,7 @@ void Message_Input(KeyNumType &input)
 						for (int j = 0; j < connections; j++) {
 							int id = Ipx.Connection_ID(j);
 							if (wcscmp(house->UIName, Ipx.Connection_Name(id)) == 0) {
-								IPXAddressClass *address = Ipx.Connection_Address(id);
+								IPXAddressClass * address = Ipx.Connection_Address(id);
 								if (Session.ViaPacketRouter) {
 									Session.GPacket.Message.Recipients |= OwnerTalk.Mask_From_ID(id);
 								} else {

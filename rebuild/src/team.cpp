@@ -1193,83 +1193,83 @@ int TeamClass::Recruit(int typeindex)
 		switch ((RTTIType)Class->TaskForce->Members[typeindex].Class->RTTI) {
 			case RTTI_INFANTRY:
 			case RTTI_INFANTRYTYPE: {
-			FootClass *best = 0;
-			int best_distance = -1;
-			for (int index = 0; index < Infantry.Count(); index++) {
-				FootClass *infantry = (FootClass *)Infantry[index];
-				if (group == -2 || infantry->Group == group || Class->IsRecruiter) {
-					int distance = infantry->Relative_Distance(center);
-					if (infantry->Group != group) {
-						distance += 0x3200;
+				FootClass * best = 0;
+				int best_distance = -1;
+				for (int index = 0; index < Infantry.Count(); index++) {
+					FootClass * infantry = (FootClass *)Infantry[index];
+					if (group == -2 || infantry->Group == group || Class->IsRecruiter) {
+						int distance = infantry->Relative_Distance(center);
+						if (infantry->Group != group) {
+							distance += 0x3200;
 					}
-					if ((distance < best_distance || best_distance == -1) && Can_Add(infantry, typeindex)) {
-						best = infantry;
-						best_distance = distance;
+						if ((distance < best_distance || best_distance == -1) && Can_Add(infantry, typeindex)) {
+							best = infantry;
+							best_distance = distance;
 					}
 				}
 			}
-			if (best != 0) {
-				best->Assign_Target(0);
-				Add(best);
-				added++;
+				if (best != 0) {
+					best->Assign_Target(0);
+					Add(best);
+					added++;
 			}
-			break;
+				break;
 		}
 			case RTTI_AIRCRAFT:
 			case RTTI_AIRCRAFTTYPE: {
-			AircraftClass *best = 0;
-			int best_distance = -1;
-			for (int index = 0; index < Aircraft.Count(); index++) {
-				AircraftClass *aircraft = Aircraft[index];
-				if (group == -2 || aircraft->Group == group || Class->IsRecruiter) {
-					int distance = aircraft->Relative_Distance(center);
-					if (aircraft->Group != group) {
-						distance += 0x3200;
+				AircraftClass * best = 0;
+				int best_distance = -1;
+				for (int index = 0; index < Aircraft.Count(); index++) {
+					AircraftClass * aircraft = Aircraft[index];
+					if (group == -2 || aircraft->Group == group || Class->IsRecruiter) {
+						int distance = aircraft->Relative_Distance(center);
+						if (aircraft->Group != group) {
+							distance += 0x3200;
 					}
-					if ((distance < best_distance || best_distance == -1) && Can_Add(aircraft, typeindex)) {
-						best = aircraft;
-						best_distance = distance;
+						if ((distance < best_distance || best_distance == -1) && Can_Add(aircraft, typeindex)) {
+							best = aircraft;
+							best_distance = distance;
 					}
 				}
 			}
-			if (best != 0) {
-				best->Assign_Target(0);
-				Add(best);
-				added++;
+				if (best != 0) {
+					best->Assign_Target(0);
+					Add(best);
+					added++;
 			}
-			break;
+				break;
 		}
 			case RTTI_UNIT:
 			case RTTI_UNITTYPE: {
-			UnitClass *best = 0;
-			int best_distance = -1;
-			for (int index = 0; index < Units.Count(); index++) {
-				UnitClass *unit = Units[index];
-				if (group == -2 || unit->Group == group || Class->IsRecruiter) {
-					int distance = unit->Relative_Distance(center);
-					if (unit->Group != group) {
-						distance += 0x3200;
+				UnitClass * best = 0;
+				int best_distance = -1;
+				for (int index = 0; index < Units.Count(); index++) {
+					UnitClass * unit = Units[index];
+					if (group == -2 || unit->Group == group || Class->IsRecruiter) {
+						int distance = unit->Relative_Distance(center);
+						if (unit->Group != group) {
+							distance += 0x3200;
 					}
-					if (unit->House == House && unit->Class == Class->TaskForce->Members[typeindex].Class) {
-						if ((distance < best_distance || best_distance == -1) && Can_Add(unit, typeindex)) {
-							best = unit;
-							best_distance = distance;
+						if (unit->House == House && unit->Class == Class->TaskForce->Members[typeindex].Class) {
+							if ((distance < best_distance || best_distance == -1) && Can_Add(unit, typeindex)) {
+								best = unit;
+								best_distance = distance;
 						}
 					}
 				}
 			}
-			if (best != 0) {
-				best->Assign_Target(0);
-				Add(best);
-				added++;
-				FootClass *passenger = (FootClass *)best->Cargo.Attached_Object();
-				while (passenger != 0) {
-					Add(passenger);
-					ObjectClass *next = passenger->Next;
-					passenger = next != 0 && (next->AbstractFlags & ABSTRACT_FOOT) ? (FootClass *)next : 0;
+				if (best != 0) {
+					best->Assign_Target(0);
+					Add(best);
+					added++;
+					FootClass * passenger = (FootClass *)best->Cargo.Attached_Object();
+					while (passenger != 0) {
+						Add(passenger);
+						ObjectClass * next = passenger->Next;
+						passenger = next != 0 && (next->AbstractFlags & ABSTRACT_FOOT) ? (FootClass *)next : 0;
 				}
 			}
-			break;
+				break;
 		}
 		}
 	}
@@ -1690,7 +1690,7 @@ bool TeamClass::Coordinate_Regroup(void)
 					unit->Assign_Destination(&Map[dest]);
 				}
 			} else {
-hold:
+			hold:
 				if (unit->Mission != MISSION_GUARD_AREA) {
 					unit->QueueMission(MISSION_GUARD, false);
 					unit->Assign_Destination(NULL);
@@ -1773,7 +1773,7 @@ void TeamClass::Coordinate_Move(void)
 						if (unit->NavCom == 0) {
 							unit->Assign_Destination(Target, true);
 						}
-						AbstractClass *navcom = unit->NavCom;
+						AbstractClass * navcom = unit->NavCom;
 						if (navcom != Target) {
 							if (unit->Techno_Type_Class()->BalloonHover
 								|| (navcom != Target && unit->Fetch_RTTI() == RTTI_AIRCRAFT && navcom == unit->Get_Cell_Ptr())) {

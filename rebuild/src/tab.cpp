@@ -99,10 +99,10 @@ int TabClass::TypeSelectCommand; // RA2: 0xABE290
 **	RA2: where the mouse was last seen over the bar (a function static of Draw_It).
 */
 struct TabMouseSpot {
-	TabMouseSpot(void) : X(0), Y(0) {}
-	~TabMouseSpot(void) {}
-	int X;
-	int Y;
+		TabMouseSpot(void) : X(0), Y(0) {}
+		~TabMouseSpot(void) {}
+		int X;
+		int Y;
 };
 
 /*
@@ -144,7 +144,7 @@ enum TabNoticeType {
 void TabClass::Free_Button_Shape(int index)	// RA2: frees the button shape when it was loaded rather than retrieved
 {
 	if (ButtonShapeAllocated[index]) {
-		delete [] (char *)ButtonShapes[index];
+		delete[] (char *)ButtonShapes[index];
 		ButtonShapeAllocated[index] = false;
 	}
 	ButtonShapes[index] = NULL;
@@ -594,7 +594,7 @@ void TabClass::Draw_It(bool complete)	// RA2: draws the command bar when flagged
 				}
 			}
 			redraw = true;
-drawn:;
+		drawn:;
 		}
 	}
 

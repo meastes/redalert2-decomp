@@ -2326,8 +2326,8 @@ bool TActionClass::TAction_ENABLE_TRIGGER(HouseClass * , ObjectClass * , Trigger
 		for (int index = 0; index < Triggers.Count(); index++) {
 			if (Triggers[index]->Class == Trigger) {
 				if ((Scen->Difficulty != 0 || Triggers[index]->Class->IsEnabledOnEasy) && // RA2: TAction_ENABLE_TRIGGER at 0x6B1F10 matches only so
-						(Scen->Difficulty != 1 || Triggers[index]->Class->IsEnabledOnMedium) &&
-						(Scen->Difficulty != 2 || Triggers[index]->Class->IsEnabledOnHard)) {
+					(Scen->Difficulty != 1 || Triggers[index]->Class->IsEnabledOnMedium) &&
+					(Scen->Difficulty != 2 || Triggers[index]->Class->IsEnabledOnHard)) {
 					Triggers[index]->Enable();
 				}
 			}

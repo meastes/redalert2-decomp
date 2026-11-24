@@ -184,7 +184,7 @@ void MessageListClass::Init(int x, int y, int max_msg, int maxchars,
 {
 	Width = width - 8;
 	DebugString("MessageListClass::Init(Width: %d)\n", width - 8); // RA2: RA2's form
-	TextLabelClass *node = MessageList;
+	TextLabelClass * node = MessageList;
 	while (node) {
 		MessageList = (TextLabelClass *)node->Remove();
 		if (node) {

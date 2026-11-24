@@ -469,7 +469,7 @@ void __fastcall Free_Dialog_Palettes(void) // RA2: 0x006F2390
 		DialogPalette = NULL;
 	}
 	if (DialogDrawer != NULL) {
-		delete [] DialogDrawer;
+		delete[] DialogDrawer;
 		DialogDrawer = NULL;
 	}
 	if (MainButtonPalette != NULL) {
@@ -477,7 +477,7 @@ void __fastcall Free_Dialog_Palettes(void) // RA2: 0x006F2390
 		MainButtonPalette = NULL;
 	}
 	if (MainButtonDrawer != NULL) {
-		delete [] MainButtonDrawer;
+		delete[] MainButtonDrawer;
 		MainButtonDrawer = NULL;
 	}
 }

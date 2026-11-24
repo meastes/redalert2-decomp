@@ -155,7 +155,7 @@ SubTitle::SubTitle(void) // RA2: 0x0069B0C0
 SubTitle::~SubTitle(void) // RA2: 0x0069B0F0
 {
 	if (Caption != NULL) {
-		delete [] Caption;
+		delete[] Caption;
 	}
 }
 
@@ -173,7 +173,7 @@ void SubTitle::Set_RGB_Color(unsigned char red, unsigned char green, unsigned ch
 void SubTitle::Set_Caption(wchar_t * string) // RA2: 0x0069B120
 {
 	if (Caption != NULL) {
-		delete [] Caption;
+		delete[] Caption;
 		Caption = NULL;
 	}
 

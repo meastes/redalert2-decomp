@@ -435,7 +435,7 @@ void Check_Mirror(void);
  *=========================================================================*/
 bool Queue_Mission(TargetClass whom, MissionType mission, TargetClass & target, TargetClass & destination)
 {
-	if (! OutList.Add(EventClass(PlayerPtr->HeapID, whom, mission, target, destination, TargetClass()))) {
+	if (!OutList.Add(EventClass(PlayerPtr->HeapID, whom, mission, target, destination, TargetClass()))) {
 		return(false);
 	} else {
 		return(true);
@@ -552,7 +552,7 @@ bool Queue_Exit(void)
 	if (Session.Type == GAME_INTERNET && Session.ViaPacketRouter && Session.Players.Count() > 2 && Session.Am_I_Master()) {
 		type = EventClass::ABOUT_TO_EXIT;
 	}
-	if (! OutList.Add(EventClass(PlayerPtr->HeapID, type))) {
+	if (!OutList.Add(EventClass(PlayerPtr->HeapID, type))) {
 		return(false);
 	}
 	else {
@@ -564,7 +564,7 @@ bool Queue_Exit(void)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList1(ConnManClass *net)
+static inline void _Clean_DoList1(ConnManClass * net)
 {
 	Clean_DoList(net);
 }
@@ -573,7 +573,7 @@ static inline void _Clean_DoList1(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList2(ConnManClass *net)
+static inline void _Clean_DoList2(ConnManClass * net)
 {
 	_Clean_DoList1(net);
 }
@@ -582,7 +582,7 @@ static inline void _Clean_DoList2(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList3(ConnManClass *net)
+static inline void _Clean_DoList3(ConnManClass * net)
 {
 	_Clean_DoList2(net);
 }
@@ -591,7 +591,7 @@ static inline void _Clean_DoList3(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList4(ConnManClass *net)
+static inline void _Clean_DoList4(ConnManClass * net)
 {
 	_Clean_DoList3(net);
 }
@@ -600,7 +600,7 @@ static inline void _Clean_DoList4(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList5(ConnManClass *net)
+static inline void _Clean_DoList5(ConnManClass * net)
 {
 	_Clean_DoList4(net);
 }
@@ -609,7 +609,7 @@ static inline void _Clean_DoList5(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList6(ConnManClass *net)
+static inline void _Clean_DoList6(ConnManClass * net)
 {
 	_Clean_DoList5(net);
 }
@@ -618,7 +618,7 @@ static inline void _Clean_DoList6(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList7(ConnManClass *net)
+static inline void _Clean_DoList7(ConnManClass * net)
 {
 	_Clean_DoList6(net);
 }
@@ -627,7 +627,7 @@ static inline void _Clean_DoList7(ConnManClass *net)
 /// <summary>
 /// RA2
 /// </summary>
-static inline void _Clean_DoList8(ConnManClass *net)
+static inline void _Clean_DoList8(ConnManClass * net)
 {
 	_Clean_DoList7(net);
 }
@@ -926,7 +926,7 @@ static void Queue_AI_Multiplayer(void)
 				WWMessageBox().Process (WAIT_TEXT("TXT_SYSTEM_NOT_RESPONDING", 1037), WAIT_TEXT("TXT_OK", 1037), NULL, NULL, false); // RA2: wide text from the string table
 			}
 			else if (rc == RC_SCENARIO_MISMATCH) {
-				WWMessageBox().Process (WAIT_TEXT("TXT_SCENARIOS_DO_NOT_MATCH", 1040), WAIT_TEXT("TXT_OK", 1040), NULL, NULL, false);
+				WWMessageBox().Process(WAIT_TEXT("TXT_SCENARIOS_DO_NOT_MATCH", 1040), WAIT_TEXT("TXT_OK", 1040), NULL, NULL, false);
 			}
 			else if (rc == RC_DOLIST_FULL) {
 				WWMessageBox().Process(WAIT_TEXT("TXT_QUEUE_FULL", 1043), WAIT_TEXT("TXT_OK", 1043), NULL, NULL, false);
@@ -1052,7 +1052,7 @@ static void Queue_AI_Multiplayer(void)
 			WWMessageBox().Process (WAIT_TEXT("TXT_SYSTEM_NOT_RESPONDING", 1195), WAIT_TEXT("TXT_OK", 1195), NULL, NULL, false); // RA2: wide text from the string table
 		}
 		else if (rc == RC_SCENARIO_MISMATCH) {
-			WWMessageBox().Process (WAIT_TEXT("TXT_SCENARIOS_DO_NOT_MATCH", 1199), WAIT_TEXT("TXT_OK", 1199), NULL, NULL, false);
+			WWMessageBox().Process(WAIT_TEXT("TXT_SCENARIOS_DO_NOT_MATCH", 1199), WAIT_TEXT("TXT_OK", 1199), NULL, NULL, false);
 		}
 		else if (rc == RC_DOLIST_FULL) {
 			WWMessageBox().Process(WAIT_TEXT("TXT_QUEUE_FULL", 1203), WAIT_TEXT("TXT_OK", 1203), NULL, NULL, false);
@@ -1192,7 +1192,7 @@ void Wait_For_End_Of_Queue(void)
 		//---------------------------------------------------------------------
 		int messages_this_loop = 1; // RA2: the limit is tested after a message was handled
 		while (true) {
-			if (!net->Get_Private_Message (multi_packet_buf, &packetlen, &id)) {
+			if (!net->Get_Private_Message(multi_packet_buf, &packetlen, &id)) {
 				break;
 			}
 
@@ -1883,8 +1883,8 @@ static RetcodeType Process_Receive_Packet(ConnManClass *net,
 		}
 		i = 0;
 		if (i < count) {
-			PacketTimingEntry *timing = (PacketTimingEntry *)&event->Data;
-			MegaFrameEntry *mega = (MegaFrameEntry *)&event->Data;
+			PacketTimingEntry * timing = (PacketTimingEntry *)&event->Data;
+			MegaFrameEntry * mega = (MegaFrameEntry *)&event->Data;
 			for (; i < count; i++, mega++, timing++) {
 				if (event->Type == EventClass::MEGAFRAMEINFO) {
 					int player = net->Connection_Index(mega->ID);
@@ -1942,7 +1942,7 @@ static RetcodeType Process_Receive_Packet(ConnManClass *net,
 	//------------------------------------------------------------------------
 	//	Compute the other player's frame # (at the time this packet was sent)
 	//------------------------------------------------------------------------
-	FrameSyncStruct *theirs = &their[index];
+		FrameSyncStruct * theirs = &their[index];
 	if (theirs->frame < (long)(event->Frame - event->Data.FrameInfo.Delay)) {
 
 		//.....................................................................
@@ -1963,7 +1963,7 @@ static RetcodeType Process_Receive_Packet(ConnManClass *net,
 	// the commands in this packet, if there are any.
 	//------------------------------------------------------------------------
 	if ((unsigned short)event->Data.FrameInfo.CommandCount > (unsigned)theirs->sent) { // RA2: the bad-count log file is gone
-		theirs->sent = (unsigned short)event->Data.FrameInfo.CommandCount;
+			theirs->sent = (unsigned short)event->Data.FrameInfo.CommandCount;
 	}
 
 	//------------------------------------------------------------------------
@@ -2000,8 +2000,8 @@ static RetcodeType Process_Receive_Packet(ConnManClass *net,
 	//------------------------------------------------------------------------
 	else {
 		if (Session.Type == GAME_INTERNET || Session.Type == GAME_IPX) { // RA2: logged
-			DebugString("Received FRAMESYNC packet from %s. Frame = %d\n", Ipx.Connection_Name(id),
-				event->Frame - event->Data.FrameInfo.Delay);
+				DebugString("Received FRAMESYNC packet from %s. Frame = %d\n", Ipx.Connection_Name(id),
+					event->Frame - event->Data.FrameInfo.Delay);
 		}
 		if (event->Data.FrameInfo.CRC != ScenarioCRC) {
 			return(RC_SCENARIO_MISMATCH);
@@ -2060,7 +2060,7 @@ static RetcodeType Process_Serial_Packet(char *multi_packet_buf,
 		if (!Session.Messages.Concat_Message(name,
 			serial_packet->ID, serial_packet->Message.Message, Rule->MessageDelay * TICKS_PER_MINUTE)) {
 			name = Narrow_To_Wide(serial_packet->Name);
-			Session.Messages.Add_Message (name,
+			Session.Messages.Add_Message(name,
 				serial_packet->ID, serial_packet->Message.Message,
 				serial_packet->ID,
 				TextPrintType(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_FULLSHADOW), Rule->MessageDelay * TICKS_PER_MINUTE, false); // RA2: Add_Message takes a final flag
@@ -2072,7 +2072,7 @@ static RetcodeType Process_Serial_Packet(char *multi_packet_buf,
 		// Save this message in our last-message buffer
 		//.....................................................................
 		if (wcslen (serial_packet->Message.Message)) { // RA2: wide message
-			wcscpy (Session.LastMessage, serial_packet->Message.Message);
+			wcscpy(Session.LastMessage, serial_packet->Message.Message);
 		}
 
 		//.....................................................................
@@ -2739,7 +2739,7 @@ static int Add_Compressed_Events(void *buf, int bufsize, int frame_delay,
 					if (Debug_Print_Events) {
 						DebugString("      adding Whom:%x Mission:%s Target:%x Dest:%x\n",
 						OutList.First().Data.MegaMission.Whom.Encode(),
-						MissionClass::Mission_Name((MissionType)mission),
+							MissionClass::Mission_Name((MissionType)mission),
 						OutList.First().Data.MegaMission.Target.Encode(),
 						OutList.First().Data.MegaMission.Destination.Encode());
 					}
@@ -3147,7 +3147,7 @@ int Extract_Compressed_Events(void * buf, int bufsize)
 						if (numunits) {
 							xTargetClass const * src = &MegamissionUnitLists[index][units];
 							do {
-								if ( !DoList.Add( eventdata ) ) {
+								if (!DoList.Add(eventdata)) {
 									return(-1);
 								}
 								count++;
@@ -4945,7 +4945,7 @@ void __fastcall Write_Sync_File(int index, EventClass *event) // RA2: 0x0062DBA0
  * HISTORY:                                                                *
  *   06/28/1996 BRR : Created.                                             *
  *=========================================================================*/
-void __fastcall Dump_Packet_Too_Late_Stuff(EventClass *event)
+void __fastcall Dump_Packet_Too_Late_Stuff(EventClass * event)
 {
 	DebugString("Packet received too late!\n");
 	DebugString("--------- Event data: -------------------\n");
@@ -5130,7 +5130,7 @@ void __fastcall Send_Port_Unreachable(void) // RA2: 0x0062E840
  * HISTORY:                                                                *
  *   11/21/1995 DRD : Created.                                             *
  *=========================================================================*/
-static int Add_Uncompressed_Events(void *buf, int bufsize, int frame_delay, int size, int cap)
+static int Add_Uncompressed_Events(void * buf, int bufsize, int frame_delay, int size, int cap)
 {
 	int num = 0;
 	int ev_size;
@@ -5202,7 +5202,7 @@ static int Add_Uncompressed_Events(void *buf, int bufsize, int frame_delay, int 
  * HISTORY:                                                                *
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-static int Build_Send_Packet(void *buf, int bufsize, int frame_delay, int num_cmds, int cap, int & processed)
+static int Build_Send_Packet(void * buf, int bufsize, int frame_delay, int num_cmds, int cap, int & processed)
 {
 	int size = 0;
 	EventClass *finfo;
@@ -5561,7 +5561,7 @@ static int Breakup_Receive_Packet(void * buf, int bufsize)
 {
 	int count = 0;
 	switch (Session.CommProtocol) {
-	case COMM_PROTOCOL_SINGLE_NO_COMP:
+		case COMM_PROTOCOL_SINGLE_NO_COMP:
 		count = Extract_Uncompressed_Events(buf, bufsize);
 		break;
 	default:
@@ -5669,8 +5669,8 @@ static inline void Close_Reconnect_Dialog()
  * HISTORY:                                                                *
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-static inline int Process_Reconnect_Dialog(ConnManClass *net, CDTimerClass<SystemTimerClass> *timeout_timer, FrameSyncStruct *their,
-	int num_conn, int reconn, int fresh, BasicTimerClass<SystemTimerClass> *timer)
+static inline int Process_Reconnect_Dialog(ConnManClass * net, CDTimerClass<SystemTimerClass> * timeout_timer, FrameSyncStruct * their,
+	int num_conn, int reconn, int fresh, BasicTimerClass<SystemTimerClass> * timer)
 {
 	int new_time;
 	int oldest_index;
@@ -5828,7 +5828,7 @@ static inline int Process_Reconnect_Dialog(ConnManClass *net, CDTimerClass<Syste
  * HISTORY:                                                                *
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-static inline int Can_Advance(ConnManClass *net, int max_ahead, FrameSyncStruct *their, int *frame_stall, int *count_stall)
+static inline int Can_Advance(ConnManClass * net, int max_ahead, FrameSyncStruct * their, int * frame_stall, int * count_stall)
 {
 	int their_oldest_frame;
 	int count_ok;
@@ -6226,7 +6226,7 @@ static void Generate_Real_Timing_Event(ConnManClass *net, int my_sent)
 	if (timeout < 2 * TIMER_SECOND) {
 		timeout = 2 * TIMER_SECOND;
 	}
-	net->Set_Timing (connection_response + TIMER_SECOND / 6, -1, timeout, false);
+	net->Set_Timing(connection_response + TIMER_SECOND / 6, -1, timeout, false);
 }
 
 
@@ -6287,8 +6287,8 @@ static void Generate_Process_Time_Event(ConnManClass *net)
 	if (IsMono) {
 		MonoClass::Enable();
 		MonoClass *page = MonoClass::Get_Page(4); // RA2: the mono pages are objects now
-		page->Set_Cursor(0,23);
-		page->Printf("Processing Ticks:%03d Frames:%03d\n", Session.ProcessTicks,Session.ProcessFrames);
+		page->Set_Cursor(0, 23);
+		page->Printf("Processing Ticks:%03d Frames:%03d\n", Session.ProcessTicks, Session.ProcessFrames);
 		MonoClass::Disable();
 	}
 

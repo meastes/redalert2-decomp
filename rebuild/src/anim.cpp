@@ -1087,15 +1087,15 @@ void AnimClass::Start(void)
 	}
 
 	if (!IsInert && Class->IsTiberiumChainReaction) {
-		CellClass *cptr = (CellClass *)&Map[Center_Coord()];
+		CellClass * cptr = (CellClass *)&Map[Center_Coord()];
 		int tib = cptr->Tiberium_Type_Here();
 
 		if (tib != TIBERIUM_NONE) {
-			TiberiumClass *tiberium = Tiberiums[tib];
+			TiberiumClass * tiberium = Tiberiums[tib];
 			cptr->Reduce_Tiberium(cptr->OverlayData + 1);
 
 			if (tiberium->Debris.Count() > 0 && (abs(Scen->RandomNumber) % 3) == 0) {
-				AnimClass *debris = new AnimClass(
+				AnimClass * debris = new AnimClass(
 					tiberium->Debris[Random_Pick(0, tiberium->Debris.Count() - 1)],
 					Center_Coord() + Coord(0, 0, 10), 0, 1, (ShapeFlags_Type)(SHAPE_CENTER | SHAPE_WIN_REL), 0);
 				debris->AlternativeDrawer = ColorSchemes[tiberium->Color]->Converter;
@@ -1136,10 +1136,10 @@ void AnimClass::Start(void)
 void AnimClass::Middle(void)
 {
 	Cell where = Center_Coord().As_Cell(); // RA2: RA2's form
-	CellClass *cell = (CellClass *)&Map[where];
+	CellClass * cell = (CellClass *)&Map[where];
 	int width = 30;
 	int height = 30;
-	ShapeSet const *shape = (ShapeSet const *)Get_Image_Data();
+	ShapeSet const * shape = (ShapeSet const *)Get_Image_Data();
 	if (shape != 0) {
 		width = shape->Get_Rect(Class->Biggest).Width;
 		height = shape->Get_Rect(Class->Biggest).Height;

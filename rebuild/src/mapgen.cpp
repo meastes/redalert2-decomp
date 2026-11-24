@@ -622,12 +622,12 @@ Cell MapRegionClass::Pick_Random_Clear_Cell_In_Zone(int zone, int region_id)
 	do {
 		data = RMGCellData[Pick_Random_UInt(0, grid_size - 1)];
 		if (++tries >= 100) {
-			return(Cell(0,0));
+			return(Cell(0, 0));
 		}
 		cellptr = &Map[data.CellID];
-	} while (data.CellID == Cell(0,0)
+	} while (data.CellID == Cell(0, 0)
 			|| Map.Get_Cell_Zone(cellptr->CellID, MZONE_NORMAL, false) != zone // RA2: the cell by reference
-			|| !cellptr->Is_Tile_Clear()
+		|| !cellptr->Is_Tile_Clear()
 			|| (region_id != -1 && data.RegionID != region_id));
 	return(data.CellID);
 } // RA2: Pick_Random_Clear_Cell_In_Zone at 0x56DEA0 has no return(c);
@@ -978,16 +978,16 @@ void MapRegionClass::Reassign_Border_Cells(int rings, unsigned int region_id)
 			}
 		}
 		if (step < rings - 1) {
-			DynamicVectorClass<Cell> *next = new DynamicVectorClass<Cell>;
+			DynamicVectorClass<Cell> * next = new DynamicVectorClass<Cell>;
 			next->Set_Growth_Step(ring->Count());
 			for (index = ring->Count() - 1; index >= 0; index--) {
 				Cell cell = (*ring)[index];
 				for (int direction = 0; direction < 8; direction++) {
-					Cell const &offset = AdjacentCell[direction & 7];
+					Cell const & offset = AdjacentCell[direction & 7];
 					Cell adjacent = cell + offset;
 					if (adjacent.Y + adjacent.X > MapStartDiagonal && adjacent.X - adjacent.Y < MapStartDiagonal &&
 						adjacent.Y - adjacent.X < MapStartDiagonal && adjacent.Y + adjacent.X <= MapEndDiagonal) {
-						MapRegionClass::CellData &data = RMGCellData[adjacent.Y * MapCellStride + adjacent.X];
+						MapRegionClass::CellData & data = RMGCellData[adjacent.Y * MapCellStride + adjacent.X];
 						if (data.RegionID == ID && data.SpreadID != step + 1) {
 							next->Add(adjacent);
 							data.SpreadID = step + 1;
@@ -1608,7 +1608,7 @@ void MapRegionClass::Build_Neighbor_Regions(void)
 		for (int direction = 0; direction < 8; direction++) {
 			Cell next = cell + AdjacentCell[direction & 7];
 			if (next.Y + next.X > MapStartDiagonal && next.X - next.Y < MapStartDiagonal &&
-			    next.Y - next.X < MapStartDiagonal && next.Y + next.X <= MapEndDiagonal) {
+				next.Y - next.X < MapStartDiagonal && next.Y + next.X <= MapEndDiagonal) {
 				if (RMGCellData) {
 					int regionIndex = RMGCellData[next.Y * MapCellStride + next.X].RegionID;
 					if (regionIndex >= 0) {
@@ -1627,7 +1627,7 @@ void MapRegionClass::Build_Neighbor_Regions(void)
 	int totalCells = MapCellStride * MapCellStride;
 	for (index = 0; index < totalCells; index++) {
 		if (RMGCellData[index].RegionID == ID &&
-		    RMGCellData[index].CellID != Cell(0, 0)) {
+			RMGCellData[index].CellID != Cell(0, 0)) {
 			CellCount++;
 		}
 	}
@@ -1663,9 +1663,9 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 		Cell cell = Pick_Random_Cell();
 
 		Rect rect1(cell.X - 1, cell.Y, 3, 1);
-		Rect rect2=rect1;
+		Rect rect2 = rect1;
 		Rect rect4(cell.X, cell.Y - 1, 1, 3);
-		Rect rect3=rect4;
+		Rect rect3 = rect4;
 
 		bool allow_rect3 = true;
 		bool allow_rect1 = true;
@@ -1676,7 +1676,7 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 			Cell cell2(rect1.X + 2, rect1.Y);
 			CellClass * cptr1 = &Map[cell1];
 			CellClass * cptr2 = &Map[cell2];
-			if (!Map.In_Local_Radar(cell1,true) || !Map.In_Local_Radar(cell2,true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
+			if (!Map.In_Local_Radar(cell1, true) || !Map.In_Local_Radar(cell2, true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
 				allow_rect1 = false;
 				break;
 			}
@@ -1690,7 +1690,7 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 					Cell cell2(rect2.X + 2, rect2.Y);
 					CellClass * cptr1 = &Map[cell1];
 					CellClass * cptr2 = &Map[cell2];
-					if (!Map.In_Local_Radar(cell1,true) || !Map.In_Local_Radar(cell2,true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
+					if (!Map.In_Local_Radar(cell1, true) || !Map.In_Local_Radar(cell2, true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
 						allow_rect1 = false;
 						break;
 					}
@@ -1712,7 +1712,7 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 			Cell cell2(rect3.X, rect3.Y + 2);
 			CellClass * cptr1 = &Map[cell1];
 			CellClass * cptr2 = &Map[cell2];
-			if (!Map.In_Local_Radar(cell1,true) || !Map.In_Local_Radar(cell2,true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
+			if (!Map.In_Local_Radar(cell1, true) || !Map.In_Local_Radar(cell2, true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
 				allow_rect3 = false;
 				break;
 			}
@@ -1726,7 +1726,7 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 					Cell cell2(rect4.X, rect4.Y + 2);
 					CellClass * cptr1 = &Map[cell1];
 					CellClass * cptr2 = &Map[cell2];
-					if (!Map.In_Local_Radar(cell1,true) || !Map.In_Local_Radar(cell2,true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
+					if (!Map.In_Local_Radar(cell1, true) || !Map.In_Local_Radar(cell2, true) || cptr1->Is_Tile_Cliff() || cptr2->Is_Tile_Cliff()) {
 						allow_rect3 = false;
 						break;
 					}
@@ -1804,13 +1804,13 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 					}
 				}
 
-				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X + bridge.Width, bridge.Y - 2, 6, 6), false) && Pick_Random_UInt(0,1)) {
+				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X + bridge.Width, bridge.Y - 2, 6, 6), false) && Pick_Random_UInt(0, 1)) {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoads + 10), Cell(bridge.X + bridge.Width, bridge.Y));
 				} else {
 					MapGeneratorClass::Place_Tile(IsometricTileTypeClass::PavedRoadEnds, Cell(bridge.X + bridge.Width, bridge.Y));
 				}
 
-				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X - 6, bridge.Y - 2, 6, 6), false) && Pick_Random_UInt(0,1)) {
+				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X - 6, bridge.Y - 2, 6, 6), false) && Pick_Random_UInt(0, 1)) {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoads + 9), Cell(bridge.X - 4, bridge.Y));
 				} else {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoadEnds + 2), Cell(bridge.X - 1, bridge.Y));
@@ -1841,13 +1841,13 @@ bool MapRegionClass::Connect_Regions_With_Bridge(MapRegionClass *region1,MapRegi
 					}
 				}
 
-				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X - 2, bridge.Y - 6, 7, 6), false) && Pick_Random_UInt(0,1)) {
+				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X - 2, bridge.Y - 6, 7, 6), false) && Pick_Random_UInt(0, 1)) {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoads + 13), Cell(bridge.X, bridge.Y - 4));
 				} else {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoadEnds + 1), Cell(bridge.X, bridge.Y - 1));
 				}
 
-				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X - 2, bridge.Y + bridge.Height, 7, 6), false) && Pick_Random_UInt(0,1)) {
+				if (MapGeneratorClass::Can_Place_Paved_Road_End(Rect(bridge.X - 2, bridge.Y + bridge.Height, 7, 6), false) && Pick_Random_UInt(0, 1)) {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoads + 12), Cell(bridge.X, bridge.Y + bridge.Height));
 				} else {
 					MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::PavedRoadEnds + 3), Cell(bridge.X, bridge.Y + bridge.Height));
@@ -2005,110 +2005,110 @@ void MapRegionClass::Make_Region_Connections(void)
 /// <returns>bool; Was a ramp carved?</returns>
 bool MapRegionClass::Connect_Regions_With_Ramp(Cell const &cell,int region_id, float density) // RA2: RA2's form of the ramp connector (0x572270): a float density, the neighbor mask as a bit set, do/while(0) with break once a ramp is built
 {
-	bool valid=true;
-	unsigned mask=Build_Neighbor_Region_Mask(cell,valid,region_id,density);
-	if(!valid)return(false);
-	bool result=false;
-	if(mask==(MG_FACINGF_N | MG_FACINGF_NE | MG_FACINGF_E | MG_FACINGF_SE | MG_FACINGF_S | MG_FACINGF_SW | MG_FACINGF_W | MG_FACINGF_NW))return(false);
+	bool valid = true;
+	unsigned mask = Build_Neighbor_Region_Mask(cell, valid, region_id, density);
+	if (!valid) return(false);
+	bool result = false;
+	if (mask == (MG_FACINGF_N | MG_FACINGF_NE | MG_FACINGF_E | MG_FACINGF_SE | MG_FACINGF_S | MG_FACINGF_SW | MG_FACINGF_W | MG_FACINGF_NW)) return(false);
 	do {
-	Cell first,second;
-	if((mask & (MG_FACINGF_N | MG_FACINGF_E))==(MG_FACINGF_N | MG_FACINGF_E) && (mask & (MG_FACINGF_S | MG_FACINGF_SW | MG_FACINGF_W))==0) {
-		first.X=cell.X-1;first.Y=cell.Y-5;
-		second.X=cell.X+5;second.Y=cell.Y+1;
-		if(mask & MG_FACINGF_NW)++first.Y;
-		if(mask & MG_FACINGF_SE)--second.X;
-		result=Build_Corner_Ramp_SW(first,second,region_id);
-		if(result)break;
+		Cell first, second;
+		if ((mask & (MG_FACINGF_N | MG_FACINGF_E)) == (MG_FACINGF_N | MG_FACINGF_E) && (mask & (MG_FACINGF_S | MG_FACINGF_SW | MG_FACINGF_W)) == 0) {
+			first.X = cell.X - 1;first.Y = cell.Y - 5;
+			second.X = cell.X + 5;second.Y = cell.Y + 1;
+			if (mask & MG_FACINGF_NW) ++first.Y;
+			if (mask & MG_FACINGF_SE) --second.X;
+			result = Build_Corner_Ramp_SW(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_E | MG_FACINGF_S))==(MG_FACINGF_E | MG_FACINGF_S) && (mask & (MG_FACINGF_NE | MG_FACINGF_SW))==0) {
-		first.X=cell.X+5;first.Y=cell.Y-1;
-		second.X=cell.X-1;second.Y=cell.Y+5;
-		if(mask & MG_FACINGF_SW)--second.Y;
-		if(mask & MG_FACINGF_NE)--first.X;
-		result=Build_Corner_Ramp_NW(first,second,region_id);
-		if(result)break;
+		if ((mask & (MG_FACINGF_E | MG_FACINGF_S)) == (MG_FACINGF_E | MG_FACINGF_S) && (mask & (MG_FACINGF_NE | MG_FACINGF_SW)) == 0) {
+			first.X = cell.X + 5;first.Y = cell.Y - 1;
+			second.X = cell.X - 1;second.Y = cell.Y + 5;
+			if (mask & MG_FACINGF_SW) --second.Y;
+			if (mask & MG_FACINGF_NE) --first.X;
+			result = Build_Corner_Ramp_NW(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_S | MG_FACINGF_W))==(MG_FACINGF_S | MG_FACINGF_W) && (mask & (MG_FACINGF_N | MG_FACINGF_NE | MG_FACINGF_E))==0) {
-		first.X=cell.X+1;first.Y=cell.Y+5;
-		second.X=cell.X-5;second.Y=cell.Y-1;
-		if(mask & MG_FACINGF_NW)--second.X;
-		if(mask & MG_FACINGF_SE)--first.Y;
-		result=Build_Corner_Ramp_NE(first,second,region_id);
-		if(result)break;
+		if ((mask & (MG_FACINGF_S | MG_FACINGF_W)) == (MG_FACINGF_S | MG_FACINGF_W) && (mask & (MG_FACINGF_N | MG_FACINGF_NE | MG_FACINGF_E)) == 0) {
+			first.X = cell.X + 1;first.Y = cell.Y + 5;
+			second.X = cell.X - 5;second.Y = cell.Y - 1;
+			if (mask & MG_FACINGF_NW) --second.X;
+			if (mask & MG_FACINGF_SE) --first.Y;
+			result = Build_Corner_Ramp_NE(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_N | MG_FACINGF_W))==(MG_FACINGF_N | MG_FACINGF_W) && (mask & (MG_FACINGF_E | MG_FACINGF_SE | MG_FACINGF_S))==0) {
-		first.X=cell.X-5;first.Y=cell.Y+1;
-		second.X=cell.X+1;second.Y=cell.Y-5;
-		if(mask & MG_FACINGF_NE)++second.Y;
-		if(mask & MG_FACINGF_SW)++first.X;
-		result=Build_Corner_Ramp_NE(first,second,region_id);
-		if(result)break;
+		if ((mask & (MG_FACINGF_N | MG_FACINGF_W)) == (MG_FACINGF_N | MG_FACINGF_W) && (mask & (MG_FACINGF_E | MG_FACINGF_SE | MG_FACINGF_S)) == 0) {
+			first.X = cell.X - 5;first.Y = cell.Y + 1;
+			second.X = cell.X + 1;second.Y = cell.Y - 5;
+			if (mask & MG_FACINGF_NE) ++second.Y;
+			if (mask & MG_FACINGF_SW) ++first.X;
+			result = Build_Corner_Ramp_NE(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_SW | MG_FACINGF_W | MG_FACINGF_NW))==0 && (mask & (MG_FACINGF_N | MG_FACINGF_S))!=0) {
-		first.X=cell.X-1;first.Y=cell.Y-4;
-		second.X=first.X;second.Y=cell.Y+4;
-		if(mask & MG_FACINGF_N) {++first.Y;++second.Y;}
-		if(mask & MG_FACINGF_S) {--second.Y;--first.Y;}
-		first.X+=(short)Pick_Random_UInt(0,1);
-		second.X+=(short)Pick_Random_UInt(0,1);
-		result=Build_West_Ramp(first,second,region_id);
-		if(result)break;
+		if ((mask & (MG_FACINGF_SW | MG_FACINGF_W | MG_FACINGF_NW)) == 0 && (mask & (MG_FACINGF_N | MG_FACINGF_S)) != 0) {
+			first.X = cell.X - 1;first.Y = cell.Y - 4;
+			second.X = first.X;second.Y = cell.Y + 4;
+			if (mask & MG_FACINGF_N) {++first.Y;++second.Y;}
+			if (mask & MG_FACINGF_S) {--second.Y;--first.Y;}
+			first.X += (short)Pick_Random_UInt(0, 1);
+			second.X += (short)Pick_Random_UInt(0, 1);
+			result = Build_West_Ramp(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_NE | MG_FACINGF_E | MG_FACINGF_SE))==0 && (mask & (MG_FACINGF_N | MG_FACINGF_S))!=0) {
-		first.X=cell.X+1;first.Y=cell.Y+4;
-		second.X=first.X;second.Y=cell.Y-4;
-		if(mask & MG_FACINGF_N) {++second.Y;++first.Y;}
-		if(mask & MG_FACINGF_S) {--first.Y;--second.Y;}
-		first.X+=(short)Pick_Random_UInt(0,1)-1;
-		second.X+=(short)Pick_Random_UInt(0,1)-1;
-		result=Build_East_Ramp(first,second,region_id);
-		if(result)break;
+		if ((mask & (MG_FACINGF_NE | MG_FACINGF_E | MG_FACINGF_SE)) == 0 && (mask & (MG_FACINGF_N | MG_FACINGF_S)) != 0) {
+			first.X = cell.X + 1;first.Y = cell.Y + 4;
+			second.X = first.X;second.Y = cell.Y - 4;
+			if (mask & MG_FACINGF_N) {++second.Y;++first.Y;}
+			if (mask & MG_FACINGF_S) {--first.Y;--second.Y;}
+			first.X += (short)Pick_Random_UInt(0, 1) - 1;
+			second.X += (short)Pick_Random_UInt(0, 1) - 1;
+			result = Build_East_Ramp(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_N | MG_FACINGF_NE | MG_FACINGF_NW))==0 && (mask & (MG_FACINGF_E | MG_FACINGF_W))!=0) {
-		first.X=cell.X+4;first.Y=cell.Y-1;
-		second.X=cell.X-4;second.Y=first.Y;
-		if(mask & MG_FACINGF_W) {++second.X;++first.X;}
-		if(mask & MG_FACINGF_E) {--first.X;--second.X;}
-		first.Y+=(short)Pick_Random_UInt(0,1);
-		second.Y+=(short)Pick_Random_UInt(0,1);
-		result=Build_North_Ramp(first,second,region_id);
-		if(result)break;
+		if ((mask & (MG_FACINGF_N | MG_FACINGF_NE | MG_FACINGF_NW)) == 0 && (mask & (MG_FACINGF_E | MG_FACINGF_W)) != 0) {
+			first.X = cell.X + 4;first.Y = cell.Y - 1;
+			second.X = cell.X - 4;second.Y = first.Y;
+			if (mask & MG_FACINGF_W) {++second.X;++first.X;}
+			if (mask & MG_FACINGF_E) {--first.X;--second.X;}
+			first.Y += (short)Pick_Random_UInt(0, 1);
+			second.Y += (short)Pick_Random_UInt(0, 1);
+			result = Build_North_Ramp(first, second, region_id);
+			if (result) break;
 	}
-	if((mask & (MG_FACINGF_SE | MG_FACINGF_S | MG_FACINGF_SW))==0 && (mask & (MG_FACINGF_E | MG_FACINGF_W))!=0) {
-		first.X=cell.X-4;first.Y=cell.Y+1;
-		second.X=cell.X+4;second.Y=first.Y;
-		if(mask & MG_FACINGF_W) {++first.X;++second.X;}
-		if(mask & MG_FACINGF_E) {--second.X;--first.X;}
-		first.Y+=(short)Pick_Random_UInt(0,1)-1;
-		second.Y+=(short)Pick_Random_UInt(0,1)-1;
-		result=Build_South_Ramp(first,second,region_id);
+		if ((mask & (MG_FACINGF_SE | MG_FACINGF_S | MG_FACINGF_SW)) == 0 && (mask & (MG_FACINGF_E | MG_FACINGF_W)) != 0) {
+			first.X = cell.X - 4;first.Y = cell.Y + 1;
+			second.X = cell.X + 4;second.Y = first.Y;
+			if (mask & MG_FACINGF_W) {++first.X;++second.X;}
+			if (mask & MG_FACINGF_E) {--second.X;--first.X;}
+			first.Y += (short)Pick_Random_UInt(0, 1) - 1;
+			second.Y += (short)Pick_Random_UInt(0, 1) - 1;
+			result = Build_South_Ramp(first, second, region_id);
 	}
-	} while(0);
-	if(density>0.5f && !result) {
-		Cell first,second;
-		if((mask & MG_FACINGF_S)==0) {
-			first.X=cell.X-4;first.Y=cell.Y+1;
-			second.X=cell.X+4;second.Y=cell.Y+1;
-			result=Build_South_Ramp(first,second,region_id);
-			if(result)return result;
+	} while (0);
+	if (density > 0.5f && !result) {
+		Cell first, second;
+		if ((mask & MG_FACINGF_S) == 0) {
+			first.X = cell.X - 4;first.Y = cell.Y + 1;
+			second.X = cell.X + 4;second.Y = cell.Y + 1;
+			result = Build_South_Ramp(first, second, region_id);
+			if (result) return result;
 		}
-		if((mask & MG_FACINGF_E)==0) {
-			first.X=cell.X+1;first.Y=cell.Y+4;
-			second.X=cell.X+1;second.Y=cell.Y-4;
-			result=Build_East_Ramp(first,second,region_id);
-			if(result)return result;
+		if ((mask & MG_FACINGF_E) == 0) {
+			first.X = cell.X + 1;first.Y = cell.Y + 4;
+			second.X = cell.X + 1;second.Y = cell.Y - 4;
+			result = Build_East_Ramp(first, second, region_id);
+			if (result) return result;
 		}
-		if((mask & MG_FACINGF_S)==0) {
-			first.X=cell.X+4;first.Y=cell.Y-1;
-			second.X=cell.X-4;second.Y=cell.Y-1;
-			result=Build_North_Ramp(first,second,region_id);
-			if(result)return result;
+		if ((mask & MG_FACINGF_S) == 0) {
+			first.X = cell.X + 4;first.Y = cell.Y - 1;
+			second.X = cell.X - 4;second.Y = cell.Y - 1;
+			result = Build_North_Ramp(first, second, region_id);
+			if (result) return result;
 		}
-		if((mask & MG_FACINGF_W)==0) {
-			first.X=cell.X-1;first.Y=cell.Y-4;
-			second.X=cell.X-1;second.Y=cell.Y+4;
-			result=Build_West_Ramp(first,second,region_id);
-			if(result)return result;
+		if ((mask & MG_FACINGF_W) == 0) {
+			first.X = cell.X - 1;first.Y = cell.Y - 4;
+			second.X = cell.X - 1;second.Y = cell.Y + 4;
+			result = Build_West_Ramp(first, second, region_id);
+			if (result) return result;
 		}
 	}
 	return result;
@@ -2220,14 +2220,14 @@ bool MapRegionClass::Build_South_Ramp(Cell const & cell1, Cell const & cell2, in
 		} else {
 			bias.X = (cell2 - Cell(span, 0)).X - cell1.X - 5;
 		}
-		static int _heights[] = {3, 2, 1, 0, 0};
-		static int _ramps[] = {11, 15, 15, 15, 7, 12, 16, 16, 16, 8};
+		static int _heights[] = { 3, 2, 1, 0, 0 };
+		static int _ramps[] = { 11, 15, 15, 15, 7, 12, 16, 16, 16, 8 };
 		for (int forward = 0; forward < span; forward++) {
 			for (int row = 0; row < 5; row++) {
 				short offset = down ? forward : -forward;
 				Cell position = Cell(cell1.X + 3, cell1.Y) + Cell(forward, row) + bias;
 				position = Cell(position.X, position.Y + offset);
-				CellClass &target = Map[position];
+				CellClass & target = Map[position];
 				target.Height = (char)(CellHeight + _heights[row] - 4);
 				target.Ramp = (unsigned char)_ramps[5 * down + row];
 				target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
@@ -2240,7 +2240,7 @@ bool MapRegionClass::Build_South_Ramp(Cell const & cell1, Cell const & cell2, in
 		for (int row = 0; row < 4; row++) {
 			Cell position = Cell(cell1.X + 3, cell1.Y) + Cell(column, row) + tail;
 			CellData::Set_Region(position, region_id);
-			CellClass &target = Map[position];
+			CellClass & target = Map[position];
 			target.Height = (char)(CellHeight - (char)row - 1);
 			target.Ramp = 4;
 			target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 3u);
@@ -2266,55 +2266,55 @@ bool MapRegionClass::Build_East_Ramp(Cell const & first, Cell const & second, in
 {
 	static int RampHeights[] = {3, 2, 1, 0, 0}; // RA2: the table at 0x7E0A28
 	static int RampShapes[] = {10, 14, 14, 14, 6, 11, 15, 15, 15, 7}; // RA2: the table at 0x7E0A3C
-	Rect area((first.X<second.X?first.X:second.X)-3,second.Y-4,(first.X>second.X?first.X:second.X)-(first.X<second.X?first.X:second.X)+11,first.Y-second.Y+9);
-	if(!Is_Ramp_Area_Clear(area,lowRegion)) {
+	Rect area((first.X < second.X ? first.X : second.X) - 3, second.Y - 4, (first.X > second.X ? first.X : second.X) - (first.X < second.X ? first.X : second.X) + 11, first.Y - second.Y + 9);
+	if (!Is_Ramp_Area_Clear(area, lowRegion)) {
 		return(false);
 	}
-	int drift=second.X-first.X;
-	int span=abs(drift);
-	int height=first.Y-second.Y;
-	if(span>height-5) {
+	int drift = second.X - first.X;
+	int span = abs(drift);
+	int height = first.Y - second.Y;
+	if (span > height - 5) {
 		return(false);
 	}
-	int half=(height+1)/2+2;
-	Flatten_Area(Rect(first.X+1,first.Y-half+2,7,half+3),lowRegion);
-	Flatten_Area(Rect(second.X+1,area.Y,7,half+2),lowRegion);
-	Flatten_Area(Rect(area.X+2,first.Y-half+2,first.X-area.X-1,half-1));
-	Flatten_Area(Rect(area.X+2,second.Y,second.X-area.X-1,half-2));
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 2),first-Cell(0,2),lowRegion,CellHeight);
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 3),second,lowRegion,CellHeight);
-	Cell tail(0,0);
-	if(drift!=0) {
-		int pick=Pick_Random_UInt(0,1);
-		int down=drift>0;
-		Cell bias(drift<0?-1:0,0);
-		if(pick==1) {
-			tail+=Cell(drift,-span);
+	int half = (height + 1) / 2 + 2;
+	Flatten_Area(Rect(first.X + 1, first.Y - half + 2, 7, half + 3), lowRegion);
+	Flatten_Area(Rect(second.X + 1, area.Y, 7, half + 2), lowRegion);
+	Flatten_Area(Rect(area.X + 2, first.Y - half + 2, first.X - area.X - 1, half - 1));
+	Flatten_Area(Rect(area.X + 2, second.Y, second.X - area.X - 1, half - 2));
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 2), first - Cell(0, 2), lowRegion, CellHeight);
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 3), second, lowRegion, CellHeight);
+	Cell tail(0, 0);
+	if (drift != 0) {
+		int pick = Pick_Random_UInt(0, 1);
+		int down = drift > 0;
+		Cell bias(drift < 0 ? -1 : 0, 0);
+		if (pick == 1) {
+			tail += Cell(drift, -span);
 		} else {
-			bias-=Cell(0,first.Y-(short)span-second.Y-5);
+			bias -= Cell(0, first.Y - (short)span - second.Y - 5);
 		}
-		for(int forward=0;forward<span;forward++) {
-			for(int row=0;row<5;row++) {
-				short offset=down?forward:-forward;
-				Cell position=Cell(first.X,first.Y-3)+Cell(row,-forward)+bias;
-				position=Cell(position.X+offset,position.Y);
-				CellClass &target=Map[position];
-				target.Height=(char)(RampHeights[row] + CellHeight - 4);
-				target.Ramp=(unsigned char)RampShapes[5*down+row];
-				target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
-				target.SubTile=0;
+		for (int forward = 0; forward < span; forward++) {
+			for (int row = 0; row < 5; row++) {
+				short offset = down ? forward : -forward;
+				Cell position = Cell(first.X, first.Y - 3) + Cell(row, -forward) + bias;
+				position = Cell(position.X + offset, position.Y);
+				CellClass & target = Map[position];
+				target.Height = (char)(RampHeights[row] + CellHeight - 4);
+				target.Ramp = (unsigned char)RampShapes[5 * down + row];
+				target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
+				target.SubTile = 0;
 			}
 		}
 	}
-	for(int column=0;column<first.Y-second.Y-span-5;column++) {
-		for(int row=0;row<4;row++) {
-			Cell position=Cell(first.X,first.Y-3)+Cell(row,-column)+tail;
-			CellData::Set_Region(position,lowRegion);
-			CellClass &target=Map[position];
-			target.Height=(char)(CellHeight-(char)row-1);
-			target.Ramp=3;
-			target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 2u);
-			target.SubTile=0;
+	for (int column = 0; column < first.Y - second.Y - span - 5; column++) {
+		for (int row = 0; row < 4; row++) {
+			Cell position = Cell(first.X, first.Y - 3) + Cell(row, -column) + tail;
+			CellData::Set_Region(position, lowRegion);
+			CellClass & target = Map[position];
+			target.Height = (char)(CellHeight - (char)row - 1);
+			target.Ramp = 3;
+			target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 2u);
+			target.SubTile = 0;
 		}
 	}
 	return(true);
@@ -2336,59 +2336,59 @@ bool MapRegionClass::Build_North_Ramp(Cell const & first, Cell const & second, i
 {
 	static int RampHeights[] = {3, 2, 1, 0, 0}; // RA2: the table at 0x7E0A64
 	static int RampShapes[] = {10, 14, 14, 14, 6, 9, 13, 13, 13, 5}; // RA2: the table at 0x7E0A78
-	Rect area(second.X-4,(first.Y<second.Y?first.Y:second.Y)-7,first.X-second.X+8,(first.Y>second.Y?first.Y:second.Y)-(first.Y<second.Y?first.Y:second.Y)+11);
-	if(!Is_Ramp_Area_Clear(area,lowRegion)) {
+	Rect area(second.X - 4, (first.Y < second.Y ? first.Y : second.Y) - 7, first.X - second.X + 8, (first.Y > second.Y ? first.Y : second.Y) - (first.Y < second.Y ? first.Y : second.Y) + 11);
+	if (!Is_Ramp_Area_Clear(area, lowRegion)) {
 		return(false);
 	}
-	int drift=second.Y-first.Y;
-	int span=abs(drift);
-	int width=first.X-second.X;
-	if(span>width-5) {
+	int drift = second.Y - first.Y;
+	int span = abs(drift);
+	int width = first.X - second.X;
+	if (span > width - 5) {
 		return(false);
 	}
-	int half=(width+1)/2+3;
-	Flatten_Area(Rect(area.X,area.Y,half+2,second.Y-area.Y),lowRegion);
-	Flatten_Area(Rect(first.X-half+2,area.Y,half+3,first.Y-area.Y),lowRegion);
-	Flatten_Area(Rect(second.X,second.Y,half-2,area.Y+area.Height-second.Y-2));
-	Flatten_Area(Rect(first.X-half+2,first.Y,half-1,area.Y+area.Height-first.Y-2));
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 4),second-Cell(0,3),lowRegion,CellHeight);
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 5),first-Cell(2,3),lowRegion,CellHeight);
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 6),first-Cell(1,1),lowRegion,CellHeight);
-	Cell tail(0,0);
-	if(drift!=0) {
-		int pick=Pick_Random_UInt(0,1);
+	int half = (width + 1) / 2 + 3;
+	Flatten_Area(Rect(area.X, area.Y, half + 2, second.Y - area.Y), lowRegion);
+	Flatten_Area(Rect(first.X - half + 2, area.Y, half + 3, first.Y - area.Y), lowRegion);
+	Flatten_Area(Rect(second.X, second.Y, half - 2, area.Y + area.Height - second.Y - 2));
+	Flatten_Area(Rect(first.X - half + 2, first.Y, half - 1, area.Y + area.Height - first.Y - 2));
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 4), second - Cell(0, 3), lowRegion, CellHeight);
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 5), first - Cell(2, 3), lowRegion, CellHeight);
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 6), first - Cell(1, 1), lowRegion, CellHeight);
+	Cell tail(0, 0);
+	if (drift != 0) {
+		int pick = Pick_Random_UInt(0, 1);
 		Cell bias;
-		bias.X=0;
-		int down=drift>0;
-		bias.Y=drift<0;
-		if(pick==1) {
-			tail+=Cell(span,-drift);
+		bias.X = 0;
+		int down = drift > 0;
+		bias.Y = drift < 0;
+		if (pick == 1) {
+			tail += Cell(span, -drift);
 		} else {
-			bias.X=(first-Cell(span,0)).X-second.X-5;
+			bias.X = (first - Cell(span, 0)).X - second.X - 5;
 		}
-		for(int forward=0;forward<span;forward++) {
-			for(int row=0;row<5;row++) {
-				short offset=down?-forward:forward;
-				Cell position=Cell(second.X+3,second.Y)+Cell(forward,-row)+bias;
-				position=Cell(position.X,position.Y+offset);
-				CellClass &target=Map[position];
+		for (int forward = 0; forward < span; forward++) {
+			for (int row = 0; row < 5; row++) {
+				short offset = down ? -forward : forward;
+				Cell position = Cell(second.X + 3, second.Y) + Cell(forward, -row) + bias;
+				position = Cell(position.X, position.Y + offset);
+				CellClass & target = Map[position];
 				short height = RampHeights[row]; // RA2: ra2-decomp src/mapgen.cpp keeps the height in a short
 				target.Height = height + CellHeight - 4;
-				target.Ramp=(unsigned char)RampShapes[5*down+row];
-				target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
-				target.SubTile=0;
+				target.Ramp = (unsigned char)RampShapes[5 * down + row];
+				target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
+				target.SubTile = 0;
 			}
 		}
 	}
-	for(int column=0;column<first.X-second.X-span-5;column++) {
-		for(int row=0;row<4;row++) {
-			Cell position=Cell(second.X+3,second.Y)+Cell(column,-row)+tail;
-			CellData::Set_Region(position,lowRegion);
-			CellClass &target=Map[position];
-			target.Height=(char)(CellHeight-(char)row-1);
-			target.Ramp=2;
-			target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 1u);
-			target.SubTile=0;
+	for (int column = 0; column < first.X - second.X - span - 5; column++) {
+		for (int row = 0; row < 4; row++) {
+			Cell position = Cell(second.X + 3, second.Y) + Cell(column, -row) + tail;
+			CellData::Set_Region(position, lowRegion);
+			CellClass & target = Map[position];
+			target.Height = (char)(CellHeight - (char)row - 1);
+			target.Ramp = 2;
+			target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 1u);
+			target.SubTile = 0;
 		}
 	}
 	return(true);
@@ -2412,55 +2412,55 @@ bool MapRegionClass::Build_West_Ramp(Cell const &first,Cell const &second,int lo
 {
 	static int RampHeights[] = {3, 2, 1, 0, 0}; // RA2: the table at 0x7E0AA0
 	static int RampShapes[] = {9, 13, 13, 13, 5, 12, 16, 16, 16, 8}; // RA2: the table at 0x7E0AB4
-	Rect area((first.X<second.X?first.X:second.X)-7,first.Y-4,(first.X>second.X?first.X:second.X)-(first.X<second.X?first.X:second.X)+11,second.Y-first.Y+9);
-	if(!Is_Ramp_Area_Clear(area,lowRegion)) {
+	Rect area((first.X < second.X ? first.X : second.X) - 7, first.Y - 4, (first.X > second.X ? first.X : second.X) - (first.X < second.X ? first.X : second.X) + 11, second.Y - first.Y + 9);
+	if (!Is_Ramp_Area_Clear(area, lowRegion)) {
 		return(false);
 	}
-	int drift=second.X-first.X;
-	int span=abs(drift);
-	if(span>second.Y-first.Y-5) {
+	int drift = second.X - first.X;
+	int span = abs(drift);
+	if (span > second.Y - first.Y - 5) {
 		return(false);
 	}
-	int half=(second.Y-first.Y+1)/2+2;
-	Flatten_Area(Rect(area.X,area.Y,first.X-area.X,half+2),lowRegion);
-	Flatten_Area(Rect(area.X,second.Y-half+3,second.X-area.X,half+2),lowRegion);
-	Flatten_Area(Rect(first.X,first.Y,area.X+area.Width-first.X-1,half-1));
-	Flatten_Area(Rect(second.X,second.Y-half+3,area.X+area.Width-second.X-1,half-2));
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 7),first-Cell(3,0),lowRegion,CellHeight);
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 8),second-Cell(3,2),lowRegion,CellHeight);
-	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 9),second-Cell(1,1),lowRegion,CellHeight);
-	Cell tail(0,0);
-	if(drift!=0) {
-		int pick=Pick_Random_UInt(0,1);
-		int down=drift>0;
-		Cell bias(drift>0,0);
-		if(pick==1) {
-			tail+=Cell(drift,span);
+	int half = (second.Y - first.Y + 1) / 2 + 2;
+	Flatten_Area(Rect(area.X, area.Y, first.X - area.X, half + 2), lowRegion);
+	Flatten_Area(Rect(area.X, second.Y - half + 3, second.X - area.X, half + 2), lowRegion);
+	Flatten_Area(Rect(first.X, first.Y, area.X + area.Width - first.X - 1, half - 1));
+	Flatten_Area(Rect(second.X, second.Y - half + 3, area.X + area.Width - second.X - 1, half - 2));
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 7), first - Cell(3, 0), lowRegion, CellHeight);
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 8), second - Cell(3, 2), lowRegion, CellHeight);
+	MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 9), second - Cell(1, 1), lowRegion, CellHeight);
+	Cell tail(0, 0);
+	if (drift != 0) {
+		int pick = Pick_Random_UInt(0, 1);
+		int down = drift > 0;
+		Cell bias(drift > 0, 0);
+		if (pick == 1) {
+			tail += Cell(drift, span);
 		} else {
-			bias+=Cell(0,second.Y-(short)span-first.Y-5);
+			bias += Cell(0, second.Y - (short)span - first.Y - 5);
 		}
-		for(int forward=0;forward<span;forward++) {
-			for(int row=0;row<5;row++) {
-				short offset=down?forward:-forward;
-				Cell position=Cell(first.X,first.Y+3)+Cell(-row,forward)+bias;
-				position=Cell(position.X+offset,position.Y);
-				CellClass &target=Map[position];
-				target.Height=(char)(RampHeights[row] + CellHeight - 4);
-				target.Ramp=(unsigned char)RampShapes[5*down+row];
-				target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
-				target.SubTile=0;
+		for (int forward = 0; forward < span; forward++) {
+			for (int row = 0; row < 5; row++) {
+				short offset = down ? forward : -forward;
+				Cell position = Cell(first.X, first.Y + 3) + Cell(-row, forward) + bias;
+				position = Cell(position.X + offset, position.Y);
+				CellClass & target = Map[position];
+				target.Height = (char)(RampHeights[row] + CellHeight - 4);
+				target.Ramp = (unsigned char)RampShapes[5 * down + row];
+				target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + target.Ramp - 1);
+				target.SubTile = 0;
 			}
 		}
 	}
-	for(int column=0;column<second.Y-first.Y-span-5;column++) {
-		for(int row=0;row<4;row++) {
-			Cell position=Cell(first.X,first.Y+3)+Cell(-row,column)+tail;
-			CellData::Set_Region(position,lowRegion);
-			CellClass &target=Map[position];
-			target.Height=(char)(CellHeight-(char)row-1);
-			target.Ramp=1;
-			target.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart);
-			target.SubTile=0;
+	for (int column = 0; column < second.Y - first.Y - span - 5; column++) {
+		for (int row = 0; row < 4; row++) {
+			Cell position = Cell(first.X, first.Y + 3) + Cell(-row, column) + tail;
+			CellData::Set_Region(position, lowRegion);
+			CellClass & target = Map[position];
+			target.Height = (char)(CellHeight - (char)row - 1);
+			target.Ramp = 1;
+			target.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart);
+			target.SubTile = 0;
 		}
 	}
 	return(true);
@@ -2547,43 +2547,43 @@ bool MapRegionClass::Build_Corner_Ramp_SE(Cell const & cell1, Cell const & cell2
 /// <returns>bool; Was the corner ramp carved?</returns>
 bool MapRegionClass::Build_Corner_Ramp_NE(Cell const &first,Cell const &second,int region) // RA2: RA2's form of the NE corner ramp (0x574930)
 {
-	int dx=first.X-second.X;
-	if(dx>=3) {
-		int dy=first.Y-second.Y;
-		if(dy>=3) {
-			int top=second.Y-7;
-			Rect area(second.X-2,top,dx+10,first.Y-second.Y+10);
-			if(Is_Ramp_Area_Clear(area,region)) {
-				Flatten_Area(Rect(area.X,area.Y,area.Width,7),region);
-				Flatten_Area(Rect(first.X+1,area.Y,7,area.Height),region);
-				Flatten_Area(Rect(second.X,second.Y,1,2));
-				Flatten_Area(Rect(first.X-1,first.Y,2,1));
-				Flatten_Area(Rect(second.X+1,second.Y+1,first.X-second.X-1,first.Y-second.Y-1));
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 2),first-Cell(0,2),region,CellHeight);
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 4),second-Cell(0,3),region,CellHeight);
-				for(int corner=0;corner<4;++corner) {
-					CellClass &cell=Map[Cell(first.X+corner,second.Y-corner)];
-					cell.Height=(char)(CellHeight-(char)corner-1);
-					cell.Ramp=6;
-					cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 5);
-					cell.SubTile=0;
+	int dx = first.X - second.X;
+	if (dx >= 3) {
+		int dy = first.Y - second.Y;
+		if (dy >= 3) {
+			int top = second.Y - 7;
+			Rect area(second.X - 2, top, dx + 10, first.Y - second.Y + 10);
+			if (Is_Ramp_Area_Clear(area, region)) {
+				Flatten_Area(Rect(area.X, area.Y, area.Width, 7), region);
+				Flatten_Area(Rect(first.X + 1, area.Y, 7, area.Height), region);
+				Flatten_Area(Rect(second.X, second.Y, 1, 2));
+				Flatten_Area(Rect(first.X - 1, first.Y, 2, 1));
+				Flatten_Area(Rect(second.X + 1, second.Y + 1, first.X - second.X - 1, first.Y - second.Y - 1));
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 2), first - Cell(0, 2), region, CellHeight);
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 4), second - Cell(0, 3), region, CellHeight);
+				for (int corner = 0; corner < 4; ++corner) {
+					CellClass & cell = Map[Cell(first.X + corner, second.Y - corner)];
+					cell.Height = (char)(CellHeight - (char)corner - 1);
+					cell.Ramp = 6;
+					cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 5);
+					cell.SubTile = 0;
 				}
-				for(int east=0;east<4;++east) {
-					for(int y=0;y<first.Y-second.Y+east-3;++y) {
-						CellClass &cell=Map[Cell(first.X+east,first.Y-y-3)];
-						cell.Height=(char)(CellHeight-(char)east-1);
-						cell.Ramp=3;
-						cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 2);
-						cell.SubTile=0;
+				for (int east = 0; east < 4; ++east) {
+					for (int y = 0; y < first.Y - second.Y + east - 3; ++y) {
+						CellClass & cell = Map[Cell(first.X + east, first.Y - y - 3)];
+						cell.Height = (char)(CellHeight - (char)east - 1);
+						cell.Ramp = 3;
+						cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 2);
+						cell.SubTile = 0;
 					}
 				}
-				for(int north=0;north<4;++north) {
-					for(int x=0;x<first.X-second.X+north-3;++x) {
-						CellClass &cell=Map[Cell(second.X+x+3,second.Y-north)];
-						cell.Height=(char)(CellHeight-(char)north-1);
-						cell.Ramp=2;
-						cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 1);
-						cell.SubTile=0;
+				for (int north = 0; north < 4; ++north) {
+					for (int x = 0; x < first.X - second.X + north - 3; ++x) {
+						CellClass & cell = Map[Cell(second.X + x + 3, second.Y - north)];
+						cell.Height = (char)(CellHeight - (char)north - 1);
+						cell.Ramp = 2;
+						cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 1);
+						cell.SubTile = 0;
 					}
 				}
 				return(true);
@@ -2608,44 +2608,44 @@ bool MapRegionClass::Build_Corner_Ramp_NE(Cell const &first,Cell const &second,i
 /// <returns>bool; Was the corner ramp carved?</returns>
 bool MapRegionClass::Build_Corner_Ramp_NW(Cell const &first,Cell const &second,int region) // RA2: RA2's form of the NW corner ramp (0x574E50): one Rect per flattened strip, the slope pieces and the three tile loops
 {
-	int dx=first.X-second.X;
-	if(dx>=3) {
-		int dy=second.Y-first.Y;
-		if(dy>=3) {
-			Rect area(second.X-7,first.Y-7,dx+10,dy+10);
-			if(Is_Ramp_Area_Clear(area,region)) {
-				Flatten_Area(Rect(area.X,area.Y,area.Width,7),region);
-				Flatten_Area(Rect(area.X,area.Y,7,area.Height),region);
-				Flatten_Area(Rect(first.X,first.Y,1,2));
-				Flatten_Area(Rect(second.X,second.Y,2,1));
-				Flatten_Area(Rect(second.X+1,first.Y+1,first.X-second.X-1,second.Y-first.Y-1));
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 5),first-Cell(2,3),region,CellHeight);
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 6),first-Cell(1,1),region,CellHeight);
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 8),second-Cell(3,2),region,CellHeight);
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 9),second-Cell(1,1),region,CellHeight);
-				for(int corner=0;corner<4;++corner) {
-					CellClass &cell=Map[Cell(second.X-corner,first.Y-corner)];
-					cell.Height=(char)(CellHeight-(char)corner-1);
-					cell.Ramp=5;
-					cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 4);
-					cell.SubTile=0;
+	int dx = first.X - second.X;
+	if (dx >= 3) {
+		int dy = second.Y - first.Y;
+		if (dy >= 3) {
+			Rect area(second.X - 7, first.Y - 7, dx + 10, dy + 10);
+			if (Is_Ramp_Area_Clear(area, region)) {
+				Flatten_Area(Rect(area.X, area.Y, area.Width, 7), region);
+				Flatten_Area(Rect(area.X, area.Y, 7, area.Height), region);
+				Flatten_Area(Rect(first.X, first.Y, 1, 2));
+				Flatten_Area(Rect(second.X, second.Y, 2, 1));
+				Flatten_Area(Rect(second.X + 1, first.Y + 1, first.X - second.X - 1, second.Y - first.Y - 1));
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 5), first - Cell(2, 3), region, CellHeight);
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 6), first - Cell(1, 1), region, CellHeight);
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 8), second - Cell(3, 2), region, CellHeight);
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 9), second - Cell(1, 1), region, CellHeight);
+				for (int corner = 0; corner < 4; ++corner) {
+					CellClass & cell = Map[Cell(second.X - corner, first.Y - corner)];
+					cell.Height = (char)(CellHeight - (char)corner - 1);
+					cell.Ramp = 5;
+					cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 4);
+					cell.SubTile = 0;
 				}
-				for(int north=0;north<4;++north) {
-					for(int x=0;x<first.X-second.X+north-3;++x) {
-						CellClass &cell=Map[Cell(first.X-x-3,first.Y-north)];
-						cell.Height=(char)(CellHeight-(char)north-1);
-						cell.Ramp=2;
-						cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 1);
-						cell.SubTile=0;
+				for (int north = 0; north < 4; ++north) {
+					for (int x = 0; x < first.X - second.X + north - 3; ++x) {
+						CellClass & cell = Map[Cell(first.X - x - 3, first.Y - north)];
+						cell.Height = (char)(CellHeight - (char)north - 1);
+						cell.Ramp = 2;
+						cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 1);
+						cell.SubTile = 0;
 					}
 				}
-				for(int west=0;west<4;++west) {
-					for(int y=0;y<second.Y-first.Y+west-3;++y) {
-						CellClass &cell=Map[Cell(second.X-west,second.Y-y-3)];
-						cell.Height=(char)(CellHeight-(char)west-1);
-						cell.Ramp=1;
-						cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart);
-						cell.SubTile=0;
+				for (int west = 0; west < 4; ++west) {
+					for (int y = 0; y < second.Y - first.Y + west - 3; ++y) {
+						CellClass & cell = Map[Cell(second.X - west, second.Y - y - 3)];
+						cell.Height = (char)(CellHeight - (char)west - 1);
+						cell.Ramp = 1;
+						cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart);
+						cell.SubTile = 0;
 					}
 				}
 				return(true);
@@ -2670,43 +2670,43 @@ bool MapRegionClass::Build_Corner_Ramp_NW(Cell const &first,Cell const &second,i
 /// <returns>bool; Was the corner ramp carved?</returns>
 bool MapRegionClass::Build_Corner_Ramp_SW(Cell const &first,Cell const &second,int region) // RA2: RA2's form of the SW corner ramp (0x5753F0)
 {
-	int dx=second.X-first.X;
-	if(dx>=3) {
-		int dy=second.Y-first.Y;
-		if(dy>=3) {
-			int top=first.Y-4;
-			Rect area(first.X-7,top,dx+10,second.Y-first.Y+10);
-			if(Is_Ramp_Area_Clear(area,region)) {
-				Flatten_Area(Rect(area.X,area.Y,7,area.Height),region);
-				Flatten_Area(Rect(area.X,second.Y+1,area.Width,7),region);
-				Flatten_Area(Rect(first.X,first.Y,2,1));
-				Flatten_Area(Rect(second.X,second.Y-1,1,2));
-				Flatten_Area(Rect(first.X+1,first.Y+1,second.X-first.X-1,second.Y-first.Y-1));
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 7),first-Cell(3,0),region,CellHeight);
-				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 1),second-Cell(2,0),region,CellHeight);
-				for(int corner=0;corner<4;++corner) {
-					CellClass &cell=Map[Cell(first.X-corner,second.Y+corner)];
-					cell.Height=(char)(CellHeight-(char)corner-1);
-					cell.Ramp=8;
-					cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 7);
-					cell.SubTile=0;
+	int dx = second.X - first.X;
+	if (dx >= 3) {
+		int dy = second.Y - first.Y;
+		if (dy >= 3) {
+			int top = first.Y - 4;
+			Rect area(first.X - 7, top, dx + 10, second.Y - first.Y + 10);
+			if (Is_Ramp_Area_Clear(area, region)) {
+				Flatten_Area(Rect(area.X, area.Y, 7, area.Height), region);
+				Flatten_Area(Rect(area.X, second.Y + 1, area.Width, 7), region);
+				Flatten_Area(Rect(first.X, first.Y, 2, 1));
+				Flatten_Area(Rect(second.X, second.Y - 1, 1, 2));
+				Flatten_Area(Rect(first.X + 1, first.Y + 1, second.X - first.X - 1, second.Y - first.Y - 1));
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 7), first - Cell(3, 0), region, CellHeight);
+				MapGeneratorClass::Place_Tile((IsometricTileType)(IsometricTileTypeClass::SlopeSetPieces + 1), second - Cell(2, 0), region, CellHeight);
+				for (int corner = 0; corner < 4; ++corner) {
+					CellClass & cell = Map[Cell(first.X - corner, second.Y + corner)];
+					cell.Height = (char)(CellHeight - (char)corner - 1);
+					cell.Ramp = 8;
+					cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 7);
+					cell.SubTile = 0;
 				}
-				for(int west=0;west<4;++west) {
-					for(int y=0;y<second.Y-first.Y+west-3;++y) {
-						CellClass &cell=Map[Cell(first.X-west,first.Y+y+3)];
-						cell.Height=(char)(CellHeight-(char)west-1);
-						cell.Ramp=1;
-						cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart);
-						cell.SubTile=0;
+				for (int west = 0; west < 4; ++west) {
+					for (int y = 0; y < second.Y - first.Y + west - 3; ++y) {
+						CellClass & cell = Map[Cell(first.X - west, first.Y + y + 3)];
+						cell.Height = (char)(CellHeight - (char)west - 1);
+						cell.Ramp = 1;
+						cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart);
+						cell.SubTile = 0;
 					}
 				}
-				for(int south=0;south<4;++south) {
-					for(int x=0;x<second.X-first.X+south-3;++x) {
-						CellClass &cell=Map[Cell(second.X-x-3,second.Y+south)];
-						cell.Height=(char)(CellHeight-(char)south-1);
-						cell.Ramp=4;
-						cell.ITType=(IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 3);
-						cell.SubTile=0;
+				for (int south = 0; south < 4; ++south) {
+					for (int x = 0; x < second.X - first.X + south - 3; ++x) {
+						CellClass & cell = Map[Cell(second.X - x - 3, second.Y + south)];
+						cell.Height = (char)(CellHeight - (char)south - 1);
+						cell.Ramp = 4;
+						cell.ITType = (IsometricTileType)((unsigned)IsometricTileTypeClass::RampStart + 3);
+						cell.SubTile = 0;
 					}
 				}
 				return(true);
@@ -5279,7 +5279,7 @@ void MapGeneratorClass::Init_Map(bool full_init) // RA2: RA2's form (0x57AE00): 
 	if (RMGCallback != NULL) RMGCallback();
 
 	if (RMGCellData != NULL) { // RA2: the old cells are only freed when there are some
-		delete [] RMGCellData;
+		delete[] RMGCellData;
 	}
 
 	RMGCellData = new MapRegionClass::CellData[MapCellStride * MapCellStride];
@@ -5534,7 +5534,7 @@ void MapGeneratorClass::Seed_Land_Type1(void) // RA2: RA2's form of Seed_Land_Ty
 	double target = (1.0 - SeedData.WaterAmount * 0.01) * (_land_maximum - _land_minimum) + _land_minimum; // RA2: the bounds are static constants, not folded literals (0x7A5C60 / 0x7A5C58)
 	int maximum = (int)((double)total * _land_chunk * target); // RA2: a static constant instead of the literal
 	Point2D origin(Map.PlayRect.Width / 2 + Map.PlayRect.Height / 2 + 1,
-				   Map.PlayRect.Width / 2 + Map.PlayRect.Height / 2);
+		Map.PlayRect.Width / 2 + Map.PlayRect.Height / 2);
 	Point2D seed = origin;
 
 	Map.Reset_Iterator();
@@ -5611,7 +5611,7 @@ void MapGeneratorClass::Seed_Land_Type2(void) // RA2: RA2's form of Seed_Land_Ty
 		double current = 0.0;
 		Rect bounds = halves[half];
 		Point2D origin(bounds.X + bounds.Width / 2 + bounds.Height / 2 + bounds.Y + 1,
-					   bounds.Y + Map.PlayRect.Width + bounds.Height / 2 - bounds.Width / 2 - bounds.X);
+			bounds.Y + Map.PlayRect.Width + bounds.Height / 2 - bounds.Width / 2 - bounds.X);
 		Point2D seed = origin;
 		double x_scale;
 		double y_scale;
@@ -6176,11 +6176,11 @@ bool MapGeneratorClass::Seed_Lake(const Cell & cell) // RA2: RA2's form of Seed_
 		cellptr->SubTile = 0;
 
 		int facing = 0;
-		CellNode *newnode = nodes + marker_index;
+		CellNode * newnode = nodes + marker_index;
 		for (; facing < 8; facing += 2) {
 			Cell newcell = Adjacent_Cell(node->Element, (FacingType)facing);
 			if (My_In_Radar(newcell)) {
-				MapRegionClass::CellData &data = RMGCellData[newcell.Y * MapCellStride + newcell.X];
+				MapRegionClass::CellData & data = RMGCellData[newcell.Y * MapCellStride + newcell.X];
 				if (data.RegionID == 0 && data.SpreadID != WorkingRegionID && Map[newcell].Is_Tile_Clear() && data.Interior) {
 					newnode->Element = newcell;
 					newnode->Score = (float)Get_Spread_Score(seed_cell, newcell, seeded_count);
@@ -6204,7 +6204,7 @@ bool MapGeneratorClass::Seed_Lake(const Cell & cell) // RA2: RA2's form of Seed_
 		}
 
 		CellClass *cellptr = &Map[remaining->Element];
-		MapRegionClass::CellData &data = RMGCellData[remaining->Element.Y * MapCellStride + remaining->Element.X];
+		MapRegionClass::CellData & data = RMGCellData[remaining->Element.Y * MapCellStride + remaining->Element.X];
 		if (data.RegionID == 0 && cellptr->Is_Tile_Clear() && data.Interior) {
 			cellptr->ITType = IsometricTileTypeClass::WaterSet;
 			cellptr->SubTile = 0;
@@ -10090,7 +10090,7 @@ void MapGeneratorClass::Generate_Lights(void)
 					if (can_place) {
 						for (j = 0; j < light_count; j++) {
 							Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, 8 * CELL_LEPTON);
-						Cell place_cell = pc.As_Cell();
+							Cell place_cell = pc.As_Cell();
 							BuildingClass * light = new BuildingClass(BuildingTypes[glite], hptr);
 							if (!light->Unlimbo(Coord(place_cell))) {
 								delete light;

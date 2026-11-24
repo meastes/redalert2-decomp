@@ -92,17 +92,17 @@ struct MouseThreadInfoStruct {
 	volatile int Quit; // RA2: volatile: the thread functions read and store this field in memory at every use (0x007717E0, 0x00771900, 0x007719A0)
 	volatile int Count; // RA2: volatile: the thread functions read and store this field in memory at every use (0x007717E0, 0x00771900, 0x007719A0)
 	volatile int Done; // RA2: volatile: the thread functions read and store this field in memory at every use (0x007717E0, 0x00771900, 0x007719A0)
-	int Unknown_0C;
+		int Unknown_0C;
 	volatile __int64 Delay; // RA2: volatile: the thread functions read and store this field in memory at every use (0x007717E0, 0x00771900, 0x007719A0)
 	volatile int Started; // RA2: volatile: the thread functions read and store this field in memory at every use (0x007717E0, 0x00771900, 0x007719A0)
 
-	void Reset(void)
+		void Reset(void)
 	{
-		Quit = 0;
-		Done = 0;
-		Started = 0;
-		Delay = 16;
-		Count = 0;
+			Quit = 0;
+			Done = 0;
+			Started = 0;
+			Delay = 16;
+			Count = 0;
 	}
 };
 
@@ -705,7 +705,7 @@ void WWMouseClass::Erase_Mouse(Surface * surface, bool issidebarsurface)
 		|| SidebarAlternate == 0) {
 		return;
 	}
-	BSurface *background;
+	BSurface * background;
 	Rect rect;
 	if (issidebarsurface) {
 		background = SidebarAlternate;

@@ -302,28 +302,28 @@ void * VocClass::PlayAt(int voc, Coord const & coord, AudioController * controll
  *   05/04/1995 JLB : Variation adjustments.                                                   *
  *   11/01/1996 JLB : House override control.                                                  *
  *=============================================================================================*/
-	if (type != NULL) {
-		int panning;
-		float volume = Volume_At(coord, &panning, type);
-		if (volume > 0) {
-			unsigned int level = (unsigned int)(volume * 16384.0f);
-			if (level >= 0x4000) {
-				level = 0x4000;
+if (type != NULL) {
+	int panning;
+	float volume = Volume_At(coord, &panning, type);
+	if (volume > 0) {
+		unsigned int level = (unsigned int)(volume * 16384.0f);
+		if (level >= 0x4000) {
+			level = 0x4000;
 			}
-			if (event != NULL || (event = AudioEventCreate(type)) != NULL) {
-				AudioEventSetVolume(event, level);
-				AudioEventSetPan(event, panning);
+		if (event != NULL || (event = AudioEventCreate(type)) != NULL) {
+			AudioEventSetVolume(event, level);
+			AudioEventSetPan(event, panning);
 			}
-		} else if (event != NULL) {
-			AudioEventStop(event);
-			event = NULL;
+	} else if (event != NULL) {
+		AudioEventStop(event);
+		event = NULL;
 		}
 	}
 
-	if (controller != NULL) {
-		controller->SetEvent(event, (VocClass *)type);
+if (controller != NULL) {
+	controller->SetEvent(event, (VocClass *)type);
 	}
-	return(event);
+return(event);
 }
 
 
@@ -839,10 +839,10 @@ HRESULT __fastcall Static_Sounds_Save(IStream * stream) // RA2: the static sound
 		VocStaticSound * sound = (VocStaticSound *)ListFirstItem(&StaticSounds);
 		while (sound) {
 			struct {
-				int Index;
+					int Index;
 				int X; // RA2: the location, as three words
-				int Y;
-				int Z;
+					int Y;
+					int Z;
 			} entry;
 			int index = VOC_NONE;
 			entry.Index = index;
@@ -881,10 +881,10 @@ long __fastcall Static_Sounds_Load(IStream * stream) // RA2: the static sounds a
 	if (SUCCEEDED(result)) {
 		for (int index = 0; index < count; index++) {
 			struct {
-				int Index;
+					int Index;
 				int X; // RA2: the location, as three words
-				int Y;
-				int Z;
+					int Y;
+					int Z;
 			} entry;
 			result = stream->Read(&entry, sizeof(entry), 0);
 			if (FAILED(result)) {

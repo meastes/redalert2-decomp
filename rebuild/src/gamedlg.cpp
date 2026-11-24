@@ -234,8 +234,8 @@ BOOL CALLBACK Game_Controls_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				ShowWindow(handle, SW_HIDE);
 			} else if (handle) {
 				SendMessage(handle, OD_TRACKNUMBERS, 0, 0);
-				Slider_SetRange(handle, 0, (OptionsClass::MAX_SPEED_SETTING-1));
-				Slider_SetPos(handle, (OptionsClass::MAX_SPEED_SETTING-1) - Options.GameSpeed);
+				Slider_SetRange(handle, 0, (OptionsClass::MAX_SPEED_SETTING - 1));
+				Slider_SetPos(handle, (OptionsClass::MAX_SPEED_SETTING - 1) - Options.GameSpeed);
 			}
 
 			if (MuteSWLaunches) { // RA2: muted launches hide the game speed slider as well
@@ -250,14 +250,14 @@ BOOL CALLBACK Game_Controls_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 			handle = GetDlgItem(window, IDC_SCROLL_SPEED_SLIDER);
 			if (handle) {
 				SendMessage(handle, OD_TRACKNUMBERS, 0, 0);
-				Slider_SetRange(handle, 0, (OptionsClass::MAX_SCROLL_SETTING-1));
-				Slider_SetPos(handle, (OptionsClass::MAX_SCROLL_SETTING-1) - Options.ScrollRate);
+				Slider_SetRange(handle, 0, (OptionsClass::MAX_SCROLL_SETTING - 1));
+				Slider_SetPos(handle, (OptionsClass::MAX_SCROLL_SETTING - 1) - Options.ScrollRate);
 			}
 
 			handle = GetDlgItem(window, IDC_DETAIL_LEVEL_SLIDER);
 			if (handle) {
 				SendMessage(handle, OD_TRACKNUMBERS, 0, 0);
-				Slider_SetRange(handle, 0, (OptionsClass::MAX_DETAIL_SETTING-1));
+				Slider_SetRange(handle, 0, (OptionsClass::MAX_DETAIL_SETTING - 1));
 				Slider_SetPos(handle, Options.DetailLevel);
 			}
 
@@ -286,7 +286,7 @@ BOOL CALLBACK Game_Controls_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				handle = GetDlgItem(window, IDC_DIFFICULTY_SLIDER);
 				if (handle) {
 					SendMessage(handle, OD_TRACKNUMBERS, 0, 0);
-					Slider_SetRange(handle, 0, (OptionsClass::MAX_DIFFICULTY_SETTING-1));
+					Slider_SetRange(handle, 0, (OptionsClass::MAX_DIFFICULTY_SETTING - 1));
 					Slider_SetPos(handle, Options.Difficulty);
 					return(0);
 				}
