@@ -134,7 +134,7 @@ def main():
         # 1. whole-file build (build.py takes the full-build lock and heavy-job slots itself)
         shutil.rmtree(build_dir, ignore_errors=True)
         with stages('whole-file build'):
-            code = run(['./build.command', '--keep-intermediates', '--output', str(build_dir)], out.parent / 'join-gate-build.log')
+            code = run(['./build.command', '--tree', 'src', '--keep-intermediates', '--output', str(build_dir)], out.parent / 'join-gate-build.log')
         found = None
         if (build_dir / 'build-receipt.json').exists():
             found = json.loads((build_dir / 'build-receipt.json').read_text())
