@@ -3194,7 +3194,6 @@ int SidebarClass::First_Used_Column() // RA2: as above
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: 54 bytes differ against 006819a0 (1314 B, every instruction the image's but three operand orders: the two TacticalRect sums and the row sum): ra2-decomp's text (Max_Visible() for the rows, its named locals x, y, power_x, tab_x, waypoint_x, cameo_x, cameo_y, tab_button, cameo_button and Region.Set). The three orders follow the number of locals the function holds, its expanded members' locals included: exact with five, six, ten or eleven more locals (dead `int p = 0;` probes, never a landing form), which no reference supplies. The head is Recalc_Horizontal_Layout() expanded (ra2-decomp calls its layout member there): the call gives these instructions only with that member written on SidebarRect.X, which costs SelectClass::Action 0x6809F0 (count-sensitive), so the head stays written out (lane F48, 2026-11-23)
 void SidebarClass::Reposition_Sidebar() // RA2: as above
 {
 	PowerClass::Reposition_Sidebar(); // RA2: as above
@@ -3203,7 +3202,8 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 	 * Position the sidebar.
 	 */
 	if (Options.IsSidebarOnRight) {
-		SidebarRect.X = TacticalRect.X + TacticalRect.Width;
+		int right_edge = TacticalRect.X + TacticalRect.Width;
+		SidebarRect.X = right_edge;
 	} else {
 		SidebarRect.X = 0; // RA2: as above
 	}
@@ -3227,7 +3227,8 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 		SidebarShapes[SBSHAPE_BOTTOM] = (ShapeSet const *)MixFileClass::Retrieve("SIDEGDI3.SHP"); // RA2: as above
 	}
 
-	Background.Set_Position(SidebarRect.X + 0x10, TacticalRect.Y); // RA2: as above
+	int background_x = SidebarRect.X + 0x10;
+	Background.Set_Position(background_x, TacticalRect.Y); // RA2: as above
 	Background.Flag_To_Redraw();
 	int x = 0; // RA2: as above
 	int y = RadarButton.Y + RadarButton.Height; // RA2: as above
@@ -3269,10 +3270,12 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 	int rows = Max_Visible(); // RA2: as above
 	int count = rows * 2; // RA2: as above
 	for (int column = 0; column < 4; column++) { // RA2: as above
-		StripClass::SelectClass *button = &StripClass::SelectButton[column * 60]; // RA2: as above
+		int first = column * 60;
+		StripClass::SelectClass * button = &StripClass::SelectButton[first]; // RA2: as above
 		for (int row = 0; row < rows; row++) { // RA2: as above
 			for (int side = 0; side < 2; side++, button++) { // RA2: as above
-				int cameo_y = StripTop + CameoHeight * row + 1; // RA2: as above
+				int row_y = CameoHeight * row;
+				int cameo_y = StripTop + row_y + 1; // RA2: as above
 				int cameo_x = StripLeft + CameoWidth * side; // RA2: as above
 				button->Set_Position(cameo_x, cameo_y); // RA2: as above
 				button->Flag_To_Redraw(); // RA2: as above
@@ -3283,20 +3286,22 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 	if (ToolTips != 0) { // RA2: as above
 		ToolTip tip; // RA2: as above
 		for (int tab = 0; tab < 4; tab++) { // RA2: as above
-			tip.ID = tab + 0xCB; // RA2: as above
+			int tab_id = tab + 0xCB;
+			tip.ID = tab_id; // RA2: as above
 			tip.Text = 0; // RA2: as above
 			ShapeButtonClass const & tab_button = TabButton[tab]; // RA2: as above
 			tip.Region.Set(tab_button.X, tab_button.Y, tab_button.Width, tab_button.Height); // RA2: as above
-			ToolTips->Remove(tip.ID); // RA2: as above
+			ToolTips->Remove(tab_id); // RA2: as above
 			ToolTips->Add(&tip); // RA2: as above
 		}
 		for (int index = 0; index < count; index++) { // RA2: as above
-			tip.ID = index + 1000; // RA2: as above
+			int cameo_id = index + 1000;
+			tip.ID = cameo_id; // RA2: as above
 			tip.Text = 0; // RA2: as above
 			StripClass::SelectClass const & cameo_button = StripClass::SelectButton[index]; // RA2: as above
 			tip.Region.Set(cameo_button.X, cameo_button.Y, cameo_button.Width, cameo_button.Height); // RA2: as above
 			tip.IsAnchored = true; // RA2: as above
-			ToolTips->Remove(tip.ID); // RA2: as above
+			ToolTips->Remove(cameo_id); // RA2: as above
 			ToolTips->Add(&tip); // RA2: as above
 		}
 		tip.IsAnchored = false; // RA2: as above
@@ -3322,7 +3327,6 @@ void SidebarClass::Reposition_Sidebar() // RA2: as above
 		ToolTips->Add(&tip); // RA2: as above
 	}
 }
-#endif
 
 
 /// <summary>
