@@ -13,7 +13,7 @@
     "_CPUType": 8394147,
     "_VendorID": 8394149,
     "_strncpy": 7873488,
-    "_CPUModel": 8394148,
+    "?CPUModel@@3DA": 8394148,
     "??_C@_0N@OLMF@AuthenticAMD?$AA@": 8227004,
     "_stricmp": 7872288,
     "??_C@_0N@MOOL@CyrixInstead?$AA@": 8226988,
@@ -95,7 +95,7 @@
           "resolved": 2816379
         }
       ],
-      "source_sha256": "21c90aac1c831f2be26ecf23f3a4a0372dff2c8e71724a8ad583ba066b429cc6",
+      "source_sha256": "9c155dbd408ed1e685ef926a5a500b5e365bcd87abefd37b91e6b839c63a2123",
       "source": "rebuild/src/getcpu.cpp",
       "population": "rebuild-getcpu",
       "source_order": 5057056,
@@ -166,7 +166,7 @@
         {
           "offset": 58,
           "kind": 6,
-          "symbol": "_CPUModel",
+          "symbol": "?CPUModel@@3DA",
           "target": 8394148,
           "addend": 0,
           "resolved": 8394148
@@ -206,7 +206,7 @@
         {
           "offset": 160,
           "kind": 6,
-          "symbol": "_CPUModel",
+          "symbol": "?CPUModel@@3DA",
           "target": 8394148,
           "addend": 0,
           "resolved": 8394148
@@ -284,7 +284,7 @@
           "resolved": 5057319
         }
       ],
-      "source_sha256": "21c90aac1c831f2be26ecf23f3a4a0372dff2c8e71724a8ad583ba066b429cc6",
+      "source_sha256": "9c155dbd408ed1e685ef926a5a500b5e365bcd87abefd37b91e6b839c63a2123",
       "source": "rebuild/src/getcpu.cpp",
       "population": "rebuild-getcpu",
       "source_order": 5057120,
@@ -336,7 +336,7 @@
           "resolved": 8227020
         }
       ],
-      "source_sha256": "21c90aac1c831f2be26ecf23f3a4a0372dff2c8e71724a8ad583ba066b429cc6",
+      "source_sha256": "9c155dbd408ed1e685ef926a5a500b5e365bcd87abefd37b91e6b839c63a2123",
       "source": "rebuild/src/getcpu.cpp",
       "population": "rebuild-getcpu",
       "source_order": 5057408,

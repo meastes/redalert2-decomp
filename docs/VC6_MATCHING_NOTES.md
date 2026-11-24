@@ -4923,3 +4923,49 @@ to an address, prov.py edits single manifest records in place.
   0x73CCB0 (4 bytes, two frame homes exchanged since the globals.h scalars) is exact under the current headers with
   the twin's `wchar_t const * description = Session.Options.ScenarioDescription;` ahead of the Wstring, one more
   definition ahead of the homes. Before a count-sensitive row goes to the flex list, compile its twin's statements.
+
+## A handler's calling convention decides the scheduling of its expanded calls; a callee the image calls late must still be small enough to be a site; twin text that rests on the sibling's own members (found in the rebuild (lane F54, high))
+
+Found in the rebuild (lane F54, high). Lane tools in build/r/f54: v.py (edit sets against one row, call-list diff), yr.py
+(call list or listing of a Yuri's Revenge function), tdiff.py (normalised text difference against the twin).
+
+- planmgr Planning_Left_Press 0x617340 (818 B, exact): 17 bytes had stood since lane F29, argument scheduling in three
+  expanded Planning_Refuse copies (`push 0` against `mov edx, 0x2000`) and one `mov al, 1`. No count moved them (1 to 48
+  declarations ahead of the function included). The twin declares the handler `bool __fastcall (Point2D)`; the tree had
+  `__stdcall` from mischa85's two-int name. With a struct by value both conventions push the same bytes and the caller's
+  code is the same, so only the mangled name tells them apart, but the callee's expanded fastcall calls are scheduled
+  differently. When a residue is scheduling inside expanded copies and nothing else, compare the declaration's tokens with
+  the twin's (convention, by value or reference) before any count.
+- A callee the image calls near the end of a root still has to be a site. planmgr Planning_Add_Order 0x614EC0 calls
+  Planning_Copy_Members 0x6167F0 last. Main's text of that function is written out (the member constructed in place) and
+  is exact for its own row, but it is too large to be an inline candidate, so the root has one site fewer and every
+  nested share ahead of it is larger: the search's Member_Owner expanded where the image calls it. ra2-decomp's short
+  text (`last->Member_Owner(i)`, `node->Add_Member(owner, &event)`) is exact for the row too and is a site. Two texts
+  exact for a function's own bytes are not equal for its callers; when a root is "one site short" look at what its last
+  calls are made of.
+- With that, the planning family closes on twin text alone except one spend: `return member->Get_Owner();` in
+  Member_Owner, Planning_Connect_Selection whole (its file-local Connect_Node_Target, the selected node stored directly),
+  Planning_Copy_Members and Planning_Add_Order whole give Planning_Execute 0x614BA0 exact and leave Add_Order 472 bytes
+  off (Last_Node expanded). Each piece measured alone had failed in earlier lanes; lane F50's rule (take every difference
+  of the twin at once) holds across a unit's functions, not only inside one. The twin gets the last spend from the string
+  lookup written in place in its refusal helper, which the shared line number rules out here; the held Recount form
+  supplies it (variation_candidates.csv, with a ready patch: planmgr 331/331). Not landed: the owner keeps the status quo
+  while the interim state would lose bytes.
+- Compare the sibling's image before trusting its text for a budget row. netshare Scenario_DlgProc 0x5C69E0: Yuri's
+  Revenge expands the vector constructor in all three copies of the list helper; Red Alert 2 calls it in the middle copy
+  (0x5CD770) and expands Clear there. The twin's text reproduces its own image, which is ours today, so it cannot give
+  the middle copy. The root is over the 1000 floor (two dead stores at its head change the last copy's calls), and
+  Yuri's Revenge's added selection test is root text: the two images differ by budget, not by statements.
+- scenario ScenarioClass(NoInitClass) 0x65B780: the two images are the same shape (three vector constructor calls). The
+  twin's class has two Yuri's Revenge members with empty inline constructors ahead of the lists (`Point2D
+  StartingPoints[8]`, `Cell HouseHomeCells[8]`); Red Alert 2's class has no room for them (the waypoints end at 0x7C6,
+  the timer starts at 0x7C8). The twin's extra sites are its own members, so the missing site here is a member this
+  tree declares flat or a constructor form; every reference declares the briefing positions as four ints.
+- wonline OnChannelJoin 0x75F530: the tie that follows the function's count of distinct static addresses counts only
+  the function's own text. 46 dead reads inside it give every instruction; the same reads in the member defined before
+  it or in a file function ahead of the class change nothing, and so does defining it out of the class as the twin
+  does. It is not a declaration-count row.
+- A new declaration in a shared header can flip a watched count row in another unit after a merge. `extern char
+  CPUModel;` in getcpu.h was neutral on the lane's base and moved queue Print_CRCs 0x62A360 out of its window once
+  main's headers had moved. Both references declare the byte in the source file (mischa85 inside the function, the form taken: the structure gate allows no file-level extern); there it costs nothing.
+  Check the watched rows again after merging main, not only before.
