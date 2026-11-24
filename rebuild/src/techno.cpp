@@ -7152,8 +7152,7 @@ void TechnoClass::Techno_Draw_Voxel_Shadow(VoxelDataStruct const & voxeldata, in
 /// </summary>
 /// <param name="voxeldata">The voxel and motion libraries to render from.</param>
 /// <returns>Returns with the surface region the object was rendered into.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 611 bytes differ (main-derived voxel effects)
-SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & voxeldata, Matrix3D const & matrix, Point2D const & point, Rect const & xcliprect, int frame, ShapeFlags_Type flags, int brightness) const
+SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & voxeldata, Matrix3D const & matrix, Point2D const & point, Rect const & xcliprect, int frame, ShapeFlags_Type flags, int brightness) const // RA2: 0x6D24E0; ra2-decomp's matched twin (Yuri's Revenge 0x706ED0, 658a178) less its UseBuffer, DoubleThick and tint parts
 {
 	Matrix3D mtx = matrix;
 	Matrix3D mtx2 = matrix;
@@ -7185,7 +7184,7 @@ SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & vo
 		if (SinkingYOffset > 0) {
 			cliprect = Intersect(cliprect, Rect(0, 0, TacticalRect.Width, SinkingYOffset - TacticalMap->TacPixelY));
 		} else if (IsSinking) {
-			((TechnoClass *)this)->SinkingYOffset = (short)(TacticalMap->TacPixelY + point.Y + region.Bounds.Height + region.Point.Y); // RA2: includes the rendered origin
+			((TechnoClass *)this)->SinkingYOffset = TacticalMap->TacPixelY + point.Y + region.Point.Y + region.Bounds.Height;
 		}
 	}
 
@@ -7206,7 +7205,6 @@ SurfaceRegion TechnoClass::Techno_Render_Voxel_Object(VoxelDataStruct const & vo
 
 	return(region);
 }
-#endif
 
 
 /// <summary>
