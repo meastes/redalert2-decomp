@@ -3095,7 +3095,10 @@
    "?GetItem@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UBE?AV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@H@Z": "004f6ec0",
    "_$S228": "00a40ef0",
    "??_C@_0O@FMGG@TXT_LOW_POWER?$AA@": "007da260",
-   "_?low_power_notice@?HJ@??AI@HouseClass@@UAEXXZ@4HA": "00a40fc8"
+   "_?low_power_notice@?HJ@??AI@HouseClass@@UAEXXZ@4HA": "00a40fc8",
+   "_?$S232@?DK@??Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV2@ABV3@HH@ZH@Z@4EA": "00a40fc0",
+   "_?scan_offsets@?DK@??Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV2@ABV3@HH@ZH@Z@4PAUFacing_Offset@@A": "00a40f60",
+   "_?step_offsets@?DK@??Where_To_Place_Building@HouseClass@@QAE?AVCell@@PAVBuildingTypeClass@@P6IHABV2@ABV3@HH@ZH@Z@4PAUFacing_Offset@@A": "00a40f80"
   },
   "partial_ok": true
  },

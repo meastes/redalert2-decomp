@@ -8080,6 +8080,23 @@ int HouseClass::Base_Cell_Weight_By_Defense_Coverage(HouseClass const & house, C
 }
 
 
+inline Cell Adjacent_Cell(Cell const & cell, int facing) // RA2: the adjacent cell for a signed facing, which can cross north when the placement search reverses direction (main's overload; flagged variation, kind helper)
+{
+	return(AdjacentCell[facing & (FACING_COUNT - 1)] + cell); // RA2: as above
+}
+
+inline int Coord_Span(Coord const & a, Coord const & b) // RA2: the distance of two coordinates with the square root inline, summed z, y, x (main's helper; flagged variation, kind helper)
+{
+	Coord d; // RA2: the differences are stored one at a time, x first
+	d.X = a.X - b.X; // RA2: as above
+	d.Y = a.Y - b.Y; // RA2: as above
+	d.Z = a.Z - b.Z; // RA2: as above
+	double x = d.X; // RA2: as above
+	double y = d.Y; // RA2: as above
+	double z = d.Z; // RA2: as above
+	return (int)fastmath::sqrt(z * z + y * y + x * x); // RA2: as above
+}
+
 /// <summary>
 /// Determines where a structure should be placed within the computer's base.
 /// This routine ranks the cells the base occupies with a weight function supplied by the
@@ -8091,7 +8108,6 @@ int HouseClass::Base_Cell_Weight_By_Defense_Coverage(HouseClass const & house, C
 /// <param name="func">The weight function used to rank the candidate cells; lower wins.</param>
 /// <param name="context">Extra context handed through to the weight function.</param>
 /// <returns>Returns with the cell to build upon, or Cell(0,0) if the base has no room.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 763 of 2629 bytes differ (cloak-generator cells ranked by (Center - Coord(cell)).Length() as TibSun house.cpp has it, replacing a unit-local distance helper with the same code; main house.cpp's plain placement loop) (the YR twin's Facing_Sub at the reverse step; exact with main's Adjacent_Cell(Cell, int) overload, held on variation_candidates.csv)
 Cell HouseClass::Where_To_Place_Building(BuildingTypeClass * buildingtype, int (__fastcall *func)(HouseClass const &, Cell const &, int, int), int context) // RA2: the executable places ship buildings by the yard rule and uses the static offset tables of Facing_Offset
 {
 	if (buildingtype->Naval) { // RA2: a ship building (the naval yard) is placed on the water next to the construction yard
@@ -8125,7 +8141,8 @@ Cell HouseClass::Where_To_Place_Building(BuildingTypeClass * buildingtype, int (
 			if (!buildingtype->IsCloakGenerator) { // RA2: as above
 				score = func(*this, cell, i, context); // RA2: as above
 			} else {
-				score = i + 1000 * (Center - Coord(cell)).Length(); // RA2: as above
+				Coord cell_coord(cell, 0); // RA2: the cell's center as a coordinate, built by the inline Coord(Cell, z)
+				score = i + 1000 * Coord_Span(Center, cell_coord); // RA2: as above
 			}
 			ranking.Add_Index(score, cell); // RA2: as above
 		}
@@ -8179,20 +8196,24 @@ Cell HouseClass::Where_To_Place_Building(BuildingTypeClass * buildingtype, int (
 					};
 					Cell pos = base_cell + offset + scan_offsets[facing]; // RA2: as above
 					if (trial == 1) { // RA2: as above
-						pos = Adjacent_Cell(pos, Facing_Sub(facing, FACING_COUNT / 2)); // RA2: as above
+						pos = Adjacent_Cell(pos, facing - FACING_COUNT / 2); // RA2: the signed Adjacent_Cell (main's overload; flagged variation, kind helper)
 						spacing -= Rule->AIBaseSpacing; // RA2: the second trial drops the spacing border
 					}
 					for (int attempt = 0; attempt < 3; attempt++) { // RA2: as above
-						Rect rect(pos.X - spacing, pos.Y - spacing, width + spacing * 2, height + spacing * 2); // RA2: as above
+						int h = height + 2 * spacing; // RA2: the YR twin's four named rectangle values
+						int w = width + 2 * spacing;
+						int y = pos.Y - spacing;
+						int x = pos.X - spacing;
+						Rect rect(x, y, w, h); // RA2: as above
 						if (Map.Is_Area_Available(rect, HeapID)) { // RA2: no relaxed second pass
 							if (buildingtype->Legal_Placement(pos, this)) { // RA2: as above
-								if (abs(base_height - Map[pos].Height) < 3 && Can_Build_Here(buildingtype, pos)) { // RA2: as above
+								int drop = base_height - Map[pos].Height; // RA2: the height step to the base (flagged variation, kind compiler-local)
+								if (abs(drop) < 3 && Can_Build_Here(buildingtype, pos)) { // RA2: as above
 									return(pos); // RA2: as above
 								}
 							}
 						}
-						pos.X += step_offsets[facing].X;
-						pos.Y += step_offsets[facing].Y; // RA2: as above
+						pos += step_offsets[facing]; // RA2: as above
 					}
 				}
 			}
@@ -8200,7 +8221,6 @@ Cell HouseClass::Where_To_Place_Building(BuildingTypeClass * buildingtype, int (
 		return(Cell(0, 0)); // RA2: as above
 	}
 }
-#endif
 
 
 
