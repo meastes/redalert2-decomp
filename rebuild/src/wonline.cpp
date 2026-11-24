@@ -12075,15 +12075,15 @@ BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 		return(FALSE);
 	case WM_TIMER:
 		switch (wparam) {
-		case 0x704:
-			KillTimer(window, 0x704); // RA2: as above
-			EnableWindow(GetDlgItem(window, 0x704), TRUE); // RA2: as above
-			return(FALSE);
-		case 0:
-			if ((unsigned long)(time(NULL) - g_BuddyRefreshTime) > 30) {
-				Refresh_Buddy_Status(); // RA2: as above
-			}
-			return(FALSE);
+			case 0x704:
+				KillTimer(window, 0x704); // RA2: as above
+				EnableWindow(GetDlgItem(window, 0x704), TRUE); // RA2: as above
+				return(FALSE);
+			case 0:
+				if ((unsigned long)(time(NULL) - g_BuddyRefreshTime) > 30) {
+					Refresh_Buddy_Status(); // RA2: as above
+				}
+				return(FALSE);
 		}
 		return(FALSE);
 	case 0x497: {
