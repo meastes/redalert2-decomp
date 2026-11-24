@@ -3833,7 +3833,7 @@ static inline void __cdecl Get_Animation_Record(unsigned int const &key, WinData
 {
     Control_Table.getPointer(key, &record); // RA2: as above
 }
-#ifdef RA2_NON_MATCHING // not exact: no independent bound yet (005e8130 has no row); main: best 49.20, tried 5 times (frame, inline, ruling)
+#ifdef RA2_NON_MATCHING // not exact: 1049 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 896 B): the call list differs. The image expands the record lookup three times (calling keyHash 0x602020) and expands Control_Typing_Sound, Is_Image_Mode3_Control, Is_Animated_Control, Control_Image, Control_Animation_Art (its four art getters are called here) and Control_Animation_Loops, where this text calls getPointer and those functions; main: best 49.20
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM) // RA2: as above
 {
     HWND parent = GetParent(window);
