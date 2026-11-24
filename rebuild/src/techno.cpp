@@ -4583,7 +4583,7 @@ static inline Rect Target_Laser_Rect(Point2D const & point)
  *   07/03/1995 JLB : Moving platforms fire inaccurate projectiles.                            *
  *   02/22/1996 JLB : Handles camera "weapon" case.                                            *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 3479 bytes differ (6019-byte body; previously 4371; ra2-decomp's banked forms: every call and the frame are the image's; 39 instructions in six operand-order sites that follow the function's count of inline sites)
+#ifdef RA2_NON_MATCHING // not exact: 3479 bytes differ (6019-byte body; previously 4371; ra2-decomp's banked forms: every call and the frame are the image's; 39 instructions in operand-order sites. The count of local symbols (period 32, the same from any place and for int, double and class locals) moves the Set_Yaw, Set_Pitch and two of the Set_Speed sites: at 9 to 12 more the frame and all but 14 bytes are the image's. The flak sum (the image squares Z, X, Y), the X product of Set_Speed and the ZAdjust mask stay at every count; no spelling of TPoint3D::Length moves the sum, and the mask alone answers to `MIN(dy / -4, 0)`, which neither the archive nor the bank has (lane F60))
 BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 {
 	WeaponTypeClass * weapon = Get_Class_Weapon_Data(which)->Weapon;
