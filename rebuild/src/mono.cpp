@@ -206,7 +206,6 @@ void Mono_Window_Create(void)
 #include "vox.h"
 #include "vector.h"
 
-extern DynamicVectorClass<VoxClass *> Voxs; // RA2: 0x00AD0930, defined in vox.cpp; declared here because a line in vox.h moves queue Print_CRCs
 void Audio_Stop_All(void);
 
 static AudioStreamer * MonoStreams[5]; // RA2: 0x00A70DEC, the test streams the [ key starts
