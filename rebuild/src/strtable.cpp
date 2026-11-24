@@ -200,12 +200,59 @@ static void Strip_Line(char * line) // RA2: as above
 void __fastcall Read_Text_Entry(FILE * file, char * source, char * text, char * label, int limit); // RA2: 0x006F92A0, defined below
 int __fastcall Read_Text_File(void); // RA2: 0x006F9790, defined below
 
+#ifdef RA2_NON_MATCHING // not exact: one call differs (the failing exit of the expanded Read_CSF_Header calls ~CCFileClass 0x51AD20 in the image and expands it here); 777 bytes differ by position, 1,168 B against 1,134. The image's LoadFile holds two more inline sites behind the header helper than this text: it is exact (measured, not landed) with any two of: Read_Text_File file-static, ReadFile file-static, the option read through Get_Str_Option(). Text of the counting pass and of the choice of format from Generals GameText.cpp (getStringCount, init), modified for RA2: the .csf file first, two counts, the tables allocated one by one
+#define STRING_FILE 0
+#define CSF_FILE 1
+
+/// <summary>
+/// Counts the labels and strings of the text file: every END closes a label, every quoted line starts a
+/// string. Leaves room for 500 more labels and 1000 more strings. False when the file cannot be opened.
+/// </summary>
+/// <remarks>From Generals GameText.cpp (GameTextManager::getStringCount), Copyright 2025 Electronic Arts Inc.,
+/// GPL-3.0-or-later; modified: RA2's file and globals, and a count of the strings beside the count of the labels.</remarks>
+static int Get_String_Count(char const * filename)
+{
+	int ok = TRUE;
+
+	TextFile = fopen(filename, "r");
+
+	if (TextFile == NULL) {
+		return FALSE;
+	}
+
+	StringLabelCount = 0;
+	StringValueCount = 0;
+
+	while (ok) {
+		if (!fgets(TextLine, 0xFFF, TextFile)) {
+			break;
+		}
+		Strip_Line(TextLine);
+
+		if (TextLine[0] == '"') {
+			int len = strlen(TextLine);
+			TextLine[len] = '\n';
+			TextLine[len + 1] = 0;
+			Read_Text_Entry(TextFile, &TextLine[1], TextBuffer, LabelBuffer, 0x1000);
+			StringValueCount++;
+		} else if (!_stricmp(TextLine, "END")) {
+			StringLabelCount++;
+		}
+	}
+
+	StringLabelCount += 500;
+	StringValueCount += 1000;
+	fclose(TextFile);
+	return TRUE;
+}
+
 /// <summary>
 /// Reads the string table: from the .csf file named like the given file when there is one, else (when
 /// -str allows it) from the text file itself. The tables are sorted by label at the end. 1 when the table
 /// holds strings.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 783 bytes differ (adopted text)
+/// <remarks>The choice between the two file formats follows Generals GameText.cpp (GameTextManager::init),
+/// Copyright 2025 Electronic Arts Inc., GPL-3.0-or-later; modified: RA2 tries the .csf file first.</remarks>
 int StringTable::LoadFile(char const * filename) // RA2: 0x006F8E30
 {
 	if (StringsLoaded != 0) { // RA2: the table is read only once until Unload
@@ -223,41 +270,16 @@ int StringTable::LoadFile(char const * filename) // RA2: 0x006F8E30
 		*dot = 0; // RA2: as above
 	}
 	strcat(CSFName, ".csf"); // RA2: the literal at 0x007F8E68
-	int csf; // RA2: 1 when the strings come from the .csf file
-	if (Read_CSF_Header(CSFName)) { // RA2: as above
-		csf = 1; // RA2: as above
+	int format;
+
+	if (Read_CSF_Header(CSFName)) {
+		format = CSF_FILE;
+	} else if (StrOption && Get_String_Count(filename)) { // RA2: no .csf file, and -nostr forbids the text file
+		format = STRING_FILE;
 	} else {
-		if (StrOption == 0) { // RA2: no .csf file, and -nostr forbids the text file
-			return 0; // RA2: as above
-		}
-		TextFile = fopen(filename, "r"); // RA2: the text file is counted first: every END is a label, every quoted line a string
-		if (TextFile == 0) { // RA2: as above
-			return 0; // RA2: as above
-		}
-		StringLabelCount = 0; // RA2: as above
-		StringValueCount = 0; // RA2: as above
-		while (true) { // RA2: as above
-			if (fgets(TextLine, 0xFFF, TextFile) == 0) { // RA2: as above
-				break; // RA2: as above
-			}
-			Strip_Line(TextLine); // RA2: as above
-			if (TextLine[0] == '"') { // RA2: a quoted line starts a string, which may continue over several lines
-				int length = strlen(TextLine); // RA2: as above
-				TextLine[length] = '\n'; // RA2: the line end the strip took off is put back so that the string goes on
-				TextLine[length + 1] = 0; // RA2: as above
-				Read_Text_Entry(TextFile, &TextLine[1], TextBuffer, LabelBuffer, 0x1000); // RA2: reads the rest of the string, only to skip it here
-				StringValueCount++; // RA2: as above
-				continue; // RA2: as above
-			}
-			if (_stricmp(TextLine, "END") == 0) { // RA2: the literal at 0x007F8E64; END closes a label
-				StringLabelCount++; // RA2: as above
-			}
-		}
-		StringLabelCount += 500; // RA2: room for 500 more labels
-		StringValueCount += 1000; // RA2: and 1000 more strings
-		fclose(TextFile); // RA2: as above
-		csf = 0; // RA2: as above
+		return 0;
 	}
+
 	if (StringValueCount == 0 || StringLabelCount == 0) { // RA2: as above
 		return 0; // RA2: as above
 	}
@@ -276,7 +298,7 @@ int StringTable::LoadFile(char const * filename) // RA2: 0x006F8E30
 		return 0; // RA2: as above
 	}
 	memset(StringExtraValues, 0, StringValueCount * sizeof(char *)); // RA2: as above
-	if (csf == 0) { // RA2: as above
+	if (format == STRING_FILE) {
 		TextFile = fopen(filename, "r"); // RA2: the text file is read a second time to fill the tables
 		if (TextFile == 0) { // RA2: as above
 			return 0; // RA2: as above
@@ -445,7 +467,7 @@ int StringTable::ReadFile(char const * name) // RA2: 0x006F9400
 	return 1; // RA2: as above
 }
 
-#ifdef RA2_NON_MATCHING // not exact: the jabber block of the expanded Translate_Copy keeps the run start in esi and the input in ecx where the image has ecx and edx (0x6F99E1 to 0x6F9AB3, same instructions but two copies); 755 bytes differ by position against the image-derived bound 006f9790 (1,469 B; ours 1,469 B, the image's calls): outside that block the differing instructions are the 12 references the parked globals leave unbound and the switch tables one byte later. Text from Generals GameText.cpp (parseStringFile), modified for RA2: several strings to a label, the tables allocated here
+#ifdef RA2_NON_MATCHING // not exact: the jabber block of the expanded Translate_Copy keeps the run start in esi and the input in ecx where the image has ecx and edx (0x6F99E1 to 0x6F9AB3, same instructions but two copies, and the first character through al); 740 bytes differ by position against the image-derived bound 006f9790 (1,469 B; ours 1,469 B, the image's calls, every reference bound): 21 groups of instructions, all in that block but the switch table offset one byte later. Text from Generals GameText.cpp (parseStringFile), modified for RA2: several strings to a label, the tables allocated here
 /// <summary>
 /// Copies a string into a wide buffer, resolving its backslash escapes. With the jabber option every run of
 /// letters is written backwards first.
