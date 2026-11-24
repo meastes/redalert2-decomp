@@ -138624,7 +138624,10 @@
    "??_7?$VectorClass@W4PassabilityType@@@@6B@": "007a5a98",
    "_?_bridge_subtiles1@?1??Compute_Zone_Connections@MapClass@@QAEXXZ@4PAHA": "007e0244",
    "_?_bridge_subtiles2@?1??Compute_Zone_Connections@MapClass@@QAEXXZ@4PAHA": "007e02c4",
-   "_?_facings@?1??Compute_Zone_Connections@MapClass@@QAEXXZ@4PAW4FacingType@@A": "007e0284"
+   "_?_facings@?1??Compute_Zone_Connections@MapClass@@QAEXXZ@4PAW4FacingType@@A": "007e0284",
+   "_?_x@?1??Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z@4PAFA": "007e0514",
+   "_?_y@?1??Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z@4PAFA": "007e0534",
+   "_?_facings@?1??Can_Repair_Bridge@MapClass@@QAE_NABVCell@@@Z@4PAW4FacingType@@A": "007e0554"
   },
   "partial_ok": true,
   "count_watch": {
