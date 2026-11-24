@@ -222,7 +222,6 @@ static inline bool Is_Bridge_Middle(int ittype)
 /// the warhead's particle system is spawned.
 /// </summary>
 /// <returns>2 when an iron curtained object blocked the blast, 1 when nothing was hit, else 0.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 7 instruction lines differ (30 bytes; lane F46: ra2-decomp's `Cell(coord)` and the archive's `bool destroyed` at the low bridge test, the same form at RA2's second low bridge test, close the second cell-distance site; 64 bytes before); the text is ra2-decomp's twin's where the image agrees (the aircraft distances through Distance_To on the position accessor, the three group distances through inline.h's Distance, groups.Delete_All(), the rocker loop's occupier as `isbridge ? Cell_Bridge_Occupier() : Cell_Occupier(false)`). Left: three ties that follow the function's count of named locals (the X sum of `cell + RadiusOffset[m]`, and the order the two cell-distance sites convert X, Y, Z): exact with 17 unused reference locals at the top (a probe; 1, 9 fix the sum, 6-7 and 17-24 the conversions), none with header declarations
 int Explosion_Damage(Coord const & coord, int strength, TechnoClass * source, WarheadTypeClass const * warhead, bool dochainreaction)
 {
 	int distance;
@@ -247,7 +246,8 @@ int Explosion_Damage(Coord const & coord, int strength, TechnoClass * source, Wa
 
 	int cell_height = Map.Get_Height_GL(Coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0));
 	if (cell_height < coord.Z) {
-		AircraftTracker.Append_Radius_Bins(cellptr, (int)warhead->SpreadFactor);
+		int spread = (int)warhead->SpreadFactor;
+		AircraftTracker.Append_Radius_Bins(cellptr, spread);
 		TechnoClass * techno;
 		while ((techno = AircraftTracker.Get()) != NULL) {
 			if (techno->IsActive && techno->IsDown && techno->Strength > 0) {
@@ -276,7 +276,8 @@ int Explosion_Damage(Coord const & coord, int strength, TechnoClass * source, Wa
 		if (cellptr->Overlay != OVERLAY_NONE) {
 			OverlayTypeClass * overlay = OverlayTypes[cellptr->Overlay];
 			if (overlay->IsChainReaction && (!overlay->IsTiberium || warhead->IsTiberiumDestroyer) && dochainreaction) {
-				cellptr->Reduce_Tiberium(strength / 10);
+				int reduction = strength / 10;
+				cellptr->Reduce_Tiberium(reduction);
 			}
 			if (overlay->IsWall) {
 				if (warhead->WallAbsoluteDestroyer) {
@@ -302,7 +303,8 @@ int Explosion_Damage(Coord const & coord, int strength, TechnoClass * source, Wa
 				group->Target = object;
 				if (object->Fetch_RTTI() == RTTI_BUILDING) {
 					if (m == 0) {
-						if (coord.Z - cellptr->Center_Coord().Z > LEVEL_LEPTON_H * 2) {
+						int rise = coord.Z - cellptr->Center_Coord().Z;
+						if (rise > LEVEL_LEPTON_H * 2) {
 							group->Distance = Distance(coord, cellptr->Center_Coord()) - LEVEL_LEPTON_H * 2;
 						} else {
 							group->Distance = 0;
@@ -476,7 +478,6 @@ int Explosion_Damage(Coord const & coord, int strength, TechnoClass * source, Wa
 
 	return(!hit);
 }
-#endif
 
 
 /***********************************************************************************************
