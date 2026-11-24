@@ -2,7 +2,9 @@
 
 Generated numbers below come from `tools/original_target/status.py --write`
 (canonical manifest plus its git history); edit only the text outside the
-markers. The decompilation is not finished: the table says how much of the
+markers. Since 2026-11-24 the tree of record is `rebuild/` (first column);
+`src/` and main's catalog are frozen at the tag `src-final` (reference column and
+the src-final table). The decompilation is not finished: the table says how much of the
 original is reproduced from source and what is still taken from the original;
 the native port is in progress. Per-batch evidence through A15 is in
 [history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
