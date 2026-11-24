@@ -1392,7 +1392,7 @@
       },
       {
         "path": "rebuild/include/matrix3d.h",
-        "sha256": "388730d00d539a9e5e88cd53dea7ec58f3b1a41a86b9a65b359c1a62901bfb4c"
+        "sha256": "1fde2db1dded37d72222a6ec4a6abaadbc7abba549e31abd7c58d2373e1e7f5d"
       },
       {
         "path": "rebuild/include/mech.h",
@@ -2424,7 +2424,7 @@
       },
       {
         "path": "rebuild/include/vector4.h",
-        "sha256": "b5677c814a88a026bcd609c63d78703b8e27590afaa01921ad788aa592652880"
+        "sha256": "805ba90869d0c0edac32265449890bc6f55a01f324c2cdc7a66738d1d6ab9aed"
       },
       {
         "path": "rebuild/include/vein.h",
@@ -4222,7 +4222,7 @@
     ["rebuild-volinfo", 3],
     ["rebuild-vox", 67],
     ["rebuild-voxdrsys", 29],
-    ["rebuild-voxel", 33],
+    ["rebuild-voxel", 34],
     ["rebuild-voxlib", 29],
     ["rebuild-voxpal", 8],
     ["rebuild-vqa", 66],
@@ -5352,7 +5352,7 @@
     "rebuild-volinfo": "850bb4e01ba570b7464c357f9b83319a71e8fea56c8ba873e1af50518bb7a93e",
     "rebuild-vox": "6d2f6915fea4125d6b076ce44ff81d84cd20968a66153896f02efc31cc26e13e",
     "rebuild-voxdrsys": "31f6ba1f3ed5fc3fbd7afb4477253f4a868f8dd444b8db3f504ef99e394e0854",
-    "rebuild-voxel": "9fbde9d56348d25b0a392fbf427de4870f4ae0429867049087968d833c61cb49",
+    "rebuild-voxel": "fec0dac533e11dc121b8e268ff08e89c63e804705e5ed1b84af0f5cf48de89bc",
     "rebuild-voxlib": "38b5773fb76b3a5ff99da884494b58cde6dfcd3b019920a6785839c603493dc0",
     "rebuild-voxpal": "b8c46e1508118e4db24dc19447ac017ede6dcc1edb0d43b00c1a8e0decd980c4",
     "rebuild-vqa": "2e889bd221a8c7e786b2f6e4bd72318e358061cfb3883998d133c2ab36ff5d92",
