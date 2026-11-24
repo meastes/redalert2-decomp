@@ -7889,7 +7889,7 @@ BOOL CALLBACK Wonline_Game_Options_Dialog_Proc(HWND window,UINT message,WPARAM w
         case 0x415: case 0x416: case 0x417: case 0x418:
             if((unsigned short)(wparam>>16)!=1 || WolOptionsLocked) goto host_unhandled;
             if(!Is_Host()) goto host_unhandled;
-            { int entry=Combo_Selected_Data(window,command,-1); Change_Slot_Type(window,command,(NodeNameType *)entry,2); }
+			{ int entry = Combo_Selected_Data(window, command, -1); Change_Slot_Type(window, command, (NodeNameType *)entry, 2); }
             return 0;
         case 0x522: case 0x523: case 0x524: case 0x525: case 0x526: case 0x527: case 0x528: case 0x6a2:
             if((unsigned short)(wparam>>16)!=1 || WolOptionsLocked) goto host_unhandled;
