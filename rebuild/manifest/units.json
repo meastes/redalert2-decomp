@@ -111456,6 +111456,15 @@
     "main_source": "src/recovered/partsys.cpp"
    },
    {
+    "entry": "0060bb70",
+    "body": 1240,
+    "padding": 8,
+    "symbol": "?Smoke_AI@ParticleSystemClass@@AAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0060c050",
     "body": 1904,
     "padding": 0,
@@ -111622,7 +111631,8 @@
    "__FireStepY": "007eb8a4",
    "__FireStepX": "007eb884",
    "?Fetch_RTTI@ParticleSystemClass@@UBE?AW4RTTIType@@XZ": "0060d010",
-   "?Class_Of@ParticleSystemClass@@UBEPBVObjectTypeClass@@XZ": "0060d020"
+   "?Class_Of@ParticleSystemClass@@UBEPBVObjectTypeClass@@XZ": "0060d020",
+   "__real@4@3ffdb333330000000000": "007a7f40"
   },
   "partial_ok": true
  },
