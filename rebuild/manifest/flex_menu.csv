@@ -28,6 +28,7 @@ ownrdraw,005e9410,Adjust_Control_Position,1938,no_row,1749,a,variation_candidate
 ownrdraw,005ee460,Control_Proc,7252,no_row,4898,a,"variation_candidates.csv: codex1 r2692 (refs/c1pk/r2692, 80ab511e9b): three coined record blocks ({ unsigned int control_key = (unsigned int)window; WinData *record = NULL; Control_Table",,yes,,,,,,,
 ownrdraw,005f2b50,Static_Proc,4512,no_row,3067,a,"variation_candidates.csv: codex1 r2703 (refs/c1pk/r2703, 89cb227e56): WinData plain members for +0x58..+0x60, +0x78..+0xAC, +0xB4/+0xB8 (one declaration each), ControlAnimationState and ",,yes,,,,,,,
 ownrdraw,005fee70,Dialog_On_WM_PAINT,1281,inline_call,536,a,variation_candidates.csv: main's coined callee declarations / helpers,,yes,,,,B,structure,not tested,1281
+particle,00609540,ParticleClass::Spark_Behavior_AI,1069,inline_body,694,a,"variation_candidates.csv: none in main (non-exact there, 66.45); ra2-decomp's held form (branch banked-forms 11df85d, banks/0x0062C6E0_ballistic.h and .cpp): Ballistic_Move gains a Techn",,yes,,,,,,,
 reinf,00639970,Do_Reinforcements,1069,inline_call,432,a,"variation_candidates.csv: kind C (an inline site no reference has): one inline call of any kind in the announcement block after the paradrop, e.g. the house through an inline accessor or",,yes,,,,A,structure,yes,1069
 saveload,006558b0,Put_All,4055,exact_when_open,,a,"variation_candidates.csv: main's empty-inline DebugString lines (6 to 20 of the archive's `Saving ...` / FAILED lines, a budget form)",b,yes,guard-open exact (not probed),unknown until probed,,,,,
 score,00663fe0,ScoreClass::Presentation,7782,register_order,279,a,variation_candidates.csv: Score_Object_Not_Present written bool done = ScoreObjs.ID(obj) == -1 ? true : false; return(done); (TibSun: if (ScoreObjs.ID(obj) == -1) return(true); return(fa,,yes,,,,C,strictness,yes,7782
@@ -207,7 +208,6 @@ ownrdraw,00602480,?Shrink_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_
 ownrdraw,006029d0,?Grow_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_NXZ,135,no_draft,,e,no draft yet,,no,,,,,,,
 palette,00603750,Set_Scheme_Table_Theater,504,no_row,454,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 particle,,ParticleClass::Web_Behavior_AI,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
-particle,00609540,ParticleClass::Spark_Behavior_AI,1069,inline_body,694,e,stays a flagged draft,,yes,,,,,,,
 partsys,,ParticleSystemClass::Web_AI,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 planmgr,00614ba0,Planning_Execute,786,inline_call,272,e,stays a flagged draft,,yes,,,,,,,
 queue,006282d0,Extract_Compressed_Events,1455,no_row,945,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
@@ -247,11 +247,11 @@ wonline,0075f530,CChatEventSink::OnChannelJoin,5780,inline_body,,e,stays a flagg
 wonline,00767550,?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@@Z,29,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767bb0,WolNameTable::Get_Pointer_00767bb0,107,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767cd0,WolNameTable::Key_Hash_00767cd0,29,no_draft,,e,no draft yet,,no,,,,,,,
-(total),,flex a: 49 functions,157537,,,a,,,,,,,,,,
+(total),,flex a: 50 functions,158606,,,a,,,,,,,,,,
 (total),,flex b: 78 functions,6310,,,b,,,,,,,,,,
 (total),,flex c: 1 functions,1913,,,c,,,,,,,,,,
 (total),,flex d: 3 functions,219,,,d,,,,,,,,,,
-(total),,flex e: 111 functions,54375,,,e,,,,,,,,,,
+(total),,flex e: 110 functions,53306,,,e,,,,,,,,,,
 (total),,no draft yet: 19 functions,1507,,,e,,,no,,,,,,,
 (gap),,79 functions,10880,,,,,,,guard-open exact (not probed),unknown until probed,,,,,
 (gap),,1 functions,1920,,,,,,,exact form parked count-sensitive,a count-holding declaration,,,,,
