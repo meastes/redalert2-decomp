@@ -25,6 +25,7 @@ ownrdraw,005e0760,Is_Tested_Control,1594,inline_call,1444,a,variation_candidates
 ownrdraw,005e4780,OwnerDraw::Enable_Animated_Control,2468,inline_call,,a,variation_candidates.csv: none admissible: main and ra2-decomp both reach the out-of-line Is_Listed_Kind call through a declared-only second name for the predicate (main's Is_Listed_Kind,,yes,,,,B,structure,no,2468
 ownrdraw,005ee460,Control_Proc,7252,no_row,4898,a,"variation_candidates.csv: codex1 r2692 (refs/c1pk/r2692, 80ab511e9b): three coined record blocks ({ unsigned int control_key = (unsigned int)window; WinData *record = NULL; Control_Table",,yes,,,,,,,
 ownrdraw,005fee70,Dialog_On_WM_PAINT,1281,inline_call,536,a,variation_candidates.csv: main's coined callee declarations / helpers,,yes,,,,B,structure,not tested,1281
+reinf,00639970,Do_Reinforcements,1069,inline_call,432,a,"variation_candidates.csv: kind C (an inline site no reference has): one inline call of any kind in the announcement block after the paradrop, e.g. the house through an inline accessor or",,yes,,,,A,structure,yes,1069
 saveload,006558b0,Put_All,4055,exact_when_open,,a,"variation_candidates.csv: main's empty-inline DebugString lines (6 to 20 of the archive's `Saving ...` / FAILED lines, a budget form)",b,yes,guard-open exact (not probed),unknown until probed,,,,,
 score,00663fe0,ScoreClass::Presentation,7782,register_order,279,a,variation_candidates.csv: Score_Object_Not_Present written bool done = ScoreObjs.ID(obj) == -1 ? true : false; return(done); (TibSun: if (ScoreObjs.ID(obj) == -1) return(true); return(fa,,yes,,,,C,strictness,yes,7782
 sidebar,0067dc90,SidebarClass::AI,1315,inline_body,480,a,"variation_candidates.csv: lane F33's coined form (no reference has it): the file inline Bottom_Extra() written with an if and two returns in place of its conditional expression, and Stri",,yes,,,,E,,not tested,1315
@@ -209,7 +210,6 @@ partsys,,ParticleSystemClass::Web_AI,0,unplaced,,e,no row of the original matche
 planmgr,00614ba0,Planning_Execute,786,inline_call,272,e,stays a flagged draft,,yes,,,,,,,
 queue,006282d0,Extract_Compressed_Events,1455,no_row,972,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 reinf,,Do_Chrono_Reinforcements,0,unplaced,84,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
-reinf,00639970,Do_Reinforcements,1069,inline_call,432,e,stays a flagged draft,,yes,,,,A,structure,yes,1069
 scenario,0065b780,ScenarioClass::ScenarioClass,171,inline_call,,e,stays a flagged draft,,yes,,,,,,,
 ship,,ShipLocomotionClass::Draw_Matrix,0,unplaced,714,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 sidebar,,SidebarClass::Abandon_Production,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
@@ -220,7 +220,7 @@ sidebar,006802d0,SidebarClass::StripClass::Recalc,1732,no_row,1660,e,"no row of 
 strtable,006f9790,Read_Text_File,1317,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 tab,,TabClass::Hilite_Tab,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 tab,,TabClass::Set_Active,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
-tactical,,Tactical::Draw_Radial_Indicators,0,unplaced,main best 78.52%,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
+tactical,,Tactical::Draw_Radial_Indicators,0,unplaced,820,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 tactical,006a45a0,Tactical::Render,3288,no_row,2650,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 tactical,006a8560,Tactical::Draw_Tiles,824,no_row,main best 63.04%,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 tactical,006ac7a0,_$E298,1,no_draft,,e,no draft yet,,no,,,,,,,
@@ -247,11 +247,11 @@ wonline,00767550,?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@
 wonline,00767bb0,WolNameTable::Get_Pointer_00767bb0,107,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767cd0,WolNameTable::Key_Hash_00767cd0,29,no_draft,,e,no draft yet,,no,,,,,,,
 xsurface,,XSurface::Plot_Line,0,unplaced,9,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
-(total),,flex a: 43 functions,146089,,,a,,,,,,,,,,
+(total),,flex a: 44 functions,147158,,,a,,,,,,,,,,
 (total),,flex b: 78 functions,6310,,,b,,,,,,,,,,
 (total),,flex c: 1 functions,1913,,,c,,,,,,,,,,
 (total),,flex d: 3 functions,219,,,d,,,,,,,,,,
-(total),,flex e: 117 functions,57377,,,e,,,,,,,,,,
+(total),,flex e: 116 functions,56308,,,e,,,,,,,,,,
 (total),,no draft yet: 19 functions,1507,,,e,,,no,,,,,,,
 (gap),,79 functions,10880,,,,,,,guard-open exact (not probed),unknown until probed,,,,,
 (gap),,1 functions,1920,,,,,,,exact form parked count-sensitive,a count-holding declaration,,,,,
