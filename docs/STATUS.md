@@ -9,22 +9,22 @@ the native port is in progress. Per-batch evidence through A15 is in
 
 <!-- generated:status -->
 
-| Tree (built and gated separately; numbers side by side, never added) | `src/` (exact-match record) | `rebuild/` (clean tree in progress; last gated landing 2026-11-24T05:43Z) |
+| Tree (built and gated separately; numbers side by side, never added) | `src/` (exact-match record) | `rebuild/` (clean tree in progress; last gated landing 2026-11-24T06:53Z) |
 | --- | ---: | ---: |
-| Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked library members + assembled handwritten asm, the five lines below) | 93.54% (3,526,174 B) | **92.76% function-level** (3,496,753 B) (92.42% whole-unit, 3,483,953 B) |
-| C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) | 3,274,492 B, 86.86% | **3,245,363 B, 86.09% function-level** (3,233,085 B, 85.76% whole-unit); gap to main 29.1 KB (41.4 KB whole-unit) |
+| Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked library members + assembled handwritten asm, the five lines below) | 93.54% (3,526,174 B) | **92.90% function-level** (3,502,337 B) (92.57% whole-unit, 3,489,537 B) |
+| C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) | 3,274,492 B, 86.86% | **3,250,938 B, 86.24% function-level** (3,238,660 B, 85.91% whole-unit); gap to main 23.6 KB (35.8 KB whole-unit) |
 | Evidenced inline assembly (cited TibSun `__asm`; not C/C++ credit) | 2,514 B | 2,555 B in 8 rows (whole-unit) |
-| Frozen padding of accepted rows | 143,042 B | 142,709 B function-level (142,187 B whole-unit) |
+| Frozen padding of accepted rows | 143,042 B | 142,718 B function-level (142,196 B whole-unit) |
 | Linked library members (the same archive members in both builds) | 89,127 B | 89,127 B |
 | Assembled handwritten assembly (the same adopted TibSun .asm procedures in both builds) | 16,999 B | 16,999 B |
-| C/C++ bodies, exact with no judgment call (each tree's judgment rows left out) | 3,245,325 B, 86.09% | **3,110,546 B, 82.512% function-level** (3,100,181 B, 82.237% whole-unit) of .text; left out: judgment calls 80 rows / 132,904 B (of which header-form dependents 7 / 23,173 B), count-sensitive 1 rows / 1,913 B |
-| C/C++ bodies, exact with no soft judgment (only the judgment rows resting on a choice left out: in the rebuild kinds iii author idiom unreferenced at the line, iv-b looked-up local no reference has, vii other; main's flags are all choices, so its figure is the line above) | 3,245,325 B, 86.09% | **3,215,692 B, 85.301% function-level** (3,205,327 B, 85.026% whole-unit); left out: soft judgment rows 8 / 27,758 B (kinds iii, iv-b, vii and header-form dependents of such a form), count-sensitive 1 rows / 1,913 B |
+| C/C++ bodies, exact with no judgment call (each tree's judgment rows left out) | 3,245,325 B, 86.09% | **3,116,121 B, 82.660% function-level** (3,105,756 B, 82.385% whole-unit) of .text; left out: judgment calls 80 rows / 132,904 B (of which header-form dependents 7 / 23,173 B), count-sensitive 1 rows / 1,913 B |
+| C/C++ bodies, exact with no soft judgment (only the judgment rows resting on a choice left out: in the rebuild kinds iii author idiom unreferenced at the line, iv-b looked-up local no reference has, vii other; main's flags are all choices, so its figure is the line above) | 3,245,325 B, 86.09% | **3,221,267 B, 85.449% function-level** (3,210,902 B, 85.174% whole-unit); left out: soft judgment rows 8 / 27,758 B (kinds iii, iv-b, vii and header-form dependents of such a form), count-sensitive 1 rows / 1,913 B |
 | Rebuild judgment calls by kind (function-level, rows/body bytes; i reference form chosen by caller evidence, ii sibling-image helper form, iii author idiom unreferenced at the line, iv-a twin or reference text at this or a sibling site, iv-b looked-up local no reference has, v image-derived or frozen bound, vi header-form dependent, joined two references joined at one site, vii other; kinds tagged in provenance.csv and header_judgments.csv) | | iii 1/747; iv-a 55/82264; iv-b 3/13846; v 7/6073; vi 8/23522; joined 3/4453; vii 3/1999 |
 | Judgment calls, one definition for both trees (main's: the manifest flags count_calibrated, split_declaration, declarations_only; in the rebuild, the accepted rows whose provenance.csv judgment note, or a header_judgments.csv form they depend on, names one of those flags; whole-unit, body bytes) | 10 rows / 29,167 B | 0 rows / 0 B |
 | Judgment calls, each tree's own count (not comparable row for row: main counts the manifest flags above; the rebuild counts every provenance.csv judgment note, which includes twin-text forms and bounds, plus the rows listed as dependents of a flagged header form; body bytes) | 10 rows / 29,167 B | 80 rows / 132,904 B |
 | Matched in src-final (main), not yet in the rebuild (main's accepted entries with no rebuild catalog row; body bytes; stays until it reaches zero) | | 221 functions / 132,502 B |
-| Accepted | 17,910 regions | 17,757 functions in 440 units; function-level 17,837 functions |
-| Rebuild provenance (rebuild/README.md; body plus padding) | | adopted 16,822 fn / 2,901,999 B; reshaped from src/ 181 / 184,964 B; fresh 163 / 19,920 B; Windows workers 591 / 270,944 B |
+| Accepted | 17,910 regions | 17,758 functions in 440 units; function-level 17,838 functions |
+| Rebuild provenance (rebuild/README.md; body plus padding) | | adopted 16,822 fn / 2,901,999 B; reshaped from src/ 182 / 190,548 B; fresh 163 / 19,920 B; Windows workers 591 / 270,944 B |
 | Rebuild structure | | duplicates 0, externs 6 landed / 6 all, address-suffixed 0; parked 147 functions / 139,059 B (>=1 KB: 39 / 126,654 B); judgment 73 rows / 109,731 B; count-sensitive 1 rows / 1,913 B |
 | Rebuild evidenced inline assembly reached through a file-static helper of its unit | | 2 rows / 789 B |
 | Rebuild asm bytes not yet flagged (main flags them; header-template attribution to fix) | | 0 rows / 0 B |
