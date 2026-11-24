@@ -23,7 +23,6 @@ wonline,0074a710,Wonline_Game_Options_Dialog_Proc,7899,C,strictness,yes,0,7899,"
 house,004f1190,HouseClass::AI_Build_Defense,3264,C,strictness,yes,0,3264,"main's locals, aliases or statement shape chosen for a count window",,"2026-11-22 recompile on main 0068d6a823 (lane O50, scratch): codex1 r2685 text: AI_Build_Defense exact; the _$E233/_$E234 initializers need relearning"
 wonline,00759e20,Start_Quick_Match,2202,C,strictness,no,0,2202,"main's locals, aliases or statement shape chosen for a count window",,main's .Count read is a private member; probe global exact only with an unbound probe
 coord,00491750,Coord_Scatter,289,C,strictness,yes,0,289,"main's locals, aliases or statement shape chosen for a count window",,"2026-11-22 recompile on main 0068d6a823 (lane O50, scratch): lane O1 text with ra2-decomp's pass-through _Move_Coord: coord 17/17"
-skirmish,006829f0,Skirmish_On_WM_COMMAND,3264,D,structure,not tested,0,3264,main's own translation unit (a unit-local callee stays a call),,main's text needs porting from main's names; not compiled in the tree this run
 house,004f03c0,HouseClass::Where_To_Place_Building,2629,E,,not tested,0,2629,none known: main's text is plain; not yet probed in the rebuild,,
 sidebar,0067dc90,SidebarClass::AI,1315,E,,not tested,0,1315,none known: main's text is plain; not yet probed in the rebuild,,
 ownrdraw,00601410,Leaf_601410::get,21,E,,not tested,0,21,none known: main's text is plain; not yet probed in the rebuild,,
