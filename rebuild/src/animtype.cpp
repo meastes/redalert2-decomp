@@ -217,7 +217,7 @@ void AnimTypeClass::Init(TheaterType theater)
 {
 	if (!Debug_Map && theater == LastTheater) { // RA2: RA2's form
 		for (int index = 0; index < AnimTypes.Count(); index++) {
-			AnimTypeClass *anim = AnimTypes[index];
+			AnimTypeClass * anim = AnimTypes[index];
 			if (anim->IsNewTheater && anim->ImageData == 0) {
 				anim->Load_Image(theater);
 			}
@@ -226,7 +226,7 @@ void AnimTypeClass::Init(TheaterType theater)
 	}
 
 	for (int index = 0; index < AnimTypes.Count(); index++) {
-		AnimTypeClass *anim = AnimTypes[index];
+		AnimTypeClass * anim = AnimTypes[index];
 		if (!anim->IsDemandLoad) {
 			if (anim->IsTheater) {
 				if (anim->ImageData != 0 && anim->ImageAllocated) {

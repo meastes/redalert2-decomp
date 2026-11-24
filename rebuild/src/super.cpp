@@ -214,7 +214,7 @@ void SuperClass::Detach_Animation() // RA2: drops the animation and its tracker 
 void SuperClass::Create_Chrono_Anim(Coord coord) // RA2: puts the chrono placement marker 5 leptons above coord (0x0069CB30)
 {
 	Detach_Animation();
-	AnimClass *anim = new AnimClass(Rule->ChronoPlacement, coord + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
+	AnimClass * anim = new AnimClass(Rule->ChronoPlacement, coord + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
 	if (anim != NULL) {
 		Animation = anim;
 		AnimPtrTracker.Add(this);
@@ -629,254 +629,254 @@ static inline void Ready_Voice(char const * name) // RA2: ra2-decomp's file help
 void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon type's effect here (0x0069D850)
 {
 	switch (Class->Type) {
-	case SUPER_CHRONO_SPHERE:
+		case SUPER_CHRONO_SPHERE:
 		if (Is_Ready()) {
-			ChronoMapCoords = cell;
-			Coord coord = Map[cell].Center_Coord();
-			if (Map[cell].IsUnderBridge) {
-				coord.Z += BRIDGE_LEPTON_HEIGHT;
+				ChronoMapCoords = cell;
+				Coord coord = Map[cell].Center_Coord();
+				if (Map[cell].IsUnderBridge) {
+					coord.Z += BRIDGE_LEPTON_HEIGHT;
 			}
-			Create_Chrono_Anim(coord + Coord(0, 0, 5));
+				Create_Chrono_Anim(coord + Coord(0, 0, 5));
 			if (player) {
-				CurrentSuperWeaponType = SUPER_CHRONO_WARP;
-				return;
+					CurrentSuperWeaponType = SUPER_CHRONO_WARP;
+					return;
 			}
-			if (Animation != 0) {
-				Animation->IsInvisible = true;
-				Animation->StartSoundAudioController.Stop();
-				return;
+				if (Animation != 0) {
+					Animation->IsInvisible = true;
+					Animation->StartSoundAudioController.Stop();
+					return;
 			}
 		}
 		break;
 
-	case SUPER_CHRONO_WARP: {
-		Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, ChronoMapCoords);
-		Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell);
-		Coord dest = Map[cell].Center_Coord();
-		Coord from = Map[ChronoMapCoords].Center_Coord();
-		if (Map[cell].IsUnderBridge) {
-			dest.Z += BRIDGE_LEPTON_HEIGHT;
+		case SUPER_CHRONO_WARP: {
+			Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, ChronoMapCoords);
+			Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell);
+			Coord dest = Map[cell].Center_Coord();
+			Coord from = Map[ChronoMapCoords].Center_Coord();
+			if (Map[cell].IsUnderBridge) {
+				dest.Z += BRIDGE_LEPTON_HEIGHT;
 		}
-		if (Map[ChronoMapCoords].IsUnderBridge) {
-			from.Z += BRIDGE_LEPTON_HEIGHT;
+			if (Map[ChronoMapCoords].IsUnderBridge) {
+				from.Z += BRIDGE_LEPTON_HEIGHT;
 		}
-		Detach_Animation();
-		new AnimClass(Rule->ChronoBlastDest, dest + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
-		new AnimClass(Rule->ChronoBlast, from + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
-		for (int index = 0; index < 9; index++) {
-			Cell const & offset = CellAndNeighbors[index];
-			ObjectClass *object;
+			Detach_Animation();
+			new AnimClass(Rule->ChronoBlastDest, dest + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
+			new AnimClass(Rule->ChronoBlast, from + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
+			for (int index = 0; index < 9; index++) {
+				Cell const & offset = CellAndNeighbors[index];
+				ObjectClass * object;
 			if (Map[offset + ChronoMapCoords].IsUnderBridge) { // RA2: the offset first here (YR's image has the other order at this test)
-				object = Map[ChronoMapCoords + offset].Cell_Bridge_Occupier();
+					object = Map[ChronoMapCoords + offset].Cell_Bridge_Occupier();
 			} else {
-				object = Map[ChronoMapCoords + offset].Cell_Occupier();
+					object = Map[ChronoMapCoords + offset].Cell_Occupier();
 			}
-			while (object != 0) {
-				if (object->Is_Foot() && !object->In_Air()) {
-					FootClass * foot = (FootClass *)object;
-					if (foot->Techno_Type_Class()->Organic && !foot->Techno_Type_Class()->Teleporter && !foot->In_Air()) {
-						int damage = foot->Techno_Type_Class()->MaxStrength;
-						foot->Take_Damage(damage, 0, Rule->C4Warhead, 0, true, 0);
-					} else if (!foot->Unknown_Virtual_32C() && !foot->IsImmobilized && !foot->IsBeingWarpedOut() && !foot->IsWarpingIn()) {
-						IPiggybackPtr piggyback(foot->Locomotion);
-						ILocomotionPtr teleport(CLSID_TeleportLocomotion);
-						UnitClass * unit = As_Unit(foot);
-						Coord coord = Map[offset + cell].Center_Coord();
-						if (Map[coord].IsUnderBridge) {
-							coord.Z += BRIDGE_LEPTON_HEIGHT;
-						}
-						if (unit != 0) {
-							foot->Locomotion->Mark_All_Occupation_Bits(0);
-							foot->Locomotion->Force_Track(-1, coord);
-							foot->Clear_Occupy_Bit(coord);
-							foot->IsOccupyingCell = true;
-						}
-						teleport->Link_To_Object(foot);
-						piggyback = IPiggybackPtr(teleport);
-						if (piggyback != NULL) {
-							piggyback->Begin_Piggyback(foot->Locomotion);
-							foot->Locomotion = teleport;
-						}
-						Coord delta = foot->Center_Coord() - Map[ChronoMapCoords].Center_Coord();
-						if (unit == 0) {
-							coord = Map[cell].Center_Coord() + delta;
+				while (object != 0) {
+					if (object->Is_Foot() && !object->In_Air()) {
+						FootClass * foot = (FootClass *)object;
+						if (foot->Techno_Type_Class()->Organic && !foot->Techno_Type_Class()->Teleporter && !foot->In_Air()) {
+							int damage = foot->Techno_Type_Class()->MaxStrength;
+							foot->Take_Damage(damage, 0, Rule->C4Warhead, 0, true, 0);
+						} else if (!foot->Unknown_Virtual_32C() && !foot->IsImmobilized && !foot->IsBeingWarpedOut() && !foot->IsWarpingIn()) {
+							IPiggybackPtr piggyback(foot->Locomotion);
+							ILocomotionPtr teleport(CLSID_TeleportLocomotion);
+							UnitClass * unit = As_Unit(foot);
+							Coord coord = Map[offset + cell].Center_Coord();
 							if (Map[coord].IsUnderBridge) {
 								coord.Z += BRIDGE_LEPTON_HEIGHT;
+						}
+							if (unit != 0) {
+								foot->Locomotion->Mark_All_Occupation_Bits(0);
+								foot->Locomotion->Force_Track(-1, coord);
+								foot->Clear_Occupy_Bit(coord);
+								foot->IsOccupyingCell = true;
+						}
+							teleport->Link_To_Object(foot);
+							piggyback = IPiggybackPtr(teleport);
+							if (piggyback != NULL) {
+								piggyback->Begin_Piggyback(foot->Locomotion);
+								foot->Locomotion = teleport;
+						}
+							Coord delta = foot->Center_Coord() - Map[ChronoMapCoords].Center_Coord();
+							if (unit == 0) {
+								coord = Map[cell].Center_Coord() + delta;
+								if (Map[coord].IsUnderBridge) {
+									coord.Z += BRIDGE_LEPTON_HEIGHT;
 							}
 						}
-						foot->IsImmobilized = true;
-						foot->ChronoDestCoords = coord;
-						foot->Assign_Destination(&Map[offset + cell], true);
+							foot->IsImmobilized = true;
+							foot->ChronoDestCoords = coord;
+							foot->Assign_Destination(&Map[offset + cell], true);
 					}
 				}
-				object = object->Next;
+					object = object->Next;
 			}
 		}
-		if (!MuteSWLaunches) {
-			Queue_Speech("EVA_ChronosphereActivated", -1, -1);
+			if (!MuteSWLaunches) {
+				Queue_Speech("EVA_ChronosphereActivated", -1, -1);
 		}
 		if (player) {
-			Ready_Voice("EVA_ChronosphereReady");
-			return;
+				Ready_Voice("EVA_ChronosphereReady");
+				return;
 		}
 		break;
 	}
 
-	case SUPER_LIGHTNING_STORM:
+		case SUPER_LIGHTNING_STORM:
 		if (Is_Ready()) {
-			IonStormClass::Ion_Storm_Begin(Rule->LightningStormDuration, Rule->LightningDeferment, cell, House);
-			if (!MuteSWLaunches) {
-				Queue_Speech("EVA_LightningStormCreated", -1, -1);
+				IonStormClass::Ion_Storm_Begin(Rule->LightningStormDuration, Rule->LightningDeferment, cell, House);
+				if (!MuteSWLaunches) {
+					Queue_Speech("EVA_LightningStormCreated", -1, -1);
 			}
 			if (player) {
-				Ready_Voice("EVA_LightningStormReady");
-				return;
+					Ready_Voice("EVA_LightningStormReady");
+					return;
 			}
 		}
 		break;
 
-	case SUPER_IRON_CURTAIN:
+		case SUPER_IRON_CURTAIN:
 		if (Is_Ready()) {
-			Coord coord = Map[cell].Center_Coord();
-			new AnimClass(Rule->IronCurtainInvokeAnim, coord + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
-			if (!MuteSWLaunches) {
-				Queue_Speech("EVA_IronCurtainActivated", -1, -1);
+				Coord coord = Map[cell].Center_Coord();
+				new AnimClass(Rule->IronCurtainInvokeAnim, coord + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
+				if (!MuteSWLaunches) {
+					Queue_Speech("EVA_IronCurtainActivated", -1, -1);
 			}
-			Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell);
-			for (int index = 0; index < 9; index++) {
-				Cell const & offset = CellAndNeighbors[index];
-				for (ObjectClass * object = Map[cell + offset].Cell_Occupier(); object != 0; object = object->Next) {
-					object->IronCurtain(Rule->IronCurtainDuration);
+				Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell);
+				for (int index = 0; index < 9; index++) {
+					Cell const & offset = CellAndNeighbors[index];
+					for (ObjectClass * object = Map[cell + offset].Cell_Occupier(); object != 0; object = object->Next) {
+						object->IronCurtain(Rule->IronCurtainDuration);
 				}
 			}
 			if (player) {
-				Ready_Voice("EVA_IronCurtainReady");
-				return;
+					Ready_Voice("EVA_IronCurtainReady");
+					return;
 			}
 		}
 		break;
 
-	case SUPER_PARA_DROP:
+		case SUPER_PARA_DROP:
 		if (Is_Ready()) {
-			AircraftType plane = AircraftTypeClass::From_Name("PDPLANE");
-			CellClass *cellptr = &Map[cell];
-			if (cellptr != 0 && cellptr != &BlubCell) {
-				if (cellptr->Is_Tile_Water()) {
-					Cell spot = Map.Nearby_Location(cell, SPEED_FOOT);
-					if (spot != CELL_NONE) {
-						CellClass *nearptr = &Map[spot];
-						if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
-							cellptr = nearptr;
+				AircraftType plane = AircraftTypeClass::From_Name("PDPLANE");
+				CellClass * cellptr = &Map[cell];
+				if (cellptr != 0 && cellptr != &BlubCell) {
+					if (cellptr->Is_Tile_Water()) {
+						Cell spot = Map.Nearby_Location(cell, SPEED_FOOT);
+						if (spot != CELL_NONE) {
+							CellClass * nearptr = &Map[spot];
+							if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
+								cellptr = nearptr;
 						}
 					}
 				}
-				if (House->ActLike == 0) {
-					if (Rule->AllyParaDropInf.Count() == Rule->AllyParaDropNum.Count()) {
-						for (int i = 0; i < Rule->AllyParaDropInf.Count(); i++) {
-							int type = Rule->AllyParaDropInf[i]->HeapID;
-							if (plane != -1 && type != -1) {
-								Create_Air_Reinforcement(House, plane, 1, MISSION_PARADROP_APPROACH, cellptr, NULL, (InfantryType)type, Rule->AllyParaDropNum[i]);
+					if (House->ActLike == 0) {
+						if (Rule->AllyParaDropInf.Count() == Rule->AllyParaDropNum.Count()) {
+							for (int i = 0; i < Rule->AllyParaDropInf.Count(); i++) {
+								int type = Rule->AllyParaDropInf[i]->HeapID;
+								if (plane != -1 && type != -1) {
+									Create_Air_Reinforcement(House, plane, 1, MISSION_PARADROP_APPROACH, cellptr, NULL, (InfantryType)type, Rule->AllyParaDropNum[i]);
 							}
 						}
 					}
 				} else {
-					for (int i = 0; i < Rule->SovParaDropInf.Count(); i++) {
-						int type = Rule->SovParaDropInf[i]->HeapID;
-						if (plane != -1 && type != -1) {
-							Create_Air_Reinforcement(House, plane, 1, MISSION_PARADROP_APPROACH, cellptr, NULL, (InfantryType)type, Rule->SovParaDropNum[i]);
+						for (int i = 0; i < Rule->SovParaDropInf.Count(); i++) {
+							int type = Rule->SovParaDropInf[i]->HeapID;
+							if (plane != -1 && type != -1) {
+								Create_Air_Reinforcement(House, plane, 1, MISSION_PARADROP_APPROACH, cellptr, NULL, (InfantryType)type, Rule->SovParaDropNum[i]);
 						}
 					}
 				}
 			}
 			if (player) {
-				Ready_Voice("EVA_ReinforcementsReady");
-				return;
+					Ready_Voice("EVA_ReinforcementsReady");
+					return;
 			}
 		}
 		break;
 
-	case SUPER_AMER_PARA_DROP:
+		case SUPER_AMER_PARA_DROP:
 		if (Is_Ready()) {
-			AircraftType plane = AircraftTypeClass::From_Name("PDPLANE");
-			CellClass *cellptr = &Map[cell];
-			if (cellptr != 0 && cellptr != &BlubCell) {
-				if (cellptr->Is_Tile_Water()) {
-					Cell spot = Map.Nearby_Location(cell, SPEED_FOOT);
-					if (spot != CELL_NONE) {
-						CellClass *nearptr = &Map[spot];
-						if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
-							cellptr = nearptr;
+				AircraftType plane = AircraftTypeClass::From_Name("PDPLANE");
+				CellClass * cellptr = &Map[cell];
+				if (cellptr != 0 && cellptr != &BlubCell) {
+					if (cellptr->Is_Tile_Water()) {
+						Cell spot = Map.Nearby_Location(cell, SPEED_FOOT);
+						if (spot != CELL_NONE) {
+							CellClass * nearptr = &Map[spot];
+							if (nearptr != 0 && nearptr != &BlubCell && !nearptr->Is_Tile_Water()) {
+								cellptr = nearptr;
 						}
 					}
 				}
-				if (Rule->AmerParaDropInf.Count() == Rule->AmerParaDropNum.Count()) {
-					for (int i = 0; i < Rule->AmerParaDropInf.Count(); i++) {
-						int type = Rule->AmerParaDropInf[i]->HeapID;
-						if (plane != -1 && type != -1) {
-							Create_Air_Reinforcement(House, plane, 1, MISSION_PARADROP_APPROACH, cellptr, NULL, (InfantryType)type, Rule->AmerParaDropNum[i]);
+					if (Rule->AmerParaDropInf.Count() == Rule->AmerParaDropNum.Count()) {
+						for (int i = 0; i < Rule->AmerParaDropInf.Count(); i++) {
+							int type = Rule->AmerParaDropInf[i]->HeapID;
+							if (plane != -1 && type != -1) {
+								Create_Air_Reinforcement(House, plane, 1, MISSION_PARADROP_APPROACH, cellptr, NULL, (InfantryType)type, Rule->AmerParaDropNum[i]);
 						}
 					}
 				}
 			}
 			if (player) {
-				Ready_Voice("EVA_ReinforcementsReady");
+					Ready_Voice("EVA_ReinforcementsReady");
 			}
 		}
 		break;
 
 	case SUPER_MULTI_MISSILE:
 		if (Is_Ready()) {
-			if (Is_One_Time()) {
-				Cell spot = cell;
-				Coord coord = spot.As_Coord();
-				coord.Z = Map.Get_Height_GL(coord);
-				if (Map[spot].IsUnderBridge) {
-					coord.Z += BRIDGE_LEPTON_HEIGHT;
+				if (Is_One_Time()) {
+					Cell spot = cell;
+					Coord coord = spot.As_Coord();
+					coord.Z = Map.Get_Height_GL(coord);
+					if (Map[spot].IsUnderBridge) {
+						coord.Z += BRIDGE_LEPTON_HEIGHT;
 				}
-				WeaponTypeClass *payload = Weapons[WeaponTypeClass::From_Name("NukePayload")];
-				CellClass *target = &Map[coord];
-				Coord sound = coord;
-				Coord launch(sound.X, sound.Y, sound.Z + 20000);
-				BulletTypeClass const * bullet_type = payload->Bullet;
-				BulletClass * bullet = bullet_type->Create_Bullet(target, NULL, payload->Attack, payload->WarheadPtr, payload->MaxSpeed, false);
-				bullet->Set_Weapon_Type(payload);
+					WeaponTypeClass * payload = Weapons[WeaponTypeClass::From_Name("NukePayload")];
+					CellClass * target = &Map[coord];
+					Coord sound = coord;
+					Coord launch(sound.X, sound.Y, sound.Z + 20000);
+					BulletTypeClass const * bullet_type = payload->Bullet;
+					BulletClass * bullet = bullet_type->Create_Bullet(target, NULL, payload->Attack, payload->WarheadPtr, payload->MaxSpeed, false);
+					bullet->Set_Weapon_Type(payload);
 				Create_Attached_Anim(House, target, bullet, "PSIWARN"); // RA2: the bullet comes before the name
-				if (bullet != 0) {
+					if (bullet != 0) {
 					TVelocity3D<double> velocity(Dir256(DIR_N), Dir256(DIR_N), -100.0); // RA2: the same downward motion as TAction_MULTI_MISSILE
-					bullet->Unlimbo(launch, velocity);
-					if (!MuteSWLaunches) {
-						Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
+						bullet->Unlimbo(launch, velocity);
+						if (!MuteSWLaunches) {
+							Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
 					}
-					VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0);
+						VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0);
 				}
 				if (player) {
-					Ready_Voice("EVA_NuclearMissileReady");
+						Ready_Voice("EVA_NuclearMissileReady");
 				}
 				House->Production_Status_Changed();
 			} else {
 				for (int index = 0; index < BuildingTypes.Count(); index++) {
-					BuildingTypeClass * btype = BuildingTypes[index];
+						BuildingTypeClass * btype = BuildingTypes[index];
 					if (btype->IsNukeSilo && (btype->SuperWeapon == Class->HeapID || btype->SuperWeapon2 == Class->HeapID)) {
-						BuildingClass * site = House->Find_Building((StructType)index, ZONE_NONE);
-						if (site != 0) {
-							Cell spot = cell;
-							Coord coord = spot.As_Coord();
-							coord.Z = Map.Get_Height_GL(coord);
-							Coord sound = coord;
-							site->QueueMission(MISSION_MISSILE, false);
-							site->Commence();
+							BuildingClass * site = House->Find_Building((StructType)index, ZONE_NONE);
+							if (site != 0) {
+								Cell spot = cell;
+								Coord coord = spot.As_Coord();
+								coord.Z = Map.Get_Height_GL(coord);
+								Coord sound = coord;
+								site->QueueMission(MISSION_MISSILE, false);
+								site->Commence();
 							House->NukeDest = cell;
-							site->LastSuperWeaponIndex = Class->Type;
-							VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0);
-							if (!MuteSWLaunches) {
-								Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
+								site->LastSuperWeaponIndex = Class->Type;
+								VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0);
+								if (!MuteSWLaunches) {
+									Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
 							}
 						}
 						break;
 					}
 				}
 				if (player) {
-					Ready_Voice("EVA_NuclearMissileReady");
+						Ready_Voice("EVA_NuclearMissileReady");
 				}
 				House->Production_Status_Changed();
 			}

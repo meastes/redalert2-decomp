@@ -291,18 +291,18 @@ LRESULT CALLBACK LoadOptionsClass::Load_Dialog_Proc(HWND window, UINT message, W
 	}
 	switch (message) {
 		case WM_PAINT:
-		Slide_Pending_Dialog(window);
-		return(1);
+			Slide_Pending_Dialog(window);
+			return(1);
 		case WM_COMMAND:
-		Load_Dialog_On_WM_COMMAND(window, (unsigned short)wparam, lparam, (unsigned short)(wparam >> 16));
-		break;
+			Load_Dialog_On_WM_COMMAND(window, (unsigned short)wparam, lparam, (unsigned short)(wparam >> 16));
+			break;
 		case WM_MOVING:
-		return On_WM_MOVING(window, wparam, lparam);
+			return On_WM_MOVING(window, wparam, lparam);
 		case OD_SUBCLASSED:
 			SendDlgItemMessageA(window, IDC_MISSION_LOAD_LIST, OD_ADDCOLUMN, 0xf9, 2);
 			SendDlgItemMessageA(window, IDC_MISSION_LOAD_LIST, OD_ADDCOLUMN, 0x38, 0xff);
 			SendDlgItemMessageA(window, IDC_MISSION_LOAD_LIST, OD_ADDCOLUMN, 0, 0x13b);
-		break;
+			break;
 	}
 	return(0);
 }
@@ -323,23 +323,23 @@ LRESULT __stdcall LoadOptionsClass::Save_Dialog_Proc(HWND window, UINT message, 
 		return result;
 	}
 	switch (message) {
-	case WM_PAINT:
-		Slide_Pending_Dialog(window);
-		return(1);
-	case WM_COMMAND:
-		Save_Dialog_On_WM_COMMAND(window, LOWORD(wparam), lparam, HIWORD(wparam));
-		break;
-	case WM_MOVING:
-		return On_WM_MOVING(window, wparam, lparam);
-	case OD_SUBCLASSED:
-		SendMessageA(GetDlgItem(window, IDC_MISSION_SAVE_DESC), EM_SETLIMITTEXT, 79, 0);
-		SendDlgItemMessageA(window, IDC_MISSION_SAVE_LIST, OD_ADDCOLUMN, 0xf9, 2);
-		SendDlgItemMessageA(window, IDC_MISSION_SAVE_LIST, OD_ADDCOLUMN, 0x38, 255);
-		SendDlgItemMessageA(window, IDC_MISSION_SAVE_LIST, OD_ADDCOLUMN, 0, 315);
-		break;
-	case 0x4da:
-		((LoadOptionsClass *)GetWindowLongA(window, DWL_USER))->State = STATE_OK;
-		break;
+		case WM_PAINT:
+			Slide_Pending_Dialog(window);
+			return(1);
+		case WM_COMMAND:
+			Save_Dialog_On_WM_COMMAND(window, LOWORD(wparam), lparam, HIWORD(wparam));
+			break;
+		case WM_MOVING:
+			return On_WM_MOVING(window, wparam, lparam);
+		case OD_SUBCLASSED:
+			SendMessageA(GetDlgItem(window, IDC_MISSION_SAVE_DESC), EM_SETLIMITTEXT, 79, 0);
+			SendDlgItemMessageA(window, IDC_MISSION_SAVE_LIST, OD_ADDCOLUMN, 0xf9, 2);
+			SendDlgItemMessageA(window, IDC_MISSION_SAVE_LIST, OD_ADDCOLUMN, 0x38, 255);
+			SendDlgItemMessageA(window, IDC_MISSION_SAVE_LIST, OD_ADDCOLUMN, 0, 315);
+			break;
+		case 0x4da:
+			((LoadOptionsClass *)GetWindowLongA(window, DWL_USER))->State = STATE_OK;
+			break;
 	}
 	return(0);
 }
@@ -360,19 +360,19 @@ LRESULT CALLBACK LoadOptionsClass::Delete_Dialog_Proc(HWND window, UINT message,
 		return result;
 	}
 	switch (message) {
-	case WM_PAINT:
-		Slide_Pending_Dialog(window);
-		return(1);
-	case WM_COMMAND:
-		Delete_Dialog_On_WM_COMMAND(window, (unsigned short)wparam, lparam, (unsigned short)(wparam >> 16));
-		break;
-	case WM_MOVING:
-		return On_WM_MOVING(window, wparam, lparam);
-	case OD_SUBCLASSED:
-		SendDlgItemMessage(window, IDC_MISSION_DELETE_LIST, OD_ADDCOLUMN, 0xf9, 2);
-		SendDlgItemMessage(window, IDC_MISSION_DELETE_LIST, OD_ADDCOLUMN, 0x38, 0xff);
-		SendDlgItemMessage(window, IDC_MISSION_DELETE_LIST, OD_ADDCOLUMN, 0, 0x13b);
-		break;
+		case WM_PAINT:
+			Slide_Pending_Dialog(window);
+			return(1);
+		case WM_COMMAND:
+			Delete_Dialog_On_WM_COMMAND(window, (unsigned short)wparam, lparam, (unsigned short)(wparam >> 16));
+			break;
+		case WM_MOVING:
+			return On_WM_MOVING(window, wparam, lparam);
+		case OD_SUBCLASSED:
+			SendDlgItemMessage(window, IDC_MISSION_DELETE_LIST, OD_ADDCOLUMN, 0xf9, 2);
+			SendDlgItemMessage(window, IDC_MISSION_DELETE_LIST, OD_ADDCOLUMN, 0x38, 0xff);
+			SendDlgItemMessage(window, IDC_MISSION_DELETE_LIST, OD_ADDCOLUMN, 0, 0x13b);
+			break;
 	}
 	return(0);
 }
@@ -775,7 +775,7 @@ void LoadOptionsClass::Fill_List(HWND window)
 						break;
 					}
 				}
-				}
+			}
 				break;
 
 			case SAVE:

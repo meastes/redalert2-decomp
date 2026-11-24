@@ -909,9 +909,9 @@ void PlanningNodeClass::Reset_Colors(bool all) // RA2: 0x00612B50
 		int count = PlanningBranches.Count();
 		int i = 0;
 		if (count > 0) do {
-			PlanningBranches[i]->Set_Color(-1);
-			i++;
-		} while (i < count);
+				PlanningBranches[i]->Set_Color(-1);
+				i++;
+			} while (i < count);
 		LoopBranch.Set_Color(-1);
 	}
 }

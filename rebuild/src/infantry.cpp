@@ -2544,8 +2544,8 @@ bool InfantryClass::Stop_Driver(void)
 	if (Doing == DO_DEPLOYED) goto deploy_fire;
 	if (Doing == DO_DEPLOYED_FIRE) goto deploy_fire;
 	if (Doing == DO_DEPLOYED_IDLE) {
-deploy_fire:
-	Do_Action(DO_DEPLOYED);
+	deploy_fire:
+		Do_Action(DO_DEPLOYED);
 	} else if (IsProne) {
 		Do_Action(DO_PRONE);
 	} else {
@@ -3283,7 +3283,7 @@ int InfantryClass::Do_MISSION_ATTACK(void)
 		if (Doing == DO_DEPLOYED) goto deploy_fire;
 		if (Doing == DO_DEPLOYED_FIRE) goto deploy_fire;
 		if (Doing == DO_DEPLOYED_IDLE) {
-deploy_fire:
+		deploy_fire:
 			Reacquire_Target();
 			return(Current_Mission_Control().Normal_Delay() + Random_Pick(0, 2));
 		}
@@ -3720,13 +3720,13 @@ void InfantryClass::Write_INI(CCINIClass & ini)
 
 			sprintf(uname, "%d", index);
 			sprintf(buf, "%s,%s,%d,%d,%d,%d,%s,%d,%s,%d,%d,%d,%d,%d",
-					(char const *)infantry->House->IniName,
+				(char const *)infantry->House->IniName,
 					(char const *)infantry->Class->IniName,
-					int(infantry->HealthRatio * 256),
+				int(infantry->HealthRatio * 256),
 					infantry->PositionCell.X,
 					infantry->PositionCell.Y,
 					CellClass::Spot_Index(infantry->PositionCoord),
-					MissionClass::Mission_Name((infantry->Get_Mission() == MISSION_NONE) ?
+				MissionClass::Mission_Name((infantry->Get_Mission() == MISSION_NONE) ?
 						infantry->MissionQueue : infantry->Get_Mission()),
 					infantry->PrimaryFacing.Current().As_Dir256(),
 					infantry->Tag != NULL ? (char const *)infantry->Tag->Class->IniName : "None",
@@ -4295,7 +4295,7 @@ bool InfantryClass::Is_Ready_To_Random_Animate(void) const
 	if (Doing == DO_DEPLOYED) goto not_ready;
 	if (Doing == DO_DEPLOYED_FIRE) goto not_ready;
 	if (Doing == DO_DEPLOYED_IDLE) {
-not_ready:
+	not_ready:
 		return(false);
 	}
 	if (Doing == DO_STAND_GUARD || Doing == DO_STAND_READY || Doing == DO_TREAD) {

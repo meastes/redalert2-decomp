@@ -176,9 +176,9 @@ CoopCampaignClass::~CoopCampaignClass(void) // RA2: 0x0048E150
 {
 	if (MapNames) {
 		for (int i = 0; i < MapCount; ++i) {
-			if (MapNames[i]) delete [] MapNames[i];
+			if (MapNames[i]) delete[] MapNames[i];
 		}
-		delete [] MapNames;
+		delete[] MapNames;
 	}
 }
 
@@ -235,8 +235,8 @@ void __fastcall Fill_Player_Score(MPlayerScoreType & output, bool skip_first) //
 				char const * result = output.Wins > 0 ? "Winner" : "Loser"; // RA2: the debug text names the result
 				char * name = Wide_To_Narrow(output.Name);
 				DebugString("@@@@ %s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
-							name, result, output.Scheme,
-							output.Lost[0], output.Kills[0], output.Built[0], output.Score[0]);
+					name, result, output.Scheme,
+					output.Lost[0], output.Kills[0], output.Built[0], output.Score[0]);
 				return;
 			}
 			skip_first = false; // RA2: the first human player was skipped, so the next one is the one wanted
@@ -517,9 +517,9 @@ bool CoopCampaignClass::Load_Campaign(int index) // RA2: 0x0048F590
 		if (CampaignType != index) {
 			if (MapNames) {
 				for (int i = 0; i < MapCount; ++i) {
-					if (MapNames[i]) delete [] MapNames[i];
+					if (MapNames[i]) delete[] MapNames[i];
 				}
-				delete [] MapNames;
+				delete[] MapNames;
 			}
 			MapNames = 0;
 			MapCount = 0;
@@ -583,9 +583,9 @@ bool CoopCampaignClass::Set_Campaign_Info(CoopCampListClass const & campaigns, i
 		Initialized = true;
 		if (MapNames) {
 			for (int i = 0; i < MapCount; ++i) {
-				if (MapNames[i]) delete [] MapNames[i];
+				if (MapNames[i]) delete[] MapNames[i];
 			}
-			delete [] MapNames;
+			delete[] MapNames;
 		}
 		MapNames = 0;
 		MapCount = 0;
@@ -860,16 +860,16 @@ CoopCampListClass::~CoopCampListClass(void) // RA2: 0x00490CA0
 	if (Entries) {
 		for (int i = 0; i < Count; ++i) {
 			if (Entries[i].Maps) { // RA2: an entry that was never filled in (no Maps) has nothing to free
-				delete [] Entries[i].Name;
-				delete [] Entries[i].AIName;
-				delete [] Entries[i].Maps;
+				delete[] Entries[i].Name;
+				delete[] Entries[i].AIName;
+				delete[] Entries[i].Maps;
 			}
 			for (int j = 0; j < Entries[i].Enemies.Count(); ++j) {
 				delete [] Entries[i].Enemies[j]; // RA2: the enemy names go first, then the player names
 			}
 			Entries[i].Enemies.Clear(); // RA2: empties the list
 			for (j = 0; j < Entries[i].Players.Count(); ++j) { // RA2: the j of the loop above is reused (the executable shows one counter)
-				delete [] Entries[i].Players[j];
+				delete[] Entries[i].Players[j];
 			}
 			Entries[i].Players.Clear();
 		}

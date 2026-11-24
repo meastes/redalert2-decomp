@@ -42,12 +42,12 @@ struct SubtitleToken
 };
 
 SubtitleToken SubtitleTokens[] = { // RA2: 0x007F62F0; ends with an empty entry
-	{L"Time", Parse_Time},
-	{L"Duration", Parse_Duration},
-	{L"Position", Parse_Position},
-	{L"Color", Parse_Color},
-	{L"Text", Parse_Text},
-	{NULL, NULL}
+	{ L"Time", Parse_Time },
+	{ L"Duration", Parse_Duration },
+	{ L"Position", Parse_Position },
+	{ L"Color", Parse_Color },
+	{ L"Text", Parse_Text },
+	{ NULL, NULL }
 };
 
 /// <summary>
@@ -60,10 +60,10 @@ struct SubtitleAlignment
 };
 
 SubtitleAlignment SubtitleAlignments[] = { // RA2: 0x007F6338
-	{L"Left", SubTitle::Left},
-	{L"Right", SubTitle::Right},
-	{L"Center", SubTitle::Center},
-	{NULL, SubTitle::Center}
+	{ L"Left", SubTitle::Left },
+	{ L"Right", SubTitle::Right },
+	{ L"Center", SubTitle::Center },
+	{ NULL, SubTitle::Center }
 };
 
 /// <summary>

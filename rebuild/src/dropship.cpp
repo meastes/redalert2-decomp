@@ -511,7 +511,7 @@ void Dropship_Screen(void)
 	bool recent_click = false;
 
 	unsigned int light_frame[ARRAY_SIZE(_green_light_ys)] = {(unsigned)-1, (unsigned)-1, (unsigned)-1, (unsigned)-1}; // RA2: aggregate initializer; the stack slots move up toward the executable's frame
-	unsigned int light_start[ARRAY_SIZE(_green_light_ys)] = {0, 0, 0, 0};
+	unsigned int light_start[ARRAY_SIZE(_green_light_ys)] = { 0, 0, 0, 0 };
 
 	bool force_light_redraw = false;
 

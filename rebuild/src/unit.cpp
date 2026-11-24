@@ -1329,7 +1329,7 @@ ResultType UnitClass::Take_Damage(int & damage, int distance, WarheadTypeClass c
 		}
 
 remove_passengers: // RA2: structured exits (do/while) moved the sinking block out of line; the goto form keeps the executable's order
-		Mark(MARK_UP);
+	Mark(MARK_UP);
 
 		if (!Class->Crashable) { // RA2: a crashable aircraft-like unit keeps its cargo
 			while (Cargo.Is_Something_Attached()) {
@@ -1338,18 +1338,18 @@ remove_passengers: // RA2: structured exits (do/while) moved the sinking block o
 				if (object == NULL) break;		// How can this happen?
 
 				MoveType move = object->Can_Enter_Cell(&Map[(Coord const &)PositionCoord], FACING_NONE, -1, NULL, true); // RA2: the test comes before the scenario flag is raised
-				bool can_place = move == MOVE_OK || move == MOVE_MOVING_BLOCK;
+			bool can_place = move == MOVE_OK || move == MOVE_MOVING_BLOCK;
 				ScenarioInit++;
 				object->IsOnBridge = IsOnBridge;
-				animation_position = PositionCoord;
-				animation_position.Z = Get_Cell_Ptr()->Center_Coord().Z;
+			animation_position = PositionCoord;
+			animation_position.Z = Get_Cell_Ptr()->Center_Coord().Z;
 				if (!forced && !IsToExplode && can_place && object->Unlimbo(animation_position, PrimaryFacing.Current().As_Dir256())) { // RA2: any passenger can run, not only infantry
-					object->Scatter(COORD_NONE, true, false);
-					if (!House->Is_Human_Player()) {
-						if (Team != NULL) {
-							Team->Add(object);
+				object->Scatter(COORD_NONE, true, false);
+				if (!House->Is_Human_Player()) {
+					if (Team != NULL) {
+						Team->Add(object);
 						} else {
-							object->QueueMission(MISSION_HUNT, false);
+						object->QueueMission(MISSION_HUNT, false);
 						}
 					}
 					if (select) object->Select();
@@ -1805,9 +1805,9 @@ bool UnitClass::Goto_Clear_Spot(void)
 				Cell(-2, +4),
 
 //BG: Added some token east/west scanning
-				Cell(-1, +0),Cell(-2, +0),Cell(-3, +0),Cell(-4, +0),
+				Cell(-1, +0), Cell(-2, +0), Cell(-3, +0), Cell(-4, +0),
 
-				Cell(+1, +0),Cell(+2, +0),Cell(+3, +0),Cell(+4, +0)
+				Cell(+1, +0), Cell(+2, +0), Cell(+3, +0), Cell(+4, +0)
 			};
 
 			for (int i = 0; i < ARRAY_SIZE(_offsets); i++) {
@@ -2229,7 +2229,7 @@ bool UnitClass::Render(Rect & rect, bool forced, bool extras_only) const
 	if (IsTethered) {
 		TechnoClass *contact = Radio_Link(0); // RA2: RA2's form
 		if (contact->Fetch_RTTI() == RTTI_BUILDING && (contact->Get_Mission() == MISSION_UNLOAD || contact->MissionQueue == MISSION_UNLOAD)) {
-			DelayTimerClass *state = &contact->Door;
+			DelayTimerClass * state = &contact->Door;
 			if (state->Is_Count_Up_Active() || state->Is_Count_Down_Active() || state->Is_Count_Up_Complete() || state->Is_Count_Down_Complete()) {
 				return(false);
 			}
@@ -2479,7 +2479,7 @@ void UnitClass::Draw_It(Point2D const & point, Rect const & cliprect) const
 		if (((!IsOnBridge && height >= BRIDGE_LEPTON_HEIGHT) || (IsOnBridge && height >= 0)) &&
 			(cptr->IsUnderBridge &&
 				(cptr->IsBridgeEastWest && cptr->Adjacent_Cell(FACING_N).IsUnderBridge ||
-				!cptr->IsBridgeEastWest && cptr->Adjacent_Cell(FACING_W).IsUnderBridge))) {
+					!cptr->IsBridgeEastWest && cptr->Adjacent_Cell(FACING_W).IsUnderBridge))) {
 			int level; // RA2: the ion storm and the nuke flash have their own level lighting
 			if (IonStormClass::Is_Ion_Storm_Active()) {
 				level = Scen->IonLevelLight;
@@ -2505,7 +2505,7 @@ void UnitClass::Draw_It(Point2D const & point, Rect const & cliprect) const
 			int offset = PrimaryFacing.Current().As_Dir8(); // RA2: the frame row is mirrored
 			offset = 7 - offset;
 			if (TemporalTargetingMe == NULL && !IsBeingWarpedOut() && !IsWarpingIn()) { // RA2: not while being warped
-				Draw_Shape(*LogicalSurface, *AnimDrawer, harvesting_shape, (TotalFramesWalked + Frame) % 15 + offset * 15, pixel, cliprect, ShapeFlags_Type(SHAPE_CENTER|SHAPE_ALPHA|SHAPE_ZGRAD), NULL, Get_Z_Adjust() - 2, ZGRAD_GROUND, brightness);
+				Draw_Shape(*LogicalSurface, *AnimDrawer, harvesting_shape, (TotalFramesWalked + Frame) % 15 + offset * 15, pixel, cliprect, ShapeFlags_Type(SHAPE_CENTER | SHAPE_ALPHA | SHAPE_ZGRAD), NULL, Get_Z_Adjust() - 2, ZGRAD_GROUND, brightness);
 			}
 		}
 
@@ -2569,7 +2569,7 @@ void UnitClass::Draw_It(Point2D const & point, Rect const & cliprect) const
 bool UnitClass::Harvesting(void)
 {
 	Coord position = Get_Coord(); // RA2: RA2's form
-	CellClass *cell = &Map[position];
+	CellClass * cell = &Map[position];
 	if (NavCom) {
 		return(true);
 	}
@@ -2590,7 +2590,7 @@ bool UnitClass::Harvesting(void)
 			int resource = cell->Tiberium_Type_Here();
 			float capacity = (float)Class->Capacity;
 			int available = (int)(capacity - Storage.Get_Total_Amount() > 1.0f
-				? 1.0f : (float)Class->Capacity - Storage.Get_Total_Amount());
+					? 1.0f : (float)Class->Capacity - Storage.Get_Total_Amount());
 			int taken = cell->Reduce_Tiberium(available);
 			if (taken <= 0) {
 				return(false);
@@ -3014,7 +3014,7 @@ int UnitClass::Do_MISSION_HARVEST(void)
 						if (Class->IsToHarvest) {
 							House->IsTiberiumShort = true;
 						}
-						return(TICKS_PER_SECOND*7);
+						return(TICKS_PER_SECOND * 7);
 					}
 				} else {
 					IsUseless = false;
@@ -3055,7 +3055,7 @@ int UnitClass::Do_MISSION_HARVEST(void)
 				} else {
 					ok = Goto_Weed(Rule->TiberiumShortScan / CELL_LEPTON_W);
 				}
-				if (!ok && NavCom == NULL)	{
+				if (!ok && NavCom == NULL) {
 					Assign_Archive_Target(NULL);
 					Status = FINDHOME;
 				} else {
@@ -3476,20 +3476,20 @@ MoveType UnitClass::Can_Enter_Cell(CellClass const * cellptr, FacingType dir, in
 							return(MOVE_NO);
 						}
 						switch (obj->Fetch_RTTI()) {
-						case RTTI_TERRAIN: {
-							int which = What_Weapon_Should_I_Use(obj);
-							WeaponTypeClass const * weapon = Get_Class_Weapon_Data(which)->Weapon;
-							if (weapon == NULL || weapon->WarheadPtr == NULL || !weapon->WarheadPtr->IsWoodDestroyer) {
-								return(MOVE_NO);
+							case RTTI_TERRAIN: {
+								int which = What_Weapon_Should_I_Use(obj);
+								WeaponTypeClass const * weapon = Get_Class_Weapon_Data(which)->Weapon;
+								if (weapon == NULL || weapon->WarheadPtr == NULL || !weapon->WarheadPtr->IsWoodDestroyer) {
+									return(MOVE_NO);
 							}
 						}
-						default:
-							if (retval < MOVE_DESTROYABLE) retval = MOVE_DESTROYABLE;
-							break;
-						case RTTI_BUILDING:
-							if (((BuildingClass *)obj)->Class->IsBridgeRepairHut) return(MOVE_NO);
-							if (retval < MOVE_DESTROYABLE) retval = MOVE_DESTROYABLE;
-							break;
+							default:
+								if (retval < MOVE_DESTROYABLE) retval = MOVE_DESTROYABLE;
+								break;
+							case RTTI_BUILDING:
+								if (((BuildingClass *)obj)->Class->IsBridgeRepairHut) return(MOVE_NO);
+								if (retval < MOVE_DESTROYABLE) retval = MOVE_DESTROYABLE;
+								break;
 						}
 					}
 				}
@@ -4076,8 +4076,8 @@ int UnitClass::Pip_Count(void) const
 	switch (Class->PipScale) { // RA2: RA2's form
 		case PIPSCALE_TIBERIUM:
 	{
-		double ratio = Storage.Get_Total_Amount() / Class->Capacity;
-		return (int)(Class->Max_Pips() * ratio + 0.5);
+			double ratio = Storage.Get_Total_Amount() / Class->Capacity;
+			return (int)(Class->Max_Pips() * ratio + 0.5);
 	}
 	}
 	return TechnoClass::Pip_Count();
@@ -4331,7 +4331,7 @@ FireErrorType UnitClass::Can_Fire(AbstractClass * target, int which, bool ignore
 BulletClass * UnitClass::Fire_At(AbstractClass * target, int which)
 {
 	BulletClass *bullet = 0; // RA2: RA2's form
-	WeaponTypeClass *weapon = Get_Class_Weapon_Data(which)->Weapon;
+	WeaponTypeClass * weapon = Get_Class_Weapon_Data(which)->Weapon;
 	if (!weapon) {
 		return(0);
 	}
@@ -5166,7 +5166,7 @@ void UnitClass::Read_INI(CCINIClass const & ini)
 
 					if (unit->Unlimbo(coord, dir)) {
 						UnitTypeClass * type = Read_Unit_Health(*unit, (float)strength);
-						if (unit->Strength > type->MaxStrength-3) unit->Strength = type->MaxStrength;
+						if (unit->Strength > type->MaxStrength - 3) unit->Strength = type->MaxStrength;
 						if (unit->Strength == 0) unit->Strength = 1;
 						unit->EstimatedHealth = unit->Strength; // RA2: the estimated health starts equal to the real one
 						if (Session.Type == GAME_NORMAL || unit->House->Is_Human_Player()) {

@@ -460,7 +460,7 @@ void __fastcall WOL_Unknown_Stats_Text(HWND dialog, bool clearNames) // RA2: 0x0
 	HWND item;
 	if (clearNames) {
 		item = GetDlgItem(dialog, PERSONA_NICKNAMES);
-		SendMessageA(item, PM_SET_TEXT, 0, (LPARAM)"");
+		SendMessageA(item, PM_SET_TEXT, 0, (LPARAM) "");
 		InvalidateRect(item, NULL, FALSE);
 	}
 	item = GetDlgItem(dialog, PERSONA_TITLE);
@@ -569,7 +569,7 @@ void PlayerProfile::PopulateDialog(HWND dialog, Wstring const & name, bool updat
 		swprintf(title, label.get(), name.text());
 		HWND titleItem = GetDlgItem(dialog, PERSONA_TITLE);
 		SendMessageA(titleItem, PM_SET_TEXT_WIDE, 0, (LPARAM)title);
-		delete [] title;
+		delete[] title;
 	} else {
 		HWND titleItem = GetDlgItem(dialog, PERSONA_TITLE);
 		SendMessageA(titleItem, PM_SET_TEXT_WIDE, 0, (LPARAM)L"");

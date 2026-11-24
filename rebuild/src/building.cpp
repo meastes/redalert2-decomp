@@ -1320,7 +1320,7 @@ DirType BuildingClass::Barrel_Pitch(AbstractClass * target) const
 			int z = weap->FireFLH.Z;
 			Coord coord = Render_Coord() + Coord(0, 0, z);
 			Coord pt(TacticalMap->Pixel_To_Lepton(Point2D(Class->AnimData[BANIM_TURRET].Location.X,
-				Class->AnimData[BANIM_TURRET].Location.Y)), 0);
+						 Class->AnimData[BANIM_TURRET].Location.Y)), 0);
 			coord += pt;
 			Coord fire = predicted - coord;
 
@@ -1663,9 +1663,9 @@ bool BuildingClass::Mark(MarkType mark)
 					for (y = 0; y < h; y++) {
 						for (x = 0; x < w; x++) {
 							Cell newcell = cell + Cell(x, y);
-							CellClass *cptr = &Map[newcell];
+							CellClass * cptr = &Map[newcell];
 							if (cptr->Smudge != SMUDGE_NONE) {
-								SmudgeTypeClass *sptr = SmudgeTypes[cptr->Smudge];
+								SmudgeTypeClass * sptr = SmudgeTypes[cptr->Smudge];
 								Cell position = cptr->CellID;
 								int width = sptr->Width;
 								int xx = cptr->SmudgeData % width;
@@ -3099,7 +3099,7 @@ void BuildingClass::Assign_Target(AbstractClass * target)
 {
 	if (CurrentMission == MISSION_DECONSTRUCTION) goto none; // RA2: Assign_Target at 0x440450 matches only so
 	if (!IsPowerOnline()) {
-none:
+	none:
 		target = NULL;
 	} else if (target != NULL && PrimaryWeapon != NULL && !PrimaryWeapon->Bullet->IsAntiAircraft && !IsCloseEnoughToAttack(target)) {
 		BASECLASS::Assign_Target(NULL);
@@ -4121,10 +4121,10 @@ void BuildingClass::Grand_Opening(bool captured)
 			**	to place it in a nearby location.
 			*/
 			if (!unit->Unlimbo(Coord(cell), (Dir256)DIR_W)) { // RA2: Unlimbo takes a coordinate
-				cell = Map.Nearby_Location(Cell(Get_Coord()), SPEED_WHEEL, Map.Get_Cell_Zone(Cell(Get_Coord()), unit->Class->MZone, false), unit->Class->MZone, false, Point2D(1,1), true, true, false, false, Cell(0, 0), false);
+				cell = Map.Nearby_Location(Cell(Get_Coord()), SPEED_WHEEL, Map.Get_Cell_Zone(Cell(Get_Coord()), unit->Class->MZone, false), unit->Class->MZone, false, Point2D(1, 1), true, true, false, false, Cell(0, 0), false);
 
 				if (cell == CELL_NONE || !unit->Unlimbo(Coord(cell), (Dir256)DIR_SW)) {
-					Cell newcell = Map.Nearby_Location(Cell(Get_Coord()), SPEED_WHEEL, Map.Get_Cell_Zone(Cell(Get_Coord()), unit->Class->MZone, false), unit->Class->MZone, false, Point2D(1,1), false, true, false, false, Cell(0, 0), false);
+					Cell newcell = Map.Nearby_Location(Cell(Get_Coord()), SPEED_WHEEL, Map.Get_Cell_Zone(Cell(Get_Coord()), unit->Class->MZone, false), unit->Class->MZone, false, Point2D(1, 1), false, true, false, false, Cell(0, 0), false);
 
 					/*
 					**	If the harvester could still not be placed, then refund the money
@@ -7286,7 +7286,7 @@ Cell BuildingClass::Find_Exit_Cell(TechnoClass const * techno) // RA2: not const
 		if (Map.In_Radar(cell) && techno->Can_Enter_Cell(&Map[cell], FACING_NONE, -1, 0, 0) == MOVE_OK)
 			return cell;
 	}
-	Cell const *offset = Class->ExitList;
+	Cell const * offset = Class->ExitList;
 	if (!offset || Class->IsHospital) {
 		int bottom = Class->Height();
 		for (int x = -1; x <= Class->Width(); ++x) {
@@ -8519,32 +8519,32 @@ void BuildingClass::Detach_Anim(AnimClass * anim)
 		Anims[index] = NULL;
 		AnimClass * animation = static_cast<AnimClass *>(anim);
 		switch (index) {
-		case 10:
-			if (Class->IsCanUnitRepair) {
-				if (HasAnyLink() && Get_Mission() == MISSION_REPAIR) {
-					Begin_Anim(BANIM_SPECIAL_TWO, HealthRatio <= Rule->ConditionYellow, false, 0);
-					return;
+			case 10:
+				if (Class->IsCanUnitRepair) {
+					if (HasAnyLink() && Get_Mission() == MISSION_REPAIR) {
+						Begin_Anim(BANIM_SPECIAL_TWO, HealthRatio <= Rule->ConditionYellow, false, 0);
+						return;
 				}
-				Begin_Anim(BANIM_IDLE, HealthRatio <= Rule->ConditionYellow, false, 0);
-			} else if (Class->IsAnimDelayedFire && animation->TimeToDie) {
-				Begin_Anim(BANIM_ACTIVE_ONE, HealthRatio <= Rule->ConditionYellow, Occupants.Count() > 0, 0);
+					Begin_Anim(BANIM_IDLE, HealthRatio <= Rule->ConditionYellow, false, 0);
+				} else if (Class->IsAnimDelayedFire && animation->TimeToDie) {
+					Begin_Anim(BANIM_ACTIVE_ONE, HealthRatio <= Rule->ConditionYellow, Occupants.Count() > 0, 0);
 			}
-			break;
-		case 12:
-			if (Class->IsCanUnitRepair && animation->TimeToDie) {
-				Begin_Anim(BANIM_IDLE, HealthRatio <= Rule->ConditionYellow, false, 0);
+				break;
+			case 12:
+				if (Class->IsCanUnitRepair && animation->TimeToDie) {
+					Begin_Anim(BANIM_IDLE, HealthRatio <= Rule->ConditionYellow, false, 0);
 			}
-			break;
-		case 14:
-			if (animation->TimeToDie) {
-				Begin_Anim(BANIM_SUPER_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
+				break;
+			case 14:
+				if (animation->TimeToDie) {
+					Begin_Anim(BANIM_SUPER_THREE, HealthRatio <= Rule->ConditionYellow, false, 0);
 			}
-			break;
-		case 16:
-			if (animation->TimeToDie) {
-				Begin_Anim(BANIM_SUPER_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
+				break;
+			case 16:
+				if (animation->TimeToDie) {
+					Begin_Anim(BANIM_SUPER_ONE, HealthRatio <= Rule->ConditionYellow, false, 0);
 			}
-			break;
+				break;
 		}
 		return;
 	}
@@ -8569,14 +8569,14 @@ void BuildingClass::End_Anim(BAnimType anim)
 {
 	if (anim == -2) { // RA2: RA2's form
 		for (int i = 0; i < 18; i++) {
-			AbstractClass *object = Anims[i];
+			AbstractClass * object = Anims[i];
 			if (object) {
 				Anims[i] = 0;
 				delete object;
 			}
 		}
 	} else {
-		AbstractClass *object = Anims[anim];
+		AbstractClass * object = Anims[anim];
 		if (object) {
 			Anims[anim] = 0;
 			delete object;
@@ -8644,7 +8644,7 @@ void BuildingClass::Set_Anim_Damage_State(bool damaged)
 void BuildingClass::Set_Anim_Drawer(ConvertClass * drawer, int brightness)
 {
 	for (int index = 0; index < 18; index++) { // RA2: RA2's form
-		AnimClass *anim = static_cast<AnimClass *>(Anims[index]);
+		AnimClass * anim = static_cast<AnimClass *>(Anims[index]);
 		if (anim != 0) {
 			if (anim->Class != 0 && anim->Class->IsShouldUseCellDrawer) {
 				anim->AlternativeDrawer = drawer;
@@ -8848,7 +8848,7 @@ void BuildingClass::Power_Off(void)
 	IsPoweredOn = false;
 	int count = house->Buildings.Count();
 	for (int index = 0; index < count; index++) {
-		BuildingClass *building = house->Buildings[index];
+		BuildingClass * building = house->Buildings[index];
 		if (building->IsActive && !building->IsInLimbo) {
 			if (building->Class->IsLaserFencePost) {
 				building->Toggle_Laser_Fence_Post(0);
@@ -9280,7 +9280,7 @@ void BuildingClass::Disconnect_Laser_Fence(FacingType dir, bool explode)
 		Cell cell = Center_Coord().As_Cell();
 		for (int index = 0; index < range; ++index) {
 			cell = Adjacent_Cell(cell, dir);
-			BuildingClass *segment = static_cast<BuildingClass *>(Map[cell].Cell_Building());
+			BuildingClass * segment = static_cast<BuildingClass *>(Map[cell].Cell_Building());
 			if (segment) {
 				if (!segment->Class->IsLaserFence) return;
 				if (Owner() != segment->Owner()) return;
@@ -9684,7 +9684,7 @@ HRESULT STDMETHODCALLTYPE BuildingClass::Load(IStream *stream)
 			return read;
 		}
 		for (int index = 0; index < count; index++) {
-			InfantryClass *infantry;
+			InfantryClass * infantry;
 			read = stream->Read(&infantry, sizeof(infantry), 0);
 			if (FAILED(read)) {
 				return read;
@@ -9699,7 +9699,7 @@ HRESULT STDMETHODCALLTYPE BuildingClass::Load(IStream *stream)
 			return read;
 		}
 		for (index = 0; index < count; index++) {
-			InfantryClass *infantry;
+			InfantryClass * infantry;
 			read = stream->Read(&infantry, sizeof(infantry), 0);
 			if (FAILED(read)) {
 				return read;
@@ -9975,7 +9975,7 @@ void Adjust_House_Power(HouseClass * house)
 {
 	int count = house->Buildings.Count(); // RA2: RA2's form
 	for (int index = 0; index < count; ++index) {
-		BuildingClass *building = house->Buildings[index];
+		BuildingClass * building = house->Buildings[index];
 		if (building->IsActive && !building->IsInLimbo) {
 			if (building->Class->IsLaserFencePost)
 				building->Toggle_Laser_Fence_Post(0);
@@ -10258,9 +10258,9 @@ void BuildingClass::SensorArrayDeactivate(Cell cell) // RA2: RA2's form
 		for (int x = -range; x < range; x++) {
 			Cell spot = Cell(cell.X + x, cell.Y + y);
 			if (x * x + y * y < range_squared) {
-				CellClass *object = &Map[spot];
+				CellClass * object = &Map[spot];
 				object->Unsensed_By(house);
-				for (ObjectClass *occupier = object->Cell_Occupier(); occupier != 0; occupier = occupier->Next) {
+				for (ObjectClass * occupier = object->Cell_Occupier(); occupier != 0; occupier = occupier->Next) {
 					int kind = occupier->Fetch_RTTI();
 					if (kind == 1 || kind == 15 || kind == 2) {
 						((TechnoClass *)occupier)->Try_To_Cloak();
@@ -10344,7 +10344,7 @@ void BuildingClass::SensorArrayActivate(Cell cell) // RA2: Enable_Sensor_Array i
 	if (IsPowerOnline()) {
 		int range = Class->DetectDisguiseRange;
 		int range_squared = range * range;
-			HousesType house = House->HeapID;
+		HousesType house = House->HeapID;
 		if (cell == CELL_NONE) {
 			cell = Center_Coord().As_Cell();
 		}
@@ -10352,7 +10352,7 @@ void BuildingClass::SensorArrayActivate(Cell cell) // RA2: Enable_Sensor_Array i
 			for (int x = -range; x < range; x++) {
 				Cell spot = Cell(cell.X + x, cell.Y + y);
 				if (x * x + y * y < range_squared) {
-					CellClass *object = &Map[spot];
+					CellClass * object = &Map[spot];
 				object->Disguise_Sensed_By(house); // RA2: Disguise_Sensed_By (0x47C380)
 				}
 			}
@@ -11432,10 +11432,10 @@ bool BuildingClass::CanBeOccupiedBy(InfantryClass * infantry) const // RA2: not 
 		return(false);
 	}
 	if (infantry->Class->Occupier
-	    ? ((House == infantry->House || House->Class->IsMultiplayPassive)
+			? ((House == infantry->House || House->Class->IsMultiplayPassive)
 	       && GetOccupantCount() != Class->MaxNumberOccupants
 				  && !Is_Red_Health() && !infantry->MindControlledBy)
-	    : (infantry->Class->Assaulter && !House->Is_Ally(infantry) && GetOccupantCount())) {
+			: (infantry->Class->Assaulter && !House->Is_Ally(infantry) && GetOccupantCount())) {
 		return(true);
 	}
 	return(false);
@@ -11460,7 +11460,7 @@ void BuildingClass::Eject_Occupants(bool hunt) // RA2: not in TibSun, at 0x452F5
 	Cell probe = Get_Cell();
 	probe.X = (short)((unsigned int)(int)probe.X + (unsigned int)width);
 	probe.Y = (short)((unsigned int)(int)probe.Y + (unsigned int)height);
-	InfantryClass *occupant = Occupants[0];
+	InfantryClass * occupant = Occupants[0];
 	int entry_result = occupant->Can_Enter_Cell(&Map[probe], FACING_NONE, -1, NULL, true);
 	while (entry_result != 0) {
 		if ((int)probe.Y <= (int)Get_Cell().Y - 1) goto after_first_edge;
@@ -11510,12 +11510,12 @@ after_first_edge:
 	destination = Map[selected].Center_Coord();
 	ScenarioInit = (int)((unsigned int)ScenarioInit + 1u);
 	for (int index = (int)((unsigned int)Occupants.Count() - 1u); index >= 0; --index) {
-		InfantryClass *member = Occupants[index];
+		InfantryClass * member = Occupants[index];
 		if (member->Unlimbo(destination, DIR_N)) {
 			member->Assign_Target(NULL);
 			member->Scatter(Center_Coord(), true, true);
 			if (hunt) {
-				TeamClass *team = member->Team;
+				TeamClass * team = member->Team;
 				if (team) team->Remove(member, -1, 0);
 				member->QueueMission(MISSION_HUNT, false);
 			}
@@ -11524,7 +11524,7 @@ after_first_edge:
 		}
 	}
 	ScenarioInit = (int)((unsigned int)ScenarioInit - 1u);
-	DynamicVectorClass<InfantryClass *> &occupants = Occupants;
+	DynamicVectorClass<InfantryClass *> & occupants = Occupants;
 	int capacity = occupants.Length();
 	occupants.Clear();
 	occupants.Resize(capacity, 0);

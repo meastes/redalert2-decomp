@@ -1388,7 +1388,7 @@ int HouseClass::Can_Build(ObjectTypeClass const * type, bool forced, bool includ
 						return(0);
 					}
 					if (ABQuantity.Value(pre[index]) == 0) return(0);
-					breakout:;
+				breakout:;
 				}
 				break;
 			}
@@ -1991,7 +1991,7 @@ void HouseClass::Super_Weapon_Handler(void)
 	**	sidebar as necessary.
 	*/
 	for (int index = 0; index < SuperWeapon.Count(); index++) { // RA2: RA2's form
-		SuperClass *super = (SuperClass *)SuperWeapon[index];
+		SuperClass * super = (SuperClass *)SuperWeapon[index];
 		if (super->Is_Present() && super->AI(this == PlayerPtr) &&
 			this == PlayerPtr) {
 			int id = super->Class->Fetch_Heap_ID();
@@ -2177,9 +2177,9 @@ void HouseClass::Spend_Money(int money)
 	if (remaining > 0 && Tiberium.Get_Total_Amount() > 0.0f) {
 		int count = Buildings.Count();
 		for (int index = 0; index < count; ++index) {
-			TechnoClass *building = (TechnoClass *)Buildings[index];
+			TechnoClass * building = (TechnoClass *)Buildings[index];
 			if (building) {
-				StorageClass &storage = building->Storage;
+				StorageClass & storage = building->Storage;
 				while (storage.Get_Total_Amount() > 0.0f && remaining > 0) {
 					int type = storage.First_Used_Slot();
 					while (remaining > 0 && storage.Get_Amount(type) > 0.0f) {
@@ -2264,7 +2264,7 @@ void HouseClass::Silo_Redraw_Check(int oldtib, int oldcap)
 	if (old_level != level) {
 		int count = Buildings.Count();
 		for (int index = 0; index < count; index++) {
-			BuildingClass *building = Buildings[index];
+			BuildingClass * building = Buildings[index];
 			if (building != 0 && !building->IsInLimbo &&
 				building->Class->IsSiloDamage) {
 				building->Mark(MARK_CHANGE);
@@ -2935,7 +2935,7 @@ void HouseClass::Special_Weapon_AI(SuperWeaponType id)
 bool HouseClass::Place_Special_Blast(SuperWeaponType id, Cell const & cell)
 {
 	SuperClass *super = (SuperClass *)SuperWeapon[id]; // RA2: RA2's form
-	SuperClass *linked = 0;
+	SuperClass * linked = 0;
 	if (super->Class->PostClick) {
 		linked = (SuperClass *)SuperWeapon[super->Class->PreDependent];
 		if (linked != 0) {
@@ -3277,7 +3277,7 @@ void HouseClass::Detach(AbstractClass const * target, bool all)
 	if (ToCapture == target) {
 		ToCapture = 0; // RA2: RA2's form
 	}
-	TagClass *tag = dynamic_cast<TagClass *>((AbstractClass *)target);
+	TagClass * tag = dynamic_cast<TagClass *>((AbstractClass *)target);
 	if (tag != 0) {
 		HouseTags.Delete(tag);
 	}
@@ -4121,7 +4121,7 @@ BuildingClass * HouseClass::Find_Building(StructType type, ZoneType zone) const
 	if (BQuantity.Value(type) > 0) {
 		int count = Buildings.Count(); // RA2: RA2's form
 		for (int index = 0; index < count; index++) {
-			BuildingClass *building = (BuildingClass *)Buildings[index];
+			BuildingClass * building = (BuildingClass *)Buildings[index];
 			if (building != 0 && !building->IsInLimbo &&
 				BuildingTypes.ID(building->Class) == type) {
 				if (zone == ZONE_NONE) {
@@ -4478,7 +4478,7 @@ UrgencyType HouseClass::Check_Fire_Sale(void)
 	if (State != STATE_ATTACKED && CurBuildings > 0) {
 		int count = Buildings.Count(); // RA2: RA2's form
 		for (int index = 0; index < count; index++) {
-			BuildingClass *building = (BuildingClass *)Buildings[index];
+			BuildingClass * building = (BuildingClass *)Buildings[index];
 			if (building != 0 && building->IsActive && !building->IsInLimbo &&
 				(((BuildingTypeClass *)building->Class))->ToBuild != RTTI_NONE) {
 				return(URGENCY_NONE);
@@ -5297,32 +5297,32 @@ void HouseClass::Tracking_Add(TechnoClass const * techno)
 			} else {
 				CurBuildings++;
 			}
-			int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
-			BQuantity.Increment(index);
-			BuildingTotals.Increment_Unit_Total(index);
+				int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
+				BQuantity.Increment(index);
+				BuildingTotals.Increment_Unit_Total(index);
 			break;
 		}
 			case RTTI_AIRCRAFT: {
 			CurAircraft++;
-			int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
-			AQuantity.Increment(index);
-			AircraftTotals.Increment_Unit_Total(index);
+				int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
+				AQuantity.Increment(index);
+				AircraftTotals.Increment_Unit_Total(index);
 			break;
 		}
 			case RTTI_INFANTRY: {
-			int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
+				int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
 			CurInfantry++;
-			IQuantity.Increment(index);
-			InfantryTotals.Increment_Unit_Total(index);
+				IQuantity.Increment(index);
+				InfantryTotals.Increment_Unit_Total(index);
 			break;
 		}
 			case RTTI_UNIT: {
 			CurUnits++;
-			int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
-			UQuantity.Increment(index);
-			UnitTotals.Increment_Unit_Total(index);
-			if (techno->Techno_Type_Class()->Naval && techno->Techno_Type_Class()->MaxPassengers == 0) {
-				OwnedNavy++;
+				int index = techno->Techno_Type_Class()->Fetch_Heap_ID();
+				UQuantity.Increment(index);
+				UnitTotals.Increment_Unit_Total(index);
+				if (techno->Techno_Type_Class()->Naval && techno->Techno_Type_Class()->MaxPassengers == 0) {
+					OwnedNavy++;
 			}
 			break;
 		}
@@ -6014,12 +6014,12 @@ void HouseClass::Read_All(CCINIClass const & ini)
 		if (type == HOUSE_NONE) {
 			type = 0;
 		}
-		HouseClass *house = new HouseClass(HouseTypes[type]);
+		HouseClass * house = new HouseClass(HouseTypes[type]);
 		house->IniName = name;
 	}
 
 	for (int i = 0; i < Houses.Count(); i++) {
-		HouseClass *house = Houses[i];
+		HouseClass * house = Houses[i];
 		house->Read_INI(ini);
 		if (!Session.Type && (house->IsHuman || house->IsPlayerControl)) {
 			house->Assign_Handicap(Scen->Difficulty);
@@ -6030,7 +6030,7 @@ void HouseClass::Read_All(CCINIClass const & ini)
 
 	if (Houses.Count() == 0) {
 		for (int type = 0; type < HouseTypes.Count(); type++) {
-			HouseClass *house = new HouseClass(HouseTypes[type]);
+			HouseClass * house = new HouseClass(HouseTypes[type]);
 			house->Read_INI(ini);
 		}
 	}
@@ -6215,7 +6215,7 @@ HRESULT STDMETHODCALLTYPE HouseClass::Fire_Sale(void)
 	if (CurBuildings > 0) {
 		int count = Buildings.Count(); // RA2: RA2's form
 		for (int index = 0; index < count; index++) {
-			BuildingClass *building = (BuildingClass *)Buildings[index];
+			BuildingClass * building = (BuildingClass *)Buildings[index];
 			if (building != 0 && !building->IsInLimbo && building->Strength > 0) {
 				building->Sell_Back(1);
 			}
@@ -6246,18 +6246,18 @@ HRESULT STDMETHODCALLTYPE HouseClass::Fire_Sale(void)
 HRESULT STDMETHODCALLTYPE HouseClass::All_To_Hunt(void)
 {
 	for (int index = Technos.Count() - 1; index >= 0; index--) { // RA2: RA2's form
-		TechnoClass *techno = Technos[index];
+		TechnoClass * techno = Technos[index];
 		if (this == techno->House && techno->IsDown && !techno->IsInLimbo && techno != 0) {
 			bool is_foot = techno->Is_Foot();
 			if (is_foot) {
-				FootClass *foot = (FootClass *)techno;
+				FootClass * foot = (FootClass *)techno;
 				if (foot->Team != 0) {
 					foot->Team->Remove(foot, -1, 0);
 				}
 				foot->QueueMission(MISSION_HUNT, false);
 			}
 			if (!is_foot && techno->Fetch_RTTI() == RTTI_BUILDING) {
-				BuildingClass *building = (BuildingClass *)techno;
+				BuildingClass * building = (BuildingClass *)techno;
 				if (building->GetOccupantCount() > 0) {
 					building->Eject_Occupants(1);
 				}
@@ -6966,7 +6966,7 @@ void HouseClass::Tracking_Active_Add(TechnoClass * techno, bool bycapture)
 	case RTTI_BUILDING: // RA2: RA2's form
 		ABQuantity.Increment(techno->Techno_Type_Class()->Fetch_Heap_ID());
 		if (techno != 0 && techno->Fetch_RTTI() == RTTI_BUILDING) {
-			BuildingClass *building = (BuildingClass *)techno;
+			BuildingClass * building = (BuildingClass *)techno;
 			Adjust_Drain(building->Power_Drain());
 			Capacity += building->Class->Capacity;
 			Tiberium += building->Storage;
@@ -7100,7 +7100,7 @@ HRESULT STDMETHODCALLTYPE HouseClass::Load(IStream *stream) // RA2: the body fol
 	HRESULT result = BASECLASS::Load(stream);
 	if (SUCCEEDED(result)) {
 		int count; // RA2: shared by all the list reads
-		new(this) HouseClass(NoInitClass());
+		new (this) HouseClass(NoInitClass());
 
 		Base.Load(stream);
 
@@ -7307,7 +7307,7 @@ HRESULT STDMETHODCALLTYPE HouseClass::Load(IStream *stream) // RA2: the body fol
 		int hasaigen = false;
 		result = stream->Read(&hasaigen, sizeof(hasaigen), NULL);
 		if (SUCCEEDED(result) && hasaigen) {
-			result = OleLoadFromStream(stream, IID_IAIHouse, (void**)&AIGeneral);
+			result = OleLoadFromStream(stream, IID_IAIHouse, (void **)&AIGeneral);
 		}
 	}
 	return(result);
@@ -7329,30 +7329,30 @@ HRESULT STDMETHODCALLTYPE HouseClass::Save(IStream *stream, int cleardirty)
 	int count;
 	HRESULT result = AbstractClass::Save(stream, cleardirty); // RA2: RA2's form
 	if (SUCCEEDED(result)) {
-	Base.Save(stream);
-	BQuantity.Save(stream);
-	UQuantity.Save(stream);
-	IQuantity.Save(stream);
-	AQuantity.Save(stream);
-	ABQuantity.Save(stream);
-	AUQuantity.Save(stream);
-	AIQuantity.Save(stream);
-	AAQuantity.Save(stream);
-	PBQuantity.Save(stream);
-	PUQuantity.Save(stream);
-	PIQuantity.Save(stream);
-	PAQuantity.Save(stream);
+		Base.Save(stream);
+		BQuantity.Save(stream);
+		UQuantity.Save(stream);
+		IQuantity.Save(stream);
+		AQuantity.Save(stream);
+		ABQuantity.Save(stream);
+		AUQuantity.Save(stream);
+		AIQuantity.Save(stream);
+		AAQuantity.Save(stream);
+		PBQuantity.Save(stream);
+		PUQuantity.Save(stream);
+		PIQuantity.Save(stream);
+		PAQuantity.Save(stream);
 
 	{
-		int index;
+			int index;
 		count = SuperWeapon.Count();
-		result = stream->Write(&count, sizeof(count), 0);
+			result = stream->Write(&count, sizeof(count), 0);
 		if (FAILED(result)) {
 			return(result);
 		}
 
 		for (index = 0; index < count; index++) {
-			result = stream->Write(&SuperWeapon[index], sizeof(SuperWeapon[index]), 0);
+				result = stream->Write(&SuperWeapon[index], sizeof(SuperWeapon[index]), 0);
 			if (FAILED(result)) {
 				return(result);
 			}
@@ -7896,8 +7896,8 @@ bool HouseClass::AI_Has_Prerequisites(TechnoTypeClass const * type, DynamicVecto
 				return(false);
 			}
 found: // RA2: the shared exit of both searches; the structured form (a flag and breaks) was tested and compiles to a longer loop
-			i++;
-		} while (i < type->Prerequisite.Count());
+	i++;
+} while (i < type->Prerequisite.Count());
 	}
 
 	return(true);
@@ -8375,9 +8375,9 @@ bool HouseClass::AI_Build_Defense(int nodeindex, DynamicVectorClass<Cell> * cell
 	DynamicVectorClass<Cell> cells2[4];
 
 	int size = Base.BaseAreaRect.Width * Base.BaseAreaRect.Height;
-	int *aair = new int[size];
-	int *aarmor = new int[size];
-	int *aground = new int[size];
+	int * aair = new int[size];
+	int * aarmor = new int[size];
+	int * aground = new int[size];
 	memset(aair, 0, size * sizeof(int));
 	memset(aarmor, 0, size * sizeof(int));
 	memset(aground, 0, size * sizeof(int));
@@ -8732,7 +8732,7 @@ void HouseClass::AI_Build_Wall(void) // RA2: the body follows the executable (no
 	BuildingTypeClass const * wall = Get_First_Ownable(Rule->ConcreteWalls); // RA2: as TibSun
 	BuildingTypeClass const * east_west_gate = Get_First_Ownable(Rule->EWGates);
 	BuildingTypeClass const * north_south_gate = Get_First_Ownable(Rule->NSGates);
-	BuildingTypeClass const * gate_types[4] = {east_west_gate, east_west_gate, north_south_gate, north_south_gate};
+	BuildingTypeClass const * gate_types[4] = { east_west_gate, east_west_gate, north_south_gate, north_south_gate };
 	Cell beginning(0, 0);
 	int elevation = Map[Base.PlacementCenter].Height;
 	int side; // RA2: as above; also counts the nodes appended at the end
@@ -9786,27 +9786,27 @@ void HouseClass::Enable_Available_Super_Weapons(void)
 			bool from_upgrade = false;
 			int building_index = Buildings.Count() - 1;
 			if (building_index >= 0) while (true) {
-				BuildingClass * building = Buildings[building_index];
-				if (building->IsActive && !building->IsInLimbo) {
-					for (int upgrade_index = 0; upgrade_index < 3; upgrade_index++) {
-						BuildingTypeClass const * upgrade = building->Upgrades[upgrade_index];
-						if (upgrade != NULL && (upgrade->SuperWeapon == super_index || upgrade->SuperWeapon2 == super_index)) {
+					BuildingClass * building = Buildings[building_index];
+					if (building->IsActive && !building->IsInLimbo) {
+						for (int upgrade_index = 0; upgrade_index < 3; upgrade_index++) {
+							BuildingTypeClass const * upgrade = building->Upgrades[upgrade_index];
+							if (upgrade != NULL && (upgrade->SuperWeapon == super_index || upgrade->SuperWeapon2 == super_index)) {
 							from_upgrade = true;
 							break;
 						}
 					}
-					if (building->Fetch_Super_Weapon() == super_index || building->Fetch_Super_Weapon2() == super_index || from_upgrade) {
-						SuperWeapon[super_index]->Enable(false, this == PlayerPtr, Power_Fraction() < 1.0);
+						if (building->Fetch_Super_Weapon() == super_index || building->Fetch_Super_Weapon2() == super_index || from_upgrade) {
+							SuperWeapon[super_index]->Enable(false, this == PlayerPtr, Power_Fraction() < 1.0);
 						if (this == PlayerPtr) {
-							Map.Add(RTTI_SPECIAL, super_index);
-							int type_index = SuperWeapon[super_index]->Class->Fetch_Heap_ID();
-							Map.Flag_Tab_To_Redraw(SidebarClass::Which_Tab(RTTI_SUPERWEAPON, type_index, false));
+								Map.Add(RTTI_SPECIAL, super_index);
+								int type_index = SuperWeapon[super_index]->Class->Fetch_Heap_ID();
+								Map.Flag_Tab_To_Redraw(SidebarClass::Which_Tab(RTTI_SUPERWEAPON, type_index, false));
 						}
 						break;
 					}
 				}
-				building_index--;
-				if (building_index < 0) {
+					building_index--;
+					if (building_index < 0) {
 					break;
 				}
 			}
@@ -9839,77 +9839,77 @@ bool HouseClass::Is_Build_Limited(TechnoTypeClass const * type) const
 	}
 	switch (type->Fetch_RTTI()) {
 		case RTTI_UNITTYPE:
-		if (type->BuildLimit <= 0) {
-			if (queued + PUQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
-				return true;
+			if (type->BuildLimit <= 0) {
+				if (queued + PUQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
+					return true;
 			}
 		}
-		if (type->BuildLimit > 0) {
-			if (queued + UQuantity.Value(type->Fetch_Heap_ID()) >= type->BuildLimit) {
-				return true;
+			if (type->BuildLimit > 0) {
+				if (queued + UQuantity.Value(type->Fetch_Heap_ID()) >= type->BuildLimit) {
+					return true;
 			}
 		}
-		break;
+			break;
 		case RTTI_INFANTRYTYPE: {
-		if (type->BuildLimit <= 0) {
-			if (queued + PIQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
-				return true;
+			if (type->BuildLimit <= 0) {
+				if (queued + PIQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
+					return true;
 			}
 		}
-		int owned = IQuantity.Value(type->Fetch_Heap_ID());
-		if (((InfantryTypeClass *)type)->IsVehicleThief) {
-			for (int i = 0; i < Units.Count(); ++i) {
-				UnitClass * unit = Units[i];
-				if (unit->House == this && unit->EnteredByInfType == type->Fetch_Heap_ID()) {
-					++owned;
+			int owned = IQuantity.Value(type->Fetch_Heap_ID());
+			if (((InfantryTypeClass *)type)->IsVehicleThief) {
+				for (int i = 0; i < Units.Count(); ++i) {
+					UnitClass * unit = Units[i];
+					if (unit->House == this && unit->EnteredByInfType == type->Fetch_Heap_ID()) {
+						++owned;
 				}
 			}
 		}
-		if (type->BuildLimit > 0) {
-			if (queued + owned >= type->BuildLimit) {
-				return true;
+			if (type->BuildLimit > 0) {
+				if (queued + owned >= type->BuildLimit) {
+					return true;
 			}
 		}
-		break;
+			break;
 	}
 		case RTTI_BUILDINGTYPE:
-		if (type->BuildLimit <= 0) {
-			if (queued + PBQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
-				return true;
+			if (type->BuildLimit <= 0) {
+				if (queued + PBQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
+					return true;
 			}
 		}
-		if (type->BuildLimit > 0) {
-			if (queued + BQuantity.Value(type->Fetch_Heap_ID()) >= type->BuildLimit) {
-				return true;
+			if (type->BuildLimit > 0) {
+				if (queued + BQuantity.Value(type->Fetch_Heap_ID()) >= type->BuildLimit) {
+					return true;
 			}
 		}
-		break;
+			break;
 		case RTTI_AIRCRAFTTYPE:
-		if (((AircraftTypeClass *)type)->IsAirportBound) {
-			int owned = 0;
-			int queued_aircraft = 0;
-			for (int i = 0; i < Rule->PadAircraft.Count(); ++i) {
-				owned += AAQuantity.Value(Rule->PadAircraft[i]->Fetch_Heap_ID());
-				if (factory) {
-					queued_aircraft += factory->Total(Rule->PadAircraft[i]);
+			if (((AircraftTypeClass *)type)->IsAirportBound) {
+				int owned = 0;
+				int queued_aircraft = 0;
+				for (int i = 0; i < Rule->PadAircraft.Count(); ++i) {
+					owned += AAQuantity.Value(Rule->PadAircraft[i]->Fetch_Heap_ID());
+					if (factory) {
+						queued_aircraft += factory->Total(Rule->PadAircraft[i]);
 				}
 			}
-			if (queued_aircraft + owned >= AirportDocks) {
-				return true;
+				if (queued_aircraft + owned >= AirportDocks) {
+					return true;
 			}
 			break;
 		}
-		if (type->BuildLimit <= 0) {
-			if (queued + PAQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
-				return true;
+			if (type->BuildLimit <= 0) {
+				if (queued + PAQuantity.Value(type->Fetch_Heap_ID()) >= abs(type->BuildLimit)) {
+					return true;
 			}
 		}
-		if (type->BuildLimit > 0) {
-			if (queued + AQuantity.Value(type->Fetch_Heap_ID()) >= type->BuildLimit) {
-				return true;
+			if (type->BuildLimit > 0) {
+				if (queued + AQuantity.Value(type->Fetch_Heap_ID()) >= type->BuildLimit) {
+					return true;
 			}
 		}
-		break;
+			break;
 	}
 	return false;
 }

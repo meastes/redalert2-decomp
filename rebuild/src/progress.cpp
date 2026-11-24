@@ -77,7 +77,7 @@ ProgressScreenClass::ProgressScreenClass(void) : // RA2: ProgressScreenClass at 
 ProgressScreenClass::~ProgressScreenClass(void)
 {
 	if (BufferOwned) { // RA2: the shape is freed when it was loaded here
-		delete [] (char *)Shape;
+		delete[] (char *)Shape;
 		BufferOwned = false;
 	}
 	Shape = NULL;
@@ -579,7 +579,7 @@ void ProgressScreenClass::Set_Progress_Percent(int index, double value, Point2D 
 		}
 	}
 	int after = Get_Current_Progress() * 100.0;
-	int percent[2] = {before, after};
+	int percent[2] = { before, after };
 	if (Callback != NULL && IsActive) {
 		Callback->Unknown_Virtual_0(0x11AE, (int)percent);
 	}
@@ -605,7 +605,7 @@ void ProgressScreenClass::Add_Progress_Percent(int index, double value, Point2D 
 		}
 	}
 	int after = Get_Current_Progress() * 100.0;
-	int percent[2] = {before, after};
+	int percent[2] = { before, after };
 	if (Callback != NULL) {
 		Callback->Unknown_Virtual_0(0x11AE, (int)percent);
 	}

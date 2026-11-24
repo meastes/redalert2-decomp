@@ -129,7 +129,7 @@ void Destroy_Connection(int id, int error)
 		Session.AboutToExitActive = true; // RA2: the byte at Session +0x3040 (0x00A402D8) is set to 1 here; the name is the one the other writer (event.cpp) gave it
 		int host = OwnerTalk.Update_Master(); // RA2: the new master's house, -1 when none
 		if (host != -1) {
-			HouseClass *hostp = Houses[host];
+			HouseClass * hostp = Houses[host];
 			if (hostp) {
 				if (Session.Players.Count() > 2) { // RA2: with two players left no router is needed
 					IPXAddressClass *address = NULL; // RA2: the new host's address
@@ -221,7 +221,7 @@ void Clear_Listbox(ListClass * list)
 	while (list->Count()) {
 		item = list->Get_Item(0);
 		list->Remove_Item(item); // RA2: the overload taking the text (vtable +0xAC), not the index
-		delete [] (wchar_t *)item;
+		delete[] (wchar_t *)item;
 	}
 	list->Flag_To_Redraw();
 }

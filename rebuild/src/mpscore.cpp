@@ -64,13 +64,13 @@ int __stdcall MP_Score_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
 */
 static int const MPScoreControls[MAX_MULTI_NAMES][MPSCORE_COLUMNS] = { // RA2: 0x007E5518
 	{1041, 1049, 1699, 1701, 1702}, // RA2: the first row
-	{1042, 1050, 1700, 1703, 1704},
-	{1043, 1051, 1705, 1706, 1707},
-	{1044, 1052, 1708, 1709, 1710},
-	{1045, 1053, 1711, 1712, 1713},
-	{1046, 1054, 1714, 1715, 1716},
-	{1047, 1055, 1717, 1718, 1719},
-	{1048, 1056, 1720, 1721, 1722}
+	{ 1042, 1050, 1700, 1703, 1704 },
+	{ 1043, 1051, 1705, 1706, 1707 },
+	{ 1044, 1052, 1708, 1709, 1710 },
+	{ 1045, 1053, 1711, 1712, 1713 },
+	{ 1046, 1054, 1714, 1715, 1716 },
+	{ 1047, 1055, 1717, 1718, 1719 },
+	{ 1048, 1056, 1720, 1721, 1722 }
 };
 
 static MPlayerScoreType * SortedScores[MAX_MULTI_NAMES]; // RA2: 0x00A715F0, the score table ordered by score

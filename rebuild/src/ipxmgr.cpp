@@ -333,9 +333,9 @@ int IPXManagerClass::Init(void)
 		return(0);
 	}
 	LobbyChannel->Init();
-	LobbyChannel->Set_Retry_Delta (RetryDelta);
-	LobbyChannel->Set_Max_Retries (MaxRetries);
-	LobbyChannel->Set_TimeOut (Timeout);
+	LobbyChannel->Set_Retry_Delta(RetryDelta);
+	LobbyChannel->Set_Max_Retries(MaxRetries);
+	LobbyChannel->Set_TimeOut(Timeout);
 
 	IPXConnClass::Configure(Socket, ConnectionNum,
 		FirstHeaderBuf, SendHeader, FirstDataBuf, SendBuf, PacketLen);
@@ -423,9 +423,9 @@ void IPXManagerClass::Set_Timing (unsigned int retrydelta,
 	}
 
 	if (MulticastChannel) { // RA2: the multicast channel is part of the RA2 class
-		MulticastChannel->Set_Retry_Delta (RetryDelta);
-		MulticastChannel->Set_Max_Retries (MaxRetries);
-		MulticastChannel->Set_TimeOut (Timeout);
+		MulticastChannel->Set_Retry_Delta(RetryDelta);
+		MulticastChannel->Set_Max_Retries(MaxRetries);
+		MulticastChannel->Set_TimeOut(Timeout);
 	}
 }
 
@@ -563,10 +563,10 @@ int IPXManagerClass::Create_Multicast_Connection(void) // RA2: 0x005255B0 the mu
 		return(0);
 	}
 
-	MulticastChannel->Init ();
-	MulticastChannel->Set_Retry_Delta (RetryDelta);
-	MulticastChannel->Set_Max_Retries (MaxRetries);
-	MulticastChannel->Set_TimeOut (Timeout);
+	MulticastChannel->Init();
+	MulticastChannel->Set_Retry_Delta(RetryDelta);
+	MulticastChannel->Set_Max_Retries(MaxRetries);
+	MulticastChannel->Set_TimeOut(Timeout);
 	return(1);
 }
 
@@ -1128,7 +1128,7 @@ int IPXManagerClass::Get_Private_Message(void *buf, int *buflen, int *conn_id)
 bool IPXManagerClass::Forward_Router_Packet(CommHeaderType *packet, void *buf, int buflen, // RA2: RA2's form, as in YR's body; TibSun's form does not match
 	IPXAddressClass *from, unsigned short port) // RA2: 0x00525DC0 an internet game's packet that came through (or is for) the packet router
 {
-	static unsigned long loopback[2] = {0, htonl(0x7F000001)};
+	static unsigned long loopback[2] = { 0, htonl(0x7F000001) };
 
 	if (Session.Type == GAME_INTERNET && Session.ViaPacketRouter && OwnerTalk.RouterProcess) {
 		if (packet->ForwardPort == LoopbackPort) {
@@ -2052,7 +2052,7 @@ void IPXManagerClass::Set_Bridge(NetNumType bridge)
  *   05/31/1995 BRR : Created.                                             *
  *=========================================================================*/
 void IPXManagerClass::Configure_Debug(int index, int type_offset, int type_size, // RA2: RA2's form, as in YR's body; TibSun's form does not match
-	char **names, int namestart, int namecount)
+	char ** names, int namestart, int namecount)
 {
 	if (index == CONNECTION_NONE) { // RA2: RA2's form, as in YR's body; TibSun's form does not match
 		GlobalChannel->Queue->Configure_Debug(type_offset, type_size, names,

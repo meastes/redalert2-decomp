@@ -655,7 +655,7 @@ bool TechnoTypeClass::Is_Two_Shooter(void) const
 	WeaponTypeClass *pri = Weapons[0].Weapon; // RA2: Is_Two_Shooter at 0x6DAF20 matches only so
 
 	if (pri != NULL) {
-		WeaponTypeClass *sec = Weapons[1].Weapon;
+		WeaponTypeClass * sec = Weapons[1].Weapon;
 
 		if (pri == sec || pri->Burst > 1) {
 			return(true);
@@ -1196,13 +1196,13 @@ int TechnoTypeClass::Max_Pips(void) const
 {
 	switch (PipScale) {
 		case PIPSCALE_POWER: // RA2: RA2's form
-		return 10;
+			return 10;
 		case PIPSCALE_AMMO:
-		return MaxAmmo;
+			return MaxAmmo;
 		case PIPSCALE_TIBERIUM:
-		return 5;
+			return 5;
 		case PIPSCALE_PASSENGERS:
-		return MaxPassengers;
+			return MaxPassengers;
 	}
 	return(0);
 }

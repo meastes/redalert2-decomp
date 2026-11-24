@@ -3773,7 +3773,7 @@ void Tactical::Draw_Rally_Points(bool inshroud)
 /// </summary>
 struct DashEntries
 {
-	int Entry[4];
+		int Entry[4];
 };
 
 static ShapeSet const * WaypointMouseShapes; // RA2: the waypoint cursor shapes, fetched on first use
@@ -4182,7 +4182,7 @@ ObjectClass * Tactical::Selectable_Object(int index) const // RA2: 0x6AC7C0, not
 
 
 // RA2: the three functions below are not placed by address: they are inline in the exe (their copies sit where their callers expand them), so they trail the file
-void Tactical_noop(int,int,int,int)
+void Tactical_noop(int, int, int, int)
 {
 
 }

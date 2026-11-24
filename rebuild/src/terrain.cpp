@@ -973,10 +973,10 @@ bool TerrainClass::Unlimbo(Coord const & coord, Dir256 dir)
 	if (BASECLASS::Unlimbo(coord, dir)) {
 		Cell cell(coord.X / 256, coord.Y / 256); // RA2: RA2's form
 		for (int facing = 0; facing < 8; facing++) {
-			CellClass &next = Map[cell + AdjacentCell[facing & 7]];
+			CellClass & next = Map[cell + AdjacentCell[facing & 7]];
 			next.AdjacentObjectCount++;
 		}
-		Point2D &pixel = (Point2D &)RenderPixelPos;
+		Point2D & pixel = (Point2D &)RenderPixelPos;
 		TacticalMap->Coord_To_Pixel(Render_Coord(), pixel);
 		Point2D offset(TacticalMap->TacPixelX, TacticalMap->TacPixelY);
 		pixel.X += offset.X;

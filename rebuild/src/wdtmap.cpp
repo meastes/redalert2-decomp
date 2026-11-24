@@ -502,7 +502,7 @@ void __fastcall WDT_Write_Map_Ini(Wstring const & prefix, Wstring const & filena
 	VectorClass<Rect> rects(30);
 	VectorClass<Centroid> centroids(30);
 
-	VectorCursor<Rect, VectorClass<Rect> > cursor(rects);
+	VectorCursor<Rect, VectorClass<Rect>> cursor(rects);
 	for (; cursor; ++cursor) {
 		(*cursor).Set(0, 0, 0, 0);
 	}
@@ -519,7 +519,7 @@ void __fastcall WDT_Write_Map_Ini(Wstring const & prefix, Wstring const & filena
 				if (rects.Length() < index + 1) {
 					int count = rects.Length();
 					rects.Resize(index + 1);
-					VectorCursor<Rect, VectorClass<Rect> > fresh(rects, count);
+					VectorCursor<Rect, VectorClass<Rect>> fresh(rects, count);
 					for (; fresh; ++fresh) {
 						(*fresh).Set(0, 0, 0, 0);
 					}
@@ -536,7 +536,7 @@ void __fastcall WDT_Write_Map_Ini(Wstring const & prefix, Wstring const & filena
 	}
 
 	{
-		VectorCursor<Rect, VectorClass<Rect> > reset(rects, 0);
+		VectorCursor<Rect, VectorClass<Rect>> reset(rects, 0);
 		cursor = reset;
 	}
 	int i = 0;

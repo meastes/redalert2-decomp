@@ -319,7 +319,7 @@ void OverlayTypeClass::Init(TheaterType theater)
 			}
 		} else {
 			if ((overlay.IsTheater || overlay.IsNewTheater) && overlay.ImageData != NULL && overlay.ImageAllocated) { // RA2: only an image the type owns is freed
-				delete [] (char*) overlay.ImageData;
+				delete[] (char *)overlay.ImageData;
 				overlay.ImageData = NULL;
 				overlay.ImageAllocated = false; // RA2: the image is no longer owned
 			}

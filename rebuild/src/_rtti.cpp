@@ -89,12 +89,12 @@ struct {
 	{ "AlphaShape",			RTTI_ALPHASHAPE },
 	{ "VeinholeMonster",	RTTI_VEINHOLEMONSTER },
 	{ "NavyType",			RTTI_NAVYTYPE }, // RA2: the exe's table has seven more entries (0x7CDB78..0x7CDBB0)
-	{ "SpawnManager",		RTTI_SPAWNMANAGER },
-	{ "CaptureManager",		RTTI_CAPTUREMANAGER },
-	{ "Parasite",			RTTI_PARASITE },
-	{ "Bomb",				RTTI_BOMB },
+	{ "SpawnManager", RTTI_SPAWNMANAGER },
+	{ "CaptureManager", RTTI_CAPTUREMANAGER },
+	{ "Parasite", RTTI_PARASITE },
+	{ "Bomb", RTTI_BOMB },
 	{ "Temporal",			RTTI_TEMPORAL }, // RA2: as above; listed before RadSite although its value is 70
-	{ "RadSite",			RTTI_RADSITE },
+	{ "RadSite", RTTI_RADSITE },
 };
 
 static char UNKNOWN_RTTI_NAME[] = { "Unknown" };

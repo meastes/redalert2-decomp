@@ -360,7 +360,7 @@ BOOL CALLBACK Mono_Dialog_Proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam
 /// </summary>
 struct MonoPoint : public Point2D
 {
-	MonoPoint(int column, int row);
+		MonoPoint(int column, int row);
 };
 
 

@@ -3787,7 +3787,7 @@ void FootClass::AI(void)
 	VocClass::UpdateAt(Coord(PositionCoord), &MoveSoundAudioController); // RA2: the kept sound event follows the object
 
 	if ((Frame & 63) == 63 && NavCom == NULL && !IsOnBridge && Get_Cell_Ptr()->Ramp == 0 && Is_On_Elevation() && HeightAGL == 0) {
-		Scatter(Coord(0,0,0), true);
+		Scatter(Coord(0, 0, 0), true);
 	}
 
 	IPiggybackPtr piggy(Locomotion);
@@ -3987,7 +3987,7 @@ HRESULT STDMETHODCALLTYPE FootClass::Load(IStream * stream)
 		}
 		new (&RouteQueue) DynamicVectorClass<AbstractClass *>;
 		for (int index = 0; index < count; index++) {
-			AbstractClass *pointer = 0;
+			AbstractClass * pointer = 0;
 			result = stream->Read(&pointer, sizeof(pointer), 0);
 			if (FAILED(result)) {
 				return result;
@@ -4001,7 +4001,7 @@ HRESULT STDMETHODCALLTYPE FootClass::Load(IStream * stream)
 		}
 		new (&NavQueue) DynamicVectorClass<AbstractClass *>;
 		for (index = 0; index < count; index++) {
-			AbstractClass *pointer = 0;
+			AbstractClass * pointer = 0;
 			result = stream->Read(&pointer, sizeof(pointer), 0);
 			if (FAILED(result)) {
 				return result;
@@ -4579,9 +4579,9 @@ bool FootClass::Execute_Waypoint_Path(WaypointClass * waypoint) // RA2: returns 
 					}
 				}
 			} else if (action != ACTION_TOGGLE_SELECT &&
-					   action != ACTION_SELECT &&
-					   action != ACTION_MOVE &&
-					   action != ACTION_NOMOVE) {
+				action != ACTION_SELECT &&
+				action != ACTION_MOVE &&
+				action != ACTION_NOMOVE) {
 				should_click_occupier = true;
 			}
 
@@ -5054,7 +5054,7 @@ bool FootClass::Is_LZ_Clear(AbstractClass * target) const
 	if (!Map.In_Local_Radar(cell, true)) {
 		return(false);
 	}
-	TechnoClass *techno = ((CellClass *)&Map[cell])->Cell_Techno(Point2D(0, 0), 0, 0);
+	TechnoClass * techno = ((CellClass *)&Map[cell])->Cell_Techno(Point2D(0, 0), 0, 0);
 	if (techno != 0) {
 		if ((TechnoClass const *)this != techno && Radio_Link(0) != techno) {
 			if (!Techno_Type_Class()->Spawned || (techno->SpawnManager == 0 && !techno->Techno_Type_Class()->Spawned)) {
@@ -5066,7 +5066,7 @@ bool FootClass::Is_LZ_Clear(AbstractClass * target) const
 			return(false);
 		}
 		for (int index = 0; index < Aircraft.Count(); index++) {
-			AircraftClass *aircraft = Aircraft[index];
+			AircraftClass * aircraft = Aircraft[index];
 			if (aircraft->IsActive && !aircraft->IsInLimbo && aircraft->NavCom == target && aircraft != this) {
 				return(false);
 			}

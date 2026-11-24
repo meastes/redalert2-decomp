@@ -203,8 +203,8 @@ int BuildingTypeClass::SizeHeight[BSIZE_COUNT] = {
 
 // RA2: the build category names and values (table at 0x7CFC40, six rows; the exe's order is DontCare, Tech, Power, Resource, Infrastructure, Combat)
 static struct {
-	char const * Name;
-	int Value;
+		char const * Name;
+		int Value;
 } _buildcats[6] = {
 	{ "DontCare", 0 },
 	{ "Tech", 1 },
@@ -2272,23 +2272,23 @@ HRESULT STDMETHODCALLTYPE BuildingTypeClass::Load(IStream * stream) // RA2: Load
 		Swizzle_Pointer(&ToOverlay);
 		Swizzle_Pointer(&FreeUnit);
 
-	Fetch_Building_Voxel_Image();
+		Fetch_Building_Voxel_Image();
 
-	BuildupData = NULL;
-	BuildupLoaded = false;
-	BibShape = NULL;
-	BibShapeLoaded = false;
-	DeployingAnim = NULL;
-	DeployingAnimLoaded = false;
-	UnderDoorAnim = NULL;
-	UnderDoorAnimLoaded = false;
-	RoofDeployingAnim = NULL;
-	RoofDeployingAnimLoaded = false;
-	UnderRoofDoorAnim = NULL;
-	UnderRoofDoorAnimLoaded = false;
+		BuildupData = NULL;
+		BuildupLoaded = false;
+		BibShape = NULL;
+		BibShapeLoaded = false;
+		DeployingAnim = NULL;
+		DeployingAnimLoaded = false;
+		UnderDoorAnim = NULL;
+		UnderDoorAnimLoaded = false;
+		RoofDeployingAnim = NULL;
+		RoofDeployingAnimLoaded = false;
+		UnderRoofDoorAnim = NULL;
+		UnderRoofDoorAnimLoaded = false;
 
-	Fetch_Building_Normal_Image(Scen->Theater);
-	return(S_OK);
+		Fetch_Building_Normal_Image(Scen->Theater);
+		return(S_OK);
 } // RA2: Load at 0x45DD90 has no return(result);
 
 

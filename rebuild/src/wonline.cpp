@@ -5303,12 +5303,12 @@ bool Handle_Connection_Error(void) // RA2: 0x00742EB0, not in TibSun: shows the 
 		if (ODMessageBox(g_LastErrorMessage, 4, Wait_Callback_Thunk, false) == 6) { // RA2: IDYES
 			int language = g_LanguageCode; // RA2: the support pages exist per language
 			switch (g_OnConnectionResult) {
-			case CHAT_E_SERIALUNKNOWN: sprintf(url, "http://apiregister.westwood.com/support/serialunknown_%d.html", language); break;
-			case CHAT_E_SKUSERIALMISMATCH: sprintf(url, "http://apiregister.westwood.com/support/skuserialmismatch_%d.html", language); break;
-			case CHAT_E_BANNED: sprintf(url, "http://apiregister.westwood.com/support/banned_%d.html", language); break;
-			case CHAT_E_DISABLED: sprintf(url, "http://apiregister.westwood.com/support/disabled_%d.html", language); break;
-			case CHAT_E_SERIALBANNED: sprintf(url, "http://apiregister.westwood.com/support/serialbanned_%d.html", language); break;
-			case CHAT_E_SERIALDUP: sprintf(url, "http://apiregister.westwood.com/support/serialdup_%d.html", language); break;
+				case CHAT_E_SERIALUNKNOWN: sprintf(url, "http://apiregister.westwood.com/support/serialunknown_%d.html", language); break;
+				case CHAT_E_SKUSERIALMISMATCH: sprintf(url, "http://apiregister.westwood.com/support/skuserialmismatch_%d.html", language); break;
+				case CHAT_E_BANNED: sprintf(url, "http://apiregister.westwood.com/support/banned_%d.html", language); break;
+				case CHAT_E_DISABLED: sprintf(url, "http://apiregister.westwood.com/support/disabled_%d.html", language); break;
+				case CHAT_E_SERIALBANNED: sprintf(url, "http://apiregister.westwood.com/support/serialbanned_%d.html", language); break;
+				case CHAT_E_SERIALDUP: sprintf(url, "http://apiregister.westwood.com/support/serialdup_%d.html", language); break;
 			}
 			ViewHTML(url, 1);
 		}
@@ -5354,119 +5354,119 @@ int __fastcall Login_Wonline(void) // RA2: 0x00742FD0, not in TibSun: logs in to
 		return(result);
 	}
 	{ // RA2: the lists of the last session are cleared before the login
-	memset(&g_CurrentChannel, 0, sizeof(g_CurrentChannel));
-	memset(&g_PendingChannel, 0, sizeof(g_PendingChannel));
-	g_UserChannels.clear();
-	g_GameChannelList.clear();
-	g_UserList.clear();
-	g_ChannelCount = 0;
-	result = 0;
-	int error = Fetch_Server_List();
-	switch (error) {
-	case 0:
-		break;
-	case 2:
-		failed = true;
-		result = -1;
-		break;
-	default:
-		failed = true;
-		result = -2;
-		break;
+		memset(&g_CurrentChannel, 0, sizeof(g_CurrentChannel));
+		memset(&g_PendingChannel, 0, sizeof(g_PendingChannel));
+		g_UserChannels.clear();
+		g_GameChannelList.clear();
+		g_UserList.clear();
+		g_ChannelCount = 0;
+		result = 0;
+		int error = Fetch_Server_List();
+		switch (error) {
+			case 0:
+				break;
+			case 2:
+				failed = true;
+				result = -1;
+				break;
+			default:
+				failed = true;
+				result = -2;
+				break;
 	}
-	WOLOptionsClass options;
-	options.Load();
-	if (!failed) {
+		WOLOptionsClass options;
+		options.Load();
+		if (!failed) {
 		if (options.Is_Bit0_Clear()) { // RA2: the auto login is on
-			Wstring persona = WOL_Auto_Login_Persona();
-			if (persona.length() > 0) {
+				Wstring persona = WOL_Auto_Login_Persona();
+				if (persona.length() > 0) {
 				if (Recall_Stored_Login(persona)) { // RA2: expanded here
-					int index = -1;
+						int index = -1;
 					if (Is_Tournament_Session()) { // RA2: an Internet game
-						rc_ptr<PlayerProfile> profile = PlayerProfile::Load(persona);
+							rc_ptr<PlayerProfile> profile = PlayerProfile::Load(persona);
 						if (profile.Get()) { // RA2: the server of the persona's profile (Find_Server_Suffix tests the empty name itself)
 							index = Find_Server_Suffix(profile->Name); // RA2: expanded here
 						}
-						if (index == -1) {
-							index = g_CurrentServerIndex;
+							if (index == -1) {
+								index = g_CurrentServerIndex;
 						}
 					} else {
-						rc_ptr<PlayerProfile> profile = PlayerProfile::Load(persona);
-						if (profile.Get()) {
-							if (profile->Name.length() == 0) {
-								index = g_CurrentServerIndex;
+							rc_ptr<PlayerProfile> profile = PlayerProfile::Load(persona);
+							if (profile.Get()) {
+								if (profile->Name.length() == 0) {
+									index = g_CurrentServerIndex;
 							} else {
 								index = Find_Server_Suffix(profile->Name); // RA2: expanded here
 							}
 						}
 					}
-					if (index != -1) {
-						g_CurrentServerIndex = index;
+						if (index != -1) {
+							g_CurrentServerIndex = index;
 						if (Connect_To_Selected_Server()) { // RA2: expanded here
-							return(1);
+								return(1);
 						}
-						failed = Handle_Connection_Error();
+							failed = Handle_Connection_Error();
 					}
 				}
 			}
 		}
-		if (g_NickName.length() == 0 && options.Is_Bit1_Clear()) {
-			g_NickName = WOL_Last_Valid_Persona();
+			if (g_NickName.length() == 0 && options.Is_Bit1_Clear()) {
+				g_NickName = WOL_Last_Valid_Persona();
 		}
 		{
-			Wstring empty("");
+				Wstring empty("");
 			WOL_Set_Auto_Login_Persona(empty); // RA2: the auto login is used once
 		}
-		if (failed) {
-			return(0);
+			if (failed) {
+				return(0);
 		}
-		DebugString("Creating login dlg\n");
-		SimpleWonlineDialogControl control;
-		int dialog_id = options.Is_Bit1_Clear() ? 0x10F : 0x11D;
-		Darken_Surface(NULL, true);
-		HWND window = OwnerDraw::Begin_Dialog(dialog_id, (DLGPROC)Wonline_Account_Dialog_Proc, (LPARAM)&control);
-		OwnerDraw::Display_Dialog(window);
-		Set_Login_Focus(window);
-		while (!control.Is_Done() && !WOL_Wait_Callback() && !OwnerDraw::Dialog_Message_Handler()) {
-			Title_Screen_Restore(false);
+			DebugString("Creating login dlg\n");
+			SimpleWonlineDialogControl control;
+			int dialog_id = options.Is_Bit1_Clear() ? 0x10F : 0x11D;
+			Darken_Surface(NULL, true);
+			HWND window = OwnerDraw::Begin_Dialog(dialog_id, (DLGPROC)Wonline_Account_Dialog_Proc, (LPARAM)&control);
+			OwnerDraw::Display_Dialog(window);
+			Set_Login_Focus(window);
+			while (!control.Is_Done() && !WOL_Wait_Callback() && !OwnerDraw::Dialog_Message_Handler()) {
+				Title_Screen_Restore(false);
 		}
-		OwnerDraw::End_Dialog(window);
+			OwnerDraw::End_Dialog(window);
 		if ((int)control.Get_Window() == 2) { // RA2: the dialog was cancelled
-			failed = true;
+				failed = true;
 		} else {
-			WOL_Wait_Callback();
-			g_IgnoreNetStatus = false;
-			WOLOptionsClass saved;
-			saved.Load();
-			rc_ptr<PlayerProfile> profile;
-			if (saved.Is_Bit1_Clear()) {
-				profile = PlayerProfile::Load(g_NickName);
+				WOL_Wait_Callback();
+				g_IgnoreNetStatus = false;
+				WOLOptionsClass saved;
+				saved.Load();
+				rc_ptr<PlayerProfile> profile;
+				if (saved.Is_Bit1_Clear()) {
+					profile = PlayerProfile::Load(g_NickName);
 			} else {
-				profile = g_PlayerProfile.Get();
+					profile = g_PlayerProfile.Get();
 			}
 			int found = Find_Server_Suffix(profile->Name); // RA2: expanded here
-			if (found != -1) {
-				g_CurrentServerIndex = found;
+				if (found != -1) {
+					g_CurrentServerIndex = found;
 			}
-			if (g_CurrentServerIndex >= g_Servers.length()) {
-				g_CurrentServerIndex = -1;
+				if (g_CurrentServerIndex >= g_Servers.length()) {
+					g_CurrentServerIndex = -1;
 			}
-			if (g_CurrentServerIndex == -1 && g_Servers.length() > 1) {
-				g_CurrentServerIndex = 1;
+				if (g_CurrentServerIndex == -1 && g_Servers.length() > 1) {
+					g_CurrentServerIndex = 1;
 			}
 			if (Connect_To_Selected_Server()) { // RA2: expanded here
 				if (g_RememberLogin && saved.Is_Bit1_Clear()) { // RA2: the login is kept for the next time
 					int locale = profile->Locale; // RA2: read before the nickname is saved (0x00742FD0)
-					Save_Nickname(g_NickName.get(), g_LoginPassword.get(), g_PlaintextPassword, locale);
-					Session.Write_MultiPlayer_Settings();
+						Save_Nickname(g_NickName.get(), g_LoginPassword.get(), g_PlaintextPassword, locale);
+						Session.Write_MultiPlayer_Settings();
 				}
 				if (!saved.Is_Bit0_Clear() || !WOL_Get_Auto_Login()) { // RA2: no auto-login question unless the profile allows it and auto-login is on
-					return(1);
+						return(1);
 				}
-				Darken_Surface(NULL, true);
-				SimpleWonlineDialogControl next;
-				OwnerDraw::Controlled_Dialog(0x112, (DLGPROC)Wonline_Autologin_Dialog_Proc, &next);
-				return(1);
+					Darken_Surface(NULL, true);
+					SimpleWonlineDialogControl next;
+					OwnerDraw::Controlled_Dialog(0x112, (DLGPROC)Wonline_Autologin_Dialog_Proc, &next);
+					return(1);
 			}
 		}
 	}
@@ -5892,7 +5892,7 @@ birthdate_retry: // RA2: the retry is written as a jump, as in the reference bod
 		SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)number);
 	} else {
 		HWND edit = GetDlgItem(dialog, 0x62F);
-		SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)"");
+		SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM) "");
 	}
 	if (year > 0) { // RA2: the year edit
 		Wstring text = Wstring_FromInt(year);
@@ -5901,7 +5901,7 @@ birthdate_retry: // RA2: the retry is written as a jump, as in the reference bod
 		SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)number);
 	} else {
 		HWND edit = GetDlgItem(dialog, 0x630);
-		SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)"");
+		SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM) "");
 	}
 	SendDlgItemMessage(dialog, 0x626, WM_USER + 0xB4, 0, (LPARAM)email); // RA2: the email edit
 	SendDlgItemMessage(dialog, 0x631, BM_SETCHECK, newsletter, 0); // RA2: the newsletter box
@@ -5955,28 +5955,28 @@ account_retry: // RA2: the retry is written as a jump, as in the reference body;
 			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)nickname);
 		} else {
 			HWND edit = GetDlgItem(dialog, 0x628);
-			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)"");
+			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM) "");
 		}
 		if (parent_email && strlen(parent_email) > 0) { // RA2: the parent's email edit
 			HWND edit = GetDlgItem(dialog, 0x5E5);
 			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)parent_email);
 		} else {
 			HWND edit = GetDlgItem(dialog, 0x5E5);
-			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)"");
+			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM) "");
 		}
 		if (password && strlen(password) > 0) { // RA2: the password edit
 			HWND edit = GetDlgItem(dialog, 0x72C);
 			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)password);
 		} else {
 			HWND edit = GetDlgItem(dialog, 0x72C);
-			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)"");
+			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM) "");
 		}
 		if (confirmation && strlen(confirmation) > 0) { // RA2: the repeated password edit
 			HWND edit = GetDlgItem(dialog, 0x627);
 			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)confirmation);
 		} else {
 			HWND edit = GetDlgItem(dialog, 0x627);
-			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM)"");
+			SendMessage(edit, WM_USER + 0xB4, 0, (LPARAM) "");
 		}
 		ShowWindow(dialog, SW_SHOWNORMAL);
 		SendMessage(dialog, WM_USER + 0xA9, 0, 1);
@@ -6083,9 +6083,9 @@ bool Populate_Server_Choices(HWND list, bool combo) // RA2: 0x007454C0, not in T
 	}
 	if (g_Servers.length() == 1) { // RA2: only the entry 0 of the list: no server to choose from
 		if (combo) {
-			SendMessage(list, OD_ADDSTRING_COMBO, 0, (LPARAM)"GUI:NoServersAvailable");
+			SendMessage(list, OD_ADDSTRING_COMBO, 0, (LPARAM) "GUI:NoServersAvailable");
 		} else {
-			SendMessage(list, OD_ADDSTRING_LIST, 0, (LPARAM)"GUI:NoServersAvailable");
+			SendMessage(list, OD_ADDSTRING_LIST, 0, (LPARAM) "GUI:NoServersAvailable");
 		}
 		EnableWindow(list, FALSE);
 		return(false);
@@ -8460,43 +8460,43 @@ int g_WaitDialogDelay = 7000; // RA2: 0x007FD384, 7000 milliseconds: how long th
 LRESULT CALLBACK Wonline_Wait_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0074D5E0, not in TibSun: the dialog proc of the wait dialog (0xC4): the abort button sets the first wait event, the other opens the network status page; the dialog shows itself after a delay
 {
 	switch (message) {
-	case WM_DESTROY:
-		KillTimer(window, 0x45);
-		break;
-	case WM_DRAWITEM:
-		Dialog_On_WM_DRAWITEM(lparam);
-		return(1);
-	case WM_PAINT:
-		Dialog_On_WM_PAINT(window);
-		Slide_Pending_Dialog(window);
-		ValidateRect(window, NULL);
-		break;
-	case WM_ERASEBKGND:
-		return(1);
-	case WM_INITDIALOG:
-		return(0);
-	case WM_COMMAND:
-		switch ((unsigned short)wparam) {
-		case 0x58D: // the abort button
-			SetEvent(g_WaitEventHandles[0]);
-			WS_Destroy_Dialog(window, 1);
-			break;
-		case 0x58E: // the status button
-			ViewHTML("http://networkstatus.westwood.com", 0);
-			break;
-		}
-		break;
-	case WM_TIMER:
-		if (wparam == 0x45) { // RA2: the delay is over: the dialog shows
-			ShowWindow(window, SW_SHOW);
+		case WM_DESTROY:
 			KillTimer(window, 0x45);
+			break;
+		case WM_DRAWITEM:
+			Dialog_On_WM_DRAWITEM(lparam);
+			return(1);
+		case WM_PAINT:
+			Dialog_On_WM_PAINT(window);
+			Slide_Pending_Dialog(window);
+			ValidateRect(window, NULL);
+			break;
+		case WM_ERASEBKGND:
+			return(1);
+		case WM_INITDIALOG:
+			return(0);
+		case WM_COMMAND:
+			switch ((unsigned short)wparam) {
+				case 0x58D: // the abort button
+					SetEvent(g_WaitEventHandles[0]);
+					WS_Destroy_Dialog(window, 1);
+					break;
+				case 0x58E: // the status button
+					ViewHTML("http://networkstatus.westwood.com", 0);
+					break;
 		}
-		break;
+			break;
+		case WM_TIMER:
+		if (wparam == 0x45) { // RA2: the delay is over: the dialog shows
+				ShowWindow(window, SW_SHOW);
+				KillTimer(window, 0x45);
+		}
+			break;
 	case OD_SUBCLASSED: // RA2: the dialog was made
-		SendMessage(window, OD_SETTOP, 0, 1);
-		SetTimer(window, 0x45, g_WaitDialogDelay, NULL);
-		OwnerDraw::Set_Dialog_Waiting(window);
-		break;
+			SendMessage(window, OD_SETTOP, 0, 1);
+			SetTimer(window, 0x45, g_WaitDialogDelay, NULL);
+			OwnerDraw::Set_Dialog_Waiting(window);
+			break;
 	}
 	return(0);
 }
@@ -8608,52 +8608,52 @@ bool g_PlayerReady[8]; // RA2: 0x00B28DC4, the check boxes the program has ticke
 LRESULT CALLBACK Player_Readiness_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0074DB40, not in TibSun: the dialog proc of the readiness dialog (0x12C): a check box for each player of the game, set by Mark_Player_Checked; the player cannot change them
 {
 	switch (message) {
-	case WM_PAINT:
-		Dialog_On_WM_PAINT(window);
-		ValidateRect(window, NULL);
-		return(0);
-	case WM_ERASEBKGND:
-		return(1);
-	case WM_DRAWITEM:
-		Dialog_On_WM_DRAWITEM(lparam);
-		return(1);
-	case WM_COMMAND:
-		wparam &= 0xFFFF;
-		switch (wparam) {
-		case 0x761: case 0x762: case 0x764: case 0x765:
+		case WM_PAINT:
+			Dialog_On_WM_PAINT(window);
+			ValidateRect(window, NULL);
+			return(0);
+		case WM_ERASEBKGND:
+			return(1);
+		case WM_DRAWITEM:
+			Dialog_On_WM_DRAWITEM(lparam);
+			return(1);
+		case WM_COMMAND:
+			wparam &= 0xFFFF;
+			switch (wparam) {
+				case 0x761: case 0x762: case 0x764: case 0x765:
 		case 0x766: case 0x767: case 0x768: case 0x769: // RA2: the check boxes of the players
 			if (g_PlayerReady[wparam - 0x761]) { // RA2: ticked by the program: it stays ticked
-				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == BST_UNCHECKED) {
-					SendDlgItemMessage(window, wparam, BM_SETCHECK, BST_CHECKED, 0);
+						if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == BST_UNCHECKED) {
+							SendDlgItemMessage(window, wparam, BM_SETCHECK, BST_CHECKED, 0);
 				}
 			} else {
-				if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == BST_CHECKED) {
-					SendDlgItemMessage(window, wparam, BM_SETCHECK, BST_UNCHECKED, 0);
-					return(0);
+						if (SendDlgItemMessage(window, wparam, BM_GETCHECK, 0, 0) == BST_CHECKED) {
+							SendDlgItemMessage(window, wparam, BM_SETCHECK, BST_UNCHECKED, 0);
+							return(0);
 				}
 			}
 		}
-		break;
-	case WM_CTLCOLORMSGBOX: case WM_CTLCOLOREDIT: case WM_CTLCOLORLISTBOX: case WM_CTLCOLORBTN:
-	case WM_CTLCOLORDLG: case WM_CTLCOLORSCROLLBAR: case WM_CTLCOLORSTATIC:
+			break;
+		case WM_CTLCOLORMSGBOX: case WM_CTLCOLOREDIT: case WM_CTLCOLORLISTBOX: case WM_CTLCOLORBTN:
+		case WM_CTLCOLORDLG: case WM_CTLCOLORSCROLLBAR: case WM_CTLCOLORSTATIC:
 		return((long)GetStockObject(BLACK_BRUSH)); // RA2: the controls are painted on black
 	case OD_SUBCLASSED: // RA2: the dialog was made
-		for (int i = 0; i < 8; ++i) {
-			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[i]);
-			memset(g_PlayerChecked, 0, 8);
+			for (int i = 0; i < 8; ++i) {
+				HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[i]);
+				memset(g_PlayerChecked, 0, 8);
 			if (i > Session.Players.Count() - 1) { // RA2: no player: the check box goes
-				DestroyWindow(control);
+					DestroyWindow(control);
 			}
 		}
-		for (int player = 0; player < Session.Players.Count(); ++player) {
-			HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[player]);
+			for (int player = 0; player < Session.Players.Count(); ++player) {
+				HWND control = GetDlgItem(window, g_PlayerCheckBoxIDs[player]);
 			SendMessage(control, OD_SETTEXTW, 0, (LPARAM)Session.Players[player]->Name); // RA2: the name of the player
-			SendMessage(control, BM_SETCHECK, BST_UNCHECKED, 0);
+				SendMessage(control, BM_SETCHECK, BST_UNCHECKED, 0);
 		}
-		SendMessage(window, OD_SETTOP, 0, 1);
-		OwnerDraw::Set_Dialog_Waiting(window);
-		ShowWindow(window, SW_SHOW);
-		break;
+			SendMessage(window, OD_SETTOP, 0, 1);
+			OwnerDraw::Set_Dialog_Waiting(window);
+			ShowWindow(window, SW_SHOW);
+			break;
 	}
 	return(0);
 }
@@ -8692,34 +8692,34 @@ void Report_Connection_Errors(void) // RA2: 0x0074DD50, not in TibSun: prints in
 		bool reported = false;
 		for (i = 0; i < Session.Players.Count(); i++) {
 			switch (g_ConnectionStatus[i]) {
-			case 0:
-				reported = true;
-				DebugString("Player %s was unable to establish a connection\n", Wide_To_Narrow(Session.Players[i]->Name));
-				swprintf(message, StringTable::LoadString("TXT_TALK_REPORTED_PROBLEM", NULL, "D:\\Ra2\\wonline.cpp", 16894), Session.Players[i]->Name);
-				Lobby_Chat_Printf(ColorSystem, message);
-				break;
-			case 1:
-				reported = true;
-				DebugString("Unable to connect to player %s\n", Wide_To_Narrow(Session.Players[i]->Name));
-				swprintf(message, StringTable::LoadString("TXT_TALK_LOCAL_PROBLEM", NULL, "D:\\Ra2\\wonline.cpp", 16904), Session.Players[i]->Name);
-				Lobby_Chat_Printf(ColorSystem, message);
-				break;
-			case 2:
-				reported = true;
-				if (i == owner_index) { // RA2: the host could not be reached
-					DebugString("Unable to talk to the pserver port\n");
-					Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_TALK_FORWARDER_PROBLEM_GUES", NULL, "D:\\Ra2\\wonline.cpp", 16915));
-				} else {
-					DebugString("Player %s was unable to connect to the pserver port\n", Wide_To_Narrow(Session.Players[i]->Name));
-					swprintf(message, StringTable::LoadString("TXT_TALK_FORWARDER_PROBLEM_HOST", NULL, "D:\\Ra2\\wonline.cpp", 16918), Session.Players[i]->Name);
+				case 0:
+					reported = true;
+					DebugString("Player %s was unable to establish a connection\n", Wide_To_Narrow(Session.Players[i]->Name));
+					swprintf(message, StringTable::LoadString("TXT_TALK_REPORTED_PROBLEM", NULL, "D:\\Ra2\\wonline.cpp", 16894), Session.Players[i]->Name);
 					Lobby_Chat_Printf(ColorSystem, message);
+					break;
+				case 1:
+					reported = true;
+					DebugString("Unable to connect to player %s\n", Wide_To_Narrow(Session.Players[i]->Name));
+					swprintf(message, StringTable::LoadString("TXT_TALK_LOCAL_PROBLEM", NULL, "D:\\Ra2\\wonline.cpp", 16904), Session.Players[i]->Name);
+					Lobby_Chat_Printf(ColorSystem, message);
+					break;
+				case 2:
+					reported = true;
+				if (i == owner_index) { // RA2: the host could not be reached
+						DebugString("Unable to talk to the pserver port\n");
+						Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_TALK_FORWARDER_PROBLEM_GUES", NULL, "D:\\Ra2\\wonline.cpp", 16915));
+				} else {
+						DebugString("Player %s was unable to connect to the pserver port\n", Wide_To_Narrow(Session.Players[i]->Name));
+						swprintf(message, StringTable::LoadString("TXT_TALK_FORWARDER_PROBLEM_HOST", NULL, "D:\\Ra2\\wonline.cpp", 16918), Session.Players[i]->Name);
+						Lobby_Chat_Printf(ColorSystem, message);
 				}
-				break;
-			case 3:
-				reported = true;
-				DebugString("The game host reported a connection problem between players\n");
-				Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_TALK_HOST_ABORTED", NULL, "D:\\Ra2\\wonline.cpp", 16929));
-				break;
+					break;
+				case 3:
+					reported = true;
+					DebugString("The game host reported a connection problem between players\n");
+					Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_TALK_HOST_ABORTED", NULL, "D:\\Ra2\\wonline.cpp", 16929));
+					break;
 			}
 		}
 		if (!reported) {
@@ -9216,13 +9216,13 @@ void Start_Game_Now(void) // RA2: 0x0074F300, its own debug text names it: once 
 	}
 	Session.FrameSendRate = 5;
 	switch (Session.Options.GameSpeed) { // RA2: the game speed sets how far ahead and how fast
-	case 0: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 60; Session.FrameSendRate = 10; break;
-	case 1: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 45; Session.FrameSendRate = 10; break;
-	case 2: Session.MaxAhead = 30; Session.PrecalcDesiredFrameRate = 30; break;
-	case 3: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 20; break;
-	case 4: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 15; break;
-	case 5: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 12; break;
-	default: Session.MaxAhead = 10; Session.PrecalcDesiredFrameRate = 10; break;
+		case 0: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 60; Session.FrameSendRate = 10; break;
+		case 1: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 45; Session.FrameSendRate = 10; break;
+		case 2: Session.MaxAhead = 30; Session.PrecalcDesiredFrameRate = 30; break;
+		case 3: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 20; break;
+		case 4: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 15; break;
+		case 5: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 12; break;
+		default: Session.MaxAhead = 10; Session.PrecalcDesiredFrameRate = 10; break;
 	}
 	if (Session.UseRouter) {
 		Session.MaxAhead += 20;
@@ -9255,9 +9255,9 @@ void Start_Game_Now(void) // RA2: 0x0074F300, its own debug text names it: once 
 		owner = Find_Owner_User();
 		if (owner && !stricmp((char *)owner->name, g_NickName.text())) {
 			switch (Session.LatencyFudge) {
-			case 0: case 1: Session.PrecalcMaxAhead = Session.MaxAhead; break;
-			case 2: Session.PrecalcMaxAhead = Session.MaxAhead + (Session.MaxAhead >> 1); break;
-			case 3: Session.PrecalcMaxAhead = Session.MaxAhead * 2; break;
+				case 0: case 1: Session.PrecalcMaxAhead = Session.MaxAhead; break;
+				case 2: Session.PrecalcMaxAhead = Session.MaxAhead + (Session.MaxAhead >> 1); break;
+				case 3: Session.PrecalcMaxAhead = Session.MaxAhead * 2; break;
 			}
 			Session.PrecalcMaxAhead = ((unsigned int)Session.PrecalcMaxAhead / 10) * 10;
 		}
@@ -9295,15 +9295,15 @@ void Start_Game_Now(void) // RA2: 0x0074F300, its own debug text names it: once 
 			if (g_UserList.length() <= 0) goto squads_done;
 squad_next:
 			{
-				g_UserList.getPointer(&user, i);
-				if (first_squad == 0 || first_squad == (int)user->squadID) {
-					strcat(Squad1Names, (char *)user->name);
-					strcat(Squad1Names, ",");
-					first_squad = user->squadID;
-				} else if (second_squad == 0 || second_squad == (int)user->squadID) {
-					strcat(Squad2Names, (char *)user->name);
-					strcat(Squad2Names, ",");
-					second_squad = user->squadID;
+			g_UserList.getPointer(&user, i);
+			if (first_squad == 0 || first_squad == (int)user->squadID) {
+				strcat(Squad1Names, (char *)user->name);
+				strcat(Squad1Names, ",");
+				first_squad = user->squadID;
+			} else if (second_squad == 0 || second_squad == (int)user->squadID) {
+				strcat(Squad2Names, (char *)user->name);
+				strcat(Squad2Names, ",");
+				second_squad = user->squadID;
 				}
 			}
 			++i;
@@ -10069,13 +10069,13 @@ void Start_Test_Network_Game(void) // RA2: 0x007516C0, not in TibSun, no caller:
 	Scen->Scenario = Session.Options.ScenarioIndex;
 	Session.FrameSendRate = 5;
 	switch (Session.Options.GameSpeed) { // RA2: the game speed sets how far ahead and how fast
-	case 0: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 60; Session.FrameSendRate = 10; break;
-	case 1: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 45; Session.FrameSendRate = 10; break;
-	case 2: Session.MaxAhead = 30; Session.PrecalcDesiredFrameRate = 30; break;
-	case 3: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 20; break;
-	case 4: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 15; break;
-	case 5: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 12; break;
-	default: Session.MaxAhead = 10; Session.PrecalcDesiredFrameRate = 10; break;
+		case 0: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 60; Session.FrameSendRate = 10; break;
+		case 1: Session.MaxAhead = 40; Session.PrecalcDesiredFrameRate = 45; Session.FrameSendRate = 10; break;
+		case 2: Session.MaxAhead = 30; Session.PrecalcDesiredFrameRate = 30; break;
+		case 3: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 20; break;
+		case 4: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 15; break;
+		case 5: Session.MaxAhead = 20; Session.PrecalcDesiredFrameRate = 12; break;
+		default: Session.MaxAhead = 10; Session.PrecalcDesiredFrameRate = 10; break;
 	}
 	Session.PrecalcMaxAhead = 0;
 	if (!precalculate) { // RA2: only STEVE-T3 sets the frame rate
@@ -10104,9 +10104,9 @@ void Start_Test_Network_Game(void) // RA2: 0x007516C0, not in TibSun, no caller:
 		if (precalculate) {
 			Ipx.Set_Lobby_Timing(5, (unsigned long)-1, 120);
 			switch (Session.LatencyFudge) {
-			case 0: case 1: Session.PrecalcMaxAhead = Session.MaxAhead; break;
-			case 2: Session.PrecalcMaxAhead = (Session.MaxAhead >> 1) + Session.MaxAhead; break;
-			case 3: Session.PrecalcMaxAhead = Session.MaxAhead * 2; break;
+				case 0: case 1: Session.PrecalcMaxAhead = Session.MaxAhead; break;
+				case 2: Session.PrecalcMaxAhead = (Session.MaxAhead >> 1) + Session.MaxAhead; break;
+				case 3: Session.PrecalcMaxAhead = Session.MaxAhead * 2; break;
 			}
 			Session.PrecalcMaxAhead = ((unsigned int)Session.PrecalcMaxAhead / 10) * 10;
 		}
@@ -10185,13 +10185,13 @@ int __fastcall Request_And_Wait_Server_List(unsigned int flags) // RA2: 0x00751C
 			case 0x8004006A:
 			case 0x8004006C:
 			case 0x8004006D:
-				ODMessageBox(StringTable::LoadString("TXT_CANT_CONNECT", NULL, "D:\\Ra2\\wonline.cpp", 22329), 0, Wait_Callback_Thunk, false);
-				failed = true;
+					ODMessageBox(StringTable::LoadString("TXT_CANT_CONNECT", NULL, "D:\\Ra2\\wonline.cpp", 22329), 0, Wait_Callback_Thunk, false);
+					failed = true;
 				break;
 			case 0x4012F:
-				accepted = true;
-				if (listed) {
-					done = true;
+					accepted = true;
+					if (listed) {
+						done = true;
 				}
 				break;
 			}
@@ -10252,8 +10252,8 @@ bool Request_WDT_Cycle(void) // RA2: 0x00751DF0, TibSun's Request_WDT_Cycle: ask
 		}
 		if (event == EV_COUNT) { // RA2: the timeout
 failed:
-			ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22429), 0, Wait_Callback_Thunk, false);
-			Close_Wait_Window(~0U);
+	ODMessageBox(StringTable::LoadString("TXT_WDT_NET_ERR", NULL, "D:\\Ra2\\wonline.cpp", 22429), 0, Wait_Callback_Thunk, false);
+	Close_Wait_Window(~0U);
 			return(false);
 		}
 		if (event == EV_11) { // RA2: the state is stale: the previous cycle is asked for
@@ -11120,10 +11120,10 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 				SendMessageA(nicknames, CB_DELETESTRING, selected, 0);
 				g_pChat->SetNick(nick_index, "", "", 1);
 			}
-			SendMessageA(nicknames, 0x4B4, 0, (LPARAM)"");
+			SendMessageA(nicknames, 0x4B4, 0, (LPARAM) "");
 			InvalidateRect(nicknames, NULL, FALSE);
 			HWND edit = GetDlgItem(window, 0x72C);
-			SendMessageA(edit, 0x4B4, 0, (LPARAM)"");
+			SendMessageA(edit, 0x4B4, 0, (LPARAM) "");
 			g_NickName.clear();
 			g_LoginPassword.clear();
 			g_PlaintextPassword = true;
@@ -11935,7 +11935,7 @@ LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 			Wstring name;
 			HWND edit = GetDlgItem(window, 0x540);
 			Get_Window_Text(edit, name);
-			SendMessageA(edit, 0x4B4, 0, (LPARAM)"");
+			SendMessageA(edit, 0x4B4, 0, (LPARAM) "");
 			if (Can_Add_Buddy(name)) {
 				Request_Add_Buddy(name);
 			}
@@ -11949,7 +11949,7 @@ LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 		HWND edit = GetDlgItem(window, 0x540);
 		SendMessageA(edit, EM_LIMITTEXT, 9, 0);
 		SendMessageA(edit, 0x4D1, 1, 0);
-		SendMessageA(edit, 0x4B4, 0, (LPARAM)"");
+		SendMessageA(edit, 0x4B4, 0, (LPARAM) "");
 		EnableWindow(GetDlgItem(window, 0x702), FALSE);
 		break;
 	}
@@ -12161,41 +12161,41 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 		OwnerDraw::End_Dialog(dialog);
 		switch ((int)control.Get_Window()) {
 			case IDC_NEWCHAN:
-			Reset_Wait_Events();
+				Reset_Wait_Events();
 			if (!Host_Game()) {
-				DebugString("Buddy List Host Create Game failed\n");
+					DebugString("Buddy List Host Create Game failed\n");
 			} else {
-				g_JoinLobbyNow = 0;
+					g_JoinLobbyNow = 0;
 				do {
 					DWORD event;
 					do {
 							event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 20);
 						if (event == WAIT_TIMEOUT) {
-							WOL_Wait_Callback();
+								WOL_Wait_Callback();
 						}
 					} while (event == WAIT_TIMEOUT && !g_JoinLobbyNow);
-					ResetEvent(g_WaitEventHandles[event]);
+						ResetEvent(g_WaitEventHandles[event]);
 						if (event == EV_ABORT) {
-						DebugString("EV_ABORT from Buddy List Host\n");
-						g_JoinLobbyNow = 1;
+							DebugString("EV_ABORT from Buddy List Host\n");
+							g_JoinLobbyNow = 1;
 					}
 						if (event == EV_EXIT) {
-						DebugString("EV_EXIT from Buddy List Host\n");
-						g_JoinLobbyNow = 1;
+							DebugString("EV_EXIT from Buddy List Host\n");
+							g_JoinLobbyNow = 1;
 					}
 						if (event == EV_SKIRMISH) {
-						DebugString("Skirmish from Buddy List\n");
-						g_GameStartRequested = false;
-						g_LastErrorMessage[0] = 0;
-						g_PlayingNetGame = false;
+							DebugString("Skirmish from Buddy List\n");
+							g_GameStartRequested = false;
+							g_LastErrorMessage[0] = 0;
+							g_PlayingNetGame = false;
 						return(2);
 						} else if (event == EV_STARTGAME) {
-						DebugString("Start Game from Buddy List Host\n");
-						g_GameStartRequested = false;
+							DebugString("Start Game from Buddy List Host\n");
+							g_GameStartRequested = false;
 						g_pChat->RequestChannelLeave(); // RA2: virtual 0x24
-						g_LastErrorMessage[0] = 0;
-						g_PlayingNetGame = true;
-						g_JoinLobbyNow = 0;
+							g_LastErrorMessage[0] = 0;
+							g_PlayingNetGame = true;
+							g_JoinLobbyNow = 0;
 						return(1);
 					}
 				} while (!g_JoinLobbyNow);
@@ -12212,29 +12212,29 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 			g_PlayingNetGame = false;
 			break;
 			case IDC_JOINLEAVE: {
-			Channel channel;
-			memset(&channel, 0, sizeof(channel));
+				Channel channel;
+				memset(&channel, 0, sizeof(channel));
 			if (g_SelectedBuddy.length() > 0 && g_BuddyChannels.getValue(g_SelectedBuddy, channel)) {
-				unsigned int kind = 0;
+					unsigned int kind = 0;
 				if (g_BuddyStatus.getValue(g_SelectedBuddy, kind)) {
 					switch (kind) {
 					case 4: {
-						Channel lobby;
-						memset(&lobby, 0, sizeof(lobby));
-						Online_Session_Return = 3;
+								Channel lobby;
+								memset(&lobby, 0, sizeof(lobby));
+								Online_Session_Return = 3;
 						for (int i = 0; i < g_UserChannels.length(); i++) {
-							g_UserChannels.get(lobby, i);
+									g_UserChannels.get(lobby, i);
 							if (!stricmp((char *)lobby.name, (char *)channel.name)) {
-								g_LobbyNumber = atol((char *)channel.name + strlen("Lob_33_"));
-								g_HasJoinedLobby = false;
+										g_LobbyNumber = atol((char *)channel.name + strlen("Lob_33_"));
+										g_HasJoinedLobby = false;
 								return(0);
 							}
 						}
 						return(0);
 					}
 					case 5: {
-						Wstring name((char *)channel.name);
-						Channel game;
+								Wstring name((char *)channel.name);
+								Channel game;
 								char found = Find_Channel_By_Name(name, g_GameChannelList, game);
 								if (!found) {
 									found = Request_Game_Channel_List(0, true);
@@ -12256,10 +12256,10 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 							g_JoinLobbyNow = 0;
 							int timeout = 500;
 							do {
-										DWORD event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 20);
+								DWORD event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 20);
 								while (event == WAIT_TIMEOUT && !g_JoinLobbyNow) {
 									WOL_Wait_Callback();
-											event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 20);
+									event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 20);
 								}
 								ResetEvent(g_WaitEventHandles[event]);
 										if (event == EV_ABORT) {
@@ -12267,24 +12267,24 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 									g_JoinLobbyNow = 1;
 								}
 										if (event == EV_EXIT) {
-									DebugString("EV_EXIT from Buddy List Guest\n");
-									g_JoinLobbyNow = 1;
+											DebugString("EV_EXIT from Buddy List Guest\n");
+											g_JoinLobbyNow = 1;
 								}
 										if (event == EV_ERROR) {
-									DebugString("EV_ERROR from Buddy List Guest\n");
-									g_JoinLobbyNow = 1;
+											DebugString("EV_ERROR from Buddy List Guest\n");
+											g_JoinLobbyNow = 1;
 								}
 										if (event == EV_CHAN_JOIN_FAIL) {
-									DebugString("EV_CHAN_JOIN_FAIL from Buddy List Guest\n");
-									g_JoinLobbyNow = 1;
+											DebugString("EV_CHAN_JOIN_FAIL from Buddy List Guest\n");
+											g_JoinLobbyNow = 1;
 								}
 										if (event == EV_STARTGAME) {
-									DebugString("EV_STARTGAME from Buddy List Guest\n");
-									g_GameStartRequested = false;
+											DebugString("EV_STARTGAME from Buddy List Guest\n");
+											g_GameStartRequested = false;
 									g_pChat->RequestChannelLeave(); // RA2: virtual 0x24
-									g_LastErrorMessage[0] = 0;
-									g_PlayingNetGame = true;
-									g_JoinLobbyNow = 0;
+											g_LastErrorMessage[0] = 0;
+											g_PlayingNetGame = true;
+											g_JoinLobbyNow = 0;
 									return(1);
 								}
 								if (timeout-- < 0) {
@@ -12346,7 +12346,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 	if (VideoModeWidth > 640) {
 		WideWstring query(Session.Type == GAME_INTERNET && Online_Session_State == 2
 			? StringTable::LoadString("WOL:WDTResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25816)
-			: StringTable::LoadString("WOL:QuickMatchResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25817));
+				: StringTable::LoadString("WOL:QuickMatchResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25817));
 		if (ODMessageBox(query.get(), MB_YESNO, Wait_Callback_Thunk, true) != IDYES) return(0);
 		if (!Test_Display_Mode_Dialog(640, 480)) return(0);
 		Options.ScreenWidth = 640;
@@ -13233,23 +13233,23 @@ BOOL CALLBACK Add_Match_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 				bool checked = IsDlgButtonChecked(window, 0x6F9) == 1;
 				WOL_Set_Add_Match_Buddies(!checked);
 			}
-			Request_Add_Buddy(g_MatchOpponent);
-			control->Set_Window((unsigned)window, (HWND)IDOK);
+				Request_Add_Buddy(g_MatchOpponent);
+				control->Set_Window((unsigned)window, (HWND)IDOK);
 			return(FALSE);
 		case IDCANCEL:
 			{
 				bool checked = IsDlgButtonChecked(window, 0x6F9) == 1;
 				WOL_Set_Add_Match_Buddies(!checked);
 			}
-			control->Set_Window((unsigned)window, (HWND)IDCANCEL);
+				control->Set_Window((unsigned)window, (HWND)IDCANCEL);
 			return(FALSE);
 		}
 		break;
 	case OD_SUBCLASSED:
 		{
-			swprintf(buffer, StringTable::LoadString("WOL:AddBuddyQuery", NULL, "D:\\Ra2\\wonline.cpp", 0x69B7), g_MatchOpponent.get());
-			HWND item = GetDlgItem(window, 0x71B);
-			SendMessageA(item, 0x4B2, 0, (LPARAM)buffer);
+		swprintf(buffer, StringTable::LoadString("WOL:AddBuddyQuery", NULL, "D:\\Ra2\\wonline.cpp", 0x69B7), g_MatchOpponent.get());
+		HWND item = GetDlgItem(window, 0x71B);
+		SendMessageA(item, 0x4B2, 0, (LPARAM)buffer);
 		}
 		return(FALSE);
 	}

@@ -332,7 +332,7 @@ template <class K,class V>
 char Dictionary<K,V>::remove(K const &key) // RA2: keys by const reference; through remove(key, value)
 {
 	V value;
-	return(remove(key,value));
+	return(remove(key, value));
 }
 
 template <class K,class V>

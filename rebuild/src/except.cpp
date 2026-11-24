@@ -98,15 +98,15 @@ bool UnusedEHBool = true;					// RA2: 0x007D6AFC
 **	Definitions to allow run-time linking to the Imagehlp.dll functions.
 */
 struct tImageHelpStruct {
-	BOOL  (WINAPI *SymCleanup)(HANDLE hProcess);
-	BOOL  (WINAPI *SymGetSymFromAddr)(HANDLE hProcess, DWORD dwAddr, PDWORD pdwdisplacementacement, PIMAGEHLP_SYMBOL Symbol);
-	BOOL  (WINAPI *SymInitialize)(HANDLE hProcess, PCSTR UserSearchPath, BOOL fInvadeProcess);
-	DWORD (WINAPI *SymLoadModule)(HANDLE hProcess, HANDLE hFile, PCSTR ImageName, PCSTR ModuleName, DWORD BaseOfDll, DWORD SizeOfDll);
-	DWORD (WINAPI *SymSetOptions)(DWORD SymOptions);
-	BOOL  (WINAPI *SymUnloadModule)(HANDLE hProcess, DWORD BaseOfDll);
+		BOOL(WINAPI * SymCleanup)(HANDLE hProcess);
+		BOOL(WINAPI * SymGetSymFromAddr)(HANDLE hProcess, DWORD dwAddr, PDWORD pdwdisplacementacement, PIMAGEHLP_SYMBOL Symbol);
+		BOOL(WINAPI * SymInitialize)(HANDLE hProcess, PCSTR UserSearchPath, BOOL fInvadeProcess);
+		DWORD(WINAPI * SymLoadModule)(HANDLE hProcess, HANDLE hFile, PCSTR ImageName, PCSTR ModuleName, DWORD BaseOfDll, DWORD SizeOfDll);
+		DWORD(WINAPI * SymSetOptions)(DWORD SymOptions);
+		BOOL(WINAPI * SymUnloadModule)(HANDLE hProcess, DWORD BaseOfDll);
 	void * StackWalk;						// RA2: the walk also fills the three entry points the exception code never calls: the table has nine names
-	void * SymFunctionTableAccess;
-	void * SymGetModuleBase;
+		void * SymFunctionTableAccess;
+		void * SymGetModuleBase;
 } ImageHelp = {								// RA2: 0x00865C20
 	NULL,
 	NULL,
@@ -121,16 +121,16 @@ struct tImageHelpStruct {
 
 static char const * ImagehelpFunctionNames[] =	// RA2: 0x007D6B00
 {
-	"SymCleanup",
-	"SymGetSymFromAddr",
-	"SymInitialize",
-	"SymLoadModule",
-	"SymSetOptions",
-	"SymUnloadModule",
+		"SymCleanup",
+		"SymGetSymFromAddr",
+		"SymInitialize",
+		"SymLoadModule",
+		"SymSetOptions",
+		"SymUnloadModule",
 	"StackWalk",							// RA2: the three names after the first six are in the executable's table
-	"SymFunctionTableAccess",
+		"SymFunctionTableAccess",
 	"SymGetModuleBaseType",					// RA2: the executable spells it with the Type suffix, so this lookup finds nothing
-	NULL,
+		NULL,
 };
 
 
@@ -265,7 +265,7 @@ static bool Any_Locked(void)
 /// Adds the given text to the machine state dump buffer.
 /// The text is dropped when it would not fit in the buffer.
 /// </summary>
-static void Add_Txt (char const *txt)
+static void Add_Txt(char const * txt)
 {
 	if (lstrlen(txt) + lstrlen(ExceptionText) < EH_BUFFER_SIZE - 1) {	// RA2: the executable uses the Windows string functions
 		lstrcat(ExceptionText, txt);	// RA2: lstrcatA (imported) instead of strcat
@@ -339,12 +339,12 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 	/*
 	**	Scrap buffer for constructing dump strings
 	*/
-	char scrap [256];
+	char scrap[256];
 
 	/*
 	**	Clear out the dump buffer
 	*/
-	memset(ExceptionText, 0, sizeof (ExceptionText));
+	memset(ExceptionText, 0, sizeof(ExceptionText));
 
 	/*
 	**	Fix up the imagehelp function pointers since imagehlp.dll can't be statically linked.
@@ -352,15 +352,15 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 	HINSTANCE imagehelp = LoadLibrary("IMAGEHLP.DLL");
 
 	if (imagehelp != NULL) {
-		DebugString ("Found IMAGEHLP.DLL - linking to required functions\n");
-		char const *function_name = NULL;
-		unsigned int *fptr = (unsigned int*)&ImageHelp;
+		DebugString("Found IMAGEHLP.DLL - linking to required functions\n");
+		char const * function_name = NULL;
+		unsigned int * fptr = (unsigned int *)&ImageHelp;
 		int count = 0;
 
 		do {
 			function_name = ImagehelpFunctionNames[count];
 			if (function_name) {
-				*fptr = (unsigned int) GetProcAddress(imagehelp, function_name);
+				*fptr = (unsigned int)GetProcAddress(imagehelp, function_name);
 				fptr++;
 				count++;
 			}
@@ -384,8 +384,8 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 		symbols_available = true;
 	}
 
-	if (!symbols_available)	{
-		DebugString ("SymInitialize failed with code %d - %s\n", GetLastError(), Last_Error_Text());
+	if (!symbols_available) {
+		DebugString("SymInitialize failed with code %d - %s\n", GetLastError(), Last_Error_Text());
 	} else {
 		if (ImageHelp.SymSetOptions != NULL) {
 			ImageHelp.SymSetOptions(SYMOPT_DEFERRED_LOADS | SYMOPT_UNDNAME);
@@ -404,20 +404,20 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 	}
 
 	struct : IMAGEHLP_SYMBOL {
-		BYTE buffer[(256 - sizeof(IMAGEHLP_SYMBOL))];
+			BYTE buffer[(256 - sizeof(IMAGEHLP_SYMBOL))];
 	} symbol;
 	DWORD displacement;
-	IMAGEHLP_SYMBOL *symptr = (IMAGEHLP_SYMBOL*)&symbol;
+	IMAGEHLP_SYMBOL * symptr = (IMAGEHLP_SYMBOL *)&symbol;
 
 	/*
 	**	Get the exception address and the machine context at the time of the exception
 	*/
-	CONTEXT *context = e_info->ContextRecord;
+	CONTEXT * context = e_info->ContextRecord;
 
 	/*
 	**	The following are set for access violation only
 	*/
-	int access_read_write=-1;
+	int access_read_write = -1;
 	unsigned int access_address = 0;
 
 	if (e_info->ExceptionRecord->ExceptionCode == EXCEPTION_ACCESS_VIOLATION) {
@@ -425,14 +425,14 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 		access_read_write = e_info->ExceptionRecord->ExceptionInformation[0];  // 0=read, 1=write
 		access_address = e_info->ExceptionRecord->ExceptionInformation[1];
 	} else {
-		DebugString ("Exception code is %d\n", e_info->ExceptionRecord->ExceptionCode);
+		DebugString("Exception code is %d\n", e_info->ExceptionRecord->ExceptionCode);
 	}
 
 	/*
 	**	Match the exception type with the error string and print it out
 	*/
 	int i;
-	for (i=0 ; _codes[i] != 0xffffffff ; i++) {
+	for (i = 0; _codes[i] != 0xffffffff; i++) {
 		if (_codes[i] == e_info->ExceptionRecord->ExceptionCode) {
 			DebugString("Found exception description\n");
 			break;
@@ -459,9 +459,9 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 	**	If symbols are available, print out the exception eip address and the name of the
 	**	function it represents.
 	*/
-	memset(symptr, 0, sizeof (IMAGEHLP_SYMBOL));
-	symptr->SizeOfStruct = sizeof (IMAGEHLP_SYMBOL);
-	symptr->MaxNameLength = sizeof (symbol.buffer);
+	memset(symptr, 0, sizeof(IMAGEHLP_SYMBOL));
+	symptr->SizeOfStruct = sizeof(IMAGEHLP_SYMBOL);
+	symptr->MaxNameLength = sizeof(symbol.buffer);
 	symptr->Size = 0;
 	symptr->Address = context->Eip;
 
@@ -476,10 +476,10 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 			wsprintf (scrap, "Exception occurred at %08X\r\n", context->Eip);	// RA2: wsprintfA (the executable imports it) instead of sprintf
 		}
 	} else {
-		DebugString ("context->Eip is bad code pointer\n");
+		DebugString("context->Eip is bad code pointer\n");
 	}
 
-	Add_Txt (scrap);
+	Add_Txt(scrap);
 
 	/*
 	**	Add in the version info.
@@ -538,10 +538,10 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 	DebugString("EIP bytes dump...\n");
 	wsprintf(scrap, "\r\nBytes at CS:EIP (%08X)  : ", context->Eip);	// RA2: wsprintfA (the executable imports it) instead of sprintf
 
-	unsigned char *eip_ptr = (unsigned char *) (context->Eip);
+	unsigned char * eip_ptr = (unsigned char *)(context->Eip);
 	char bytestr[NUM_CODE_BYTES];
 
-	for (int c = 0 ; c < NUM_CODE_BYTES; c++) {
+	for (int c = 0; c < NUM_CODE_BYTES; c++) {
 		if (IsBadReadPtr(eip_ptr, sizeof(*eip_ptr))) {
 			lstrcat(scrap, "?? ");	// RA2: lstrcatA (imported) instead of strcat
 		} else {
@@ -559,7 +559,7 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 	*/
 	DebugString("Stack dump...\n");
 	Add_Txt("Stack dump (* indicates possible code address) :\r\n");
-	unsigned int *stackptr = (unsigned int*) context->Esp;
+	unsigned int * stackptr = (unsigned int *)context->Esp;
 
 	for (int j = 0; j < MAX_STACK_DUMP; j++) {
 		if (IsBadReadPtr(stackptr, sizeof(*stackptr))) {
@@ -615,7 +615,7 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)	// RA2: 0x004B7DF0
 		FreeLibrary(imagehelp);
 	}
 
-	Add_Txt ("\r\n\r\n");
+	Add_Txt("\r\n\r\n");
 }
 
 
@@ -649,11 +649,11 @@ int Exception_Handler(int exception_code, EXCEPTION_POINTERS *e_info)	// RA2: 0x
 		**	Log the machine state to disk
 		*/
 		HANDLE debug_file;
-		DWORD	actual;
+		DWORD actual;
 		debug_file = CreateFile("except.txt", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-		if (debug_file != INVALID_HANDLE_VALUE){
+		if (debug_file != INVALID_HANDLE_VALUE) {
 			WriteFile(debug_file, ExceptionText, lstrlen(ExceptionText), &actual, NULL);	// RA2: lstrlenA (imported) instead of strlen
-			CloseHandle (debug_file);
+			CloseHandle(debug_file);
 		}
 	}
 

@@ -674,7 +674,7 @@ void ObjectTypeClass::Fetch_Voxel_Image(void)
 	}
 
 	UnitTypeClass *utype = (UnitTypeClass *)this;
-	TechnoTypeClass *ttype = (TechnoTypeClass *)this;
+	TechnoTypeClass * ttype = (TechnoTypeClass *)this;
 
 	if (Fetch_RTTI() == RTTI_UNITTYPE && !utype->IsTurretEquipped) {
 		if (strcmp((const char *)utype->IniName, "APC") == 0) {

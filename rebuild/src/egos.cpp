@@ -241,19 +241,19 @@ void EgoClass::Wipe (Surface *background)
 */
 inline wchar_t * Credits_Wide_Text (const char *strstart) // RA2: lines are wide text and {LABEL}s are looked up in the string table
 {
-	const char *src = strstart;
-	wchar_t *dst = CreditsText;
+	const char * src = strstart;
+	wchar_t * dst = CreditsText;
 	*dst = 0;
 	while (*src) {
 		if (*src == '{') {
 			unsigned len = 0;
 			src++;
-			const char *label = src;
+			const char * label = src;
 			while (*src && *src != '}') {
 				len++;
 				src++;
 			}
-			const wchar_t *text;
+			const wchar_t * text;
 			if (len == 0) {
 				text = L"{Missing Label}";
 			} else if (len > 31) {
@@ -261,7 +261,7 @@ inline wchar_t * Credits_Wide_Text (const char *strstart) // RA2: lines are wide
 			} else {
 				char name[32];
 				src = label;
-				char *np = name;
+				char * np = name;
 				while (*src && *src != '}') {
 					if (*src == ' ' || *src == '\t') {
 						src++;
@@ -619,7 +619,7 @@ void Show_Credits (void) // RA2: 0x4B37C0 (TibSun: Show_Who_Was_Responsible)
 			EgoList[i]->Render(fresh);
 		}
 
-		unsigned short *bsurf = (unsigned short *)CreditsSurface->Lock();
+		unsigned short * bsurf = (unsigned short *)CreditsSurface->Lock();
 		if (bsurf) {
 			int step = CreditsSurface->Stride() / 2; // RA2: step is local to the locked block
 			int fade_x;
@@ -675,7 +675,7 @@ void Show_Credits (void) // RA2: 0x4B37C0 (TibSun: Show_Who_Was_Responsible)
 	**	Wait for the picture to fade down
 	*/
 	while (picture_frame <= FADE_DELAY+FRAME_DELAY){ // RA2: runs after escape too
-		if (picture_frame < FRAME_DELAY && picture_frame > 10+FADE_DELAY){
+		if (picture_frame < FRAME_DELAY && picture_frame > 10 + FADE_DELAY) {
 			picture_frame = FRAME_DELAY;
 		}
 		frame++;

@@ -41,12 +41,12 @@ DynamicVectorClass<EBolt *> EBoltArray; // RA2: 0x00853050; the live bolts (its 
 /// </summary>
 struct BoltSegment // RA2: the executable keeps eight of these on the stack
 {
-	Coord Start[3];
-	Coord End[3];
-	int Length;
-	int Deviation;
-	int StartDepth;
-	int EndDepth;
+		Coord Start[3];
+		Coord End[3];
+		int Length;
+		int Deviation;
+		int StartDepth;
+		int EndDepth;
 };
 
 /// <summary>

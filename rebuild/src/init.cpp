@@ -459,18 +459,18 @@ static bool Bootstrap(void)
 
 	for (index = 0; index < 256; index++) {
 		SchemePalette[index] = RGBClass(
-				(unsigned char)(SchemePalette[index].Get_Red()<<2),
-				(unsigned char)(SchemePalette[index].Get_Green()<<2),
-				(unsigned char)(SchemePalette[index].Get_Blue()<<2));
+			(unsigned char)(SchemePalette[index].Get_Red() << 2),
+			(unsigned char)(SchemePalette[index].Get_Green() << 2),
+			(unsigned char)(SchemePalette[index].Get_Blue() << 2));
 	}
 
 	memmove(&GamePalette[0], MFCD::Retrieve("TEMPERAT.PAL"), sizeof(GamePalette));
 
 	for (index = 0; index < 256; index++) {
 		GamePalette[index] = RGBClass(
-				(unsigned char)(GamePalette[index].Get_Red()<<2),
-				(unsigned char)(GamePalette[index].Get_Green()<<2),
-				(unsigned char)(GamePalette[index].Get_Blue()<<2));
+			(unsigned char)(GamePalette[index].Get_Red() << 2),
+			(unsigned char)(GamePalette[index].Get_Green() << 2),
+			(unsigned char)(GamePalette[index].Get_Blue() << 2));
 	}
 
 	OriginalPalette = GamePalette;
@@ -481,9 +481,9 @@ static bool Bootstrap(void)
 
 	for (index = 0; index < 256; index++) {
 		WaypointPalette[index] = RGBClass(
-				(unsigned char)(WaypointPalette[index].Get_Red()<<2),
-				(unsigned char)(WaypointPalette[index].Get_Green()<<2),
-				(unsigned char)(WaypointPalette[index].Get_Blue()<<2));
+			(unsigned char)(WaypointPalette[index].Get_Red() << 2),
+			(unsigned char)(WaypointPalette[index].Get_Green() << 2),
+			(unsigned char)(WaypointPalette[index].Get_Blue() << 2));
 	}
 
 	CCFileClass vplfile("voxels.vpl"); // RA2: the result of Load_VPL_File is not checked
@@ -508,9 +508,9 @@ static bool Bootstrap(void)
 	memmove(&pal[0], MFCD::Retrieve("ANIM.PAL"), sizeof(pal));
 	for (index = 0; index < 256; index++) {
 		pal[index] = RGBClass(
-				(unsigned char)(pal[index].Get_Red()<<2),
-				(unsigned char)(pal[index].Get_Green()<<2),
-				(unsigned char)(pal[index].Get_Blue()<<2));
+			(unsigned char)(pal[index].Get_Red() << 2),
+			(unsigned char)(pal[index].Get_Green() << 2),
+			(unsigned char)(pal[index].Get_Blue() << 2));
 	}
 
 	AnimDrawer = new ConvertClass(pal, GamePalette, *VisibleSurface, 0x35, false);
@@ -518,9 +518,9 @@ static bool Bootstrap(void)
 	memmove(&pal[0], MFCD::Retrieve("PALETTE.PAL"), sizeof(pal));
 	for (index = 0; index < 256; index++) {
 		pal[index] = RGBClass(
-				(unsigned char)(pal[index].Get_Red()<<2),
-				(unsigned char)(pal[index].Get_Green()<<2),
-				(unsigned char)(pal[index].Get_Blue()<<2));
+			(unsigned char)(pal[index].Get_Red() << 2),
+			(unsigned char)(pal[index].Get_Green() << 2),
+			(unsigned char)(pal[index].Get_Blue() << 2));
 	}
 
 	NormalDrawer = new ConvertClass(pal, GamePalette, *VisibleSurface, 0x35, false);
@@ -528,9 +528,9 @@ static bool Bootstrap(void)
 	memmove(&pal[0], MFCD::Retrieve("UNITSNO.PAL"), sizeof(pal));
 	for (index = 0; index < 256; index++) {
 		pal[index] = RGBClass(
-				(unsigned char)(pal[index].Get_Red()<<2),
-				(unsigned char)(pal[index].Get_Green()<<2),
-				(unsigned char)(pal[index].Get_Blue()<<2));
+			(unsigned char)(pal[index].Get_Red() << 2),
+			(unsigned char)(pal[index].Get_Green() << 2),
+			(unsigned char)(pal[index].Get_Blue() << 2));
 	}
 
 	VoxelDrawer = new ConvertClass(pal, GamePalette, *VisibleSurface, 0x35, false);
@@ -538,18 +538,18 @@ static bool Bootstrap(void)
 	memmove(&pal[0], MFCD::Retrieve("CAMEO.PAL"), sizeof(pal));
 	for (index = 0; index < 256; index++) {
 		pal[index] = RGBClass(
-				(unsigned char)(pal[index].Get_Red()<<2),
-				(unsigned char)(pal[index].Get_Green()<<2),
-				(unsigned char)(pal[index].Get_Blue()<<2));
+			(unsigned char)(pal[index].Get_Red() << 2),
+			(unsigned char)(pal[index].Get_Green() << 2),
+			(unsigned char)(pal[index].Get_Blue() << 2));
 	}
 	CameoDrawer = new ConvertClass(pal, GamePalette, *VisibleSurface, 0x35, false);
 
 	memmove(&pal[0], MFCD::Retrieve("MOUSEPAL.PAL"), sizeof(pal));
 	for (index = 0; index < 256; index++) {
 		pal[index] = RGBClass(
-				(unsigned char)(pal[index].Get_Red()<<2),
-				(unsigned char)(pal[index].Get_Green()<<2),
-				(unsigned char)(pal[index].Get_Blue()<<2));
+			(unsigned char)(pal[index].Get_Red() << 2),
+			(unsigned char)(pal[index].Get_Green() << 2),
+			(unsigned char)(pal[index].Get_Blue() << 2));
 	}
 	MouseDrawer = new ConvertClass(pal, GamePalette, *VisibleSurface, 1, false);
 
@@ -561,9 +561,9 @@ static bool Bootstrap(void)
 		palfile.Close();
 		for (index = 0; index < 256; index++) {
 			(*(PaletteClass *)EndGameGraphicsPalette)[index] = RGBClass(
-					(unsigned char)((*(PaletteClass *)EndGameGraphicsPalette)[index].Get_Red()<<2),
-					(unsigned char)((*(PaletteClass *)EndGameGraphicsPalette)[index].Get_Green()<<2),
-					(unsigned char)((*(PaletteClass *)EndGameGraphicsPalette)[index].Get_Blue()<<2));
+				(unsigned char)((*(PaletteClass *)EndGameGraphicsPalette)[index].Get_Red() << 2),
+				(unsigned char)((*(PaletteClass *)EndGameGraphicsPalette)[index].Get_Green() << 2),
+				(unsigned char)((*(PaletteClass *)EndGameGraphicsPalette)[index].Get_Blue() << 2));
 		}
 	}
 	if (EndGameGraphicsPalette != NULL) {
@@ -2995,9 +2995,9 @@ void Show_Dialog_With_Flag(HWND dialog) // RA2: 0x005115F0, not in TibSun: puts 
 		SetWindowPos(item, NULL, x, y, -1, -1, SWP_NOSIZE | SWP_NOZORDER | SWP_NOREDRAW);
 		SendMessage(item, WM_USER + 227, 1, 0);
 		if (VideoModeWidth == 640) {
-			SendMessage(item, WM_USER + 228, 0, (LPARAM)"Ra2ts_s");
+			SendMessage(item, WM_USER + 228, 0, (LPARAM) "Ra2ts_s");
 		} else {
-			SendMessage(item, WM_USER + 228, 0, (LPARAM)"Ra2ts_l");
+			SendMessage(item, WM_USER + 228, 0, (LPARAM) "Ra2ts_l");
 		}
 	}
 }
@@ -3056,8 +3056,8 @@ BOOL CALLBACK Version_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 		}
 		return(FALSE);
 	case WM_COMMAND:
-		if ((int)(wparam & 0xFFFF) > 0 && (int)(wparam & 0xFFFF) <= 2) {
-			*choice = wparam & 0xFFFF;
+			if ((int)(wparam & 0xFFFF) > 0 && (int)(wparam & 0xFFFF) <= 2) {
+				*choice = wparam & 0xFFFF;
 		}
 		break;
 	}

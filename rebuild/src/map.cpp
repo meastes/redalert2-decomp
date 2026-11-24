@@ -406,7 +406,7 @@ static inline CellSubzoneStruct * Subzone_Of(MapClass * map, Cell const & cell)
 /// <summary>
 /// RA2
 /// </summary>
-static inline unsigned short Cell_Subzone(MapClass *map, Cell const &cell, int layer)
+static inline unsigned short Cell_Subzone(MapClass * map, Cell const & cell, int layer)
 {
 	return (Subzone_Of(map, cell)->SubzoneID[layer]);
 }
@@ -1642,13 +1642,13 @@ void MapClass::RevealArea3(Coord const & coord, int start, int sightrange, int s
 		center.Y += (TacticalMap->Z_Lepton_To_Pixel(center.Z) / -30) * 256;
 		Cell cell = center.As_Cell();
 
-		Cell const *ptr = &RadiusOffset[0];
+		Cell const * ptr = &RadiusOffset[0];
 		if (start) {
 			ptr += RadiusCount[start - 1];
 		}
 		while (count--) {
 			Cell newcell = *ptr++ + cell;
-			CellClass &cellptr = (*this)[newcell];
+			CellClass & cellptr = (*this)[newcell];
 			signed char frame = TacticalMap->Cell_Shadow(newcell, 0);
 			if (frame != cellptr.ShadowFrame) {
 				cellptr.ShadowFrame = frame;
@@ -4152,7 +4152,7 @@ Cell MapClass::Nearby_Location(Cell const & cell, SpeedType speed, int zone, MZo
 		if (count == 24) break;
 		for (int y = negative_radius + 1; y <= radius - 1; ++y) {
 			Cell newcell;
-			CellClass *cellptr;
+			CellClass * cellptr;
 			if ((unsigned char)flag == 0) {
 				newcell = Cell(xx - radius, yy + y);
 				cellptr = &Map[newcell];
@@ -6150,7 +6150,7 @@ destroy_span:
 		Cell end = spancell;
 		int hits;
 		for (hits = 0; hits < 3; ++hits) {
-			if (Damage_Bridge(spancell)) break;
+		if (Damage_Bridge(spancell)) break;
 		}
 		while (true) {
 			end = Adjacent_Cell(end, step);
@@ -6345,7 +6345,7 @@ destroy_span:
 		Cell end = spancell;
 		int hits;
 		for (hits = 0; hits < 3; ++hits) {
-			if (Damage_Bridge(spancell)) break;
+		if (Damage_Bridge(spancell)) break;
 		}
 		while (true) {
 			end = Adjacent_Cell(end, step);
@@ -6406,7 +6406,7 @@ void MapClass::Destroy_Low_Bridge_EW(Cell const &cell) // RA2: RA2's form
 		if (Map[cellnum].Overlay != 0x64) {
 			Cell piece = Cell(cellnum.X, cellnum.Y - 1);
 			for (int index = 3; index > 0; index--) {
-				CellClass *cellptr = &Map[piece];
+				CellClass * cellptr = &Map[piece];
 				Cell id = cellptr->Fetch_CellID();
 				Coord coord;
 				coord.X = id.X * 256 + 128;
@@ -6415,7 +6415,7 @@ void MapClass::Destroy_Low_Bridge_EW(Cell const &cell) // RA2: RA2's form
 				coord.Z = cellptr->Height * LEVEL_LEPTON_H;
 				coord.X += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
 				coord.Y += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
-				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 				piece = Cell(piece.X, piece.Y + 1);
 			}
 		}
@@ -6472,7 +6472,7 @@ void MapClass::Destroy_Low_Bridge_NS(Cell const &cell) // RA2: RA2's form
 		if (Map[cellnum].Overlay != 0x65) {
 			Cell piece = Cell(cellnum.X - 1, cellnum.Y);
 			for (int index = 3; index > 0; index--) {
-				CellClass *cellptr = &Map[piece];
+				CellClass * cellptr = &Map[piece];
 				Cell id = cellptr->Fetch_CellID();
 				Coord coord;
 				coord.X = id.X * 256 + 128;
@@ -6481,7 +6481,7 @@ void MapClass::Destroy_Low_Bridge_NS(Cell const &cell) // RA2: RA2's form
 				coord.Z = cellptr->Height * LEVEL_LEPTON_H;
 				coord.X += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
 				coord.Y += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
-				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 				piece = Cell(piece.X + 1, piece.Y);
 			}
 		}
@@ -6538,7 +6538,7 @@ void MapClass::Destroy_Low_Bridge2_EW(Cell const &cell) // RA2: RA2's form
 		if (Map[cellnum].Overlay != 0xE7) {
 			Cell piece = Cell(cellnum.X, cellnum.Y - 1);
 			for (int index = 3; index > 0; index--) {
-				CellClass *cellptr = &Map[piece];
+				CellClass * cellptr = &Map[piece];
 				Cell id = cellptr->Fetch_CellID();
 				Coord coord;
 				coord.X = id.X * 256 + 128;
@@ -6547,7 +6547,7 @@ void MapClass::Destroy_Low_Bridge2_EW(Cell const &cell) // RA2: RA2's form
 				coord.Z = cellptr->Height * LEVEL_LEPTON_H;
 				coord.X += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
 				coord.Y += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
-				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 				piece = Cell(piece.X, piece.Y + 1);
 			}
 		}
@@ -6604,7 +6604,7 @@ void MapClass::Destroy_Low_Bridge2_NS(Cell const &cell) // RA2: RA2's form
 		if (Map[cellnum].Overlay != 0xE8) {
 			Cell piece = Cell(cellnum.X - 1, cellnum.Y);
 			for (int index = 3; index > 0; index--) {
-				CellClass *cellptr = &Map[piece];
+				CellClass * cellptr = &Map[piece];
 				Cell id = cellptr->Fetch_CellID();
 				Coord coord;
 				coord.X = id.X * 256 + 128;
@@ -6613,7 +6613,7 @@ void MapClass::Destroy_Low_Bridge2_NS(Cell const &cell) // RA2: RA2's form
 				coord.Z = cellptr->Height * LEVEL_LEPTON_H;
 				coord.X += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
 				coord.Y += (Random_Pick(0, 0x7ffffffe) * 4.656612877414201e-10 - 0.5) * 50.0;
-				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL|SHAPE_CENTER), 0);
+				new AnimClass(Rule->BridgeExplosions[Random_Pick(0, Rule->BridgeExplosions.Count() - 1)], coord, Random_Pick(1, 5), 1, ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_CENTER), 0);
 				piece = Cell(piece.X + 1, piece.Y);
 			}
 		}
@@ -9458,28 +9458,28 @@ int MapClass::Get_Low_Bridge2_EW_Neighbor_Mask(Cell const & cell) // RA2: 0x55EB
 	int right = Map[cell + Cell(1, 0)].Overlay;
 	int flags = 0;
 	switch (right) {
-	case 0xD1:
-	case 0xD3:
-	case 0xD5:
-	case 0xE0:
-		flags = 1;
-		break;
-	case 0xD4:
-	case 0xE7:
-		flags = 2;
-		break;
+		case 0xD1:
+		case 0xD3:
+		case 0xD5:
+		case 0xE0:
+			flags = 1;
+			break;
+		case 0xD4:
+		case 0xE7:
+			flags = 2;
+			break;
 	}
 	switch (left) {
-	case 0xD2:
-	case 0xD3:
-	case 0xD4:
-	case 0xE2:
-		flags |= 4;
-		break;
-	case 0xD5:
-	case 0xE7:
-		flags |= 8;
-		break;
+		case 0xD2:
+		case 0xD3:
+		case 0xD4:
+		case 0xE2:
+			flags |= 4;
+			break;
+		case 0xD5:
+		case 0xE7:
+			flags |= 8;
+			break;
 	}
 	return flags;
 }
@@ -9491,28 +9491,28 @@ int MapClass::Get_Low_Bridge2_NS_Neighbor_Mask(Cell const & cell) // RA2: 0x55EC
 	int down = Map[cell + Cell(0, 1)].Overlay;
 	int flags = 0;
 	switch (up) {
-	case 0xDA:
-	case 0xDC:
-	case 0xDE:
-	case 0xE4:
-		flags = 1;
-		break;
-	case 0xDD:
-	case 0xE8:
-		flags = 2;
-		break;
+		case 0xDA:
+		case 0xDC:
+		case 0xDE:
+		case 0xE4:
+			flags = 1;
+			break;
+		case 0xDD:
+		case 0xE8:
+			flags = 2;
+			break;
 	}
 	switch (down) {
-	case 0xDB:
-	case 0xDC:
-	case 0xDD:
-	case 0xE6:
-		flags |= 4;
-		break;
-	case 0xDE:
-	case 0xE8:
-		flags |= 8;
-		break;
+		case 0xDB:
+		case 0xDC:
+		case 0xDD:
+		case 0xE6:
+			flags |= 4;
+			break;
+		case 0xDE:
+		case 0xE8:
+			flags |= 8;
+			break;
 	}
 	return flags;
 }
@@ -9739,9 +9739,9 @@ void MapClass::Spring_Low_Bridge2_Destroyed_EW(Cell cell) // RA2: 0x55FB90, as S
 void MapClass::Damage_Low_Bridge_Piece_EW(Cell const & cell) // RA2: 0x55FCC0, RA2's form
 {
 	if (!Is_Low_Bridge(cell)) return;
-	CellClass *center = &Map[cell];
-	CellClass *side1 = &Map[cell - Cell(0, 1)];
-	CellClass *side2 = &Map[cell + Cell(0, 1)];
+	CellClass * center = &Map[cell];
+	CellClass * side1 = &Map[cell - Cell(0, 1)];
+	CellClass * side2 = &Map[cell + Cell(0, 1)];
 	Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 	int lookup[16] = { -1, 0x4f, 0x52, -1, 0x4e, 0x50, 0x52, -1, 0x51, 0x51, 0x64, -1, -1, -1, -1, -1 };
 	int mask = Get_Low_Bridge_EW_Neighbor_Mask(cell);
@@ -9858,9 +9858,9 @@ void MapClass::Damage_Low_Bridge_Piece_NS(Cell const & cell)
 void MapClass::Damage_Low_Bridge2_Piece_EW(Cell const & cell) // RA2: 0x5606D0, as Damage_Low_Bridge_Piece_EW for the second low bridge kind
 {
 	if (!Is_Low_Bridge2(cell)) return;
-	CellClass *center = &Map[cell];
-	CellClass *side1 = &Map[cell - Cell(0, 1)];
-	CellClass *side2 = &Map[cell + Cell(0, 1)];
+	CellClass * center = &Map[cell];
+	CellClass * side1 = &Map[cell - Cell(0, 1)];
+	CellClass * side2 = &Map[cell + Cell(0, 1)];
 	Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 	int lookup[16] = { -1, 0xd2, 0xd5, -1, 0xd1, 0xd3, 0xd5, -1, 0xd4, 0xd4, 0xe7, -1, -1, -1, -1, -1 };
 	int mask = Get_Low_Bridge2_EW_Neighbor_Mask(cell);
@@ -9896,9 +9896,9 @@ void MapClass::Damage_Low_Bridge2_Piece_EW(Cell const & cell) // RA2: 0x5606D0, 
 void MapClass::Damage_Low_Bridge2_Piece_NS(Cell const & cell) // RA2: 0x560C10, as Damage_Low_Bridge_Piece_NS for the second low bridge kind
 {
 	if (!Is_Low_Bridge2(cell)) return;
-	CellClass *center = &Map[cell];
-	CellClass *side1 = &Map[cell - Cell(1, 0)];
-	CellClass *side2 = &Map[cell + Cell(1, 0)];
+	CellClass * center = &Map[cell];
+	CellClass * side1 = &Map[cell - Cell(1, 0)];
+	CellClass * side2 = &Map[cell + Cell(1, 0)];
 	Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 	int lookup[16] = { -1, 0xdb, 0xde, -1, 0xda, 0xdc, 0xde, -1, 0xdd, 0xdd, 0xe8, -1, -1, -1, -1, -1 };
 	int mask = Get_Low_Bridge2_NS_Neighbor_Mask(cell);
@@ -10012,31 +10012,31 @@ void MapClass::Repair_Low_Bridge_EW(Cell const & cell) // RA2: 0x5615A0, RA2's f
 	++cursor.X;
 	Rect recalc_rect(0, 0, 0, 0);
 	do {
-		CellClass *center = &Map[cursor];
-		CellClass *side1 = &Map[cursor - Cell(0, 1)];
-		CellClass *side2 = &Map[cursor + Cell(0, 1)];
+		CellClass * center = &Map[cursor];
+		CellClass * side1 = &Map[cursor - Cell(0, 1)];
+		CellClass * side2 = &Map[cursor + Cell(0, 1)];
 		Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 		int old_overlay = center->Overlay;
 		int new_overlay = old_overlay;
 		switch (old_overlay) {
-		case 0x5c: case 0x5d:
-			new_overlay = 0x5c;
-			break;
-		case 0x5e: case 0x5f:
-			new_overlay = 0x5e;
-			break;
-		case 0x4e:
-		case 0x4f:
-		case 0x50:
-		case 0x51:
-		case 0x52:
-		case 0x64:
-			new_overlay = Pick_Random_UInt(0, 3) + 0x4a;
-			recalc_rect = Union(recalc_rect, Rect(cursor.X, cursor.Y - 1, 1, 3));
-			changed = true;
-			break;
-		default:
-			break;
+			case 0x5c: case 0x5d:
+				new_overlay = 0x5c;
+				break;
+			case 0x5e: case 0x5f:
+				new_overlay = 0x5e;
+				break;
+			case 0x4e:
+			case 0x4f:
+			case 0x50:
+			case 0x51:
+			case 0x52:
+			case 0x64:
+				new_overlay = Pick_Random_UInt(0, 3) + 0x4a;
+				recalc_rect = Union(recalc_rect, Rect(cursor.X, cursor.Y - 1, 1, 3));
+				changed = true;
+				break;
+			default:
+				break;
 		}
 		if (new_overlay != old_overlay) {
 			center->Overlay = (OverlayType)new_overlay;
@@ -10080,31 +10080,31 @@ void MapClass::Repair_Low_Bridge_NS(Cell const & cell) // RA2: 0x561A80, RA2's f
 	} while (low_bridge);
 	++cursor.Y;
 	do {
-		CellClass *center = &Map[cursor];
-		CellClass *side1 = &Map[cursor - Cell(1, 0)];
-		CellClass *side2 = &Map[cursor + Cell(1, 0)];
+		CellClass * center = &Map[cursor];
+		CellClass * side1 = &Map[cursor - Cell(1, 0)];
+		CellClass * side2 = &Map[cursor + Cell(1, 0)];
 		Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 		int old_overlay = center->Overlay;
 		int new_overlay = old_overlay;
 		switch (old_overlay) {
-		case 0x60: case 0x61:
-			new_overlay = 0x60;
-			break;
-		case 0x62: case 0x63:
-			new_overlay = 0x62;
-			break;
-		case 0x57:
-		case 0x58:
-		case 0x59:
-		case 0x5a:
-		case 0x5b:
-		case 0x65:
-			new_overlay = Pick_Random_UInt(0, 3) + 0x53;
-			recalc_rect = Union(recalc_rect, Rect(cursor.X - 1, cursor.Y, 3, 1));
-			changed = true;
-			break;
-		default:
-			break;
+			case 0x60: case 0x61:
+				new_overlay = 0x60;
+				break;
+			case 0x62: case 0x63:
+				new_overlay = 0x62;
+				break;
+			case 0x57:
+			case 0x58:
+			case 0x59:
+			case 0x5a:
+			case 0x5b:
+			case 0x65:
+				new_overlay = Pick_Random_UInt(0, 3) + 0x53;
+				recalc_rect = Union(recalc_rect, Rect(cursor.X - 1, cursor.Y, 3, 1));
+				changed = true;
+				break;
+			default:
+				break;
 		}
 		if (new_overlay != old_overlay) {
 			center->Overlay = (OverlayType)new_overlay;
@@ -10142,31 +10142,31 @@ void MapClass::Repair_Low_Bridge2_EW(Cell const & cell) // RA2: 0x561F60, as Rep
 	++cursor.X;
 	Rect recalc_rect(0, 0, 0, 0);
 	do {
-		CellClass *center = &Map[cursor];
-		CellClass *side1 = &Map[cursor - Cell(0, 1)];
-		CellClass *side2 = &Map[cursor + Cell(0, 1)];
+		CellClass * center = &Map[cursor];
+		CellClass * side1 = &Map[cursor - Cell(0, 1)];
+		CellClass * side2 = &Map[cursor + Cell(0, 1)];
 		Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 		int old_overlay = center->Overlay;
 		int new_overlay = old_overlay;
 		switch (old_overlay) {
-		case 0xdf: case 0xe0:
-			new_overlay = 0xdf;
-			break;
-		case 0xe1: case 0xe2:
-			new_overlay = 0xe1;
-			break;
-		case 0xd1:
-		case 0xd2:
-		case 0xd3:
-		case 0xd4:
-		case 0xd5:
-		case 0xe7:
-			new_overlay = Pick_Random_UInt(0, 3) + 0xcd;
-			recalc_rect = Union(recalc_rect, Rect(cursor.X, cursor.Y - 1, 1, 3));
-			changed = true;
-			break;
-		default:
-			break;
+			case 0xdf: case 0xe0:
+				new_overlay = 0xdf;
+				break;
+			case 0xe1: case 0xe2:
+				new_overlay = 0xe1;
+				break;
+			case 0xd1:
+			case 0xd2:
+			case 0xd3:
+			case 0xd4:
+			case 0xd5:
+			case 0xe7:
+				new_overlay = Pick_Random_UInt(0, 3) + 0xcd;
+				recalc_rect = Union(recalc_rect, Rect(cursor.X, cursor.Y - 1, 1, 3));
+				changed = true;
+				break;
+			default:
+				break;
 		}
 		if (new_overlay != old_overlay) {
 			center->Overlay = (OverlayType)new_overlay;
@@ -10204,31 +10204,31 @@ void MapClass::Repair_Low_Bridge2_NS(Cell const & cell) // RA2: 0x562450, as Rep
 	} while (low_bridge);
 	++cursor.Y;
 	do {
-		CellClass *center = &Map[cursor];
-		CellClass *side1 = &Map[cursor - Cell(1, 0)];
-		CellClass *side2 = &Map[cursor + Cell(1, 0)];
+		CellClass * center = &Map[cursor];
+		CellClass * side1 = &Map[cursor - Cell(1, 0)];
+		CellClass * side2 = &Map[cursor + Cell(1, 0)];
 		Rect draw_rect = Union(center->Overlay_Render_Rect(), center->Overlay_Shadow_Render_Rect());
 		int old_overlay = center->Overlay;
 		int new_overlay = old_overlay;
 		switch (old_overlay) {
-		case 0xe3: case 0xe4:
-			new_overlay = 0xe3;
-			break;
-		case 0xe5: case 0xe6:
-			new_overlay = 0xe5;
-			break;
-		case 0xda:
-		case 0xdb:
-		case 0xdc:
-		case 0xdd:
-		case 0xde:
-		case 0xe8:
-			new_overlay = Pick_Random_UInt(0, 3) + 0xd6;
-			recalc_rect = Union(recalc_rect, Rect(cursor.X - 1, cursor.Y, 3, 1));
-			changed = true;
-			break;
-		default:
-			break;
+			case 0xe3: case 0xe4:
+				new_overlay = 0xe3;
+				break;
+			case 0xe5: case 0xe6:
+				new_overlay = 0xe5;
+				break;
+			case 0xda:
+			case 0xdb:
+			case 0xdc:
+			case 0xdd:
+			case 0xde:
+			case 0xe8:
+				new_overlay = Pick_Random_UInt(0, 3) + 0xd6;
+				recalc_rect = Union(recalc_rect, Rect(cursor.X - 1, cursor.Y, 3, 1));
+				changed = true;
+				break;
+			default:
+				break;
 		}
 		if (new_overlay != old_overlay) {
 			center->Overlay = (OverlayType)new_overlay;
@@ -11240,7 +11240,7 @@ int MapClass::Largest_Water_Zone(int & zone) // RA2: 0x5658C0, RA2's form
 	DynamicVectorClass<int> counts;
 	Map.LocalIterX = Map.LocalRect.Y + Map.LocalRect.X + 1;
 	Map.LocalIterY = Map.PlayRect.Width - Map.LocalRect.X + Map.LocalRect.Y;
-	for (CellClass *cellptr = Map.Local_Iterate(); cellptr != 0; cellptr = Map.Local_Iterate()) {
+	for (CellClass * cellptr = Map.Local_Iterate(); cellptr != 0; cellptr = Map.Local_Iterate()) {
 		if (cellptr->Passability == PASSABLE_WATER) {
 			int z = Get_Cell_Zone(cellptr->CellID, (MZoneType)MZONE_WATER, false);
 			if (z >= 0) {
@@ -12177,7 +12177,7 @@ bool MapClass::Is_Under_Fog(Coord const & coord) // RA2: 0x568280, is the coordi
 	if ((level & 1) != 0) {
 		int offset = level / 2 + 1;
 		Cell cell = Cell(coord.X / 256, coord.Y / 256);
-		CellClass *cellptr = &Map[Cell(cell.X - offset, cell.Y - offset)];
+		CellClass * cellptr = &Map[Cell(cell.X - offset, cell.Y - offset)];
 		if ((int)cellptr->AlliedGapsCoveringThisCell <= 0) {
 			return(false);
 		}
@@ -12187,7 +12187,7 @@ bool MapClass::Is_Under_Fog(Coord const & coord) // RA2: 0x568280, is the coordi
 	} else {
 		int offset = level / 2;
 		Cell cell = Cell(coord.X / 256, coord.Y / 256);
-		CellClass *cellptr = &Map[Cell(cell.X - offset, cell.Y - offset)];
+		CellClass * cellptr = &Map[Cell(cell.X - offset, cell.Y - offset)];
 		if ((int)cellptr->AlliedGapsCoveringThisCell > 0) {
 			return(true);
 		}
@@ -12305,7 +12305,7 @@ bool MapClass::Is_Area_Available(Rect const & rect, int house) // RA2: 0x5686B0,
 	int bit = 1 << house;
 	for (int x = rect.X; x < rect.X + rect.Width; x++) {
 		for (int y = rect.Y; y < rect.Y + rect.Height; y++) {
-			CellClass &cell = Map[Cell(x, y)];
+			CellClass & cell = Map[Cell(x, y)];
 			if (cell.Cell_Terrain() != 0) {
 				return(false);
 			}
@@ -13076,7 +13076,7 @@ int MapClass::Get_Max_Level() // RA2: 0x56A8A0, RA2's form
 	if (MaxLevel >= 13) {
 		int count = Array.Length();
 		for (int index = 0; index < count; index++) {
-			CellClass *cell = Array[index];
+			CellClass * cell = Array[index];
 			if (cell != 0) {
 				Lower_Max_Level(cell->Height);
 			}

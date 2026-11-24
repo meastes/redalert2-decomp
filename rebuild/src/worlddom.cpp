@@ -147,8 +147,8 @@ void WorldDominationTour::FactionSelectDialogControl::Update_Hover(HWND window, 
 	int x = point.X;
 	do {
 		if ((x >= 16 && x < 364 && point.Y >= 20 && point.Y < 136) ||
-		(x >= 130 && x < 300 && point.Y >= 100 && point.Y < 216) ||
-		(x >= 175 && x < 245 && point.Y >= 216 && point.Y < 262)) {
+			(x >= 130 && x < 300 && point.Y >= 100 && point.Y < 216) ||
+			(x >= 175 && x < 245 && point.Y >= 216 && point.Y < 262)) {
 			side = 2;
 			Current = Image2;
 			break;
@@ -297,7 +297,7 @@ int __fastcall Theater_Choice_Menu(int faction) // RA2: 0x00768DD0
 	char buffer[128]; // RA2: the menu name is "TheaterChoice<Faction_Name>Menu" in WDTChoice.ini
 
 	sprintf(buffer, "TheaterChoice%sMenu", Faction_Name(faction));
-	GraphicMenu *gmenu = Do_Graphic_Menu("WDTChoice.ini", buffer);
+	GraphicMenu * gmenu = Do_Graphic_Menu("WDTChoice.ini", buffer);
 	if (gmenu == NULL) {
 		return(0);
 	}

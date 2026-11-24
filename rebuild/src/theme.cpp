@@ -203,7 +203,7 @@ void ThemeClass::Scan(void)
 {
 	if (ScoresPresent && AudioDeviceAvailable() && !Debug_Quiet) { // RA2: RA2's form
 		for (int theme = 0; theme < Themes.Count(); theme++) {
-			char name[_MAX_FNAME+_MAX_EXT];
+			char name[_MAX_FNAME + _MAX_EXT];
 			_makepath(name, NULL, NULL, Themes[theme]->Sound, ".WAV"); // RA2: the score's sound file, .WAV
 			CCFileClass file(name); // RA2: Scan at 0x6E7AF0 keeps the file open to read its length
 			Themes[theme]->Available = file.Is_Available();
