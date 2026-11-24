@@ -458,7 +458,7 @@ static void Translate_Copy(wchar_t * outbuf, char * inbuf)
 	int slash = FALSE;
 
 	if (JabberOption) {
-		char * firstLetter = NULL, * lastLetter;
+		char *firstLetter = NULL, *lastLetter;
 		char * b = ReversedText;
 		char ch;
 
