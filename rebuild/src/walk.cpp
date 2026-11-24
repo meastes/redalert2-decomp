@@ -572,15 +572,15 @@ bool WalkLocomotionClass::Mark_Head_To(Coord const & coord)
 	if (coord != COORD_NONE) {
 		if (LinkedTo->Get_Mission() == MISSION_CAPTURE || LinkedTo->Get_Mission() == MISSION_EATEN || LinkedTo->Get_Mission() == MISSION_ENTER || LinkedTo->Get_Mission() == MISSION_GUARD_AREA || LinkedTo->Get_Mission() == MISSION_PATROL) { // RA2: also MISSION_EATEN, and the mission is read through the virtual each time
 			ObjectClass * unit = (ObjectClass *)LinkedTo->NavCom; // RA2: virtual Fetch_RTTI instead of dynamic_cast
-			if (unit != NULL && unit->Fetch_RTTI() == RTTI_UNIT && unit->Get_Cell() == coord.As_Cell()) { // RA2: as above
+			if (unit != NULL && unit->Fetch_RTTI() == RTTI_UNIT && unit->Get_Cell() == coord.As_Cell()) {
 				any_spot = true;
 			}
-			ObjectClass * aircraft = (ObjectClass *)LinkedTo->NavCom; // RA2: as above
-			if (aircraft != NULL && aircraft->Fetch_RTTI() == RTTI_AIRCRAFT && aircraft->Get_Cell() == coord.As_Cell()) { // RA2: as above
+			ObjectClass * aircraft = (ObjectClass *)LinkedTo->NavCom;
+			if (aircraft != NULL && aircraft->Fetch_RTTI() == RTTI_AIRCRAFT && aircraft->Get_Cell() == coord.As_Cell()) {
 				any_spot = true;
 			}
-			ObjectClass * building = (ObjectClass *)LinkedTo->NavCom; // RA2: as above
-			if (building != NULL && building->Fetch_RTTI() == RTTI_BUILDING && Map[coord].Cell_Building() == building) { // RA2: as above
+			ObjectClass * building = (ObjectClass *)LinkedTo->NavCom;
+			if (building != NULL && building->Fetch_RTTI() == RTTI_BUILDING && Map[coord].Cell_Building() == building) {
 				any_spot = true;
 			}
 		}
