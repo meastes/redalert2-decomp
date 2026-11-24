@@ -5013,3 +5013,21 @@ and on a function's own line; var.py runs a file of one-statement variants and p
 - A plain function later in the file is expanded at an earlier site (lane F41) even when the twin avoids it with a
   second declaration of the same function under another name: that device does not carry over, and the twin's
   inline copy beside it expands at the first site instead of the last.
+- cell Place_Veins 0x47AD00 (2,191 B, exact) and partsys Smoke_AI 0x60BB70 (1,240 B, exact). A twin text that is
+  "16 frame bytes short" in the tree is read by its call list first (lab.py prints `CALLS` with each compile: the
+  image's direct calls against ours, in order). Place_Veins called Get_Vein_Frame in the image and expanded it in the
+  tree: the tree's Get_Vein_Frame, exact in its own row with nested ifs, is lighter than the twin's two-continue text
+  and falls under the plain-function limit. A callee's row being exact says nothing about its weight at other sites;
+  when the image calls a unit function the draft expands, take the twin's text of the callee before any spend probe.
+  The two file inlines that had kept that callee out of line for Redraw_Veins went with it. Smoke_AI was the first
+  compile of a twin matched the same evening, file helper and mid-file include as the twin has them.
+- gs.py opens every draft guard alone and prints its call list against the image. Of 27 comparable drafts ten have the
+  image's calls and four differ by one header inline with lane history; no other draft has a plain unit function
+  expanded where the image calls it.
+- reinf Do_Reinforcements 0x639970: one call differs (Coord's cell constructor expanded). Any one inline site after
+  the paradrop makes it exact, sites ahead of it do not, two spends ahead do. The tail holds only the announcement
+  test; the twin's Get_House there is an out-of-line member in Yuri's Revenge and the archive's Speak has no code in
+  the image, so no evidenced site: held.
+- tactical Draw_Radial_Indicators 0x6AC420: a twin matched with a branch RA2 lacks can lose a zero register with it.
+  The twin's text less its super weapon branch gives the image's frame and calls and no zero register (the image
+  holds zero in ebx through the first half and spills a coordinate for it); 21 one-statement variants left it.
