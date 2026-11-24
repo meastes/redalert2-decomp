@@ -329,9 +329,9 @@ def main():
     parked = {r['entry'].lower() for r in rows}
     for name, table in (('variation_candidates.csv', variation), ('main_forms.csv', forms)):
         stale = sorted('%s %s' % (e, f['function'][:50]) for e, f in table.items()
-                       if e.lower() not in parked and int(f['bytes'] or 0) > 0)
+                       if e.lower() not in parked and (f['bytes'] or '0').strip().isdigit() and int(f['bytes']) > 0)
         if stale:
-            print('%s: %d rows not parked (landed? close them): %s' % (name, len(stale), '; '.join(stale)))
+            print('%s: %d rows with no menu row (landed rows are stale and should go; flagged exact rows and unplaced drafts stay): %s' % (name, len(stale), '; '.join(stale)))
     refused = [f for f in forms.values() if f['group'] != 'E']
     tot = collections.OrderedDict((f, [0, 0]) for f in 'abcde')
     for r in rows:
