@@ -3862,7 +3862,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			return(S_OK);
 		}
 		STDMETHOD(OnUserIP)(HRESULT, User *) { return(S_OK); }
-#ifdef RA2_NON_MATCHING // not exact: 2701 bytes differ (main-derived tree; getValue and HRESULT switch; keyHash still expands where the original calls it)
+#ifdef RA2_NON_MATCHING // not exact: 2765 bytes differ by position, one call and 61 instruction lines (main-derived tree, the find results as the image's if / else if chain; the image calls keyHash 0x00767CD0 under the first lookup's expanded getPointer and ours expands it; ra2-decomp's matched twin, Yuri's Revenge 0x007A9970, expands it too, so its text does not settle the level; in scratch the row is the image's code when the lookup sits in an inline function with one more inline site after it, lane F58)
 		STDMETHOD(OnFind)(HRESULT r, Channel * chan)
 		{
 			unsigned int status = 0;
@@ -3910,22 +3910,17 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 					SMessagePrintf(ColorSystem, StringTable::LoadString("TXT_FINDOK", NULL, "D:\\Ra2\\wonline.cpp", 7086), name);
 				} else {
 					if (g_BuddyFindName.length() > 0) g_BuddyChannels.remove(g_BuddyFindName);
-					switch (r) {
-						case CHAT_S_FIND_NOCHAN:
+					if (r == CHAT_S_FIND_NOCHAN) {
 						status = 3;
 						SMessagePrintf(ColorSystem, StringTable::LoadString("TXT_FINDNONE", NULL, "D:\\Ra2\\wonline.cpp", 7095));
-							break;
-						case CHAT_S_FIND_NOTHERE:
+					} else if (r == CHAT_S_FIND_NOTHERE) {
 						status = 2;
 						SMessagePrintf(ColorSystem, StringTable::LoadString("TXT_FINDGONE", NULL, "D:\\Ra2\\wonline.cpp", 7099));
-							break;
-						case CHAT_S_FIND_OFF:
+					} else if (r == CHAT_S_FIND_OFF) {
 						status = 1;
 						SMessagePrintf(ColorSystem, StringTable::LoadString("TXT_FINDDISABLED", NULL, "D:\\Ra2\\wonline.cpp", 7103));
-							break;
-						default:
+					} else {
 						SMessagePrintf(ColorSystem, StringTable::LoadString("TXT_FINDFAILED", NULL, "D:\\Ra2\\wonline.cpp", 7106));
-							break;
 					}
 				}
 				if (g_BuddyFindName.length() > 0) {
