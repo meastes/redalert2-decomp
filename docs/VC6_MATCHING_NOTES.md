@@ -5169,3 +5169,7 @@ by a substring, image-bound rows, call list and instruction diff per variant), b
   statement; the sixteen subsets of its four pieces show which piece each row answers to (Spark to the ally check
   alone, BounceClass::AI against the early return), and operator[] spellings of the same reads do nothing, so the
   piece is not a site count. Dead code at every caller is a variation row whoever wrote it.
+- cell Draw_Shroud_Or_Fog_Shape 0x474260: an ebp frame in an /O2 unit with no alloca or setjmp is the mark of an
+  `__asm` block, and the block is the stretch whose registers are loaded from named frame slots and whose loops close
+  with `dec / jg`. Check the frame before drafting loops: with no archive `__asm` at that point the row has no C++
+  form under the rules (ra2-decomp keeps such functions as MASM in src/ra2asm).
