@@ -207,7 +207,7 @@ void Mono_Window_Create(void)
 #include "vox.h"
 #include "vector.h"
 
-extern DynamicVectorClass<VoxClass *> Voxs;
+// Voxs (vox.cpp, 0x00AD0930) has no header declaration yet: the draft compiles once vox.h declares it (a line there moves queue Print_CRCs)
 void Audio_Stop_All(void);
 
 static AudioStreamer * MonoStreams[5]; // RA2: 0x00A70DEC, the test streams the [ key starts
