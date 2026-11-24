@@ -21,7 +21,6 @@ extern "C" {
 
 	extern char CPUType;
 	extern char VendorID;
-	extern char CPUModel;		// RA2: 0x008015A4, the CPUID model number (detproc.asm)
 }
 
 /*

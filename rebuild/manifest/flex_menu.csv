@@ -26,7 +26,6 @@ ownrdraw,005e0760,Is_Tested_Control,1594,inline_call,1444,a,variation_candidates
 ownrdraw,005e4780,OwnerDraw::Enable_Animated_Control,2468,inline_call,,a,variation_candidates.csv: none admissible: main and ra2-decomp both reach the out-of-line Is_Listed_Kind call through a declared-only second name for the predicate (main's Is_Listed_Kind,,yes,,,,B,structure,no,2468
 ownrdraw,005ee460,Control_Proc,7252,no_row,4898,a,"variation_candidates.csv: codex1 r2692 (refs/c1pk/r2692, 80ab511e9b): three coined record blocks ({ unsigned int control_key = (unsigned int)window; WinData *record = NULL; Control_Table",,yes,,,,,,,
 ownrdraw,005fee70,Dialog_On_WM_PAINT,1281,inline_call,536,a,variation_candidates.csv: main's coined callee declarations / helpers,,yes,,,,B,structure,not tested,1281
-planmgr,00617340,Planning_Left_Press,818,register_order,17,a,"variation_candidates.csv: file-local Find_Node_At written as a plain for loop (for (int i = 0; i < count; i++) { node = nodes[i]; if (node->Hit_Test(point.X, point.Y)) return node; }) in",,yes,,,,,,,
 saveload,006558b0,Put_All,4055,exact_when_open,,a,"variation_candidates.csv: main's empty-inline DebugString lines (6 to 20 of the archive's `Saving ...` / FAILED lines, a budget form)",b,yes,guard-open exact (not probed),unknown until probed,,,,,
 score,00663fe0,ScoreClass::Presentation,7782,register_order,279,a,variation_candidates.csv: Score_Object_Not_Present written bool done = ScoreObjs.ID(obj) == -1 ? true : false; return(done); (TibSun: if (ScoreObjs.ID(obj) == -1) return(true); return(fa,,yes,,,,C,strictness,yes,7782
 sidebar,0067dc90,SidebarClass::AI,1315,inline_body,480,a,"variation_candidates.csv: lane F33's coined form (no reference has it): the file inline Bottom_Extra() written with an if and two returns in place of its conditional expression, and Stri",,yes,,,,E,,not tested,1315
@@ -103,7 +102,6 @@ ownrdraw,00602340,?keyHash@?$Dictionary@UMessageKey@OwnerDraw@@_N@@AAEIABUMessag
 ownrdraw,00602510,??_G?$DNode@IUWinData@OwnerDraw@@@@QAEPAXI@Z,138,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
 ownrdraw,00602890,?shrink@?$Dictionary@UMessageKey@OwnerDraw@@_N@@AAEXXZ,168,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
 ownrdraw,00602940,?growVector@?$ArrayList@PAUHWND__@@@@AAEDXZ,143,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
-planmgr,0061a8e0,?Is_Point_Within@?$TRect@H@@QBE_NABV?$TPoint2D@H@@@Z,58,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
 score,006684f0,?Add@?$DynamicVectorClass@PAVScoreAnimClass@@@@QAE_NABQAVScoreAnimClass@@@Z,80,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
 sidebar,00682520,StageClass::StageClass,29,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
 startup,00691450,?CreateInstance@?$_com_ptr_t@V?$_com_IIID@UIUnknown@@$1?_GUID_00000000_0000_0000_c000_000000000046@@3U__s_GUID@@A@@@@QAEJABU_GUID@@PAUIUnknown@@K@Z,136,exact_when_open,,b,exact with every guard of the unit open,,yes,guard-open exact (not probed),unknown until probed,,,,,
@@ -145,7 +143,6 @@ combuf,,CommBufferClass::Mono_Debug_Print2,0,unplaced,,e,no row of the original 
 drive,,DriveLocomotionClass::Draw_Matrix,0,unplaced,708,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 fly,004be720,FlyLocomotionClass::Nearing_Target,1633,inline_call,562,e,stays a flagged draft,,yes,,,,A,structure,no,1633
 fly,004bfb30,UnknownFacingDir::Magnitude_At_Least_004bfb30,36,no_draft,,e,no draft yet,,no,,,,,,,
-getcpu,004d2a60,Get_CPU_Type,276,not_emitted,,e,stays a flagged draft,,yes,,,,,,,
 infantry,,InfantryClass::Is_Immobilized,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 isotype,0052c230,IsometricTileTypeClass::Draw_Tile,6967,no_row,6016,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 keyboard,,WWKeyboardClass::Noop,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
@@ -252,14 +249,14 @@ wonline,00767550,?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@
 wonline,00767bb0,WolNameTable::Get_Pointer_00767bb0,107,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767cd0,WolNameTable::Key_Hash_00767cd0,29,no_draft,,e,no draft yet,,no,,,,,,,
 xsurface,,XSurface::Plot_Line,0,unplaced,9,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
-(total),,flex a: 44 functions,147657,,,a,,,,,,,,,,
-(total),,flex b: 79 functions,6368,,,b,,,,,,,,,,
+(total),,flex a: 43 functions,146839,,,a,,,,,,,,,,
+(total),,flex b: 78 functions,6310,,,b,,,,,,,,,,
 (total),,flex c: 1 functions,1913,,,c,,,,,,,,,,
 (total),,flex d: 3 functions,219,,,d,,,,,,,,,,
-(total),,flex e: 120 functions,62615,,,e,,,,,,,,,,
+(total),,flex e: 119 functions,62339,,,e,,,,,,,,,,
 (total),,no draft yet: 19 functions,1507,,,e,,,no,,,,,,,
-(gap),,80 functions,10944,,,,,,,guard-open exact (not probed),unknown until probed,,,,,
+(gap),,79 functions,10880,,,,,,,guard-open exact (not probed),unknown until probed,,,,,
 (gap),,1 functions,1920,,,,,,,exact form parked count-sensitive,a count-holding declaration,,,,,
-(gap),,81 functions,12864,,,,,,,total: function-level minus whole-unit,,,,,,
+(gap),,80 functions,12800,,,,,,,total: function-level minus whole-unit,,,,,,
 (gap),,0 functions,0,,,,,,,exact but unbound / data not bound,an unverified reference,,,,,
 (not counted),,3 functions,219,unbound,,,,,,differ only at unbound references: counted at neither level,an unverified reference,,,,,
