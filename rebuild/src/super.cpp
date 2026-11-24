@@ -673,14 +673,14 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 			}
 			while (object != 0) { // RA2: as above
 				if (object->Is_Foot() && !object->In_Air()) { // RA2: as above
-					FootClass *foot = (FootClass *)object; // RA2: as above
+					FootClass * foot = (FootClass *)object; // RA2: as above
 					if (foot->Techno_Type_Class()->Organic && !foot->Techno_Type_Class()->Teleporter && !foot->In_Air()) { // RA2: as above
 						int damage = foot->Techno_Type_Class()->MaxStrength; // RA2: as above
 						foot->Take_Damage(damage, 0, Rule->C4Warhead, 0, true, 0); // RA2: as above
 					} else if (!foot->Unknown_Virtual_32C() && !foot->IsImmobilized && !foot->IsBeingWarpedOut() && !foot->IsWarpingIn()) { // RA2: as above
 						IPiggybackPtr piggyback(foot->Locomotion); // RA2: as above
 						ILocomotionPtr teleport(CLSID_TeleportLocomotion); // RA2: as above
-						UnitClass *unit = As_Unit(foot); // RA2: as above
+						UnitClass * unit = As_Unit(foot); // RA2: as above
 						Coord coord = Map[offset + cell].Center_Coord(); // RA2: as above
 						if (Map[coord].IsUnderBridge) { // RA2: as above
 							coord.Z += BRIDGE_LEPTON_HEIGHT; // RA2: as above
@@ -745,7 +745,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 			Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell); // RA2: as above
 			for (int index = 0; index < 9; index++) { // RA2: as above
 				Cell const & offset = CellAndNeighbors[index]; // RA2: as above
-				for (ObjectClass *object = Map[cell + offset].Cell_Occupier(); object != 0; object = object->Next) { // RA2: as above
+				for (ObjectClass * object = Map[cell + offset].Cell_Occupier(); object != 0; object = object->Next) { // RA2: as above
 					object->IronCurtain(Rule->IronCurtainDuration); // RA2: as above
 				}
 			}
@@ -855,9 +855,9 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 				House->Production_Status_Changed();
 			} else {
 				for (int index = 0; index < BuildingTypes.Count(); index++) {
-					BuildingTypeClass *btype = BuildingTypes[index]; // RA2: as above
+					BuildingTypeClass * btype = BuildingTypes[index]; // RA2: as above
 					if (btype->IsNukeSilo && (btype->SuperWeapon == Class->HeapID || btype->SuperWeapon2 == Class->HeapID)) {
-						BuildingClass *site = House->Find_Building((StructType)index, ZONE_NONE); // RA2: as above
+						BuildingClass * site = House->Find_Building((StructType)index, ZONE_NONE); // RA2: as above
 						if (site != 0) { // RA2: as above
 							Cell spot = cell; // RA2: as above
 							Coord coord = spot.As_Coord(); // RA2: as above
