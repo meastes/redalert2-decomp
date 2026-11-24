@@ -227,7 +227,6 @@ tactical,006ac7a0,_$E298,1,no_draft,,e,no draft yet,,no,,,,,,,
 techno,,TechnoClass::Find_Docking_Bay,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 techno,,TechnoClass::Weed_Load,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 techno,006ca890,TechnoClass::Fire_At,6019,inline_call,3479,e,stays a flagged draft,,yes,,,,A,structure,yes,6019
-techno,006d24e0,TechnoClass::Techno_Render_Voxel_Object,814,inline_body,611,e,stays a flagged draft,,yes,,,,A,structure,no,814
 techtype,,TechnoTypeClass::In_Range,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 techtype,,TechnoTypeClass::Set_Weapon,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 unit,,UnitClass::EMPulse_Blast,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
@@ -250,7 +249,7 @@ wonline,00767cd0,WolNameTable::Key_Hash_00767cd0,29,no_draft,,e,no draft yet,,no
 (total),,flex b: 78 functions,6310,,,b,,,,,,,,,,
 (total),,flex c: 1 functions,1913,,,c,,,,,,,,,,
 (total),,flex d: 3 functions,219,,,d,,,,,,,,,,
-(total),,flex e: 106 functions,77957,,,e,,,,,,,,,,
+(total),,flex e: 105 functions,77143,,,e,,,,,,,,,,
 (total),,no draft yet: 19 functions,1507,,,e,,,no,,,,,,,
 (gap),,79 functions,10880,,,,,,,guard-open exact (not probed),unknown until probed,,,,,
 (gap),,1 functions,1920,,,,,,,exact form parked count-sensitive,a count-holding declaration,,,,,
