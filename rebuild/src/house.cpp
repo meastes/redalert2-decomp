@@ -8341,7 +8341,6 @@ void HouseClass::Calculate_Defense_Values(BuildingClass const * building, int va
 /// <param name="cells">The threat cells to defend against, or NULL to simply defend the
 /// base.</param>
 /// <returns>bool; Was a defense settled upon the node?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 5 of 3264 bytes differ (mischa85 text, Sample() as ra2-decomp and main call it; operand order only, moves with the declaration count)
 bool HouseClass::AI_Build_Defense(int nodeindex, DynamicVectorClass<Cell> * cells) // RA2: RA2's form
 {
 	int i; // RA2: as above
@@ -8444,8 +8443,8 @@ bool HouseClass::AI_Build_Defense(int nodeindex, DynamicVectorClass<Cell> * cell
 	 * prerequisite basis for the defense candidates.
 	 */
 	DynamicVectorClass<BuildingTypeClass const *> owned; // RA2: as above
-	count = Buildings.Count(); // RA2: as above
-	for (i = 0; i < count; i++) { // RA2: as above
+	int building_count = Buildings.Count(); // RA2: read again into a second named local (flagged variation, kind compiler-local)
+	for (i = 0; i < building_count; i++) { // RA2: as above
 		BuildingClass * building = Buildings[i]; // RA2: as above
 		BuildingTypeClass * type = building->Class; // RA2: no owner test and no wall tower added for GDI
 		if (!type->IsBaseDefense && type != Rule->WallTower) { // RA2: as above
@@ -8605,7 +8604,6 @@ bool HouseClass::AI_Build_Defense(int nodeindex, DynamicVectorClass<Cell> * cell
 
 	return(success); // RA2: as above
 }
-#endif
 
 
 
