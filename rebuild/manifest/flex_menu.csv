@@ -18,8 +18,7 @@ house,004f1190,HouseClass::AI_Build_Defense,3264,register_order,5,a,"variation_c
 init,00519500,Allocate_Surfaces,1118,inline_body,1015,a,variation_candidates.csv: main's inline Memory_Flag(bool) helper,,yes,,,,A,structure,no,1118
 ldprgmgr,00535bf0,LoadProgressManager::Draw,3978,no_row,1906,a,"variation_candidates.csv: codex1 r2698 (refs/c1pk/r2698, 75f8a9f509): the briefing and loading origins bound as `Point2D const & brief_origin = Copy_Point(&area);` / `loading_origin` (a ",,yes,,,,,,,
 map,005484e0,MapClass::Set_Map_Dimensions,5322,no_row,3658,a,variation_candidates.csv: a Cell operator+= forwarder in coord.h in the TPoint3D idiom (TPoint2D<short> const & operator += (TPoint2D<short> const & rvalue) {BASECLASS::operator += (rval,,yes,,,,,,,
-map,00564b60,MapClass::Register_Zone_Connection_Entries,1025,inline_call,87,a,variation_candidates.csv: main's record helper Set_Zone_Record with a SubzoneConnectionStruct temporary and count locals,,yes,,,,A,structure,no,1025
-map,00566340,MapClass::Update_Cell_Subzones,2281,no_row,main best 64.37%,a,"variation_candidates.csv: main's coined inline Cell_Passability (src/recovered/map.cpp:10324, no image function) plus a pointer-local split of the exact Get_Cell_Zone_ID outside the guar",,yes,,,,,,,
+map,00564b60,MapClass::Register_Zone_Connection_Entries,1025,inline_call,74,a,variation_candidates.csv: main's record helper Set_Zone_Record with a SubzoneConnectionStruct temporary and count locals,,yes,,,,A,structure,no,1025
 mech,005919a0,MechLocomotionClass::Movement_AI,5575,no_row,951,a,"variation_candidates.csv: worker form (held, lane O34 2026-11-22): pass-through aliases RulesClass const & rules = *Rule; and FootClass * unit = LinkedTo; (twice), Cell const & enter = t",,yes,,,,,,,
 netshare,005c7ef0,Send_Map_Preview,1325,no_row,1131,a,"variation_candidates.csv: kind C (a twin helper overriding the twin's own text at its own site): ra2-decomp's Narrow_Text (include/narrow.h, 61ba2ad) at the two `no preview download poss",,yes,,,,,,,
 ownrdraw,005e0760,Is_Tested_Control,1594,inline_call,1444,a,variation_candidates.csv: none admissible: as Enable_Animated_Control 0x5E4780 (the declared-only second name for Is_Listed_Kind),,yes,,,,B,structure,no,1594
@@ -140,6 +139,7 @@ building,,BuildingClass::Get_Collateral_Damage,0,unplaced,,e,no row of the origi
 bullet,,BulletClass::AI,0,unplaced,4639,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 bullet,004642a0,??Y?$TVelocity3D@N@@QAEAAU0@ABU0@@Z,33,no_draft,,e,no draft yet,,no,,,,,,,
 cell,00474260,CellClass::Draw_Shroud_Or_Fog_Shape,675,no_row,646,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
+cell,0047ad00,CellClass::Place_Veins,2191,no_row,main best 78.39%,e,"no row of its own yet (needs an independent bound, then an exact draft); bytes = main's size if main has the row",,yes,,,,,,,
 combuf,,CommBufferClass::Mono_Debug_Print,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 combuf,,CommBufferClass::Mono_Debug_Print2,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 drive,,DriveLocomotionClass::Draw_Matrix,0,unplaced,708,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
@@ -240,6 +240,7 @@ unit,,UnitClass::Get_Max_Speed,0,unplaced,,e,no row of the original matches the 
 unit,,UnitClass::Jellyfish_AI,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 unit,,UnitClass::Reload_AI,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
 unit,,UnitClass::Weed_Load,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
+voxel,00718060,Init_Voxel_Matrices,3290,inline_body,,e,stays a flagged draft,,yes,,,,,,,
 wdtconflict,00727cc0,??_G?$rc_ptr@VConflict@WorldDominationTour@@@@UAEPAXI@Z,36,no_draft,,e,no draft yet,,no,,,,,,,
 wdtmap,0072a880,WDT_Write_Map_Ini,1652,register_order,7,e,stays a flagged draft,,yes,,,,A,structure,no,1652
 wdtnet,,WDTState::To_String,0,unplaced,,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
@@ -252,11 +253,11 @@ wonline,00767550,?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@
 wonline,00767bb0,WolNameTable::Get_Pointer_00767bb0,107,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767cd0,WolNameTable::Key_Hash_00767cd0,29,no_draft,,e,no draft yet,,no,,,,,,,
 xsurface,,XSurface::Plot_Line,0,unplaced,9,e,no row of the original matches the draft yet (unplaced; bytes unknown),,yes,,,,,,,
-(total),,flex a: 45 functions,149188,,,a,,,,,,,,,,
+(total),,flex a: 44 functions,146907,,,a,,,,,,,,,,
 (total),,flex b: 79 functions,6368,,,b,,,,,,,,,,
 (total),,flex c: 1 functions,1913,,,c,,,,,,,,,,
 (total),,flex d: 3 functions,219,,,d,,,,,,,,,,
-(total),,flex e: 119 functions,58893,,,e,,,,,,,,,,
+(total),,flex e: 121 functions,64374,,,e,,,,,,,,,,
 (total),,no draft yet: 19 functions,1507,,,e,,,no,,,,,,,
 (gap),,80 functions,10944,,,,,,,guard-open exact (not probed),unknown until probed,,,,,
 (gap),,1 functions,1920,,,,,,,exact form parked count-sensitive,a count-holding declaration,,,,,

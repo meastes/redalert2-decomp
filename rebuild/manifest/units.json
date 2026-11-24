@@ -129689,7 +129689,7 @@
     "entry": "00617340",
     "body": 818,
     "padding": 14,
-    "symbol": "?Planning_Left_Press@@YG_NVPoint2D@@@Z",
+    "symbol": "?Planning_Left_Press@@YI_NVPoint2D@@@Z",
     "main_symbol": "",
     "main_source": "",
     "bound": "image-derived"
@@ -137551,6 +137551,15 @@
     "symbol": "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVFootClass@@@Z",
     "main_symbol": "?Build_Reachable_Subzones@MapClass@@QAE_NPAVCellClass@@HABV?$DynamicVectorClass@G@@PBVObjectClass@@@Z",
     "main_source": "src/recovered/map.cpp"
+   },
+   {
+    "entry": "00566340",
+    "body": 2281,
+    "padding": 7,
+    "symbol": "?Update_Cell_Subzones@MapClass@@QAEXABVCell@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00566c30",
