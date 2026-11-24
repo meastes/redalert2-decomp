@@ -119109,6 +119109,15 @@
     "main_source": "src/recovered/mainopt.cpp"
    },
    {
+    "entry": "00542590",
+    "body": 1996,
+    "padding": 4,
+    "symbol": "?Main_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00542d60",
     "body": 1909,
     "padding": 11,
@@ -119181,12 +119190,14 @@
    "_DetailLabels": "007dfd80",
    "_DifficultyLabels": "007dfd8c",
    "_ScrollLabels": "007dfd98",
-   "_InitialResolution": "007dfdb4",
    "??_C@_0N@IJDA@?$CFd?5x?5?$CFd?5x?516?$AA@": "007dfdf4",
    "_?_current_mode@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4HA": "007dfdbc",
    "_?_initialized@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4_NA": "007dfdc4",
    "_?_modes@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4PAHA": "00a6ed14",
-   "_?_previous_mode@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4HA": "007dfdc0"
+   "_?_previous_mode@?1??Display_Options_Dialog_Body@@YIHPAUHWND__@@II@Z@4HA": "007dfdc0",
+   "_?_modes@?1??Main_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4PAHA": "00a6ed10",
+   "_?_current_mode@?1??Main_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4HA": "007dfdb4",
+   "_?_initialized@?1??Main_Options_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4_NA": "00a6ed0c"
   },
   "partial_ok": true
  },
@@ -148748,6 +148759,15 @@
     "main_source": "src/recovered/uicmnds/unknown_veterancy_rank_index.cpp"
    },
    {
+    "entry": "006f81b0",
+    "body": 741,
+    "padding": 11,
+    "symbol": "?Select_By_Type@@YIX_N@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006f84a0",
     "body": 307,
     "padding": 13,
@@ -148871,7 +148891,9 @@
    "?TypeSelectKeyTime@@3KA": "00ac1340",
    "?Jump_To_Radar_Event@@YIXXZ": "006f88f0",
    "?Recall_Radar_Event_Cell@@YI?AVCell@@XZ": "0063c6f0",
-   "?Recall_Previous_Radar_Event_Cell@@YI?AVCell@@XZ": "0063c720"
+   "?Recall_Previous_Radar_Event_Cell@@YI?AVCell@@XZ": "0063c720",
+   "?LastTypeName@@3PADA": "00ac1250",
+   "?LastTypeCost@@3HA": "00ac1348"
   },
   "partial_ok": true
  },
