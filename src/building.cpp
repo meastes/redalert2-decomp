@@ -8201,13 +8201,8 @@ void BuildingClass::Animation_AI(void)
 		IsToDisplay = true;
 	}
 
-	if (Is_Turret_Equipped() && Is_Turret_Equipped() && Anims[BANIM_TURRET] != NULL) { // RA2: the turret animation follows the facing (Set_Turret_Frame inline)
-		int index = PrimaryFacing.Current().As_Dir32(); // RA2: Set_Turret_Frame inline
-		AnimClass * anim = Anims[BANIM_TURRET];
-		if (anim != NULL) {
-			anim->Set_Stage(BASECLASS::BodyShape[index]);
-			anim->Set_Step(0);
-		}
+	if (Is_Turret_Equipped()) {
+		Set_Turret_Frame();
 	}
 
 	/*
