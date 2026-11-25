@@ -66,7 +66,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431072,
       "source_quality_family": "rebuild"
@@ -93,7 +93,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431104,
       "source_quality_family": "rebuild"
@@ -129,7 +129,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431136,
       "source_quality_family": "rebuild"
@@ -156,7 +156,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431232,
       "source_quality_family": "rebuild"
@@ -183,7 +183,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431280,
       "source_quality_family": "rebuild"
@@ -210,7 +210,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431296,
       "source_quality_family": "rebuild"
@@ -237,7 +237,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431312,
       "source_quality_family": "rebuild"
@@ -251,7 +251,7 @@
       "full_extent_bytes": 368,
       "full_extent_sha256": "8e3016634ba739e37cff3fd024e642c01cd89501b783141c24b5dd241c2fe011",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
-      "boundary_confidence": "Image-derived bound (rebuild/manifest/image_bounds.csv, image_bounds.py; start end of bound exact row 00622250, end bound row)",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start end of bound exact row 00622250, end bound row)",
       "padding_provenance": null,
       "bound": "image-derived",
       "symbol": "?Make_Closest@Quaternion@@QAEAAV1@ABV1@@Z",
@@ -307,7 +307,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431376,
       "source_quality_family": "rebuild",
@@ -344,7 +344,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6431744,
       "source_quality_family": "rebuild"
@@ -380,7 +380,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6432112,
       "source_quality_family": "rebuild"
@@ -407,7 +407,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6432240,
       "source_quality_family": "rebuild"
@@ -434,7 +434,7 @@
       ],
       "relocations": [],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6432320,
       "source_quality_family": "rebuild"
@@ -622,7 +622,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6432400,
       "source_quality_family": "rebuild"
@@ -690,7 +690,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6433200,
       "source_quality_family": "rebuild"
@@ -838,7 +838,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6433472,
       "source_quality_family": "rebuild"
@@ -946,7 +946,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6433888,
       "source_quality_family": "rebuild"
@@ -998,7 +998,7 @@
         }
       ],
       "source_sha256": "2891588b66f42dd2b2947c8a1356d1f71392c4f2dcceef85259fae414e591e6a",
-      "source": "rebuild/src/quat.cpp",
+      "source": "src/quat.cpp",
       "population": "rebuild-quat",
       "source_order": 6434480,
       "source_quality_family": "rebuild"

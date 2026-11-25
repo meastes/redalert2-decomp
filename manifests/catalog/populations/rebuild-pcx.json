@@ -125,7 +125,7 @@
         }
       ],
       "source_sha256": "d4ffad1abcb8ec02d3924f7c0451d1b5283ac01604097c751cc57bf1ae44c94f",
-      "source": "rebuild/src/pcx.cpp",
+      "source": "src/pcx.cpp",
       "population": "rebuild-pcx",
       "source_order": 6344944,
       "source_quality_family": "rebuild",
@@ -140,7 +140,7 @@
       "full_extent_bytes": 1648,
       "full_extent_sha256": "462cc22c4300311fa8cde67446582a98bf92afcc2728602d4caa062692bffe51",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
-      "boundary_confidence": "Image-derived bound (rebuild/manifest/image_bounds.csv, image_bounds.py; start call@005add3b +14, end bound row)",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@005add3b +14, end bound row)",
       "padding_provenance": null,
       "bound": "image-derived",
       "symbol": "?Read_PCX_File@@YIPAVSurface@@AAVFileClass@@PAVPaletteClass@@PAXH@Z",
@@ -308,7 +308,7 @@
         }
       ],
       "source_sha256": "d4ffad1abcb8ec02d3924f7c0451d1b5283ac01604097c751cc57bf1ae44c94f",
-      "source": "rebuild/src/pcx.cpp",
+      "source": "src/pcx.cpp",
       "population": "rebuild-pcx",
       "source_order": 6344976,
       "source_quality_family": "rebuild"

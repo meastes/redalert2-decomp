@@ -1,6 +1,6 @@
 """mainhist.py [--refresh]: main's history for every parked row of tail_buckets.csv (lane L1, 2026-11-19).
 
-For each row tailmap.py wrote (rebuild/manifest/tail_buckets.csv) this attaches what main's record says about the
+For each row tailmap.py wrote (manifests/tail_buckets.csv) this attaches what main's record says about the
 same function, without compiling anything:
 
   main_state        exact (a region of main's catalog), non_exact (main's 96 never-matched drafts, non_exact.json)
@@ -24,7 +24,7 @@ same function, without compiling anything:
                     judgment flag; hard on main: exact on main after a miss record, several sessions, a later round
                     or a flag; never matched on main: non_exact; no main row
 
-Writes rebuild/manifest/tail_history.csv and prints the counts and bytes per difficulty and bucket. --refresh
+Writes manifests/tail_history.csv and prints the counts and bytes per difficulty and bucket. --refresh
 rebuilds the catalog-history cache from the first commit (about 7 minutes)."""
 import collections
 import csv
@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / 'rebuild/manifest'
+MANIFEST = ROOT / 'manifests'
 TAIL = MANIFEST / 'tail_buckets.csv'
 OUT = MANIFEST / 'tail_history.csv'
 CACHE = ROOT / 'build/r/mainhist/first_seen.json'

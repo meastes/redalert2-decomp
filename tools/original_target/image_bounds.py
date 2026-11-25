@@ -28,11 +28,11 @@ Rules, one per condition of the ruling:
      flow reaches only as a call's fallthrough, a start with no reference, overlap with a bound row, another
      derived row or data, an indirect jump through a table without its bound, undecodable bytes, a body that runs
      into an evidenced start.
- (5) the frozen output is rebuild/manifest/image_bounds.csv (status `bound` rows); a unit row may use one only as
+ (5) the frozen output is manifests/image_bounds.csv (status `bound` rows); a unit row may use one only as
      `bound: image-derived` once this file's commit precedes the candidate's comparison. This tool binds nothing.
 
-Usage (RA2_TREE=rebuild, the matching-pilot python):
-  image_bounds.py --write            regenerate rebuild/manifest/image_bounds.csv
+Usage (the matching-pilot python):
+  image_bounds.py --write            regenerate manifests/image_bounds.csv
   image_bounds.py --check            regenerate and compare with the committed file (exit 1 on any difference)
   image_bounds.py --entry 0x440520   derive one row and print the evidence
   image_bounds.py --expect LEDGER    compare a worker ledger (entry,end_exclusive,padding_bytes,next_start,bound)
@@ -53,11 +53,10 @@ import capstone
 from capstone import x86_const as X
 
 TOOLS = Path(__file__).resolve().parent
-REBUILD = TOOLS.parent
-ROOT = REBUILD.parent
-OUT = REBUILD / 'manifest' / 'image_bounds.csv'
+ROOT = TOOLS.parents[1]
+OUT = ROOT / 'manifests' / 'image_bounds.csv'
 FUNCTION_MAP = ROOT / 'manifests' / 'function_map.csv'
-ASSEMBLY = REBUILD / 'manifest' / 'assembly.json'     # the rebuild's ledger (since 2026-11-24; same rows as main's)
+ASSEMBLY = ROOT / 'manifests' / 'assembly.json'     # the rebuild's ledger (since 2026-11-24; same rows as main's)
 LIBRARY = ROOT / 'manifests' / 'original_target' / 'library.json'
 CONFIG = ROOT / 'private' / 'original-target.interactive.json'
 SHA = 'e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f'

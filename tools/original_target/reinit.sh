@@ -9,10 +9,10 @@ mkdir $LOCK 2>/dev/null || { echo "batch lock held ($(cat $LOCK/owner 2>/dev/nul
 echo "pid $$ reinit $(date -u +%H:%MZ)" > $LOCK/owner
 trap 'rm -rf $LOCK' EXIT INT TERM
 for u in "$@"; do
-  (cd rebuild/tools && $P reset_refs.py $u >/dev/null)
-  $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1
-  (cd rebuild/tools && $P xcu.py $u >/dev/null 2>&1)
-  $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1
-  echo "$u: $($P -B rebuild/tools/rebuild.py check $u --learn 2>&1 | grep -o '[0-9]*/[0-9]* rows exact')"
+  (cd tools/original_target && $P reset_refs.py $u >/dev/null)
+  $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1
+  (cd tools/original_target && $P xcu.py $u >/dev/null 2>&1)
+  $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1
+  echo "$u: $($P -B tools/original_target/rebuild.py check $u --learn 2>&1 | grep -o '[0-9]*/[0-9]* rows exact')"
 done
-$P -B rebuild/tools/rebuild.py catalog | head -1
+$P -B tools/original_target/rebuild.py catalog | head -1

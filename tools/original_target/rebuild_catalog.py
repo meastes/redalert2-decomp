@@ -1,4 +1,4 @@
-"""Write the rebuild tree's canonical catalog (rebuild/manifest/catalog/) and its build config.
+"""Write the rebuild tree's canonical catalog (manifests/catalog/) and its build config.
 
 Only rebuilt units are catalogued; every other byte of the image stays original scaffold, as
 in main's first phase. Each unit is one population `rebuild-<unit>` (one translation unit,
@@ -103,7 +103,7 @@ def header_specialization_flags(regions):
     citation against the archive; a specialization the archive lacks gets no citation and the audit refuses."""
     from canonical import header_asm_specializations, header_asm_rows, header_asm_citations, TIBSUN_ARCHIVE
     if not _SPECIALIZATIONS:
-        include = R.REBUILD / 'include'
+        include = R.ROOT / 'include'
         headers = {p.relative_to(include).as_posix(): p.read_bytes() for p in sorted(include.rglob('*'))
                    if p.is_file() and p.suffix.lower() in ('.h', '.hpp', '.inl')}
         _SPECIALIZATIONS.append(header_asm_specializations(headers))
@@ -124,7 +124,7 @@ def header_specialization_flags(regions):
         region.update(inline_asm='evidenced', inline_asm_citation=own + cited)
 
 # Image-derived bounds (review session ruling 2026-11-22, docs/DECISIONS.md "Image-derived bound"; lane O13): a
-# unit row flagged `bound: image-derived` takes its bound from the frozen rebuild/manifest/image_bounds.csv
+# unit row flagged `bound: image-derived` takes its bound from the frozen manifests/image_bounds.csv
 # (image_bounds.py, no draft or candidate as input). The frozen rows are written as an inventory pass (one
 # contiguous range per row with its original bytes, and a gap row for each padded row) under the shared
 # private inventory folder; that pass is the row's bound population `image-bounds`, whose inventory and gap
@@ -151,7 +151,7 @@ def image_bound_rows(by_entry, populations):
         if sha(code) != f['body_sha256']:
             raise ValueError('image_bounds.csv body hash differs from the image at %s' % e)
         functions.append(json.dumps(dict(entry='%08x' % va, body_bytes=body, status='image_derived_bound',
-                                         confidence='image_bounds.py (rebuild/manifest/image_bounds.csv)',
+                                         confidence='image_bounds.py (manifests/image_bounds.csv)',
                                          ranges=[dict(start='%08x' % va, end_inclusive='%08x' % (va + body - 1),
                                                       length=body, bytes_hex=code.hex())]), sort_keys=True))
         if pad:
@@ -179,7 +179,7 @@ def image_bound_rows(by_entry, populations):
         by_entry[va] = dict(entry=va, method=row['entry'], body_bytes=row['body'], body_sha256=sha(body),
                             padding_bytes=row['padding'], full_extent_bytes=row['body'] + row['padding'],
                             full_extent_sha256=sha(body + pad), padding_sha256=sha(pad),
-                            boundary_confidence='Image-derived bound (rebuild/manifest/image_bounds.csv, image_bounds.py; '
+                            boundary_confidence='Image-derived bound (manifests/image_bounds.csv, image_bounds.py; '
                                                 'start %s, end %s)' % (f['start_evidence'], f['end_evidence']),
                             padding_provenance=None, population=IMAGE_BOUNDS_POPULATION, bound='image-derived')
         # Switch tables the code indexes at the end of the body (the audit's own rule, verify_manifest).
@@ -339,7 +339,7 @@ def write():
             continue
         omitted_total[0] += len(omitted)
         # The structure gate per unit (user, 2026-11-17): stray externs and address-suffixed names
-        # within the unit's budget (rebuild/manifest/structure_budget.json; zero for a new unit).
+        # within the unit's budget (manifests/structure_budget.json; zero for a new unit).
         import rebuild_census
         faults = rebuild_census.unit_faults(unit, source.read_text(errors='replace'))
         if faults:
@@ -409,7 +409,7 @@ def write():
     for own in sorted(needed - {p['id'] for p in pops}):
         pops.append({k: v for k, v in populations[own].items() if k != 'compiler_output_policy'})
     headers = [dict(path=p.relative_to(R.ROOT).as_posix(), sha256=sha(p.read_bytes()))
-               for p in sorted((R.REBUILD / 'include').rglob('*')) if p.is_file()]
+               for p in sorted((R.ROOT / 'include').rglob('*')) if p.is_file()]
     for region in regions:
         region['references'] = tables[region['population']]
     out = dict(schema=catalog['schema'], target=catalog['target'],

@@ -7,7 +7,7 @@ units = R.load_json(R.UNITS, {})
 by_source = {i['source']: u for u, i in units.items()}
 seen = {}
 for line in log.splitlines():
-    m = re.search(r'source (rebuild/src/[\w]+\.cpp)', line)
+    m = re.search(r'source (src/[\w]+\.cpp)', line)
     if m and m.group(1) in by_source and m.group(1) not in seen:
         seen[m.group(1)] = re.sub(r'(/[^ /]+)+/', '', line.split(' [row')[0])[:200]    # no local paths
 for src, reason in seen.items():

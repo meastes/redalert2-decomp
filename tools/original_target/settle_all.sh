@@ -7,9 +7,9 @@ LOCK=build/r/batch.lock
 mkdir $LOCK 2>/dev/null || { echo "batch lock held ($(cat $LOCK/owner 2>/dev/null)); not starting"; exit 1; }
 echo "pid $$ settle_all $(date -u +%H:%MZ)" > $LOCK/owner
 trap 'rm -rf $LOCK' EXIT INT TERM
-units=($($P -c "import json;print(' '.join(json.load(open('rebuild/manifest/units.json'))))"))
-for u in $units; do echo "$u: $($P -B rebuild/tools/rebuild.py check $u --learn 2>&1 | grep 'rows exact\|error' | head -1)"; done
-$P -B rebuild/tools/rebuild.py catalog >/dev/null 2>&1
-for u in $units; do (cd rebuild/tools && $P vtables.py $u --learn >/dev/null 2>&1); done
-for u in $units; do $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1; done
-$P -B rebuild/tools/rebuild.py catalog 2>&1 | head -1
+units=($($P -c "import json;print(' '.join(json.load(open('manifests/units.json'))))"))
+for u in $units; do echo "$u: $($P -B tools/original_target/rebuild.py check $u --learn 2>&1 | grep 'rows exact\|error' | head -1)"; done
+$P -B tools/original_target/rebuild.py catalog >/dev/null 2>&1
+for u in $units; do (cd tools/original_target && $P vtables.py $u --learn >/dev/null 2>&1); done
+for u in $units; do $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1; done
+$P -B tools/original_target/rebuild.py catalog 2>&1 | head -1

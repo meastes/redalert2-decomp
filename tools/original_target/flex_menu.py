@@ -1,8 +1,8 @@
 """flex_menu.py [--write]: the end-of-week flex menu (owner, 2026-11-21): one row per parked function of the
 rebuild with the flex that would land it. Rows only: no flex lands without the user's word.
 
-Sources: rebuild/manifest/tail_buckets.csv (run `tailmap.py --write` first: every row of units.json that is not
-exact, with its bucket), units.json `count_sensitive`, every RA2_NON_MATCHING guard in rebuild/src (its label
+Sources: manifests/tail_buckets.csv (run `tailmap.py --write` first: every row of units.json that is not
+exact, with its bucket), units.json `count_sensitive`, every RA2_NON_MATCHING guard in src (its label
 gives the score; guarded drafts with no row of their own are listed too), variation_candidates.csv,
 no_draft_queue.csv and function_map.csv of main (sizes of rows the rebuild has not bounded).
 
@@ -14,7 +14,7 @@ Flex, first that applies (the others that also apply go to `also`):
   d  another named allowance (named in `flex_note`): unbound = binding of references this check has not
      bound (the bytes differ only at those references)
   e  none known: stays a flagged draft (or has no draft yet: `draft` = no)
-Writes rebuild/manifest/flex_menu.csv; the totals per flex are rows whose unit is "(total)".
+Writes manifests/flex_menu.csv; the totals per flex are rows whose unit is "(total)".
 
 The gap between the function-level and the whole-unit counts (rebuild_census.function_level; owner,
 2026-11-21) is itemised in the same file: each function counted at function level but not built (columns
@@ -79,7 +79,7 @@ def probe(unit, entries):
         if '--probe' not in sys.argv:
             return None
         out.parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run([sys.executable, '-B', str(R.REBUILD / 'tools/guardprobe.py'), unit] + sorted(entries),
+        r = subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/guardprobe.py'), unit] + sorted(entries),
                            capture_output=True, text=True)
         out.write_text(r.stdout + r.stderr)
     text = out.read_text()
@@ -319,7 +319,7 @@ def main():
     rows.sort(key=lambda r: (r['flex'], r['unit'], r['entry'], r['function']))
     cols = ['unit', 'entry', 'function', 'bytes', 'bucket', 'best', 'flex', 'flex_note', 'also', 'draft',
             'gap_reason', 'allowance', 'brings', 'main_form', 'main_form_cost', 'tested_exact', 'net_bytes']
-    # Main's accepted forms the rebuild's rules refuse (lane O50, 2026-11-22): rebuild/manifest/main_forms.csv groups
+    # Main's accepted forms the rebuild's rules refuse (lane O50, 2026-11-22): manifests/main_forms.csv groups
     # the parked functions main has exact by what main's text relies on (A coined unit-local helpers, B shared
     # header forms, C count-window locals and statement forms, D main's own translation unit, E none known).
     forms_path = MAN / 'main_forms.csv'

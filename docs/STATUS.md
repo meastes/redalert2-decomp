@@ -1,13 +1,14 @@
 # Original-target status
 
 Generated numbers below come from `tools/original_target/status.py --write`
-(canonical manifest plus its git history); edit only the text outside the
-markers. Since 2026-11-24 the tree of record is `rebuild/` (first column);
-`src/` and main's catalog are frozen at the tag `src-final` (reference column and
-the src-final table). The decompilation is not finished: the table says how much of the
-original is reproduced from source and what is still taken from the original;
-the native port is in progress. Per-batch evidence through A15 is in
-[history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
+(the tree's catalog `manifests/catalog`, `manifests/progress.csv`, and src-final's frozen catalog);
+edit only the text outside the markers. Since the layout move of 2026-11-25 there is one tree at
+the repository root (`src/`, `include/`, `asm/`; first column); the earlier tree is the tag
+`src-final` (reference column; its full frozen table is in
+[history/SRC_FINAL_STATUS.md](history/SRC_FINAL_STATUS.md)). The decompilation is not finished: the
+table says how much of the original is reproduced from source and what is still taken from the
+original. The native ports live in github.com/meastes/redalert2-modern. Per-batch evidence through
+A15 is in [history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
 
 <!-- generated:status -->
 
@@ -3199,10 +3200,10 @@ src/ manifest history, frozen at src-final (body bytes added per commit, and per
   Phone_Dialog_Proc; Edit_Phone_Dialog_Proc; Com_Settings_Dialog_Proc; VocClass_From_Name, Voc_Name), 57 -> 41;
   b26573803 read 4 friends after an access label (Dropship_Screen, Recalc_House_Factories, Message_Input,
   Main_Loop) and one spaced template qualifier (PriorityQueueClass <T>::Remove_Matching), 41 -> 36. Tests for
-  the three forms: `rebuild/tests/test_declared_never_defined.py` (14 of its 15 fail on the tool before
+  the three forms: `tests/test_declared_never_defined.py` (14 of its 15 fail on the tool before
   0f85b91f4). *Real removals (declarations with no RA2 body and no caller taken out of their headers, every
   includer unchanged, 8 list entries):* SmudgeTypeClass::Prep_For_Add, OverlayTypeClass::Prep_For_Add,
   HouseTypeClass::One_Time (60 -> 57); StripClass::Init_Clear and Init_IO, ShapeSet::Get_Size(int),
   WWMessageBox::_Process (its three overloads, with the six narrow Process forwarders that call them; the wide
   Process stays), WindowsVersionInfo::As_String (36 -> 31). CreditClass::Update stays listed: removing it flips
-  wonline Encode_Game_Options by declaration count. Evidence: `rebuild/manifest/b_log_o14.csv`.
+  wonline Encode_Game_Options by declaration count. Evidence: `manifests/b_log_o14.csv`.

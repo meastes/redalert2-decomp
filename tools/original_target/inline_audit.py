@@ -2,7 +2,7 @@
 (lane R42, review session direction 2026-11-19, item 2a).
 
 Reads every row of main's catalog, disassembles it, and indexes its direct calls. For every callee family
-(Class::Member, template arguments dropped) named in rebuild/manifest/tail_buckets.csv as an inline_call
+(Class::Member, template arguments dropped) named in manifests/tail_buckets.csv as an inline_call
 difference, reports:
 
   image   direct call sites in the image to any out-of-line copy of the family, split by the calling row's state

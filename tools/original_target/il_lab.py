@@ -3,7 +3,7 @@ unit's own compile environment (lane FT1, the Fable trial, 2026-11-20).
 
 The inline rule (VC6_MATCHING_NOTES "/Ob2 inline decision rule") turns on the IL size s of each callee, which
 depends on the unit's headers and spellings; this reads s for any callee of a unit without a separate lab.
-A scratch copy of the unit's text (never the tree's file; nothing in rebuild/manifest is written) gets, for
+A scratch copy of the unit's text (never the tree's file; nothing in manifests is written) gets, for
 each callee statement f of the spec and each x in XLO..XHI by STEP,
 
     void Lab_<name>_<x>() { Lab_Spend_<x>(); f }

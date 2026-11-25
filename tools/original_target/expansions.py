@@ -1,7 +1,7 @@
 """expansions.py HEADER OLD NEW SYMBOL ADDRESS [UNIT ...]: how many sites of one inline function the exact rows
 expand, against the image's calls to its out-of-line copy (lane R42, review direction 2026-11-19).
 
-HEADER (relative to rebuild/include) has the text OLD replaced by NEW (NEW declares the function without a
+HEADER (relative to include) has the text OLD replaced by NEW (NEW declares the function without a
 body, so every source site becomes a call) for the duration of the run only; the file is restored at the end
 (also on failure). Each unit that names the function is compiled with it. For every row the unit's last check
 finds exact, the calls to SYMBOL in our object (every source site, expanded or not) are set against the
@@ -26,7 +26,7 @@ def main():
     header, old, new, symbol, address = sys.argv[1:6]
     address = int(address, 16)
     only = sys.argv[6:]
-    path = R.REBUILD / 'include' / header
+    path = R.ROOT / 'include' / header
     original_text = path.read_bytes()
     text = original_text.decode('latin-1')
     if text.count(old) != 1:

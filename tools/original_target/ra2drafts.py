@@ -1,5 +1,5 @@
 """ra2drafts.py [--units]: how many parked functions have an RA2-correct draft (lane B2, 2026-11-20; the
-checkpoint's completeness measure). Reads manifest/tail_buckets.csv (tailmap.py --write), compiles nothing.
+checkpoint's completeness measure). Reads manifests/tail_buckets.csv (tailmap.py --write), compiles nothing.
 
 The parked rows are tailmap's rows: every row the census counts as parked (`rebuild_census.parked_tail`, every
 row of units.json not exact, count-sensitive rows apart). A parked row has an RA2-correct draft when its text,
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 CORRECT = ('exact_when_open', 'inline_call', 'unbound', 'inline_body', 'stack_layout', 'register_order')
-OUT = Path(__file__).resolve().parent.parent / 'manifest' / 'tail_buckets.csv'
+OUT = Path(__file__).resolve().parents[2] / 'manifests' / 'tail_buckets.csv'
 
 
 def measure(path=OUT):

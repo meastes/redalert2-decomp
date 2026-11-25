@@ -8,7 +8,7 @@ mkdir $LOCK 2>/dev/null || { echo "batch lock held ($(cat $LOCK/owner 2>/dev/nul
 echo "pid $$ fix_xcu $(date -u +%H:%MZ)" > $LOCK/owner
 trap 'rm -rf $LOCK' EXIT INT TERM
 for u in "$@"; do
-  (cd rebuild/tools && $P xcu.py $u | head -1 | sed "s/^/$u: /")
-  $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1
+  (cd tools/original_target && $P xcu.py $u | head -1 | sed "s/^/$u: /")
+  $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1
 done
-$P -B rebuild/tools/rebuild.py catalog 2>&1 | head -1
+$P -B tools/original_target/rebuild.py catalog 2>&1 | head -1

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Rebuild tool (the standing rebuild effort; lane R, 2026-11-17): unit files checked against main's frozen bounds.
 
-    rebuild.py init UNIT [--source NAME] [--options N]   add UNIT to rebuild/manifest/units.json from
+    rebuild.py init UNIT [--source NAME] [--options N]   add UNIT to manifests/units.json from
                                                          mischa85's module range and main's frozen rows
-    rebuild.py check UNIT [--asm ENTRY] [--learn]        compile rebuild/src/<unit>.cpp once, compare every
+    rebuild.py check UNIT [--asm ENTRY] [--learn]        compile src/<unit>.cpp once, compare every
                                                          row with the original (references resolved), list
                                                          the object's other functions; --learn records the
                                                          symbol a row's exact bytes were found under
-    rebuild.py catalog                                    write rebuild/manifest/catalog/ (the rebuild tree's
+    rebuild.py catalog                                    write manifests/catalog/ (the rebuild tree's
                                                          canonical catalog: only rebuilt units, everything
                                                          else stays original bytes) from the last checks
     rebuild.py census                                     structure census of the rebuild tree
 
-Data lives beside the sources, never inside them (rebuild/manifest/):
+Data lives beside the sources, never inside them (manifests/):
   units.json        unit -> source, options, rows (entry, body, padding, symbol), status
   symbols.csv       extra name -> address bindings (names the rebuild tree introduced)
   provenance.csv    one line per accepted function: a adopted text / b old body reshaped / c fresh
@@ -20,7 +20,7 @@ Data lives beside the sources, never inside them (rebuild/manifest/):
   worker_rows.csv   per-row worker credit for lane-landed units a worker later added functions to
 
 References resolve in this order: the unit's own bindings in units.json (per-unit names such as
-_$E<n>, string literals), rebuild/manifest/symbols.csv, names main's catalog binds to one address
+_$E<n>, string literals), manifests/symbols.csv, names main's catalog binds to one address
 only, mischa85 config/ra2-1.006/names.csv. A name bound to two addresses or to none refuses.
 Bounds and padding come only from main's catalog rows (its frozen inventory passes); a unit row
 that main has not accepted has no independent bound here and is reported, never accepted.
@@ -33,15 +33,13 @@ from pathlib import Path
 import sys
 import time
 
-os.environ['RA2_TREE'] = 'rebuild'
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/original_target'))
 
 import catalog_io                                   # noqa: E402
 from verify_manifest import Audit, SCOPE_TABLE_NAME, SCOPE_TABLE_REFERENCE   # noqa: E402
 
-REBUILD = ROOT / 'rebuild'
-MANIFEST = REBUILD / 'manifest'
+MANIFEST = ROOT / 'manifests'
 UNITS = MANIFEST / 'units.json'
 SYMBOLS = MANIFEST / 'symbols.csv'
 MISCHA = ROOT / 'private/reference/mischa85-RedAlert2'
@@ -69,7 +67,7 @@ _CATALOG = []
 
 
 class _Locked:
-    """An exclusive lock on rebuild/manifest (build/r/manifest.lock) for a read-merge-write."""
+    """An exclusive lock on manifests (build/r/manifest.lock) for a read-merge-write."""
     def __enter__(self):
         import fcntl
         WORK.mkdir(parents=True, exist_ok=True)
@@ -358,7 +356,7 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
     overrides = units.get(unit, {}).get('symbol_overrides', {})
     units[unit] = dict(
         core=[module['start'][2:].lower().zfill(8), module['end'][2:].lower().zfill(8)],
-        symbol_overrides=overrides, source='rebuild/src/%s.cpp' % (source or unit), options=chosen, status='pending',
+        symbol_overrides=overrides, source='src/%s.cpp' % (source or unit), options=chosen, status='pending',
         range=['%08x' % start, '%08x' % end], mischa85=module['category'] + ': ' + module['evidence'],
         main_options=sorted(map(list, options)),
         rows=[dict(entry='%08x' % r['entry'], body=r['body_bytes'], padding=r['padding_bytes'],
@@ -412,7 +410,7 @@ def adopt(unit, origin='mischa85', source_only=False, headers_only=False):
     """Copy an origin's unit file and the headers it needs that the rebuild tree lacks.
     Existing rebuild headers are never overwritten (one definition per class): a differing
     origin copy is reported for a manual merge. Each copied file is listed in
-    rebuild/manifest/adopted.csv with its origin and commit."""
+    manifests/adopted.csv with its origin and commit."""
     import hashlib, subprocess
     roots = {'mischa85': (MISCHA, ['src', 'include']),
              'tibsun': (ROOT / 'private/reference/TibSun', ['code', 'code'])}[origin]
@@ -420,7 +418,7 @@ def adopt(unit, origin='mischa85', source_only=False, headers_only=False):
     commit = subprocess.run(['git', '-C', str(base), 'rev-parse', '--short', 'HEAD'], capture_output=True,
                             text=True).stdout.strip() or (base / 'dbfbfbf').exists() and 'dbfbfbf' or '?'
     source = base / src_dir / (unit + '.cpp')
-    target = REBUILD / 'src' / (unit + '.cpp')
+    target = ROOT / 'src' / (unit + '.cpp')
     ledger = MANIFEST / 'adopted.csv'
     rows = list(csv.DictReader(open(ledger))) if ledger.exists() else []
     def record(path, origin_path):
@@ -435,9 +433,9 @@ def adopt(unit, origin='mischa85', source_only=False, headers_only=False):
     else:
         target.write_bytes(source.read_bytes()); record(target, source); print('adopted %s' % source.relative_to(base))
     if not source_only:
-        closure = include_closure(target.read_text(errors='replace'), [REBUILD / 'include', base / inc_dir, base / src_dir])
+        closure = include_closure(target.read_text(errors='replace'), [ROOT / 'include', base / inc_dir, base / src_dir])
         for name, path in sorted(closure.items()):
-            dest = REBUILD / 'include' / name.replace('\\', '/')
+            dest = ROOT / 'include' / name.replace('\\', '/')
             if path is None:
                 print('  unresolved include "%s"' % name)
             elif dest.exists():

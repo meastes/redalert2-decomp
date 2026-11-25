@@ -7,11 +7,11 @@ LOCK=build/r/batch.lock
 mkdir $LOCK 2>/dev/null || { echo "batch lock held ($(cat $LOCK/owner 2>/dev/null)); not starting"; exit 1; }
 echo "pid $$ finish $(date -u +%H:%MZ)" > $LOCK/owner
 trap 'rm -rf $LOCK' EXIT INT TERM
-units=("$@"); [[ ${#units} -eq 0 ]] && units=($($P -c "import json;print(' '.join(json.load(open('rebuild/manifest/units.json'))))"))
-$P -B rebuild/tools/rebuild.py catalog >/dev/null 2>&1
-for u in $units; do (cd rebuild/tools && $P vtables.py $u --learn >/dev/null 2>&1); done
+units=("$@"); [[ ${#units} -eq 0 ]] && units=($($P -c "import json;print(' '.join(json.load(open('manifests/units.json'))))"))
+$P -B tools/original_target/rebuild.py catalog >/dev/null 2>&1
+for u in $units; do (cd tools/original_target && $P vtables.py $u --learn >/dev/null 2>&1); done
 for u in $units; do
-  missing=$($P -B rebuild/tools/rebuild.py check $u --learn 2>/dev/null | grep -c "missing  _\$E\|differs  _\$E")
-  if (( missing > 0 )); then rebuild/tools/prologue.sh $u; fi
+  missing=$($P -B tools/original_target/rebuild.py check $u --learn 2>/dev/null | grep -c "missing  _\$E\|differs  _\$E")
+  if (( missing > 0 )); then tools/original_target/prologue.sh $u; fi
 done
-$P -B rebuild/tools/rebuild.py catalog 2>&1 | head -1
+$P -B tools/original_target/rebuild.py catalog 2>&1 | head -1

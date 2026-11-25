@@ -1,16 +1,16 @@
-"""Tests for rebuild/tools/image_bounds.py: one synthetic image per refusal of the review session's ruling
+"""Tests for tools/original_target/image_bounds.py: one synthetic image per refusal of the review session's ruling
 (2026-11-22, "Image-derived bound"; docs/DECISIONS.md) and the accepted forms they are refused against.
 
 Each image is a .text section at 0x401000 filled with padding (0xCC) plus hand-assembled code, and an optional
 .data section; bound rows play the part of main's exact rows.
 
-Run: RA2_TREE=rebuild python -m unittest discover -s rebuild/tests"""
+Run: python -m unittest discover -s tests"""
 import struct
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'original_target'))
 import image_bounds as B     # noqa: E402
 
 TEXT = 0x401000

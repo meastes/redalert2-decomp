@@ -1,6 +1,6 @@
 {
  "flasher": {
-  "source": "rebuild/src/flasher.cpp",
+  "source": "src/flasher.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -44,7 +44,7 @@
   }
  },
  "facing": {
-  "source": "rebuild/src/facing.cpp",
+  "source": "src/facing.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -178,7 +178,7 @@
    "004e15e0": "_$E228",
    "004e1620": "_$E225"
   },
-  "source": "rebuild/src/house.cpp",
+  "source": "src/house.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -3104,7 +3104,7 @@
  },
  "ccini": {
   "symbol_overrides": {},
-  "source": "rebuild/src/ccini.cpp",
+  "source": "src/ccini.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -4499,7 +4499,7 @@
    "00531a40": "?Save@KamikazeClass@@QAEJPAUIStream@@@Z",
    "00531aa0": "?Load@KamikazeClass@@QAEJPAUIStream@@@Z"
   },
-  "source": "rebuild/src/kamikaze.cpp",
+  "source": "src/kamikaze.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -4839,7 +4839,7 @@
  },
  "spawnmanager": {
   "symbol_overrides": {},
-  "source": "rebuild/src/spawnmanager.cpp",
+  "source": "src/spawnmanager.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5376,7 +5376,7 @@
    "0051ef10"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/intro.cpp",
+  "source": "src/intro.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5534,7 +5534,7 @@
  },
  "load": {
   "symbol_overrides": {},
-  "source": "rebuild/src/load.cpp",
+  "source": "src/load.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5574,7 +5574,7 @@
    "006220d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/quarry.cpp",
+  "source": "src/quarry.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5642,7 +5642,7 @@
  },
  "ahtoi": {
   "symbol_overrides": {},
-  "source": "rebuild/src/ahtoi.cpp",
+  "source": "src/ahtoi.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5682,7 +5682,7 @@
    "004b89c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/expand.cpp",
+  "source": "src/expand.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5731,7 +5731,7 @@
    "006f1620"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/txtlabel.cpp",
+  "source": "src/txtlabel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5926,7 +5926,7 @@
    "006eef80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/trim.cpp",
+  "source": "src/trim.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -5972,7 +5972,7 @@
  },
  "audmpool": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audmpool.cpp",
+  "source": "src/audmpool.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6048,7 +6048,7 @@
  },
  "dllver": {
   "symbol_overrides": {},
-  "source": "rebuild/src/dllver.cpp",
+  "source": "src/dllver.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6084,7 +6084,7 @@
  },
  "rc_ptr_base": {
   "symbol_overrides": {},
-  "source": "rebuild/src/rc_ptr_base.cpp",
+  "source": "src/rc_ptr_base.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6166,7 +6166,7 @@
    "004bb3f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/findpath.cpp",
+  "source": "src/findpath.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6335,7 +6335,7 @@
    "0040f3c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_warhead.cpp",
+  "source": "src/_warhead.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6610,7 +6610,7 @@
  },
  "getcd": {
   "symbol_overrides": {},
-  "source": "rebuild/src/getcd.cpp",
+  "source": "src/getcd.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6660,7 +6660,7 @@
    "005a74b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mplayer.cpp",
+  "source": "src/mplayer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -6838,7 +6838,7 @@
    "005a71b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpfreeforall.cpp",
+  "source": "src/mpfreeforall.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -7062,7 +7062,7 @@
    "005abeb0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpsiegeteam.cpp",
+  "source": "src/mpsiegeteam.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -7269,7 +7269,7 @@
    "005b9c20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/multiplayerteam.cpp",
+  "source": "src/multiplayerteam.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -7479,7 +7479,7 @@
    "0040dc70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_rtti.cpp",
+  "source": "src/_rtti.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -7717,7 +7717,7 @@
    "004b4970"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/emember.cpp",
+  "source": "src/emember.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -7887,7 +7887,7 @@
    "00728f60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdthistory.cpp",
+  "source": "src/wdthistory.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -8093,7 +8093,7 @@
  },
  "hicolor": {
   "symbol_overrides": {},
-  "source": "rebuild/src/hicolor.cpp",
+  "source": "src/hicolor.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -8173,7 +8173,7 @@
    "00468ac0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cargo.cpp",
+  "source": "src/cargo.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -8367,7 +8367,7 @@
    "0047d2c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/checkbox.cpp",
+  "source": "src/checkbox.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -8435,7 +8435,7 @@
    "0052ef70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/jshell.cpp",
+  "source": "src/jshell.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -8519,7 +8519,7 @@
    "005cdcb0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/nullconn.cpp",
+  "source": "src/nullconn.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -8621,7 +8621,7 @@
    "00468380"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/capmgr.cpp",
+  "source": "src/capmgr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9022,7 +9022,7 @@
    "004918f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/coord.cpp",
+  "source": "src/coord.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9209,7 +9209,7 @@
    "004b37c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/egos.cpp",
+  "source": "src/egos.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9432,7 +9432,7 @@
    "006eb100"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tmission.cpp",
+  "source": "src/tmission.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9610,7 +9610,7 @@
    "006eb2c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/toggle.cpp",
+  "source": "src/toggle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9692,7 +9692,7 @@
    "00715480"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/volinfo.cpp",
+  "source": "src/volinfo.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9748,7 +9748,7 @@
    "004071f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/audlevel.cpp",
+  "source": "src/audlevel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -9844,7 +9844,7 @@
    "00468e80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/carry.cpp",
+  "source": "src/carry.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10022,7 +10022,7 @@
    "00535720"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/lcwuncmp.cpp",
+  "source": "src/lcwuncmp.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10062,7 +10062,7 @@
    "0060ed10"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/pixelfx.cpp",
+  "source": "src/pixelfx.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10160,7 +10160,7 @@
    "0041e600"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/alphalighting.cpp",
+  "source": "src/alphalighting.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10368,7 +10368,7 @@
    "004b5c90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/enviro.cpp",
+  "source": "src/enviro.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10586,7 +10586,7 @@
    "007135a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/veteran.cpp",
+  "source": "src/veteran.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10768,7 +10768,7 @@
    "00494760"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/credits.cpp",
+  "source": "src/credits.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10946,7 +10946,7 @@
    "005d85e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/obscure.cpp",
+  "source": "src/obscure.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -10991,7 +10991,7 @@
    "00730950"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtstate.cpp",
+  "source": "src/wdtstate.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -11209,7 +11209,7 @@
    "004de180"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/goptions.cpp",
+  "source": "src/goptions.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -11459,7 +11459,7 @@
    "0059edc0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/motlib.cpp",
+  "source": "src/motlib.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -11547,7 +11547,7 @@
    "004e01f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/grphmitm.cpp",
+  "source": "src/grphmitm.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -11679,7 +11679,7 @@
    "0063b300"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/restate.cpp",
+  "source": "src/restate.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -11849,7 +11849,7 @@
    "0069b010"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/storage.cpp",
+  "source": "src/storage.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -12082,7 +12082,7 @@
    "004a6b90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/dropship.cpp",
+  "source": "src/dropship.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -12577,7 +12577,7 @@
    "0069a430"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/stbuffer.cpp",
+  "source": "src/stbuffer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -12653,7 +12653,7 @@
    "00534b50"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/layer.cpp",
+  "source": "src/layer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -12847,7 +12847,7 @@
    "00538670"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/lightcalc.cpp",
+  "source": "src/lightcalc.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -12908,7 +12908,7 @@
    "006e7520"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/textbtn.cpp",
+  "source": "src/textbtn.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -13021,7 +13021,7 @@
    "00496d10"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/delay.cpp",
+  "source": "src/delay.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -13301,7 +13301,7 @@
    "00426e70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/app.cpp",
+  "source": "src/app.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -13580,7 +13580,7 @@
    "006386b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ramfile.cpp",
+  "source": "src/ramfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -13811,7 +13811,7 @@
  },
  "copyprotection": {
   "symbol_overrides": {},
-  "source": "rebuild/src/copyprotection.cpp",
+  "source": "src/copyprotection.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -13893,7 +13893,7 @@
    "005b49e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/msgbox.cpp",
+  "source": "src/msgbox.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -13961,7 +13961,7 @@
    "005b6210"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/msgloop.cpp",
+  "source": "src/msgloop.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14275,7 +14275,7 @@
    "00698ae0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/statbtn.cpp",
+  "source": "src/statbtn.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14395,7 +14395,7 @@
    "00675370"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/shapebtn.cpp",
+  "source": "src/shapebtn.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14536,7 +14536,7 @@
    "0042bcd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bar.cpp",
+  "source": "src/bar.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14628,7 +14628,7 @@
    "00498750"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/diskswap.cpp",
+  "source": "src/diskswap.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14703,7 +14703,7 @@
    "004955b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/data.cpp",
+  "source": "src/data.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14823,7 +14823,7 @@
    "00534ee0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/lcw.cpp",
+  "source": "src/lcw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -14871,7 +14871,7 @@
    "0073a680"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wolstart.cpp",
+  "source": "src/wolstart.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -15041,7 +15041,7 @@
    "0067b1e0": "?Fetch_RTTI@SideClass@@UBE?AW4RTTIType@@XZ",
    "0067b1d0": "?Fetch_Object_Size@SideClass@@UBEHXZ"
   },
-  "source": "rebuild/src/side.cpp",
+  "source": "src/side.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -15272,7 +15272,7 @@
    "004e0690"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/grphmsct.cpp",
+  "source": "src/grphmsct.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -15403,7 +15403,7 @@
    "0070f3b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vector.cpp",
+  "source": "src/vector.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -15565,7 +15565,7 @@
    "0047d7a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cheklist.cpp",
+  "source": "src/cheklist.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -15758,7 +15758,7 @@
    "004b3580"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/effects.cpp",
+  "source": "src/effects.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -15969,7 +15969,7 @@
    "00523f90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ipxconn.cpp",
+  "source": "src/ipxconn.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -16210,7 +16210,7 @@
    "0061c260"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/polygon.cpp",
+  "source": "src/polygon.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -16260,7 +16260,7 @@
    "00410340"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/abstract.cpp",
+  "source": "src/abstract.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -16727,7 +16727,7 @@
  },
  "swizzle": {
   "symbol_overrides": {},
-  "source": "rebuild/src/swizzle.cpp",
+  "source": "src/swizzle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -17013,7 +17013,7 @@
    "0068bc50"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/sprite.cpp",
+  "source": "src/sprite.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -17065,7 +17065,7 @@
    "004df7b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/grphmenu2.cpp",
+  "source": "src/grphmenu2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -17149,7 +17149,7 @@
    "004370e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bounce.cpp",
+  "source": "src/bounce.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -17392,7 +17392,7 @@
    "00539870"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/link2.cpp",
+  "source": "src/link2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -17730,7 +17730,7 @@
    "006ed030"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tracker.cpp",
+  "source": "src/tracker.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -18092,7 +18092,7 @@
    "00493df0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/crate.cpp",
+  "source": "src/crate.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -18278,7 +18278,7 @@
    "0068b7e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/special.cpp",
+  "source": "src/special.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -18483,7 +18483,7 @@
    "0051ecf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/interpal.cpp",
+  "source": "src/interpal.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -18576,7 +18576,7 @@
    "0046e4a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cctooltip.cpp",
+  "source": "src/cctooltip.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -18770,7 +18770,7 @@
    "00687ab0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/smudge.cpp",
+  "source": "src/smudge.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -19045,7 +19045,7 @@
    "0069b680"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/subtitle.cpp",
+  "source": "src/subtitle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -19151,7 +19151,7 @@
    "00465970"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/campaign.cpp",
+  "source": "src/campaign.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -19392,7 +19392,7 @@
    "004694c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ccfile.cpp",
+  "source": "src/ccfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -19546,7 +19546,7 @@
    "00523980"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ipxaddr.cpp",
+  "source": "src/ipxaddr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -19726,7 +19726,7 @@
    "0046ea40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cd.cpp",
+  "source": "src/cd.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -19811,7 +19811,7 @@
    "00728c30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtgameoptions.cpp",
+  "source": "src/wdtgameoptions.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20103,7 +20103,7 @@
    "0049f430"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/draw.cpp",
+  "source": "src/draw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20171,7 +20171,7 @@
    "004b2f50"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/edit.cpp",
+  "source": "src/edit.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20294,7 +20294,7 @@
    "005bbb20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/netdlg.cpp",
+  "source": "src/netdlg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20496,7 +20496,7 @@
    "00769ea0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/writepcx.cpp",
+  "source": "src/writepcx.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20556,7 +20556,7 @@
    "00497320"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/dial8.cpp",
+  "source": "src/dial8.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20660,7 +20660,7 @@
    "0071c320"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/voxpal.cpp",
+  "source": "src/voxpal.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -20763,7 +20763,7 @@
   "symbol_overrides": {
    "0041bf80": "_$E71"
   },
-  "source": "rebuild/src/airctype.cpp",
+  "source": "src/airctype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -21128,7 +21128,7 @@
    "004380e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/brain.cpp",
+  "source": "src/brain.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -21457,7 +21457,7 @@
    "0053d630"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/loco.cpp",
+  "source": "src/loco.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -21924,7 +21924,7 @@
    "00684d50"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/slider.cpp",
+  "source": "src/slider.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -22064,7 +22064,7 @@
    "00538f20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/lightcon.cpp",
+  "source": "src/lightcon.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -22251,7 +22251,7 @@
    "004cf710"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/gadget.cpp",
+  "source": "src/gadget.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -22557,7 +22557,7 @@
    "004dff10"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/grphmimg.cpp",
+  "source": "src/grphmimg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -22665,7 +22665,7 @@
    "004d0030"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/gamedlg.cpp",
+  "source": "src/gamedlg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -22860,7 +22860,7 @@
    "007312d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtterr.cpp",
+  "source": "src/wdtterr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -23102,7 +23102,7 @@
    "005b4670"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/msfont.cpp",
+  "source": "src/msfont.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -23222,7 +23222,7 @@
    "006ef910"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tube.cpp",
+  "source": "src/tube.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -23488,7 +23488,7 @@
    "00470490"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cdfile.cpp",
+  "source": "src/cdfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -23642,7 +23642,7 @@
    "00637030"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/radio.cpp",
+  "source": "src/radio.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -23964,7 +23964,7 @@
    "00663df0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/scheme.cpp",
+  "source": "src/scheme.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -24108,7 +24108,7 @@
    "0047dfd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/colrlist.cpp",
+  "source": "src/colrlist.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -24243,7 +24243,7 @@
    "00604d20": "?GetItem@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z",
    "00605e80": "??0?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@QAE@HPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z"
   },
-  "source": "rebuild/src/palette.cpp",
+  "source": "src/palette.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -24917,7 +24917,7 @@
    "004a5780"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/drop.cpp",
+  "source": "src/drop.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -25210,7 +25210,7 @@
    "006894a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/sounddlg.cpp",
+  "source": "src/sounddlg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -25270,7 +25270,7 @@
    "00528260"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/isotile.cpp",
+  "source": "src/isotile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -25528,7 +25528,7 @@
    "0058fcf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mapsel.cpp",
+  "source": "src/mapsel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -25797,7 +25797,7 @@
    "00713300"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/version.cpp",
+  "source": "src/version.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -25945,7 +25945,7 @@
    "00481610"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/connect.cpp",
+  "source": "src/connect.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -26206,7 +26206,7 @@
    "00727c80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtconflict.cpp",
+  "source": "src/wdtconflict.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -26743,7 +26743,7 @@
    "00776380"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/zbuffer.cpp",
+  "source": "src/zbuffer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -26859,7 +26859,7 @@
    "00411270"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/abuffer.cpp",
+  "source": "src/abuffer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -27116,7 +27116,7 @@
    "004b54b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/empulse.cpp",
+  "source": "src/empulse.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -27525,7 +27525,7 @@
    "00725200"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/waypoint.cpp",
+  "source": "src/waypoint.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -28078,7 +28078,7 @@
    "004e1110"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/gscreen.cpp",
+  "source": "src/gscreen.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -28435,7 +28435,7 @@
    "006e5ad0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/terrtype.cpp",
+  "source": "src/terrtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -28761,7 +28761,7 @@
    "00620ea0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/psystype.cpp",
+  "source": "src/psystype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -29055,7 +29055,7 @@
    "0069f8c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/suprtype.cpp",
+  "source": "src/suprtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -29367,7 +29367,7 @@
    "004951d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cstream.cpp",
+  "source": "src/cstream.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -29622,7 +29622,7 @@
    "00595d40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mixfile.cpp",
+  "source": "src/mixfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -29817,7 +29817,7 @@
    "005a0b50"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/movie.cpp",
+  "source": "src/movie.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -30076,7 +30076,7 @@
    "006b4ea0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tagtype.cpp",
+  "source": "src/tagtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -30563,7 +30563,7 @@
    "004bad50"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/fastmath.cpp",
+  "source": "src/fastmath.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -30809,7 +30809,7 @@
    "006b7190"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/taskforc.cpp",
+  "source": "src/taskforc.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -31147,7 +31147,7 @@
    "006edb80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/trigger.cpp",
+  "source": "src/trigger.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -31530,7 +31530,7 @@
    "005ab3b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpscore.cpp",
+  "source": "src/mpscore.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -31748,7 +31748,7 @@
    "006394d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/rawfile.cpp",
+  "source": "src/rawfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -31958,7 +31958,7 @@
    "0076aa00"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wspipx.cpp",
+  "source": "src/wspipx.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -32216,7 +32216,7 @@
    "00537ce0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/light.cpp",
+  "source": "src/light.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -32764,7 +32764,7 @@
    "0059d590"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/modemreg.cpp",
+  "source": "src/modemreg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -32830,7 +32830,7 @@
    "0059eb60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mono.cpp",
+  "source": "src/mono.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -33262,7 +33262,7 @@
    "00480ae0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/combuf.cpp",
+  "source": "src/combuf.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -33445,7 +33445,7 @@
    "006b42c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tag.cpp",
+  "source": "src/tag.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -33862,7 +33862,7 @@
    "0060f7a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/pk.cpp",
+  "source": "src/pk.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -34040,7 +34040,7 @@
    "006691a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/script.cpp",
+  "source": "src/script.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -34478,7 +34478,7 @@
    "00432dd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bittext.cpp",
+  "source": "src/bittext.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -34632,7 +34632,7 @@
    "0069c180"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/subtitle2.cpp",
+  "source": "src/subtitle2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -34917,7 +34917,7 @@
    "004a66c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/droppod.cpp",
+  "source": "src/droppod.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -35402,7 +35402,7 @@
    "00736210"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/windlg.cpp",
+  "source": "src/windlg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -35617,7 +35617,7 @@
    "004d0c80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/gauge.cpp",
+  "source": "src/gauge.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -35812,7 +35812,7 @@
   "symbol_overrides": {
    "005dd150": "?Get_Image_Data@OverlayTypeClass@@UBEPBXXZ"
   },
-  "source": "rebuild/src/overtype.cpp",
+  "source": "src/overtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -36167,7 +36167,7 @@
    "00726a30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtcampaign.cpp",
+  "source": "src/wdtcampaign.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -36623,7 +36623,7 @@
    "0042fdf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bfiofile.cpp",
+  "source": "src/bfiofile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -36793,7 +36793,7 @@
    "005950f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mission.cpp",
+  "source": "src/mission.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -37357,7 +37357,7 @@
    "00424c40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/animfile.cpp",
+  "source": "src/animfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -37576,7 +37576,7 @@
    "00435580"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/blit.cpp",
+  "source": "src/blit.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -37701,7 +37701,7 @@
    "006ec3a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tooltip.cpp",
+  "source": "src/tooltip.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -38095,7 +38095,7 @@
    "0072c9d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtnet.cpp",
+  "source": "src/wdtnet.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -38474,7 +38474,7 @@
    "00524dd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ipxgconn.cpp",
+  "source": "src/ipxgconn.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -38772,7 +38772,7 @@
    "005b3830"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/msengine.cpp",
+  "source": "src/msengine.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -39171,7 +39171,7 @@
    "0070efc0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vanimtype.cpp",
+  "source": "src/vanimtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -39470,7 +39470,7 @@
    "00465180"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bullettype.cpp",
+  "source": "src/bullettype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -39787,7 +39787,7 @@
    "0042d520"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/base.cpp",
+  "source": "src/base.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -40348,7 +40348,7 @@
    "00532e80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/keyboard.cpp",
+  "source": "src/keyboard.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -40693,7 +40693,7 @@
    "00621fa0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ptype.cpp",
+  "source": "src/ptype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -41013,7 +41013,7 @@
    "0076b9e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wsproto.cpp",
+  "source": "src/wsproto.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -41502,7 +41502,7 @@
    "004b8960"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/except.cpp",
+  "source": "src/except.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -41734,7 +41734,7 @@
    "005de300"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ovrlight.cpp",
+  "source": "src/ovrlight.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -42077,7 +42077,7 @@
    "00717cd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/voxdrsys.cpp",
+  "source": "src/voxdrsys.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -42353,7 +42353,7 @@
    "0061d220"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/power.cpp",
+  "source": "src/power.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -42644,7 +42644,7 @@
    "00498160"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/dialog.cpp",
+  "source": "src/dialog.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -42793,7 +42793,7 @@
    "004369f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bomb.cpp",
+  "source": "src/bomb.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -43169,7 +43169,7 @@
    "0053aae0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/list.cpp",
+  "source": "src/list.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -43600,7 +43600,7 @@
    "00688bf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/smudtype.cpp",
+  "source": "src/smudtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -43939,7 +43939,7 @@
    "005233d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/audfile.cpp",
+  "source": "src/audfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -44141,7 +44141,7 @@
    "006e85b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/theme.cpp",
+  "source": "src/theme.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -44542,7 +44542,7 @@
    "004ba060"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/factory.cpp",
+  "source": "src/factory.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -45056,7 +45056,7 @@
    "00496460"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ddraw.cpp",
+  "source": "src/ddraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -45348,7 +45348,7 @@
    "00493010"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cpoint.cpp",
+  "source": "src/cpoint.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -45950,7 +45950,7 @@
    "0063ff10"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ownertalk.cpp",
+  "source": "src/ownertalk.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -46395,7 +46395,7 @@
    "006e6cd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tevent.cpp",
+  "source": "src/tevent.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -46823,7 +46823,7 @@
    "0059ff90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mouse.cpp",
+  "source": "src/mouse.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -47148,7 +47148,7 @@
    "007698a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/worlddom.cpp",
+  "source": "src/worlddom.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -47649,7 +47649,7 @@
    "00412370"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ahandle.cpp",
+  "source": "src/ahandle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -47822,7 +47822,7 @@
    "007371b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/winfix.cpp",
+  "source": "src/winfix.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -48079,7 +48079,7 @@
    "007211b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/warhead.cpp",
+  "source": "src/warhead.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -48350,7 +48350,7 @@
    "006eeec0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/trigtype.cpp",
+  "source": "src/trigtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -48744,7 +48744,7 @@
    "00738420"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/winstub.cpp",
+  "source": "src/winstub.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -49113,7 +49113,7 @@
    "0060ea60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/phoneed.cpp",
+  "source": "src/phoneed.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -49371,7 +49371,7 @@
    "005a1fc0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/movies.cpp",
+  "source": "src/movies.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -50268,7 +50268,7 @@
    "00734100"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/weapon.cpp",
+  "source": "src/weapon.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -50571,7 +50571,7 @@
    "00431020"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bfiofile2.cpp",
+  "source": "src/bfiofile2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -50854,7 +50854,7 @@
    "00432270"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bitfont.cpp",
+  "source": "src/bitfont.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -51145,7 +51145,7 @@
    "006b6660"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/target.cpp",
+  "source": "src/target.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -51509,7 +51509,7 @@
    "0071d790"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vqa.cpp",
+  "source": "src/vqa.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -52101,7 +52101,7 @@
    "0063c7c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/revent.cpp",
+  "source": "src/revent.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -52622,7 +52622,7 @@
    "0046fd30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cdcntrl.cpp",
+  "source": "src/cdcntrl.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -52856,7 +52856,7 @@
    "00716a20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vox.cpp",
+  "source": "src/vox.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -53442,7 +53442,7 @@
    "0076d460"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wspudp.cpp",
+  "source": "src/wspudp.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -53890,7 +53890,7 @@
    "0050b0e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/infatype.cpp",
+  "source": "src/infatype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -54497,7 +54497,7 @@
    "0069a180"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/stats.cpp",
+  "source": "src/stats.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -54701,7 +54701,7 @@
    "005cfdd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/nulldlg.cpp",
+  "source": "src/nulldlg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -54967,7 +54967,7 @@
    "005bb350"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/firewall.cpp",
+  "source": "src/firewall.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -55241,7 +55241,7 @@
    "00735670"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wincomm.cpp",
+  "source": "src/wincomm.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -55485,7 +55485,7 @@
    "00714d30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/voc.cpp",
+  "source": "src/voc.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -55978,7 +55978,7 @@
    "0066e0a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/serialed.cpp",
+  "source": "src/serialed.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -56263,7 +56263,7 @@
    "0061eab0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/preview.cpp",
+  "source": "src/preview.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -56513,7 +56513,7 @@
    "0066ac60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/scroll.cpp",
+  "source": "src/scroll.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -56804,7 +56804,7 @@
    "0042f0a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/beacon.cpp",
+  "source": "src/beacon.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -57191,7 +57191,7 @@
    "00732c30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtvoice.cpp",
+  "source": "src/wdtvoice.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -57663,7 +57663,7 @@
    "005914e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/matrix3d.cpp",
+  "source": "src/matrix3d.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -58033,7 +58033,7 @@
    "00620410"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/progress.cpp",
+  "source": "src/progress.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -58473,7 +58473,7 @@
    "005b16c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mschoice.cpp",
+  "source": "src/mschoice.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -59295,7 +59295,7 @@
    "0053c970"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/loaddlg.cpp",
+  "source": "src/loaddlg.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -59773,7 +59773,7 @@
    "00426760"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/animtype.cpp",
+  "source": "src/animtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -60142,7 +60142,7 @@
    "004831a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/conquer.cpp",
+  "source": "src/conquer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -60517,7 +60517,7 @@
    "00520c40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ion.cpp",
+  "source": "src/ion.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -60993,7 +60993,7 @@
    "0048dc70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/convert.cpp",
+  "source": "src/convert.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -63486,7 +63486,7 @@
    "00490e80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/coopcamp.cpp",
+  "source": "src/coopcamp.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -64041,7 +64041,7 @@
    "004bff00": "_$E160",
    "004bff90": "_$E166"
   },
-  "source": "rebuild/src/fog.cpp",
+  "source": "src/fog.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -64517,7 +64517,7 @@
    "00541ec0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mainloop.cpp",
+  "source": "src/mainloop.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -64796,7 +64796,7 @@
    "00598c20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/modemgst.cpp",
+  "source": "src/modemgst.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -65110,7 +65110,7 @@
    "0059cb80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/modemhst.cpp",
+  "source": "src/modemhst.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -65562,7 +65562,7 @@
    "005a6280"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpcoop.cpp",
+  "source": "src/mpcoop.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -66472,7 +66472,7 @@
    "00668370"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/score.cpp",
+  "source": "src/score.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -67002,7 +67002,7 @@
    "005d5790": "_$E85",
    "005d5df0": "_$E91"
   },
-  "source": "rebuild/src/objtype.cpp",
+  "source": "src/objtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -67536,7 +67536,7 @@
    "005d54f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/object.cpp",
+  "source": "src/object.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -68549,7 +68549,7 @@
    "005aa530"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpmath.cpp",
+  "source": "src/mpmath.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -69016,7 +69016,7 @@
    "005da590"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/options.cpp",
+  "source": "src/options.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -69396,7 +69396,7 @@
    "005dc290"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/overlay.cpp",
+  "source": "src/overlay.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -69744,7 +69744,7 @@
    "0065b280"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/savever.cpp",
+  "source": "src/savever.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -70185,7 +70185,7 @@
    "006872f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/smartdeform.cpp",
+  "source": "src/smartdeform.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -70589,7 +70589,7 @@
    "006a20c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tab.cpp",
+  "source": "src/tab.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -71109,7 +71109,7 @@
    "00712a40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vein.cpp",
+  "source": "src/vein.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -71672,7 +71672,7 @@
    "0073a090"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wolpersonainformation.cpp",
+  "source": "src/wolpersonainformation.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -72035,7 +72035,7 @@
    "006e26f0": "?Clear_Links@TemporalClass@@QAEXXZ",
    "006e2710": "?Detach@TemporalClass@@QAEXXZ"
   },
-  "source": "rebuild/src/temporal.cpp",
+  "source": "src/temporal.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -72485,7 +72485,7 @@
    "0041e270"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/aitrig.cpp",
+  "source": "src/aitrig.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -72882,7 +72882,7 @@
    "00510a60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ini.cpp",
+  "source": "src/ini.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -73672,7 +73672,7 @@
    "005afef0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/msanim.cpp",
+  "source": "src/msanim.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -74344,7 +74344,7 @@
    "005d20f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/nullmgr.cpp",
+  "source": "src/nullmgr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -74844,7 +74844,7 @@
    "0066c880"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/sendfile.cpp",
+  "source": "src/sendfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75036,7 +75036,7 @@
    "006ea9b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tiberium.cpp",
+  "source": "src/tiberium.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75572,7 +75572,7 @@
  },
  "pipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/pipe.cpp",
+  "source": "src/pipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75634,7 +75634,7 @@
  },
  "straw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/straw.cpp",
+  "source": "src/straw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75726,7 +75726,7 @@
  },
  "buffer": {
   "symbol_overrides": {},
-  "source": "rebuild/src/buffer.cpp",
+  "source": "src/buffer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75788,7 +75788,7 @@
  },
  "buff": {
   "symbol_overrides": {},
-  "source": "rebuild/src/buff.cpp",
+  "source": "src/buff.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75882,7 +75882,7 @@
  },
  "xpipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/xpipe.cpp",
+  "source": "src/xpipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -75950,7 +75950,7 @@
  },
  "xstraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/xstraw.cpp",
+  "source": "src/xstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76010,7 +76010,7 @@
  },
  "cstraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/cstraw.cpp",
+  "source": "src/cstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76048,7 +76048,7 @@
  },
  "base64": {
   "symbol_overrides": {},
-  "source": "rebuild/src/base64.cpp",
+  "source": "src/base64.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76094,7 +76094,7 @@
  },
  "b64pipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/b64pipe.cpp",
+  "source": "src/b64pipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76140,7 +76140,7 @@
  },
  "b64straw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/b64straw.cpp",
+  "source": "src/b64straw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76178,7 +76178,7 @@
  },
  "crcpipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/crcpipe.cpp",
+  "source": "src/crcpipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76224,7 +76224,7 @@
  },
  "crcstraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/crcstraw.cpp",
+  "source": "src/crcstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76270,7 +76270,7 @@
  },
  "sha": {
   "symbol_overrides": {},
-  "source": "rebuild/src/sha.cpp",
+  "source": "src/sha.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76332,7 +76332,7 @@
  },
  "shapipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/shapipe.cpp",
+  "source": "src/shapipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76378,7 +76378,7 @@
  },
  "shastraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/shastraw.cpp",
+  "source": "src/shastraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76424,7 +76424,7 @@
  },
  "blowfish": {
   "symbol_overrides": {},
-  "source": "rebuild/src/blowfish.cpp",
+  "source": "src/blowfish.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76494,7 +76494,7 @@
  },
  "blowpipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/blowpipe.cpp",
+  "source": "src/blowpipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76548,7 +76548,7 @@
  },
  "blwstraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/blwstraw.cpp",
+  "source": "src/blwstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76594,7 +76594,7 @@
  },
  "random": {
   "symbol_overrides": {},
-  "source": "rebuild/src/random.cpp",
+  "source": "src/random.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76696,7 +76696,7 @@
  },
  "rndstraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/rndstraw.cpp",
+  "source": "src/rndstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76814,7 +76814,7 @@
  },
  "lzo1x_d": {
   "symbol_overrides": {},
-  "source": "rebuild/src/lzo1x_d.cpp",
+  "source": "src/lzo1x_d.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76852,7 +76852,7 @@
  },
  "lzo1x_c": {
   "symbol_overrides": {},
-  "source": "rebuild/src/lzo1x_c.cpp",
+  "source": "src/lzo1x_c.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76898,7 +76898,7 @@
  },
  "lzopipe": {
   "symbol_overrides": {},
-  "source": "rebuild/src/lzopipe.cpp",
+  "source": "src/lzopipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -76968,7 +76968,7 @@
  },
  "lzostraw": {
   "symbol_overrides": {},
-  "source": "rebuild/src/lzostraw.cpp",
+  "source": "src/lzostraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -77030,7 +77030,7 @@
  },
  "link": {
   "symbol_overrides": {},
-  "source": "rebuild/src/link.cpp",
+  "source": "src/link.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -77156,7 +77156,7 @@
  },
  "counter": {
   "symbol_overrides": {},
-  "source": "rebuild/src/counter.cpp",
+  "source": "src/counter.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -77272,7 +77272,7 @@
  },
  "control": {
   "symbol_overrides": {},
-  "source": "rebuild/src/control.cpp",
+  "source": "src/control.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -77376,7 +77376,7 @@
  },
  "utracker": {
   "symbol_overrides": {},
-  "source": "rebuild/src/utracker.cpp",
+  "source": "src/utracker.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -77490,7 +77490,7 @@
    "0063d150"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/rgb.cpp",
+  "source": "src/rgb.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -77661,7 +77661,7 @@
    "0058f260": "??0?$VectorClass@V?$TRect@H@@@@QAE@HPBV?$TRect@H@@@Z",
    "00581940": "?Grow_Region@MapGeneratorClass@@QAE_NHHV?$TRect@H@@DH@Z"
   },
-  "source": "rebuild/src/mapgen.cpp",
+  "source": "src/mapgen.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -80351,7 +80351,7 @@
    "00453ca0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/building.cpp",
+  "source": "src/building.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -82896,7 +82896,7 @@
    "006d9750"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/techno.cpp",
+  "source": "src/techno.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -85289,7 +85289,7 @@
    "00654060": "?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z",
    "00654100": "?TGet_Class@@YIPBVTerrainTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z"
   },
-  "source": "rebuild/src/rules.cpp",
+  "source": "src/rules.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -86632,7 +86632,7 @@
    "0047cf90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/cell.cpp",
+  "source": "src/cell.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -88064,7 +88064,7 @@
    "004cddd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/foot.cpp",
+  "source": "src/foot.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -89765,7 +89765,7 @@
    "005cd590"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/netshare.cpp",
+  "source": "src/netshare.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -91021,7 +91021,7 @@
    "00509810"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/infantry.cpp",
+  "source": "src/infantry.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -92053,7 +92053,7 @@
    "0041b750"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/aircraft.cpp",
+  "source": "src/aircraft.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -93385,7 +93385,7 @@
    "00663490"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/scenario.cpp",
+  "source": "src/scenario.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -94093,7 +94093,7 @@
    "006be740"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/team.cpp",
+  "source": "src/team.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -95056,7 +95056,7 @@
    "0045ed20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/builtype.cpp",
+  "source": "src/builtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -95798,7 +95798,7 @@
    "004b1340"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/dsurface.cpp",
+  "source": "src/dsurface.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -96308,7 +96308,7 @@
    "005c2970"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/netdlg2.cpp",
+  "source": "src/netdlg2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -96740,7 +96740,7 @@
    "006351b0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/radar.cpp",
+  "source": "src/radar.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -97617,7 +97617,7 @@
    "0049ec80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/display.cpp",
+  "source": "src/display.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -98507,7 +98507,7 @@
    "00674070"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/session.cpp",
+  "source": "src/session.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -99689,7 +99689,7 @@
    "006df620"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/techtype.cpp",
+  "source": "src/techtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -100197,7 +100197,7 @@
    "0052e660"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/isotype.cpp",
+  "source": "src/isotype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -100967,7 +100967,7 @@
    "004a4c80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/drive.cpp",
+  "source": "src/drive.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -101702,7 +101702,7 @@
    "0067ab40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ship.cpp",
+  "source": "src/ship.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -102369,7 +102369,7 @@
    "00463ef0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bullet.cpp",
+  "source": "src/bullet.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -102957,7 +102957,7 @@
    "0042b670"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/astar.cpp",
+  "source": "src/astar.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -103633,7 +103633,7 @@
    "007717a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wstring.cpp",
+  "source": "src/wstring.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -104548,7 +104548,7 @@
    "00423ed0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/anim.cpp",
+  "source": "src/anim.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -105248,7 +105248,7 @@
    "006f55f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/txtlabel2.cpp",
+  "source": "src/txtlabel2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -106383,7 +106383,7 @@
    "004bfaf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/fly.cpp",
+  "source": "src/fly.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -106941,7 +106941,7 @@
    "004fedd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/hover.cpp",
+  "source": "src/hover.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -107422,7 +107422,7 @@
    "00658050"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/saveload.cpp",
+  "source": "src/saveload.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -107977,7 +107977,7 @@
    "007246d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wave.cpp",
+  "source": "src/wave.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -108430,7 +108430,7 @@
    "0071bd00"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/voxlib.cpp",
+  "source": "src/voxlib.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -108702,7 +108702,7 @@
    "00730290"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtsel.cpp",
+  "source": "src/wdtsel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -109295,7 +109295,7 @@
    "00527850"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ipxmgr.cpp",
+  "source": "src/ipxmgr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -109964,7 +109964,7 @@
    "0069ed20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/super.cpp",
+  "source": "src/super.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -110430,7 +110430,7 @@
    "005b91e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/multiplayer.cpp",
+  "source": "src/multiplayer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -111315,7 +111315,7 @@
    "0060d010"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/partsys.cpp",
+  "source": "src/partsys.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -111725,7 +111725,7 @@
    "0060a7e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/particle.cpp",
+  "source": "src/particle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -112116,7 +112116,7 @@
    "00775b30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/xsurface.cpp",
+  "source": "src/xsurface.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -112505,7 +112505,7 @@
    "0071fe90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/walk.cpp",
+  "source": "src/walk.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -112980,7 +112980,7 @@
    "00531320"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/jumpjet.cpp",
+  "source": "src/jumpjet.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -113365,7 +113365,7 @@
   "symbol_overrides": {
    "004109a0": "?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z"
   },
-  "source": "rebuild/src/abstype.cpp",
+  "source": "src/abstype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -113582,7 +113582,7 @@
  },
  "audattr": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audattr.cpp",
+  "source": "src/audattr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -113660,7 +113660,7 @@
  },
  "audlists": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audlists.cpp",
+  "source": "src/audlists.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -113818,7 +113818,7 @@
  },
  "audtimer": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audtimer.cpp",
+  "source": "src/audtimer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -113899,7 +113899,7 @@
  },
  "audcache": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audcache.cpp",
+  "source": "src/audcache.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114025,7 +114025,7 @@
  },
  "vqalib_timer": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_timer.cpp",
+  "source": "src/vqalib_timer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114087,7 +114087,7 @@
  },
  "vqalib_dstream": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_dstream.cpp",
+  "source": "src/vqalib_dstream.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114136,7 +114136,7 @@
  },
  "vqalib_audio": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_audio.cpp",
+  "source": "src/vqalib_audio.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114230,7 +114230,7 @@
  },
  "vqalib_drawer": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_drawer.cpp",
+  "source": "src/vqalib_drawer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114365,7 +114365,7 @@
  },
  "vqalib_unvq": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_unvq.cpp",
+  "source": "src/vqalib_unvq.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114435,7 +114435,7 @@
  },
  "vqalib_unvqtran": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_unvqtran.cpp",
+  "source": "src/vqalib_unvqtran.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114511,7 +114511,7 @@
  },
  "vqoption": {
   "symbol_overrides": {},
-  "source": "rebuild/src/vqoption.cpp",
+  "source": "src/vqoption.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114581,7 +114581,7 @@
  },
  "audchanl": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audchanl.cpp",
+  "source": "src/audchanl.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114795,7 +114795,7 @@
   "symbol_overrides": {
    "00401940": "?File_Name@RawFileClass@@UBEPBDXZ"
   },
-  "source": "rebuild/src/audbag.cpp",
+  "source": "src/audbag.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -114951,7 +114951,7 @@
  },
  "audstrm": {
   "symbol_overrides": {},
-  "source": "rebuild/src/audstrm.cpp",
+  "source": "src/audstrm.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115237,7 +115237,7 @@
  },
  "unvqtblc": {
   "symbol_overrides": {},
-  "source": "rebuild/src/unvqtblc.cpp",
+  "source": "src/unvqtblc.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115329,7 +115329,7 @@
    "005b6a40"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mstimer.cpp",
+  "source": "src/mstimer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115395,7 +115395,7 @@
    "004d00d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/gametime.cpp",
+  "source": "src/gametime.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115469,7 +115469,7 @@
    "004d2a60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/getcpu.cpp",
+  "source": "src/getcpu.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115540,7 +115540,7 @@
    "005ac140"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpu.cpp",
+  "source": "src/mpu.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115611,7 +115611,7 @@
    "00602fd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/packet.cpp",
+  "source": "src/packet.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115749,7 +115749,7 @@
    "004bb160"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/field.cpp",
+  "source": "src/field.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115871,7 +115871,7 @@
    "0042f200"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/bench.cpp",
+  "source": "src/bench.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -115963,7 +115963,7 @@
    "0063d2d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/rle.cpp",
+  "source": "src/rle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116029,7 +116029,7 @@
    "00639710"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/readline.cpp",
+  "source": "src/readline.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116111,7 +116111,7 @@
    "00610140"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/pkstraw.cpp",
+  "source": "src/pkstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116213,7 +116213,7 @@
    "0060fd70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/pkpipe.cpp",
+  "source": "src/pkpipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116323,7 +116323,7 @@
    "005354e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/lcwstraw.cpp",
+  "source": "src/lcwstraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116389,7 +116389,7 @@
    "00535280"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/lcwpipe.cpp",
+  "source": "src/lcwpipe.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116463,7 +116463,7 @@
    "004cefa0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/fuse.cpp",
+  "source": "src/fuse.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116632,7 +116632,7 @@
    "00593680"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/milsectmr.cpp",
+  "source": "src/milsectmr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -116816,7 +116816,7 @@
    "0041f9c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/alphashp.cpp",
+  "source": "src/alphashp.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -117218,7 +117218,7 @@
    "00622fb0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/quat.cpp",
+  "source": "src/quat.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -117389,7 +117389,7 @@
    "006e1c20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/teleport.cpp",
+  "source": "src/teleport.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -117835,7 +117835,7 @@
    "00467b00"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/campscor.cpp",
+  "source": "src/campscor.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -118177,7 +118177,7 @@
    "00773670"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wwmouse.cpp",
+  "source": "src/wwmouse.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -118552,7 +118552,7 @@
    "00607ef0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/parasite.cpp",
+  "source": "src/parasite.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -119020,7 +119020,7 @@
    "00543cf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mainopt.cpp",
+  "source": "src/mainopt.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -119288,7 +119288,7 @@
    "00593210"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mech.cpp",
+  "source": "src/mech.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -119619,7 +119619,7 @@
    "0047fcf0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/combat.cpp",
+  "source": "src/combat.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -119988,7 +119988,7 @@
    "006e4b10"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/terrain.cpp",
+  "source": "src/terrain.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -120397,7 +120397,7 @@
    "004d2900"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/gdlgsupp.cpp",
+  "source": "src/gdlgsupp.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -120785,7 +120785,7 @@
    "00434820"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/blight.cpp",
+  "source": "src/blight.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -121145,7 +121145,7 @@
   "symbol_overrides": {
    "006c0180": "?Process_Task_Force@TeamTypeClass@@QAEXXZ"
   },
-  "source": "rebuild/src/teamtype.cpp",
+  "source": "src/teamtype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -121685,7 +121685,7 @@
    "006f13a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tunnel.cpp",
+  "source": "src/tunnel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -122084,7 +122084,7 @@
    "0070df90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vanim.cpp",
+  "source": "src/vanim.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -122402,7 +122402,7 @@
    "0072a880"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtmap.cpp",
+  "source": "src/wdtmap.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -123106,7 +123106,7 @@
    "006fa1e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/strtable.cpp",
+  "source": "src/strtable.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -123454,7 +123454,7 @@
    "0063ed30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/rocket.cpp",
+  "source": "src/rocket.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -123767,7 +123767,7 @@
    "00534340"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/laser.cpp",
+  "source": "src/laser.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -124130,7 +124130,7 @@
    "004fa570"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/houstype.cpp",
+  "source": "src/houstype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -124949,7 +124949,7 @@
    "005b5dc0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/msglist.cpp",
+  "source": "src/msglist.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -125270,7 +125270,7 @@
    "00413770"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/atracker.cpp",
+  "source": "src/atracker.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -125577,7 +125577,7 @@
    "005221a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ionblast.cpp",
+  "source": "src/ionblast.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -125975,7 +125975,7 @@
    "004b25c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ebolt.cpp",
+  "source": "src/ebolt.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -126340,7 +126340,7 @@
    "00637f90"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/radsite.cpp",
+  "source": "src/radsite.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -126797,7 +126797,7 @@
    "00494210"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/crc.cpp",
+  "source": "src/crc.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -126911,7 +126911,7 @@
    "00777870"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_config.cpp",
+  "source": "src/vqalib_config.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -126954,7 +126954,7 @@
    "00480b20": "?Command_Allows_Modified_Key@@YI_NABVCommandClass@@I@Z",
    "00480b40": "?Command_Allows_Key@@YI_NI@Z"
   },
-  "source": "rebuild/src/combuf2.cpp",
+  "source": "src/combuf2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -127024,7 +127024,7 @@
    "00719040"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/voxel.cpp",
+  "source": "src/voxel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -127348,7 +127348,7 @@
    "0070b600"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/unittype.cpp",
+  "source": "src/unittype.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -127723,7 +127723,7 @@
    "00407030"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/audio.cpp",
+  "source": "src/audio.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -128044,7 +128044,7 @@
    "00619e00"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/planmgr.cpp",
+  "source": "src/planmgr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -130816,7 +130816,7 @@
    "006b3300"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/taction.cpp",
+  "source": "src/taction.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -132196,7 +132196,7 @@
    "0062e9e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/queue.cpp",
+  "source": "src/queue.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -132837,7 +132837,7 @@
    "00707f60": "?Plan_Route@UnitClass@@QAEPAVAbstractClass@@PAV2@@Z",
    "006fdfb0": "_$E301"
   },
-  "source": "rebuild/src/unit.cpp",
+  "source": "src/unit.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -133847,7 +133847,7 @@
    "00636130"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/radbeam.cpp",
+  "source": "src/radbeam.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -134315,7 +134315,7 @@
    "00777850"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_buffer_.cpp",
+  "source": "src/vqalib_buffer_.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -134381,7 +134381,7 @@
    "0053e3d0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/logic.cpp",
+  "source": "src/logic.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -134617,7 +134617,7 @@
   "symbol_overrides": {
    "006809f0": "?Action@SelectClass@StripClass@SidebarClass@@MAEHIAAW4KeyNumType@@@Z"
   },
-  "source": "rebuild/src/sidebar.cpp",
+  "source": "src/sidebar.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -135587,7 +135587,7 @@
    "004b65c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/event.cpp",
+  "source": "src/event.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -135952,7 +135952,7 @@
   "symbol_overrides": {
    "0056b070": "?Delete_Index@?$DynamicVectorClass@USubzoneConnectionStruct@@@@QAE_NH@Z"
   },
-  "source": "rebuild/src/map.cpp",
+  "source": "src/map.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -138861,7 +138861,7 @@
    "00767550": "?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@@Z",
    "007679a0": "?keyHash@?$Dictionary@VWstring@@H@@AAEIABVWstring@@@Z"
   },
-  "source": "rebuild/src/wonline.cpp",
+  "source": "src/wonline.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -144092,7 +144092,7 @@
    "006846c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/skirmish.cpp",
+  "source": "src/skirmish.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -144383,7 +144383,7 @@
    "004983e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/dib.cpp",
+  "source": "src/dib.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -144475,7 +144475,7 @@
    "004ff1e0": "??8@YI_NAAVHSVClass@@ABV0@@Z",
    "004ff1f0": "??9@YI_NAAVHSVClass@@0@Z"
   },
-  "source": "rebuild/src/hsv.cpp",
+  "source": "src/hsv.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -144627,7 +144627,7 @@
    "00403ce0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/auddev.cpp",
+  "source": "src/auddev.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -145043,7 +145043,7 @@
    "004068f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/audevent.cpp",
+  "source": "src/audevent.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -145890,7 +145890,7 @@
    "004bbee0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/findpath2.cpp",
+  "source": "src/findpath2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -146211,7 +146211,7 @@
    "0063a880"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/reinf.cpp",
+  "source": "src/reinf.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -146445,7 +146445,7 @@
    "0069a450"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/stimer.cpp",
+  "source": "src/stimer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -146495,7 +146495,7 @@
    "0077cb20"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_task.cpp",
+  "source": "src/vqalib_task.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -146739,7 +146739,7 @@
    "0040ac80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/drv_dsnd.cpp",
+  "source": "src/drv_dsnd.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -147227,7 +147227,7 @@
   "symbol_overrides": {
    "0068cb20": "_$E24"
   },
-  "source": "rebuild/src/srfcache.cpp",
+  "source": "src/srfcache.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -147430,7 +147430,7 @@
    "0077b7a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/vqalib_loader.cpp",
+  "source": "src/vqalib_loader.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -147744,7 +147744,7 @@
    "00408710"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/audsrc.cpp",
+  "source": "src/audsrc.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -147895,7 +147895,7 @@
    "004deef0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/grphmenu.cpp",
+  "source": "src/grphmenu.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -148201,7 +148201,7 @@
    "006f7360"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/uicmnds.cpp",
+  "source": "src/uicmnds.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -149002,7 +149002,7 @@
    "00536ed0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ldprgmgr.cpp",
+  "source": "src/ldprgmgr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -149342,7 +149342,7 @@
    "006913f0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/startup.cpp",
+  "source": "src/startup.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -153328,7 +153328,7 @@
    "006ac7e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/tactical.cpp",
+  "source": "src/tactical.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -154612,7 +154612,7 @@
    "0051da30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/init.cpp",
+  "source": "src/init.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -158529,7 +158529,7 @@
    "00602a60"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ownrdraw.cpp",
+  "source": "src/ownrdraw.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -160625,7 +160625,7 @@
    "005aa830"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpobserver.cpp",
+  "source": "src/mpobserver.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -160843,7 +160843,7 @@
    "005ac540"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpunholyalliance.cpp",
+  "source": "src/mpunholyalliance.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161057,7 +161057,7 @@
    "005abbd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpsiege.cpp",
+  "source": "src/mpsiege.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161299,7 +161299,7 @@
    "0069abd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/stlscore.cpp",
+  "source": "src/stlscore.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161501,7 +161501,7 @@
    "0072d370"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/wdtprops.cpp",
+  "source": "src/wdtprops.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161727,7 +161727,7 @@
    "005a7530"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mpmanbattle.cpp",
+  "source": "src/mpmanbattle.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161793,7 +161793,7 @@
    "0040d850": "_$E23",
    "0040d870": "_$E26"
   },
-  "source": "rebuild/src/_palette.cpp",
+  "source": "src/_palette.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161901,7 +161901,7 @@
   "symbol_overrides": {
    "0040d890": "_$E6"
   },
-  "source": "rebuild/src/_pk.cpp",
+  "source": "src/_pk.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161947,7 +161947,7 @@
   "symbol_overrides": {
    "0040d8c0": "_$E4"
   },
-  "source": "rebuild/src/_rand.cpp",
+  "source": "src/_rand.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -161994,7 +161994,7 @@
    "0040d920": "_$E8",
    "0040d950": "_$E11"
   },
-  "source": "rebuild/src/_rect.cpp",
+  "source": "src/_rect.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -162062,7 +162062,7 @@
    "00408380"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/audplay.cpp",
+  "source": "src/audplay.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -162359,7 +162359,7 @@
    "00468f30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/category.cpp",
+  "source": "src/category.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -162422,7 +162422,7 @@
    "0040f0a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_voxel.cpp",
+  "source": "src/_voxel.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -162504,7 +162504,7 @@
    "004dd590"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/globals.cpp",
+  "source": "src/globals.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -168090,7 +168090,7 @@
    "0040ca70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_isotile.cpp",
+  "source": "src/_isotile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -168367,7 +168367,7 @@
    "0040c0c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_command.cpp",
+  "source": "src/_command.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -168556,7 +168556,7 @@
    "0040c4a0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_convert.cpp",
+  "source": "src/_convert.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -168712,7 +168712,7 @@
    "0040d210"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_milsectmr.cpp",
+  "source": "src/_milsectmr.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -168763,7 +168763,7 @@
    "0040d770"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_mixfile.cpp",
+  "source": "src/_mixfile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -168977,7 +168977,7 @@
    "0040e3c0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_rules.cpp",
+  "source": "src/_rules.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -169261,7 +169261,7 @@
    "0040e970"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_script.cpp",
+  "source": "src/_script.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -169527,7 +169527,7 @@
    "0040ea30"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_timer.cpp",
+  "source": "src/_timer.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -169608,7 +169608,7 @@
    "0040b280"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_astar.cpp",
+  "source": "src/_astar.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -169879,7 +169879,7 @@
    "0040d1e0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_map.cpp",
+  "source": "src/_map.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -170148,7 +170148,7 @@
    "0040bc80"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_astar2.cpp",
+  "source": "src/_astar2.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -170536,7 +170536,7 @@
    "0040acb0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_alpha.cpp",
+  "source": "src/_alpha.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -170585,7 +170585,7 @@
    "0040ce70"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_logic.cpp",
+  "source": "src/_logic.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -170754,7 +170754,7 @@
    "00594310"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/missile.cpp",
+  "source": "src/missile.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -170958,7 +170958,7 @@
    "00483410"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/const.cpp",
+  "source": "src/const.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -171148,7 +171148,7 @@
    "0060d780"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/pcx.cpp",
+  "source": "src/pcx.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -171200,7 +171200,7 @@
    "0040fcd0"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/_weapon.cpp",
+  "source": "src/_weapon.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -171455,7 +171455,7 @@
    "005b6a00"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/mssfx.cpp",
+  "source": "src/mssfx.cpp",
   "options": [
    "/O2",
    "/Ob2",
@@ -171520,7 +171520,7 @@
    "004b5830"
   ],
   "symbol_overrides": {},
-  "source": "rebuild/src/ending.cpp",
+  "source": "src/ending.cpp",
   "options": [
    "/O2",
    "/Ob2",

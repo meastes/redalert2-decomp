@@ -2,7 +2,7 @@
 literals), which databind cannot place (the masked pattern matches everywhere). Each unbound string literal
 COMDAT the table points to binds where its own bytes occur exactly once in the image's data (4-aligned);
 then the table's bytes, every relocation filled with its now-bound target, must occur exactly once. Both
-bindings go in the unit's own table; the whole-file audit compares every byte again. Run from rebuild/tools."""
+bindings go in the unit's own table; the whole-file audit compares every byte again. Run from tools/original_target."""
 import json, os, re, struct, sys
 sys.path.insert(0, os.getcwd())
 import rebuild as R
