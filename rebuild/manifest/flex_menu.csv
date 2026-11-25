@@ -1,6 +1,6 @@
 unit,entry,function,bytes,bucket,best,flex,flex_note,also,draft,gap_reason,allowance,brings,main_form,main_form_cost,tested_exact,net_bytes
-(summary),,main's accepted forms the rebuild's rules refuse: 22 rows / 64270 B,,,,,,,,,,,,,,
-(main forms),,A: 11 rows,23781,,,,,,,,,,A,,3 rows,8073
+(summary),,main's accepted forms the rebuild's rules refuse: 21 rows / 62592 B,,,,,,,,,,,,,,
+(main forms),,A: 10 rows,22103,,,,,,,,,,A,,3 rows,8073
 (main forms),,B: 8 rows,30099,,,,,,,,,,B,,0 rows,0
 (main forms),,C: 3 rows,10390,,,,,,,,,,C,,2 rows,8188
 (main forms),,D: 0 rows,0,,,,,,,,,,D,,0 rows,0
@@ -16,7 +16,6 @@ ldprgmgr,00535bf0,LoadProgressManager::Draw,3978,no_row,1906,a,"variation_candid
 map,005484e0,MapClass::Set_Map_Dimensions,5322,no_row,3665,a,variation_candidates.csv: a Cell operator+= forwarder in coord.h in the TPoint3D idiom (TPoint2D<short> const & operator += (TPoint2D<short> const & rvalue) {BASECLASS::operator += (rval,,yes,,,,,,,
 map,00564b60,MapClass::Register_Zone_Connection_Entries,1025,inline_call,74,a,variation_candidates.csv: main's record helper Set_Zone_Record with a SubzoneConnectionStruct temporary and count locals,,yes,,,,A,structure,no,1025
 map,00569320,MapClass::Can_Repair_Bridge,2109,no_row,3,a,"variation_candidates.csv: kind T (an evidenced twin header form held behind the count-sensitive exact rows map Zone_Reset 0x54EBD0, queue Print_CRCs 0x62A360 and sidebar SelectClass::Act",,yes,,,,,,,
-mapgen,0056e100,MapRegionClass::Create_Region_From_Cell,1678,inline_call,1,a,"variation_candidates.csv: ra2-decomp banked form banks/0x0058C800_ra2a_zone.cpp (11df85d; codex1 r2834 c347413fff, r2840 2749351c97): a single-use static inline Create_Seed_Region(cptr, ",,yes,,,,A,structure,no,1678
 missile,00593870,Projectile_Motion,2101,no_row,191,a,"variation_candidates.csv: kind C (statement and header forms chosen for the inline budget): codex1 r2713 (refs/c1pk/r2713, 39886119e8): ternaries for cell_distance (`airburst || veryhigh",,yes,,,,,,,
 netshare,005c8dd0,Set_Slot_Names,920,register_order,4,a,"variation_candidates.csv: kind B (data form): the seven fixed lobby entries as separate globals (ra2-decomp: DAT_00AC119C..B4) in place of LobbyEntries[7] (mischa85: one array, inferred)",,yes,,,,A,structure,yes,920
 ownrdraw,005e0760,Is_Tested_Control,1594,inline_call,1444,a,variation_candidates.csv: none admissible: as Enable_Animated_Control 0x5E4780 (the declared-only second name for Is_Listed_Kind),,yes,,,,B,structure,no,1594
@@ -201,7 +200,7 @@ wonline,0075f530,CChatEventSink::OnChannelJoin,5780,inline_body,,e,stays a flagg
 wonline,00767550,?keyHash@?$Dictionary@VWstring@@ULadder@WOL@@@@AAEIABVWstring@@@Z,29,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767bb0,WolNameTable::Get_Pointer_00767bb0,107,no_draft,,e,no draft yet,,no,,,,,,,
 wonline,00767cd0,WolNameTable::Key_Hash_00767cd0,29,no_draft,,e,no draft yet,,no,,,,,,,
-(total),,flex a: 38 functions,115361,,,a,,,,,,,,,,
+(total),,flex a: 37 functions,113683,,,a,,,,,,,,,,
 (total),,flex b: 53 functions,4649,,,b,,,,,,,,,,
 (total),,flex c: 1 functions,1913,,,c,,,,,,,,,,
 (total),,flex d: 3 functions,219,,,d,,,,,,,,,,
