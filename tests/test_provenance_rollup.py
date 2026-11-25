@@ -19,6 +19,8 @@ class NormaliseTests(unittest.TestCase):
         self.assertEqual(R.normalise('a', 'TibSun vector.h'), 'tibsun')
         self.assertEqual(R.normalise('a', 'RobinDigitalPro Draw_All'), 'robin')
         self.assertEqual(R.normalise('a', 'Generals GameText.cpp'), 'generals')
+        self.assertEqual(R.normalise('a', 'adopted from robin-ra2-1001-decomp bd7e611 (src/m85/src/alphashp.cpp; mischa85 had none)'),
+                         'robin')
 
     def test_several_or_none_is_mixed(self):
         self.assertEqual(R.normalise('a', 'existing adopted mischa85/ra2-decomp bodies'), 'mixed')
