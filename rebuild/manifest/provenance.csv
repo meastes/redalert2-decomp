@@ -5785,6 +5785,7 @@ houstype,004fb660,??0?$VectorClass@PBVAircraftTypeClass@@@@QAE@HPBQBVAircraftTyp
 houstype,004fb6b0,?QueryInterface@HouseTypeClass@@W3AGJABU_GUID@@PAPAX@Z,10,a,mischa85,yes,,range widened to the tail main files under the unit (lane R20),
 houstype,004fb6c0,?AddRef@HouseTypeClass@@W3AGKXZ,10,a,mischa85,yes,,range widened to the tail main files under the unit (lane R20),
 houstype,004fb6d0,?Release@HouseTypeClass@@W3AGKXZ,10,a,mischa85,yes,,range widened to the tail main files under the unit (lane R20),
+hover,004bfb60,??8?$TPoint2D@H@@QBE_NABV0@@Z,37,a,"TPoint2D<int>::operator== from the point template (header member); the ordinary hover unit emits it exact (Process and Motion_AI call it; infantry also emits it, hover is first in link order)",yes,1,"c2land C1W (codex1 r3156, r2983): refiled from fly, whose ordinary object does not emit it. Calibration: no",
 hover,004fb6e0,_$E2,40,a,mischa85,yes,,,
 hover,004fb710,_$E5,19,a,mischa85,yes,,,
 hover,004fb730,_$E8,19,a,mischa85,yes,,,
