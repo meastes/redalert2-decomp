@@ -2,9 +2,10 @@
 
 This project rebuilds the source code of Command & Conquer: Red Alert 2 (the 2000 Westwood
 game, version 1.006 of its `game.exe`) so that, compiled with the compiler Westwood used, it
-produces the original program again, byte for byte. About 94.3% of the code is rebuilt from source
-(94.5% counting each function checked on its own), in one source file per original source file,
-laid out like Westwood's own code. The rest is still taken from the original. It is a
+produces the original program again, byte for byte, in one source file per original source file,
+laid out like Westwood's own code. Most of the code is adopted from other projects, with credit; the
+largest source is mischa85's RedAlert2 (the split by source is below). What is not yet rebuilt from
+source is still taken from the original; [docs/STATUS.md](docs/STATUS.md) says how much. It is a
 decompilation (source code worked back out of a compiled program by hand and with tools), not a
 remake: the game logic is the original's.
 
@@ -48,9 +49,9 @@ The whole-file build already reproduces the original executable exactly (4,485,3
 SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`), because whatever is
 not yet rebuilt from source is still taken from the original. STATUS counts exactly what that is.
 
-Most of the text is adopted, with credit, from mischa85's RedAlert2 decompilation (16,875
-functions); 186 were reshaped from this project's earlier tree, 163 written fresh, and 592 came from
-the Windows workers. Every accepted function's provenance is in `manifests/provenance.csv`; the
+<!-- generated:sources -->
+<!-- /generated:sources -->
+Every accepted function's provenance is in `manifests/provenance.csv`; the
 working notes (provenance classes, how the parked tail is worked, rulings) are in
 [docs/REBUILD.md](docs/REBUILD.md).
 
