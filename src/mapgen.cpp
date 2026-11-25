@@ -4615,7 +4615,7 @@ inline double Sample_Truncated_Normal_Inline(double mean, double scale, double l
 /// Reads the random map generator's settings from RMG.INI's General section: the tiberium limits, the level light
 /// and theater ambient light lists, the vegetation limits, the tree count and the buildings that light ore patches.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: against the image bound (1,897 B) 1,429 bytes differ (was 1,536 with its references bound; the lamp lists through a scoped const reference as ra2-decomp's rules.cpp reads its type lists; left: the temporary cleanup at four integer keys); main: best 61.57, tried once
+#ifdef RA2_NON_MATCHING // not exact: 127 of 1897 bytes differ against the image-derived bound 00579960 (was 1,429; the three scalar reads through once-used int locals and the two ore-patch lamp lists assigned directly, as RobinDigitalPro/ra2-1001-decomp 0e7d050 src/m85/src/mapgen.cpp has them: reference-borne once-used copies, flag reference-borne if it lands; 81 of 83 calls in order); main: best 61.57, tried once
 void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 {
 	static char const * section = "General"; // RA2: the section name is a static pointer (0x7E0BE4), read for every key
@@ -4631,8 +4631,10 @@ void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 	TemperateAmbientLight.Clear();
 	SnowAmbientLight.Clear();
 
-	RMGMinimumTiberium = ini->Get_Int(section, "RMGMinimumTiberium", RMGMinimumTiberium);
-	RMGMaximumTiberium = ini->Get_Int(section, "RMGMaximumTiberium", RMGMaximumTiberium);
+	int minimum = ini->Get_Int(section, "RMGMinimumTiberium", RMGMinimumTiberium);
+	RMGMinimumTiberium = minimum;
+	int maximum = ini->Get_Int(section, "RMGMaximumTiberium", RMGMaximumTiberium);
+	RMGMaximumTiberium = maximum;
 	RMGLevelLightSettings = ini->Get_IntList(section, "RMGLevelLightSettings", RMGLevelLightSettings);
 	RMGVegetationMinimums = ini->Get_IntList(section, "RMGVegetationMinimums", RMGVegetationMinimums);
 	RMGVegetationMaximums = ini->Get_IntList(section, "RMGVegetationMaximums", RMGVegetationMaximums);
@@ -4644,16 +4646,11 @@ void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 	SnowAmbientRed = ini->Get_IntList(section, "SnowAmbientRed", SnowAmbientRed);
 	SnowAmbientGreen = ini->Get_IntList(section, "SnowAmbientGreen", SnowAmbientGreen);
 	SnowAmbientBlue = ini->Get_IntList(section, "SnowAmbientBlue", SnowAmbientBlue);
-	MaxTrees = ini->Get_Int(section, "MaxTrees", MaxTrees);
+	int trees = ini->Get_Int(section, "MaxTrees", MaxTrees);
+	MaxTrees = trees;
 
-	{
-		TypeList<BuildingTypeClass const *> const & parsed = TGet_TypeList<BuildingTypeClass>(*ini, section, "TemperateOrePatchLamps", TemperateOrePatchLamps);
-		TemperateOrePatchLamps = parsed;
-	}
-	{
-		TypeList<BuildingTypeClass const *> const & parsed = TGet_TypeList<BuildingTypeClass>(*ini, section, "SnowOrePatchLamps", SnowOrePatchLamps);
-		SnowOrePatchLamps = parsed;
-	}
+	TemperateOrePatchLamps = TGet_TypeList<BuildingTypeClass>(*ini, section, "TemperateOrePatchLamps", TemperateOrePatchLamps);
+	SnowOrePatchLamps = TGet_TypeList<BuildingTypeClass>(*ini, section, "SnowOrePatchLamps", SnowOrePatchLamps);
 
 	delete ini;
 	file.Close();
