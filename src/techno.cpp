@@ -4581,7 +4581,7 @@ static inline Rect Target_Laser_Rect(Point2D const & point)
  *   07/03/1995 JLB : Moving platforms fire inaccurate projectiles.                            *
  *   02/22/1996 JLB : Handles camera "weapon" case.                                            *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 3479 bytes differ (6019-byte body; previously 4371; ra2-decomp's banked forms: every call and the frame are the image's; 39 instructions in operand-order sites. The count of local symbols (period 32, the same from any place and for int, double and class locals) moves the Set_Yaw, Set_Pitch and two of the Set_Speed sites: at 9 to 12 more the frame and all but 14 bytes are the image's. The flak sum (the image squares Z, X, Y), the X product of Set_Speed and the ZAdjust mask stay at every count; no spelling of TPoint3D::Length moves the sum, and the mask alone answers to `MIN(dy / -4, 0)`, which neither the archive nor the bank has (lane F60))
+#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (6019-byte body; previously 3479; ra2-decomp's matched twin text (2e5b2c1) for the velocity scaling (Nonzero_Check and operator *=), the flak block (TPoint3D<float> copy-initialised, a named scatter angle in both arms), the muzzle animation's zadjust in one expression with min, the firing direction assigned straight from atan2 and the reveal test through As_Object: every call, the frame and all but one site are the image's with no added local. Left: the flak sum of squares, where the image adds Z, X, Y and ours X, Y, Z. It does not follow the local count (lane F60), live stores ahead of it, the written order of the sum (Z*Z + X*X + Y*Y compiles to X, Y, Z) or eighteen named-double forms; Yuri's Revenge sums X, Y, Z under the twin's text (lanes F59, F62). The radial turret facing is left as it was: the twin's form follows a reference not cleared here (lane F62, 2026-11-25))
 BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 {
 	WeaponTypeClass * weapon = Get_Class_Weapon_Data(which)->Weapon;
@@ -4671,23 +4671,22 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 		}
 		Coord displacement = Predict_Target_Coord() - fire_coord;
 		if (btype->IsInaccurate && btype->IsArcing) {
-			if (!btype->FlakScatter || btype->IsInvisible) {
-				int spread = Scen->RandomNumber(Rule->BallisticScatter / 2, Rule->BallisticScatter);
-				DirType facing(Random_Double(0.0, M_PI * 2));
-				displacement = Move_Coord(displacement, facing, spread);
-			} else {
-				TPoint3D<float> vec(displacement.X, displacement.Y, displacement.Z);
+			if (btype->FlakScatter && !btype->IsInvisible) {
+				TPoint3D<float> vec = TPoint3D<float>(displacement.X, displacement.Y, displacement.Z);
 				float distance = vec.Length();
-				int spread = Random_Pick(0, Rule->BallisticScatter);
-				spread *= (int)distance;
-				spread /= Weapon_Range(which);
-				DirType facing(Random_Double(0.0, M_PI * 2));
-				displacement = Move_Coord(displacement, facing, spread);
+				int scatter = Random_Pick(0, Rule->BallisticScatter);
+				scatter *= (int)distance;
+				scatter /= Weapon_Range(which);
+				double scatter_angle = Random_Double(0.0, M_PI * 2.0);
+				displacement = Move_Coord(displacement, DirType(scatter_angle), scatter);
+			} else {
+				int spread = Scen->RandomNumber(Rule->BallisticScatter / 2, Rule->BallisticScatter);
+				double scatter_angle = Random_Double(0.0, M_PI * 2.0);
+				displacement = Move_Coord(displacement, DirType(scatter_angle), spread);
 			}
 		}
 		if (btype->ROT == 0 && !btype->IsDropping) {
-			double angle = fastmath::atan2((double)-displacement.Y, (double)displacement.X);
-			dir = DirType(angle);
+			dir = fastmath::atan2((double)-displacement.Y, (double)displacement.X);
 		} else {
 			dir = Fire_Direction();
 			if (btype->IsDropping) {
@@ -4707,7 +4706,8 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 			bullet->MaxSpeed = weapon->MaxSpeed;
 		}
 		velocity.Set(0.0, 0.0, 0.0);
-		velocity.Set_Speed((double)speed);
+		velocity.Nonzero_Check();
+		velocity *= speed / velocity.Speed();
 		if (segments > 0) {
 			double angle = M_PI / segments * RadialFireSegment - M_PI_2;
 			DirType yaw(PrimaryFacing.Current().As_Radian() + angle);
@@ -4803,9 +4803,8 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 				if (anim_type != 0) {
 					AnimClass * anim = new AnimClass(anim_type, fire_coord);
 					if (RTTI == RTTI_BUILDING) {
-						int dy = (fire_coord - Render_Coord()).Y;
-						int zadjust = dy / -4;
-						anim->ZAdjust = MIN(zadjust, 0);
+						int zadjust = (fire_coord - Render_Coord()).Y / -4;
+						anim->ZAdjust = min(zadjust, 0);
 						BuildingClass * building = static_cast<BuildingClass *>(this);
 						if (building->GetOccupantCount() > 0) {
 							anim->ZAdjust = -200;
@@ -4857,8 +4856,9 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 				Mark(MARK_CHANGE);
 				if (!(IsOwnedByPlayer || IsDiscoveredByPlayer)
 				|| ((Map.Is_Shrouded(Center_Coord()) || Map.Is_Fogged(Center_Coord())) && !(RTTI == RTTI_AIRCRAFT && IsOwnedByPlayer))) {
-					if ((target->AbstractFlags & ABSTRACT_OBJECT)) {
-						HouseClass * owner = static_cast<ObjectClass *>(target)->Owner_HouseClass();
+					ObjectClass * obj = As_Object(target);
+					if (obj != NULL) {
+						HouseClass * owner = obj->Owner_HouseClass();
 						if (owner != 0 && owner->Is_Player_Control() && weapon->RevealOnFire) {
 							Map.RevealArea1(Center_Coord(), 3, owner, false, false, false, true, false);
 							Map.RevealArea3(Center_Coord(), 0, 4, 0);

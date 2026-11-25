@@ -2101,7 +2101,7 @@ int SidebarClass::StripClass::Get_Progress(int index)
  *   12/31/1994 JLB : Created.                                                                 *
  *   08/06/1995 JLB : Handles multi factory tracking in same strip.                            *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (outline pixel channel shifts)
+#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ (outline pixel channel shifts: the image packs Blue, Red, Green from the by-value copy, ours Blue, Green, Red; the text colour below is the image's. ra2-decomp's matched twin (2e5b2c1) measured, lane F62, 2026-11-25: its named print styles change nothing here (in Yuri's Revenge they meet a count for the observer rows, which RA2 lacks), its colour copy with the three-value call turns the text colour instead (48); neither pixel follows the local count, and distinct live globals turn them only to orders the image does not have)
 void SidebarClass::StripClass::Draw_It(bool complete)
 {
 	if (AllowedToDraw && (IsToRedraw || complete)) { // RA2: only an active strip is drawn
