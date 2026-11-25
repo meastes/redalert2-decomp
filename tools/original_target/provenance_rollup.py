@@ -11,7 +11,7 @@ row of the catalog (manifests/catalog: the rows the whole-file build accepts) to
   reshaped-from-main  class b: a body from this project's earlier tree (src-final), reshaped
   fresh               class c: written fresh from the Ghidra seed and the class layout
   mischa85, ra2-decomp, tibsun, robin, renegade, generals
-                      class a whose text_source names exactly one of these references
+                      class a whose text_source names exactly one of these references, or starts "adopted from" one
                       (a class a row whose text_source names several references or none, e.g. "inherited
                       adopted unit", takes the adopted origin of its unit file in manifests/adopted.csv; the
                       table shows how many rows were placed that way)
@@ -49,6 +49,11 @@ def normalise(cls, text_source):
     if cls == 'c':
         return 'fresh'
     text = (text_source or '').lower()
+    lead = re.match(r'\s*(?:adopted\s+)?from\s+(\S+)', text)       # "adopted from robin-ra2-1001-decomp ...": that one
+    if lead:
+        named = [name for name, pattern in REFERENCES if re.search(pattern, lead.group(1))]
+        if len(named) == 1:
+            return named[0]
     found = [name for name, pattern in REFERENCES if re.search(pattern, text)]
     return found[0] if len(found) == 1 else 'mixed'
 
