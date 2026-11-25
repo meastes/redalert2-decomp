@@ -1,4 +1,4 @@
-"""nodraft_queue.py: write rebuild/manifest/no_draft_queue.csv, the workers' queue for functions with no text in
+"""nodraft_queue.py: write manifests/no_draft_queue.csv, the workers' queue for functions with no text in
 the rebuild tree (lane R43, 2026-11-19).
 
 Two groups, per unit (address order inside a unit):

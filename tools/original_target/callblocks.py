@@ -1,7 +1,7 @@
 """callblocks.py [UNIT ...] [--write] [--recheck]: callee-first map of the call buckets (lane R44, review session
 ordering 2026-11-19).
 
-For every row of rebuild/manifest/tail_buckets.csv in the buckets inline_call, calls_differ and inline_body, the
+For every row of manifests/tail_buckets.csv in the buckets inline_call, calls_differ and inline_body, the
 unit's text (guards open, as tailmap.py compiles it; never the tree's file) is compiled twice: with its options,
 and with /Ob0 appended (no inline expansion at all). The /Ob0 object's direct calls of the row's function are
 every call its source makes. A callee is expanded
@@ -19,7 +19,7 @@ Each expanded callee is looked up among the rows of units.json (any unit) by its
 
 A caller with a callee the original expands that is parked, no_draft or count_sensitive is BLOCKED on it (only exact
 rows release it); a callee in a unit or row a Windows worker holds is listed with the worker. --write writes
-rebuild/manifest/caller_blocks.csv: one line per blocked caller (unit, entry, function, bytes, bucket,
+manifests/caller_blocks.csv: one line per blocked caller (unit, entry, function, bytes, bucket,
 blockers as 'unit:entry:symbol:status[:worker]' joined by ' | ', carry = blockers in non-worker units).
 
 --recheck (after a landing; compiles nothing): re-reads caller_blocks.csv and the current last checks, and

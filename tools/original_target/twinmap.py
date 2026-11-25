@@ -3,7 +3,7 @@
 the rebuild has not made exact (lane L2, 2026-11-19; candidates and --new-since lane O75, 2026-11-24).
 
 Candidates (lane O75): every RA2 function the tools know, from main's manifests/function_map.csv, the rebuild's
-units.json rows and rebuild/manifest/image_bounds.csv, less those the rebuild catalog holds or whose unit's
+units.json rows and manifests/image_bounds.csv, less those the rebuild catalog holds or whose unit's
 current check (build/r/last) finds exact. Each carries the rebuild's state (class Ours: catalogued rows are
 left out; guarded draft with its score, count-sensitive, active, row with no draft, image bound or main row
 with no rebuild row). Rows that landed drop out by themselves; tail_buckets.csv only adds its bucket.
@@ -30,11 +30,11 @@ near_unmatched, ra2_only.
 
 Text: their text is read at the `// FUNCTION|SYNTHETIC|TEMPLATE: GAMEMD 0x...` annotation of their_path
 (a body when code follows; "header" when the annotation only names a function defined elsewhere). Ours is
-the definition of the row's name in rebuild/src/<unit>.cpp (any guard state; the closest overload by text).
+the definition of the row's name in src/<unit>.cpp (any guard state; the closest overload by text).
 text_sim is a token ratio over both bodies with comments and spaces removed; text_same says "same" when the
 token lists are equal.
 
---write writes rebuild/manifest/tail_twins.csv (one line per candidate) and rebuild/manifest/twin_queue.csv
+--write writes manifests/tail_twins.csv (one line per candidate) and manifests/twin_queue.csv
 (rows with a matched twin, by bytes) and prints the split. Without it nothing is written.
 
 --new-since (the daily pull's first step, lane O75): the YR functions in ra2-decomp's data/manifest.csv at B
@@ -63,9 +63,8 @@ import capstone
 from capstone import x86_const as X
 
 TOOLS = Path(__file__).resolve().parent
-REBUILD = TOOLS.parent
-ROOT = REBUILD.parent
-MANIFEST = REBUILD / 'manifest'
+ROOT = TOOLS.parents[1]
+MANIFEST = ROOT / 'manifests'
 sys.path.insert(0, str(TOOLS))
 from guard import demangle  # noqa: E402
 
@@ -268,8 +267,8 @@ _our_cache = {}
 
 
 def definitions(unit, name):
-    """[(line, offset, text)] of every definition of Class::Name (or Name) at file scope in rebuild/src/<unit>.cpp."""
-    p = REBUILD / 'src' / (unit + '.cpp')
+    """[(line, offset, text)] of every definition of Class::Name (or Name) at file scope in src/<unit>.cpp."""
+    p = ROOT / 'src' / (unit + '.cpp')
     if p not in _our_cache:
         _our_cache[p] = p.read_text(errors='replace') if p.exists() else ''
     text = _our_cache[p]
@@ -288,7 +287,7 @@ def definitions(unit, name):
 
 
 def our_texts(unit, name):
-    """Every definition of Class::Name (or Name) at file scope in rebuild/src/<unit>.cpp: [(line, text)]."""
+    """Every definition of Class::Name (or Name) at file scope in src/<unit>.cpp: [(line, text)]."""
     return [(line, text) for line, _, text in definitions(unit, name)]
 
 
@@ -366,7 +365,7 @@ class Ours:
       header-form parked        units.json header_form_parked
       guarded draft[, no row]   its definition is under RA2_NON_MATCHING (the guard's score follows)
       active, not exact         an active definition the unit's check does not find exact
-      row, no definition in the unit file   a unit row whose name is not defined in rebuild/src/<unit>.cpp
+      row, no definition in the unit file   a unit row whose name is not defined in src/<unit>.cpp
                                 (a header inline or template)
     A row's tailmap bucket (tail_buckets.csv, as of its last --write) follows in brackets.
       image bound, no row       image_bounds.csv only
@@ -468,7 +467,7 @@ class Ours:
             if defs:
                 break
         if f['unit'] not in self._spans:
-            p = REBUILD / 'src' / (f['unit'] + '.cpp')
+            p = ROOT / 'src' / (f['unit'] + '.cpp')
             self._spans[f['unit']] = guard_spans(p.read_text(errors='replace')) if p.exists() else []
         guarded = [label for _, at, _ in defs for a, b, label in self._spans[f['unit']] if a <= at < b]
         bucket = self.buckets.get(h)
@@ -987,7 +986,7 @@ def headers(min_sim=0.95):
     header forms and theirs, for the classes the text names and the headers the unit includes directly."""
     rows = [r for r in read_csv(MANIFEST / 'tail_twins.csv') if r['twin_class'] == 'identical_matched'
             and r['text_sim'] and float(r['text_sim']) >= min_sim]
-    ofiles = header_files([REBUILD / 'include'])
+    ofiles = header_files([ROOT / 'include'])
     tfiles = header_files([TIBSUN, THEIRS / 'include'])
     obase = {Path(k).name: v for k, v in ofiles.items()}
     tbase = {Path(k).name: v for k, v in tfiles.items()}
@@ -1005,7 +1004,7 @@ def headers(min_sim=0.95):
         for c in sorted(set(toks) | ({cls} if cls else set())):
             if c in ours and c in theirs and (c == cls or used_as_type(toks, c)):
                 involved[c].append(tag)
-        src = (REBUILD / 'src' / (r['unit'] + '.cpp')).read_text(errors='replace')
+        src = (ROOT / 'src' / (r['unit'] + '.cpp')).read_text(errors='replace')
         for h in re.findall(r'^\s*#\s*include\s*"([^"]+)"', src, re.M):
             included[Path(h).name].append(tag)
     out = []
@@ -1023,7 +1022,7 @@ def headers(min_sim=0.95):
         d = header_decl_diff(obase[h].read_text(errors='replace'), tbase[h].read_text(errors='replace'))
         rel = str(tbase[h].relative_to(THEIRS / 'include' if str(tbase[h]).startswith(str(THEIRS)) else TIBSUN))
         out.append(dict(kind='header', name=h, rows=' '.join(sorted(set(users))),
-                        our_header=str(obase[h].relative_to(REBUILD / 'include')), their_header=rel,
+                        our_header=str(obase[h].relative_to(ROOT / 'include')), their_header=rel,
                         their_base='ra2-decomp' if str(tbase[h]).startswith(str(THEIRS)) else 'TibSun',
                         status='same' if d is None else 'differs', **(d or {})))
     cols = []
@@ -1062,14 +1061,14 @@ def count_decls(text):
 
 def countsens():
     units = json.load(open(MANIFEST / 'units.json'))
-    ours = header_files([REBUILD / 'include'])
+    ours = header_files([ROOT / 'include'])
     theirs = header_files([TIBSUN, THEIRS / 'include'])
     for u, info in sorted(units.items()):
         for e, cs in sorted((info.get('count_sensitive') or {}).items()):
             print('%s %s: %s' % (u, e, cs['header']))
             for h in dict.fromkeys(re.findall(r'(\w+\.(?:h|cpp))', cs['header'])):
                 if h.endswith('.cpp'):
-                    a, b = REBUILD / 'src' / h, THEIRS / 'src' / h
+                    a, b = ROOT / 'src' / h, THEIRS / 'src' / h
                 else:
                     a, b = ours.get(h), theirs.get(h)
                 if not a or not b or not Path(a).exists() or not Path(b).exists():

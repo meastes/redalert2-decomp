@@ -1,7 +1,7 @@
 """inline_probe.py UNIT ENTRY [--symbol NAME] [--callee NAME] [--pad K --stmt TEXT]: where VC6's /Ob2 inline
 budget runs out in one function (lane R13).
 
-Without --pad: compiles rebuild/src/UNIT.cpp once and lists the direct calls of the row's function, in address
+Without --pad: compiles src/UNIT.cpp once and lists the direct calls of the row's function, in address
 order, in our object and in the original, aligned by callee. A callee the original calls where our object has no
 call was expanded by us and not by the original (the original's budget ran out first); the reverse means the
 original expanded a site that we call.
@@ -14,7 +14,7 @@ every callee). The k at which a site flips from expanded to called measures the 
 units of TEXT's expansion; when the original calls a site that k=0 expands, the k that first calls it is how
 much cheaper our text is than the original's before that site.
 
-The compile is the check's own (options, include path); nothing in rebuild/manifest is written."""
+The compile is the check's own (options, include path); nothing in manifests is written."""
 import argparse
 import difflib
 import json

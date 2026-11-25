@@ -1,12 +1,12 @@
 """Tests for the rebuild's 'exact with no judgment call' figure (rebuild_census.clean_exact, judgment_entries;
 user-approved process change, 2026-11-22, lane O37): the headline sets with every flagged row left out.
 
-Run: RA2_TREE=rebuild python -m unittest discover -s rebuild/tests"""
+Run: python -m unittest discover -s tests"""
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'original_target'))
 import rebuild_census as C     # noqa: E402
 
 
@@ -73,7 +73,7 @@ class JudgmentKindTests(unittest.TestCase):
         # A held structure item is not in the tree, so the rows it would flip rest on no judgment: it belongs in
         # variation_candidates.csv, not header_judgments.csv (owner, 2026-11-23: OwnerDraw::WinData, codex1 r2703).
         import csv
-        path = Path(__file__).resolve().parents[1] / 'manifest' / 'header_judgments.csv'
+        path = Path(__file__).resolve().parents[1] / 'manifests' / 'header_judgments.csv'
         for r in csv.DictReader(path.open(encoding='utf-8')):
             self.assertNotRegex(C.judgment_text(r['judgment']), r'^(structure item, )?held\b', r['member'])
             self.assertIsNotNone(C.judgment_kind(r['judgment']), r['member'])

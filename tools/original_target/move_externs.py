@@ -1,7 +1,7 @@
 """move_externs.py UNIT... [--dry]: conform a unit's stray extern declarations (user, 2026-11-17: externs
-belong in headers). Each file-scope `extern` line of rebuild/src/UNIT.cpp is removed; when no header of the
+belong in headers). Each file-scope `extern` line of src/UNIT.cpp is removed; when no header of the
 rebuild tree declares the name yet, the declaration moves to its home header: the header of the unit that
-defines the name in rebuild/src, else the header of the module mischa85's maps put its address in, else
+defines the name in src, else the header of the module mischa85's maps put its address in, else
 globals.h (the tree's externs header). The unit then includes that header. Lines that are not one complete
 declaration are reported and left (lane R2)."""
 import csv, re, sys
@@ -9,8 +9,8 @@ from pathlib import Path
 import rebuild as R
 import cleanup_census as C
 
-INC = R.REBUILD / 'include'
-SRC = R.REBUILD / 'src'
+INC = R.ROOT / 'include'
+SRC = R.ROOT / 'src'
 LINE = re.compile(r'^extern\s+(?!"C"\s*\{)(.*;)\s*(//.*)?$')
 
 

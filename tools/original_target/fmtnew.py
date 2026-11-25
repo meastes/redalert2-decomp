@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Format only the lines a change adds or modifies in rebuild/src and rebuild/include (lane F1, 2026-11-19).
+"""Format only the lines a change adds or modifies in src and include (lane F1, 2026-11-19).
 
     fmtnew.py [--base REV] [--dry-run] [--no-check] [PATH...]
 
 The changed lines are those of `git diff -U0 BASE` (BASE against the working tree; default the merge-base of
-HEAD and rebuild-trial). Whole files are never formatted, so the Westwood layout of the adopted text stays as
-it is: a changed line whose text occurs in the file's adopted origin (manifest/adopted.csv; the reference
-checkouts under private/reference) counts as adopted and is left alone. clang-format runs with rebuild/.clang-format on the changed ranges only,
+HEAD and main). Whole files are never formatted, so the Westwood layout of the adopted text stays as
+it is: a changed line whose text occurs in the file's adopted origin (manifests/adopted.csv; the reference
+checkouts under private/reference) counts as adopted and is left alone. clang-format runs with .clang-format on the changed ranges only,
 and only whitespace edits that keep the line count are applied (64 places use __LINE__; moving a line can
 change compiled bytes), so the file keeps every line where it was. Kept as written: `return(x)` (clang-format
 would put a space after `return`).
 
 After formatting, every touched unit is checked again (`rebuild.py check UNIT`, for a header every unit whose
 include closure holds it). A unit whose set of exact rows changes has its files restored unformatted; the
-restored lines are listed in manifest/format_exempt.csv so the census does not count them, and the run
+restored lines are listed in manifests/format_exempt.csv so the census does not count them, and the run
 reports them. Meant for the owner's landing; workers need not run it.
 
 The census item "new lines not in house format" (rebuild_census.py) uses `unformatted()` over the same diff.
@@ -29,10 +29,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REBUILD = ROOT / 'rebuild'
-MANIFEST = REBUILD / 'manifest'
+MANIFEST = ROOT / 'manifests'
 EXEMPT = MANIFEST / 'format_exempt.csv'
-STYLE = REBUILD / '.clang-format'
+STYLE = ROOT / '.clang-format'
 REFERENCES = {'mischa85': ROOT / 'private/reference/mischa85-RedAlert2',
               'tibsun': ROOT / 'private/reference/TibSun',
               'ra2-decomp': ROOT / 'private/reference/ra2-decomp'}
@@ -55,19 +54,27 @@ def clang_format():
 
 
 def default_base():
-    """RA2_FMT_BASE, else the merge-base of HEAD and rebuild-trial (None when neither exists)."""
+    """RA2_FMT_BASE, else the merge-base of HEAD and main (None when neither exists)."""
     base = os.environ.get('RA2_FMT_BASE')
     if base:
         return base
-    r = subprocess.run(['git', '-C', str(ROOT), 'merge-base', 'HEAD', 'rebuild-trial'], capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', str(ROOT), 'merge-base', 'HEAD', 'main'], capture_output=True, text=True)
     return r.stdout.strip() or None
 
 
 def changed_lines(base, paths=None):
     """{path: sorted line numbers (1-based, working tree)} added or modified since BASE."""
-    out = git('diff', '-U0', '--no-color', '--no-ext-diff', '--no-renames', base, '--',
-              *(paths or ['rebuild/src', 'rebuild/include']))
-    untracked = git('ls-files', '--others', '--exclude-standard', '--', *(paths or ['rebuild/src', 'rebuild/include']))
+    # A base from before the layout move (2026-11-25, lane O88: rebuild/src and rebuild/include became src and
+    # include) is diffed with rename detection over both spellings, so a moved file counts only its changed lines.
+    before_move = subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', '%s:rebuild/src' % base],
+                                 capture_output=True).returncode == 0
+    if before_move:
+        out = git('diff', '-U0', '--no-color', '--no-ext-diff', '-M', base, '--',
+                  *(paths or ['src', 'include']), 'rebuild/src', 'rebuild/include')
+    else:
+        out = git('diff', '-U0', '--no-color', '--no-ext-diff', '--no-renames', base, '--',
+                  *(paths or ['src', 'include']))
+    untracked = git('ls-files', '--others', '--exclude-standard', '--', *(paths or ['src', 'include']))
     found, current = {}, None
     for line in out.splitlines():
         if line.startswith('+++ '):
@@ -98,7 +105,7 @@ def origin_texts(path):
     if row and row['origin'] in REFERENCES:
         sources = [(REFERENCES[row['origin']], row['commit'], row['origin_path'])]
     else:   # not in the ledger: whatever the references hold under the same name counts as adopted
-        name = path.split('/', 2)[2]
+        name = path.split('/', 1)[1]
         sources = [(REFERENCES['mischa85'], 'HEAD', 'src/' + name), (REFERENCES['mischa85'], 'HEAD', 'include/' + name),
                    (REFERENCES['tibsun'], 'HEAD', 'code/' + name), (REFERENCES['ra2-decomp'], 'HEAD', 'src/' + name),
                    (REFERENCES['ra2-decomp'], 'HEAD', 'include/' + name)]
@@ -236,9 +243,9 @@ def unformatted(base=None, paths=None, detail=False):
     base = base or default_base()
     cf = clang_format()
     if not base:
-        return 0, 'no base (set RA2_FMT_BASE or have a rebuild-trial branch)'
+        return 0, 'no base (set RA2_FMT_BASE or have a main branch)'
     if not cf or not STYLE.exists():
-        return 0, 'clang-format or rebuild/.clang-format not found: not measured'
+        return 0, 'clang-format or .clang-format not found: not measured'
     exempt = exemptions()
     count, listed = 0, []
     for path, lines in sorted(changed_lines(base, paths).items()):
@@ -263,11 +270,11 @@ def units_by_source():
 
 
 def includers(header, units):
-    """Units whose include closure holds HEADER (a path under rebuild/include)."""
-    sys.path.insert(0, str(REBUILD / 'tools'))
+    """Units whose include closure holds HEADER (a path under include)."""
+    sys.path.insert(0, str(ROOT / 'tools/original_target'))
     import rebuild as R
-    name = Path(header).relative_to('rebuild/include').as_posix()
-    roots = [REBUILD / 'include']
+    name = Path(header).relative_to('include').as_posix()
+    roots = [ROOT / 'include']
     found = []
     for u, info in sorted(units.items()):
         src = ROOT / info['source']
@@ -285,8 +292,8 @@ PYTHON = sys.executable
 def exact_rows(unit):
     """UNIT's rows from a fresh check as (entry, status, differing bytes); None when the unit fails to compile."""
     import json
-    env = dict(os.environ, RA2_TREE='rebuild')
-    r = subprocess.run([PYTHON, '-B', str(REBUILD / 'tools/rebuild.py'), 'check', unit], cwd=ROOT, env=env,
+    env = dict(os.environ)
+    r = subprocess.run([PYTHON, '-B', str(ROOT / 'tools/original_target/rebuild.py'), 'check', unit], cwd=ROOT, env=env,
                        capture_output=True, text=True)
     last = ROOT / 'build/r/last' / (unit + '.json')
     if r.returncode not in (0, 1) or not last.exists():
@@ -309,11 +316,11 @@ def record_exempt(path, text_lines, lines):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--base', help='diff base (default RA2_FMT_BASE or merge-base of HEAD and rebuild-trial)')
+    ap.add_argument('--base', help='diff base (default RA2_FMT_BASE or merge-base of HEAD and main)')
     ap.add_argument('--dry-run', action='store_true', help='report what would change, write nothing')
     ap.add_argument('--no-check', action='store_true', help='skip the per-unit checks (never at a landing)')
     ap.add_argument('--skip', action='append', default=[], help='unit to leave alone (e.g. one a lane holds)')
-    ap.add_argument('--own', action='store_true', help='every line of PATHS (default all of rebuild/src and include) '
+    ap.add_argument('--own', action='store_true', help='every line of PATHS (default all of src and include) '
                     'that is not in its adopted origin, not only the diff: the cleanup pass over our own text')
     ap.add_argument('--range', help='FIRST-LAST: only these lines (with one PATH)')
     ap.add_argument('paths', nargs='*')
@@ -327,7 +334,7 @@ def main():
     exempt = exemptions()
     originals, plans = {}, {}
     if args.own:
-        files = git('ls-files', '--', *(args.paths or ['rebuild/src', 'rebuild/include'])).split()
+        files = git('ls-files', '--', *(args.paths or ['src', 'include'])).split()
         changes = {p: list(range(1, len((ROOT / p).read_text(errors='surrogateescape').split('\n')) + 1))
                    for p in files if p.endswith(SUFFIXES)}
     else:
@@ -357,7 +364,7 @@ def main():
     for path in plans:
         if path in by_source:
             groups.setdefault(by_source[path], set()).add(path)
-        elif path.startswith('rebuild/include/'):
+        elif path.startswith('include/'):
             for u in includers(path, units):
                 groups.setdefault(u, set()).add(path)
     if args.no_check:

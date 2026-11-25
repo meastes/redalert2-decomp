@@ -20,4 +20,4 @@ for arg in sys.argv[1:]:
         print(text[m.start():end])
     if not hits:
         print('(definition of %s not found by name)' % name)
-subprocess.run([sys.executable, '-B', str(R.REBUILD / 'tools/xref.py')] + sys.argv[1:])
+subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/xref.py')] + sys.argv[1:])

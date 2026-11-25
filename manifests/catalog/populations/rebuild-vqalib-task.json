@@ -334,7 +334,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7845792,
       "source_quality_family": "rebuild"
@@ -386,7 +386,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7847536,
       "source_quality_family": "rebuild"
@@ -542,7 +542,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7847696,
       "source_quality_family": "rebuild"
@@ -626,7 +626,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7848672,
       "source_quality_family": "rebuild"
@@ -670,7 +670,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7849024,
       "source_quality_family": "rebuild"
@@ -697,7 +697,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7849088,
       "source_quality_family": "rebuild"
@@ -733,7 +733,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7849536,
       "source_quality_family": "rebuild"
@@ -769,7 +769,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7849664,
       "source_quality_family": "rebuild"
@@ -796,7 +796,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7849920,
       "source_quality_family": "rebuild"
@@ -810,7 +810,7 @@
       "full_extent_bytes": 176,
       "full_extent_sha256": "b3bfcc6bfc9adbff23e5e5ca84514b2f690a5ddc581f50e7ebcd8ddd2dc6fd55",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
-      "boundary_confidence": "Image-derived bound (rebuild/manifest/image_bounds.csv, image_bounds.py; start call@0071d219 +1, end bound row)",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@0071d219 +1, end bound row)",
       "padding_provenance": null,
       "bound": "image-derived",
       "symbol": "?VQA_Reset@@YIXPAU_VQAHandle@@@Z",
@@ -825,7 +825,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7849936,
       "source_quality_family": "rebuild",
@@ -853,7 +853,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850112,
       "source_quality_family": "rebuild"
@@ -880,7 +880,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850144,
       "source_quality_family": "rebuild"
@@ -916,7 +916,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850192,
       "source_quality_family": "rebuild"
@@ -943,7 +943,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850208,
       "source_quality_family": "rebuild"
@@ -970,7 +970,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850272,
       "source_quality_family": "rebuild"
@@ -1006,7 +1006,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850320,
       "source_quality_family": "rebuild"
@@ -1042,7 +1042,7 @@
         }
       ],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850336,
       "source_quality_family": "rebuild"
@@ -1069,7 +1069,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850544,
       "source_quality_family": "rebuild"
@@ -1096,7 +1096,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850576,
       "source_quality_family": "rebuild"
@@ -1123,7 +1123,7 @@
       ],
       "relocations": [],
       "source_sha256": "f2fd63d23a80f8305df0e122c5676c4ab175143c28d30f85c155fda3bc3bca76",
-      "source": "rebuild/src/vqalib_task.cpp",
+      "source": "src/vqalib_task.cpp",
       "population": "rebuild-vqalib-task",
       "source_order": 7850608,
       "source_quality_family": "rebuild"

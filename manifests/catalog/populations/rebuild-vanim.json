@@ -343,7 +343,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390736,
       "source_quality_family": "rebuild"
@@ -395,7 +395,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390784,
       "source_quality_family": "rebuild"
@@ -447,7 +447,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390816,
       "source_quality_family": "rebuild"
@@ -499,7 +499,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390848,
       "source_quality_family": "rebuild"
@@ -551,7 +551,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390880,
       "source_quality_family": "rebuild"
@@ -603,7 +603,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390912,
       "source_quality_family": "rebuild"
@@ -687,7 +687,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7390944,
       "source_quality_family": "rebuild"
@@ -747,7 +747,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391008,
       "source_quality_family": "rebuild"
@@ -807,7 +807,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391056,
       "source_quality_family": "rebuild"
@@ -867,7 +867,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391104,
       "source_quality_family": "rebuild"
@@ -911,7 +911,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391152,
       "source_quality_family": "rebuild"
@@ -963,7 +963,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391168,
       "source_quality_family": "rebuild"
@@ -1023,7 +1023,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391200,
       "source_quality_family": "rebuild"
@@ -1037,7 +1037,7 @@
       "full_extent_bytes": 1312,
       "full_extent_sha256": "8dff784ee4b198c6a6f25ea13e8f409bc7d7ceb00d68c5d0a97611ee270812c8",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
-      "boundary_confidence": "Image-derived bound (rebuild/manifest/image_bounds.csv, image_bounds.py; start call@0047f3a2 +3, end bound row)",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@0047f3a2 +3, end bound row)",
       "padding_provenance": null,
       "bound": "image-derived",
       "symbol": "??0VoxelAnimClass@@QAE@PBVVoxelAnimTypeClass@@ABVCoord@@PAVHouseClass@@@Z",
@@ -1525,7 +1525,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7391232,
       "source_quality_family": "rebuild",
@@ -1706,7 +1706,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7392544,
       "source_quality_family": "rebuild"
@@ -1926,7 +1926,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7392832,
       "source_quality_family": "rebuild"
@@ -1978,7 +1978,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7393136,
       "source_quality_family": "rebuild"
@@ -2334,7 +2334,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7393216,
       "source_quality_family": "rebuild"
@@ -2386,7 +2386,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7394128,
       "source_quality_family": "rebuild"
@@ -3158,7 +3158,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7394176,
       "source_quality_family": "rebuild"
@@ -3185,7 +3185,7 @@
       ],
       "relocations": [],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7396768,
       "source_quality_family": "rebuild"
@@ -3325,7 +3325,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7396784,
       "source_quality_family": "rebuild"
@@ -3361,7 +3361,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7396944,
       "source_quality_family": "rebuild"
@@ -3453,7 +3453,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7396976,
       "source_quality_family": "rebuild"
@@ -3513,7 +3513,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7397136,
       "source_quality_family": "rebuild"
@@ -3540,7 +3540,7 @@
       ],
       "relocations": [],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7397200,
       "source_quality_family": "rebuild"
@@ -3567,7 +3567,7 @@
       ],
       "relocations": [],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7397216,
       "source_quality_family": "rebuild"
@@ -3594,7 +3594,7 @@
       ],
       "relocations": [],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7397232,
       "source_quality_family": "rebuild"
@@ -3621,7 +3621,7 @@
       ],
       "relocations": [],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7397248,
       "source_quality_family": "rebuild"
@@ -3665,7 +3665,7 @@
         }
       ],
       "source_sha256": "ecd00215800a06cc6682e658eb8592be5eb8883cb523e3b40e4990d8587f7bbc",
-      "source": "rebuild/src/vanim.cpp",
+      "source": "src/vanim.cpp",
       "population": "rebuild-vanim",
       "source_order": 7397264,
       "source_quality_family": "rebuild"

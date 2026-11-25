@@ -1,4 +1,4 @@
-"""probe.py UNIT START END [OPTIONS-INDEX] [--asm ENTRY]: check rebuild/src/UNIT.cpp against main's rows in
+"""probe.py UNIT START END [OPTIONS-INDEX] [--asm ENTRY]: check src/UNIT.cpp against main's rows in
 [START, END) without touching units.json (for drafting a unit while a batch owns the manifest)."""
 import json, sys
 import rebuild as R
@@ -9,7 +9,7 @@ opt = int(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith('--')
 asm = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--asm']
 rows = sorted((r for r in R.main_catalog()['regions'] if start <= r['entry'] < end), key=lambda r: r['entry'])
 names = {a: s for s, a in R.mischa_names().items()}
-info = dict(source='rebuild/src/%s.cpp' % unit, options=[['/O2', '/Ob2', '/G5', '/Gy', '/Gr'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr', '/GR']][opt == 6 and 1 or 0],
+info = dict(source='src/%s.cpp' % unit, options=[['/O2', '/Ob2', '/G5', '/Gy', '/Gr'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr', '/GR']][opt == 6 and 1 or 0],
             range=['%08x' % start, '%08x' % end], references={}, rows=[])
 obj, log, sec, folder = R.compile_unit(unit + '-probe', info)
 if obj is None:

@@ -18,23 +18,23 @@
   "ML.ERR": "93d661fc19a87c86337954723016c9a36a0da04e272461d40e4741d877c3aecd"
  },
  "sources": [
-  "rebuild/asm/auduncmp.asm",
-  "rebuild/asm/cliprect.asm",
-  "rebuild/asm/cmathstuff.asm",
-  "rebuild/asm/detproc.asm",
-  "rebuild/asm/isoasm.asm",
-  "rebuild/asm/olsosdec.asm",
-  "rebuild/asm/smartdeform_.asm",
-  "rebuild/asm/soscodec.asm",
-  "rebuild/asm/unvq_asm.asm",
-  "rebuild/asm/vqa_sos.asm",
-  "rebuild/asm/vqa_uncomp.asm",
-  "rebuild/asm/winasm.asm"
+  "asm/auduncmp.asm",
+  "asm/cliprect.asm",
+  "asm/cmathstuff.asm",
+  "asm/detproc.asm",
+  "asm/isoasm.asm",
+  "asm/olsosdec.asm",
+  "asm/smartdeform_.asm",
+  "asm/soscodec.asm",
+  "asm/unvq_asm.asm",
+  "asm/vqa_sos.asm",
+  "asm/vqa_uncomp.asm",
+  "asm/winasm.asm"
  ],
  "includes": {
-  "rebuild/asm/difftb.inc": "d5aefe5b04c26a185a6551dfd3361cb7d6b5027fbceae5e0097aa118ba1365e8",
-  "rebuild/asm/indextb.inc": "651804cdecebc6d2c378d29c686aa6a6243325b7b792c92d694b5bcf63018230",
-  "rebuild/asm/nybbtb.inc": "e7665bb37ee9fb36e717cc9b0b687ca1b7fb1f1174906093cdf1a17208e0e239"
+  "asm/difftb.inc": "d5aefe5b04c26a185a6551dfd3361cb7d6b5027fbceae5e0097aa118ba1365e8",
+  "asm/indextb.inc": "651804cdecebc6d2c378d29c686aa6a6243325b7b792c92d694b5bcf63018230",
+  "asm/nybbtb.inc": "e7665bb37ee9fb36e717cc9b0b687ca1b7fb1f1174906093cdf1a17208e0e239"
  },
  "revised": {
   "scope": "Revised, binary-derived lines (user decision 2026-11-24): the allowlisted procedures of ra2-decomp src/ra2asm text adopted unchanged, each revising a cited TibSun archive procedure with lines derived from the binary; own ledger category, Reproduced .text only, never C/C++; rows flagged revised: binary-derived.",
@@ -45,18 +45,18 @@
    "licence": "GPL-3.0-or-later, Copyright 2026 ra2-decomp contributors, with the Electronic Arts (section 7 terms) and OpenTS notices kept; adopted unchanged (THIRD_PARTY.md), user decision 2026-11-24"
   },
   "sources": [
-   "rebuild/asm/ra2asm/detproc.asm",
-   "rebuild/asm/ra2asm/isoasm.asm",
-   "rebuild/asm/ra2asm/winasm.asm"
+   "asm/ra2asm/detproc.asm",
+   "asm/ra2asm/isoasm.asm",
+   "asm/ra2asm/winasm.asm"
   ],
   "allowlist": {
-   "rebuild/asm/ra2asm/detproc.asm": [
+   "asm/ra2asm/detproc.asm": [
     "_Detect_MMX_Availability"
    ],
-   "rebuild/asm/ra2asm/isoasm.asm": [
+   "asm/ra2asm/isoasm.asm": [
     "_Iso_Blit_Asm1"
    ],
-   "rebuild/asm/ra2asm/winasm.asm": [
+   "asm/ra2asm/winasm.asm": [
     "_Draw_Voxel_Regular_Lighting_Normals_ASM",
     "_Draw_Voxel_Regular_Normals_ASM",
     "_Draw_Voxel_Reverse_Lighting_Normals_ASM",
@@ -68,7 +68,7 @@
   {
    "entry": "0077edd0",
    "bytes": 486,
-   "source": "rebuild/asm/auduncmp.asm",
+   "source": "asm/auduncmp.asm",
    "source_sha256": "08bd6bd20d5baef895ea1cb55173ec55037efcd9dcb8f921f29421521475ccac",
    "section": ".text",
    "section_index": 0,
@@ -142,7 +142,7 @@
   {
    "entry": "0077efc0",
    "bytes": 206,
-   "source": "rebuild/asm/cliprect.asm",
+   "source": "asm/cliprect.asm",
    "source_sha256": "f89d484a1674a4321ff296134422ccb014868ad58a471b1f7eb591b354d4447b",
    "section": ".text",
    "section_index": 0,
@@ -155,7 +155,7 @@
   {
    "entry": "0077f08e",
    "bytes": 96,
-   "source": "rebuild/asm/cliprect.asm",
+   "source": "asm/cliprect.asm",
    "source_sha256": "f89d484a1674a4321ff296134422ccb014868ad58a471b1f7eb591b354d4447b",
    "section": ".text",
    "section_index": 0,
@@ -168,7 +168,7 @@
   {
    "entry": "0077f0f4",
    "bytes": 28,
-   "source": "rebuild/asm/cmathstuff.asm",
+   "source": "asm/cmathstuff.asm",
    "source_sha256": "2de0f0fe1836239c15e84974dadd9aa5acf814e711e320328372ebe282d4820a",
    "section": ".text",
    "section_index": 0,
@@ -187,7 +187,7 @@
   {
    "entry": "0077f110",
    "bytes": 61,
-   "source": "rebuild/asm/cmathstuff.asm",
+   "source": "asm/cmathstuff.asm",
    "source_sha256": "2de0f0fe1836239c15e84974dadd9aa5acf814e711e320328372ebe282d4820a",
    "section": ".text",
    "section_index": 0,
@@ -211,7 +211,7 @@
   {
    "entry": "0077f14d",
    "bytes": 194,
-   "source": "rebuild/asm/ra2asm/detproc.asm",
+   "source": "asm/ra2asm/detproc.asm",
    "source_sha256": "2bf22cea53157d0808979a78b6038a398dd5d76b9c1321a9a05ad5b33e779c91",
    "section": ".text",
    "section_index": 0,
@@ -272,7 +272,7 @@
   {
    "entry": "0077f20f",
    "bytes": 101,
-   "source": "rebuild/asm/detproc.asm",
+   "source": "asm/detproc.asm",
    "source_sha256": "7da7c6196eded5af07600786c291c661ea9ae321c8c5c09fb7f5d5a6408579fe",
    "section": ".text",
    "section_index": 0,
@@ -326,7 +326,7 @@
   {
    "entry": "0077f274",
    "bytes": 14,
-   "source": "rebuild/asm/detproc.asm",
+   "source": "asm/detproc.asm",
    "source_sha256": "7da7c6196eded5af07600786c291c661ea9ae321c8c5c09fb7f5d5a6408579fe",
    "section": ".text",
    "section_index": 0,
@@ -339,7 +339,7 @@
   {
    "entry": "0077f282",
    "bytes": 70,
-   "source": "rebuild/asm/detproc.asm",
+   "source": "asm/detproc.asm",
    "source_sha256": "7da7c6196eded5af07600786c291c661ea9ae321c8c5c09fb7f5d5a6408579fe",
    "section": ".text",
    "section_index": 0,
@@ -352,7 +352,7 @@
   {
    "entry": "0077f2d0",
    "bytes": 271,
-   "source": "rebuild/asm/ra2asm/isoasm.asm",
+   "source": "asm/ra2asm/isoasm.asm",
    "source_sha256": "4158bf2a57567fbf582659ba4ec1c82f41ea00a9733c0bb0bcee2bccdb9371db",
    "section": ".text",
    "section_index": 0,
@@ -367,7 +367,7 @@
   {
    "entry": "0077f3df",
    "bytes": 148,
-   "source": "rebuild/asm/isoasm.asm",
+   "source": "asm/isoasm.asm",
    "source_sha256": "00e853d02f92a4f8baf23595de87a38991c5cb55933d84ca2353f56a23193103",
    "section": ".text",
    "section_index": 0,
@@ -380,7 +380,7 @@
   {
    "entry": "0077f480",
    "bytes": 60,
-   "source": "rebuild/asm/olsosdec.asm",
+   "source": "asm/olsosdec.asm",
    "source_sha256": "8debbe08472e25862c84b3404199da2fa2c930e097c2dfd22843e1583a431933",
    "section": ".text",
    "section_index": 0,
@@ -393,7 +393,7 @@
   {
    "entry": "0077f4bc",
    "bytes": 871,
-   "source": "rebuild/asm/olsosdec.asm",
+   "source": "asm/olsosdec.asm",
    "source_sha256": "8debbe08472e25862c84b3404199da2fa2c930e097c2dfd22843e1583a431933",
    "section": ".text",
    "section_index": 0,
@@ -437,7 +437,7 @@
   {
    "entry": "0077f830",
    "bytes": 266,
-   "source": "rebuild/asm/smartdeform_.asm",
+   "source": "asm/smartdeform_.asm",
    "source_sha256": "1dec0cf5767d304dc8f23658b9ec0f3bdfdf9d66f68637c1103fe46ac1587dce",
    "section": ".text",
    "section_index": 0,
@@ -471,7 +471,7 @@
   {
    "entry": "0077f940",
    "bytes": 34,
-   "source": "rebuild/asm/soscodec.asm",
+   "source": "asm/soscodec.asm",
    "source_sha256": "a5be8778b921ae7ea6bbfa3589daa81696a8882567cd772b02a9efa0b85fe966",
    "section": ".text",
    "section_index": 0,
@@ -484,7 +484,7 @@
   {
    "entry": "0077f962",
    "bytes": 1046,
-   "source": "rebuild/asm/soscodec.asm",
+   "source": "asm/soscodec.asm",
    "source_sha256": "a5be8778b921ae7ea6bbfa3589daa81696a8882567cd772b02a9efa0b85fe966",
    "section": ".text",
    "section_index": 0,
@@ -723,7 +723,7 @@
   {
    "entry": "0077fd80",
    "bytes": 265,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -742,7 +742,7 @@
   {
    "entry": "0077fe89",
    "bytes": 198,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -761,7 +761,7 @@
   {
    "entry": "0077ff50",
    "bytes": 150,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -774,7 +774,7 @@
   {
    "entry": "0077ffe6",
    "bytes": 190,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -787,7 +787,7 @@
   {
    "entry": "007800a4",
    "bytes": 154,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -800,7 +800,7 @@
   {
    "entry": "0078013e",
    "bytes": 154,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -813,7 +813,7 @@
   {
    "entry": "007801d8",
    "bytes": 252,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -826,7 +826,7 @@
   {
    "entry": "007802d4",
    "bytes": 176,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -839,7 +839,7 @@
   {
    "entry": "00780384",
    "bytes": 246,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -852,7 +852,7 @@
   {
    "entry": "0078047a",
    "bytes": 228,
-   "source": "rebuild/asm/unvq_asm.asm",
+   "source": "asm/unvq_asm.asm",
    "source_sha256": "782db66a375601029508980b323db73fa5981a22f202bd82ab50e4114c207641",
    "section": ".text",
    "section_index": 0,
@@ -865,7 +865,7 @@
   {
    "entry": "00780560",
    "bytes": 33,
-   "source": "rebuild/asm/vqa_sos.asm",
+   "source": "asm/vqa_sos.asm",
    "source_sha256": "75654739d5a883560ef727f3fd237677f4bfdbee1d5b4374af734a0a30cfa5cb",
    "section": ".text",
    "section_index": 0,
@@ -878,7 +878,7 @@
   {
    "entry": "00780581",
    "bytes": 2991,
-   "source": "rebuild/asm/vqa_sos.asm",
+   "source": "asm/vqa_sos.asm",
    "source_sha256": "75654739d5a883560ef727f3fd237677f4bfdbee1d5b4374af734a0a30cfa5cb",
    "section": ".text",
    "section_index": 0,
@@ -1567,7 +1567,7 @@
   {
    "entry": "00781130",
    "bytes": 486,
-   "source": "rebuild/asm/vqa_uncomp.asm",
+   "source": "asm/vqa_uncomp.asm",
    "source_sha256": "3fcc49896ab8531554ea898636333b024d69dc525f0d30ab64e7794dabf2bbcf",
    "section": ".text",
    "section_index": 0,
@@ -1641,7 +1641,7 @@
   {
    "entry": "00781320",
    "bytes": 203,
-   "source": "rebuild/asm/vqa_uncomp.asm",
+   "source": "asm/vqa_uncomp.asm",
    "source_sha256": "3fcc49896ab8531554ea898636333b024d69dc525f0d30ab64e7794dabf2bbcf",
    "section": ".text",
    "section_index": 0,
@@ -1654,7 +1654,7 @@
   {
    "entry": "007813eb",
    "bytes": 391,
-   "source": "rebuild/asm/vqa_uncomp.asm",
+   "source": "asm/vqa_uncomp.asm",
    "source_sha256": "3fcc49896ab8531554ea898636333b024d69dc525f0d30ab64e7794dabf2bbcf",
    "section": ".text",
    "section_index": 0,
@@ -1667,7 +1667,7 @@
   {
    "entry": "00797440",
    "bytes": 826,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1691,7 +1691,7 @@
   {
    "entry": "0079777a",
    "bytes": 832,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1715,7 +1715,7 @@
   {
    "entry": "00797aba",
    "bytes": 832,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1739,7 +1739,7 @@
   {
    "entry": "00797dfa",
    "bytes": 832,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1763,7 +1763,7 @@
   {
    "entry": "0079813a",
    "bytes": 221,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1776,7 +1776,7 @@
   {
    "entry": "00798217",
    "bytes": 221,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1789,7 +1789,7 @@
   {
    "entry": "007982f4",
    "bytes": 221,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1802,7 +1802,7 @@
   {
    "entry": "007983d1",
    "bytes": 221,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1815,7 +1815,7 @@
   {
    "entry": "007984c0",
    "bytes": 322,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1828,7 +1828,7 @@
   {
    "entry": "00798602",
    "bytes": 318,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1841,7 +1841,7 @@
   {
    "entry": "00798740",
    "bytes": 320,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1854,7 +1854,7 @@
   {
    "entry": "00798880",
    "bytes": 321,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1867,7 +1867,7 @@
   {
    "entry": "00798a00",
    "bytes": 256,
-   "source": "rebuild/asm/ra2asm/winasm.asm",
+   "source": "asm/ra2asm/winasm.asm",
    "source_sha256": "108dfd27fe7eecead0392e59a8799748f9c2da80cee3c4b2784b839def7ce23e",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1898,7 +1898,7 @@
   {
    "entry": "00798b00",
    "bytes": 256,
-   "source": "rebuild/asm/ra2asm/winasm.asm",
+   "source": "asm/ra2asm/winasm.asm",
    "source_sha256": "108dfd27fe7eecead0392e59a8799748f9c2da80cee3c4b2784b839def7ce23e",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1929,7 +1929,7 @@
   {
    "entry": "00798c00",
    "bytes": 288,
-   "source": "rebuild/asm/ra2asm/winasm.asm",
+   "source": "asm/ra2asm/winasm.asm",
    "source_sha256": "108dfd27fe7eecead0392e59a8799748f9c2da80cee3c4b2784b839def7ce23e",
    "section": ".text$mmx",
    "section_index": 2,
@@ -1970,7 +1970,7 @@
   {
    "entry": "00798d20",
    "bytes": 288,
-   "source": "rebuild/asm/ra2asm/winasm.asm",
+   "source": "asm/ra2asm/winasm.asm",
    "source_sha256": "108dfd27fe7eecead0392e59a8799748f9c2da80cee3c4b2784b839def7ce23e",
    "section": ".text$mmx",
    "section_index": 2,
@@ -2011,7 +2011,7 @@
   {
    "entry": "00798e40",
    "bytes": 246,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -2040,7 +2040,7 @@
   {
    "entry": "00798f40",
    "bytes": 246,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -2069,7 +2069,7 @@
   {
    "entry": "00799040",
    "bytes": 256,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -2103,7 +2103,7 @@
   {
    "entry": "00799140",
    "bytes": 252,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mmx",
    "section_index": 2,
@@ -2137,7 +2137,7 @@
   {
    "entry": "00799241",
    "bytes": 165,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mycode",
    "section_index": 3,
@@ -2166,7 +2166,7 @@
   {
    "entry": "007992e6",
    "bytes": 202,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mycode",
    "section_index": 3,
@@ -2205,7 +2205,7 @@
   {
    "entry": "007993b0",
    "bytes": 98,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mycode",
    "section_index": 3,
@@ -2234,7 +2234,7 @@
   {
    "entry": "00799412",
    "bytes": 41,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mycode",
    "section_index": 3,
@@ -2253,7 +2253,7 @@
   {
    "entry": "0079943b",
    "bytes": 208,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mycode",
    "section_index": 3,
@@ -2287,7 +2287,7 @@
   {
    "entry": "0079950b",
    "bytes": 194,
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "source_sha256": "a2d92750d8353e4ed5c2de1eca49169aeec71f9814f6627d3f6f937c10b473c2",
    "section": ".text$mycode",
    "section_index": 3,
@@ -2321,13 +2321,13 @@
  ],
  "misses": [
   {
-   "source": "rebuild/asm/cmathstuff.asm",
+   "source": "asm/cmathstuff.asm",
    "symbol": "_sub_6B2310",
    "bytes": 4,
    "reason": "no exact placement"
   },
   {
-   "source": "rebuild/asm/winasm.asm",
+   "source": "asm/winasm.asm",
    "symbol": "__Int3",
    "bytes": 1,
    "reason": "no exact placement"

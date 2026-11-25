@@ -9,7 +9,7 @@ destructors) that differ, unguarded drafts, emitted
 functions or data with no row or binding, external functions over the omitted budget, structure faults,
 and a whole-file build refusal recorded for the current text. A stale or missing check is a blocker of
 its own. Worker-held units (workers.csv) are listed, ranked last. Prints the table; --write writes
-rebuild/manifest/held_units.csv.
+manifests/held_units.csv.
 """
 import csv
 import json

@@ -3,15 +3,15 @@
 2026-11-20). No compile; measurement only.
 
 ra2-decomp (gibbo101's Yuri's Revenge decompilation, private/reference/ra2-decomp, their include/ over the pinned
-TibSun archive) is compared with rebuild/include and rebuild/src in four sections, one CSV
-(rebuild/manifest/twin_conformance.csv, column `section`):
+TibSun archive) is compared with include and src in four sections, one CSV
+(manifests/twin_conformance.csv, column `section`):
 
   helper    every inline function, wrapper, accessor and file-local helper either tree defines: in-class bodies and
             out-of-class definitions in headers; in a unit source, definitions that are `static`, `inline` or
             declared `_STATIC`, and in-class bodies. Keyed by owner class and name, overloads by parameter types.
             status same (tokens equal outside comments), different (placement in-class/out-of-class, const,
             parameter types, specifiers, body), absent (theirs only). For a different or absent entry: the
-            parked rows (rebuild/manifest/tail_buckets.csv) whose matched twin (tail_twins.csv: the YR address in
+            parked rows (manifests/tail_buckets.csv) whose matched twin (tail_twins.csv: the YR address in
             ra2-decomp's data/manifest.csv) calls it, directly or through other twin helpers, and their bytes.
   ctor      for every class with a parked row: our constructors' member-initialiser lists and base inits against
             the twin's, and explicit constructors one side defines and the other does not.
@@ -32,9 +32,8 @@ import sys
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-REBUILD = TOOLS.parent
-ROOT = REBUILD.parent
-MANIFEST = REBUILD / 'manifest'
+ROOT = TOOLS.parents[1]
+MANIFEST = ROOT / 'manifests'
 THEIRS = ROOT / 'private/reference/ra2-decomp'
 TIBSUN = ROOT / 'private/reference/TibSun/code'
 OUT = MANIFEST / 'twin_conformance.csv'
@@ -454,7 +453,7 @@ def main():
     # theirs: TibSun headers, then their include/ (by relative path, as their build copies them), and their src/
     th_defs, th_bases = collect([(TIBSUN, 'TibSun/'), (THEIRS / 'include', 'include/')], header_only=True)
     ts_defs, ts_bases = collect([(THEIRS / 'src', 'src/')])
-    o_defs, o_bases = collect([(REBUILD / 'include', 'include/'), (REBUILD / 'src', 'src/')])
+    o_defs, o_bases = collect([(ROOT / 'include', 'include/'), (ROOT / 'src', 'src/')])
     bases = collections.defaultdict(list)
     for b in (th_bases, ts_bases, o_bases):
         for k, v in b.items():
@@ -575,7 +574,7 @@ def main():
         pb = sum(int(x['r']['bytes']) for x in rs)
         ours_call = 0
         for x in rs:
-            src = REBUILD / 'src' / (x['r']['unit'] + '.cpp')
+            src = ROOT / 'src' / (x['r']['unit'] + '.cpp')
         out.append(dict(section='helper', owner=t.owner, name=t.name, params=', '.join(t.params),
                         status=e['status'], diffs=e['diffs'], body_sim=e['sim'],
                         theirs=t.where(), ours=o.where() if o else '',
@@ -676,7 +675,7 @@ def main():
         unit_path.setdefault(u, p)
     for u in sorted({k[0] for k in parked}):
         p = unit_path.get(u)
-        ours_p = REBUILD / 'src' / (u + '.cpp')
+        ours_p = ROOT / 'src' / (u + '.cpp')
         if not p or not (THEIRS / p).exists() or not ours_p.exists():
             continue
         oi = includes(ours_p.read_text(errors='replace'))

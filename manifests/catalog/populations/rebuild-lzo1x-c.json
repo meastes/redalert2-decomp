@@ -43,7 +43,7 @@
         }
       ],
       "source_sha256": "062ed2747e6107e847ed0e0435dd28953b96ad04ac42add81f0e1169cba9f8cc",
-      "source": "rebuild/src/lzo1x_c.cpp",
+      "source": "src/lzo1x_c.cpp",
       "population": "rebuild-lzo1x-c",
       "source_order": 5497888,
       "source_quality_family": "rebuild"
@@ -70,7 +70,7 @@
       ],
       "relocations": [],
       "source_sha256": "062ed2747e6107e847ed0e0435dd28953b96ad04ac42add81f0e1169cba9f8cc",
-      "source": "rebuild/src/lzo1x_c.cpp",
+      "source": "src/lzo1x_c.cpp",
       "population": "rebuild-lzo1x-c",
       "source_order": 5498000,
       "source_quality_family": "rebuild"

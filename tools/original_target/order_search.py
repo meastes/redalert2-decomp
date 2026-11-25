@@ -1,7 +1,7 @@
 """order_search.py UNIT ENTRY [--alt ALTS.json] [--split] [--pairs N] [--max N] [--batch N] [--keep N]
 [--only KINDS]: a mechanical search over ordinary matching iteration for one function (lane O12, 2026-11-21).
 
-The function's text in rebuild/src/UNIT.cpp (its RA2_NON_MATCHING guard opened in a scratch copy; the tree's
+The function's text in src/UNIT.cpp (its RA2_NON_MATCHING guard opened in a scratch copy; the tree's
 file is never written) is varied by these transforms only, each of which keeps the same variables and the same
 operations:
 
@@ -23,7 +23,7 @@ as rebuild.py check binds them), and every variant gets the row's differing byte
 count. Singles come first; then pairs of the singles that did not get worse (--pairs, default 40). The ranked
 table and the best variants' texts are written to build/r/order_search/UNIT-ENTRY/ (table.tsv, best-N.cpp,
 best-N.diff). A variant that is exact still lands under the normal rules only (a twin statement flagged as
-a judgment call); anything outside them goes to manifest/variation_candidates.csv as a finding.
+a judgment call); anything outside them goes to manifests/variation_candidates.csv as a finding.
 """
 import difflib
 import hashlib
@@ -50,7 +50,7 @@ BUILTIN = {'int', 'unsigned', 'signed', 'char', 'short', 'long', 'bool', 'float'
 def pod_typedefs():
     """Names the rebuild headers typedef to a builtin or a builtin array (no constructor)."""
     names = set()
-    for path in (R.REBUILD / 'include').rglob('*.h'):
+    for path in (R.ROOT / 'include').rglob('*.h'):
         for m in re.finditer(r'^\s*typedef\s+((?:unsigned|signed|const)\s+)*(\w+)\s+\**\s*(\w+)\s*(\[[^\]]*\])?\s*;',
                              path.read_text(encoding='latin-1'), re.M):
             if m.group(2) in BUILTIN or m.group(2) in ('void',) and '*' in m.group(0):

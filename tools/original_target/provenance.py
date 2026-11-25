@@ -1,5 +1,5 @@
 """provenance.py UNIT [ENTRY=CLASS:FIRST:MINUTES:NOTE ...]: (re)write the unit's lines of
-rebuild/manifest/provenance.csv from its last check. Every exact row is listed once.
+manifests/provenance.csv from its last check. Every exact row is listed once.
 
 CLASS  a  text adopted (TibSun archive / mischa85 / ra2-decomp), including compiler-emitted
           initializers and template copies of adopted headers

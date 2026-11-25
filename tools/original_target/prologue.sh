@@ -6,7 +6,7 @@
 # from the original's table.
 cd "${0:A:h}/../.." || exit 1
 P=${RA2_PYTHON:-python3}
-u=$1; src=rebuild/src/$u.cpp
+u=$1; src=src/$u.cpp
 NOTE="RA2: the header statics, in the order of the unit's initializer table"
 if grep -q '#include "geometry.h"' $src && ! grep -q "$NOTE" $src; then echo "$u: already has geometry.h"; exit 0; fi
 # Strip an earlier prologue: the noted line and, right after it, a rect.h or geometry.h line.
@@ -22,7 +22,7 @@ while i < len(lines):
 p.write_text('\n'.join(out))
 PY
 /bin/cp -f $src build/r/prologue-$u.orig
-count() { (cd rebuild/tools && $P reset_refs.py $u >/dev/null); $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1; (cd rebuild/tools && $P xcu.py $u >/dev/null 2>&1); $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1; $P -B rebuild/tools/rebuild.py check $u --learn >/dev/null 2>&1; (cd rebuild/tools && $P -B xcu.py $u --score 2>/dev/null || echo -999); }
+count() { (cd tools/original_target && $P reset_refs.py $u >/dev/null); $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1; (cd tools/original_target && $P xcu.py $u >/dev/null 2>&1); $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1; $P -B tools/original_target/rebuild.py check $u --learn >/dev/null 2>&1; (cd tools/original_target && $P -B xcu.py $u --score 2>/dev/null || echo -999); }
 base=$(count); best=$base; bestv=none
 for v in g r gr rg; do
   /bin/cp -f build/r/prologue-$u.orig $src

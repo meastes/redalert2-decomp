@@ -36,7 +36,7 @@
       ],
       "relocations": [],
       "source_sha256": "d6154499f38b2738545cb3776841f95accb84622fc191922aab5deff2048312e",
-      "source": "rebuild/src/trim.cpp",
+      "source": "src/trim.cpp",
       "population": "rebuild-trim",
       "source_order": 7270160,
       "source_quality_family": "rebuild"
@@ -80,7 +80,7 @@
         }
       ],
       "source_sha256": "d6154499f38b2738545cb3776841f95accb84622fc191922aab5deff2048312e",
-      "source": "rebuild/src/trim.cpp",
+      "source": "src/trim.cpp",
       "population": "rebuild-trim",
       "source_order": 7270272,
       "source_quality_family": "rebuild"

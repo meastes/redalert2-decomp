@@ -5,8 +5,8 @@ written against a routine the game does not have; the census counts the list (bu
 a declaration is removed from its header when its last user is replaced by the image's calls.
 
 A function (scope and name; overloads share one entry) is listed when:
-  - it is declared without a body in rebuild/include, or at file or class scope of a rebuild/src file;
-  - no file of rebuild/ defines it (in a class body, out of class, or behind a draft guard);
+  - it is declared without a body in include, or at file or class scope of a src file;
+  - no file of the tree (src/, include/) defines it (in a class body, out of class, or behind a draft guard);
   - no symbol the image is known to hold names it: main's catalog and population tables, main's symbol
     database (manifests/symbols.json, function_map.csv), mischa85 names.csv, rebuild symbols.csv and every
     row of units.json (decorated names reduced to scope and name; a constructor is its class's name);
@@ -20,7 +20,7 @@ Users: rebuild sources that name it in a call (by name: a member call is not res
 `exact` (active code) or `parked` (behind #ifdef RA2_NON_MATCHING). `instead` is what the image calls in its
 place where a lane has found it (b_log_r45.csv and the notes kept in INSTEAD below).
 
-Without --write the list is compared with rebuild/manifest/declared_never_defined.csv (exit 1 when it
+Without --write the list is compared with manifests/declared_never_defined.csv (exit 1 when it
 differs)."""
 import csv, json, re, subprocess, sys
 from pathlib import Path
@@ -239,6 +239,28 @@ def tree_files(prefixes):
     return [p for p in out if p.endswith(('.h', '.hpp', '.cpp', '.c', '.inl'))]
 
 
+SRC_FINAL = 'src-final'      # the earlier tree's tag: src/recovered and src/shared, the answer key
+
+
+def src_final_files():
+    """({path: text}) of the earlier tree's sources and headers at the tag src-final (git, no checkout);
+    empty when the tag is absent (a clone without tags), so nothing is then listed as carried from it."""
+    out = subprocess.run(['git', '-C', str(R.ROOT), 'ls-tree', '-r', '--name-only', SRC_FINAL, '--', 'src'],
+                         capture_output=True, text=True)
+    paths = [p for p in out.stdout.split() if p.endswith(('.h', '.hpp', '.cpp', '.c', '.inl'))] if out.returncode == 0 else []
+    if not paths:
+        return {}
+    batch = subprocess.run(['git', '-C', str(R.ROOT), 'cat-file', '--batch'],
+                           input=''.join('%s:%s\n' % (SRC_FINAL, p) for p in paths).encode(), capture_output=True).stdout
+    texts, at = {}, 0
+    for path in paths:
+        header_end = batch.index(b'\n', at)
+        size = int(batch[at:header_end].split()[2])
+        texts[path] = batch[header_end + 1:header_end + 1 + size].decode('utf-8', errors='replace')
+        at = header_end + 1 + size + 1
+    return texts
+
+
 def short(scope):
     return scope.split('::')[-1] if scope else ''
 
@@ -254,7 +276,7 @@ def defined_keys(files, read):
 
 def census():
     read = C.reader(R.ROOT)
-    files = tree_files(['rebuild/include', 'rebuild/src'])
+    files = tree_files(['include', 'src'])
     scanned = {p: analyse(read(p) or '') for p in files}
     decls, defs, scopes = {}, set(), {}
     for p, found in scanned.items():
@@ -280,7 +302,8 @@ def census():
         if any(re.search(r'__declspec\s*\(\s*dllimport|\bWINAPI\b|\bAPIENTRY\b|\bSTDAPI', h) for _, _, _, h in places):
             continue
         if main_defs is None:
-            main_defs = defined_keys(tree_files(['src']), read)
+            final = src_final_files()
+            main_defs = defined_keys(sorted(final), final.get)
         cited = [m.group(1) for p, l, _, _ in places for m in [CITED.search((read(p) or '').split('\n')[l - 1])] if m]
         if re.search(r'_[0-9A-Fa-f]{8}$', name):
             cited.append(name)          # a name holding its image address (FUN_004085A0)
@@ -331,14 +354,14 @@ def users_of(name, places, files, read, scanned, states):
             if line in parked:
                 found.add('parked')
                 continue
-            if p.startswith('rebuild/include/'):
+            if p.startswith('include/'):
                 found.add('header')
                 continue
             holder = [k for a, b, k in bodies if a <= line <= b]
             row = states.get(p, {}).get(holder[-1], set()) if holder else set()
             found |= row or {'not a row'}
         if found:
-            users.append('%s (%s)' % (p.replace('rebuild/', ''), '/'.join(sorted(found))))
+            users.append('%s (%s)' % (p, '/'.join(sorted(found))))
     return users
 
 
@@ -352,7 +375,7 @@ def rows():
         shared = len(scopes[name]) > 1
         users = 'name shared by %d scopes, calls not resolved' % len(scopes[name]) if shared else \
             '; '.join(users_of(name, places, files, read, scanned, states))
-        out.append(dict(function=qualified, kind='member' if scope else 'free', header=p.replace('rebuild/', ''),
+        out.append(dict(function=qualified, kind='member' if scope else 'free', header=p,
                         line=line, users=users, instead=INSTEAD.get(qualified, '')))
     return out, not_carried
 

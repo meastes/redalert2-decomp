@@ -66,7 +66,7 @@
         }
       ],
       "source_sha256": "957c03f63e14c3b7a20fb70eefdc50c1efe80c105064bb1d8a6732b9ace67275",
-      "source": "rebuild/src/flasher.cpp",
+      "source": "src/flasher.cpp",
       "population": "rebuild-flasher",
       "source_order": 4964064,
       "source_quality_family": "rebuild",
@@ -92,7 +92,7 @@
       ],
       "relocations": [],
       "source_sha256": "957c03f63e14c3b7a20fb70eefdc50c1efe80c105064bb1d8a6732b9ace67275",
-      "source": "rebuild/src/flasher.cpp",
+      "source": "src/flasher.cpp",
       "population": "rebuild-flasher",
       "source_order": 4964096,
       "source_quality_family": "rebuild"

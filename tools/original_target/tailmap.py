@@ -22,11 +22,11 @@ the original and bucketed by its first kind of difference:
 
 Per row: unit, entry, function, bytes, bucket, top_callee (the first differing callee, its template family
 for inline_call; the first unbound name for unbound), direction, detail. Results are cached per unit under
-build/r/tailmap/ by source and header state; --write writes rebuild/manifest/tail_buckets.csv and prints the
-summary (rows, bytes, top callee families per bucket). Nothing else in rebuild/manifest is written.
+build/r/tailmap/ by source and header state; --write writes manifests/tail_buckets.csv and prints the
+summary (rows, bytes, top callee families per bucket). Nothing else in manifests is written.
 
 Each bucket's summary line is followed by the docs/VC6_MATCHING_NOTES.md sections that address it, from
-rebuild/manifest/bucket_notes.csv (lane L1); print one with
+manifests/bucket_notes.csv (lane L1); print one with
 `python3 tools/original_target/notes_index.py --section "<title>"`. --notes prints the summary of the
 tail_buckets.csv already written, with those sections, without compiling anything."""
 import collections
@@ -262,7 +262,7 @@ def where_defined(text, symbol):
 
 def header_state():
     h = hashlib.sha256()
-    for p in sorted(q for q in (R.REBUILD / 'include').rglob('*') if q.is_file()):
+    for p in sorted(q for q in (R.ROOT / 'include').rglob('*') if q.is_file()):
         h.update(p.name.encode()); h.update(p.read_bytes())
     return h.hexdigest()
 

@@ -1,11 +1,11 @@
 """Structure census of the rebuild tree: tools/original_target/cleanup_census.py --structure pointed at
-rebuild/ (tracked files under rebuild/src and rebuild/include, the rebuild catalog's rows, the units of
-rebuild/manifest/units.json). Line (c) counts rebuild/src files that are not a unit's own file.
+rebuild/ (tracked files under src and include, the rebuild catalog's rows, the units of
+manifests/units.json). Line (c) counts src files that are not a unit's own file.
 Exceptions are listed after the block: the RA2_NON_MATCHING draft guards and every address-suffixed
 identifier with the file it is in (lane R).
 
 Gate (lane R2, user 2026-11-17): `rebuild.py catalog` refuses to write the catalog when a structure
-measure exceeds its budget in rebuild/manifest/structure_budget.json: scope-qualified duplicate class
+measure exceeds its budget in manifests/structure_budget.json: scope-qualified duplicate class
 definitions, files outside a unit, free-vs-member rows and tool-data comment lines have budget zero;
 address-suffixed names in headers may only fall. Per unit (rebuild_catalog.py): a unit is left out of the
 catalog when its source has more stray externs or address-suffixed names than its budget entry (units
@@ -61,7 +61,7 @@ def structure_measures(tree, read, result):
                 tool_data=result['ref_lines']['lines'],
                 externs=result['externs']['lines'],
                 address_suffixed=result['address_suffixed']['identifiers'],
-                address_suffixed_headers=len({n for p in tree if p.startswith('rebuild/include/')
+                address_suffixed_headers=len({n for p in tree if p.startswith('include/')
                                               for n in C.address_suffixed(read(p) or '')}))
 
 
@@ -81,10 +81,10 @@ def placeholder_measures(tree, read):
         unknown |= set(re.findall(r'\b[Uu]nknown\w*', code))
         vt |= set(re.findall(r'\bvt_entry_[0-9A-Fa-f]+\b', code))
         guards += len(re.findall(r'#ifdef RA2_NON_MATCHING', text))
-        if p.startswith('rebuild/include/'):
+        if p.startswith('include/'):
             field |= set(re.findall(r'\bfield_[0-9A-Fa-f]+\b', code))
             fun |= set(re.findall(r'\bFUN_[0-9A-Fa-f]+\b', code))
-        if p.startswith('rebuild/src/'):
+        if p.startswith('src/'):
             geometry += len(re.findall(r'^\s*#\s*define\s+GEOMETRY_H\b', text, re.M))
             pragmas += len(re.findall(r'^\s*#\s*pragma\s+auto_inline\s*\(\s*off', text, re.M))
             extern_c += len(re.findall(r'^[ \t]*extern\s+"C"', text, re.M))
@@ -110,12 +110,12 @@ def helper_copies(tree, read):
     are not matched."""
     shared = set()
     for p in tree:
-        if p.startswith('rebuild/include/'):
+        if p.startswith('include/'):
             shared |= {n for n in SHARED_INLINE.findall(C.code_only(read(p) or '')) if '::' not in n}
     found = []
     evidenced = {(r['unit'], r['name']) for r in twin_helpers(read)}
     for p in tree:
-        if not (p.startswith('rebuild/src/') and p.endswith(('.cpp', '.c'))):
+        if not (p.startswith('src/') and p.endswith(('.cpp', '.c'))):
             continue
         for name in sorted(set(SHARED_INLINE.findall(C.code_only(read(p) or '')))):
             if (p.split('/')[-1].rsplit('.', 1)[0], name) in evidenced:
@@ -127,13 +127,13 @@ def helper_copies(tree, read):
     return found
 
 
-TWIN_HELPERS = 'rebuild/manifest/twin_helpers.csv'
+TWIN_HELPERS = 'manifests/twin_helpers.csv'
 TWIN_SRC = Path(__file__).resolve().parents[2] / 'private/reference/ra2-decomp/src'
 
 
 def twin_helpers(read):
     """[{unit, name, twin_path, note}]: unit-local helpers evidenced by the twin (review session, 2026-11-20): listed
-    in manifest/twin_helpers.csv, kept only while the unit source defines the name `static` (or `static inline`; the twin's spelling, owner 2026-11-22) and the
+    in manifests/twin_helpers.csv, kept only while the unit source defines the name `static` (or `static inline`; the twin's spelling, owner 2026-11-22) and the
     ra2-decomp twin unit (twin_path, under private/reference/ra2-decomp) defines the same name file-locally;
     a listed helper either side lacks is not evidenced and counts as a copy again. Reported on its own census
     line, apart from the helper_copies budget (which may only fall)."""
@@ -142,7 +142,7 @@ def twin_helpers(read):
     kept = []
     for r in rows:
         pat = re.compile(r'^[ \t]*static\s+(?:inline\s+)?[\w<>,\s\*&]+?\b%s\s*\(' % re.escape(r['name']), re.M)
-        ours = read('rebuild/src/%s.cpp' % r['unit']) or ''
+        ours = read('src/%s.cpp' % r['unit']) or ''
         twin = TWIN_SRC / r['twin_path']
         if pat.search(C.code_only(ours)) and twin.exists() and twin_file_local(twin.read_text(errors='replace'), r['name']):
             kept.append(r)
@@ -195,7 +195,7 @@ def function_level(regions):
     function-level: each function checked on its own, as ra2-decomp reports: the catalog's rows, plus every
     row of a unit in units.json that the unit's current check finds exact (held units included), every
     count-sensitive row (exact in its probed window) and every row tailmap records as exact_when_open
-    (exact with its guard open; manifest/tail_buckets.csv). Rows count once; bytes are body plus padding, and
+    (exact with its guard open; manifests/tail_buckets.csv). Rows count once; bytes are body plus padding, and
     the body bytes alone are returned beside them (lane O41, 2026-11-22: C/C++ is counted in body bytes with
     padding on its own line, as on main).
     Returns dict(whole=(rows, bytes), function=(rows, bytes), parts={part: (rows, bytes)}, whole_body=body
@@ -283,7 +283,7 @@ def inliner_statements():
 
 
 def provisional_names():
-    """[(unit, name)] from manifest/provisional_names.csv (review session, 2026-11-19): names the project coined
+    """[(unit, name)] from manifests/provisional_names.csv (review session, 2026-11-19): names the project coined
     (descriptive, not from TibSun, ra2-decomp, mischa85 or RTTI), counted in the structure line until an
     evidenced name replaces them. Reported, not gated."""
     import csv
@@ -395,7 +395,7 @@ def format_kinds(split):
 
 def judgment_entries(units=None):
     """(provenance entries, header-form dependent entries): every row flagged as a judgment call, accepted or not.
-    Provenance: a non-empty judgment note in manifest/provenance.csv (this already takes the `bound: frozen_bound`
+    Provenance: a non-empty judgment note in manifests/provenance.csv (this already takes the `bound: frozen_bound`
     and `bound: image-derived` rows, whose notes say so). Header forms: header_judgments.csv flags the member, not
     a row (review session, 2026-11-19); a row listed in that member's `dependents` column rests on the flagged form,
     so it counts as a judgment row too. Dependents are free text; an address in it (8 hex digits, or 0x and 6-8)
@@ -632,7 +632,7 @@ def gate(measures):
 def image_bounds(units):
     """(frozen rows, frozen bytes, unit rows flagged `bound: image-derived`, [mismatch]) for the census line
     (review session ruling 2026-11-22, docs/DECISIONS.md "Image-derived bound"): a flagged unit row must equal a
-    frozen row of manifest/image_bounds.csv (entry, body bytes, padding)."""
+    frozen row of manifests/image_bounds.csv (entry, body bytes, padding)."""
     import csv
     path = R.MANIFEST / 'image_bounds.csv'
     frozen = {r['entry']: r for r in csv.DictReader(open(path)) if r['status'] == 'bound'} if path.exists() else {}
@@ -649,10 +649,10 @@ def image_bounds(units):
 
 
 def main(quiet=False):
-    files = subprocess.run(['git', '-C', str(R.ROOT), 'ls-files', 'rebuild/src', 'rebuild/include'],
+    files = subprocess.run(['git', '-C', str(R.ROOT), 'ls-files', 'src', 'include'],
                            capture_output=True, text=True).stdout.split()
     untracked = subprocess.run(['git', '-C', str(R.ROOT), 'ls-files', '--others', '--exclude-standard',
-                                'rebuild/src', 'rebuild/include'], capture_output=True, text=True).stdout.split()
+                                'src', 'include'], capture_output=True, text=True).stdout.split()
     tree = sorted(set(files) | set(untracked))
     cat = catalog_io.load(R.MANIFEST / 'catalog')
     units = R.load_json(R.UNITS, {})
@@ -661,7 +661,7 @@ def main(quiet=False):
     read = C.reader(R.ROOT)
     result = C.structure(R.ROOT, None, tree, cat['regions'], unit_map, modules, read)
     homes = {i['source'] for i in units.values()}
-    srcs = [p for p in tree if p.startswith('rebuild/src/') and p.endswith(('.cpp', '.c'))]
+    srcs = [p for p in tree if p.startswith('src/') and p.endswith(('.cpp', '.c'))]
     outside = [p for p in srcs if p not in homes]
     result['files_outside'].update(unit_files=len([p for p in srcs if p in homes]), outside=len(outside),
                                    one_function=0, one_function_folders=0, one_function_top_folders=0,
@@ -705,7 +705,7 @@ def main(quiet=False):
         clean['soft_free_whole']
     measures['soft_free_function_rows'], measures['soft_free_function_bytes'], \
         measures['soft_free_function_source_bytes'] = clean['soft_free_function']
-    # House format of new lines (lane F1): the diff BASE..working tree; adopted text and manifest/format_exempt.csv
+    # House format of new lines (lane F1): the diff BASE..working tree; adopted text and manifests/format_exempt.csv
     # are not counted. Gated when RA2_FMT_BASE names the base (the owner's landing, after fmtnew.py); without it the
     # merge-base with rebuild-trial is measured and reported only, so a lane's catalog is never refused for it.
     import fmtnew
@@ -714,7 +714,7 @@ def main(quiet=False):
     measures['unformatted_new_lines'] = fmt_count if fmt_gated else 0
     if quiet:
         return measures
-    print(C.structure_block(result).replace('under src/', 'under rebuild/').replace('src/recovered/', 'rebuild/src/'))
+    print(C.structure_block(result).replace('src/recovered/', 'src/'))
     guards = Counter()
     suffixed = []
     for p in tree:
@@ -746,12 +746,12 @@ def main(quiet=False):
         (': ' if i == 0 else ', ') + '%s %s (ra2-decomp %s)' % (r['unit'], r['name'], r['twin_path'])
         for i, r in enumerate(evidenced))))
     listed = declared_never_defined.count()
-    print('Gate (may only fall): declared, never defined %d (manifest/declared_never_defined.csv%s)' % (
+    print('Gate (may only fall): declared, never defined %d (manifests/declared_never_defined.csv%s)' % (
         measures['declared_never_defined'], '' if listed == len(never) else
         ', lists %d: run declared_never_defined.py --write' % listed))
     print('Gate (may not grow): statements kept only for the inliner %d: %s' % (measures['inliner_statements'], ', '.join(
         '%s %s' % (u, e) for u, e, _ in inliner) or 'none'))
-    print('Provisional names (reported, not gated; manifest/provisional_names.csv): %d (%s)' % (
+    print('Provisional names (reported, not gated; manifests/provisional_names.csv): %d (%s)' % (
         measures['provisional_names'], ', '.join('%s %d' % kv for kv in sorted(Counter(u for u, _ in provisional).items()))
         or 'none'))
     print('Count-sensitive rows (exact form, parked by declaration count; not in the parked tail): %d rows, %d body bytes' % (
@@ -800,7 +800,7 @@ def main(quiet=False):
           '%d rows, %d body bytes (%s)' % (measures['asm_unflagged_rows'], measures['asm_unflagged_bytes'],
                                            ', '.join('%08x' % e for e in unflagged) or 'none'))
     frozen_rows, frozen_bytes, flagged, wrong = image_bounds(units)
-    print('Image-derived bounds (bound: image-derived; frozen in manifest/image_bounds.csv by image_bounds.py): '
+    print('Image-derived bounds (bound: image-derived; frozen in manifests/image_bounds.csv by image_bounds.py): '
           '%d rows, %d bytes frozen; unit rows using one %d%s' % (frozen_rows, frozen_bytes, flagged,
                                                                   ('; NOT the frozen bound: ' + ', '.join(wrong))
                                                                   if wrong else ''))

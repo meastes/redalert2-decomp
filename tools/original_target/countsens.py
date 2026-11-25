@@ -32,13 +32,13 @@ LABEL = '#ifdef RA2_NON_MATCHING // exact form, count-sensitive'
 def rebind(unit, src):
     """Check, rename the unit's initializer rows by their evidence, and check again."""
     check(unit, src)
-    subprocess.run([sys.executable, '-B', str(R.REBUILD / 'tools/xcu.py'), unit], capture_output=True,
-                   cwd=str(R.REBUILD / 'tools'))
+    subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/xcu.py'), unit], capture_output=True,
+                   cwd=str(R.ROOT / 'tools/original_target'))
     return check(unit, src)
 
 
 def check(unit, src):
-    subprocess.run([sys.executable, '-B', str(R.REBUILD / 'tools/rebuild.py'), 'check', unit, '--learn'],
+    subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/rebuild.py'), 'check', unit, '--learn'],
                    capture_output=True)
     last = json.load(open(R.WORK / 'last' / (unit + '.json')))
     if last['source_sha256'] != hashlib.sha256(src.read_bytes()).hexdigest():

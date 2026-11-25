@@ -14,7 +14,7 @@ P = sys.executable
 
 
 def exact():
-    subprocess.run([P, '-B', str(R.REBUILD / 'tools/rebuild.py'), 'check', unit, '--learn'], capture_output=True)
+    subprocess.run([P, '-B', str(R.ROOT / 'tools/original_target/rebuild.py'), 'check', unit, '--learn'], capture_output=True)
     last = json.load(open(R.WORK / 'last' / (unit + '.json')))
     if last['source_sha256'] != __import__('hashlib').sha256(src.read_bytes()).hexdigest():
         return None    # compile failed: the last check is an older text
