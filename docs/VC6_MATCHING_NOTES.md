@@ -5337,6 +5337,8 @@ of variants of one statement).
   site move it. What moves it is a term that is already a value: with Z*Z held in a named double the sum starts with it
   (the image's Z, X, Y). No reference has such a local, so the draft keeps `Length()` and the 6 bytes; a file helper with
   the named square leaves 2 bytes (the X and Y loads change places), the same in place 10.
+- A third reference is checked against its own claim list before its text is measured: RobinDigitalPro's 1.001 rebuild
+  does not claim TechnoClass::Fire_At, marks its flak block as steering, and that block compiled here keeps the site wrong.
 - sidebar StripClass::Draw_It 0x67F800: before taking a twin's named locals, read in its attempt log what they were for.
   The four print styles met a count for Yuri's Revenge's observer rows, which RA2's function does not have; here they
   change nothing, and the twin's by-value colour with the three-value call turns the text colour instead (48 bytes).
