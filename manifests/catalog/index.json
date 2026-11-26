@@ -1012,7 +1012,7 @@
       },
       {
         "path": "include/globals.h",
-        "sha256": "ad053293b6059cbb6582bad5762df1c3e29428205f08105eeddf0562100cea57"
+        "sha256": "865f3a2c84ddb9eea6d15ef5ba832f6db19e0377c5128e9a20f06d18a86331ee"
       },
       {
         "path": "include/goptions.h",
@@ -3862,8 +3862,7 @@
     "population-993",
     "population-995",
     "population-997",
-    "population-998",
-    "population-4483"
+    "population-998"
   ],
   "region_runs": [
     ["rebuild-audattr", 6],
@@ -4140,9 +4139,9 @@
     ["rebuild-overlay", 34],
     ["rebuild-overtype", 36],
     ["rebuild-ovrlight", 35],
-    ["rebuild-ownrdraw", 235],
+    ["rebuild-ownrdraw", 234],
     ["rebuild-packet", 13],
-    ["rebuild-palette", 76],
+    ["rebuild-palette", 75],
     ["rebuild-parasite", 50],
     ["rebuild-particle", 40],
     ["rebuild-partsys", 42],
@@ -4294,7 +4293,7 @@
     ["rebuild-winstub", 38],
     ["rebuild-wolpersonainformation", 37],
     ["rebuild-wolstart", 15],
-    ["rebuild-wonline", 428],
+    ["rebuild-wonline", 427],
     ["rebuild-worlddom", 56],
     ["rebuild-writepcx", 3],
     ["rebuild-wspipx", 25],
@@ -4971,7 +4970,6 @@
     "population-4477": "d27dac76cda039e6e33b6c2d66e9a2cf7bdf9acac752615b9031552684e6caa5",
     "population-4479": "9f7089e31db31e7dc1d63461e9b71447cf2d8a73fadfc5440278ffa08c3c2c79",
     "population-4482": "803eea16be40a7e230ea8d10bb41b13c5a27c5f4e2c53061c1ca4b8b9db049d2",
-    "population-4483": "925c3b208e731cc32200abbe03cb2e8e62b07c4e9b3e7daab30081d9ed50fe63",
     "population-4484": "146e7bc6e6a2e882b463ae82e2a592c10a8d4b65ae54ef297306445f8560ade2",
     "population-4485": "ce88ac3ab77b0a1ca56e75fcf6a9364168a798e547918be2da624cc9ee1ba3b3",
     "population-4486": "fa18f8d7e472ffddb06ee8ce7471acf626d3d0968c327589ebbd20f928c02d9a",
@@ -5109,7 +5107,7 @@
     "rebuild-buffer": "4470ce6d49d225b2db7f22d40d27963c5a1d726c11ce46df737a4b5e598e18c6",
     "rebuild-building": "1fd28698434ddce395b9ab874aee4a8ea27d3f4e45e6b741edae7c74c08be497",
     "rebuild-builtype": "9f3b8e2cfe287b7a97393b3a46d7184e32458d7dda6b58ad3fe6ae5bc06f22a6",
-    "rebuild-bullet": "c15849ac5a99707bac764e30b7d423a269d09b377e85f638e6dc290ecb7aace9",
+    "rebuild-bullet": "91c67aa1e034b7a9f9e23debb3f5143486e0f52a3e14adb4ad57fbb4644d480e",
     "rebuild-bullettype": "6c972588de36c9eab78ff7ce5609a2a5ce87b5776ef71c38a9b46fc4a312b03b",
     "rebuild-campaign": "f3a1d0a3a0cb00f3c93359627cdf4e45a89bd225ec40cecb9b3d2e2b1a6b00e6",
     "rebuild-campscor": "5d02bda42736a3a116e4bf335e2c2409be1ff53dad68fc83a0b84bcf01fa7011",
@@ -5302,9 +5300,9 @@
     "rebuild-overtype": "c2000929e1ea21ebbba5badf7bb82ea0e7c29786d9096cb7715004d7d918086d",
     "rebuild-ovrlight": "71665c7d6d616189659c613cfcdff421b9d950cbb7afab55ffe7ad332ae22261",
     "rebuild-ownertalk": "db7c01b1545861be8bb282735eca8c187dd4349661ba5f5cb60bbf4e0a6ad51d",
-    "rebuild-ownrdraw": "c779dfb9b02bc6662fa1980b83436d75e0f8360ecbcaf76eb21b010de9bfe90c",
+    "rebuild-ownrdraw": "dcc3b920c84d8c5e3dae5ef2194c16682f9f59d5792dbfd372a4b167c2064f30",
     "rebuild-packet": "7017a8681f868d09326ce9c1cc72c90a9232dcee554cd82dcebfea4461ca78fb",
-    "rebuild-palette": "37cefc9df5a7c95502db77370f3d7315c6ba0a4b5e2ffc082a7267e0b485dea6",
+    "rebuild-palette": "040685c2f1451bbeca8147a36612c31e183cc57bfbc50b1210cc6a6e59585c20",
     "rebuild-parasite": "ee140ee770c37628f3790e1c6a7092247a8c09ed5e77a6db982ab6b1ab0620c2",
     "rebuild-particle": "d3878b9d6f5c5d8a4aafe1b12a4e51524619714b8194fc86d7ced9872824f870",
     "rebuild-partsys": "929e5b97c4c0bb370cfb6a561d8c59c452dec7a5ff80578b9b72d2de4283cb7c",
@@ -5465,7 +5463,7 @@
     "rebuild-winstub": "50bdf9b7f94c7341303bb60ebe3d7906f334dda27a9e7370d378c21a91959cc9",
     "rebuild-wolpersonainformation": "95241b85bef73caf933c52ed65e85464bf377c16af41de150e7714becc668fc2",
     "rebuild-wolstart": "418247f559fca4bf8820b92a0fb501a3b3ed5b4168684d6428f10e5550076d0b",
-    "rebuild-wonline": "ed187404b1493f9dc3e8166e6cf8c0bce36336d545e59baf1ccc94f592a4567f",
+    "rebuild-wonline": "0e87bc9cd8554ada3bef90a4b363a113d19971aaca97a42414b8a1b0da013ba2",
     "rebuild-worlddom": "f315c1ff7a69a04526bddab74f3e3f47f6cea2d95fca635818033b882c4b2efd",
     "rebuild-writepcx": "ca354ce9a6312c0fc27133af4408377962e47820f462622303aecb137b25616f",
     "rebuild-wspipx": "f99243f659b4470b575b61a22ef471710c51c0ae506a01e3f42bdbc6e97d326f",
