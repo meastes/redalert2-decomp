@@ -24403,6 +24403,15 @@
     "main_source": "src/recovered/palette.cpp"
    },
    {
+    "entry": "00603750",
+    "body": 504,
+    "padding": 8,
+    "symbol": "?Set_Scheme_Table_Theater@@YIXW4TheaterType@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00603950",
     "body": 268,
     "padding": 4,
@@ -80485,6 +80494,15 @@
     "symbol": "_$E57",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/building.cpp"
+   },
+   {
+    "entry": "004386f0",
+    "body": 865,
+    "padding": 15,
+    "symbol": "?Building_Player_Detector_Covers_Target@@YI_NPAVFootClass@@@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00438a60",
