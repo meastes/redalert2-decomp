@@ -2571,12 +2571,16 @@
         "sha256": "c5694c326c21474e9bfa83060731957f43205536ba76258c1c422c78d8e5c872"
       },
       {
+        "path": "include/wdtcampaign.h",
+        "sha256": "d54a6c4635124007cfa09bee75b5f67ea6c5c88e93a2090a822d80b28cb0f483"
+      },
+      {
         "path": "include/wdtgameoptions.h",
         "sha256": "c118cb639c624ec8a931c09deefb6e0caa5b14395c7a7b2aef8c64512bd2be7d"
       },
       {
         "path": "include/wdtnet.h",
-        "sha256": "4c8572ce3cda2d3d85e2cd82129503c862d939c31e2ef3698033cb87b1120162"
+        "sha256": "ab3df09e2debf135dd31390976c4fe380bfe8fc73049d8aa54efe75cff0f41b9"
       },
       {
         "path": "include/weapon.h",
@@ -4280,7 +4284,7 @@
     ["rebuild-wave", 48],
     ["rebuild-waypoint", 63],
     ["rebuild-wdtcampaign", 49],
-    ["rebuild-wdtconflict", 59],
+    ["rebuild-wdtconflict", 60],
     ["rebuild-wdtgameoptions", 29],
     ["rebuild-wdthistory", 20],
     ["rebuild-wdtmap", 81],
@@ -5451,14 +5455,14 @@
     "rebuild-warhead": "7028c783b6cc05fa7f86509f6a0ac04cb5cfc36067a1ef15cc8663cd5218dfa0",
     "rebuild-wave": "af27583c7abf08b215b93bbc5173e9e8f9793ebd4ec1bbeb08ff7d4e872b7f33",
     "rebuild-waypoint": "1cba670cb3c51978404f2a7966679c6a9ee2b126bd03f3a3dd1ef5163751a2e8",
-    "rebuild-wdtcampaign": "729828361295b5ea20df3fc7f6e346bb3bdd0317175e1cb064ba4dcb808546f6",
-    "rebuild-wdtconflict": "c14591e4a71295b38f5ea21a1bae09273f1391c0f78dbbd885cda67a68ce0aa9",
+    "rebuild-wdtcampaign": "190c2bfec7de4f00ec1d414202eaa9a47c594930ea7924536db85f845281e150",
+    "rebuild-wdtconflict": "f8f752b8864c13ba1f2132e44411bd34bd1bb2d94e2756c485bedde7ab83370f",
     "rebuild-wdtgameoptions": "1d0e8b9d41b4ec2c8ecf110e92895cc4eab4fd1ce5859070e38dbdef70755b4c",
     "rebuild-wdthistory": "1ea7937d7a826dec42ee8dec8ba705bb0d1e2338af4e665e1d6dab468196e9e0",
     "rebuild-wdtmap": "94d3b88e291891255388222d1a252543d796070428ee5da81288d3672874cd71",
     "rebuild-wdtnet": "f85d7807928dc61ba6759f3933651405bd72d12dd0fb488738461dd64936223b",
     "rebuild-wdtprops": "e7f66f932eda0054f6dcad66c1ecf3e77db6d5b8a64c96b05316b2f54acc78f0",
-    "rebuild-wdtsel": "c7b43389a3bed6b7b885a98b49567cf87aac767e394d02ef9dd1b9d11888335b",
+    "rebuild-wdtsel": "84c70f1af3701db58449824726d3e543908ca8cb26d2e8f5171215cbe6477e90",
     "rebuild-wdtstate": "e36ec85a199a62ec2160b565dcba3785f3d9a4cb3665d1910187f88c98af2de5",
     "rebuild-wdtterr": "cced5a93c496cc578e8405a3b1d6c69d566fb30fb8240f67e80494cfc2a876c9",
     "rebuild-wdtvoice": "97431f66319f6482894b5dc309018409b9395c31074dc75d3377f6ad568cdf25",
@@ -5469,8 +5473,8 @@
     "rebuild-winstub": "50bdf9b7f94c7341303bb60ebe3d7906f334dda27a9e7370d378c21a91959cc9",
     "rebuild-wolpersonainformation": "95241b85bef73caf933c52ed65e85464bf377c16af41de150e7714becc668fc2",
     "rebuild-wolstart": "418247f559fca4bf8820b92a0fb501a3b3ed5b4168684d6428f10e5550076d0b",
-    "rebuild-wonline": "1bcf6bbf41c920069498f8b20d38e3360fb5f878bff19721a4b33f85c6f56a2a",
-    "rebuild-worlddom": "f315c1ff7a69a04526bddab74f3e3f47f6cea2d95fca635818033b882c4b2efd",
+    "rebuild-wonline": "57f4f32b1ded882a8783c5449be3eb5c710e77702353a90401c4061a6af3c58a",
+    "rebuild-worlddom": "2e301d83fba692b5617f057dc0e24b991e99168bd3d1756446b9ba0329191756",
     "rebuild-writepcx": "ca354ce9a6312c0fc27133af4408377962e47820f462622303aecb137b25616f",
     "rebuild-wspipx": "f99243f659b4470b575b61a22ef471710c51c0ae506a01e3f42bdbc6e97d326f",
     "rebuild-wsproto": "fbca8229e8fbaf9e1a4dfa209facbbd37400e9a6dc2b40946f63d4ffea6725d2",

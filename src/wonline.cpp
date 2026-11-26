@@ -66,6 +66,7 @@
 #include "wonlinestringcontrol.h"
 #include "creategamecontrol.h"
 #include "wdtnet.h"
+#include "wdtcampaign.h"
 #include "wolopt.h"
 #include "wsproto.h"
 #include "wspudp.h"
