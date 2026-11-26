@@ -5488,3 +5488,34 @@ a push-depth walk, uses listed per slot).
   provenance note. Prefer values used twice and names that match a neighbouring case (the action button's `HWND input`).
 - The tool's score for a row with unbound string literals stays above zero when every instruction is the image's (21 here:
   five TXT_ literals); `check --learn` binds them once nothing else differs.
+
+## A row that will not move by its own text is read through the helpers it expands; a second name for a member is a data symbol the function counts (found in the rebuild (lane F67, high))
+
+Found in the rebuild (lane F67, high); two rows landed (netshare Change_Slot_Type 0x5CBF20 on its image-derived bound,
+2,003 B, and Set_Slot_Names 0x5C8DD0, 920 B) with the seven lobby entries as separate globals. Lane tools in
+build/r/f67 (removed at hand-back): gp.py (one guarded draft compiled open and compared with its image bound, slot-blind
+diff, every row of the unit listed), var.py (exact-string variants), syms.py (the data symbols a function references,
+by address), sweep.py (declaration probes), rev.py (one name against another, use by use).
+
+- netshare Change_Slot_Type: when a twin is newly matched, diff its whole file against ours helper by helper, not only
+  the function. The last site (the order of three hoisted loads ahead of an expanded count loop) did not answer to the
+  function's own text: named single-use values in every combination moved nothing, while removing any unrelated
+  statement rotated the three loads. The text that decided it was the body of Control_Slot 0x5C9800, expanded at the
+  top of the function: `return(id == 1048 ? 7 : -1);` here, `if (id == 0x418) return(7); return(-1);` in the twin.
+  Both are exact out of line. A helper that is exact on its own row is still unproven text wherever it is expanded.
+- A hoisted-load order that rotates (A B C, B C A, C A B, and the mirror orders) under unrelated edits is a count the
+  function carries, not a spelling of the loop. Do not hunt it in the loop.
+- List a function's data symbols by resolved address before reading a one-byte `lea` operand order. Two symbols whose
+  addresses lie inside one object are one object under two names: Online_Session_State 0xA3D2A4 is
+  Session.TournamentState (Session + 0xC), AllowDisableableSupers 0xA3D2C3 is Session.Options.SWAllowed,
+  Online_Session_Return 0xA3D2A8 is Session.unknown_10. ra2-decomp writes the member in all three places.
+- The unit of that count is a distinct data symbol referenced in the function body (its expanded helpers included).
+  Unused extern declarations ahead of the function (0 to 12) change nothing; one use of the second name elsewhere in the
+  file changes nothing; the three uses inside Pick_Lobby 0x744090 decide its inline decision.
+- The two names disagree by row today. With the member everywhere: OnPrivateGameOptions 0x761C50 and Host_Game are
+  exact, Pick_Lobby and Wonline_Game_Options_Dialog_Proc 0x74A710 are lost (each short of one data symbol). With the
+  second name everywhere and two lobby symbols: only OnPrivateGameOptions is off, by one `lea`. Landed: the second
+  names stay, and OnPrivateGameOptions writes its tournament test on the member (flagged spelling). The clean end
+  state (members only) opens when Pick_Lobby and the dialog procedure each find one more data symbol.
+- A mixed state is worse than either: the member in Is_Tournament_Session alone stops Host_Game sharing one load of
+  the state between its written-out test and the expanded helper.
