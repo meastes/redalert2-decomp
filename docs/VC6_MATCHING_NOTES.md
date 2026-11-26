@@ -5865,3 +5865,59 @@ the image's zero register), d.py (slot-blind or slot-exact instruction diff with
 - Draw_Radial_Indicators 0x6AC420 (893 B, 820 by position): the image's zero in ebx is not a count of zero constants.
   One to five more stores of zero to globals at the top give no zero register, and making the centre's Z a constant
   (freeing its register) does not either. The count takes ebx first here and ebp in the image.
+
+## A third reference's study of the tree's own draft is read before the draft; a short bit copy in an expanded assignment follows the variables, not a count; a draft's arithmetic is checked against the image before its registers (found in the rebuild (lane F76, high))
+
+Found in the rebuild (lane F76, high); no row landed, three guarded drafts moved (map Set_Map_Dimensions 0x5484E0 3,665 to
+590 B; walk Movement_AI 0x71E220 3,504 to 946 B; tactical Draw_Tiles 0x6A8560 535 to 529 B with its arithmetic corrected).
+Lane tools in build/r/f76 (removed at hand-back; copies in private/dossiers/fable/f76_tools): F74's gp.py, e.py, d.py; m.sh
+and k.sh (one measure, one named variant), pr.sh / pm.sh (k referenced probes at the top or ahead of a marker line), gg.sh
+(scratch-temp gauge statements ahead of a marker), tf.py (where an expanded bitfield copy uses the short form), tg.py
+(named toggles in any combination, one score line each), hy.py (a reference's text with each diff hunk taken back to the
+tree's text singly, or the reverse), tp.py (a reference's function transplanted and measured beside the tree's).
+
+- Robin's 1.001 tree starts from this tree's text (its inventory names `meastes1006_*.cpp` as the source), and it has gone
+  on working the same parked functions. Its inventory (docs/inventory.csv: source_status, differing_bytes) and its
+  docs/OPEN_PATTERNS.md hold a study per function. For a parked row, `grep <function> docs/inventory.csv` there first: a
+  smaller differing_bytes than the guard label's score means text worth a transplant (tp.py), whatever the build
+  difference; Set_Map_Dimensions and Movement_AI have the same size in 1.001 and 1.006. Its forms marked STEERING or
+  INFERRED are not evidence; they are kept in a guarded draft only as the best score and named in the label.
+- Set_Map_Dimensions with robin's BB2 forms: the saved cells indexed (`cells[cellcount]`, `cells_base + i`), the shift in
+  its own Cell, freshcalled set ahead of the restore block, `delete cells`, the object loop on its own counter (the image
+  has two `xor` for two zero starts where one variable gives one), and the tube ends through a nested inline (the image's
+  two calls of TPoint2D<short>::operator+= 0x56AA20 with Tubes[i] loaded once; the flat statements expand both). The
+  size and the instruction count are the image's; four hunks are left.
+- Hunk one: TibSun and ra2-decomp clear cellcount at its declaration ahead of `if (!reset_cells)`. That form gives the
+  image's `xor edi, edi / mov al, [reset] / mov [cellcount], edi / test al, al / jne` and its `test esi, esi`, and then
+  keeps operator new's result in a callee-saved register up to the loop (the image stores it to both slots at once and
+  reloads it), with ebp and edi exchanged from the top and cellcount in a new slot at the bottom of the frame (4,816 B).
+  Cleared inside the block (robin) the frame and registers are the image's and the store is one place late. Not found:
+  the declaration at five places, an else arm holding the store (the order comes right, the registers after the block
+  do not), the reversed arms, the assignment chained or reordered, a destination pointer local, probes 1 to 16.
+- Hunk two is one short bit copy. The expanded CellClass assignment copies each one-bit field as load, copy, xor, and,
+  xor, store; the short form drops the copy and xors into the loaded register. The image's save loop has none and its
+  restore copy has one, at bit 16 of the word at +0x140. It is not a count: referenced probes 1 to 62 at the top, 1 to 12
+  between the two copies and 1 to 8 inside the restore loop leave it where it is. It moves with the variables the
+  copies and the later bridge loop read through: no reference in the restore copy, none anywhere (2 B long, 1,739 by
+  position); `CellClass const &from = *cptr` there, one at bit 1 of +0x12C; the bridge loop on cptr instead of its own
+  pointer, one at bit 11 of +0x140 in the save copy, which is IsBridgeEastWest, the bit that loop reads; other
+  combinations give runs of 5 to 38. tf.py lists them; a state with exactly one short copy is the family to stay in.
+- Scratch-temp gauge statements (robin's B4: `g = member;`) are too heavy here: one of them anywhere ahead of the
+  restore copy gives runs of short copies in both copies.
+- A guard that changes the unit's compiler-numbered symbols when open (map: Close_Object's guard variable `$S266` becomes
+  `$S268`) reports rows after it as differing or missing. Read the difference before treating it as a lost row: it is a
+  binding, relearned at landing. Zone_Reset 0x54EBD0 (count_watch) is a real turn: with this guard open it is exact only
+  with 9 to 19 more referenced locals in the function, so the landing form has to be measured on that row as well.
+- Movement_AI with robin's batch 71 text is the image's size with 40 hunks, most in the tube block. hy.py over its 29
+  hunks against the tree's earlier text: eight change nothing, one (the exit height in one expression) gives 28 fewer
+  differing lines for 3 bytes more, the rest turn the call list or the frame (1,588 to 4,627 B). Two neutral reverts
+  taken together were not neutral (4,690 B): this function sits on its inline budget, so hunks are judged in sets.
+- Draw_Tiles: the draft's elevation test was one level off in both arms (`height - level - 1` where the image computes
+  `height - level`, and `+ 1` in the middle column). Robin's comment on 1.001 pointed at it; the image listing confirms
+  it for 1.006. A parked draft is what the ports run, so its arithmetic is read against the image even when the row will
+  not land. What is left there is one allocation: the image reads Elevation from the cell three times and keeps height
+  in edx and draw in al; ours holds Elevation in al and reads Height again.
+- Read and left: StripClass::Recalc (ra2-decomp's twin calls the member the image expands; robin's form is a
+  target-local second copy of Update_Column_Availability, refused as a second name), Adjust_Control_Position (robin has
+  the same one byte and keeps Is_Listed_Kind out of line by pragma), Draw_Ellipse (robin 1,220 against 1,229),
+  Draw_Shroud_Or_Fog_Shape (ra2-decomp and robin both carry it as assembly-shaped text).
