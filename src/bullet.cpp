@@ -317,7 +317,17 @@ static inline Coord Ballistic_Move(TVelocity3D<double> & position, TVelocity3D<d
 	if (max_velocity > 0.0) {
 		double speed = velocity.Speed();
 		if (speed > max_velocity) {
-			velocity.Set_Speed(max_velocity); // RA2: every caller passes no limit, so this block compiles to nothing; its inline sites are charged all the same, and the image's calls after it need 126 to 158 units spent here (measured) (ra2-decomp's `velocity *= (float)(speed / speed)` is 104)
+			/*
+			**	RA2 [spelling]: the block compiles to nothing; the image constrains its size only and
+			**	cannot confirm the statement. Every caller passes no limit, but the block's inline sites
+			**	are charged all the same, and the image's decisions after it need 126 to 158 units here
+			**	(measured). The archive's own text, `velocity *= (float)(speed / speed)` (TibSun
+			**	bounce.cpp:164, BounceClass::AI; live in ballistic.h), is ra2-decomp's and measures 104;
+			**	`velocity *= (float)(max_velocity / speed)` misses the same way. Set_Speed is the archive's
+			**	own idiom for limiting a TVelocity3D in this unit (TibSun bullet.cpp:421 and :427).
+			**	Matching reference text of the right size replaces it.
+			*/
+			velocity.Set_Speed(max_velocity);
 		}
 	}
 	Coord old_coord(position.X, position.Y, position.Z);
