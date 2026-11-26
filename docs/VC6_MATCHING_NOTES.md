@@ -5780,3 +5780,59 @@ call names, calls.py the call-list diff, v1.py to v19.py the surveys below).
   has no uncalled function. In both rows a parameter passed once, at the end of one case of a long dispatcher, after calls
   it stays live across, weighs more in our compile than in the image; a per-site substitution probe finds the site in one
   pass (as many compiles as the variable has references) and should come before any count survey on a register exchange.
+
+## A twin matched since the last pull is ported form by form with the image's call sites as the judge; a register exchange can follow the length of the code a value lives across (found in the rebuild (lane F73, high))
+
+Found in the rebuild (lane F73, high); no row landed, two drafts improved and one exact form held. Lane tools in build/r/f73
+(removed at hand-back; copies in private/dossiers/fable/f73_tools): F69's gp.py with `--bindstr` (unbound string literals bound
+by content, so a listing shows registers and not 0 against an address), allcheck.py (every unit checked before and after a header
+change, rows that change listed), hdr.py (the header forms of one twin commit switched on and off singly), lv.py, lt.py and bv.py
+(named text variants from a Python table), callsum.py (call counts by target, image against ours).
+
+- Two twins had matched since the last pull (ra2-decomp 1368d8de Projectile_Motion, e27159e8 LoadProgressManager::Draw). Read
+  `git log --since` on the twin's file before the row's own record: both leads were in the log, not in tail_twins.csv.
+- missile Projectile_Motion 0x593870 (2,101 B) is exact with the twin's text: two conditional expressions (`(airburst ||
+  veryhigh) ? 10 : min(cell_distance, 5)`, `delta.Z = airburst ? 0 : delta.Z / 4`), `frame_velocity(velocity, velocity.Z)` through
+  the twin's planar constructor, `velocity.Magnitude()`, and DirType::Turn naming its difference (`DirType diff(towards - *this)`).
+  Each of the three header forms moves WinMain, queue's Print_CRCs or both, by declaration count. Measured over every subset (T Turn, M Magnitude, C the constructor,
+  A the archive's unused `TVelocity3D(double angle, T magnitude)` removed, which is the twin's header taken whole): WinMain
+  0x68E280 is exact at none, C, TM, CA, TMA, TMCA; queue Print_CRCs 0x62A360 at none, MA, CA, TMA. The function needs T, M and C,
+  so one of the two rows always stops being exact (TMC: both; TMCA: Print_CRCs, 4 B). The constructor defined in the class gives
+  the same result. Held; the draft keeps the two conditional expressions (179 to 51 B) and the patch is in the dossier.
+- A check of every unit against a header change needs a baseline made in the same session. build/r/last carries
+  `UNIT.preguard.json` beside `UNIT.json`, and a copy from another lane is stale for units checked since: the first comparison
+  missed Print_CRCs for both reasons. Take only `UNIT.json`, and run the units once on main's headers first.
+- WinMain's counter was read with probe members in velocity.h (diagnostic only): on top of TMC it is exact at +4, +6, +7 and
+  +12 and off at +1 to +3, +5, +8, +10. Not a period that a real declaration could be chosen for.
+- ldprgmgr LoadProgressManager::Draw 0x535BF0 (3,978 B), 1,828 to 966 B. The twin's Yuri's Revenge text differs in content
+  (co-operative briefings, a map preview), so it was carried over form by form and each form judged by the image:
+  - The image copies the returned point twice at each Shade_Text_Area site (once to the local, once for the pushes, both read
+    from the returned object). That is a Point2D passed by value, the twin's signature. With `int x, int y` the pushes reuse the
+    loaded registers. The out-of-line row stays exact under the new symbol.
+  - By value the helper is past the size at which a function not declared inline is expanded (no site expanded, four calls);
+    declared `inline`, as the twin has it, two sites expand and two call, as the image. An inline function nothing uses is not
+    emitted, so while the draft is guarded the `inline` declaration sits inside the guard.
+  - The name and unit rectangles built in place and copied to one `box`, the helpers taking the country and returning through
+    one local, and the centring helper with its four locals are the twin's; together they bring the listing from 183
+    differing lines to 167 (1,238 to 966 B).
+- What is left there is one exchange: the image holds zero and later the text colour in ebx and the country in ebp, ours the
+  other way round, and the image makes a second zero in edi for the two campaign text pointers. Read as: with zero in ebx the
+  campaign's picture name takes ebx from it, so the campaign stores get their own register. What decides it:
+  - Not a count of locals: 1 to 12 referenced probes inside an expanded helper change nothing, and at the top they change
+    nothing until one more makes Get_Briefing_Area expand (the root's size is the inline budget).
+  - Any code added to the multiplayer tail gives the image's registers: Get_Briefing_Area expanded (the picture name chosen by
+    if/else, six casts, or three probes: then every instruction but that expansion is the image's, 57 lines), Shade_Text_Area
+    expanded at the briefing, or Deconstruct_Hicolor_Pixel expanded under the unit name. One unit of the root's size separates
+    the two states, and no intermediate state exists (cast ladder 1 to 12: the flip is at 6, both effects together).
+  - Dropping the multiplayer branch's `scheme` local gives the registers too, with a different load of the colour.
+  So the text colour, which lives from its computation to the end, loses its first register when the code it lives across is
+  longer. The image has that length with nothing extra expanded: the missing text is inside the tail and compiles to no
+  instruction of its own, or to instructions the draft already has in another form. Not it, each measured: a named unit name
+  pointer, `Rect box = name_rect`, a copy-assigned box, the unit rectangle drawn without the box (worse), the three-argument
+  pixel form (changes the budget), one `scheme` or colour variable for both branches, the first origin unnamed, the campaign's
+  side or scheme unnamed, the else after the campaign's return, the early return against a nested if.
+- bullet BulletClass::AI 0x45F710 (6,438 B, 3,931 B off): the twin's forms since the draft was taken (9ede9535, 1368d8de) are
+  Magnitude for the Flight_Speed helper (same code here), `captured(previous, previous.Z)` and Coord_Dist for the two
+  Distance_To calls. With the twin's header the last two move the wrong way here (5,727 and 5,780 B: both Length calls expand
+  where the image calls them and two more point constructors are called), so the draft is unchanged. Coord_Dist does give the
+  image's out-of-line `Coord(int, int, int)` call that the draft lacks.
