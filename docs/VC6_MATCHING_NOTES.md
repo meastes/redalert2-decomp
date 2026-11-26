@@ -5921,3 +5921,51 @@ change, rows that change listed), hdr.py (the header forms of one twin commit sw
   Distance_To calls. With the twin's header the last two move the wrong way here (5,727 and 5,780 B: both Length calls expand
   where the image calls them and two more point constructors are called), so the draft is unchanged. Coord_Dist does give the
   image's out-of-line `Coord(int, int, int)` call that the draft lacks.
+
+## Coined trailing inline sites can stand for a root that is too heavy: N sites behind a nest equal 48 N units of the root's own text; read the nest's call pattern, not the frame (found in the rebuild (lane F77, high))
+
+Found in the rebuild (lane F77, high); one row landed reader-free (techno TechnoClass::Draw_Post_Render 0x6C2C40, 3,341 B, with
+TPoint3D<int>::operator/ 0x6D9770; held since lane F6 on main's coined Mouse_Hover_Flag / Techno_Is_Selected). Lane tools in
+build/r/f77 (removed at hand-back; copies in private/dossiers/fable/f77_tools): gen.py (the function written from named toggles,
+one per reference form), g.sh / q.sh (one toggle set, one score line with the bracket call pattern), combo.sh (every subset),
+pk.sh (referenced probes), pat.sh (the call pattern), sim.py (the /Ob2 rule run over the function's sites), hdrcheck.sh (every
+includer before and after a header change, baseline first).
+
+- Read the miss as a call pattern. Each `center + Coord(x, y, z)` argument is two sites (the Coord wrapper, operator+), each with
+  the out-of-line point constructor 0x41B630 nested one level down. The image's four double-bracket statements call it 0, 1, 2
+  and 3 times (`D cD ccD cccD`), then four times at every single bracket: the nested share (budget left // sites still pending
+  in the root) falls below the constructor's 48 units part-way through. Printing that pattern for every variant (pat.sh) showed
+  that the draft's "register allocation differs through the whole function, this in ebp" states were other patterns
+  (`D D cccD ccD`), not a register question: a different set of expanded constructors changes the pressure everywhere.
+- A free inline site behind the nest raises the divisor for every site ahead of it. By the rule (refuse the nested callee when
+  48 > R // N) N + k sites with budget R decide exactly as N sites with R - 48 k, and R is twice the root's own IL size. So the
+  two coined readers stood for a root 48 units lighter. Measured the same way: the draft plus 12 referenced probes
+  (`int p; p = 0;`, about 4 units each) is where the exact reader text sits, and one reader moves the pattern like six probes.
+  When a row is exact only with coined trailing sites, ask what in the root is 48 units per site too wordy before looking for
+  real accessors.
+- The lighter text was the twin's and the archive's, form by form: a returned object copied straight into its local
+  (`Coord center = Center_Coord();`, about 5 probes lighter than a named reference plus a copy), `Point3D dim =
+  TClass->Lepton_Dimensions();` in place of a named reference and a Coord conversion (the image's copy through a second
+  register is this form's, not a reference's), a test and its cast in one condition with no local, a one-line `if (x < 2) x = 2;`
+  (a braced single statement is a unit), a pointer tested without `!= NULL` as a whole condition (inside an && chain it costs
+  nothing), `(int)timer` for `timer.Value()`. Spellings that cost nothing here: default arguments written out or not, a pointer
+  cast on an argument (one to six stacked casts), the operand order of a constant product, local names.
+- F49 had measured each twin form alone as "worse" and the whole twin text as worse. Both readings were right and beside the
+  point: on a budget ladder a single form moves the state one notch into a worse pattern, and the whole twin text carries
+  Yuri's Revenge's nesting where RA2 has one condition. Take the forms as a set and survey the subsets (128 compiles here)
+  with the pattern printed; the near states then line up (overshoot by one unit: 3,360 B with the fourth bracket's expanded
+  constructor on the wrong argument; exact; one unit under: the first single bracket expands one more).
+- The sibling image can be in another budget state. Yuri's Revenge's twin calls the constructor `cD ccD cccD ccD` and keeps this
+  in ebp, which is one of the states RA2's draft passes through. A twin that matches there with plain text is evidence for the
+  text, not for RA2's budget; RA2's function is the same text with RA2's own lines.
+- What was left to choose was one unit: `int y = dim.Y /= 2;` against `dim.Y /= 2; int y = dim.Y;` (same code; the image
+  keeps the half in the dimensions' Y slot, which the twin's `int y = dim.Y / 2;` does not, 4 bytes of frame). Landed flagged
+  [spelling]. The window is this text and two lighter steps.
+- A virtual and a non-virtual declaration of one function: vtable slot 247 of every TechnoClass vtable holds 0x6C3B20, the
+  empty Draw_Health_Bar_Old, which the header also declared as `Unknown_Virtual_3DC(unsigned, unsigned)`. Declared once as
+  the virtual and called by name (the archive's line) the row is exact too, but one declaration fewer in techno.h flips
+  sidebar SelectClass::Action 0x6809F0 (count_watch) and startup WinMain 0x68E280. Held; the patch is in the dossier. A
+  structure fix in a widely included header is checked against every includer on a same-session baseline before it is
+  chosen as a budget unit, and a row should not depend on it: this one is exact with and without.
+- build/r/last after a header trial holds the trial's results for every includer. Check those units again on the final tree
+  before `rebuild.py catalog`, or the catalog leaves out the rows the trial flipped ("unguarded drafts").
