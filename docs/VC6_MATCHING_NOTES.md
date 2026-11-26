@@ -5583,7 +5583,9 @@ replacements, every row of the unit checked and the image bound measured).
   Draw_Tiles (535), Draw_Shroud_Or_Fog_Shape (642), Get_String_Count (777), Extract_Compressed_Events (801),
   Draw_Radial_Indicators (820), Init_Control_Animation (1,049), Draw_Ellipse (1,229), StripClass::Recalc (1,660;
   one named bool on `Debug_Map || !BuildableCount` gives 1,597), Adjust_Control_Position (1,749), Static_Proc (3,056),
-  Movement_AI (3,504), Set_Map_Dimensions (3,665), Coord_Dist (3,931) and AI_Slot_String (7,723; no simple conditions).
+  Movement_AI (3,504), Set_Map_Dimensions (3,665), Coord_Dist (3,931) and AI_Slot_String (7,723; no simple conditions);
+  named bools only, after F68's probe sweep: LoadProgressManager::Draw (1,878), Control_Proc (5,018), Draw_Depth_Antialiased_Line
+  (5,794; cumulative sets wander 5,755 to 5,918), Combo_Proc (6,532) and List_Proc (13,798).
 - Split_Region 0x56EF20 (1,285 B) is at a local minimum, not below a window. One probe more gives 2,571 B, and one
   single-use local fewer (heap_size, max_index or the remaining cell) gives 1,750 to 2,581 B.
 - Translate_Copy (6 B inside Read_Text_File) was measured by F68: 6 B at 0 to 4 probes, 854 B from 5.
@@ -5611,3 +5613,8 @@ replacements, every row of the unit checked and the image bound measured).
 | Set_Map_Dimensions 0x5484E0 | 3,665 | none | parked |
 | Coord_Dist 0x45F710 | 3,931 | none | parked |
 | AI_Slot_String 0x5C3FF0 | 7,723 | none | parked |
+| LoadProgressManager::Draw 0x535BF0 | 1,878 | none | parked |
+| Control_Proc 0x5EE460 | 5,018 | none | parked |
+| Draw_Depth_Antialiased_Line 0x4AC650 | 5,794 | none | parked |
+| Combo_Proc 0x5F4BA0 | 6,532 | none | parked |
+| List_Proc 0x5F6690 | 13,798 | none | parked |
