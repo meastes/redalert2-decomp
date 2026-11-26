@@ -142856,7 +142856,13 @@
    "??_C@_0DA@FPDM@Sending?5NET_PORT_PROBE?5packet?5to@": "007ff0a0",
    "??_C@_0DJ@HEGO@Got?5connection?5result?5?9?5my?5packe@": "007ff024",
    "??_C@_0DK@ODPD@Found?5old?5connection?5port?5number@": "007ff0f0",
-   "??_C@_0FB@IMLK@No?5destination?5port?5delta?5?9?5look@": "007ff12c"
+   "??_C@_0FB@IMLK@No?5destination?5port?5delta?5?9?5look@": "007ff12c",
+   "??_C@_0BA@KIIP@TXT_GAME_CLOSED?$AA@": "007fde74",
+   "??_C@_0BA@PDHI@Joined?5Channel?6?$AA@": "007fde30",
+   "??_C@_0BC@CLPJ@TXT_CANT_JOINCHAN?$AA@": "007fde40",
+   "??_C@_0BN@CEKM@Sending?5observer?5slot?5of?5?$CFc?6?$AA@": "007fde00",
+   "??_C@_0M@GHGJ@TXT_JOINBAN?$AA@": "007fde54",
+   "??_C@_0N@JP@TXT_JOINED_S?$AA@": "007fde20"
   },
   "partial_ok": true,
   "parked_rows": [
@@ -159908,6 +159914,15 @@
     "bound": "image-derived"
    },
    {
+    "entry": "005f2b50",
+    "body": 4512,
+    "padding": 0,
+    "symbol": "?Static_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005f3cf0",
     "body": 1497,
     "padding": 7,
@@ -160767,7 +160782,8 @@
    "??_C@_0N@EIOP@tab_tr?$CFc?4pcx?$AA@": "007eae04",
    "_?string1@?1??Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PADA": "00a736d4",
    "_?string2@?1??Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PAGA": "00a76160",
-   "_?last_look@?FF@??Owner_Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4DA": "007e8d4c"
+   "_?last_look@?FF@??Owner_Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4DA": "007e8d4c",
+   "??_C@_0P@CLLA@Looping?5movie?6?$AA@": "007eaeb0"
   },
   "partial_ok": true
  },
