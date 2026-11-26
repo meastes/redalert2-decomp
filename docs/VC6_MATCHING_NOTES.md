@@ -5780,3 +5780,37 @@ call names, calls.py the call-list diff, v1.py to v19.py the surveys below).
   has no uncalled function. In both rows a parameter passed once, at the end of one case of a long dispatcher, after calls
   it stays live across, weighs more in our compile than in the image; a per-site substitution probe finds the site in one
   pass (as many compiles as the variable has references) and should come before any count survey on a register exchange.
+
+## The uniform named-bool form reads two ties at once; an uncalled function written out in its user is one unit of the user's count (found in the rebuild (lane F72, high))
+
+Found in the rebuild (lane F72, high); one row landed under rule (b) of the named-bool ruling (wonline CChatEventSink::OnChannelJoin
+0x75F530, 5,780 B, flagged compiler-local). Lane tools in build/r/f72 (removed at hand-back; copies in private/dossiers/fable/f72_tools):
+F68's gp.py and var.py, nb.py (the simple if conditions of one function listed, held in named bools by index list, one score line),
+names.py (the names), sb.sh and sbk.sh (sidebar variants with k referenced probes, every row checked).
+
+- OnChannelJoin under rule (b). The function has 42 simple if conditions. Held singly, 41 are neutral and one is not: a bit test
+  (`user->flags & 0x8000`) held in a bool is materialised (`shr eax, 15 / test al, 1`) in every spelling, so it cannot be part of
+  any set. Test each condition singly before any cumulative run; one non-neutral member hides the window (4,324 B for every set
+  that holds it).
+- A count window can uncover a second tie. From 14 held conditions the expanded add has the image's order, and then two stack
+  loads ahead of the colour loop exchange depending on which conditions are held: right for the first 16 to 26 in source order,
+  the first 38 and all 41; wrong for the first 14, 15, 30 and 34, for the last 14 to 24, for the first 15 plus any one later
+  condition, and for every natural kind (call results, comparisons, plain value tests, truth tests, constant compares). So the
+  second tie reads position as well as count, and a kind spread over the function does not meet it.
+- The uniform form does: every simple condition that opens an if statement, the bit test excepted because its bool changes the
+  code, else-if conditions excepted because they have no line of their own. That exception is forced by the compiler, not chosen.
+  When testing rule (b), run the uniform form first; the kinds are the fallback, not the other way round.
+- The window had moved since F66 measured it (14 to 24 then; 14 and up now, with the second tie inside it). A held row's window
+  is re-read on the current base before any form is chosen.
+- SidebarClass::Activate 0x67E210 stays held. New for the record: robin's 1.001 notes give the mechanism (local symbols are
+  numbered in inline-expansion order; an expanded copy whose symbols lie past a fixed index loses a hoisting; an initialised local,
+  a named reference and a by-value parameter of an expanded call are one unit each, `this` is none). Activate_Tab 0x67D7E0 has no
+  caller in the image and no user in the text, and Activate's if arm held its three statements written out: with the call the
+  code is the same and the window is 7 to 10 probes instead of 8 to 12. Seven is the only count that leaves SelectClass::Action
+  exact. No one rule fixes seven named values there, so nothing landed; the call is in the draft.
+- A unit that counts for the expansion numbering and not for the text count ahead of a count-sensitive row is a parameter of an
+  expanded call. When a window and a watched row pull against each other, look for a written-out function first: the uncalled
+  list names the candidates.
+- Named locals inside shared helpers are not a way through: one in Max_Visible is three units in Activate (three copies) and
+  loses Update_Column_Availability; one in Remove_Buttons loses AI.
+
