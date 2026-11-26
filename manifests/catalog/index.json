@@ -1336,7 +1336,7 @@
       },
       {
         "path": "include/loco.h",
-        "sha256": "fb4d121f0c46f1fff4a4742cb2801d897aa5f6dc9207dec8aa8d29944948eb44"
+        "sha256": "bc63316ddde07cb376f6055ccaad58657d2f02147692abf2d8537b3eeca86989"
       },
       {
         "path": "include/logic.h",
@@ -3988,7 +3988,7 @@
     ["rebuild-display", 98],
     ["rebuild-dllver", 1],
     ["rebuild-draw", 4],
-    ["rebuild-drive", 72],
+    ["rebuild-drive", 73],
     ["rebuild-techno", 1],
     ["rebuild-drive", 6],
     ["rebuild-drop", 30],
@@ -4193,7 +4193,7 @@
     ["rebuild-shapebtn", 13],
     ["rebuild-shapipe", 2],
     ["rebuild-shastraw", 2],
-    ["rebuild-ship", 70],
+    ["rebuild-ship", 71],
     ["rebuild-side", 22],
     ["rebuild-sidebar", 110],
     ["rebuild-skirmish", 24],
@@ -5153,7 +5153,7 @@
     "rebuild-display": "1c7c8402f248a7a14452772c793713707ae8afc7bfba9cf6fde9c52c781693a9",
     "rebuild-dllver": "a24fa5d62a227a6b0659e2e2ebede4ab9ca7dd5657bcb0414ae3932d59bb1b18",
     "rebuild-draw": "df88388e3f54e92d494be6877954c446ea9f826e4f58fadbadb3c4d979abb290",
-    "rebuild-drive": "7b6400ec5c0a864c4e8e73d68cfbfb96b7f9457df3e1318613b05b79eaf07a79",
+    "rebuild-drive": "453666ed10393a1aab98628238011f9ae1e84c1f554c38312c5dd70da8035927",
     "rebuild-drop": "4ea58b120a736ef1919c8998ced72e80e436d97b9835656d8606e30678788fa6",
     "rebuild-droppod": "e04c0d17ac2897ad4a369a8e9f841925faca57ac0b70bfb8e225ca2e95deb380",
     "rebuild-dropship": "0012d3ccf86437d69da52d1c25c30160f10c08a9caf532b0d340458ff2318457",
@@ -5352,7 +5352,7 @@
     "rebuild-shapebtn": "2e55798a3a982f06fb6fd2e068a9847753285496c5a2df014fe6b7c37c0cc052",
     "rebuild-shapipe": "38c3aa18c5f0dae3b056c47758c1a53bcdacddd7fd60b856cef16866121a160c",
     "rebuild-shastraw": "8e11daaf13bfc0ce54dfd82502f042396816b418cdd6b987610542fc50b1ef0b",
-    "rebuild-ship": "61ae14172923072340847806fbd64e18f808052364ee5dd4af8dac88d52c82c8",
+    "rebuild-ship": "d351c38376ab8341ca2029c15a697068ff5128e9517e7037e253f86f2271e2cf",
     "rebuild-side": "76e2b70a128ee6fe2fbfc93fe93695c81686587fd6003d5ee982ada82ff00cc5",
     "rebuild-sidebar": "78f7c89080a81dad3d04e71733c5bd72eb1399dffb2e0d7445443d491b51bf67",
     "rebuild-skirmish": "866db95337489961cab1a2d2b8fbb5c57dad928da5342695a02c15541d7da855",
