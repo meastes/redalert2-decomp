@@ -3361,7 +3361,7 @@ int __fastcall Get_Slot_Control_Id(int slot) // RA2: 0x005C97A0, the id of the c
 	return(-1);
 }
 
-int __fastcall Control_Slot(int id) // RA2: 0x005C9800, not in TibSun; the slot a control belongs to, or -1
+int __fastcall Control_Slot(int id) // RA2: 0x005C9800, not in TibSun; the slot a control belongs to, or -1; the last test written as ra2-decomp's twin has it (FUN_005E9950): Change_Slot_Type expands this function and is exact only with it
 {
 	if (id == 1041) {
 		return(0);
@@ -4207,7 +4207,7 @@ void Send_Player_List(void); // RA2: 0x0073C480, defined in wonline.cpp
 void __fastcall Kick_Channel_User(wchar_t const * name); // RA2: 0x0075CAE0, looks the channel user up by name and has the chat service remove it (WOL)
 void Update_Channel_Player_Limit(void); // RA2: 0x00749F20, tells the chat service the channel's new player limit (WOL)
 
-void __fastcall Change_Slot_Type(HWND dialog, int id, NodeNameType * node, int mode) // RA2: 0x005CBF20, not in TibSun; seats an entry in the slot of a combo box: a computer player is refused beside an observer, a player who is replaced is turned away, and the boxes follow the new entry; mode 1 and 2 tell the other players, mode 2 sends the lobby options as well
+void __fastcall Change_Slot_Type(HWND dialog, int id, NodeNameType * node, int mode) // RA2: 0x005CBF20, not in TibSun; ra2-decomp's twin text (Yuri's Revenge 0x005EC9F0) without its start and team boxes; seats an entry in the slot of a combo box: a computer player is refused beside an observer, a player who is replaced is turned away, and the boxes follow the new entry; mode 1 and 2 tell the other players, mode 2 sends the lobby options as well
 {
 	NodeNameType * newnode = node;
 	int slot = Control_Slot(id);
