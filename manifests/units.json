@@ -4506,7 +4506,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -4718,7 +4719,7 @@
     "entry": "00531b80",
     "body": 42,
     "padding": 6,
-    "symbol": "?Clear@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEXXZ",
+    "symbol": "?Clear@?$DynamicVectorClass@PAUKamikazeControl@@@@UAEXXZ",
     "main_symbol": "?Clear@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEXXZ",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4726,7 +4727,7 @@
     "entry": "00531bb0",
     "body": 27,
     "padding": 5,
-    "symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
+    "symbol": "?ID@?$DynamicVectorClass@PAUKamikazeControl@@@@UAEHPBQAUKamikazeControl@@@Z",
     "main_symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4734,7 +4735,7 @@
     "entry": "00531bd0",
     "body": 13,
     "padding": 3,
-    "symbol": "?GetItem@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@PAUKamikazeControl@@@@UBEPAUKamikazeControl@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4742,7 +4743,7 @@
     "entry": "00531be0",
     "body": 62,
     "padding": 2,
-    "symbol": "??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z",
+    "symbol": "??8?$VectorClass@PAUKamikazeControl@@@@UBE_NABV0@@Z",
     "main_symbol": "??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4750,7 +4751,7 @@
     "entry": "00531c20",
     "body": 174,
     "padding": 2,
-    "symbol": "?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
+    "symbol": "?Resize@?$VectorClass@PAUKamikazeControl@@@@UAE_NHPBQAUKamikazeControl@@@Z",
     "main_symbol": "?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4758,7 +4759,7 @@
     "entry": "00531cd0",
     "body": 39,
     "padding": 9,
-    "symbol": "?Clear@?$VectorClass@PAVKamikazeControl@@@@UAEXXZ",
+    "symbol": "?Clear@?$VectorClass@PAUKamikazeControl@@@@UAEXXZ",
     "main_symbol": "?Clear@?$VectorClass@PAVKamikazeControl@@@@UAEXXZ",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4766,7 +4767,7 @@
     "entry": "00531d00",
     "body": 51,
     "padding": 13,
-    "symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
+    "symbol": "?ID@?$VectorClass@PAUKamikazeControl@@@@UAEHABQAUKamikazeControl@@@Z",
     "main_symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4774,7 +4775,7 @@
     "entry": "00531d40",
     "body": 27,
     "padding": 5,
-    "symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
+    "symbol": "?ID@?$VectorClass@PAUKamikazeControl@@@@UAEHPBQAUKamikazeControl@@@Z",
     "main_symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4782,7 +4783,7 @@
     "entry": "00531d60",
     "body": 176,
     "padding": 0,
-    "symbol": "?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
+    "symbol": "?Resize@?$DynamicVectorClass@PAUKamikazeControl@@@@UAE_NHPBQAUKamikazeControl@@@Z",
     "main_symbol": "?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4790,7 +4791,7 @@
     "entry": "00531e10",
     "body": 38,
     "padding": 10,
-    "symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
+    "symbol": "?ID@?$DynamicVectorClass@PAUKamikazeControl@@@@UAEHABQAUKamikazeControl@@@Z",
     "main_symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4798,7 +4799,7 @@
     "entry": "00531e40",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$VectorClass@PAVKamikazeControl@@@@UAEPAXI@Z",
+    "symbol": "??_G?$VectorClass@PAUKamikazeControl@@@@UAEPAXI@Z",
     "main_symbol": "?get@Leaf_531e40@@QAEPAXI@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4806,7 +4807,7 @@
     "entry": "00531e90",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAVKamikazeControl@@@@UAEPAXI@Z",
+    "symbol": "??_G?$DynamicVectorClass@PAUKamikazeControl@@@@UAEPAXI@Z",
     "main_symbol": "?get@Leaf_531e90@@QAEPAXI@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    },
@@ -4814,7 +4815,7 @@
     "entry": "00531ee0",
     "body": 74,
     "padding": 6,
-    "symbol": "??0?$VectorClass@PAVKamikazeControl@@@@QAE@HPBQAVKamikazeControl@@@Z",
+    "symbol": "??0?$VectorClass@PAUKamikazeControl@@@@QAE@HPBQAUKamikazeControl@@@Z",
     "main_symbol": "?get@Storage_531ee0@@QAEPAXIPAI@Z",
     "main_source": "src/recovered/kamikaze.cpp"
    }
@@ -48107,7 +48108,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -50296,7 +50298,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -75071,7 +75074,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -85334,7 +85338,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -99781,7 +99786,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -122532,7 +122538,8 @@
    "/Ob2",
    "/G5",
    "/Gy",
-   "/Gr"
+   "/Gr",
+   "/GR"
   ],
   "status": "catalogued",
   "range": [
@@ -122905,7 +122912,7 @@
     "entry": "0072b000",
     "body": 42,
     "padding": 6,
-    "symbol": "?Clear@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
+    "symbol": "?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
     "main_symbol": "?Clear@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
     "main_source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/Clear.cpp"
    },
@@ -122913,7 +122920,7 @@
     "entry": "0072b030",
     "body": 27,
     "padding": 5,
-    "symbol": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+    "symbol": "?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_symbol": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/ID_pointer.cpp"
    },
@@ -122921,7 +122928,7 @@
     "entry": "0072b050",
     "body": 13,
     "padding": 3,
-    "symbol": "?GetItem@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBEPAVAnimationPalette@Map@WorldDominationTour@@H@Z",
+    "symbol": "?GetItem@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z",
     "main_symbol": "?Fetch@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBEPAVAnimationPalette@Map@WorldDominationTour@@H@Z",
     "main_source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/Fetch.cpp"
    },
@@ -123025,7 +123032,7 @@
     "entry": "0072b460",
     "body": 62,
     "padding": 2,
-    "symbol": "??8?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z",
+    "symbol": "??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z",
     "main_symbol": "??8?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z",
     "main_source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/operator_equal.cpp"
    },
@@ -123033,7 +123040,7 @@
     "entry": "0072b4a0",
     "body": 174,
     "padding": 2,
-    "symbol": "?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+    "symbol": "?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_symbol": "?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -123041,7 +123048,7 @@
     "entry": "0072b550",
     "body": 39,
     "padding": 9,
-    "symbol": "?Clear@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
+    "symbol": "?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
     "main_symbol": "?Clear@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -123049,7 +123056,7 @@
     "entry": "0072b580",
     "body": 51,
     "padding": 13,
-    "symbol": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+    "symbol": "?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_symbol": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/ID_object.cpp"
    },
@@ -123057,7 +123064,7 @@
     "entry": "0072b5c0",
     "body": 27,
     "padding": 5,
-    "symbol": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+    "symbol": "?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_symbol": "?ID@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/ID_pointer.cpp"
    },
@@ -123065,7 +123072,7 @@
     "entry": "0072b5e0",
     "body": 176,
     "padding": 0,
-    "symbol": "?Resize@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+    "symbol": "?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_symbol": "?Resize@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/Resize.cpp"
    },
@@ -123073,7 +123080,7 @@
     "entry": "0072b690",
     "body": 38,
     "padding": 10,
-    "symbol": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+    "symbol": "?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_symbol": "?ID@?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAVAnimationPalette@Map@WorldDominationTour@@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/ID_object.cpp"
    },
@@ -123161,7 +123168,7 @@
     "entry": "0072ba00",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
+    "symbol": "??_G?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
     "main_symbol": "??_G?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -123169,7 +123176,7 @@
     "entry": "0072ba50",
     "body": 73,
     "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
+    "symbol": "??_G?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
     "main_symbol": "??_G?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z",
     "main_source": "src/recovered/wdtmap.cpp"
    },
