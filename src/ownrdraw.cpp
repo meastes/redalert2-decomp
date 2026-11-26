@@ -12260,3 +12260,145 @@ char ArrayList<HWND>::growVector(void)
 
 	return(TRUE);
 }
+
+// Canonical growth and shrink members of the existing integer row lists.
+template<>
+char ArrayList<int>::growVector(void)
+{
+	if (Entries_ < Slots_)
+		return(FALSE);
+
+	int newSlots = Entries_ * 2;
+	if (newSlots < INITIAL_SIZE)
+		newSlots = INITIAL_SIZE;
+
+	int * newVector = (int *)(new unsigned char[newSlots * sizeof(int)]);
+	memset(newVector, 0, newSlots * sizeof(int));
+
+	if (Vector_ != NULL)
+		memcpy(newVector, Vector_, Entries_ * sizeof(int));
+
+	delete[] ((unsigned char *)Vector_);
+
+	Vector_ = newVector;
+	Slots_ = newSlots;
+
+	return(TRUE);
+}
+
+template<>
+char ArrayList<int>::shrinkVector(void)
+{
+
+	if ((Entries_ * 3) > Slots_)
+		return(FALSE);
+
+	int newSlots = Slots_ / 2;
+	if (newSlots < INITIAL_SIZE)
+		newSlots = INITIAL_SIZE;
+
+	if (newSlots >= Slots_)
+		return(FALSE);
+
+	int * newVector = (int *)(new unsigned char[newSlots * sizeof(int)]);
+
+	if (Vector_ != NULL)
+		memcpy(newVector, Vector_, Entries_ * sizeof(int));
+
+	delete[] ((unsigned char *)Vector_);
+
+	Vector_ = newVector;
+	Slots_ = newSlots;
+
+	return(TRUE);
+}
+
+// Canonical members of the existing cell and column lists.
+template<>
+void ArrayList<OwnerDraw::CellData>::clear(void)
+{
+	for (int i = 0; i < Entries_; i++)
+	{
+		(Vector_ + i)->~CellData();
+
+	}
+	Entries_ = 0;
+}
+
+template<>
+char ArrayList<OwnerDraw::CellData>::shrinkVector(void)
+{
+
+	if ((Entries_ * 3) > Slots_)
+		return(FALSE);
+
+	int newSlots = Slots_ / 2;
+	if (newSlots < INITIAL_SIZE)
+		newSlots = INITIAL_SIZE;
+
+	if (newSlots >= Slots_)
+		return(FALSE);
+
+	OwnerDraw::CellData * newVector = (OwnerDraw::CellData *)(new unsigned char[newSlots * sizeof(OwnerDraw::CellData)]);
+
+	if (Vector_ != NULL)
+		memcpy(newVector, Vector_, Entries_ * sizeof(OwnerDraw::CellData));
+
+	delete[] ((unsigned char *)Vector_);
+
+	Vector_ = newVector;
+	Slots_ = newSlots;
+
+	return(TRUE);
+}
+
+template<>
+char ArrayList<OwnerDraw::ColumnData>::shrinkVector(void)
+{
+
+	if ((Entries_ * 3) > Slots_)
+		return(FALSE);
+
+	int newSlots = Slots_ / 2;
+	if (newSlots < INITIAL_SIZE)
+		newSlots = INITIAL_SIZE;
+
+	if (newSlots >= Slots_)
+		return(FALSE);
+
+	OwnerDraw::ColumnData * newVector = (OwnerDraw::ColumnData *)(new unsigned char[newSlots * sizeof(OwnerDraw::ColumnData)]);
+
+	if (Vector_ != NULL)
+		memcpy(newVector, Vector_, Entries_ * sizeof(OwnerDraw::ColumnData));
+
+	delete[] ((unsigned char *)Vector_);
+
+	Vector_ = newVector;
+	Slots_ = newSlots;
+
+	return(TRUE);
+}
+
+template<>
+char ArrayList<OwnerDraw::ColumnData>::growVector(void)
+{
+	if (Entries_ < Slots_)
+		return(FALSE);
+
+	int newSlots = Entries_ * 2;
+	if (newSlots < INITIAL_SIZE)
+		newSlots = INITIAL_SIZE;
+
+	OwnerDraw::ColumnData * newVector = (OwnerDraw::ColumnData *)(new unsigned char[newSlots * sizeof(OwnerDraw::ColumnData)]);
+	memset(newVector, 0, newSlots * sizeof(OwnerDraw::ColumnData));
+
+	if (Vector_ != NULL)
+		memcpy(newVector, Vector_, Entries_ * sizeof(OwnerDraw::ColumnData));
+
+	delete[] ((unsigned char *)Vector_);
+
+	Vector_ = newVector;
+	Slots_ = newSlots;
+
+	return(TRUE);
+}
