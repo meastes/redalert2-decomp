@@ -5544,3 +5544,11 @@ by address), sweep.py (declaration probes), rev.py (one name against another, us
   state (members only) opens when Pick_Lobby and the dialog procedure each find one more data symbol.
 - A mixed state is worse than either: the member in Is_Tournament_Session alone stops Host_Game sharing one load of
   the state between its written-out test and the expanded helper.
+- Read an inline miss as a pattern over its sites before touching text (lane F66, Read_RMG_INI 0x579960). A listing with
+  wide diff context (difflib's n raised in a scratch run of rebuild.py check --asm) gives, per site in source order,
+  called or expanded for the image and for the draft. Ten statements with the same temporary destructor read
+  CCCCCCCCxCx in the image and CCCCCCCCxxC in the draft: the budget is divided by the sites still pending, so late
+  sites expand first, an expansion charges the next site, and the site after that has fewer sites behind it. Map each
+  knob by the pattern it gives, not by the byte score (a 127-byte displacement and a 1,549-byte one were one step
+  apart). Here the image's pattern needs one pending inline site more after the last statement than any reference
+  text has, so the row stays parked; the pattern table is in b_log_f66.csv.
