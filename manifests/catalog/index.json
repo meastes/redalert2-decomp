@@ -1592,7 +1592,7 @@
       },
       {
         "path": "include/netshare.h",
-        "sha256": "8aa22af014d11621333ace136a294295ffd0a45aeb5eea9d886be2daa2acee28"
+        "sha256": "026b617e4ea91b4288217e8acb0261a8b70e3f8bc27544688e956f8859f9684f"
       },
       {
         "path": "include/newmenu.h",
@@ -4128,7 +4128,7 @@
     ["rebuild-firewall", 27],
     ["rebuild-netdlg", 19],
     ["rebuild-netdlg2", 45],
-    ["rebuild-netshare", 130],
+    ["rebuild-netshare", 132],
     ["rebuild-nullconn", 8],
     ["rebuild-nulldlg", 26],
     ["rebuild-nullmgr", 56],
@@ -5188,7 +5188,7 @@
     "rebuild-gamedlg": "16ec0797b1f1fc1d8b0fae665df2271c7015d2643b8ba7cc9bd78988c16774fb",
     "rebuild-gametime": "ddb7850c0c1a65259bc07495c7d04b51a6f84328737ec7f23b03ca1625445319",
     "rebuild-gauge": "6a8e72f36256276bfb1de8703bc856fc5b6934b4793c7b83102d4e4cf06dd158",
-    "rebuild-gdlgsupp": "c1dd72db64d856ec76208241d40a81bc03fd8f95e936b30a70cec1013609bc7f",
+    "rebuild-gdlgsupp": "183bd706f552c582a9ab3ed734ee31611e32e0325d5916a45f90f956879964fc",
     "rebuild-getcd": "be06cdb576fd15717398b831f4c285013851f2bbaadaa032f82d0c74c9bce5de",
     "rebuild-getcpu": "21dea53192ac3570b1862ccfa6ed02c2e2680fe8696333d0b26f0d2b4dd5e817",
     "rebuild-globals": "89e798011d1eda0241b3249cd7b6c49672deb4cccd0e9adfeba46533e736fc1c",
@@ -5288,7 +5288,7 @@
     "rebuild-multiplayerteam": "c669f4024b82bfdd719daa313224d1b859d8774a0c7d2484151a098888e5a68d",
     "rebuild-netdlg": "efc18530ab5a93efa4b94768572ecc5a374ebd916a15b7f459106fa0256b8a9c",
     "rebuild-netdlg2": "b57287cd3b0ee408af3e03d7c5bb3726256a7caf19e1c35f0ea969de8b97c105",
-    "rebuild-netshare": "c1ca6b3d9479f4054325596c2d683c421f4aab1a0bfc1d452a83876174ccd857",
+    "rebuild-netshare": "739cdc5bbf6217face9a199d2e017f3115a259b8bf60c336b44b5556f3bb41e0",
     "rebuild-nullconn": "972fac643944cd374ff914d1e802b8eb730b6dd0f3ffb3fe0de5ce0ccb61706f",
     "rebuild-nulldlg": "e1e112b9d93cdfed17e56ce5e6ab49df7374009493d457fddbd43f8875a13a97",
     "rebuild-nullmgr": "e8e79bd78ab58f83364cc666ab85fb6c30d24bb27bb2addcf0e5f8ce6934a7f4",
@@ -5322,7 +5322,7 @@
     "rebuild-ptype": "e242dc3b489da1c2a49a22a40d86da977c23bdeb4788db09af01a6fdc951fdc2",
     "rebuild-quarry": "4dbe5d21c68986fba446418d62842b34d8544bbeabd7b3c1d0d5b3ca4487dc8c",
     "rebuild-quat": "db621cc7d225d1378fe8e967220ef6ae1b4bcfca6cba4e2838430e3c80f639bc",
-    "rebuild-queue": "bb9f8dbb8bdf572047cf35b148fe63e31bd0111f73914d6b2a66cbd381d7c2fc",
+    "rebuild-queue": "ba7796ff4b16f3b6716b54ad496e9118162cd0aa31b16b43227aba1b18b9469d",
     "rebuild-radar": "e4c29e114abc9980996f22076f971d554834bcaeb367de8619bc715db2a63025",
     "rebuild-radbeam": "0ec49dd491b30fa2c76e3458e4ca61546dc2c391ca560739d57729e66eab0d56",
     "rebuild-radio": "19d756b69ed553676cbd66fe9be7b0e3d1620c718f323b5846929cfe078dc5d5",
@@ -5463,7 +5463,7 @@
     "rebuild-winstub": "50bdf9b7f94c7341303bb60ebe3d7906f334dda27a9e7370d378c21a91959cc9",
     "rebuild-wolpersonainformation": "95241b85bef73caf933c52ed65e85464bf377c16af41de150e7714becc668fc2",
     "rebuild-wolstart": "418247f559fca4bf8820b92a0fb501a3b3ed5b4168684d6428f10e5550076d0b",
-    "rebuild-wonline": "0e87bc9cd8554ada3bef90a4b363a113d19971aaca97a42414b8a1b0da013ba2",
+    "rebuild-wonline": "cdaf2b755956a2d894620da74ba73dce32e209326271a86a588aec0523e964ab",
     "rebuild-worlddom": "f315c1ff7a69a04526bddab74f3e3f47f6cea2d95fca635818033b882c4b2efd",
     "rebuild-writepcx": "ca354ce9a6312c0fc27133af4408377962e47820f462622303aecb137b25616f",
     "rebuild-wspipx": "f99243f659b4470b575b61a22ef471710c51c0ae506a01e3f42bdbc6e97d326f",
