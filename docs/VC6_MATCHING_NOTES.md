@@ -5814,3 +5814,51 @@ names.py (the names), sb.sh and sbk.sh (sidebar variants with k referenced probe
 - Named locals inside shared helpers are not a way through: one in Max_Visible is three units in Activate (three copies) and
   loses Update_Column_Availability; one in Remove_Buttons loses AI.
 
+
+## A twin's file history is read before its text; a struct passed by value shows as a second read of the returned temporary; one reference decides a chain of callee-saved registers (found in the rebuild (lane F74, high))
+
+Found in the rebuild (lane F74, high); one row landed (ownrdraw OwnerDraw::Static_Proc 0x5F2B50 on its image-derived bound,
+4,512 B, new row). Lane tools in build/r/f74 (removed at hand-back; copies in private/dossiers/fable/f74_tools): F68's gp.py,
+e.py (exact in-place replacements), k.sh / kk.sh (one named variant, one score line, and whether the top of the function has
+the image's zero register), d.py (slot-blind or slot-exact instruction diff with string operands masked), vv.py.
+
+- Static_Proc stood at 3,056 B with a draft assembled from twin pieces. The twin's file had changed after every lane that
+  read it: `git log -S` on the reference showed ra2-decomp reshaping StaticHandler on 2026-11-24 (record through Find_Data,
+  default case as a goto to a shared tail, both movie starts through a file-local inline Play_Static_Movie). That helper is
+  the form the owner had held as coined two days earlier. The twin's text taken whole was exact at the first compile.
+  Before working a twin-backed row, run `git log --since=<the row's last attempt> -- <twin file>` and `git log -S<helper>`
+  in the reference; a held variation row is checked against the reference's newest text, not the text of the day it was held.
+- Clean-form tests follow the port, one at a time: the twin's once-used `movie` local was not needed (dropped); its
+  written-out Stop_Static_Movie body in WM_DESTROY was (the call there is 3,622 B off and turns Trackbar_Proc 0x5FB270), so
+  it stays, flagged reference-borne.
+- A row with no units.json row is added as `bound: image-derived` from image_bounds.csv (entry, body, padding, symbol) and
+  its string literals are bound with `rebuild.py check --learn`; `rebuild.py catalog` rewrites units.json and the config, so
+  copy both first, restore them, then graft the unit.
+- LoadProgressManager::Draw 0x535BF0 (3,978 B, guarded, 1,828 B): ra2-decomp matched the Yuri's Revenge twin on
+  2026-11-26 (e27159e8). Its forms in RA2's text (static helpers on one result local, the name and unit areas written out
+  through an inline centring helper into one shared `box`, the early return) give the image's top with the old helper
+  signatures, but the briefing area is then expanded where the image calls it.
+- A struct argument passed by value shows at the call site as two reads of the callee's returned temporary: the copy into
+  the named local (`origin = Copy_Point(&box)`: load, store, load, store) and then the fields again for the pushes. With
+  `int x, int y` parameters the pushes reuse the first loads. So Shade_Text_Area 0x536C70 takes `Point2D point`, as the
+  twin's FUN_005541C0 does; its own row is exact either way. A by-value struct parameter is not expanded without the
+  `inline` keyword (the twin has it on both text helpers); with it the image's two expansions and three calls appear.
+- With those the function has the image's calls, frame and 3,984 B, and ebx and ebp are exchanged in every web that uses
+  them (the top's zero register, the country, its name, the text colour, the briefing point). It is one decision: the webs
+  form a chain of conflicts (zero with country, country and name with the text colour), so the first one placed fixes the
+  rest. Read with F71's substitution probe: the text colour's use at the briefing call or at the loading call replaced by a
+  constant, or one more read of the country's name, leaves 11 lines (the probe). More reads of the text colour on top of
+  the extra name read do not turn it back, so it is not the difference of the two counts. Removing the scheme local or the
+  `box` copy also turns the top, with other code changed. Not found as text: one shared text variable, the colour argument
+  cast or typed unsigned short, the name declared apart from its call, the helper results returned early or through a
+  local, Draw_Area_Text on a pointer, the centring helper with fewer locals.
+- The two inline-budget states pair with the register states. Lighter text (the three-value colour call at either site,
+  early returns in all three string helpers, 12 referenced probes) gives the image's registers and expands
+  Get_Briefing_Area; with that function kept out of line by pragma (diagnostic) the budget goes to Deconstruct_Hicolor_Pixel
+  at the unit name, which the image calls. The image has the heavier state's calls with the lighter state's registers.
+- The `inline` keyword on a function whose only callers sit inside a closed guard removes its out-of-line copy and its
+  row. Such a draft is kept as a patch (private/dossiers/fable/patches) and described in the guard label until the guarded
+  function lands.
+- Draw_Radial_Indicators 0x6AC420 (893 B, 820 by position): the image's zero in ebx is not a count of zero constants.
+  One to five more stores of zero to globals at the top give no zero register, and making the centre's Z a constant
+  (freeing its register) does not either. The count takes ebx first here and ebp in the image.
