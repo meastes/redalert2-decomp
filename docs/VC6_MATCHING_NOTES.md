@@ -5488,6 +5488,31 @@ a push-depth walk, uses listed per slot).
   provenance note. Prefer values used twice and names that match a neighbouring case (the action button's `HWND input`).
 - The tool's score for a row with unbound string literals stays above zero when every instruction is the image's (21 here:
   five TXT_ literals); `check --learn` binds them once nothing else differs.
+- The same probes turn inline-budget misses (lane F66, later rows). Start_Quick_Match 0x759E20 (an expanded callee's
+  second clear called where the image expands it) is exact from +3 to +17; Dialog_On_WM_PAINT 0x5FEE70 (keyHash called
+  under an expanded lookup) from +6 to +17; Palette_Scheme_Count 0x603D50 at +1, +2, +9, +10, +17 (period 8). A count
+  unit can come from an expanded callee's text: the twin's `SchemeNode * entry = *node;` in SchemeListIterator::Next
+  gave Palette_Scheme_Count its unit with nothing added to the function itself. Read the twin's text of every helper
+  the row expands before naming values in the row.
+- Batch surveys that found no window in 0 to 17 (so the miss is something else): Search_For_Tiberium_Weighted, Set_Slot_Names,
+  Coord_Scatter, Create_Urban_Area, Nearing_Target, Take_Damage, Allocate_Surfaces, OnFind, Run_Online_Menu,
+  Is_Tested_Control, Enable_Animated_Control, Draw_Post_Render, OnChannelJoin (0 to 33), Scenario_DlgProc (1,217 to
+  1,093 at +3, never the image's calls), Projectile_Motion and Read_RMG_INI (worse from +1).
+- A second counter: named bools. WDT_Write_Map_Ini 0x72A880 (one lea order in an expanded Resize, ten lanes) does not
+  answer to referenced ints (+4 turns an inline decision instead). It answers to conditions held in a named bool and
+  tested on the next line: exactly two of them (any two of grow, empty, valid) give the image's order, one or three do
+  not. OnChannelJoin 0x75F530 (17 B, the memmove source of an expanded ArrayList add) is the image's code with 14 to
+  24 simple conditions held in named bools (any of them; compound `&&` / `||` conditions, named ints, named call
+  results and named pointers count nothing there). So: when referenced-int probes read nothing, survey with
+  `bool b = <condition>; if (b) {` over the function's own conditions, singly for neutrality, then cumulatively.
+- Dropship_Screen 0x4A6B90: of six sites two follow the referenced-local count (+5 to +11); the other four turn only
+  when the index conversions inside vector.h's own members (Add, Delete, ID use `(*this)[..]`) are unsigned, which
+  is the header form. A scratch unsigned overload beside the int accessor with casts chosen per call site separates
+  the two causes; explicit casts at call sites are units of the local count (32 casts stood for the +5 to +11 window).
+- A lane merging main several times: take main's catalog whole (`rm -rf manifests/catalog; git checkout main --
+  manifests/catalog`), commit the merge, recheck every unit (six jobs, twelve minutes), then `rebuild.py catalog` and
+  graft only the lane's units. graft.py reads the committed catalog from HEAD, so the merge must be committed first.
+
 
 ## A row that will not move by its own text is read through the helpers it expands; a second name for a member is a data symbol the function counts (found in the rebuild (lane F67, high))
 
@@ -5519,3 +5544,11 @@ by address), sweep.py (declaration probes), rev.py (one name against another, us
   state (members only) opens when Pick_Lobby and the dialog procedure each find one more data symbol.
 - A mixed state is worse than either: the member in Is_Tournament_Session alone stops Host_Game sharing one load of
   the state between its written-out test and the expanded helper.
+- Read an inline miss as a pattern over its sites before touching text (lane F66, Read_RMG_INI 0x579960). A listing with
+  wide diff context (difflib's n raised in a scratch run of rebuild.py check --asm) gives, per site in source order,
+  called or expanded for the image and for the draft. Ten statements with the same temporary destructor read
+  CCCCCCCCxCx in the image and CCCCCCCCxxC in the draft: the budget is divided by the sites still pending, so late
+  sites expand first, an expansion charges the next site, and the site after that has fewer sites behind it. Map each
+  knob by the pattern it gives, not by the byte score (a 127-byte displacement and a 1,549-byte one were one step
+  apart). Here the image's pattern needs one pending inline site more after the last statement than any reference
+  text has, so the row stays parked; the pattern table is in b_log_f66.csv.

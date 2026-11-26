@@ -122836,7 +122836,7 @@
     "entry": "0072af70",
     "body": 3,
     "padding": 13,
-    "symbol": "?unknown_identity_0072af70@seed_0072af70@@YIII@Z",
+    "symbol": "??0?$TRect@H@@QAE@XZ",
     "main_symbol": "?unknown_identity_0072af70@seed_0072af70@@YIII@Z",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -123084,7 +123084,7 @@
     "entry": "0072b8d0",
     "body": 6,
     "padding": 10,
-    "symbol": "?get@Leaf_72b8d0@@QAEIXZ",
+    "symbol": "??E?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ",
     "main_symbol": "?get@Leaf_72b8d0@@QAEIXZ",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -123092,7 +123092,7 @@
     "entry": "0072b8e0",
     "body": 6,
     "padding": 10,
-    "symbol": "?get@Leaf_72b8e0@@QAEIXZ",
+    "symbol": "??F?$VectorCursor@V?$TRect@H@@V?$VectorClass@V?$TRect@H@@@@@@UAEAAV0@XZ",
     "main_symbol": "?get@Leaf_72b8e0@@QAEIXZ",
     "main_source": "src/recovered/wdtmap.cpp"
    },
@@ -123179,7 +123179,8 @@
    "_RECT_NONE": "00b257e8",
    "?Advance@MSFrameAnim@@UAE_NPAVSurface@@AAV?$TRect@H@@@Z": "00729200",
    "?Redraw@MSFrameAnim@@UAEXPAVSurface@@PBV?$TRect@H@@@Z": "00729220",
-   "?Get_Rect@MSFrameAnim@@UBE?AV?$TRect@H@@XZ": "007292b0"
+   "?Get_Rect@MSFrameAnim@@UBE?AV?$TRect@H@@XZ": "007292b0",
+   "??_7?$VectorClass@VCentroid@WorldDominationTour@@@@6B@": "007af298"
   },
   "partial_ok": true,
   "build_refused": {
