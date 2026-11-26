@@ -5552,3 +5552,37 @@ by address), sweep.py (declaration probes), rev.py (one name against another, us
   knob by the pattern it gives, not by the byte score (a 127-byte displacement and a 1,549-byte one were one step
   apart). Here the image's pattern needs one pending inline site more after the last statement than any reference
   text has, so the row stays parked; the pattern table is in b_log_f66.csv.
+
+## A count window can lie below zero: a twin text one named local over; survey every draft with referenced probes before choosing rows (found in the rebuild (lane F68, high))
+
+Found in the rebuild (lane F68, high); one row landed (map MapClass::Can_Repair_Bridge 0x569320 on its image-derived bound,
+2,109 B). Lane tools in build/r/f68 (removed at hand-back; copies in private/dossiers/fable/f68_tools): ps.py (k referenced
+probes after a marked line of one function, score per k), allsweep.py (the same over every not-exact row or image bound of
+every unit with guards, one compile per unit and k; results in the dossier as allsweep.csv), t.sh with var.py (named text
+edits, one score line), combo.py (every combination of two texts' differing forms).
+
+- Can_Repair_Bridge: the matched twin text was 193 B off (one nested Map lookup expanded where the image calls it) and exact
+  only with a header member that turns three count-sensitive rows. Referenced probes (`int p; p = 0;`) had never been run on
+  it. On the twin text: 193 at +0 to +4, worse above. On the older draft, which has fewer named values: 3 B at +0 and +1, 196
+  from +2. So the twin text was already past the upper edge and the window lay below zero. One named local fewer (the
+  top-left cell written inside the search cell's sum, parenthesised) is exact; one probe on top of that is 193 again.
+- Read a probe sweep in both directions. A row whose score is best at +0 and jumps at +1 is an edge row: try one named
+  local fewer before anything else. Candidates are single-use locals whose removal changes no instruction; test each, since
+  some change code (here the connection pointer, the direction and the tile type did; a shared `overlay` gave the right
+  calls with other slots).
+- The survey (13 values of k, 0 to 17, 46 functions) found one more window: sidebar SidebarClass::Activate 0x67E210 is exact
+  at +8 to +12 (lane O98's row). Edge rows by the same reading: mapgen Split_Region (1,285 at +0, 2,571 from +1), foot
+  Search_For_Tiberium_Weighted (2 at +0, 1,045 from +1), mapgen Read_RMG_INI (221, then 1,456), missile Projectile_Motion.
+  Flat to +17, so not count rows: Plot_Line, Do_Chrono_Reinforcements, Read_Text_File, Draw_Ellipse, Select_By_Type, Draw_It,
+  MPlayer_Host_Dialog_Proc, Extract_Compressed_Events, Nearing_Target, the six ownrdraw procedures, Net2DecodeGameopt.
+- An edge can be the inline budget itself. In Search_For_Tiberium_Weighted every referenced probe costs the vector
+  constructor's call (the function has no spare inline site), so a probe sweep there reads the budget and says nothing about
+  the register it was meant to move.
+- `__forceinline` on a helper is a usable diagnostic (VC6 SP3 accepts it): with Collapse_White_Space forced, forms of
+  Translate_Copy that cost budget could still be read at the two instructions that differ. Diagnostic only, never landed.
+- Three near rows share one shape that no spelling has moved: a store to memory and a register-only instruction, both
+  placed ahead of a branch or return, the image with the store second (Read_Text_File: `mov bl, al` then the store of the
+  advanced input; Plot_Line: `mov eax, esi` then `mov [pitch], 1`; Select_By_Type: `pop ebp` then the store of the mode).
+  The one known form that gives it (Plot_Line with the store in both arms of an if/else, the first arm's store hoisted
+  above the branch) puts the store there by hoisting. An inline sign helper with two returns becomes a setcc like the bare
+  if/else. Not found for the other two: a guarded do-while with the step inside the arm changes the frame instead.
