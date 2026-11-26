@@ -2742,7 +2742,7 @@ inline bool __cdecl Is_Plain_Control(HWND window)
 	return false;
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 2216 bytes differ (adopted text; the image calls Is_Listed_Kind out of line, ours expands it)
+#ifdef RA2_NON_MATCHING // not exact: 2216 bytes differ (adopted text; the image calls Is_Listed_Kind out of line, ours expands it: Is_Listed_Kind's || chain is under VC6's auto-inline size cap here; written as nine if groups returning unsigned int it stays exact and this row is 1 byte off, the image testing al where ours tests eax)
 inline bool Is_Quick_Control_B(int id)
 {
 	return id == 0x411 ||
