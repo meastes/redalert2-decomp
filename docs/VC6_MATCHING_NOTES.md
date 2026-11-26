@@ -6205,6 +6205,11 @@ lab2.sh (a statement tried inside a copy of an exact function), tb.sh (a free te
 - In those exact rows the rule reads: a cell that is a dying temporary is the destination, a cell kept in a callee-saved
   register is not (the table word is then loaded into the destination). A table-first add on a dying temporary, as this
   draft has, is the unusual one.
+- The tie broke when the last operator+ sum next to it changed form: with the infantry block's second door sum as one
+  constructor too, the survey reads exact at +10 and +11 unused Cell locals (the refinery sum right at +10..+14, the blocks
+  right to +11). A site that never turns in the good window can be waiting on a sibling site's form, and the survey over
+  sixteen counts, not eight, is what shows it. The count itself is not available: real forms span three units, and ten
+  interchangeable locals are a held variation (owner, 26 Nov), so the row stays a draft with the count recorded.
 - ownrdraw List_Proc and Combo_Proc now fetch their record through Get_Record (lane F77's lead, taken under the owner's
   ruling that structure counts over position). Read by call sequence, List_Proc's next difference is block order after
   the record fetch, to be taken from ra2-decomp's ListBoxHandler as a whole.
