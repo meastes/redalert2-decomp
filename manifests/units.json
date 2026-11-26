@@ -101282,6 +101282,15 @@
     "main_source": "src/recovered/drive.cpp"
    },
    {
+    "entry": "004a0050",
+    "body": 1189,
+    "padding": 11,
+    "symbol": "?Draw_Matrix@DriveLocomotionClass@@UAG?AUMatrix3DStruct@@PAH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "004a0500",
     "body": 178,
     "padding": 14,
@@ -102015,6 +102024,15 @@
     "symbol": "?Is_Angled@ShipLocomotionClass@@QBEHXZ",
     "main_symbol": "?Is_Level@ShipLocomotionClass@@QAEHXZ",
     "main_source": "src/recovered/ship.cpp"
+   },
+   {
+    "entry": "00676010",
+    "body": 1189,
+    "padding": 11,
+    "symbol": "?Draw_Matrix@ShipLocomotionClass@@UAG?AUMatrix3DStruct@@PAH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "006764c0",
