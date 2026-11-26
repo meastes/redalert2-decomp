@@ -6095,3 +6095,48 @@ includer before and after a header change, baseline first).
 - ownrdraw List_Proc and Combo_Proc fetch their record at the top; through the unit's Get_Record (the twin's Find_Data) the
   image's out-of-line Dictionary::keyHash call appears there. The instruction diff improves and the position score gets
   worse, so the drafts were left as they are and the form is recorded as a lead for whoever ports the twin's handler whole.
+
+## A sum that operator+ never builds in place is one constructor; a count site can be tied to another site's temporary; survey every site of a draft over the ladder, not the score (found in the rebuild (lane F79, high))
+
+Found in the rebuild (lane F79, high); no row landed, building BuildingClass::Exit_Object 0x440520 went from 33 instruction
+lines in two sites to 6 in one (17 bytes by position, size and frame right, no probe in the text). Lane tools in build/r/f79
+(removed at hand-back; copies in private/dossiers/fable/f79_tools): mk.py (the draft from named toggles and exact
+replacements per block), cls.py (one code per compile: each door sum's destination, the frame, the refinery sum), sc2.sh
+(that code over a count ladder), scan.py (every constant-facing AdjacentCell sum in the image by destination, with its row),
+lab2.sh (a statement tried inside a copy of an exact function), tb.sh (a free test function appended to a unit).
+
+- Read a wrong add destination by what the result is, before treating it as a tie. In the unit exit's first door sum the
+  image loads the type's member into the register that holds the coordinate's X from then on and adds the local into it
+  (`mov ebp, [edx+0xc54]; add ebp, eax`). `exitcoord = exitcoord + Class->ExitCoordinate` computes into the dying local and
+  copies (`add eax, ebx ... mov ebp, eax`) at every count, with either operand first, in either block. The copy is the
+  tell: operator+ returns a Point3D, the Coord conversion makes a second object, the assignment a third. One constructor,
+  `exitcoord = Coord(exitcoord.X + Class->ExitCoordinate.X, ...)`, is one level less and gives the image's code at once,
+  whichever operand is written first. A register copy of a sum's result directly ahead of its stores is a copy level,
+  not a count.
+- The other door sums (the same statement three more times) stay operator+: their destinations are count sites and come
+  right together in one window.
+- A draft tuned to a near state can sit on the wrong forms. The old text declared the unit block's coordinate ahead of
+  Find_Exit_Cell and built the infantry block's direction from a temporary, the reverse of TibSun's two blocks; under the
+  constructor sum the image wants TibSun's forms back (declared where built, from `Coord(to, 0)`; `Coord exitcellcoord`
+  in the infantry block). After a structural fix, try each archive form again before any count work.
+- Survey by site. One compile per count with a code for every site (cls.py) shows each site's own window: here the unit
+  block's temporary (five counts of eight), the infantry block's last sum (four of eight) and the refinery sum (two or
+  three of sixteen). A position score or a line count gives only their intersection and hides which site is short.
+- Count units with no code change, to place a text in its window without probes: a named cell passed to Adjacent_Cell,
+  the sum written directly (`cell + AdjacentCell[f]`) in place of the helper, `Cell(...)` around a helper result, a local
+  for a temporary Coord argument. Each is one unit; the windows are not exactly periodic past the first eight (the good
+  pair came at +3/+4 and then +10/+11 with int probes, at +3/+4, +11/+12, +19/+20 with unused Cell locals), so
+  measure, do not add.
+- A count site can be tied to a temporary of another site. The refinery's first sum (`add edx, ecx` in the image, the
+  cell loaded from its slot and the table word added) turned in no statement form (about 90) and at no count while the
+  unit block had its temporary; it turns at +12..+14 of sixteen, exactly where that temporary goes. A named local or a
+  discarded class temporary placed between the two sites moves both together, so position in the text is not the lever.
+  In a copy of TechnoClass::Get_Z_Fudge_Tunnel the same statement gives the image's order while the function keeps its
+  two later sums or gains three Cell locals, and the image itself has both orders in exact rows of one function
+  (Fixup_LAT, Get_Z_Fudge_Tunnel), so the helper text is not in question.
+- In those exact rows the rule reads: a cell that is a dying temporary is the destination, a cell kept in a callee-saved
+  register is not (the table word is then loaded into the destination). A table-first add on a dying temporary, as this
+  draft has, is the unusual one.
+- ownrdraw List_Proc and Combo_Proc now fetch their record through Get_Record (lane F77's lead, taken under the owner's
+  ruling that structure counts over position). Read by call sequence, List_Proc's next difference is block order after
+  the record fetch, to be taken from ra2-decomp's ListBoxHandler as a whole.
