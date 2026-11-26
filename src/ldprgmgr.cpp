@@ -214,7 +214,7 @@ void LoadProgressManager::Load_Mixes(void)
 /// <summary>
 /// Whether the local player watches the game instead of playing it.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 1828 bytes differ against the image-derived bound 00535bf0 (3,978 body bytes, 6 padding) (was 1906; the multiplayer unit name drawn into its own Rect, as RobinDigitalPro/ra2-1001-decomp 171f804 has it; before that 3730; all 85 calls and the 0x1184 stack probe match)
+#ifdef RA2_NON_MATCHING // not exact: 1828 bytes differ against the image-derived bound 00535bf0 (3,978 body bytes, 6 padding) (was 1906; the multiplayer unit name drawn into its own Rect, as RobinDigitalPro/ra2-1001-decomp 171f804 has it; before that 3730; all 85 calls and the 0x1184 stack probe match); lane F74, 2026-11-26: ra2-decomp's matched twin forms (e27159e8: static helpers on one result local, the name and unit areas written out through an inline centring helper into one shared box, the early return) with the shading helper taking its point by value and both text helpers declared inline give the image's calls and frame and 3,984 B, 1,092 by position: every callee-saved register of ebx and ebp exchanged; with one of the text colour's two later uses replaced (probe) 11 lines are left, the probe itself. Not in the tree: the inline keyword drops the two helpers' rows while this guard is closed (private/dossiers/fable/patches/f74_ldprgmgr_draw_twin_forms_by_value_point.patch)
 ConvertClass * __cdecl Get_Load_Screen_Drawer(void); // RA2: 0x006F2450
 ConvertClass * __cdecl Get_Load_Screen_Side_Drawer(void); // RA2: 0x006F2470
 ConvertClass * __cdecl Get_Splash_Bar_Drawer(void); // RA2: 0x006F2490
