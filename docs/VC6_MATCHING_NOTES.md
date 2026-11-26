@@ -5699,3 +5699,33 @@ wrapper per row (s.sh, sf.sh, u.sh, x.sh, m.sh, lf.sh, sc.sh).
   constructor 0x65B780 (one pending site short behind AllowableUnitMaximums; no class member follows the lists, so the site is
   in the body: operator bool, the conversion twice and Length() do not give it), the TechnoTypeClass constructor (any one of
   many scalar members as a class with a one-argument constructor: interchangeable, and no existing class is evidenced for one).
+
+## The uncalled list as a tool: what it finds and what it does not (found in the rebuild (lane F70, high))
+
+Found in the rebuild (lane F70, high); no row landed. Lane F69's lead (an image function nothing calls is an inline site of its
+user) was made a tool and run over the parked tail. Lane tools in build/r/f70 (removed at hand-back; copies with both lists in
+private/dossiers/fable/f70_tools): uncalled.py (every unit row that no call or jmp rel32 in .text targets and whose address
+occurs nowhere in the image as a dword), unused.py (of those, the ones whose name the tree's text uses only in declarations and
+definitions), v.py (named text variants of one function from a Python table, one score line each), calls.py (the call list of
+the image against the draft, by name).
+
+- Size of the list: 2,101 unit rows have no caller, 389 of them in units that still hold parked drafts. Most are
+  already expanded by the tree's text where they belong. 153 are used by no text at all; those are the candidates.
+- A candidate is worth a compile only when a parked draft writes its body out. Search the draft for the function's statements,
+  not for its name: sidebar's StripClass::Draw_It held `button->IsHovered && !IgnoreInput`, the body of SelectClass::Is_Hovered
+  0x681690, with a comment that the function exists. The call compiles to the same code and is the image's site; it is in the
+  draft now. It did not move the row's 6 bytes, so an evidenced site is taken for what it is and the miss is read again.
+- The lead closes rows as well as opening them. For Run_Online_Menu, OnFind, Scenario_DlgProc, Read_RMG_INI, the ScenarioClass
+  NoInit constructor and the Is_Listed_Kind family, no uncalled function of the unit does work the function does at the place
+  the budget needs a site. Their missing sites are therefore not small free functions of the unit; what is left is a header
+  inline (a member or an accessor) or the root's own size.
+- A function can be uncalled because the game no longer uses it (Search_For_Tiberium_Weighted in RA2, Is_Tested_Control). Read
+  its users in the archive before treating it as a site of anything.
+- An uncalled function next to a parked row is not evidence by position. The three ahead of Read_RMG_INI are the random
+  generator's distribution helpers; the two in reinf are a constant predicate of the archive and a stub.
+- A helper that takes a member by reference does not remove a reference to the object from the root: the address is kept in a
+  register for the helper's two uses (Do_Chrono_Reinforcements with Begin_Piggyback_Locomotion, 84 to 596 B).
+- The byte scan for callers over-counts (a rel32 pattern inside another instruction, or a dword that happens to equal an
+  address, hides an uncalled function) and never under-counts, so every function it lists has no direct caller and no stored address.
+- Tooling: `rebuild.py catalog` in a lane worktree records a source hash for every row of a touched unit, so a change inside a
+  guard still needs the unit grafted (private/tools/c2land/graft.py UNIT after restoring units.json and the config).
