@@ -149355,7 +149355,7 @@
     "entry": "00536c70",
     "body": 177,
     "padding": 15,
-    "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@HHHH_N@Z",
+    "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z",
     "main_symbol": "?Unknown_00536c70@@YIXPBGPAVSurface@@HHHH_N@Z",
     "main_source": "src/recovered/ldprgmgr.cpp"
    },
@@ -149464,7 +149464,7 @@
    },
    {
     "entry": "00536c70",
-    "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@HHHH_N@Z",
+    "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z",
     "body": 177,
     "best_differing": null,
     "class": "a",
