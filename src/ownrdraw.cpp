@@ -11029,7 +11029,7 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 }
 #endif
 
-#ifdef RA2_NON_MATCHING // not exact: 13791 bytes differ against the image-derived bound 005f6690 (14,618 body bytes, 6 padding) (was 13841; the three selection queries read the state through ArrayList::get as RA2 1.001 does, one indexed load each as in the image; before that 13847; the selection-change notifications sent with MAKEWPARAM and the SDK LBN_ codes; before that 14527; the message groups in the order of ra2-decomp's banked form banks/0x00618D40_lbh.cpp (11df85d), each RA2 handler and fall-through chain kept)
+#ifdef RA2_NON_MATCHING // not exact: 13802 bytes differ against the image-derived bound 005f6690 (14,618 body bytes, 6 padding) (image-faithful widths; position score 13802, was 13791: the subclassed item height read and added as a dword before the low-word mask, as the image does at 0x005F861F; before that 13841; the three selection queries read the state through ArrayList::get as RA2 1.001 does, one indexed load each as in the image; before that 13847; the selection-change notifications sent with MAKEWPARAM and the SDK LBN_ codes; before that 14527; the message groups in the order of ra2-decomp's banked form banks/0x00618D40_lbh.cpp (11df85d), each RA2 handler and fall-through chain kept)
 namespace OwnerDraw {
 
 LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
@@ -11320,10 +11320,12 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			InvalidateRect(window, NULL, FALSE);
 			break;
 		}
-		case OD_SUBCLASSED:
+		case OD_SUBCLASSED: {
 			data->IsEditFocus = -1;
-			SendMessage(window, LB_SETITEMHEIGHT, (WPARAM)-1, (unsigned short)(data->Font->LineHeight + 2));
+			int height = data->Font->LineHeight + 2;
+			SendMessage(window, LB_SETITEMHEIGHT, (WPARAM)-1, height & 0xffff);
 			break;
+		}
 		case OD_ADDCOLUMN: {
 			ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
 			if (columns == NULL) {
