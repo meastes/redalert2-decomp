@@ -1148,7 +1148,7 @@ bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA
 							return(false);
 						}
 					}
-						if (node == LobbyObserverEntry
+					if (node == LobbyObserverEntry
 						|| (node != NULL && node != LobbyOpenEntry && node != LobbyClosedEntry
 							&& node != LobbyWaitingEntry && node != LobbyEasyAIEntry
 							&& node != LobbyNormalAIEntry && node != LobbyHardAIEntry
