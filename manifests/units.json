@@ -12466,14 +12466,6 @@
     "main_source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/ID_object.cpp"
    },
    {
-    "entry": "004aa080",
-    "body": 73,
-    "padding": 7,
-    "symbol": "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
-    "main_symbol": "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
-    "main_source": "src/recovered/dropship.cpp"
-   },
-   {
     "entry": "004aa0d0",
     "body": 73,
     "padding": 7,
@@ -162668,6 +162660,14 @@
    ]
   ],
   "rows": [
+   {
+    "entry": "004aa080",
+    "body": 73,
+    "padding": 7,
+    "symbol": "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
+    "main_symbol": "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z",
+    "main_source": "src/recovered/dropship.cpp"
+   },
    {
     "entry": "004d2ba0",
     "body": 40,
