@@ -5813,4 +5813,7 @@ names.py (the names), sb.sh and sbk.sh (sidebar variants with k referenced probe
   list names the candidates.
 - Named locals inside shared helpers are not a way through: one in Max_Visible is three units in Activate (three copies) and
   loses Update_Column_Availability; one in Remove_Buttons loses AI.
+- The uniform forms run over every guarded draft (34 units; all simple conditions, comparisons only, truth tests only) make
+  no other function exact, so rule (b) has one row. A sweep of this kind costs three compiles a unit; conditions of class
+  type stop the all form compiling (building, netdlg2, ownrdraw, queue), and those units were read singly by lane O98.
 
