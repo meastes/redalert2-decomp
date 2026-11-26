@@ -32,8 +32,6 @@
     "?Swap@CD@@UAE_NW4DiskID@@@Z": 4646736,
     "?Request_Disk@CD@@UAE_NW4DiskID@@@Z": 4646176,
     "?Force_Available@CD@@UAE_NW4DiskID@@@Z": 4646128,
-    "??_7type_info@@6B@": 8066532,
-    "??_R0?AVCD@@@8": 8198488,
     "?GetVolInfo@@YI_NPBDPAUVolInfo@@@Z": 7426608
   },
   "regions": [
@@ -54,8 +52,7 @@
         "/Ob2",
         "/G5",
         "/Gy",
-        "/Gr",
-        "/GR"
+        "/Gr"
       ],
       "relocations": [
         {
@@ -202,8 +199,7 @@
         "/Ob2",
         "/G5",
         "/Gy",
-        "/Gr",
-        "/GR"
+        "/Gr"
       ],
       "relocations": [
         {
@@ -286,8 +282,7 @@
         "/Ob2",
         "/G5",
         "/Gy",
-        "/Gr",
-        "/GR"
+        "/Gr"
       ],
       "relocations": [
         {
