@@ -6311,3 +6311,41 @@ ic.py (per case group the direct calls of image and draft, the draft's named fro
   the parent locals the record sat in ebx there; the lookup written directly loses the out-of-line keyHash and a slot,
   and a reference-parameter helper changes nothing, so Get_Record stays. (4) One inline decision in Restore_Child's expansion at the end differs (the WideText delete
   expanded where the image calls the scalar deleting destructor), so the budget there is within a site of the image's.
+
+## A folded test names the spelling that folds it; a function-wide import pointer is seeded by one block; a draft's allocation is read as who holds which saved register where (found in the rebuild (lane F82, high))
+
+Found in the rebuild (lane F82, high); no row landed. ownrdraw List_Proc 0x5F6690 went from 2,215 to 1,877 instruction
+lines off (stack offsets blind; 603 to 565 with registers blind too). Lane tools in build/r/f82 (removed at hand-back;
+copies in private/dossiers/fable/f82_tools): v.py (named exact replacements applied to a copy of the unit, one line of
+measures per variant), sig.py (what is loaded at the switch head and whether the scroll block pushes immediates), imp.py
+(per import, where image and draft load the pointer or call through memory), live.py (per case group, the saved registers
+read before written), slot.py (per case group, the uses of one stack slot), segdump.py (one case group's listing).
+
+- VC6 folds a dominated test only under the same operand order. `if (pos > Entries_)` inside ArrayList::add disappears
+  after `position < list->length()` and stays, with the flags of the first compare reused (`cmp; jge; mov; mov; jle`),
+  after `list->length() > position`. An image that keeps a test the draft folds is asking for the other spelling of the
+  guarding condition, not for a different type or argument (the result as the argument, int or LRESULT, a named count:
+  all still fold).
+- A function-wide import pointer can be the product of one block. With the scroll block's three SendMessage calls taken
+  out (as a test) every case of the draft loads the pointer where the image does: at the head of the cases that call it
+  twice, through memory in the paint loop. The pointer first computed in the preamble is carried to the switch and wins
+  a saved register for the whole function. In the image the block has all four saved registers busy (the message in ebx
+  from the three tests, the scroll bar width in edi, the count in esi, the pointer in ebp), the count*height temporary
+  takes ebp, the third call goes through memory, and the switch head then loads CallWindowProc and GetWindowLong instead.
+  So "the paint loop keeps the pointer in a register" and "the message is not held to the switch" are one difference,
+  and it sits in the preamble.
+- The draft never carries the message from the tests to the switch: not with a saved register free through the block
+  (test: the size case's use of the width removed, so ebx is idle), not with more tests, not through a local copy (same
+  bytes). In the draft the selector is loaded at the switch into esi, which the count holds in the block; in the image
+  esi goes to CallWindowProc at the head and the message has ebx. Which pointer is loaded at the head and where the
+  message lives are tied; neither moved alone.
+- A reference parameter of an expanded helper does not keep its argument in memory by itself: a const-reference
+  predicate or accessor on a loop counter is folded and the loop is strength-reduced as before. A read through a named
+  reference inside the loop does block the reduction and reloads the counter after each store through a pointer, which
+  is the image's add-string column loop; no natural text for it was found.
+- The image shares the pool slots of spilled values by lifetime: the paint case's count lies in the parent's slot
+  (0x28) and its row index in wide_messages' (0x24). A slot seen in two cases does not show one variable.
+- Line measures reward a wrong allocation. With the clamp kept the record and the parent take saved registers across the
+  switch, 180 fewer exact lines differ, and the preamble and the frame slots are further from the image than before.
+  Record the allocation facts (head registers, slot loads per case) beside the score, so the next lane can tell a
+  structural gain from a regime that happens to line up.
