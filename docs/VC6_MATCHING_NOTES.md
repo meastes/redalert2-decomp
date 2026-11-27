@@ -7316,3 +7316,33 @@ Revenge image and of the compiler's DLLs).
   RA2 (pointer in eax, the count copied to eax ahead of the second search) and in eax in Yuri's Revenge, which is what the twin text gives in
   both trees: the exchange is RA2's own and no spelling of the twin's block is to be expected to give it (about 50 forms left it). It follows
   the count's use in `(oldpos - newpos) / 2`: without that use the image's registers appear in the first search.
+
+## A missing inline site can be a member's type: read the members declared after the decision before the body; a member type is a declaration count for every includer (found in the rebuild (lane F103, high))
+
+Found in the rebuild (lane F103, high); no row landed, no draft changed (two guard labels extended, one variation row). scenario ScenarioClass(NoInitClass)
+0x65B780 is exact under a member-type hypothesis that is held; ldprgmgr LoadProgressManager::Draw 0x535BF0 stays at 1,092 by position, foot
+Search_For_Tiberium_Weighted 0x4CBB40 at 2 B, netdlg2 MPlayer_Host_Dialog_Proc 0x5BEFE0 at 61 B. About 60 compiles and three whole-tree runs of 444
+units. Lane tools in build/r/f103 (removed at hand-back; copies in private/dossiers/fable/f103_tools): gm.py (lane F102's mm.py for any unit: `gm.py
+UNIT NAME --open FN --tgt SUB=ENTRY --diff SUB=ENTRY --sub 'old=>new'`; a guard is also opened by `~text` it contains, for constructors), allrows.py
+and lib99.py (lane F98's whole-tree check), hv.sh (a header variant against the count rows), ld.py, ft.py, hd.py, hr.py (variant lists).
+
+- The rule read in C2.DLL (lane F102) says where to look for a missing site. A nested site is decided with the budget left divided by the sites from
+  there to the end of the root, so "one site short" at a member's constructor means one more inline site after that member: in the members declared
+  after it, then in the body. Eleven lanes had looked in the body and at the members ahead of the lists. ScenarioClass's NoInit constructor calls the
+  vector constructor for all three type lists in the image and expands the second in the draft; the members after the lists are ints and character
+  arrays, and four of the ints are two x, y pairs (the loading screen's briefing positions). A Point2D has an empty inline constructor that leaves no
+  instruction, so a pair declared as a point is a site with no code: with either pair or both as Point2D the twin text is exact.
+- A class-typed member can be told from a flat one only by such a site, and the other constructor is the control: a member class whose default
+  constructor stores (TStringID's first byte) would show in ScenarioClass's default constructor, whose row is exact with plain arrays.
+- A member's type is a declaration count for every includer. Two points in place of four ints (two declarations fewer) turn three count rows in
+  other units (sidebar SelectClass::Action 0x6809F0, startup WinMain 0x68E280, wonline 0x744090); one point and two ints (one fewer) turn none of
+  the 444 units; an unnamed struct for the second pair turns three others. So the natural form is refused by its flips and the form that lands is a
+  choice by count: held, with both patches. Run the whole-tree check on a header hypothesis before reading it as found.
+- A hypothesis about a member is tested on its other users, and a null result is recorded as that: LoadProgressManager::Draw reads the positions as
+  two member-wise sums, and no point arithmetic on them (eight spellings) comes nearer than the sums on .X and .Y, which give the draft's bytes.
+- The same lens on a function's locals (foot Search_For_Tiberium_Weighted: a Cell declared after the loops as both the site and the symbol lane F75
+  asked for) gives the vector constructor's call back and nothing else: 856 by position with the image's calls, the Cell sums and the tail register
+  still the draft's. A site and a symbol supplied by one declaration are not the two units the row lacks.
+- A second project's text of another build is a flow-shape control. Robin's 1.001 text of the host lobby procedure has every case as a positive
+  test that returns, a named command id and `message` in the set-up call; ported whole it compiles to the draft's bytes, so the exchange of message
+  and lparam does not sit in the flow shape, the id's name or the set-up call's argument.
