@@ -6581,3 +6581,50 @@ ts*.py and ms1.py (the variant sets).
 - A named difference with three uses and with four are two allocations (Draw_Tiles: `int diff = height - level;`). The image tests
   the difference where the text must test the operands to stay at three uses; the fourth use, written as the variable or as the
   expression again, returns the earlier allocation with a larger frame. The compiler counts the value, not the name.
+
+## A bank's companion bodies are part of the bank; a member-address web and an expanded constructor can be one state; a sibling's exact text is the control for a web the twin could not close (found in the rebuild (lane F88, high))
+
+Found in the rebuild (lane F88, high); no row landed, two drafts moved by structure. walk WalkLocomotionClass::Movement_AI 0x71E220 went from
+178 to 61 instruction lines (3,509 to 2,999 B by position, 119 of 119 calls in order, 1,505 = 1,505 instructions, frame 0x38); mapgen
+MapRegionClass::Split_Region 0x56EF20 went from 183 to 17 lines (56 to 59 of 59 calls, the image's 4,012 B bound, frame 0xA0; 1,285 to 1,603 B
+by position), with three exact companion rows retexted and every exact mapgen row still exact. Lane tools in build/r/f88 (removed at hand-back;
+copies in private/dossiers/fable/f88_tools): vr.sh / vm.sh / vt.sh (one named variant of a scratch copy, one measure line with the web state
+and the constructor call count), hy.py (two sibling bodies cut into regions and recombined), mv.sh (a variant of an exact sibling), dc.sh.
+
+- Port a bank's companion bodies with it and check the whole unit. The Split_Region bank also carries Get_Region, Increase_Height and
+  Grow_Water_Region. Get_Region indexing RMGCellData itself (not through Get_Cell_Data) is the whole of the gain: the accessor is then too
+  heavy for the nested share inside the two Increase_Height expansions and ~MapRegionClass also stays out of line, as in the image (86 lines
+  and 4,128 B with the Split_Region text alone; 17 and 4,012 with Get_Region). That one line flipped two exact rows, and each had an answer in
+  reference text: Grow_Water_Region wants the bank's body (its own two deletes for Delete_Forest_Search, the bounds test spelled out for
+  Is_Point_Within: 213 B, then 1,512 B with only the deletes, exact with both), and Create_Region_From_Cell (99 B: Cell(0,0) inside its
+  Recount_Cells expansion called out of line) wants ra2-decomp main's Recount_Cells, which declares `Cell empty_cell` and stores its two
+  members, so there is no constructor site. Lane O39 had moved Get_Region to the accessor form for Grow_Water_Region's budget; the bank
+  moves both back together. Not taken: Increase_Height(int), since the image's symbol has a char and the text reads the same either way;
+  Delete_Forest_Search stays for Place_Forest (34 B off without it). Create_Urban_Area (count-sensitive, parked) reads the same before and
+  after (1,341 B by position, 7 lines).
+- This root sits on the edge of its budget: `i = i - 1` for `i--` in one loop header turns two calls (4,080 B). Loop spellings are tried
+  with the call list in view.
+- Split_Region, what is left (the bank records the same for the twin): the new_regions loop reloads i at its top past a jmp and keeps
+  the region in eax; the draft keeps i in eax across the back edge. The cells loop just above forwards i in edx across its back edge in
+  both, so i is not address-exposed; the two loops differ in which web the latch's decrement belongs to. Tried without change: the region
+  declared in the loop (frame 0xA8), `--i`, `!(i < 0)`, the index through a pointer, the declaration order of i, j and region, `int i`
+  without the initialiser; a second counter or a named index turn the call list.
+- Movement_AI: the refreshed bank ports whole (the zone guard first, guard returns, one IsNewNavCom store at the end, `bool moved` tested
+  twice, a named `CellClass & next`). No name was missing: the expansion's IsInPlayfield is this tree's IsLocked, and Cell::As_Coord,
+  ObjectClass::Distance(Coord) and DirType exist. What is left is the twin's own residue: &DestinationCoord is held in edi from the first test
+  through the MOVE_TEMP and MOVE_MOVING_BLOCK arms, where the image holds it in esi to the end of the path block, reads the members
+  directly in the MOVE_TEMP arm and takes the address again at 0x71EC9E; that also keeps edi from the second Adjacent_Cell sum.
+- That web and the point constructor at the first Adjacent_Cell site are one state in this text. Every variant measured is either (address
+  held throughout, constructor called at 0x71E929: the image's call list) or (the image's three short webs, constructor expanded, 118
+  calls). Root weight moves it one way (mech.cpp's named `Cell exit` and `Coord offset` together in the tube block, five or more probe
+  locals, a guard statement ahead of the first test) and one trailing inline site moves it back, both at once. So the web is not a
+  common-subexpression decision: it is register pressure at the Adjacent_Cell sites, and the image has the pressure without the expanded
+  constructor. `Map[LinkedTo->Get_Coord() + AdjacentPoint[dir & 7]]` at the second site gives the image's size (4,967 B) and its three
+  coordinate loads ahead of the table's, with the address still held (87 lines); that site is the next read.
+- An exact sibling is the control. mech.cpp's Movement_AI is exact here and its image has the same three short webs, so the compiler
+  makes them from natural text; its body compiled inside the walk class keeps them, and regions of the two bodies recombined (hy.py)
+  place the cause in weight, not in one statement. Sibling spellings that changed nothing: `int dist` ahead of the test with the (int)
+  cast, `Cell dest = DestinationCoord`, `TryTryAgain != 0`, the cell as a pointer, Cell_Object(Point2D(0, 0), false), As_Cell() for the
+  conversions.
+- Draw_Tiles(Cell) 0x6A8560 stays at 11: the difference incremented in place for the middle column, a named middle difference, a nested
+  test of the difference and the difference written out again in the outer test are all the four-use allocation (513 to 549 B).
