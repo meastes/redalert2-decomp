@@ -1486,7 +1486,7 @@ bool DSurface::Draw_Depth_Glow_Line(Rect const & cliprect, Point2D const & start
 /// <param name="blend_blue">Should the blue channel be blended?</param>
 /// <param name="intensity">The weight used when sampling the falloff gradient.</param>
 /// <returns>bool; Was any part of the line drawn?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 1389 bytes differ against the image-derived bound 004ac650 (6064 body bytes, 0 padding) (was 5778; lane F86: ra2-decomp's bank for the Yuri's Revenge twin 0x4BC750 (branch banked-forms 41d009df, banks/0x004BC750.cpp) taken whole: the image's frame (0xC4) with every slot, 34 of 34 calls in order, 18 instruction lines in 7 hunks left (was 1,664), all of them one register tie: loop C's tail holds the stepped alpha pointer in edx where the image has esi; loop A's doubled xoff and neighoff steps are the image's (004acf5d and 004acf97); the function sits in a count window of two or three dropped float narrowings (with none loop D's head loads z ahead of the depth pointer, 1384 by position; one, or four to six, move other loads): the bank meets it with two float locals for loop D's gradient indexes, this text with the clipped fraction named in each of the two clipped-depth blocks (float ratio, a named local chosen for the compiler: to be flagged if the row lands); before that the RA2 1.001 body's shape, 5778)
+#ifdef RA2_NON_MATCHING // not exact: 69 bytes differ against the image-derived bound 004ac650 (6064 body bytes, 0 padding) (was 5778; lane F86: ra2-decomp's bank for the Yuri's Revenge twin 0x4BC750 (branch banked-forms 41d009df, banks/0x004BC750.cpp) taken whole, with the doubled count of loop C named in its branch (int dx2 = xcount << 1, as every sibling line routine of this unit has it) in place of the bank's inline shift and of its two float locals in loop D: the image's size, frame (0xC4) with every slot, 34 of 34 calls and every instruction; one order is left, in loop A's path past the row step the image reloads z, the alpha pointer and then the depth pointer (004acf43) where this text reloads the depth pointer first; loop A's doubled xoff and neighoff steps are the image's (004acf5d and 004acf97); before that the RA2 1.001 body's shape, 5778)
 bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, RGBClass & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity)
 {
 	static int GradientTable[257];
@@ -1535,8 +1535,7 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 	int alpha_start = astart;
 
 	if (end.X != origend.X || end.Y != origend.Y) {
-		float ratio = (double)Distance(Point2D(px, py), end) / (double)Distance(Point2D(px, py), origend);
-		unsigned int amount = abs((int)(ratio * (double)(astart - aend)));
+		unsigned int amount = abs((int)((double)Distance(Point2D(px, py), end) / (double)Distance(Point2D(px, py), origend) * (double)(astart - aend)));
 		if (astart < aend) {
 			alpha_end = astart + amount;
 		} else {
@@ -1545,8 +1544,7 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 	}
 
 	if (start.X != px || start.Y != py) {
-		float ratio = (double)Distance(start, origend) / (double)Distance(Point2D(px, py), origend);
-		unsigned int amount = abs((int)(ratio * (double)(astart - aend)));
+		unsigned int amount = abs((int)((double)Distance(start, origend) / (double)Distance(Point2D(px, py), origend) * (double)(astart - aend)));
 		if (aend > astart) {
 			alpha_start = aend - amount;
 		} else {
@@ -1771,6 +1769,7 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 			int weight = 256;
 			if (dx > abs_dy) {
 
+				int dx2 = xcount << 1;
 				int adda = adelta2 - dx;
 				int grad = (int)((double)abs_dy / (double)xcount * 256.0);
 				int xoff = 0;
@@ -1842,7 +1841,7 @@ bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const 
 
 						if (adda > 0) {
 							z += astep;
-							adda -= xcount << 1;
+							adda -= dx2;
 						}
 
 						adda += adelta2;
