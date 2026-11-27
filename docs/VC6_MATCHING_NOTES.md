@@ -6861,3 +6861,42 @@ quoting), and the variant lists.
   inline lookups bind `window` to a by-value parameter that is copied to its own slot (0x70, 0x24, 0x20 in the image), and the tail
   reads the parameter's slot itself.
 - Measure a probe in both kinds before reading it: a call and a store gave the same map in netdlg2, which rules the call out as the cause.
+
+## A call left inside an expanded predicate is the divided budget at work, and the image names the predicate's levels; a three-term sum's order turns with the symbol count in steps of 32 (found in the rebuild (lane F93, high))
+
+- ownrdraw's family of three (Is_Tested_Control 0x5E0760, Enable_Animated_Control 0x5E4780, Adjust_Control_Position 0x5E9410): each has
+  the same first test, 31 dialog kinds compared in place, then a call to Is_Listed_Kind 0x5E0DA0 (17 more kinds), then `id == 0x694`.
+  Earlier lanes read the call as a function that would not expand (a pragma or a declared-only second name made it a call; both refused).
+  The image says something else when every expansion of the two lists is located (search the image for `cmp reg, first; je; cmp reg,
+  second` of each list): the 17 kinds are expanded in five functions (OwnerDraw_Control_Height, _Kind, _Flags, Is_Owner_Tested_Control
+  and Adjust_Control_Position's second test, where they stand alone) and called in three, and in Adjust_Control_Position both happen in
+  one function. One function, called in one test and expanded in the next, is the /Ob2 rule's divided budget: the first test is an inline
+  predicate `Is_General_Kind(kind)` = `Is_Common_Kind(kind) || Is_Listed_Kind(kind)`, and what is inside an expanded callee is decided with
+  (root budget less the callee's size) / (inline sites from this one to the end of the caller). Is_Common_Kind (about 177 units) fits and
+  Is_Listed_Kind (about 95) does not when the quotient lies between 177 and 272. Alone at the root the same call sees the whole budget.
+- The window is narrow and is set by the sites the function really has. Is_Tested_Control: exact with exactly three predicate sites after
+  the first test out of {Is_Flag_Control_B, Is_Quick_Control_A, Is_Quick_Control_B, the 40-id list}; with two Is_Listed_Kind expands, with
+  four Is_Common_Kind is refused (empty probe sites after the old text gave the same window, four to six). Enable_Animated_Control has
+  more sites of its own (Kind_Test, Is_Plain_Control twice, Is_Owner_Tested_Control, Is_Default_Button, Set_Control_Disabled): exact with
+  {0x468 list, flag}, {0x468 list, quick B}, {0x468 list, quick B, flag} or {0x71c list, flag} of sixteen arrangements, and never with the
+  40-id list as a predicate. Adjust_Control_Position: the image's calls, frame and size with Is_Quick_Control_A and the 0x468 list as
+  predicates (one byte left, a compare's operand order). The set that serves all three uses each predicate wherever its list stands.
+- An inline predicate in an `if` behaves as a named bool: `bool c4 = <list>; if (c4)` and `if (Is_Extended_Option_Kind(kind))` are the
+  same bytes, and both differ from the list written in the `if`. A draft that needs a named bool for a list is asking for a predicate.
+- Referenced probe locals (`int p; p = 0;`) are not neutral for an inline question: they add to the caller's size, the root budget is
+  twice that size, and three of them were enough to expand Is_Listed_Kind in Adjust_Control_Position. Unreferenced locals (`int p;`) add
+  nothing to the budget and still count as declarations for the rows after the function.
+- OwnerDraw::Trackbar_Proc 0x5FB270 reads the number of declarations ahead of it in the unit, locals of earlier functions included (two
+  frame slots exchange, 8 B). Taking Enable_Animated_Control out of its guard turned it; one more inline function, one more prototype, two
+  to five `struct P;` lines or two to four unreferenced locals in Enable_Animated_Control turned it back, and one fewer predicate turns it
+  again (count_watch in units.json). A unit's guarded drafts are part of the count the rows after them see.
+- techno Fire_At's flak sum (the image squares Z, X, Y; the draft X, Y, Z): every order VC6 gives a three-term sum of this kind is a
+  rotation of the written one (X, Y, Z; Y, Z, X; Z, X, Y), here and in the rows that carry Length_YZX. With referenced locals at the top
+  of Fire_At the order is X, Y, Z from +0 to +28, Y, Z, X from +32 to +60 and X, Y, Z again from +64: it follows the count in steps of
+  32 and not inside a step, where lane F60 looked (1 to 64 for the image's order only). With four more float lengths ahead of the block
+  the rotated site moves one length earlier per step of 32. Z, X, Y came out at no count from +4 to +260, and the rest of the function is
+  the image's only at +0 to +8 of each 32 (period 32, lane F60), so the two conditions meet where the sum is Y, Z, X (+32 to +40) or
+  X, Y, Z. The draft's radial angle divided two pi where the image divides pi (corrected in the draft).
+- Count the other project's attempts before calling a row untried: XSurface::Draw_Ellipse has one line in this tree's logs and eleven
+  sessions (1,432 compile checks) in ra2-decomp's data/attempts.csv for the identical twin; the attempt table (private/dossiers/fable/
+  f93_attempt_counts.md) carries both counts.
