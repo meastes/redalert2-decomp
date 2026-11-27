@@ -6493,8 +6493,8 @@ header restored afterwards), w*.py and x*.py (the variant sets, for vv.py).
 
 ## A twin's bank branch is read as well as its main branch; a dropped float narrowing is a count unit of its own; a reference census finds the statement a draft lacks (found in the rebuild (lane F86, high))
 
-Found in the rebuild (lane F86, high); no row landed. dsurface Draw_Depth_Antialiased_Line 0x4AC650 went from 5,794 to 1,389 bytes by
-position (1,664 to 18 instruction lines, the image's frame with every slot, 34 of 34 calls in order); isotype Draw_Tile 0x52C230 measured
+Found in the rebuild (lane F86, high); no row landed. dsurface Draw_Depth_Antialiased_Line 0x4AC650 went from 5,794 to 69 bytes by
+position (1,664 instruction lines to one order of three loads, the image's size, frame with every slot and 34 of 34 calls); isotype Draw_Tile 0x52C230 measured
 only, text unchanged. Lane tools in build/r/f86 (removed at hand-back; copies in private/dossiers/fable/f86_tools): d4.py (lane F83's LCS
 diff with relocated operands blind by the object's own relocations, `--regs` register-blind, `--slots` frame slots in view), census.py (per
 field of one global struct the loads and stores, image against draft), slots.py (the same per frame slot, push depth corrected), vk.py (the
@@ -6520,6 +6520,13 @@ k-th occurrence of a text replaced, one measure line), lc.py (statement orders o
   effect on the tie: the step and wrap orders, steps folded into the wrap's argument, `2 * xcount` and `xcount + xcount`, the adda
   statements swapped, the float ladder, forty dead ints, the alpha wrap as a conditional expression or through the Wrap_Overflow member,
   and every declaration order of the loop's six locals (the bank's order is the best of each set).
+- The tie was a name the unit already uses. Every sibling line routine in dsurface declares `int dx2 = 2 * dx;` in the branch that needs
+  it; loop C's `adda -= xcount << 1` written as `int dx2 = xcount << 1;` beside adda and `adda -= dx2` gives the image's tail (the doubled
+  count as its own web takes edx, the pointer esi) and makes the float window unnecessary: the bank text with that one local and no float
+  is 69 bytes by position with every instruction the image's but one order (loop A reloads the depth pointer ahead of z and the alpha
+  pointer on the path past the row step; the image reloads it last). Declared inside the `if (dx > 0)` block it loses a call; the two
+  loop-A declaration orders that keep the score, the doubled steps' order and the probe ladders do not turn the last order. When a
+  twin's text computes inline what the unit's other functions name, try the name before any count probe.
 - For a function that reads one global struct hundreds of times (Draw_Tile: 546 references to IsoDrawData), count per field the loads and
   stores of image and draft before reading any hunk. Every field agreed but SpanHeight (21 loads for 24), which put the whole structural
   difference in the extra-image clip: there the image holds the record in ebx and cliprect.Y in ecx from the block's entry, has no
