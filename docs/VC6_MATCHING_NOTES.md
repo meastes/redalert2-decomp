@@ -6628,3 +6628,45 @@ and the constructor call count), hy.py (two sibling bodies cut into regions and 
   conversions.
 - Draw_Tiles(Cell) 0x6A8560 stays at 11: the difference incremented in place for the middle column, a named middle difference, a nested
   test of the difference and the difference written out again in the outer test are all the four-use allocation (513 to 549 B).
+
+## A coupled pair of states is tested for which one drives the other; a budget edge is found with one assignment; frame slots read the allocator's order and ignore declarations (found in the rebuild (lane F89, high))
+
+Found in the rebuild (lane F89, high); no row landed and no draft changed. walk Movement_AI 0x71E220 stays at 61 lines, mapgen Split_Region
+0x56EF20 at 17, map Set_Map_Dimensions 0x5484E0 at 590 by position (its bank ported whole in scratch: 34 lines against the tree's 29). Place_Forest
+0x585DC0 takes `[reference-borne]` for Delete_Forest_Search. Lane tools in build/r/f89 (removed at hand-back; copies in
+private/dossiers/fable/f89_tools): lane F88's set, vs.sh (a Split_Region variant with the slot-aware line count beside the blind one), sl.py (frame
+slots paired over the matched instructions, image slot > draft slot per variable), mp.sh / vp.sh (Set_Map_Dimensions), v_bankrobin.cpp.
+
+- When two differences always flip together, find which drives. In Movement_AI the address web of &DestinationCoord and the point constructor at
+  0x71E929 were recorded as one state. Replace the first Adjacent_Cell site with a plain copy (a control that has no constructor there) and add the
+  statement that flips the pair: the web stays whole. Put a call back between the two sites with the constructor expanded: the web stays short.
+  So the expansion at the first site shortens the web, not the other way round and not a third count, and the image (short web, constructor
+  called) has a second cause this text lacks.
+- In that control the held address sits in esi, the image's register at the top; the draft holds it in edi because the adjacent-point table
+  pointer, live across the constructor call from the first site to the second, has esi first. The image has the table pointer in esi and the
+  address in esi before and after it, so its address web ended before the table pointer's began (read from the control; the allocator's rule is not proven).
+- The budget edge has a direction and a size. Here more root gives more expansion: one assignment (`LinkedTo->CurrentTube = LinkedTo->CurrentTube
+  + 1;`) anywhere, even in the other arm of the function, or one conditional call anywhere, even as the last statement, expands the constructor;
+  a bare call statement, a conditional store and a named local for a temporary do not (the named local gives the same bytes at five places).
+  Measure the edge with one assignment and one conditional call before reading any variant: on such a root every probe that adds weight reports
+  the flip, not its own effect, and lane F88's "root weight" levers (two named locals, five probe locals, a leading guard) were all this.
+- With the web short the top, the MOVE_TEMP arm and the MOVE_MOVING_BLOCK arm are the image's; the hunks left are the path dispatch (0x71E69E on)
+  and the two sites. The next read is therefore not the web but what else keeps the constructor out of line on a root this heavy: an inline site
+  the draft has written out, looked for from the dispatch to the second site.
+- Not the cause, each measured: another expansion of operator!=, As_Cell or Is_In_Same_Zone on another Coord between the top and the MOVE_TEMP
+  arm (the web is not ended by a callee's parameter being bound again); the archive's unnamed `Map[Adjacent_Cell(...)].IsUnderBridge` test (103
+  lines) and its visual_cell / visual_coord locals (191, frame 0x3C); Center_Coord().Distance_To for Distance (same bytes).
+- Frame slots do not follow declarations. In Split_Region five orders of `i`, `j` and `region` and two orders inside the spread loop give the same
+  bytes; statement order does move them. The slots are packed by lifetime, several variables to a slot, so their pairing shows which variable the
+  allocator took first: the image pairs i with spread_count (0x2C), the new_regions loop's region with nodes (0x3C) and the cells loop's region
+  with target_count (0x40); the draft pairs both regions with spread_count (0x14) and i with nodes (0x3C). The image treats the two loops' regions
+  as two values and takes the second ahead of i, which is also the loop top's difference (the region in eax, i reloaded). A region declared in a
+  loop gives the two slots and one variable too many (frame 0xA8). Read sl.py's pairs before spending spellings on a loop top.
+- Split_Region's root is on its edge as well: the Discardable test written on new_regions[i], ahead of the assignment or after it, turns the call
+  list (61 calls). `if (!region->Discardable) { ... }` for the `continue` is the same code.
+- A bank's residues are not the tree's. Set_Map_Dimensions' bank (`_robin`) ported whole has the image's top (the cellcount store ahead of the
+  branch, `test esi, esi`) and no short copy at +0x12C, two of the tree's three residues, and brings the twin's own tie (list->X in dx for cx)
+  with 9 bytes more; the tree's differences applied to it singly are equal or worse. Neither text dominates by parts, so the port stays in the
+  dossier and the label keeps the tree's text.
+- A single-use file-local helper is looked up in every reference before it is called coined: Delete_Forest_Search is ra2-decomp's (since
+  2026-11-02, its Place_Forest matches through it) and mischa85's, so Place_Forest is `[reference-borne]`, with the helper in twin_helpers.csv.
