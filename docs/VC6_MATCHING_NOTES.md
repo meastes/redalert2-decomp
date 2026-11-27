@@ -7252,3 +7252,34 @@ nb2.py (pairs of named conditions against the whole unit), both.py, act.py.
   Reposition_Sidebar) are one set: a form for one of them is to be measured with the others' drafts compiled, and a compiler-local row behind a
   parked function was calibrated against that function's absence. Check every row of the unit, not the function alone, before calling a
   count form exact (og.py does it in one line per variant).
+
+## A named local can be an induction variable, not a count unit; one member text with two operand orders marks a count site; a count row behind parked functions is measured with all their drafts compiled (found in the rebuild (lane F101, high))
+
+Found in the rebuild (lane F101, high); no row gained, no source changed. The sidebar unit was taken as one set: StripClass::Draw_It 0x67F800 in lane
+F100's exact form, SidebarClass::Reposition_Sidebar 0x6819A0, SelectClass::Action 0x6809F0, SidebarClass::Activate 0x67E210 and StripClass::Recalc
+0x6802D0. No text from the references makes the first three exact together while the last two stay parked, so Draw_It stays held. About 290 compiles,
+scripted. Lane tools in build/r/f101 (removed at hand-back; copies in private/dossiers/fable/f101_tools): mm.py (one compile of a unit text with any
+guards opened and probes in any functions; every row compared and the parked functions scored against their image bounds, one line per variant),
+mkv.py (named text forms of Reposition_Sidebar), forms.py (every combination of them), the result tables and three patches.
+
+- Measure a count row with every parked function of its unit compiled, not only the one being landed. With Draw_It compiled alone
+  Reposition_Sidebar is 6 B off; with Activate (7 to 10 probes, its exact window), Recalc's draft and Draw_It all compiled, every row of the unit is
+  exact with the tree's text unchanged, Activate included. Reposition_Sidebar's six named ints fit the full unit. With Recalc closed,
+  SelectClass::Action is 4 B off at each of Activate's counts once Draw_It is compiled. A draft that is far from exact (Recalc, 1,660 B) still
+  carries most of its symbols, but its real text will move the count again: such a result is a reading, not a landing form.
+- Before counting a named local as a unit, look at what it is in the code. Reposition_Sidebar's `tab_id` and `cameo_id` (lane F61 counted them
+  as two of six units) are the induction variables of the two tooltip loops: with them the loop ends `inc edi; add esi, N` as the image does,
+  without them `add esi, N; inc edi`. ra2-decomp's `ToolTips->Remove(tip.ID)` gives the image's order with no named id. Probes at the top of the
+  function do not stand in for such locals: the twin text with six probes is 14 B where the six named ints are 6 B.
+- One member text with two operand orders is a count site. Reposition_Sidebar's head is Recalc_Horizontal_Layout 0x67BA60 expanded (the twin
+  calls its layout member there). The member's own row reads TacticalRect.X and then Width; its expansion in Reposition_Sidebar reads Width and
+  then X. The same text cannot spell both, so that sum is ordered by the count and no spelling is to be searched for it. The function's second
+  TacticalRect sum is a count site as well; the row sum's order (the side's extra subtracted before StripTop) changes once, at three more locals.
+- Probe counts in two functions of one unit add. With Draw_It compiled and the twin text in Reposition_Sidebar, a probes in Activate and k in
+  Reposition_Sidebar are exact at a + k = 16 or 17 for a = 7 to 10 (k = 16 at a = 0; k = 14 to 16 with Activate closed). With Recalc's draft
+  compiled as well the twin text is 3 B at every k from 3 to 18.
+- An inline member called with a local as its argument adds no unit: the twin's Cameos_Width(col) and Cameos_Height(row) in Draw_It give the
+  same code as the written-out products and leave the function two units short as before.
+- Enumerate evidenced forms, not counts. Reposition_Sidebar has four independent evidenced choices (head called or written out, the tooltip ids
+  named or read back from the tip, the cameo loop on a slot index or a walking pointer, each of four named ints kept or dropped): 72 texts,
+  2 to 58 B with Draw_It compiled, none exact. That closes the question for this tree state without picking a count from a sweep.
