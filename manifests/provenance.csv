@@ -7938,7 +7938,7 @@ mapgen,005850a0,?Seed_Vegetation@MapGeneratorClass@@QAEXXZ,401,a,mischa85,yes,,,
 mapgen,00585240,?Seed_Arctic_Vegetation@MapGeneratorClass@@QAEXXZ,125,a,mischa85,yes,,,
 mapgen,005852c0,?Generate_Vegetation@MapGeneratorClass@@QAEXXZ,1951,a,mischa85,yes,,,
 mapgen,00585a60,?Generate_Arctic_Vegetation@MapGeneratorClass@@QAEXXZ,861,a,mischa85,yes,,,
-mapgen,00585dc0,?Place_Forest@MapGeneratorClass@@QAEHPBVCellClass@@HN@Z,1267,a,mischa85,yes,,,
+mapgen,00585dc0,?Place_Forest@MapGeneratorClass@@QAEHPBVCellClass@@HN@Z,1267,a,mischa85,yes,,,"[reference-borne] the file-local inline Delete_Forest_Search(nodes, queue) (delete[] nodes; delete queue;), since lane F88 used by this function alone: reference text, not coined: ra2-decomp src/mapgen.cpp:6023 (commit 1e6a7b62 of 2026-11-02; its Place_Forest, GAMEMD 0x5A45E0, matches through it) and mischa85 src/mapgen.cpp:8444 (5965f27), also in RobinDigitalPro's 1.001 copy; registered in manifests/twin_helpers.csv. The clean form (the two deletes written in the function) is 34 B off (lane F88). Lane F89"
 mapgen,005862c0,?Get_Forest_Score@MapGeneratorClass@@QBENABVCell@@0@Z,117,a,mischa85,yes,,,
 mapgen,00586340,?Place_Tile_Patch@MapGeneratorClass@@QAEXPAVCellClass@@W4IsometricTileType@@HH_N@Z,1073,a,mischa85,yes,,,
 mapgen,00586780,?Get_Tile_Patch_Score@MapGeneratorClass@@QBENABVCell@@0@Z,117,a,mischa85,yes,,,
