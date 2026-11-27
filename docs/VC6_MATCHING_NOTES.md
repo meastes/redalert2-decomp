@@ -7216,3 +7216,39 @@ case, by register), ind.sh and ts.sh (a variant with a state indicator), nd.sh (
   `style & WS_DISABLED` tests), none nearer; walk Movement_AI, 38 conditions: one at a time the draft's bytes (one other code), the
   first k together the draft's bytes to 3, from 4 the state with the first Adjacent_Cell constructor expanded (66 lines, ra2-decomp's
   mech_inline state), from 28 worse. Neither row has a named-bool window.
+
+## A cached zero is made by double-word stores and does not serve byte tests; a three-term order can follow the count in one evaluation place only; a unit's parked functions and its count rows are one set (found in the rebuild (lane F100, high))
+
+Found in the rebuild (lane F100, high); no row gained, no draft changed (three guard labels extended). tactical Draw_Radial_Indicators 0x6AC420 stays at
+820 by position, reinf Do_Chrono_Reinforcements 0x63A880 at 84, sidebar StripClass::Draw_It 0x67F800 at 6 with an exact form held. About 310
+compiles, nearly all scripted. Lane tools in build/r/f100 (removed at hand-back; copies in private/dossiers/fable/f100_tools): lane F99's set, vr.sh (one
+variant of a unit through its measure script), zi.sh (the same with a zero-register indicator), pk.py and ks.sh (k referenced probes at the top of a
+function, with the channel order of both pixels printed), og.py (any set of guards opened, probes in one function, every row of the unit compared),
+nb2.py (pairs of named conditions against the whole unit), both.py, act.py.
+
+- What makes a cached zero, measured in Draw_Radial_Indicators with probes of each kind at each block. Double-word zero stores to memory make one: two
+  in a straight line or one inside a loop. Nothing else did: byte stores (six inside the loop), compares of memory with zero (VC6 loads and tests),
+  pushed zeros, an index initialised at any place, dead stores to a struct local that is kept in registers, a chained byte assignment. A zero made
+  by stores takes whatever register is free and does not displace a variable (it went ahead of the loop's count only with eight stores inside the
+  loop); it then serves `cmp reg, zero` for register values and never a byte test of memory, which stays `mov cl, [mem]; test cl, cl` with the zero
+  live in ebx. The image's zero in that function serves two byte compares with memory and three byte stores as well as register compares and a
+  push, and the function has no double-word zero store at all. So "find the missing zero stores" is not the reading for that row; a zero that
+  serves byte tests has another source, not found.
+- A whole-function register exchange is weighed, not guessed. In Do_Chrono_Reinforcements one more test of the cell pointer gives the image's
+  registers, one more of each (cell pointer and object) the draft's, two and one the image's, one and two the draft's: the two values are exactly
+  one reference apart, loop depth does not weigh, and a third value live beside them (the team type) does not count. Aliases, initialisers,
+  separate declarations and named bools fold before the count is taken, so no spelling that leaves the instructions alone was found to move it.
+  A test of a pointer the loop already knows to be non-null is deleted before the count: use a compare against another variable as the probe.
+- A three-term sum's order can depend on the count in one evaluation place and be fixed in another. Draw_It's outline pixel, written into a named
+  local or passed beside a named Rect, keeps one cycle of orders at every count of the function's locals from 0 to 72; written as the call's
+  argument beside the Rect temporary it steps through the other cycle, the image's order at one count in sixteen. Survey the orders of every
+  such site over the count for each place the expression can stand before reading a miss as "no count gives it" (lanes O98 and F68 had swept the
+  named-local form only).
+- The count there is the function's own referenced locals, and locals do not weigh alike: a named TextPrintType initialised from a constant is
+  two units, a reference local one, a named copy that replaces a temporary none.
+- A function's locals move the count rows behind it in the unit. Draw_It's exact form (the argument, ra2-decomp's four named print styles, two
+  named conditions) turns Reposition_Sidebar 0x6819A0, whose six named ints were chosen in a tree where Draw_It is not compiled; with Activate's
+  draft compiled ahead all rows are exact again. Activate (58 B), Draw_It, Recalc and the unit's two count rows (SelectClass::Action,
+  Reposition_Sidebar) are one set: a form for one of them is to be measured with the others' drafts compiled, and a compiler-local row behind a
+  parked function was calibrated against that function's absence. Check every row of the unit, not the function alone, before calling a
+  count form exact (og.py does it in one line per variant).
