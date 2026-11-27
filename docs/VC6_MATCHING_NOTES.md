@@ -6540,3 +6540,44 @@ k-th occurrence of a text replaced, one measure line), lc.py (statement orders o
   table builder) and the clipped copy in memory until the right clip, the reverse of what it does for y. Writing the left clip on the
   copy or on the parameter compiles the same, and so do both declaration orders; without the `tileptr` local the frame slots are the
   image's but `this` stays in ecx through the loop. Open.
+
+## A bank is looked up by its function, not through the twin map; an edge's reloads keep one cyclic order and only its start moves; a bank's score is its own tree's (found in the rebuild (lane F87, high))
+
+Found in the rebuild (lane F87, high); no row landed. Three drafts were replaced by ra2-decomp's banked text: tactical Draw_Tiles(Cell)
+0x6A8560 from 529 to 11 bytes by position, queue Extract_Compressed_Events 0x6282D0 from 801 to 36, xsurface Draw_Ellipse 0x7746C0 to
+the image's size and frame (1,254 by position for 1,229, 406 instruction lines for 601). dsurface Draw_Depth_Antialiased_Line 0x4AC650
+stays at 69. The list of every bank against this tree's rows is private/dossiers/fable/f87_bank_list.md. Lane tools in build/r/f87
+(removed at hand-back; copies in private/dossiers/fable/f87_tools): lane F86's set, run.py (named k-th-occurrence replacements inside
+one function, one measure line each with the edge order and the loop-head picks), qrun.py (the same over any base file and row
+script), edge.py and heads.py (the order of an edge's reloads; which register holds each compare operand), s1.py to s15.py, qs*.py,
+ts*.py and ms1.py (the variant sets).
+
+- Look a bank up by its function. ra2-decomp's bank branch has 21 addresses; the twin map names 16 of them, because its candidates
+  leave out twins found only by name and rows whose unit already checks exact. Draw_Tiles(Cell) was one of the five: its bank (98.0 on
+  the twin, new in the refresh of 26 November) compiled here unchanged to 11 bytes, where the draft built on the bank of 23 November
+  stood at 529. Re-read a bank whenever its branch moves; a label that cites an older commit is a lead by itself.
+- A bank's first line scores it in its own tree. "39.6% natural" (Draw_Ellipse) was the image's size and frame here against a draft
+  20 bytes short with a frame 12 bytes larger; "76.7% raw" (Split_Region) was 3,161 by position for the draft's 1,285 and yet 86
+  instruction lines for 183 with 59 of 59 calls for 56. Port first, then read size, frame, calls and lines, and only then position.
+- A bank that names companion bodies (Split_Region: Get_Region, Increase_Height, Grow_Water_Region) is not ported until they are; its
+  inline decisions rest on them.
+- The reloads a join needs on the path that skipped a block come out in one cyclic order, and only the starting point moves. In
+  Draw_Depth_Antialiased_Line's first loop the three are z, the alpha pointer and the depth pointer: the image starts at z, the
+  draft at the depth pointer, and a third state starts at the alpha pointer. Every one of about 300 variants that kept the frame
+  slots gave one of the three rotations and never another permutation, so a difference of this kind is not a statement order and no spelling of the three
+  variables reaches it: their declaration order (18 forms), the steps folded into the wraps, the tail's statement orders (28), the
+  compare's operand order and the loop top's read order all leave it.
+- What moves the start: one constant new to the function (a table bound written 257, or the row step's threshold in the same loop)
+  moves it one place; two or more new constants at once put it back; a float narrowing in any loop (subsets of up to four) does
+  not move it; the doubled count as a named local moves it one place from the image's start whatever its scope (17 placements, 8
+  spellings: one code) as long as it lies outside the `if (dx > 0)` block, and inside the `if (adda > 0)` block it is the
+  inline form again. Taking the doubled alpha delta out as a variable (all four uses written 2 * abs_adelta, as the sibling
+  routine writes its zdelta) gives the image's start and moves the frame. The other loop heads' operand picks move with the same
+  levers but not in step, so the state is not a count modulo anything; it reads like a candidate list whose order depends on what
+  else is in it. Record such a tie as the rotation and the levers that move it, and do not spend statement orders on it.
+- A copy written as the save and its step in two statements is not the copy with a stepped cursor: `memcpy(dest, ...); dest++;`
+  moved the frame of Extract_Compressed_Events by four bytes against `memcpy(dest++, ...)`, and so did `*dest++ = value`. When a
+  bank steps a cursor inside a call's argument, keep it there.
+- A named difference with three uses and with four are two allocations (Draw_Tiles: `int diff = height - level;`). The image tests
+  the difference where the text must test the operands to stay at three uses; the fourth use, written as the variable or as the
+  expression again, returns the earlier allocation with a larger frame. The compiler counts the value, not the name.
