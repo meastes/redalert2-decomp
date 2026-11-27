@@ -6900,3 +6900,7 @@ quoting), and the variant lists.
 - Count the other project's attempts before calling a row untried: XSurface::Draw_Ellipse has one line in this tree's logs and eleven
   sessions (1,432 compile checks) in ra2-decomp's data/attempts.csv for the identical twin; the attempt table (private/dossiers/fable/
   f93_attempt_counts.md) carries both counts.
+- netshare Scenario_DlgProc, the same rule read as shares: three copies of one list helper come out differently in the image (constructor
+  expanded and Clear called at the first and third, constructor called and Clear expanded at the middle one), which says Clear is charged
+  and gives the order of the three shares. A helper body written in the start case in place of its call (Select_Scenario_Index or
+  Enable_Random_Scenario) gives every call but the middle pair with no empty site; a nested helper around the middle copy overshoots.
