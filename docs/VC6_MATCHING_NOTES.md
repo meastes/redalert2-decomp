@@ -7338,6 +7338,9 @@ and lib99.py (lane F98's whole-tree check), hv.sh (a header variant against the 
   other units (sidebar SelectClass::Action 0x6809F0, startup WinMain 0x68E280, wonline 0x744090); one point and two ints (one fewer) turn none of
   the 444 units; an unnamed struct for the second pair turns three others. So the natural form is refused by its flips and the form that lands is a
   choice by count: held, with both patches. Run the whole-tree check on a header hypothesis before reading it as found.
+- The hypothesis is not the only one that fits. An empty inline constructor on the nested flag struct (its two arrays stand ahead of the lists: a
+  charged spend, lane F41's other reading) makes the same text exact as well, with no reference either. The image fixes the budget, not the member:
+  a second, independent trace of the member's type is needed before either form is evidence.
 - A hypothesis about a member is tested on its other users, and a null result is recorded as that: LoadProgressManager::Draw reads the positions as
   two member-wise sums, and no point arithmetic on them (eight spellings) comes nearer than the sums on .X and .Y, which give the draft's bytes.
 - The same lens on a function's locals (foot Search_For_Tiberium_Weighted: a Cell declared after the loops as both the site and the symbol lane F75
