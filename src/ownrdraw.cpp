@@ -3721,9 +3721,9 @@ void __fastcall Assign_Button_Kinds(HWND window)
 
 namespace OwnerDraw {
 
-
 #ifdef RA2_NON_MATCHING // not exact: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20
-struct ControlAnimationState {
+struct ControlAnimationState
+{
 		void const * AnimationShape;
 		bool IsShapeAllocated;
 		int Typed;
@@ -3755,17 +3755,17 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
 		animation->TypeExtra = OwnerDraw_Control_Flags((unsigned int)parent, window);
 		record->TypingSound = Control_Typing_Sound((unsigned int)parent, window);
 	} else {
-	bool animated = false;
-	if (Is_Image_Control((unsigned int)parent, window)) {
-		record->PictureMode = 2;
+		bool animated = false;
+		if (Is_Image_Control((unsigned int)parent, window)) {
+			record->PictureMode = 2;
 			if (record->Image == NULL) {
-			record->Image = (Surface *)Control_Image((unsigned int)parent, window);
-		}
+				record->Image = (Surface *)Control_Image((unsigned int)parent, window);
+			}
 		} else {
-		if (Is_Image_Mode3_Control((unsigned int)parent, window)) {
-			record->PictureMode = 3;
-		} else if (Is_Animated_Control((unsigned int)parent, window)) {
-			animated = true;
+			if (Is_Image_Mode3_Control((unsigned int)parent, window)) {
+				record->PictureMode = 3;
+			} else if (Is_Animated_Control((unsigned int)parent, window)) {
+				animated = true;
 				record->PictureMode = 4;
 				if (animation->AnimationShape == NULL) {
 					bool allocated = false;
@@ -3773,18 +3773,18 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
 					animation->AnimationShape = Control_Animation_Shape((unsigned int)parent, window, allocated);
 					record->Drawer = (int)art;
 					animation->IsShapeAllocated = allocated;
-		}
+				}
 			} else {
-			goto done;
+				goto done;
 			}
 		}
 		animation->Frame = 0;
 		animation->StartTime = GetTickCount();
 		animation->Delay = Control_Animation_Loops((unsigned int)parent, window);
-done:
+	done:
 		if (animation->Delay > 0) {
 			SetTimer(window, 0, animation->Delay, NULL);
-		if (animated) {
+			if (animated) {
 				animation->IsPlaying = true;
 			}
 		} else if (animated && animation->AnimationShape != NULL) {
