@@ -6444,6 +6444,53 @@ Control_Proc measures).
   site or at the first two), the twin's recorded levers (flat rectangle sums, int offsets, a Rect corner, the declaration apart from the
   assignment) and the archive's member-wise tail do not turn it.
 
+## A parked draft is measured without its own stand-in specializations; a probe's side effects are read before its count; three states, not two (found in the rebuild (lane F85, high))
+
+Found in the rebuild (lane F85, high); nothing landed as bytes. ownrdraw Control_Proc 0x5EE460 now has the image's call list and frame
+when measured as it will open; Combo_Proc 0x5F4BA0 measured only. Lane tools in build/r/f85 (removed at hand-back; copies in
+private/dossiers/fable/f85_tools): pm.py (one probe statement at the top of every case group, one line each), tq.sh (Control_Proc: position,
+size, statics-blind lines, call count, removal calls, frame), dg.sh (a diagnostic compile with one exact edit inside dict.h's remove, the
+header restored afterwards), w*.py and x*.py (the variant sets, for vv.py).
+
+- Before reading "the image expands this site and we call it" as a budget, search the unit for `template<>` (lane FH1's rule, missed for
+  two lanes here). Control_Proc's "one inline decision" was the unit's explicit specialization of `Dictionary<MessageKey, bool>::remove` at
+  the end of the file. It gives row 0x602040 a body while Control_Proc, the only natural emitter, is parked; a specialization defined after
+  its first use is always called, so no wrapper spelling, budget lever or twin form could expand the last site. With the specialization
+  taken out of the measured text the template's own member decides: the first two removals are calls and the last expands, with keyHash
+  and both operator== called, 159 of 159 calls, frame 0x36c, 7,232 B of 7,252, and the template still emits 0x602040 exact. The draft
+  measures tailmap prints keep the stand-in, so a draft like this reads worse than it is; say in the guard label which stand-ins must
+  leave when the draft opens, and measure with them out.
+- A wrapper one level down is what gives "called early, expanded late" (lane F27's N): the unit's Remove_Entry and dict.h's own
+  one-argument `remove(key)` decide alike. A direct two-argument call at the last site is decided at the root and then also expands the
+  nested operator== (157 calls for 159).
+- With the removal expanded, the head of Control_Proc exchanges registers from the contains() test on (zero in ebx, the message in edi
+  and the constant 1 in ebp for the whole function, the record in esi; the image has the record in ebx, loads the message per test in the
+  else-if chain and starts the constant 1 at Get_Record), while the tail from the removal on is the image's. A diagnostic edit names the
+  cause without solving it: with remove()'s `if (entries==0) return(FALSE);` deleted the head is the image's (42 lines, all inside the
+  expansion). Moving the test below the percent lines, writing it `entries<1` (no zero use) or returning TRUE from it changes nothing, so
+  it is the early exit ahead of the keyHash call, not the compare, the constant or the returned value. One to three extra reads of the
+  record and a plain call after the removal do not turn it in this tree (ra2-decomp's twin 0x610CA0 turned on such a call; its tree's
+  other levers were not needed here for the inline decisions).
+- The next lead for Control_Proc is the frame, not the registers (lane F84's rule, slots first). Even in the diagnostic state with the
+  image's registers the low slots are permuted: the image has result at 0x10, call_proc at 0x14 sharing its slot with the set-top arm's
+  loop index (call_proc is dead in that arm: its closing `call_proc = FALSE` is threaded to the removal and dropped), `found` at 0x18,
+  specific_proc at 0x20 sharing with `target`, the bools at 0x1E and 0x1F; the draft has the index with two later counters in one slot
+  at 0x10, result at 0x14, specific_proc and `target` at 0x1C, call_proc sharing with `found` at 0x20, the bools at 0x1A and 0x1B. A
+  local the draft orders differently from the image is the likeliest thing that also sets the head's exchange.
+- Read what a probe does besides counting. In Combo_Proc one more reference to the record (a read or a store, at any of eight case tops)
+  moves the draft to a third state, 6,944 B, where a store also takes 8 bytes off the frame and the paint case loses its zero register.
+  Lane F84 met that state through the copy of lparam to +0x1D8 and put it down to lparam's address; it is the record's count. So the draft
+  sits in a window one reference wide: this text, the exchanged state under the held line height, the third state one reference up.
+- Under the hold a single record reference returns the image's state only at the tops of cases 0x4DD, 0x4F1 and 0x4E8 (a store also at
+  0x4BD) and not at the other twenty case tops; two references give the third state; a global store in place of the record reference
+  never returns it. A count that depends on where the reference stands is not a plain use count: map every case top with one probe
+  (pm.py, two minutes) before describing a tie as "one reference short".
+- Not moved under the hold (Combo_Proc): the three line-height reads through one accessor, on the font or on the record; the `item` and
+  `index` aliases written out (copies are propagated before counting); the two bool stores as if/else (other code) or as a conditional; a
+  cursor variable for the blend loop (16 to 33 bytes over); the colour fill through a helper on the pointer or on the record; seven
+  declaration orders of result, wide, pass_on, proc and the record. The lookup written first, which turns ra2-decomp's twin, does not
+  turn this tree's draft (300 lines).
+
 ## A twin's bank branch is read as well as its main branch; a dropped float narrowing is a count unit of its own; a reference census finds the statement a draft lacks (found in the rebuild (lane F86, high))
 
 Found in the rebuild (lane F86, high); no row landed. dsurface Draw_Depth_Antialiased_Line 0x4AC650 went from 5,794 to 1,389 bytes by
