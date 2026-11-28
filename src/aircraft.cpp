@@ -541,9 +541,9 @@ void AircraftClass::Draw_It(Point2D const & xpoint, Rect const & cliprect) const
 
 		int brightness;
 		if (IonStormClass::Is_Ion_Storm_Active()) {
-			brightness = Scen->IonLevelLight;
+			brightness = Scen->IonLighting.LevelLight;
 		} else {
-			brightness = Scen->LevelLight;
+			brightness = Scen->NormalLighting.LevelLight;
 		}
 
 		brightness = (HeightAGL / (2 * LEVEL_LEPTON_H)) * brightness; // RA2: height term first
