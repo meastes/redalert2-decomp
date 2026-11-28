@@ -160067,6 +160067,15 @@
     "main_source": "src/recovered/ownrdraw.cpp"
    },
    {
+    "entry": "005f4ba0",
+    "body": 6895,
+    "padding": 1,
+    "symbol": "?Combo_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005f9fb0",
     "body": 4152,
     "padding": 8,
@@ -160911,7 +160920,9 @@
    "_?string1@?1??Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PADA": "00a736d4",
    "_?string2@?1??Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PAGA": "00a76160",
    "_?last_look@?FF@??Owner_Button_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4DA": "007e8d4c",
-   "??_C@_0P@CLLA@Looping?5movie?6?$AA@": "007eaeb0"
+   "??_C@_0P@CLLA@Looping?5movie?6?$AA@": "007eaeb0",
+   "_?_buffer@?1??Combo_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4PAGA": "00a7343c",
+   "??_C@_07EOKN@listbox?$AA@": "007eaefc"
   },
   "partial_ok": true,
   "count_watch": {
