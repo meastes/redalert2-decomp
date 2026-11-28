@@ -7503,3 +7503,26 @@ eight counts), fs.py (file-scope declarations), tg.py (the toggle table).
   that reaches a known intermediate state is half of the answer, not a failed form.
 - Close and wrong, as a control: a root guard `if (celldist.Get_Total_Weight() >= 1)` folded into Sample's own test leaves 11 B, the place of
   `cumulative = 0` (the image zeroes it ahead of the weight test, so the first test is Sample's own and no root guard stands ahead of it).
+
+## A draft can sit in the image's register state by two errors that cancel; a counting store loop becomes rep stos with its own operand order; an inner test that repeats the outer assignment keeps both operands live (found in the rebuild (lane F130, high))
+
+Found in the rebuild (lane F130, high); one row landed (ownrdraw OwnerDraw::Combo_Proc 0x5F4BA0 on its image-derived
+bound, 6,895 B, parked at 53 B after seven lanes). Lane tools in private/dossiers/fable/f130_tools.
+- The draft had the image's frame and registers with two things wrong in one case (a memset for a loop, a read after a
+  call for a read held across it). Each correction alone moved the whole function to another allocation state, so each
+  had been read as a miss and answered with probes. When a function has several small residues and every single
+  correction costs hundreds of lines, apply the corrections together before measuring any of them.
+- `for (i = 0; i < N; ++i) a[i] = -1;` with a constant N compiles to `or eax, -1 / lea edi / mov ecx, N / rep stosd`;
+  `memset(a, 0xFF, sizeof(a))` loads the count ahead of `lea edi`. The operand order tells the two apart. A loop
+  counting down stays a loop.
+- A clamp `if (a + h > b) { h = b - a; }` builds the difference in the register of `b` (sub eax, ecx / mov esi, eax).
+  With the archive's inner test kept under it, `if (h < step) { h = b - a; }`, the inner assignment repeats the outer
+  one and no instruction is emitted, but `a` and `b` are live past the first assignment: they load into eax and ecx in
+  source order and the difference is built in the variable's register (mov esi, ecx / sub esi, eax). Self-assignments,
+  empty tests and dead stores written directly are removed before allocation and do not do this. When a snippet shows
+  that a residue needs two values read again with no code, read the ancestor's text for a second statement the later
+  version made redundant.
+- A lookup through a file-local helper (`proc = Find(window)`) and the same lookup written as the archive's two
+  statements differ in the reload order of two spilled values after a later loop, and in nothing else.
+- A value read ahead of a call inside the second operand of `||` and held across the call is an inline accessor on
+  the right of the compare. A named local reads it ahead of the first test; a named bool is materialised.
