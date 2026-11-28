@@ -7570,3 +7570,44 @@ variant over chosen units; all.sh, every unit's rows in seven streams, about fiv
 - Anchors by the rule: wonline has a one-move set under the kept typedef; mapgen's only candidates are placed by the archive's mapgen.cpp (not
   candidates) and startup has none, so the form waits on Generate_Urban_Buildings and WinMain. An explicit specialization of the implicit
   operator in the unit is refused by the compiler (C2084, already has a body).
+
+## An arm ended by `continue` changes who is carried round a loop though the final code is the same; a loop variable shared by name shares the slot; a draft's ties can read the unit's include list (found in the rebuild (lane F134, high))
+
+Found in the rebuild (lane F134, high): mapgen MapRegionClass::Split_Region 0x56EF20 exact (4,012 B, new row on its image-derived bound; parked at
+17 instruction lines after lanes F87, F88, F89 and F114). About 900 compiles, scripted (lane tools in build/r/f134, removed at hand-back; copies in
+private/dossiers/fable/f134_tools: w.py and par.sh, named toggles of the draft compiled five at a time with one signature line each; sig.py, the
+signature: strict and slot-blind line counts, which variable shares which frame slot, the loop top and the two tie sites; sm2.py, the draft's frame
+slots against the image's over the matched instructions; rs.py, random combinations of toggles; psw.py and inc.py, forward-struct probes ahead of any
+line or ahead of each include; gw.py, the count window of another row under a variant; full.py, a variant with every row of the unit compared).
+
+- The loop-top residue was the end of the loop, not its top. The image did not carry `i` and `this` over the edge that skips a discardable
+  region: it loads the region into eax, reloads `i` at the latch and at the top, and reloads `this` after the loop. Every spelling of the top
+  kept the draft's state (lanes F88, F114). Written with the large-region arm ended by `continue` and the merge arm as a plain `if` after it
+  (in place of `if (..) { .. } else { if (merge_target != NULL) { .. } }`), the top, the reload after the loop and three frame pairs are the image's
+  at once (17 lines to 4). `else { if (merge_target == NULL) continue; .. }`, both continues, and the skip as a nested test give the same bytes.
+  The final code of the two spellings differs nowhere else: each `continue` inside the scope of `heights` gets its own copy of the vector's
+  destructor, and the copies are merged after registers are given out (lane F133's finding, read here as the latch having more predecessors
+  that hold nothing in registers; the mechanism is a reading, the effect is measured). When a residue says two values are not carried round a
+  loop, look at how the long path reaches the latch before looking at the top.
+- Read the frame pairs first (lane F89's advice, with sm2.py). The image kept the spread loop's facing counter, the cells loop's facing counter
+  and the merge loop's counter in one slot: the spread loop counts on `j`, not on its own `FacingType dir` (one name, one slot; a second symbol
+  joined another slot and the frame order moved). It kept the two loops' regions in two slots: the cells loop's region is its own block local.
+  With these two and the `continue` the function stood at 6 B, every slot the image's.
+- The last 6 B were two ties (the operand registers of `cell_index + AStarFacingToOffset[j]`; the order of the `this` and counter reloads at the
+  cells loop's bottom), and neither is a statement. Each turned with things that add or remove one declaration of the function (which counter a
+  flat loop uses, a dead initialiser, a once-used local written out or reused) and with the place of one include of the unit; unreferenced
+  probe locals and forward structs turn neither. They were closed by search over natural spellings (random combinations, then the four loop
+  counters over i, j and k exhaustively, 108 forms), not by reading. Under the tree's include order the exact forms kept the bank's dead
+  `int i = 0;` and needed a third counter; with findmake.h at its alphabetical place the exact forms have no dead initialiser, and one of them
+  no third counter (flat loops on j, `node` reused for the drained queue, the height index written in the call).
+- A newly compiled function moves the unit's count rows. Generate_Urban_Buildings 0x587CF0 went 540 B off with any exact form of Split_Region.
+  It counts in two ways: forward structs directly ahead of its own line restore it at +19 to +22 and +49 to +52 only, while ahead of any include
+  up to mapgen.h it is exact from +4 to at least +40 (the place is inside mapgen.h or its closure; not bisected further). One local fewer in
+  Split_Region shifts the first window by one, so the function's own declarations count there; eight fewer gave +27 to +30 and not 0, so the
+  windows do not continue downward. The count-anchor rule has no set here (three candidates, all at places the archive shows, and no subset
+  restores the row). The unit's own include findmake.h (not in any reference's list for this unit) moved from the end of the list to its
+  alphabetical place puts the row in the wide window; the twin's extra includes index.h and preview.h change nothing (already in the closure).
+- The same include move turned Split_Region's two ties, which is how the plainer forms were found: after a change to the unit's include list,
+  re-run the form search on the candidate, not only the row check.
+- Initializer rows after the function are renamed by xcu (the function advances the compiler's `_$E` counter by one), and the image-derived
+  row is added to units.json by hand before the catalog run; `rebuild.py check` does not report a function that has no row.
