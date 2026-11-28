@@ -7543,3 +7543,30 @@ form's three parts as separate edits).
   twin's `production = .. == -1` in place of a named bool shifts it by one as a unit fewer.
 - The edge is close. Without the two named conditions Reposition_Sidebar is 4 B off as well, and with the draft unchanged two or three
   referenced probes in First_Used_Column turn it: a later landing in this unit is to be checked against Reposition_Sidebar and Action first.
+
+## A user copy assignment is a cheaper inline site than the implicit one; a header member moves every unit's count, so a header form is measured over the whole tree before any anchor search (found in the rebuild (lane F135, high))
+
+Found in the rebuild (lane F135, high): mapgen MapGeneratorClass::Read_RMG_INI 0x579960 (1,897 B) is exact with Renegade's
+`DynamicVectorClass<T> & operator =(DynamicVectorClass<T> const & rvalue)` in vector.h (CnC_Renegade Code/wwlib/vector.h, its text and place) and
+the three scalar reads assigned directly. Not landed: the member turns three count rows in other places. About 110 single compiles and three
+whole-tree runs, scripted (lane tools in build/r/f135, removed at hand-back; copies in private/dossiers/fable/f135_tools: hv2.sh, one header
+variant over chosen units; all.sh, every unit's rows in seven streams, about five minutes; the two patches).
+
+- Lane F121's residue (the temporary's VectorClass<int>::Clear expanded at lists 9 and 11 where the draft has 9 and 10) is not in the function's
+  text. Under the implicit operator the root-size line goes from (9,10) straight to "operator= called at lists 1 and 2". With a user operator of
+  the same body the assignment at list 2 stays expanded at a lower root size and the line passes through (9,11) there: zero scalar locals exact,
+  one (9,10), two or three (8,10). When a template member's inline pattern is off by one site and the root-size line has no such state, try the
+  compiler-made members of the classes involved (copy assignment, copy constructor, destructor) written out by the user; read the later
+  Westwood headers (Renegade's wwlib) for which ones the authors did write.
+- A second project's note can carry the lever: RobinDigitalPro/ra2-1001-decomp matched its 1.001 twin the same day with a per-unit switch for this
+  operator (docs/REMATCH.md, gp8). This tree has no per-unit views, so the form was measured tree-wide.
+- The member's weight is not its text: one line or five, at either place in the class, `inline`, the typedef in its body, either const order
+  give the same rows. Parameter names and using-declarations weigh nothing. Defining it after the class is another weight; dropping the class's
+  BASECLASS typedef is another; a `const &` or `void` return changes code.
+- Over 444 units the operator with the typedef kept loses mapgen Generate_Urban_Buildings 0x587CF0, wonline OnChannelJoin 0x75F530 and startup
+  WinMain 0x68E280 and nothing else; with the typedef dropped (Renegade's and Robin's state) it loses sidebar Init_IO 0x67BAD0, queue Print_CRCs
+  0x62A360, map Zone_Reset 0x54EBD0, OnChannelJoin and ownrdraw Slide_Dialog 0x5E5150 instead. Forward-struct probes after the class (0 to 7)
+  never keep mapgen, wonline and startup together.
+- Anchors by the rule: wonline has a one-move set under the kept typedef; mapgen's only candidates are placed by the archive's mapgen.cpp (not
+  candidates) and startup has none, so the form waits on Generate_Urban_Buildings and WinMain. An explicit specialization of the implicit
+  operator in the unit is refused by the compiler (C2084, already has a body).
