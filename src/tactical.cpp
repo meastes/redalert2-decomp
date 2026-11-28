@@ -2506,14 +2506,12 @@ void Tactical::Draw_Tile_Shadows(Rect const & area, Rect const & cliprect)
 /// </summary>
 /// <param name="cell">The cell whose tile needs refreshing.</param>
 /// <param name="cliprect">Not referenced; the tiles clip to the tactical rectangle.</param>
-#ifdef RA2_NON_MATCHING // not exact: 11 bytes differ against the image-derived bound 006a8560 (824 body bytes, 8 padding; ours 824 B, the frame 0x44, 10 of 10 calls and 255 = 255 instructions) (lane F87, 2026-11-26: ra2-decomp's refreshed bank for the Yuri's Revenge twin 0x6D7F20 taken whole (branch banked-forms 41d009df, banks/0x006D7F20.cpp; flag reference-borne if it lands): the coordinate declared and then assigned from Coord_Whole(Tile_Center(cell)), the tests written draw == false, the outer columns tested height < level, the record tests apart with draw set after them. Left, as the bank records for the twin: the outer-column test is cmp edx, eax here where the image tests the difference (test ecx, ecx at 0x6A86D6), and the result pointer of Rectangular_To_Isometric at the second projection is in ecx for edx (0x6A87EA), which lets cdq go ahead of the load of Y. Written diff < 0 the difference has four uses and the block returns to the earlier allocation (frame 0x48, 542); with the middle column then on height + 1 <= level it is 12, on the written-out difference in either middle test 38 or 542, with no named difference 541; the second projection through Project_Tile_Left, a member-wise pixel, the screen point reused or Tile_Center gives 800 and up. Was 529: lane F76, 2026-11-26: the elevation test on the image's height difference, which the draft had one level off in both arms (RobinDigitalPro/ra2-1001-decomp 7e84ed4 reads 1.001 the same way); left there: the image reads Elevation from the cell three times and keeps height in edx and draw in al, ours holds Elevation in al, draw in cl and reads Height again for the level test; not moved by the declaration order of draw, overlap and height, overlap set from draw, or the difference written out at each use (526 B). Robin's whole text is 385 B by position at the image's size with more instructions off (its elevation local is not the image's) (was 535, 923; the two projected pixel positions and the shared last-subtile bound as ra2-decomp's banked form banks/0x006D7F20_tact.cpp (11df85d) has them, RA2's elevation test kept; 10 of 10 calls in order, frame 0x48 against 0x44); main: best 63.04, tried 7 times (inline, frame, register)
 void Tactical::Draw_Tiles(Cell const & cell, Rect const & cliprect)
 {
 	CellClass * basecell = &Map[cell];
 
-	Coord coord;
-	coord = Coord_Whole(Tile_Center(cell));
 	Point2D screen;
+	Coord coord = Coord_Whole(Tile_Center(cell));
 	Coord_To_Pixel(coord, screen);
 	if (basecell->Height < 2) {
 		Point2D pixel;
@@ -2524,83 +2522,89 @@ void Tactical::Draw_Tiles(Cell const & cell, Rect const & cliprect)
 
 	int x = cell.X;
 	int y = cell.Y;
-	for (int level = 0; level < 24; level += 2) {
+
+	/*
+	 * Scan three cells across each diagonal of the redraw area.
+	 */
+	for (int row = 0; row < 12; ++row) {
+		int level = row * 2;
 		for (int col = 0; col < 3; col++) {
 			int cx = x + ((col + 1) >> 1);
 			int cy = y - (col >> 1) + 1;
 			if (Map.In_Radar(Cell(cx, cy))) {
 				CellClass * cellptr = &Map[Cell(cx, cy)];
 				bool draw = false;
-				int height = cellptr->Height;
-
+				int height;
 				if (col != 1) {
+					height = cellptr->Height;
 					if (height == level + 1) {
 						draw = true;
 					}
-				} else if (height > level && height < level + 4) {
-					draw = true;
+				} else {
+					height = cellptr->Height;
+					if (height > level && height < level + 4) {
+						draw = true;
+					}
 				}
 
 				if (cellptr->Elevation > 0 && draw == false) {
-					int diff = height - level; // RA2: the image tests height - level in the outer columns and height - level + 1 in the middle one (0x6A86D4 to 0x6A8703)
+					int diff = height - level;
 					if (col != 1) {
-						if (height < level && cellptr->Elevation + diff >= 0) {
+						if (diff < 0 && cellptr->Elevation + diff >= 0) {
 							draw = true;
 						}
-					} else if (diff + 1 <= 0 && cellptr->Elevation + diff + 1 > 0) {
-						draw = true;
+					} else if (diff + 1 <= 0) {
+						if (cellptr->Elevation + diff + 1 > 0) {
+							draw = true;
+						}
 					}
 				}
 
-				if (height == level) {
-					if (draw == false) {
-
-						/*
-						 * Same height and not already flagged for redraw: the tile only needs
-						 * redrawing if its iso tile carries extra (overhanging) image data.
-						 */
-						int subtile = cellptr->SubTile;
-						int ittype = cellptr->ITType;
-						if (ittype == ISOTILE_NONE || ittype == ISOTILE_NONE_LEGACY) {
-							continue;
-						}
-						IsometricTileTypeClass * type = IsometricTileTypes[ittype];
-						if (type == NULL) {
-							continue;
-						}
-						IsoTileSet const * set = (IsoTileSet const *)type->Get_Image_Data();
-						if (set == NULL) {
-							continue;
-						}
-						int last = set->Tile_Count() - 1;
-						if (subtile >= last) {
-							subtile = last;
-						}
-						IsoTileRecord const * record = set->Fetch_Record_Pointer_Unsafe(subtile);
-						if (record == NULL) {
-							continue;
-						}
-						if (!record->IsHasExtraData) {
-							continue;
-						}
-						draw = true;
+				/*
+				 * A level tile can still overlap the redraw area through its extra graphics.
+				 */
+				if (height == level && !draw) {
+					int subtile = cellptr->SubTile;
+					int ittype = cellptr->ITType;
+					if (ittype == ISOTILE_NONE || ittype == ISOTILE_NONE_LEGACY) {
+						continue;
 					}
-				} else if (draw == false) {
+					IsometricTileTypeClass * type = IsometricTileTypes[ittype];
+					if (type == NULL) {
+						continue;
+					}
+					IsoTileSet const * set = (IsoTileSet const *)type->Get_Image_Data();
+					if (set == NULL) {
+						continue;
+					}
+					if (subtile >= set->Tile_Count() - 1) {
+						subtile = set->Tile_Count() - 1;
+					}
+					IsoTileRecord const * record = set->Fetch_Record_Pointer_Unsafe(subtile);
+					if (record == NULL) {
+						continue;
+					}
+					if (!record->IsHasExtraData) {
+						continue;
+					}
+					draw = true;
+				}
+				if (!draw) {
 					continue;
 				}
 
 				Cell above(cx, cy);
 				coord = Coord_Whole(Coord(above));
-				Point2D pixel;
-				Coord_To_Pixel(coord, pixel);
-				Map[above].Draw_It(pixel - Point2D(ISO_TILE_PIXEL_W / 2, 0), TacticalRect, 0);
+				Point2D screen;
+				Coord_To_Pixel(coord, screen);
+				Point2D pixel = screen - Point2D(ISO_TILE_PIXEL_W / 2, 0);
+				Map[above].Draw_It(pixel, TacticalRect, 0);
 			}
 		}
 		x++;
 		y++;
 	}
 }
-#endif
 
 
 /// <summary>
