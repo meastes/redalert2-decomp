@@ -7526,3 +7526,20 @@ bound, 6,895 B, parked at 53 B after seven lanes). Lane tools in private/dossier
   statements differ in the reload order of two spilled values after a later loop, and in nothing else.
 - A value read ahead of a call inside the second operand of `||` and held across the call is an inline accessor on
   the right of the compare. A named local reads it ahead of the first test; a named bool is materialised.
+
+## A held count form is re-measured whenever the unit's header state moves; a set that needed three drafts can come apart on its own (found in the rebuild (lane F131, high))
+
+Found in the rebuild (lane F131, high): sidebar SidebarClass::StripClass::Draw_It 0x67F800 exact (2,760 B) in lane F100's held form, first
+compile, on main d76739d16c. About 45 compiles, scripted (lane tools in build/r/f131, removed at hand-back; copies in
+private/dossiers/fable/f131_tools: v.py, one compile of a unit text with referenced probes in any function and every row compared; cand.py, the
+form's three parts as separate edits).
+
+- Lanes F100, F101 and F117 held the form because it turned Reposition_Sidebar 0x6819A0 (6 B) unless Activate's and Recalc's drafts were
+  compiled as well. The tree has moved since (67e877ac10 to d76739d16c; which landing moved the unit's count was not traced): with the
+  form, every sidebar row is exact with Reposition_Sidebar's text unchanged, and SelectClass::Action 0x6809F0 stays exact. A row held for a
+  count-coupled neighbour is a reading of one tree state: re-measure the held patch first, before any new form, each time the unit's headers
+  or the functions ahead of the neighbour have changed.
+- The function's own window did not move: two more units over the twin's four styles (0 or 1 more: 36 B; 3 or 4 more: 33 B), and the
+  twin's `production = .. == -1` in place of a named bool shifts it by one as a unit fewer.
+- The edge is close. Without the two named conditions Reposition_Sidebar is 4 B off as well, and with the draft unchanged two or three
+  referenced probes in First_Used_Column turn it: a later landing in this unit is to be checked against Reposition_Sidebar and Action first.
