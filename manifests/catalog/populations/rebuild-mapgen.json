@@ -86,17 +86,28 @@
     "?Create_Region_From_Cell@MapRegionClass@@SIPAV1@PAVCellClass@@@Z": 5693696,
     "?Build_Border_Cell_List@MapRegionClass@@QAEPAV?$DynamicVectorClass@VCell@@@@XZ": 5696784,
     "?Adjacent_Cell@CellClass@@QBEABV1@W4FacingType@@@Z": 4680384,
+    "?Heapify@?$PriorityQueueClass@UCellNode@@@@QAEXH@Z": 5828752,
+    "__real@8@3fe1c90fdaa2ea789800": 8019424,
+    "?AStarFacingToOffset@@3PAHA": 8702008,
+    "?Get_Angle_Score@MapRegionClass@@QAENABVCell@@0N@Z": 5693424,
+    "??RNormalDistribution@@QAENXZ": 5740592,
+    "__real@8@3ffdc90fdaa22168c000": 8019416,
+    "??0?$VectorClass@PAVMapRegionClass@@@@QAE@HPBQAVMapRegionClass@@@Z": 5828448,
+    "?Build_Border_Cell_List2@MapRegionClass@@QAEPAV?$DynamicVectorClass@VCell@@@@XZ": 5701328,
+    "??0?$VectorClass@H@@QAE@HPBH@Z": 4640800,
+    "??_7?$DynamicVectorClass@H@@6B@": 7985812,
+    "?Get_Region@CellData@MapRegionClass@@SIHABVCell@@@Z": 5695904,
+    "??_7?$VectorClass@H@@6B@": 7985620,
+    "?Clear@?$VectorClass@H@@UAEXXZ": 4641120,
+    "??1MapRegionClass@@QAE@XZ": 5691760,
     "__real@8@3ff7a3d70a3d70a3d800": 7983472,
     "__real@8@3ffaccccccccccccd000": 7999736,
     "?Split_Region@MapRegionClass@@QAE_NXZ": 5697312,
     "?Reassign_Border_Cells@MapRegionClass@@QAEXHI@Z": 5696192,
     "?Set_Cursor_Shape@DisplayClass@@QAEXPBVCell@@@Z": 4820752,
     "?Expand_High_Ground@MapClass@@QAE_NPAVCellClass@@H@Z": 5616144,
-    "??1MapRegionClass@@QAE@XZ": 5691760,
     "?Build_Neighbor_Regions@MapRegionClass@@QAEXXZ": 5704128,
     "?Make_Region_Connections@MapRegionClass@@QAEXXZ": 5709520,
-    "??0?$VectorClass@H@@QAE@HPBH@Z": 4640800,
-    "??_7?$DynamicVectorClass@H@@6B@": 7985812,
     "??0Cell@@QAE@HH@Z": 4369712,
     "??8?$TPoint2D@F@@QBE_NABV0@@Z": 5238560,
     "?Can_Place_Paved_Road@MapGeneratorClass@@SI_NABV?$TRect@H@@_N1@Z": 5802544,
@@ -160,7 +171,6 @@
     "__real@8@4007c800000000000000": 8019464,
     "?Zone_Reset@MapClass@@QAEHXZ": 5565392,
     "?Destroy_Cell_Regions@MapRegionClass@@SIXXZ": 5695376,
-    "??0?$VectorClass@PAVMapRegionClass@@@@QAE@HPBQAVMapRegionClass@@@Z": 5828448,
     "?Clear@?$VectorClass@PAVMapRegionClass@@@@UAEXXZ": 5824512,
     "?Increase_Table_Size@?$IndexClass@HPAVMapRegionClass@@@@AAE_NH@Z": 5828944,
     "?search_compfunc@?$IndexClass@HPAVMapRegionClass@@@@CAHPBX0@Z": 5829088,
@@ -188,8 +198,6 @@
     "??1MapPreviewClass@@QAE@XZ": 6411328,
     "??_7?$VectorClass@PBVBuildingTypeClass@@@@6B@": 8007432,
     "?Clear@?$VectorClass@PBVBuildingTypeClass@@@@UAEXXZ": 5206272,
-    "??_7?$VectorClass@H@@6B@": 7985620,
-    "?Clear@?$VectorClass@H@@UAEXXZ": 4641120,
     "??1LoadOptionsClass@@UAE@XZ": 5484848,
     "?Read_RMG_INI@MapGeneratorClass@@QAEXXZ": 5740896,
     "?Map_Seed_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": 5733328,
@@ -340,7 +348,6 @@
     "??_C@_0BC@OIOJ@GUI?3DeleteMapMenu?$AA@": 8263444,
     "??_C@_0N@GDIP@GUI?3MapSaved?$AA@": 8263464,
     "__real@8@00000000000000000000": 7976464,
-    "??RNormalDistribution@@QAENXZ": 5740592,
     "?Initialize@ProgressScreenClass@@QAEXNDPAUHWND__@@@Z": 6417792,
     "??_C@_0N@NHFL@PROGBAR2?4SHP?$AA@": 8264140,
     "?Set_Graphic_Data@ProgressScreenClass@@QAEXPBD0PAVConvertClass@@@Z": 6418240,
@@ -498,7 +505,6 @@
     "??_7?$DynamicVectorClass@PAVCellClass@@@@6B@": 8019708,
     "??_7?$VectorClass@PAVCellClass@@@@6B@": 8018360,
     "_?zero@?7??Direction_Weighted_Cell_Distance@MapGeneratorClass@@QAENABVCell@@0ABV?$TRect@H@@0MM@Z@4MB": 7972664,
-    "?Heapify@?$PriorityQueueClass@UCellNode@@@@QAEXH@Z": 5828752,
     "?Direction_Weighted_Cell_Distance@MapGeneratorClass@@QAENABVCell@@0ABV?$TRect@H@@0MM@Z": 5755168,
     "__real@8@4001a000000000000000": 8019264,
     "?ShorePieces@IsometricTileTypeClass@@2W4IsometricTileType@@A": 10931060,
@@ -663,13 +669,12 @@
     "??_C@_06LKOB@GALITE?$AA@": 8264544,
     "??_C@_07GALJ@Special?$AA@": 8183152,
     "_?_light_counts@?9??Generate_Lights@MapGeneratorClass@@QAEXXZ@4QBHB": 8019324,
-    "__real@8@3fe1c90fdaa2ea789800": 8019424,
     "__real@8@c00ca2f83d7b47677800": 7976488,
     "__real@8@bff1c9116cc4faf2b800": 7976480,
     "__real@8@400a8000000000000000": 8020080,
     "?In_Radar@MapClass@@QBE_NABVCell@@@Z": 5548720,
-    "_$E286": 5813280,
-    "_$E287": 5822832,
+    "_$E287": 5813280,
+    "_$E288": 5822832,
     "??0DirtRoadLink@@QAE@XZ": 5812512,
     "??_H@YGXPAXIHP6EX0@Z@Z": 4239056,
     "??0DirtRoadTile@@QAE@ABUDirtRoadLink@@0@Z": 5812816,
@@ -833,15 +838,13 @@
     "?Pick_Random_Clear_Interior_Cell@MapRegionClass@@QAE?AVCell@@XZ": 5692832,
     "?Pick_Random_Clear_Cell_In_Zone@MapRegionClass@@SI?AVCell@@HH@Z": 5693088,
     "?Reset_Spreads@CellData@MapRegionClass@@SIX_N@Z": 5693376,
-    "?Get_Angle_Score@MapRegionClass@@QAENABVCell@@0N@Z": 5693424,
-    "?Get_Region@CellData@MapRegionClass@@SIHABVCell@@@Z": 5695904,
     "?Set_Spread@CellData@MapRegionClass@@SIXABVCell@@H@Z": 5695952,
     "?Get_Spread@CellData@MapRegionClass@@SIHABVCell@@@Z": 5696000,
     "?Clear_Cells@MapRegionClass@@QAEXHH@Z": 5696032,
     "?Increase_Height@MapRegionClass@@QAEXD@Z": 5697184,
-    "?Build_Border_Cell_List2@MapRegionClass@@QAEPAV?$DynamicVectorClass@VCell@@@@XZ": 5701328,
-    "?Mark_Interior_Cells@MapRegionClass@@QAEXXZ": 5703584,
+    "??_G?$VectorClass@H@@UAEPAXI@Z": 4643440,
     "??_G?$DynamicVectorClass@H@@UAEPAXI@Z": 4640592,
+    "?Mark_Interior_Cells@MapRegionClass@@QAEXXZ": 5703584,
     "?Build_Corner_Ramp_SE@MapRegionClass@@QAE_NABVCell@@0H@Z": 5719024,
     "?Flatten_Area@MapRegionClass@@QAEXABV?$TRect@H@@H@Z": 5724816,
     "?Flatten_Area@MapRegionClass@@QAEXABV?$TRect@H@@@Z": 5725168,
@@ -853,12 +856,22 @@
     "??_G?$TypeList@PBVBuildingTypeClass@@@@UAEPAXI@Z": 5824192,
     "??_G?$TypeList@H@@UAEPAXI@Z": 4640208,
     "??_G?$VectorClass@PBVBuildingTypeClass@@@@UAEPAXI@Z": 5211280,
-    "??_G?$VectorClass@H@@UAEPAXI@Z": 4643440,
     "?Do_Random_Map_Dialog@@YIHP6I_NXZ@Z": 5731472,
     "??_G?$VectorClass@PAU_WIN32_FIND_DATAA@@@@UAEPAXI@Z": 5827744,
     "??_G?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAEPAXI@Z": 5827824,
     "?Do_Random_Map@@YIXPAUHWND__@@P6I_NXZ@Z": 5732480,
-    "??_R0?AVrc_ptr_base@@@8": 8248008,
+    "?Error@CCFileClass@@UAEXHHPBD@Z": 4624384,
+    "?Set_Date_Time@CCFileClass@@UAE_NI@Z": 4625408,
+    "?Get_Date_Time@CCFileClass@@UAEIXZ": 4625232,
+    "?Close@CCFileClass@@UAEXXZ": 4624880,
+    "?Write@CCFileClass@@UAEHPBXH@Z": 4624432,
+    "?Size@CCFileClass@@UAEHXZ": 4624720,
+    "?Seek@CCFileClass@@UAEHHH@Z": 4624624,
+    "?Read@CCFileClass@@UAEHPAXH@Z": 4624480,
+    "?Open@CCFileClass@@UAEHH@Z": 4624928,
+    "?Is_Open@CCFileClass@@UBE_NXZ": 4624864,
+    "??_GCCFileClass@@UAEPAXI@Z": 4200864,
+    "??_R0?AVCCFileClass@@@8": 8177840,
     "?Error@RawFileClass@@UAEXHHPBD@Z": 6523696,
     "?Set_Date_Time@RawFileClass@@UAE_NI@Z": 6525680,
     "?Get_Date_Time@RawFileClass@@UAEIXZ": 6525600,
@@ -871,26 +884,15 @@
     "?Open@CDFileClass@@UAEHH@Z": 4652560,
     "?Is_Open@BufferIOFileClass@@UBE_NXZ": 4388608,
     "?Is_Available@BufferIOFileClass@@UAE_NH@Z": 4388576,
-    "??_GCDFileClass@@UAEPAXI@Z": 4200784,
-    "?Error@CCFileClass@@UAEXHHPBD@Z": 4624384,
-    "?Set_Date_Time@CCFileClass@@UAE_NI@Z": 4625408,
-    "?Get_Date_Time@CCFileClass@@UAEIXZ": 4625232,
-    "?Close@CCFileClass@@UAEXXZ": 4624880,
-    "?Write@CCFileClass@@UAEHPBXH@Z": 4624432,
-    "?Size@CCFileClass@@UAEHXZ": 4624720,
-    "?Seek@CCFileClass@@UAEHHH@Z": 4624624,
-    "?Read@CCFileClass@@UAEHPAXH@Z": 4624480,
-    "?Open@CCFileClass@@UAEHH@Z": 4624928,
-    "?Is_Open@CCFileClass@@UBE_NXZ": 4624864,
     "?Delete@RawFileClass@@UAEHXZ": 6525504,
     "?Create@RawFileClass@@UAEHXZ": 6525440,
     "?Set_Name@CDFileClass@@UAEPBDPBD@Z": 4653392,
-    "??_GCCFileClass@@UAEPAXI@Z": 4200864,
+    "??_GCDFileClass@@UAEPAXI@Z": 4200784,
     "??_R0?AVFileClass@@@8": 8177872,
     "??_R0?AVRawFileClass@@@8": 8177896,
     "??_R0?AVBufferIOFileClass@@@8": 8177928,
     "??_R0?AVCDFileClass@@@8": 8177960,
-    "??_R0?AVCCFileClass@@@8": 8177840,
+    "??_R0?AVrc_ptr_base@@@8": 8248008,
     "?File_Name@RawFileClass@@UBEPBDXZ": 4200768,
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
     "?Randomize@MapSeedClass@@QAEXXZ": 5737232,
@@ -920,8 +922,8 @@
     "??_GCCINIClass@@UAEPAXI@Z": 4252384,
     "??_R0?AVCCINIClass@@@8": 8183584,
     "?Update_Progress@MapGeneratorClass@@QAEXH@Z": 5750352,
-    "??_G?$VectorClass@V?$TRect@H@@@@UAEPAXI@Z": 5827904,
     "??_G?$DynamicVectorClass@V?$TRect@H@@@@UAEPAXI@Z": 5827984,
+    "??_G?$VectorClass@V?$TRect@H@@@@UAEPAXI@Z": 5827904,
     "?Green_Shores@MapGeneratorClass@@QAEXXZ": 5754544,
     "??_G?$DynamicVectorClass@PAVCellClass@@@@UAEPAXI@Z": 5828064,
     "??_G?$VectorClass@PAVCellClass@@@@UAEPAXI@Z": 5680704,
@@ -961,7 +963,7 @@
     "??0DirtRoadTile@@QAE@ABUDirtRoadLink@@000@Z": 5813056,
     "??0DirtRoadTile@@QAE@XZ": 5813200,
     "??1DirtRoadTile@@QAE@XZ": 5813216,
-    "_$E289": 5813248,
+    "_$E290": 5813248,
     "?Dirt_Road_Tile_Index@@YIHW4IsometricTileType@@@Z": 5822880,
     "?Init_Dirt_Roads@@YIXXZ": 5822928,
     "?Get_Forest_Score@MapGeneratorClass@@QBENABVCell@@0@Z": 5792448,
@@ -1145,7 +1147,7 @@
           "resolved": 10944664
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690064,
@@ -1208,7 +1210,7 @@
           "resolved": 10947088
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690112,
@@ -1271,7 +1273,7 @@
           "resolved": 10947072
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690144,
@@ -1334,7 +1336,7 @@
           "resolved": 10947064
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690176,
@@ -1397,7 +1399,7 @@
           "resolved": 10947000
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690208,
@@ -1460,7 +1462,7 @@
           "resolved": 10943816
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690240,
@@ -1555,7 +1557,7 @@
           "resolved": 10947096
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690272,
@@ -1626,7 +1628,7 @@
           "resolved": 10947008
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690336,
@@ -1697,7 +1699,7 @@
           "resolved": 10947056
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690384,
@@ -1768,7 +1770,7 @@
           "resolved": 10947080
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690432,
@@ -1823,7 +1825,7 @@
           "resolved": 10944658
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690480,
@@ -1886,7 +1888,7 @@
           "resolved": 10947048
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690496,
@@ -1957,7 +1959,7 @@
           "resolved": 10944652
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690528,
@@ -2028,7 +2030,7 @@
           "resolved": 2184374
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690560,
@@ -2083,7 +2085,7 @@
           "resolved": 40134
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690592,
@@ -2138,7 +2140,7 @@
           "resolved": 832148
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690608,
@@ -2217,7 +2219,7 @@
           "resolved": 5740400
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690624,
@@ -2336,7 +2338,7 @@
           "resolved": 2184223
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690672,
@@ -2455,7 +2457,7 @@
           "resolved": 10943792
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690736,
@@ -2493,7 +2495,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690832,
@@ -2532,7 +2534,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690864,
@@ -2571,7 +2573,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690912,
@@ -2610,7 +2612,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690944,
@@ -2649,7 +2651,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5690976,
@@ -2738,7 +2740,7 @@
           "resolved": 5691029
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691008,
@@ -2776,7 +2778,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691072,
@@ -2863,7 +2865,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691168,
@@ -2975,7 +2977,7 @@
           "resolved": 4293975383
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691296,
@@ -3159,7 +3161,7 @@
           "resolved": 10943788
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691504,
@@ -3262,7 +3264,7 @@
           "resolved": 2179924
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691760,
@@ -3398,7 +3400,7 @@
           "resolved": 2179724
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5691904,
@@ -3454,7 +3456,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692096,
@@ -3510,7 +3512,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692144,
@@ -3565,7 +3567,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692176,
@@ -3620,7 +3622,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692224,
@@ -3676,7 +3678,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692272,
@@ -3731,7 +3733,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692320,
@@ -3779,7 +3781,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692352,
@@ -3843,7 +3845,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692368,
@@ -3930,7 +3932,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692448,
@@ -4041,7 +4043,7 @@
           "resolved": 4293974068
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692592,
@@ -4160,7 +4162,7 @@
           "resolved": 4293973810
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5692832,
@@ -4295,7 +4297,7 @@
           "resolved": 4293973542
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5693088,
@@ -4350,7 +4352,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5693376,
@@ -4509,7 +4511,7 @@
           "resolved": 7976496
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5693424,
@@ -5172,7 +5174,7 @@
           "resolved": 4293650476
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5693696,
@@ -5339,7 +5341,7 @@
           "resolved": 10947112
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5695376,
@@ -5450,7 +5452,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5695632,
@@ -5529,7 +5531,7 @@
           "resolved": 4294965167
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5695760,
@@ -5584,7 +5586,7 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5695856,
@@ -5639,7 +5641,7 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5695904,
@@ -5695,7 +5697,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5695952,
@@ -5751,7 +5753,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5696000,
@@ -5839,7 +5841,7 @@
           "resolved": 4294809073
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5696032,
@@ -6006,7 +6008,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5696192,
@@ -6173,7 +6175,7 @@
           "resolved": 4294882835
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5696784,
@@ -6276,11 +6278,1053 @@
           "resolved": 4294882697
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5697184,
       "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 5697312,
+      "method": "0056ef20",
+      "body_bytes": 4012,
+      "body_sha256": "0ac281ee11818371e5a4c49d7ed5608edaa1309573afeae444076db71ecaccd4",
+      "padding_bytes": 4,
+      "full_extent_bytes": 4016,
+      "full_extent_sha256": "78d8eb8a6437207c3c28efb4bcddb93bd44b15622d55db20ce54220e0c99b376",
+      "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@005706e2, end bound row)",
+      "padding_provenance": null,
+      "bound": "image-derived",
+      "data_bound_by": {
+        "__theater_names": "layout"
+      },
+      "data_bound_by_note": "DECISIONS 'Rebuild data no exact code refers to' (review 2026-11-19), A: file-scope data placed by position, run-anchored (Read_RMG_INI's static is missing while it is parked, so the section has no one base). MapSeedSelection 0x7E0ADC and MapSeedPreviewFlag 0x7E0AE0 are bound by Map_Seed_Dialog_Proc's references since it is exact (lane R55); _theater_names 0x7E0B08 (no code reads it) between _resource_names and _time_names. Names and types are mischa85's mapgen.cpp text (hypothesis). The 20-byte tables at 0x7E0B94 and 0x7E0C4C (no reference, no name in TibSun, ra2-decomp or mischa85) are not declared and stay scaffolding.",
+      "data_pending": [
+        {
+          "address": "007e0be4",
+          "size": 4,
+          "owner": "00579960"
+        }
+      ],
+      "symbol": "?Split_Region@MapRegionClass@@QAE_NXZ",
+      "symbol_prefix": "?Split_Region@MapRegionClass@@QAE_NXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 57,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2175162
+        },
+        {
+          "offset": 86,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2175133
+        },
+        {
+          "offset": 129,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2175090
+        },
+        {
+          "offset": 192,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 207,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 246,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 260,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 355,
+          "kind": 6,
+          "symbol": "?RMGRandom@@3VRandom2Class@@A",
+          "target": 10945984,
+          "addend": 0,
+          "resolved": 10945984
+        },
+        {
+          "offset": 360,
+          "kind": 20,
+          "symbol": "??RRandom2Class@@QAEHXZ",
+          "target": 6522944,
+          "addend": 0,
+          "resolved": 825268
+        },
+        {
+          "offset": 382,
+          "kind": 6,
+          "symbol": "__real@8@3fdf8000000080000000",
+          "target": 8019408,
+          "addend": 0,
+          "resolved": 8019408
+        },
+        {
+          "offset": 391,
+          "kind": 20,
+          "symbol": "__ftol",
+          "target": 7860496,
+          "addend": 0,
+          "resolved": 2162789
+        },
+        {
+          "offset": 430,
+          "kind": 6,
+          "symbol": "?RMGRandom@@3VRandom2Class@@A",
+          "target": 10945984,
+          "addend": 0,
+          "resolved": 10945984
+        },
+        {
+          "offset": 435,
+          "kind": 20,
+          "symbol": "??RRandom2Class@@QAEHXZ",
+          "target": 6522944,
+          "addend": 0,
+          "resolved": 825193
+        },
+        {
+          "offset": 457,
+          "kind": 6,
+          "symbol": "__real@8@3fdf8000000080000000",
+          "target": 8019408,
+          "addend": 0,
+          "resolved": 8019408
+        },
+        {
+          "offset": 462,
+          "kind": 20,
+          "symbol": "__ftol",
+          "target": 7860496,
+          "addend": 0,
+          "resolved": 2162718
+        },
+        {
+          "offset": 499,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 511,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 665,
+          "kind": 20,
+          "symbol": "?Heapify@?$PriorityQueueClass@UCellNode@@@@QAEXH@Z",
+          "target": 5828752,
+          "addend": 0,
+          "resolved": 130771
+        },
+        {
+          "offset": 670,
+          "kind": 6,
+          "symbol": "?RMGRandom@@3VRandom2Class@@A",
+          "target": 10945984,
+          "addend": 0,
+          "resolved": 10945984
+        },
+        {
+          "offset": 679,
+          "kind": 20,
+          "symbol": "??RRandom2Class@@QAEHXZ",
+          "target": 6522944,
+          "addend": 0,
+          "resolved": 824949
+        },
+        {
+          "offset": 699,
+          "kind": 6,
+          "symbol": "__real@8@3fe1c90fdaa2ea789800",
+          "target": 8019424,
+          "addend": 0,
+          "resolved": 8019424
+        },
+        {
+          "offset": 734,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 753,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 783,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 816,
+          "kind": 6,
+          "symbol": "?AStarFacingToOffset@@3PAHA",
+          "target": 8702008,
+          "addend": 0,
+          "resolved": 8702008
+        },
+        {
+          "offset": 839,
+          "kind": 6,
+          "symbol": "?AdjacentCell@@3QBVCell@@B",
+          "target": 8723056,
+          "addend": 0,
+          "resolved": 8723056
+        },
+        {
+          "offset": 850,
+          "kind": 20,
+          "symbol": "??H?$TPoint2D@F@@QBE?BV0@ABV0@@Z",
+          "target": 4369872,
+          "addend": 0,
+          "resolved": 4293639002
+        },
+        {
+          "offset": 858,
+          "kind": 6,
+          "symbol": "?MapStartDiagonal@MapRegionClass@@2HA",
+          "target": 10947100,
+          "addend": 0,
+          "resolved": 10947100
+        },
+        {
+          "offset": 915,
+          "kind": 6,
+          "symbol": "?MapEndDiagonal@MapRegionClass@@2HA",
+          "target": 10947104,
+          "addend": 0,
+          "resolved": 10947104
+        },
+        {
+          "offset": 927,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 942,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 985,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 991,
+          "kind": 20,
+          "symbol": "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z",
+          "target": 5537904,
+          "addend": 0,
+          "resolved": 4294806893
+        },
+        {
+          "offset": 998,
+          "kind": 20,
+          "symbol": "?Is_Tile_Clear@CellClass@@QBE_NXZ",
+          "target": 4699536,
+          "addend": 0,
+          "resolved": 4293968518
+        },
+        {
+          "offset": 1042,
+          "kind": 20,
+          "symbol": "?Get_Angle_Score@MapRegionClass@@QAENABVCell@@0N@Z",
+          "target": 5693424,
+          "addend": 0,
+          "resolved": 4294962362
+        },
+        {
+          "offset": 1061,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 1200,
+          "kind": 6,
+          "symbol": "?AStarFacingToOffset@@3PAHA",
+          "target": 8702008,
+          "addend": 32,
+          "resolved": 8702040
+        },
+        {
+          "offset": 1228,
+          "kind": 6,
+          "symbol": "?RMGGaussian@@3VNormalDistribution@@A",
+          "target": 10943824,
+          "addend": 0,
+          "resolved": 10943824
+        },
+        {
+          "offset": 1233,
+          "kind": 20,
+          "symbol": "??RNormalDistribution@@QAENXZ",
+          "target": 5740592,
+          "addend": 0,
+          "resolved": 42043
+        },
+        {
+          "offset": 1239,
+          "kind": 6,
+          "symbol": "__real@8@3ffdc90fdaa22168c000",
+          "target": 8019416,
+          "addend": 0,
+          "resolved": 8019416
+        },
+        {
+          "offset": 1291,
+          "kind": 20,
+          "symbol": "?Heapify@?$PriorityQueueClass@UCellNode@@@@QAEXH@Z",
+          "target": 5828752,
+          "addend": 0,
+          "resolved": 130145
+        },
+        {
+          "offset": 1309,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 1327,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 1385,
+          "kind": 20,
+          "symbol": "?Heapify@?$PriorityQueueClass@UCellNode@@@@QAEXH@Z",
+          "target": 5828752,
+          "addend": 0,
+          "resolved": 130051
+        },
+        {
+          "offset": 1401,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@VCell@@@@QAE@HPBVCell@@@Z",
+          "target": 4379808,
+          "addend": 0,
+          "resolved": 4293648387
+        },
+        {
+          "offset": 1417,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@VCell@@@@6B@",
+          "target": 7980448,
+          "addend": 0,
+          "resolved": 7980448
+        },
+        {
+          "offset": 1462,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 1475,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 1526,
+          "kind": 20,
+          "symbol": "?Heapify@?$PriorityQueueClass@UCellNode@@@@QAEXH@Z",
+          "target": 5828752,
+          "addend": 0,
+          "resolved": 129910
+        },
+        {
+          "offset": 1540,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2172947
+        },
+        {
+          "offset": 1556,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2172931
+        },
+        {
+          "offset": 1562,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2172925
+        },
+        {
+          "offset": 1581,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@PAVMapRegionClass@@@@QAE@HPBQAVMapRegionClass@@@Z",
+          "target": 5828448,
+          "addend": 0,
+          "resolved": 129551
+        },
+        {
+          "offset": 1593,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@PAVMapRegionClass@@@@6B@",
+          "target": 8019344,
+          "addend": 0,
+          "resolved": 8019344
+        },
+        {
+          "offset": 1631,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 1653,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 1690,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2173529
+        },
+        {
+          "offset": 1705,
+          "kind": 20,
+          "symbol": "??0MapRegionClass@@QAE@VCell@@@Z",
+          "target": 5691504,
+          "addend": 0,
+          "resolved": 4294959779
+        },
+        {
+          "offset": 1884,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 1904,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@VCell@@@@QAE@HPBVCell@@@Z",
+          "target": 4379808,
+          "addend": 0,
+          "resolved": 4293647884
+        },
+        {
+          "offset": 1916,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@VCell@@@@6B@",
+          "target": 7980448,
+          "addend": 0,
+          "resolved": 7980448
+        },
+        {
+          "offset": 1966,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@VCell@@@@6B@",
+          "target": 7980448,
+          "addend": 8,
+          "resolved": 7980456
+        },
+        {
+          "offset": 2069,
+          "kind": 6,
+          "symbol": "?AdjacentCell@@3QBVCell@@B",
+          "target": 8723056,
+          "addend": 0,
+          "resolved": 8723056
+        },
+        {
+          "offset": 2080,
+          "kind": 20,
+          "symbol": "??H?$TPoint2D@F@@QBE?BV0@ABV0@@Z",
+          "target": 4369872,
+          "addend": 0,
+          "resolved": 4293637772
+        },
+        {
+          "offset": 2088,
+          "kind": 6,
+          "symbol": "?MapStartDiagonal@MapRegionClass@@2HA",
+          "target": 10947100,
+          "addend": 0,
+          "resolved": 10947100
+        },
+        {
+          "offset": 2141,
+          "kind": 6,
+          "symbol": "?MapEndDiagonal@MapRegionClass@@2HA",
+          "target": 10947104,
+          "addend": 0,
+          "resolved": 10947104
+        },
+        {
+          "offset": 2154,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 2162,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 2371,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@VCell@@@@6B@",
+          "target": 7980512,
+          "addend": 0,
+          "resolved": 7980512
+        },
+        {
+          "offset": 2376,
+          "kind": 20,
+          "symbol": "?Clear@?$VectorClass@VCell@@@@UAEXXZ",
+          "target": 4378544,
+          "addend": 0,
+          "resolved": 4293646148
+        },
+        {
+          "offset": 2382,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 2461,
+          "kind": 20,
+          "symbol": "?Build_Border_Cell_List2@MapRegionClass@@QAEPAV?$DynamicVectorClass@VCell@@@@XZ",
+          "target": 5701328,
+          "addend": 0,
+          "resolved": 1551
+        },
+        {
+          "offset": 2467,
+          "kind": 6,
+          "symbol": "?TotalCount@MapRegionClass@@2HA",
+          "target": 10947112,
+          "addend": 0,
+          "resolved": 10947112
+        },
+        {
+          "offset": 2475,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2172744
+        },
+        {
+          "offset": 2481,
+          "kind": 6,
+          "symbol": "?TotalCount@MapRegionClass@@2HA",
+          "target": 10947112,
+          "addend": 0,
+          "resolved": 10947112
+        },
+        {
+          "offset": 2506,
+          "kind": 6,
+          "symbol": "?TotalCount@MapRegionClass@@2HA",
+          "target": 10947112,
+          "addend": 0,
+          "resolved": 10947112
+        },
+        {
+          "offset": 2553,
+          "kind": 6,
+          "symbol": "?AdjacentCell@@3QBVCell@@B",
+          "target": 8723056,
+          "addend": 0,
+          "resolved": 8723056
+        },
+        {
+          "offset": 2564,
+          "kind": 20,
+          "symbol": "??H?$TPoint2D@F@@QBE?BV0@ABV0@@Z",
+          "target": 4369872,
+          "addend": 0,
+          "resolved": 4293637288
+        },
+        {
+          "offset": 2572,
+          "kind": 6,
+          "symbol": "?MapStartDiagonal@MapRegionClass@@2HA",
+          "target": 10947100,
+          "addend": 0,
+          "resolved": 10947100
+        },
+        {
+          "offset": 2613,
+          "kind": 6,
+          "symbol": "?MapEndDiagonal@MapRegionClass@@2HA",
+          "target": 10947104,
+          "addend": 0,
+          "resolved": 10947104
+        },
+        {
+          "offset": 2622,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 2630,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 2703,
+          "kind": 6,
+          "symbol": "?TotalCount@MapRegionClass@@2HA",
+          "target": 10947112,
+          "addend": 0,
+          "resolved": 10947112
+        },
+        {
+          "offset": 2742,
+          "kind": 6,
+          "symbol": "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A",
+          "target": 10943784,
+          "addend": 16,
+          "resolved": 10943800
+        },
+        {
+          "offset": 2764,
+          "kind": 6,
+          "symbol": "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A",
+          "target": 10943784,
+          "addend": 4,
+          "resolved": 10943788
+        },
+        {
+          "offset": 2839,
+          "kind": 6,
+          "symbol": "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A",
+          "target": 10943784,
+          "addend": 4,
+          "resolved": 10943788
+        },
+        {
+          "offset": 2864,
+          "kind": 6,
+          "symbol": "?TotalCount@MapRegionClass@@2HA",
+          "target": 10947112,
+          "addend": 0,
+          "resolved": 10947112
+        },
+        {
+          "offset": 2886,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@H@@QAE@HPBH@Z",
+          "target": 4640800,
+          "addend": 0,
+          "resolved": 4293907894
+        },
+        {
+          "offset": 2896,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@H@@6B@",
+          "target": 7985812,
+          "addend": 0,
+          "resolved": 7985812
+        },
+        {
+          "offset": 2984,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@H@@6B@",
+          "target": 7985812,
+          "addend": 8,
+          "resolved": 7985820
+        },
+        {
+          "offset": 3051,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@H@@6B@",
+          "target": 7985812,
+          "addend": 8,
+          "resolved": 7985820
+        },
+        {
+          "offset": 3185,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@H@@6B@",
+          "target": 7985812,
+          "addend": 8,
+          "resolved": 7985820
+        },
+        {
+          "offset": 3290,
+          "kind": 6,
+          "symbol": "?RandomMapGen@@3VMapGeneratorClass@@A",
+          "target": 10943848,
+          "addend": 60,
+          "resolved": 10943908
+        },
+        {
+          "offset": 3369,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2171118
+        },
+        {
+          "offset": 3422,
+          "kind": 6,
+          "symbol": "?RMGRandom@@3VRandom2Class@@A",
+          "target": 10945984,
+          "addend": 0,
+          "resolved": 10945984
+        },
+        {
+          "offset": 3427,
+          "kind": 20,
+          "symbol": "??RRandom2Class@@QAEHXZ",
+          "target": 6522944,
+          "addend": 0,
+          "resolved": 822201
+        },
+        {
+          "offset": 3449,
+          "kind": 6,
+          "symbol": "__real@8@3fdf8000000080000000",
+          "target": 8019408,
+          "addend": 0,
+          "resolved": 8019408
+        },
+        {
+          "offset": 3454,
+          "kind": 20,
+          "symbol": "__ftol",
+          "target": 7860496,
+          "addend": 0,
+          "resolved": 2159726
+        },
+        {
+          "offset": 3479,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 3486,
+          "kind": 20,
+          "symbol": "?Reset_Iterator@MapClass@@QAEXXZ",
+          "target": 5612880,
+          "addend": 0,
+          "resolved": 4294879374
+        },
+        {
+          "offset": 3491,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 3496,
+          "kind": 20,
+          "symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
+          "target": 5612688,
+          "addend": 0,
+          "resolved": 4294879172
+        },
+        {
+          "offset": 3526,
+          "kind": 20,
+          "symbol": "?Get_Region@CellData@MapRegionClass@@SIHABVCell@@@Z",
+          "target": 5695904,
+          "addend": 0,
+          "resolved": 4294962358
+        },
+        {
+          "offset": 3542,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 3547,
+          "kind": 20,
+          "symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
+          "target": 5612688,
+          "addend": 0,
+          "resolved": 4294879121
+        },
+        {
+          "offset": 3579,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 3592,
+          "kind": 20,
+          "symbol": "?Reset_Iterator@MapClass@@QAEXXZ",
+          "target": 5612880,
+          "addend": 0,
+          "resolved": 4294879268
+        },
+        {
+          "offset": 3597,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 3602,
+          "kind": 20,
+          "symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
+          "target": 5612688,
+          "addend": 0,
+          "resolved": 4294879066
+        },
+        {
+          "offset": 3624,
+          "kind": 20,
+          "symbol": "?Get_Region@CellData@MapRegionClass@@SIHABVCell@@@Z",
+          "target": 5695904,
+          "addend": 0,
+          "resolved": 4294962260
+        },
+        {
+          "offset": 3640,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 3645,
+          "kind": 20,
+          "symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
+          "target": 5612688,
+          "addend": 0,
+          "resolved": 4294879023
+        },
+        {
+          "offset": 3762,
+          "kind": 6,
+          "symbol": "?MapCellStride@@3IA",
+          "target": 8710148,
+          "addend": 0,
+          "resolved": 8710148
+        },
+        {
+          "offset": 3770,
+          "kind": 6,
+          "symbol": "?RMGCellData@@3PAUCellData@MapRegionClass@@A",
+          "target": 10947108,
+          "addend": 0,
+          "resolved": 10947108
+        },
+        {
+          "offset": 3799,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@H@@6B@",
+          "target": 7985620,
+          "addend": 0,
+          "resolved": 7985620
+        },
+        {
+          "offset": 3804,
+          "kind": 20,
+          "symbol": "?Clear@?$VectorClass@H@@UAEXXZ",
+          "target": 4641120,
+          "addend": 0,
+          "resolved": 4293907296
+        },
+        {
+          "offset": 3828,
+          "kind": 6,
+          "symbol": "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A",
+          "target": 10943784,
+          "addend": 16,
+          "resolved": 10943800
+        },
+        {
+          "offset": 3843,
+          "kind": 6,
+          "symbol": "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A",
+          "target": 10943784,
+          "addend": 4,
+          "resolved": 10943788
+        },
+        {
+          "offset": 3870,
+          "kind": 20,
+          "symbol": "??1MapRegionClass@@QAE@XZ",
+          "target": 5691760,
+          "addend": 0,
+          "resolved": 4294957870
+        },
+        {
+          "offset": 3876,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2170611
+        },
+        {
+          "offset": 3882,
+          "kind": 6,
+          "symbol": "?MapRegions@MapRegionClass@@2V?$DynamicVectorClass@PAVMapRegionClass@@@@A",
+          "target": 10943784,
+          "addend": 4,
+          "resolved": 10943788
+        },
+        {
+          "offset": 3912,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAVMapRegionClass@@@@6B@",
+          "target": 8019376,
+          "addend": 0,
+          "resolved": 8019376
+        },
+        {
+          "offset": 3931,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2170556
+        },
+        {
+          "offset": 3976,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@VCell@@@@6B@",
+          "target": 7980512,
+          "addend": 0,
+          "resolved": 7980512
+        },
+        {
+          "offset": 3995,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2170492
+        }
+      ],
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
+      "source": "src/mapgen.cpp",
+      "population": "rebuild-mapgen",
+      "source_order": 5697312,
+      "source_quality_family": "rebuild",
+      "bound_population": "image-bounds"
     },
     {
       "entry": 5701328,
@@ -6395,7 +7439,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5701328,
@@ -6594,7 +7638,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5701696,
@@ -6737,7 +7781,7 @@
           "resolved": 2168973
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5702320,
@@ -7048,7 +8092,7 @@
           "resolved": 2168243
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5702848,
@@ -7127,7 +8171,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5703584,
@@ -7463,7 +8507,7 @@
           "resolved": 10943800
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5703696,
@@ -7671,7 +8715,7 @@
           "resolved": 2167175
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5704128,
@@ -8703,7 +9747,7 @@
           "resolved": 539
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5704640,
@@ -8830,7 +9874,7 @@
           "resolved": 4293958255
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5708736,
@@ -8957,7 +10001,7 @@
           "resolved": 4293684839
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5709232,
@@ -9244,7 +10288,7 @@
           "resolved": 10943800
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5709520,
@@ -9651,7 +10695,7 @@
           "resolved": 5253
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5710448,
@@ -9754,7 +10798,7 @@
           "resolved": 8260040
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5712080,
@@ -10097,7 +11141,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5712368,
@@ -10440,7 +11484,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5713984,
@@ -10799,7 +11843,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5715584,
@@ -11158,7 +12202,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5717312,
@@ -11509,7 +12553,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5719024,
@@ -11836,7 +12880,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5720368,
@@ -12203,7 +13247,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5721680,
@@ -12530,7 +13574,7 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5723120,
@@ -12673,7 +13717,7 @@
           "resolved": 4293942077
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5724432,
@@ -12800,7 +13844,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5724816,
@@ -12895,7 +13939,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5725168,
@@ -12950,7 +13994,7 @@
           "resolved": 10943788
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5725408,
@@ -13174,7 +14218,7 @@
           "resolved": 2145614
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5725472,
@@ -13429,7 +14473,7 @@
           "resolved": 4294853427
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5726208,
@@ -13692,7 +14736,7 @@
           "resolved": 2144558
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5726576,
@@ -14133,7 +15177,7 @@
           "resolved": 2143555
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5727264,
@@ -14333,7 +15377,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5728272,
@@ -14564,7 +15608,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5729488,
@@ -14667,7 +15711,7 @@
           "resolved": 2148021
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5730128,
@@ -14739,7 +15783,7 @@
           "resolved": 2147974
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5730272,
@@ -14996,7 +16040,7 @@
           "resolved": 8019532
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5730320,
@@ -15284,7 +16328,7 @@
           "resolved": 4294720687
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5730736,
@@ -15547,7 +16591,7 @@
           "resolved": 10944224
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5731472,
@@ -15714,7 +16758,7 @@
           "resolved": 2139338
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5731760,
@@ -16441,7 +17485,7 @@
           "resolved": 792907
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5732480,
@@ -17713,7 +18757,7 @@
           "resolved": 5734877
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5733328,
@@ -17880,7 +18924,7 @@
           "resolved": 1937
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5735456,
@@ -18304,7 +19348,7 @@
           "resolved": 7971996
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5735936,
@@ -18567,7 +19611,7 @@
           "resolved": 785822
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5736944,
@@ -18751,7 +19795,7 @@
           "resolved": 454
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5737232,
@@ -19008,7 +20052,7 @@
           "resolved": 5737680
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5737408,
@@ -19046,7 +20090,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5737856,
@@ -19094,7 +20138,7 @@
           "resolved": 4294714048
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5738192,
@@ -19662,7 +20706,7 @@
           "resolved": 4293616080
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5738240,
@@ -19710,7 +20754,7 @@
           "resolved": 4294713306
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5738912,
@@ -20334,7 +21378,7 @@
           "resolved": 4293615263
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5738944,
@@ -20382,7 +21426,7 @@
           "resolved": 4294712603
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5739712,
@@ -20429,7 +21473,7 @@
           "resolved": 4294718198
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5739728,
@@ -20701,7 +21745,7 @@
           "resolved": 4293614703
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5739744,
@@ -20765,7 +21809,7 @@
           "resolved": 1574842
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740272,
@@ -20829,7 +21873,7 @@
           "resolved": 1574810
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740304,
@@ -20893,7 +21937,7 @@
           "resolved": 1574778
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740336,
@@ -20957,7 +22001,7 @@
           "resolved": 1574746
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740368,
@@ -21021,7 +22065,7 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740400,
@@ -21093,7 +22137,7 @@
           "resolved": 2119961
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740448,
@@ -21132,7 +22176,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740560,
@@ -21212,7 +22256,7 @@
           "resolved": 4294183773
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740592,
@@ -21268,7 +22312,7 @@
           "resolved": 4294967126
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740752,
@@ -21332,7 +22376,7 @@
           "resolved": 4294967026
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5740784,
@@ -23787,7 +24831,7 @@
           "resolved": 677629
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5742800,
@@ -24018,7 +25062,7 @@
           "resolved": 744466
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5745888,
@@ -26874,7 +27918,7 @@
           "resolved": 4294507146
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5746176,
@@ -26953,7 +27997,7 @@
           "resolved": 672558
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5750352,
@@ -27369,7 +28413,7 @@
           "resolved": 4294829019
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5750432,
@@ -27545,7 +28589,7 @@
           "resolved": 2119769
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5750992,
@@ -27824,7 +28868,7 @@
           "resolved": 2119121
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5752048,
@@ -28127,7 +29171,7 @@
           "resolved": 4294826726
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5752704,
@@ -28494,7 +29538,7 @@
           "resolved": 2106066
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5753312,
@@ -28613,7 +29657,7 @@
           "resolved": 4294825351
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5754544,
@@ -28812,7 +29856,7 @@
           "resolved": 2116653
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5754656,
@@ -28907,7 +29951,7 @@
           "resolved": 4294168983
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5755168,
@@ -29026,7 +30070,7 @@
           "resolved": 7972616
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5755536,
@@ -29787,7 +30831,7 @@
           "resolved": 4294821802
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5755808,
@@ -29883,7 +30927,7 @@
           "resolved": 4294821694
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5758224,
@@ -29939,7 +30983,7 @@
           "resolved": 800
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5758304,
@@ -30210,7 +31254,7 @@
           "resolved": 4294821065
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5758480,
@@ -30321,7 +31365,7 @@
           "resolved": 4294820930
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5758944,
@@ -30424,7 +31468,7 @@
           "resolved": 4294820768
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5759072,
@@ -31303,7 +32347,7 @@
           "resolved": 4294817928
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5759232,
@@ -31366,7 +32410,7 @@
           "resolved": 2098369
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5762080,
@@ -31461,7 +32505,7 @@
           "resolved": 8019108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5762144,
@@ -32828,7 +33872,7 @@
           "resolved": 4294813325
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5762288,
@@ -32931,7 +33975,7 @@
           "resolved": 4294813192
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5766688,
@@ -33034,7 +34078,7 @@
           "resolved": 4294813064
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5766816,
@@ -35282,7 +36326,7 @@
           "resolved": 5769892
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5766944,
@@ -35337,7 +36381,7 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5773424,
@@ -35392,7 +36436,7 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5773472,
@@ -35447,7 +36491,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5773536,
@@ -35502,7 +36546,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5773584,
@@ -35669,7 +36713,7 @@
           "resolved": 4294731049
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5773632,
@@ -35956,7 +37000,7 @@
           "resolved": 4294804943
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5774320,
@@ -36115,7 +37159,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5775072,
@@ -36772,7 +37816,7 @@
           "resolved": 45511
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5775536,
@@ -36916,7 +37960,7 @@
           "resolved": 7976496
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5777776,
@@ -37019,7 +38063,7 @@
           "resolved": 4294801906
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5778000,
@@ -37122,7 +38166,7 @@
           "resolved": 4294801784
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5778096,
@@ -38042,7 +39086,7 @@
           "resolved": 5779270
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5778224,
@@ -38233,7 +39277,7 @@
           "resolved": 4294800111
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5779408,
@@ -38576,7 +39620,7 @@
           "resolved": 4294799453
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5779904,
@@ -38831,7 +39875,7 @@
           "resolved": 4294880037
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5780560,
@@ -38918,7 +39962,7 @@
           "resolved": 4294965674
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5780976,
@@ -38998,7 +40042,7 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5781040,
@@ -39117,7 +40161,7 @@
           "resolved": 4294798604
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5781312,
@@ -39420,7 +40464,7 @@
           "resolved": 40892
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5781392,
@@ -39788,7 +40832,7 @@
           "resolved": 5782456
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5782400,
@@ -40259,7 +41303,7 @@
           "resolved": 2086556
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5783712,
@@ -40338,7 +41382,7 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5785264,
@@ -40721,7 +41765,7 @@
           "resolved": 2073944
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5785392,
@@ -41008,7 +42052,7 @@
           "resolved": 4294792919
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5786576,
@@ -41239,7 +42283,7 @@
           "resolved": 4294792211
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5787088,
@@ -41470,7 +42514,7 @@
           "resolved": 4294791793
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5787808,
@@ -41605,7 +42649,7 @@
           "resolved": 4294791643
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5788224,
@@ -42740,7 +43784,7 @@
           "resolved": 4293839618
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5788352,
@@ -43323,7 +44367,7 @@
           "resolved": 38
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5790304,
@@ -43667,7 +44711,7 @@
           "resolved": 30842
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5791168,
@@ -43746,7 +44790,7 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5792448,
@@ -44025,7 +45069,7 @@
           "resolved": 2078166
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5792576,
@@ -44104,7 +45148,7 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5793664,
@@ -44511,7 +45555,7 @@
           "resolved": 9629
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5793792,
@@ -45087,7 +46131,7 @@
           "resolved": 4294708693
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5794624,
@@ -45158,7 +46202,7 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5796544,
@@ -45813,7 +46857,7 @@
           "resolved": 1870
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5796656,
@@ -46100,7 +47144,7 @@
           "resolved": 2071631
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5799152,
@@ -46411,7 +47455,7 @@
           "resolved": 2059849
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5800192,
@@ -46474,7 +47518,7 @@
           "resolved": 4293866008
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5800832,
@@ -46577,7 +47621,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5800944,
@@ -46736,7 +47780,7 @@
           "resolved": 541
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5801312,
@@ -46855,7 +47899,7 @@
           "resolved": 2058021
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5802064,
@@ -46990,7 +48034,7 @@
           "resolved": 4293864613
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5802544,
@@ -47141,7 +48185,7 @@
           "resolved": 4293864095
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5803040,
@@ -47179,7 +48223,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5803552,
@@ -47330,7 +48374,7 @@
           "resolved": 4293863390
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5803712,
@@ -47457,7 +48501,7 @@
           "resolved": 4294963492
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5804208,
@@ -47568,7 +48612,7 @@
           "resolved": 10825460
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5804832,
@@ -47687,7 +48731,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5805280,
@@ -47774,7 +48818,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5805680,
@@ -47861,7 +48905,7 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5805952,
@@ -48132,7 +49176,7 @@
           "resolved": 1132
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5806224,
@@ -48468,7 +49512,7 @@
           "resolved": 2063950
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5806784,
@@ -48811,7 +49855,7 @@
           "resolved": 2052132
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5807872,
@@ -49098,7 +50142,7 @@
           "resolved": 4294958420
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5808560,
@@ -49345,7 +50389,7 @@
           "resolved": 4294962151
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5809888,
@@ -49720,7 +50764,7 @@
           "resolved": 10751251
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5810624,
@@ -50103,7 +51147,7 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5811600,
@@ -50141,7 +51185,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812480,
@@ -50179,7 +51223,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812512,
@@ -50217,7 +51261,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812544,
@@ -50256,7 +51300,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812576,
@@ -50295,7 +51339,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812624,
@@ -50333,7 +51377,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812688,
@@ -50380,7 +51424,7 @@
           "resolved": 2059776
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812736,
@@ -50427,7 +51471,7 @@
           "resolved": 2059697
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812816,
@@ -50474,7 +51518,7 @@
           "resolved": 2059585
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5812928,
@@ -50521,7 +51565,7 @@
           "resolved": 2059457
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5813056,
@@ -50559,7 +51603,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5813200,
@@ -50606,7 +51650,7 @@
           "resolved": 2058575
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5813216,
@@ -50633,8 +51677,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E289",
-      "symbol_prefix": "_$E289",
+      "symbol": "_$E290",
+      "symbol_prefix": "_$E290",
       "options": [
         "/O2",
         "/Ob2",
@@ -50647,7 +51691,7 @@
         {
           "offset": 1,
           "kind": 20,
-          "symbol": "_$E286",
+          "symbol": "_$E287",
           "target": 5813280,
           "addend": 0,
           "resolved": 27
@@ -50655,7 +51699,7 @@
         {
           "offset": 6,
           "kind": 6,
-          "symbol": "_$E287",
+          "symbol": "_$E288",
           "target": 5822832,
           "addend": 0,
           "resolved": 5822832
@@ -50669,7 +51713,7 @@
           "resolved": 2061691
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5813248,
@@ -50696,8 +51740,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E286",
-      "symbol_prefix": "_$E286",
+      "symbol": "_$E287",
+      "symbol_prefix": "_$E287",
       "options": [
         "/O2",
         "/Ob2",
@@ -55812,7 +56856,7 @@
           "resolved": 4294957303
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5813280,
@@ -55839,8 +56883,8 @@
           "owner": "00579960"
         }
       ],
-      "symbol": "_$E287",
-      "symbol_prefix": "_$E287",
+      "symbol": "_$E288",
+      "symbol_prefix": "_$E288",
       "options": [
         "/O2",
         "/Ob2",
@@ -55867,7 +56911,7 @@
           "resolved": 2048947
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5822832,
@@ -55922,7 +56966,7 @@
           "resolved": 10935556
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5822880,
@@ -56010,7 +57054,7 @@
           "resolved": 10945988
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5822928,
@@ -56066,7 +57110,7 @@
           "resolved": 10947104
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5822992,
@@ -56122,7 +57166,7 @@
           "resolved": 2048726
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823056,
@@ -56234,7 +57278,7 @@
           "resolved": 2048558
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823088,
@@ -56289,7 +57333,7 @@
           "resolved": 2048510
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823264,
@@ -56327,7 +57371,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823312,
@@ -56375,7 +57419,7 @@
           "resolved": 2048272
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823504,
@@ -56414,7 +57458,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823552,
@@ -56453,7 +57497,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823584,
@@ -56501,7 +57545,7 @@
           "resolved": 2047984
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823792,
@@ -56540,7 +57584,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823840,
@@ -56579,7 +57623,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823872,
@@ -56627,7 +57671,7 @@
           "resolved": 2047888
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823888,
@@ -56666,7 +57710,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823936,
@@ -56705,7 +57749,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5823968,
@@ -56753,7 +57797,7 @@
           "resolved": 2047760
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824016,
@@ -56792,7 +57836,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824064,
@@ -56840,7 +57884,7 @@
           "resolved": 2047680
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824096,
@@ -56879,7 +57923,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824144,
@@ -56918,7 +57962,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824176,
@@ -56982,7 +58026,7 @@
           "resolved": 2047547
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824192,
@@ -57021,7 +58065,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824272,
@@ -57077,7 +58121,7 @@
           "resolved": 2047344
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824336,
@@ -57125,7 +58169,7 @@
           "resolved": 2047267
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824512,
@@ -57164,7 +58208,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824560,
@@ -57203,7 +58247,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824624,
@@ -57259,7 +58303,7 @@
           "resolved": 2047037
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824656,
@@ -57298,7 +58342,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824832,
@@ -57362,7 +58406,7 @@
           "resolved": 8007464
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824880,
@@ -57401,7 +58445,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5824976,
@@ -57439,7 +58483,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825232,
@@ -57495,7 +58539,7 @@
           "resolved": 2046384
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825296,
@@ -57543,7 +58587,7 @@
           "resolved": 2046307
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825472,
@@ -57582,7 +58626,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825520,
@@ -57621,7 +58665,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825584,
@@ -57677,7 +58721,7 @@
           "resolved": 2046077
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825616,
@@ -57716,7 +58760,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825792,
@@ -57755,7 +58799,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825840,
@@ -57811,7 +58855,7 @@
           "resolved": 2045678
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5825952,
@@ -57859,7 +58903,7 @@
           "resolved": 2045587
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826192,
@@ -57898,7 +58942,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826240,
@@ -57937,7 +58981,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826336,
@@ -57993,7 +59037,7 @@
           "resolved": 2045268
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826368,
@@ -58032,7 +59076,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826608,
@@ -58088,7 +59132,7 @@
           "resolved": 2045005
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826688,
@@ -58127,7 +59171,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826864,
@@ -58166,7 +59210,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826912,
@@ -58222,7 +59266,7 @@
           "resolved": 2044698
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5826976,
@@ -58270,7 +59314,7 @@
           "resolved": 2044611
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827168,
@@ -58309,7 +59353,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827216,
@@ -58348,7 +59392,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827296,
@@ -58404,7 +59448,7 @@
           "resolved": 2044354
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827328,
@@ -58443,7 +59487,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827520,
@@ -58507,7 +59551,7 @@
           "resolved": 2044155
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827584,
@@ -58571,7 +59615,7 @@
           "resolved": 2044075
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827664,
@@ -58635,7 +59679,7 @@
           "resolved": 2043995
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827744,
@@ -58699,7 +59743,7 @@
           "resolved": 2043915
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827824,
@@ -58763,7 +59807,7 @@
           "resolved": 2043835
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827904,
@@ -58827,7 +59871,7 @@
           "resolved": 2043755
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5827984,
@@ -58891,7 +59935,7 @@
           "resolved": 2043675
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828064,
@@ -58955,7 +59999,7 @@
           "resolved": 2043595
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828144,
@@ -59019,7 +60063,7 @@
           "resolved": 2043515
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828224,
@@ -59075,7 +60119,7 @@
           "resolved": 2044029
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828448,
@@ -59114,7 +60158,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828528,
@@ -59153,7 +60197,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828592,
@@ -59209,7 +60253,7 @@
           "resolved": 2043805
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828672,
@@ -59248,7 +60292,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828752,
@@ -59303,7 +60347,7 @@
           "resolved": 2042763
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5828944,
@@ -59342,7 +60386,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5829088,
@@ -59398,7 +60442,7 @@
           "resolved": 2043341
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5829136,
@@ -59454,7 +60498,7 @@
           "resolved": 2043249
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5829216,
@@ -59510,7 +60554,7 @@
           "resolved": 2043149
         }
       ],
-      "source_sha256": "46241d1a0a1945aed64099dc834db9c89aa3d1c191c0e5449de3389eb6a6e3d8",
+      "source_sha256": "62c3dfc53a47ab2d70013f6d79d28559e6d080462bbd71cdf5f6ac29284e8cd0",
       "source": "src/mapgen.cpp",
       "population": "rebuild-mapgen",
       "source_order": 5829328,
