@@ -34,10 +34,10 @@ Options: --entry ADDR (default from the unit's row or manifests/image_bounds.csv
 (substring of the target's mangled name; default ?Name@Class@), --ref NAME=ADDR (extra binding, repeatable; NAME
 matches a symbol exactly or as a substring), --open TEXT (also open every guard
 whose text holds TEXT, e.g. a guarded declaration the draft uses; repeatable),
---kinds perm,comm,... (default all but alt unless --alt), --beam K (6), --depth D (4), --slack B (bytes above the
+--kinds perm,comm,... (default all but alt unless --alt), --beam K (6), --depth D (rounds; 8), --slack B (bytes above the
 best a state may sit and still be expanded; 0), --budget N (compiles; 1500), --hours H (6), --batch N (24),
 --work DIR (private/scratch/permute), --report FILE.md, --list (print the base's single mutations and stop),
---seed N.
+--seed N, --source FILE (start from a draft of the unit instead of the tree's file).
 
 Output: WORK/UNIT-ENTRY/cache.jsonl (text hash -> score, kept across runs: a rerun resumes), table.tsv, best-N.diff.
 With --report, a markdown record: base and best scores, the whole-unit result, each exact hit's diff. A hit is a
@@ -401,7 +401,14 @@ def statement_mutations(lines, start, end, kinds, types=()):
                 regions.append((m.end(), len(body), False))
             else:
                 lead = len(body) - len(body.lstrip())
-                if parse(body.strip(), types) is not None:
+                decl = re.match(r'^\s*(?:(?:const|unsigned|signed|struct|class|static)\s+)*[A-Za-z_][\w:]*(?:<[^;=()]*>)?'
+                                r'(?:\s*[*&]+\s*|\s+)(?:const\s+)?[A-Za-z_]\w*\s*=(?!=)', body)
+                whole = O.DECL.match(body.strip() + ';')
+                if decl and decl.group(0).split()[0] not in O.KEYWORDS:
+                    regions.append((decl.end(), len(body), False))
+                elif whole and whole.group(1) not in O.KEYWORDS and whole.group(5) is None:
+                    pass    # a declaration with no initialiser: nothing to spell
+                elif parse(body.strip(), types) is not None:
                     regions.append((lead, len(body), False))
                 else:
                     eq = re.search(r'(?<![=!<>+\-*/%&|^])=(?!=)', body)
@@ -616,6 +623,19 @@ def inline_mutations(lines, start, end):
     return out
 
 
+def in_case_scope(lines, i, start):
+    """Whether line i sits directly under a case or default label (no block of its own between)."""
+    depth = 0
+    for j in range(i - 1, start - 1, -1):
+        code = O.strip_literals(O.code_of(lines[j]))
+        depth += code.count('}') - code.count('{')
+        if depth < 0:
+            return False
+        if depth == 0 and re.match(r'^\s*(case\b.*:|default\s*:)\s*$', code):
+            return True
+    return False
+
+
 def name_mutations(lines, start, end, types):
     out = []
     for i in range(start, end):
@@ -630,6 +650,8 @@ def name_mutations(lines, start, end, types):
         root = parse(cond, types)
         if root is None or root.kind in ('atom',) or root.effects:
             continue
+        if in_case_scope(lines, i, start):
+            continue    # a new local there would be skipped by the next case label
         indent = m.group(1)
         name = 'test_%d' % (i + 1)
 
@@ -832,7 +854,7 @@ def main(argv):
     del args
     unit, func = positional[0], positional[1]
     info = R.load_json(R.UNITS, {})[unit]
-    tree_text = (R.ROOT / info['source']).read_text(encoding='latin-1')
+    tree_text = Path(opts.get('--source', str(R.ROOT / info['source']))).read_text(encoding='latin-1')
     base_text = opened_text(tree_text, func, multi['--open'])
     short = re.sub(r'\W+', '_', func.split('(')[0].split('::')[-1])
     entry = opts.get('--entry')
@@ -859,7 +881,7 @@ def main(argv):
         n, v = r.rsplit('=', 1)
         refs[n] = int(v, 16)
     scorer = Scorer(unit, func, entry, symbol, refs, work, int(opts.get('--batch', '24')))
-    beam_width, max_depth = int(opts.get('--beam', '6')), int(opts.get('--depth', '4'))
+    beam_width, max_depth = int(opts.get('--beam', '6')), int(opts.get('--depth', '8'))
     slack, budget = int(opts.get('--slack', '0')), int(opts.get('--budget', '1500'))
     deadline = time.time() + float(opts.get('--hours', '6')) * 3600
     started = time.time()
@@ -886,8 +908,6 @@ def main(argv):
     for depth in range(max_depth):
         children = []
         for k in beam:
-            if k in expanded:
-                continue
             expanded.add(k)
             text, path = states[k]
             for kind, desc, new in mutations(text, func, kinds, alts, depth == 0, types):
@@ -922,12 +942,17 @@ def main(argv):
             break
         if scorer.compiles >= budget or time.time() > deadline:
             break
-        pool = [c for c in children + beam if c in scorer.cache and valid(scorer.cache[c]) and
-                scorer.cache[c]['diff'] <= scorer.cache[best_key]['diff'] + slack]
-        by_digest = {}
-        for c in sorted(pool, key=rank):
-            by_digest.setdefault(scorer.cache[c]['digest'], c)
-        beam = sorted(by_digest.values(), key=rank)[:beam_width]
+        # The next beam: unexpanded states within the slack, one per object first (best first), then further
+        # texts of the same objects (a walk along a plateau of equal code).
+        pool = sorted((c for c in states if c not in expanded and c in scorer.cache and valid(scorer.cache[c]) and
+                       scorer.cache[c]['diff'] <= scorer.cache[best_key]['diff'] + slack), key=rank)
+        first, rest, digests = [], [], set()
+        for c in pool:
+            (rest if scorer.cache[c]['digest'] in digests else first).append(c)
+            digests.add(scorer.cache[c]['digest'])
+        beam = (first + rest)[:beam_width]
+        if not beam:
+            break
         print('  beam %s' % ' '.join('%s' % scorer.cache[c]['diff'] for c in beam), flush=True)
     hours = (time.time() - started) / 3600
     # outputs

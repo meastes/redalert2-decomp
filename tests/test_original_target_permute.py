@@ -43,6 +43,10 @@ class ExpressionTests(unittest.TestCase):
         self.assertTrue(any('p->Value != 0 && a < b' not in t and 'p->Value' in t for t in texts))
         self.assertFalse(any('Get(p) + y' in t for t in texts))     # a call operand never moves
 
+    def test_declaration_type_is_not_an_operand(self):
+        text = 'void g(int a)\n{\n\tThing * p = Make(a);\n\tUse(p);\n}\n'
+        self.assertFalse(any('p * Thing' in t for k, d, t in P.mutations(text, 'g', {'comm'}, [], True)))
+
     def test_and_with_deref_not_swapped(self):
         self.assertFalse(any('p->Value != 0 && a < b' in t for k, d, t in variants(['comm'])))
 
@@ -75,6 +79,14 @@ class StatementTests(unittest.TestCase):
     def test_inline_once_used_local(self):
         texts = [t for k, d, t in variants(['inline'])]
         self.assertTrue(any('\t\ty = a + b;' in t or '\t\ty = (a + b);' in t for t in texts))
+
+    def test_no_named_condition_under_a_case_label(self):
+        text = 'int h(int a)\n{\n\tswitch (a) {\n\tcase 1:\n\t\tif (a > 2) {\n\t\t\treturn 1;\n\t\t}\n\t\tbreak;\n\t}\n\treturn 0;\n}\n'
+        self.assertEqual([], P.mutations(text, 'h', {'name'}, [], True))
+
+    def test_uninitialised_declaration_untouched(self):
+        text = 'void g(int a)\n{\n\tThing * p;\n\tp = Make(a);\n}\n'
+        self.assertFalse(any('p * Thing' in t for k, d, t in P.mutations(text, 'g', {'comm'}, [], True)))
 
     def test_named_condition(self):
         texts = [t for k, d, t in variants(['name'])]
