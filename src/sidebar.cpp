@@ -2111,7 +2111,6 @@ int SidebarClass::StripClass::Get_Progress(int index)
  *   12/31/1994 JLB : Created.                                                                 *
  *   08/06/1995 JLB : Handles multi factory tracking in same strip.                            *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 6 bytes differ by position, 9 instruction lines in 3 hunks (stack offsets blind), ours 2,760 B of 2,760, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 6 bytes differ (outline pixel channel shifts: the image packs Blue, Red, Green from the by-value copy, ours Blue, Green, Red; the text colour below is the image's. ra2-decomp's matched twin (2e5b2c1) measured, lane F62, 2026-11-25: its named print styles change nothing here (in Yuri's Revenge they meet a count for the observer rows, which RA2 lacks), its colour copy with the three-value call turns the text colour instead (48); neither pixel follows the local count, and distinct live globals turn them only to orders the image does not have) (lane F100, 2026-11-27: the outline's order is a count of this function's own referenced locals, but only while the pixel is written as Draw_Rect's argument beside the Rect temporary; with a named pixel or a named Rect it is the draft's order at every count. With the pixel as the argument, ra2-decomp's four named print styles (two units each) and two more locals (any two simple conditions held in bools) the function is exact, and Reposition_Sidebar 0x6819A0 then turns by 6 B (its six named ints are a window of the unit's count, and this function's locals move it; exact again only with ten more of its own). With Activate's draft compiled ahead all rows of the unit are exact with that form, so the three parked functions and the two count rows are one set: not landed. Patch: private/dossiers/fable/f100_tools/sidebar_draw_it_candidate.patch)
 void SidebarClass::StripClass::Draw_It(bool complete)
 {
 	if (AllowedToDraw && (IsToRedraw || complete)) { // RA2: only an active strip is drawn
@@ -2170,10 +2169,12 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 				**	Fetch the shape number for the object type located at this current working
 				**	slot. This shape pointer is used to draw the underlying graphic there.
 				*/
-				if (index < BuildableCount) {
+				bool occupied = index < BuildableCount; // RA2: the slot holds an entry
+				if (occupied) {
 					hover = button->Is_Hovered(); // RA2: the mouse is over the button and input is on (Is_Hovered 0x681690: nothing in the image calls it, so it is expanded here; same code)
 
-					if (Buildables[index].BuildableType != RTTI_SPECIAL) {
+					bool isobject = Buildables[index].BuildableType != RTTI_SPECIAL; // RA2: an object type, not a superweapon
+					if (isobject) {
 
 						obj = Fetch_Techno_Type(Buildables[index].BuildableType, Buildables[index].BuildableID);
 						if (obj != NULL) {
@@ -2288,8 +2289,7 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 					*/
 					RGBClass const & color = TooltipColor; // RA2: shared by the outline and the text below.
 					if (hover) {
-						int outline = DSurface::Build_Hicolor_Pixel(RGBClass(color));
-						SidebarSurface->Draw_Rect(window, Rect(x, y, 60, 48), outline);
+						SidebarSurface->Draw_Rect(window, Rect(x, y, 60, 48), DSurface::Build_Hicolor_Pixel(RGBClass(color)));
 					}
 
 					/*
@@ -2320,10 +2320,11 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 							if (total > 1 || total > 0 && !queue->Is_Currently_Producing(obj)) {
 								wchar_t buffer[256]; // RA2: the queued count, with a dimmed box behind it
 								swprintf(buffer, L"%d", total);
+								TextPrintType style = TextPrintType(0x242);
 								Point2D point(x + QUEUE_COUNT_X_OFFSET, y + 1);
-								Rect rect = Text_Rect(buffer, point, 0x242, 2, 1);
+								Rect rect = Text_Rect(buffer, point, style, 2, 1);
 								Blend_Rect(&rect, SidebarSurface, 0, 175);
-								Fancy_Text_Print(L"%d", *SidebarSurface, cliprect, point, pixel, 0, TextPrintType(0x242), total);
+								Fancy_Text_Print(L"%d", *SidebarSurface, cliprect, point, pixel, 0, style, total);
 								hasqueuecount = true;
 							}
 						}
@@ -2339,10 +2340,11 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 						**	Display text showing that the object is ready to place.
 						*/
 						if (state != NULL) {
+							TextPrintType style = TextPrintType(0x142);
 							Point2D point(x + TEXT_X_OFFSET, y + 1); // RA2: the readout sits on a dimmed box
-							Rect rect = Text_Rect(state, point, 0x142, 2, 1);
+							Rect rect = Text_Rect(state, point, style, 2, 1);
 							Blend_Rect(&rect, SidebarSurface, 0, 175);
-							Fancy_Text_Print(state, *SidebarSurface, cliprect, point, pixel, 0, TextPrintType(0x142));
+							Fancy_Text_Print(state, *SidebarSurface, cliprect, point, pixel, 0, style);
 						}
 
 						if (!completed) {
@@ -2355,15 +2357,17 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 							if (factory && !factory->Is_Building() || Buildables[index].Unknown_10 == 2) { // RA2: also an entry on hold (2)
 								wchar_t const * hold = StringTable::LoadString("TXT_HOLD", NULL, "D:\\Ra2\\Sidebar.CPP", 3070); // RA2: wide text
 								if (hasqueuecount) {
+									TextPrintType style = TextPrintType(0x42);
 									Point2D point(x + 2, y + 1); // RA2: left aligned next to the count
-									Rect rect = Text_Rect(hold, point, 0x42, 2, 1);
+									Rect rect = Text_Rect(hold, point, style, 2, 1);
 									Blend_Rect(&rect, SidebarSurface, 0, 175);
-									Fancy_Text_Print(hold, *SidebarSurface, cliprect, point, pixel, 0, TextPrintType(0x42));
+									Fancy_Text_Print(hold, *SidebarSurface, cliprect, point, pixel, 0, style);
 								} else {
+									TextPrintType style = TextPrintType(0x142);
 									Point2D point(x + TEXT_X_OFFSET, y + 1);
-									Rect rect = Text_Rect(hold, point, 0x142, 2, 1);
+									Rect rect = Text_Rect(hold, point, style, 2, 1);
 									Blend_Rect(&rect, SidebarSurface, 0, 175);
-									Fancy_Text_Print(hold, *SidebarSurface, cliprect, point, pixel, 0, TextPrintType(0x142));
+									Fancy_Text_Print(hold, *SidebarSurface, cliprect, point, pixel, 0, style);
 								}
 							}
 						}
@@ -2376,7 +2380,6 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 
 	}
 }
-#endif
 
 
 /***********************************************************************************************
