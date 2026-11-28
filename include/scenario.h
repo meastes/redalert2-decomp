@@ -521,11 +521,11 @@ class ScenarioClass {
 		 * hundredths where 100 leaves the color untouched.
 		 */
 		struct LightingStruct {
-			int RedTint;
-			int GreenTint;
-			int BlueTint;
-			int GroundLight;
-			int LevelLight;
+				int RedTint;
+				int GreenTint;
+				int BlueTint;
+				int GroundLight;
+				int LevelLight;
 		};
 
 		/*
