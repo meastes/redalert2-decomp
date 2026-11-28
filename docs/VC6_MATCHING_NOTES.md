@@ -7614,3 +7614,19 @@ line or ahead of each include; gw.py, the count window of another row under a va
 - Landed by lane O113 under the review ruling of 2026-11-28 (an include in an appended tail moves to its alphabetical place): rcptr.h, the
   tail's other include, was measured at its alphabetical place (after queue.h) with findmake.h moved and gives the same rows (every mapgen row
   exact, Generate_Urban_Buildings included), so both moved and the tail is gone.
+
+## A count tie can read the count at a helper the row expands, not at the row; the twins' function order is evidence for the helper's place (found in the rebuild (lane O113, high))
+
+Found in the rebuild (lane O113, high): mapgen MapGeneratorClass::Read_RMG_INI 0x579960 landed under Renegade's DynamicVectorClass copy assignment
+(lane F135's form) with the two count rows it turns answered in the same landing. About 40 single compiles and three whole-tree runs.
+
+- Re-measure a held header form over the whole tree after any change to the units it hurt: with findmake.h moved (Split_Region's landing),
+  Generate_Urban_Buildings no longer turned under the operator, and only OnChannelJoin and WinMain were left.
+- WinMain's tie (the config file pointer's reload placed on both arms of the depth buffer's `new`, or at the join) reads the declaration count
+  at Init_Keys, the static helper WinMain expands: one probe anywhere ahead of Init_Keys turns it, none after it does. A probe sweep by place
+  (after each include, then ahead of each file-scope item) finds the place in a dozen compiles.
+- Init_Keys had been put after RegisterClasses when it moved from init.cpp; both twin units (ra2-decomp's YR startup.cpp and
+  RobinDigitalPro/ra2-1001-decomp's 1.001 startup.cpp) place it directly ahead of RegisterClasses. At that place WinMain is exact and every
+  startup row stays exact: function order taken from a twin unit is ordinary structure, as an include order is.
+- wonline's anchor is recomputed by the rule from the unanchored file for the new header state: F126's single (Update_Buddy_Profile) goes back and
+  a different single (Save_Nickname) is the rule's set; the set read from the already anchored file (Send_Pending_Ping_Report) is not the rule's.
