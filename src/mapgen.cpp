@@ -33,6 +33,7 @@
 #include "data.h"
 #include "dbgprint.h"
 #include "fastmath.h"
+#include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI; with rcptr.h moved here from the appended tail to its alphabetical place: archive convention (27/27 units), no reference lists it for this unit, the image cannot confirm
 #include "house.h"
 #include "houstype.h"
 #include "incdec.h"
@@ -50,6 +51,7 @@
 #include "pcx.h"
 #include "progress.h"
 #include "queue.h"
+#include "rcptr.h" // RA2: rc_ptr; moved with findmake.h from the appended tail to its alphabetical place (the same rows exact either way)
 #include "rules.h"
 #include "smartdeform.h"
 #include "smudtype.h"
@@ -70,9 +72,6 @@
 #include "ramp.hh"
 #include "stringtable.h"
 #include "mapgen.h" // RA2: here, with _keyboar.h, _theater.h and keyboard.h in their alphabetical places, as ra2-decomp's mapgen.cpp lists its includes (ac45ee9e)
-
-#include "rcptr.h"
-#include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI
 
 #define RA2_SOURCE "D:\\Ra2\\MapGen.cpp" // RA2: the file name RA2 passes to StringTable::LoadString
 
@@ -1076,10 +1075,9 @@ void MapRegionClass::Increase_Height(char cell_height)
 /// neighbor instead. A region marked unsplittable is left well alone.
 /// </summary>
 /// <returns>bool; Was the region split?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 1603 bytes differ by position, 17 instruction lines in 6 hunks (stack offsets blind), ours 4,012 B of 4,012, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1,603 bytes differ by position against the image bound 0056ef20 (4,012 B; ours 4,004 B, 1,247 instructions for 1,250, all 59 calls in the image's order, every inlining decision the image's; 17 lines in 6 hunks by an exact LCS of the instruction lists, was 183 in 78 with 56 calls and 1,285 by position: lanes F87 and F88, structure over position) (ra2-decomp's bank banks/0x0058D620.cpp at 41d009df on origin/banked-forms, with its companion bodies: Get_Region indexing RMGCellData itself, which is what leaves it and ~MapRegionClass out of line here, and Grow_Water_Region with its own two deletes and the bounds test spelled out; Recount_Cells takes ra2-decomp main's `Cell empty_cell` text so that Create_Region_From_Cell stays exact beside that Get_Region; the bank's Increase_Height(int) is not taken: the image's symbol has a char and the text reads the same either way. Left, as the bank records for the twin: the top of the new_regions loop (the image reloads i past a jmp at 0056F89D and keeps the region in eax; ours keeps i in eax and the region in ecx), the place where `this` is reloaded after that loop (0056FE0F; ours ahead of the latch) and the order of the frame slots (i at 0x2C in the image, 0x3C here)); main: best 70.68, tried 7 times (bound, frame, order, inlining)
 bool MapRegionClass::Split_Region(void)
 {
-	int i = 0;
+	int i;
 	int j;
 	MapRegionClass * region;
 
@@ -1094,8 +1092,8 @@ bool MapRegionClass::Split_Region(void)
 	CellData::Reset_Spreads(false);
 
 	int spread_count = 0;
-	for (i = Cells.Count() - 1; i >= 0; i--) {
-		MapRegionClass::Get_Cell_Data(Cells[i]).RegionID = -2;
+	for (j = Cells.Count() - 1; j >= 0; j--) {
+		MapRegionClass::Get_Cell_Data(Cells[j]).RegionID = -2;
 	}
 
 	unsigned int target_count = Pick_Random_UInt(CellCount / 8, CellCount / 3);
@@ -1121,13 +1119,13 @@ bool MapRegionClass::Split_Region(void)
 		int cell_index = node->Element.X + MapCellStride * node->Element.Y;
 		CellNode * newnode = &nodes[node_count];
 
-		for (FacingType dir = FACING_FIRST; dir < FACING_COUNT; dir = (FacingType)(dir + FACING_90)) {
-			Cell ncell = Adjacent_Cell(node->Element, dir);
+		for (j = 0; j < FACING_COUNT; j += 2) {
+			Cell ncell = Adjacent_Cell(node->Element, (FacingType)j);
 			if (My_In_Radar(ncell)) {
 				if (CellData::Get_Region(ncell) == -2 && CellData::Get_Spread(ncell) != -3 && Map[ncell].Is_Tile_Clear()) {
 					newnode->Element = ncell;
 					newnode->Score = Get_Angle_Score(seed, ncell, dist);
-					MapRegionClass::Get_Cell_Data(cell_index + AStarFacingToOffset[dir]).SpreadID = -3;
+					MapRegionClass::Get_Cell_Data(cell_index + AStarFacingToOffset[j]).SpreadID = -3;
 					node_count++;
 					queue->Insert(*newnode++);
 				}
@@ -1141,13 +1139,13 @@ bool MapRegionClass::Split_Region(void)
 
 	CellData::Reset_Spreads(false);
 
-	CellNode * remaining = queue->Extract_Min();
+	node = queue->Extract_Min();
 	DynamicVectorClass<Cell> ncells;
 
-	while (remaining != NULL) {
-		Cell c = remaining->Element;
+	while (node != NULL) {
+		Cell c = node->Element;
 		MapRegionClass::Get_Cell_Data(c).RegionID = -3;
-		remaining = queue->Extract_Min();
+		node = queue->Extract_Min();
 	}
 
 	delete[] nodes;
@@ -1160,11 +1158,11 @@ bool MapRegionClass::Split_Region(void)
 		if (MapRegionClass::Get_Cell_Data(cell_index).RegionID < -1) {
 			int old_id = MapRegionClass::Get_Cell_Data(cell_index).RegionID;
 
-			region = new MapRegionClass(cell);
-			region->Cells.Add(cell);
-			region->CellCount++;
-			new_regions.Add(region);
-			MapRegionClass::Get_Cell_Data(cell_index).RegionID = region->ID;
+			MapRegionClass * new_region = new MapRegionClass(cell);
+			new_region->Cells.Add(cell);
+			new_region->CellCount++;
+			new_regions.Add(new_region);
+			MapRegionClass::Get_Cell_Data(cell_index).RegionID = new_region->ID;
 
 			DynamicVectorClass<Cell> open;
 			open.Set_Growth_Step(100000);
@@ -1180,9 +1178,9 @@ bool MapRegionClass::Split_Region(void)
 					if (My_In_Radar(ncell)) {
 						CellData & ndata = MapRegionClass::Get_Cell_Data(ncell);
 						if (ndata.RegionID == old_id) {
-							region->Cells.Add(ncell);
-							region->CellCount++;
-							ndata.RegionID = region->ID;
+							new_region->Cells.Add(ncell);
+							new_region->CellCount++;
+							ndata.RegionID = new_region->ID;
 							open.Add(ncell);
 						}
 					}
@@ -1283,41 +1281,38 @@ bool MapRegionClass::Split_Region(void)
 		if (region->CellCount > 100) {
 			int old_height = region->CellHeight;
 			unsigned int max_index = (unsigned int)heights.Count() - 1;
-			unsigned int index = Pick_Random_UInt(0, max_index);
-
-			region->CellHeight = heights[index];
+			region->CellHeight = heights[Pick_Random_UInt(0, max_index)];
 			int height_diff = region->CellHeight - old_height;
 			region->Increase_Height(height_diff);
-		} else {
-			if (merge_target != NULL) {
-				int old_height = region->CellHeight;
-				region->CellHeight = merge_height;
-				int height_diff = region->CellHeight - old_height;
-				region->Increase_Height(height_diff);
+			continue;
+		}
+		if (merge_target != NULL) {
+			int old_height = region->CellHeight;
+			region->CellHeight = merge_height;
+			int height_diff = region->CellHeight - old_height;
+			region->Increase_Height(height_diff);
 
-				for (j = region->Cells.Count() - 1; j >= 0; j--) {
-					Cell c = region->Cells[j];
-					merge_target->Cells.Add(c);
-					merge_target->CellCount++;
-					MapRegionClass::Get_Cell_Data(c).RegionID = merge_target->ID;
-				}
-
-				region->Discardable = true;
+			for (j = region->Cells.Count() - 1; j >= 0; j--) {
+				Cell c = region->Cells[j];
+				merge_target->Cells.Add(c);
+				merge_target->CellCount++;
+				MapRegionClass::Get_Cell_Data(c).RegionID = merge_target->ID;
 			}
+
+			region->Discardable = true;
 		}
 	}
 
-	for (i = MapRegionClass::MapRegions.Count() - 1; i >= 0; i--) {
-		region = MapRegionClass::MapRegions[i];
+	for (j = MapRegionClass::MapRegions.Count() - 1; j >= 0; j--) {
+		region = MapRegionClass::MapRegions[j];
 		if (region != this && region->Discardable) {
-			delete MapRegionClass::MapRegions[i];
+			delete MapRegionClass::MapRegions[j];
 		}
 	}
 
 	SplitCount++;
 	return(true);
 }
-#endif
 
 
 /// <summary>
@@ -4621,7 +4616,6 @@ inline double Sample_Truncated_Normal_Inline(double mean, double scale, double l
 /// Reads the random map generator's settings from RMG.INI's General section: the tiberium limits, the level light
 /// and theater ambient light lists, the vegetation limits, the tree count and the buildings that light ore patches.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 127 of 1897 bytes differ against the image-derived bound 00579960 (was 1,429; the three scalar reads through once-used int locals and the two ore-patch lamp lists assigned directly, as RobinDigitalPro/ra2-1001-decomp 0e7d050 src/m85/src/mapgen.cpp has them: reference-borne once-used copies, flag reference-borne if it lands; 81 of 83 calls in order); main: best 61.57, tried once
 void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 {
 	static char const * section = "General"; // RA2: the section name is a static pointer (0x7E0BE4), read for every key
@@ -4637,10 +4631,8 @@ void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 	TemperateAmbientLight.Clear();
 	SnowAmbientLight.Clear();
 
-	int minimum = ini->Get_Int(section, "RMGMinimumTiberium", RMGMinimumTiberium);
-	RMGMinimumTiberium = minimum;
-	int maximum = ini->Get_Int(section, "RMGMaximumTiberium", RMGMaximumTiberium);
-	RMGMaximumTiberium = maximum;
+	RMGMinimumTiberium = ini->Get_Int(section, "RMGMinimumTiberium", RMGMinimumTiberium);
+	RMGMaximumTiberium = ini->Get_Int(section, "RMGMaximumTiberium", RMGMaximumTiberium);
 	RMGLevelLightSettings = ini->Get_IntList(section, "RMGLevelLightSettings", RMGLevelLightSettings);
 	RMGVegetationMinimums = ini->Get_IntList(section, "RMGVegetationMinimums", RMGVegetationMinimums);
 	RMGVegetationMaximums = ini->Get_IntList(section, "RMGVegetationMaximums", RMGVegetationMaximums);
@@ -4652,8 +4644,7 @@ void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 	SnowAmbientRed = ini->Get_IntList(section, "SnowAmbientRed", SnowAmbientRed);
 	SnowAmbientGreen = ini->Get_IntList(section, "SnowAmbientGreen", SnowAmbientGreen);
 	SnowAmbientBlue = ini->Get_IntList(section, "SnowAmbientBlue", SnowAmbientBlue);
-	int trees = ini->Get_Int(section, "MaxTrees", MaxTrees);
-	MaxTrees = trees;
+	MaxTrees = ini->Get_Int(section, "MaxTrees", MaxTrees);
 
 	TemperateOrePatchLamps = TGet_TypeList<BuildingTypeClass>(*ini, section, "TemperateOrePatchLamps", TemperateOrePatchLamps);
 	SnowOrePatchLamps = TGet_TypeList<BuildingTypeClass>(*ini, section, "SnowOrePatchLamps", SnowOrePatchLamps);
@@ -4661,7 +4652,6 @@ void MapGeneratorClass::Read_RMG_INI(void) // RA2: not in TibSun, at 0x579960
 	delete ini;
 	file.Close();
 }
-#endif
 
 
 

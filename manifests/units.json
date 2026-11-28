@@ -78201,6 +78201,15 @@
     "main_source": "src/recovered/mapgen.cpp"
    },
    {
+    "entry": "0056ef20",
+    "body": 4012,
+    "padding": 4,
+    "symbol": "?Split_Region@MapRegionClass@@QAE_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0056fed0",
     "body": 353,
     "padding": 15,
@@ -78701,6 +78710,15 @@
     "symbol": "?Sample_Truncated_Normal@@YINNNNN@Z",
     "main_symbol": "?Sample_Truncated_Normal@@YGNNNNN@Z",
     "main_source": "src/recovered/mapgen.cpp"
+   },
+   {
+    "entry": "00579960",
+    "body": 1897,
+    "padding": 7,
+    "symbol": "?Read_RMG_INI@MapGeneratorClass@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "0057a0d0",
@@ -79484,7 +79502,7 @@
     "entry": "0058b400",
     "body": 17,
     "padding": 15,
-    "symbol": "_$E289",
+    "symbol": "_$E290",
     "main_symbol": "_$E119",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79492,7 +79510,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E286",
+    "symbol": "_$E287",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79500,7 +79518,7 @@
     "entry": "0058d970",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E287",
+    "symbol": "_$E288",
     "main_symbol": "_$E117",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79596,7 +79614,7 @@
     "entry": "0058dc70",
     "body": 34,
     "padding": 14,
-    "symbol": "??0?$TypeList@PAVBuildingTypeClass@@@@QAE@XZ",
+    "symbol": "??0?$TypeList@PBVBuildingTypeClass@@@@QAE@XZ",
     "main_symbol": "??0?$TypeList@PAVBuildingTypeClass@@@@QAE@XZ",
     "main_source": "src/recovered/classes/TypeList_BuildingTypeClass_ptr/Default_Constructor.cpp"
    },
@@ -79604,7 +79622,7 @@
     "entry": "0058dca0",
     "body": 132,
     "padding": 12,
-    "symbol": "??4?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAEAAV0@ABV0@@Z",
+    "symbol": "??4?$DynamicVectorClass@PBVBuildingTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_symbol": "??4?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAEAAV0@ABV0@@Z",
     "main_source": "src/recovered/classes/DynamicVectorClass_BuildingTypeClass_ptr/operator_assign.cpp"
    },
@@ -80036,7 +80054,7 @@
     "entry": "0058eed0",
     "body": 136,
     "padding": 8,
-    "symbol": "??0?$TypeList@PAVBuildingTypeClass@@@@QAE@ABV0@@Z",
+    "symbol": "??0?$TypeList@PBVBuildingTypeClass@@@@QAE@ABV0@@Z",
     "main_symbol": "??0?$TypeList@PAVBuildingTypeClass@@@@QAE@ABV0@@Z",
     "main_source": "src/recovered/classes/TypeList_BuildingTypeClass_ptr/Copy_Constructor.cpp"
    },
@@ -80361,20 +80379,31 @@
    "?ID@?$VectorClass@V?$TRect@H@@@@UAEHPBV?$TRect@H@@@Z": "0058e720",
    "?GetItem@?$VectorClass@V?$TRect@H@@@@UBE?AV?$TRect@H@@H@Z": "0058dde0",
    "__real@8@4001a000000000000000": "007a5d40",
-   "__real@8@3ff9f5c28f5c28f5c000": "007a5e10"
+   "__real@8@3ff9f5c28f5c28f5c000": "007a5e10",
+   "??_C@_07FFEJ@RMG?4INI?$AA@": "007e1884",
+   "??_C@_08HFPJ@MaxTrees?$AA@": "007e1764",
+   "??_C@_0BA@FDKK@SnowAmbientBlue?$AA@": "007e1770",
+   "??_C@_0BB@ECKD@SnowAmbientLight?$AA@": "007e17e8",
+   "??_C@_0BB@EGDO@SnowAmbientGreen?$AA@": "007e1780",
+   "??_C@_0BC@HKBF@SnowOrePatchLamps?$AA@": "007e1738",
+   "??_C@_0BD@BEOC@RMGMaximumTiberium?$AA@": "007e185c",
+   "??_C@_0BD@OHNL@RMGMinimumTiberium?$AA@": "007e1870",
+   "??_C@_0BE@FJKD@TemperateAmbientRed?$AA@": "007e17d4",
+   "??_C@_0BF@ENDD@TemperateAmbientBlue?$AA@": "007e17a4",
+   "??_C@_0BG@EICA@TemperateAmbientGreen?$AA@": "007e17bc",
+   "??_C@_0BG@EMLN@TemperateAmbientLight?$AA@": "007e17fc",
+   "??_C@_0BG@FKAP@RMGVegetationMinimums?$AA@": "007e182c",
+   "??_C@_0BG@FMCH@RMGLevelLightSettings?$AA@": "007e1844",
+   "??_C@_0BG@JGA@RMGVegetationMaximums?$AA@": "007e1814",
+   "??_C@_0BH@IGBL@TemperateOrePatchLamps?$AA@": "007e174c",
+   "??_C@_0P@MAEF@SnowAmbientRed?$AA@": "007e1794",
+   "_?section@?1??Read_RMG_INI@MapGeneratorClass@@QAEXXZ@4PBDB": "007e0be4"
   },
   "partial_ok": true,
   "data_bound_by": {
    "__theater_names": "layout"
   },
-  "data_bound_by_note": "DECISIONS 'Rebuild data no exact code refers to' (review 2026-11-19), A: file-scope data placed by position, run-anchored (Read_RMG_INI's static is missing while it is parked, so the section has no one base). MapSeedSelection 0x7E0ADC and MapSeedPreviewFlag 0x7E0AE0 are bound by Map_Seed_Dialog_Proc's references since it is exact (lane R55); _theater_names 0x7E0B08 (no code reads it) between _resource_names and _time_names. Names and types are mischa85's mapgen.cpp text (hypothesis). The 20-byte tables at 0x7E0B94 and 0x7E0C4C (no reference, no name in TibSun, ra2-decomp or mischa85) are not declared and stay scaffolding.",
-  "data_pending": [
-   {
-    "address": "007e0be4",
-    "size": 4,
-    "owner": "00579960"
-   }
-  ]
+  "data_bound_by_note": "DECISIONS 'Rebuild data no exact code refers to' (review 2026-11-19), A: file-scope data placed by position, run-anchored (placed while Read_RMG_INI was parked and its static missing; since lane O113 the static at 0x7E0BE4 is bound by Read_RMG_INI's references). MapSeedSelection 0x7E0ADC and MapSeedPreviewFlag 0x7E0AE0 are bound by Map_Seed_Dialog_Proc's references since it is exact (lane R55); _theater_names 0x7E0B08 (no code reads it) between _resource_names and _time_names. Names and types are mischa85's mapgen.cpp text (hypothesis). The 20-byte tables at 0x7E0B94 and 0x7E0C4C (no reference, no name in TibSun, ra2-decomp or mischa85) are not declared and stay scaffolding."
  },
  "building": {
   "core": [

@@ -2456,7 +2456,7 @@
       },
       {
         "path": "include/vector.h",
-        "sha256": "5f7557cb119384a3289665f6be8222bdb51cd02735c5c27127e22088ca039ed5"
+        "sha256": "2b7e0a66775bcc45a1270509e120818c42bbc2f41220b21d575bb444f70cf318"
       },
       {
         "path": "include/vector3.h",
@@ -4135,7 +4135,7 @@
     ["rebuild-map", 331],
     ["rebuild-map2", 14],
     ["rebuild-map3", 12],
-    ["rebuild-mapgen", 292],
+    ["rebuild-mapgen", 298],
     ["rebuild-mapsel", 27],
     ["rebuild-matrix3d", 42],
     ["rebuild-mech", 33],
@@ -5298,7 +5298,7 @@
     "rebuild-map": "03a005399f867c5af51b029e9bb1730ea70ee613aac287533252619a9d3ba0a1",
     "rebuild-map2": "3f610bc6ea5d3571c3dc52dc19c2aaf11ac2a99291d07ad97fa7ab7a46c35a67",
     "rebuild-map3": "56d7c0e6678c6e9f84d3e5e7a0218006355f18aa4964671dd6f9baf2c5ae5ea0",
-    "rebuild-mapgen": "1dd3299055d7fa67f04bacc98aafa300fc85da9f99fcf21f746a98f05c30bea4",
+    "rebuild-mapgen": "1dc1ebc3fa4bd07d9fa6f632c4ba45bbc5204e8c648fac88c1344bcea25f35ac",
     "rebuild-mapsel": "7b494df425a4e20b7857e5cbfbd133c636f1dcfe04ca8419402560c63f4a175f",
     "rebuild-matrix3d": "b038db540f91e324c5270cbca7c66351cc759426f0bfd029866da8fc58d92c52",
     "rebuild-mech": "6022558e51d740a40a3fdacb0ae3480165c8cbe2b14aeb28bd6ee71d346d4bba",
@@ -5417,7 +5417,7 @@
     "rebuild-special": "6b4b8264727c05d9e63dca9b629f618161505de389882e5b530707ef12aa36bc",
     "rebuild-sprite": "a1c553070a115823656968e936ec70061727365a9184025e7e403f901667427f",
     "rebuild-srfcache": "057c4551c483b793b03afc299e9cf4a99fb1ad8b13a75b312b0b9ab2040b1235",
-    "rebuild-startup": "7c312f68f2e2db0f19e6ad09e5890e098fb10d9b39c98001c18ed383f2750612",
+    "rebuild-startup": "592cd7cffabe8968590a20e0b85f48403a9b9fee3793ce55b579bcc1925b35f8",
     "rebuild-statbtn": "b3f470db49c27c41251b3414e3dfd186ea6cf4ba09ef90eae769f5e7d9cc904a",
     "rebuild-stats": "9c887410ec125eb12a7a8766311f0c56e3ff3dfd4af2986ef5f536d6b01a879e",
     "rebuild-stbuffer": "20238d590bcfad32cd8a6ad1ffa3c9aac8b13ac1d1f4a7e1b7dd556c43022751",
@@ -5513,7 +5513,7 @@
     "rebuild-winstub": "b78c9db6f283cc25d434da81a8a4856351b8fc85b93e9d9046cb80f77e1994e5",
     "rebuild-wolpersonainformation": "95241b85bef73caf933c52ed65e85464bf377c16af41de150e7714becc668fc2",
     "rebuild-wolstart": "bf56f4634214f5adeb6c64d5378d0fd6c795311f0eef5896814b1a5e3dd84916",
-    "rebuild-wonline": "b94c1aac0486b2745b24e7db3d9638a231d65c6c94fea61519bda9c917404c17",
+    "rebuild-wonline": "62e9c694590434a4e9b73f19ce433260728603df568e68590a83d2de2cf07ca2",
     "rebuild-worlddom": "2e301d83fba692b5617f057dc0e24b991e99168bd3d1756446b9ba0329191756",
     "rebuild-writepcx": "ca354ce9a6312c0fc27133af4408377962e47820f462622303aecb137b25616f",
     "rebuild-wspipx": "f99243f659b4470b575b61a22ef471710c51c0ae506a01e3f42bdbc6e97d326f",
