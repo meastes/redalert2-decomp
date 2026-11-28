@@ -10498,27 +10498,11 @@ TextNode * NodeList::Add_Node(int length)
 	return node;
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 53 bytes differ by position, 26 instruction lines in 13 hunks (stack offsets blind), ours 6,895 B of 6,895, with 2 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 86 bytes differ against the image-derived bound 005f4ba0 (6,895 body bytes; ours 6,895 B, the frame 0x2b80, the switch layout and all 134 calls as the image; 37 instruction lines off by exact longest common subsequence, 22 hunks, of which 10 are the unbound text buffer; was 6042 and 418 lines) (lane F85, no text change: the draft has three allocation states, not two: this text; one more read or store of the record at any of 8 case tops tried gives a third state (6,944 B; with a store the frame is 0x2b78 and the paint case has no zero register: what lane F84 put down to lparam's address); the held line height gives the exchanged state, and with it one record reference returns the image's state only at the tops of cases 0x4DD, 0x4F1 and 0x4E8 (a store also at 0x4BD), does not at the other 20 case tops, and two give the third state; a global store in place of the record reference never does; not moved under the hold: the three height reads through one accessor (on the font or on the record), the item and index aliases written out, the bool stores as if/else or conditional, a cursor for the blend loop, the fill through a helper on the pointer or the record, seven declaration orders of result, wide, pass_on, proc and the record) (lane F84: the bank's three Yuri's Revenge values read against the image and set to RA2's: the frame drawn one pixel thick, the button-down sound Rule->GUIComboOpenSound (an int member: with the VocType member the WideWstring delete was expanded), and the set-colour case with one bound test and no copy of lparam to +0x1D8 (that copy took lparam's address and cost the frame 8 bytes and the paint case its zero register); left, the same residue ra2-decomp records for the twin 0x617250 (99.0 there): the subclassed case reads the font's line height ahead of the item-height query and holds it in edi across the call, ours reads it after; every form that reads it first (a local, a helper on the font or on the record, Robin's conditional) flips the record and the result between ebx and edi for the whole function (346 lines), and with one more reference to the record (a probe store) the image's allocation returns with that block right, leaving the fill's operand order (lea edi ahead of mov ecx), the dropdown height clamp built in esi (mov esi, ecx / sub esi, eax) and one reload a line early; the bank port before it: ra2-decomp banked-forms 41d009df banks/0x00617250.cpp ComboBoxHandler whole, RA2 fields and names: 128 of 134 calls in order, was 101, 1419 instruction lines off, was 2739; before that position score 6481, was 6532; 2,696 instruction lines off of 2,197, was 2,707; 98 of 134 calls in order: the record fetched through the unit's Get_Record, ra2-decomp's Find_Data, which gives the image's out-of-line Dictionary::keyHash call at the top (lanes F77, F79); before that the background pixel count computed before the surface lock, as RA2 1.001 and the image do, was 6541; image-faithful reads; position score 6541, was 6501: the dropdown handle is read from WinData again after ReleaseCapture and after notifying the parent, as the image does at 005f587b and 005f589e (RA2 1.001 cac41ca); owner ruling 2026-11-25; before that 6502; the forwarded dropdown result returned on its own path, as ra2-decomp's attempt f9e49e2 separates it; the dropdown's visible rows computed before the count is read, as ra2-decomp's banked form banks/0x00617250_odh.cpp (11df85d) has it; the item-data and selection cases first in the bank's order, RA2 case bodies and fall-through groups kept; the text query's shared result with the signed clamp and the item sentinel tested before null as the bank has them)
 namespace OwnerDraw {
 
-static inline WNDPROC Find_Original_Proc(HWND & window)
+static inline int Line_Height(BitFont * font)
 {
-	WNDPROC proc = NULL;
-	::Window_Proc_Table.getValue(window, proc);
-	return proc;
-}
-
-static inline char Remove_Entry(Dictionary<unsigned int, WinData> & dict, HWND & window)
-{
-	WinData data;
-	return(dict.remove((unsigned int const &)window, data));
-}
-
-static inline int Copy_Wide_Text(wchar_t * dest, wchar_t const * source, unsigned int capacity)
-{
-	wcsncpy(dest, source, capacity);
-	dest[capacity - 1] = 0;
-	return wcslen(dest);
+	return font->LineHeight;
 }
 
 LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
@@ -10527,7 +10511,8 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 	LRESULT result = 0;
 	int wide = 1;
 	bool pass_on = true;
-	WNDPROC proc = Find_Original_Proc(window);
+	WNDPROC proc = NULL;
+	::Window_Proc_Table.getValue(window, proc);
 
 	RECT display_rect;
 	Get_Display_Rect(window, &display_rect);
@@ -10613,7 +10598,7 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 						::Surface_Count--;
 					}
 
-					Remove_Entry(::Control_Table, dropdown_window);
+					::Control_Table.remove((unsigned int const &)dropdown_window);
 					data->IsEditFocus = 0;
 				}
 				break;
@@ -10650,6 +10635,9 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 
 			if (display_rect.bottom + height > parent_rect.bottom) {
 				height = parent_rect.bottom - display_rect.bottom;
+				if (height < item_height) {
+					height = parent_rect.bottom - display_rect.bottom;
+				}
 			}
 
 			RECT parent_display;
@@ -10929,19 +10917,22 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 			return(drop_result);
 	}
 
-		case OD_SUBCLASSED:
+	case OD_SUBCLASSED: {
 			int initialized;
 			memcpy(&initialized, data->Reserved_18 + 4, sizeof(initialized));
-			if (!initialized || SendMessageA(window, CB_GETITEMHEIGHT, 0, 0) != data->Font->LineHeight + 6) {
-				SendMessageA(window, CB_SETITEMHEIGHT, (WPARAM)-1, data->Font->LineHeight + 2);
-				SendMessageA(window, CB_SETITEMHEIGHT, 0, data->Font->LineHeight + 6);
+			if (!initialized || SendMessageA(window, CB_GETITEMHEIGHT, 0, 0) != Line_Height(data->Font) + 6) {
+				SendMessageA(window, CB_SETITEMHEIGHT, (WPARAM)-1, Line_Height(data->Font) + 2);
+				SendMessageA(window, CB_SETITEMHEIGHT, 0, Line_Height(data->Font) + 6);
 				initialized = 1;
 				memcpy(data->Reserved_18 + 4, &initialized, sizeof(initialized));
 			}
 			data->HadTabStop = -1;
-			memset(data->ItemColors, 0xFF, sizeof(data->ItemColors));
+			for (int i = 0; i < sizeof(data->ItemColors) / sizeof(data->ItemColors[0]); ++i) {
+				data->ItemColors[i] = -1;
+			}
 			pass_on = false;
 		break;
+	}
 
 		case WM_PAINT: {
 			BitFont * font = data->Font;
@@ -11028,16 +11019,7 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 
 			if ((style & 3) == 3) {
 				int sel = CallWindowProcA(proc, window, CB_GETCURSEL, 0, 0);
-				HWND owner = window;
-				WNDPROC item_proc = Find_Original_Proc(owner);
-				_buffer[0] = 0;
-				int item = CallWindowProcA(item_proc, owner, 0x199, sel, 0);
-				if (item == -1 || item == 0) {
-					item = CallWindowProcA(item_proc, owner, CB_GETITEMDATA, sel, 0);
-				}
-				if (item != -1 && item != 0) {
-					Copy_Wide_Text(_buffer, ((TextNode *)item)->Data, 256);
-				}
+				Get_Item_Text(window, sel, _buffer, 256);
 
 				int text_color = Text_Color;
 				if (data->IsAlternateColors) {
@@ -11082,14 +11064,14 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 	}
 
 	if (pass_on) {
-		WNDPROC original = Find_Original_Proc(window);
+		WNDPROC original = NULL;
+		::Window_Proc_Table.getValue(window, original);
 		result = CallWindowProcA(original, window, message, wparam, lparam);
 	}
 	return(result);
 }
 
 }
-#endif
 
 #ifdef RA2_NON_MATCHING // not exact: 13825 bytes differ by position, 1061 instruction lines in 482 hunks (stack offsets blind), ours 14,480 B of 14,618, with 3 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 13820 bytes differ against the image-derived bound 005f6690 (14,618 body bytes, 6 padding) (position score 13820, was 12208, taken for the structure under the owner's ruling: 1,877 instruction lines off of 4,435, was 2,215 (stack offsets blind; 565 with registers blind too, was 603); 14,480 B, was 14,592; the frame, the switch layout and the inline decisions as before (lane F82): the two int add sites test `length() > position`, the spelling the delete-string case already has, so ArrayList::add's position clamp is kept as in the image (after `position < length()` VC6 folds it away), and the post-switch block's two parent handles are block locals (the image holds each in a scratch register and never writes the function's parent slot); with the clamp present the record and the parent take registers across the switch (ebx, edi) where the image reloads the record from its slot in each case, the preamble is 62 lines further off and the frame slots move (in the preamble the form without the clamp had the image's slots but for four); left: that allocation; the image keeps the message in ebx and the scroll bar width in edi from the preamble to the switch, so that all four saved registers are busy in the scroll block and the SendMessage pointer loses its register there, which is why the image loads it case by case and calls through memory in the paint loop (with the block's SendMessage calls taken out as a test the draft's cases load it as the image does); the add-string column loop reads its counter from memory with no strength reduction (reproduced only by a counter read through a named reference, no natural form found); the paint loop holds a zero in ebx through Get_Item_Text's expansion; the record's WideText delete is expanded in the post-switch block; before that position score 12208, was 13716: 2,215 instruction lines off of 4,435, was 2,876 (stack offsets blind; 603 with registers blind too, was 1,276); 14,592 B; the frame is the image's, 0x2d2c; the switch, the post-switch block and the erase-background return are laid out as in the image; every inline decision is the image's but one in the post-switch block (lane F81): the rest of ra2-decomp's ListBoxHandler ported (src/ownrdraw.cpp at 82250f72: the preamble, the paint case with the row text through the unit's Get_Item_Text, the selection, item-data, top-index, column, hit-test, delete-item and size cases, the post-switch block), and read against the image: the select-range case beside the item-rect case (the image calls its setSize's shrinkVector out of line, as an earlier site does), the Yuri's Revenge-only row bound of the button-down case left out, the add-string calls with the narrow branch first, the tip's empty test as a branch, the scroll bar's record looked up by a reference to the member (the image keeps its address and reads the member through it), the parent of each selection notice in a local of its own (the image holds it in a register and never writes the function's parent slot; with the parent out of the registers the record is reloaded from its slot in each case as in the image), the paint case's row index an LRESULT of its own (Get_Item_Text takes the index by reference, which kept the function's index in memory through the loop; the image has it in ebp); left: the preamble's rectangle sums are scheduled differently and the message is not held in ebx up to the switch, the paint loop keeps the SendMessage pointer in a register where the image calls through memory, ArrayList::add's position clamp is folded away at the two int sites, the record's WideText is deleted inline in the post-switch block where the image calls the scalar deleting destructor; before that position score 13716, was 13857: 2,938 instruction lines off of 4,435, was 3,759; 227 of 274 calls in order, was 202; 14,608 B, was 14,512 (lane F80): the three text-message groups ported from ra2-decomp's ListBoxHandler (src/ownrdraw.cpp at 82250f72, PR #406: the narrow search, add and get messages each convert or clear wide_messages and fall into the wide group, the node made through Add_Node and dropped through Remove_Node), which gives the image's switch (every case group at its own entry and in the image's layout order, the message kept in ebx), and the case groups in that text's source order; left: the frame is 0x204 over (0x2f30 for 0x2d2c), the post-switch block and the erase-background return are laid out early, the paint case has three wcsncpy sites for the image's two; the bank's newest order (origin/banked-forms 41d009df, 0x00618D40.cpp) gives the image's size exactly, 14,618 B, at 3,053 lines; before that position score 13857, was 13798, taken for the structure under the owner's ruling: 3,759 instruction lines off of 4,435, was 3,814; 202 of 274 calls in order, was 201; 14,512 B: the record fetched through the unit's Get_Record, ra2-decomp's Find_Data, which gives the image's out-of-line Dictionary::keyHash call at the top (lanes F77, F79); the whole port of ra2-decomp's ListBoxHandler (PR #406, unmarked there) is still to do; image-faithful widths; before that position score 13802, was 13791: the subclassed item height read and added as a dword before the low-word mask, as the image does at 0x005F861F; before that 13841; the three selection queries read the state through ArrayList::get as RA2 1.001 does, one indexed load each as in the image; before that 13847; the selection-change notifications sent with MAKEWPARAM and the SDK LBN_ codes; before that 14527; the message groups in the order of ra2-decomp's banked form banks/0x00618D40_lbh.cpp (11df85d), each RA2 handler and fall-through chain kept)
 namespace OwnerDraw {
