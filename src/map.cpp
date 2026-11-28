@@ -306,17 +306,6 @@ double Random_Fraction(void);
 
 
 
-/*
- * Enum for bridge middle tile offsets.
- */
-enum {
-	BRIDGE_MIDDLE_OK,
-	BRIDGE_MIDDLE_DAMAGED_1, /// damaged, connected one way
-	BRIDGE_MIDDLE_DAMAGED_2, /// damaged, connected the other way
-	BRIDGE_MIDDLE_DAMAGED_3, /// damaged, connected both ways
-	BRIDGE_MIDDLE_DESTROYED
-};
-
 
 
 
@@ -425,14 +414,6 @@ static inline unsigned short Cell_Subzone(MapClass * map, Cell const & cell, int
 
 
 
-
-/// <summary>
-/// RA2
-/// </summary>
-static inline Cell Bridge_Start_Cell(Cell const & cell, FacingType facing)
-{
-	return(Adjacent_Cell(cell, facing));
-}
 
 
 
@@ -4312,6 +4293,16 @@ bool MapClass::Base_Region(Cell const & cell, HousesType & house, ZoneType & zon
 }
 
 
+/*
+ * Enum for bridge middle tile offsets.
+ */
+enum {
+	BRIDGE_MIDDLE_OK,
+	BRIDGE_MIDDLE_DAMAGED_1, /// damaged, connected one way
+	BRIDGE_MIDDLE_DAMAGED_2, /// damaged, connected the other way
+	BRIDGE_MIDDLE_DAMAGED_3, /// damaged, connected both ways
+	BRIDGE_MIDDLE_DESTROYED
+};
 /// <summary>
 /// Marks a bridge end as damaged or whole.
 /// A bridge end is drawn from several cells sharing one tile piece, so this routine spreads
@@ -12401,6 +12392,14 @@ Cell MapClass::Closest_Edge_Cell(Cell const & cell, bool inset)
 	return(Cell(point.X, point.Y));
 }
 
+
+/// <summary>
+/// RA2
+/// </summary>
+static inline Cell Bridge_Start_Cell(Cell const & cell, FacingType facing)
+{
+	return(Adjacent_Cell(cell, facing));
+}
 
 /// <summary>
 /// Marks the cells left behind by collapsed bridge spans.
