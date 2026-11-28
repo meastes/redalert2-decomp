@@ -33,7 +33,7 @@
 #include "data.h"
 #include "dbgprint.h"
 #include "fastmath.h"
-#include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI
+#include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI; with rcptr.h moved here from the appended tail to its alphabetical place: archive convention (27/27 units), no reference lists it for this unit, the image cannot confirm
 #include "house.h"
 #include "houstype.h"
 #include "incdec.h"
@@ -51,6 +51,7 @@
 #include "pcx.h"
 #include "progress.h"
 #include "queue.h"
+#include "rcptr.h" // RA2: rc_ptr; moved with findmake.h from the appended tail to its alphabetical place (the same rows exact either way)
 #include "rules.h"
 #include "smartdeform.h"
 #include "smudtype.h"
@@ -71,8 +72,6 @@
 #include "ramp.hh"
 #include "stringtable.h"
 #include "mapgen.h" // RA2: here, with _keyboar.h, _theater.h and keyboard.h in their alphabetical places, as ra2-decomp's mapgen.cpp lists its includes (ac45ee9e)
-
-#include "rcptr.h"
 
 #define RA2_SOURCE "D:\\Ra2\\MapGen.cpp" // RA2: the file name RA2 passes to StringTable::LoadString
 

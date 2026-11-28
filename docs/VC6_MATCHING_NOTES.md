@@ -7611,3 +7611,6 @@ line or ahead of each include; gw.py, the count window of another row under a va
   re-run the form search on the candidate, not only the row check.
 - Initializer rows after the function are renamed by xcu (the function advances the compiler's `_$E` counter by one), and the image-derived
   row is added to units.json by hand before the catalog run; `rebuild.py check` does not report a function that has no row.
+- Landed by lane O113 under the review ruling of 2026-11-28 (an include in an appended tail moves to its alphabetical place): rcptr.h, the
+  tail's other include, was measured at its alphabetical place (after queue.h) with findmake.h moved and gives the same rows (every mapgen row
+  exact, Generate_Urban_Buildings included), so both moved and the tail is gone.
