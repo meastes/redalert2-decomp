@@ -132840,6 +132840,15 @@
     "main_source": "src/recovered/queue.cpp"
    },
    {
+    "entry": "006282d0",
+    "body": 1455,
+    "padding": 1,
+    "symbol": "?Extract_Compressed_Events@@YIHPAXH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00628880",
     "body": 2454,
     "padding": 10,
@@ -133029,7 +133038,14 @@
    "_?$S244@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
    "_?$S246@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
    "_?$S247@?3??Queue_AI_Multiplayer@@YIXXZ@4EA": "00a780d0",
-   "?SavedUnitCounts@@3PAHA": "00a76b74"
+   "?SavedUnitCounts@@3PAHA": "00a76b74",
+   "?MegamissionUnitLists@@3PAY0IA@VxTargetClass@@A": "00aabed0",
+   "??_C@_0BK@JECE@Decoding?5new?5MEGAMISSION?6?$AA@": "007ecec0",
+   "??_C@_0CE@PFCF@Frame?5?$CFd?3Empty?5megamission?5decod@": "007ece9c",
+   "??_C@_0CM@NLGB@Frame?5?$CFd?3?5Empty?5event?5being?5adde@": "007ecdc8",
+   "??_C@_0DA@CDMK@Used?5old?5unit?5list?5in?5slot?5?$CFd?5?9?5@": "007ecdf4",
+   "??_C@_0DK@MOHO@Got?5new?5unit?5list?5for?5player?5?$CFd?5@": "007ece60",
+   "??_C@_0DM@COCM@Frame?5?$CFd?3Empty?5megamission?5decod@": "007ece24"
   },
   "partial_ok": true,
   "count_watch": {
