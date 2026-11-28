@@ -160,11 +160,13 @@
 #include "overtype.h"
 #include "partsys.h"
 #include "queue.h"
+#include "reestablish.h" // RA2: Captured remembers the captured contacts; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "revent.h"
 #include "rules.h"
 #include "scheme.h"
 #include "session.h"
 #include "shapeset.h"
+#include "side.h" // RA2: SideClass::From_Name for the garrison owner; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "smudtype.h"
 #include "stimer.h"
 #include "sun.h"
@@ -190,9 +192,7 @@
 #include "color.hh"
 #include "ftimer.h"
 
-#include "side.h" // RA2: SideClass::From_Name for the garrison owner
 #include "bomb.h" // RA2: Active_Click_With reads the attached bomb's owner
-#include "reestablish.h" // RA2: Captured remembers the captured contacts
 
 void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr); // RA2: defined after its first caller
 

@@ -135,6 +135,7 @@
 #include "script.h"
 #include "session.h"
 #include "smudge.h"
+#include "stlscore.h" // RA2: the single player score screen (0x69A640); moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "surface.h"
 #include "swizzle.h"
 #include "tactical.h"
@@ -179,7 +180,6 @@
 #include "wstring.h"
 #include "mpscore.h"
 #include "narrow.h" // RA2: Narrow_Text, ra2-decomp 61ba2ad
-#include "stlscore.h" // RA2: the single player score screen (0x69A640)
 
 void Audio_Pause_All(void);
 void Audio_Resume_All(void);
