@@ -5313,16 +5313,16 @@ void MapGeneratorClass::Init_Map(bool full_init) // RA2: RA2's form (0x57AE00): 
 	Map.Compute_Radar_Image();
 
 	Scen->AmbientLight = SeedData.Biome == 0 ? TemperateAmbientLight[SeedData.Time] : SnowAmbientLight[SeedData.Time]; // RA2: the lighting comes from RMG.INI
-	Scen->LevelLight = RMGLevelLightSettings[SeedData.Time];
-	Scen->RedTint = SeedData.Biome == 0 ? TemperateAmbientRed[SeedData.Time] : SnowAmbientRed[SeedData.Time];
-	Scen->GreenTint = SeedData.Biome == 0 ? TemperateAmbientGreen[SeedData.Time] : SnowAmbientGreen[SeedData.Time];
-	Scen->BlueTint = SeedData.Biome == 0 ? TemperateAmbientBlue[SeedData.Time] : SnowAmbientBlue[SeedData.Time];
+	Scen->NormalLighting.LevelLight = RMGLevelLightSettings[SeedData.Time];
+	Scen->NormalLighting.RedTint = SeedData.Biome == 0 ? TemperateAmbientRed[SeedData.Time] : SnowAmbientRed[SeedData.Time];
+	Scen->NormalLighting.GreenTint = SeedData.Biome == 0 ? TemperateAmbientGreen[SeedData.Time] : SnowAmbientGreen[SeedData.Time];
+	Scen->NormalLighting.BlueTint = SeedData.Biome == 0 ? TemperateAmbientBlue[SeedData.Time] : SnowAmbientBlue[SeedData.Time];
 	Scen->IonAmbientLight = 87; // RA2: the ion storm lighting
-	Scen->IonRedTint = 30;
-	Scen->IonGreenTint = 40;
-	Scen->IonBlueTint = 75;
-	Scen->IonGroundLight = 0;
-	Scen->IonLevelLight = 0;
+	Scen->IonLighting.RedTint = 30;
+	Scen->IonLighting.GreenTint = 40;
+	Scen->IonLighting.BlueTint = 75;
+	Scen->IonLighting.GroundLight = 0;
+	Scen->IonLighting.LevelLight = 0;
 
 	Update_Progress(50); // RA2: no UseTransitions (not in RA2's layout)
 	if (wcslen(SeedData.MapDescription) == 0) { // RA2: an empty description gets the default one

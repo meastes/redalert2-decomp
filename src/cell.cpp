@@ -4559,9 +4559,9 @@ void CellClass::Init_Light(int & intensity, int & ambient, int & brightness, int
 	if (CellID != Cell(0, 0) && CellID != Cell(-1, -1)) {
 
 		brightness = NORMAL_LIGHT * Scen->CurrentAmbientLight / 100;
-		red_tint = NORMAL_LIGHT * Scen->RedTint / 100;
-		green_tint = NORMAL_LIGHT * Scen->GreenTint / 100;
-		blue_tint = NORMAL_LIGHT * Scen->BlueTint / 100;
+		red_tint = NORMAL_LIGHT * Scen->NormalLighting.RedTint / 100;
+		green_tint = NORMAL_LIGHT * Scen->NormalLighting.GreenTint / 100;
+		blue_tint = NORMAL_LIGHT * Scen->NormalLighting.BlueTint / 100;
 		ambient = 0;
 
 		for (int i = 0; i < LightSources.Count(); i++) {
@@ -4590,14 +4590,14 @@ void CellClass::Init_Light(int & intensity, int & ambient, int & brightness, int
 		alt_brightness = brightness;
 
 		if (IonStormClass::Is_Ion_Storm_Active()) {
-			brightness += Height * Scen->IonLevelLight - Scen->IonGroundLight;
-			alt_brightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->IonLevelLight - Scen->IonGroundLight;
+			brightness += Height * Scen->IonLighting.LevelLight - Scen->IonLighting.GroundLight;
+			alt_brightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->IonLighting.LevelLight - Scen->IonLighting.GroundLight;
 		} else if (NukeFlash::IsFadingIn()) { // RA2: a nuke flash lights the cell with the scenario's nuke values
-			brightness += Height * Scen->NukeLevelLight - Scen->NukeGroundLight;
-			alt_brightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->NukeLevelLight - Scen->NukeGroundLight;
+			brightness += Height * Scen->NukeLighting.LevelLight - Scen->NukeLighting.GroundLight;
+			alt_brightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->NukeLighting.LevelLight - Scen->NukeLighting.GroundLight;
 		} else {
-			brightness += Height * Scen->LevelLight - Scen->GroundLight;
-			alt_brightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->LevelLight - Scen->GroundLight;
+			brightness += Height * Scen->NormalLighting.LevelLight - Scen->NormalLighting.GroundLight;
+			alt_brightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->NormalLighting.LevelLight - Scen->NormalLighting.GroundLight;
 		}
 
 		brightness = MIN(brightness, 2000); // RA2: the brightness is capped before the tile brightness is taken from it
@@ -4638,14 +4638,14 @@ void CellClass::Recalc_Light(void)
 	AltBrightness = Brightness;
 
 	if (IonStormClass::Is_Ion_Storm_Active()) {
-		Brightness += Height * Scen->IonLevelLight - Scen->IonGroundLight;
-		AltBrightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->IonLevelLight - Scen->IonGroundLight;
+		Brightness += Height * Scen->IonLighting.LevelLight - Scen->IonLighting.GroundLight;
+		AltBrightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->IonLighting.LevelLight - Scen->IonLighting.GroundLight;
 	} else if (NukeFlash::IsFadingIn()) { // RA2: a fading-in nuke flash lights the cell with the scenario's nuke values
-		Brightness += Height * Scen->NukeLevelLight - Scen->NukeGroundLight;
-		AltBrightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->NukeLevelLight - Scen->NukeGroundLight;
+		Brightness += Height * Scen->NukeLighting.LevelLight - Scen->NukeLighting.GroundLight;
+		AltBrightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->NukeLighting.LevelLight - Scen->NukeLighting.GroundLight;
 	} else {
-		Brightness += Height * Scen->LevelLight - Scen->GroundLight;
-		AltBrightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->LevelLight - Scen->GroundLight;
+		Brightness += Height * Scen->NormalLighting.LevelLight - Scen->NormalLighting.GroundLight;
+		AltBrightness += (Height + BRIDGE_CELL_HEIGHT) * Scen->NormalLighting.LevelLight - Scen->NormalLighting.GroundLight;
 	}
 
 	TileBrightness = (Brightness * Intensity) >> 16;
