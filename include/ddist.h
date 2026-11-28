@@ -27,8 +27,8 @@ class DiscreteDistributionClass
 
 				/// The two accessors below are a flagged variation form (kind helper): Sample
 				/// reads the entry through them. No reference text has them.
-				U Get_Object(void) const {return(Object);}
-				unsigned int Get_Weight(void) const {return(Weight);}
+				U Get_Object(void) const { return(Object); }
+				unsigned int Get_Weight(void) const { return(Weight); }
 
 				/*
 				 * This is the candidate this entry stands for, and what the Sample function
