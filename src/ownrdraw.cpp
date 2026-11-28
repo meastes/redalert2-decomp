@@ -152,7 +152,6 @@ void __fastcall Dialog_On_WM_DRAWITEM(long item);
 BOOL __stdcall Redraw_Window(HWND window, RECT * rect);
 void __fastcall Show_Dialog(HWND dialog, int kind);
 void __fastcall Move_Window(HWND window, int x, int y);
-int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 int __fastcall Clear_ComboBox(HWND combo);
 bool __fastcall Prompt_Dialog(unsigned short const * text);
 int __stdcall Choice_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
@@ -304,6 +303,7 @@ bool __fastcall Control_Test(HWND window);
 namespace OwnerDraw { extern unsigned short Blue_Mask; }
 namespace OwnerDraw { extern unsigned short Red_Mask; }
 namespace OwnerDraw { extern unsigned short Green_Mask; }
+bool Is_In_Main_Loop();
 bool __fastcall Main_Loop();
 void __stdcall Set_Paint_Disabled_Children(struct HWND__ * window, int unknown2);
 
@@ -9808,8 +9808,6 @@ int OwnerDraw::Default_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPA
 }
 
 
-bool Is_In_Main_Loop();
-
 /// <summary>
 /// Services the game while a dialog is up.
 /// A dialog's own message pump calls this routine every pass. It dispatches the pending
@@ -9862,6 +9860,8 @@ void __fastcall Move_Window(HWND window, int x, int y)
 	MoveWindow(window, rect.left, rect.top, rect.right, rect.bottom, FALSE);
 }
 
+
+int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
 /// <summary>
 /// Creates the custom message box dialog.

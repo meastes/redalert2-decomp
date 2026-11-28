@@ -2482,11 +2482,11 @@ void UnitClass::Draw_It(Point2D const & point, Rect const & cliprect) const
 					!cptr->IsBridgeEastWest && cptr->Adjacent_Cell(FACING_W).IsUnderBridge))) {
 			int level; // RA2: the ion storm and the nuke flash have their own level lighting
 			if (IonStormClass::Is_Ion_Storm_Active()) {
-				level = Scen->IonLevelLight;
+				level = Scen->IonLighting.LevelLight;
 			} else if (NukeFlash::IsFadingIn()) {
-				level = Scen->NukeLevelLight;
+				level = Scen->NukeLighting.LevelLight;
 			} else {
-				level = Scen->LevelLight;
+				level = Scen->NormalLighting.LevelLight;
 			}
 			brightness = Map[cell].Brightness + 4 * level;
 		} else {
