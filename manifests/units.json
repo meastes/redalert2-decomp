@@ -78201,6 +78201,15 @@
     "main_source": "src/recovered/mapgen.cpp"
    },
    {
+    "entry": "0056ef20",
+    "body": 4012,
+    "padding": 4,
+    "symbol": "?Split_Region@MapRegionClass@@QAE_NXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0056fed0",
     "body": 353,
     "padding": 15,
@@ -79484,7 +79493,7 @@
     "entry": "0058b400",
     "body": 17,
     "padding": 15,
-    "symbol": "_$E289",
+    "symbol": "_$E290",
     "main_symbol": "_$E119",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79492,7 +79501,7 @@
     "entry": "0058b420",
     "body": 9537,
     "padding": 15,
-    "symbol": "_$E286",
+    "symbol": "_$E287",
     "main_symbol": "_$E116",
     "main_source": "src/recovered/mapgen.cpp"
    },
@@ -79500,7 +79509,7 @@
     "entry": "0058d970",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E287",
+    "symbol": "_$E288",
     "main_symbol": "_$E117",
     "main_source": "src/recovered/mapgen.cpp"
    },
