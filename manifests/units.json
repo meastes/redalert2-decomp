@@ -96259,6 +96259,15 @@
     "main_source": "src/recovered/dsurface.cpp"
    },
    {
+    "entry": "004ac650",
+    "body": 6064,
+    "padding": 0,
+    "symbol": "?Draw_Depth_Antialiased_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "004ade00",
     "body": 2754,
     "padding": 14,
@@ -96397,7 +96406,10 @@
    "?Draw_Ping_Pong_Gradient_Line@DSurface@@UBE_NABV?$TRect@H@@ABVPoint2D@@1ABVRGBClass@@2AAM3@Z": "004af650",
    "?Can_Blit@DSurface@@UBE_NXZ": "004aae20",
    "?Blit_From@DSurface@@UAE_NABVSurface@@_N1@Z": "004b14c0",
-   "?Is_Direct_Draw@DSurface@@UBE_NXZ": "004b14e0"
+   "?Is_Direct_Draw@DSurface@@UBE_NXZ": "004b14e0",
+   "__real@8@3ff88000000000000000": "007a0c80",
+   "_?GradientTable@?1??Draw_Depth_Antialiased_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z@4PAHA": "00852b70",
+   "_?onetime@?1??Draw_Depth_Antialiased_Line@DSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z@4_NA": "00852fd8"
   },
   "partial_ok": true
  },
