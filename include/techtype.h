@@ -80,8 +80,8 @@ struct TurretAnimControl : public TurretControl
 // One word that its own constructor clears; it has no NoInitClass constructor.
 struct UnusedField
 {
-	UnusedField(void) : Value(0) {}
-	int Value;
+		UnusedField(void) : Value(0) {}
+		int Value;
 };
 
 class TechnoTypeClass : public ObjectTypeClass
