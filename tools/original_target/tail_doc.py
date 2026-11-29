@@ -19,7 +19,8 @@ the note's byte count; else the unit's last check; else "no draft"); state, held
 hand-kept manifests/tail_state.csv (unit + entry; a row missing there reads "not yet tried since prep" / "none
 written"); Fable attempts = the Fable lanes (f<n>) of manifests/b_log_*.csv naming the entry plus the CSV's
 fable_lanes, with the later of the newest such log's commit date and the CSV's last_date; best reference from
-manifests/tail_twins.csv. CSV rows for functions no longer left are warned about on stderr.
+manifests/tail_twins.csv; accepted elsewhere = where the function is accepted outside this tree and in what form
+(src-final, ra2-decomp, mischa85, RobinDigitalPro; class Elsewhere, from each project's own published lists). CSV rows for functions no longer left are warned about on stderr.
 
 tail_state.csv columns: unit, entry (8 hex digits), function (for the reader), state (attempting | held | open |
 empty), lane (the lane attempting), held_on (ruling | matching: why a held row is held), reason (a few words),
@@ -146,6 +147,223 @@ def reference_of(twin):
     return 'none (RA2 only)' if cls == 'ra2_only' else 'none'
 
 
+REFERENCE = ROOT / 'private/reference'
+GIBBO = REFERENCE / 'ra2-decomp'                   # gibbo101/ra2-decomp (Yuri's Revenge 1.001): data/progress.csv
+MISCHA = REFERENCE / 'mischa85-RedAlert2'          # mischa85/RedAlert2 (our exact 1.006 game.exe): config/ra2-1.006
+ROBIN = REFERENCE / 'robin-ra2-1001-decomp'        # RobinDigitalPro/ra2-1001-decomp (RA2 1.001 repack)
+
+
+def checkout_commit(path):
+    """Short commit of the reference checkout at PATH (read from its .git, no git process), or '?'."""
+    git = Path(path) / '.git'
+    try:
+        head = (git / 'HEAD').read_text().strip()
+        if not head.startswith('ref: '):
+            return head[:7]
+        ref = head[5:]
+        if (git / ref).exists():
+            return (git / ref).read_text().strip()[:7]
+        for line in (git / 'packed-refs').read_text().splitlines():
+            if line.endswith(' ' + ref):
+                return line.split()[0][:7]
+    except OSError:
+        pass
+    return '?'
+
+
+def function_body(text, name, params=None):
+    """The text of the definition of NAME ('Class::Method', 'Function' or 'Template<T>::Method') in TEXT, or None: a
+    line that opens with a definition head of NAME (not a declaration), to its closing brace. PARAMS (the parameter
+    text of an overload, e.g. 'NoInitClass const &') picks the definition whose parameters carry those words."""
+    from guard import body_end
+    pattern = re.compile(r'^[^\n;/]*?(?<![\w:])%s\s*\(' % re.escape(name), re.M)
+    found = []
+    for m in pattern.finditer(text):
+        brace, semi = text.find('{', m.end()), text.find(';', m.end())
+        if brace < 0 or (0 <= semi < brace and ':' not in text[m.end():semi].split(')')[-1]):
+            continue
+        found.append((text[m.end():brace], text[m.start():body_end(text, brace)]))
+    if params is not None:
+        words = re.findall(r'\w+', params) or ['void']
+        for head, body in found:
+            have = re.findall(r'\w+', head.split(')')[0]) or ['void']
+            if all(w in have for w in words):
+                return body
+    return found[0][1] if found else None
+
+
+def robin_form(body, text):
+    """The notable parts of a matched function's form in RobinDigitalPro's text, from his own labels: inline __asm,
+    lines labelled INFERRED or STEERING, statements VC6 deletes (`x += 0`), and called file-local inline wrappers
+    whose label says INFERRED or STEERING."""
+    forms = []
+    if re.search(r'\b_?_asm\b', body):
+        forms.append('C++ with inline __asm')
+    inferred = [l for l in body.splitlines() if 'INFERRED' in l]
+    if inferred:
+        named = sum(1 for l in inferred if re.match(r'\s*[\w:<>]+(?:\s*[&*])?\s+[&*]?\w+\s*=', l))
+        forms.append('%d INFERRED named locals' % named if named else 'INFERRED lines')
+    if re.search(r'STEERING', body, re.I):
+        forms.append('lines he labels steering')
+    for m in re.finditer(r'\b(\w+)\s*\+=\s*0\s*;', body):
+        forms.append('`%s += 0`' % m.group(1)); break
+    for helper in sorted(set(re.findall(r'\b([A-Z]\w+)\s*\(', body))):
+        d = re.search(r'((?://[^\n]*\n)+)static\s+inline\s+[^\n(]*\b%s\s*\(' % re.escape(helper), text)
+        if d and re.search(r'INFERRED|STEERING', d.group(1)):
+            label = ('inferred ' if 'INFERRED' in d.group(1) else '') + helper + ' wrapper'
+            forms.append(label + (' he labels steering' if 'STEERING' in d.group(1) else ''))
+    return ', '.join(forms)
+
+
+def scope_key(symbol):
+    """An MSVC symbol's name and scope without its signature ('?Set_Map_Dimensions@MapClass'), or None."""
+    return symbol.split('@@')[0] if symbol and symbol.startswith('?') and '@@' in symbol else None
+
+
+class Elsewhere:
+    """The "accepted elsewhere" column (lane O136): where each function left here is accepted outside this tree, and in
+    what form, computed from the sources each project publishes:
+    - src-final: the frozen catalog manifests/original_target (src-final's tree, read-only) holds the entry; its unit's
+      per-unit RA2_ switches (manifests/original_target/modules), a count-calibrated or evidenced-inline-asm flag, and
+      the name it used when that differs from ours.
+    - ra2-decomp (gibbo101, YR 1.001): the YR twin (manifests/tail_twins.csv yr_entry) is in data/progress.csv:
+      MATCH (C++ text) or RECONSTRUCTED (binary-derived text, e.g. src/ra2asm .asm).
+    - mischa85 (our exact 1.006 image): config/ra2-1.006/functions.csv states the entry matched (src/ code, or a
+      function of the Tiberian Sun reconstruction).
+    - RobinDigitalPro (RA2 1.001 repack): metadata/level2_functions.json places the function by symbol (or by its
+      qualified name when that is unique); docs/inventory.csv lists only his unmatched functions, so a function absent
+      from it, from metadata/level2_near_equal.json and from docs/DEFERRED_TO_END.md is matched there (its notable form
+      from his labels, robin_form); one listed reads near miss.
+    A reference that is not checked out contributes nothing."""
+
+    def __init__(self):
+        self.final, self.switches = {}, {}
+        try:
+            cat = catalog_io.load(ROOT / 'manifests/original_target', references=False)
+            self.final = {int(r['entry']): r for r in cat['regions']}
+        except (OSError, SystemExit, ValueError):
+            pass
+        for p in (ROOT / 'manifests/original_target/modules').glob('*.json'):
+            m = json.loads(p.read_text())
+            if m.get('source'):
+                self.switches[m['source']] = [s for s in m.get('switches') or [] if s.startswith('RA2_')]
+        self.gibbo = {}
+        path = GIBBO / 'data/progress.csv'
+        if path.exists():
+            self.gibbo = {int(r['address'], 16): r for r in csv.DictReader(open(path))}
+        self.mischa, self.mischa_names = {}, {}
+        path = MISCHA / 'config/ra2-1.006/functions.csv'
+        if path.exists():
+            self.mischa = {int(r['address'], 16): r['evidence'] for r in csv.DictReader(open(path))}
+        path = MISCHA / 'config/ra2-1.006/names.csv'
+        if path.exists():
+            self.mischa_names = {int(r['address'], 16): r['symbol'] for r in csv.DictReader(open(path))}
+        self.robin, self.robin_names, self.robin_open, self.robin_texts = {}, defaultdict(list), {}, {}
+        self.robin_scopes = defaultdict(list)
+        path = ROBIN / 'metadata/level2_functions.json'
+        if path.exists():
+            functions = json.loads(path.read_text())
+            for r in csv.DictReader(open(ROBIN / 'docs/inventory.csv')):     # his unmatched functions
+                if r['decorated_symbol']:
+                    functions.append(dict(rva=r['rva'], tu=r['tu'].split('|')[0].strip(), symbol=r['decorated_symbol'],
+                                          name=r['name']))
+            for f in functions:
+                if f['symbol'] in self.robin:
+                    continue
+                self.robin[f['symbol']] = f
+                self.robin_scopes[scope_key(f['symbol'])].append(f)
+                if f.get('name') and not f['name'].startswith('?'):
+                    self.robin_names[f['name'].split('(')[0].strip()].append(f)
+                q = demangle(f['symbol'])
+                if q and q != f.get('name'):
+                    self.robin_names[q].append(f)
+            for r in csv.DictReader(open(ROBIN / 'docs/inventory.csv')):
+                status_word = r['source_status'].replace('_', ' ')
+                b = '%s B' % format(int(r['differing_bytes']), ',') if r['differing_bytes'].isdigit() else ''
+                self.robin_open[int(r['rva'], 16)] = ', '.join(
+                    x for x in ('' if status_word == 'near miss' else 'his inventory: ' + status_word, b) if x)
+            near = ROBIN / 'metadata/level2_near_equal.json'
+            for f in (json.loads(near.read_text())['functions'] if near.exists() else []):
+                self.robin_open.setdefault(int(f['rva'], 16), 'his inventory: near equal, %s B' % f.get('diff_bytes', '?'))
+            deferred = ROBIN / 'docs/DEFERRED_TO_END.md'
+            for m in re.finditer(r'\b0x([0-9a-f]{5,6})\b', deferred.read_text() if deferred.exists() else ''):
+                if int(m.group(1), 16) < 0x400000:                       # his RVAs (image base 0x400000)
+                    self.robin_open.setdefault(int(m.group(1), 16), 'his DEFERRED_TO_END.md')
+        self.commits = {k: checkout_commit(p) for k, p in (('ra2-decomp', GIBBO), ('mischa85', MISCHA),
+                                                           ('RobinDigitalPro', ROBIN))}
+
+    def robin_function(self, symbols):
+        for s in symbols:
+            if s in self.robin:
+                return self.robin[s]
+        for s in symbols:                                  # same name and scope, another signature (e.g. Rect/TRect)
+            hits = {f['rva']: f for f in self.robin_scopes.get(scope_key(s), [])}
+            if len(hits) == 1:
+                return next(iter(hits.values()))
+        for s in symbols:
+            q = demangle(s) if s.startswith(('?', '_')) else None
+            hits = {f['rva']: f for f in self.robin_names.get(q or '', [])}
+            if len(hits) == 1:
+                return next(iter(hits.values()))
+        return None
+
+    def robin_text(self, tu):
+        if tu not in self.robin_texts:
+            p = ROBIN / tu
+            self.robin_texts[tu] = p.read_text(encoding='latin-1') if p.exists() else ''
+        return self.robin_texts[tu]
+
+    def of(self, entry, symbols, twin):
+        a = int(entry, 16)
+        symbols = [s for s in symbols if s]
+        if a in self.mischa_names:
+            symbols.append(self.mischa_names[a])
+        yr = int(twin['yr_entry'], 16) if twin and twin.get('yr_entry') else None
+        if yr in self.gibbo:
+            symbols.append(self.gibbo[yr]['symbol'])
+        out = []
+        r = self.final.get(a)
+        if r:
+            notes = [r['source'].split('/')[-1]]
+            sw = self.switches.get(r['source'])
+            if sw:
+                notes.append('per-unit switch%s %s' % ('es' if len(sw) > 1 else '', ' '.join(sw)))
+            if r.get('count_calibrated'):
+                notes.append('count-calibrated')
+            if r.get('inline_asm'):
+                notes.append('inline asm %s' % r['inline_asm'])
+            if symbols and r['symbol'] != symbols[0]:
+                notes.append('as %s' % name_of(r['symbol']))
+            out.append('src-final (%s)' % '; '.join(notes))
+        g = self.gibbo.get(yr)
+        if g:
+            kind = (twin.get('twin_class') or '').split('_')[0]
+            form = ('binary-derived %s' % g['source']) if g['result'] == 'RECONSTRUCTED' else g['source']
+            out.append('ra2-decomp YR twin 0x%X (%s%s)' % (yr, kind + ', ' if kind else '', form))
+        ev = self.mischa.get(a, '')
+        if ev.endswith(', matched'):
+            m = re.match(r'code of (src/\S+), matched', ev)
+            out.append('mischa85 (%s)' % (m.group(1) if m else ev[:-len(', matched')]))
+        f = self.robin_function(symbols) if self.robin else None
+        if f:
+            rva = int(f['rva'], 16)
+            if rva in self.robin_open:
+                out.append('RobinDigitalPro near miss' + (' (%s)' % self.robin_open[rva] if self.robin_open[rva] else ''))
+            else:
+                text = self.robin_text(f['tu'])
+                name, params = f['name'], None
+                if name.startswith('?'):
+                    name = demangle(f['symbol']) or ''
+                elif '(' in name:
+                    name, params = name.split('(', 1)[0].strip(), name.split('(', 1)[1].rsplit(')', 1)[0]
+                body = function_body(text, name, params) if text and name else None
+                form = robin_form(body, text) if body else ''
+                if f['tu'].endswith('.asm'):
+                    form = 'assembly ' + f['tu'].split('/')[-1]
+                out.append('RobinDigitalPro (%s)' % (form or 'matched'))
+        return '; '.join(out) or 'none'
+
+
 def why_not_bytematch(entry, unit, treemap, inscope, accepted, sensitive, asm):
     a = int(entry, 16)
     if a not in treemap:
@@ -209,6 +427,7 @@ def main():
         for r in csv.DictReader(open(STATE, encoding='utf-8')):
             states[r['entry'].strip().lower()] = r
     logs = fable_logs()
+    elsewhere = Elsewhere()
 
     catalog = B.load_catalog()
     tm = {r['entry']: r for r in treemap_rows}
@@ -234,6 +453,8 @@ def main():
         return dict(entry=e, name=name, unit=unit_of.get(e) or '-', body=body, gap=gap, gap_b=gap_b, state=state,
                     held_ruling=st.get('state') == 'held' and st.get('held_on') == 'ruling',
                     attempts=attempts_of(e, logs, st), ref=reference_of(twins.get(e)),
+                    elsewhere=elsewhere.of(e, [(p or {}).get('symbol'), (twins.get(e) or {}).get('function'), tm_name],
+                                           twins.get(e)),
                     angle=(st.get('next_angle') or '').strip() or 'none written')
 
     main_rows = sorted((row(e) for e in bm), key=lambda r: (-r['body'], r['entry']))
@@ -278,20 +499,25 @@ def main():
            'note\'s byte count) is at most %d. Bytes are STATUS\'s body (the row or image-derived bound); ByteMatch '
            'weighs src-final\'s treemap size, which differs for a few functions. The public page lags by up to an hour.'
            % (NEAR, NEAR), '',
+           '"Accepted elsewhere" (tail_doc.Elsewhere): src-final\'s frozen catalog with the unit\'s per-unit switches; '
+           'ra2-decomp %s data/progress.csv at the YR twin; mischa85 %s config/ra2-1.006/functions.csv; RobinDigitalPro %s '
+           '(RA2 1.001 repack, placed by symbol): matched unless docs/inventory.csv, level2_near_equal.json or '
+           'DEFERRED_TO_END.md lists it (near miss), with the notable form from his own labels.'
+           % (elsewhere.commits['ra2-decomp'], elsewhere.commits['mischa85'], elsewhere.commits['RobinDigitalPro']), '',
            '## ByteMatch unmatched (%d)' % bn, '',
-           '| function | unit | bytes | gap | state | Fable attempts | best reference | next angle |',
-           '|---|---|---|---|---|---|---|---|']
+           '| function | unit | bytes | gap | state | Fable attempts | best reference | accepted elsewhere | next angle |',
+           '|---|---|---|---|---|---|---|---|---|']
     for r in main_rows:
-        out.append('| %s | %s | %s | %s | %s | %s | %s | %s |' % tuple(cell(x) for x in (
-            '%s `%s`' % (r['name'], r['entry']), r['unit'], format(r['body'], ','), r['gap'], r['state'],
-            r['attempts'], r['ref'], r['angle'])))
-    out += ['', '## In STATUS parked, not on ByteMatch (%d)' % len(status_only), '',
-            '| function | unit | bytes | why ByteMatch leaves it out | gap | state | Fable attempts | best reference | next angle |',
-            '|---|---|---|---|---|---|---|---|---|']
-    for r in status_only:
         out.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s |' % tuple(cell(x) for x in (
+            '%s `%s`' % (r['name'], r['entry']), r['unit'], format(r['body'], ','), r['gap'], r['state'],
+            r['attempts'], r['ref'], r['elsewhere'], r['angle'])))
+    out += ['', '## In STATUS parked, not on ByteMatch (%d)' % len(status_only), '',
+            '| function | unit | bytes | why ByteMatch leaves it out | gap | state | Fable attempts | best reference | accepted elsewhere | next angle |',
+            '|---|---|---|---|---|---|---|---|---|---|']
+    for r in status_only:
+        out.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % tuple(cell(x) for x in (
             '%s `%s`' % (r['name'], r['entry']), r['unit'], format(r['body'], ','), r['why'], r['gap'], r['state'],
-            r['attempts'], r['ref'], r['angle'])))
+            r['attempts'], r['ref'], r['elsewhere'], r['angle'])))
     if bm_only:
         out += ['', '## On ByteMatch, not in STATUS parked (%d)' % len(bm_only), '',
                 'Unmatched on ByteMatch because the catalog lacks the entry, but every units.json row there is exact in '
