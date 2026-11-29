@@ -96,14 +96,6 @@ struct NodeList {
 };
 class ShapeSet;
 
-/*
-**	RA2: the WM_INITDIALOG lparam of a dialog the module creates (0x5FF610): the template id and the caller's value.
-*/
-struct DialogInitParam {
-		unsigned short Resource;
-		int Param;
-};
-
 namespace OwnerDraw {
 
 /*
@@ -149,6 +141,7 @@ void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x5E8710
 int __fastcall Dialog_ID_Of_Window(HWND window); // RA2: 0x5EAB00
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x5FEE70
 void __fastcall Dialog_On_WM_DRAWITEM(long item);
+int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 BOOL __stdcall Redraw_Window(HWND window, RECT * rect);
 void __fastcall Show_Dialog(HWND dialog, int kind);
 void __fastcall Move_Window(HWND window, int x, int y);
@@ -9616,6 +9609,14 @@ int Capture_Mouse_After_Dialog()
 }
 
 
+/*
+**	RA2: the WM_INITDIALOG lparam of a dialog the module creates (0x5FF610): the template id and the caller's value.
+*/
+struct DialogInitParam {
+		unsigned short Resource;
+		int Param;
+};
+
 namespace OwnerDraw {
 
 HWND __fastcall Begin_Dialog(int resource, DLGPROC proc, LPARAM param)
@@ -9865,8 +9866,6 @@ void __fastcall Move_Window(HWND window, int x, int y)
 	MoveWindow(window, rect.left, rect.top, rect.right, rect.bottom, FALSE);
 }
 
-
-int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
 /// <summary>
 /// Creates the custom message box dialog.

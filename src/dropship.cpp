@@ -227,8 +227,6 @@ int DropshipLoadoutClass::Get_Allowable_Index(TechnoTypeClass * ttype)
 /// </summary>
 /// <remarks>The alpha and depth buffers are re-created around this screen, so anything
 /// held in them beforehand is lost.</remarks>
-void Dropship_Screen(void); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 3 bytes differ by position, 3 instruction lines in 3 hunks (stack offsets blind), ours 10,797 B of 10,797, frame exact, with 6 references bound by the image's aligned sites (lane F124 text, landed by lane O110, 2026-11-28): an own counter in 13 loops, `i` kept where the frame and the order at 0x4A76C4 need the shared one; left: the pixel reload register at 0x4A8098/0x4A809D (eax, ours ecx) and one lea order at 0x4A8FD4; before: 4453 bytes, 10 lines (lane O107 prep). Exact when VectorClass::operator[] indexes unsigned (RA1 vector.h form), which costs 32 exact rows in 13 other units (lane O110)
 void Dropship_Screen(void)
 {
 	int i;
@@ -1014,7 +1012,6 @@ void Dropship_Screen(void)
 
 	Show_Mouse();
 }
-#endif
 
 
 /// <summary>

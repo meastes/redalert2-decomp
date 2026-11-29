@@ -30,6 +30,8 @@ class TypeList : public DynamicVectorClass<T>
 	public:
 		using BASECLASS::Count;
 		using BASECLASS::Add;
+		T & operator[](unsigned index) {return(Vector[index]);};
+		T const & operator[](unsigned index) const {return(Vector[index]);};
 
 		TypeList(void) {}
 		TypeList(const NoInitClass & x) : BASECLASS(x) {}

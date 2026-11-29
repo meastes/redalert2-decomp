@@ -290,6 +290,7 @@ Wstring Wstring_Narrow(WideWstring const & text);
 void Draw_Player_List(int keep_selection, bool force);
 void __fastcall Update_Buddy_Profile(HWND dialog);
 void Request_Buddy_Ladders(void);
+int Save_Nickname(char const * name, char const * password, bool mangle, int locale);
 void __fastcall Service_Pending_Player_Pings(void);
 void __fastcall Send_Pending_Ping_Report(void);
 BOOL CALLBACK WOL_Download_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
@@ -4295,8 +4296,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 		STDMETHOD(OnInsiderStatus)(HRESULT, User *) { return(S_OK); }
 		STDMETHOD(OnSetLocalIP)(HRESULT, LPCSTR) { return(S_OK); }
 };
-
-int Save_Nickname(char const * name, char const * password, bool mangle, int locale);
 
 class CNetUtilEventSink : public CComObjectRoot, public INetUtilEvent
 {

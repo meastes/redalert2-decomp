@@ -209,6 +209,7 @@
 static unsigned int GameCRC;
 
 // RA2: file-level state of the reconnect dialog and the stop test (addresses from meastes' Queue.CPP)
+int ReconnectResult; // RA2: 0x00AB5ED0; the dialog's answer (-1 while open, 2 = cancel)
 bool ReconnectMouseCaptured; // RA2: 0x00AB5ED8; the mouse was captured when the dialog opened
 bool ReconnectSavedTactical; // RA2: 0x00AB62FC; TacticalActive before the dialog
 HWND ReconnectDialog; // RA2: 0x00A780D4; the open reconnect dialog
@@ -5650,8 +5651,6 @@ static inline void Close_Reconnect_Dialog()
 	}
 }
 
-
-int ReconnectResult; // RA2: 0x00AB5ED0; the dialog's answer (-1 while open, 2 = cancel)
 
 /***************************************************************************
  * Process_Reconnect_Dialog -- processes the reconnection dialog           *
