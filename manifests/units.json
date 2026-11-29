@@ -146693,6 +146693,15 @@
     "symbol": "?Create_Air_Reinforcement@@YIHPAVHouseClass@@W4AircraftType@@HW4MissionType@@PAVAbstractClass@@3W4InfantryType@@H@Z",
     "main_symbol": "?Create_Air_Reinforcement@@YIHPAVHouseClass@@HHHPAVAbstractClass@@1HH@Z",
     "main_source": "src/recovered/Reinf/Create_Air_Reinforcement.cpp"
+   },
+   {
+    "entry": "0063a880",
+    "body": 1567,
+    "padding": 1,
+    "symbol": "?Do_Chrono_Reinforcements@@YI_NPBVTeamTypeClass@@H@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    }
   ],
   "references": {
