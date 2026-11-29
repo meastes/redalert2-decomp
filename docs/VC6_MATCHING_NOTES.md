@@ -7643,3 +7643,37 @@ on either side of the two counters. Every whole-struct spelling (`Whom = *src`, 
   and changes no mangled name of a member function under it; all 444 units compiled with it and the not-exact set was unchanged.
 - When a twin is newly matched, try its text before any further search: the residue here had been read as a definition-order tie
   of the whole-struct assignment, which no spelling of that assignment could turn.
+
+## Two arms that the compiler joins late count twice when registers are given out: a whole-function register exchange can be one loop's condition written as two arms (found in the rebuild (lane F137, high))
+
+Found in the rebuild (lane F137, high): ldprgmgr LoadProgressManager::Draw 0x535BF0 exact (3,978 B, new row on its image-derived bound;
+DSurface::Deconstruct_Hicolor_Pixel 0x536ED0, held on it, emitted and exact with it). It had stood at 966 B by position through eight lanes:
+every instruction the image's, with ebx and ebp exchanged through the whole function (zero, the country, its name, the text colour, the
+campaign's point). About 1,000 compiles; tools in private/dossiers/fable/f137_tools.
+
+- The answer is in the unit name's capitals loop, a helper expanded once, far from every differing instruction:
+  `if (*text >= 'a' && *text <= 'z') { *text -= 0x20; } else if (*text >= 0xe0 && *text <= 0xfe) { *text -= 0x20; }`.
+  ra2-decomp's matched Yuri's Revenge text (and Robin's 1.001 text) join the two ranges in one test with one subtraction. The final code
+  is the same either way: the compiler joins the two equal arms, but after it has given out the registers, and until then the loop is a
+  few instructions longer. `if (..) { ..; continue; } if (..) { .. }` and a while loop with a copied character are exact as well.
+- How it was found. Lane F120's two probes (a third read of the country's name, or the colour read at two of its three sites) are one
+  rule: over twenty single probes that keep the image's calls, the image's registers and stack slots appear exactly when the name's
+  weight is at least the colour's, where the name weighs its assignments plus twice its reads (eleven arms and two reads: 15) and the
+  colour ten plus twice its reads (16). The colour's stretch is the other side: two more arms in the unit-name helper or in the
+  briefing helper, after the name's last read, also give the image; one more does not; one more whose test is two instructions longer
+  does. So the draft was about two instructions' worth short under the colour's stretch, in something the back end later removes.
+  A probe arm that differed from its neighbour only in the line number shared its tail with it in the output while counting in full:
+  arms that join late were the construct to look for, and the stretch holds one loop.
+- Why the twin matches Yuri's Revenge with the joined test: its Country_Name has a twelfth assignment for real (Yuri's country),
+  12 + 4 against 16, a tie, and a tie goes to the name. With Red Alert 2's nine countries the same text is one short. A twin's text
+  that is exact in its own build can miss here by content the twin has and this build lacks; count arms and reads on both sides
+  before reading the residue as a spelling of the differing lines.
+- Not the cause, each measured with the image's calls kept: the count of referenced locals, the count of static locations named,
+  reads added in the other branch, a value kept across a call, the types of the three values and of the helpers' parameter,
+  declaration order, one declaration for both branches, the value handed back through a reference parameter, the helpers' local
+  names, blocks of their own, value-returning rectangle helpers (they move only the inline budget).
+- Probe hygiene: one added statement in the multiplayer half moves the root's budget enough to expand Get_Briefing_Area or the unit
+  name's Deconstruct_Hicolor_Pixel, and either expansion turns the registers by itself. A probe counts only when the call list is the
+  image's. Listings named by a form's key collide on a file system that folds case.
+- When every instruction matches but two callee-saved registers are exchanged everywhere, the cause need not be near any differing
+  line: list the loops and the arm chains inside the longer-lived value's stretch and write each joined condition as its arms.
