@@ -33,10 +33,22 @@ def evidenced_inline_asm(region):
     return region.get('inline_asm') == 'evidenced'
 
 
+def binary_derived_inline_asm(region):
+    """Regions whose source holds binary-derived `__asm` (user, 2026-11-29; canonical.validate_binary_derived_asm:
+    allowlisted rows, each block cited to its image range and the instructions VC6 does not emit from C): their own
+    ledger category beside evidenced inline asm, not C/C++ source credit."""
+    return region.get('inline_asm') == 'binary-derived'
+
+
+def inline_asm_region(region):
+    """Either inline-assembly category (evidenced or binary-derived): left out of C/C++ credit."""
+    return evidenced_inline_asm(region) or binary_derived_inline_asm(region)
+
+
 def count_calibrated(region):
     """Regions whose named-local or helper forms were chosen by count calibration (user decision
     2026-11-09; canonical.validate_count_calibrated): matched C/C++, reported as their own category."""
-    return region.get('count_calibrated') is True and not evidenced_inline_asm(region)
+    return region.get('count_calibrated') is True and not inline_asm_region(region)
 
 
 # Manifest flags that mark an accepted row resting on a judgment call (decision policy, user 2026-11-09):
@@ -62,7 +74,7 @@ CRT_START = 0x781000
 # Handwritten blitters/codecs: the owner's evidenced handwritten-assembly ledger (Rich header: 48
 # Masm613 build-7299 objects). Byte-free [start, end) ranges; each entry cites the OPEN_MISSES ruling
 # that classed it and the bound used (Ghidra inventory body, a hypothesis like every unaccepted bound).
-# A range that later lands as an accepted `inline_asm: evidenced` region is counted once (union).
+# A range that later lands as an accepted `inline_asm: evidenced` or `binary-derived` region is counted once (union).
 HANDWRITTEN = (
     # LCW_Comp: TibSun ships it as `__asm` (OPEN_MISSES Scout805, Scout848 ruling, Scout922); inventory body 407 B.
     (0x534D40, 0x534ED7, 'LCW_Comp'),
@@ -84,11 +96,16 @@ HANDWRITTEN = (
     # block. No archive `__asm`, so no evidenced inline asm (BlitTransLucent50 precedent). ra2-decomp files the
     # YR twin 0x47EFE0 as MASM (f707224 src/ra2asm/cell.asm, not adopted: its prologue and frame are compiler
     # output written as assembly, test (a)). Image bound 0x474260-0x474503 (rebuild image_bounds.csv); 675 B.
+    # Reproduced since lane O141 (2026-11-29, user decision of that day): the C++ function with its block as
+    # binary-derived inline asm (canonical.BINARY_DERIVED_ASM). The range keeps classifying the bytes as assembly
+    # (both trees' in-scope scope unchanged); the catalog row's body is counted on the binary-derived line.
     (0x474260, 0x474503, 'CellClass::Draw_Shroud_Or_Fog_Shape'),
     # BlitForward with a C prologue and an `__asm` 50% translucent blend (owner, 2026-11-08, Scout1030): TibSun's
     # BlitTransLucent50 is plain C, so the evidenced inline-asm exception does not apply; 90 B. ra2-decomp's
     # f707224 src/ra2asm/convert.asm (YR twin 0x492830) reproduces these 90 B (lane O71); not adopted: its C
     # prologue written out as assembly fails test (a). No credit change (owner, lane O72, 2026-11-24).
+    # Reproduced since lane O141 (2026-11-29): a sixth blitblit.h specialization with a binary-derived block, as
+    # the cell row above; the range stays, its row's body is on the binary-derived line.
     (0x487080, 0x4870DA, 'BlitTransLucent50 BlitForward'),
     # VQA32 MASM tail: AudioUnzap, VQA_LCW_Uncompress, sosCODEC, ASM_UnVQ_*, cpuid/rdtsc/FPU helpers
     # (OPEN_MISSES Abuf490, Scout845, Scout848 ruling, Scout922: ra2-decomp .asm twins). Extended to 0x781C8C (owner,
@@ -139,7 +156,7 @@ def ledger(catalog, text, text_start=TEXT_START):
     regions = catalog['regions']
     located = [r for r in regions if 'entry' in r]
     asm = merge(clip([(a, b) for a, b, _ in HANDWRITTEN] +
-                     [(r['entry'], r['entry'] + r['body_bytes']) for r in located if evidenced_inline_asm(r)],
+                     [(r['entry'], r['entry'] + r['body_bytes']) for r in located if inline_asm_region(r)],
                      text_start, end))
     crt_span = clip([(CRT_START, end)], text_start, end)
     asm_bytes, crt_total = measure(asm), measure(crt_span)
@@ -153,12 +170,12 @@ def ledger(catalog, text, text_start=TEXT_START):
             return 'asm'
         return 'crt' if inside(r['entry'], crt) else 'game'
     in_scope = [r for r in regions if scope(r) == 'game']
-    matched = sum(r['body_bytes'] for r in in_scope if not evidenced_inline_asm(r))
+    matched = sum(r['body_bytes'] for r in in_scope if not inline_asm_region(r))
     padding = sum(r['padding_bytes'] for r in in_scope)
     return dict(crt=crt_bytes, crt_matched=sum(r['body_bytes'] for r in regions
-                                               if scope(r) == 'crt' and not evidenced_inline_asm(r)),
+                                               if scope(r) == 'crt' and not inline_asm_region(r)),
                 asm=asm_bytes, asm_matched=sum(r['body_bytes'] for r in regions if scope(r) == 'asm'
-                                               and not evidenced_inline_asm(r)),
+                                               and not inline_asm_region(r)),
                 in_scope_matched=matched, in_scope_total=text - crt_bytes - asm_bytes - padding)
 
 
@@ -215,9 +232,10 @@ def load_library(repository=REPOSITORY, frozen=False):
 
 def coverage(catalog):
     regions = catalog['regions']
-    return dict(regions=len(regions), body=sum(r['body_bytes'] for r in regions if not evidenced_inline_asm(r)),
+    return dict(regions=len(regions), body=sum(r['body_bytes'] for r in regions if not inline_asm_region(r)),
                 padding=sum(r['padding_bytes'] for r in regions),
-                evidenced_inline_asm=sum(r['body_bytes'] for r in regions if evidenced_inline_asm(r)))
+                evidenced_inline_asm=sum(r['body_bytes'] for r in regions if evidenced_inline_asm(r)),
+                binary_derived_inline_asm=sum(r['body_bytes'] for r in regions if binary_derived_inline_asm(r)))
 
 
 def history(repository=REPOSITORY, cache_path=None):
@@ -289,6 +307,7 @@ def rebuild_categories(repository=REPOSITORY, main_catalog=None):
         return None
     catalog = catalog_io.load(path, references=False)
     return dict(coverage(catalog), inline_asm_rows=sum(1 for r in catalog['regions'] if evidenced_inline_asm(r)),
+                binary_derived_rows=sum(1 for r in catalog['regions'] if binary_derived_inline_asm(r)),
                 flagged_judgment=rebuild_flagged_judgment(catalog, repository),
                 main_only=main_only(main_catalog, catalog, (load_library(repository) or {}).get('entries', ()))
                 if main_catalog is not None else None)
@@ -355,13 +374,14 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
         r'(\w+)\.(?:LIB|DLL)', x['reason']) else 'other' for x in unlinked)
     unlinked_text = '{} import thunks, {} B ({})'.format(len(unlinked), 6 * len(unlinked), ', '.join(
         '{} {}'.format(n, d) for d, n in sorted(dlls.items()))) if unlinked else 'none'
-    reproduced = main['body'] + main['evidenced_inline_asm'] + main['padding'] + main_lib_bytes + asm_bytes
-    whole_repro = cat['body'] + cat['evidenced_inline_asm'] + cat['padding'] + lib_bytes + asm_bytes
+    main_derived, cat_derived = main.get('binary_derived_inline_asm', 0), cat.get('binary_derived_inline_asm', 0)
+    reproduced = main['body'] + main['evidenced_inline_asm'] + main_derived + main['padding'] + main_lib_bytes + asm_bytes
+    whole_repro = cat['body'] + cat['evidenced_inline_asm'] + cat_derived + cat['padding'] + lib_bytes + asm_bytes
     # Function-level body and padding exist from the first progress row with c_body_bytes (series break).
     level = r.get('function_level_c_body_bytes')
     if level:
         fl_body, fl_pad = int(level), int(r['function_level_padding_bytes'])
-        fl_repro = fl_body + cat['evidenced_inline_asm'] + fl_pad + lib_bytes + asm_bytes
+        fl_repro = fl_body + cat['evidenced_inline_asm'] + cat_derived + fl_pad + lib_bytes + asm_bytes
         # Headline whole-unit (the tree of record's build: every row of a catalogued unit exact in one compile),
         # function-level beside it, labelled (each function checked on its own, as ra2-decomp reports).
         repro_cell = '**{} whole-unit** ({:,} B) ({} function-level, {:,} B)'.format(pct(whole_repro), whole_repro,
@@ -401,18 +421,22 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
     lines = ['| Tree (numbers side by side, never added) | src-final (the earlier tree, frozen {}; tag src-final) '
              '| this tree (`src/`, `include/`; last gated landing {}) |'.format(FROZEN_ON, r['time_utc']),
              '| --- | ---: | ---: |',
-             '| Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked library '
-             'members + assembled handwritten asm, the six lines below) | {} ({:,} B) | {} |'.format(
+             '| Reproduced .text (both trees: C/C++ body + evidenced and binary-derived inline asm + frozen padding + '
+             'linked library members + assembled handwritten asm, the seven lines below) | {} ({:,} B) | {} |'.format(
                  pct(reproduced), reproduced, repro_cell),
              '| Fuzzy (best draft scores): ByteMatch\'s fuzzy match, in-scope C/C++ bytes with each function not exact '
              'counted at its best measured draft score against its image-derived bound, (body - differing) / body; no '
              'exact-match credit (bytematch_report.py; progress.csv fuzzy_best_draft) | | {} |'.format(
                  fuzzy_cell(r, repository)),
              *data_line(rows, repository),
-             '| C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) | {:,} B, {} '
+             '| C/C++ bodies matched (body bytes: no padding, no inline asm of either kind; the parity line) | {:,} B, {} '
              '| {} |'.format(main['body'], pct(main['body']), body_cell),
              '| Evidenced inline assembly (cited TibSun `__asm`; not C/C++ credit) | {:,} B | {:,} B in {:,} rows '
              '(whole-unit) |'.format(main['evidenced_inline_asm'], cat['evidenced_inline_asm'], cat['inline_asm_rows']),
+             '| Binary-derived inline assembly (`__asm` with the image\'s instructions only inside a C++ function exact '
+             'with it, where the image shows instructions VC6 does not emit from C; allowlisted, each block cited to its '
+             'image range and those instructions; not C/C++ credit; user 2026-11-29) | {:,} B | {:,} B in {:,} rows '
+             '(whole-unit) |'.format(main_derived, cat_derived, cat.get('binary_derived_rows', 0)),
              '| Frozen padding of accepted rows | {:,} B | {} |'.format(main['padding'], pad_cell),
              '| Linked library members (each tree\'s ledger: the tree\'s adds the 12 libcmt rows src-final took as C, '
              'lane O96 menu R1, and 4 CRT fragments; not linked, no real input reproduces them: {}) | {:,} B | {:,} B |'.format(
@@ -595,7 +619,7 @@ def render(catalog, text, lib=None, asm=None, main_lib=None):
     lib_bytes = lib['bytes'] if lib else 0
     asm_bytes = asm['bytes'] if asm else 0
     main_clean = sum(r['body_bytes'] for r in catalog['regions']
-                     if not evidenced_inline_asm(r) and not any(r.get(flag) is True for flag in JUDGMENT_FLAGS))
+                     if not inline_asm_region(r) and not any(r.get(flag) is True for flag in JUDGMENT_FLAGS))
     revised_bytes = asm.get('revised_bytes', 0) if asm else 0
     lines = [BEGIN, ''] + rebuild_lines(text, now, lib_bytes, asm_bytes, judgment, main_clean, main_catalog=catalog,
                                         revised_bytes=revised_bytes,

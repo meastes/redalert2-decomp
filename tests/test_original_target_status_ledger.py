@@ -141,8 +141,8 @@ class RebuildCategoryLineTests(unittest.TestCase):
     def test_reproduced_is_the_sum_of_the_same_categories_in_both_trees(self):
         lines = self.lines(dict(self.BASE, **self.BODY))
         self.assertEqual(self.line(lines, '| Reproduced .text'),
-                         '| Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked '
-                         'library members + assembled handwritten asm, the six lines below) '
+                         '| Reproduced .text (both trees: C/C++ body + evidenced and binary-derived inline asm + frozen '
+                         'padding + linked library members + assembled handwritten asm, the seven lines below) '
                          '| **10.20% whole-unit** (102 B) (11.40% function-level, 114 B) | 13.00% (130 B) |')
 
     def test_revised_assembly_has_its_own_line_and_no_cpp_credit(self):
@@ -165,7 +165,7 @@ class RebuildCategoryLineTests(unittest.TestCase):
     def test_cpp_line_is_body_bytes_with_the_gap_to_main(self):
         lines = self.lines(dict(self.BASE, **self.BODY))
         self.assertEqual(self.line(lines, '| C/C++ bodies matched'),
-                         '| C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) '
+                         '| C/C++ bodies matched (body bytes: no padding, no inline asm of either kind; the parity line) '
                          '| **80 B, 8.00% whole-unit** (90 B, 9.00% function-level); gap to src-final '
                          '0.0 KB (0.0 KB function-level) | 100 B, 10.00% |')
         self.assertEqual(self.line(lines, '| Frozen padding'), '| Frozen padding of accepted rows | 10 B '
