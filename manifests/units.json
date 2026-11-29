@@ -136594,6 +136594,15 @@
     "main_source": "src/recovered/map.cpp"
    },
    {
+    "entry": "005484e0",
+    "body": 5335,
+    "padding": 9,
+    "symbol": "?Set_Map_Dimensions@MapClass@@UAEXABV?$TRect@H@@_NH1@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005499c0",
     "body": 280,
     "padding": 8,
@@ -136885,7 +136894,7 @@
     "entry": "0054ebc0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E267",
+    "symbol": "_$E269",
     "main_symbol": "_$E66",
     "main_source": "src/recovered/map.cpp"
    },
@@ -137537,7 +137546,7 @@
     "entry": "0055b520",
     "body": 762,
     "padding": 6,
-    "symbol": "_$E272",
+    "symbol": "_$E274",
     "main_symbol": "_$E71",
     "main_source": "src/recovered/map.cpp"
    },
@@ -137593,7 +137602,7 @@
     "entry": "0055cbc0",
     "body": 809,
     "padding": 7,
-    "symbol": "_$E276",
+    "symbol": "_$E278",
     "main_symbol": "_$E75",
     "main_source": "src/recovered/map.cpp"
    },
@@ -138032,7 +138041,7 @@
     "entry": "00567cc0",
     "body": 89,
     "padding": 7,
-    "symbol": "_$E279",
+    "symbol": "_$E281",
     "main_symbol": "_$E80",
     "main_source": "src/recovered/map.cpp"
    },
@@ -138985,7 +138994,7 @@
    "?Detach@MapClass@@UAEXPBVAbstractClass@@_N@Z": "00559d80",
    "?Logic@MapClass@@UAEXXZ": "0054e300",
    "?Set_Local_Dimensions@MapClass@@UAEXABV?$TRect@H@@@Z": "00549ae0",
-   "_?$S266@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4EA": "00a6f9f0",
+   "_?$S268@?1??Close_Object@MapClass@@QBEPAVObjectClass@@ABVCoord@@@Z@4EA": "00a6f9f0",
    "?BridgeSideFacings@@3PAW4FacingType@@A": "007e0454",
    "?ShorePieceGroups@@3PAHA": "007e0304",
    "?ShorePieceFacings@@3PAHA": "007e03ac",
