@@ -7769,3 +7769,26 @@ with the three list copies' decisions as a string).
 - A helper around one copy is a knife edge (the copy is poorer by more than a state, or the inner helper is not expanded at all), and
   the helper written out at the root expands everything in it (Add and Clear too): the depth of a list helper is read from which of
   its callees the image calls, before any count.
+
+## A register exchange that hangs on one reference: look for a value the head of the function could have held under another name; search the references before the next probe (found in the rebuild (lane F141, high))
+
+Found in the rebuild (lane F141, high): reinf Do_Chrono_Reinforcements 0x63A880 exact (1,567 B, the row on its image-derived bound) after
+ten lanes at 84 B by position (esi and edi exchanged through the whole function). About 35 compiles in this lane; tools in
+`private/dossiers/fable/f141_tools`.
+- The form: `FootClass * group = _Create_Group(teamtype);` with the team flag and the null test on `group`, then
+  `FootClass * object = group;` ahead of the first loop. It is RobinDigitalPro/ra2-1001-decomp's matched 1.001 text (also in their
+  ra2-decomp-help update_2 snippets, received 2026-11-25); landed flagged [reference-borne]. The copy costs no instruction: the two
+  values share a register, and the head's three references (call result, team flag, null test) are counted on `group`.
+- Earlier lanes measured "one object reference fewer gives the image's registers" at seven sites and looked for a reference to remove
+  inside the loops. The same count moves when a stretch of the value's life belongs to another name: a list head against its walk
+  cursor, a created object against the one being configured, a parameter against its working copy. Check those natural pairs first.
+- The second loop was never exchanged (object in esi, placed in edi in both builds): each loop's pair is settled on its own (read from
+  the listings, not from the compiler). Only values that overlap the first loop's object turned with it.
+- Process: the reference folder held this exact function's matched text for three days while two lanes probed the allocator.
+  `grep -rl NAME private/reference` over every reference tree (not only ra2-decomp and mischa85) is the first command of a lane.
+- Measured on the way, not the image: `tries++` in both arms of the inner test (image registers; the zero kept in eax over the loop
+  is lost, 10 hunks), `object->Ammo--` in both arms of the unit test (image registers; 8 hunks, the merged tail is its own block
+  and is scheduled apart from the cell lookup's argument), a second cell pointer copied back at the loop's end (other code, with or
+  without `tries++` in the arms), the spot through a pointer or a conditional expression (the copy stays in the join, 488
+  instructions). Same bytes as the draft: coord, dest, origin and nearcell declared then assigned, constructor-style initialisers,
+  the reversed operands of the loop's compare (3 B more).
