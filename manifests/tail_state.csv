@@ -25,5 +25,3 @@ map,0056aa20,TPoint2D<short>::operator+=,held,,matching,"not emitted while its p
 ownrdraw,005f00c0,modal list atexit,held,,matching,"not emitted while its parent draft is guarded: the atexit destructor (VC6 _$E185 with the draft open, 0x5F00C0's bytes) of Control_Proc's function-local static hwndarray; registered only at 0x5EE686 inside OwnerDraw::unknown_control_proc_5ee460 (lane O125)",,,lands with unknown_control_proc_5ee460; retarget the row symbol to its _$E name then
 ownrdraw,00601410,OwnerDraw::CellData destructor (Leaf_601410::get),held,,matching,"not emitted while its parent draft is guarded (List_Proc, its only caller)",,,lands with List_Proc
 ownrdraw,005f6690,OwnerDraw::List_Proc,open,,,the YR twin is not matched,,,
-cell,00474260,CellClass::Draw_Shroud_Or_Fog_Shape,held,,ruling,the author's own assembly inside the function and no archive __asm here: cannot be exact as C++,,,"none: handwritten assembly, behaviour draft only"
-convert,00487080,BlitTransLucent50<unsigned short>::BlitForward,held,,ruling,"handwritten assembly range, out of the C++ tail",,,none
