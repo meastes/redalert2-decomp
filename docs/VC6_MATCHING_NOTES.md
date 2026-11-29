@@ -8063,7 +8063,7 @@ private/dossiers/o135/tools (h.py and run.sh: an edit script over the unit with 
 
 Found in the rebuild (lane O133, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
 from 5,709 to 3,876 bytes by position, 537 to 221 instruction lines, 188 to 100 hunks, and from 130 to 57 lines with registers and frame
-slots blind. About 500 compiles in the box; tools in `private/dossiers/fable/o133_tools`. No reference tree has a matched text (the reference
+slots blind. About 1,050 compiles in the box; tools in `private/dossiers/fable/o133_tools`. No reference tree has a matched text (the reference
 grep over ra2-decomp with its attempts log to 2026-11-27, mischa85, both Robin trees and the TibSun archive found none; all of them declare
 the struct packed and the variable global).
 
