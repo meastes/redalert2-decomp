@@ -8234,3 +8234,39 @@ variant sets, dd.py the normalized diff). Read by O139's indicators (parent's an
 - Next: the construct that gives the two mode-4 stores their own block before registers are given out; with it the block count of the
   animated region changes, which is where the window/parent decision is made.
 - Calibration used: no.
+
+## Draw_Ellipse: VC6 hoists loop 2's `2 * pitch`, which ends pitch's web before the loop; any text that keeps pitch read inside loop 2 gives decision the image's ebp (found in the rebuild (lane O146, max))
+
+Found in the rebuild (lane O146, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) stays at
+1,254 bytes by position, 396 instruction lines, 70 hunks; no draft change and no label change. About 155 compiles in the box (17:50 to
+18:25Z); scripts in `private/dossiers/fable/o146_tools` (v.py, b.py and d.py as O144's on this worktree, ind.py the register
+indicators, s0..s13 the variant sets, xsurface_*.cpp the measured bodies). Base: O144's inline-offset text (part 1's row offsets
+written into the four pointers, both part-2 `pitch * (point.Y +/- pt.Y)` products kept, 8 imuls). Read by the two indicators.
+
+- The mechanism. In every compiled form so far VC6 hoists the loop-invariant `2 * pitch` out of loop 2 (into pitch's own register,
+  `add ebp, ebp` ahead of the loop, or into edx when pitch is in memory), so pitch's web ends at the part-2 set-up. The image reads
+  pitch inside loop 2 on every pass (`mov ecx, [esp+0x2c]; add ecx, ecx`), so its pitch is live through loop 2 and pays that loop's
+  live-through penalty (the Scout1212 priority model). Lab probes that only keep the loop-2 read in the loop (a volatile read of pitch,
+  a pitch-plus-volatile-global step, or pitch's address stored to a global), with both products kept, give the image's entry block
+  (cliprect.X in ebp), `sar ebp, 2` for decision and the image's loop-2 registers: 1,105 by position, 182 lines (mostly frame
+  offsets) at 1,472 B and frame 0x3C. So O144's "one pitch reference" is pitch's loop-2 reference surviving the hoist.
+- A natural text with that effect (not kept): the steep loop's pointer steps written per arm, the decision arm stepping diagonally
+  (`bottom_right += pitch - 1; top_left -= pitch - 1; top_right -= pitch + 1; bottom_left += pitch + 1;`) and an else arm stepping
+  straight (`+= pitch` / `-= pitch`), `yterm` and `pt.Y` after the join. VC6 reads pitch in each arm (nothing to hoist), and decision
+  takes ebp with both products: 1,083 by position, 198 lines, 63 hunks at 1,488 B; with part 2's repeated xleft/xright assignments
+  dropped 1,060, 208 lines at 1,472 B; with that and loop 1's clip tests written out 1,098, 186 lines at 1,472 B (frame 0x3C in all).
+  Not kept: the image's own loop 2 has the draft's shape (the one-pixel steps in the arm with immediates, the row step after the join),
+  which VC6 folds differently (`lea r, [r + 2p - 2]` per arm here), and the image's size and frame are lost. Writing the row steps in
+  both arms after separate one-pixel steps folds to the same code; the whole tail in both arms is not merged (1,536 B, frame 0x40).
+  The per-arm form in loop 1 as well, or on the named-offset draft, or with xleft/xright counters in loop 1, loses the register again.
+- Flat for the hoist (pitch keeps ebp in every one; the plain spellings are byte-identical, 1,417 at 1,504 B): `2 * pitch`, `pitch + pitch`, `pitch << 1` and `pitch * sizeof(short)` on
+  char-cast pointers; the loop-2 statement orders (pt.Y, yterm, counters ahead of the pointers); part 2's offsets inline or in the other
+  order; the loop as a goto loop (VC6 finds it); one decision variable for both loops; written-out clip tests in either or both loops;
+  pitch as `register`, `const`, `unsigned`, `long`, a `const &` to the shifted value, or declared then assigned; `unsigned short`
+  pointers; an unused pointer to pitch (dropped); 63 declaration-count windows (k unrelated struct declarations, all 1,417).
+- Not the mechanism: one row-step use instead of four is still hoisted (so it is not a CSE threshold), and plots as indexed stores
+  (`buffer[bottom_offset + xright]` with stepped row offsets, or `buffer[pitch * (point.Y + pt.Y) + xright]`) are not strength-reduced
+  into the image's four stepped pointers (1,392 and 1,328 B, pitch keeps its register).
+- Next: the loop-2 text with the image's shape (one-pixel steps in the decision arm, the row step after the join) whose row step VC6
+  does not hoist or whose hoisted value loses to the loop's webs; the per-arm and probe forms above are the targets to compare with.
+- Calibration used: no.
