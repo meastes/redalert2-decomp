@@ -2253,11 +2253,33 @@ static inline bool Is_Cached(VoxelIndexClass * cache, int key)
 
 
 /// <summary>
+/// RA2: is the barrel drawn after the turret? True while the facing lies in the two
+/// quarter turns that point toward the viewer (ra2-decomp's helper, include/voxfacing.h
+/// at ef1ae670).
+/// </summary>
+static inline bool Is_Barrel_Ahead(FacingClass const & facing)
+{
+	return(facing.Current().As_Dir4() > 0
+		&& facing.Current().As_Dir4() < 3);
+}
+
+
+/// <summary>
 /// RA2
 /// </summary>
 inline void Coord_Pixel(Coord coord, Point2D & pixel)
 {
 	TacticalMap->Coord_To_Pixel(coord, pixel);
+}
+
+
+/// <summary>
+/// RA2: does this type keep to the ground on tracks or wheels, or hover as a balloon?
+/// Such a unit's shadow is keyed by its facing alone.
+/// </summary>
+static inline bool Is_Hover_Track_Or_Wheel(UnitTypeClass const * type)
+{
+	return(type->BalloonHover || type->Speed == SPEED_TRACK || type->Speed == SPEED_WHEEL);
 }
 
 
@@ -6438,8 +6460,6 @@ DirType UnitClass::Turret_Facing(void) const
 /// <param name="xdrawpoint">The pixel position to center the unit's model upon.</param>
 /// <param name="xcliprect">The clipping rectangle to draw within.</param>
 /// <param name="brightness">The lighting level to draw the unit at.</param>
-#ifdef RA2_NON_MATCHING // not exact: 2461 bytes differ by position, 122 instruction lines in 28 hunks (stack offsets blind), ours 3,888 B of 3,861, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: no row yet (image-derived bound 006ff690-007005a5, 3861+11, in image_bounds.csv); 2461 bytes differ against it (was 2465; both barrel-order decisions test the four-way facing directly as TibSun unit.cpp does, no unit-local predicate; both turret paths in TibSun's branch order, the barrel drawn at once in the first arm, deferred in the other) with Is_Archive_Same bound at 0x0070A3F0 (lane O28, 2026-11-22: shadow-key goto; was 123 instructions off); open: the original calls Is_Present 0x70A350 out of line at the barrel_cached site (the body is exact but for that and the Is_Archive_Same 0x70A3F0 binding when three more inline sites are pending after it, a probe, not a source)
-#include "spawnmanager.h"
 
 void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightness) const
 {
@@ -6522,8 +6542,10 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 			main_matrix.Translate_X(drawclass->TurretOffset * PIXELS_PER_LEPTON);
 			main_matrix.Rotate_Z(SecondaryFacing.Current().As_Radian32() - PrimaryFacing.Current().As_Radian32());
 
-			Matrix3D bmatrix = main_matrix;
-			Vector3 vec2 = main_matrix.Get_Translation();
+			Matrix3D bmatrix;
+			bmatrix = main_matrix;
+			Vector3 vec2;
+			vec2 = main_matrix.Get_Translation();
 			bmatrix.Translate(-vec2);
 			bmatrix.Rotate_Y(-BarrelPitch.Current().As_Radian32());
 			bmatrix.Translate(vec2);
@@ -6534,13 +6556,13 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 
 		if (((UnitClass *)this)->Has_Turret_Weapons()) {
 			bool draw_barrel;
-			if (SecondaryFacing.Current().As_Dir4() <= 0 || SecondaryFacing.Current().As_Dir4() >= 3) {
+			if (Is_Barrel_Ahead(SecondaryFacing)) {
+				draw_barrel = true;
+			} else {
 				draw_barrel = false;
 				if (has_barrel) {
 					Draw_Voxel(drawclass->ChargerBarrels[charger], 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 				}
-			} else {
-				draw_barrel = true;
 			}
 
 			Draw_Voxel(drawclass->ChargerTurrets[charger], frame, tkey, &drawclass->AuxVoxelIndex, cliprect, drawpoint, turret_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
@@ -6550,14 +6572,14 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 			}
 		} else {
 			bool draw_barrel;
-			if (SecondaryFacing.Current().As_Dir4() <= 0 || SecondaryFacing.Current().As_Dir4() >= 3) {
+			if (Is_Barrel_Ahead(SecondaryFacing)) {
+				draw_barrel = true;
+			} else {
 				draw_barrel = false;
 				voxl = &drawclass->AuxVoxel2;
 				if (voxl->VoxLib != NULL && voxl->MotLib != NULL) {
 					Draw_Voxel(*voxl, 0, tkey, &drawclass->AuxVoxel2Index, cliprect, drawpoint, barrel_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 				}
-			} else {
-				draw_barrel = true;
 			}
 
 			Draw_Voxel(drawclass->AuxVoxel, frame, tkey, &drawclass->AuxVoxelIndex, cliprect, drawpoint, turret_matrix, brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
@@ -6584,17 +6606,16 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 	}
 	Unit_Blit_Voxel(*old_surface, xdrawpoint, rect, brightness);
 
-	Rect dirty = UnitCompositeDirtyRect;
+	Rect dirty;
+	dirty = UnitCompositeDirtyRect;
 	Surface * composite = LogicalSurface;
 	LogicalSurface = old_surface;
 	IsCompositingToEightBitSurface = false;
 
 	if (!IsSinking) {
-		Point2D shadow_drawpoint = xdrawpoint;
-		if (Class->BalloonHover) goto plain;
-		if (Class->Speed == SPEED_TRACK) goto plain;
-		if (Class->Speed == SPEED_WHEEL) {
-		plain:
+		Point2D shadow_drawpoint;
+		shadow_drawpoint = xdrawpoint;
+		if (Is_Hover_Track_Or_Wheel(Class)) {
 			key = shadowbits;
 		} else {
 			key = shadowbits << 5;
@@ -6603,7 +6624,8 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 		main_matrix = Locomotion->Shadow_Matrix(&key);
 
 		if (drawclass->IsHunterSeeker) {
-			Coord coord = PositionCoord;
+			Coord coord;
+			coord = PositionCoord;
 			coord.Z = Map.Get_Height_GL(coord);
 			TacticalMap->Coord_To_Pixel(coord, shadow_drawpoint);
 			shadow_drawpoint += Locomotion->Shadow_Point();
@@ -6630,7 +6652,7 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 			shadow_surface = NULL;
 		} else {
 			shadow_surface = composite;
-			if (Class->BalloonHover || Class->Speed == SPEED_TRACK || Class->Speed == SPEED_WHEEL) {
+			if (Is_Hover_Track_Or_Wheel(Class)) {
 				if (HeightAGL <= 0) {
 					key |= 0x80000000;
 				} else {
@@ -6648,7 +6670,6 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 
 	composite->Fill_Rect(dirty, TBLACK);
 }
-#endif
 
 
 /***********************************************************************************************
@@ -6882,55 +6903,4 @@ void UnitClass::Visceroid_AI()
         return;
     }
     VisceroidFacing = FACING_NONE;
-}
-
-// Canonical members of the existing voxel-cache index.
-template<>
-bool IndexClass<int, StaticBufferClass::Entry *>::Is_Archive_Same(int const & id) const
-{
-	if (Archive != 0 && Archive->ID == id) {
-		return(true);
-	}
-	return(false);
-}
-
-template<>
-bool IndexClass<int, StaticBufferClass::Entry *>::Is_Present(int const & id) const
-{
-	/*
-	**	If there are no data elements in the index table, then it can
-	**	never find the specified index. Check for and return failure
-	**	in this case.
-	*/
-	if (IndexCount == 0) {
-		return(false);
-	}
-
-	/*
-	**	Check to see if this same index element was previously searched for. If
-	**	so and it was previously found, then there is no need to search for it
-	**	again -- just return true.
-	*/
-	if (Is_Archive_Same(id)) {
-		return(true);
-	}
-
-	/*
-	**	Perform a binary search on the index nodes in order to look for a
-	**	matching index value.
-	*/
-	NodeElement const * nodeptr = Search_For_Node(id);
-
-	/*
-	**	If a matching index was found, then record it for future reference and return success.
-	*/
-	if (nodeptr != 0) {
-		Set_Archive(nodeptr);
-		return(true);
-	}
-
-	/*
-	**	Could not find element so return failure condition.
-	*/
-	return(false);
 }
