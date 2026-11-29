@@ -8039,6 +8039,9 @@ private/dossiers/o135/tools (h.py and run.sh: an edit script over the unit with 
   wrapper now charged) is the image's call list. Ten real bodies reach it (`if (!getValue(..)) return(false); return(Is_X(status));`,
   `found && Is_X(status)`, `getValue(..); if (Is_X(status)) return(true); return(false);` and seven more); `return(Is_X(..))` and
   `return(getValue(..) && Is_X(..))` are too small. Robin's notes on 1.001's OnFind 0x350070 say the same: their draft, with the wrapper, is one inline site short.
+- The getValue level is part of the window: the twin's own lookup (getPointer, then `if (previous) status = *previous;`) moved
+  into the helper, with the test written plain or through an inline predicate (a second site whose result is used), leaves
+  keyHash expanded. The second call has to follow getValue, where OnFind has nothing left to use it for.
 - Where the helper is defined matters for the unit's count rows: defined ahead of the sink class, Pick_Lobby 0x744090 (a
   declaration-count row) is 4 B off; with only a prototype ahead of the class and the definitions with the buddy functions (ahead of
   Can_Join_Selected_Buddy) every row is exact. VC6 inlines a helper whose body comes after the caller, as long as it is declared first.
