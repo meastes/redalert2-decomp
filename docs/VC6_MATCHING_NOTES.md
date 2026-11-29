@@ -8034,7 +8034,7 @@ private/dossiers/o135/tools (h.py and run.sh: an edit script over the unit with 
 
 - The window, measured. The root budget at the top is between 430 and 460 constant stores of spend (about 2,600 to 2,770 units),
   so S is about 1,350. A bare wrapper (RobinDigitalPro's 1.001 Lookup_Buddy_Status, static, `__forceinline`, a member, the
-  dictionary as a parameter) changes nothing; padding the wrapper with 1 to 20 stores changes nothing; one empty inline call after
+  dictionary as a parameter) changes nothing (`__forceinline` also expands shrinkVector); padding the wrapper with 1 to 20 stores changes nothing; one empty inline call after
   getValue in it refuses keyHash 0x767CD0 and the 48 units it gives back expand shrinkVector 0x767B20; that call plus one store (the
   wrapper now charged) is the image's call list. Ten real bodies reach it (`if (!getValue(..)) return(false); return(Is_X(status));`,
   `found && Is_X(status)`, `getValue(..); if (Is_X(status)) return(true); return(false);` and seven more); `return(Is_X(..))` and
