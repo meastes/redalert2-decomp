@@ -123,6 +123,18 @@ def header_specialization_flags(regions):
             continue
         region.update(inline_asm='evidenced', inline_asm_citation=own + cited)
 
+
+def binary_derived_flags(regions):
+    """Rows on the binary-derived inline-assembly allowlist (canonical.BINARY_DERIVED_ASM; user, 2026-11-29) take
+    `inline_asm: binary-derived` with the allowlist's image citations, under their allowlisted symbol. The
+    whole-file build's audit checks them (canonical.validate_binary_derived_asm); a row with an __asm block and no
+    flag refuses there."""
+    from canonical import BINARY_DERIVED_ASM
+    for region in regions:
+        allowed = BINARY_DERIVED_ASM.get(region['entry'])
+        if allowed and region.get('symbol') == allowed['symbol'] and not region.get('inline_asm'):
+            region.update(inline_asm='binary-derived', inline_asm_citation=list(allowed['citations']))
+
 # Image-derived bounds (review session ruling 2026-11-22, docs/DECISIONS.md "Image-derived bound"; lane O13): a
 # unit row flagged `bound: image-derived` takes its bound from the frozen manifests/image_bounds.csv
 # (image_bounds.py, no draft or candidate as input). The frozen rows are written as an inventory pass (one
@@ -395,6 +407,7 @@ def write():
         if has_asm:
             helper_reached_flags([r for r in regions if r['source'] == info['source']], source_text)
         header_specialization_flags([r for r in regions if r['source'] == info['source']])
+        binary_derived_flags([r for r in regions if r['source'] == info['source']])
         # Every other name the object defines or references (kept-elsewhere copies, vtables and
         # their slots, literals) that resolves gets its binding; the audit decides what it accepts.
         from coff import Coff

@@ -527,7 +527,11 @@ def validate_inline_asm(data, row, archive=None, require_archive=False, blocks=N
     if not blocks:
         require(flag is None and citations is None, 'inline_asm flag on a source without an __asm block')
         return 0
-    require(flag == 'evidenced', 'Inline assembly (__asm) in a C/C++ candidate without inline_asm: evidenced')
+    if flag == 'binary-derived' and tree.REBUILD:
+        # Binary-derived inline assembly (user, 2026-11-29): allowlisted rows only, cited to the image.
+        return validate_binary_derived_asm(row, blocks)
+    require(flag == 'evidenced', 'Inline assembly (__asm) in a C/C++ candidate without inline_asm: evidenced '
+            '(or an allowlisted inline_asm: binary-derived row)')
     citations = [citations] if isinstance(citations, str) else citations
     require(isinstance(citations, list) and citations and
             all(isinstance(c, str) and INLINE_ASM_CITATION.fullmatch(c) for c in citations),
@@ -746,6 +750,81 @@ def header_asm_rows(row, specializations):
 def header_asm_citations(name, archive_text, header):
     """The citations ("TibSun blitblit.h:2324", ...) of the archive specialization NAME's blocks, in order."""
     return ['TibSun %s:%d' % (Path(header).name, line) for _, _, line in header_specialization_asm(archive_text).get(name, [])]
+
+
+# Binary-derived inline assembly (user, 2026-11-29, in the owner session; AGENTS.md "No fake source"): an `__asm`
+# block with the image's instructions only, inside a C++ function where the image shows instructions VC6 does not
+# emit from C (zero hits among matched C rows) and the whole function, prologue and spills included, is exact from
+# C++ with the block. The row carries `inline_asm: binary-derived` and one `inline_asm_citation` per block, in
+# source order: "image 0x<start>-0x<end>: <instruction>; <instruction> (<evidence>)", the image range of the block
+# inside the row's body and the instructions, as the block spells them, that VC6 does not emit from C. The
+# allowlist is per row (entry, symbol, where its blocks live, its citations): no other row may carry the flag, and
+# a header block outside the TibSun archive is allowed only as an allowlisted row's explicit specialization. Its
+# own ledger category beside evidenced inline assembly: Reproduced .text only, never C/C++ credit (status.py).
+# Evidence per site: lane O140 (private/dossiers/o140/inline_asm.md), restated in provenance.csv.
+INLINE_ASM_KINDS = ('evidenced', 'binary-derived')
+BINARY_DERIVED_CITATION = re.compile(r'image 0x([0-9A-F]{8})-0x([0-9A-F]{8}): ([^()]+?)(?: \((.+)\))?')
+BINARY_DERIVED_ASM = {
+    0x00487080: dict(
+        symbol='?BlitForward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00HH@Z',
+        specialization=('blitblit.h', 'BlitTransLucent50<unsigned short>::BlitForward'),
+        citations=['image 0x0048709E-0x004870D1: dec [count]; jg again; mov ax, [edx+eax*2]; shr eax, 1 (the latch '
+                   'dec dword ptr [ebp+0x10]; jg, and a 16-bit table load followed by a 32-bit shift that relies on '
+                   'the earlier xor eax,eax: 0 hits each in 17,999 matched C/C++ rows; an ebp frame in /O2 convert '
+                   'whose only other ebp-frame row is the archive\'s own __asm, lane O140)']),
+    0x00474260: dict(
+        symbol='?Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRect@H@@H@Z',
+        source='src/cell.cpp',
+        citations=['image 0x004744CB-0x004744FA: dec ecx; jg colloop; dec edx; jg rowloop; cmp eax, '
+                   '[ShroudTransparent] (the latches dec ecx; jg and dec edx; jg: 0 hits in 17,999 matched C/C++ '
+                   'rows; the compare reads the .rdata constant 0x0079DAD0 where the C wrap loop beside it in the '
+                   'same function folds the immediate 0FEh, lane O140)']),
+}
+
+
+def binary_derived_header_blocks(header, text):
+    """{block offset} of the `__asm` blocks of header HEADER (its include path) that an allowlisted binary-derived row
+    takes from an explicit specialization (BINARY_DERIVED_ASM `specialization`)."""
+    names = {a['specialization'][1] for a in BINARY_DERIVED_ASM.values()
+             if a.get('specialization') and a['specialization'][0] == Path(header).name}
+    return {o for name, blocks in header_specialization_asm(text).items() if name in names for o, _, _ in blocks}
+
+
+def validate_binary_derived_asm(row, blocks):
+    """The checks of a row flagged `inline_asm: binary-derived` (BINARY_DERIVED_ASM): the row is on the allowlist
+    under its symbol; its blocks live where the allowlist says (the row's own source, or the allowlisted header
+    specialization), none reached through a helper or macro; one citation per block, equal to the allowlist's; each
+    cited range lies inside the row's body, and each named instruction is one of its block's instructions."""
+    allowed = BINARY_DERIVED_ASM.get(row['entry'])
+    require(allowed is not None, 'inline_asm: binary-derived on %08x, which is not on the binary-derived allowlist '
+            '(canonical.BINARY_DERIVED_ASM)' % row['entry'])
+    require((row.get('symbol_prefix') or row.get('symbol')) == allowed['symbol'],
+            'Binary-derived inline assembly %08x: symbol differs from the allowlist' % row['entry'])
+    citations = row.get('inline_asm_citation')
+    citations = [citations] if isinstance(citations, str) else citations
+    require(citations == allowed['citations'],
+            'Binary-derived inline assembly %08x: inline_asm_citation differs from the allowlist' % row['entry'])
+    require(len(citations) == len(blocks), 'One inline_asm_citation per __asm block, in source order')
+    for block, citation in zip(blocks, citations):
+        require(_block_macro(block) is None and _block_helper(block) is None,
+                'Binary-derived inline assembly %08x: a block reached through a macro or helper' % row['entry'])
+        if allowed.get('specialization'):
+            require(_block_specialization(block) is not None and
+                    (Path(_block_specialization(block)[0]).name, _block_specialization(block)[1]) ==
+                    allowed['specialization'],
+                    'Binary-derived inline assembly %08x: block outside the allowlisted specialization' % row['entry'])
+        else:
+            require(_block_specialization(block) is None and row['source'] == allowed['source'],
+                    'Binary-derived inline assembly %08x: block outside the allowlisted source' % row['entry'])
+        match = BINARY_DERIVED_CITATION.fullmatch(citation)
+        require(match is not None, 'Binary-derived citation must read "image 0x<start>-0x<end>: <instruction>; ..."')
+        start, end = int(match.group(1), 16), int(match.group(2), 16)
+        require(row['entry'] <= start <= end < row['entry'] + row['body_bytes'],
+                'Binary-derived citation %s outside the row body %08x' % (citation, row['entry']))
+        named = [' '.join(re.sub(r'\s*,\s*', ', ', i).split()) for i in match.group(3).split(';')]
+        require(named and all(i in block[1] for i in named),
+                'Binary-derived citation names an instruction its block lacks: %s' % citation)
+    return len(blocks)
 
 
 # Count-calibrated rows (user decision 2026-11-09, docs/HANDOFF.md): a row whose
@@ -1128,7 +1207,10 @@ def validate_catalog(repository, catalog, modules=True):
             # when every block is in the archive's same-named file (evidenced inline assembly).
             archive = repository / TIBSUN_ARCHIVE / Path(name).name
             evidence = [b for _, b in inline_asm_blocks(archive.read_text(errors='replace'))] if archive.exists() else []
-            require(all(b in evidence for _, b in blocks),
+            # ... or, binary-derived (user, 2026-11-29), a block of an allowlisted row's explicit specialization;
+            # the row's own checks (validate_binary_derived_asm) cite it to the image.
+            derived = binary_derived_header_blocks(name, data.decode(errors='replace'))
+            require(all(b in evidence or o in derived for o, b in blocks),
                     'Inline assembly (__asm) in a shared header not in the TibSun archive: ' + name)
             continue
         require(not blocks, 'Inline assembly (__asm) in a shared header')

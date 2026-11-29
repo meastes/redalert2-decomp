@@ -531,7 +531,8 @@ def clean_measures(regions, level=None):
     sensitive = {e for info in units.values() for e in (info.get('count_sensitive') or {})}
     body = {r['entry']: r['body'] for info in units.values() for r in info['rows']}
     body.update(('%08x' % r['entry'], r['body_bytes']) for r in regions)
-    asm_body = {'%08x' % r['entry']: r['body_bytes'] for r in regions if r.get('inline_asm') == 'evidenced'}
+    # Inline asm of either kind (evidenced, binary-derived) is left out of the source share.
+    asm_body = {'%08x' % r['entry']: r['body_bytes'] for r in regions if r.get('inline_asm') in ('evidenced', 'binary-derived')}
     out = clean_exact(level['whole_entries'], level['function_entries'], provenance | header, sensitive, asm_body,
                       body)
     fl = set(level['function_entries'])
@@ -601,6 +602,13 @@ def evidenced_inline_asm(regions):
         helper += [r for r in rows if any(_block_helper(b) for b in attributed[r['entry']])]
     return ((len(flagged), sum(r['body_bytes'] for r in flagged)),
             (len(helper), sum(r['body_bytes'] for r in helper)))
+
+
+def binary_derived_inline_asm(regions):
+    """(rows, body bytes) of every catalogued row flagged inline_asm: binary-derived (user, 2026-11-29;
+    canonical.BINARY_DERIVED_ASM): its own ledger category beside evidenced inline assembly, no C/C++ credit."""
+    flagged = [r for r in regions if r.get('inline_asm') == 'binary-derived']
+    return len(flagged), sum(r['body_bytes'] for r in flagged)
 
 
 def asm_not_flagged(regions):
@@ -770,6 +778,7 @@ def main(quiet=False):
     measures['content_symbols'], measures['content_bytes'] = content_bound(cat['regions'])
     (measures['inline_asm_rows'], measures['inline_asm_bytes']), \
         (measures['helper_asm_rows'], measures['helper_asm_bytes']) = evidenced_inline_asm(cat['regions'])
+    measures['binary_derived_asm_rows'], measures['binary_derived_asm_bytes'] = binary_derived_inline_asm(cat['regions'])
     measures['asm_unflagged_rows'], measures['asm_unflagged_bytes'], unflagged = asm_not_flagged(cat['regions'])
     measures['count_sensitive_rows'], measures['count_sensitive_bytes'] = count_sensitive()
     measures['header_form_parked_rows'], measures['header_form_parked_bytes'] = header_form_parked()
@@ -886,6 +895,9 @@ def main(quiet=False):
           'credit): %d rows, %d body bytes' % (measures['inline_asm_rows'], measures['inline_asm_bytes']))
     print('  of which reached through a file-static or inline helper of the unit (the archive\'s own helper): '
           '%d rows, %d body bytes' % (measures['helper_asm_rows'], measures['helper_asm_bytes']))
+    print('Binary-derived inline assembly (inline_asm: binary-derived, the image\'s instructions inside C++, allowlisted; '
+          'its own ledger category, no C/C++ credit): %d rows, %d body bytes' % (measures['binary_derived_asm_rows'],
+                                                                              measures['binary_derived_asm_bytes']))
     print('  asm bytes not yet flagged in the rebuild (main flags them; header-template attribution to fix): '
           '%d rows, %d body bytes (%s)' % (measures['asm_unflagged_rows'], measures['asm_unflagged_bytes'],
                                            ', '.join('%08x' % e for e in unflagged) or 'none'))
