@@ -1119,9 +1119,7 @@ inline void Close_Wait_Window(unsigned int event)
 	}
 	HWND top = WS_Top_Window();
 	HWND input = GetDlgItem(top, 0x540);
-	if (input) {
-		SetFocus(input);
-	}
+	if (input) SetFocus(input); // RA2: one line, as the earlier tree wrote it (with braces Run_Online_Menu calls this helper inside its copy of Leave_Current_Channel)
 }
 
 /// <summary>
@@ -12248,8 +12246,16 @@ bool __fastcall Find_Channel_By_Name(Wstring const & name, ArrayList<Channel> co
 	return(false);
 }
 
-int __fastcall Run_Online_Menu(bool first_time); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 2594 bytes differ by position, 88 instruction lines in 37 hunks (stack offsets blind), ours 2,800 B of 2,687, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 2594 of 2687 bytes differ against the image-derived bound 00759370 (ra2-decomp's matched Yuri's Revenge buddy menu c19f107 whole, with RA2's globals, event values, UI calls, lobby number and string sites: 97 of 101 calls before the jump table in order, up from 94; position score 2594, was 2579 with main's text and its two single-caller helpers written out, 2391 with the helpers, held on variation_candidates.csv)
+static inline void Reset_Wait_Event_At(int index) // RA2: clears one wait event (ra2-decomp's helper, Yuri's Revenge wonline.cpp; Robin's 1.001 text of the menu below calls it at the same three places)
+{
+	ResetEvent(g_WaitEventHandles[index]);
+}
+
+static inline void Set_Lobby_Number(Channel & channel) // RA2: remembers the number of this lobby channel (ra2-decomp's helper, Yuri's Revenge wonline.cpp, with RA2's lobby prefix; its twin of the menu below calls it in the lobby case)
+{
+	g_LobbyNumber = atol((char *)channel.name + strlen("Lob_33_"));
+}
+
 int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy list screen run from the online menu: hosts a game, joins a buddy's lobby or game, or leaves; 1 when a game starts, 2 for a skirmish, 0 otherwise
 {
 	g_PlayingNetGame = false;
@@ -12272,7 +12278,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 			while ((event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 100)) == WAIT_TIMEOUT && !control.Is_Done()) {
 				WOL_Wait_Callback();
 			}
-			ResetEvent(g_WaitEventHandles[event]);
+			Reset_Wait_Event_At(event);
 			if (event == EV_ABORT) {
 				Close_Wait_Window(~0U);
 				OwnerDraw::End_Dialog(dialog);
@@ -12306,7 +12312,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 								WOL_Wait_Callback();
 							}
 						} while (event == WAIT_TIMEOUT && !g_JoinLobbyNow);
-						ResetEvent(g_WaitEventHandles[event]);
+						Reset_Wait_Event_At(event);
 						if (event == EV_ABORT) {
 							DebugString("EV_ABORT from Buddy List Host\n");
 							g_JoinLobbyNow = 1;
@@ -12362,7 +12368,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 							for (int j = 0; j < g_UserChannels.length(); j++) {
 								g_UserChannels.get(other, j);
 								if (stricmp((char *)other.name, (char *)channel.name) == 0) {
-									g_LobbyNumber = atol((char *)channel.name + strlen("Lob_33_"));
+									Set_Lobby_Number(channel);
 									g_HasJoinedLobby = false;
 									break;
 								}
@@ -12394,7 +12400,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 									while ((event = WaitForMultipleObjects(EV_COUNT, g_WaitEventHandles, FALSE, 20)) == WAIT_TIMEOUT && !g_JoinLobbyNow) {
 										WOL_Wait_Callback();
 									}
-									ResetEvent(g_WaitEventHandles[event]);
+									Reset_Wait_Event_At(event);
 									if (event == EV_ABORT) {
 										DebugString("EV_ABORT from Buddy List Guest\n");
 										g_JoinLobbyNow = 1;
@@ -12448,7 +12454,6 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 		}
 	}
 }
-#endif
 
 void __fastcall Set_Match_State(int state, int timeout, int result) // RA2: 0x00759DF0, sets the four values of the match state together (mischa85's name; ra2-decomp's twin, Yuri's Revenge 0x0079FC10, is an ordinary function too). No caller in this game: every caller, earlier and later in the file, expands it, and its out-of-line body stays here
 {
