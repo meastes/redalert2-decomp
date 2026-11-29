@@ -8077,5 +8077,13 @@ the struct packed and the variable global).
   position; with tileptr->Get_Image_Data() too it is exactly 6,967 B and 2,508 by position but 280 lines. Applied together with right_clip
   late, the three evidenced forms give 488 lines. So the early webs stand in for something else the original has, not for these forms;
   the held texts are beside the tools.
+- The one choice that carries the rest (diagnosis only, never kept): any read of clip_top after the table offset is formed (a second
+  `IsoDrawData.ClipTop = clip_top;` just after `table_off`, or after the three row-table stores) keeps clip_top alive beside table_off,
+  and then clip_top takes edx as in the image, cliprect.Y takes ecx from the bottom clip into the extra-image clip, and the regime holds:
+  152 lines with the store just after table_off (the extra-image clip 72 to 3 lines, the main clip 37 to 13), 186 after the row-table
+  stores. The image has no such store (five ClipTop stores, as the draft) and forms table_off in clip_top's own register, so the original
+  reaches the same colouring another way. Spellings that do not: the offset written out in each index (clip_top takes edx but the regime
+  goes, 277), clip_top reused as the offset, clip_x += the row offset, the clamps swapped, ClipLeft clamped on the field, the field read
+  back for the clamp (TibSun's clip_y), clip_top declared at the function's top (274).
 - Calibration used: no for the two declarations (evidenced by the image: the cross-reference scan and the reload orders); F146's early
   right_clip stays flagged in the guard.
