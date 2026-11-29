@@ -7643,3 +7643,24 @@ on either side of the two counters. Every whole-struct spelling (`Whom = *src`, 
   and changes no mangled name of a member function under it; all 444 units compiled with it and the not-exact set was unchanged.
 - When a twin is newly matched, try its text before any further search: the residue here had been read as a definition-order tie
   of the whole-struct assignment, which no spelling of that assignment could turn.
+
+## A callee that expands where the image calls it may simply be too small: the same bytes from a larger body; a nested inline wall is first a question about the callee's own IL (found in the rebuild (lane F138, high))
+
+Found in the rebuild (lane F138, high): fly FlyLocomotionClass::Nearing_Target 0x4BE720 exact (1,633 B) with DirType::operator>= 0x4BFB30
+(36 B), after five lanes at 547 B. The image calls operator>= inside the expanded Is_Complete_Turn and, two sites later, expands
+DirType::Direction inside the second direction helper. Lane F119 had shown that no root text gives both: as the root budget grows, the
+operator expands before the direction does, and only probe sites between the two made the image's pair.
+- The lever was the operator, not the root. Refusal at a nested site is `s > budget // N`; a callee kept out of line by the image, with a
+  larger callee accepted later at the same depth, is larger in the original than in our text. The out-of-line copy fixes its bytes, not
+  its IL: `return abs(DirType::As_Int()) >= abs(rvalue.DirType::As_Int());` (both calls written with the class name) compiles to the
+  same 36 bytes as the unqualified return (xor ecx / setge cl / mov al, cl) and is refused where the image refuses it. `if (...)
+  return(true); return(false);` is refused too but its own copy is `setge al` (19 B off): check the out-of-line row with every body.
+- Two named magnitudes (`int magnitude = abs(As_Int()); int other = ...`) are large enough as well and keep the 36 bytes, but a local in
+  a header inline is two more declarations in every includer: four count rows turned (queue 0x62A360, map 0x54EBD0, startup 0x68E280,
+  ownrdraw 0x5FB270). A header body that must grow should grow without declarations (a qualified call is a larger call node).
+- With the operator right the window is ordinary root size: the twin's text needed four to eight probe statements; each cheaper inline
+  charge ahead of the site (a helper body that builds no Point2D temporaries) and each reference form with more root IL (the archive's
+  `bool turn` structure, the twin's turret and dropship lines) moved it one step, and a grid over reference-form combinations found
+  the text with no probe. One more inline site after the second direction (the twin's Facing_Dir) closes it again.
+- Probe statements are a ruler here: count how many the window needs, then pay them with reference forms; never keep one.
+- A header inline's body changes every includer: all 444 units compiled with the form before the gates.
