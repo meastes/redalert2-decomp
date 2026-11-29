@@ -8269,4 +8269,42 @@ written into the four pointers, both part-2 `pitch * (point.Y +/- pt.Y)` product
   into the image's four stepped pointers (1,392 and 1,328 B, pitch keeps its register).
 - Next: the loop-2 text with the image's shape (one-pixel steps in the decision arm, the row step after the join) whose row step VC6
   does not hoist or whose hoisted value loses to the loop's webs; the per-arm and probe forms above are the targets to compare with.
+## A frame read slot by slot names a struct local's fields as separate scalars; a constructed Point2D ahead of a multiply fixes its operand order; two numbering ties that never come right together under a ruler can come right together under one real statement (found in the rebuild (lane O143, max))
+
+Found in the rebuild (lane O143, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B)
+is not exact; its parked draft is unchanged (3,876 bytes by position, 221 lines, 100 hunks, 57 with registers and slots blind). About
+1,000 compiles in the box (16:27 to 18:19Z); tools, labs, logs and held texts in `private/dossiers/fable/o143_tools`. Reference grep
+over every tree: no matched text.
+
+- Read the frame before the registers. The image's seven local dwords, by reference census (size first, then references, then the
+  earlier last reference, the layout rule of Scout972): the clipped lock X (5 references), lut (4), the tile pointer (3), rowcount (3),
+  loop_pos (3), the clipped lock Y (2), aremap (2). The lock X and Y are two separate 4-byte variables; the draft's `Point2D work`
+  is one 8-byte object, which the layout sorts after every dword. Measures with frame slots blind cannot see this; compare "slots in
+  view" with "slots blind" (sv.py) on every candidate.
+- Two texts give that frame exactly: two ints (`int work_x = x; int work_y = y;`), or the unclipped point kept as `Point2D work(x,
+  y)` with `int lock_x = work.X; int lock_y = work.Y;` clipped in its place and the extra image's origin from work.X/work.Y; in both
+  the tile pointer's slot needs `next = this` and `next != this` to sort after lut.
+- Two ints flip the operand order of `height * set->Height` (load height, imul by the set field; the image loads the field and
+  multiplies by height) in every ruler state and every placement; BaseDepth's spellings compile the same. A constructed Point2D
+  ahead of the multiply restores it (a dead `Point2D probe(1, 2)` ahead of the use_z block does, one after it does not; diagnosis
+  only): the original constructs a Point2D from two arguments before that point, which the unclipped-point text does. An inline
+  construction changes a later commutative operand order that no spelling of the operation itself reaches.
+- The extra-image entry order (cliprect.X, cliprect.Y, then one record load shared by both entries) and the operand order of
+  `&RowAlpha[AlphaWidth]` in a loop-exit reload group are both numbering ties (they move with a dead-local ruler of period 32), and
+  under a uniform ruler they are never right together: in all 31 states of either frame text one of them is wrong. A real statement
+  that changes which variable is numbered where (`next = this`) puts both right at once. A pair of ties that a ruler cannot satisfy
+  together is a sign that the original's numbering differs between the two places, not by a uniform shift.
+- Named live copies (a `num` for NumTileTypesInSet, removing `startcol` or the run temporary) compile the same and do not move the
+  ruler state; dead initialised locals do. The ruler counts definitions that survive to numbering, not declarations.
+- The static-field cache, read in a lab: VC6 keeps each unaliased static field read later in its own register across joins and
+  stores its zero from that register (no pooling between two cached fields); a field that cannot keep a register is stored as an
+  immediate and reloaded. The image's ClipLeft (immediate, reloaded at its clamp) and ClipTop (stored from edx, compared from edx)
+  are that pattern. In the function the cached ClipTop never got a register in any form tried, so the draft's local clip_top stays.
+- Costs left on the frame texts: with `next = this` the tile pointer's NumTileTypesInSet read takes ecx, the halfbright mask moves
+  from cx to dx and the scratch rotation before the table builder shifts by one (17 lines). With O133's diagnostic second ClipTop store
+  on top, the frame text is 156 lines and its extra-image region one line from the image: the frame forms and clip_top's colouring add.
+- clip_top's register follows its web's extent: declared just ahead of the record test (its zero then materialized ahead of the test and
+  used for the test), clip_top takes edx as in the image, but the record test and the allocation from the head on move (256 lines);
+  kept alive past the table offset (O133's diagnostic store) it takes edx with the regime kept. The original's clip_top web is longer
+  or lighter than the draft's at one end; no natural statement found for either end.
 - Calibration used: no.
