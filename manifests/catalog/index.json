@@ -884,7 +884,7 @@
       },
       {
         "path": "include/face.h",
-        "sha256": "0a08c9fa49f5b70330f423617202a52eb2a46eec0d973688eb58773591c8102d"
+        "sha256": "c55f07b76398b14fb91b2ceaf1a31cabc2dac67a31de6017c92ed637fe279634"
       },
       {
         "path": "include/facing.h",
@@ -4064,7 +4064,7 @@
     ["rebuild-findpath", 15],
     ["rebuild-findpath2", 18],
     ["rebuild-flasher", 2],
-    ["rebuild-fly", 51],
+    ["rebuild-fly", 53],
     ["rebuild-hover", 1],
     ["rebuild-fly", 7],
     ["rebuild-fog", 52],
@@ -5230,7 +5230,7 @@
     "rebuild-findpath2": "b97db6a5ed1f79c54973aa21a8bd874dbcc233494a6001309a50abe4dd4b7a5b",
     "rebuild-firewall": "d0de0feef777b0707b1587de3b34e90cc1fbc9d72aed965d56978a61e271308f",
     "rebuild-flasher": "02c5ff189a0e060c8f5b3419637726c22324885b856396fa18cc0e50c733927f",
-    "rebuild-fly": "6dbc16bdb02e2dbb7d15eb3c301e48de28a0b4f65f2c91ccdb28ede43ee98674",
+    "rebuild-fly": "01f642082d6f381c3cc4429d50b2afceb98fbece7328d723524affba333d1342",
     "rebuild-fog": "e4531b818b4c1319d002c07373da7b0538436815367ddff2321a0957bc82dd70",
     "rebuild-foot": "a9c6ac0207718f3078bb187dad9ebb19d175726b165aba5db5f3e69a813c2ef8",
     "rebuild-fuse": "d6ef897b21b3954391990ecb9aaf6c5610521b37033bb34822094d53ecab0ba7",
