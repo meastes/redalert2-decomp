@@ -7958,7 +7958,7 @@ minutes, four seconds each, eight at a time; tools in `private/dossiers/fable/f1
 
 Found in the rebuild (lane F146, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
 from 6,354 to 5,709 bytes by position, 594 to 537 instruction lines, 201 to 188 hunks, and from 182 to 130 lines with registers and
-frame slots blind. About 1,450 compiles in 3 h 30 min (five seconds each, four to six at a time), nearly all scripted; tools in
+frame slots blind. About 2,200 compiles in 3 h 30 min (five seconds each, four to six at a time), nearly all scripted; tools in
 `private/dossiers/fable/f146_tools`. No reference tree has a matched text (ra2-decomp's Yuri's Revenge twin 0x547CF0 is open there,
 mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and is this tree's text recombined).
 
@@ -7967,13 +7967,20 @@ mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and 
   ebx across the variation loop and written back after it, x is in ebx to the left clip and is reloaded from its own parameter slot
   after the table builder, work.X is a frame slot loaded at the right clip, the record is stored at its fetch and cached (edi for the
   set-up, ebx for the extra image), cliprect.Y is loaded on both ways into the extra-image clip, and the zero register of the record
-  test is gone. Declared beside `spanw`, ahead of the left clip or between the left and row clips the effect is the same (only beside
-  `spanw` does the record test lose its zero register); declared at the right clip, where the image loads the 59, it is lost. So the
-  place is a [compiler-local] choice, kept in a parked draft and named in its guard, and the real cause in the original is still open:
+  test is gone. Beside `spanw` it holds under every order tried of the three declarations there; ahead of the left clip or between the
+  two clips it holds or not by where clip_top is declared; at the right clip, where the image loads the 59, it holds only when the spans
+  are declared ahead of the record fetch (next point). So the place is a [compiler-local] choice, kept in a parked draft and named in
+  its guard, and the real cause in the original is still open:
   something else is live through those clips there (the image has y in edi through the row clip and leaves ebx unused after x's last
   read). With clip_right computed ahead of the clips as well, the record + 1 local below can sit at the SrcPixel store and the regime
   holds (123 lines with registers blind, 534 lines, 6,072 by position): a second value live through the clips buys what the first did.
   The image computes clip_right at the right clip, so that text is banked beside the tools and not in the draft.
+- A second arrangement is right where the first is wrong. With `spanw`, TibSun's `spanh` and clip_top declared ahead of the record
+  fetch (TibSun's order) and right_clip at the right clip, the extra-image clip is the image's but for 6 lines (cliprect.Y in ecx from
+  both entries, SpanHeight reloaded three times), 526 lines in all, and the main clip is further off (the span constant is loaded ahead
+  of the fetch, 142 lines with registers blind for 130). The two arrangements differ in which of clip_top and the cliprect.Y value is
+  coloured first: where clip_top takes edx, as in the image, cliprect.Y takes ecx at the bottom clip and is carried into the extra clip.
+  One text with both was not found (search3.log, search4.log: 500 combinations of declaration places and neutral forms).
 - What VC6 flattens (each compiled, byte-identical to its neighbour): chained assignments and the four spellings of a zero-initialised
   local stored to a field; 24 operand orders of the extra image's two source-pointer statements; TibSun's span computed from the field
   against the local; an accessor against the member it returns; local names; the place of an uninitialised declaration; a copy of a
