@@ -8372,6 +8372,40 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
 - Calibration used: yes (clip_bottom's early place and declaration order and the copy-init spelling were found by search and are named
   in the guard; the rulers and the second ClipTop store were diagnosis only, never kept).
 
+## Set_Map_Dimensions: the matched twin is one bitfield-copy link from the image; which loops run on their own counters decides it, names and placement do not; a header form that turns a count row with no anchor candidate is taken only in part (found in the rebuild (lane O149, max))
+
+Found in the rebuild (lane O149, Opus max standing in for the Fable lane): map MapClass::Set_Map_Dimensions 0x5484E0 (5,335 B) exact on
+its image-derived bound, with all 334 map rows, the two rows it emits (AbstractClass::operator= 0x56A9F0, TPoint2D<short>::operator+=
+0x56AA20) and every row of the 19 units that include tube.h. About 550 compiles (19:15 to 20:15Z); tools in
+`private/dossiers/fable/o149_tools` (m.py one compile scoring the function, its site state and Zone_Reset; ts.py toggles over the twin
+port; b.py batches; sub4.log the 385-set search; matrix*.sh the tube.h forms).
+
+- ra2-decomp's matched Yuri's Revenge text (0x565C10, dk8827's 655045e2, merged with 1ca278c7) ported whole into this tree's names
+  (Houses loop dropped, Anims / xObject / BlubCell) is 1,722 B by position, as lane O118 measured: the whole difference is one link of
+  the restore copy's bitfield chain (bit 16 of +0x140) in the long form (`mov eax, ecx; xor eax, edx` where the image has
+  `xor edx, ecx` in place), which rotates eax/ecx through the rest of the chain. The twin's reversed `!Is_Overlay_Bridge()` arms take
+  the Coord constructor out of line here (1,736 B): RA2 has the TibSun archive's test.
+- Own counters on loops of the restore block move that link and nothing else; the loops at the top change the code. Over every set of
+  one to four own names (seven restore-block loops, three cell walks: 385 sets) none of three or fewer is exact, two of four are (the
+  tube, object, occupy and Mark-down loops; the object, anim, occupy and Mark-down loops), and the states are not additive (pairs of
+  one tube-or-anim loop with one object loop give R23, the waypoint loop with two object loops R22, the bridge walk alone R24). The
+  counters' names, and whether they are declared in the for statement or together at the top of the block, change nothing; one
+  counter shared by the four loops is not four counters. Landed: the first exact set in file order, flagged [compiler-local].
+- Named In_Radar tests (all four, rule (b)) are function-neutral and carry Zone_Reset 0x54EBD0's count. With them and the counters
+  the unanchored file (lane F126's Bridge_Start_Cell anchor undone) is exact, so that anchor goes back; without them Zone_Reset is 4 B
+  and no anchor set of one or two moves restores it (moves past the row only lower its count).
+- ra2-decomp's whole tube.h form (Get_Exit, Get_Count and Shift declared in the class and defined inline after it) makes Zone_Reset
+  exact with the counters alone, but turns queue Print_CRCs 0x62A360 and startup WinMain 0x68E280, and startup has no count-anchor
+  candidate ahead of WinMain (no file-scope declaration whose first user follows it): that header form cannot land. The Shift member
+  alone, as the twin writes it, turns only Print_CRCs, which the rule re-anchors from the unanchored file with one move
+  (ReconnectResult; F126's prototype pair goes back). The in-class spelling of Shift and the unit-local helper measure the same for
+  Set_Map_Dimensions and Zone_Reset.
+- Run the whole matched twin through allrows before reading its header form as a count lever: the form can be right for the row and
+  still cost a unit no anchor can repair. List each row's anchor candidates (`mv.py UNIT LINE --list`) before the search: an empty
+  list ends that route at once.
+- Calibration used: the four counters are a set chosen by a stated rule among measured sets (fewest, first in file order); no probe or
+  filler kept.
+
 ## Draw_Tile: a loop's pointer steps follow its twin loop; x's read in the extra origin is what costs x the image's ebx; clip_top takes edx whenever its web is lighter than x's scratch piece; the clipped row-table store order follows the registers (found in the rebuild (lane O152, max))
 
 Found in the rebuild (lane O152, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
