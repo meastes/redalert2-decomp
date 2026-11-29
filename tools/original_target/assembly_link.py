@@ -61,7 +61,7 @@ def main():
     revised_sources = sorted(AT.REVISED_ALLOWLIST)
     objects = AT.assemble_ledger(config, SOURCES, revised_sources, work)
     taken = bytearray(len(text))
-    rows, misses = [], []
+    rows, misses, short = [], [], []
     candidates = []
     for source, obj in objects.items():
         symbols, sections = AT.read_object(obj.read_bytes())
@@ -114,7 +114,36 @@ def main():
             placed = True
             break
         if not placed:
-            misses.append(dict(source=source, symbol=name, bytes=end - start, reason='no exact placement'))
+            short.append((revised, source, sec, start, end, name))
+    # Section adjacency (lane O136): a procedure too short to search for on its own (fewer than 8 fixed bytes, e.g.
+    # cmathstuff.asm's 4-byte sub_6B2310) is placed when a procedure of the same object section that follows or
+    # precedes it with no gap is already placed: its address is then fixed by that row, and its bytes must equal the
+    # original there with nothing else placed or accepted on them. Otherwise it stays a miss.
+    for revised, source, sec, start, end, name in short:
+        L = end - start
+        va = None
+        for r in rows:
+            if r['source'] == source and r['section_index'] == sec['index']:
+                if r['section_offset'] == end:
+                    va = int(r['entry'], 16) - L
+                elif r['section_offset'] + r['bytes'] + r['trimmed_fill'] == start and not r['trimmed_fill']:
+                    va = int(r['entry'], 16) + r['bytes']
+                if va is not None:
+                    neighbour = r['symbol']
+                    break
+        h = va - base if va is not None else -1
+        raw = bytes(sec['raw'][start:end])
+        if (va is None or L == 0 or not 0 <= h <= len(text) - L or any(taken[h:h + L])
+                or any(start <= off < end for off, _t, _s in sec['relocs'])
+                or any(a < va + L and va < b for a, b, _s in accepted) or text[h:h + L] != raw):
+            misses.append(dict(source=source, symbol=name, bytes=L, reason='no exact placement'))
+            continue
+        taken[h:h + L] = b'\1' * L
+        rows.append(dict(entry='%08x' % va, bytes=L, source=source, source_sha256=AT.sha((REPOSITORY / source).read_bytes()),
+                         section=sec['name'], section_index=sec['index'], symbol=name, section_offset=start,
+                         trimmed_fill=0, relocations=[], sha256=AT.sha(raw), placed_by='section adjacency to ' + neighbour,
+                         **(dict(revised=AT.REVISED_FLAG, archive_parent=AT.REVISED_ALLOWLIST[source][name])
+                            if revised else {})))
     rows.sort(key=lambda r: int(r['entry'], 16))
     # An archive procedure that a revised row reproduces is no longer a miss (its bytes are built).
     revised_placed = {r['symbol'] for r in rows if r.get('revised')}
