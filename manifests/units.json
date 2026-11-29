@@ -61425,6 +61425,15 @@
     "main_source": "src/recovered/convert.cpp"
    },
    {
+    "entry": "00487080",
+    "body": 90,
+    "padding": 6,
+    "symbol": "?BlitForward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00HH@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "004870e0",
     "body": 45,
     "padding": 3,
@@ -87041,6 +87050,15 @@
     "main_source": "src/recovered/cell.cpp"
    },
    {
+    "entry": "00474260",
+    "body": 675,
+    "padding": 13,
+    "symbol": "?Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRect@H@@H@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "00474510",
     "body": 794,
     "padding": 6,
@@ -88135,7 +88153,12 @@
    "_?$S287@?1??Get_Height@CellClass@@QBEHABVPoint2D@@@Z@4EA": "00850bb8",
    "_?_alternate@?1??Closest_Free_Spot@CellClass@@QBE?AVCoord@@ABV3@_N1@Z@4PAY03EA": "007d2b80",
    "_?_sequence@?1??Closest_Free_Spot@CellClass@@QBE?AVCoord@@ABV3@_N1@Z@4PAY03EA": "007d2b6c",
-   "_?_offsets@?1??Wall_Update@CellClass@@QAEX_N@Z@4PAW4FacingType@@A": "007d2b58"
+   "_?_offsets@?1??Wall_Update@CellClass@@QAEX_N@Z@4PAW4FacingType@@A": "007d2b58",
+   "??_C@_0L@HLOI@SHROUD?4SHP?$AA@": "007d2c78",
+   "_?fog_shapes@?1??Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRect@H@@H@Z@4PBVShapeSet@@B": "00850c18",
+   "_?shadow_shapes@?1??Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRect@H@@H@Z@4PBVShapeSet@@B": "00850c1c",
+   "_?shapes_loaded@?1??Draw_Shroud_Or_Fog_Shape@CellClass@@QAEXABVPoint2D@@ABV?$TRect@H@@H@Z@4_NA": "00850c45",
+   "_ShroudTransparent": "0079dad0"
   },
   "partial_ok": true
  },
