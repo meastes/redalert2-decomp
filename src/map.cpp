@@ -331,17 +331,6 @@ static inline void Destroy_Bridge_At(Cell const & cell)
 
 
 
-/// <summary>
-/// RA2
-/// </summary>
-static inline void Update_Bridge_Zones(MapClass & map, Cell const & cell)
-{
-	if (!map.Unregister_Subzone_Connections(cell)) {
-		return;
-	}
-	map.Zone_Reset();
-}
-
 
 /*
  * These are the shore pieces gathered into groups, one entry per variant of the ShorePieces
@@ -6969,6 +6958,17 @@ void MapClass::Destroy_High_Bridge_Connections(Cell const & cell)
 	}
 }
 
+
+/// <summary>
+/// RA2
+/// </summary>
+static inline void Update_Bridge_Zones(MapClass & map, Cell const & cell)
+{
+	if (!map.Unregister_Subzone_Connections(cell)) {
+		return;
+	}
+	map.Zone_Reset();
+}
 
 /// <summary>
 /// Damages the high bridge at a cell.

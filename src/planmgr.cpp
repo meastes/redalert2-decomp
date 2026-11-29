@@ -802,11 +802,6 @@ void __fastcall Planning_Inflate(Rect & rect, int amount) // RA2: 0x00612570; gr
 	rect.Height += twice;
 }
 
-static inline RGBClass Planning_House_Color(TechnoClass * techno) // RA2: no function of its own; the remap color of the house a techno plans for
-{
-	return Houses[Planning_House(techno)]->RemapColorRGB;
-}
-
 // RA2: the path tint is ra2-decomp's twin text
 enum WaypointTint { WAYPOINT_NORMAL, WAYPOINT_BRIGHT };
 
@@ -2874,6 +2869,11 @@ void __fastcall Planning_Draw_Filled_Node(PlanningNodeClass * node) // RA2: 0x00
 void __fastcall Planning_Fill_Node(PlanningNodeClass * node) // RA2: 0x00619BD0; fills the box of a node in its color
 {
 	node->Fill_Lead_Box(node->Node_Color());
+}
+
+static inline RGBClass Planning_House_Color(TechnoClass * techno) // RA2: no function of its own; the remap color of the house a techno plans for
+{
+	return Houses[Planning_House(techno)]->RemapColorRGB;
 }
 
 int __fastcall Planning_Dim_Color(TechnoClass * techno) // RA2: 0x00619CA0; the pixel of the house color of a techno brought 80/256 toward black
