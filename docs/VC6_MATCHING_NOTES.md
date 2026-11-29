@@ -8004,8 +8004,10 @@ mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and 
   showed the byte spilled to a frame slot the image never writes: rejected. Declaring the spans TibSun's way ahead of the record fetch
   gave 5,988 by position with a row clip further from the image than before: by-position rewards alignment, not structure. The measure
   used to choose was the diff with registers and slots blind (`rb.py`), then lines, then position.
-- Open, in the order they would be worked: clip_top is in ecx for the image's edx and the ClipLeft zero comes from that register (the
-  image stores an immediate); in the row clip the image keeps y in edi and loads cliprect.Y twice, the draft keeps cliprect.Y in ebx
+- Open, in the order they would be worked: clip_top is in ecx for the image's edx and the ClipLeft zero comes from a register (the
+  image stores an immediate and stores ClipTop from clip_top's own `xor`; the draft gives exactly that shape only when the two are not
+  both zeros, diagnosed with ClipLeft = 1 or clip_top = 5 and never kept, so in the original the two zeros are not pooled: ten orders
+  of the stores and the declaration, and the chained spellings, all pool them); in the row clip the image keeps y in edi and loads cliprect.Y twice, the draft keeps cliprect.Y in ebx
   and loads y twice (both follow from the same missing value live through the clips); the builder's cell_offset and span_count
   registers; AlphaPtr against run in the Z normal-draw inner loop; esi and edi exchanged through the four extra-image loops (in the
   image the wrapped pointers are coloured ahead of SrcPixel and the buffer object, in the draft behind them; its reload sequence after
