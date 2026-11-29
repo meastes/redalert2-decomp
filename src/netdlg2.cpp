@@ -43,6 +43,7 @@
 #include "scenario.h"
 #include "sendfile.h"
 #include "srfcache.h"
+#include "stringtable.h" // RA2: the includes this file needs; include order from ra2-decomp netdlg2.cpp
 #include "stimer.h"
 #include "timer.h"
 #include "voc.h" // RA2: the includes this file needs
@@ -59,7 +60,6 @@
 #undef LoadString
 #include <stddef.h> // RA2: the includes this file needs
 #include <wchar.h> // RA2: the includes this file needs
-#include "stringtable.h" // RA2: the includes this file needs
 
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x6FA120, static buffer
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x6FA180, static buffer

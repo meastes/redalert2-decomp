@@ -121,6 +121,7 @@
 #include "anim.h"
 #include "animtype.h"
 #include "blight.h"
+#include "bomb.h" // RA2: Active_Click_With reads the attached bomb's owner; include order from ra2-decomp building.cpp
 #include "bound.h"
 #include "bsurface.h"
 #include "builtype.h"
@@ -192,7 +193,6 @@
 #include "color.hh"
 #include "ftimer.h"
 
-#include "bomb.h" // RA2: Active_Click_With reads the attached bomb's owner
 
 void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr); // RA2: defined after its first caller
 

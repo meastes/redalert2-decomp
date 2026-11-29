@@ -104,6 +104,7 @@
 #include "dsurface.h"
 #include "fog.h"
 #include "globals.h"
+#include "goptions.h" // RA2: Options.DetailLevel is the detail level a light is tested against; include order from ra2-decomp cell.cpp
 #include "houstype.h"
 #include "incdec.h"
 #include "infatype.h"
@@ -143,7 +144,6 @@
 #include "tube.hh"
 
 
-#include "goptions.h" // RA2: Options.DetailLevel is the detail level a light is tested against
 #include "_theater.h"
 
 
