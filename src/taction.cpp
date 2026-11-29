@@ -57,6 +57,7 @@
 #include "building.h"
 #include "builtype.h"
 #include "bullet.h"
+#include "bullettype.h" // RA2: the missile actions create bullets through their type; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "ccrand.h"
 #include "cell.h"
 #include "combat.h"
@@ -103,7 +104,6 @@
 #include "need.hh"
 
 #include <cstdio>
-#include "bullettype.h" // RA2: the missile actions create bullets through their type
 #include "stringtable.h" // RA2: the text trigger loads its text through StringTable
 
 DynamicVectorClass<TActionClass *> Actions;
