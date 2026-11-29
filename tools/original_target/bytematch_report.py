@@ -114,7 +114,7 @@ def load_catalog():
 def asm_ranges(catalog):
     return [(a, b) for a, b, _ in status.HANDWRITTEN] + [
         (r['entry'], r['entry'] + r['body_bytes']) for r in catalog['regions']
-        if 'entry' in r and status.evidenced_inline_asm(r)]
+        if 'entry' in r and status.inline_asm_region(r)]
 
 
 def in_scope(rows, catalog):
