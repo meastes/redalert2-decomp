@@ -7958,7 +7958,7 @@ minutes, four seconds each, eight at a time; tools in `private/dossiers/fable/f1
 
 Found in the rebuild (lane F146, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
 from 6,354 to 5,709 bytes by position, 594 to 537 instruction lines, 201 to 188 hunks, and from 182 to 130 lines with registers and
-frame slots blind. About 3,200 compiles in the 3 h 30 min box (five seconds each, four to six at a time), nearly all scripted; tools in
+frame slots blind. About 3,600 compiles in the 3 h 30 min box (five seconds each, four to six at a time), nearly all scripted; tools in
 `private/dossiers/fable/f146_tools`. No reference tree has a matched text (ra2-decomp's Yuri's Revenge twin 0x547CF0 is open there,
 mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and is this tree's text recombined).
 
@@ -7995,8 +7995,15 @@ mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and 
   above is lost (606 lines). From `record + 1` ahead of the SrcPixel store: the local itself takes a callee-saved register and every
   blit loop shifts (781 lines). The same value, three allocations: for a spilled named value try each field it could be read back from.
 - Dead initialised locals as a ruler (never kept): in the old text five of them changed every blit loop and ten gave a third
-  allocation; in the new text five change nothing. The function sits near a boundary in the number of values the optimizer tracks, and
-  which side it is on is part of every measurement here.
+  allocation. Scanned from 1 to 31 on the new text the ruler is periodic: 32 of them compile as none do, and the cycle has five states
+  (0 to 3 and 26 to 31 the draft's; 4 to 8; 9 to 12; 13 to 22; 23 to 25), the same five whether the locals are declared at the top of
+  the function, ahead of the table builder, ahead of the tile set or ahead of the clip locals; ahead of the blit locals there are two
+  states, and inside the extra-image block none. So what the allocation reads is a local's number modulo 32, for the locals declared
+  from the clip block on, and a text that is one local short or long ahead of them is in a different state for that reason alone.
+  The draft's state is the best of the five (130 lines with registers blind for 134, 219, 215, 134), so the image's differences that
+  are left are not a uniform shift of numbers at any of those places (nor at two at once: the five top states against 1 to 31 ahead
+  of the blit locals give six states, none better). A ruler that seems to do nothing should be run through a whole
+  cycle of 32 before it is called flat.
 - Frame slots follow from one spill. In the image the Z normal-draw inner loop keeps AlphaPtr in edx and spills run to 0x60; by the
   dead-parameter pool rule (earliest last reference first) that puts row at 0x58, clip_right at 0x54 and clip_bottom at 0x34, which is
   what the image has. The draft keeps run in edx there, so its three slots are one too low. The slots are not a separate problem.
