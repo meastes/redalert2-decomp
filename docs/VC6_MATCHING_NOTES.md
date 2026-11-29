@@ -8405,3 +8405,74 @@ port; b.py batches; sub4.log the 385-set search; matrix*.sh the tube.h forms).
   list ends that route at once.
 - Calibration used: the four counters are a set chosen by a stated rule among measured sets (fewest, first in file order); no probe or
   filler kept.
+
+## Draw_Tile: a loop's pointer steps follow its twin loop; x's read in the extra origin is what costs x the image's ebx; clip_top takes edx whenever its web is lighter than x's scratch piece; the clipped row-table store order follows the registers (found in the rebuild (lane O152, max))
+
+Found in the rebuild (lane O152, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
+not exact; its parked draft moved from 2,245 to 2,234 bytes by position, 204 to 195 lines, 87 to 84 hunks and 39 to 37 lines with registers
+and slots blind, at the image's size. About 1,400 compiles in the box (21:05 to 23:05Z); tools, variant sets and logs in `private/dossiers/fable/o152_tools` (O147's v.py/b.py/sv.py/reg.py/
+rb.py/mk.py on this worktree, go.sh, gen1.py: a random toggle generator, mksrc.py: a whole-file transform for probe bases). Reference grep over
+every tree: no matched text. RobinDigitalPro's 1.001 tree carries this tree's body as a near miss (NOT_BYTE_EQUAL 1,459 B, REMATCH 2026-11-29);
+its C2 notes (GUIDE L78: scratch preference eax, ecx, edx with a rotating start; L116: scratch temporaries rotate mod 3; L119: a whole-block
+ecx/edx swap can come from the colourer's rotating start) were read as hypotheses only.
+
+- The landed change: in the Z blended-fog loop (the halfbright wrap loop) the pointers step `++SrcPixel; ++DestPtr; ++DepthPtr;`, the
+  order of its non-Z twin and of the Z checker loop (the draft had DepthPtr ahead of DestPtr only there). The reload group after the
+  `*DepthPtr = 0` store then follows the image (SrcPixel, DepthPtr, then the DepthBuffer load ahead of DestPtr) and image lines 400 to 1347
+  are exact: 204 to 195 lines. RobinDigitalPro's 1.001 study labels the same order for this loop from its own image (REMATCH 2026-11-29,
+  mst8). Compare every loop with its twin for step order before reading a reload group as registers (Robin's GUIDE L113 says the same).
+- x's web, read off the image: x is in ebx from the head (0x52C2B4) to the left clip, split around the table builder (reloaded from its
+  parameter slot at 0x52C464 on the builder path only; the tables-built path keeps it), and the extra origin reads x again from that slot
+  (0x52D6A6). In the draft x never gets a callee-saved register (eax at the head, edx at the left clip). A probe that drops the extra read
+  (`ex` without `+ work.X`, diagnosis only) gives x ebx at once, and with clip_bottom computed at the bottom clip (its evidenced place) the
+  head, the record test, the extra pass's record, the BaseDepth multiply and the slot store are the image's: 218 lines, 40 with registers
+  blind (clip_bottom at the bottom clip alone already gives the image's two clip slots, clip_bottom 0x34 and clip_right 0x54). So x's long web (head to the extra block) is what loses ebx here; the
+  original keeps the read and still gives x ebx, so its competitors in the clip region are weaker: cliprect.Height through the early
+  clip_bottom in the draft, the record at its fetch once clip_bottom is late (ebx and a zero register at the test). The extra origin's
+  operand orders compile the same; the Point2D operator forms (`work + Point2D(...)`) give x ebx with clip_bottom late but lose the record
+  test and the extra pass (340 lines and more); `volatile` on the record (diagnosis) gives x ebx and 549 lines.
+- clip_top's register follows from which of x's scratch piece and clip_top is coloured first. Whenever clip_top's web is lighter (no longer
+  joined with table_off: O133's diagnostic second ClipTop store, 130 lines on the landed text, or the offset written into the RowRunLength index) x's
+  piece takes ecx and clip_top edx, the image's. Writing `clip_x + ISO_DRAW_WIDTH * clip_top` into the RowRunLength index (table_off kept for the other two
+  addresses, or all three written out, in either order) gives 170 lines (161 on the landed text), 54 with registers blind and the extra-image region 70 to 3 lines,
+  but VC6 then forward-substitutes the offset into that address and reassociates it ((clip_top + 29 * max) * 60 + clip_x, 6,976 B). Seven
+  forms that keep table_off as one value for all three addresses (R3 as `&_iso_run_lengths[0][table_off] + 1740 * max`, through a row
+  pointer local, as `_iso_run_lengths[max] + table_off`, R3 first, and the orders) keep clip_top in ecx.
+- The two levers add, and a third is left (diagnosis only): with x's extra read removed, O133's second ClipTop store after table_off and
+  clip_bottom at the bottom clip, the draft is 148 lines, 36 with registers blind, at 6,967 B (eight of nine markers; the slot marker only
+  because x's dead slot then holds the record + 1 value). With right_clip at the right clip as well the head goes (315 lines): `this`
+  takes ebx unsplit, x edi and the record ebx at its fetch, so in the original x and cliprect.Height are coloured ahead of `this` without
+  the early right_clip; one or two more x or cliprect.Height references in the clip region (probes) do not do it (270 to 324), and 100
+  random toggle combinations on that text stay at 310.
+- The clipped row-table stores: with clip_top in ecx, the image's store order (RowStartCol, RowSrcOffset, RowRunLength) needs that source
+  order (194 lines and 33 with registers blind on the landed text; 193 with loop_pos declared ahead of cell_offset); with clip_top in edx
+  (the diagnostic store) the draft's field order is the one that gives the image's store order (130 lines against 135 swapped). The store order follows the registers,
+  so the swap is compensation: held, not landed.
+- The FillDepth choice and the FogColor store in the other order lose the regime (296 lines): the HalfbrightMask field read is a web of its
+  own from the head's store.
+- Ruled out on this text (flat or worse): TibSun's ClipTop field form (the field read back at the clamp) reloads ClipTop there (288; with
+  signed fields, spanh early from the field, TibSun's left clip from the field and the evidenced places, 32 combinations: 281 to 299); the
+  ClipLeft clamp on a signed field with no clip_x local (byte-identical); table_off unsigned or const, clip_top unsigned, clip_x declared then
+  assigned; the extra clip reusing clip_top (byte-identical) or spanw (286); work constructed ahead of the variation code (x in ebx only by a
+  reload, 207 lines, 6,523 by position) or at the function's top (253); a named tile count through tileptr (227); the six builder declaration
+  orders and chained zero inits (203 to 206); the spans declared ahead of the record fetch (292 to 387); a mod-3 scratch-rotation gauge (one to
+  three probe loads at five places, Robin's B4 method: no flip of clip_top, so it is not the scratch rotation); 186 random combinations of 15
+  natural toggles on the draft (best: the store order alone) and 120 on the text with right_clip and clip_bottom at the image's places (308,
+  flat); the unit's own Next_Tile_From_Set (exact at 0x529520, defined ahead of Draw_Tile) called through a cast of this: VC6 inlines it,
+  but its named count takes a callee-saved register and the head moves (230 to 351); `max(0, right_clip)` or the ternary for the
+  run-length row and clip_top initialised from the ClipTop field read back (byte-identical).
+- The builder's registers (cell_offset in edx for the image's ecx at the loop head, span_count and startcol exchanged) are not the
+  scratch rotation: a one- or two-probe gauge at four places in and ahead of the builder leaves them (51 to 61 lines there); with
+  clip_bottom at the bottom clip, 110 random toggle combinations stay out of the regime (253 at best).
+- Which web takes ebx from x once clip_bottom is late (diagnosis): the record. With the record re-fetched at the extra block (a probe that
+  ends its first web after the main draw's set-up) x takes ebx and the record test loses its zero register (302 lines against 264 for
+  the same text without it); the original keeps one record web (it reloads the record from its home in the extra block), so the record
+  is the weaker web there for some other reason.
+- A last random search over the union of 31 natural toggles on the landed text (300 combinations) finds 194 lines at 37 with registers
+  blind at best (three statement orders together: not better on registers-blind lines, not landed).
+- The extra block's statement orders (ex and ey, the span and clip field inits, extra_ok's place, the clip tests' operand orders, the
+  ImageRowStep and SurfacePitch order; 120 combinations) are byte-identical or worse: the 70-line exchange there is clip_top's.
+- Next: what makes x (and cliprect.Height) colour ahead of `this` and the record with the extra read kept and right_clip at the right clip;
+  then a form of the three row-table addresses with table_off shared in which clip_top's web stays lighter than x's piece. Robin's
+  web-priority and scratch traces (GUIDE L111, L116; not in the published tree) would read both directly.
+- Calibration used: no (the landed step order is the twin loop's; the probes, the gauge and the removed extra read were diagnosis only).
