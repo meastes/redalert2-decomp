@@ -8063,7 +8063,7 @@ private/dossiers/o135/tools (h.py and run.sh: an edit script over the unit with 
 
 Found in the rebuild (lane O133, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
 from 5,709 to 3,876 bytes by position, 537 to 221 instruction lines, 188 to 100 hunks, and from 130 to 57 lines with registers and frame
-slots blind. About 1,050 compiles in the box; tools in `private/dossiers/fable/o133_tools`. No reference tree has a matched text (the reference
+slots blind. About 1,260 compiles in the box; tools in `private/dossiers/fable/o133_tools`. No reference tree has a matched text (the reference
 grep over ra2-decomp with its attempts log to 2026-11-27, mischa85, both Robin trees and the TibSun archive found none; all of them declare
 the struct packed and the variable global).
 
@@ -8111,7 +8111,9 @@ the struct packed and the variable global).
   loops' ImageBase caching right (830 to 1100 exact), but clip_right computed and spilled where the image has nothing, 6,992 B and 6,517 by
   position; with tileptr->Get_Image_Data() too it is exactly 6,967 B and 2,508 by position but 280 lines. Applied together with right_clip
   late, the three evidenced forms give 488 lines. So the early webs stand in for something else the original has, not for these forms;
-  the held texts are beside the tools.
+  the held texts are beside the tools. The closest by structure found (200 combinations over the evidenced forms, ev.log):
+  tileptr->Get_Image_Data() with the drawer reuse, clip_right early and NumTileTypesInSet read through `this` (the image reads it
+  through tileptr's esi), 46 lines with registers blind, 217 lines, 93 hunks, but 6,688 by position.
 - The one choice that carries the rest (diagnosis only, never kept): any read of clip_top after the table offset is formed (a second
   `IsoDrawData.ClipTop = clip_top;` just after `table_off`, or after the three row-table stores) keeps clip_top alive beside table_off,
   and then clip_top takes edx as in the image, cliprect.Y takes ecx from the bottom clip into the extra-image clip, and the regime holds:
