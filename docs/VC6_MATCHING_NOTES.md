@@ -8278,8 +8278,8 @@ over every tree: no matched text.
 ## The record + 1 local at its evidenced place loses the regime alone and keeps it beside a second early clip value; a copy-initialized Point2D moves the allocation where no dead local does (found in the rebuild (lane O147, max))
 
 Found in the rebuild (lane O147, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
-not exact; its parked draft moved from 3,876 to 2,243 bytes by position, 221 to 207 instruction lines, 100 to 88 hunks, 57 to 48 lines with
-registers and frame slots blind, and to the image's size (6,976 to 6,967 B). About 520 compiles in the box (18:26 to 19:20Z); tools, labs,
+not exact; its parked draft moved from 3,876 to 2,245 bytes by position, 221 to 204 instruction lines, 100 to 87 hunks, 57 to 39 lines with
+registers and frame slots blind, and to the image's size (6,976 to 6,967 B). About 700 compiles in the box (18:26 to 19:35Z); tools, labs,
 logs and the held text in `private/dossiers/fable/o147_tools` (O143's v.py/b.py/sv.py/reg.py/rb.py on this worktree, go.sh, gen.py: a toggle
 generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.py, rec.py). Reference grep over every tree: no matched text.
 
@@ -8301,16 +8301,26 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
   this one, so the copy-initialization (a constructed temporary copied in) acts on the allocation otherwise than a numbering shift. The tree
   and TibSun use this spelling for Point2D locals elsewhere (`Point2D point = Point2D(...)`). Try it beside the direct form whenever a
   constructed point is a lever.
+- The row clip in TibSun's order on this text (spanh and clip_top computed from cliprect.Y, the SpanHeight and ClipTop stores, lock_y set
+  last) together with clip_top declared after the two early clip values gives the image's row clip but for its registers: cliprect.Y loaded
+  twice (test, then the work value) and y kept, where every earlier text kept one cliprect.Y and loaded y twice (F146's and O143's reading):
+  207 to 204 lines, 48 to 39 with registers blind. Either change alone is flat or worse (the order alone 213 at 6,976 B; the declaration
+  order alone 207 at 6,523 by position). So the "split comes from the allocation" (O143) was the allocation of this text: once the regime is
+  the image's, TibSun's statement order is the image's row clip. Each of the landed changes was checked by reversing it on the final text
+  (every reversal is worse: 211 to 241 lines), and a 31-step dead-local ruler on it finds no better state (207 to 354 lines).
 - Held, not landed: the same base with `clip_right` early and Get_Image_Data through tileptr is 176 lines, 45 with registers blind (the
   extra-image clip 72 to 29 lines), but 6,758 by position at 6,976 B, with this and tileptr both given homes at the head
   (o147_tools/isotype_held_cre_gi_176.cpp); with the copy-init it is worse (180, 54).
-- What is left on the landed text (207 lines): clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx
+- What is left on the landed text (204 lines): clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx
   exchanged (70 lines; its entry order is now the image's). O133's diagnostic second ClipTop store after table_off, on this text, gives 149
   lines with that region one line off: the clip_top web's extent is still the largest single lever. Natural forms that do not move it here:
   clip_top first or last among the early declarations, the clamps swapped, the table offset's operand order, ClipTop stored ahead of
   SpanHeight in the row clip. Then the tile count read through ecx (the halfbright mask in dx, the scratch rotation before the table
-  builder), the builder's cell_offset, the ClipLeft zero, y and cliprect.Y in the row clip, clip_bottom's place, one reload order in the
-  blended-fog wrap loop.
+  builder), the builder's cell_offset, the ClipLeft zero, y in ebx for the image's edi in the row clip (edi holds the early right_clip),
+  clip_bottom's place, one reload order in the blended-fog wrap loop. Also not it: the offset written in one or all of the row-table
+  indexes in place of table_off (clip_top then takes edx and the extra-image clip is 3 lines off, but the run-length address is formed
+  otherwise, 180 lines and 63 with registers blind at 6,976 B), TibSun's ClipTop read back (284), TibSun's extra-clip spellings
+  (`record->ExtraWidth` in the left clip: the regime goes, 298).
 - The angle-1 head forms on the frame text, measured: tileptr defined after the mask store or inside the variation block is folded into this
   (363 lines, this in ecx); next declared ahead of the count, the count read through next, or `int num` (TibSun) are flat or worse; with every
   loop use through this and Get_Image_Data through tileptr the fog loops are exact but this keeps ecx (263), and a 31-step dead-local ruler on
@@ -8318,5 +8328,5 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
   zero with ClipLeft's and compare it unsigned (jbe for the image's jle); with signed fields 224 lines. A lab with the unit's options shows
   the three zero patterns: ClipLeft and ClipTop from clip_top's register (low pressure), a separate zero web for both (the draft), and the
   image's ClipLeft immediate with ClipTop from clip_top's register, which no form reached.
-- Calibration used: yes (clip_bottom's early place and the copy-init spelling were found by search and are named in the guard; the rulers and
-  the second ClipTop store were diagnosis only, never kept).
+- Calibration used: yes (clip_bottom's early place, the copy-init spelling and clip_top's declaration order were found by search and are
+  named in the guard; the rulers and the second ClipTop store were diagnosis only, never kept).
