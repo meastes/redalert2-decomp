@@ -8410,7 +8410,7 @@ port; b.py batches; sub4.log the 385-set search; matrix*.sh the tube.h forms).
 
 Found in the rebuild (lane O152, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
 not exact; its parked draft moved from 2,245 to 2,234 bytes by position, 204 to 195 lines, 87 to 84 hunks and 39 to 37 lines with registers
-and slots blind, at the image's size. About 700 compiles in the box (21:05 to 23:05Z); tools, variant sets and logs in `private/dossiers/fable/o152_tools` (O147's v.py/b.py/sv.py/reg.py/
+and slots blind, at the image's size. About 650 compiles in the box (21:05 to 23:05Z); tools, variant sets and logs in `private/dossiers/fable/o152_tools` (O147's v.py/b.py/sv.py/reg.py/
 rb.py/mk.py on this worktree, go.sh, gen1.py: a random toggle generator, mksrc.py: a whole-file transform for probe bases). Reference grep over
 every tree: no matched text. RobinDigitalPro's 1.001 tree carries this tree's body as a near miss (NOT_BYTE_EQUAL 1,459 B, REMATCH 2026-11-29);
 its C2 notes (GUIDE L78: scratch preference eax, ecx, edx with a rotating start; L116: scratch temporaries rotate mod 3; L119: a whole-block
@@ -8458,7 +8458,9 @@ ecx/edx swap can come from the colourer's rotating start) were read as hypothese
   orders and chained zero inits (203 to 206); the spans declared ahead of the record fetch (292 to 387); a mod-3 scratch-rotation gauge (one to
   three probe loads at five places, Robin's B4 method: no flip of clip_top, so it is not the scratch rotation); 186 random combinations of 15
   natural toggles on the draft (best: the store order alone) and 120 on the text with right_clip and clip_bottom at the image's places (308,
-  flat).
+  flat); the unit's own Next_Tile_From_Set (exact at 0x529520, defined ahead of Draw_Tile) called through a cast of this: VC6 inlines it,
+  but its named count takes a callee-saved register and the head moves (230 to 351); `max(0, right_clip)` or the ternary for the
+  run-length row and clip_top initialised from the ClipTop field read back (byte-identical).
 - Next: what makes x (and cliprect.Height) colour ahead of `this` and the record with the extra read kept and right_clip at the right clip;
   then a form of the three row-table addresses with table_off shared in which clip_top's web stays lighter than x's piece. Robin's
   web-priority and scratch traces (GUIDE L111, L116; not in the published tree) would read both directly.
