@@ -8336,12 +8336,15 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
   and TibSun use this spelling for Point2D locals elsewhere (`Point2D point = Point2D(...)`). Try it beside the direct form whenever a
   constructed point is a lever.
 - The row clip in TibSun's order on this text (spanh and clip_top computed from cliprect.Y, the SpanHeight and ClipTop stores, lock_y set
-  last) together with clip_top declared after the two early clip values gives the image's row clip but for its registers: cliprect.Y loaded
-  twice (test, then the work value) and y kept, where every earlier text kept one cliprect.Y and loaded y twice (F146's and O143's reading):
-  207 to 204 lines, 48 to 39 with registers blind. Either change alone is flat or worse (the order alone 213 at 6,976 B; the declaration
-  order alone 207 at 6,523 by position). So the "split comes from the allocation" (O143) was the allocation of this text: once the regime is
-  the image's, TibSun's statement order is the image's row clip. Each of the landed changes was checked by reversing it on the final text
-  (every reversal is worse: 211 to 241 lines), and a 31-step dead-local ruler on it finds no better state (207 to 354 lines).
+  last) together with clip_bottom declared ahead of right_clip gives the image's row clip but for its registers: cliprect.Y loaded twice
+  (test, then the work value) and y kept, where every earlier text kept one cliprect.Y and loaded y twice (F146's and O143's reading): 207
+  to 204 lines, 48 to 39 with registers blind. With TibSun's order all 24 orders of the four early declarations (spanw, clip_top,
+  clip_bottom, right_clip) give 204 lines but the six with clip_bottom last (213, 214); the landed text keeps F146's order and puts
+  clip_bottom ahead of right_clip. Either change alone is flat or worse (TibSun's order with clip_bottom last 213 at 6,976 B; clip_bottom
+  ahead of right_clip with the old row order 207 at 6,523 by position). So the "split comes from the allocation" (O143) was the allocation
+  of that text: once the regime is the image's, TibSun's statement order is the image's row clip. Each of the landed changes was checked
+  by reversing it on the final text (every reversal is worse: 211 to 241 lines), and a 31-step dead-local ruler on it finds no better state
+  (207 to 354 lines).
 - Held, not landed: the same base with `clip_right` early and Get_Image_Data through tileptr is 176 lines, 45 with registers blind (the
   extra-image clip 72 to 29 lines), but 6,758 by position at 6,976 B, with this and tileptr both given homes at the head
   (o147_tools/isotype_held_cre_gi_176.cpp); with the copy-init it is worse (180, 54).
@@ -8362,5 +8365,5 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
   zero with ClipLeft's and compare it unsigned (jbe for the image's jle); with signed fields 224 lines. A lab with the unit's options shows
   the three zero patterns: ClipLeft and ClipTop from clip_top's register (low pressure), a separate zero web for both (the draft), and the
   image's ClipLeft immediate with ClipTop from clip_top's register, which no form reached.
-- Calibration used: yes (clip_bottom's early place, the copy-init spelling and clip_top's declaration order were found by search and are
-  named in the guard; the rulers and the second ClipTop store were diagnosis only, never kept).
+- Calibration used: yes (clip_bottom's early place and declaration order and the copy-init spelling were found by search and are named
+  in the guard; the rulers and the second ClipTop store were diagnosis only, never kept).
