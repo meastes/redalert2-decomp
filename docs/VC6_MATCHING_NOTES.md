@@ -8068,5 +8068,14 @@ the struct packed and the variable global).
   store, TibSun's drawer reuse, tileptr->Get_Image_Data()), and six builder declaration orders (one line at best). Flattened here as well:
   SrcPixel and SrcDepth as `unsigned char *`, the ClipLeft and ClipTop field types, isotype.h without its pack(4), the combined extra-image
   condition, `surface.Lock(work)`, work reused for the extra origin, a TibSun `drawtest` copy, tileptr declared then assigned.
+- Three evidenced forms each lose the regime on their own: right_clip at the right clip (above); TibSun's `tileptr->Get_Image_Data()`
+  (the image stores the variation pointer's slot from esi after the copy, which is that form's head; alone 342 lines, the record takes
+  ebx; no ruler state restores it); and the record + 1 value defined at the SrcPixel store, where the image stores its slot (TibSun's
+  `drawer = (LightConvertClass *)IsoDrawData.SrcPixel;` or a new local; alone 271). The last one keeps the regime only when clip_right is
+  also computed ahead of the clips (a second early web through the clip block): 211 lines, 82 hunks, 55 with registers blind, the fog
+  loops' ImageBase caching right (830 to 1100 exact), but clip_right computed and spilled where the image has nothing, 6,992 B and 6,517 by
+  position; with tileptr->Get_Image_Data() too it is exactly 6,967 B and 2,508 by position but 280 lines. Applied together with right_clip
+  late, the three evidenced forms give 488 lines. So the early webs stand in for something else the original has, not for these forms;
+  the held texts are beside the tools.
 - Calibration used: no for the two declarations (evidenced by the image: the cross-reference scan and the reload orders); F146's early
   right_clip stays flagged in the guard.
