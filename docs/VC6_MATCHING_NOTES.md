@@ -8130,3 +8130,34 @@ the struct packed and the variable global).
   back for the clamp (TibSun's clip_y), clip_top declared at the function's top (274).
 - Calibration used: no for the two declarations (evidenced by the image: the cross-reference scan and the reload orders); F146's early
   right_clip stays flagged in the guard.
+
+## Draw_Ellipse: decision loses ebp to top in every natural text; no count window, order, per-half variable or helper form moves it, and lab probes size the gap (found in the rebuild (lane O142, max))
+
+Found in the rebuild (lane O142, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) stays at
+1,254 bytes by position, 396 instruction lines, 70 hunks; no draft change and no label change. About 525 compiles in the box (15:35
+to 16:20Z); scripts in `private/dossiers/fable/o142_tools` (v.py substitutions on the guarded draft, b.py batches, d.py diff, p1..p16 the
+variant sets). Reference grep over every tree in private/reference (Draw_Ellipse, 7746c0, 7bb350): no matched text. ra2-decomp's YR twin
+0x7BB350 is unmatched (39.6 in its log), Robin's 1.001 renderer (int x, y signature) is the near miss, TibSun and mischa85 carry the renderer
+unmatched, Renegade's wwlib xsurface has no ellipse. codex2's packet (best 1,159 by position at 1,456 B and 451 lines) is a different size
+from the image, so not a better draft.
+
+- Read with lane F96's two indicators from the image (cliprect.X loaded into ebp in the entry block; `sar ebp, 2` for decision). Neither
+  appears in any natural form measured here.
+- Flat, one object code each: the declaration order of every local (12 orders, decision first to last); 63 declaration-count windows
+  (k unrelated `struct` declarations ahead of the function, k = 1 to 63), so the contest is not a mod-64 symbol tie and no [count-anchor]
+  reaches it; one or two decision variables; fresh part-2 variables for xterm, yterm, product and the squares; ypos at function scope or
+  written into each test; top and bottom written as expressions (VC6 value-numbers them into the same webs as the named locals); named
+  call results (Stride, Lock, Unlock) and Lock(Point2D(0, 0)) written out; explicit xleft and xright counters with each pointer started
+  from its own counter (copy propagation folds them; frame 0x3C).
+- Bytes move, registers do not: the pointer setup's statement order (1,246 to 1,254 by position, 396 to 443 lines), the end pixels
+  through the Point2D operators (point + Point2D(0, rady): 1,354 to 1,410), xterm derived from the counter (2 * rady_squared * x: 1,253 to
+  1,296 at 1,488 B), the clip and pixel-point forms in 63 combinations and 296 random combinations with the orders (best by position
+  1,216 at 1,488 B and 414 lines; best on both measures 1,251 by position and 383 lines at 1,472 B with 81 hunks, a mixed clip spelling for 3 B and the image's
+  size lost, so not kept).
+- Lab probes (diagnosis only, none kept) size the gap. With top's read after Lock removed, cliprect.X takes ebp at the entry (this text does
+  carry the clip X value across the first Put_Pixel, so at the entry it is top against that value alone), but radx_squared then takes ebp
+  from decision; two decision probes on top of that give `sar ebp, 2`. With top present, eight probes in the decision test do not. With
+  loop 1's plots removed pitch beats decision, with part 2 removed a loop counter does: decision is weak in this loop-1 text itself, not
+  because of the plots or part 2. The original's loop 1 therefore gives decision about two more weighted references than any spelling
+  here, and top less weight than this text gives it, with no instruction of its own.
+- Calibration used: no.
