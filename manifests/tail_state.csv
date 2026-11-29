@@ -26,7 +26,4 @@ ownrdraw,005f00c0,modal list atexit,held,,matching,"not emitted while its parent
 ownrdraw,00601410,OwnerDraw::CellData destructor (Leaf_601410::get),held,,matching,"not emitted while its parent draft is guarded (List_Proc, its only caller)",,,lands with List_Proc
 ownrdraw,005f6690,OwnerDraw::List_Proc,open,,,the YR twin is not matched,,,
 cell,00474260,CellClass::Draw_Shroud_Or_Fog_Shape,held,,ruling,the author's own assembly inside the function and no archive __asm here: cannot be exact as C++,,,"none: handwritten assembly, behaviour draft only"
-,0077f2d0,Iso_Blit_Asm1,held,,ruling,"handwritten assembly range, out of the C++ tail",,,none
-,0077f14d,Detect_MMX_Availability,held,,ruling,"handwritten assembly range, out of the C++ tail",,,none
 convert,00487080,BlitTransLucent50<unsigned short>::BlitForward,held,,ruling,"handwritten assembly range, out of the C++ tail",,,none
-,0077f0f0,assembly stub at 0x77F0F0,held,,ruling,"handwritten assembly range, out of the C++ tail",,,none
