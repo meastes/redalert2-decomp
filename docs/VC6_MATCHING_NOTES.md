@@ -7733,3 +7733,39 @@ call pattern of the cached tests), all.py (every unit under a header variant), y
   with them or without; they come out with the guard, and the rows they held stay exact from the template.
 - `rebuild.py catalog` reads each unit's last check. After a header trial, check every unit again on the final tree first, or the
   catalog leaves out the units the trial turned ("unguarded drafts").
+
+## A switch's block layout does not follow the source order of its cases, the inline decisions do; a ruler of empty sites prices each real form one for one (found in the rebuild (lane F140, high))
+
+Found in the rebuild (lane F140, high): netshare Scenario_DlgProc 0x5C69E0 exact (1,920 B, the row on its image-derived bound) after ten
+lanes at 1,212 B by position (113 lines, ours 1,824 B). About 1,000 compiles; tools in
+private/dossiers/fable/f140_tools (v.py with tg.py, tg2.py and order.py: named toggles over the unit, rulers, case orders, one score line
+with the three list copies' decisions as a string).
+
+- The function is exact under a ruler: the mode list's lookup in place, six empty inline sites (`inline void NopSite(void) {}`, scratch
+  only) anywhere between the middle list and the start's list, one after the start's list. 5 + 2 is exact as well; 7 + 1 and 5 + 1 are
+  not. A ruler that reaches 0 B says the statements are right and counts what the text lacks; then each real form is measured by how
+  many ruler sites it replaces. Three did, one each: the lookup in place (Accept_Map_Selection's own form), `mode->Get_ID()` for the
+  index passed to Fill_Game_Mode_List (the accessor the header already has), the start's index test in place of its helper. The last
+  five were the tool tip case: its five field reads through accessors are five sites, and mapping all 32 subsets (with and without
+  Get_ID) leaves one exact text: item and text through two unit-local accessors (four sites), the window read direct (an accessor
+  there is other code, 9 B), Get_ID the fifth. Landed flagged [helper] and [spelling]; the image gives the count and refuses the
+  other subsets, it does not say the original's sites were these accessors.
+- When a ruler says "k code-free sites in this stretch", list the stretch's field reads and member calls first: a block that reads
+  one struct k times is the first candidate, and the subsets are few enough to map whole.
+- What a site is, measured there. The share at a site is over the sites still to come in source order: sites ahead of it change nothing,
+  sites inside helpers (two to six in each of four helpers) change nothing for the root's copies, an out-of-line statement raises the
+  budget (five to six undo one site), a refused site counts like a free one for the next copy but starves the copies after it (their
+  helper is then called out of line), and root text moved into a helper lowers the last copy first. So a count of missing sites is a
+  count of accepted, code-free calls at the root: accessors and empty inlines, nothing else found.
+- The case order is a free variable of the text. Moving the paint, draw item, destroy and tool tip cases anywhere, or the mode list's
+  case ahead of the random map's, gives the same bytes when the inline decisions are the same: VC6 lays the blocks out its own way.
+  Moving the start case ahead of WM_COMMAND keeps the layout and changes the decisions (the middle copy richer, the start poorer).
+  Lane F29's reading ("an image block order that differs from the draft's case order is the source order") was the budget, not the
+  layout. A draft's case order therefore carries no evidence from the image beyond the decisions; search it like any other toggle,
+  after finding which blocks hold sites (here two of seven: put a block after the site under test and read the ruler again).
+- With the mode case ahead of the random map case the pair appears on the random map copy with no ruler at all (434 B): the mode case's
+  three expanded helpers stand between the two copies, and what they spend is about five sites. Spends ahead of a site lower it, a
+  five-statement spend less than its own site costs the copy ahead of it.
+- A helper around one copy is a knife edge (the copy is poorer by more than a state, or the inner helper is not expanded at all), and
+  the helper written out at the root expands everything in it (Add and Clear too): the depth of a list helper is read from which of
+  its callees the image calls, before any count.
