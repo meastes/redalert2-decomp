@@ -8329,7 +8329,10 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
   clip_bottom, both [compiler-local] in the guard; the image computes both later). `skip_extra` declared early is threaded away (flat).
 - The frame-evidenced text joins in: on that base O143's unclipped `Point2D work` with the clipped lock_x and lock_y and `next` started from
   and compared with `this` keeps the image's frame, head store and multiply order, and it is part of the best rows (without the frame text 206
-  lines but 5,608 by position).
+  lines but 5,608 by position). On the final text each of work's uses compiles the same read from x and y instead (the lock inits, the
+  extra origin), but with none left the construction goes, the BaseDepth multiply flips and the draft is 214 lines (49 with registers
+  blind): the lever is the constructed point, kept live by at least one use. So `work` is a copy of the parameters in the type the
+  original constructs there; whether that reads as a readability alias is a ruling for any exact landing.
 - A spelling that a dead local does not reproduce: `Point2D work = Point2D(x, y);` in place of `Point2D work(x, y);` takes the draft from 214
   to 207 lines (48 with registers blind, 2,243 by position) and makes the alpha-only end check's multiply order the image's (1100 to 1200
   exact). One to sixteen dead initialised locals at the top or just ahead of the declaration give other states (237, 242, 358 lines), never
