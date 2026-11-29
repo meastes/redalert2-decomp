@@ -7958,7 +7958,7 @@ minutes, four seconds each, eight at a time; tools in `private/dossiers/fable/f1
 
 Found in the rebuild (lane F146, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
 from 6,354 to 5,709 bytes by position, 594 to 537 instruction lines, 201 to 188 hunks, and from 182 to 130 lines with registers and
-frame slots blind. About 3,900 compiles in the 3 h 30 min box (five seconds each, four to six at a time), nearly all scripted; tools in
+frame slots blind. About 4,500 compiles in the 3 h 30 min box (five seconds each, four to six at a time), nearly all scripted; tools in
 `private/dossiers/fable/f146_tools`. No reference tree has a matched text (ra2-decomp's Yuri's Revenge twin 0x547CF0 is open there,
 mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and is this tree's text recombined).
 
