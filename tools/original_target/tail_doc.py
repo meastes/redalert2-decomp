@@ -49,7 +49,9 @@ OUT = ROOT / 'docs/TAIL.md'
 STATE = ROOT / 'manifests/tail_state.csv'
 TWINS = ROOT / 'manifests/tail_twins.csv'
 NEAR = 100          # "within 100 B": gap by position (or the note's byte count) at most this
-STATES = {'attempting': 'attempting', 'held': 'held', 'open': 'open, twin unmatched'}
+# 'open' carries the twin's matched state from tail_twins.csv (lane O148: Recalc read "open, twin unmatched" while
+# ra2-decomp had its twin 0x6AA600 matched since 2026-11-20).
+STATES = {'attempting': 'attempting', 'held': 'held', 'open': 'open'}
 
 
 def name_of(symbol, fallback=''):
@@ -444,6 +446,10 @@ def main():
         body = p['body'] if p else s['bytes']
         gap, gap_b = gap_of((notes.get(e) or (None, None))[0], (p or {}).get('last'))
         state = STATES.get((st.get('state') or '').strip(), 'not yet tried since prep')
+        if state == 'open':
+            cls = (twins.get(e) or {}).get('twin_class', '')
+            state = 'open, twin %s' % ('matched' if cls.endswith('_matched') else
+                                       'unmatched' if cls.endswith('_unmatched') else 'none')
         if st.get('state') == 'attempting' and st.get('lane'):
             state = 'attempting (%s)' % st['lane']
         elif st.get('state') == 'held':
