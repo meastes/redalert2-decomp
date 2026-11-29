@@ -1868,7 +1868,7 @@ bool CellClass::Draw_Placement_Cursor(Point2D const & xpoint, Rect const & clipr
 /// <param name="cliprect">The clipping rectangle to draw within.</param>
 /// <param name="shapenum">The shroud shape to draw.</param>
 static int const ShroudTransparent = 0xFE; // RA2: 0x0079DAD0, the constant the inline-assembly copy loop compares against (cell's own .rdata, after ONE_RAD)
-void CellClass::Draw_Shroud_Or_Fog_Shape(Point2D const & drawpoint, Rect const & cliprect, int shapenum) // RA2: 0x00474260; RobinDigitalPro/ra2-1001-decomp's text (src/m85/src/cell.cpp at b389f3b, 1.001) in this tree's names. Inline assembly with no archive __asm here (TibSun cell.cpp has no fast path): binary-derived, held for the user's judgement (lane O140)
+void CellClass::Draw_Shroud_Or_Fog_Shape(Point2D const & drawpoint, Rect const & cliprect, int shapenum) // RA2: 0x00474260; RobinDigitalPro/ra2-1001-decomp's text (src/m85/src/cell.cpp at b389f3b, 1.001) in this tree's names. Inline assembly with no archive __asm here (TibSun cell.cpp has no fast path): binary-derived inline assembly (user, 2026-11-29; lane O140, landed by lane O141)
 {
 	static bool shapes_loaded = false;
 	static ShapeSet const * shadow_shapes = NULL;

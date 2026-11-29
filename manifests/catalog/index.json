@@ -440,7 +440,7 @@
       },
       {
         "path": "include/blitblit.h",
-        "sha256": "2ce40e9e50d805b704ab066e0ebb86afba41906139b6a64a0db6b25e9be62de3"
+        "sha256": "e061f34b39104462685b986a8cca2e8e825de16c7e431a6beaaa3a1700441b9b"
       },
       {
         "path": "include/blitter.h",
@@ -4001,7 +4001,7 @@
     ["rebuild-cd", 6],
     ["rebuild-cdcntrl", 25],
     ["rebuild-cdfile", 15],
-    ["rebuild-cell", 168],
+    ["rebuild-cell", 169],
     ["rebuild-checkbox", 3],
     ["rebuild-cheklist", 18],
     ["rebuild-colrlist", 10],
@@ -4012,7 +4012,7 @@
     ["rebuild-conquer", 40],
     ["rebuild-const", 14],
     ["rebuild-control", 9],
-    ["rebuild-convert", 285],
+    ["rebuild-convert", 286],
     ["rebuild-coopcamp", 62],
     ["rebuild-coord", 17],
     ["rebuild-copyprotection", 6],
@@ -5171,7 +5171,7 @@
     "rebuild-cd": "53025b00dd5a53af2be337abadd782dc1fd046cbfc3e076c79eaecc852cac107",
     "rebuild-cdcntrl": "0044f0e6462d7efb5a21d365cad2361fd4a208b7f6de5a4270e3ae0632138a0f",
     "rebuild-cdfile": "33de2832f22f80284c6f87c190e24a5ed8bce1cc89b391cebd8072e6e07adbdd",
-    "rebuild-cell": "f9921dd58f9c6442e5020889cffb9cc15b7310e9c13806ec5e964560c14b18ad",
+    "rebuild-cell": "c780b9ddbb437f5bd38c0d0ef90c74bd41ea1923d2181e23552a847394fea349",
     "rebuild-checkbox": "320907198e0980c848db0a2106e8c6ea42e2087e6e50f8dc402a1187274af026",
     "rebuild-cheklist": "e44d92fe1415d9d16ee0b8a6f55fb97c6b7337de7da15d62a63ffe6c2171be2f",
     "rebuild-colrlist": "622d5830975aca7b5afb76d178bbb0458b0a525a0824cfa73a0d8105ba56d86f",
@@ -5182,7 +5182,7 @@
     "rebuild-conquer": "33b9e9854ef2f3b02221b7418d1acc8066447a96811bbe13d3a05e4ccc55bf40",
     "rebuild-const": "d03b04da8d5d96353aa8f5cd3e616343fd5a58145c0d25c16cad99d1cc38e5cf",
     "rebuild-control": "05af9e36707bbe410866615fa21b089448674f710495c85e195479427c9cce16",
-    "rebuild-convert": "96b03db1a39f06080173182524d5efeffc67d91ef890f5f62b4bd0a907132d54",
+    "rebuild-convert": "734c474473a6e5d122c0e94569f7d21c1029c1d6a9c10a920d89a1aeece050d8",
     "rebuild-coopcamp": "ddee317b3b977f4c5bcd67be97e9118038f59950f5752093537e9f8ac1bd4746",
     "rebuild-coord": "6a5d221b797eed37cc65a4d04688cd8bc6a140149cbe6d734bd6873a5a8edf15",
     "rebuild-copyprotection": "d46e60af8c050d49c6e60a5e6caa498cac8ad7a60b00ed0a25bc610502d04425",
