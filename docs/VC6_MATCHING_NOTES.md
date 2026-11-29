@@ -8058,3 +8058,75 @@ private/dossiers/o135/tools (h.py and run.sh: an edit script over the unit with 
   lays the default out first, the image's order, with the own-find text first, but the frame grows 4 B (0x1D0): the image shares the
   own-find's WideWstring slot with status, which needs the own-find's IL after status's last use. The line evidence is strong for
   the file's order and the compiler leaves it unexplained; the exact form keeps the if / else.
+
+## A blit state that only one function uses is a file static: internal linkage lets VC6 keep its fields in registers across calls; #pragma pack(1) on a struct of aligned fields reverses the order of its cached fields (found in the rebuild (lane O133, high))
+
+Found in the rebuild (lane O133, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
+from 5,709 to 3,876 bytes by position, 537 to 221 instruction lines, 188 to 100 hunks, and from 130 to 57 lines with registers and frame
+slots blind. About 1,680 compiles in the box (13:20 to 15:32Z); tools in `private/dossiers/fable/o133_tools`. No reference tree has a matched text (the reference
+grep over ra2-decomp with its attempts log to 2026-11-27, mischa85, both Robin trees and the TibSun archive found none; all of them declare
+the struct packed and the variable global).
+
+- Two declarations, not statements, held most of the difference. Both are outside the function and neither changes the layout:
+  1. `static IsoBlitState IsoDrawData;` (file scope; a function-local static compiles the same). The image's .text refers to the block only
+     from Draw_Tile (a scan of every 32-bit operand for 0xA52F08 to 0xA52F72: no other function; the assembly blitter gets a pointer). With
+     external linkage VC6 must assume any call (Lock, Get_Buffer_Offset, the Surface virtuals) can change the fields, so it reloads them;
+     with internal linkage it keeps them in registers across those calls, as the image does. Alone: 537 to 261 lines; with item 2: 221. All
+     four extra-image loops became the image's, the Z normal-draw inner loop now keeps AlphaPtr in edx and spills run to 0x60 (lane F146's
+     open item), and every parameter slot from 0x30 to 0x70 has the image's reference count (the frame slots below 0x30 are still in another
+     order). The other unit-only globals of the function (the three span tables and the two flags) compile the same static or not.
+  2. No `#pragma pack(push, 1)` around the struct (every field is 4-byte aligned, so the layout is the same; only sizeof changes, 0x6A to
+     0x6C, and the image leaves 0xA52F72 to 0xA52F77 unreferenced). After a store through a pixel pointer VC6 reloads every cached field of
+     the struct, and the order of those reloads is the order of the fields' first appearance in the function (measured: a dead local reading
+     one field at the top moves that field to the front of every reload sequence; constant dead locals do not; a reference in another
+     function of the unit does not). The image's order is the reverse of the draft's in all four loops where it shows (SrcDepth, SrcPixel,
+     AlphaPtr, DepthPtr, DestPtr for DestPtr ... SrcDepth; AlphaPtr, DepthPtr, SpanHeight for SpanHeight, DepthPtr, AlphaPtr), and removing
+     the pragma gives exactly the image's order everywhere (537 to 525 lines alone). So a packed struct's fields are listed one way and an
+     unpacked one's the other way: a reversed reload order of a global struct's fields is read as its packing, not as its statement order.
+- Read this way, the reload sequences at a pointer store are a census of the first-appearance order of the cached globals: compare them
+  before searching statement orders. A dead local initialised from one field (diagnosis only, never kept) shows which order a change gives.
+- What is left (221 lines): clip_top is coloured ahead of the scratch temporaries of the clip block and takes ecx where the image has edx,
+  so the cliprect.Y value carried from the bottom clip into the extra-image clip takes edx for the image's ecx (72 lines there; the reverse
+  arrangement below has them right); the extra-image entry loads the record ahead of cliprect.Y and needs a jump where the image shares the
+  record load (a cliprect.Y reference anywhere ahead of the left clip gives the image's order, one placed after it does not; diagnosis only);
+  the ClipLeft zero pooled with ClipTop's (types, orders and declaration places of the three clip locals all flatten); y and cliprect.Y the
+  other way round in the row clip; the builder keeps cell_offset in edx through the scan where the image builds the mask in cell_offset's
+  register and reloads it; the head's store of `this`. The early right_clip declaration is still needed (at the right clip, TibSun's and the
+  image's place for the constant, the regime is lost, 288 lines; declared early and assigned late it compiles as late; a 31-step dead-local
+  ruler on that text never restores it), so it stays a [compiler-local] choice.
+- A second arrangement is right where the first is wrong: spanw and clip_top declared ahead of the record fetch with right_clip at the right
+  clip (TibSun's order) gives 190 lines and 55 with registers blind, the extra-image clip 3 lines off, but the head, the builder and the
+  main clip further off and 6,618 by position (the 60 is then loaded ahead of the fetch, where the image loads it after the record test).
+  With `next = this` it is 191 lines and 49 with registers blind. No text with both was found: 19 single toggles and 36 pairs from each
+  arrangement (declaration places of the five clip locals, TibSun's row clip, `next = this`, the members read directly, the count used
+  directly, work as two ints, clipped_out and skip_extra moved, clip_right and clip_bottom early, lock_x, the record + 1 local at the SrcPixel
+  store, TibSun's drawer reuse, tileptr->Get_Image_Data()), and six builder declaration orders (one line at best). Flattened here as well:
+  SrcPixel and SrcDepth as `unsigned char *`, the ClipLeft and ClipTop field types, isotype.h without its pack(4), the combined extra-image
+  condition, `surface.Lock(work)`, work reused for the extra origin, a TibSun `drawtest` copy, tileptr declared then assigned.
+- Three evidenced forms each lose the regime on their own: right_clip at the right clip (above); TibSun's `tileptr->Get_Image_Data()`
+  (the image stores the variation pointer's slot from esi after the copy, which is that form's head; alone 342 lines, the record takes
+  ebx; no ruler state restores it); and the record + 1 value defined at the SrcPixel store, where the image stores its slot (TibSun's
+  `drawer = (LightConvertClass *)IsoDrawData.SrcPixel;` or a new local; alone 271). The last one keeps the regime only when clip_right is
+  also computed ahead of the clips (a second early web through the clip block): 211 lines, 82 hunks, 55 with registers blind, the fog
+  loops' ImageBase caching right (830 to 1100 exact), but clip_right computed and spilled where the image has nothing, 6,992 B and 6,517 by
+  position; with tileptr->Get_Image_Data() too it is exactly 6,967 B and 2,508 by position but 280 lines. Applied together with right_clip
+  late, the three evidenced forms give 488 lines. So the early webs stand in for something else the original has, not for these forms;
+  the held texts are beside the tools. The closest by structure found (200 combinations over the evidenced forms, ev.log):
+  tileptr->Get_Image_Data() with the drawer reuse, clip_right early and NumTileTypesInSet read through `this` (the image reads it
+  through tileptr's esi), 46 lines with registers blind, 217 lines, 93 hunks, but 6,688 by position.
+- The static block opens a lever class of its own: a read of a field where the draft reads the local it was just stored from keeps a
+  cached-field web alive through the clip block, as the early right_clip does. With right_clip at its evidenced place and clip_top
+  declared ahead of the fetch, `if (work.X + IsoDrawData.SpanWidth > clip_right)` gives 158 lines, 81 hunks, 48 with registers blind
+  (the extra-image clip 3 lines off, 830 to 1100 exact), but the read compiles to a load the image does not have and the tile set is
+  spilled, 6,368 by position. Field reads in the left and row clips' tests and in the overhang move the regime as well (p53/p54); none
+  is the image's code, so they point at the kind of web the original has, not at its text.
+- The one choice that carries the rest (diagnosis only, never kept): any read of clip_top after the table offset is formed (a second
+  `IsoDrawData.ClipTop = clip_top;` just after `table_off`, or after the three row-table stores) keeps clip_top alive beside table_off,
+  and then clip_top takes edx as in the image, cliprect.Y takes ecx from the bottom clip into the extra-image clip, and the regime holds:
+  152 lines with the store just after table_off (the extra-image clip 72 to 3 lines, the main clip 37 to 13), 186 after the row-table
+  stores. The image has no such store (five ClipTop stores, as the draft) and forms table_off in clip_top's own register, so the original
+  reaches the same colouring another way. Spellings that do not: the offset written out in each index (clip_top takes edx but the regime
+  goes, 277), clip_top reused as the offset, clip_x += the row offset, the clamps swapped, ClipLeft clamped on the field, the field read
+  back for the clamp (TibSun's clip_y), clip_top declared at the function's top (274).
+- Calibration used: no for the two declarations (evidenced by the image: the cross-reference scan and the reload orders); F146's early
+  right_clip stays flagged in the guard.
