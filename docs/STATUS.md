@@ -12,12 +12,12 @@ A15 is in [history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
 
 <!-- generated:status -->
 
-| Tree (numbers side by side, never added) | this tree (`src/`, `include/`; last gated landing 2026-11-28T23:59Z) | src-final (the earlier tree, frozen 2026-11-24; tag src-final) |
+| Tree (numbers side by side, never added) | this tree (`src/`, `include/`; last gated landing 2026-11-29T00:13Z) | src-final (the earlier tree, frozen 2026-11-24; tag src-final) |
 | --- | ---: | ---: |
 | Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked library members + assembled handwritten asm, the six lines below) | **97.72% whole-unit** (3,683,853 B) (97.74% function-level, 3,684,573 B) | 93.58% (3,527,727 B) |
 | Fuzzy (best draft scores): ByteMatch's fuzzy match, in-scope C/C++ bytes with each function not exact counted at its best measured draft score against its image-derived bound, (body - differing) / body; no exact-match credit (bytematch_report.py; progress.csv fuzzy_best_draft) | fuzzy (best draft scores): **98.325%** | |
-| Data reproduced from source, authored (file-backed non-code bytes, 711,662 B: headers, .rdata, raw .data, .rsrc; equal to the original where a compiled unit's object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | **370,175 B, 52.0%** (gated landing 2026-11-28T23:59Z) | 151,518 B, 21.3% (lane D sizing, 2026-11-13) |
-| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, .data 0x801DC4-0x827E04, 155,712 B; flagged constants: ATAN_STEP_BITS = 0x3CC7FE84 (fastmath_tables, derivation unknown)) | 525,887 B, 73.9% (gated landing 2026-11-28T23:59Z) | n/a |
+| Data reproduced from source, authored (file-backed non-code bytes, 711,662 B: headers, .rdata, raw .data, .rsrc; equal to the original where a compiled unit's object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | **370,175 B, 52.0%** (gated landing 2026-11-29T00:13Z) | 151,518 B, 21.3% (lane D sizing, 2026-11-13) |
+| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, .data 0x801DC4-0x827E04, 155,712 B; flagged constants: ATAN_STEP_BITS = 0x3CC7FE84 (fastmath_tables, derivation unknown)) | 525,887 B, 73.9% (gated landing 2026-11-29T00:13Z) | n/a |
 | C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) | **3,429,592 B, 90.98% whole-unit** (3,430,250 B, 90.99% function-level); gap to src-final -155.1 KB (-155.8 KB function-level) | 3,274,492 B, 86.86% |
 | Evidenced inline assembly (cited TibSun `__asm`; not C/C++ credit) | 2,555 B in 8 rows (whole-unit) | 2,514 B |
 | Frozen padding of accepted rows | 143,872 B whole-unit (143,934 B function-level) | 143,042 B |
