@@ -4091,63 +4091,64 @@ static inline void World_To_View_Pixel(Tactical const & view, Coord const & coor
 /// This routine is used by the tactical map render pass to show the effect radius of any
 /// currently selected object whose type asks for one.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 820 bytes differ by position against the image bound 006ac420 (893 body bytes, ours 893, same calls): the image keeps a zero in ebx from the top of the function to the first building loop and the cursor cell's height on the stack (frame 0x38); ours keeps the count in ebx, no zero register, frame 0x30. ra2-decomp's matched twin text (cfebfc7, less its super weapon branch) gives the frame and the same 820; main: best 78.52 (lane F100, 2026-11-27: a cached zero is made here by double-word zero stores to memory only (two in a row, or one in a loop); byte stores, compares with memory, pushed zeros, index initialisers and dead struct stores make none, and a zero made that way does not serve the byte tests, which the image's does (cmp byte ptr [eax+0x208], bl). It takes ebx ahead of the count only with eight stores in the first loop. Same bytes: early returns for the two outer tests, the twin's constructor spellings of the static colour, explicit comparisons of the two flags, one index for the three loops)
-void Tactical::Draw_Radial_Indicators(void)
+void Tactical::Draw_Radial_Indicators(void) // RA2: 0x6AC420 (ra2-decomp's YR twin less its super weapon branch)
 {
 	int count = CurrentObject.Count(); // RA2: the count is read once, before the loop (0x6AC42B)
-	for (int i = 0; i < count; i++) {
-		ObjectClass * obj = CurrentObject[i];
-		if (obj->Class_Of() && obj->Class_Of()->IsHasRadialIndicator) {
-			obj->Draw_Radial_Indicator(1); // RA2: an argument (1, as 0x6AC420 passes)
+	for (int i = 0; i < count; ++i) {
+		ObjectClass * object = CurrentObject[i];
+		if (object->Class_Of() && object->Class_Of()->IsHasRadialIndicator) {
+			object->Draw_Radial_Indicator(1); // RA2: an argument (1, as 0x6AC420 passes)
 		}
 	}
 
 	// RA2: the rest of 0x6AC420: while the placement cursor carries a building with a radial range, its range ring pulses and the nearest like building in reach is marked
-	if (Options.ActionLines) { // RA2: Options byte +0x1A, tested at 0x6AC474
-		BuildingClass * pending = (BuildingClass *)Map.PendingObjectPtr; // RA2: the object on the placement cursor (0x833680)
-		if (pending != NULL && pending->Fetch_RTTI() == RTTI_BUILDING && pending->GetRadialIndicatorRange() > 0) { // RA2: 0x451930 is called twice
-			Coord center = Map[Cell(Map.ZoneCell)].Cell_Coord(); // RA2: center of the cell under the cursor
-			static RGBClass black; // RA2: function-local static with a guard bit, 0xABE54C
+	if (!Options.ActionLines) { // RA2: Options byte +0x1A, tested at 0x6AC474
+		return;
+	}
+	BuildingClass * pending = (BuildingClass *)Map.PendingObjectPtr; // RA2: the object on the placement cursor (0x833680)
+	if (pending && pending->Fetch_RTTI() == RTTI_BUILDING) {
+		if (pending->GetRadialIndicatorRange() > 0) { // RA2: 0x451930 is called twice
+			Cell zone = Map.ZoneCell;
+			Coord center = Map[zone].Cell_Coord(); // RA2: center of the cell under the cursor
+			static RGBClass black(0, 0, 0); // RA2: function-local static with a guard bit, 0xABE54C
 			static int pulse = 0; // RA2: 0xABFD78
-			static int pulse_dir = 1; // RA2: 0x7F6974
-			pulse += pulse_dir * 10; // RA2: the ring color pulses 0..100
+			static int direction = 1; // RA2: 0x7F6974
+			pulse += direction * 10; // RA2: the ring color pulses 0..100
 			if (pulse >= 100) {
-				pulse_dir = -1;
+				direction = -1;
 			} else if (pulse <= 0) {
-				pulse_dir = 1;
+				direction = 1;
 			}
 			RGBClass color = pending->House->RemapColorRGB; // RA2: house color at +0x55E9
 			color.Adjust(pulse, black);
 			int range = pending->GetRadialIndicatorRange();
-			Draw_Radial_Ellipse(range, false, center, color, true, false); // RA2: 0x451BF0 with these flags
+			Draw_Radial_Ellipse(center, color, range, false, true, false); // RA2: 0x451BF0 with these flags
 
-			int houses = PlayerPtr->Buildings.Count(); // RA2: read once, for both passes (0x6AC5B8)
 			int nearest = 0x7FFFFFFF; // RA2: first pass finds the shortest distance within twice the range
-			int j;
-			for (j = 0; j < houses; j++) {
-				BuildingClass * other = PlayerPtr->Buildings[j];
-				if (other != NULL && other->IsActive && other != pending && other->Class == pending->Class) {
+			int buildings = PlayerPtr->Buildings.Count(); // RA2: read once, for both passes (0x6AC5B8)
+			for (int j = 0; j < buildings; ++j) {
+				BuildingClass * building = PlayerPtr->Buildings[j];
+				if (building && building->IsActive && building != pending && building->Class == pending->Class) {
 					Cell zone = Map.ZoneCell;
-					short dist = zone.Distance_To(Cell(other->Center_Coord()));
-					if (dist <= range * 2 && dist < nearest) {
-						nearest = dist;
+					int distance = zone.Distance_To(building->Center_Coord().As_Cell());
+					if (distance <= range * 2 && distance < nearest) {
+						nearest = distance;
 					}
 				}
 			}
-			for (j = 0; j < houses; j++) { // RA2: second pass marks the building at that distance
-				BuildingClass * other = PlayerPtr->Buildings[j];
-				if (other != NULL && other->IsActive && other != pending && other->Class == pending->Class) {
+			for (int k = 0; k < buildings; ++k) { // RA2: second pass marks the building at that distance
+				BuildingClass * building = PlayerPtr->Buildings[k];
+				if (building && building->IsActive && building != pending && building->Class == pending->Class) {
 					Cell zone = Map.ZoneCell;
-					short dist = zone.Distance_To(Cell(other->Center_Coord()));
-					if (dist == nearest) {
-						other->Draw_Radial_Indicator(0);
+					int distance = zone.Distance_To(building->Center_Coord().As_Cell());
+					if (distance == nearest) {
+						building->Draw_Radial_Indicator(0);
 					}
 				}
 			}
 		}
 	}
 }
-#endif
 
 /// <summary>
 /// Returns how many objects drew themselves in the last render pass and can be clicked.
