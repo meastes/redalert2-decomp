@@ -7917,3 +7917,39 @@ it included), and the second Dictionary lookup expanded getPointer (the image ca
   16 truth tests spelled out and not with 7 or 14. That is a count with no rule behind it and was not used.
 - A literal line number is evidence against a helper: the two disconnect blocks load their text at lines 25585 and 25593, so
   they were written out twice in the original (main's coined Report_Disconnected cannot have been its form).
+
+## A fastcall callee's parameter order is not in its own bytes: it is in every caller's evaluation order, and a caller's "missing zero register" can be the callee's declaration (found in the rebuild (lane F145, high))
+
+Found in the rebuild (lane F145, high): tactical Tactical::Draw_Radial_Indicators 0x6AC420 exact (893 B, new row on its image-derived
+bound; its atexit thunk 0x6AC7A0 emitted and exact with it) after nine lanes at 819 or 820 B by position. About 330 compiles in 24
+minutes, four seconds each, eight at a time; tools in `private/dossiers/fable/f145_tools`.
+
+- The form is one declaration: `void Draw_Radial_Ellipse(Coord center, RGBClass color, unsigned radius, bool sweep, bool faded, bool
+  in_pixels)` (0x451BF0), the parameter order of ra2-decomp's matched Yuri's Revenge twin (`DrawRadialIndicator(Coord center, RGBClass
+  color, float radius, bool draw_line, bool adjust_color, bool in_pixels, bool whole)`). The tree had mischa85's order, the two register
+  parameters first (`unsigned radius, bool sweep, Coord center, ...`). Under __fastcall both orders are one ABI (radius in ecx, sweep in
+  dl, the structures and the last two flags on the stack), and the callee's own 1,136 B and BuildingClass::Draw_Radial_Indicator's three
+  calls are exact under either. Only this caller tells them apart.
+- Why it shows as a zero register. Arguments are evaluated right to left in declaration order. With the register parameters first they
+  are loaded last, so ecx and edx are free while the colour and the centre are copied to the stack. With them after the structures the
+  radius is in ecx before the copies start, the copies need other registers (bx for the colour, esi for the centre's Z), the centre's Z
+  loses its register over the whole block, ebx is free from the top to the first push, and the zero constant takes it: `cmp byte ptr
+  [..], bl` twice, the static's three byte stores, three register compares, `push ebx`. Every earlier lane read the zero as the cause
+  and looked for its weight.
+- How it was found. A ruler of zero stores (never kept) gives the image's state with one double-word store in the first loop and eight
+  byte stores after the pulse test, and none with twelve anywhere ahead of that test: the weight is wanted in one straight block, the
+  one that builds the call. In that block the image copies the colour through bx and the Z through esi and loads ecx ahead of `push 1`;
+  ours used cl, ax and eax and loaded ecx last. Scratch copies through callee-saved registers while ecx is already loaded is an
+  evaluation order, not a weight.
+- Checks to run first on any caller whose difference starts at a call's argument set-up: the order in which the register arguments
+  are loaded relative to the stack arguments, against the reference twin's declaration of the callee. A callee that matches says
+  nothing about its parameter order when the convention puts the first two integer parameters in registers.
+- Measured on the way, in scratch copies (Process_Task_Force 0x6C0180 as the comparison): there the zero register appears with
+  three byte stores of zero and not with two, whatever the tests beside them; with byte uses only it is `xor bl, bl`, with a
+  double-word use `xor ebx, ebx`; a constant 1 with more stores takes ebx and the zero gets none (the byte forms need ebx itself).
+  In this function, with the old declaration, no number of byte stores or compares of memory made one while the centre's Z held ebx
+  ahead of the call, and a zero made by double-word stores in the first loop served `cmp reg, reg` but not the byte tests. Same
+  bytes beside every meter: explicit comparisons, nested ifs for the early return, the static's default constructor, index
+  declarations, bool-returning inline helpers for the three tests, single-pass loop wrappers.
+- The generated names follow the text: the static's guard is `$S298` and its atexit thunk `_$E299` (the tail list had predicted
+  `_$E298` before the function was ever emitted); the row at 0x6AC7A0 carries the emitted name.

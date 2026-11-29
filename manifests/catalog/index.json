@@ -504,7 +504,7 @@
       },
       {
         "path": "include/building.h",
-        "sha256": "99231fbc188bddd88e063cd59a69a4c23f6236fc38de418156c35121b0da10b2"
+        "sha256": "d05536f1aaabb419faca799f980eae0bff92b3e89ba03e0b3abcfe0e2257f5be"
       },
       {
         "path": "include/builtype.h",
@@ -4269,7 +4269,7 @@
     ["rebuild-suprtype", 30],
     ["rebuild-swizzle", 29],
     ["rebuild-tab", 57],
-    ["rebuild-tactical", 149],
+    ["rebuild-tactical", 151],
     ["rebuild-taction", 166],
     ["rebuild-tag", 45],
     ["rebuild-tagtype", 52],
@@ -5155,7 +5155,7 @@
     "rebuild-brain": "b7efa0fa2cd6edd40f497b517a4606f553b29678da309c1243e7d7a517fd79f5",
     "rebuild-buff": "297baae76dc18c78f447309f4d86bfad15bb24df14b6715b1458173cad3c49e1",
     "rebuild-buffer": "4470ce6d49d225b2db7f22d40d27963c5a1d726c11ce46df737a4b5e598e18c6",
-    "rebuild-building": "7c5f2690276c8b9c82aaaa3be2fb11fb6e45738b0072b2d4bc6cbd9e2a65ad91",
+    "rebuild-building": "3aa472e96d3bb214f01893c7dbfd2f050e22d1f023ee8ffdcec0e72c32ffc4ac",
     "rebuild-builtype": "d184e9739bfc1259d4d4f56aa5f4c233edbcd07a6eba6a952f33fb1ebc855506",
     "rebuild-bullet": "b9612aa27cb3174ab121a866e21dc229b15bd9b35778cda1dabbfc7995afa6a3",
     "rebuild-bullettype": "6c972588de36c9eab78ff7ce5609a2a5ce87b5776ef71c38a9b46fc4a312b03b",
@@ -5432,7 +5432,7 @@
     "rebuild-suprtype": "e93474697d4a9ac50494e1f9039af3d42b991db8655a066d91a571bc295a8b09",
     "rebuild-swizzle": "f9a7276f75999a5e947019e4200ea0657f1d6484afcfd9618949443e36a1e1ae",
     "rebuild-tab": "524036cf61f77e4f6063ce62ad77dfee5bf29a7a76db268bd2dbcb5386b6ca88",
-    "rebuild-tactical": "639a24d98a05037978e302cdb0fbee8c6418c52f4ae8246584a9b26f30b153e4",
+    "rebuild-tactical": "781dd3f1bc712960737a4d30d81b6d6e59cd5e55e1b8623b850958f3d8142d56",
     "rebuild-taction": "8c3b0e9444211aa3ccf008ec8c3b1dc0c67282607c8c0c59affe0a22c3f351de",
     "rebuild-tag": "b49b2ffc3acf2c7f6db447a9a25154566beffdfdcd4afc709724614e7721bdca",
     "rebuild-tagtype": "edc3bf766cb0718e1a0f0f260044631c5cbb33dd50aa7b3e7c4121c392d32789",
