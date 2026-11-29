@@ -2376,7 +2376,7 @@
       },
       {
         "path": "include/tube.h",
-        "sha256": "e881db0ab04041d31e97600f0a17b4b9f325ce13590cbc49d8db418260a4fffa"
+        "sha256": "f26b213853f082bde4f3d3d9f1caafd532417a62be39ec2de3797dde9d3a5c06"
       },
       {
         "path": "include/tube.hh",
@@ -4132,7 +4132,7 @@
     ["rebuild-lzostraw", 4],
     ["rebuild-mainloop", 28],
     ["rebuild-mainopt", 24],
-    ["rebuild-map", 331],
+    ["rebuild-map", 334],
     ["rebuild-map2", 14],
     ["rebuild-map3", 12],
     ["rebuild-mapgen", 298],
@@ -5295,7 +5295,7 @@
     "rebuild-lzostraw": "199faf7e9ad91c5ac90824baf808fbdbe8dbdc7b7dce5ba78f911a1f20bc1715",
     "rebuild-mainloop": "8b74438728983c210a9c8267a43eb12845c007c119328fdaf37dbd06644a7424",
     "rebuild-mainopt": "7bd1f94c4161a1279228098c0ba9f14e87e763d69e42184e5c9e2e1470086747",
-    "rebuild-map": "03a005399f867c5af51b029e9bb1730ea70ee613aac287533252619a9d3ba0a1",
+    "rebuild-map": "48b8c576cd6885aebb9ab754d768d8732a243f6f51ed07a0b95f26487cf7f6cc",
     "rebuild-map2": "3f610bc6ea5d3571c3dc52dc19c2aaf11ac2a99291d07ad97fa7ab7a46c35a67",
     "rebuild-map3": "56d7c0e6678c6e9f84d3e5e7a0218006355f18aa4964671dd6f9baf2c5ae5ea0",
     "rebuild-mapgen": "1dc1ebc3fa4bd07d9fa6f632c4ba45bbc5204e8c648fac88c1344bcea25f35ac",
@@ -5372,7 +5372,7 @@
     "rebuild-ptype": "c99f9e1ac5061607494821842023b714c3718ef2c50ee5579a90d797c9046bab",
     "rebuild-quarry": "4dbe5d21c68986fba446418d62842b34d8544bbeabd7b3c1d0d5b3ca4487dc8c",
     "rebuild-quat": "db621cc7d225d1378fe8e967220ef6ae1b4bcfca6cba4e2838430e3c80f639bc",
-    "rebuild-queue": "279d5882f5d14c782c42804a732286f779c5bbeec1a214a42062dbf5d285f3c0",
+    "rebuild-queue": "6338e1d0e95c78743b90efacb67c735dc7a1d89ccf594f42a3e75a09b02e6e28",
     "rebuild-radar": "b5fa34d72fcce8a03b68ea99d0359c26c96eedd0beb520016a40354c1dd2d0f3",
     "rebuild-radbeam": "0ec49dd491b30fa2c76e3458e4ca61546dc2c391ca560739d57729e66eab0d56",
     "rebuild-radio": "19d756b69ed553676cbd66fe9be7b0e3d1620c718f323b5846929cfe078dc5d5",
@@ -5417,7 +5417,7 @@
     "rebuild-special": "6b4b8264727c05d9e63dca9b629f618161505de389882e5b530707ef12aa36bc",
     "rebuild-sprite": "a1c553070a115823656968e936ec70061727365a9184025e7e403f901667427f",
     "rebuild-srfcache": "057c4551c483b793b03afc299e9cf4a99fb1ad8b13a75b312b0b9ab2040b1235",
-    "rebuild-startup": "592cd7cffabe8968590a20e0b85f48403a9b9fee3793ce55b579bcc1925b35f8",
+    "rebuild-startup": "08ec8dd41ed0fa44b71f145cd269c748acd2550acdd8dfbec6136c7229eecc3e",
     "rebuild-statbtn": "b3f470db49c27c41251b3414e3dfd186ea6cf4ba09ef90eae769f5e7d9cc904a",
     "rebuild-stats": "9c887410ec125eb12a7a8766311f0c56e3ff3dfd4af2986ef5f536d6b01a879e",
     "rebuild-stbuffer": "20238d590bcfad32cd8a6ad1ffa3c9aac8b13ac1d1f4a7e1b7dd556c43022751",
