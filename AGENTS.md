@@ -55,7 +55,13 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
   among equals), with window, weight moved and header state in the note. An evidenced header form lands in one
   landing with the anchors it needs (whole-file exact, no row lost); counted on the judgment line and the STATUS
   kinds line; replaced when reference text shows the unit's order. Dead text kept only for its count comes out in
-  that landing unless a reference carries it. Exception
+  that landing unless a reference carries it. Exception (user, 2026-11-29, in the owner session, proposed by
+  the review session): a sixth flagged kind, `[evidenced-no-op]`: one statement the compiler deletes, only where
+  (i) the function is exact with it and its notes record the forms measured without it; (ii) the sister image's
+  twin shows the same residue and is exact with the same statement; (iii) it fits the function's own idiom;
+  (iv) one statement, smallest form, no second one; (v) the note says what the image cannot recover (which
+  constant, which variable). Counted on the judgment line and the STATUS kinds line; replaced when reference text
+  shows the real statement. Dead code otherwise stays refused. Exception
   (user, 2026-11-13, "Let's go with option 2 then", confirmed in the owner
   session): exact matching on the unmatched tail stops; the best drafts of
   unmatched functions are tracked in their unit's source under a non-matching
