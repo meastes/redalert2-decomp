@@ -7792,3 +7792,42 @@ ten lanes at 84 B by position (esi and edi exchanged through the whole function)
   without `tries++` in the arms), the spot through a pointer or a conditional expression (the copy stays in the join, 488
   instructions). Same bytes as the draft: coord, dest, origin and nearcell declared then assigned, constructor-style initialisers,
   the reversed operands of the loop's compare (3 B more).
+
+## A register exchange can be decided in a case that shows none of it: read every parameter's register, map the blocks with graded probes, then split the statements where the variable is last read (found in the rebuild (lane F142, high))
+
+Found in the rebuild (lane F142, high): netdlg2 MPlayer_Host_Dialog_Proc 0x5BEFE0 exact (2,507 B, the row on its image-derived bound) after
+four lanes at 61 B by position (message and lparam in each other's registers). About 480 compiles in this lane, four seconds each; tools in
+`private/dossiers/fable/f142_tools` (v.py substitutions on the guarded draft, sig.sh, probes*.sh, acc.py, arms.py, apply.py).
+- The form: in the combo box tool tip case (message 0x4E9) each call result that is passed on to a second call is held in a named
+  local: `int color = Color_Combo_Data(..); wchar_t const * name = Color_Name(color); request->Text = name;` and the same for the
+  side and the slot's entry. The code of that case is the same either way; what changes is which of message and lparam is given
+  a register first. Landed flagged [compiler-local] under DECISIONS rule (b): three or four of the colour and entry arms' four
+  values give the image's registers, two or fewer the draft's, and the side arm's name, a named control, a named item ahead of the
+  test and the slot / player lookups held in ints count for nothing. No reference text has the names.
+- Earlier lanes read the exchange as a tie inside the mouse tool tip block, because that is where the copy (`mov ebx, edi`) shows.
+  The request case is the only other place that reads lparam more than once, and its arms hold lparam's last reads. When a
+  parameter pair is exchanged, list every case that reads either one and vary the statements at each one's last read (a value
+  named ahead of the call that takes it, a call's result named ahead of the next call) before spelling the block where it shows.
+- Read the whole signature, not one line. The registers the four parameters are loaded into in the prologue name the outcome:
+  the draft is message edi, lparam ebx, wparam ebp; the image lparam edi, message ebx; an extra wparam test at the top gives
+  message edi, wparam ebx, lparam ebp, and an extra call at the top lparam edi, wparam ebx, message ebp. A check of "is message
+  in ebx" called the last one unturned and cost a dozen compiles of wrong reading (sig.sh prints all four).
+- A graded probe map is cheap and says how far the draft is. One `Seed = lparam;` turns the pair in the mouse tool tip block, the
+  0x49B case, the set-up case, the request case's first block, the paint case's first block, the scroll body, the first block of
+  WM_COMMAND and at the top; two are needed in the destroy case, the scroll case's test block, the 0x588 and 0x540 cases, 0x4EC
+  and the paint case's first arm; three in the draw item case and the paint case's later blocks; none of up to three in the cancel
+  case's test block. A push argument or a dereference counts like the store; position inside a block does not matter.
+- The map is not additive, so do not build a weight model on it. In the draw item case one or two stores of lparam do not turn
+  the pair and three do, yet one store of lparam beside any unrelated statement (a constant store, a store of wparam, a second
+  call) turns it; the unrelated statement alone does not. Removing seven calls lparam lives across changes nothing; a longer life for the x half changes nothing;
+  1 to 32 referenced int probes at the top change nothing; moving message's own references does not turn the pair (lane F132's
+  reading that the x half, not message, is the competitor holds). About 150 compiles went into models before this was accepted.
+- What led to the form: lane F140's accessor lens. Item reads through a value-returning accessor in all three arms turned the pair
+  with the item held in edi (8 B); reference-returning accessors and every subset of the other seven field reads did nothing; a
+  named `int item` in the arms was the same 8 B; naming the calls' results instead (the item still read in place) kept each arm's
+  code and turned the pair once three were named. A form that turns a pair with a residue points at the place; try the
+  neighbouring splits of the same statements there.
+- Same bytes as the draft, measured here: a working copy of message for the switch or the test, the set-up call with `message`,
+  the request's text through one assignment or a reference, the slot-names helper with its locals declared first, exits as
+  break or return in five cases (each also with a two-probe sensitizer in the draw item case, one third of a turn short).
+  Other code: a named WideWstring for the name edit's text (frame 0x1e0), the text initialiser anywhere else in the mouse block.
