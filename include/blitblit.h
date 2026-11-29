@@ -2496,13 +2496,13 @@ again:
 /*
 **	RA2: a sixth assembly specialization, written in the archive's form beside the five above (binary-derived:
 **	no TibSun text has it; the body is read from the image at 0x00487080, lane O140; RobinDigitalPro/ra2-1001-decomp
-**	writes the same block out of line, src/ra2/templates/BLIT_INSTANCES.cpp at b389f3b). Held for the user's judgement:
-**	an RA2 addition outside the 2026-11-22 approval. Optimization stays on, as the image shows (the count lives in the
-**	length's own stack slot), and the block is one __asm statement: the archive's spelling with C labels between
-**	three blocks compiles without optimization here and leaves 85 of 90 bytes different.
+**	writes the same block out of line, src/ra2/templates/BLIT_INSTANCES.cpp at b389f3b). Binary-derived inline
+**	assembly (user, 2026-11-29; inline_asm: binary-derived in the catalog row). Optimization stays on, as the image
+**	shows (the count lives in the length's own stack slot), and the block is one __asm statement: the archive's
+**	spelling with C labels between three blocks compiles unoptimized here and leaves 85 of 90 bytes different.
 */
-template <>
-inline void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * source, int len, int z_min, void *z_buff, void *a_buff, int alpha_level, int warp_offset) const
+template<>
+inline void BlitTransLucent50<unsigned short>::BlitForward(void * dest, void const * source, int len, int z_min, void * z_buff, void * a_buff, int alpha_level, int warp_offset) const
 {
 	int count = len;
 	unsigned int mask = Mask;
