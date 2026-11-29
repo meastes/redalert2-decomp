@@ -21,7 +21,7 @@ written"); Fable attempts = the Fable lanes (f<n>) of manifests/b_log_*.csv nami
 fable_lanes, with the later of the newest such log's commit date and the CSV's last_date; best reference from
 manifests/tail_twins.csv. CSV rows for functions no longer left are warned about on stderr.
 
-tail_state.csv columns: unit, entry (8 hex digits), function (for the reader), state (attempting | held | waiting |
+tail_state.csv columns: unit, entry (8 hex digits), function (for the reader), state (attempting | held | open |
 empty), lane (the lane attempting), held_on (ruling | matching: why a held row is held), reason (a few words),
 fable_lanes (space-separated lanes not in a b_log, e.g. "f124 f136"), last_date (YYYY-MM-DD), next_angle (one line).
 Plain words only: no bytes, disassembly or private paths."""
@@ -48,7 +48,7 @@ OUT = ROOT / 'docs/TAIL.md'
 STATE = ROOT / 'manifests/tail_state.csv'
 TWINS = ROOT / 'manifests/tail_twins.csv'
 NEAR = 100          # "within 100 B": gap by position (or the note's byte count) at most this
-STATES = {'attempting': 'attempting', 'held': 'held', 'waiting': 'waiting on reference (twin unmatched)'}
+STATES = {'attempting': 'attempting', 'held': 'held', 'open': 'open, twin unmatched'}
 
 
 def name_of(symbol, fallback=''):
@@ -229,7 +229,7 @@ def main():
             state = 'attempting (%s)' % st['lane']
         elif st.get('state') == 'held':
             state = 'held on %s: %s' % (st.get('held_on') or 'matching', st.get('reason') or 'reason not written')
-        elif st.get('state') == 'waiting' and st.get('reason'):
+        elif st.get('state') == 'open' and st.get('reason'):
             state = '%s: %s' % (state, st['reason'])
         return dict(entry=e, name=name, unit=unit_of.get(e) or '-', body=body, gap=gap, gap_b=gap_b, state=state,
                     held_ruling=st.get('state') == 'held' and st.get('held_on') == 'ruling',
