@@ -72,6 +72,7 @@
 #include "ionblast.h"
 #include "map.h"
 #include "movie.h"
+#include "stringtable.h" // RA2: the text trigger loads its text through StringTable; include order from ra2-decomp taction.cpp
 #include "partsys.h"
 #include "reinf.h"
 #include "revent.h"
@@ -104,7 +105,6 @@
 #include "need.hh"
 
 #include <cstdio>
-#include "stringtable.h" // RA2: the text trigger loads its text through StringTable
 
 DynamicVectorClass<TActionClass *> Actions;
 

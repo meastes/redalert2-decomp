@@ -146,6 +146,7 @@
 #include "overlay.h"
 #include "overtype.h"
 #include "parasite.h" // RA2: Can_Enter_Cell reads the parasite victim
+#include "capmgr.h" // RA2: CaptureManagerClass, read by Receive_Message; include order from ra2-decomp unit.cpp
 #include "partsys.h"
 #include "planning.h" // RA2: What_Action asks Planning_Allows_Event_Type
 #include "psystype.h" // RA2: Do_MISSION_UNLOAD reads the behavior of the refinery's damage particle systems
@@ -177,7 +178,6 @@
 #include "ftimer.h"
 #include "temporal.h"
 
-#include "capmgr.h" // RA2: CaptureManagerClass, read by Receive_Message
 
 
 namespace Unsorted { extern bool MoveFeedback; }
