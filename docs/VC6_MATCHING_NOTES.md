@@ -7630,3 +7630,16 @@ Found in the rebuild (lane O113, high): mapgen MapGeneratorClass::Read_RMG_INI 0
   startup row stays exact: function order taken from a twin unit is ordinary structure, as an include order is.
 - wonline's anchor is recomputed by the rule from the unanchored file for the new header state: F126's single (Update_Buddy_Profile) goes back and
   a different single (Save_Nickname) is the rule's set; the set read from the already anchored file (Send_Pending_Ping_Report) is not the rule's.
+
+## A struct copy and its field-wise copy from a named const copy schedule differently: the field stores can straddle other statements (found in the rebuild (lane O114, high))
+
+Found in the rebuild (lane O114, high): queue Extract_Compressed_Events 0x6282D0 had stood 6 B off for five lanes (F87, F97, F110, F128 and
+the O107 prep): the image reads the packed unit (5 bytes, int ID and an RTTI byte) once, ahead of count++, and stores its byte and its dword
+on either side of the two counters. Every whole-struct spelling (`Whom = *src`, memcpy, chained copies) keeps the two stores together.
+
+- ra2-decomp's text for the Yuri's Revenge twin (0x64BDD0, 1c2ab08f) reads the unit into a local `xTargetClass const next = *src;` and
+  assigns `Whom.RTTI = next.RTTI;`, then count++ and numunits--, then `Whom.ID = next.ID;`. Taken unchanged: exact at the first compile.
+- The fields must be reachable: xTargetClass's protected section opened as ra2-decomp's target.h has it. An access change moves no member
+  and changes no mangled name of a member function under it; all 444 units compiled with it and the not-exact set was unchanged.
+- When a twin is newly matched, try its text before any further search: the residue here had been read as a definition-order tie
+  of the whole-struct assignment, which no spelling of that assignment could turn.
