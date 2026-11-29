@@ -8461,6 +8461,11 @@ ecx/edx swap can come from the colourer's rotating start) were read as hypothese
   flat); the unit's own Next_Tile_From_Set (exact at 0x529520, defined ahead of Draw_Tile) called through a cast of this: VC6 inlines it,
   but its named count takes a callee-saved register and the head moves (230 to 351); `max(0, right_clip)` or the ternary for the
   run-length row and clip_top initialised from the ClipTop field read back (byte-identical).
+- The builder's registers (cell_offset in edx for the image's ecx at the loop head, span_count and startcol exchanged) are not the
+  scratch rotation: a one- or two-probe gauge at four places in and ahead of the builder leaves them (51 to 61 lines there); with
+  clip_bottom at the bottom clip, 110 random toggle combinations stay out of the regime (253 at best).
+- The extra block's statement orders (ex and ey, the span and clip field inits, extra_ok's place, the clip tests' operand orders, the
+  ImageRowStep and SurfacePitch order; 120 combinations) are byte-identical or worse: the 70-line exchange there is clip_top's.
 - Next: what makes x (and cliprect.Height) colour ahead of `this` and the record with the extra read kept and right_clip at the right clip;
   then a form of the three row-table addresses with table_off shared in which clip_top's web stays lighter than x's piece. Robin's
   web-priority and scratch traces (GUIDE L111, L116; not in the published tree) would read both directly.
