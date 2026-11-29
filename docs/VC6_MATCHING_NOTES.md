@@ -7953,3 +7953,69 @@ minutes, four seconds each, eight at a time; tools in `private/dossiers/fable/f1
   declarations, bool-returning inline helpers for the three tests, single-pass loop wrappers.
 - The generated names follow the text: the static's guard is `$S298` and its atexit thunk `_$E299` (the tail list had predicted
   `_$E298` before the function was ever emitted); the row at 0x6AC7A0 carries the emitted name.
+
+## One value kept live through a clip block changes which locals get registers at all; VC6 flattens spellings, so only webs, loop forms and statement places are levers; a line count that falls is still read before it is kept (found in the rebuild (lane F146, high))
+
+Found in the rebuild (lane F146, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
+from 6,354 to 5,709 bytes by position, 594 to 537 instruction lines, 201 to 188 hunks, and from 182 to 130 lines with registers and
+frame slots blind. About 4,500 compiles in the 3 h 30 min box (five seconds each, four to six at a time), nearly all scripted; tools in
+`private/dossiers/fable/f146_tools`. No reference tree has a matched text (ra2-decomp's Yuri's Revenge twin 0x547CF0 is open there,
+mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and is this tree's text recombined).
+
+- The lever that moved it. With `int right_clip = ISO_DRAW_WIDTH-1;` declared ahead of the left clip (beside `spanw`) one more value is
+  live through the left and row clips, and the function-level allocation becomes the image's in six places at once: cliprect.Height is in
+  ebx across the variation loop and written back after it, x is in ebx to the left clip and is reloaded from its own parameter slot
+  after the table builder, work.X is a frame slot loaded at the right clip, the record is stored at its fetch and cached (edi for the
+  set-up, ebx for the extra image), cliprect.Y is loaded on both ways into the extra-image clip, and the zero register of the record
+  test is gone. Beside `spanw` it holds under every order tried of the three declarations there; ahead of the left clip or between the
+  two clips it holds or not by where clip_top is declared; at the right clip, where the image loads the 59, it holds only when the spans
+  are declared ahead of the record fetch (next point). So the place is a [compiler-local] choice, kept in a parked draft and named in
+  its guard, and the real cause in the original is still open:
+  something else is live through those clips there (the image has y in edi through the row clip and leaves ebx unused after x's last
+  read). With clip_right computed ahead of the clips as well, the record + 1 local below can sit at the SrcPixel store and the regime
+  holds (123 lines with registers blind, 534 lines, 6,072 by position): a second value live through the clips buys what the first did.
+  The image computes clip_right at the right clip, so that text is banked beside the tools and not in the draft.
+- A second arrangement is right where the first is wrong. With `spanw`, TibSun's `spanh` and clip_top declared ahead of the record
+  fetch (TibSun's order) and right_clip at the right clip, the extra-image clip is the image's but for 6 lines (cliprect.Y in ecx from
+  both entries, SpanHeight reloaded three times), 526 lines in all, and the main clip is further off (the span constant is loaded ahead
+  of the fetch, 142 lines with registers blind for 130). The two arrangements differ in which of clip_top and the cliprect.Y value is
+  coloured first: where clip_top takes edx, as in the image, cliprect.Y takes ecx at the bottom clip and is carried into the extra clip.
+  One text with both was not found (search3.log, search4.log: 500 combinations of declaration places and neutral forms).
+- What VC6 flattens (each compiled, byte-identical to its neighbour): chained assignments and the four spellings of a zero-initialised
+  local stored to a field; 24 operand orders of the extra image's two source-pointer statements; TibSun's span computed from the field
+  against the local; an accessor against the member it returns; local names; the place of an uninitialised declaration; a copy of a
+  local (`lock_x`); twelve `int run` and twelve `int start` declarations against one each; the signedness of a field that only
+  receives constants. None of these is a lever in a function of this size, and a sweep over them is wasted compiles.
+- What does change code: where an initialised local starts (its web's first definition); a loop's form (`while (run > 0)` gives the
+  image's copy of the count after its test at 0x52CA34 and 0x52D2C2 and compiles as the do-while form in the other ten run loops, so it
+  is one rule for all twelve); a named value that survives (below); which of `this` and its copy the variation loop reads.
+- The record + 1 value the image keeps in slot 0x60 has three behaviours by where it is defined. From `IsoDrawData.ImageBase` after that
+  store: a scratch register and a slot, the image's shape, 3 lines better, stored 25 instructions later than the image. From
+  `IsoDrawData.SrcPixel` at the SrcPixel store, where the image stores it: the record takes ebx for the whole function and the regime
+  above is lost (606 lines). From `record + 1` ahead of the SrcPixel store: the local itself takes a callee-saved register and every
+  blit loop shifts (781 lines). The same value, three allocations: for a spilled named value try each field it could be read back from.
+- Dead initialised locals as a ruler (never kept): in the old text five of them changed every blit loop and ten gave a third
+  allocation. Scanned from 1 to 31 on the new text the ruler is periodic: 32 of them compile as none do, and the cycle has five states
+  (0 to 3 and 26 to 31 the draft's; 4 to 8; 9 to 12; 13 to 22; 23 to 25), the same five whether the locals are declared at the top of
+  the function, ahead of the table builder, ahead of the tile set or ahead of the clip locals; ahead of the blit locals there are two
+  states, and inside the extra-image block none. So what the allocation reads is a local's number modulo 32, for the locals declared
+  from the clip block on, and a text that is one local short or long ahead of them is in a different state for that reason alone.
+  The draft's state is the best of the five (130 lines with registers blind for 134, 219, 215, 134), so the image's differences that
+  are left are not a uniform shift of numbers at any of those places (nor at two at once: the five top states against 1 to 31 ahead
+  of the blit locals give six states, none better). A ruler that seems to do nothing should be run through a whole
+  cycle of 32 before it is called flat.
+- Frame slots follow from one spill. In the image the Z normal-draw inner loop keeps AlphaPtr in edx and spills run to 0x60; by the
+  dead-parameter pool rule (earliest last reference first) that puts row at 0x58, clip_right at 0x54 and clip_bottom at 0x34, which is
+  what the image has. The draft keeps run in edx there, so its three slots are one too low. The slots are not a separate problem.
+- A count that falls is read before it is kept. A `pixel` local in the last two extra-image loops gave 502 lines for 537, and reading it
+  showed the byte spilled to a frame slot the image never writes: rejected. Declaring the spans TibSun's way ahead of the record fetch
+  gave 5,988 by position with a row clip further from the image than before: by-position rewards alignment, not structure. The measure
+  used to choose was the diff with registers and slots blind (`rb.py`), then lines, then position.
+- Open, in the order they would be worked: clip_top is in ecx for the image's edx and the ClipLeft zero comes from a register (the
+  image stores an immediate and stores ClipTop from clip_top's own `xor`; the draft gives exactly that shape only when the two are not
+  both zeros, diagnosed with ClipLeft = 1 or clip_top = 5 and never kept, so in the original the two zeros are not pooled: ten orders
+  of the stores and the declaration, and the chained spellings, all pool them); in the row clip the image keeps y in edi and loads cliprect.Y twice, the draft keeps cliprect.Y in ebx
+  and loads y twice (both follow from the same missing value live through the clips); the builder's cell_offset and span_count
+  registers; AlphaPtr against run in the Z normal-draw inner loop; esi and edi exchanged through the four extra-image loops (in the
+  image the wrapped pointers are coloured ahead of SrcPixel and the buffer object, in the draft behind them; its reload sequence after
+  the pixel store is the draft's in reverse order); the head stores `this` from esi after the copy, the draft from ecx before it.
