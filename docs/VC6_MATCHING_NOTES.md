@@ -7697,3 +7697,39 @@ campaign's point). About 1,000 compiles; tools in private/dossiers/fable/f137_to
   image's. Listings named by a form's key collide on a file system that folds case.
 - When every instruction matches but two callee-saved registers are exchanged everywhere, the cause need not be near any differing
   line: list the loops and the arm chains inside the longer-lived value's stretch and write each joined condition as its arms.
+
+## A state between two equal sites is a window as wide as their helper; a declaration apart from its assignment is one pending site; a header member worth the right count can still be the wrong header (found in the rebuild (lane F139, high))
+
+Found in the rebuild (lane F139, high): unit UnitClass::Unit_Draw_Voxel 0x6FF690 (3,861 B, new row on its image-derived bound). Lane tools
+in build/r/f139 (copies in private/dossiers/fable/f139_tools): v.py with tg.py (named toggles over src/unit.cpp, one score line with the
+call pattern of the cached tests), all.py (every unit under a header variant), yr.py (the twin's call list from the installed gamemd.exe).
+
+- The whole miss (2,461 B by position, 122 lines) was one decision. Two sites of the same helper (`Is_Cached`, each expanding
+  `IndexClass::operator[]`) decide `Is_Present` differently in the image: expanded in the first, called in the second. With the first
+  site's share R // N and the second's (R - spent) // (N - 1), that state exists only while the helper's own charge separates them: a
+  window as wide as the helper (about 44 units here) on a ladder where one pending site is 108. Below it the order flips (first called,
+  second expanded), then both are called. Print the call pattern of the two sites for every variant; the byte score cannot tell the four
+  states apart from far away.
+- Two rulers, used together: k trailing empty inline sites and j out-of-line statements (`GetFocus();`, 8 units each). One site was 13.5
+  statements; the image's state 5 to 6 statements wide. A form is then read as "k sites and j statements from exact", and forms add.
+- The sister image decides what the twin text is evidence for. Yuri's Revenge's function expands both sites, so its matched text
+  (ra2-decomp) carries no budget for RA2; what it gives is the code (the Is_Barrel_Ahead helper puts a temporary in the image's frame
+  slot, the flat TibSun test does not).
+- A twin's goto is a helper's footprint. The twin writes the track, wheel and balloon test with two gotos and a label at its first
+  place and with `||` at its second; flat `||` at the first place is other code. One inline predicate gives the image's branches at both
+  places, and was worth three sites (two sites and the root text it takes out).
+- `Type x; x = value;` for a class type is one more pending site than `Type x = value;` (the default constructor) and the same code.
+  The twins write it in places (`Matrix3D barrel_matrix; barrel_matrix = matrix;` in building, `Coord aim; aim = coord;` in fly). Each of
+  the five class-type locals after the cached tests was exactly one site; all five with the predicate are exact. Three more ahead of the
+  tests add root text only, and all three together pass the window again. Landed flagged [helper] and [spelling]; the image does not say
+  which five sites the original had.
+- A header member can be worth exactly the missing count and still be wrong. The TibSun archive's `Matrix3D & operator=(Matrix3D const &)`
+  (memcpy; the tree follows ra2-decomp's header, which has none) makes the five matrix assignments after the tests five sites: Robin's
+  1.001 text is then exact as it stands, and helper, predicate and the archive's `flags` local are exact with nothing else. Over 444
+  units it turns voxel Init_Voxel_Matrices (a count tie), drive and ship Draw_Matrix (two more sites inside Get_Slope_Matrix) and techno
+  Techno_Render_Voxel_Object, where the archive's own statement `mtx = mtx2 * mtx3` with the archive's operator is not the image's code
+  and is exact without it. Read the rows a header form turns as evidence about the header before pricing anchors for them.
+- A parked draft's stand-in specializations (Is_Present and Is_Archive_Same at the end of unit.cpp) did not move the measurement here,
+  with them or without; they come out with the guard, and the rows they held stay exact from the template.
+- `rebuild.py catalog` reads each unit's last check. After a header trial, check every unit again on the final tree first, or the
+  catalog leaves out the units the trial turned ("unguarded drafts").
