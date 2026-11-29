@@ -210,14 +210,24 @@ def parked_tail(no_row=True):
     units.json that its check of the unit's current text does not find exact, and (series break, lane O96,
     2026-11-26) every parked draft with no row (parked_no_row); NO_ROW=False gives the definition before the
     break. A unit whose last check is missing or of older text is checked again first; a unit that does not
-    compile counts all its rows."""
-    import hashlib, io, contextlib
+    compile counts all its rows. The functions themselves: parked_rows (docs/TAIL.md, tail_doc.py)."""
     rows = total = large = large_total = 0
+    for r in parked_rows(no_row):
+        rows += 1; total += r['body']
+        if r['body'] >= LARGE:
+            large += 1; large_total += r['body']
+    return rows, total, large, large_total
+
+
+def parked_rows(no_row=True):
+    """[{unit, entry, symbol, body, row, last}] of the functions parked_tail counts, in its order: the parked drafts
+    with no row first (unit None, row False, last None), then each unit's rows not exact in its last check (row True,
+    last = that check's result for the row, or None when the unit does not compile)."""
+    import io, contextlib
+    out = []
     if no_row:
-        for body, _symbol in parked_no_row().values():
-            rows += 1; total += body
-            if body >= LARGE:
-                large += 1; large_total += body
+        for entry, (body, symbol) in parked_no_row().items():
+            out.append(dict(unit=None, entry=entry, symbol=symbol, body=body, row=False, last=None))
     for unit, info in R.load_json(R.UNITS, {}).items():
         source = R.ROOT / info['source']
         last = R.last_check(unit, info)
@@ -225,14 +235,13 @@ def parked_tail(no_row=True):
             with contextlib.redirect_stdout(io.StringIO()):
                 R.check(unit)
             last = R.last_check(unit, info)
-        status = {r['entry']: r['status'] for r in last['results']} if last else {}
+        results = {r['entry']: r for r in last['results']} if last else {}
         sensitive = info.get('count_sensitive') or {}
         for r in info['rows']:
-            if status.get(r['entry']) != 'exact' and r['entry'] not in sensitive:
-                rows += 1; total += r['body']
-                if r['body'] >= LARGE:
-                    large += 1; large_total += r['body']
-    return rows, total, large, large_total
+            if results.get(r['entry'], {}).get('status') != 'exact' and r['entry'] not in sensitive:
+                out.append(dict(unit=unit, entry=r['entry'], symbol=r['symbol'], body=r['body'], row=True,
+                                last=results.get(r['entry'])))
+    return out
 
 
 def function_level(regions):
