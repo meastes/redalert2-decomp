@@ -81970,7 +81970,7 @@
     "entry": "00451bf0",
     "body": 1136,
     "padding": 0,
-    "symbol": "?Draw_Radial_Ellipse@@YIXI_NVCoord@@VRGBClass@@00@Z",
+    "symbol": "?Draw_Radial_Ellipse@@YIXVCoord@@VRGBClass@@I_N22@Z",
     "main_symbol": "?Draw_Radial_Indicator_00451BF0@@YIXIEUCoordStruct@@VRGBClass@@_N2@Z",
     "main_source": "src/recovered/building.cpp"
    },
@@ -82787,7 +82787,6 @@
    "??_C@_0L@FKND@Structures?$AA@": "007cf698",
    "_?$S303@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
    "_?_facing_bits@?7??Update_Laser_Fence_Connections@BuildingClass@@QAEXH@Z@4PAHA": "007cf648",
-   "_?_transparencies@?1??Draw_Radial_Ellipse@@YIXI_NVCoord@@VRGBClass@@00@Z@4PANA": "007cf678",
    "_?white@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4VRGBClass@@A": "0084ecf8",
    "_BRIDGE_LEPTON_HEIGHT": "0084ed60",
    "_CELL_DIAG_SLOPE_ANGLE": "0084ed40",
@@ -82966,7 +82965,8 @@
    "_?$S308@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
    "??_C@_08POLJ@PULSBALL?$AA@": "007cfa14",
    "_?$S309@?1??Find_Unit_Repair_Facility@@YIPAVBuildingClass@@PAVHouseClass@@PAVTechnoClass@@@Z@4EA": "0084ed48",
-   "_?$S310@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8"
+   "_?$S310@?7??Draw_Radial_Indicator@BuildingClass@@UAEXK@Z@4EA": "0084ece8",
+   "_?_transparencies@?1??Draw_Radial_Ellipse@@YIXVCoord@@VRGBClass@@I_N22@Z@4PANA": "007cf678"
   },
   "partial_ok": true
  },
@@ -154691,10 +154691,19 @@
     "main_source": "src/recovered/tactical.cpp"
    },
    {
+    "entry": "006ac420",
+    "body": 893,
+    "padding": 3,
+    "symbol": "?Draw_Radial_Indicators@Tactical@@QAEXXZ",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006ac7a0",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E298",
+    "symbol": "_$E299",
     "main_symbol": "?unknown_empty_006ac7a0@seed_006ac7a0@@YAXXZ",
     "main_source": "src/recovered/tactical.cpp"
    },
@@ -154999,7 +155008,11 @@
    "_?$S296@?1??Scroll_Dir@Tactical@@QAE?AW4FacingType@@W43@@Z@4EA": "00abe4bc",
    "??_C@_0BC@KAME@MSG?3BlackoutTimer?$AA@": "007f6a70",
    "??_C@_0BE@LNLL@D?3?2Ra2?2Tactical?4CPP?$AA@": "007f6a84",
-   "_?scrolled_off_screen@?1??Render@Tactical@@QAEXPAVSurface@@_NH@Z@4_NA": "00abfd6c"
+   "_?scrolled_off_screen@?1??Render@Tactical@@QAEXPAVSurface@@_NH@Z@4_NA": "00abfd6c",
+   "_?$S298@?BA@??Draw_Radial_Indicators@Tactical@@QAEXXZ@4EA": "00abe488",
+   "_?black@?BA@??Draw_Radial_Indicators@Tactical@@QAEXXZ@4VRGBClass@@A": "00abe54c",
+   "_?direction@?BA@??Draw_Radial_Indicators@Tactical@@QAEXXZ@4HA": "007f6974",
+   "_?pulse@?BA@??Draw_Radial_Indicators@Tactical@@QAEXXZ@4HA": "00abfd78"
   },
   "partial_ok": true
  },
