@@ -1038,18 +1038,6 @@ int Find_First_Player_Slot(void); // RA2: 0x005C8C70, as above
 int __fastcall Get_Slot_Control_Id(int slot); // RA2: 0x005C97A0, as above
 
 
-/// <summary>
-/// Decodes a public game options string sent by the host.
-/// This routine applies the host's settings to the local session and refreshes the game
-/// options dialog to suit. When something material has changed, everybody's accept flag is
-/// cleared so that the players have to agree to the new terms. A player whose preferred
-/// color has been taken is quietly moved to the one the host assigned.
-/// </summary>
-/// <param name="options">The encoded option string as received.</param>
-/// <param name="name">Name of the player the options came from.</param>
-/// <returns>bool; Did the scenario change?</returns>
-bool __fastcall Net2DecodeGameopt(char const * text, char const * sender); // RA2: the definition is not exact yet
-#ifdef RA2_NON_MATCHING // not exact: 7828 bytes differ by position, 309 instruction lines in 214 hunks (stack offsets blind), ours 8,191 B of 8,191, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 7828 bytes differ by position against the image-derived bound 005c3ff0 (8,191 B, ours 8,191 B; 7,723 at 8,176 B before lane F71): ra2-decomp's text for the Yuri's Revenge twin (DecodePubGameopt 0x005E3D10, matched there) in this tree's names, every reference bound from the image's operands (lane O91). Lane F65: the frame is the executable's (0x390, every slot) with the twin's own forms (a break in each NAT case, the implicit Wstring conversions, the address as an unsigned long and a cast store, GameoptWindow kept in one variable) and this executable's buffer sizes (one number a slot: text[4], and lists that fit under the INI's 56 bytes). The executable's shapes where it differs from the twin stay: no lock wrapper (an early return), the observer dialog test as one condition and one map-state call. Lane F71: the observer test is the twin's own predicate (Is_Real_Player_Entry, ra2-decomp's FUN_005E93F0), which is the inline charge that was missing: the size is the executable's and the INI's second list node calls GenericNode's constructor (0x0040E160) as the executable does; the compare with the observer entry inside the predicate folds away. Left: one register order at the top (the executable keeps zero in edi, the copy in ebx and the sender in ebp; ours the copy in edi and the sender in ebx, with 4 cached in ebp), which moves every later register (so the count by position rose while the code came closer). It is the sender's weight in the map-state case alone: with any other value passed there (the options text, a constant) the whole function is the executable's but that one operand (1 byte). Not a count window (referenced probes 1 to 24 at the top and 1 to 8 inside the cases, named bools: nothing), not the case order, the lock wrapper, a helper around the map-state call, or the string/token spelling; see docs/VC6_MATCHING_NOTES.md (lane F71) for the table of sender references that give the executable's order
 static inline void AI_Slot_String(char * buffer) // RA2: ra2-decomp's file-local helper of the same name (src/netshare.cpp); this executable lists the computer players' countries only, so one number and its comma fit in four characters (the executable keeps the text in a dword slot it shares with the port)
 {
 	buffer[0] = 0;
@@ -1065,9 +1053,19 @@ static inline void AI_Slot_String(char * buffer) // RA2: ra2-decomp's file-local
  * the host accepts the game options and cleared once the assignment has been processed, and
  * it suppresses the "color in use" message that would otherwise appear.
  */
-int IsColorChangePending; // RA2: used only by Net2DecodeGameopt (and wonline's parked draft), so parked with it (DECISIONS: a global whose only user is a parked function)
+int IsColorChangePending; // RA2: set by wonline when the host accepts, tested and cleared by Net2DecodeGameopt
 
-bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA2: 0x005C3FF0, replaces TibSun's DecodePubGameopt; ra2-decomp's text for the Yuri's Revenge twin (DecodePubGameopt 0x005E3D10, src/netshare.cpp) in this tree's names, without the Yuri's Revenge parts (NAT debug line, waypoints, coop start spots, difficulty, teams and starts); the executable decodes every kind of game options string (Z, O, A, C, L, G, K, P and the host's full options) and returns true when the scenario changed
+/// <summary>
+/// Decodes a public game options string sent by the host.
+/// This routine applies the host's settings to the local session and refreshes the game
+/// options dialog to suit. When something material has changed, everybody's accept flag is
+/// cleared so that the players have to agree to the new terms. A player whose preferred
+/// color has been taken is quietly moved to the one the host assigned.
+/// </summary>
+/// <param name="options">The encoded option string as received.</param>
+/// <param name="name">Name of the player the options came from.</param>
+/// <returns>bool; Did the scenario change?</returns>
+bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA2: 0x005C3FF0, replaces TibSun's DecodePubGameopt; ra2-decomp's text for the Yuri's Revenge twin (DecodePubGameopt 0x005E3D10, src/netshare.cpp) in this tree's names, without the Yuri's Revenge parts (NAT debug line, waypoints, coop start spots, difficulty, teams and starts); the executable decodes every kind of game options string (Z, O, A, C, L, G, K, P and the host's full options) and returns true when the scenario changed. This executable's shapes where it differs from the twin (lanes F65, F71): no lock wrapper (an early return), the observer dialog test as one condition, the twin's predicate Is_Real_Player_Entry in the observer test, one number a slot in AI_Slot_String and 32-byte lists. The map-state case is the twin's (three calls) and the slot's narrow name is held in a named local at both slot name comparisons ([compiler-local], lane F143: with the name passed straight on to _stricmp the sender, the string's copy and zero take other registers through the whole function, 7,828 B by position; the three map-state calls or the named value alone leave it so, each is half of the turn)
 {
 	static int _last_game_speed = -1; // RA2: 0x007E6DD8, the previous options are kept in function statics: three ints in the data segment
 	static int _last_credits = -1; // RA2: 0x007E6DDC
@@ -1089,7 +1087,8 @@ bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA
 		switch (token[1]) {
 			case '1': {
 				for (int i = 0; i < 8; i++) {
-					if (_stricmp(name, Wide_To_Narrow(Session.Slots[i]->Name)) == 0) {
+					char * slot_name = Wide_To_Narrow(Session.Slots[i]->Name); // RA2: the slot's narrow name is held in a named local at both of this function's slot name comparisons ([compiler-local], lane F143)
+					if (_stricmp(name, slot_name) == 0) {
 						char buffer[128];
 						strcpy(buffer, &token[3]);
 						int state = token[2] - '0';
@@ -1288,19 +1287,17 @@ bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA
 			return(false);
 		} else if (*token == 'K') {
 			if (WS_Find_Dialog(IDD_WOL_GAMEOPT) || WS_Find_Dialog(IDD_MPLAYER_HOST)) {
-				int state;
-				switch (token[1]) {
+				switch (token[1]) { // ra2-decomp: the twin's three calls, one in each arm (the executable merges them into one call with the state in edx)
 					case '1':
-						state = 1;
+						Set_Player_Map_State(name, 1);
 						break;
 					case '2':
-						state = 2;
+						Set_Player_Map_State(name, 2);
 						break;
 					default:
-						state = 0;
+						Set_Player_Map_State(name, 0);
 						break;
 				}
-				Set_Player_Map_State(name, state);
 			}
 			free(string);
 			return(false);
@@ -1511,7 +1508,8 @@ bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA
 			if (address != 0 && Session.Type == GAME_INTERNET) {
 				int i;
 				for (i = 0; i < 8; i++) {
-					if (_stricmp(handle, Wide_To_Narrow(Session.Slots[i]->Name)) == 0) {
+					char * slot_name = Wide_To_Narrow(Session.Slots[i]->Name); // RA2: as in the connection state case
+					if (_stricmp(handle, slot_name) == 0) {
 						unsigned long net = 0;
 						NetNodeType node;
 						memset(node, 0, sizeof(node));
@@ -1648,7 +1646,6 @@ bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA
 		return(!same_scenario);
 	}
 }
-#endif
 
 
 /// <summary>

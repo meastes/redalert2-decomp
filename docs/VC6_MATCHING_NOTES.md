@@ -7831,3 +7831,52 @@ four lanes at 61 B by position (message and lparam in each other's registers). A
   the request's text through one assignment or a reference, the slot-names helper with its locals declared first, exits as
   break or return in five cases (each also with a two-probe sensitizer in the draw item case, one third of a turn short).
   Other code: a named WideWstring for the name edit's text (frame 0x1e0), the text initialiser anywhere else in the mouse block.
+
+## A register order on a knife edge has a width: meter each same-bytes form beside a half-weight probe and combine two forms that each move it half way (found in the rebuild (lane F143, high))
+
+Found in the rebuild (lane F143, high): netshare Net2DecodeGameopt 0x5C3FF0 exact (8,191 B, the row on its image-derived bound) after
+four lanes at 7,828 B by position (one register order from the top: the image keeps zero in edi, the string's copy in ebx and the sender
+in ebp; the draft had the copy in edi, the sender in ebx and 4 cached in ebp). About 470 compiles in 40 minutes, under two seconds each;
+tools in `private/dossiers/fable/f143_tools` (v.py substitutions on the guarded draft with a signature of the head's registers, b.py batch
+runner, h.py whitespace-blind substitution, b7.py the probe map, meter.py, forms1.py, apply.py, row.py, prov.py, recheck.py).
+- The form: the map-state case as ra2-decomp's twin writes it (a call in each arm of the switch; the draft had folded them into one call
+  with a `state` local because the image shows one call), and the slot's narrow name held in a named local ahead of `_stricmp` at the
+  function's two slot name comparisons ([compiler-local], DECISIONS rule (a): two named values; the one in the connection state case is
+  the one the window needs). Each form alone compiles to the draft's bytes. Together they are exact.
+- Why earlier lanes missed both: a form that gives the same bytes was recorded as "same code, not the cause" and dropped. Lane F71 had
+  measured the twin's three calls (same bytes) and lane F99 the named slot name (same bytes). Neither was ever compiled with the other.
+- The state is a knife edge with a width, not a count and not chaos. One diagnosis probe (`Seed = (int)name;`, a store of the sender)
+  gives the image's order when placed at the top, ahead of the NAT switch, at the top of the accept case, inside the map-state test,
+  in the default arm of its switch, and at the tops of the L, P and options bodies ("full" blocks). In every other block one store does
+  nothing and any two stores do ("half" blocks: the join after the lock test, the tops of the O, C, G and K cases, NAT case 3, the
+  locked return, one arm of the accept pair, a `case` arm of the map-state switch, a block that already reads the sender). Two fulls
+  stay turned; a full with one real reference taken away (the port case's, both accept arms') is the draft again; without the
+  map-state reference the order is the image's whatever else is added. So the draft sat less than one full unit from the image's
+  order in either direction, and anything worth half a unit, twice, lands it.
+- Repeated stores to one global are one store (the earlier ones are dead and removed): `Seed = (int)name;` twelve times measured the
+  same as once. A multi-probe needs a different global per store.
+- The meter: the draft with one half probe is still the draft's order, and so is the draft with half taken away (one accept arm's
+  sender replaced). A form that leaves the bytes alone but turns the order beside the +half probe has a hidden half of its own; beside
+  the -half probe it shows a shift the other way. meter.py runs each form three times (plain, +half, -half). Of 18 same-bytes forms two
+  had a +half (the three calls, the named narrow name) and two a shift the other way (a named dialog in the map-state test, the port
+  passed in the call: with -half they give a third order, sender ebp, copy edi). The other 14 moved nothing: the lock test as nested
+  ifs or a bool, `token != NULL` in the campaign case or at every braced site, separate ifs for the dispatch, `token[0]`, the string
+  for the token in the NAT test, the pointer-walk loop, the state passed in the call, `!= NULL` on the map-state test's two calls.
+- When a pair of registers is exchanged and one reference turns it, do not ask only "which form turns it". Ask which same-bytes forms
+  move it part of the way, and try them in pairs. The cost is three compiles a form.
+- The twin's own text was the first half. A draft that departs from matched twin text because the image "shows" something else (one
+  call where the twin has three; the compiler merges equal tails) should be put back to the twin's text before any search: the three
+  calls and the one call are the same bytes here and still not the same input to the register order.
+- Measured on the way. One `HWND dialog` for all five cases, at the top or in the dispatch block, in every pairing: the draft's bytes
+  (the allocator works on separate lifetimes, a shared variable is not one candidate). `if (token != NULL)` at all 28 one-line sites:
+  8,176 B, the list node's constructor expands again (an inline budget edge; the 11 sites of the campaign case or the 17 of the
+  options body alone change nothing). A two-call statement with no sender in it turns the order at the top, ahead of the NAT switch and
+  at the top of the L case; at the join after the lock test it gives a third order, elsewhere nothing. A second name for the sender, more token or options references, and extra slot
+  references in the NAT loop turn nothing.
+- Window with the three calls in place: exact with the narrow name named in the connection state case alone or at both comparisons,
+  with the slot's node named alone, the slot's wide name alone, or node and wide name; the draft's bytes with the name named only in
+  the options body's loop, a named compare result, `!_stricmp`, the state or the port passed in the call, the copy and the state
+  exchanged; other code (8,272 B, the copy in ecx) with the narrow name and the node or the wide name both named.
+- Gate: a fresh worktree's `build/r/last` copied from the main checkout points at objects in worktrees that no longer exist
+  (`rebuild.py catalog` stops with FileNotFoundError on the first one). Recheck every unit in the lane's worktree before the catalog
+  (recheck.py, one `rebuild.py check` a unit).
