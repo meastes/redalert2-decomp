@@ -2031,6 +2031,13 @@ static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mod
 }
 
 
+// RA2: the tool tip request's item and text as the map dialog reads them. [helper] (lane F140): the executable's inline
+// decisions in Scenario_DlgProc count four code-free inline calls in its tool tip case (with them the mode list's copy of
+// Populate_Scenario_List calls the vector's constructor and expands Clear as the executable does); the control's window is
+// read directly (through an accessor the code is not the executable's). No reference text has these two.
+inline int Request_Item(ToolTipTextRequest * request) { return(request->Item); }
+inline WideWstring & Request_Text(ToolTipTextRequest * request) { return(request->Text); }
+
 /// <summary>
 /// Handles the messages for the multiplayer map selection dialog.
 /// This routine fills the map list, paints the preview of the highlighted map, and services
@@ -2038,8 +2045,7 @@ static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mod
 /// </summary>
 /// <returns>Returns with TRUE if the message was dealt with here, FALSE to leave it to the
 /// dialog manager.</returns>
-#ifdef RA2_NON_MATCHING // not exact: 1212 bytes differ by position, 113 instruction lines in 43 hunks (stack offsets blind), ours 1,824 B of 1,920, with 2 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1219 bytes differ by position, ours 96 bytes shorter (1,212 before the shared ToolTipTextRequest replaced a second declaration of the 0x4E9 request; 1,624 before that, main-derived text); ra2-decomp's twin text (Yuri's Revenge 0x005E6920, matched there) with its file-local helpers, in this tree's names: the calls and their order are the executable's up to the mode list. There the executable calls the DynamicVectorClass constructor and expands the vector's Clear where ours expands the constructor and calls Clear, and at the dialog's start it expands Select_List_Item_By_Data where ours calls it: an inline budget difference. Scratch probes: five or six more empty inline call sites at the start of the dialog's start case give the executable's calls everywhere; no reference text has them
-int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005C69E0, ra2-decomp's twin text (Yuri's Revenge 0x005E6920) in this tree's names
+int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005C69E0, ra2-decomp's twin text (Yuri's Revenge 0x005E6920) in this tree's names; RA2's differences (lane F140): the mode list's case looks its mode up in place as Accept_Map_Selection does, the start passes the mode's index through Get_ID and tests the scenario index in place ([spelling]: the random map case keeps Select_Scenario_Index, where the executable calls Select_List_Item_By_Data), the tool tip case reads the request through Request_Item and Request_Text ([helper])
 {
 	switch (message) {
 		case WM_DRAWITEM:
@@ -2091,7 +2097,11 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 					break;
 				case 1771: // RA2: the game mode list
 					if (!MapListBusy && HIWORD(wparam) == LBN_SELCHANGE) {
-						MultiplayerGameMode * mode = Get_Selected_Game_Mode(window);
+						MultiplayerGameMode * mode = NULL;
+						int selected = SendDlgItemMessage(window, 1771, LB_GETCURSEL, 0, 0);
+						if (selected != -1) {
+							mode = (MultiplayerGameMode *)SendDlgItemMessage(window, 1771, LB_GETITEMDATA, selected, 0);
+						}
 						if (mode) {
 							WideWstring error;
 							if (mode->vt_entry_0C(&error)) {
@@ -2121,10 +2131,10 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 		case 0x4E9: { // RA2: the tool tip of a mode in the list
 			ToolTipTextRequest * request = (ToolTipTextRequest *)lparam;
 			int id = GetDlgCtrlID(request->Window);
-			request->Text = (wchar_t const *)NULL;
-			if (id == 1771 && request->Item != -1) {
-				MultiplayerGameMode * mode = (MultiplayerGameMode *)SendDlgItemMessage(window, id, LB_GETITEMDATA, request->Item, 0);
-				if (mode) request->Text = mode->CSFTooltip.text();
+			Request_Text(request) = (wchar_t const *)NULL;
+			if (id == 1771 && Request_Item(request) != -1) {
+				MultiplayerGameMode * mode = (MultiplayerGameMode *)SendDlgItemMessage(window, id, LB_GETITEMDATA, Request_Item(request), 0);
+				if (mode) Request_Text(request) = mode->CSFTooltip.text();
 		}
 			return(TRUE);
 	}
@@ -2133,13 +2143,15 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 		MapListBusy = true;
 		MultiplayerGameMode * mode = Get_Current_Game_Mode();
 		HWND list = GetDlgItem(window, 1771);
-		Fill_Game_Mode_List(list, mode->MPModeIndex);
+		Fill_Game_Mode_List(list, mode->Get_ID());
 		if (mode) {
 			Populate_Scenario_List(window, mode);
 		}
 		Enable_Random_Scenario(window, mode);
 		if (Session.Options.ScenarioIndex != -1) {
-			Select_Scenario_Index(window, Session.Options.ScenarioIndex);
+			if (Session.Options.ScenarioIndex < Session.Scenarios.Count()) {
+				Select_List_Item_By_Data(window, (int)Session.Scenarios[Session.Options.ScenarioIndex]);
+			}
 		}
 		OriginalScenario = Session.Options.ScenarioIndex;
 		LastPreviewedScenario = -1;
@@ -2149,7 +2161,6 @@ int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM l
 	}
 	return(FALSE);
 }
-#endif
 
 
 /// <summary>
