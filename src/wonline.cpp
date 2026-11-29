@@ -2112,6 +2112,7 @@ int g_WDTPort;
 bool g_ReceivingHostPreview; // RA2: 0x00B2AC46, set while Handle_Preview_Download takes the map preview from the host
 
 
+static inline bool Lookup_Buddy_Status(Wstring const & name, unsigned int & status);
 static inline void Show_Name(HWND window, Wstring const & name) // ra2-decomp's helper
 {
 	HWND label = GetDlgItem(window, 0x718);
@@ -3897,7 +3898,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			return(S_OK);
 		}
 		STDMETHOD(OnUserIP)(HRESULT, User *) { return(S_OK); }
-#ifdef RA2_NON_MATCHING // not exact: 2765 bytes differ by position, 38 instruction lines in 11 hunks (stack offsets blind), ours 2,896 B of 2,867, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 2765 bytes differ by position, one call and 61 instruction lines (main-derived tree, the find results as the image's if / else if chain; the image calls keyHash 0x00767CD0 under the first lookup's expanded getPointer and ours expands it; ra2-decomp's matched twin, Yuri's Revenge 0x007A9970, expands it too, so its text does not settle the level; in scratch the row is the image's code when the lookup sits in an inline function with one more inline site after it, lane F58)
 		STDMETHOD(OnFind)(HRESULT r, Channel * chan)
 		{
 			unsigned int status = 0;
@@ -3906,7 +3906,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 			 * An answer for the buddy list: record where the buddy is, then ask for the next one.
 			 */
 			if (g_BuddyFindName.length() != 0) {
-				g_BuddyStatus.getValue(g_BuddyFindName, status);
+				Lookup_Buddy_Status(g_BuddyFindName, status);
 				char name[64];
 				name[0] = '\0';
 				if (chan) {
@@ -4019,9 +4019,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 				return(S_OK);
 			}
 		}
-#else
-		STDMETHOD(OnFind)(HRESULT r, Channel * chan);
-#endif
 		STDMETHOD(OnPageSend)(HRESULT r)
 		{
 			wchar_t text[128];
@@ -11618,6 +11615,16 @@ bool __fastcall Can_Join_Channel(Channel const * channel, bool check, bool obser
 		Lobby_Chat_Printf(-1, StringTable::LoadString("TXT_MISMATCH", NULL, "D:\\Ra2\\wonline.cpp", 24587));
 	}
 	return(false);
+}
+
+static inline bool Is_Buddy_Online(unsigned int status)
+{
+	return(!((int)status >= 0 && (int)status <= 2));
+}
+static inline bool Lookup_Buddy_Status(Wstring const & name, unsigned int & status)
+{
+	if (!g_BuddyStatus.getValue(name, status)) return(false);
+	return(Is_Buddy_Online(status));
 }
 
 bool __fastcall Can_Join_Selected_Buddy(void) // RA2: 0x00755EF0, whether the chosen buddy is in a lobby, or in a game channel the player may join
