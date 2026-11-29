@@ -8019,3 +8019,7 @@ mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and 
   registers; AlphaPtr against run in the Z normal-draw inner loop; esi and edi exchanged through the four extra-image loops (in the
   image the wrapped pointers are coloured ahead of SrcPixel and the buffer object, in the draft behind them; its reload sequence after
   the pixel store is the draft's in reverse order); the head stores `this` from esi after the copy, the draft from ecx before it.
+
+## The auto-inline limit is 174 IL units for every construct (lane O134, 2026-11-29)
+
+Measured in a front-end lab with VC6 SP3 C2, /O2: a function not declared inline expands at a call site when its IL size is 174 units or less, and not at 176. This held for every construct tried (loops; out-of-line, object and virtual calls; inline and plain callees; if/else; locals; field tests), for callees defined after their caller, members, a root with 120 calls, a callee called twice, and the options /G6, /Ox, /Zi, /Oi-, /Op and /GX. An inline callee's own body does not count toward its caller's size (a 180-unit inline callee costs 4). Braces on a one-statement block cost 2 units each. So when a function the image expands is over 174, look for a smaller real spelling first; its callees' sizes do not help.
