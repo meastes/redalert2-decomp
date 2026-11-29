@@ -46,6 +46,7 @@
 #include "stimer.h"
 #include "timer.h"
 #include "voc.h" // RA2: the includes this file needs
+#include "widewstring.h" // RA2: the includes this file needs; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "random.h" // RA2: the includes this file needs
 #include "_rand.h"
 #include "msgloop.h" // RA2: the includes this file needs
@@ -54,7 +55,6 @@
 #include "wonline.h"
 #include "wsproto.h"
 #include "wstring.h" // RA2: the includes this file needs
-#include "widewstring.h" // RA2: the includes this file needs
 
 #undef LoadString
 #include <stddef.h> // RA2: the includes this file needs
