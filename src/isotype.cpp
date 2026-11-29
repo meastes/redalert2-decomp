@@ -1552,7 +1552,7 @@ struct IsoBlitState {
 };
 
 
-#ifdef RA2_NON_MATCHING // not exact: 3876 bytes differ by position, 221 instruction lines in 100 hunks (stack offsets blind), ours 6,976 B of 6,967, with 7 references bound by the image's aligned sites (lane O133, 2026-11-29: 57 of 1,807 lines differ with registers and slots blind, was 130. Text changed, each measured alone and together: the blit state is file-static, static IsoBlitState IsoDrawData, because nothing outside this function refers to it in the image and only with internal linkage does the compiler keep its fields in registers across the unit's calls as the image does (525 to 221 lines; the four extra-image loops become the image's and the Z normal-draw inner loop keeps AlphaPtr and spills run to 0x60, which puts every parameter slot in the image's use); and the struct has no #pragma pack(1), whose layout is the same, because the image's reload order of the cached fields after each pixel store, SrcDepth, SrcPixel, AlphaPtr, DepthPtr, DestPtr, is the one the compiler gives the unpacked struct and the reverse of the packed one (537 to 525 lines). Kept from lane F146: right_clip declared with spanw and clip_top ahead of the field stores, a [compiler-local] choice (the image loads the 59 at the right clip; there, as TibSun has it, the regime is lost, 288 lines); the twelve run loops as while (run > 0); Point2D work(x, y); work.Y first in the row clip; the record + 1 value as the local image. Still different: clip_top in ecx for the image's edx, so cliprect.Y takes edx for the image's ecx from the bottom clip into the extra-image clip (72 lines there) and the extra-image entry loads the record before cliprect.Y (a cliprect.Y reference ahead of the left clip gives the image's order; diagnosis only); the ClipLeft zero pooled with ClipTop's; y and cliprect.Y the other way round in the row clip; the builder's cell_offset and lut registers (the image builds the mask in cell_offset's register and reloads it); the head's store of this; the frame slots in another order. A second arrangement, spanw and clip_top ahead of the fetch and right_clip at the right clip (TibSun's order), has the extra-image clip but 3 lines off and the head, builder and main clip further off: 190 lines, 55 with registers blind, 6,618 by position; notes O133) (lane F146, 2026-11-29: 5,709 by position, 537 lines, 188 hunks, ours 6,944 B, 130 with registers blind; lane O107 prep, 2026-11-28: 6,354, 594 lines, 201 hunks; earlier readings in notes F86, F96 and F146)
+#ifdef RA2_NON_MATCHING // not exact: 2243 bytes differ by position, 207 instruction lines in 88 hunks (stack offsets blind), ours 6,967 B of 6,967, with 7 references bound by the image's aligned sites (lane O147, 2026-11-29: 48 of 1,807 lines differ with registers and slots blind, was 57, and the image's size, was 6,976. Text changed, each measured alone and together: the record + 1 value is the local image defined at the SrcPixel store, where the image stores its slot (0x52C724); alone that makes the fog loops, the depth-end compare and the slot stores the image's (830 to 1100 exact) but loses the regime (271 lines); lane O143's frame-evidenced text, the unclipped Point2D work kept with the clipped lock_x and lock_y and the extra origin taken from work, the image's frame; next started from and compared with this, the image's head store of this; clip_bottom computed with the early declarations, a second [compiler-local] choice (the image computes it at the bottom clip; with the record + 1 local at its evidenced place it is what keeps the regime, 274 lines without it, and with right_clip late as well 309); and Point2D work = Point2D(x, y), the copy-initialized spelling the tree uses elsewhere (214 to 207 lines, the alpha-only end check's multiply order with it; no dead-local count reproduces it). Kept from lanes F146 and O133: right_clip declared early ([compiler-local]), the file-static unpacked blit state, the twelve while (run > 0) loops. Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; a diagnostic second ClipTop store after table_off, never kept, gives 149 lines with that region 1 line off); the tile count read through ecx, so the halfbright mask takes dx and the scratch rotation before the table builder shifts; the builder's cell_offset (the image builds the mask in its register and reloads it); the ClipLeft zero; y and cliprect.Y in the row clip; clip_bottom's place; one reload order in the blended-fog wrap loop; notes O147) (lane O133, 2026-11-29: 3,876 by position, 221 lines, 100 hunks, 57 with registers blind, ours 6,976 B; IsoDrawData file-static and unpacked; lane F146: 5,709 by position, 537 lines, 130 with registers blind; lane O107 prep, 2026-11-28: 6,354, 594 lines, 201 hunks; earlier readings in notes F86, F96, F146, O133 and O143)
 static IsoBlitState IsoDrawData;
 unsigned short _iso_row_offsets[ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT];
 unsigned char _iso_start_cols[ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT];
@@ -1650,17 +1650,19 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				variation %= tileptr->NumTileTypesInSet;
 			}
 			if (variation != 0) {
-				IsometricTileTypeClass const * next = tileptr;
+				IsometricTileTypeClass const * next = this;
 				do {
 					next = next->NextTileTypeInSet;
 				} while (--variation != 0);
-				if (next != tileptr) {
+				if (next != this) {
 					next->Draw_Tile(drawer, subtile, surface, x, y, cliprect, height, brightness, use_z, 0, fill, depth_only, fog, fog_color);
 					return;
 				}
 			}
 		}
-		Point2D work(x, y);
+		Point2D work = Point2D(x, y);
+		int lock_x = work.X;
+		int lock_y = work.Y;
 		bool clipped_out = false;
 		AlphaLightingRemapClass * aremap = AlphaLightingRemapInit.Init(drawer->IntensityLevels);
 		IsoDrawData.LightRemap = aremap->Get_Table(brightness);
@@ -1742,6 +1744,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				int spanw = ISO_DRAW_WIDTH;
 				int clip_top = 0;
 				int right_clip = ISO_DRAW_WIDTH - 1;
+				int clip_bottom = cliprect.Y + cliprect.Height;
 
 				IsoDrawData.SpanWidth = spanw;
 				IsoDrawData.SpanHeight = ISO_DRAW_HEIGHT;
@@ -1755,15 +1758,15 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					spanw = x - cliprect.X + spanw;
 					IsoDrawData.ClipLeft = cliprect.X - x;
 					IsoDrawData.SpanWidth = spanw;
-					work.X = cliprect.X;
+					lock_x = cliprect.X;
 					if (spanw <= 0) {
 						clipped_out = true;
 					}
 				}
 				if (y < cliprect.Y) {
-					work.Y = cliprect.Y;
-					int spanh = y - work.Y + ISO_DRAW_HEIGHT;
-					clip_top = work.Y - y;
+					lock_y = cliprect.Y;
+					int spanh = y - lock_y + ISO_DRAW_HEIGHT;
+					clip_top = lock_y - y;
 					IsoDrawData.SpanHeight = spanh;
 					IsoDrawData.ClipTop = clip_top;
 					if (spanh <= 0) {
@@ -1772,8 +1775,8 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				}
 
 				int clip_right = cliprect.Width + cliprect.X;
-				if (work.X + spanw > clip_right) {
-					int overhang = spanw - cliprect.Width - cliprect.X + work.X;
+				if (lock_x + spanw > clip_right) {
+					int overhang = spanw - cliprect.Width - cliprect.X + lock_x;
 					spanw -= overhang;
 					right_clip -= overhang;
 					IsoDrawData.SpanWidth = spanw;
@@ -1781,9 +1784,8 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						clipped_out = true;
 					}
 				}
-				int clip_bottom = cliprect.Y + cliprect.Height;
-				if (IsoDrawData.SpanHeight + work.Y > clip_bottom) {
-					IsoDrawData.SpanHeight = cliprect.Height - work.Y + cliprect.Y;
+				if (IsoDrawData.SpanHeight + lock_y > clip_bottom) {
+					IsoDrawData.SpanHeight = cliprect.Height - lock_y + cliprect.Y;
 					if (IsoDrawData.SpanHeight <= 0) {
 						clipped_out = true;
 					}
@@ -1807,7 +1809,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						IsoDrawData.RowRunLength = &_iso_run_lengths[MAX(0, right_clip)][table_off];
 					}
 					IsoDrawData.SurfacePitch = surface.Stride();
-					IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(work.X, work.Y));
+					IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(lock_x, lock_y));
 					if (IsoDrawData.DestPtr == NULL) {
 						skip_extra = true;
 					} else {
@@ -1815,12 +1817,13 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						if (!record->IsHasZData) {
 							use_z = 0;
 						} else if (use_z) {
-							IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(work.X, work.Y - TacticalRect.Y));
+							IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 							IsoDrawData.DepthWidth = DepthBuffer->BufferWidth;
 						}
-						IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(work.X, work.Y - TacticalRect.Y));
+						IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 						IsoDrawData.AlphaWidth = AlphaBuffer->Get_Buffer_Width();
 						IsoDrawData.SrcPixel = (int)(record + 1);
+						unsigned char * image = (unsigned char *)IsoDrawData.SrcPixel;
 						if (fill || fog) {
 							IsoDrawData.FillDepth = 0;
 						} else {
@@ -1831,7 +1834,6 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 							IsoDrawData.SrcDepth = (int)record + record->ZDataOffset;
 						}
 						IsoDrawData.ImageBase = (unsigned char *)(record + 1);
-						unsigned char * image = IsoDrawData.ImageBase;
 						IsoDrawData.DepthBase = (unsigned char *)IsoDrawData.SrcDepth;
 
 						if (use_z) {
@@ -2149,8 +2151,8 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 
 				if (!skip_extra) {
 					if (record->IsHasExtraData && !fill && !depth_only && !fog) {
-						int ex = record->ExtraX - record->X + x;
-						int ey = record->ExtraY - record->Y + y;
+						int ex = record->ExtraX - record->X + work.X;
+						int ey = record->ExtraY - record->Y + work.Y;
 						IsoDrawData.SpanWidth = record->ExtraWidth;
 						IsoDrawData.SpanHeight = record->ExtraHeight;
 						IsoDrawData.ClipLeft = 0;
