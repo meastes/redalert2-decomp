@@ -90,6 +90,7 @@
 #include "_surface.h"
 #include "_tooltip.h"
 #include "bench.h"
+#include "bittext.h" // RA2: the includes this file needs; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "building.h"
 #include "cctooltip.h"
 #include "conquer.h"
@@ -100,6 +101,7 @@
 #include "event.h"
 #include "factory.h"
 #include "font.h"
+#include "ftimer.h" // RA2: the includes this file needs; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
 #include "globals.h"
 #include "goptions.h"
 #include "house.h"
@@ -126,8 +128,6 @@
 
 #include "bench.hh"
 #include "color.hh"
-#include "bittext.h" // RA2: the includes this file needs
-#include "ftimer.h" // RA2: the includes this file needs
 
 inline int Bottom_Extra(void) // RA2: the strips leave this much room for the scroll buttons, inline in the strip's Draw_It (0x67F800)
 {
