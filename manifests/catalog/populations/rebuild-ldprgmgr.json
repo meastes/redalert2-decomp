@@ -2,10 +2,10 @@
   "id": "rebuild-ldprgmgr",
   "population": {
     "id": "rebuild-ldprgmgr",
-    "inventory_sha256": "90340d07e0ea1ea4559b2bfd1e2f2fb073d6b83833c5b9541611896c6fb2b096",
-    "gaps_sha256": "b307564bc9db776fe198dd0e9936a18185920ad5da99be333230a203b05e8b43",
-    "historical_population_sha256": "e14c82574fb24b6f523e7bc5ea7f12d98c22711d6491464ba9ee53afe83ceea3",
-    "historical_acceptance_sha256": "9601f286c5eec8a5df2c57a33ad08462ea989b62ab3ec42131a4853f0784f34d"
+    "inventory_sha256": "3ef54957ead29a46e6eea750cf77b51ffc34d00fd9f92cbc8d84610084a29092",
+    "gaps_sha256": "b308050a46b7cf6e70bfe0e590d67bf26b9b9ffdf6333c695e3d171b36a26c95",
+    "historical_population_sha256": "049468079aedb57815ea518b6e5704d2962cafd85acfbfd338a8f7ed769409ad",
+    "historical_acceptance_sha256": "049468079aedb57815ea518b6e5704d2962cafd85acfbfd338a8f7ed769409ad"
   },
   "references": {
     "_RECT_NONE": 10938200,
@@ -55,43 +55,103 @@
     "?Scen@@3PAVScenarioClass@@A": 10736272,
     "?Load_Loading_Screen_Palettes@@YIXH@Z": 7283872,
     "?Load_MP_Load_Palette@@YIXXZ": 7284160,
+    "__chkstk": 7878736,
+    "??0Surface@@QAE@HH@Z": 4844944,
+    "??_7XSurface@@6B@": 7974796,
+    "??0Buffer@@QAE@PAXH@Z": 4424384,
+    "??_7BSurface@@6B@": 7974648,
+    "?BlackColor@@3VRGBClass@@B": 11233345,
+    "?BlueLeft@DSurface@@2HA": 8728516,
+    "?BlueRight@DSurface@@2HA": 8728512,
+    "?GreenLeft@DSurface@@2HA": 8728524,
+    "?GreenRight@DSurface@@2HA": 8728520,
+    "?RedLeft@DSurface@@2HA": 8728508,
+    "?RedRight@DSurface@@2HA": 8728504,
+    "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@": 8255004,
+    "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z": 7315136,
+    "?Progress@@3VProgressScreenClass@@A": 10971624,
+    "?Get_Side@ProgressScreenClass@@QAEHXZ": 6417984,
+    "?Get_Title_Bar_File@@YIPBDHHH@Z": 7283712,
+    "?Get_Splash_Bar_File@@YIPBDHHH@Z": 7283744,
+    "?Load_Alloc_Data@@YIPAXPBDAA_N@Z": 4805232,
+    "?Get_Load_Screen_Drawer@@YAPAVConvertClass@@XZ": 7283792,
+    "?Get_Load_Screen_Side_Drawer@@YAPAVConvertClass@@XZ": 7283824,
+    "?Get_Splash_Bar_Drawer@@YAPAVConvertClass@@XZ": 7283856,
+    "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z": 4845216,
+    "?Side_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ": 6418000,
+    "?Fancy_Text_Print@@YA?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@ZZ": 4815680,
+    "_wcscpy": 7878281,
+    "??BHSVClass@@QBE?AVRGBClass@@XZ": 5238864,
     "?Instance@BitFont@@2PAV1@A": 8710632,
     "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z": 4396208,
     "?Inflate_Rect@@YIXAAV?$TRect@H@@H@Z": 7281408,
     "?Blend_Rect@@YIXPAV?$TRect@H@@PAVSurface@@HH@Z": 6286176,
-    "?RedRight@DSurface@@2HA": 8728504,
-    "?RedLeft@DSurface@@2HA": 8728508,
-    "?GreenRight@DSurface@@2HA": 8728520,
-    "?GreenLeft@DSurface@@2HA": 8728524,
-    "?BlueRight@DSurface@@2HA": 8728512,
-    "?BlueLeft@DSurface@@2HA": 8728516,
+    "??0RGBClass@@QAE@EEE@Z": 4402544,
     "?Draw_Text_In_Rect_Ex@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KHHHHH@Z": 6283296,
+    "?Get_Country@NodeNameType@@QAEHXZ": 6742672,
+    "?Suffix640@@3PBDB": 8254360,
+    "?Suffix800@@3PBDB": 8254364,
+    "?ObserverShapeName@@3PBDB": 8254356,
+    "?USShapeName@@3PBDB": 8254352,
+    "?KoreaShapeName@@3PBDB": 8254340,
+    "?FranceShapeName@@3PBDB": 8254328,
+    "?GermanyShapeName@@3PBDB": 8254332,
+    "?UKShapeName@@3PBDB": 8254320,
+    "?LibyaShapeName@@3PBDB": 8254344,
+    "?IraqShapeName@@3PBDB": 8254336,
+    "?CubaShapeName@@3PBDB": 8254324,
+    "?RussiaShapeName@@3PBDB": 8254348,
+    "_sprintf": 7872756,
+    "?Get_MP_Load_Drawer@@YAPAVConvertClass@@XZ": 7284144,
+    "?Text_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ": 6418048,
+    "??_C@_0O@GGAG@Name?3Observer?$AA@": 8254988,
+    "??_C@_0P@NIKA@Name?3Americans?$AA@": 8254972,
+    "??_C@_0O@JKPL@Name?3Alliance?$AA@": 8254956,
+    "??_C@_0M@DBMD@Name?3French?$AA@": 8254944,
+    "??_C@_0N@DAKE@Name?3Germans?$AA@": 8254928,
+    "??_C@_0N@KOMP@Name?3British?$AA@": 8254912,
+    "??_C@_0O@PCJI@Name?3Africans?$AA@": 8254896,
+    "??_C@_0L@DFJF@Name?3Arabs?$AA@": 8254884,
+    "??_C@_0BD@KOEF@Name?3Confederation?$AA@": 8254864,
+    "??_C@_0O@IEEH@Name?3Russians?$AA@": 8254848,
+    "??_C@_09HFNC@Name?3Para?$AA@": 8254836,
+    "??_C@_0M@LJPK@Name?3BEAGLE?$AA@": 8254824,
+    "??_C@_0M@BNEJ@Name?3GTGCAN?$AA@": 8254812,
+    "??_C@_09MCLF@Name?3TNKD?$AA@": 8254800,
+    "??_C@_0L@HDBN@Name?3SNIPE?$AA@": 8254788,
+    "??_C@_0M@KGBB@Name?3DTRUCK?$AA@": 8254776,
+    "??_C@_09IFOG@Name?3DESO?$AA@": 8254764,
+    "??_C@_0M@FIKD@Name?3TERROR?$AA@": 8254752,
+    "??_C@_09JKBK@Name?3TTNK?$AA@": 8254740,
+    "?Deconstruct_Hicolor_Pixel@DSurface@@SI?AVRGBClass@@G@Z": 5467856,
+    "??_C@_0O@DDAL@LoadBrief?3USA?$AA@": 8254724,
+    "??_C@_0BA@HPDI@LoadBrief?3Korea?$AA@": 8254708,
+    "??_C@_0BB@PDEN@LoadBrief?3French?$AA@": 8254688,
+    "??_C@_0BC@GFGG@LoadBrief?3Germans?$AA@": 8254668,
+    "??_C@_0BC@PLAN@LoadBrief?3British?$AA@": 8254648,
+    "??_C@_0BA@FLJL@LoadBrief?3Lybia?$AA@": 8254632,
+    "??_C@_0P@DMJM@LoadBrief?3Iraq?$AA@": 8254616,
+    "??_C@_0P@HAEG@LoadBrief?3Cuba?$AA@": 8254600,
+    "??_C@_0BB@NIEF@LoadBrief?3Russia?$AA@": 8254580,
+    "?Get_Briefing_Area@@YI?AV?$TRect@H@@XZ": 5467008,
+    "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z": 5467248,
+    "?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z": 5467440,
+    "??_C@_0O@DELH@GUI?3LoadingEx?$AA@": 8241120,
+    "?Get_Loading_Text_Area@@YI?AV?$TRect@H@@XZ": 5467136,
     "?Free_Loading_Screen_Palettes@@YIXXZ": 7283984,
     "?Free_MP_Load_Palette@@YIXXZ": 7284432,
     "?HiddenSurface@@3PAVSurface@@A": 8624468,
-    "?Suffix800@@3PBDB": 8254364,
     "??_C@_03LHGB@800?$AA@": 8254368,
-    "?Suffix640@@3PBDB": 8254360,
     "??_C@_03JBAJ@640?$AA@": 8254372,
-    "?ObserverShapeName@@3PBDB": 8254356,
     "??_C@_0M@LHID@ls?$CFsobs?4shp?$AA@": 8254376,
-    "?USShapeName@@3PBDB": 8254352,
     "??_C@_0BA@EPNO@ls?$CFsustates?4shp?$AA@": 8254388,
-    "?RussiaShapeName@@3PBDB": 8254348,
     "??_C@_0P@PILM@ls?$CFsrussia?4shp?$AA@": 8254404,
-    "?LibyaShapeName@@3PBDB": 8254344,
     "??_C@_0O@EHKI@ls?$CFslibya?4shp?$AA@": 8254420,
-    "?KoreaShapeName@@3PBDB": 8254340,
     "??_C@_0O@PAGO@ls?$CFskorea?4shp?$AA@": 8254436,
-    "?IraqShapeName@@3PBDB": 8254336,
     "??_C@_0N@HCPO@ls?$CFsiraq?4shp?$AA@": 8254452,
-    "?GermanyShapeName@@3PBDB": 8254332,
     "??_C@_0BA@CNPC@ls?$CFsgermany?4shp?$AA@": 8254468,
-    "?FranceShapeName@@3PBDB": 8254328,
     "??_C@_0P@GJDN@ls?$CFsfrance?4shp?$AA@": 8254484,
-    "?CubaShapeName@@3PBDB": 8254324,
     "??_C@_0N@NGIK@ls?$CFscuba?4shp?$AA@": 8254500,
-    "?UKShapeName@@3PBDB": 8254320,
     "??_C@_0BB@FKFJ@ls?$CFsukingdom?4shp?$AA@": 8254516,
     "_$E2": 5461792,
     "_$E5": 5461824,
@@ -114,10 +174,49 @@
     "?Text_Origin@LoadProgressManager@@QAE?AVPoint2D@@XZ": 5462704,
     "?Get_Row_Width@LoadProgressManager@@QAEHXZ": 5462880,
     "?Load_Mixes@LoadProgressManager@@QAEXXZ": 5462928,
-    "?Get_Briefing_Area@@YI?AV?$TRect@H@@XZ": 5467008,
-    "?Get_Loading_Text_Area@@YI?AV?$TRect@H@@XZ": 5467136,
-    "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z": 5467248,
-    "?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z": 5467440,
+    "?Draw@LoadProgressManager@@QAEXXZ": 5463024,
+    "__purecall": 4950368,
+    "??_GXSurface@@UAEPAXI@Z": 4264736,
+    "?Get_Pixel_Clip@XSurface@@UBEHABVPoint2D@@ABV?$TRect@H@@@Z": 7815808,
+    "?Put_Pixel_Clip@XSurface@@UAE_NABVPoint2D@@HABV?$TRect@H@@@Z": 7815936,
+    "?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z": 7815424,
+    "?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z": 7815472,
+    "?Draw_Masked_Line@XSurface@@UAE_NABVPoint2D@@0I_N@Z": 7814832,
+    "?Draw_Masked_Dashed_Line@XSurface@@UAEHABVPoint2D@@0IQA_NH_N@Z": 7814816,
+    "?Draw_Dashed_Line@XSurface@@UAEHABVPoint2D@@0IQA_NH@Z": 7814192,
+    "?Plot_Line@XSurface@@UAE_NABV?$TRect@H@@AAVPoint2D@@1P6IXABV3@@Z@Z": 7814912,
+    "?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1ABVRGBClass@@MHH@Z": 7814896,
+    "?Draw_Depth_Antialiased_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z": 7814880,
+    "?Draw_Depth_Glow_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1HHH_N@Z": 7814864,
+    "?Draw_Depth_Shaded_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1IHH_N@Z": 7814848,
+    "?Draw_Line@XSurface@@UAE_NABVPoint2D@@0H@Z": 7813456,
+    "?Draw_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1H@Z": 7813504,
+    "?Get_Pixel@XSurface@@UBEHABVPoint2D@@@Z": 7815632,
+    "?Put_Pixel@XSurface@@UAE_NABVPoint2D@@H@Z": 7815712,
+    "?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z": 7816880,
+    "?Fill@XSurface@@UAE_NH@Z": 7818784,
+    "?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z": 7816080,
+    "?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z": 7816128,
+    "?Blit_From@XSurface@@UAE_NABV?$TRect@H@@0ABVSurface@@00_N2@Z": 7819360,
+    "?Blit_From@XSurface@@UAE_NABV?$TRect@H@@ABVSurface@@0_N2@Z": 7819008,
+    "?Blit_From@XSurface@@UAE_NABVSurface@@_N1@Z": 7818848,
+    "??_GBSurface@@UAEPAXI@Z": 4264912,
+    "??_GSurface@@UAEPAXI@Z": 4264784,
+    "??_7Surface@@6B@": 7974944,
+    "?Can_Lock@Surface@@UBE_NHH@Z": 4264560,
+    "?entry_64@Surface@@UBE_NVPoint2D@@@Z": 4264576,
+    "?Get_Rect@Surface@@UBE?AV?$TRect@H@@XZ": 4264592,
+    "?Get_Width@Surface@@UBEHXZ": 4264640,
+    "?Get_Height@Surface@@UBEHXZ": 4264656,
+    "?Is_Direct_Draw@Surface@@UBE_NXZ": 4264768,
+    "?Lock@XSurface@@UBEPAXVPoint2D@@@Z": 4264672,
+    "?Unlock@XSurface@@UBE_NXZ": 4264688,
+    "?Is_Locked@XSurface@@UBE_NXZ": 4264704,
+    "?Is_Direct_Draw@XSurface@@UBE_NXZ": 4264720,
+    "?Lock@BSurface@@UBEPAXVPoint2D@@@Z": 4264816,
+    "?Bytes_Per_Pixel@BSurface@@UBEHXZ": 4264880,
+    "?Stride@BSurface@@UBEHXZ": 4264896,
+    "??1Buffer@@QAE@XZ": 4424720,
     "?Copy_Surface@LoadProgressManager@@QAEXPAVSurface@@@Z": 5467648,
     "?Unknown_Virtual_0@LoadProgressManager@@UAE_NHH@Z": 5467808,
     "??_EWstring@@QAEPAXI@Z": 4239168,
@@ -178,11 +277,12 @@
           "resolved": 10938212
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5461792,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5461824,
@@ -245,11 +345,12 @@
           "resolved": 10938224
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5461824,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5461872,
@@ -296,11 +397,12 @@
           "resolved": 10938296
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5461872,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5461904,
@@ -347,11 +449,12 @@
           "resolved": 10938280
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5461904,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5461936,
@@ -398,11 +501,12 @@
           "resolved": 10938272
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5461936,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5461968,
@@ -449,11 +553,12 @@
           "resolved": 10938232
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5461968,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462000,
@@ -500,11 +605,12 @@
           "resolved": 10938192
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462000,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462032,
@@ -583,11 +689,12 @@
           "resolved": 10938304
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462032,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462096,
@@ -642,11 +749,12 @@
           "resolved": 10938240
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462096,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462144,
@@ -701,11 +809,12 @@
           "resolved": 10938264
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462144,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462192,
@@ -760,11 +869,12 @@
           "resolved": 10938288
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462192,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462240,
@@ -803,11 +913,12 @@
           "resolved": 10938218
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462240,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462256,
@@ -854,11 +965,12 @@
           "resolved": 10938256
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462256,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462288,
@@ -921,11 +1033,12 @@
           "resolved": 10938308
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462288,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462384,
@@ -988,11 +1101,12 @@
           "resolved": 10938308
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462384,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462432,
@@ -1023,11 +1137,12 @@
           "resolved": 8017052
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462432,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462496,
@@ -1130,11 +1245,12 @@
           "resolved": 8725476
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462496,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462704,
@@ -1205,11 +1321,12 @@
           "resolved": 8725472
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462704,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462880,
@@ -1256,11 +1373,12 @@
           "resolved": 8052072
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462880,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5462928,
@@ -1347,10 +1465,1960 @@
           "resolved": 1821142
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5462928,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
+    },
+    {
+      "entry": 5463024,
+      "method": "00535bf0",
+      "body_bytes": 3978,
+      "body_sha256": "deb65ae925edd26b50d3dad01acab999e1975474204095247c0b002cdf4b4b23",
+      "padding_bytes": 6,
+      "full_extent_bytes": 3984,
+      "full_extent_sha256": "f8b5bf287dfdcdd546ee603b0f9278a513a7484f6cb5c78865ad7fed65d3c7cf",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@0065f28a, end bound row)",
+      "padding_provenance": null,
+      "bound": "image-derived",
+      "symbol": "?Draw@LoadProgressManager@@QAEXXZ",
+      "symbol_prefix": "?Draw@LoadProgressManager@@QAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr"
+      ],
+      "relocations": [
+        {
+          "offset": 6,
+          "kind": 20,
+          "symbol": "__chkstk",
+          "target": 7878736,
+          "addend": 0,
+          "resolved": 2415702
+        },
+        {
+          "offset": 11,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 21,
+          "kind": 6,
+          "symbol": "?LowResWidth@@3HA",
+          "target": 8052072,
+          "addend": 0,
+          "resolved": 8052072
+        },
+        {
+          "offset": 37,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2409470
+        },
+        {
+          "offset": 52,
+          "kind": 6,
+          "symbol": "?VideoModeHeight@@3HA",
+          "target": 8725476,
+          "addend": 0,
+          "resolved": 8725476
+        },
+        {
+          "offset": 58,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 67,
+          "kind": 20,
+          "symbol": "??0Surface@@QAE@HH@Z",
+          "target": 4844944,
+          "addend": 0,
+          "resolved": 4294349145
+        },
+        {
+          "offset": 91,
+          "kind": 6,
+          "symbol": "??_7XSurface@@6B@",
+          "target": 7974796,
+          "addend": 0,
+          "resolved": 7974796
+        },
+        {
+          "offset": 103,
+          "kind": 20,
+          "symbol": "??0Buffer@@QAE@PAXH@Z",
+          "target": 4424384,
+          "addend": 0,
+          "resolved": 4293928549
+        },
+        {
+          "offset": 109,
+          "kind": 6,
+          "symbol": "??_7BSurface@@6B@",
+          "target": 7974648,
+          "addend": 0,
+          "resolved": 7974648
+        },
+        {
+          "offset": 133,
+          "kind": 6,
+          "symbol": "?BlackColor@@3VRGBClass@@B",
+          "target": 11233345,
+          "addend": 1,
+          "resolved": 11233346
+        },
+        {
+          "offset": 139,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 159,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 173,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 181,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 191,
+          "kind": 6,
+          "symbol": "?BlackColor@@3VRGBClass@@B",
+          "target": 11233345,
+          "addend": 0,
+          "resolved": 11233345
+        },
+        {
+          "offset": 201,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 209,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 217,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 233,
+          "kind": 6,
+          "symbol": "?VideoModeHeight@@3HA",
+          "target": 8725476,
+          "addend": 0,
+          "resolved": 8725476
+        },
+        {
+          "offset": 261,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 0,
+          "resolved": 10736280
+        },
+        {
+          "offset": 281,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 294,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 320,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 341,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 348,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1851760
+        },
+        {
+          "offset": 360,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 386,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 393,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1851715
+        },
+        {
+          "offset": 401,
+          "kind": 6,
+          "symbol": "?Progress@@3VProgressScreenClass@@A",
+          "target": 10971624,
+          "addend": 0,
+          "resolved": 10971624
+        },
+        {
+          "offset": 406,
+          "kind": 20,
+          "symbol": "?Get_Side@ProgressScreenClass@@QAEHXZ",
+          "target": 6417984,
+          "addend": 0,
+          "resolved": 954550
+        },
+        {
+          "offset": 412,
+          "kind": 6,
+          "symbol": "?VideoModeHeight@@3HA",
+          "target": 8725476,
+          "addend": 0,
+          "resolved": 8725476
+        },
+        {
+          "offset": 418,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 426,
+          "kind": 20,
+          "symbol": "?Get_Title_Bar_File@@YIPBDHHH@Z",
+          "target": 7283712,
+          "addend": 0,
+          "resolved": 1820258
+        },
+        {
+          "offset": 432,
+          "kind": 6,
+          "symbol": "?VideoModeHeight@@3HA",
+          "target": 8725476,
+          "addend": 0,
+          "resolved": 8725476
+        },
+        {
+          "offset": 438,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 446,
+          "kind": 20,
+          "symbol": "?Get_Splash_Bar_File@@YIPBDHHH@Z",
+          "target": 7283744,
+          "addend": 0,
+          "resolved": 1820270
+        },
+        {
+          "offset": 458,
+          "kind": 20,
+          "symbol": "?Load_Alloc_Data@@YIPAXPBDAA_N@Z",
+          "target": 4805232,
+          "addend": 0,
+          "resolved": 4294309042
+        },
+        {
+          "offset": 471,
+          "kind": 20,
+          "symbol": "?Load_Alloc_Data@@YIPAXPBDAA_N@Z",
+          "target": 4805232,
+          "addend": 0,
+          "resolved": 4294309029
+        },
+        {
+          "offset": 484,
+          "kind": 20,
+          "symbol": "?Load_Alloc_Data@@YIPAXPBDAA_N@Z",
+          "target": 4805232,
+          "addend": 0,
+          "resolved": 4294309016
+        },
+        {
+          "offset": 492,
+          "kind": 20,
+          "symbol": "?Get_Load_Screen_Drawer@@YAPAVConvertClass@@XZ",
+          "target": 7283792,
+          "addend": 0,
+          "resolved": 1820272
+        },
+        {
+          "offset": 499,
+          "kind": 20,
+          "symbol": "?Get_Load_Screen_Side_Drawer@@YAPAVConvertClass@@XZ",
+          "target": 7283824,
+          "addend": 0,
+          "resolved": 1820297
+        },
+        {
+          "offset": 506,
+          "kind": 20,
+          "symbol": "?Get_Splash_Bar_Drawer@@YAPAVConvertClass@@XZ",
+          "target": 7283856,
+          "addend": 0,
+          "resolved": 1820322
+        },
+        {
+          "offset": 580,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294348904
+        },
+        {
+          "offset": 657,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294348827
+        },
+        {
+          "offset": 720,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294348764
+        },
+        {
+          "offset": 764,
+          "kind": 6,
+          "symbol": "?Progress@@3VProgressScreenClass@@A",
+          "target": 10971624,
+          "addend": 0,
+          "resolved": 10971624
+        },
+        {
+          "offset": 773,
+          "kind": 20,
+          "symbol": "?Side_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ",
+          "target": 6418000,
+          "addend": 0,
+          "resolved": 954199
+        },
+        {
+          "offset": 812,
+          "kind": 20,
+          "symbol": "?Fancy_Text_Print@@YA?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@ZZ",
+          "target": 4815680,
+          "addend": 0,
+          "resolved": 4294319136
+        },
+        {
+          "offset": 838,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 907,
+          "kind": 20,
+          "symbol": "_wcscpy",
+          "target": 7878281,
+          "addend": 0,
+          "resolved": 2414346
+        },
+        {
+          "offset": 926,
+          "kind": 20,
+          "symbol": "??BHSVClass@@QBE?AVRGBClass@@XZ",
+          "target": 5238864,
+          "addend": 0,
+          "resolved": 4294742206
+        },
+        {
+          "offset": 945,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 974,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 997,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 1005,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 1013,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 1021,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 1051,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 1066,
+          "kind": 20,
+          "symbol": "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z",
+          "target": 4396208,
+          "addend": 0,
+          "resolved": 4293899410
+        },
+        {
+          "offset": 1135,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 1149,
+          "kind": 20,
+          "symbol": "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z",
+          "target": 4396208,
+          "addend": 0,
+          "resolved": 4293899327
+        },
+        {
+          "offset": 1191,
+          "kind": 20,
+          "symbol": "?Inflate_Rect@@YIXAAV?$TRect@H@@H@Z",
+          "target": 7281408,
+          "addend": 0,
+          "resolved": 1817189
+        },
+        {
+          "offset": 1211,
+          "kind": 20,
+          "symbol": "?Blend_Rect@@YIXPAV?$TRect@H@@PAVSurface@@HH@Z",
+          "target": 6286176,
+          "addend": 0,
+          "resolved": 821937
+        },
+        {
+          "offset": 1220,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 1241,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 1252,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 1276,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 1289,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 1301,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 1310,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 1323,
+          "kind": 20,
+          "symbol": "??0RGBClass@@QAE@EEE@Z",
+          "target": 4402544,
+          "addend": 0,
+          "resolved": 4293905489
+        },
+        {
+          "offset": 1412,
+          "kind": 20,
+          "symbol": "?Draw_Text_In_Rect_Ex@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KHHHHH@Z",
+          "target": 6283296,
+          "addend": 0,
+          "resolved": 818856
+        },
+        {
+          "offset": 1429,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10216,
+          "resolved": 10746496
+        },
+        {
+          "offset": 1436,
+          "kind": 20,
+          "symbol": "?Get_Country@NodeNameType@@QAEHXZ",
+          "target": 6742672,
+          "addend": 0,
+          "resolved": 1278208
+        },
+        {
+          "offset": 1442,
+          "kind": 6,
+          "symbol": "?LowResWidth@@3HA",
+          "target": 8052072,
+          "addend": 0,
+          "resolved": 8052072
+        },
+        {
+          "offset": 1449,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 1461,
+          "kind": 6,
+          "symbol": "?Suffix640@@3PBDB",
+          "target": 8254360,
+          "addend": 0,
+          "resolved": 8254360
+        },
+        {
+          "offset": 1469,
+          "kind": 6,
+          "symbol": "?Suffix800@@3PBDB",
+          "target": 8254364,
+          "addend": 0,
+          "resolved": 8254364
+        },
+        {
+          "offset": 1474,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 0,
+          "resolved": 10736280
+        },
+        {
+          "offset": 1490,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10216,
+          "resolved": 10746496
+        },
+        {
+          "offset": 1505,
+          "kind": 6,
+          "symbol": "?ObserverShapeName@@3PBDB",
+          "target": 8254356,
+          "addend": 0,
+          "resolved": 8254356
+        },
+        {
+          "offset": 1519,
+          "kind": 6,
+          "symbol": "?USShapeName@@3PBDB",
+          "target": 8254352,
+          "addend": 0,
+          "resolved": 8254352
+        },
+        {
+          "offset": 1542,
+          "kind": 6,
+          "symbol": "?KoreaShapeName@@3PBDB",
+          "target": 8254340,
+          "addend": 0,
+          "resolved": 8254340
+        },
+        {
+          "offset": 1563,
+          "kind": 6,
+          "symbol": "?FranceShapeName@@3PBDB",
+          "target": 8254328,
+          "addend": 0,
+          "resolved": 8254328
+        },
+        {
+          "offset": 1575,
+          "kind": 6,
+          "symbol": "?GermanyShapeName@@3PBDB",
+          "target": 8254332,
+          "addend": 0,
+          "resolved": 8254332
+        },
+        {
+          "offset": 1595,
+          "kind": 6,
+          "symbol": "?UKShapeName@@3PBDB",
+          "target": 8254320,
+          "addend": 0,
+          "resolved": 8254320
+        },
+        {
+          "offset": 1616,
+          "kind": 6,
+          "symbol": "?LibyaShapeName@@3PBDB",
+          "target": 8254344,
+          "addend": 0,
+          "resolved": 8254344
+        },
+        {
+          "offset": 1628,
+          "kind": 6,
+          "symbol": "?IraqShapeName@@3PBDB",
+          "target": 8254336,
+          "addend": 0,
+          "resolved": 8254336
+        },
+        {
+          "offset": 1648,
+          "kind": 6,
+          "symbol": "?CubaShapeName@@3PBDB",
+          "target": 8254324,
+          "addend": 0,
+          "resolved": 8254324
+        },
+        {
+          "offset": 1669,
+          "kind": 6,
+          "symbol": "?RussiaShapeName@@3PBDB",
+          "target": 8254348,
+          "addend": 0,
+          "resolved": 8254348
+        },
+        {
+          "offset": 1680,
+          "kind": 20,
+          "symbol": "_sprintf",
+          "target": 7872756,
+          "addend": 0,
+          "resolved": 2408048
+        },
+        {
+          "offset": 1695,
+          "kind": 20,
+          "symbol": "?Load_Alloc_Data@@YIPAXPBDAA_N@Z",
+          "target": 4805232,
+          "addend": 0,
+          "resolved": 4294307805
+        },
+        {
+          "offset": 1703,
+          "kind": 20,
+          "symbol": "?Get_MP_Load_Drawer@@YAPAVConvertClass@@XZ",
+          "target": 7284144,
+          "addend": 0,
+          "resolved": 1819413
+        },
+        {
+          "offset": 1717,
+          "kind": 20,
+          "symbol": "?Copy_Point@@YI?AVPoint2D@@PBV?$TRect@H@@@Z",
+          "target": 7281376,
+          "addend": 0,
+          "resolved": 1816631
+        },
+        {
+          "offset": 1780,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294347704
+        },
+        {
+          "offset": 1785,
+          "kind": 6,
+          "symbol": "?Progress@@3VProgressScreenClass@@A",
+          "target": 10971624,
+          "addend": 0,
+          "resolved": 10971624
+        },
+        {
+          "offset": 1790,
+          "kind": 20,
+          "symbol": "?Text_Scheme@ProgressScreenClass@@QAEPAVColorScheme@@XZ",
+          "target": 6418048,
+          "addend": 0,
+          "resolved": 953230
+        },
+        {
+          "offset": 1806,
+          "kind": 20,
+          "symbol": "??BHSVClass@@QBE?AVRGBClass@@XZ",
+          "target": 5238864,
+          "addend": 0,
+          "resolved": 4294741326
+        },
+        {
+          "offset": 1815,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 1849,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 1872,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 1880,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 1888,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 1896,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 1907,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 0,
+          "resolved": 10736280
+        },
+        {
+          "offset": 1923,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10216,
+          "resolved": 10746496
+        },
+        {
+          "offset": 1941,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 1948,
+          "kind": 6,
+          "symbol": "??_C@_0O@GGAG@Name?3Observer?$AA@",
+          "target": 8254988,
+          "addend": 0,
+          "resolved": 8254988
+        },
+        {
+          "offset": 1953,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1850155
+        },
+        {
+          "offset": 1974,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 1981,
+          "kind": 6,
+          "symbol": "??_C@_0P@NIKA@Name?3Americans?$AA@",
+          "target": 8254972,
+          "addend": 0,
+          "resolved": 8254972
+        },
+        {
+          "offset": 1986,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1850122
+        },
+        {
+          "offset": 2008,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2015,
+          "kind": 6,
+          "symbol": "??_C@_0O@JKPL@Name?3Alliance?$AA@",
+          "target": 8254956,
+          "addend": 0,
+          "resolved": 8254956
+        },
+        {
+          "offset": 2020,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1850088
+        },
+        {
+          "offset": 2042,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2049,
+          "kind": 6,
+          "symbol": "??_C@_0M@DBMD@Name?3French?$AA@",
+          "target": 8254944,
+          "addend": 0,
+          "resolved": 8254944
+        },
+        {
+          "offset": 2054,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1850054
+        },
+        {
+          "offset": 2076,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2083,
+          "kind": 6,
+          "symbol": "??_C@_0N@DAKE@Name?3Germans?$AA@",
+          "target": 8254928,
+          "addend": 0,
+          "resolved": 8254928
+        },
+        {
+          "offset": 2088,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1850020
+        },
+        {
+          "offset": 2110,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2117,
+          "kind": 6,
+          "symbol": "??_C@_0N@KOMP@Name?3British?$AA@",
+          "target": 8254912,
+          "addend": 0,
+          "resolved": 8254912
+        },
+        {
+          "offset": 2122,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849986
+        },
+        {
+          "offset": 2141,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2148,
+          "kind": 6,
+          "symbol": "??_C@_0O@PCJI@Name?3Africans?$AA@",
+          "target": 8254896,
+          "addend": 0,
+          "resolved": 8254896
+        },
+        {
+          "offset": 2153,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849955
+        },
+        {
+          "offset": 2172,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2179,
+          "kind": 6,
+          "symbol": "??_C@_0L@DFJF@Name?3Arabs?$AA@",
+          "target": 8254884,
+          "addend": 0,
+          "resolved": 8254884
+        },
+        {
+          "offset": 2184,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849924
+        },
+        {
+          "offset": 2203,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2210,
+          "kind": 6,
+          "symbol": "??_C@_0BD@KOEF@Name?3Confederation?$AA@",
+          "target": 8254864,
+          "addend": 0,
+          "resolved": 8254864
+        },
+        {
+          "offset": 2215,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849893
+        },
+        {
+          "offset": 2234,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2241,
+          "kind": 6,
+          "symbol": "??_C@_0O@IEEH@Name?3Russians?$AA@",
+          "target": 8254848,
+          "addend": 0,
+          "resolved": 8254848
+        },
+        {
+          "offset": 2246,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849862
+        },
+        {
+          "offset": 2257,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 2263,
+          "kind": 6,
+          "symbol": "?LowResWidth@@3HA",
+          "target": 8052072,
+          "addend": 0,
+          "resolved": 8052072
+        },
+        {
+          "offset": 2295,
+          "kind": 6,
+          "symbol": "?MedResWidth@@3HA",
+          "target": 8052076,
+          "addend": 0,
+          "resolved": 8052076
+        },
+        {
+          "offset": 2310,
+          "kind": 6,
+          "symbol": "?MedResHeight@@3HA",
+          "target": 8052088,
+          "addend": 0,
+          "resolved": 8052088
+        },
+        {
+          "offset": 2319,
+          "kind": 6,
+          "symbol": "?VideoModeHeight@@3HA",
+          "target": 8725476,
+          "addend": 0,
+          "resolved": 8725476
+        },
+        {
+          "offset": 2367,
+          "kind": 20,
+          "symbol": "?Copy_Point@@YI?AVPoint2D@@PBV?$TRect@H@@@Z",
+          "target": 7281376,
+          "addend": 0,
+          "resolved": 1815981
+        },
+        {
+          "offset": 2427,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 2437,
+          "kind": 20,
+          "symbol": "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z",
+          "target": 4396208,
+          "addend": 0,
+          "resolved": 4293898039
+        },
+        {
+          "offset": 2491,
+          "kind": 20,
+          "symbol": "?Inflate_Rect@@YIXAAV?$TRect@H@@H@Z",
+          "target": 7281408,
+          "addend": 0,
+          "resolved": 1815889
+        },
+        {
+          "offset": 2511,
+          "kind": 20,
+          "symbol": "?Blend_Rect@@YIXPAV?$TRect@H@@PAVSurface@@HH@Z",
+          "target": 6286176,
+          "addend": 0,
+          "resolved": 820637
+        },
+        {
+          "offset": 2516,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 2559,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 2574,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 2588,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 2597,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 2609,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 2618,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 2631,
+          "kind": 20,
+          "symbol": "??0RGBClass@@QAE@EEE@Z",
+          "target": 4402544,
+          "addend": 0,
+          "resolved": 4293904181
+        },
+        {
+          "offset": 2715,
+          "kind": 20,
+          "symbol": "?Draw_Text_In_Rect_Ex@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KHHHHH@Z",
+          "target": 6283296,
+          "addend": 0,
+          "resolved": 817553
+        },
+        {
+          "offset": 2720,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 0,
+          "resolved": 10736280
+        },
+        {
+          "offset": 2736,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 10216,
+          "resolved": 10746496
+        },
+        {
+          "offset": 2766,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2773,
+          "kind": 6,
+          "symbol": "??_C@_09HFNC@Name?3Para?$AA@",
+          "target": 8254836,
+          "addend": 0,
+          "resolved": 8254836
+        },
+        {
+          "offset": 2778,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849330
+        },
+        {
+          "offset": 2798,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2805,
+          "kind": 6,
+          "symbol": "??_C@_0M@LJPK@Name?3BEAGLE?$AA@",
+          "target": 8254824,
+          "addend": 0,
+          "resolved": 8254824
+        },
+        {
+          "offset": 2810,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849298
+        },
+        {
+          "offset": 2830,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2837,
+          "kind": 6,
+          "symbol": "??_C@_0M@BNEJ@Name?3GTGCAN?$AA@",
+          "target": 8254812,
+          "addend": 0,
+          "resolved": 8254812
+        },
+        {
+          "offset": 2842,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849266
+        },
+        {
+          "offset": 2862,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2869,
+          "kind": 6,
+          "symbol": "??_C@_09MCLF@Name?3TNKD?$AA@",
+          "target": 8254800,
+          "addend": 0,
+          "resolved": 8254800
+        },
+        {
+          "offset": 2874,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849234
+        },
+        {
+          "offset": 2894,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2901,
+          "kind": 6,
+          "symbol": "??_C@_0L@HDBN@Name?3SNIPE?$AA@",
+          "target": 8254788,
+          "addend": 0,
+          "resolved": 8254788
+        },
+        {
+          "offset": 2906,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849202
+        },
+        {
+          "offset": 2923,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2930,
+          "kind": 6,
+          "symbol": "??_C@_0M@KGBB@Name?3DTRUCK?$AA@",
+          "target": 8254776,
+          "addend": 0,
+          "resolved": 8254776
+        },
+        {
+          "offset": 2935,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849173
+        },
+        {
+          "offset": 2952,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2959,
+          "kind": 6,
+          "symbol": "??_C@_09IFOG@Name?3DESO?$AA@",
+          "target": 8254764,
+          "addend": 0,
+          "resolved": 8254764
+        },
+        {
+          "offset": 2964,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849144
+        },
+        {
+          "offset": 2981,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 2988,
+          "kind": 6,
+          "symbol": "??_C@_0M@FIKD@Name?3TERROR?$AA@",
+          "target": 8254752,
+          "addend": 0,
+          "resolved": 8254752
+        },
+        {
+          "offset": 2993,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849115
+        },
+        {
+          "offset": 3010,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3017,
+          "kind": 6,
+          "symbol": "??_C@_09JKBK@Name?3TTNK?$AA@",
+          "target": 8254740,
+          "addend": 0,
+          "resolved": 8254740
+        },
+        {
+          "offset": 3022,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1849086
+        },
+        {
+          "offset": 3040,
+          "kind": 20,
+          "symbol": "_wcscpy",
+          "target": 7878281,
+          "addend": 0,
+          "resolved": 2412213
+        },
+        {
+          "offset": 3108,
+          "kind": 6,
+          "symbol": "?VideoModeWidth@@3HA",
+          "target": 8725472,
+          "addend": 0,
+          "resolved": 8725472
+        },
+        {
+          "offset": 3114,
+          "kind": 6,
+          "symbol": "?LowResWidth@@3HA",
+          "target": 8052072,
+          "addend": 0,
+          "resolved": 8052072
+        },
+        {
+          "offset": 3146,
+          "kind": 6,
+          "symbol": "?MedResWidth@@3HA",
+          "target": 8052076,
+          "addend": 0,
+          "resolved": 8052076
+        },
+        {
+          "offset": 3174,
+          "kind": 6,
+          "symbol": "?MedResHeight@@3HA",
+          "target": 8052088,
+          "addend": 0,
+          "resolved": 8052088
+        },
+        {
+          "offset": 3183,
+          "kind": 6,
+          "symbol": "?VideoModeHeight@@3HA",
+          "target": 8725476,
+          "addend": 0,
+          "resolved": 8725476
+        },
+        {
+          "offset": 3202,
+          "kind": 6,
+          "symbol": "?BlackColor@@3VRGBClass@@B",
+          "target": 11233345,
+          "addend": 1,
+          "resolved": 11233346
+        },
+        {
+          "offset": 3218,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 3232,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 3275,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 3283,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 3293,
+          "kind": 6,
+          "symbol": "?BlackColor@@3VRGBClass@@B",
+          "target": 11233345,
+          "addend": 0,
+          "resolved": 11233345
+        },
+        {
+          "offset": 3303,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 3311,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 3331,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 3340,
+          "kind": 20,
+          "symbol": "?Deconstruct_Hicolor_Pixel@DSurface@@SI?AVRGBClass@@G@Z",
+          "target": 5467856,
+          "addend": 0,
+          "resolved": 1488
+        },
+        {
+          "offset": 3431,
+          "kind": 20,
+          "symbol": "?Draw_Text_In_Rect_Ex@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KHHHHH@Z",
+          "target": 6283296,
+          "addend": 0,
+          "resolved": 816837
+        },
+        {
+          "offset": 3449,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3456,
+          "kind": 6,
+          "symbol": "??_C@_0O@DDAL@LoadBrief?3USA?$AA@",
+          "target": 8254724,
+          "addend": 0,
+          "resolved": 8254724
+        },
+        {
+          "offset": 3461,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848647
+        },
+        {
+          "offset": 3483,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3490,
+          "kind": 6,
+          "symbol": "??_C@_0BA@HPDI@LoadBrief?3Korea?$AA@",
+          "target": 8254708,
+          "addend": 0,
+          "resolved": 8254708
+        },
+        {
+          "offset": 3495,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848613
+        },
+        {
+          "offset": 3517,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3524,
+          "kind": 6,
+          "symbol": "??_C@_0BB@PDEN@LoadBrief?3French?$AA@",
+          "target": 8254688,
+          "addend": 0,
+          "resolved": 8254688
+        },
+        {
+          "offset": 3529,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848579
+        },
+        {
+          "offset": 3551,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3558,
+          "kind": 6,
+          "symbol": "??_C@_0BC@GFGG@LoadBrief?3Germans?$AA@",
+          "target": 8254668,
+          "addend": 0,
+          "resolved": 8254668
+        },
+        {
+          "offset": 3563,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848545
+        },
+        {
+          "offset": 3585,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3592,
+          "kind": 6,
+          "symbol": "??_C@_0BC@PLAN@LoadBrief?3British?$AA@",
+          "target": 8254648,
+          "addend": 0,
+          "resolved": 8254648
+        },
+        {
+          "offset": 3597,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848511
+        },
+        {
+          "offset": 3616,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3623,
+          "kind": 6,
+          "symbol": "??_C@_0BA@FLJL@LoadBrief?3Lybia?$AA@",
+          "target": 8254632,
+          "addend": 0,
+          "resolved": 8254632
+        },
+        {
+          "offset": 3628,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848480
+        },
+        {
+          "offset": 3647,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3654,
+          "kind": 6,
+          "symbol": "??_C@_0P@DMJM@LoadBrief?3Iraq?$AA@",
+          "target": 8254616,
+          "addend": 0,
+          "resolved": 8254616
+        },
+        {
+          "offset": 3659,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848449
+        },
+        {
+          "offset": 3678,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3685,
+          "kind": 6,
+          "symbol": "??_C@_0P@HAEG@LoadBrief?3Cuba?$AA@",
+          "target": 8254600,
+          "addend": 0,
+          "resolved": 8254600
+        },
+        {
+          "offset": 3690,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848418
+        },
+        {
+          "offset": 3709,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3716,
+          "kind": 6,
+          "symbol": "??_C@_0BB@NIEF@LoadBrief?3Russia?$AA@",
+          "target": 8254580,
+          "addend": 0,
+          "resolved": 8254580
+        },
+        {
+          "offset": 3721,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848387
+        },
+        {
+          "offset": 3736,
+          "kind": 20,
+          "symbol": "?Get_Briefing_Area@@YI?AV?$TRect@H@@XZ",
+          "target": 5467008,
+          "addend": 0,
+          "resolved": 244
+        },
+        {
+          "offset": 3776,
+          "kind": 20,
+          "symbol": "?Copy_Point@@YI?AVPoint2D@@PBV?$TRect@H@@@Z",
+          "target": 7281376,
+          "addend": 0,
+          "resolved": 1814572
+        },
+        {
+          "offset": 3815,
+          "kind": 20,
+          "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z",
+          "target": 5467248,
+          "addend": 0,
+          "resolved": 405
+        },
+        {
+          "offset": 3833,
+          "kind": 20,
+          "symbol": "?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z",
+          "target": 5467440,
+          "addend": 0,
+          "resolved": 579
+        },
+        {
+          "offset": 3843,
+          "kind": 6,
+          "symbol": "??_C@_0BE@JOJM@D?3?2Ra2?2LdPrgMgr?4cpp?$AA@",
+          "target": 8255004,
+          "addend": 0,
+          "resolved": 8255004
+        },
+        {
+          "offset": 3850,
+          "kind": 6,
+          "symbol": "??_C@_0O@DELH@GUI?3LoadingEx?$AA@",
+          "target": 8241120,
+          "addend": 0,
+          "resolved": 8241120
+        },
+        {
+          "offset": 3855,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 1848253
+        },
+        {
+          "offset": 3866,
+          "kind": 20,
+          "symbol": "?Get_Loading_Text_Area@@YI?AV?$TRect@H@@XZ",
+          "target": 5467136,
+          "addend": 0,
+          "resolved": 242
+        },
+        {
+          "offset": 3906,
+          "kind": 20,
+          "symbol": "?Copy_Point@@YI?AVPoint2D@@PBV?$TRect@H@@@Z",
+          "target": 7281376,
+          "addend": 0,
+          "resolved": 1814442
+        },
+        {
+          "offset": 3945,
+          "kind": 20,
+          "symbol": "?Shade_Text_Area@@YIXPBGPAVSurface@@VPoint2D@@HH_N@Z",
+          "target": 5467248,
+          "addend": 0,
+          "resolved": 275
+        },
+        {
+          "offset": 3963,
+          "kind": 20,
+          "symbol": "?Draw_Area_Text@@YIXPBGPAVSurface@@ABV?$TRect@H@@GH@Z",
+          "target": 5467440,
+          "addend": 0,
+          "resolved": 449
+        }
+      ],
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
+      "source": "src/ldprgmgr.cpp",
+      "population": "rebuild-ldprgmgr",
+      "source_order": 5463024,
       "source_quality_family": "rebuild"
     },
     {
@@ -1414,11 +3482,12 @@
           "resolved": 8725476
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467008,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5467136,
@@ -1481,11 +3550,12 @@
           "resolved": 8725476
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467136,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5467248,
@@ -1540,11 +3610,12 @@
           "resolved": 818759
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467248,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5467440,
@@ -1631,11 +3702,12 @@
           "resolved": 815663
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467440,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5467648,
@@ -1657,11 +3729,12 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467648,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5467680,
@@ -1724,11 +3797,12 @@
           "resolved": 1816660
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467680,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     },
     {
       "entry": 5467808,
@@ -1759,11 +3833,88 @@
           "resolved": 8624468
         }
       ],
-      "source_sha256": "94b62ec7f846f724314fcd319a1bc45e802e0ef56d6dc78372f995b2496179ef",
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
       "source": "src/ldprgmgr.cpp",
       "population": "rebuild-ldprgmgr",
       "source_order": 5467808,
-      "source_quality_family": "rebuild"
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
+    },
+    {
+      "entry": 5467856,
+      "method": "00536ed0",
+      "body_bytes": 88,
+      "body_sha256": "2eeb30940d0d1447ad36943f04bd12584ccc5cacbb2383aeb3fbda4bb325932c",
+      "padding_bytes": 8,
+      "full_extent_bytes": 96,
+      "full_extent_sha256": "b5e5872a18c3bbfb139c0f1a00a2abb52b06893d3bdcd2cf14063481114493ca",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Deconstruct_Hicolor_Pixel@DSurface@@SI?AVRGBClass@@G@Z",
+      "symbol_prefix": "?Deconstruct_Hicolor_Pixel@DSurface@@SI?AVRGBClass@@G@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr"
+      ],
+      "relocations": [
+        {
+          "offset": 7,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 18,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 27,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 42,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 51,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 60,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        }
+      ],
+      "source_sha256": "0486df9431c5e494068dfd23f9b96a198e60c3efa57d0d2d91ad1859b2cf0a6a",
+      "source": "src/ldprgmgr.cpp",
+      "population": "rebuild-ldprgmgr",
+      "source_order": 5467856,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4267"
     }
   ]
 }
