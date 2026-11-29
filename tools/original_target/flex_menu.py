@@ -16,6 +16,13 @@ Flex, first that applies (the others that also apply go to `also`):
   e  none known: stays a flagged draft (or has no draft yet: `draft` = no)
 Writes manifests/flex_menu.csv; the totals per flex are rows whose unit is "(total)".
 
+Held and open rows (lane O148, 2026-11-29): each row carries its tail_state.csv state and next angle (`state`,
+`next_angle`), and a row held for a rule change carries the hand-kept manifests/flex_held.csv entry: the smallest
+rule change that lands it (`held_change`, `held_kind`), what it breaks (`held_breaks`, `held_breaks_bytes`), whether
+a package exists under the change (`held_package`), `held_gain`, `held_net`, whether the form was tested exact
+(`held_tested`, lane and date), and the PR that proposes it (`pr_file`, the description; `pr_url`, left for the
+owner to fill).
+
 The gap between the function-level and the whole-unit counts (rebuild_census.function_level; owner,
 2026-11-21) is itemised in the same file: each function counted at function level but not built (columns
 gap_reason / allowance) and rows whose unit is "(gap)" with the totals per reason. A guard-open exact row is
@@ -318,7 +325,26 @@ def main():
 
     rows.sort(key=lambda r: (r['flex'], r['unit'], r['entry'], r['function']))
     cols = ['unit', 'entry', 'function', 'bytes', 'bucket', 'best', 'flex', 'flex_note', 'also', 'draft',
-            'gap_reason', 'allowance', 'brings', 'main_form', 'main_form_cost', 'tested_exact', 'net_bytes']
+            'gap_reason', 'allowance', 'brings', 'main_form', 'main_form_cost', 'tested_exact', 'net_bytes',
+            'state', 'next_angle', 'held_change', 'held_kind', 'held_breaks', 'held_breaks_bytes', 'held_package',
+            'held_gain', 'held_net', 'held_tested', 'pr_file', 'pr_url']
+    # tail_state.csv (state, next angle) and flex_held.csv (the rule change a held row needs; lane O148)
+    def table(name):
+        path = MAN / name
+        return {r['entry'].strip().lower(): r for r in csv.DictReader(open(path, encoding='utf-8'))} if path.exists() else {}
+    tail_state, held = table('tail_state.csv'), table('flex_held.csv')
+    for r in rows:
+        st = tail_state.get(r['entry'].lower())
+        if st:
+            r.update(state=st['state'] + (' (%s)' % st['held_on'] if st.get('held_on') else ''), next_angle=st['next_angle'])
+        h = held.get(r['entry'].lower())
+        if h:
+            r.update(held_change=h['change'], held_kind=h['kind'], held_breaks=h['breaks'],
+                     held_breaks_bytes=h['breaks_bytes'], held_package=h['package'], held_gain=h['gain_bytes'],
+                     held_net=h['net_bytes'], held_tested=h['tested_exact'], pr_file=h['pr_file'], pr_url=h['pr_url'])
+    for e, h in held.items():
+        if e not in {r['entry'].lower() for r in rows}:
+            print('flex_held.csv: %s %s has no menu row (landed? drop it)' % (e, h['function']))
     # Main's accepted forms the rebuild's rules refuse (lane O50, 2026-11-22): manifests/main_forms.csv groups
     # the parked functions main has exact by what main's text relies on (A coined unit-local helpers, B shared
     # header forms, C count-window locals and statement forms, D main's own translation unit, E none known).
