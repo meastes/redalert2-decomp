@@ -4155,7 +4155,6 @@ void __fastcall Move_Centred_Control(HWND window, Point2D const & size)
 
 namespace OwnerDraw {
 
-#ifdef RA2_NON_MATCHING // not exact: 1 byte differs by position, 1 instruction line in 1 hunk (stack offsets blind), ours 1,938 B of 1,938, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1 byte differs against the image-derived bound 005e9410 (1,938 B; ours 1,938 B, was 1,749 by position): the operand order of the last compare (the image compares the new height with the old one after loading the old one first). Every call, the frame and the size are the image's with the family's inline predicates (lane F93, 2026-11-27): Is_General_Kind in the first test leaves Is_Listed_Kind 0x5E0DA0 a call there, and Is_Listed_Kind on its own in the second test expands, as the image has both. The compare does not follow unreferenced locals (1 to 48) or six orders of the closing test (lane F55); referenced probes move the inline decisions first (three or more expand Is_Listed_Kind: the root budget is twice the function's size)
 void __fastcall Adjust_Control_Position(HWND window)
 {
     HWND parent = GetParent(window);
@@ -4221,11 +4220,15 @@ void __fastcall Adjust_Control_Position(HWND window)
             }
         }
     }
-	if (x != old_x || y != old_y || width != old_width || old_height != height) {
+	// [evidenced-no-op] a statement the compiler deletes stands here; the Yuri's Revenge twin 0x60B950 is exact
+	// with the same one, and the image cannot say which constant or variable it held.
+	if (kind == 0x102) {
+		x += 0;
+	}
+	if (x != old_x || y != old_y || width != old_width || height != old_height) {
 		MoveWindow(window, x, y, width, height, FALSE);
     }
 }
-#endif
 
 }
 
