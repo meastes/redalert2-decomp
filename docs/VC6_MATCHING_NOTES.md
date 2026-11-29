@@ -8024,6 +8024,41 @@ mischa85's body is inferred only, Robin's 1.001 text is NEAR_EQUAL at 3,422 and 
 
 Measured in a front-end lab with VC6 SP3 C2, /O2: a function not declared inline expands at a call site when its IL size is 174 units or less, and not at 176. This held for every construct tried (loops; out-of-line, object and virtual calls; inline and plain callees; if/else; locals; field tests), for callees defined after their caller, members, a root with 120 calls, a callee called twice, and the options /G6, /Ox, /Zi, /Oi-, /Op and /GX. An inline callee's own body does not count toward its caller's size (a 180-unit inline callee costs 4). Braces on a one-statement block cost 2 units each. So when a function the image expands is over 174, look for a smaller real spelling first; its callees' sizes do not help.
 
+## A refused nested site at a function's first lookup can be one more inline call in a helper around the lookup; a switch lays its default out first; a site after a knife-edge helper starves it (found in the rebuild (lane O135))
+
+Found in the rebuild (lane O135, Opus): wonline CChatEventSink::OnFind 0x762F70 (2,867 B) is exact, and all 436 wonline rows
+with it, when the first lookup `g_BuddyStatus.getValue(g_BuddyFindName, status)` sits in an inline helper whose body makes one
+more inline call after getValue and is over the 40-unit free size. Held, not landed: the second call is a test whose result OnFind,
+the helper's only caller, discards (tail_state, patch private/dossiers/o135/onfind_o135_held.patch). About 120 compiles; tools in
+private/dossiers/o135/tools (h.py and run.sh: an edit script over the unit with the guard open, score and call difference).
+
+- The window, measured. The root budget at the top is between 430 and 460 constant stores of spend (about 2,600 to 2,770 units),
+  so S is about 1,350. A bare wrapper (RobinDigitalPro's 1.001 Lookup_Buddy_Status, static, `__forceinline`, a member, the
+  dictionary as a parameter) changes nothing (`__forceinline` also expands shrinkVector); padding the wrapper with 1 to 20 stores changes nothing; one empty inline call after
+  getValue in it refuses keyHash 0x767CD0 and the 48 units it gives back expand shrinkVector 0x767B20; that call plus one store (the
+  wrapper now charged) is the image's call list. Ten real bodies reach it (`if (!getValue(..)) return(false); return(Is_X(status));`,
+  `found && Is_X(status)`, `getValue(..); if (Is_X(status)) return(true); return(false);` and seven more); `return(Is_X(..))` and
+  `return(getValue(..) && Is_X(..))` are too small. Robin's notes on 1.001's OnFind 0x350070 say the same: their draft, with the wrapper, is one inline site short.
+- The getValue level is part of the window: the twin's own lookup (getPointer, then `if (previous) status = *previous;`) moved
+  into the helper, with the test written plain or through an inline predicate (a second site whose result is used), leaves
+  keyHash expanded. The second call has to follow getValue, where OnFind has nothing left to use it for.
+- Where the helper is defined matters for the unit's count rows: defined ahead of the sink class, Pick_Lobby 0x744090 (a
+  declaration-count row) is 4 B off; with only a prototype ahead of the class and the definitions with the buddy functions (ahead of
+  Can_Join_Selected_Buddy) every row is exact. VC6 inlines a helper whose body comes after the caller, as long as it is declared first.
+- A real second caller was looked for: Selected_Buddy_Unavailable 0x756140 computes the same test, but any inline call after its
+  lookup (the helper, or the test as a function) moves its `push esi` past the early return (4 B), in about thirty forms; so its
+  original had none.
+- The buddy part has no slack after the queue: one empty inline call anywhere in the own-find part (after Service_Buddy_Find_Queue in
+  source order) halves the queue's share and its removeHead chain goes out of line (0x7667C0, 0x7667E0). So no own-find helper called
+  at the end can work, plain or `__forceinline` (the call is a pending site, and the own-find text, about 640 units, leaves the root:
+  measured starved), and neither can a buddy helper called first (the root budget halves).
+- Text order against layout. The LoadString lines put the own-find text (7003-7018) ahead of the buddy text (7086-7106), and the
+  71 lines from TXT_FINDFAILED to OnNetStatus's TXT_WOL_CONNLOST are 1.001's count exactly (6040 to 6111). `if (len == 0) {own}`
+  with or without else lays the own-find out first (441 lines); `switch (g_BuddyFindName.length()) { case 0: {own} default: {buddy} }`
+  lays the default out first, the image's order, with the own-find text first, but the frame grows 4 B (0x1D0): the image shares the
+  own-find's WideWstring slot with status, which needs the own-find's IL after status's last use. The line evidence is strong for
+  the file's order and the compiler leaves it unexplained; the exact form keeps the if / else.
+
 ## A blit state that only one function uses is a file static: internal linkage lets VC6 keep its fields in registers across calls; #pragma pack(1) on a struct of aligned fields reverses the order of its cached fields (found in the rebuild (lane O133, high))
 
 Found in the rebuild (lane O133, high): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is not exact; its parked draft moved
