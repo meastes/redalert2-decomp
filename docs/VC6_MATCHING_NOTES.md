@@ -8161,3 +8161,40 @@ from the image, so not a better draft.
   because of the plots or part 2. The original's loop 1 therefore gives decision about two more weighted references than any spelling
   here, and top less weight than this text gives it, with no instruction of its own.
 - Calibration used: no.
+
+## Draw_Ellipse: with part 1's row offsets written into the pointers the ebp contest is decision against pitch, and one pitch reference decides it (found in the rebuild (lane O144, max))
+
+Found in the rebuild (lane O144, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) stays at
+1,254 bytes by position, 396 instruction lines, 70 hunks; no draft change and no label change. About 270 compiles in the box (16:28 to
+17:13Z); scripts in `private/dossiers/fable/o144_tools` (v.py and b.py as O142's on this worktree, a1..a17 the variant sets, hy.py and
+rb.py the Robin-form bodies). Read by the same two indicators (cliprect.X in ebp at the entry, `sar ebp, 2`).
+
+- Flat (the draft's bytes): twelve spellings of the flat step (the update inside the test, `decision = decision + ...`, operand orders,
+  `> -1`, `!(< 0)`, `0 <=`, the y-term step as `-=`, `=` or nested in the decision update, `* 2` or a doubled add); the initial decision
+  in two or three statements; the offsets as `top * pitch` or in the other order; a dead early definition of decision (removed before
+  allocation, so the conditional blocks ahead of decision's definition are not reached that way). VC6 flattens all of them.
+- The lever (lab reading). With part 1's two row offsets written into the four pointer expressions (`&buffer[pitch * top - x + point.X]`,
+  no named bottom_offset or top_offset in part 1), top's web drops below the others: top_offset alone inline gives bottom ebp, both
+  inline give pitch ebp for the whole function. The contest is then decision against pitch, and it sits on one pitch reference: every
+  form with part 2's two multiplications of pitch by point.Y (8 imuls) gives pitch ebp, every form where they are one (7 imuls: both
+  offsets `pitch * point.Y`, which CSE joins, or TibSun's left_offset and center_offset) gives decision ebp with `sar ebp, 2` and the
+  image's entry block (cliprect.X in ebp, top and bottom stored, the first plot's row spilled as the image's): best 1,051 by position,
+  338 lines, 52 hunks, but at 1,472 B and frame 0x3C, so not kept (the image multiplies twice, from memory). With the multiplications kept,
+  three decision probes do the same (1,155 by position, 297 lines, 49 hunks at 1,504 B, frame 0x3C; two do not).
+- So the original has both multiplications and still a pitch about one reference weaker than decision (or decision about three probe
+  weights stronger) in a text whose part 1 offsets are probably not named. Part 2 is the place to read next: this text's loop 2 hoists
+  `2 * pitch` into eax and holds the constant 2 in esi, while the image recomputes `2 * pitch` from memory each turn and holds
+  steep_decision in eax, cliprect.X in ebx and cliprect.Y in edi there (cliprect.X is one long web split into pieces: ebp at the entry,
+  ebx in loop 2, memory elsewhere).
+- Robin's 1.001 text under this signature: 1,246 by position at 1,440 B (53 hunks, 480 lines). Its entry block is the image's (cliprect.X
+  in ebp, top and bottom stored) and decision takes ebx, because its part 2 (one centerRow product, pointers from the counters) leaves
+  radx weak; with the image's part-2 shape radx takes ebx and decision loses its register (four forms, 1,300 to 1,392). Robin's part 1
+  with this draft's part 2 (32 combinations of written-out or helper clip tests, a named product or not, `int y` or pt.Y, ypos named or
+  not): 1,340 to 1,388, no register.
+- Bytes, not registers: written-out clip tests mixed with the helper (60 combinations; the first spelling decides every site, 1,259 at
+  1,472 B or 1,401 to 1,431); part 2 without the squares' recomputation (1,245 at 1,472 B, 417 lines); explicit xleft and xright counters
+  with inline offsets (frames 0x38 to 0x40); part 2 without the counters' second assignments (1,251 to 1,429 at 1,472 B or more);
+  cliprect.X probes in the end tests (top keeps ebp).
+- Also flat, on the draft and on the inline-offset text: either loop as `do { .. if (more) { plots } } while (more);` or as
+  `if (more) { plots; continue; } break;` (VC6 threads both to the same loop), and an unused address of pitch (dropped).
+- Calibration used: no.
