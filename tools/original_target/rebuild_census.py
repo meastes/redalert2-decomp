@@ -375,12 +375,19 @@ HEX_ENTRY = re.compile(r'\b(?:0x)?(?=[0-9A-Fa-f]*[0-9])([0-9A-Fa-f]{6,8})\b')
 # (once-used copies, dead tests or discarded calls the image performs, pass-through locals or wrappers,
 # hand-expanded bodies, duplicated calls). The text stays (it matches); the row is flagged:
 #   reference-borne    a refused-if-coined form taken from adopted reference text; the note names the form
+# Count anchors (AGENTS.md exception, user 2026-11-27): existing unit-local declarations moved for a total-count row:
+#   count-anchor       the note gives the window, the weight moved and the header state
+# Evidenced no-ops (AGENTS.md exception, user 2026-11-29): one statement the compiler deletes, where the sister image's
+# twin shows the same residue and is exact with the same statement:
+#   evidenced-no-op    the note cites the twin, lists the forms measured without it and says what the image cannot
+#                      recover (which constant, which variable)
 # SOFT_KINDS rest on a choice and are left out of "exact with no soft judgment"; a header-form dependent is soft when
 # any form it rests on is of a soft kind. An untagged note counts as vii (soft) and is listed as unclassified.
 JUDGMENT_KINDS = ('i', 'ii', 'iii', 'iv-a', 'iv-b', 'v', 'vi', 'joined', 'vii',
-                  'helper', 'spelling', 'compiler-local', 'readability-alias', 'reference-borne', 'count-anchor')
+                  'helper', 'spelling', 'compiler-local', 'readability-alias', 'reference-borne', 'count-anchor',
+                  'evidenced-no-op')
 SOFT_KINDS = frozenset(('iii', 'iv-b', 'vii', 'helper', 'spelling', 'compiler-local', 'readability-alias',
-                        'reference-borne', 'count-anchor'))
+                        'reference-borne', 'count-anchor', 'evidenced-no-op'))
 KIND_PREFIX = re.compile(r'\s*\[(%s)\]\s*' % '|'.join(re.escape(k) for k in sorted(JUDGMENT_KINDS, key=len, reverse=True)))
 
 

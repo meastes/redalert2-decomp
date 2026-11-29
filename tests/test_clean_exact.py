@@ -69,6 +69,12 @@ class JudgmentKindTests(unittest.TestCase):
         kinds, unclassified = C.classify_judgments([{'entry': '00401000', 'judgment': '[joined] x'}], [], {'00401000'})
         self.assertEqual((kinds, unclassified), ({'00401000': ('joined', False)}, []))
 
+    def test_evidenced_no_op_kind_is_read_and_soft(self):
+        self.assertEqual(C.judgment_kind('[evidenced-no-op] YR twin exact with the same statement'), 'evidenced-no-op')
+        kinds, unclassified = C.classify_judgments([{'entry': '00401000', 'judgment': '[evidenced-no-op] x'}], [],
+                                                   {'00401000'})
+        self.assertEqual((kinds, unclassified), ({'00401000': ('evidenced-no-op', True)}, []))
+
     def test_tree_header_judgments_hold_no_held_items(self):
         # A held structure item is not in the tree, so the rows it would flip rest on no judgment: it belongs in
         # variation_candidates.csv, not header_judgments.csv (owner, 2026-11-23: OwnerDraw::WinData, codex1 r2703).
