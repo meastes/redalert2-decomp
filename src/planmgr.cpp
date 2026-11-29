@@ -42,10 +42,10 @@
 #include "_rules.h" // RA2: the includes this file needs
 #include "rules.h" // RA2: the includes this file needs
 #include "queue.h" // RA2: the includes this file needs
+#include "mission.h" // RA2: the includes this file needs; include order from ra2-decomp planmgr.cpp
 #include "_surface.h" // RA2: the includes this file needs
 #include "dbgprint.h" // RA2: the includes this file needs
 #include "planmgr.h" // RA2: the includes this file needs
-#include "mission.h" // RA2: the includes this file needs
 #include "cell.h" // RA2: the includes this file needs
 #include "_map.h" // RA2: Map, the mouse of the tactical view
 #include "_convert.h" // RA2: MouseDrawer

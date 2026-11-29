@@ -32,6 +32,7 @@
 #include "modemhst.h"
 #include "narrow.h" // RA2: ra2-decomp's Narrow_Text at the two preview debug lines of Send_Map_Preview
 #include "mplayer.h" // RA2: Clear_Vector
+#include "stringtable.h" // RA2: the messages are loaded from the string table; include order from ra2-decomp netshare.cpp
 #include "srfcache.h" // RA2: the images of the slots
 #include "msgbox.h"
 #include "netdlg.h"
@@ -58,7 +59,6 @@
 #include <ctime>
 #include <wchar.h> // RA2: the wide string functions the lobby messages use
 #undef LoadString // RA2: windows.h maps it to LoadStringA
-#include "stringtable.h" // RA2: the messages are loaded from the string table
 
 // RA2: callees that are not in a header yet
 LRESULT __fastcall Get_List_Item_Wide_Text(HWND window, WPARAM index, WideWstring & text); // RA2: 0x00600F10, the text of a list box item
