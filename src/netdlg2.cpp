@@ -1591,8 +1591,7 @@ void Send_Chat_Message(HWND dialog, int color, int recipients) // RA2: 0x005BEE2
 }
 
 
-#ifdef RA2_NON_MATCHING // not exact: 61 bytes differ by position, 60 instruction lines in 50 hunks (stack offsets blind), ours 2,507 B of 2,507, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 61 of 2507 bytes differ (image-derived bound 005befe0-005bf9ab): ra2-decomp's twin text (Yuri's Revenge 0x005DE520) with RA2's statements; message and lparam take each other's registers (ebx, edi) and nothing else differs; the pair turns with lparam's use in the set-up case's Options_Dialog_Proc call and with the order of pt.x/pt.y (lane F33, 2026-11-23); RobinDigitalPro's 1.001 text of the function (src/ra2/netdlg2.cpp Host_Dialog_Proc: positive tests that return inside each case, a named command id, `message` in the set-up call) compiles to these same bytes (lane F103)
-LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005BEFE0; the lobby dialog of the host
+LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005BEFE0; the lobby dialog of the host; ra2-decomp's twin text (Yuri's Revenge 0x005DE520) with RA2's statements; in the combo box tool tip case every call result that is passed on to a second call is held in a named local, as the side arm's `side` and the slot case's `node` are ([compiler-local], lane F142: with the colour, the entry and the names passed straight on, message and lparam take each other's registers; three or more of the colour arm's and the entry arm's four values named give the executable's registers, the side arm's name counts for nothing; no reference text has these names)
 {
 	if (message != OD_SUBCLASSED) {
 		Options_Dialog_Proc(window, message, wparam, lparam);
@@ -1823,16 +1822,21 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 				if (Control_Slot(id) == -1) {
 					if (Side_Combo_Player(id) == -1) {
 						if (Color_Combo_Player(id) != -1) {
-							request->Text = Color_Name(Color_Combo_Data(window, id, request->Item));
+							int color = Color_Combo_Data(window, id, request->Item);
+							wchar_t const * name = Color_Name(color);
+							request->Text = name;
 						}
 					} else {
 						int side = Side_Combo_Data(window, id, request->Item);
 						if (side != -1) {
-							request->Text = Side_Name(side);
+							wchar_t const * name = Side_Name(side);
+							request->Text = name;
 						}
 					}
 				} else {
-					request->Text = Entry_Type_Name((NodeNameType *)Combo_Selected_Data(window, id, request->Item));
+					int node = Combo_Selected_Data(window, id, request->Item);
+					wchar_t const * name = Entry_Type_Name((NodeNameType *)node);
+					request->Text = name;
 				}
 			}
 			}
@@ -1843,7 +1847,6 @@ LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wpar
 
 	return(0);
 }
-#endif
 
 
 LRESULT CALLBACK Options_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005BF9B0; the game options of the lobby dialog
