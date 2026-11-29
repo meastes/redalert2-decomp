@@ -12,17 +12,17 @@ A15 is in [history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
 
 <!-- generated:status -->
 
-| Tree (numbers side by side, never added) | this tree (`src/`, `include/`; last gated landing 2026-11-29T09:48Z) | src-final (the earlier tree, frozen 2026-11-24; tag src-final) |
+| Tree (numbers side by side, never added) | this tree (`src/`, `include/`; last gated landing 2026-11-29T13:52Z) | src-final (the earlier tree, frozen 2026-11-24; tag src-final) |
 | --- | ---: | ---: |
-| Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked library members + assembled handwritten asm, the six lines below) | **98.50% whole-unit** (3,713,245 B) (98.52% function-level, 3,713,965 B) | 93.58% (3,527,727 B) |
-| Fuzzy (best draft scores): ByteMatch's fuzzy match, in-scope C/C++ bytes with each function not exact counted at its best measured draft score against its image-derived bound, (body - differing) / body; no exact-match credit (bytematch_report.py; progress.csv fuzzy_best_draft) | fuzzy (best draft scores): **98.955%** | |
-| Data reproduced from source, authored (file-backed non-code bytes, 711,662 B: headers, .rdata, raw .data, .rsrc; equal to the original where a compiled unit's object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | **371,460 B, 52.2%** (gated landing 2026-11-29T09:48Z) | 151,518 B, 21.3% (lane D sizing, 2026-11-13) |
-| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, .data 0x801DC4-0x827E04, 155,712 B; flagged constants: ATAN_STEP_BITS = 0x3CC7FE84 (fastmath_tables, derivation unknown)) | 527,172 B, 74.1% (gated landing 2026-11-29T09:48Z) | n/a |
+| Reproduced .text (both trees: C/C++ body + evidenced inline asm + frozen padding + linked library members + assembled handwritten asm, the six lines below) | **98.50% whole-unit** (3,713,249 B) (98.52% function-level, 3,713,969 B) | 93.58% (3,527,731 B) |
+| Fuzzy (best draft scores): ByteMatch's fuzzy match, in-scope C/C++ bytes with each function not exact counted at its best measured draft score against its image-derived bound, (body - differing) / body; no exact-match credit (bytematch_report.py; progress.csv fuzzy_best_draft) | fuzzy (best draft scores): **98.974%** | |
+| Data reproduced from source, authored (file-backed non-code bytes, 711,662 B: headers, .rdata, raw .data, .rsrc; equal to the original where a compiled unit's object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | **371,460 B, 52.2%** (gated landing 2026-11-29T13:52Z) | 151,518 B, 21.3% (lane D sizing, 2026-11-13) |
+| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, .data 0x801DC4-0x827E04, 155,712 B; flagged constants: ATAN_STEP_BITS = 0x3CC7FE84 (fastmath_tables, derivation unknown)) | 527,172 B, 74.1% (gated landing 2026-11-29T13:52Z) | n/a |
 | C/C++ bodies matched (body bytes: no padding, no evidenced inline asm; the parity line) | **3,458,892 B, 91.75% whole-unit** (3,459,550 B, 91.77% function-level); gap to src-final -184.4 KB (-185.1 KB function-level) | 3,274,492 B, 86.86% |
 | Evidenced inline assembly (cited TibSun `__asm`; not C/C++ credit) | 2,555 B in 8 rows (whole-unit) | 2,514 B |
 | Frozen padding of accepted rows | 143,964 B whole-unit (144,026 B function-level) | 143,042 B |
 | Linked library members (each tree's ledger: the tree's adds the 12 libcmt rows src-final took as C, lane O96 menu R1, and 4 CRT fragments; not linked, no real input reproduces them: 33 import thunks, 198 B (13 BINKW32, 1 COMCTL32, 19 WSOCK32)) | 89,282 B | 89,127 B |
-| Assembled handwritten assembly (the same adopted TibSun .asm procedures in both builds) | 16,999 B | 16,999 B |
+| Assembled handwritten assembly (the same adopted TibSun .asm procedures in both builds) | 17,003 B | 17,003 B |
 | Assembled handwritten assembly, revised (binary-derived lines: ra2-decomp src/ra2asm text revising a cited TibSun archive procedure, allowlisted and flagged; Reproduced .text only, never C/C++; user 2026-11-24) | 1,553 B | 1,553 B |
 | C/C++ bodies, exact with no judgment call (each tree's judgment rows left out) | **3,086,230 B, 81.867% whole-unit** (3,086,888 B, 81.885% function-level) of .text; left out: judgment calls 173 rows / 372,662 B (of which header-form dependents 8 / 23,273 B), count-sensitive 0 rows / 0 B | 3,245,325 B, 86.09% |
 | C/C++ bodies, exact with no soft judgment (only the judgment rows resting on a choice left out: in the rebuild kinds iii author idiom unreferenced at the line, iv-b looked-up local no reference has, vii other, the flagged variation forms and reference-borne forms; main's flags are all choices, so its figure is the line above) | **3,217,160 B, 85.340% whole-unit** (3,217,818 B, 85.358% function-level); left out: soft judgment rows 85 / 241,732 B (kinds iii, iv-b, vii, the variation forms, reference-borne and header-form dependents of such a form), count-sensitive 0 rows / 0 B | 3,245,325 B, 86.09% |
@@ -32,7 +32,7 @@ A15 is in [history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
 | Matched in src-final (main), not yet in the rebuild (main's accepted entries with no rebuild catalog row; body bytes; stays until it reaches zero) | 16 functions / 14,680 B | |
 | Accepted | 17,990 functions in 444 units; function-level 18,000 functions | 17,910 regions |
 | Provenance (docs/REBUILD.md; body plus padding) | adopted 17,044 fn / 3,092,927 B; reshaped from src/ 189 / 214,196 B; fresh 163 / 19,920 B; Windows workers 594 / 278,368 B | |
-| Rebuild structure | duplicates 0, externs 6 landed / 6 all, address-suffixed 0; parked 31 functions / 55,703 B (>=1 KB: 10 / 53,223 B); judgment 165 rows / 349,389 B; count-sensitive 0 rows / 0 B | |
+| Rebuild structure | duplicates 0, externs 6 landed / 6 all, address-suffixed 0; parked 28 functions / 55,234 B (>=1 KB: 10 / 53,223 B); judgment 165 rows / 349,389 B; count-sensitive 0 rows / 0 B | |
 | Rebuild evidenced inline assembly reached through a file-static helper of its unit | 2 rows / 789 B | |
 | Rebuild asm bytes not yet flagged (main flags them; header-template attribution to fix) | 0 rows / 0 B | |
 

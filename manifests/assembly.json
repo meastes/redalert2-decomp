@@ -166,6 +166,20 @@
    "sha256": "e5852c73c8be5a6e91015f7c6fe0987a6ec7f2fc658990a6ed7b59927569227f"
   },
   {
+   "entry": "0077f0f0",
+   "bytes": 4,
+   "source": "asm/cmathstuff.asm",
+   "source_sha256": "2de0f0fe1836239c15e84974dadd9aa5acf814e711e320328372ebe282d4820a",
+   "section": ".text",
+   "section_index": 0,
+   "symbol": "_sub_6B2310",
+   "section_offset": 0,
+   "trimmed_fill": 0,
+   "relocations": [],
+   "sha256": "57dacf9a0adba70c2a200f1ccd27d3e5b5f79fde08812dbed8b8928aac19d960",
+   "placed_by": "section adjacency to _set_control_word"
+  },
+  {
    "entry": "0077f0f4",
    "bytes": 28,
    "source": "asm/cmathstuff.asm",
@@ -2320,12 +2334,6 @@
   }
  ],
  "misses": [
-  {
-   "source": "asm/cmathstuff.asm",
-   "symbol": "_sub_6B2310",
-   "bytes": 4,
-   "reason": "no exact placement"
-  },
   {
    "source": "asm/winasm.asm",
    "symbol": "__Int3",
