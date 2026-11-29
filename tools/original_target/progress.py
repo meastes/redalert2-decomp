@@ -51,7 +51,9 @@ all_b = total_b + workers[1]                   # every catalogued row (as functi
 # through a unit's file-static helper too, review session and user 2026-11-20): its body bytes leave the
 # source share and stay in the reproduced share. Series break at the first row with the asm columns: before
 # it the source share also held the evidenced rows' bytes (conquer Main_Game, lcw LCW_Comp, 1,187 B).
-asm_b = sum(r['body_bytes'] for r in cat['regions'] if r.get('inline_asm') == 'evidenced')
+# Binary-derived inline asm (user, 2026-11-29, lane O141) is left out of the C/C++ columns the same way; its own
+# columns binary_derived_asm_rows/bytes (series break marked below).
+asm_b = sum(r['body_bytes'] for r in cat['regions'] if r.get('inline_asm') in ('evidenced', 'binary-derived'))
 # C/C++ is counted in body bytes, padding on its own line, as main's "Matched C/C++ body bytes" (lane O41,
 # 2026-11-22; series break marked on the first row with c_body_bytes): before it source_share_of_text and the
 # function-level and clean source shares held the accepted rows' frozen padding too (140,377 B at 21:23Z).
@@ -108,6 +110,7 @@ line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m
             content_symbols=m['content_symbols'], content_bytes=m['content_bytes'],
             inline_asm_rows=m['inline_asm_rows'], inline_asm_bytes=m['inline_asm_bytes'],
             helper_asm_rows=m['helper_asm_rows'], helper_asm_bytes=m['helper_asm_bytes'],
+            binary_derived_asm_rows=m['binary_derived_asm_rows'], binary_derived_asm_bytes=m['binary_derived_asm_bytes'],
             asm_unflagged_rows=m['asm_unflagged_rows'], asm_unflagged_bytes=m['asm_unflagged_bytes'],
             count_sensitive_rows=m['count_sensitive_rows'], count_sensitive_bytes=m['count_sensitive_bytes'],
             # Function-level beside the whole-unit count (review session, 2026-11-20; a separate column, no credit
@@ -178,6 +181,15 @@ if not any(r.get('revised_assembly_bytes') for r in rows):
         'lane O73): six ra2-decomp src/ra2asm procedures, %s B, in revised_assembly_bytes and in reproduced_text and '
         'function_level_reproduced_text (both trees); assembly_bytes stays the archive text; the C/C++ columns do not '
         'move' % format(REVISED, ','))) if n)
+# Lane O141 (2026-11-29, user decision): the binary-derived inline-assembly category; marked once.
+if not any(r.get('binary_derived_asm_rows') not in (None, '', '0') for r in rows) and m['binary_derived_asm_rows']:
+    line['note'] = '; '.join(n for n in (line['note'], (
+        'series break: binary-derived inline asm (user 2026-11-29, lane O141): new columns binary_derived_asm_rows/'
+        'bytes (%d rows, %s B: BlitTransLucent50<unsigned short>::BlitForward 0x487080, CellClass::'
+        'Draw_Shroud_Or_Fog_Shape 0x474260), in bytes_exact, functions_exact and reproduced_text, left out of '
+        'c_body_bytes and the source shares like evidenced inline asm; status.py HANDWRITTEN keeps both ranges, so '
+        'the in-scope denominators do not move' % (m['binary_derived_asm_rows'],
+                                                    format(m['binary_derived_asm_bytes'], ',')))) if n)
 # Lane O90 (2026-11-25): the fuzzy (best draft scores) column starts; a new series, no other column moves.
 if not any(r.get('fuzzy_best_draft') for r in rows):
     line['note'] = '; '.join(n for n in (line['note'], (
