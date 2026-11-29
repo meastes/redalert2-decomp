@@ -8322,7 +8322,8 @@ generator over the new base, ruler2.py: a dead-local ruler at any anchor, label.
   fog loops, the depth-end compare and the slot stores the image's (830 to 1100 exact, 400 to 560 exact) and loses the regime upstream (271
   lines: Height out of ebx in the variation loop, x out of ebx at the left clip, a zero register at the record test). A search over toggles on
   that base (32, 128, 120 and 48 combinations) finds the regime back with one more early value through the clips: `clip_bottom` computed with
-  the early declarations (after right_clip; ahead of it the bytes move, 6,485 by position) gives 214 lines, 55 with registers blind, 3,213 by
+  the early declarations (on that base after right_clip, ahead of it 6,485 by position; the final order is in the row-clip point below)
+  gives 214 lines, 55 with registers blind, 3,213 by
   position at the image's size; without it 274, and with right_clip at its evidenced place as well 309. So with the record + 1 local where the
   image has it, the original keeps two values live through the left and row clips that the draft writes as early declarations (right_clip and
   clip_bottom, both [compiler-local] in the guard; the image computes both later). `skip_extra` declared early is threaded away (flat).
