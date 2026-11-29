@@ -61,7 +61,13 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
   twin shows the same residue and is exact with the same statement; (iii) it fits the function's own idiom;
   (iv) one statement, smallest form, no second one; (v) the note says what the image cannot recover (which
   constant, which variable). Counted on the judgment line and the STATUS kinds line; replaced when reference text
-  shows the real statement. Dead code otherwise stays refused. Exception
+  shows the real statement. Dead code otherwise stays refused. Exception (user, 2026-11-29, in the owner
+  session): binary-derived inline `__asm`, the image's instructions only, inside a C++ function where the image
+  shows instructions VC6 does not emit from C (zero hits among matched C rows) and the whole function, prologue
+  and spills included, is exact from C++ with the block; each site names the instruction; flagged
+  `inline_asm: binary-derived`, counted on its own STATUS line beside evidenced inline assembly. First rows:
+  BlitTransLucent50<unsigned short>::BlitForward 0x487080 and CellClass::Draw_Shroud_Or_Fog_Shape 0x474260
+  (lane O140). Exception
   (user, 2026-11-13, "Let's go with option 2 then", confirmed in the owner
   session): exact matching on the unmatched tail stops; the best drafts of
   unmatched functions are tracked in their unit's source under a non-matching
