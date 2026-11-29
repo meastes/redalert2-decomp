@@ -2401,7 +2401,7 @@ void SidebarClass::StripClass::Draw_It(bool complete)
  *   01/19/1995 JLB : Created.                                                                 *
  *   06/26/1995 JLB : Doesn't collapse sidebar when buildables removed.                        *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 1660 bytes differ by position, 301 instruction lines in 96 hunks (stack offsets blind), ours 1,472 B of 1,732, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1660 bytes differ by position against the image-derived bound 006802d0 (1732 B; ours 1472 B, the frame the image's): ra2-decomp's twin statements (the named type, id and last entry; BuildType's constructor clears IsAlt, sidebar.h). The image expands the plain member Update_Column_Availability here with its loop, first Update_Build_Buttons and the tab lookup, and calls the second Update_Build_Buttons and Select_Tab inside it; ours calls the member: it is over the plain-function limit by its shutter block (without that block, or declared inline, it expands and 10 to 16 instructions are left: the scratch registers of the old-position search); written with First_Used_Column() it expands but First_Used_Column is then called (327 bytes) and the member's own exact row is lost (lane F33, 2026-11-23)
+#ifdef RA2_NON_MATCHING // not exact: 1663 bytes differ by position, 290 instruction lines in 96 hunks (stack offsets blind), ours 1,472 B of 1,732, no unbound references (lane O131, 2026-11-29): the one scan position of RobinDigitalPro's 1.001 text closes the old-position register exchange, so with Update_Column_Availability expanded (probe only: declared inline, which drops its own row 0x67CA50) this text is exact; the one cause left is that the plain member, 198 IL units, is over the plain-function limit (172 expands); before (lane O107 prep, 2026-11-28): 1660 bytes, 301 lines; 1660 bytes differ by position against the image-derived bound 006802d0 (1732 B; ours 1472 B, the frame the image's): ra2-decomp's twin statements (the named type, id and last entry; BuildType's constructor clears IsAlt, sidebar.h). The image expands the plain member Update_Column_Availability here with its loop, first Update_Build_Buttons and the tab lookup, and calls the second Update_Build_Buttons and Select_Tab inside it; ours calls the member: it is over the plain-function limit by its shutter block (without that block, or declared inline, it expands and 10 to 16 instructions are left: the scratch registers of the old-position search); written with First_Used_Column() it expands but First_Used_Column is then called (327 bytes) and the member's own exact row is lost (lane F33, 2026-11-23)
 bool SidebarClass::StripClass::Recalc(void)
 {
 	int ok;
@@ -2498,18 +2498,19 @@ bool SidebarClass::StripClass::Recalc(void)
 		bool got_old = false;
 		bool got_new = false;
 
-		int oldpos;
-		for (oldpos = 0; oldpos < max_visible; oldpos++) {
-			if (previous[oldpos] != BuildType(0, RTTI_NONE)) {
+		int pos; // RA2: one scan position for both searches, the old list and then the new one (RobinDigitalPro/ra2-1001-decomp's form)
+		for (pos = 0; pos < max_visible; pos++) {
+			if (previous[pos] != BuildType(0, RTTI_NONE)) {
 				got_old = true;
 				break;
 			}
 		}
 
-		int newpos;
+		int oldpos;
 		if (got_old && BuildableCount != 0) {
-			for (newpos = 0; newpos < BuildableCount; newpos++) {
-				if (Buildables[newpos] == previous[oldpos]) {
+			oldpos = pos; // RA2: the old position is kept while pos walks the new list
+			for (pos = 0; pos < BuildableCount; pos++) {
+				if (Buildables[pos] == previous[oldpos]) {
 					got_new = true;
 					break;
 				}
@@ -2517,7 +2518,7 @@ bool SidebarClass::StripClass::Recalc(void)
 		}
 
 		if (got_old && got_new) {
-			TopIndex -= (oldpos - newpos) / 2;
+			TopIndex -= (oldpos - pos) / 2;
 			TopIndex = MAX(0, MIN(TopIndex, (BuildableCount - max_visible) / 2));
 		} else {
 			TopIndex = 0;
