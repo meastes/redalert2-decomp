@@ -7880,3 +7880,40 @@ runner, h.py whitespace-blind substitution, b7.py the probe map, meter.py, forms
 - Gate: a fresh worktree's `build/r/last` copied from the main checkout points at objects in worktrees that no longer exist
   (`rebuild.py catalog` stops with FileNotFoundError on the first one). Recheck every unit in the lane's worktree before the catalog
   (recheck.py, one `rebuild.py check` a unit).
+
+## Inline decisions that disagree at two sites of one function: read them as a window in the caller's own size and its site count, map both with a ruler, then fill it from reference helpers and the spelling of a charged helper (found in the rebuild (lane F144, high))
+
+Run_Online_Menu 0x759370 (wonline, 2,687 B): the draft (ra2-decomp's matched Yuri's Revenge twin in this tree's names) stood at
+2,594 B by position, 113 B too long, with every difference an inline decision: the first statement's Request_Chat_Channel_List
+expanded Queue_Channel_List_Request (the image calls 0x73DB20 there and expands it at the second lookup, Reset_Wait_Events inside
+it included), and the second Dictionary lookup expanded getPointer (the image calls 0x767BB0).
+
+- Count calls, not bytes. sig.py prints the difference of the direct-call profile (target: ours minus image); "CALLS EQUAL" was
+  exact in every case but one (a return in place of a break: 26 B of frame slots). A position score says nothing while a body is
+  shifted.
+- The first nested decision of a function depends on two numbers only: the caller's own IL size S (root budget 2S, nothing charged
+  yet) and the number of inline-candidate sites from that statement to the end, N. Queue_Channel_List_Request is refused when
+  2S / N is under its size. Empty inline sites (a ruler) at three places: the end of the function, ahead of the join case's game
+  lookup, in the dialog loop. Five more sites anywhere refuse it, four do not; with four, the caller a few units smaller does.
+- The decision that fights it: Close_Wait_Window inside the expanded Leave_Current_Channel (the next statement, N - 1 sites) is
+  refused from four extra sites on while the first request is still charged, and from five on when it is not. So at the caller's
+  size the two cannot both be right with empty sites alone (96 combinations of the three places: none equal, the largest class
+  differs by that one helper). The window is two-sided in S at N + 4: measured with code-free braces around one statement on top of
+  the two helpers: exact with 12 and 16 pairs, not with 10 or 20 (with out-of-line call statements: 6 and 8, not 5 or 10).
+- The size of a charged helper is the other side of the same inequality: (2S - L) / N3 against Close_Wait_Window's size C. One
+  unit of C is worth N3 units of the caller (about 57 here). Dropping the braces of its last one-statement `if`, which is how the
+  earlier tree's exact text writes that statement, moves it by the 1.5 units Scout626 measured and no other row of the unit turns.
+- Sites must be real. The twin's own text has one (Set_Lobby_Number in the lobby case, which the draft had written out); the
+  reference helper Reset_Wait_Event_At, which Robin's 1.001 text of this function calls at its three ResetEvent statements, gives
+  three with the right spread (two ahead of the lookups, one after the game list request). Those four and the helper spelling
+  are exact at the first compile; any two of the three pieces leave the draft's decisions.
+- Dead ends, measured. The reset loop written in place in Queue_Channel_List_Request (TibSun writes it in place) makes that
+  helper large enough and the function exact with two more sites, but Start_Quick_Match's image calls 0x752930 inside its
+  expanded copy: the helper calls Reset_Wait_Events. Any growth of that helper turns other rows (two pairs of braces turn
+  Start_Match, eight Start_Quick_Match). The join case ahead of the host case: the right calls, another block layout. The state
+  switch's case 5 ahead of case 4: same bytes, moves three sites behind the game list request. Set_Lobby_Number at Pick_Lobby's
+  two sites, where the twin also has it: Pick_Lobby stops being exact (its declaration count), so the helper is used here only.
+- Explicit comparisons carry IL too (`x == false` for `!x`): with the two helpers the function is exact with any 9 to 12 of its
+  16 truth tests spelled out and not with 7 or 14. That is a count with no rule behind it and was not used.
+- A literal line number is evidence against a helper: the two disconnect blocks load their text at lines 25585 and 25593, so
+  they were written out twice in the original (main's coined Report_Disconnected cannot have been its form).
