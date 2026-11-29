@@ -8464,6 +8464,10 @@ ecx/edx swap can come from the colourer's rotating start) were read as hypothese
 - The builder's registers (cell_offset in edx for the image's ecx at the loop head, span_count and startcol exchanged) are not the
   scratch rotation: a one- or two-probe gauge at four places in and ahead of the builder leaves them (51 to 61 lines there); with
   clip_bottom at the bottom clip, 110 random toggle combinations stay out of the regime (253 at best).
+- Which web takes ebx from x once clip_bottom is late (diagnosis): the record. With the record re-fetched at the extra block (a probe that
+  ends its first web after the main draw's set-up) x takes ebx and the record test loses its zero register (302 lines against 264 for
+  the same text without it); the original keeps one record web (it reloads the record from its home in the extra block), so the record
+  is the weaker web there for some other reason.
 - The extra block's statement orders (ex and ey, the span and clip field inits, extra_ok's place, the clip tests' operand orders, the
   ImageRowStep and SurfacePitch order; 120 combinations) are byte-identical or worse: the 70-line exchange there is clip_top's.
 - Next: what makes x (and cliprect.Height) colour ahead of `this` and the record with the extra read kept and right_clip at the right clip;
