@@ -183,25 +183,42 @@ def parked_no_row():
     """{entry: (body bytes, symbol)} of parked drafts with no row (series break, lane O96, 2026-11-26; owner after
     the review of lane O95's pool A dossier): the functions src-final carried as not exact (manifests/function_map.csv
     flags `non_exact`) and the image-derived bounds (manifests/image_bounds.csv, status bound) whose entry is neither a
-    row of units.json nor a row of the catalog. Their guarded drafts sit in the sources, but before this break the
-    parked line counted only units.json rows. Bytes: the image bound's body where there is one (it may run past
-    src-final's size), else src-final's size."""
+    row of units.json nor a row of the catalog nor a procedure of the assembly ledger (manifests/assembly.json: archive
+    and revised, binary-derived rows alike are built and credited there, lane O136). Their guarded drafts sit in the
+    sources, but before this break the parked line counted only units.json rows. Bytes: the image bound's body where
+    there is one (it may run past src-final's size), else src-final's size."""
     import csv
     have = {r['entry'] for info in R.load_json(R.UNITS, {}).values() for r in info['rows']}
     have |= {'%08x' % r['entry'] for r in catalog_io.load(R.MANIFEST / 'catalog', references=False)['regions']}
-    found = {}
     path = R.MANIFEST / 'function_map.csv'
-    for r in (csv.DictReader(open(path)) if path.exists() else []):
+    non_exact = list(csv.DictReader(open(path))) if path.exists() else []
+    path = R.MANIFEST / 'image_bounds.csv'
+    bounds = list(csv.DictReader(open(path))) if path.exists() else []
+    return no_row_entries(have, non_exact, bounds, assembly_entries())
+
+
+def assembly_entries(path=None):
+    """{entry} (8 hex digits) of every procedure the assembly ledger builds (archive and revised rows)."""
+    path = path or (R.ROOT / 'manifests/assembly.json')
+    if not path.exists():
+        return set()
+    return {'%08x' % int(r['entry'], 16) for r in json.loads(path.read_text())['regions']}
+
+
+def no_row_entries(have, function_map, bounds, assembly):
+    """parked_no_row's rule on loaded inputs: HAVE {entry} of units.json and catalog rows, FUNCTION_MAP and BOUNDS the
+    csv rows, ASSEMBLY {entry} of the assembly ledger; an entry in HAVE or ASSEMBLY is not parked."""
+    found = {}
+    for r in function_map:
         if r['flags'].startswith('non_exact'):
             found['%08x' % int(r['address'], 16)] = (int(r['size']), r['symbol'])
-    path = R.MANIFEST / 'image_bounds.csv'
-    for r in (csv.DictReader(open(path)) if path.exists() else []):
+    for r in bounds:
         if r['status'] == 'bound':
             body, symbol = int(r['body_bytes']), r['catalog_symbol']
             if r['entry'] in found:
                 body, symbol = max(body, found[r['entry']][0]), found[r['entry']][1]
             found[r['entry']] = (body, symbol)
-    return {e: v for e, v in found.items() if e not in have}
+    return {e: v for e, v in found.items() if e not in have and e not in assembly}
 
 
 def parked_tail(no_row=True):
