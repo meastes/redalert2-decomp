@@ -1552,7 +1552,7 @@ struct IsoBlitState {
 };
 
 
-#ifdef RA2_NON_MATCHING // not exact: 2243 bytes differ by position, 207 instruction lines in 88 hunks (stack offsets blind), ours 6,967 B of 6,967, with 7 references bound by the image's aligned sites (lane O147, 2026-11-29: 48 of 1,807 lines differ with registers and slots blind, was 57, and the image's size, was 6,976. Text changed, each measured alone and together: the record + 1 value is the local image defined at the SrcPixel store, where the image stores its slot (0x52C724); alone that makes the fog loops, the depth-end compare and the slot stores the image's (830 to 1100 exact) but loses the regime (271 lines); lane O143's frame-evidenced text, the unclipped Point2D work kept with the clipped lock_x and lock_y and the extra origin taken from work, the image's frame; next started from and compared with this, the image's head store of this; clip_bottom computed with the early declarations, a second [compiler-local] choice (the image computes it at the bottom clip; with the record + 1 local at its evidenced place it is what keeps the regime, 274 lines without it, and with right_clip late as well 309); and Point2D work = Point2D(x, y), the copy-initialized spelling the tree uses elsewhere (214 to 207 lines, the alpha-only end check's multiply order with it; no dead-local count reproduces it). Kept from lanes F146 and O133: right_clip declared early ([compiler-local]), the file-static unpacked blit state, the twelve while (run > 0) loops. Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; a diagnostic second ClipTop store after table_off, never kept, gives 149 lines with that region 1 line off); the tile count read through ecx, so the halfbright mask takes dx and the scratch rotation before the table builder shifts; the builder's cell_offset (the image builds the mask in its register and reloads it); the ClipLeft zero; y and cliprect.Y in the row clip; clip_bottom's place; one reload order in the blended-fog wrap loop; notes O147) (lane O133, 2026-11-29: 3,876 by position, 221 lines, 100 hunks, 57 with registers blind, ours 6,976 B; IsoDrawData file-static and unpacked; lane F146: 5,709 by position, 537 lines, 130 with registers blind; lane O107 prep, 2026-11-28: 6,354, 594 lines, 201 hunks; earlier readings in notes F86, F96, F146, O133 and O143)
+#ifdef RA2_NON_MATCHING // not exact: 2245 bytes differ by position, 204 instruction lines in 87 hunks (stack offsets blind), ours 6,967 B of 6,967, with 7 references bound by the image's aligned sites (lane O147, 2026-11-29: 39 of 1,807 lines differ with registers and slots blind, was 57, and the image's size, was 6,976. Text changed, each measured alone and together: the record + 1 value is the local image defined at the SrcPixel store, where the image stores its slot (0x52C724); alone that makes the fog loops, the depth-end compare and the slot stores the image's (830 to 1100 exact) but loses the regime (271 lines); lane O143's frame-evidenced text, the unclipped Point2D work kept with the clipped lock_x and lock_y and the extra origin taken from work, the image's frame; next started from and compared with this, the image's head store of this; clip_bottom computed with the early declarations, a second [compiler-local] choice (the image computes it at the bottom clip; with the record + 1 local at its evidenced place it is what keeps the regime, 274 lines without it, and with right_clip late as well 309); Point2D work = Point2D(x, y), the copy-initialized spelling the tree uses elsewhere (214 to 207 lines, the alpha-only end check's multiply order with it; no dead-local count reproduces it); and the row clip in TibSun's order (spanh and clip_top from cliprect.Y, the stores, lock_y last) with clip_top declared after the two early clip values (207 to 204 lines, 48 to 39 with registers blind: cliprect.Y loaded twice and y kept, the image's row clip but for its registers). Kept from lanes F146 and O133: right_clip declared early ([compiler-local]), the file-static unpacked blit state, the twelve while (run > 0) loops. Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; a diagnostic second ClipTop store after table_off, never kept, gives 149 lines with that region 1 line off); the tile count read through ecx, so the halfbright mask takes dx and the scratch rotation before the table builder shifts; the builder's cell_offset (the image builds the mask in its register and reloads it); the ClipLeft zero; y in ebx for the image's edi in the row clip (edi holds the early right_clip); clip_bottom's place; one reload order in the blended-fog wrap loop; notes O147) (lane O133, 2026-11-29: 3,876 by position, 221 lines, 100 hunks, 57 with registers blind, ours 6,976 B; IsoDrawData file-static and unpacked; lane F146: 5,709 by position, 537 lines, 130 with registers blind; lane O107 prep, 2026-11-28: 6,354, 594 lines, 201 hunks; earlier readings in notes F86, F96, F146, O133 and O143)
 static IsoBlitState IsoDrawData;
 unsigned short _iso_row_offsets[ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT];
 unsigned char _iso_start_cols[ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT];
@@ -1742,9 +1742,9 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					return;
 				}
 				int spanw = ISO_DRAW_WIDTH;
-				int clip_top = 0;
 				int right_clip = ISO_DRAW_WIDTH - 1;
 				int clip_bottom = cliprect.Y + cliprect.Height;
+				int clip_top = 0;
 
 				IsoDrawData.SpanWidth = spanw;
 				IsoDrawData.SpanHeight = ISO_DRAW_HEIGHT;
@@ -1764,11 +1764,11 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					}
 				}
 				if (y < cliprect.Y) {
-					lock_y = cliprect.Y;
-					int spanh = y - lock_y + ISO_DRAW_HEIGHT;
-					clip_top = lock_y - y;
+					int spanh = y - cliprect.Y + ISO_DRAW_HEIGHT;
+					clip_top = cliprect.Y - y;
 					IsoDrawData.SpanHeight = spanh;
 					IsoDrawData.ClipTop = clip_top;
+					lock_y = cliprect.Y;
 					if (spanh <= 0) {
 						clipped_out = true;
 					}
