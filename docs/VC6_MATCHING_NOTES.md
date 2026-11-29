@@ -8198,3 +8198,39 @@ rb.py the Robin-form bodies). Read by the same two indicators (cliprect.X in ebp
 - Also flat, on the draft and on the inline-offset text: either loop as `do { .. if (more) { plots } } while (more);` or as
   `if (more) { plots; continue; } break;` (VC6 threads both to the same loop), and an unused address of pitch (dropped).
 - Calibration used: no.
+
+## Init_Control_Animation: only Is_Animated_Control's reads move the window/parent exchange, and no natural join gives the mode-4 stores their own block (found in the rebuild (lane O145, max))
+
+Found in the rebuild (lane O145, Opus max standing in for the Fable lane): ownrdraw OwnerDraw::Init_Control_Animation 0x5E8130
+(1,110 B) stays at 778 bytes by position, 223 instruction lines, 49 hunks; no draft change and no label change. About 85 compiles in
+the box (17:14 to 17:49Z); scripts in `private/dossiers/fable/o145_tools` (v.py as O139's on this worktree, g1..g11 and hv.py the
+variant sets, dd.py the normalized diff). Read by O139's indicators (parent's and zero's registers at the entry, the parent home at
+[esp+0x14], the count of mode-4 store copies).
+
+- The image's allocation, read off its listing: window in ebx until Is_Animated_Control's GetDlgCtrlID, then from its parameter slot
+  (Art, Shape, Loops and SetTimer all reload it); parent in edi for the whole function with no home store; zero in ebp, given to
+  Is_Animated_Control's kind and re-made in ebx after the true test (`xor ebx, ebx`, hence `mov byte ptr [esp+0x1b], bl` for
+  allocated). The draft gives up parent instead (home at [esp+0x14], ebp reused), keeps window in ebx and so puts animated in
+  window's parameter slot, and with a register free there CSEs GetDlgCtrlID's import into edi across the mode-3 and animated blocks;
+  the image cannot (all four registers live), so the import is called through memory both times.
+- Lab map, one read replaced by a constant (probes, not kept): of the window and parent reads only Is_Animated_Control's move the
+  registers. Its parent read as 0 gives the image's entry registers (parent edi, zero ebp; 1,035 by position but 151 lines; the home
+  stays); its window read as 0 gives 166 lines; Control_Animation_Art's window read as 0 gives 146 lines. The Shape, Loops and
+  SetTimer reads, Get_Record's and the tested arm's reads change nothing on their own. No read removal, single or paired (Is_Animated's
+  parent with Art's window: 767, 145 lines), removes parent's home at [esp+0x14]: the home is not a reference count.
+- The mode-4 copies: the image's three `animated = 1; PictureMode = 4` copies sit wherever the draft has a `jmp` to the then-block
+  (after the 0x6eb and 0x103 tests), so they are tail copies of a two-store block that ends in a jump to the shape test; the draft
+  schedules the animated store after the shape load inside one block. Every natural way to give the shape test a second predecessor
+  compiles to the draft's bytes: mode 3 sharing the shape load (both store orders), Is_Animated_Control as its own `if` after the dead
+  mode-3 arm, an `animated &&` test after the mode join (VC6 drops the dead arm and threads the flag before blocks are formed).
+  `if (animated) { if (shape == NULL) ... }` and per-arm animation pointers fall to the 1,028 attractor (zero in esi, one copy).
+  A `record->PictureMode == 4` test in place of the flag after the mode join is not folded (VC6 forwards no store across the join):
+  it keeps a `cmp dword ptr [edi+0x70], 4` the image does not have (865 by position at 1,110 B, zero ebp, no home, record in edi);
+  inside the non-image arm it falls to the 1,028 attractor.
+- Flat or worse: a typed `unsigned int key` copy of parent for the else arm (copy-propagated, the draft's bytes; a self-initialised
+  copy in a first generator gave 773 and was discarded), HWND copies of parent or of window (1,028), animated declared at the top
+  (872, 892) or as an int (931), no early return (993), Get_Record against `getPointer(key, &record)` in each helper (flat; Art's moves
+  the inline budget, 944 B), the shape load as an inline helper (912 B: Art and Shape are no longer expanded).
+- Next: the construct that gives the two mode-4 stores their own block before registers are given out; with it the block count of the
+  animated region changes, which is where the window/parent decision is made.
+- Calibration used: no.
