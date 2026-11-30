@@ -5,7 +5,7 @@
  * Copyright 2026 OpenTS contributors
  * Copyright 2026 ra2-decomp contributors
  * Copyright 2025 Electronic Arts Inc.; EA's GPL Section 7 terms apply.
- * Control_Proc's draft follows gibbo101/ra2-decomp's OwnerDraw::DefaultHandler (commit 637e885a).
+ * Control_Proc follows gibbo101/ra2-decomp's OwnerDraw::DefaultHandler (commit 637e885a).
  * List_Proc follows the list-box message order in gibbo101/ra2-decomp.
  * Ported to RA2 1.006 by RedAlert2 contributors, 2026 (from the RA2 recovery of
  * meastes/ra2-decomp and Ghidra).
@@ -71,7 +71,6 @@
 #include "winstub.h"
 
 // RA2: the dialog code files its windows in the audio file window list (0x00A522B4), not in msgloop's modeless list
-void __fastcall Add_Audio_File_Window(HWND window); // RA2: 0x522B20
 void __fastcall Remove_Audio_File_Window(HWND window); // RA2: 0x522B80
 
 namespace OwnerDraw { class WindowList; }
@@ -95,6 +94,14 @@ struct NodeList {
 	void Remove_Node(TextNode * node); // RA2: 0x600410
 };
 class ShapeSet;
+
+/*
+**	RA2: the WM_INITDIALOG lparam of a dialog the module creates (0x5FF610): the template id and the caller's value.
+*/
+struct DialogInitParam {
+		unsigned short Resource;
+		int Param;
+};
 
 namespace OwnerDraw {
 
@@ -141,7 +148,6 @@ void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x5E8710
 int __fastcall Dialog_ID_Of_Window(HWND window); // RA2: 0x5EAB00
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x5FEE70
 void __fastcall Dialog_On_WM_DRAWITEM(long item);
-int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 BOOL __stdcall Redraw_Window(HWND window, RECT * rect);
 void __fastcall Show_Dialog(HWND dialog, int kind);
 void __fastcall Move_Window(HWND window, int x, int y);
@@ -5266,6 +5272,8 @@ BOOL __stdcall Set_Paint_Disabled(HWND window, LPARAM lparam)
 }
 
 
+void __fastcall Add_Audio_File_Window(HWND window); // RA2: 0x522B20
+
 namespace OwnerDraw {
 
 LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
@@ -5541,7 +5549,6 @@ int __fastcall Hash_CtrlMsg(int *);
 namespace OwnerDraw {
 LRESULT __stdcall Owner_Button_Proc(HWND, UINT, WPARAM, LPARAM);
 LRESULT __stdcall List_Proc(HWND, UINT, WPARAM, LPARAM);
-#ifdef RA2_NON_MATCHING // not exact: 357 bytes differ by position, 11 instruction lines in 11 hunks (stack offsets visible), ours 7,252 B of 7,252, nine of them the unbound function-local static references, so one difference is left: the two import loads ahead of the owner loop at 0x5EF7DE (GetWindowLongA into edi, GetParent into esi) in the other order, a declaration-count tie (attempt of 2026-11-30, measured by lane O178: gibbo101/ra2-decomp's OwnerDraw::DefaultHandler 0x610CA0 (commit 637e885a, matched there) ported into this tree's names without its Yuri's Revenge-only Is_Web_Browser_Visible test, with RA2's differences kept: the CB_/LB_ string messages as separate else-if arms, bare pointer and GetWindowLong tests, the 0x4B3 copy without a size local, `for (int index = 0, scan = 0; ...)`, TibSun's and ra2-decomp's `int offset_x, offset_y` and `Rect corner` hover test with its mouse_over store (dead in RA2, reference-borne; without it the ODTooltip.window test's message load is not hoisted), the three removals through dict.h's one-argument remove(key) (no forwarder); one form is this lane's own: the paint tail turns the two ints into `Point2D offset(offset_x, offset_y)` once and moves both screen rectangles by `screen_rect += offset` (a readability alias by kind; it carries the inline budget: member-wise adds leave the final removal's keyHash 0x602340 expanded once the window-table keyHash sites are refused, the offset declared as a Point2D at the top gives the right decisions but its six references sort it to +0x6C, ahead of show_tooltip and Get_Record's window copy, where the image has the two ints at +0x74/+0x78), with `Rect screen_rect = rect2;`; measured with the explicit Dictionary<MessageKey, bool>::remove specialization taken out (it must leave when this draft opens; the template then emits 0x602040 and 0x602890 exact, and every other row is exact with this guard open but the held 0x5F00C0 and 0x5F00E0 (this function's atexit thunks, to be retargeted to their _$E names) and List_Proc's 0x601410 and 0x602510); all 159 calls, every inline decision, the frame 0x36C and every slot are the image's; with one declaration more ahead of it (ra2-decomp's Remove_Entry definition) the owner-loop loads are the image's but the tooltip-window test's message load is not hoisted (15 lines), and with that and one to seven probe struct declarations more the function is the image's apart from the static references (eight more: 15 lines again); moving existing prototypes that sit ahead of it but are first used after it (Dialog_On_WM_PAINT and the next ones in file order, past it to their first users) reaches that state too but turns 0x5E5150, so no [count-anchor] set is fixed yet; next: the count-anchor set by rule (fewest moves of existing unit-local declarations into the window, no row lost: 0x5E5150 and 0x5FB270 are the count-sensitive rows met), then the readability-alias ruling for the tail Point2D; lane tools in private/dossiers/fable/o178_tools); before: 4561 bytes differ by position, 18 instruction lines in 10 hunks (stack offsets blind), ours 7,252 B of 7,252, the 18 lines being the nine unbound function-local static references and the padding, so with stack offsets blind the instruction stream is the image's (attempt of 2026-11-30, measured by lane O178: gibbo101/ra2-decomp's OwnerDraw::DefaultHandler 0x610CA0 (commit 637e885a, matched there) ported into this tree's names without its Yuri's Revenge-only Is_Web_Browser_Visible test: the CB_/LB_ string messages as separate else-if arms, bare pointer and GetWindowLong tests, the 0x4B3 copy without a size local, `for (int index = 0, scan = 0; ...)`, the TibSun and ra2-decomp `Rect corner` hover test with its mouse_over store (dead in RA2; without it the ODTooltip.window test's message load is not hoisted, 28 lines), the three removals through dict.h's one-argument remove(key) (ra2-decomp's Remove_Entry forwarder gives the same bytes); measured with the explicit Dictionary<MessageKey, bool>::remove specialization taken out (it must leave when this draft opens; the template then emits 0x602040 and 0x602890 exact, and every other row is exact with this guard open but the held 0x5F00C0 and 0x5F00E0 (this function's atexit thunks, to be retargeted to their _$E names) and List_Proc's 0x601410 and 0x602510); all 159 calls and every inline decision are the image's (both window-table keyHash calls 0x601C30, the final removal expanded with its keyHash 0x602340 called); left: the frame slots, 46 more lines with stack offsets visible: the window offset is a Point2D here, 8 bytes at +0x6C ahead of show_tooltip and Get_Record's window copy (its six references sort it first), where the image has two 4-byte locals at +0x74/+0x78, TibSun's and ra2-decomp's `int offset_x, offset_y`; with those ints the frame and every slot are the image's but the inline budget moves: with RECT rectangles both window-table keyHash sites expand (50 lines), with TibSun's `Rect corner`, `Rect drop_rect` and `Rect sibling_rect` they are refused but the final removal then expands keyHash 0x602340 (66 lines), and none of about 150 measured spellings (Point2D temporaries at the tail, TibSun's member-wise tail rectangles, `in_focus`, the nested dropdown test, bare or explicit comparisons, the size local, the separate scan counter, 1 to 12 file-scope declarations) gives both; next: the ints form with a lever that refuses only the final keyHash 0x602340 (sites after the last removal, or the root's size: the explicit `!= NULL` spellings raise the budget), read against RA2 1.001 and ra2-decomp's header sizes (dict.h, trect.h); lane tools in private/dossiers/fable/o178_tools); before: 6452 bytes differ by position, 76 instruction lines in 8 hunks (stack offsets blind), ours 7,040 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-30, third, measured by lane O176, taken for fewer lines: the explicit two-argument removal kept, a nullable paint record held across the final message release; the attempt's scorer reads the same 76 lines, 0 before OD_HASATTACHED, 0 from dispatch to the final release, 70 in the final release and 6 after it; its best by position 2,602 B at 117 lines in 21 hunks; with the final removal expanded (ordinary template, record in EBX) all 159 call operands are the image's, 0x602040 and 0x602890 exact, at 176 lines in 112 hunks, 5,875 B; next: the two EBX stores at the initial record lookup (image ESP+0x68 twice, ours +0x64) and the EDI reload after shrink with the OD_HASATTACHED result stores; the dropdown IntersectRect storage (image +0x8c, +0x7c, +0x30) traced back through the paint path with the tooltip and sibling outputs and the WinData output; the paint join near 0x5ef661 (ValidateRect and the paint-suppressed callback) against RA2 1.001 and YR with the six-call removal kept); before: 6462 bytes differ by position, 79 instruction lines in 3 hunks (stack offsets blind), ours 7,040 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-30, measured by lane O164, taken for structure over position: the attempt's scorer reads the same 79 lines, 78 of them in the last message release 0x5efc7d-0x5efd74 and 1 extra trailing; the tooltip, sibling, dropdown and paint intersection rectangles declared at the head of the function, the frame now the image's 0x36c, the Restore_Child WinData output at the image's +0xfc; left: 154 calls for 159, the last Dictionary<MessageKey, bool>::remove called where the image expands it (keyHash, operator== twice, delete twice, shrink after Remove_Audio_File_Window); the attempt's best by position is 2,616 B at 102 lines in 13 hunks; with the explicit specialization taken out the natural template remove emits 0x602040 exact (607 B) and 0x602890 too, 159 calls, best 83 lines in 4 hunks, 6,461 B; next: the first low-stack interference between the modal set-top index, the callback flag and the contains() result in the natural-template build (EBX record allocation), the shared IntersectRect output at 0x5ef6fe and 0x5efab2 (image ESP+0xd0, display rectangle +0x7c) with the dropdown overlap and class-name buffer mapped from their argument setups, the expanded final removal's two MessageKey equality calls and empty-table bypass against RA2 1.001 and the YR bank with 0x602040 and 0x602890 kept exact); before: 5289 bytes differ by position, 86 instruction lines in 10 hunks (stack offsets blind), ours 7,024 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-29, measured by lane O154: the two rectangles that give the window offset scoped to a block of their own, the tooltip and sibling intersection outputs separate block locals, the first two removals through the public one-argument remove(key), the WindowFromPoint call kept with its result unused as in RA2 1.001; left: 154 calls for 159, the frame 0x330 for 0x36c (8 one-instruction hunks), and the last Dictionary<MessageKey, bool>::remove called where the image expands it (keyHash, operator==, delete, operator==, delete, shrink between 0x5efcb9 and 0x5efd6f); next: the natural template remove in place of the explicit specialization with 0x602040 kept exact, the Restore_Child temporary at 0x5efc27 against the 0x36c frame, the tooltip and paint rectangles at 0x5ef6fe and 0x5efab2 against 1.001 and TibSun); before: 5815 bytes differ by position, 99 instruction lines in 13 hunks (stack offsets blind), ours 7,056 B of 7,252, with 11 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open; the 0x4B2 arm reads the typing animation's playing flag at +0xA8 as WinData::Reserved_94[0xA8 - 0x94], since IsPlaying is no longer a WinData member); before: 6108 bytes differ against the image-derived bound 005ee460 (7,252 body bytes, 12 padding) (lane F85: the "one inline decision" is this unit's own stand-in, not a budget: the explicit specialization of Dictionary<MessageKey, bool>::remove at the end of the file, which gives row 0x602040 a body while this draft is parked, is defined after its first use and so is always called; measured with that specialization taken out (it must leave when this draft opens; the template's own member then emits 0x602040 exact, 607 B) the draft has the image's call list (159 of 159: the first two removals called, the last expanded with keyHash and both operator== called), the image's frame 0x36c and 7,232 B of 7,252; the unit's Remove_Entry wrapper and dict.h's one-argument remove(key) decide alike, a direct two-argument call at the last site expands operator== too (157 calls); left: one allocation exchange from the contains() test to about +0x1700 (329 lines with statics blind, 6,160 by position): ours keeps zero in ebx, the message in edi and the constant 1 in ebp from contains() on and the record in esi, the image has the record in ebx, loads the message per test in the else-if chain and starts the constant 1 at Get_Record; the tail from the last removal on is the image's; with the entries==0 early return of remove() deleted as a diagnostic the head is the image's too (42 lines, all in the expansion), and moving that test below the percent lines, writing it entries<1 or returning TRUE from it changes nothing, so any early exit ahead of the keyHash call sets it; record probes (1 to 3 reads) and an extra plain call after the removal do not turn it; the same wall as ra2-decomp's twin 0x610CA0) (lane F84 read it with unbound statics blind: 20 hunks, 98 instruction lines, almost all one decision: the image expands the last Dictionary<MessageKey, bool>::remove (after Remove_Audio_File_Window: keyHash, two operator== and deletes, shrink) and calls the first two, ours calls all three (154 calls for 159), the frame is 4 bytes over (0x370 for 0x36c) and the message is loaded one test early in the image at 0x5EEE86; not moved by ra2-decomp's recorded levers for the twin (one or both rectangle sums written flat, int offsets, a Rect corner, the screen rectangle declared apart from its assignment, the archive's member-wise tail: 5,901 to 6,843 by position) nor by the removal written without its wrapper at the last site or at the first two; ra2-decomp banked-forms 41d009df banks/0x00610CA0.cpp DefaultHandler whole, RA2 fields and names: 157 of 159 calls in order, was 145, 1301 instruction lines off, was 1376; position score 6108, was 4863, taken for structure; before that 4863, was 4884: the 1.001 dialog copies the update rectangle for its destination (RobinDigitalPro/ra2-1001-decomp 1510aed); previously 4892; window offset and rectangle translations as ra2-decomp's banked form banks/0x00610CA0_odh.cpp (11df85d) has it); TibSun CtrlProc's getTail and named WM_SYSKEYUP/VK_TAB give the same score
 LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
 	static POINT min_update_rect = {0xFFFFFF, 0xFFFFFF};
@@ -6133,7 +6140,6 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	}
 	return(result);
 }
-#endif
 
 }
 
@@ -9625,14 +9631,6 @@ int Capture_Mouse_After_Dialog()
 }
 
 
-/*
-**	RA2: the WM_INITDIALOG lparam of a dialog the module creates (0x5FF610): the template id and the caller's value.
-*/
-struct DialogInitParam {
-		unsigned short Resource;
-		int Param;
-};
-
 namespace OwnerDraw {
 
 HWND __fastcall Begin_Dialog(int resource, DLGPROC proc, LPARAM param)
@@ -9882,6 +9880,8 @@ void __fastcall Move_Window(HWND window, int x, int y)
 	MoveWindow(window, rect.left, rect.top, rect.right, rect.bottom, FALSE);
 }
 
+
+int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
 /// <summary>
 /// Creates the custom message box dialog.
@@ -12052,76 +12052,6 @@ void Dictionary<OwnerDraw::MessageKey, bool>::expand(void)
 		}
 	}
 	delete[] (oldtable);
-}
-
-template<>
-char Dictionary<OwnerDraw::MessageKey, bool>::remove(OwnerDraw::MessageKey const & key, bool & value) // RA2: keys by const reference
-{
-	int offset;
-	DNode<OwnerDraw::MessageKey, bool> *node, *last, *temp;
-	float percent;
-
-	if (entries == 0)
-		return(FALSE);
-
-	percent = (float)(entries - 1);
-	percent /= (float)getSize();
-
-	offset = keyHash(key);
-	node = table[offset];
-
-	last = node;
-	if (node == NULL) return(FALSE);
-
-#ifdef KEY_MEM_OPS
-	if (0 == memcmp(&(node->key), &key, sizeof(OwnerDraw::MessageKey)))
-#else
-	if ((node->key) == key)
-#endif
-	{
-#ifdef VALUE_MEM_OPS
-		memcpy(&value, &(node->value), sizeof(bool));
-#else
-		value = node->value;
-#endif
-		temp = table[offset]->hashNext;
-		delete (table[offset]);
-		table[offset] = temp;
-		entries--;
-		if (percent <= SHRINK_THRESHOLD)
-			shrink();
-		return(TRUE);
-	}
-	node = node->hashNext;
-
-	char retval = FALSE;
-
-	while (node != NULL)
-	{
-#ifdef KEY_MEM_OPS
-		if (0 == memcmp(&(node->key), &key, sizeof(OwnerDraw::MessageKey)))
-#else
-		if (node->key == key)
-#endif
-		{
-#ifdef VALUE_MEM_OPS
-			memcpy(&value, &(node->value), sizeof(bool));
-#else
-			value = node->value;
-#endif
-			last->hashNext = node->hashNext;
-			entries--;
-			delete (node);
-			retval = TRUE;
-			break;
-		}
-		last = node;
-		node = node->hashNext;
-	}
-
-	if (percent <= SHRINK_THRESHOLD)
-		shrink();
-	return(retval);
 }
 
 // Canonical growth member of the existing control-window list.
