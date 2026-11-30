@@ -8476,3 +8476,77 @@ ecx/edx swap can come from the colourer's rotating start) were read as hypothese
   then a form of the three row-table addresses with table_off shared in which clip_top's web stays lighter than x's piece. Robin's
   web-priority and scratch traces (GUIDE L111, L116; not in the published tree) would read both directly.
 - Calibration used: no (the landed step order is the twin loop's; the probes, the gauge and the removed extra read were diagnosis only).
+
+## Draw_Tile: clip_bottom at its evidenced place, the image local after the FillDepth choice and TibSun's tileptr loop give x the image's ebx; ClipTop is TibSun's cached field, and it takes edx once one row-table index reads it past table_off (found in the rebuild (lane O156, max))
+
+Found in the rebuild (lane O156, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
+not exact; its parked draft moved from 195 to 68 instruction lines, 84 to 37 hunks and 37 to 19 lines with registers and slots blind, at
+the image's size (6,516 bytes by position for 2,234: ClipLeft's zero comes from a register where the image stores an immediate, so
+everything after it is 4 bytes early). About 3,300 compiles in the box (22:59 to 01:40Z of a box to 02:59Z); tools, variant sets and logs in
+`private/dossiers/fable/o156_tools` (O152's v.py/sv.py/reg.py/rb.py/mk.py/d.py on this worktree; bt.py: compiles every variant of a set as
+its own unit in one Wine command and scores them like prep.py, about five times the single-compile rate under the shared compiler lock;
+gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no matched text. The Yuri's Revenge retail body 0x547CF0 (gamemd
+1.001) is this function instruction for instruction with every register the same (only addresses and the class offsets +0x30 differ).
+
+- The landed text, in the order it was found (each part measured alone and together; reversing any one is worse):
+  1. `int clip_bottom = cliprect.Y + cliprect.Height;` at the bottom clip, where the image computes it (lines 283 to 288); lane O147's
+     early declaration ([compiler-local]) is gone.
+  2. The record + 1 local `image` defined after the FillDepth choice, RobinDigitalPro's place (labelled STEERING in his tree). The image
+     stores the slot at the SrcPixel store (0x52C724), so this place is [compiler-local], found by search; at the SrcPixel store the regime
+     is lost (258 lines), after FogColor it compiles the same. 1 and 2 alone already give x ebx with the extra read kept (196 lines).
+  3. `next` started from and compared with `tileptr` (TibSun's text): the loop's mask is then in cx, the tile count is read through esi,
+     and the scratch rotation after the loop is the image's (image lines 11 to 77 exact). With `next = this` 196; one of the two 188 or 210.
+  4. `IsoDrawData.ImageBase = image;` (RobinDigitalPro's text): with 1 to 4, 177 lines.
+  5. The row clip sets `lock_y = cliprect.Y;` first and takes the span and the clip amount from it, the operands the image subtracts
+     (esi there is lock_y); RobinDigitalPro's text. 177 lines at 32 with registers blind (TibSun's order 34).
+  6. ClipTop kept in the blit state with no clip_top local (TibSun's text: `IsoDrawData.ClipTop = 0;`, `= lock_y - y;`), the clamp
+     written on the field (`if (IsoDrawData.ClipTop > ISO_DRAW_HEIGHT - 1) IsoDrawData.ClipTop = ISO_DRAW_HEIGHT - 1;`) and the field
+     signed, the image's `jle` (unsigned, one more line; a cast at the clamp compiles as signed). VC6 then caches the field through the
+     clip block, the cached-static-field pattern of lane O143's lab. With TibSun's `int clip_y = IsoDrawData.ClipTop;` at the clamp the
+     field is reloaded there and the regime is lost (267). With table_off in all three addresses the cache takes ecx (180 lines).
+  7. `IsoDrawData.RowSrcOffset = &_iso_row_offsets[clip_x + ISO_DRAW_WIDTH * IsoDrawData.ClipTop];` with table_off kept for the two byte
+     tables (`int table_off = ...` after it; ahead of it the same): the field is read past table_off and the cache takes edx; the bottom
+     clip and the extra-image clip become exact (68 lines, 19 with registers blind). [compiler-local], found by search: written out in the
+     start-column index instead compiles the same; in two or three indexes table_off has one use left, VC6 substitutes it into the
+     run-length address and reassociates it (299).
+- clip_top's register, read across the lane: any use of clip_top (or the cached field) after table_off is formed gives it edx. On the
+  local form O133's second ClipTop store gives 104 lines; a store of clip_top into another field 115; a dead local assignment nothing
+  (removed before allocation); on the field form a read into another field 99. The landed item 7 is the one natural statement found that
+  does it. A 31-step dead-local ruler on the 177-line text (ahead of the drawer test and ahead of the clip block) never gave edx.
+- TibSun's field form also explains the image's zero pattern (ClipLeft an immediate and reloaded at its clamp, ClipTop stored from the
+  register it is compared in), where the local form always pools ClipLeft's zero into a second register. On the landed text one zero
+  is left, but ClipLeft's store still takes it from ClipTop's edx: the last clip-block difference, and the 4-byte position shift.
+- Still needed: right_clip early ([compiler-local], F146): at the right clip the regime goes on the new texts too (272; 120 random
+  combinations forced with it on the 177-line text: 243 at best). It keeps y out of edi in the row clip (y and cliprect.Y in ecx and ebx).
+- The builder's registers (cell_offset in edx for the image's ecx at the loop head, span_count and startcol in esi for edx) did not move
+  in any text: declaration orders (loop_pos first is one line better but against the image's store order lut, cell_offset, loop_pos),
+  the back-edge statement orders, TibSun's scan and ternary, the column loop as while or for (184 to 187, a numbering flip), span_count
+  initialised, cell_offset unsigned, a mask row pointer for the scans (208 to 213), chained or copied zero inits (two zeros in every
+  form), five operand orders of the scan index (flattened). In the image the two zero initialisations share one `xor ebp, ebp`
+  (loop_pos's) and cell_offset copies it into ecx; the span scan's pointer then reuses cell_offset's ecx (`lea ecx, [ecx + edi + ...]`),
+  so cell_offset is reloaded at the top of the column loop and startcol takes edx; ours keeps cell_offset in edx past the scan into the
+  column loop's first pass (the jump over the reload), which sends span_count and startcol to esi. Also flattened on the 68-line text:
+  the outer loop as a for over the row with cell_offset, loop_pos and lut derived from it (VC6 strength-reduces it back: the same
+  builder), the scans as for loops, the not-found assignments swapped or chained, span_count and first_col declared at the builder's
+  top, a start-column row pointer. The builder alone in a lab unit (o156_tools mklab.py, mklab2.py, labcmp.py: the builder's text in its
+  own function, with and without values live across it) compiles to our pattern too (58 lines against the image's builder), so the
+  builder's registers come from its own text, not from the rest of Draw_Tile: the lab is the place to search it (each compile is
+  small).
+- The head follows from one register: the image's `mov cx, [mask]` at the loop head frees ecx, so the tile count is read through esi; in
+  the old draft tileptr's web held ecx at the loop head and every cursor temporary after the loop was one place off. A cursor shift
+  after a loop is read from the last temporary inside the loop before tuning the code after it. On the landed text the tile pointer's
+  home is tileptr's, stored from ecx ahead of the copy and one slot higher than the image's: `next = this` with the compare through
+  tileptr gives the image's slot order (6,516 to 841 by position) at 70 lines and 22 with registers blind (next is then loaded from
+  this's home where the image copies esi); next and the compare both through this give the image's head store but the mask in dx
+  again (87). TibSun's `drawtest` copy and `int num` compile identically to each other (73 lines: one more local's numbering).
+- The constructed Point2D work is still a lever: with no use left 187 lines on the 177-line text and 78 (29 with registers blind) on
+  the landed one, so O147's open ruling item stands. With both evidenced places together (right_clip at the right clip and the image
+  local at the SrcPixel store) 149 random combinations of the landed-text toggles all lose the regime (246 at best). Declaration-count
+  windows (1 to 63 struct declarations ahead of the blit state) are flat on the landed text.
+- Probes that did not flip x or Height (diagnosis only): one or two extra uses of x or cliprect.Height stored into an unused field at the
+  clip start, the head, the left clip, the right clip or the variation loop; the builder removed or called out of line (the whole
+  allocation changes). Code-neutral block forms are flattened by the front end (`&&` chains against nested ifs, the FillDepth if/else
+  against a ternary, the record through Tiles[] against Fetch_Record_Pointer: byte-identical).
+- Next: the builder's cell_offset at the loop head (ecx, killed by the scan pointer: about 45 of the 68 lines); then right_clip at the
+  right clip with the regime kept (frees edi for y in the row clip); then ClipLeft's immediate (the shift).
+- Calibration used: yes (items 2 and 7, found by search and named in the guard); the probes and rulers were diagnosis only.
