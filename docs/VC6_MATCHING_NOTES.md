@@ -8963,3 +8963,7 @@ hv*.py the helper-text variants with their own rows checked, g*.py the draft-tex
   that the draft lacks, with every read and the IL size fixed by the image), and the construct that keeps the shape test a join until
   after the copy; then the image's 1,110 B follows.
 - Calibration used: no.
+
+## A sum's operands go later-defined first (lane O169, 2026-11-30)
+
+VC6 orders the two operands of a sum with the value defined later first; a loop induction variable that VC6 derives itself counts as the newest. So an operand order in the image is evidence about where each value was defined. Draw_Tile's builder: the run-length store `[ebx + edx]` comes from the run pointer recomputed per right-clip value, and the scan-pointer `lea [ecx + edi]` from cell_offset recomputed per row (both confirmed in a builder lab). Related: lane O168 found that a sum of two struct fields follows which field the source names first.
