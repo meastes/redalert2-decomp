@@ -8551,6 +8551,68 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
   right clip with the regime kept (frees edi for y in the row clip); then ClipLeft's immediate (the shift).
 - Calibration used: yes (items 2 and 7, found by search and named in the guard); the probes and rulers were diagnosis only.
 
+## Draw_Ellipse: VC6 keeps loop 2's `2 * pitch` in the loop only when the doubled value has two or three uses and pitch is live beside it; the top and bottom pixels through pt give the image's frame; TibSun's text with them and per-arm steep steps is the new draft (found in the rebuild (lane O158, max))
+
+Found in the rebuild (lane O158, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
+exact; its guarded draft moved from 1,254 to 970 bytes by position and 396 to 171 instruction lines (70 to 63 hunks), at the image's
+size and now its frame (0x38) and multiply count (8). About 2,100 compiles in the box (01:58 to 03:25Z); scripts in
+`private/dossiers/fable/o158_tools` (bt.py: every
+variant of a set compiled as its own unit in one Wine command and scored like prep.py, with the indicators frame, multiply count,
+cliprect.X in ebp at the entry, `sar ebp, 2`, and H/N for a hoisted or in-loop `2 * pitch`; lab.py and lab units of loop 2 alone; dbl.py
+the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x41 the variant sets;
+b_st.body.cpp the join-form text below, h007.cpp the landed one).
+
+- The hoist test (labs and in place, probes only). VC6 hoists `2 * pitch` out of loop 2 whenever pitch is not otherwise live in or after
+  the loop, with any number of row steps. With pitch otherwise live it keeps the doubling in the loop only when the doubled value has at
+  most two uses (pitch also read at the loop head, in the head and the arm, or after the loop) or three (pitch also read in the decision
+  arm); four row steps are hoisted whatever else reads pitch (one to five other reads, in the head, the arm, the plots or after the
+  loop). A hoisted value that
+  loses its register is spilled to a frame slot and reloaded, never recomputed (lab `Lab_Lose`), and in this function it never loses
+  (under heavy probes it took ebx from cliprect.X): so the image's in-loop `mov ecx, [pitch]; add ecx, ecx` is a value VC6 never hoisted.
+  The same test keeps `2 * radx_squared` in loop 2 (radx_squared is read plainly at the head; without that read it is hoisted) and keeps
+  every doubling of the squares in both loops. Removing the squares' recomputation before part 2 does not move it. (Read the indicator
+  from the loop itself: a doubling counted from the last 40% of the listing, or from a register reused later, misreads; pin.py anchors
+  loop 2 after the last Put_Pixel call and looks for pitch's slot loaded and doubled there.)
+- Flat for the hoist: every spelling of the four steps (`a = a + pitch`, `&a[pitch]`, `+= -pitch`, a comma list, an `int const &` alias,
+  `short(pitch)`, char pointers with `pitch * 2` or `pitch << 1`, the bottom pair first), the steps ahead of or between the yterm and pt.Y
+  updates, inline step helpers by reference or by value (their parameter copies are propagated first), loop 2 left by its return or a
+  goto, `short volatile *` pointers (same bytes), named clip bounds or per-test rows in loop 2, arm and join statement orders, 4 to 128
+  dead initialised locals (dropped before the test), 8 to 96 dead call results or global stores ahead of pitch or of part 2.
+- The frame. With the hoist suppressed by probe, the image's 0x38 comes back only with the top and bottom pixels written through pt
+  (`pt.X = point.X; pt.Y = bottom; Put_Pixel(pt, color);`): the image's 0x38 slot holds those pixels and then y and the never-read x, one
+  object. The side pixels are a different object (the image's 0x40 slot, which loop 1's first clip row shares): temporaries.
+- The join-form text (natural, nothing probed; first landed by this lane, then replaced, kept as b_st.body.cpp): TibSun's renderer
+  text read through those slots. Top and bottom pixels through pt, side pixels
+  through temporaries, loop 1 counting x (TibSun's xleft and xright counters in loop 1 are worse: 1,456 B, frame 0x40), the steep arcs
+  starting from the side pixels' xleft and xright (no second assignment), TibSun's left and centre offsets read through pt.X (with radx
+  the same bytes, but pt.X = radx then does no work), every clip test written out (loop 1's must be; the rest are flat). It has the
+  image's entry block (cliprect.X in ebp, top and bottom stored) and `sar ebp, 2` for decision, and its first 140 instructions are the
+  image's with registers in view but for the operand order of two cliprect.Y + Height sums (symbol order). Still different: 7 multiplies
+  where the image has 8 (TibSun's centre offset is CSE'd; the draft's two products restore 8 and give pitch ebp again while the hoist
+  stands: 1,504 B), loop 2's hoist, loop 1's `xterm += 2 * rady_squared` (the image loads xterm first and folds the doubling into a
+  `lea`; this text doubles first: operand order again), and the plots' register pair. With only loop 1's first clip test through
+  Is_Point_Within (the image's stored first row) 291 lines; not kept (two spellings in one loop). 1,049 by position, 293 lines.
+- The landed draft: O146's per-arm steep steps (diagonal in the decision arm, `+= pitch - 1` and `-= pitch + 1`, the four pointers
+  ahead of the xright and xleft counters, straight in an else arm) on that text with the draft's two part-2 products (8 multiplies), the
+  steep arcs starting from the side pixels' xleft and xright, all four extreme pixels through pt, the extreme-pixel tests written out and
+  both loops' tests through Is_Point_Within: 1,014 by position, 235 lines at 1,478 B, frame 0x38, the image's entry block and decision
+  register, and pitch read in the steep loop (VC6 does not hoist a step that sits in both arms). With TibSun's repeated xleft and xright
+  and the counters interleaved in the arm it was 278 lines (landed first, then replaced). Then, from random draws over statement orders
+  (search, not evidence, named in the guard): every clip test through Is_Point_Within, the decision arm as bottom-right, top-left, the
+  two counters, bottom-left, top-right and the decision updates last, and top-right set ahead of top-left in part 2: 970 by position,
+  171 lines, 63 hunks, 93 to 96 with registers blind; landed (a last round of 200 draws reached 169, not landed). Its steep loop is not
+  the image's shape (VC6 folds each arm's two steps into one). Beside the 278-line text these axes were flat (one
+  decision variable, the squares' order, the part-2 statement order, which tests use the helper as long as the two loops and the extreme
+  pixels differ: all through the helper is 1,488 B; 400 random joint draws of these axes, the arm orders and the counters' place).
+  With the counters interleaved in the arm and no repeated xleft and xright it is 1,472 B (177 to 251 lines), with loop 1's tests
+  written out 1,488 B (223 lines), with the side pixels through temporaries 280 lines and frame 0x3C. With the hoist suppressed by probe
+  the join form with 8 multiplies is at 63 register-blind lines and 1,472 B.
+- Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or whatever
+  else makes the test refuse four uses (no web count, symbol count or other read found here does); the per-arm form's 6-byte gap to
+  the image's join form is the size of the difference.
+- Calibration used: yes for the landed draft's statement orders (random draws over the decision arm, the part-2 pointer order and the
+  test spelling, named in the guard); the mechanism readings are probes and labs only.
+
 ## Draw_Tile: an inline template's parameter copies decide the span-table builder's registers; MAX, the macro beside the max template, at the row-offset clamp gives the image's builder, and the extra-image entry's reload order follows that clamp's form (found in the rebuild (lane O157, max))
 
 Found in the rebuild (lane O157, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
