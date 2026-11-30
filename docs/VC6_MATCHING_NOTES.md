@@ -8729,3 +8729,47 @@ the draft with the image's join-form steep loop).
   1,488 B; there pitch takes a register for part 2's two products where the image multiplies from memory, the next gap.
 - Calibration used: yes for the landed draft's statement orders (permutation and random searches, named in the guard); the
   mechanism readings are labs and probes only.
+
+## Draw_Ellipse: loops entered in the middle keep the joins' invariants in the loop; the plot point through a Point2D pixel gives the image's frame; one canonical operand order is all that separates the closest text from the image (found in the rebuild (lane O166, max))
+
+Found in the rebuild (lane O166, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
+moved from 158 to 90 instruction lines (62 to 27 hunks, 88 to 17 with registers blind; 978 to 310 bytes by position), at the
+image's size (1,478 B of code, no padding inside the compared range), frame (0x38) and multiply count. About 1,100 function
+compiles and 16 lab compiles in the box (07:18 to 08:35Z); scripts and bodies in `private/dossiers/o166/tools` (O163's bt.py,
+lab.py, lb.py, dbl.py on this worktree; tg.py the body generator with one option per axis; run.py its batch driver; s1..s35 the
+variant sets; tsz.py the true code size, since bt.py's size counts the object's trailing nop padding up to the image's body;
+final.body.cpp the landed text, d020.body.cpp and g_iiii.body.cpp the two closest texts below).
+
+- The loop shape (labs `lab/m1..m3.cpp`, then in place): a loop entered in the middle, `goto step; do { plots; step: update }
+  while (test);` (or the same as `while (test)` or `for (;;)` with the break), keeps every join block's invariants in the loop
+  exactly as O163's probe exit ahead of the join does: loop 2's row step reads pitch in the join (`mov r, [pitch]; add r, r`)
+  and the square updates fold into `lea`, with no extra exit or test in the code, and VC6 lays the block out update first,
+  test, plots, back edge, as the image (no jump at the entry). A goto loop formed by a backward goto to the top (`loop: update;
+  if (test) { plots; goto loop; }`) hoists like `while (true)`; a goto to the loop's first statement folds away. The natural
+  reading: the extreme points are drawn first, so each arc steps before it plots. Lexical blocks around the plots, else arms
+  and optimize pragmas (s, t, w, a, y) change nothing; `#pragma optimize("g", off)` is a different function.
+- The plots: with the clip tests written out on a Point2D pixel (`pixel.X = point.X + x; pixel.Y = pt.Y + point.Y; if (pixel.X
+  >= cliprect.X && ...)`), loop 1's plots take the image's registers (cliprect.X held in edx from plot 1 into plot 2, plot 1's y
+  spilled to the pixel's Y slot [0x44], shared with the right and left points' Point2D) and the frame is 0x38; an `int ypos`
+  spills to a slot of its own (0x3C), and every clip test through Is_Point_Within leaves cliprect.X in memory in loop 1's plots
+  (1,470 B). Loop 2 counting x down from radx (`x = radx;`, `x--` in the decision arm, the plots on point.X +/- x) in TibSun's
+  join form gives loop 2 the image's registers (steep_decision eax, the two columns edx and esi, cliprect.X ebx); loop 2 with
+  explicit xright and xleft counters gives a pointer and pt.Y registers (1,504 B). part 2's `rady_squared = rady * rady;`
+  compiles to nothing in this text (dropped).
+- The landed draft (search, not evidence, named in the guard): part 2's statements as product, yterm, steep_decision, xterm,
+  pt.X, pt.Y (91 permutations x two places for `x = radx`; the only order family at 1,478 B of code, all at 90 lines).
+- The closest texts (not landed: not at the image's size). d020 (part 2 as product, pt.Y, xterm, pt.X, yterm, steep_decision;
+  the pointers as bottom offset, bottom-right, top offset, top-left, top-right, bottom-left) is 24 lines in 12 hunks, 5 with
+  registers blind, at 1,476 B: every remaining difference is the operand order of the commutative adds `cliprect.Y +
+  cliprect.Height` (both extreme tests, loop 1's plots, the right and left tests, loop 2's last plot) and loop 1's first `pt.Y
+  + point.Y`, the image adding into Y's register (and in loop 1's last plot copying Y, `mov edx, ecx`, the two missing bytes).
+  g_iiii (the same text with every clip test through `cliprect.Is_Point_Within(pixel)`) has the image's operand order
+  everywhere and differs only in loop 1's plots (cliprect.X not held, 7 hunks, 97 lines, 1,470 B). The order is global: any
+  clip test written out in loop 1 flips it in every region (the extreme tests included); writing the sums either way round,
+  or the other regions through Is_Point_Within, changes nothing.
+- Next: the text whose loop 1 plots hold cliprect.X as the written-out tests do while keeping the order that member access
+  gives (for example a TRect member reached from loop 1 whose body names the rect's fields directly, if the header can carry
+  it without moving another row), or another reason the written-out tests flip VC6's canonical order; with that, d020 is the
+  text to measure.
+- Calibration used: yes for the landed part-2 order (permutation search, named in the guard); the loop shape, the pixel, the
+  x count and the operand-order reading are labs and controlled variants.
