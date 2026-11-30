@@ -8784,6 +8784,14 @@ hv*.py the helper-text variants with their own rows checked, g*.py the draft-tex
   copies of the window or the parent and one to three dead initialisations all compile to the same registers (parent ebp with its
   home, zero edi). So no statement of the function's own text tried moves the exchange once the inline state is held, and dead
   stores (Scout980 T2) do not move it here.
+- The two questions are independent, measured with the inline state held: on the members probe a two-instruction second
+  predecessor of the shape test (`if (!window) goto shape;` in Is_Animated_Control's false path, the label just ahead of the
+  shape test) gives all three copies of the two-store block at the image's call list (1,104 B), and the registers stay exactly
+  the draft's (parent ebp with its home, zero edi). The inverse read map on the same probe is one-sided: one extra read of the
+  parent (a global store `Dropdown_Owner = parent;`) at any of eight places, the animated region included, never makes the parent
+  win, and one extra window read in the tested arm, at the else arm's start, after the mode-4 stores or at the reset makes the
+  window stronger still (edi, whole; the parent keeps its home). So the victim is not chosen by the parent's weight; only removing
+  the window's read at Mode3 or Is_Animated_Control (above) gives up the window.
 - Next: the source of the window/parent margin on the Mode3-to-Loops stretch (a candidate or a reference the original has there
   that the draft lacks, with every read and the IL size fixed by the image), and the construct that keeps the shape test a join until
   after the copy; then the image's 1,110 B follows.
