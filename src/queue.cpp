@@ -3827,8 +3827,8 @@ void __fastcall Print_CRCs(EventClass * event)
 	fprintf(file, "FrameSendRate: %d\n", Session.FrameSendRate);
 
 	if (PacketTransport) {
-		for (i = 0; i < PacketTransport->Get_Num_Local_Addresses(); i++) {
-			unsigned int * address = (unsigned int *)PacketTransport->Get_Local_Address(i);
+		for (int address_index = 0; address_index < PacketTransport->Get_Num_Local_Addresses(); address_index++) { // RA2: own counter (flagged variation, kind compiler-local)
+			unsigned int * address = (unsigned int *)PacketTransport->Get_Local_Address(address_index);
 			if (address) {
 				unsigned int ip = *address;
 				fprintf(file, "Local address: %d.%d.%d.%d\n", ip & 255, (ip >> 8) & 255, (ip >> 16) & 255, ip >> 24);
@@ -4026,9 +4026,9 @@ void __fastcall Print_CRCs(EventClass * event)
 	fprintf(file, "\n\n*************** House Type CRCs**************\n\n");
 	fprintf(file, "Index     CRC\n");
 	fprintf(file, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
-	for (i = 0; i < HouseTypes.Count(); i++) {
-		HouseTypes[i]->Compute_CRC(*crc);
-		fprintf(file, "%05d      %08x\n", i, *crc);
+	for (int type_index = 0; type_index < HouseTypes.Count(); type_index++) { // RA2: own counter (flagged variation, kind compiler-local)
+		HouseTypes[type_index]->Compute_CRC(*crc);
+		fprintf(file, "%05d      %08x\n", type_index, *crc);
 	}
 	fprintf(file, "\n\n*************** House CRCs*******************\n\n");
 	fprintf(file, "Index     CRC\n");
