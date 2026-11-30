@@ -8612,3 +8612,70 @@ b_st.body.cpp the join-form text below, h007.cpp the landed one).
   the image's join form is the size of the difference.
 - Calibration used: yes for the landed draft's statement orders (random draws over the decision arm, the part-2 pointer order and the
   test spelling, named in the guard); the mechanism readings are probes and labs only.
+
+## Draw_Tile: an inline template's parameter copies decide the span-table builder's registers; MAX, the macro beside the max template, at the row-offset clamp gives the image's builder, and the extra-image entry's reload order follows that clamp's form (found in the rebuild (lane O157, max))
+
+Found in the rebuild (lane O157, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
+not exact; its parked draft moved from 68 to 27 instruction lines, 37 to 18 hunks and 19 to 17 lines with registers and slots blind, at
+the image's size (3,906 bytes by position for 6,516). About 2,800 function compiles and 250 lab compiles in the box (01:48 to 04:18Z);
+tools, variant sets and logs in `private/dossiers/fable/o157_tools` (O156's bt.py, where a variant may now carry its own base text; lb.py
+and ld.py, a lab batch for the builder alone at about 0.5 s a compile, with markers for the scan pointer's register, span_count's register
+and the column loop's entry jump; ties.py, the per-region status of the head, builder, clip block, slot store and three far ties;
+toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over every tree: no matched text.
+
+- The builder in the lab first (the brief's item 1). With the column loop's `_iso_start_cols[cell_offset + col]` replaced (probe only)
+  the scans are the image's at once (cell_offset in ecx, the scan pointer built in it, span_count in edx), so the column loop is what holds
+  cell_offset's register through the second scan; removing the run's or the scans' references does not. Then the five clamps: with
+  `MAX(0, col - first_col)` at the row offset (always.h's macro; `t < 0 ? 0 : t` and `t >= 0 ? t : 0` compile the same) the lab's column
+  loop is the image's; with the max template there it is ours. A template written with one return statement behaves as always.h's: the
+  inline parameter copies are the lever, not the template's if/else. Without that clamp no form moved the lab's registers (the scans as
+  TibSun's mask/scan do-while, for or && loops, the outer loop as while or for, declaration orders, the column loop as for or while, 24
+  column declaration orders, the index operand orders).
+- In the function the same clamp makes the whole builder the image's (cell_offset in ecx at the loop head and killed by the scan pointer,
+  span_count and startcol in edx, cell_offset reloaded at the column loop's top) but for two operand orders (the scan pointer's lea and the
+  run-length store address) and the slots that follow tileptr's home. `MAX(0, i - first_col)` in the run (`span_count - MAX(0, i -
+  first_col) - max(0, left_clip)`) gives the run loop's schedule (VC6's two subtractions ahead of the `mov eax, 0`); on the template text it
+  is byte-identical. MAX at the start column, at left_clip or at `max(0, run)` changes those sites' code away from the image's (59, 397, 77
+  lines), so those three are the template: the image's text mixes the two spellings, each site readable from its code.
+- Landed with it: the row clip in TibSun's order (spanh and the clip amount from cliprect.Y, the stores, lock_y last; TibSun's verbatim
+  clip block with spanh declared beside spanw and the span read back from the field compiles byte-identically), and skip_extra declared
+  with clipped_out at the top ([compiler-local], found by search; anywhere ahead of the span-table builder compiles the same, and from
+  the builder on, every reference's place at the clip test among them, the RowAlpha row step's two loads swap: a first-use effect). Steps: MAX at the row offset 36 lines (28 with registers blind) at 6,976 B; with the run's MAX 34/26; TibSun's
+  row clip 30/21 at 6,967 B; skip_extra 27/17. Each reversed on the landed text: 75, 29, 34, 30.
+- The cost of the image's builder is two far ties: the RowAlpha row step's load order and the extra-image entry, where the record is
+  reloaded after Unlock ahead of cliprect.X and cliprect.Y, so its load cannot be shared with the clipped path (a jmp and a second load,
+  6 bytes). Neither is a numbering shift: dead-local rulers at the top, after the builder and ahead of skip_extra (31 states each) and
+  dead template probes never restore them. The RowAlpha order comes back with skip_extra early (landed) and in probes with ImageBase
+  from record + 1, clipped_out declared late or one more read of cliprect.Y. The extra entry is right only while the row-offset clamp is
+  the template or compares col with first_col (`col < first_col ? 0 : col - first_col` and two more spellings: entry right, but then the
+  builder's code differs, 80 lines); every form that clamps the difference itself (MAX, both ternaries, a named offset with MAX, with an
+  if or with the template) keeps it wrong; across the lane's 2,486 compiled variants none has both the image's builder and the
+  extra entry (1,607 the builder only, 47 the entry only). With the start column as TibSun's ternary the entry is right as well, but
+  that site's code is then narrowed to a byte (no zeroing xor: the image's is the template's int); on the held ClipLeft text below the
+  template at the row offset no longer brings the entry back, the col-against-first_col forms and the ternary start column do.
+- ClipLeft's immediate (item 2), read late in the box: VC6 stores ClipLeft's zero from ClipTop's edx only while right_clip's constant
+  is defined ahead of the init stores. Declared after them (still ahead of the left clip) the store is the image's immediate with the
+  regime kept, and with next started from this as well the whole frame is the image's (slots in view equal slots blind) at 2,433 B by
+  position, 30 lines, 20 with registers blind; the image defines right_clip at the right clip, after the stores too. Both held, not
+  landed: the body is then 6,971 or 6,973 B, since the extra entry's 6 bytes are no longer offset by the 4-byte register store and
+  next = this loads from this's home (o157_tools/isotype_held_clipleft_imm_31.cpp and isotype_held_clipleft_imm_nextthis_30.cpp).
+  Eight orders of the init stores themselves keep the zero in edx.
+- right_clip at its evidenced place (item 3): 127 to 255 lines on the MAX texts. The image local at the SrcPixel store keeps the regime
+  only with clipped_out declared late (19 with registers blind), which the image contradicts (it stores clipped_out at the head and its
+  frame is 4 bytes larger).
+- Also flat or worse on the MAX texts: next = this (the head's store becomes the image's but the tile count is read through ecx and the
+  mask takes dx: 20/43); Get_Image_Data through tileptr; the buffer-width accessors spelled as fields or calls at eight sites
+  (byte-identical); per-loop `for (int row ...)` counters (the Z block's split flips the alpha-only end check's multiply, the same step as
+  the column loop as RobinDigitalPro's for or the work point direct-initialized); the Lock-failure branch written as `DestPtr != NULL`
+  with an else; the extra condition's operand order; the two-int frame; builder statement, declaration and loop forms.
+- Reading for the next attempt: with the builder now the image's instruction for instruction, the extra entry's order can differ from the
+  image only through what is still ours elsewhere (the head's this/tileptr webs, right_clip early, the image local's place), so it is
+  most likely downstream of those three rather than a separate tie; probe stores of record or cliprect fields at the extra block's top
+  (diagnosis) move the regime but never that order, and right_clip has to be defined after the init stores (ClipLeft) and ahead of the
+  left clip (the regime: ahead of the row clip 113 lines, at the right clip 127).
+- Next: start from the held ClipLeft text (right_clip after the init stores, next = this: frame, builder and ClipLeft the image's); the
+  extra entry with the image's builder (a row-offset text whose code is the difference clamped by its sign while the entry stays right);
+  then the head's home store from esi and next copied from esi with the image's slot order.
+- Calibration used: yes (skip_extra's place, found by search, named in the guard); the MAX forms are readings of the builder's code and
+  TibSun's row clip is reference text; probes, rulers and the lab were diagnosis only. The owner's ruling of 2026-11-30 stands: the
+  constructed Point2D work kept alive by one use is acceptable, flagged [compiler-local].
