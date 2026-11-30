@@ -8482,7 +8482,7 @@ ecx/edx swap can come from the colourer's rotating start) were read as hypothese
 Found in the rebuild (lane O156, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
 not exact; its parked draft moved from 195 to 68 instruction lines, 84 to 37 hunks and 37 to 19 lines with registers and slots blind, at
 the image's size (6,516 bytes by position for 2,234: ClipLeft's zero comes from a register where the image stores an immediate, so
-everything after it is 4 bytes early). About 2,300 compiles in the box (22:59 to 02:59Z); tools, variant sets and logs in
+everything after it is 4 bytes early). About 2,500 compiles in the box (22:59 to 02:59Z); tools, variant sets and logs in
 `private/dossiers/fable/o156_tools` (O152's v.py/sv.py/reg.py/rb.py/mk.py/d.py on this worktree; bt.py: compiles every variant of a set as
 its own unit in one Wine command and scores them like prep.py, about five times the single-compile rate under the shared compiler lock;
 gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no matched text. The Yuri's Revenge retail body 0x547CF0 (gamemd
@@ -8528,7 +8528,11 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
   column loop's first pass (the jump over the reload), which sends span_count and startcol to esi.
 - The head follows from one register: the image's `mov cx, [mask]` at the loop head frees ecx, so the tile count is read through esi; in
   the old draft tileptr's web held ecx at the loop head and every cursor temporary after the loop was one place off. A cursor shift
-  after a loop is read from the last temporary inside the loop before tuning the code after it.
+  after a loop is read from the last temporary inside the loop before tuning the code after it. On the landed text the tile pointer's
+  home is tileptr's, stored from ecx ahead of the copy and one slot higher than the image's: `next = this` with the compare through
+  tileptr gives the image's slot order (6,516 to 841 by position) at 70 lines and 22 with registers blind (next is then loaded from
+  this's home where the image copies esi); next and the compare both through this give the image's head store but the mask in dx
+  again (87). TibSun's `drawtest` copy and `int num` compile identically to each other (73 lines: one more local's numbering).
 - The constructed Point2D work is still a lever (with no use left, on the 177-line text, 187 lines): O147's open ruling item stands.
 - Probes that did not flip x or Height (diagnosis only): one or two extra uses of x or cliprect.Height stored into an unused field at the
   clip start, the head, the left clip, the right clip or the variation loop; the builder removed or called out of line (the whole
