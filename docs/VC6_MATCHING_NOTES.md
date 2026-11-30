@@ -8533,7 +8533,10 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
   tileptr gives the image's slot order (6,516 to 841 by position) at 70 lines and 22 with registers blind (next is then loaded from
   this's home where the image copies esi); next and the compare both through this give the image's head store but the mask in dx
   again (87). TibSun's `drawtest` copy and `int num` compile identically to each other (73 lines: one more local's numbering).
-- The constructed Point2D work is still a lever (with no use left, on the 177-line text, 187 lines): O147's open ruling item stands.
+- The constructed Point2D work is still a lever: with no use left 187 lines on the 177-line text and 78 (29 with registers blind) on
+  the landed one, so O147's open ruling item stands. With both evidenced places together (right_clip at the right clip and the image
+  local at the SrcPixel store) 149 random combinations of the landed-text toggles all lose the regime (246 at best). Declaration-count
+  windows (1 to 63 struct declarations ahead of the blit state) are flat on the landed text.
 - Probes that did not flip x or Height (diagnosis only): one or two extra uses of x or cliprect.Height stored into an unused field at the
   clip start, the head, the left clip, the right clip or the variation loop; the builder removed or called out of line (the whole
   allocation changes). Code-neutral block forms are flattened by the front end (`&&` chains against nested ifs, the FillDepth if/else
