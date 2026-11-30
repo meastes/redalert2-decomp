@@ -8686,7 +8686,7 @@ Found in the rebuild (lane O163, Opus max standing in for the Fable lane): xsurf
 exact; its guarded draft moved from 171 to 158 instruction lines (63 to 62 hunks, 96 to 88 with registers blind; 970 to 978
 bytes by position), at the image's size, frame (0x38) and multiply count. About 3,100 function compiles and 50 lab compiles in the box
 (05:43 to 07:05Z); scripts in `private/dossiers/fable/o163_tools` (O158's bt.py, lab.py, dbl.py, pin.py and ds.py on this worktree; lb.py
-a lab batch driver; genlab*.py the loop-2 lab units; slots.py the image-to-ours frame-slot map; y0..y14 the variant sets; j0.body.cpp
+a lab batch driver; genlab*.py the loop-2 lab units; slots.py the image-to-ours frame-slot map; y0..y18 the variant sets with gen13, gen14, gen16 and gen17 their generators; j0.body.cpp
 the draft with the image's join-form steep loop).
 
 - The rule (labs `lab1/e*.cpp`, then in place; probes only). The use counts O158 read are a symptom: VC6 makes an invariant
@@ -8724,6 +8724,8 @@ the draft with the image's join-form steep loop).
 - Next: the loop shape whose join does not dominate an exit when VC6's loop optimizer runs but whose code keeps one exit per loop
   (an exit the code generator merges into the main one, an entry the optimizer reads as a second loop entry, a test it drops only
   after the loop pass), or another reason VC6 skips the join's invariants; with it, the image's join-form steep loop (b_st.body.cpp,
-  j0.body.cpp) is the text to measure.
+  j0.body.cpp) is the text to measure. A cheap stand-in for that exit on j0 (`if (xterm < 0) break;` after the steep arm's
+  decision update) keeps the row step in the loop with the image's entry block and decision register: 291 lines, 39 hunks at
+  1,488 B; there pitch takes a register for part 2's two products where the image multiplies from memory, the next gap.
 - Calibration used: yes for the landed draft's statement orders (permutation and random searches, named in the guard); the
   mechanism readings are labs and probes only.
