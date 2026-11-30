@@ -8555,20 +8555,22 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
 
 Found in the rebuild (lane O158, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
 exact; its guarded draft moved from 1,254 to 1,049 bytes by position, 396 to 293 instruction lines and 70 to 43 hunks, at the image's size
-and now its frame (0x38). About 700 compiles in the box (01:58 to 03:00Z); scripts in `private/dossiers/fable/o158_tools` (bt.py: every
+and now its frame (0x38). About 1,100 compiles in the box (01:58 to 03:20Z); scripts in `private/dossiers/fable/o158_tools` (bt.py: every
 variant of a set compiled as its own unit in one Wine command and scored like prep.py, with the indicators frame, multiply count,
 cliprect.X in ebp at the entry, `sar ebp, 2`, and H/N for a hoisted or in-loop `2 * pitch`; lab.py and lab units of loop 2 alone; dbl.py
-the hoisted/in-loop reader for lab listings; ds.py the slot-blind diff; x0..x29 the variant sets).
+the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x35 the variant sets).
 
 - The hoist test (labs and in place, probes only). VC6 hoists `2 * pitch` out of loop 2 whenever pitch is not otherwise live in or after
   the loop, with any number of row steps. With pitch otherwise live it keeps the doubling in the loop only when the doubled value has at
-  most two uses (pitch also read at the loop head, or after the loop) or three (pitch also read in the decision arm); four row steps are
-  hoisted whatever else reads pitch (one to five other reads, in the head, the arm, the plots or after the loop). A hoisted value that
+  most two uses (pitch also read at the loop head, in the head and the arm, or after the loop) or three (pitch also read in the decision
+  arm); four row steps are hoisted whatever else reads pitch (one to five other reads, in the head, the arm, the plots or after the
+  loop). A hoisted value that
   loses its register is spilled to a frame slot and reloaded, never recomputed (lab `Lab_Lose`), and in this function it never loses
   (under heavy probes it took ebx from cliprect.X): so the image's in-loop `mov ecx, [pitch]; add ecx, ecx` is a value VC6 never hoisted.
   The same test keeps `2 * radx_squared` in loop 2 (radx_squared is read plainly at the head; without that read it is hoisted) and keeps
-  every doubling of the squares in both loops. The squares' recomputation before part 2 moves the test (removed, two row steps with a head
-  read are hoisted again), so it weighs the loop's other webs as well; this was not resolved further.
+  every doubling of the squares in both loops. Removing the squares' recomputation before part 2 does not move it. (Read the indicator
+  from the loop itself: a doubling counted from the last 40% of the listing, or from a register reused later, misreads; pin.py anchors
+  loop 2 after the last Put_Pixel call and looks for pitch's slot loaded and doubled there.)
 - Flat for the hoist: every spelling of the four steps (`a = a + pitch`, `&a[pitch]`, `+= -pitch`, a comma list, an `int const &` alias,
   `short(pitch)`, char pointers with `pitch * 2` or `pitch << 1`, the bottom pair first), the steps ahead of or between the yterm and pt.Y
   updates, inline step helpers by reference or by value (their parameter copies are propagated first), loop 2 left by its return or a
@@ -8590,7 +8592,7 @@ the hoisted/in-loop reader for lab listings; ds.py the slot-blind diff; x0..x29 
 - Structural leads, not at the image's size so not kept: O146's per-arm steep steps on the new draft remove the hoist and give 157 lines
   at 1,456 B, and with the draft's two products (8 multiplies) 184 lines at 1,472 B, frame 0x38; with the hoist suppressed by probe the
   right structure (8 multiplies, the top and bottom pixels through pt, the draft's part 2) is at 63 register-blind lines and 1,472 B.
-- Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or the web the
-  original has live in loop 2 that makes the test refuse four uses (the squares' recomputation shows the test counts other webs); the
-  per-arm form's 6-byte gap to the image's join form is the size of the difference.
+- Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or whatever
+  else makes the test refuse four uses (no web count, symbol count or other read found here does); the per-arm form's 6-byte gap to
+  the image's join form is the size of the difference.
 - Calibration used: no.
