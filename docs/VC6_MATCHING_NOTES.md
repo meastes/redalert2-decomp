@@ -8830,8 +8830,8 @@ AUTO=1 reading the slots from the frame; s0..s76 the sets; `bodies/` the texts n
 
 Found in the rebuild (lane O170, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
 moved from 87 to 2 instruction lines (25 hunks to 1; 0 with stack offsets blind; 304 to 2 bytes by position), at the image's size,
-frame and multiply count. About 4,700 function compiles in the box (10:23 to 12:23Z); scripts in `private/dossiers/o170/tools`
-(O168's bt.py, go.py, sums.py and tsz.py on this worktree; s0..s55 the sets with their logs; `bodies/new_draft.body.cpp` the landed
+frame and multiply count. About 5,200 function compiles in the box (10:23 to 12:05Z); scripts in `private/dossiers/o170/tools`
+(O168's bt.py, go.py, sums.py and tsz.py on this worktree; s0..s60 the sets with their logs; `bodies/new_draft.body.cpp` the landed
 text).
 
 - References (bounded look, first): no real helper names cliprect.Height before cliprect.Y at these sites. The TibSun archive's TRect
@@ -8860,7 +8860,7 @@ text).
   `Put_Pixel(point + Point2D(radx, 0), color)` at the side points (the draft's code), declaration order of every local (120 draws),
   step orders (160 draws) and 400 + 360 + 300 joint draws over plot forms, test forms per region, part 0, the side points, loop 2's
   tests, part-2 order, declaration places and nested tests; on the landed text, a second pixel variable for any subset of the plots,
-  the counter x as unsigned, long or cast, and about 2,300 more joint draws (plot forms, test styles per plot, the side points through
+  the counter x as unsigned, long or cast, and about 2,800 more joint draws (plot forms, test styles per plot, the side points through
   operator+, the counters through Point2D's +=, part 0's pt through its constructor, second pixel variables, ypos rows, nested
   tests). A live sum of point.Y and pt.Y ahead of loop 1 or between the loops (a volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
   -pt.Y)` or `pixel = point; pixel.X += x; pixel.Y -= pt.Y;` (P T with the operator pair, the negated row in a slot of its own, frame
