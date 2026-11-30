@@ -8606,6 +8606,11 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
   (byte-identical); per-loop `for (int row ...)` counters (the Z block's split flips the alpha-only end check's multiply, the same step as
   the column loop as RobinDigitalPro's for or the work point direct-initialized); the Lock-failure branch written as `DestPtr != NULL`
   with an else; the extra condition's operand order; the two-int frame; builder statement, declaration and loop forms.
+- Reading for the next attempt: with the builder now the image's instruction for instruction, the extra entry's order can differ from the
+  image only through what is still ours elsewhere (the head's this/tileptr webs, right_clip early, the image local's place), so it is
+  most likely downstream of those three rather than a separate tie; probe stores of record or cliprect fields at the extra block's top
+  (diagnosis) move the regime but never that order, and right_clip has to be defined after the init stores (ClipLeft) and ahead of the
+  left clip (the regime: ahead of the row clip 113 lines, at the right clip 127).
 - Next: start from the held ClipLeft text (right_clip after the init stores, next = this: frame, builder and ClipLeft the image's); the
   extra entry with the image's builder (a row-offset text whose code is the difference clamped by its sign while the entry stays right);
   then the head's home store from esi and next copied from esi with the image's slot order.
