@@ -8797,7 +8797,8 @@ hv*.py the helper-text variants with their own rows checked, g*.py the draft-tex
   takes ebx and the window edi, the image's pair exchanged; two reads at the top and the tested arm, ahead of Shape and the reset,
   after the stores and at the timer test, or at the top and after the stores change nothing. So the image's parent outranks the
   temporaries of the animated region (and the window) by about two references more than the draft's, and no statement the image
-  shows carries them.
+  shows carries them: unused copies of the parent (dead, removed) and the skip written as a break out of `do { } while (0)` or
+  `for (;;)` in place of `goto done` (no loop weight survives) compile to the draft's registers on the same probe.
 - Next: the source of the window/parent margin on the Mode3-to-Loops stretch (a candidate or a reference the original has there
   that the draft lacks, with every read and the IL size fixed by the image), and the construct that keeps the shape test a join until
   after the copy; then the image's 1,110 B follows.
