@@ -8861,8 +8861,8 @@ text).
   step orders (160 draws) and 400 + 360 + 300 joint draws over plot forms, test forms per region, part 0, the side points, loop 2's
   tests, part-2 order, declaration places and nested tests; on the landed text, a second pixel variable for any subset of the plots,
   the counter x as unsigned, long or cast, and about 2,300 more joint draws (plot forms, test styles per plot, the side points through
-  operator+, the counters through Point2D's +=, part 0's pt through its constructor, second pixel variables, ypos rows, nested tests). A live sum of point.Y and pt.Y ahead of loop 1
-  or between the loops (a volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
+  operator+, the counters through Point2D's +=, part 0's pt through its constructor, second pixel variables, ypos rows, nested
+  tests). A live sum of point.Y and pt.Y ahead of loop 1 or between the loops (a volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
   -pt.Y)` or `pixel = point; pixel.X += x; pixel.Y -= pt.Y;` (P T with the operator pair, the negated row in a slot of its own, frame
   0x40), a redundant upper X test ahead of Is_Point_Within (1,456 and 1,472 B), plot 3's store through buffer (top_right dead, 1,472 B),
   plots 2 and 3 both through one inline (T T), or plots 2 and 3 testing their row and column inline with no pixel assignment (P T,
@@ -8880,7 +8880,9 @@ text).
   sink's code), and the row recomputed in one of plot 4's own comparisons after the operator assignment gives that copy pt.Y's order
   (1,488 B, not merged). A sink ahead of plot 1 or after plot 4 merges or moves loop 2 instead. So the image's plot 4 reads like the
   second of two row instances in one block whose first leaves no code: look for source with such a pair (a merged or overwritten
-  row next to plot 4's operator assignment) that VC6 folds to one add.
+  row next to plot 4's operator assignment) that VC6 folds to one add. Two operator instances merge (`(point + Point2D(-x,
+  pt.Y)).Y` in a comparison after the assignment: the draft's code, point.Y's order); with the row only inside the comparisons it
+  takes pt.Y's order but is computed after the X tests (1,472 B), where the image computes it first.
 - Also flat or worse: TibSun's explicit xright and xleft counters in loop 1 (1,456 B; the decision register moves), a scalar y counter
   for loop 1 or both loops with point temporaries in part 0 (frame 0x3c to 0x44), `pt -= Point2D(0, 1)` (1,488 B).
 - Next: plot 4's load order with plots 2 and 3's code as the image: a second row instance in plot 4's block that leaves no code (the
