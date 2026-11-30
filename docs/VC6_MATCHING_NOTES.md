@@ -8679,3 +8679,50 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
 - Calibration used: yes (skip_extra's place, found by search, named in the guard); the MAX forms are readings of the builder's code and
   TibSun's row clip is reference text; probes, rulers and the lab were diagnosis only. The owner's ruling of 2026-11-30 stands: the
   constructed Point2D work kept alive by one use is acceptable, flagged [compiler-local].
+
+## Draw_Ellipse: VC6 makes a join block's invariants loop candidates only when the join dominates every exit of its loop; one exit ahead of either join gives that loop's image join block (found in the rebuild (lane O163, max))
+
+Found in the rebuild (lane O163, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
+exact; its guarded draft moved from 171 to 158 instruction lines (63 to 62 hunks, 96 to 88 with registers blind; 970 to 978
+bytes by position), at the image's size, frame (0x38) and multiply count. About 2,500 function compiles and 45 lab compiles in the box
+(05:43 to 06:52Z); scripts in `private/dossiers/fable/o163_tools` (O158's bt.py, lab.py, dbl.py, pin.py and ds.py on this worktree; lb.py
+a lab batch driver; genlab*.py the loop-2 lab units; slots.py the image-to-ours frame-slot map; y0..y14 the variant sets; j0.body.cpp
+the draft with the image's join-form steep loop).
+
+- The rule (labs `lab1/e*.cpp`, then in place; probes only). The use counts O158 read are a symptom: VC6 makes an invariant
+  doubling in a loop block a candidate (hoisted, or materialised as its own value) only when that block dominates every exit of
+  the loop. One extra exit ahead of the join (`if (color == 7) break;` at the loop head or inside the decision arm, or a return in
+  the arm) keeps loop 2's four row steps on `mov r, [pitch]; add r, r` in the loop, as the image, and folds `yterm += 2 *
+  radx_squared` into `lea r, [r + s*2]`, as the image; an extra exit after the join (ahead of the main test or after the plots) or
+  a conditional block at the head changes nothing. In the function the same probe at loop 1's head gives loop 1's join block
+  instruction for instruction (`mov eax, [xterm]; mov edx, [rady_squared]; lea eax, [eax + edx*2]; mov edx, [xright]; inc edx;
+  ...`, image lines 141 to 150), which no spelling of `xterm += 2 * rady_squared` reaches (six spellings, flat). So both of the
+  image's loops were optimised as if their joins did not dominate an exit, yet neither has a second exit in the code.
+- What does not supply such an exit: loops on a flag (`bool more = true; while (more)` with `more = false` in place of the break
+  and the plots in the else arm, `int done` with `while (!done)`, a flag recomputed each pass, `do .. while (more)`), `while
+  (yterm <= xterm)` with the inner break (a guard ahead of the loop, the back edges threaded past the test), `if (0) break;`: VC6
+  threads or folds all of them before the loop optimizer and hoists. 16 to 200 live distinct expressions ahead of part 2 (stored
+  to a global array) never stop the hoist (from 128 on VC6 also hoists `2 * radx_squared`); eight plots instead of four and a call
+  in the loop do not either.
+- Aliasing probes read the same way region by region but are not the mechanism: the address of pitch stored to a global keeps
+  the row step in loop 2, of rady_squared gives loop 1's join block and part 2's two reads of rady_squared, but each moves the
+  entry block (cliprect.X out of ebp) and part 1's pitch multiplies (memory operands where the image loads pitch once into edx).
+- Flat in the join form (all hoisted, the same bytes or slots only): the top steps as `+= -pitch` or `-= (unsigned)pitch`, two
+  steps through char pointers with `pitch << 1`, `pitch * 2` or `pitch + pitch`, `&p[pitch]`, the steps in pairs, `int step =
+  pitch` at function scope or in the loop, `&buffer[pitch] - buffer`, a row pointer `buffer + pitch`, `top_right` and
+  `bottom_left` derived from their partners (1,440 B). Flat on the draft: the plots as `(short)color` or `p[0]`, `unsigned short`
+  pointers, five spellings of loop 1's `xterm += 2 * rady_squared`, the part-2 statement order (140 orders at the image's size, none
+  below 171). Worse: TibSun's explicit xleft and xright counters in loop 1 with the pointers set from them (505 lines, 1,456 B,
+  frame 0x3C); part 2 without `rady_squared = rady * rady` (205 lines: that line splits the web), while the draft's `radx_squared
+  = radx * radx` compiles to nothing (the same bytes without it; dropped).
+- The new draft (search, not evidence, named in the guard): from O158's, loop 1's one-pixel steps as bottom-right, bottom-left,
+  top-right, top-left (720 join orders: 169), part 2's offsets each set just ahead of its first pointer (bottom offset, bottom-right,
+  top offset, top-right, top-left, bottom-left; 80 orders: 163), and the steep decision arm as xterm, top-right, xright,
+  bottom-left, xleft, bottom-right, the decision update, top-left (456 random arm orders and the 24 else orders: 158). The
+  steep loop is still O146's per-arm form, not the image's join shape.
+- Next: the loop shape whose join does not dominate an exit when VC6's loop optimizer runs but whose code keeps one exit per loop
+  (an exit the code generator merges into the main one, an entry the optimizer reads as a second loop entry, a test it drops only
+  after the loop pass), or another reason VC6 skips the join's invariants; with it, the image's join-form steep loop (b_st.body.cpp,
+  j0.body.cpp) is the text to measure.
+- Calibration used: yes for the landed draft's statement orders (permutation and random searches, named in the guard); the
+  mechanism readings are labs and probes only.
