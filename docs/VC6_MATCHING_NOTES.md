@@ -8780,3 +8780,40 @@ final.body.cpp the landed text, d020.body.cpp and g_iiii.body.cpp the two closes
   source order nor the statement order of pixel.X and pixel.Y moves.
 - Calibration used: yes for the landed part-2 order (permutation search, named in the guard); the loop shape, the pixel, the
   x count and the operand-order reading are labs and controlled variants.
+
+## Draw_Ellipse: VC6 orders a commutative sum of two struct fields by which field the source names first, and call arguments are named right to left; that order sets the clip sums, while loop 1's row sums follow neither order (found in the rebuild (lane O168, max))
+
+Found in the rebuild (lane O168, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; the guarded draft
+is unchanged (90 lines, 310 B by position). About 780 function compiles in the box (08:52 to 10:52Z); scripts and bodies in
+`private/dossiers/o168/tools` (O166's bt.py and helpers on this worktree; go.py a batch driver over whole body texts that
+adds region counts and flags; sums.py, which register each `add` of a pt.Y load and a point.Y load writes, plot by plot;
+s0..s56 the sets; `bodies/` the texts named below).
+
+- Field order (dead reads at the top of the function, probes only): VC6 orders `cliprect.Y + cliprect.Height` by which of
+  the two fields the source names first, as O166 read. `int probe = cliprect.Height;` turns O166's d020 (24 lines, 1,476 B)
+  into the redundant probe's state (3 lines, 1,478 B), and naming Y first does the reverse. Call and constructor arguments are
+  named right to left: `Point2D probe(cliprect.Y, cliprect.Height)` names Height first (3 lines) and `Point2D
+  probe(cliprect.Height, cliprect.Y)` names Y first (24 lines). Counts do not matter: 1 to 12 locals or other fields named
+  between, renamed variables, `long`, `unsigned short` and `register` types change nothing.
+- A coined helper (lab only, not landable): a range test `In(value, start, length)` (`value >= start && value < start +
+  length`) used for loop 1's clip tests, with every other test through Is_Point_Within, gives 3 lines at 1,478 B. That is the
+  redundant probe's state with no dead test: the arguments name cliprect.X directly and name Height before Y. With the helper
+  in every test it is 24 lines at 1,479 B. No reference has such a helper.
+- The row sums (sums.py; T where the add writes pt.Y's register, P where it writes point.Y's): the image is P T in loop 1
+  (plot 1, plot 4) and P T in loop 2. The source order of each sum never matters. When point.Y is named before pt.Y every text
+  gives T P in loop 1 and P T in loop 2. That is the only natural order, since part 0 computes bottom from point.Y before pt is
+  touched. With pt.Y named first (`int probe = pt.Y;`, lab only) every text gives P P | P P. With both dead reads (pt.Y and
+  Height first) the function is 4 bytes by position from exact and 0 lines with stack offsets blind; only the plot-4 load
+  orders of both loops still differ.
+- Loop 1's T P does not move while point.Y is named first. Flat: plot spellings (`+=`, negations, `point + Point2D(x, pt.Y)`
+  operators, temporaries, constructors, Is_Point_Within or written out per plot, a block-scoped TibSun `int ypos`, the order of
+  pixel.X and pixel.Y), the loop form after the goto, equivalent update spellings, declaration places (pt, pixel, x, every
+  local at the top), part 0 (`pt = Point2D(point.X, bottom)` compiles identically), part-1 and part-2 statement orders, 120
+  random joint draws over those axes, and extra live sums before or between the loops (each comes out T and moves no other).
+  TibSun's column counters are worse. Only semantic probes move it, and only plot 4 (to T): x++ in the arm, pt.Y's update in
+  the join, plot 2 written as a sum, plot 3 reusing plot 2's row. No text with point.Y named first gives loop 1's plot 1 P,
+  while loop 2's plot 1 is P in every text.
+- Next: what makes the image orient loop 1 like loop 2 (every other instruction is already equal, so most likely the order in
+  which the register allocator takes the two reload webs, not the sum's tree); then evidence for a helper that takes the clip
+  fields as arguments. Such a helper alone gives the held cliprect.X and the Height-first order without a dead test.
+- Calibration used: no (probes, labs and controlled variants only; no draft landed).
