@@ -8555,7 +8555,7 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
 
 Found in the rebuild (lane O157, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
 not exact; its parked draft moved from 68 to 27 instruction lines, 37 to 18 hunks and 19 to 17 lines with registers and slots blind, at
-the image's size (3,906 bytes by position for 6,516). About 1,700 function compiles and 250 lab compiles in the box (01:48 to 04:18Z);
+the image's size (3,906 bytes by position for 6,516). About 2,800 function compiles and 250 lab compiles in the box (01:48 to 04:18Z);
 tools, variant sets and logs in `private/dossiers/fable/o157_tools` (O156's bt.py, where a variant may now carry its own base text; lb.py
 and ld.py, a lab batch for the builder alone at about 0.5 s a compile, with markers for the scan pointer's register, span_count's register
 and the column loop's entry jump; ties.py, the per-region status of the head, builder, clip block, slot store and three far ties;
@@ -8587,8 +8587,8 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
   from record + 1, clipped_out declared late or one more read of cliprect.Y. The extra entry is right only while the row-offset clamp is
   the template or compares col with first_col (`col < first_col ? 0 : col - first_col` and two more spellings: entry right, but then the
   builder's code differs, 80 lines); every form that clamps the difference itself (MAX, both ternaries, a named offset with MAX, with an
-  if or with the template) keeps it wrong; across the lane's 1,443 compiled variants none has both the image's builder and the
-  extra entry (964 the builder only, 22 the entry only).
+  if or with the template) keeps it wrong; across the lane's 2,486 compiled variants none has both the image's builder and the
+  extra entry (1,607 the builder only, 47 the entry only).
 - ClipLeft's immediate (item 2), read late in the box: VC6 stores ClipLeft's zero from ClipTop's edx only while right_clip's constant
   is defined ahead of the init stores. Declared after them (still ahead of the left clip) the store is the image's immediate with the
   regime kept, and with next started from this as well the whole frame is the image's (slots in view equal slots blind) at 2,433 B by
