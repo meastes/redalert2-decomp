@@ -8554,13 +8554,13 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
 ## Draw_Ellipse: VC6 keeps loop 2's `2 * pitch` in the loop only when the doubled value has two or three uses and pitch is live beside it; the top and bottom pixels through pt give the image's frame; TibSun's text with them and per-arm steep steps is the new draft (found in the rebuild (lane O158, max))
 
 Found in the rebuild (lane O158, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
-exact; its guarded draft moved from 1,254 to 1,014 bytes by position and 396 to 235 instruction lines (70 to 63 hunks), at the image's
-size and now its frame (0x38) and multiply count (8). About 1,700 compiles in the box (01:58 to 03:20Z); scripts in
+exact; its guarded draft moved from 1,254 to 970 bytes by position and 396 to 171 instruction lines (70 to 63 hunks), at the image's
+size and now its frame (0x38) and multiply count (8). About 2,100 compiles in the box (01:58 to 03:25Z); scripts in
 `private/dossiers/fable/o158_tools` (bt.py: every
 variant of a set compiled as its own unit in one Wine command and scored like prep.py, with the indicators frame, multiply count,
 cliprect.X in ebp at the entry, `sar ebp, 2`, and H/N for a hoisted or in-loop `2 * pitch`; lab.py and lab units of loop 2 alone; dbl.py
-the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x39 the variant sets;
-b_st.body.cpp the join-form text below, q175.cpp the landed one).
+the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x41 the variant sets;
+b_st.body.cpp the join-form text below, h007.cpp the landed one).
 
 - The hoist test (labs and in place, probes only). VC6 hoists `2 * pitch` out of loop 2 whenever pitch is not otherwise live in or after
   the loop, with any number of row steps. With pitch otherwise live it keeps the doubling in the loop only when the doubled value has at
@@ -8597,7 +8597,10 @@ b_st.body.cpp the join-form text below, q175.cpp the landed one).
   steep arcs starting from the side pixels' xleft and xright, all four extreme pixels through pt, the extreme-pixel tests written out and
   both loops' tests through Is_Point_Within: 1,014 by position, 235 lines at 1,478 B, frame 0x38, the image's entry block and decision
   register, and pitch read in the steep loop (VC6 does not hoist a step that sits in both arms). With TibSun's repeated xleft and xright
-  and the counters interleaved in the arm it was 278 lines (landed first, then replaced). Its steep loop is not the image's shape (VC6
+  and the counters interleaved in the arm it was 278 lines (landed first, then replaced). Then, from random draws over statement orders
+  (search, not evidence, named in the guard): every clip test through Is_Point_Within, the decision arm as bottom-right, top-left, the
+  two counters, bottom-left, top-right and the decision updates last, and top-right set ahead of top-left in part 2: 970 by position,
+  171 lines, 63 hunks, 93 to 96 with registers blind; landed. Its steep loop is not the image's shape (VC6
   folds each arm's two steps into one); the axes beside it are flat (one
   decision variable, the squares' order, the part-2 statement order, which tests use the helper as long as the two loops and the extreme
   pixels differ: all through the helper is 1,488 B; 400 random joint draws of these axes, the arm orders and the counters' place).
@@ -8607,4 +8610,5 @@ b_st.body.cpp the join-form text below, q175.cpp the landed one).
 - Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or whatever
   else makes the test refuse four uses (no web count, symbol count or other read found here does); the per-arm form's 6-byte gap to
   the image's join form is the size of the difference.
-- Calibration used: no.
+- Calibration used: yes for the landed draft's statement orders (random draws over the decision arm, the part-2 pointer order and the
+  test spelling, named in the guard); the mechanism readings are probes and labs only.
