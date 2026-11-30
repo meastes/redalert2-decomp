@@ -5,6 +5,27 @@ Current state only (2026-11-19 ~08:20Z; account 1 parked, 91% at 04:30Z). Number
 [VC6 notes](VC6_MATCHING_NOTES.md). Open misses and debt: [OPEN_MISSES.md](OPEN_MISSES.md).
 Earlier owner periods are in [history/](history/).
 
+## Owner handoff (2026-11-30 ~17:35Z, account 1, before a compaction): start here
+
+**Account 1 pacing.** The user switched to account 1 at about 17:25Z. Opening reading 17:27Z: all models 0%, Fable 0%; both reset Sun 6 Dec 14:00Z. Budget about 0.68 points an hour per meter (95% over 140 h, ~16/day); plan shows "Max", so treat the first hours as calibration. Start with two lanes, hold further attempt lanes until the review session ("Recovery process review", uds:/tmp/cc-socks/85165.sock) reads the meter: send it a reading request about 19:30Z. Attempt lanes may run on Fable or Opus Max (user 2026-11-29); landings/records on ordinary Opus. Account 2 closed at 96% (17:11Z); it was cancelled.
+
+**Lanes running.** F147 (Fable, 2 h box from ~17:30Z): Draw_Tile 0x52C230 joining gibbo's banked c4 allocation with our draft (draft 13 lines slots-in-view / 6 registers-blind / 157 B). codex1 (Windows, Astra high): List_Proc 4th box (from its 422-line text; tree draft 427 lines). codex2 (Astra xhigh): switched to Init_Control_Animation 0x5E8130 (draft 215 lines) after Control_Proc landed; its redirect message was queued in its input box and had to be submitted by hand: check codex panes for "Working" vs idle, not just approval prompts.
+
+**Blocked/needs the user.** The ordinary Opus lane to set up gibbo's C2 priority tool (banks/c2log on ra2-decomp's banked-forms branch; patch a COPY of private/compiler-vc6sp3-8447/C2.DLL, sha a0cc45f83fd0..., under build/c2log; adapt c2prio.py to rebuild.py's compile; never on a build path) was refused by the Claude Code auto-mode classifier ("unauthorized access"): the user's approval came via the review session. Asked the user to confirm in this session; nasm 3.02 is installed (Homebrew).
+
+**gibbo (ra2-decomp).** Issue #463 (our notes on five shared functions); on the user's OK the review session asked for his Draw_Tile c3/c4 text and the C2 tool; he answered 17:20Z and published banks on branch banked-forms (fetched into private/reference/ra2-decomp as origin/banked-forms): Draw_Tile c3/c4, best forms for his ten open functions (banks/README.md), banks/c2log. His text is usable with attribution; his tool needs the user's word here. He matched Control_Proc's twin DefaultHandler (637e885a), which we ported.
+
+**Today's landings (all whole-file exact, published).** PR #4 Set_Map_Dimensions, PR #5 OnFind, PR #6 Dropship_Screen, PR #7 Control_Proc (joint count-anchor pool, DECISIONS 2026-11-30), drafts: Draw_Tile 13 lines, Draw_Ellipse 2 lines/2 B, Init_Control_Animation 215, List_Proc 427, Recalc (member at 176 of 174 IL units; ShapeSet::Count public would reach 174 but is unevidenced), route B for Dropship has no package. Reproduced .text 99.24%; ByteMatch 10 unmatched / 12,772 B; STATUS parked 11 / 27,390 B.
+
+**PR flow.** Held functions go up as PRs in meastes/redalert2-decomp (public, real history since the 2026-11-29 rewrite; publish_github.sh is a plain push; landing script merges github/main first and refuses pre-rewrite branches). The user approves in the review session or here; the owner merges by landing locally. Merge main into PR branches before review (catalog conflicts: restore a consistent catalog from the branch, then rebuild.py catalog + clean_catalog.py).
+
+**Latest full status (2026-11-30 ~17:35Z):**
+1. What happened: PR #7 Control_Proc landed (+7,734 B); Draw_Tile draft to 13 lines (O183: Next_Tile_From_Set inlined, its loop as for, [spelling]); Draw_Ellipse at 2 B (no natural lever left in-tree); Recalc member at 176 IL units (O187); route B no package (O185); gibbo published his banks and C2 tool; account 2 closed at 96%; switched to account 1; F147 started.
+2. Measures: Reproduced .text 99.24%; ByteMatch unmatched 10 functions / 12,772 B; STATUS parked 11 / 27,390 B; usage account 1 0%/0% at 17:27Z.
+3. Decision log: Next_Tile_From_Set for-loop [spelling] (reviewed: agreed); Control_Proc's tail Point2D accepted as readability alias (owner); joint count-anchor pool reading (reviewed: agreed, user approved PR #7); route B dropped (no package).
+4. Lanes: F147 Draw_Tile (Fable); codex1 List_Proc; codex2 Init_Control_Animation.
+5. Needs the user: confirm in this session the C2 tool setup (classifier refused it).
+
 ## Layout move at port parity (lane O88, 2026-11-25; user decision 2026-11-24/25)
 
 - **One tree at the root.** `rebuild/src` -> `src/`, `rebuild/include` -> `include/`, `rebuild/asm` -> `asm/`,
