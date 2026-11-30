@@ -11093,36 +11093,37 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 
 }
 
-#ifdef RA2_NON_MATCHING // not exact: 12353 bytes differ by position, 427 instruction lines in 196 hunks (stack offsets blind), ours 14,592 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-30, third, measured by lane O176; the attempt's scorer reads 422 lines in 196 hunks: the record through Get_Record, the column pointer kept through GetDC, getPointer's return tested before the cell type is read, the text width clipped before drawing, the search and selection-range case groups adjacent as in the image; the first GetParent result in the image's [esp+0x28] slot, the scroll bar width in edi, the selector in ebx and both OD_SETCELL CellData copies at the image's 0x5f8bb8/0x5f8c1c; left: the lookup key at [esp+0xe8] for [esp+0xf8], the 382-byte scroll bar region 0x5F6788-0x5F6906 (363 positions off; the attempt's joint-site form has it exact at 441 lines in 214 hunks, 12,738 B, with the copies 5 bytes late), WM_PAINT 150 lines, OD_ADDSTRINGW 66; its best by position 10,272 B at 658 lines; next: the lookup key and the saved previous-procedure result traced through the null-record return across the joint-site/delivered split; the row and column cell pointers across GetDC to the string member at 0x5F710D (image ebp, joint form edi); the LB_SETITEMDATA failure branch at 0x5F919A against RA2 1.001 from the LB_DELETESTRING argument setup); before: 13692 bytes differ by position, 555 instruction lines in 290 hunks (stack offsets blind), ours 14,672 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-30, measured by lane O164; the attempt's normalized scorer reads 550 lines in 290 hunks, 493 in 271 without the switch tables: the entry looks the record up through Control_Record, the parent handles around the notifications are locals of their own, the text-cell paint path passes one Point2D's two members to Text_Dimensions, the text-retrieval path tests LB_ERR and null in one short-circuit condition, sel_states deleted without a null test; left: the first GetParent result in edi for the image's [esp+0x28] slot, the scroll bar width in ebp for edi, the switch selector in esi for ebx, the two OD_SETCELL CellData copies at 0x5f8bf9/0x5f8c5d for 0x5f8bb8/0x5f8c1c; the attempt's joint-sites form has the image's slot, width register, selector and both copies at 1,024 lines in 310 hunks, 13,001 B, 275 calls; its best by position 11,346 B at 791 lines; next: the joint form's lookup-key slot and ebx selector carried through the first scroll bar query branch (which of rectangle, parent and previous procedure is reloaded before the first send), the earliest WM_PAINT text-cell hunk against RA2 1.001 (row/column iterator, measured width across clipping and drawing), the OD_SETCELL insertion and copy sites one at a time with both CellData copy constructors kept); before: 13762 bytes differ by position, 772 instruction lines in 325 hunks (stack offsets blind), ours 14,704 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-29, measured by lane O154; the attempt's normalized scorer reads 734 lines in 330 hunks, 684 in 311 without the switch tables: a preliminary switch skips the three messages used for the scroll bar state, the record fetched through Control_Table.getPointer, the insertion loop assigns the first-column and later-column cell types in separate branches, the main switch opens with the LB_GETITEMDATA, LB_SETTOPINDEX and LB_SETSEL groups; left: 275 calls for 274, the switch selector in esi for the image's ebx; next: the Control_Record(window) key copy and keyHash call kept with the first GetParent result against the image's [esp+0x28] slot, the returned record and scroll bar width through the first SetScrollInfo, the ArrayList replacement at 0x5F8C1C with its CellData copy constructor); before: 13825 bytes differ by position, 1061 instruction lines in 482 hunks (stack offsets blind), ours 14,480 B of 14,618, with 3 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 13820 bytes differ against the image-derived bound 005f6690 (14,618 body bytes, 6 padding) (position score 13820, was 12208, taken for the structure under the owner's ruling: 1,877 instruction lines off of 4,435, was 2,215 (stack offsets blind; 565 with registers blind too, was 603); 14,480 B, was 14,592; the frame, the switch layout and the inline decisions as before (lane F82): the two int add sites test `length() > position`, the spelling the delete-string case already has, so ArrayList::add's position clamp is kept as in the image (after `position < length()` VC6 folds it away), and the post-switch block's two parent handles are block locals (the image holds each in a scratch register and never writes the function's parent slot); with the clamp present the record and the parent take registers across the switch (ebx, edi) where the image reloads the record from its slot in each case, the preamble is 62 lines further off and the frame slots move (in the preamble the form without the clamp had the image's slots but for four); left: that allocation; the image keeps the message in ebx and the scroll bar width in edi from the preamble to the switch, so that all four saved registers are busy in the scroll block and the SendMessage pointer loses its register there, which is why the image loads it case by case and calls through memory in the paint loop (with the block's SendMessage calls taken out as a test the draft's cases load it as the image does); the add-string column loop reads its counter from memory with no strength reduction (reproduced only by a counter read through a named reference, no natural form found); the paint loop holds a zero in ebx through Get_Item_Text's expansion; the record's WideText delete is expanded in the post-switch block; before that position score 12208, was 13716: 2,215 instruction lines off of 4,435, was 2,876 (stack offsets blind; 603 with registers blind too, was 1,276); 14,592 B; the frame is the image's, 0x2d2c; the switch, the post-switch block and the erase-background return are laid out as in the image; every inline decision is the image's but one in the post-switch block (lane F81): the rest of ra2-decomp's ListBoxHandler ported (src/ownrdraw.cpp at 82250f72: the preamble, the paint case with the row text through the unit's Get_Item_Text, the selection, item-data, top-index, column, hit-test, delete-item and size cases, the post-switch block), and read against the image: the select-range case beside the item-rect case (the image calls its setSize's shrinkVector out of line, as an earlier site does), the Yuri's Revenge-only row bound of the button-down case left out, the add-string calls with the narrow branch first, the tip's empty test as a branch, the scroll bar's record looked up by a reference to the member (the image keeps its address and reads the member through it), the parent of each selection notice in a local of its own (the image holds it in a register and never writes the function's parent slot; with the parent out of the registers the record is reloaded from its slot in each case as in the image), the paint case's row index an LRESULT of its own (Get_Item_Text takes the index by reference, which kept the function's index in memory through the loop; the image has it in ebp); left: the preamble's rectangle sums are scheduled differently and the message is not held in ebx up to the switch, the paint loop keeps the SendMessage pointer in a register where the image calls through memory, ArrayList::add's position clamp is folded away at the two int sites, the record's WideText is deleted inline in the post-switch block where the image calls the scalar deleting destructor; before that position score 13716, was 13857: 2,938 instruction lines off of 4,435, was 3,759; 227 of 274 calls in order, was 202; 14,608 B, was 14,512 (lane F80): the three text-message groups ported from ra2-decomp's ListBoxHandler (src/ownrdraw.cpp at 82250f72, PR #406: the narrow search, add and get messages each convert or clear wide_messages and fall into the wide group, the node made through Add_Node and dropped through Remove_Node), which gives the image's switch (every case group at its own entry and in the image's layout order, the message kept in ebx), and the case groups in that text's source order; left: the frame is 0x204 over (0x2f30 for 0x2d2c), the post-switch block and the erase-background return are laid out early, the paint case has three wcsncpy sites for the image's two; the bank's newest order (origin/banked-forms 41d009df, 0x00618D40.cpp) gives the image's size exactly, 14,618 B, at 3,053 lines; before that position score 13857, was 13798, taken for the structure under the owner's ruling: 3,759 instruction lines off of 4,435, was 3,814; 202 of 274 calls in order, was 201; 14,512 B: the record fetched through the unit's Get_Record, ra2-decomp's Find_Data, which gives the image's out-of-line Dictionary::keyHash call at the top (lanes F77, F79); the whole port of ra2-decomp's ListBoxHandler (PR #406, unmarked there) is still to do; image-faithful widths; before that position score 13802, was 13791: the subclassed item height read and added as a dword before the low-word mask, as the image does at 0x005F861F; before that 13841; the three selection queries read the state through ArrayList::get as RA2 1.001 does, one indexed load each as in the image; before that 13847; the selection-change notifications sent with MAKEWPARAM and the SDK LBN_ codes; before that 14527; the message groups in the order of ra2-decomp's banked form banks/0x00618D40_lbh.cpp (11df85d), each RA2 handler and fall-through chain kept)
+#ifdef RA2_NON_MATCHING // not exact: not exact: 11984 bytes differ by position, 157 instruction lines in 92 hunks (stack offsets blind), ours 14,618 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-30, fourth, measured by lane O189; the attempt's scorer reads 157 lines in 92 hunks: the insertion case joins the failed node allocation and the failed LB_SETITEMDATA before LB_DELETESTRING as RA2 1.001 does, the WM_NCDESTROY/LB_RESETCONTENT stores in the image's order (ItemState, RangeMax, Position, IsEditFocus), the paint case's text buffer and column pointer scoped around GetDC, the OD_SETCELL grow and replace copies one byte late; left: the wide flag, the previous procedure and the result one slot off ([esp+0x20], [esp+0x3c], [esp+0x24] for [esp+0x24], [esp+0x40], [esp+0x20]; 56 bytes off in 0x5F6690-0x5F6788, the scroll bar region one byte), the wide add/insert case 26 lines, the get string/length group 20, LB_SETSEL 17, WM_PAINT 10; its best by position 6,011 B at 274 lines; next: the output-buffer test at 0x5F9396 and the message reload before the LB_GETTEXTLEN compare, traced through LB_GETITEMDATA and both copies; LB_SETSEL's new selection-array length against the old around 0x5F7AC1 and the value stored at 0x5F7ACD; the WM_PAINT column rectangle sums at 0x5F6ED9/0x5F6EDF against the two YR paint forms, then the text-cell member at 0x5F710D); before: 12353 bytes differ by position, 427 instruction lines in 196 hunks (stack offsets blind), ours 14,592 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-30, third, measured by lane O176; the attempt's scorer reads 422 lines in 196 hunks: the record through Get_Record, the column pointer kept through GetDC, getPointer's return tested before the cell type is read, the text width clipped before drawing, the search and selection-range case groups adjacent as in the image; the first GetParent result in the image's [esp+0x28] slot, the scroll bar width in edi, the selector in ebx and both OD_SETCELL CellData copies at the image's 0x5f8bb8/0x5f8c1c; left: the lookup key at [esp+0xe8] for [esp+0xf8], the 382-byte scroll bar region 0x5F6788-0x5F6906 (363 positions off; the attempt's joint-site form has it exact at 441 lines in 214 hunks, 12,738 B, with the copies 5 bytes late), WM_PAINT 150 lines, OD_ADDSTRINGW 66; its best by position 10,272 B at 658 lines; next: the lookup key and the saved previous-procedure result traced through the null-record return across the joint-site/delivered split; the row and column cell pointers across GetDC to the string member at 0x5F710D (image ebp, joint form edi); the LB_SETITEMDATA failure branch at 0x5F919A against RA2 1.001 from the LB_DELETESTRING argument setup); before: 13692 bytes differ by position, 555 instruction lines in 290 hunks (stack offsets blind), ours 14,672 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-30, measured by lane O164; the attempt's normalized scorer reads 550 lines in 290 hunks, 493 in 271 without the switch tables: the entry looks the record up through Control_Record, the parent handles around the notifications are locals of their own, the text-cell paint path passes one Point2D's two members to Text_Dimensions, the text-retrieval path tests LB_ERR and null in one short-circuit condition, sel_states deleted without a null test; left: the first GetParent result in edi for the image's [esp+0x28] slot, the scroll bar width in ebp for edi, the switch selector in esi for ebx, the two OD_SETCELL CellData copies at 0x5f8bf9/0x5f8c5d for 0x5f8bb8/0x5f8c1c; the attempt's joint-sites form has the image's slot, width register, selector and both copies at 1,024 lines in 310 hunks, 13,001 B, 275 calls; its best by position 11,346 B at 791 lines; next: the joint form's lookup-key slot and ebx selector carried through the first scroll bar query branch (which of rectangle, parent and previous procedure is reloaded before the first send), the earliest WM_PAINT text-cell hunk against RA2 1.001 (row/column iterator, measured width across clipping and drawing), the OD_SETCELL insertion and copy sites one at a time with both CellData copy constructors kept); before: 13762 bytes differ by position, 772 instruction lines in 325 hunks (stack offsets blind), ours 14,704 B of 14,618, with 3 references bound by the image's aligned sites (attempt of 2026-11-29, measured by lane O154; the attempt's normalized scorer reads 734 lines in 330 hunks, 684 in 311 without the switch tables: a preliminary switch skips the three messages used for the scroll bar state, the record fetched through Control_Table.getPointer, the insertion loop assigns the first-column and later-column cell types in separate branches, the main switch opens with the LB_GETITEMDATA, LB_SETTOPINDEX and LB_SETSEL groups; left: 275 calls for 274, the switch selector in esi for the image's ebx; next: the Control_Record(window) key copy and keyHash call kept with the first GetParent result against the image's [esp+0x28] slot, the returned record and scroll bar width through the first SetScrollInfo, the ArrayList replacement at 0x5F8C1C with its CellData copy constructor); before: 13825 bytes differ by position, 1061 instruction lines in 482 hunks (stack offsets blind), ours 14,480 B of 14,618, with 3 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 13820 bytes differ against the image-derived bound 005f6690 (14,618 body bytes, 6 padding) (position score 13820, was 12208, taken for the structure under the owner's ruling: 1,877 instruction lines off of 4,435, was 2,215 (stack offsets blind; 565 with registers blind too, was 603); 14,480 B, was 14,592; the frame, the switch layout and the inline decisions as before (lane F82): the two int add sites test `length() > position`, the spelling the delete-string case already has, so ArrayList::add's position clamp is kept as in the image (after `position < length()` VC6 folds it away), and the post-switch block's two parent handles are block locals (the image holds each in a scratch register and never writes the function's parent slot); with the clamp present the record and the parent take registers across the switch (ebx, edi) where the image reloads the record from its slot in each case, the preamble is 62 lines further off and the frame slots move (in the preamble the form without the clamp had the image's slots but for four); left: that allocation; the image keeps the message in ebx and the scroll bar width in edi from the preamble to the switch, so that all four saved registers are busy in the scroll block and the SendMessage pointer loses its register there, which is why the image loads it case by case and calls through memory in the paint loop (with the block's SendMessage calls taken out as a test the draft's cases load it as the image does); the add-string column loop reads its counter from memory with no strength reduction (reproduced only by a counter read through a named reference, no natural form found); the paint loop holds a zero in ebx through Get_Item_Text's expansion; the record's WideText delete is expanded in the post-switch block; before that position score 12208, was 13716: 2,215 instruction lines off of 4,435, was 2,876 (stack offsets blind; 603 with registers blind too, was 1,276); 14,592 B; the frame is the image's, 0x2d2c; the switch, the post-switch block and the erase-background return are laid out as in the image; every inline decision is the image's but one in the post-switch block (lane F81): the rest of ra2-decomp's ListBoxHandler ported (src/ownrdraw.cpp at 82250f72: the preamble, the paint case with the row text through the unit's Get_Item_Text, the selection, item-data, top-index, column, hit-test, delete-item and size cases, the post-switch block), and read against the image: the select-range case beside the item-rect case (the image calls its setSize's shrinkVector out of line, as an earlier site does), the Yuri's Revenge-only row bound of the button-down case left out, the add-string calls with the narrow branch first, the tip's empty test as a branch, the scroll bar's record looked up by a reference to the member (the image keeps its address and reads the member through it), the parent of each selection notice in a local of its own (the image holds it in a register and never writes the function's parent slot; with the parent out of the registers the record is reloaded from its slot in each case as in the image), the paint case's row index an LRESULT of its own (Get_Item_Text takes the index by reference, which kept the function's index in memory through the loop; the image has it in ebp); left: the preamble's rectangle sums are scheduled differently and the message is not held in ebx up to the switch, the paint loop keeps the SendMessage pointer in a register where the image calls through memory, ArrayList::add's position clamp is folded away at the two int sites, the record's WideText is deleted inline in the post-switch block where the image calls the scalar deleting destructor; before that position score 13716, was 13857: 2,938 instruction lines off of 4,435, was 3,759; 227 of 274 calls in order, was 202; 14,608 B, was 14,512 (lane F80): the three text-message groups ported from ra2-decomp's ListBoxHandler (src/ownrdraw.cpp at 82250f72, PR #406: the narrow search, add and get messages each convert or clear wide_messages and fall into the wide group, the node made through Add_Node and dropped through Remove_Node), which gives the image's switch (every case group at its own entry and in the image's layout order, the message kept in ebx), and the case groups in that text's source order; left: the frame is 0x204 over (0x2f30 for 0x2d2c), the post-switch block and the erase-background return are laid out early, the paint case has three wcsncpy sites for the image's two; the bank's newest order (origin/banked-forms 41d009df, 0x00618D40.cpp) gives the image's size exactly, 14,618 B, at 3,053 lines; before that position score 13857, was 13798, taken for the structure under the owner's ruling: 3,759 instruction lines off of 4,435, was 3,814; 202 of 274 calls in order, was 201; 14,512 B: the record fetched through the unit's Get_Record, ra2-decomp's Find_Data, which gives the image's out-of-line Dictionary::keyHash call at the top (lanes F77, F79); the whole port of ra2-decomp's ListBoxHandler (PR #406, unmarked there) is still to do; image-faithful widths; before that position score 13802, was 13791: the subclassed item height read and added as a dword before the low-word mask, as the image does at 0x005F861F; before that 13841; the three selection queries read the state through ArrayList::get as RA2 1.001 does, one indexed load each as in the image; before that 13847; the selection-change notifications sent with MAKEWPARAM and the SDK LBN_ codes; before that 14527; the message groups in the order of ra2-decomp's banked form banks/0x00618D40_lbh.cpp (11df85d), each RA2 handler and fall-through chain kept)
 namespace OwnerDraw {
 
 LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
 	BOOL wide_messages = TRUE;
+	WinData * data;
 	WNDPROC previous = NULL;
 	Window_Proc_Table.getValue(window, previous);
+	LRESULT result = 0;
 	HWND parent = GetParent(window);
 	int needs_scrollbar = -1;
 	int max_position = 0;
 	bool call_default = true;
-	LRESULT result = 0;
 
-	WinData * data = Get_Record(window);
+	data = Get_Record(window);
 	if (data == NULL) return 0;
 
 	int scrollbar_width = 2 * Border_Width + 18;
 
 	RECT client_rect;
-	GetClientRect(window, &client_rect);
 	RECT display_rect;
+	GetClientRect(window, &client_rect);
 	Get_Display_Rect(window, &display_rect);
+	Rect content_rect;
 	client_rect.bottom -= 2 * Border_Width;
 	client_rect.right -= 2 * Border_Width;
 	display_rect.left += Border_Width;
 	display_rect.right -= Border_Width;
 	display_rect.top += Border_Width;
 	display_rect.bottom -= Border_Width;
-	Rect content_rect;
 	content_rect.X = display_rect.left;
 	content_rect.Y = display_rect.top;
 	content_rect.Width = client_rect.right - client_rect.left;
@@ -11151,9 +11152,39 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		}
 	}
 
-	wchar_t converted[0x1400];
 	int index;
+	wchar_t converted[0x1400];
 	switch (message) {
+		case OD_GETCELLTIP: {
+			int count = SendMessage(window, LB_GETCOUNT, 0, 0);
+			int height = SendMessage(window, LB_GETITEMHEIGHT, 0, 0);
+			ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
+			if (!columns) return 0;
+			int x = LOWORD(wparam);
+			ColumnData * column = NULL;
+			int best_x = 0;
+			int best = -1;
+			int row = HIWORD(wparam) / height + data->Position;
+			for (int col = 0; col < columns->length(); ++col) {
+				columns->getPointer(&column, col);
+				if (column->xPos <= x && column->xPos > best_x) {
+					best = col;
+					best_x = column->xPos;
+				}
+			}
+			if (best == -1) return 0;
+			if (row < 0 || row >= count) return 0;
+			columns->getPointer(&column, best);
+			if (!column) return 0;
+			CellData * cell = NULL;
+			column->cells.getPointer(&cell, row);
+			if (cell && lparam) {
+				wcscpy((wchar_t *)lparam, cell->hint.get());
+				if (!wcslen(cell->hint.get())) return 1;
+			}
+			return 0;
+		}
+
 		case 0x4c4:
 		case 0x4c5:
 		case 0x4c6:
@@ -11289,8 +11320,8 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			for (int row = first; row <= last; row++) {
 				selections->replace((int &)wparam, row);
 			}
-			HWND owner = GetParent(window);
-			SendMessage(owner, WM_COMMAND, MAKEWPARAM(GetWindowLong(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window);
+			parent = GetParent(window);
+			SendMessage(parent, WM_COMMAND, MAKEWPARAM(GetWindowLong(window, GWL_ID), LBN_SELCHANGE), (LPARAM)window);
 			return(0);
 		}
 
@@ -11371,7 +11402,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			return(data->IsEditFocus);
 
 		case LB_GETITEMRECT: {
-			int index = (int)wparam;
+			index = (int)wparam;
 			if (index < data->Position) {
 				return(-1);
 			}
@@ -11379,11 +11410,11 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				return(-1);
 			}
 			int item_height = SendMessage(window, LB_GETITEMHEIGHT, 0, 0);
-			int relative = index - data->Position;
-			if (relative > (client_rect.bottom - client_rect.top) / item_height) {
+			if (index - data->Position > (client_rect.bottom - client_rect.top) / item_height) {
 				return(-1);
 			}
 			RECT * out = (RECT *)lparam;
+			int relative = index - data->Position;
 			out->top = relative * item_height;
 			out->bottom = out->top + item_height;
 			out->left = client_rect.left;
@@ -11428,23 +11459,6 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			}
 			break;
 
-		case OD_SETCOLOR: {
-			ArrayList<int> * row_colors = (ArrayList<int> *)data->ItemState;
-			if (row_colors == NULL) {
-				row_colors = new ArrayList<int>;
-				data->ItemState = (int)row_colors;
-			}
-			index = (int)wparam;
-			if (index >= row_colors->length()) {
-				int blank = -1;
-				row_colors->setSize(index + 1, blank);
-			}
-			int color = (int)lparam;
-			row_colors->replace(color, index);
-			InvalidateRect(window, NULL, FALSE);
-			break;
-		}
-
 		case OD_SUBCLASSED:
 			data->IsEditFocus = -1;
 			SendMessage(window, LB_SETITEMHEIGHT, (WPARAM)-1, ((data->Font->LineHeight + 2) & 0xFFFF));
@@ -11476,41 +11490,6 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			((NodeList *)data)->Remove_Node((TextNode *)((DELETEITEMSTRUCT *)lparam)->itemData);
 			result = 1;
 			break;
-
-		case OD_GETCELLTIP: {
-			int count = SendMessage(window, LB_GETCOUNT, 0, 0);
-			int item_height = SendMessage(window, LB_GETITEMHEIGHT, 0, 0);
-			ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
-			if (columns != NULL) {
-				int row = data->Position + (int)HIWORD(wparam) / item_height;
-				int best_column = -1;
-				int best_x = 0;
-				ColumnData * column = NULL;
-				for (int col = 0; col < columns->length(); col++) {
-					columns->getPointer(&column, col);
-					if (column->xPos <= (int)LOWORD(wparam)) {
-						if (column->xPos > best_x) {
-							best_column = col;
-							best_x = column->xPos;
-						}
-					}
-				}
-				if (best_column != -1 && row >= 0 && row < count) {
-					columns->getPointer(&column, best_column);
-					if (column != NULL) {
-						CellData * cell;
-						if (!column->cells.getPointer(&cell, row)) return 0;
-						if (cell != NULL && lparam != 0) {
-							wcscpy((wchar_t *)lparam, cell->hint.get());
-							if (wcslen(cell->hint.get()) == 0) {
-								return(1);
-							}
-						}
-					}
-				}
-			}
-			return(0);
-		}
 
 		case OD_REMOVECOLUMN: {
 			ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
@@ -11561,6 +11540,23 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			return(column_id);
 		}
 
+		case OD_SETCOLOR: {
+			ArrayList<int> * row_colors = (ArrayList<int> *)data->ItemState;
+			if (row_colors == NULL) {
+				row_colors = new ArrayList<int>;
+				data->ItemState = (int)row_colors;
+			}
+			index = (int)wparam;
+			if (index >= row_colors->length()) {
+				int blank = -1;
+				row_colors->setSize(index + 1, blank);
+			}
+			int color = (int)lparam;
+			row_colors->replace(color, index);
+			InvalidateRect(window, NULL, FALSE);
+			break;
+		}
+
 		case 0x4c7:
 		case 0x4c8:
 			wide_messages = FALSE;
@@ -11592,49 +11588,53 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 					Char_To_Wide(node->Data, (char *)lparam, -1);
 				}
 				result = CallWindowProc(previous, window, LB_SETITEMDATA, position, (LPARAM)node);
-				if (result != -1 && result != -2) {
-					result = position;
-					if (message != 0x4c8 && position != -1) {
-						ArrayList<int> * row_colors = (ArrayList<int> *)data->ItemState;
-						if (row_colors != NULL && row_colors->length() > position) {
-							int color = -1;
-							row_colors->add(color, position);
-						}
-						ArrayList<int> * sel_states = (ArrayList<int> *)data->RangeMax;
-						if (sel_states != NULL && sel_states->length() > position) {
-							int selected = 0;
-							sel_states->add(selected, position);
-						}
-					}
-					if (message == 0x4c8 || position < 0) {
-						position = SendMessage(window, LB_GETCOUNT, 0, 0);
-					}
-					ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
-					CellData cell;
-					if (columns != NULL) {
-						ColumnData * column = NULL;
-						for (int col = 0; col < columns->length(); ++col) {
-							columns->getPointer(&column, col);
-
-							/*
-							 * The first column added implicitly holds the row's listbox string,
-							 * so the new row gets a PRIMARY cell there and INVALID cells elsewhere.
-							 */
-							if (col == 0) {
-								cell.type = CellData::PRIMARY;
-							} else {
-								cell.type = CellData::INVALID;
-							}
-							column->cells.add(cell, position);
-						}
-					}
-					break;
+			} else {
+				result = LB_ERRSPACE;
+			}
+			if (result == LB_ERR || result == LB_ERRSPACE) {
+				CallWindowProc(previous, window, LB_DELETESTRING, position, 0);
+				if (node != NULL) {
+					((NodeList *)data)->Remove_Node(node);
 				}
 			} else {
-				result = -2;
+				result = position;
+				if (message != 0x4c8 && position != -1) {
+					ArrayList<int> * row_colors = (ArrayList<int> *)data->ItemState;
+					if (row_colors != NULL && row_colors->length() > position) {
+						int color = -1;
+						row_colors->add(color, position);
+					}
+					ArrayList<int> * sel_states = (ArrayList<int> *)data->RangeMax;
+					if (sel_states != NULL && sel_states->length() > position) {
+						int selected = 0;
+						sel_states->add(selected, position);
+					}
+				}
+				int row = position;
+				if (message == 0x4c8 || row < 0) {
+					row = SendMessage(window, LB_GETCOUNT, 0, 0);
+				}
+				ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
+				CellData cell;
+				if (columns != NULL) {
+					ColumnData * column = NULL;
+					int col = 0;
+					for (; col < columns->length(); ++col) {
+						columns->getPointer(&column, col);
+
+						/*
+						 * The first column added implicitly holds the row's listbox string,
+						 * so the new row gets a PRIMARY cell there and INVALID cells elsewhere.
+						 */
+						if (col == 0) {
+							cell.type = CellData::PRIMARY;
+						} else {
+							cell.type = CellData::INVALID;
+						}
+						column->cells.add(cell, row);
+					}
+				}
 			}
-			CallWindowProc(previous, window, LB_DELETESTRING, position, 0);
-			if (node != NULL) ((NodeList *)data)->Remove_Node(node);
 			break;
 		}
 
@@ -11720,140 +11720,133 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			return(0);
 
 		case WM_PAINT: {
-			wchar_t string[512];
 			call_default = false;
 			BitFont * font = data->Font;
 			Draw_Dimmed_Back(content_rect, window, data->TextStyle);
 			Draw_Frame(AlternateSurface, content_rect, 1, -1);
 			int fill_color = Color_To_Pixel(Fill_Color);
 			RECT update_rect;
-			if (!GetUpdateRect(window, &update_rect, FALSE)) {
-				break;
-			}
-			int count = SendMessage(window, LB_GETCOUNT, 0, 0);
-			LONG style = GetWindowLong(window, GWL_STYLE);
-			LRESULT index = SendMessage(window, LB_GETTOPINDEX, 0, 0);
-			while (index < count) {
-				RECT item_rect;
-				if (SendMessage(window, LB_GETITEMRECT, index, (LPARAM)&item_rect) != -1) {
-					if (client_rect.top + item_rect.bottom > client_rect.bottom) {
-						break;
-					}
-					Get_Item_Text(window, index, string, 512);
-					ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
-					if (columns != NULL) {
-						if (SendMessage(window, LB_GETSEL, index, 0) > 0) {
-							Rect fill;
-							fill.X = item_rect.left + display_rect.left;
-							fill.Y = item_rect.top + display_rect.top;
-							fill.Width = item_rect.right - item_rect.left;
-							fill.Height = item_rect.bottom - item_rect.top;
-							AlternateSurface->Fill_Rect(fill, fill_color);
+			if (GetUpdateRect(window, &update_rect, FALSE)) {
+				int count = SendMessage(window, LB_GETCOUNT, 0, 0);
+				LONG style = GetWindowLong(window, GWL_STYLE);
+				int index = SendMessage(window, LB_GETTOPINDEX, 0, 0);
+				while (index < count) {
+					RECT item_rect;
+					if (SendMessage(window, LB_GETITEMRECT, index, (LPARAM)&item_rect) != -1) {
+						if (client_rect.top + item_rect.bottom > client_rect.bottom) {
+							break;
 						}
-						ColumnData * column = NULL;
-						HDC dc = GetDC(window);
-						for (int col = 0; col < columns->length(); ++col) {
-							columns->getPointer(&column, col);
-							CellData * cell;
-							if (!column->cells.getPointer(&cell, index) || cell == NULL || cell->type == CellData::INVALID) {
-								continue;
+						wchar_t string[512];
+						Get_Item_Text(window, index, string, 512);
+						ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
+						if (columns != NULL) {
+							if (SendMessage(window, LB_GETSEL, index, 0) > 0) {
+								Rect fill;
+								fill.X = item_rect.left + display_rect.left;
+								fill.Y = item_rect.top + display_rect.top;
+								fill.Width = item_rect.right - item_rect.left;
+								fill.Height = item_rect.bottom - item_rect.top;
+								AlternateSurface->Fill_Rect(fill, fill_color);
 							}
-							if (cell->type == CellData::TEXT || cell->type == CellData::PRIMARY) {
-								Rect area;
-								area.X = column->xPos + item_rect.left + display_rect.left;
-								area.Y = item_rect.top + display_rect.top;
-								area.Width = item_rect.right - item_rect.left;
-								area.Height = item_rect.bottom - item_rect.top;
-								if (cell->type == CellData::TEXT) {
-									wcscpy(string, cell->string.get());
-								} else {
-									Get_Item_Text(window, index, string, 0x200);
+							ColumnData * column = NULL;
+							HDC dc = GetDC(window);
+							for (int col = 0; col < columns->length(); ++col) {
+								columns->getPointer(&column, col);
+								CellData * cell;
+								if (!column->cells.getPointer(&cell, index) || cell == NULL || cell->type == CellData::INVALID) {
+									continue;
 								}
-								int color = cell->color;
-								if (color == -1) {
-									color = Text_Color;
-								}
-								if (style & WS_DISABLED) {
-									color = Disabled_Text_Color;
-								}
-								if (column->width) {
-									area.Width = column->width;
-								}
-								int limit = area.Width ? area.Width : 0xffff;
-								int room = display_rect.right - column->xPos - limit - item_rect.left - display_rect.left;
-								limit += (room < 0 ? room : 0);
-								SendMessageA(window, OD_RESTOREDC, 0, (LPARAM)dc);
-								int length = wcslen(string);
-								Point2D dim;
-								font->Text_Dimensions(string, &dim.X, &dim.Y, 0);
-								while (length && dim.X > limit) {
-									length--;
-									string[length] = 0;
-									wcscat(string, L"...");
+								if (cell->type == CellData::TEXT || cell->type == CellData::PRIMARY) {
+									Rect area((display_rect.left + item_rect.left) + column->xPos, item_rect.top + display_rect.top, item_rect.right - item_rect.left, item_rect.bottom - item_rect.top);
+									if (cell->type == CellData::TEXT) {
+										wcscpy(string, cell->string.get());
+									} else if (cell->type == CellData::PRIMARY) {
+										Get_Item_Text(window, index, string, 0x200);
+									}
+									int color = cell->color;
+									if (color == -1) {
+										color = Text_Color;
+									}
+									if (style & WS_DISABLED) {
+										color = Disabled_Text_Color;
+									}
+									if (column->width) {
+										area.Width = column->width;
+									}
+									int limit = area.Width ? area.Width : 0xffff;
+									int room = display_rect.right - limit - item_rect.left - display_rect.left - column->xPos;
+									if (room < 0) limit += room;
+									SendMessageA(window, OD_RESTOREDC, 0, (LPARAM)dc);
+									Point2D dim;
+									int length = wcslen(string);
 									font->Text_Dimensions(string, &dim.X, &dim.Y, 0);
+									while (length && dim.X > limit) {
+										string[length - 1] = 0;
+										length--;
+										wcscat(string, L"...");
+										font->Text_Dimensions(string, &dim.X, &dim.Y, 0);
+									}
+									OD_Draw_Text(color, font, area, string, wcslen(string), 0, 0, 0, 0);
+								} else if (cell->type == CellData::SURFACE) {
+									if (cell->surf) {
+										int height = cell->surf->Get_Height();
+										int width = cell->surf->Get_Width();
+										Rect image(column->xPos + item_rect.left + display_rect.left, (item_rect.bottom - item_rect.top - height) / 2 + item_rect.top + display_rect.top, width, height);
+										SurfaceCache.DrawTrans(image, *AlternateSurface, *cell->surf, DSurface::Build_Hicolor_Pixel(0xff, 0, 0xff));
+									}
+								} else if (cell->type == CellData::PING) {
+									Rect bar;
+									bar.X = column->xPos + item_rect.left + display_rect.left;
+									bar.Y = item_rect.top + display_rect.top;
+									bar.Width = 32;
+									bar.Height = 12;
+									int ping = cell->pingtime;
+									int color;
+									if (ping < 0) {
+										color = DSurface::Build_Hicolor_Pixel(0, 0, 0xc0);
+										ping = 1000;
+									} else if (ping < 300) {
+										color = DSurface::Build_Hicolor_Pixel(0, 0xc0, 0);
+									} else if (ping < 500) {
+										color = DSurface::Build_Hicolor_Pixel(0xc0, 0xc0, 0);
+									} else {
+										color = DSurface::Build_Hicolor_Pixel(0xc0, 0, 0);
+									}
+									Draw_Progress_Fill(bar, AlternateSurface, color, (ping << 16) / 1000);
 								}
-								OD_Draw_Text(color, font, area, string, wcslen(string), 0, 0, 0, 0);
-							} else if (cell->type == CellData::SURFACE) {
-								Surface * surface = cell->surf;
-								if (surface) {
-									int height = surface->Get_Height();
-									int width = surface->Get_Width();
-									Rect image;
-									image.X = column->xPos + item_rect.left + display_rect.left;
-									image.Y = (item_rect.bottom - item_rect.top - height) / 2 + item_rect.top + display_rect.top;
-									image.Width = width;
-									image.Height = height;
-									SurfaceCache.DrawTrans(image, *AlternateSurface, *surface, DSurface::Build_Hicolor_Pixel(0xff, 0, 0xff));
-								}
-							} else if (cell->type == CellData::PING) {
-								Rect bar;
-								bar.X = column->xPos + item_rect.left + display_rect.left;
-								bar.Y = item_rect.top + display_rect.top;
-								bar.Width = 32;
-								bar.Height = 12;
-								int ping = cell->pingtime;
-								int color;
-								if (ping < 0) {
-									color = DSurface::Build_Hicolor_Pixel(0, 0, 0xc0);
-									ping = 1000;
-								} else if (ping < 300) {
-									color = DSurface::Build_Hicolor_Pixel(0, 0xc0, 0);
-								} else if (ping < 500) {
-									color = DSurface::Build_Hicolor_Pixel(0xc0, 0xc0, 0);
-								} else {
-									color = DSurface::Build_Hicolor_Pixel(0xc0, 0, 0);
-								}
-								Draw_Progress_Fill(bar, AlternateSurface, color, (ping << 16) / 1000);
 							}
+							ReleaseDC(window, dc);
+						} else {
+							ArrayList<int> * row_colors = (ArrayList<int> *)data->ItemState;
+							int text_color;
+							int value;
+							if (row_colors == NULL || !row_colors->get(value, index) || value == -1) {
+								text_color = Text_Color;
+							} else {
+								text_color = value;
+							}
+							if ((style & WS_DISABLED) != 0) text_color = Disabled_Text_Color;
+							if (SendMessage(window, LB_GETSEL, index, 0) > 0) {
+								Rect fill;
+								fill.X = item_rect.left + display_rect.left;
+								fill.Y = item_rect.top + display_rect.top;
+								fill.Width = item_rect.right - item_rect.left;
+								fill.Height = item_rect.bottom - item_rect.top;
+								AlternateSurface->Fill_Rect(fill, fill_color);
+							}
+							Rect text_rect;
+							text_rect.X = item_rect.left + display_rect.left + 2;
+							text_rect.Y = display_rect.top + item_rect.top;
+							text_rect.Width = item_rect.right - item_rect.left;
+							text_rect.Height = item_rect.bottom - item_rect.top;
+							OD_Draw_Text(text_color, font, text_rect, string, wcslen(string), 0, 0, NULL, 0);
 						}
-						ReleaseDC(window, dc);
-					} else {
-						ArrayList<int> * row_colors = (ArrayList<int> *)data->ItemState;
-						int text_color;
-						if (row_colors == NULL || !row_colors->get(text_color, index) || text_color == -1) {
-							text_color = Text_Color;
-						}
-						if ((style & WS_DISABLED) != 0) text_color = Disabled_Text_Color;
-						if (SendMessage(window, LB_GETSEL, index, 0) > 0) {
-							Rect fill;
-							fill.X = item_rect.left + display_rect.left;
-							fill.Y = item_rect.top + display_rect.top;
-							fill.Width = item_rect.right - item_rect.left;
-							fill.Height = item_rect.bottom - item_rect.top;
-							AlternateSurface->Fill_Rect(fill, fill_color);
-						}
-						Rect text_rect;
-						text_rect.X = item_rect.left + display_rect.left + 2;
-						text_rect.Y = display_rect.top + item_rect.top;
-						text_rect.Width = item_rect.right - item_rect.left;
-						text_rect.Height = item_rect.bottom - item_rect.top;
-						OD_Draw_Text(text_color, font, text_rect, string, wcslen(string), 0, 0, NULL, 0);
 					}
+					++index;
 				}
-				++index;
+				ValidateRect(window, &update_rect);
+				if (data->ScrollBar) InvalidateRect(data->ScrollBar, NULL, FALSE);
 			}
-			ValidateRect(window, &update_rect);
-			if (data->ScrollBar) InvalidateRect(data->ScrollBar, NULL, FALSE);
 			break;
 		}
 
@@ -11931,10 +11924,10 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		if (!data->ScrollBar) {
 			data->ScrollBar = (HWND)1;
 			GetWindowLong(window, GWL_ID);
-			HWND owner = GetParent(window);
+			parent = GetParent(window);
 			RECT parent_display;
 			RECT win_display;
-			Get_Display_Rect(owner, &parent_display);
+			Get_Display_Rect(parent, &parent_display);
 			Get_Display_Rect(window, &win_display);
 			int x = win_display.left - parent_display.left;
 			int y = win_display.top - parent_display.top;
@@ -11942,7 +11935,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				x - scrollbar_width + client_rect.right + 1,
 				y + client_rect.top,
 				scrollbar_width, win_display.bottom - win_display.top,
-				owner, NULL, ProgramInstance, NULL);
+				parent, NULL, ProgramInstance, NULL);
 			data->ScrollWidth = scrollbar_width;
 			Subclass_Control(data->ScrollBar, 0);
 
@@ -11970,7 +11963,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			validate_rect.Y = y;
 			validate_rect.Width = x + client_rect.right + 1;
 			validate_rect.Height = client_rect.bottom + y + 1;
-			ValidateRect(owner, (const RECT *)&validate_rect);
+			ValidateRect(parent, (const RECT *)&validate_rect);
 		}
 	} else if (needs_scrollbar == 0 && data->ScrollBar && !data->SkipCheckPaint) {
 		DestroyWindow(data->ScrollBar);
@@ -11978,15 +11971,17 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		data->ScrollBar = NULL;
 		data->ScrollWidth = 0;
 		SetWindowPos(window, NULL, 0, 0, client_rect.right - client_rect.left + Border_Width + scrollbar_width + 1, client_rect.bottom - client_rect.top + 2 * Border_Width, SWP_NOMOVE);
-		HWND owner = GetParent(window);
+		parent = GetParent(window);
 		RECT parent_display;
-		Get_Display_Rect(owner, &parent_display);
+		Get_Display_Rect(parent, &parent_display);
 		RECT validate_rect;
-		validate_rect.left = display_rect.left - parent_display.left - 1;
-		validate_rect.top = display_rect.top - parent_display.top - 1;
-		validate_rect.right = display_rect.left - parent_display.left + client_rect.right + scrollbar_width;
-		validate_rect.bottom = display_rect.top - parent_display.top + client_rect.bottom + 1;
-		ValidateRect(owner, &validate_rect);
+		int x = display_rect.left - parent_display.left;
+		int y = display_rect.top - parent_display.top;
+		validate_rect.left = x - 1;
+		validate_rect.top = y - 1;
+		validate_rect.right = x + client_rect.right + scrollbar_width;
+		validate_rect.bottom = y + client_rect.bottom + 1;
+		ValidateRect(parent, &validate_rect);
 	}
 
 	if (call_default) {
