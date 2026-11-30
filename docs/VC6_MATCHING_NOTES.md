@@ -8790,8 +8790,14 @@ hv*.py the helper-text variants with their own rows checked, g*.py the draft-tex
   the draft's (parent ebp with its home, zero edi). The inverse read map on the same probe is one-sided: one extra read of the
   parent (a global store `Dropdown_Owner = parent;`) at any of eight places, the animated region included, never makes the parent
   win, and one extra window read in the tested arm, at the else arm's start, after the mode-4 stores or at the reset makes the
-  window stronger still (edi, whole; the parent keeps its home). So the victim is not chosen by the parent's weight; only removing
-  the window's read at Mode3 or Is_Animated_Control (above) gives up the window.
+  window stronger still (edi, whole; the parent keeps its home). Two extra parent reads do move it, by place: at the else arm's
+  start and the reset, after the mode-4 stores and the reset, after the mode-4 stores and ahead of Shape, or at Typing_Sound and
+  the else arm's start, the parent is whole with no home (frame 0x10), zero takes the image's ebp, `animated` the image's 0x12 and
+  the window is evicted, at the image's call list (137 to 138 lines; 552 B by position for the pair around Shape), but the parent
+  takes ebx and the window edi, the image's pair exchanged; two reads at the top and the tested arm, ahead of Shape and the reset,
+  after the stores and at the timer test, or at the top and after the stores change nothing. So the image's parent outranks the
+  temporaries of the animated region (and the window) by about two references more than the draft's, and no statement the image
+  shows carries them.
 - Next: the source of the window/parent margin on the Mode3-to-Loops stretch (a candidate or a reference the original has there
   that the draft lacks, with every read and the IL size fixed by the image), and the construct that keeps the shape test a join until
   after the copy; then the image's 1,110 B follows.
