@@ -8875,10 +8875,16 @@ text).
   swapped onto plots 2 and 3, a probe) both take pt.Y's order, so plot 4's point.Y order comes from the subtractions between the
   sums. TibSun's ypos and xpos scalars for plots 2 and 3, nested or negated test spellings, a known start value for loop 2 (pt.Y = 0
   stored ahead of the side points' calls) and rows from pt computed ahead of Lock all leave the orders as they are.
+- A lead (probes, not text): a second instance of the row sum in plot 4's own block turns plot 4's operator sum to pt.Y's order.
+  A volatile sink `sink = point.Y + pt.Y;` just ahead of plot 4 gives the sink point.Y's order and plot 4 pt.Y's (1,504 B for the
+  sink's code), and the row recomputed in one of plot 4's own comparisons after the operator assignment gives that copy pt.Y's order
+  (1,488 B, not merged). A sink ahead of plot 1 or after plot 4 merges or moves loop 2 instead. So the image's plot 4 reads like the
+  second of two row instances in one block whose first leaves no code: look for source with such a pair (a merged or overwritten
+  row next to plot 4's operator assignment) that VC6 folds to one add.
 - Also flat or worse: TibSun's explicit xright and xleft counters in loop 1 (1,456 B; the decision register moves), a scalar y counter
   for loop 1 or both loops with point temporaries in part 0 (frame 0x3c to 0x44), `pt -= Point2D(0, 1)` (1,488 B).
-- Next: plot 4's load order with plot 3's code as the image (a difference of IL that leaves no code, such as a merged temporary or a
-  coalesced copy around plots 3 and 4); then exact. The coined form with no dead text stands at the same 2 B (In() per axis at plot 2
+- Next: plot 4's load order with plots 2 and 3's code as the image: a second row instance in plot 4's block that leaves no code (the
+  lead above), or another IL difference around plots 3 and 4 such as a merged temporary or a coalesced copy; then exact. The coined form with no dead text stands at the same 2 B (In() per axis at plot 2
   or 3 alone); with TopLeft the coined helper is not needed for the clip sums.
 - Calibration used: yes for the landed form's TopLeft reads (found from the naming reading, not from a reference); no for the rest.
 
