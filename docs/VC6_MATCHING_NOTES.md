@@ -8830,7 +8830,7 @@ AUTO=1 reading the slots from the frame; s0..s76 the sets; `bodies/` the texts n
 
 Found in the rebuild (lane O170, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
 moved from 87 to 2 instruction lines (25 hunks to 1; 0 with stack offsets blind; 304 to 2 bytes by position), at the image's size,
-frame and multiply count. About 2,200 function compiles in the box (10:23 to 12:23Z); scripts in `private/dossiers/o170/tools`
+frame and multiply count. About 2,800 function compiles in the box (10:23 to 12:23Z); scripts in `private/dossiers/o170/tools`
 (O168's bt.py, go.py, sums.py and tsz.py on this worktree; s0..s36 the sets with their logs; `bodies/new_draft.body.cpp` the landed
 text).
 
@@ -8859,11 +8859,15 @@ text).
   at plot 3), store spellings and pointer types, `pt += Point2D(0, -1)` and `pt += Point2D(0, 1)` for the counters (the draft's code),
   `Put_Pixel(point + Point2D(radx, 0), color)` at the side points (the draft's code), declaration order of every local (120 draws),
   step orders (160 draws) and 400 + 360 + 300 joint draws over plot forms, test forms per region, part 0, the side points, loop 2's
-  tests, part-2 order, declaration places and nested tests. A live sum of point.Y and pt.Y ahead of loop 1 or between the loops (a
-  volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
+  tests, part-2 order, declaration places and nested tests; on the landed text, a second pixel variable for any subset of the plots,
+  the counter x as unsigned, long or cast, and 420 more joint draws (plot forms, test styles per plot, the side points through
+  operator+, the counters through Point2D's +=, part 0's pt through its constructor). A live sum of point.Y and pt.Y ahead of loop 1
+  or between the loops (a volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
   -pt.Y)` or `pixel = point; pixel.X += x; pixel.Y -= pt.Y;` (P T with the operator pair, the negated row in a slot of its own, frame
   0x40), a redundant upper X test ahead of Is_Point_Within (1,456 and 1,472 B), plot 3's store through buffer (top_right dead, 1,472 B),
-  or plots 2 and 3 both through one inline (T T). So the order follows plot 3's code and register pressure, not plot 4's text.
+  plots 2 and 3 both through one inline (T T), or plots 2 and 3 testing their row and column inline with no pixel assignment (P T,
+  but 1,466 to 1,468 B with the frame's slots moved). So the order follows plots 2 and 3's code and register pressure, not plot
+  4's text.
 - Also flat or worse: TibSun's explicit xright and xleft counters in loop 1 (1,456 B; the decision register moves), a scalar y counter
   for loop 1 or both loops with point temporaries in part 0 (frame 0x3c to 0x44), `pt -= Point2D(0, 1)` (1,488 B).
 - Next: plot 4's load order with plot 3's code as the image (a difference of IL that leaves no code, such as a merged temporary or a
