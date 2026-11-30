@@ -8826,6 +8826,51 @@ AUTO=1 reading the slots from the frame; s0..s76 the sets; `bodies/` the texts n
   and the Height-first order without a dead test).
 - Calibration used: yes (the operator pair's placement, found by search over plot forms, named in the guard); the
   field-order and argument-order readings are probes and controlled variants.
+## Draw_Ellipse: a read through an inline accessor names no field, so TRect's TopLeft gives the clip sums the image's order with real text; loop 1's plot-4 load order is set by plot 3's code and no spelling moves it; the draft is 2 lines (found in the rebuild (lane O170, max))
+
+Found in the rebuild (lane O170, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
+moved from 87 to 2 instruction lines (25 hunks to 1; 0 with stack offsets blind; 304 to 2 bytes by position), at the image's size,
+frame and multiply count. About 2,200 function compiles in the box (10:23 to 12:23Z); scripts in `private/dossiers/o170/tools`
+(O168's bt.py, go.py, sums.py and tsz.py on this worktree; s0..s36 the sets with their logs; `bodies/new_draft.body.cpp` the landed
+text).
+
+- References (bounded look, first): no real helper names cliprect.Height before cliprect.Y at these sites. The TibSun archive's TRect
+  has Is_Point_Within (the whole point), Is_Overlapping and Is_Valid, and its xsurface.cpp writes every Draw_Ellipse test out (Y
+  first); Renegade's wwlib (Westwood's own TRect and XSurface) has the same TRect and no range helper or ellipse; RA1's code has none;
+  RobinDigitalPro's 1.001 text writes the tests out (his Draw_Ellipse is O158's body); mischa85's is the archive's; ra2-decomp's
+  attempts log records that dk's PR #455 (not in the pinned copy) reaches 99.2% with a Row_Is_Visible helper in loop 1 that gibbo
+  labels steering, the same device as O168's coined In().
+- The accessor reading: a field read through an inline (Is_Point_Within, Top_Left(), the TopLeft property) names no field; only
+  direct reads count. Reading the rect's top edge through `cliprect.Top_Left().Y` or `cliprect.TopLeft.Y` in the first extreme test
+  alone, in loop 1's tests alone or in every test (X direct or also through TopLeft) gives O168's lab state (2 B by position, 0 lines
+  with stack offsets blind) with no dead read and no coined helper, on O166's d020 part-2 order; on the landed order it is 1,480 B of
+  code. The landed draft reads both corner fields through the TopLeft property in every test (search, not evidence: no reference reads
+  TopLeft at these sites).
+- What holds cliprect.X in loop 1: plot 2's or plot 3's X range test as its own condition at the call site (written out, or one
+  In() call per axis); the tests of plots 1 and 4 are free (written out, Is_Point_Within or a temporary straight into it compile the
+  same). One inline for the whole test (Is_Point_Within, or a six-argument helper) leaves cliprect.X in memory, loop 1 then reads
+  T T and the code is 1,470 B.
+- Plot 4 (the one difference): the image loads pt.Y first and adds point.Y into it; every text at the image's code loads point.Y
+  first. Flat on the 2 B state: twelve plot-4 spellings, a ten by ten plot-1 by plot-4 matrix (P P only when both plots call point's
+  own operator+, `point + Point2D(...)`, `(point + ...).Y` or with a TPoint2D temporary; every other pair T P), accumulate forms
+  (`pixel.Y = pt.Y; pixel.Y += point.Y`), negated and identity spellings of the row, temporary copies of point, a named offset point
+  shared by the plots, thirty plot-2 and plot-3 row spellings and the frame-neutral operator forms there (`point - Point2D(x, pt.Y)`
+  at plot 2; `Point2D(point.X + x, point.Y - pt.Y)`, `(point - Point2D(x, pt.Y)).Y` and `point + Point2D(x, 0) - Point2D(0, pt.Y)`
+  at plot 3), store spellings and pointer types, `pt += Point2D(0, -1)` and `pt += Point2D(0, 1)` for the counters (the draft's code),
+  `Put_Pixel(point + Point2D(radx, 0), color)` at the side points (the draft's code), declaration order of every local (120 draws),
+  step orders (160 draws) and 400 + 360 + 300 joint draws over plot forms, test forms per region, part 0, the side points, loop 2's
+  tests, part-2 order, declaration places and nested tests. A live sum of point.Y and pt.Y ahead of loop 1 or between the loops (a
+  volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
+  -pt.Y)` or `pixel = point; pixel.X += x; pixel.Y -= pt.Y;` (P T with the operator pair, the negated row in a slot of its own, frame
+  0x40), a redundant upper X test ahead of Is_Point_Within (1,456 and 1,472 B), plot 3's store through buffer (top_right dead, 1,472 B),
+  or plots 2 and 3 both through one inline (T T). So the order follows plot 3's code and register pressure, not plot 4's text.
+- Also flat or worse: TibSun's explicit xright and xleft counters in loop 1 (1,456 B; the decision register moves), a scalar y counter
+  for loop 1 or both loops with point temporaries in part 0 (frame 0x3c to 0x44), `pt -= Point2D(0, 1)` (1,488 B).
+- Next: plot 4's load order with plot 3's code as the image (a difference of IL that leaves no code, such as a merged temporary or a
+  coalesced copy around plots 3 and 4); then exact. The coined form with no dead text stands at the same 2 B (In() per axis at plot 2
+  or 3 alone); with TopLeft the coined helper is not needed for the clip sums.
+- Calibration used: yes for the landed form's TopLeft reads (found from the naming reading, not from a reference); no for the rest.
+
 ## Init_Control_Animation: an inlined helper's spelling is part of the caller's code even where the helper's own row cannot tell; one read of the window or the parent on the Mode3-to-Loops stretch decides the exchange (found in the rebuild (lane O167, max))
 
 Found in the rebuild (lane O167, Opus max standing in for the Fable lane): ownrdraw OwnerDraw::Init_Control_Animation 0x5E8130
