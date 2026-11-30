@@ -41,20 +41,99 @@
     "?Remove@DropshipLoadoutClass@@QAE_NH@Z": 4876816,
     "?Swizzler@@3VSwizzleManagerClass@@A": 11262056,
     "?Swizzle@SwizzleManagerClass@@UAGJPAPAX@Z": 6945568,
+    "?PlayerPtr@@3PAVHouseClass@@A": 10706356,
+    "??_7CCFileClass@@6B@": 7972512,
+    "??_7CDFileClass@@6B@": 7972440,
+    "_?_green_btn_names@?1??Dropship_Screen@@YIXXZ@4PAPBDA": 8216572,
+    "??0CCFileClass@@QAE@PBD@Z": 4624208,
+    "?Size@CCFileClass@@UAEHXZ": 4624720,
+    "??2@YAPAXI@Z": 7872535,
+    "?Read@CCFileClass@@UAEHPAXH@Z": 4624480,
+    "??1Buffer@@QAE@XZ": 4424720,
+    "??1BufferIOFileClass@@UAE@XZ": 4387664,
+    "??_C@_0M@HLDE@LOADOUT?4SHP?$AA@": 8217048,
+    "?Retrieve@MixFileClass@@SIPBXPBD@Z": 5854912,
+    "??_C@_0N@MAOM@PILOTLIT?4SHP?$AA@": 8217032,
+    "??_C@_0L@PJAI@XXICON?4SHP?$AA@": 8217020,
+    "_?_drop_btn_names@?1??Dropship_Screen@@YIXXZ@4PAPBDA": 8216560,
+    "??0Surface@@QAE@HH@Z": 4844944,
+    "??_7XSurface@@6B@": 7974796,
+    "??0Buffer@@QAE@PAXH@Z": 4424384,
+    "??_7BSurface@@6B@": 7974648,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
+    "??0RGBClass@@QAE@XZ": 4889328,
+    "??_C@_0N@EDNK@DROPSHIP?4PAL?$AA@": 8217004,
+    "_memmove": 7877264,
+    "?VisibleSurface@@3PAVSurface@@A": 8624464,
+    "?GamePalette@@3VPaletteClass@@A": 8617488,
+    "??0ConvertClass@@QAE@ABVPaletteClass@@0ABVSurface@@H_N@Z": 4732496,
+    "??_C@_09NCG@CAMEO?4PAL?$AA@": 8216992,
+    "?Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z": 4741792,
+    "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@HPBQAVTechnoTypeClass@@@Z": 4643792,
+    "?UnitTypes@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A": 10706248,
+    "?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A": 10748752,
+    "?HouseTypes@@3V?$DynamicVectorClass@PAVHouseTypeClass@@@@A": 10706184,
+    "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@": 7998364,
+    "??0ShapeButtonClass@@QAE@IPBVShapeSet@@HHHH_N@Z": 6770784,
+    "?CameoDrawer@@3PAVConvertClass@@A": 8594352,
+    "??_C@_0L@OHAG@DROPUP?4SHP?$AA@": 8216980,
+    "??_C@_0N@LLCA@DROPDOWN?4SHP?$AA@": 8216964,
+    "_?_loadout_slot_ys@?1??Dropship_Screen@@YIXXZ@4QAY124$$CBHA": 7997996,
+    "?Turn_On@ToggleClass@@QAEXXZ": 7254368,
+    "??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@HPBQAUButtonFadeEffect@@@Z": 4891152,
+    "??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@": 7998332,
+    "__imp__timeGetTime@0": 7972132,
+    "??RSystemTimerClass@@QBEHXZ": 6923312,
+    "??0?$VectorClass@PAUCrossDissolveEffect@@@@QAE@HPBQAUCrossDissolveEffect@@@Z": 4891232,
+    "??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@": 7998300,
+    "?AlphaBuffer@@3PAVABuffer@@A": 8590772,
+    "?MouseCursor@@3PAVMouse@@A": 8625256,
+    "?Release_Surface@ABuffer@@AAEXXZ": 4262864,
+    "??3@YAXPAX@Z": 7871803,
+    "??0ABuffer@@QAE@V?$TRect@H@@@Z": 4262496,
+    "?Keyboard@@3PAUKeyboardClass@@A": 8594536,
+    "?LogicalSurface@@3PAVSurface@@A": 8624476,
+    "?Clear@WWKeyboardClass@@QAEXXZ": 5450224,
+    "?SurfacesRestored@@3_NA": 8725468,
+    "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z": 4845216,
+    "?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z": 4264080,
+    "?Call_Back@@YIXXZ": 4726704,
+    "_?_green_light_ys@?1??Dropship_Screen@@YIXXZ@4QBHB": 7998176,
+    "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z": 4846496,
+    "__real@4@00000000000000000000": 7972664,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "??_C@_0BE@DBL@D?3?2Ra2?2Dropship?4cpp?$AA@": 8216944,
+    "??_C@_0BC@BKDM@TXT_CREDITS_COLON?$AA@": 8216924,
+    "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z": 7315136,
+    "?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z": 4888000,
+    "??RRandom2Class@@QAEHHH@Z": 6523040,
+    "__real@8@3fe08000000200000000": 7979648,
+    "_?_pilot_chance@?1??Dropship_Screen@@YIXXZ@4MB": 7997980,
+    "?Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z": 4888496,
+    "?BlueLeft@DSurface@@2HA": 8728516,
+    "?BlueRight@DSurface@@2HA": 8728512,
+    "?GreenLeft@DSurface@@2HA": 8728524,
+    "?GreenRight@DSurface@@2HA": 8728520,
+    "?RedLeft@DSurface@@2HA": 8728508,
+    "?RedRight@DSurface@@2HA": 8728504,
+    "?Update_Visible_Surface@@YIX_NPAVSurface@@PAV?$TRect@H@@@Z": 5115024,
+    "?DepthBuffer@@3PAVZBuffer@@A": 8625260,
+    "?Release_Surface@ZBuffer@@AAEXXZ": 7822576,
+    "??0ZBuffer@@QAE@V?$TRect@H@@@Z": 7822208,
+    "??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@": 7985684,
+    "??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@": 7998256,
+    "??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@": 7998224,
     "?Font_From_TPF@@YIPAVBitFont@@W4TextPrintType@@@Z": 4815440,
     "??_C@_19MEGK@?$AA?$CF?$AAs?$AA?$CF?$AAd?$AA?$AA@": 8217068,
     "_?cost_text@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4PAGA": 8727144,
     "_swprintf": 7878500,
     "_?max_text@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4PAGA": 8727224,
     "?String_Pixel_Width@BitFont@@QAEHPBGH@Z": 4396688,
-    "?HiddenSurface@@3PAVSurface@@A": 8624468,
-    "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z": 4846496,
     "??_C@_06NJCI@Yellow?$AA@": 8217060,
     "?Fetch_Scheme_By_Name@@YIPAVColorScheme@@PBDH@Z": 6700336,
     "?Fancy_Text_Print@@YA?AVPoint2D@@PBGAAVSurface@@ABV?$TRect@H@@ABV1@PAVColorScheme@@HW4TextPrintType@@ZZ": 4815680,
     "??H?$TPoint2D@H@@QBE?BV0@ABV0@@Z": 4412736,
     "??0?$TRect@H@@QAE@ABV?$TPoint2D@H@@HH@Z": 4537920,
-    "?Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z": 4741792,
     "??_C@_1BC@OJBI@?$AAN?$AAa?$AAm?$AAe?$AA?3?$AA?5?$AA?$CF?$AAs?$AA?$AA@": 8217212,
     "??_C@_1BC@FBNG@?$AAC?$AAo?$AAs?$AAt?$AA?3?$AA?5?$AA?$CF?$AAd?$AA?$AA@": 8217192,
     "??_C@_1BE@GHKL@?$AAC?$AAo?$AAs?$AAt?$AA?3?$AA?5?$AAN?$AA?1?$AAA?$AA?$AA@": 8217172,
@@ -65,10 +144,13 @@
     "??_C@_1BE@KFNG@?$AAA?$AAr?$AAm?$AAo?$AAr?$AA?3?$AA?5?$AA?$CF?$AAs?$AA?$AA@": 8217092,
     "??_C@_05DKMC@Green?$AA@": 8217084,
     "??_C@_03GOGG@Red?$AA@": 8217080,
-    "??2@YAPAXI@Z": 7872535,
-    "??3@YAXPAX@Z": 7871803,
-    "??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@": 7998224,
-    "??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@": 7998256,
+    "??_C@_0M@BGLH@DGREEN4?4SHP?$AA@": 8216588,
+    "??_C@_0M@HGEN@DGREEN3?4SHP?$AA@": 8216600,
+    "??_C@_0M@NGGI@DGREEN2?4SHP?$AA@": 8216612,
+    "??_C@_0M@DGAH@DGREEN1?4SHP?$AA@": 8216624,
+    "??_C@_0N@COJL@DROP0003?4SHP?$AA@": 8216636,
+    "??_C@_0N@IOLO@DROP0002?4SHP?$AA@": 8216652,
+    "??_C@_0N@GONB@DROP0001?4SHP?$AA@": 8216668,
     "_$E2": 4876064,
     "_$E5": 4876112,
     "_$E8": 4876144,
@@ -91,19 +173,111 @@
     "?Swizzle@DropshipLoadoutClass@@QAEXXZ": 4877072,
     "?Fetch@DropshipLoadoutClass@@QAEPAVTechnoTypeClass@@H@Z": 4877120,
     "?Get_Allowable_Index@DropshipLoadoutClass@@CIHPAVTechnoTypeClass@@@Z": 4877136,
-    "?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z": 4888000,
-    "?Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z": 4888496,
-    "??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@HPBQAUButtonFadeEffect@@@Z": 4891152,
-    "??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890832,
-    "??_7type_info@@6B@": 8066532,
-    "??0?$VectorClass@PAUCrossDissolveEffect@@@@QAE@HPBQAUCrossDissolveEffect@@@Z": 4891232,
+    "?Dropship_Screen@@YIXXZ": 4877200,
+    "__purecall": 4950368,
+    "??_GXSurface@@UAEPAXI@Z": 4264736,
+    "??_G?$VectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z": 4643520,
+    "?Get_Pixel_Clip@XSurface@@UBEHABVPoint2D@@ABV?$TRect@H@@@Z": 7815808,
+    "?Put_Pixel_Clip@XSurface@@UAE_NABVPoint2D@@HABV?$TRect@H@@@Z": 7815936,
+    "?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z": 7815424,
+    "?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z": 7815472,
+    "?Draw_Masked_Line@XSurface@@UAE_NABVPoint2D@@0I_N@Z": 7814832,
+    "?Draw_Masked_Dashed_Line@XSurface@@UAEHABVPoint2D@@0IQA_NH_N@Z": 7814816,
+    "?Draw_Dashed_Line@XSurface@@UAEHABVPoint2D@@0IQA_NH@Z": 7814192,
+    "?Plot_Line@XSurface@@UAE_NABV?$TRect@H@@AAVPoint2D@@1P6IXABV3@@Z@Z": 7814912,
+    "?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1ABVRGBClass@@MHH@Z": 7814896,
+    "?Draw_Depth_Antialiased_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1AAVRGBClass@@HH_N333M@Z": 7814880,
+    "?Draw_Depth_Glow_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1HHH_N@Z": 7814864,
+    "?Draw_Depth_Shaded_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1IHH_N@Z": 7814848,
+    "?Draw_Line@XSurface@@UAE_NABVPoint2D@@0H@Z": 7813456,
+    "?Draw_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1H@Z": 7813504,
+    "?Get_Pixel@XSurface@@UBEHABVPoint2D@@@Z": 7815632,
+    "?Put_Pixel@XSurface@@UAE_NABVPoint2D@@H@Z": 7815712,
+    "?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z": 7816880,
+    "?Fill@XSurface@@UAE_NH@Z": 7818784,
+    "?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z": 7816080,
+    "?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z": 7816128,
+    "?Blit_From@XSurface@@UAE_NABV?$TRect@H@@0ABVSurface@@00_N2@Z": 7819360,
+    "?Blit_From@XSurface@@UAE_NABV?$TRect@H@@ABVSurface@@0_N2@Z": 7819008,
+    "?Blit_From@XSurface@@UAE_NABVSurface@@_N1@Z": 7818848,
+    "??_GBSurface@@UAEPAXI@Z": 4264912,
+    "??_R0?AVSurface@@@8": 8184496,
+    "??_R0?AVXSurface@@@8": 8184520,
+    "??_R0?AVBSurface@@@8": 8184544,
+    "??_G?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEPAXI@Z": 4890752,
+    "?Error@CCFileClass@@UAEXHHPBD@Z": 4624384,
+    "?Set_Date_Time@CCFileClass@@UAE_NI@Z": 4625408,
+    "?Get_Date_Time@CCFileClass@@UAEIXZ": 4625232,
+    "?Close@CCFileClass@@UAEXXZ": 4624880,
+    "?Write@CCFileClass@@UAEHPBXH@Z": 4624432,
+    "?Seek@CCFileClass@@UAEHHH@Z": 4624624,
+    "?Open@CCFileClass@@UAEHH@Z": 4624928,
+    "?Is_Open@CCFileClass@@UBE_NXZ": 4624864,
+    "?Is_Available@CCFileClass@@UAE_NH@Z": 4624800,
+    "??_GCCFileClass@@UAEPAXI@Z": 4200864,
+    "??_R0?AVCCFileClass@@@8": 8177840,
     "??_G?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z": 4890992,
+    "??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z": 4891072,
+    "?Error@RawFileClass@@UAEXHHPBD@Z": 6523696,
+    "?Set_Date_Time@RawFileClass@@UAE_NI@Z": 6525680,
+    "?Get_Date_Time@RawFileClass@@UAEIXZ": 6525600,
+    "?Close@BufferIOFileClass@@UAEXXZ": 4390304,
+    "?Write@BufferIOFileClass@@UAEHPBXH@Z": 4388912,
+    "?Size@BufferIOFileClass@@UAEHXZ": 4390272,
+    "?Seek@BufferIOFileClass@@UAEHHH@Z": 4390032,
+    "?Read@BufferIOFileClass@@UAEHPAXH@Z": 4389504,
+    "?Open@CDFileClass@@UAEHPBDH@Z": 4653648,
+    "?Open@CDFileClass@@UAEHH@Z": 4652560,
+    "?Is_Open@BufferIOFileClass@@UBE_NXZ": 4388608,
+    "?Is_Available@BufferIOFileClass@@UAE_NH@Z": 4388576,
+    "?Delete@RawFileClass@@UAEHXZ": 6525504,
+    "?Create@RawFileClass@@UAEHXZ": 6525440,
+    "?Set_Name@CDFileClass@@UAEPBDPBD@Z": 4653392,
+    "??_GCDFileClass@@UAEPAXI@Z": 4200784,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVBufferIOFileClass@@@8": 8177928,
+    "??_R0?AVCDFileClass@@@8": 8177960,
+    "??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890832,
+    "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890912,
+    "??_7type_info@@6B@": 8066532,
+    "??_GSurface@@UAEPAXI@Z": 4264784,
+    "??_7Surface@@6B@": 7974944,
+    "?Can_Lock@Surface@@UBE_NHH@Z": 4264560,
+    "?entry_64@Surface@@UBE_NVPoint2D@@@Z": 4264576,
+    "?Get_Rect@Surface@@UBE?AV?$TRect@H@@XZ": 4264592,
+    "?Get_Width@Surface@@UBEHXZ": 4264640,
+    "?Get_Height@Surface@@UBEHXZ": 4264656,
+    "?Is_Direct_Draw@Surface@@UBE_NXZ": 4264768,
+    "?Lock@XSurface@@UBEPAXVPoint2D@@@Z": 4264672,
+    "?Unlock@XSurface@@UBE_NXZ": 4264688,
+    "?Is_Locked@XSurface@@UBE_NXZ": 4264704,
+    "?Is_Direct_Draw@XSurface@@UBE_NXZ": 4264720,
+    "?Lock@BSurface@@UBEPAXVPoint2D@@@Z": 4264816,
+    "?Bytes_Per_Pixel@BSurface@@UBEHXZ": 4264880,
+    "?Stride@BSurface@@UBEHXZ": 4264896,
+    "?File_Name@RawFileClass@@UBEPBDXZ": 4200768,
+    "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
     "?Resize@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z": 4889920,
     "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z": 4890096,
     "?Resize@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z": 4890528,
     "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z": 4890704,
+    "?Clear@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEXXZ": 4639968,
+    "?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z": 4640016,
+    "?GetItem@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z": 4640048,
+    "?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ": 4889344,
+    "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z": 4889392,
     "?GetItem@?$VectorClass@PAUButtonFadeEffect@@@@UBEPAUButtonFadeEffect@@H@Z": 4889424,
+    "?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ": 4889440,
+    "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z": 4889488,
     "?GetItem@?$VectorClass@PAUCrossDissolveEffect@@@@UBEPAUCrossDissolveEffect@@H@Z": 4889520,
+    "??8?$VectorClass@PAVTechnoTypeClass@@@@UBE_NABV0@@Z": 4641792,
+    "?Resize@?$VectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z": 4641856,
+    "?Clear@?$VectorClass@PAVTechnoTypeClass@@@@UAEXXZ": 4642032,
+    "?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z": 4642080,
+    "?ID@?$VectorClass@PAVTechnoTypeClass@@@@UAEHPBQAVTechnoTypeClass@@@Z": 4642144,
+    "?Resize@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z": 4642176,
+    "?ID@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAEHABQAVTechnoTypeClass@@@Z": 4642352,
     "??8?$VectorClass@PAUButtonFadeEffect@@@@UBE_NABV0@@Z": 4889536,
     "?Resize@?$VectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z": 4889600,
     "?Clear@?$VectorClass@PAUButtonFadeEffect@@@@UAEXXZ": 4889776,
@@ -187,7 +361,7 @@
           "resolved": 8727200
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876064,
@@ -239,7 +413,7 @@
           "resolved": 8727304
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876112,
@@ -291,7 +465,7 @@
           "resolved": 8727288
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876144,
@@ -343,7 +517,7 @@
           "resolved": 8727280
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876176,
@@ -395,7 +569,7 @@
           "resolved": 8727208
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876208,
@@ -447,7 +621,7 @@
           "resolved": 8727136
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876240,
@@ -531,7 +705,7 @@
           "resolved": 8727312
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876272,
@@ -591,7 +765,7 @@
           "resolved": 8727216
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876336,
@@ -651,7 +825,7 @@
           "resolved": 8727272
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876384,
@@ -711,7 +885,7 @@
           "resolved": 8727296
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876432,
@@ -755,7 +929,7 @@
           "resolved": 8727194
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876480,
@@ -807,7 +981,7 @@
           "resolved": 8727264
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876496,
@@ -867,7 +1041,7 @@
           "resolved": 8727188
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876528,
@@ -903,7 +1077,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876560,
@@ -930,7 +1104,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876592,
@@ -975,7 +1149,7 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876608,
@@ -1011,7 +1185,7 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4876816,
@@ -1047,7 +1221,7 @@
           "resolved": 4294967063
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4877024,
@@ -1091,7 +1265,7 @@
           "resolved": 2068468
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4877072,
@@ -1118,7 +1292,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4877120,
@@ -1154,10 +1328,2118 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4877136,
+      "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4877200,
+      "method": "004a6b90",
+      "body_bytes": 10797,
+      "body_sha256": "12a6e3a5365acdc40486c16ecff1cc2862edcb940f0d17230d14e751495a7850",
+      "padding_bytes": 3,
+      "full_extent_bytes": 10800,
+      "full_extent_sha256": "71d8d626321e481c9c7d9dd43b63dcba32d4d128da7566ac21ba27000fbf69af",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Dropship_Screen@@YIXXZ",
+      "symbol_prefix": "?Dropship_Screen@@YIXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 13,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 19,
+          "kind": 6,
+          "symbol": "?PlayerPtr@@3PAVHouseClass@@A",
+          "target": 10706356,
+          "addend": 0,
+          "resolved": 10706356
+        },
+        {
+          "offset": 49,
+          "kind": 6,
+          "symbol": "??_7CCFileClass@@6B@",
+          "target": 7972512,
+          "addend": 0,
+          "resolved": 7972512
+        },
+        {
+          "offset": 68,
+          "kind": 6,
+          "symbol": "??_7CDFileClass@@6B@",
+          "target": 7972440,
+          "addend": 0,
+          "resolved": 7972440
+        },
+        {
+          "offset": 74,
+          "kind": 6,
+          "symbol": "_?_green_btn_names@?1??Dropship_Screen@@YIXXZ@4PAPBDA",
+          "target": 8216572,
+          "addend": 0,
+          "resolved": 8216572
+        },
+        {
+          "offset": 87,
+          "kind": 20,
+          "symbol": "??0CCFileClass@@QAE@PBD@Z",
+          "target": 4624208,
+          "addend": 0,
+          "resolved": 4294714213
+        },
+        {
+          "offset": 99,
+          "kind": 20,
+          "symbol": "?Size@CCFileClass@@UAEHXZ",
+          "target": 4624720,
+          "addend": 0,
+          "resolved": 4294714713
+        },
+        {
+          "offset": 105,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2995226
+        },
+        {
+          "offset": 122,
+          "kind": 20,
+          "symbol": "?Size@CCFileClass@@UAEHXZ",
+          "target": 4624720,
+          "addend": 0,
+          "resolved": 4294714690
+        },
+        {
+          "offset": 136,
+          "kind": 20,
+          "symbol": "?Read@CCFileClass@@UAEHPAXH@Z",
+          "target": 4624480,
+          "addend": 0,
+          "resolved": 4294714436
+        },
+        {
+          "offset": 173,
+          "kind": 20,
+          "symbol": "??1Buffer@@QAE@XZ",
+          "target": 4424720,
+          "addend": 0,
+          "resolved": 4294514639
+        },
+        {
+          "offset": 192,
+          "kind": 20,
+          "symbol": "??1BufferIOFileClass@@UAE@XZ",
+          "target": 4387664,
+          "addend": 0,
+          "resolved": 4294477564
+        },
+        {
+          "offset": 209,
+          "kind": 6,
+          "symbol": "??_C@_0M@HLDE@LOADOUT?4SHP?$AA@",
+          "target": 8217048,
+          "addend": 0,
+          "resolved": 8217048
+        },
+        {
+          "offset": 214,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 977494
+        },
+        {
+          "offset": 219,
+          "kind": 6,
+          "symbol": "??_C@_0N@MAOM@PILOTLIT?4SHP?$AA@",
+          "target": 8217032,
+          "addend": 0,
+          "resolved": 8217032
+        },
+        {
+          "offset": 231,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 977477
+        },
+        {
+          "offset": 236,
+          "kind": 6,
+          "symbol": "??_C@_0L@PJAI@XXICON?4SHP?$AA@",
+          "target": 8217020,
+          "addend": 0,
+          "resolved": 8217020
+        },
+        {
+          "offset": 248,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 977460
+        },
+        {
+          "offset": 266,
+          "kind": 6,
+          "symbol": "_?_drop_btn_names@?1??Dropship_Screen@@YIXXZ@4PAPBDA",
+          "target": 8216560,
+          "addend": 4294967292,
+          "resolved": 8216556
+        },
+        {
+          "offset": 279,
+          "kind": 20,
+          "symbol": "??0CCFileClass@@QAE@PBD@Z",
+          "target": 4624208,
+          "addend": 0,
+          "resolved": 4294714021
+        },
+        {
+          "offset": 291,
+          "kind": 20,
+          "symbol": "?Size@CCFileClass@@UAEHXZ",
+          "target": 4624720,
+          "addend": 0,
+          "resolved": 4294714521
+        },
+        {
+          "offset": 297,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2995034
+        },
+        {
+          "offset": 321,
+          "kind": 20,
+          "symbol": "?Size@CCFileClass@@UAEHXZ",
+          "target": 4624720,
+          "addend": 0,
+          "resolved": 4294714491
+        },
+        {
+          "offset": 335,
+          "kind": 20,
+          "symbol": "?Read@CCFileClass@@UAEHPAXH@Z",
+          "target": 4624480,
+          "addend": 0,
+          "resolved": 4294714237
+        },
+        {
+          "offset": 342,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2994989
+        },
+        {
+          "offset": 402,
+          "kind": 20,
+          "symbol": "??0Surface@@QAE@HH@Z",
+          "target": 4844944,
+          "addend": 0,
+          "resolved": 4294934634
+        },
+        {
+          "offset": 427,
+          "kind": 6,
+          "symbol": "??_7XSurface@@6B@",
+          "target": 7974796,
+          "addend": 0,
+          "resolved": 7974796
+        },
+        {
+          "offset": 439,
+          "kind": 20,
+          "symbol": "??0Buffer@@QAE@PAXH@Z",
+          "target": 4424384,
+          "addend": 0,
+          "resolved": 4294514037
+        },
+        {
+          "offset": 445,
+          "kind": 6,
+          "symbol": "??_7BSurface@@6B@",
+          "target": 7974648,
+          "addend": 0,
+          "resolved": 7974648
+        },
+        {
+          "offset": 461,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 483,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 529,
+          "kind": 20,
+          "symbol": "??0RGBClass@@QAE@XZ",
+          "target": 4889328,
+          "addend": 0,
+          "resolved": 11595
+        },
+        {
+          "offset": 545,
+          "kind": 6,
+          "symbol": "??_C@_0N@EDNK@DROPSHIP?4PAL?$AA@",
+          "target": 8217004,
+          "addend": 0,
+          "resolved": 8217004
+        },
+        {
+          "offset": 550,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 977158
+        },
+        {
+          "offset": 564,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 2999496
+        },
+        {
+          "offset": 663,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2994668
+        },
+        {
+          "offset": 676,
+          "kind": 6,
+          "symbol": "?VisibleSurface@@3PAVSurface@@A",
+          "target": 8624464,
+          "addend": 0,
+          "resolved": 8624464
+        },
+        {
+          "offset": 693,
+          "kind": 6,
+          "symbol": "?GamePalette@@3VPaletteClass@@A",
+          "target": 8617488,
+          "addend": 0,
+          "resolved": 8617488
+        },
+        {
+          "offset": 701,
+          "kind": 20,
+          "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0ABVSurface@@H_N@Z",
+          "target": 4732496,
+          "addend": 0,
+          "resolved": 4294821887
+        },
+        {
+          "offset": 721,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2994610
+        },
+        {
+          "offset": 734,
+          "kind": 6,
+          "symbol": "?VisibleSurface@@3PAVSurface@@A",
+          "target": 8624464,
+          "addend": 0,
+          "resolved": 8624464
+        },
+        {
+          "offset": 751,
+          "kind": 6,
+          "symbol": "?GamePalette@@3VPaletteClass@@A",
+          "target": 8617488,
+          "addend": 0,
+          "resolved": 8617488
+        },
+        {
+          "offset": 759,
+          "kind": 20,
+          "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0ABVSurface@@H_N@Z",
+          "target": 4732496,
+          "addend": 0,
+          "resolved": 4294821829
+        },
+        {
+          "offset": 775,
+          "kind": 6,
+          "symbol": "??_C@_09NCG@CAMEO?4PAL?$AA@",
+          "target": 8216992,
+          "addend": 0,
+          "resolved": 8216992
+        },
+        {
+          "offset": 787,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 976921
+        },
+        {
+          "offset": 801,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 2999259
+        },
+        {
+          "offset": 900,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2994431
+        },
+        {
+          "offset": 913,
+          "kind": 6,
+          "symbol": "?VisibleSurface@@3PAVSurface@@A",
+          "target": 8624464,
+          "addend": 0,
+          "resolved": 8624464
+        },
+        {
+          "offset": 930,
+          "kind": 6,
+          "symbol": "?GamePalette@@3VPaletteClass@@A",
+          "target": 8617488,
+          "addend": 0,
+          "resolved": 8617488
+        },
+        {
+          "offset": 938,
+          "kind": 20,
+          "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0ABVSurface@@H_N@Z",
+          "target": 4732496,
+          "addend": 0,
+          "resolved": 4294821650
+        },
+        {
+          "offset": 960,
+          "kind": 20,
+          "symbol": "?Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z",
+          "target": 4741792,
+          "addend": 0,
+          "resolved": 4294830924
+        },
+        {
+          "offset": 976,
+          "kind": 20,
+          "symbol": "?Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z",
+          "target": 4741792,
+          "addend": 0,
+          "resolved": 4294830908
+        },
+        {
+          "offset": 992,
+          "kind": 20,
+          "symbol": "?Blitter_From_Flags@ConvertClass@@QBEPBVBlitter@@W4ShapeFlags_Type@@@Z",
+          "target": 4741792,
+          "addend": 0,
+          "resolved": 4294830892
+        },
+        {
+          "offset": 998,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 1025,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@HPBQAVTechnoTypeClass@@@Z",
+          "target": 4643792,
+          "addend": 0,
+          "resolved": 4294732859
+        },
+        {
+          "offset": 1031,
+          "kind": 6,
+          "symbol": "?UnitTypes@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A",
+          "target": 10706248,
+          "addend": 16,
+          "resolved": 10706264
+        },
+        {
+          "offset": 1037,
+          "kind": 6,
+          "symbol": "?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A",
+          "target": 10748752,
+          "addend": 16,
+          "resolved": 10748768
+        },
+        {
+          "offset": 1042,
+          "kind": 6,
+          "symbol": "?HouseTypes@@3V?$DynamicVectorClass@PAVHouseTypeClass@@@@A",
+          "target": 10706184,
+          "addend": 16,
+          "resolved": 10706200
+        },
+        {
+          "offset": 1060,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@",
+          "target": 7998364,
+          "addend": 0,
+          "resolved": 7998364
+        },
+        {
+          "offset": 1090,
+          "kind": 6,
+          "symbol": "?PlayerPtr@@3PAVHouseClass@@A",
+          "target": 10706356,
+          "addend": 0,
+          "resolved": 10706356
+        },
+        {
+          "offset": 1099,
+          "kind": 6,
+          "symbol": "?HouseTypes@@3V?$DynamicVectorClass@PAVHouseTypeClass@@@@A",
+          "target": 10706184,
+          "addend": 4,
+          "resolved": 10706188
+        },
+        {
+          "offset": 1126,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 1276,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 1315,
+          "kind": 6,
+          "symbol": "?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A",
+          "target": 10748752,
+          "addend": 16,
+          "resolved": 10748768
+        },
+        {
+          "offset": 1325,
+          "kind": 6,
+          "symbol": "?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A",
+          "target": 10748752,
+          "addend": 4,
+          "resolved": 10748756
+        },
+        {
+          "offset": 1336,
+          "kind": 6,
+          "symbol": "?UnitTypes@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A",
+          "target": 10706248,
+          "addend": 4,
+          "resolved": 10706252
+        },
+        {
+          "offset": 1349,
+          "kind": 6,
+          "symbol": "?PlayerPtr@@3PAVHouseClass@@A",
+          "target": 10706356,
+          "addend": 0,
+          "resolved": 10706356
+        },
+        {
+          "offset": 1570,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2993761
+        },
+        {
+          "offset": 1595,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2993736
+        },
+        {
+          "offset": 1709,
+          "kind": 20,
+          "symbol": "??0ShapeButtonClass@@QAE@IPBVShapeSet@@HHHH_N@Z",
+          "target": 6770784,
+          "addend": 0,
+          "resolved": 1891871
+        },
+        {
+          "offset": 1719,
+          "kind": 6,
+          "symbol": "?CameoDrawer@@3PAVConvertClass@@A",
+          "target": 8594352,
+          "addend": 0,
+          "resolved": 8594352
+        },
+        {
+          "offset": 1769,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2993562
+        },
+        {
+          "offset": 1810,
+          "kind": 6,
+          "symbol": "??_C@_0L@OHAG@DROPUP?4SHP?$AA@",
+          "target": 8216980,
+          "addend": 0,
+          "resolved": 8216980
+        },
+        {
+          "offset": 1815,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 975893
+        },
+        {
+          "offset": 1824,
+          "kind": 20,
+          "symbol": "??0ShapeButtonClass@@QAE@IPBVShapeSet@@HHHH_N@Z",
+          "target": 6770784,
+          "addend": 0,
+          "resolved": 1891756
+        },
+        {
+          "offset": 1862,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2993469
+        },
+        {
+          "offset": 1903,
+          "kind": 6,
+          "symbol": "??_C@_0N@LLCA@DROPDOWN?4SHP?$AA@",
+          "target": 8216964,
+          "addend": 0,
+          "resolved": 8216964
+        },
+        {
+          "offset": 1908,
+          "kind": 20,
+          "symbol": "?Retrieve@MixFileClass@@SIPBXPBD@Z",
+          "target": 5854912,
+          "addend": 0,
+          "resolved": 975800
+        },
+        {
+          "offset": 1917,
+          "kind": 20,
+          "symbol": "??0ShapeButtonClass@@QAE@IPBVShapeSet@@HHHH_N@Z",
+          "target": 6770784,
+          "addend": 0,
+          "resolved": 1891663
+        },
+        {
+          "offset": 1989,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2993342
+        },
+        {
+          "offset": 2050,
+          "kind": 6,
+          "symbol": "_?_loadout_slot_ys@?1??Dropship_Screen@@YIXXZ@4QAY124$$CBHA",
+          "target": 7997996,
+          "addend": 0,
+          "resolved": 7997996
+        },
+        {
+          "offset": 2072,
+          "kind": 20,
+          "symbol": "??0ShapeButtonClass@@QAE@IPBVShapeSet@@HHHH_N@Z",
+          "target": 6770784,
+          "addend": 0,
+          "resolved": 1891508
+        },
+        {
+          "offset": 2086,
+          "kind": 6,
+          "symbol": "?CameoDrawer@@3PAVConvertClass@@A",
+          "target": 8594352,
+          "addend": 0,
+          "resolved": 8594352
+        },
+        {
+          "offset": 2163,
+          "kind": 20,
+          "symbol": "?Turn_On@ToggleClass@@QAEXXZ",
+          "target": 7254368,
+          "addend": 0,
+          "resolved": 2375001
+        },
+        {
+          "offset": 2256,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@HPBQAUButtonFadeEffect@@@Z",
+          "target": 4891152,
+          "addend": 0,
+          "resolved": 11692
+        },
+        {
+          "offset": 2272,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@",
+          "target": 7998332,
+          "addend": 0,
+          "resolved": 7998332
+        },
+        {
+          "offset": 2292,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 2336,
+          "kind": 20,
+          "symbol": "??RSystemTimerClass@@QBEHXZ",
+          "target": 6923312,
+          "addend": 0,
+          "resolved": 2043772
+        },
+        {
+          "offset": 2375,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@PAUCrossDissolveEffect@@@@QAE@HPBQAUCrossDissolveEffect@@@Z",
+          "target": 4891232,
+          "addend": 0,
+          "resolved": 11653
+        },
+        {
+          "offset": 2393,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@",
+          "target": 7998300,
+          "addend": 0,
+          "resolved": 7998300
+        },
+        {
+          "offset": 2437,
+          "kind": 20,
+          "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@HPBQAVTechnoTypeClass@@@Z",
+          "target": 4643792,
+          "addend": 0,
+          "resolved": 4294731447
+        },
+        {
+          "offset": 2443,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 2454,
+          "kind": 6,
+          "symbol": "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@",
+          "target": 7998364,
+          "addend": 0,
+          "resolved": 7998364
+        },
+        {
+          "offset": 2513,
+          "kind": 6,
+          "symbol": "?MouseCursor@@3PAVMouse@@A",
+          "target": 8625256,
+          "addend": 0,
+          "resolved": 8625256
+        },
+        {
+          "offset": 2524,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 2535,
+          "kind": 20,
+          "symbol": "?Release_Surface@ABuffer@@AAEXXZ",
+          "target": 4262864,
+          "addend": 0,
+          "resolved": 4294350421
+        },
+        {
+          "offset": 2541,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2992058
+        },
+        {
+          "offset": 2552,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 2557,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2992774
+        },
+        {
+          "offset": 2572,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 2586,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 2618,
+          "kind": 20,
+          "symbol": "??0ABuffer@@QAE@V?$TRect@H@@@Z",
+          "target": 4262496,
+          "addend": 0,
+          "resolved": 4294349970
+        },
+        {
+          "offset": 2623,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 2631,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 2637,
+          "kind": 6,
+          "symbol": "?MouseCursor@@3PAVMouse@@A",
+          "target": 8625256,
+          "addend": 0,
+          "resolved": 8625256
+        },
+        {
+          "offset": 2647,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 2653,
+          "kind": 6,
+          "symbol": "?Keyboard@@3PAUKeyboardClass@@A",
+          "target": 8594536,
+          "addend": 0,
+          "resolved": 8594536
+        },
+        {
+          "offset": 2658,
+          "kind": 6,
+          "symbol": "?LogicalSurface@@3PAVSurface@@A",
+          "target": 8624476,
+          "addend": 0,
+          "resolved": 8624476
+        },
+        {
+          "offset": 2663,
+          "kind": 20,
+          "symbol": "?Clear@WWKeyboardClass@@QAEXXZ",
+          "target": 5450224,
+          "addend": 0,
+          "resolved": 570357
+        },
+        {
+          "offset": 2668,
+          "kind": 6,
+          "symbol": "?SurfacesRestored@@3_NA",
+          "target": 8725468,
+          "addend": 0,
+          "resolved": 8725468
+        },
+        {
+          "offset": 2683,
+          "kind": 6,
+          "symbol": "?SurfacesRestored@@3_NA",
+          "target": 8725468,
+          "addend": 0,
+          "resolved": 8725468
+        },
+        {
+          "offset": 2782,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 2825,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294932483
+        },
+        {
+          "offset": 2884,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 3091,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 3096,
+          "kind": 20,
+          "symbol": "?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z",
+          "target": 4264080,
+          "addend": 0,
+          "resolved": 4294351076
+        },
+        {
+          "offset": 3141,
+          "kind": 20,
+          "symbol": "?Call_Back@@YIXXZ",
+          "target": 4726704,
+          "addend": 0,
+          "resolved": 4294813655
+        },
+        {
+          "offset": 3192,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 3272,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 3370,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 3458,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2991873
+        },
+        {
+          "offset": 3532,
+          "kind": 20,
+          "symbol": "??0Surface@@QAE@HH@Z",
+          "target": 4844944,
+          "addend": 0,
+          "resolved": 4294931504
+        },
+        {
+          "offset": 3545,
+          "kind": 6,
+          "symbol": "??_7XSurface@@6B@",
+          "target": 7974796,
+          "addend": 0,
+          "resolved": 7974796
+        },
+        {
+          "offset": 3571,
+          "kind": 20,
+          "symbol": "??0Buffer@@QAE@PAXH@Z",
+          "target": 4424384,
+          "addend": 0,
+          "resolved": 4294510905
+        },
+        {
+          "offset": 3577,
+          "kind": 6,
+          "symbol": "??_7BSurface@@6B@",
+          "target": 7974648,
+          "addend": 0,
+          "resolved": 7974648
+        },
+        {
+          "offset": 3602,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2991729
+        },
+        {
+          "offset": 3780,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 3927,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 4099,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 4167,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2991164
+        },
+        {
+          "offset": 4182,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 4219,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 4520,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 4617,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 4622,
+          "kind": 20,
+          "symbol": "?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z",
+          "target": 4264080,
+          "addend": 0,
+          "resolved": 4294349550
+        },
+        {
+          "offset": 4855,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 5002,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2990329
+        },
+        {
+          "offset": 5017,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 5161,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 5319,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2990012
+        },
+        {
+          "offset": 5377,
+          "kind": 20,
+          "symbol": "??0Surface@@QAE@HH@Z",
+          "target": 4844944,
+          "addend": 0,
+          "resolved": 4294929659
+        },
+        {
+          "offset": 5402,
+          "kind": 6,
+          "symbol": "??_7XSurface@@6B@",
+          "target": 7974796,
+          "addend": 0,
+          "resolved": 7974796
+        },
+        {
+          "offset": 5414,
+          "kind": 20,
+          "symbol": "??0Buffer@@QAE@PAXH@Z",
+          "target": 4424384,
+          "addend": 0,
+          "resolved": 4294509062
+        },
+        {
+          "offset": 5420,
+          "kind": 6,
+          "symbol": "??_7BSurface@@6B@",
+          "target": 7974648,
+          "addend": 0,
+          "resolved": 7974648
+        },
+        {
+          "offset": 5464,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2989867
+        },
+        {
+          "offset": 5531,
+          "kind": 6,
+          "symbol": "??_7XSurface@@6B@",
+          "target": 7974796,
+          "addend": 0,
+          "resolved": 7974796
+        },
+        {
+          "offset": 5543,
+          "kind": 20,
+          "symbol": "??0Buffer@@QAE@PAXH@Z",
+          "target": 4424384,
+          "addend": 0,
+          "resolved": 4294508933
+        },
+        {
+          "offset": 5549,
+          "kind": 6,
+          "symbol": "??_7BSurface@@6B@",
+          "target": 7974648,
+          "addend": 0,
+          "resolved": 7974648
+        },
+        {
+          "offset": 5566,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2989765
+        },
+        {
+          "offset": 5664,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 5833,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2989498
+        },
+        {
+          "offset": 5901,
+          "kind": 6,
+          "symbol": "??_7XSurface@@6B@",
+          "target": 7974796,
+          "addend": 0,
+          "resolved": 7974796
+        },
+        {
+          "offset": 5913,
+          "kind": 20,
+          "symbol": "??0Buffer@@QAE@PAXH@Z",
+          "target": 4424384,
+          "addend": 0,
+          "resolved": 4294508563
+        },
+        {
+          "offset": 5919,
+          "kind": 6,
+          "symbol": "??_7BSurface@@6B@",
+          "target": 7974648,
+          "addend": 0,
+          "resolved": 7974648
+        },
+        {
+          "offset": 5936,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2989395
+        },
+        {
+          "offset": 6108,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 6354,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 6429,
+          "kind": 6,
+          "symbol": "_?_green_light_ys@?1??Dropship_Screen@@YIXXZ@4QBHB",
+          "target": 7998176,
+          "addend": 0,
+          "resolved": 7998176
+        },
+        {
+          "offset": 6584,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 6617,
+          "kind": 20,
+          "symbol": "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z",
+          "target": 4846496,
+          "addend": 0,
+          "resolved": 4294929971
+        },
+        {
+          "offset": 6727,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 6732,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294928576
+        },
+        {
+          "offset": 6751,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 6813,
+          "kind": 6,
+          "symbol": "__real@4@00000000000000000000",
+          "target": 7972664,
+          "addend": 0,
+          "resolved": 7972664
+        },
+        {
+          "offset": 7088,
+          "kind": 20,
+          "symbol": "__ftol",
+          "target": 7860496,
+          "addend": 0,
+          "resolved": 2976204
+        },
+        {
+          "offset": 7094,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 7100,
+          "kind": 20,
+          "symbol": "?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z",
+          "target": 4264080,
+          "addend": 0,
+          "resolved": 4294347072
+        },
+        {
+          "offset": 7120,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 7160,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2987439
+        },
+        {
+          "offset": 7362,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 7416,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 7531,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 7536,
+          "kind": 20,
+          "symbol": "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z",
+          "target": 4846496,
+          "addend": 0,
+          "resolved": 4294929052
+        },
+        {
+          "offset": 7568,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 7584,
+          "kind": 20,
+          "symbol": "?Fill@ABuffer@@QAE_NGV?$TRect@H@@@Z",
+          "target": 4264080,
+          "addend": 0,
+          "resolved": 4294346588
+        },
+        {
+          "offset": 7643,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 7648,
+          "kind": 20,
+          "symbol": "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z",
+          "target": 4846496,
+          "addend": 0,
+          "resolved": 4294928940
+        },
+        {
+          "offset": 7717,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2986882
+        },
+        {
+          "offset": 7818,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 7981,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 8006,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294927302
+        },
+        {
+          "offset": 8017,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 8131,
+          "kind": 20,
+          "symbol": "?sqrt@fastmath@@YANN@Z",
+          "target": 4957200,
+          "addend": 0,
+          "resolved": 71865
+        },
+        {
+          "offset": 8147,
+          "kind": 6,
+          "symbol": "__real@8@3ffaa3d70a3d70a3d800",
+          "target": 7998288,
+          "addend": 0,
+          "resolved": 7998288
+        },
+        {
+          "offset": 8173,
+          "kind": 20,
+          "symbol": "?sqrt@fastmath@@YANN@Z",
+          "target": 4957200,
+          "addend": 0,
+          "resolved": 71823
+        },
+        {
+          "offset": 8189,
+          "kind": 6,
+          "symbol": "__real@8@3ffaa3d70a3d70a3d800",
+          "target": 7998288,
+          "addend": 0,
+          "resolved": 7998288
+        },
+        {
+          "offset": 8200,
+          "kind": 20,
+          "symbol": "__ftol",
+          "target": 7860496,
+          "addend": 0,
+          "resolved": 2975092
+        },
+        {
+          "offset": 8267,
+          "kind": 6,
+          "symbol": "??_C@_0BE@DBL@D?3?2Ra2?2Dropship?4cpp?$AA@",
+          "target": 8216944,
+          "addend": 0,
+          "resolved": 8216944
+        },
+        {
+          "offset": 8274,
+          "kind": 6,
+          "symbol": "??_C@_0BC@BKDM@TXT_CREDITS_COLON?$AA@",
+          "target": 8216924,
+          "addend": 0,
+          "resolved": 8216924
+        },
+        {
+          "offset": 8286,
+          "kind": 20,
+          "symbol": "?LoadString@StringTable@@SIPBGPBDPAPAD0H@Z",
+          "target": 7315136,
+          "addend": 0,
+          "resolved": 2429646
+        },
+        {
+          "offset": 8309,
+          "kind": 20,
+          "symbol": "?Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z",
+          "target": 4888000,
+          "addend": 0,
+          "resolved": 2487
+        },
+        {
+          "offset": 8358,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 8508,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 8527,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294926781
+        },
+        {
+          "offset": 8650,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 8707,
+          "kind": 20,
+          "symbol": "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z",
+          "target": 4846496,
+          "addend": 0,
+          "resolved": 4294927881
+        },
+        {
+          "offset": 8719,
+          "kind": 20,
+          "symbol": "??RSystemTimerClass@@QBEHXZ",
+          "target": 6923312,
+          "addend": 0,
+          "resolved": 2037389
+        },
+        {
+          "offset": 8807,
+          "kind": 20,
+          "symbol": "??RSystemTimerClass@@QBEHXZ",
+          "target": 6923312,
+          "addend": 0,
+          "resolved": 2037301
+        },
+        {
+          "offset": 8834,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 8851,
+          "kind": 20,
+          "symbol": "??RRandom2Class@@QAEHHH@Z",
+          "target": 6523040,
+          "addend": 0,
+          "resolved": 1636985
+        },
+        {
+          "offset": 8865,
+          "kind": 6,
+          "symbol": "__real@8@3fe08000000200000000",
+          "target": 7979648,
+          "addend": 0,
+          "resolved": 7979648
+        },
+        {
+          "offset": 8871,
+          "kind": 6,
+          "symbol": "_?_pilot_chance@?1??Dropship_Screen@@YIXXZ@4MB",
+          "target": 7997980,
+          "addend": 0,
+          "resolved": 7997980
+        },
+        {
+          "offset": 8894,
+          "kind": 6,
+          "symbol": "__imp__timeGetTime@0",
+          "target": 7972132,
+          "addend": 0,
+          "resolved": 7972132
+        },
+        {
+          "offset": 8987,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 9020,
+          "kind": 20,
+          "symbol": "?Draw_Shape@@YIXAAVSurface@@AAVConvertClass@@PBVShapeSet@@HABVPoint2D@@ABV?$TRect@H@@W4ShapeFlags_Type@@PBEHW4ZGradientType@@H2HV4@@Z",
+          "target": 4845216,
+          "addend": 0,
+          "resolved": 4294926288
+        },
+        {
+          "offset": 9037,
+          "kind": 20,
+          "symbol": "??RSystemTimerClass@@QBEHXZ",
+          "target": 6923312,
+          "addend": 0,
+          "resolved": 2037071
+        },
+        {
+          "offset": 9090,
+          "kind": 6,
+          "symbol": "?MouseCursor@@3PAVMouse@@A",
+          "target": 8625256,
+          "addend": 0,
+          "resolved": 8625256
+        },
+        {
+          "offset": 9385,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 9483,
+          "kind": 20,
+          "symbol": "?Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z",
+          "target": 4888496,
+          "addend": 0,
+          "resolved": 1809
+        },
+        {
+          "offset": 9489,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 9596,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 9606,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 9619,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 9627,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 9641,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 9651,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 9666,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 9674,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 9684,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 9694,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 9781,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 9807,
+          "kind": 6,
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
+          "target": 8624468,
+          "addend": 0,
+          "resolved": 8624468
+        },
+        {
+          "offset": 9816,
+          "kind": 20,
+          "symbol": "?Update_Visible_Surface@@YIX_NPAVSurface@@PAV?$TRect@H@@@Z",
+          "target": 5115024,
+          "addend": 0,
+          "resolved": 228004
+        },
+        {
+          "offset": 9822,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 9894,
+          "kind": 6,
+          "symbol": "?PlayerPtr@@3PAVHouseClass@@A",
+          "target": 10706356,
+          "addend": 0,
+          "resolved": 10706356
+        },
+        {
+          "offset": 10042,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 10063,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 10071,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 10172,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984427
+        },
+        {
+          "offset": 10195,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984404
+        },
+        {
+          "offset": 10246,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984353
+        },
+        {
+          "offset": 10252,
+          "kind": 6,
+          "symbol": "?MouseCursor@@3PAVMouse@@A",
+          "target": 8625256,
+          "addend": 0,
+          "resolved": 8625256
+        },
+        {
+          "offset": 10266,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 10277,
+          "kind": 20,
+          "symbol": "?Release_Surface@ABuffer@@AAEXXZ",
+          "target": 4262864,
+          "addend": 0,
+          "resolved": 4294342679
+        },
+        {
+          "offset": 10283,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984316
+        },
+        {
+          "offset": 10294,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 10299,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2985032
+        },
+        {
+          "offset": 10357,
+          "kind": 20,
+          "symbol": "??0ABuffer@@QAE@V?$TRect@H@@@Z",
+          "target": 4262496,
+          "addend": 0,
+          "resolved": 4294342231
+        },
+        {
+          "offset": 10362,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 10370,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 10376,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 10387,
+          "kind": 20,
+          "symbol": "?Release_Surface@ZBuffer@@AAEXXZ",
+          "target": 7822576,
+          "addend": 0,
+          "resolved": 2934985
+        },
+        {
+          "offset": 10393,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984206
+        },
+        {
+          "offset": 10402,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 10409,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2984922
+        },
+        {
+          "offset": 10467,
+          "kind": 20,
+          "symbol": "??0ZBuffer@@QAE@V?$TRect@H@@@Z",
+          "target": 7822208,
+          "addend": 0,
+          "resolved": 2934537
+        },
+        {
+          "offset": 10472,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 10480,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 10486,
+          "kind": 6,
+          "symbol": "?MouseCursor@@3PAVMouse@@A",
+          "target": 8625256,
+          "addend": 0,
+          "resolved": 8625256
+        },
+        {
+          "offset": 10503,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@",
+          "target": 7985684,
+          "addend": 0,
+          "resolved": 7985684
+        },
+        {
+          "offset": 10531,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984068
+        },
+        {
+          "offset": 10576,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@",
+          "target": 7998256,
+          "addend": 0,
+          "resolved": 7998256
+        },
+        {
+          "offset": 10595,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2984004
+        },
+        {
+          "offset": 10640,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@",
+          "target": 7998224,
+          "addend": 0,
+          "resolved": 7998224
+        },
+        {
+          "offset": 10659,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2983940
+        },
+        {
+          "offset": 10713,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2983886
+        },
+        {
+          "offset": 10750,
+          "kind": 6,
+          "symbol": "??_7CCFileClass@@6B@",
+          "target": 7972512,
+          "addend": 0,
+          "resolved": 7972512
+        },
+        {
+          "offset": 10762,
+          "kind": 20,
+          "symbol": "??1Buffer@@QAE@XZ",
+          "target": 4424720,
+          "addend": 0,
+          "resolved": 4294504050
+        },
+        {
+          "offset": 10780,
+          "kind": 6,
+          "symbol": "??_7CDFileClass@@6B@",
+          "target": 7972440,
+          "addend": 0,
+          "resolved": 7972440
+        },
+        {
+          "offset": 10785,
+          "kind": 20,
+          "symbol": "??1BufferIOFileClass@@UAE@XZ",
+          "target": 4387664,
+          "addend": 0,
+          "resolved": 4294466971
+        }
+      ],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4877200,
       "source_quality_family": "rebuild"
     },
     {
@@ -1350,7 +3632,7 @@
           "resolved": 4294894507
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4888000,
@@ -1674,11 +3956,76 @@
           "resolved": 4294893669
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4888496,
       "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 4889344,
+      "method": "4a9b00",
+      "body_bytes": 42,
+      "body_sha256": "e6697b232645752883edd2b97180ab16adbf354c73559367772a97fcce70bed1",
+      "padding_bytes": 6,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "84d62a81410a8fa20dbff59d077e23a32f78d850c8d82d030674ad74a9a5e356",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ",
+      "symbol_prefix": "?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2982432
+        }
+      ],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4889344,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-10"
+    },
+    {
+      "entry": 4889392,
+      "method": "004a9b30",
+      "body_bytes": 27,
+      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z",
+      "symbol_prefix": "?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4889392,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4489"
     },
     {
       "entry": 4889424,
@@ -1701,12 +4048,77 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889424,
       "source_quality_family": "rebuild",
       "bound_population": "population-4442"
+    },
+    {
+      "entry": 4889440,
+      "method": "4a9b60",
+      "body_bytes": 42,
+      "body_sha256": "ce08fc2ea835e6e3fe5570c70d111c715fc1799c19eba4fab511ad8d3714b115",
+      "padding_bytes": 6,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "b034ef445bde563172d2dfd0c85767da26878874c8482f0ffdfb42ed68d6bb65",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ",
+      "symbol_prefix": "?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2982336
+        }
+      ],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4889440,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-10"
+    },
+    {
+      "entry": 4889488,
+      "method": "004a9b90",
+      "body_bytes": 27,
+      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z",
+      "symbol_prefix": "?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4889488,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-4489"
     },
     {
       "entry": 4889520,
@@ -1729,7 +4141,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889520,
@@ -1757,7 +4169,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889536,
@@ -1802,7 +4214,7 @@
           "resolved": 2982080
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889600,
@@ -1839,7 +4251,7 @@
           "resolved": 2982003
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889776,
@@ -1867,7 +4279,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889824,
@@ -1895,7 +4307,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889888,
@@ -1940,7 +4352,7 @@
           "resolved": 2981773
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4889920,
@@ -1968,7 +4380,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890096,
@@ -1996,7 +4408,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890144,
@@ -2041,7 +4453,7 @@
           "resolved": 2981472
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890208,
@@ -2078,7 +4490,7 @@
           "resolved": 2981395
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890384,
@@ -2106,7 +4518,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890432,
@@ -2134,7 +4546,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890496,
@@ -2179,7 +4591,7 @@
           "resolved": 2981165
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890528,
@@ -2207,7 +4619,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890704,
@@ -2260,10 +4672,63 @@
           "resolved": 2980907
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890832,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4890912,
+      "method": "4aa120",
+      "body_bytes": 73,
+      "body_sha256": "bc30b28d4ff027c347022618c55fc340d7ce13a2cbda51f730df790f555eae8d",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "200b606ee893fc3aac7ad3426b30d0720d20fe916f47f584c6cb44747732fcf6",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z",
+      "symbol_prefix": "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@",
+          "target": 7998224,
+          "addend": 0,
+          "resolved": 7998224
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980862
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980827
+        }
+      ],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4890912,
       "source_quality_family": "rebuild",
       "bound_population": "population-15"
     },
@@ -2313,10 +4778,63 @@
           "resolved": 2980747
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4890992,
+      "source_quality_family": "rebuild",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4891072,
+      "method": "4aa1c0",
+      "body_bytes": 73,
+      "body_sha256": "0c241dfe481dd1dd271b4d6377a02302bffe2e2973ac3bb6c933a272886a6e09",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "a6caff34e87c2f8147c009b77cdbe27c6229ebee677975415166ea89cd34bb1c",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "symbol": "??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z",
+      "symbol_prefix": "??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@",
+          "target": 7998256,
+          "addend": 0,
+          "resolved": 7998256
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980702
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980667
+        }
+      ],
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
+      "source": "src/dropship.cpp",
+      "population": "rebuild-dropship",
+      "source_order": 4891072,
       "source_quality_family": "rebuild",
       "bound_population": "population-15"
     },
@@ -2358,7 +4876,7 @@
           "resolved": 2981325
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4891152,
@@ -2403,7 +4921,7 @@
           "resolved": 2981245
         }
       ],
-      "source_sha256": "3bed95c323e1492c55906043c8982781e3164c9aa2dd1624c4d242b666a1a2f1",
+      "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
       "source": "src/dropship.cpp",
       "population": "rebuild-dropship",
       "source_order": 4891232,
