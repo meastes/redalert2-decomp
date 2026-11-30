@@ -8735,7 +8735,7 @@ the draft with the image's join-form steep loop).
 Found in the rebuild (lane O167, Opus max standing in for the Fable lane): ownrdraw OwnerDraw::Init_Control_Animation 0x5E8130
 (1,110 B) is not exact; its guarded draft moved from 223 to 215 instruction lines (49 hunks; 778 to 779 bytes by position) with no
 change to the draft's own text: Is_Animated_Control's 0x103 test is now one condition, and every ownrdraw row stays exact (250/255,
-the five held rows as before; whole-file build exact). About 300 function compiles in the box (08:38 to 09:45Z); scripts in `private/dossiers/fable/o167_tools`
+the five held rows as before; whole-file build exact). About 310 function compiles in the box (08:38 to 10:00Z); scripts in `private/dossiers/fable/o167_tools`
 (v.py and dd.py as O145's on this worktree, ind.py the register indicators, allrows.py every row of the unit from one source,
 hv*.py the helper-text variants with their own rows checked, g*.py the draft-text variant sets).
 
