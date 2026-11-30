@@ -8781,39 +8781,48 @@ final.body.cpp the landed text, d020.body.cpp and g_iiii.body.cpp the two closes
 - Calibration used: yes for the landed part-2 order (permutation search, named in the guard); the loop shape, the pixel, the
   x count and the operand-order reading are labs and controlled variants.
 
-## Draw_Ellipse: VC6 orders a commutative sum of two struct fields by which field the source names first, and call arguments are named right to left; that order sets the clip sums, while loop 1's row sums follow neither order (found in the rebuild (lane O168, max))
+## Draw_Ellipse: VC6 orders a sum of two struct fields by which one the source names first, and names call arguments right to left; loop 1's row sums follow the whole function, and Point2D's operator+ at the sum plots fixes the first; the new draft is 87 lines (found in the rebuild (lane O168, max))
 
-Found in the rebuild (lane O168, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; the guarded draft
-is unchanged (90 lines, 310 B by position). About 780 function compiles in the box (08:52 to 10:52Z); scripts and bodies in
-`private/dossiers/o168/tools` (O166's bt.py and helpers on this worktree; go.py a batch driver over whole body texts that
-adds region counts and flags; sums.py, which register each `add` of a pt.Y load and a point.Y load writes, plot by plot;
-s0..s56 the sets; `bodies/` the texts named below).
+Found in the rebuild (lane O168, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
+moved from 90 to 87 instruction lines (27 to 25 hunks, 17 to 15 with registers blind; 310 to 304 bytes by position), at the
+image's size, frame and multiply count. About 2,100 function compiles in the box (08:52 to 10:52Z); scripts and bodies in
+`private/dossiers/o168/tools` (O166's bt.py and helpers on this worktree; go.py a batch driver over whole body texts that adds
+region counts and flags; sums.py, which register each `add` of a pt.Y load and a point.Y load writes, plot by plot, with
+AUTO=1 reading the slots from the frame; s0..s72 the sets; `bodies/` the texts named below).
 
 - Field order (dead reads at the top of the function, probes only): VC6 orders `cliprect.Y + cliprect.Height` by which of
   the two fields the source names first, as O166 read. `int probe = cliprect.Height;` turns O166's d020 (24 lines, 1,476 B)
   into the redundant probe's state (3 lines, 1,478 B), and naming Y first does the reverse. Call and constructor arguments are
   named right to left: `Point2D probe(cliprect.Y, cliprect.Height)` names Height first (3 lines) and `Point2D
   probe(cliprect.Height, cliprect.Y)` names Y first (24 lines). Counts do not matter: 1 to 12 locals or other fields named
-  between, renamed variables, `long`, `unsigned short` and `register` types change nothing.
+  between, renamed variables, `long`, `unsigned short` and `register` types and 1 to 64 dead reads of global locations change
+  nothing.
 - A coined helper (lab only, not landable): a range test `In(value, start, length)` (`value >= start && value < start +
   length`) used for loop 1's clip tests, with every other test through Is_Point_Within, gives 3 lines at 1,478 B. That is the
   redundant probe's state with no dead test: the arguments name cliprect.X directly and name Height before Y. With the helper
   in every test it is 24 lines at 1,479 B. No reference has such a helper.
 - The row sums (sums.py; T where the add writes pt.Y's register, P where it writes point.Y's): the image is P T in loop 1
-  (plot 1, plot 4) and P T in loop 2. The source order of each sum never matters. When point.Y is named before pt.Y every text
-  gives T P in loop 1 and P T in loop 2. That is the only natural order, since part 0 computes bottom from point.Y before pt is
-  touched. With pt.Y named first (`int probe = pt.Y;`, lab only) every text gives P P | P P. With both dead reads (pt.Y and
-  Height first) the function is 4 bytes by position from exact and 0 lines with stack offsets blind; only the plot-4 load
-  orders of both loops still differ.
-- Loop 1's T P does not move while point.Y is named first. Flat: plot spellings (`+=`, negations, `point + Point2D(x, pt.Y)`
-  operators, temporaries, constructors, Is_Point_Within or written out per plot, a block-scoped TibSun `int ypos`, the order of
-  pixel.X and pixel.Y), the loop form after the goto, equivalent update spellings, declaration places (pt, pixel, x, every
-  local at the top), part 0 (`pt = Point2D(point.X, bottom)` compiles identically), part-1 and part-2 statement orders, 120
-  random joint draws over those axes, and extra live sums before or between the loops (each comes out T and moves no other).
-  TibSun's column counters are worse. Only semantic probes move it, and only plot 4 (to T): x++ in the arm, pt.Y's update in
-  the join, plot 2 written as a sum, plot 3 reusing plot 2's row. No text with point.Y named first gives loop 1's plot 1 P,
-  while loop 2's plot 1 is P in every text.
-- Next: what makes the image orient loop 1 like loop 2 (every other instruction is already equal, so most likely the order in
-  which the register allocator takes the two reload webs, not the sum's tree); then evidence for a helper that takes the clip
-  fields as arguments. Such a helper alone gives the held cliprect.X and the Height-first order without a dead test.
-- Calibration used: no (probes, labs and controlled variants only; no draft landed).
+  (plot 1, plot 4) and P T in loop 2. The source order of each sum never matters. With the plain field text and point.Y named
+  before pt.Y (the only natural order, since part 0 computes bottom from point.Y before pt is touched) every text gives T P in
+  loop 1 and P T in loop 2. With pt.Y named first (`int probe = pt.Y;`, lab only) every text gives P P | P P, and with both
+  dead reads (pt.Y and Height first) the function is 4 bytes by position from exact (both loops' plot-4 load orders).
+- Loop 1's plain T P is flat across plot spellings (`+=`, negations, temporaries, constructors, Is_Point_Within or written out
+  per plot, a block-scoped TibSun `int ypos`, the order of pixel.X and pixel.Y), the loop form after the goto, equivalent
+  update spellings, declaration places, part 0 (`pt = Point2D(point.X, bottom)` compiles identically), part-1 and part-2
+  orders, 120 random joint draws, statements inserted ahead of loop 1, 255 forms of loop 2's plots and extra live sums. Semantic
+  probes move only plot 4 (x++ in the arm, pt.Y's update in the join, plot 2 as a sum, plot 3 reusing plot 2's row), and
+  whole-function changes move it (without loop 2 loop 1 reads P P; with the steep loop first the flat loop reads P T): the
+  order is set from the whole function, not from loop 1's text.
+- Point2D's operator+ (this unit's Draw_Circle idiom, `center + Point2D(-pt.X, pt.Y)`): loop 1's plot 1 and plot 4 as `pixel =
+  point + Point2D(x, pt.Y);` and `pixel = point + Point2D(-x, pt.Y);`, plots 2 and 3 as before, give loop 1 P P: plot 1 now
+  writes point.Y's register as the image. Only the pair does it (the Y alone through `(point + Point2D(...)).Y` works the
+  same; either plot alone, `Point2D(-x, pt.Y) + point` or `pixel += ...` leave T P or change the code); the operator in plot 2
+  or 3 gives P T but adds temporaries to the frame (0x40 to 0x48). On O166's d020 with a dead read naming Height first this pair is 2
+  bytes by position from exact, 0 lines with stack offsets blind: loop 1's plot-4 load order is the one difference left.
+- The new draft (search, not evidence, named in the guard): the landed text with that pair, 87 lines at 1,478 B. On d020's
+  text without a dead read it is 21 lines at 1,476 B.
+- Next: plot 4's order with plot 1's kept (the operator pair gives P P; the image needs P T), then cliprect.Height named before
+  cliprect.Y by real text (evidence for a helper that takes the clip fields as arguments; it alone gives the held cliprect.X
+  and the Height-first order without a dead test).
+- Calibration used: yes (the operator pair's placement, found by search over plot forms, named in the guard); the
+  field-order and argument-order readings are probes and controlled variants.
