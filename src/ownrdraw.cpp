@@ -1120,10 +1120,8 @@ bool __fastcall Is_Animated_Control(unsigned int key, HWND window)
 			return true;
         }
     }
-    else if (kind == 0x103) {
-		if (id == 0x72b) {
-			return true;
-        }
+    else if ((kind == 0x103) && (id == 0x72b)) {
+		return true;
     }
     else if ((kind == 0xbc7) && (id == 0x72b)) {
 		return true;
@@ -3720,7 +3718,7 @@ void __fastcall Assign_Button_Kinds(HWND window)
 
 namespace OwnerDraw {
 
-#ifdef RA2_NON_MATCHING // not exact: 778 bytes differ by position, 223 instruction lines in 49 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20
+#ifdef RA2_NON_MATCHING // not exact: 779 bytes differ by position, 215 instruction lines in 49 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O167, 2026-11-30: Is_Animated_Control's 0x103 test written as one condition, as its 0xbc7 test and Control_Animation_Art's 0x103 test are, gives this expansion the image's jne/jmp at that test with the helper's own row exact; the draft's text is unchanged); lane O107 prep, 2026-11-28: the draft compiles with this guard open; before: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20
 struct ControlAnimationState
 {
 		void const * AnimationShape;
