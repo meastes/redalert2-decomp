@@ -8600,8 +8600,8 @@ b_st.body.cpp the join-form text below, h007.cpp the landed one).
   and the counters interleaved in the arm it was 278 lines (landed first, then replaced). Then, from random draws over statement orders
   (search, not evidence, named in the guard): every clip test through Is_Point_Within, the decision arm as bottom-right, top-left, the
   two counters, bottom-left, top-right and the decision updates last, and top-right set ahead of top-left in part 2: 970 by position,
-  171 lines, 63 hunks, 93 to 96 with registers blind; landed. Its steep loop is not the image's shape (VC6
-  folds each arm's two steps into one); the axes beside it are flat (one
+  171 lines, 63 hunks, 93 to 96 with registers blind; landed (a last round of 200 draws reached 169, not landed). Its steep loop is not
+  the image's shape (VC6 folds each arm's two steps into one). Beside the 278-line text these axes were flat (one
   decision variable, the squares' order, the part-2 statement order, which tests use the helper as long as the two loops and the extreme
   pixels differ: all through the helper is 1,488 B; 400 random joint draws of these axes, the arm orders and the counters' place).
   With the counters interleaved in the arm and no repeated xleft and xright it is 1,472 B (177 to 251 lines), with loop 1's tests
