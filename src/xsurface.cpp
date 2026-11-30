@@ -952,7 +952,7 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <param name="cliprect">The clipping rectangle to draw within.</param>
 /// <param name="color">The raw color value to draw the ellipse with.</param>
 /// <returns>bool; Was the ellipse drawn?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 1254 bytes differ by position, 396 instruction lines in 70 hunks (stack offsets blind), ours 1,478 B of 1,478, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1254 bytes differ by position against the image-derived bound 007746c0 (1478 body bytes, 10 padding; ours 1,478 B, the frame 0x38 as the image, 7 of 7 calls, 406 instruction lines with the slots in view) (lane F96, 2026-11-27, text unchanged: the image has two Point2D slots, the upper one (0x40) holds the right and left end pixels and, in the flat loop, the first clip test's row (stored and read back twice), the lower one (0x38) holds the top and bottom end pixels and afterwards y and the never-read radx; the end pixels' x are stored to their slots 0x24 and 0x20 ahead of the clip tests and the steep arcs start from those slots with no recomputation; one allocation fact carries the rest: cliprect.X sits in ebp from the entry through both end tests, so top stays in memory and decision takes ebp before Lock, where this text gives ebp to top. About 490 measured variants, none with either register: 384 over eight axes (the end pixels through pt, temporaries or a second named point, counters x or xleft and xright, recomputed or carried ends and squares, one or two decision variables, the first row through the second point, clip tests written out), 56 loop and update spellings (all the same bytes), goto and middle-entry loops, the step ahead of a while loop (no merge, 1,584 B); notes F96) (lane F87, 2026-11-26, structure over position as the owner ruled for walk: ra2-decomp's bank for the identical Yuri's Revenge twin 0x7BB350 taken whole (branch banked-forms 41d009df, banks/0x007BB350.cpp; flag reference-borne if it lands): four pixel pointers walked around the ellipse, the steep arcs on a decision variable of their own. It replaces the TibSun renderer text, which was 1,229 by position at 1,456 B with the frame 0x44 and 601 lines (kept in private/dossiers/fable/f87_tools/xsurface_draw_ellipse_tibsun_draft.cpp). The bank records the twin at 39.6% with eight loop-head decision probes as its gauge; was 1229; the TibSun ellipse renderer, with all seven virtual calls in retail order
+#ifdef RA2_NON_MATCHING // not exact: 970 bytes differ by position, 171 instruction lines in 63 hunks (stack offsets blind), ours 1,478 B of 1,478, the frame 0x38 as the image, 8 multiplies as the image, no unbound references (lane O158, 2026-11-30: TibSun's renderer text with the four extreme pixels through pt (the image's shared slot for the top and bottom ones), every clip test through Is_Point_Within, loop 1 counting x, the draft's two part-2 products, the steep arcs starting from the side pixels' xleft and xright and stepping diagonally in the decision arm (pitch - 1, pitch + 1) and straight in an else arm, which VC6 does not hoist; the decision arm's statement order, the counters in its middle and the top-right pointer set ahead of the top-left were found by random draws (search, not evidence); it gives the image's entry block (cliprect.X in ebp) and sar ebp, 2 for decision; the image's own steep loop has one-pixel steps in the arm and the row step after the join, which VC6 hoists in every text so far: that text, kept in notes O158, is 293 lines at this size; notes O158); before: 1014 bytes differ by position, 235 lines (lane O158, the arm's pointers ahead of its counters); before: 1002 bytes differ by position, 278 lines (lane O158, xleft and xright repeated, the counters first in the arm); before: 1049 bytes differ by position, 293 instruction lines in 43 hunks (lane O158, the join form); before: 1254 bytes differ by position, 396 instruction lines in 70 hunks (stack offsets blind), ours 1,478 B of 1,478, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1254 bytes differ by position against the image-derived bound 007746c0 (1478 body bytes, 10 padding; ours 1,478 B, the frame 0x38 as the image, 7 of 7 calls, 406 instruction lines with the slots in view) (lane F96, 2026-11-27, text unchanged: the image has two Point2D slots, the upper one (0x40) holds the right and left end pixels and, in the flat loop, the first clip test's row (stored and read back twice), the lower one (0x38) holds the top and bottom end pixels and afterwards y and the never-read radx; the end pixels' x are stored to their slots 0x24 and 0x20 ahead of the clip tests and the steep arcs start from those slots with no recomputation; one allocation fact carries the rest: cliprect.X sits in ebp from the entry through both end tests, so top stays in memory and decision takes ebp before Lock, where this text gives ebp to top. About 490 measured variants, none with either register: 384 over eight axes (the end pixels through pt, temporaries or a second named point, counters x or xleft and xright, recomputed or carried ends and squares, one or two decision variables, the first row through the second point, clip tests written out), 56 loop and update spellings (all the same bytes), goto and middle-entry loops, the step ahead of a while loop (no merge, 1,584 B); notes F96) (lane F87, 2026-11-26, structure over position as the owner ruled for walk: ra2-decomp's bank for the identical Yuri's Revenge twin 0x7BB350 taken whole (branch banked-forms 41d009df, banks/0x007BB350.cpp; flag reference-borne if it lands): four pixel pointers walked around the ellipse, the steep arcs on a decision variable of their own. It replaces the TibSun renderer text, which was 1,229 by position at 1,456 B with the frame 0x44 and 601 lines (kept in private/dossiers/fable/f87_tools/xsurface_draw_ellipse_tibsun_draft.cpp). The bank records the twin at 39.6% with eight loop-head decision probes as its gauge; was 1229; the TibSun ellipse renderer, with all seven virtual calls in retail order
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
 	int pitch = Stride() >> 1;
@@ -963,12 +963,16 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 */
 	int bottom = point.Y + rady;
 	if (cliprect.Is_Point_Within(Point2D(point.X, bottom))) {
-		Put_Pixel(Point2D(point.X, bottom), color);
+		pt.X = point.X;
+		pt.Y = bottom;
+		Put_Pixel(pt, color);
 	}
 
 	int top = point.Y - rady;
 	if (cliprect.Is_Point_Within(Point2D(point.X, top))) {
-		Put_Pixel(Point2D(point.X, top), color);
+		pt.X = point.X;
+		pt.Y = top;
+		Put_Pixel(pt, color);
 	}
 
 	int radx_squared = radx * radx;
@@ -981,13 +985,11 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	short * buffer = (short *)Lock();
 
-	int bottom_offset = pitch * bottom;
-	int top_offset = pitch * top;
 	int x = 0;
-	short * bottom_right = &buffer[bottom_offset + point.X + x];
-	short * top_left = &buffer[top_offset - x + point.X];
-	short * top_right = &buffer[top_offset + point.X + x];
-	short * bottom_left = &buffer[bottom_offset - x + point.X];
+	short * bottom_right = &buffer[pitch * bottom + point.X + x];
+	short * top_left = &buffer[pitch * top - x + point.X];
+	short * top_right = &buffer[pitch * top + point.X + x];
+	short * bottom_left = &buffer[pitch * bottom - x + point.X];
 
 	while (true) {
 		decision += rady_squared + xterm;
@@ -1054,34 +1056,32 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	pt.X = radx;
 	int steep_decision = rady_squared / 4 - product;
 
-	bottom_offset = pitch * (point.Y + pt.Y);
-	top_offset = pitch * (point.Y - pt.Y);
-	xleft = point.X - radx;
+	int bottom_offset = pitch * (point.Y + pt.Y);
+	int top_offset = pitch * (point.Y - pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
-	top_left = &buffer[top_offset - pt.X + point.X];
 	top_right = &buffer[top_offset + point.X + pt.X];
-	xright = point.X + radx;
+	top_left = &buffer[top_offset - pt.X + point.X];
 	bottom_left = &buffer[bottom_offset - pt.X + point.X];
 
 	while (true) {
 		steep_decision += radx_squared + yterm;
 		if (steep_decision >= 0) {
+			bottom_right += pitch - 1;
+			top_left -= pitch - 1;
+			xleft++;
+			xright--;
+			bottom_left += pitch + 1;
+			top_right -= pitch + 1;
 			xterm -= 2 * rady_squared;
 			steep_decision -= xterm;
-			bottom_right--;
-			xright--;
-			top_left++;
-			xleft++;
-			top_right--;
-			bottom_left++;
+		} else {
+			bottom_right += pitch;
+			top_left -= pitch;
+			top_right -= pitch;
+			bottom_left += pitch;
 		}
 		yterm += 2 * radx_squared;
 		pt.Y++;
-
-		bottom_right += pitch;
-		top_left -= pitch;
-		top_right -= pitch;
-		bottom_left += pitch;
 
 		if (yterm > xterm) {
 			break;
