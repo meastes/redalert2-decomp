@@ -100756,6 +100756,15 @@
     "main_source": "src/recovered/isotype.cpp"
    },
    {
+    "entry": "0052c230",
+    "body": 6967,
+    "padding": 9,
+    "symbol": "?Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "0052dd70",
     "body": 455,
     "padding": 9,
@@ -101140,7 +101149,14 @@
    "_?_iso_row_bases@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z@4QBHB": "007a49b0",
    "_$S233": "00a52c6c",
    "_?$S245@?4??Shadow_Caster_List@IsometricTileTypeClass@@QBEPBVCell@@XZ@4EA": "00a6e100",
-   "_?$S243@?1??Occupy_List@IsometricTileTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a52e88"
+   "_?$S243@?1??Occupy_List@IsometricTileTypeClass@@UBEPBVCell@@_N@Z@4EA": "00a52e88",
+   "_IsoDrawData": "00a52f08",
+   "?IsoSpanTablesBuilt@@3DA": "00a6e395",
+   "?_iso_row_offsets@@3PAGA": "00a6cf68",
+   "?_iso_start_cols@@3PAEA": "00a52594",
+   "?_iso_run_lengths@@3PAY0GMM@EA": "00a53398",
+   "?IsoTileUseAsmDrawFunc@@3DA": "00a6e394",
+   "_Iso_Blit_Asm2": "0077f3df"
   },
   "partial_ok": true
  },

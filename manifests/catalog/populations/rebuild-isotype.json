@@ -264,6 +264,24 @@
     "_?$S245@?4??Shadow_Caster_List@IsometricTileTypeClass@@QBEPBVCell@@XZ@4EA": 10936576,
     "_?_list@?4??Shadow_Caster_List@IsometricTileTypeClass@@QBEPBVCell@@XZ@4QAY05$$CBV3@A": 10931072,
     "_$E246": 5423648,
+    "?HalfbrightMask@DSurface@@1GA": 8728528,
+    "_IsoDrawData": 10825480,
+    "?AlphaLightingRemapInit@@3VAlphaLightingRemapInitClass@@A": 8590776,
+    "?Init@AlphaLightingRemapInitClass@@QAEPAVAlphaLightingRemapClass@@H@Z": 4318176,
+    "?IsoSpanTablesBuilt@@3DA": 10937237,
+    "_?_iso_row_bases@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z@4QBHB": 8014256,
+    "_?_tilemask@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z@4QBEB": 8014376,
+    "?_iso_row_offsets@@3PAGA": 10932072,
+    "?_iso_start_cols@@3PAEA": 10823060,
+    "?_iso_run_lengths@@3PAY0GMM@EA": 10826648,
+    "?DepthBuffer@@3PAVZBuffer@@A": 8625260,
+    "?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z": 7824192,
+    "?AlphaBuffer@@3PAVABuffer@@A": 8590772,
+    "?Get_Buffer_Offset@ABuffer@@QAEIVPoint2D@@@Z": 4264496,
+    "?Rule@@3PAVRulesClass@@A": 8624200,
+    "?IsoTileUseAsmDrawFunc@@3DA": 10937236,
+    "_Iso_Blit_Asm2": 7861215,
+    "?Deinit@AlphaLightingRemapInitClass@@QAEXPAVAlphaLightingRemapClass@@@Z": 4318480,
     "_?_tilemask@?1??Get_Tile_Image@IsometricTileTypeClass@@QAE_NHPAPAEHH@Z@4PAEA": 8250668,
     "??0IsometricTileClass@@QAE@W4IsometricTileType@@ABVCell@@@Z": 5406416,
     "?Compute_CRC@AbstractTypeClass@@UBEXAAVCRCEngine@@@Z": 4262240,
@@ -368,6 +386,7 @@
     "?Find_Or_Make_Drawer@IsometricTileTypeClass@@SIPAVLightConvertClass@@HHH@Z": 5412240,
     "?Free_Unused_Drawers@IsometricTileTypeClass@@SI_NH_N@Z": 5412624,
     "?Read_Control_File@IsometricTileTypeClass@@SIXW4TheaterType@@_N@Z": 5412976,
+    "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z": 4252416,
     "?Error@CCFileClass@@UAEXHHPBD@Z": 4624384,
     "?Set_Date_Time@CCFileClass@@UAE_NI@Z": 4625408,
     "?Get_Date_Time@CCFileClass@@UAEIXZ": 4625232,
@@ -378,7 +397,6 @@
     "?Is_Open@CCFileClass@@UBE_NXZ": 4624864,
     "??_GCCFileClass@@UAEPAXI@Z": 4200864,
     "??_R0?AVCCFileClass@@@8": 8177840,
-    "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z": 4252416,
     "?Error@RawFileClass@@UAEXHHPBD@Z": 6523696,
     "?Set_Date_Time@RawFileClass@@UAE_NI@Z": 6525680,
     "?Get_Date_Time@RawFileClass@@UAEIXZ": 6525600,
@@ -398,11 +416,11 @@
     "??_R0?AVRawFileClass@@@8": 8177896,
     "??_R0?AVBufferIOFileClass@@@8": 8177928,
     "??_R0?AVCDFileClass@@@8": 8177960,
-    "??_GGenericList@@UAEPAXI@Z": 4252192,
-    "??_R0?AVGenericList@@@8": 8183648,
     "??_GCCINIClass@@UAEPAXI@Z": 4252384,
     "??_R0?AVINIClass@@@8": 8183560,
     "??_R0?AVCCINIClass@@@8": 8183584,
+    "??_GGenericList@@UAEPAXI@Z": 4252192,
+    "??_R0?AVGenericList@@@8": 8183648,
     "?File_Name@RawFileClass@@UBEPBDXZ": 4200768,
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
     "??_GGenericNode@@UAEPAXI@Z": 4252112,
@@ -415,6 +433,7 @@
     "?Is_Randomized@IsometricTileTypeClass@@QBE_NH@Z": 5420848,
     "?Draw_Shadow_Caster@IsometricTileTypeClass@@QAEXHPAVSurface@@VPoint2D@@V?$TRect@H@@H@Z": 5420912,
     "?Shadow_Caster_List@IsometricTileTypeClass@@QBEPBVCell@@XZ": 5421232,
+    "?Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z": 5423664,
     "?Get_Tile_Image@IsometricTileTypeClass@@QAE_NHPAPAEHH@Z": 5430640,
     "?World_To_Screen@@YIXHHAAH0@Z": 5431104,
     "?Get_Y_Offset@IsometricTileTypeClass@@QAEHH@Z": 5431200,
@@ -517,7 +536,7 @@
           "resolved": 10825372
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407616,
@@ -585,7 +604,7 @@
           "resolved": 10825408
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407648,
@@ -637,7 +656,7 @@
           "resolved": 10936560
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407696,
@@ -689,7 +708,7 @@
           "resolved": 10936368
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407728,
@@ -741,7 +760,7 @@
           "resolved": 10936352
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407760,
@@ -793,7 +812,7 @@
           "resolved": 10825592
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407792,
@@ -845,7 +864,7 @@
           "resolved": 10824824
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407824,
@@ -929,7 +948,7 @@
           "resolved": 10937224
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407856,
@@ -989,7 +1008,7 @@
           "resolved": 10825608
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407920,
@@ -1049,7 +1068,7 @@
           "resolved": 10932064
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5407968,
@@ -1109,7 +1128,7 @@
           "resolved": 10936556
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408016,
@@ -1153,7 +1172,7 @@
           "resolved": 10825390
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408064,
@@ -1205,7 +1224,7 @@
           "resolved": 10932040
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408080,
@@ -1241,7 +1260,7 @@
           "resolved": 10935570
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408112,
@@ -1349,7 +1368,7 @@
           "resolved": 2466751
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408144,
@@ -1457,7 +1476,7 @@
           "resolved": 10825424
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408208,
@@ -3061,7 +3080,7 @@
           "resolved": 10937220
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5408304,
@@ -3409,7 +3428,7 @@
           "resolved": 10936536
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5410224,
@@ -3637,7 +3656,7 @@
           "resolved": 2462474
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5410528,
@@ -3713,7 +3732,7 @@
           "resolved": 8016252
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411104,
@@ -3909,7 +3928,7 @@
           "resolved": 706667
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411216,
@@ -3945,7 +3964,7 @@
           "resolved": 8250604
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411584,
@@ -3982,7 +4001,7 @@
           "resolved": 8700
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411648,
@@ -4018,7 +4037,7 @@
           "resolved": 8612
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411744,
@@ -4054,7 +4073,7 @@
           "resolved": 8562
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411792,
@@ -4114,7 +4133,7 @@
           "resolved": 10751200
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411840,
@@ -4190,7 +4209,7 @@
           "resolved": 10824836
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5411920,
@@ -4217,7 +4236,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412112,
@@ -4244,7 +4263,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412128,
@@ -4288,7 +4307,7 @@
           "resolved": 10825420
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412176,
@@ -4484,7 +4503,7 @@
           "resolved": 8594332
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412240,
@@ -4511,7 +4530,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412624,
@@ -4779,7 +4798,7 @@
           "resolved": 199723
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412640,
@@ -8607,7 +8626,7 @@
           "resolved": 4294837761
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5412976,
@@ -8819,7 +8838,7 @@
           "resolved": 4293768094
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5419744,
@@ -8927,7 +8946,7 @@
           "resolved": 4293934354
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5420384,
@@ -8979,7 +8998,7 @@
           "resolved": 10751200
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5420624,
@@ -9006,7 +9025,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5420688,
@@ -9033,7 +9052,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5420784,
@@ -9060,7 +9079,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5420848,
@@ -9232,7 +9251,7 @@
           "resolved": 4294391290
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5420912,
@@ -11244,7 +11263,7 @@
           "resolved": 10931072
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5421232,
@@ -11271,11 +11290,4882 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5423648,
       "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 5423664,
+      "method": "0052c230",
+      "body_bytes": 6967,
+      "body_sha256": "e6c77657cfae6d2dbb3525b935e673ccd93aa3b1e56d21713c672fd662488ab2",
+      "padding_bytes": 9,
+      "full_extent_bytes": 6976,
+      "full_extent_sha256": "4b3aa3f4c4f0c746eae2fedc15ffd26d1ae3c6745f4a7939f2d36c4cf51b1c9c",
+      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@0047550e +1, end bound row)",
+      "padding_provenance": null,
+      "bound": "image-derived",
+      "symbol": "?Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z",
+      "symbol_prefix": "?Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 40,
+          "kind": 6,
+          "symbol": "?HalfbrightMask@DSurface@@1GA",
+          "target": 8728528,
+          "addend": 0,
+          "resolved": 8728528
+        },
+        {
+          "offset": 49,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 104,
+          "resolved": 10825584
+        },
+        {
+          "offset": 143,
+          "kind": 6,
+          "symbol": "?AlphaLightingRemapInit@@3VAlphaLightingRemapInitClass@@A",
+          "target": 8590776,
+          "addend": 0,
+          "resolved": 8590776
+        },
+        {
+          "offset": 166,
+          "kind": 20,
+          "symbol": "?Init@AlphaLightingRemapInitClass@@QAEPAVAlphaLightingRemapClass@@H@Z",
+          "target": 4318176,
+          "addend": 0,
+          "resolved": 4293861638
+        },
+        {
+          "offset": 221,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 236,
+          "kind": 6,
+          "symbol": "?IsoSpanTablesBuilt@@3DA",
+          "target": 10937237,
+          "addend": 0,
+          "resolved": 10937237
+        },
+        {
+          "offset": 244,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 260,
+          "kind": 6,
+          "symbol": "_?_iso_row_bases@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z@4QBHB",
+          "target": 8014256,
+          "addend": 0,
+          "resolved": 8014256
+        },
+        {
+          "offset": 279,
+          "kind": 6,
+          "symbol": "_?_tilemask@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z@4QBEB",
+          "target": 8014376,
+          "addend": 0,
+          "resolved": 8014376
+        },
+        {
+          "offset": 314,
+          "kind": 6,
+          "symbol": "_?_tilemask@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHV?$TRect@H@@HH_NH333H@Z@4QBEB",
+          "target": 8014376,
+          "addend": 1,
+          "resolved": 8014377
+        },
+        {
+          "offset": 354,
+          "kind": 6,
+          "symbol": "?_iso_row_offsets@@3PAGA",
+          "target": 10932072,
+          "addend": 0,
+          "resolved": 10932072
+        },
+        {
+          "offset": 379,
+          "kind": 6,
+          "symbol": "?_iso_start_cols@@3PAEA",
+          "target": 10823060,
+          "addend": 0,
+          "resolved": 10823060
+        },
+        {
+          "offset": 432,
+          "kind": 6,
+          "symbol": "?_iso_run_lengths@@3PAY0GMM@EA",
+          "target": 10826648,
+          "addend": 102660,
+          "resolved": 10929308
+        },
+        {
+          "offset": 574,
+          "kind": 6,
+          "symbol": "?IsoSpanTablesBuilt@@3DA",
+          "target": 10937237,
+          "addend": 0,
+          "resolved": 10937237
+        },
+        {
+          "offset": 628,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 658,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 681,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 724,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 730,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 740,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 750,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 756,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 760,
+          "kind": 6,
+          "symbol": "?_iso_row_offsets@@3PAGA",
+          "target": 10932072,
+          "addend": 0,
+          "resolved": 10932072
+        },
+        {
+          "offset": 766,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 770,
+          "kind": 6,
+          "symbol": "?_iso_start_cols@@3PAEA",
+          "target": 10823060,
+          "addend": 0,
+          "resolved": 10823060
+        },
+        {
+          "offset": 776,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 780,
+          "kind": 6,
+          "symbol": "?_iso_run_lengths@@3PAY0GMM@EA",
+          "target": 10826648,
+          "addend": 0,
+          "resolved": 10826648
+        },
+        {
+          "offset": 799,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 806,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 852,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 858,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 922,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 951,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 980,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 1009,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 1024,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 1040,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 1051,
+          "kind": 6,
+          "symbol": "?_iso_start_cols@@3PAEA",
+          "target": 10823060,
+          "addend": 0,
+          "resolved": 10823060
+        },
+        {
+          "offset": 1058,
+          "kind": 6,
+          "symbol": "?_iso_row_offsets@@3PAGA",
+          "target": 10932072,
+          "addend": 0,
+          "resolved": 10932072
+        },
+        {
+          "offset": 1064,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1077,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 1101,
+          "kind": 6,
+          "symbol": "?_iso_run_lengths@@3PAY0GMM@EA",
+          "target": 10826648,
+          "addend": 0,
+          "resolved": 10826648
+        },
+        {
+          "offset": 1107,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1119,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 1135,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1172,
+          "kind": 6,
+          "symbol": "?TacticalRect@@3V?$TRect@H@@A",
+          "target": 8623664,
+          "addend": 4,
+          "resolved": 8623668
+        },
+        {
+          "offset": 1178,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 1189,
+          "kind": 20,
+          "symbol": "?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z",
+          "target": 7824192,
+          "addend": 0,
+          "resolved": 2399335
+        },
+        {
+          "offset": 1195,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 1200,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1209,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 1214,
+          "kind": 6,
+          "symbol": "?TacticalRect@@3V?$TRect@H@@A",
+          "target": 8623664,
+          "addend": 4,
+          "resolved": 8623668
+        },
+        {
+          "offset": 1220,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 1229,
+          "kind": 20,
+          "symbol": "?Get_Buffer_Offset@ABuffer@@QAEIVPoint2D@@@Z",
+          "target": 4264496,
+          "addend": 0,
+          "resolved": 4293806895
+        },
+        {
+          "offset": 1235,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 1244,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 1253,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 1264,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 1280,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 1294,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 1308,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 104,
+          "resolved": 10825584
+        },
+        {
+          "offset": 1330,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 1349,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 1357,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 1365,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 1371,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 44,
+          "resolved": 10825524
+        },
+        {
+          "offset": 1383,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 1389,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 1395,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 1412,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1451,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1457,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1467,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 1475,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 1484,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1490,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1504,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1513,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1531,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 1539,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1546,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 1554,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1560,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 1567,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1572,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1579,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1595,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1603,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 1609,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 1615,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 1621,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1630,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 1636,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 1641,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1657,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1663,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1669,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1680,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1724,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1735,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 1744,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1760,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1769,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1783,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 1791,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1797,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 1805,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1819,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1827,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 1832,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 1838,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 1844,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1852,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1863,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 1871,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1876,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 1905,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 1935,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1941,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 1947,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 1958,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 1967,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 1977,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 1983,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 1993,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 1999,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2015,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2021,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2037,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 2061,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 2070,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2088,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2096,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2102,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 2112,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2118,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2127,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2133,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2150,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2158,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 2163,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 2169,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 2175,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2184,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 2195,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2204,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2213,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 2222,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2228,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2234,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2261,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2267,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 2279,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 2287,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2292,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2303,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 2311,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 2321,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2327,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2341,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2350,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2363,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 2381,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 104,
+          "resolved": 10825584
+        },
+        {
+          "offset": 2387,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 2402,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2413,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2418,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2424,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 2434,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2440,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2448,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2454,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2470,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2478,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 2484,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 2490,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 2495,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 2501,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2509,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 2515,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2531,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2537,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2543,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2554,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2587,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 2598,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 2606,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2612,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 44,
+          "resolved": 10825524
+        },
+        {
+          "offset": 2620,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2626,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 2636,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2644,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 2650,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 2660,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2666,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2681,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 2689,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2694,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 2708,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 2718,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 2737,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 2743,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 2763,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 2776,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 2786,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2798,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 2807,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2816,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 2822,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2828,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 2834,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 2840,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 2845,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 2851,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2858,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 2863,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2875,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 2880,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2886,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2905,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 2911,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 2931,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 2948,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 2954,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 2959,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 2967,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 2973,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 2979,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 2985,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 2993,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 2999,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3008,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 3016,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 3022,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 3035,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3041,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3054,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3077,
+          "kind": 6,
+          "symbol": "?IsoTileUseAsmDrawFunc@@3DA",
+          "target": 10937236,
+          "addend": 0,
+          "resolved": 10937236
+        },
+        {
+          "offset": 3141,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3152,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3162,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 3170,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3180,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3185,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3193,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3211,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 3220,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3227,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 3236,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3244,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3250,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3259,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3267,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 3273,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 3278,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 3284,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 3290,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3298,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3305,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3314,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3325,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3331,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3337,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3381,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3391,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3397,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3408,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3421,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 3430,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3440,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3448,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 3453,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 3459,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3465,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3473,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3484,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3491,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3497,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3522,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 3551,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3556,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 3562,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3572,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 3582,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 3590,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3598,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 3604,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3616,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3622,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3640,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 3660,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 3669,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3682,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3688,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3701,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 3715,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 3721,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3727,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3735,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 3740,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 3746,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 3752,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 3758,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3766,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3772,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3781,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3792,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3803,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3811,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3849,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3855,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 3861,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 3872,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 3880,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 3890,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 3897,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 3903,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 3914,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 3920,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3932,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 96,
+          "resolved": 10825576
+        },
+        {
+          "offset": 3950,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 104,
+          "resolved": 10825584
+        },
+        {
+          "offset": 3956,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 100,
+          "resolved": 10825580
+        },
+        {
+          "offset": 3972,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3982,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 3988,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 3994,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 3999,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4011,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4017,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 4025,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 4031,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 4036,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 4042,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 4048,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4054,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4062,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 4067,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4086,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 4094,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4100,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4127,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4133,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4145,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 4153,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4159,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 44,
+          "resolved": 10825524
+        },
+        {
+          "offset": 4167,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4173,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 4184,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 4192,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 4199,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 4205,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4211,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4223,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 4228,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4246,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 4252,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 4272,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4285,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 4295,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4306,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 4316,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4324,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4330,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 4336,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 4342,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 4348,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4356,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 4362,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4378,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4384,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4390,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 4395,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4406,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 4412,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 4418,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 4424,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4432,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 52,
+          "resolved": 10825532
+        },
+        {
+          "offset": 4438,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4447,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 4452,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 4458,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 4467,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4475,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4481,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4494,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4500,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4511,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4528,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 4534,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 4579,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4585,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4591,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4602,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 4612,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4622,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 4627,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 4637,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4642,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4658,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4665,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4677,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 4698,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 4713,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4719,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4724,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4730,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 4743,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4749,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4754,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4770,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4778,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 4784,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 4790,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 4795,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 4803,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 4809,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4815,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4821,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4830,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4838,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4844,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4863,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4870,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4903,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4909,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 4915,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 4926,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 40,
+          "resolved": 10825520
+        },
+        {
+          "offset": 4936,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 4944,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 4952,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 4957,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 4969,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 4974,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 4986,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 5007,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 5022,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 5028,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 5033,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5047,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 5053,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 5058,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5066,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5072,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 5078,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 48,
+          "resolved": 10825528
+        },
+        {
+          "offset": 5084,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 5089,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 56,
+          "resolved": 10825536
+        },
+        {
+          "offset": 5095,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 5103,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 5112,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 28,
+          "resolved": 10825508
+        },
+        {
+          "offset": 5118,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 5137,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 5144,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5150,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 32,
+          "resolved": 10825512
+        },
+        {
+          "offset": 5156,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 36,
+          "resolved": 10825516
+        },
+        {
+          "offset": 5264,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5273,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5283,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 5289,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 5306,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5314,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 5336,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5344,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5360,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 5366,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5398,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5410,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5436,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5457,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 92,
+          "resolved": 10825572
+        },
+        {
+          "offset": 5472,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5493,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 5507,
+          "kind": 6,
+          "symbol": "?TacticalRect@@3V?$TRect@H@@A",
+          "target": 8623664,
+          "addend": 4,
+          "resolved": 8623668
+        },
+        {
+          "offset": 5517,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 5524,
+          "kind": 20,
+          "symbol": "?Get_Buffer_Offset@ZBuffer@@QAEIVPoint2D@@@Z",
+          "target": 7824192,
+          "addend": 0,
+          "resolved": 2395000
+        },
+        {
+          "offset": 5530,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 5535,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 5540,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5551,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 5557,
+          "kind": 6,
+          "symbol": "?TacticalRect@@3V?$TRect@H@@A",
+          "target": 8623664,
+          "addend": 4,
+          "resolved": 8623668
+        },
+        {
+          "offset": 5563,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 5574,
+          "kind": 20,
+          "symbol": "?Get_Buffer_Offset@ABuffer@@QAEIVPoint2D@@@Z",
+          "target": 4264496,
+          "addend": 0,
+          "resolved": 4293802550
+        },
+        {
+          "offset": 5580,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5585,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5590,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 5603,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 5618,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 5633,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 68,
+          "resolved": 10825548
+        },
+        {
+          "offset": 5639,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 72,
+          "resolved": 10825552
+        },
+        {
+          "offset": 5649,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 5669,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 5692,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 5704,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 5712,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 5718,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 5727,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5738,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 5773,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5779,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 5811,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 5822,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 5847,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 5860,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 5866,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 5878,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 5887,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 5893,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 5899,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5905,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 5910,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 5916,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 5929,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 5935,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 5941,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 5947,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 5963,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 5972,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 5978,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 5996,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 6003,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6021,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 6029,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 92,
+          "resolved": 10825572
+        },
+        {
+          "offset": 6039,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 6044,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6050,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6056,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 6065,
+          "kind": 6,
+          "symbol": "?DepthBuffer@@3PAVZBuffer@@A",
+          "target": 8625260,
+          "addend": 0,
+          "resolved": 8625260
+        },
+        {
+          "offset": 6071,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 6085,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 6091,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 6100,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 6106,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6124,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 6131,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6154,
+          "kind": 6,
+          "symbol": "?IsoTileUseAsmDrawFunc@@3DA",
+          "target": 10937236,
+          "addend": 0,
+          "resolved": 10937236
+        },
+        {
+          "offset": 6162,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6167,
+          "kind": 20,
+          "symbol": "_Iso_Blit_Asm2",
+          "target": 7861215,
+          "addend": 0,
+          "resolved": 2431380
+        },
+        {
+          "offset": 6197,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6203,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 6235,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 6246,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 6271,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 6284,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 6290,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 76,
+          "resolved": 10825556
+        },
+        {
+          "offset": 6302,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 6311,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 6317,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6323,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6329,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 6334,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6344,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 6363,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6369,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6375,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 6381,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 6387,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6403,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 6409,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 6417,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 92,
+          "resolved": 10825572
+        },
+        {
+          "offset": 6427,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 80,
+          "resolved": 10825560
+        },
+        {
+          "offset": 6432,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6438,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6444,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 4,
+          "resolved": 10825484
+        },
+        {
+          "offset": 6453,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 6459,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 12,
+          "resolved": 10825492
+        },
+        {
+          "offset": 6473,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6496,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 6502,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 6508,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 6514,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6569,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 6594,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 6607,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6613,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6618,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6624,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 6630,
+          "kind": 6,
+          "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+          "target": 8590772,
+          "addend": 0,
+          "resolved": 8590772
+        },
+        {
+          "offset": 6641,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6647,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6665,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6671,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6679,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 6685,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 6693,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 6698,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6707,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6723,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 92,
+          "resolved": 10825572
+        },
+        {
+          "offset": 6729,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6742,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6787,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 24,
+          "resolved": 10825504
+        },
+        {
+          "offset": 6813,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 8,
+          "resolved": 10825488
+        },
+        {
+          "offset": 6826,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6832,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6837,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6843,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 60,
+          "resolved": 10825540
+        },
+        {
+          "offset": 6858,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6864,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6870,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6878,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 84,
+          "resolved": 10825564
+        },
+        {
+          "offset": 6884,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 88,
+          "resolved": 10825568
+        },
+        {
+          "offset": 6895,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 92,
+          "resolved": 10825572
+        },
+        {
+          "offset": 6903,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 64,
+          "resolved": 10825544
+        },
+        {
+          "offset": 6909,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 20,
+          "resolved": 10825500
+        },
+        {
+          "offset": 6917,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 16,
+          "resolved": 10825496
+        },
+        {
+          "offset": 6923,
+          "kind": 6,
+          "symbol": "_IsoDrawData",
+          "target": 10825480,
+          "addend": 0,
+          "resolved": 10825480
+        },
+        {
+          "offset": 6948,
+          "kind": 6,
+          "symbol": "?AlphaLightingRemapInit@@3VAlphaLightingRemapInitClass@@A",
+          "target": 8590776,
+          "addend": 0,
+          "resolved": 8590776
+        },
+        {
+          "offset": 6953,
+          "kind": 20,
+          "symbol": "?Deinit@AlphaLightingRemapInitClass@@QAEXPAVAlphaLightingRemapClass@@@Z",
+          "target": 4318480,
+          "addend": 0,
+          "resolved": 4293855155
+        }
+      ],
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
+      "source": "src/isotype.cpp",
+      "population": "rebuild-isotype",
+      "source_order": 5423664,
+      "source_quality_family": "rebuild",
+      "bound_population": "image-bounds"
     },
     {
       "entry": 5430640,
@@ -11307,7 +16197,7 @@
           "resolved": 8250668
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5430640,
@@ -11334,7 +16224,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431104,
@@ -11362,7 +16252,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431200,
@@ -11407,7 +16297,7 @@
           "resolved": 4294942409
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431264,
@@ -11467,7 +16357,7 @@
           "resolved": 4294942320
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431328,
@@ -11535,7 +16425,7 @@
           "resolved": 10825404
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431408,
@@ -11563,7 +16453,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431440,
@@ -11735,7 +16625,7 @@
           "resolved": 4294335862
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431472,
@@ -11907,7 +16797,7 @@
           "resolved": 309
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431744,
@@ -11943,7 +16833,7 @@
           "resolved": 695196
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5431984,
@@ -12003,7 +16893,7 @@
           "resolved": 8002412
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432016,
@@ -12039,7 +16929,7 @@
           "resolved": 8806884
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432080,
@@ -12066,7 +16956,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432160,
@@ -12104,7 +16994,7 @@
           "resolved": 4294955444
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432208,
@@ -12301,7 +17191,7 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432272,
@@ -12328,7 +17218,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432928,
@@ -12355,7 +17245,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432960,
@@ -12382,7 +17272,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432976,
@@ -12409,7 +17299,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5432992,
@@ -12453,7 +17343,7 @@
           "resolved": 2438774
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433008,
@@ -12490,7 +17380,7 @@
           "resolved": 2438736
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433040,
@@ -12518,7 +17408,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433088,
@@ -12546,7 +17436,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433120,
@@ -12583,7 +17473,7 @@
           "resolved": 2438640
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433136,
@@ -12611,7 +17501,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433184,
@@ -12639,7 +17529,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433216,
@@ -12667,7 +17557,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433232,
@@ -12712,7 +17602,7 @@
           "resolved": 2438384
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433296,
@@ -12749,7 +17639,7 @@
           "resolved": 2438307
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433472,
@@ -12777,7 +17667,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433520,
@@ -12805,7 +17695,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433584,
@@ -12850,7 +17740,7 @@
           "resolved": 2438077
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433616,
@@ -12878,7 +17768,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433792,
@@ -12906,7 +17796,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433840,
@@ -12951,7 +17841,7 @@
           "resolved": 2437776
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5433904,
@@ -12988,7 +17878,7 @@
           "resolved": 2437699
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434080,
@@ -13016,7 +17906,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434128,
@@ -13044,7 +17934,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434192,
@@ -13089,7 +17979,7 @@
           "resolved": 2437469
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434224,
@@ -13117,7 +18007,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434400,
@@ -13170,7 +18060,7 @@
           "resolved": 2437291
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434448,
@@ -13223,7 +18113,7 @@
           "resolved": 2437211
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434528,
@@ -13276,7 +18166,7 @@
           "resolved": 2437131
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434608,
@@ -13329,7 +18219,7 @@
           "resolved": 2437051
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434688,
@@ -13374,7 +18264,7 @@
           "resolved": 2437709
         }
       ],
-      "source_sha256": "a8a6e171d6a689ef4c4b2612edb754ea0d290e28dc6aed58a586cc6d5e36b587",
+      "source_sha256": "f9c9d9971d121848ae03a40a218324fb818b8ff2d4d677a37110e0df013355f9",
       "source": "src/isotype.cpp",
       "population": "rebuild-isotype",
       "source_order": 5434768,
