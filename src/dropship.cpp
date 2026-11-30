@@ -231,6 +231,7 @@ void Dropship_Screen(void)
 {
 	int i;
 	int j;
+	int k;
 
 	int dropship_count = Scen->StartingDropships;
 	int money = PlayerPtr->Available_Money();
@@ -372,11 +373,11 @@ void Dropship_Screen(void)
 	};
 
 	ShapeSet *green_shapes[ARRAY_SIZE(_green_btn_names)];
-	for (int i1 = 0; i1 < ARRAY_SIZE(_green_btn_names); ++i1) {
-		CCFileClass file(_green_btn_names[i1]);
+	for (i = 0; i < ARRAY_SIZE(_green_btn_names); ++i) {
+		CCFileClass file(_green_btn_names[i]);
 		unsigned char *shape_buf = new unsigned char[file.Size()];
 		file.Read(shape_buf, file.Size());
-		green_shapes[i1] = (ShapeSet *)shape_buf;
+		green_shapes[i] = (ShapeSet *)shape_buf;
 	}
 
 	ShapeSet *loadout_shape = (ShapeSet *)MFCD::Retrieve("LOADOUT.SHP");
@@ -428,12 +429,12 @@ void Dropship_Screen(void)
 			}
 		}
 	} else {
-		for (int i5 = 0; i5 < type_count; ++i5) {
+		for (k = 0; k < type_count; ++k) {
 			TechnoTypeClass *techtype = NULL;
-			if (i5 < InfantryTypes.Count()) {
-				techtype = InfantryTypes[i5];
+			if (k < InfantryTypes.Count()) {
+				techtype = InfantryTypes[k];
 			} else {
-				techtype = UnitTypes[i5 - InfantryTypes.Count()];
+				techtype = UnitTypes[k - InfantryTypes.Count()];
 			}
 
 			if ((int)techtype->Level > PlayerPtr->Control.TechLevel) {
@@ -491,9 +492,9 @@ void Dropship_Screen(void)
 	++id;
 
 	for (i = 0; i < dropship_count; ++i) {
-		for (int j1 = 0; j1 < SLOT_PER_DROPSHIP; ++j1) {
-			int xpos = j1 * (_slot_width + _slot_gap_x);
-			ShapeButtonClass * button = new ShapeButtonClass(id, NULL, screen_origin.X + _slot_x + (xpos < 2 * (_slot_width + _slot_gap_x) ? xpos : xpos - 2 * (_slot_width + _slot_gap_x)), screen_origin.Y + _loadout_slot_ys[dropship_count - 1][i][j1], 0, 0, false);
+		for (j = 0; j < SLOT_PER_DROPSHIP; ++j) {
+			int xpos = j * (_slot_width + _slot_gap_x);
+			ShapeButtonClass * button = new ShapeButtonClass(id, NULL, screen_origin.X + _slot_x + (xpos < 2 * (_slot_width + _slot_gap_x) ? xpos : xpos - 2 * (_slot_width + _slot_gap_x)), screen_origin.Y + _loadout_slot_ys[dropship_count - 1][i][j], 0, 0, false);
 			button->ShapeDrawer = CameoDrawer;
 			buttons[id - 1] = button;
 			button->Add(*button_list);
@@ -669,9 +670,9 @@ void Dropship_Screen(void)
 					int usage_index = DropshipLoadoutClass::Get_Allowable_Index(selections[remove_index]);
 					if (usage_index != -1) {
 						if (Scen->AllowableUnitCounts[usage_index] >= Scen->AllowableUnitMaximums[usage_index]) {
-							for (int j3 = 0; j3 < candidates.Count(); ++j3) {
-								if (candidates[j3] == selections[remove_index]) {
-									ButtonFadeEffect * fade = new ButtonFadeEffect(::timeGetTime(), j3, 127.0f, -1.0f, false);
+							for (j = 0; j < candidates.Count(); ++j) {
+								if (candidates[j] == selections[remove_index]) {
+									ButtonFadeEffect * fade = new ButtonFadeEffect(::timeGetTime(), j, 127.0f, -1.0f, false);
 									fade->Direction = 1.0f;
 									fade->Alpha = 63.0f;
 									button_fades.Add(fade);
