@@ -8679,3 +8679,291 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
 - Calibration used: yes (skip_extra's place, found by search, named in the guard); the MAX forms are readings of the builder's code and
   TibSun's row clip is reference text; probes, rulers and the lab were diagnosis only. The owner's ruling of 2026-11-30 stands: the
   constructed Point2D work kept alive by one use is acceptable, flagged [compiler-local].
+
+## Draw_Ellipse: VC6 makes a join block's invariants loop candidates only when the join dominates every exit of its loop; one exit ahead of either join gives that loop's image join block (found in the rebuild (lane O163, max))
+
+Found in the rebuild (lane O163, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
+exact; its guarded draft moved from 171 to 158 instruction lines (63 to 62 hunks, 96 to 88 with registers blind; 970 to 978
+bytes by position), at the image's size, frame (0x38) and multiply count. About 3,100 function compiles and 50 lab compiles in the box
+(05:43 to 07:05Z); scripts in `private/dossiers/fable/o163_tools` (O158's bt.py, lab.py, dbl.py, pin.py and ds.py on this worktree; lb.py
+a lab batch driver; genlab*.py the loop-2 lab units; slots.py the image-to-ours frame-slot map; y0..y18 the variant sets with gen13, gen14, gen16 and gen17 their generators; j0.body.cpp
+the draft with the image's join-form steep loop).
+
+- The rule (labs `lab1/e*.cpp`, then in place; probes only). The use counts O158 read are a symptom: VC6 makes an invariant
+  doubling in a loop block a candidate (hoisted, or materialised as its own value) only when that block dominates every exit of
+  the loop. One extra exit ahead of the join (`if (color == 7) break;` at the loop head or inside the decision arm, or a return in
+  the arm) keeps loop 2's four row steps on `mov r, [pitch]; add r, r` in the loop, as the image, and folds `yterm += 2 *
+  radx_squared` into `lea r, [r + s*2]`, as the image; an extra exit after the join (ahead of the main test or after the plots) or
+  a conditional block at the head changes nothing. In the function the same probe at loop 1's head gives loop 1's join block
+  instruction for instruction (`mov eax, [xterm]; mov edx, [rady_squared]; lea eax, [eax + edx*2]; mov edx, [xright]; inc edx;
+  ...`, image lines 141 to 150), which no spelling of `xterm += 2 * rady_squared` reaches (six spellings, flat). So both of the
+  image's loops were optimised as if their joins did not dominate an exit, yet neither has a second exit in the code.
+- What does not supply such an exit: loops on a flag (`bool more = true; while (more)` with `more = false` in place of the break
+  and the plots in the else arm, `int done` with `while (!done)`, a flag recomputed each pass, `do .. while (more)`), `while
+  (yterm <= xterm)` with the inner break (a guard ahead of the loop, the back edges threaded past the test), `if (0) break;`, a
+  test the decision arm's own condition already decides (`if (steep_decision < 0) break;` inside the arm, either operand order): VC6
+  threads or folds all of them before the loop optimizer and hoists. 16 to 200 live distinct expressions ahead of part 2 (stored
+  to a global array) never stop the hoist (from 128 on VC6 also hoists `2 * radx_squared`); eight plots instead of four and a call
+  in the loop do not either.
+- Aliasing probes read the same way region by region but are not the mechanism: the address of pitch stored to a global keeps
+  the row step in loop 2, of rady_squared gives loop 1's join block and part 2's two reads of rady_squared, but each moves the
+  entry block (cliprect.X out of ebp) and part 1's pitch multiplies (memory operands where the image loads pitch once into edx).
+- Flat in the join form (all hoisted, the same bytes or slots only): the top steps as `+= -pitch` or `-= (unsigned)pitch`, two
+  steps through char pointers with `pitch << 1`, `pitch * 2` or `pitch + pitch`, `&p[pitch]`, the steps in pairs, `int step =
+  pitch` at function scope or in the loop, `&buffer[pitch] - buffer`, a row pointer `buffer + pitch`, `top_right` and
+  `bottom_left` derived from their partners (1,440 B). Flat on the draft: the plots as `(short)color` or `p[0]`, `unsigned short`
+  pointers, five spellings of loop 1's `xterm += 2 * rady_squared`, the part-2 statement order (140 orders at the image's size, none
+  below 171). Worse: TibSun's explicit xleft and xright counters in loop 1 with the pointers set from them (505 lines, 1,456 B,
+  frame 0x3C); part 2 without `rady_squared = rady * rady` (205 lines: that line splits the web), while the draft's `radx_squared
+  = radx * radx` compiles to nothing (the same bytes without it; dropped).
+- The new draft (search, not evidence, named in the guard): from O158's, loop 1's one-pixel steps as bottom-right, bottom-left,
+  top-right, top-left (720 join orders: 169), part 2's offsets each set just ahead of its first pointer (bottom offset, bottom-right,
+  top offset, top-right, top-left, bottom-left; 80 orders: 163), and the steep decision arm as xterm, top-right, xright,
+  bottom-left, xleft, bottom-right, the decision update, top-left (456 random arm orders and the 24 else orders: 158; 560 further joint draws over the five order axes: none below 158). The
+  steep loop is still O146's per-arm form, not the image's join shape.
+- Next: the loop shape whose join does not dominate an exit when VC6's loop optimizer runs but whose code keeps one exit per loop
+  (an exit the code generator merges into the main one, an entry the optimizer reads as a second loop entry, a test it drops only
+  after the loop pass), or another reason VC6 skips the join's invariants; with it, the image's join-form steep loop (b_st.body.cpp,
+  j0.body.cpp) is the text to measure. A cheap stand-in for that exit on j0 (`if (xterm < 0) break;` after the steep arm's
+  decision update) keeps the row step in the loop with the image's entry block and decision register: 291 lines, 39 hunks at
+  1,488 B; there pitch takes a register for part 2's two products where the image multiplies from memory, the next gap.
+- Calibration used: yes for the landed draft's statement orders (permutation and random searches, named in the guard); the
+  mechanism readings are labs and probes only.
+
+## Draw_Ellipse: loops entered in the middle keep the joins' invariants in the loop; the plot point through a Point2D pixel gives the image's frame; one canonical operand order is all that separates the closest text from the image (found in the rebuild (lane O166, max))
+
+Found in the rebuild (lane O166, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
+moved from 158 to 90 instruction lines (62 to 27 hunks, 88 to 17 with registers blind; 978 to 310 bytes by position), at the
+image's size (1,478 B of code, no padding inside the compared range), frame (0x38) and multiply count. About 1,100 function
+compiles and 16 lab compiles in the box (07:18 to 08:35Z); scripts and bodies in `private/dossiers/o166/tools` (O163's bt.py,
+lab.py, lb.py, dbl.py on this worktree; tg.py the body generator with one option per axis; run.py its batch driver; s1..s35 the
+variant sets; tsz.py the true code size, since bt.py's size counts the object's trailing nop padding up to the image's body;
+final.body.cpp the landed text, d020.body.cpp and g_iiii.body.cpp the two closest texts below).
+
+- The loop shape (labs `lab/m1..m3.cpp`, then in place): a loop entered in the middle, `goto step; do { plots; step: update }
+  while (test);` (or the same as `while (test)` or `for (;;)` with the break), keeps every join block's invariants in the loop
+  exactly as O163's probe exit ahead of the join does: loop 2's row step reads pitch in the join (`mov r, [pitch]; add r, r`)
+  and the square updates fold into `lea`, with no extra exit or test in the code, and VC6 lays the block out update first,
+  test, plots, back edge, as the image (no jump at the entry). A goto loop formed by a backward goto to the top (`loop: update;
+  if (test) { plots; goto loop; }`) hoists like `while (true)`; a goto to the loop's first statement folds away. The natural
+  reading: the extreme points are drawn first, so each arc steps before it plots. Lexical blocks around the plots, else arms
+  and optimize pragmas (s, t, w, a, y) change nothing; `#pragma optimize("g", off)` is a different function.
+- The plots: with the clip tests written out on a Point2D pixel (`pixel.X = point.X + x; pixel.Y = pt.Y + point.Y; if (pixel.X
+  >= cliprect.X && ...)`), loop 1's plots take the image's registers (cliprect.X held in edx from plot 1 into plot 2, plot 1's y
+  spilled to the pixel's Y slot [0x44], shared with the right and left points' Point2D) and the frame is 0x38; an `int ypos`
+  spills to a slot of its own (0x3C), and every clip test through Is_Point_Within leaves cliprect.X in memory in loop 1's plots
+  (1,470 B). Loop 2 counting x down from radx (`x = radx;`, `x--` in the decision arm, the plots on point.X +/- x) in TibSun's
+  join form gives loop 2 the image's registers (steep_decision eax, the two columns edx and esi, cliprect.X ebx); loop 2 with
+  explicit xright and xleft counters gives a pointer and pt.Y registers (1,504 B). part 2's `rady_squared = rady * rady;`
+  compiles to nothing in this text (dropped).
+- The landed draft (search, not evidence, named in the guard): part 2's statements as product, yterm, steep_decision, xterm,
+  pt.X, pt.Y (91 permutations x two places for `x = radx`; the only order family at 1,478 B of code, all at 90 lines).
+- The closest texts (not landed: not at the image's size). d020 (part 2 as product, pt.Y, xterm, pt.X, yterm, steep_decision;
+  the pointers as bottom offset, bottom-right, top offset, top-left, top-right, bottom-left) is 24 lines in 12 hunks, 5 with
+  registers blind, at 1,476 B: every remaining difference is the operand order of the commutative adds `cliprect.Y +
+  cliprect.Height` (both extreme tests, loop 1's plots, the right and left tests, loop 2's last plot) and loop 1's first `pt.Y
+  + point.Y`, the image adding into Y's register (and in loop 1's last plot copying Y, `mov edx, ecx`, the two missing bytes).
+  g_iiii (the same text with every clip test through `cliprect.Is_Point_Within(pixel)`) has the image's operand order
+  everywhere and differs only in loop 1's plots (cliprect.X not held, 7 hunks, 97 lines, 1,470 B). The order is global: any
+  clip test written out in loop 1 flips it in every region (the extreme tests included); writing the sums either way round,
+  or the other regions through Is_Point_Within, changes nothing.
+- What the two halves need (probes on g_iiii, `probe_pr_A.body.cpp` and s36..s40 in the tools; probes only, not a text):
+  the order flips on a direct reference to cliprect.Y in the source (`pixel.Y >= cliprect.Y` ahead of Is_Point_Within flips
+  it, `pixel.X >= cliprect.X` or `cliprect.Height > 0` does not, and `cliprect.Height > 0 && pixel.Y >= cliprect.Y` restores
+  it: the field referenced first directly decides the commutative order of their sum), and loop 1's plots hold cliprect.X when
+  plot 2 or plot 3 names cliprect.X directly (plot 1, plot 4, part 0, the right and left tests or loop 2 do not). The redundant
+  probe `pixel.X >= cliprect.X && cliprect.Is_Point_Within(pixel)` in plot 2 (or 3) of g_iiii is 3 lines in 2 hunks, 8 bytes
+  by position, at 1,478 B and frame 0x38: the one remaining difference is loop 1's first `pt.Y + point.Y` (the image adds into
+  point.Y's register in plot 1 and into pt.Y's in plot 4; ours into pt.Y's in both, whichever way the source writes it).
+- Next: a natural loop-1 clip text that names cliprect.X directly in the middle plots and either never names cliprect.Y or
+  names cliprect.Height first (the redundant probe test is dead code, not a text); then plot 1's operand order, which neither
+  source order nor the statement order of pixel.X and pixel.Y moves.
+- Calibration used: yes for the landed part-2 order (permutation search, named in the guard); the loop shape, the pixel, the
+  x count and the operand-order reading are labs and controlled variants.
+
+## Draw_Ellipse: VC6 orders a sum of two struct fields by which one the source names first, and names call arguments right to left; loop 1's row sums follow the whole function, and Point2D's operator+ at the sum plots fixes the first; the new draft is 87 lines (found in the rebuild (lane O168, max))
+
+Found in the rebuild (lane O168, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
+moved from 90 to 87 instruction lines (27 to 25 hunks, 17 to 15 with registers blind; 310 to 304 bytes by position), at the
+image's size, frame and multiply count. About 2,500 function compiles in the box (08:52 to 10:16Z); scripts and bodies in
+`private/dossiers/o168/tools` (O166's bt.py and helpers on this worktree; go.py a batch driver over whole body texts that adds
+region counts and flags; sums.py, which register each `add` of a pt.Y load and a point.Y load writes, plot by plot, with
+AUTO=1 reading the slots from the frame; s0..s76 the sets; `bodies/` the texts named below).
+
+- Field order (dead reads at the top of the function, probes only): VC6 orders `cliprect.Y + cliprect.Height` by which of
+  the two fields the source names first, as O166 read. `int probe = cliprect.Height;` turns O166's d020 (24 lines, 1,476 B)
+  into the redundant probe's state (3 lines, 1,478 B), and naming Y first does the reverse. Call and constructor arguments are
+  named right to left: `Point2D probe(cliprect.Y, cliprect.Height)` names Height first (3 lines) and `Point2D
+  probe(cliprect.Height, cliprect.Y)` names Y first (24 lines). Counts do not matter: 1 to 12 locals or other fields named
+  between, renamed variables, `long`, `unsigned short` and `register` types and 1 to 64 dead reads of global locations change
+  nothing.
+- A coined helper (lab only, not landable): a range test `In(value, start, length)` (`value >= start && value < start +
+  length`) used for loop 1's clip tests, with every other test through Is_Point_Within, gives 3 lines at 1,478 B. That is the
+  redundant probe's state with no dead test: the arguments name cliprect.X directly and name Height before Y. With the helper
+  in every test it is 24 lines at 1,479 B. No reference has such a helper.
+- The row sums (sums.py; T where the add writes pt.Y's register, P where it writes point.Y's): the image is P T in loop 1
+  (plot 1, plot 4) and P T in loop 2. The source order of each sum never matters. With the plain field text and point.Y named
+  before pt.Y (the only natural order, since part 0 computes bottom from point.Y before pt is touched) every text gives T P in
+  loop 1 and P T in loop 2. With pt.Y named first (`int probe = pt.Y;`, lab only) every text gives P P | P P, and with both
+  dead reads (pt.Y and Height first) the function is 4 bytes by position from exact (both loops' plot-4 load orders).
+- Loop 1's plain T P is flat across plot spellings (`+=`, negations, temporaries, constructors, Is_Point_Within or written out
+  per plot, a block-scoped TibSun `int ypos`, the order of pixel.X and pixel.Y), the loop form after the goto, equivalent
+  update spellings, declaration places, part 0 (`pt = Point2D(point.X, bottom)` compiles identically), part-1 and part-2
+  orders, 120 random joint draws, statements inserted ahead of loop 1, 255 forms of loop 2's plots and extra live sums. Semantic
+  probes move only plot 4 (x++ in the arm, pt.Y's update in the join, plot 2 as a sum, plot 3 reusing plot 2's row), and
+  whole-function changes move it (without loop 2 loop 1 reads P P; with the steep loop first the flat loop reads P T): the
+  order is set from the whole function, not from loop 1's text.
+- Point2D's operator+ (this unit's Draw_Circle idiom, `center + Point2D(-pt.X, pt.Y)`): loop 1's plot 1 and plot 4 as `pixel =
+  point + Point2D(x, pt.Y);` and `pixel = point + Point2D(-x, pt.Y);`, plots 2 and 3 as before, give loop 1 P P: plot 1 now
+  writes point.Y's register as the image. Only the pair does it (the Y alone through `(point + Point2D(...)).Y` works the
+  same; either plot alone, `Point2D(-x, pt.Y) + point` or `pixel += ...` leave T P or change the code); the operator in plot 2
+  or 3 gives P T but adds temporaries to the frame (0x40 to 0x48). On O166's d020 with a dead read naming Height first this pair is 2
+  bytes by position from exact, 0 lines with stack offsets blind: loop 1's plot-4 load order is the one difference left.
+- The new draft (search, not evidence, named in the guard): the landed text with that pair, 87 lines at 1,478 B. On d020's
+  text without a dead read it is 21 lines at 1,476 B.
+- Next: plot 4's order with plot 1's kept (the operator pair gives P P; the image needs P T), then cliprect.Height named before
+  cliprect.Y by real text (evidence for a helper that takes the clip fields as arguments; it alone gives the held cliprect.X
+  and the Height-first order without a dead test).
+- Calibration used: yes (the operator pair's placement, found by search over plot forms, named in the guard); the
+  field-order and argument-order readings are probes and controlled variants.
+## Draw_Ellipse: a read through an inline accessor names no field, so TRect's TopLeft gives the clip sums the image's order with real text; loop 1's plot-4 load order is set by plot 3's code and no spelling moves it; the draft is 2 lines (found in the rebuild (lane O170, max))
+
+Found in the rebuild (lane O170, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
+moved from 87 to 2 instruction lines (25 hunks to 1; 0 with stack offsets blind; 304 to 2 bytes by position), at the image's size,
+frame and multiply count. About 5,200 function compiles in the box (10:23 to 12:05Z); scripts in `private/dossiers/o170/tools`
+(O168's bt.py, go.py, sums.py and tsz.py on this worktree; s0..s60 the sets with their logs; `bodies/new_draft.body.cpp` the landed
+text).
+
+- References (bounded look, first): no real helper names cliprect.Height before cliprect.Y at these sites. The TibSun archive's TRect
+  has Is_Point_Within (the whole point), Is_Overlapping and Is_Valid, and its xsurface.cpp writes every Draw_Ellipse test out (Y
+  first); Renegade's wwlib (Westwood's own TRect and XSurface) has the same TRect and no range helper or ellipse; RA1's code has none;
+  RobinDigitalPro's 1.001 text writes the tests out (his Draw_Ellipse is O158's body); mischa85's is the archive's; ra2-decomp's
+  attempts log records that dk's PR #455 (not in the pinned copy) reaches 99.2% with a Row_Is_Visible helper in loop 1 that gibbo
+  labels steering, the same device as O168's coined In().
+- The accessor reading: a field read through an inline (Is_Point_Within, Top_Left(), the TopLeft property) names no field; only
+  direct reads count. Reading the rect's top edge through `cliprect.Top_Left().Y` or `cliprect.TopLeft.Y` in the first extreme test
+  alone, in loop 1's tests alone or in every test (X direct or also through TopLeft) gives O168's lab state (2 B by position, 0 lines
+  with stack offsets blind) with no dead read and no coined helper, on O166's d020 part-2 order; on the landed order it is 1,480 B of
+  code. The landed draft reads both corner fields through the TopLeft property in every test (search, not evidence: no reference reads
+  TopLeft at these sites).
+- What holds cliprect.X in loop 1: plot 2's or plot 3's X range test as its own condition at the call site (written out, or one
+  In() call per axis); the tests of plots 1 and 4 are free (written out, Is_Point_Within or a temporary straight into it compile the
+  same). One inline for the whole test (Is_Point_Within, or a six-argument helper) leaves cliprect.X in memory, loop 1 then reads
+  T T and the code is 1,470 B.
+- Plot 4 (the one difference): the image loads pt.Y first and adds point.Y into it; every text at the image's code loads point.Y
+  first. Flat on the 2 B state: twelve plot-4 spellings, a ten by ten plot-1 by plot-4 matrix (P P only when both plots call point's
+  own operator+, `point + Point2D(...)`, `(point + ...).Y` or with a TPoint2D temporary; every other pair T P), accumulate forms
+  (`pixel.Y = pt.Y; pixel.Y += point.Y`), negated and identity spellings of the row, temporary copies of point, a named offset point
+  shared by the plots, thirty plot-2 and plot-3 row spellings and the frame-neutral operator forms there (`point - Point2D(x, pt.Y)`
+  at plot 2; `Point2D(point.X + x, point.Y - pt.Y)`, `(point - Point2D(x, pt.Y)).Y` and `point + Point2D(x, 0) - Point2D(0, pt.Y)`
+  at plot 3), store spellings and pointer types, `pt += Point2D(0, -1)` and `pt += Point2D(0, 1)` for the counters (the draft's code),
+  `Put_Pixel(point + Point2D(radx, 0), color)` at the side points (the draft's code), declaration order of every local (120 draws),
+  step orders (160 draws) and 400 + 360 + 300 joint draws over plot forms, test forms per region, part 0, the side points, loop 2's
+  tests, part-2 order, declaration places and nested tests; on the landed text, a second pixel variable for any subset of the plots,
+  the counter x as unsigned, long or cast, and about 2,800 more joint draws (plot forms, test styles per plot, the side points through
+  operator+, the counters through Point2D's +=, part 0's pt through its constructor, second pixel variables, ypos rows, nested
+  tests). A live sum of point.Y and pt.Y ahead of loop 1 or between the loops (a volatile sink, lab) moves neither loop. Plot 4 turns to pt.Y's only when plot 3's code changes: plot 3 as `point + Point2D(x,
+  -pt.Y)` or `pixel = point; pixel.X += x; pixel.Y -= pt.Y;` (P T with the operator pair, the negated row in a slot of its own, frame
+  0x40), a redundant upper X test ahead of Is_Point_Within (1,456 and 1,472 B), plot 3's store through buffer (top_right dead, 1,472 B),
+  plots 2 and 3 both through one inline (T T), or plots 2 and 3 testing their row and column inline with no pixel assignment (P T,
+  but 1,466 to 1,468 B with the frame's slots moved). So the order follows plots 2 and 3's code and register pressure, not plot
+  4's text.
+- The coupling: a loop's two row sums take one shared order unless both plots call point's own operator+ (`point + ...`, point as
+  `this`), and then each keeps point.Y first (P P). Every other pair couples: plain or accumulate forms, `Point2D(...) + point`, a
+  named offset point on the left (`offset + point`), copies of point, compound and chained operator forms (all T P in loop 1). In
+  loop 2 the operator pair decouples the same way (P P), and loop 2's forms do not move loop 1. With the two sums made adjacent (rows
+  swapped onto plots 2 and 3, a probe) both take pt.Y's order, so plot 4's point.Y order comes from the subtractions between the
+  sums. TibSun's ypos and xpos scalars for plots 2 and 3, nested or negated test spellings, a known start value for loop 2 (pt.Y = 0
+  stored ahead of the side points' calls) and rows from pt computed ahead of Lock all leave the orders as they are.
+- A lead (probes, not text): a second instance of the row sum in plot 4's own block turns plot 4's operator sum to pt.Y's order.
+  A volatile sink `sink = point.Y + pt.Y;` just ahead of plot 4 gives the sink point.Y's order and plot 4 pt.Y's (1,504 B for the
+  sink's code), and the row recomputed in one of plot 4's own comparisons after the operator assignment gives that copy pt.Y's order
+  (1,488 B, not merged). A sink ahead of plot 1 or after plot 4 merges or moves loop 2 instead. So the image's plot 4 reads like the
+  second of two row instances in one block whose first leaves no code: look for source with such a pair (a merged or overwritten
+  row next to plot 4's operator assignment) that VC6 folds to one add. Two operator instances merge (`(point + Point2D(-x,
+  pt.Y)).Y` in a comparison after the assignment: the draft's code, point.Y's order); with the row only inside the comparisons it
+  takes pt.Y's order but is computed after the X tests (1,472 B), where the image computes it first.
+- Also flat or worse: TibSun's explicit xright and xleft counters in loop 1 (1,456 B; the decision register moves), a scalar y counter
+  for loop 1 or both loops with point temporaries in part 0 (frame 0x3c to 0x44), `pt -= Point2D(0, 1)` (1,488 B).
+- Next: plot 4's load order with plots 2 and 3's code as the image: a second row instance in plot 4's block that leaves no code (the
+  lead above), or another IL difference around plots 3 and 4 such as a merged temporary or a coalesced copy; then exact. The coined form with no dead text stands at the same 2 B (In() per axis at plot 2
+  or 3 alone); with TopLeft the coined helper is not needed for the clip sums.
+- Calibration used: yes for the landed form's TopLeft reads (found from the naming reading, not from a reference); no for the rest.
+
+## Init_Control_Animation: an inlined helper's spelling is part of the caller's code even where the helper's own row cannot tell; one read of the window or the parent on the Mode3-to-Loops stretch decides the exchange (found in the rebuild (lane O167, max))
+
+Found in the rebuild (lane O167, Opus max standing in for the Fable lane): ownrdraw OwnerDraw::Init_Control_Animation 0x5E8130
+(1,110 B) is not exact; its guarded draft moved from 223 to 215 instruction lines (49 hunks; 778 to 779 bytes by position) with no
+change to the draft's own text: Is_Animated_Control's 0x103 test is now one condition, and every ownrdraw row stays exact (250/255,
+the five held rows as before; whole-file build exact). About 310 function compiles in the box (08:38 to 10:00Z); scripts in `private/dossiers/fable/o167_tools`
+(v.py and dd.py as O145's on this worktree, ind.py the register indicators, allrows.py every row of the unit from one source,
+hv*.py the helper-text variants with their own rows checked, g*.py the draft-text variant sets).
+
+- A helper's spelling that compiles the same out of line can still change the expansion. `else if (kind == 0x103) { if (id ==
+  0x72b) return true; }` and `else if ((kind == 0x103) && (id == 0x72b)) return true;` give Is_Animated_Control 0x5E1050 the same
+  bytes, but expanded in Init_Control_Animation the first tests the id with `je` to the mode-4 block and `jmp` to the timer test,
+  the second with the image's `jne` to the timer test (the block VC6 then copies there). The one-condition form is the one the helper
+  already uses for 0xbc7 and Control_Animation_Art uses for 0x103 (lane F94), and RobinDigitalPro's 1.001 text reached it for its own
+  image's expansion; it is in the tree now. Read every helper an expansion shows against the image before tuning the caller.
+- Spellings that do not move the expansion (flattened before it is read): the kind as an inverted ternary or as if/else, the list
+  test nested, getPointer for Get_Record, the dead kind or id removed from Is_Image_Mode3_Control and Control_Image, the 0x94 ids
+  joined to their kind test, Control_Animation_Loops' result as a conditional or a bool, Control_Typing_Sound's test nested or with
+  an else, every helper taking the dialog as an HWND (ra2-decomp's YR signatures). Spellings that do move it all turn the helper's own row: the kind assigned 0 before the record test (the
+  image's entry registers, parent edi and zero ebp, 149 lines; Is_Animated_Control 461 B off), 0x103 and 0xbc7 in one test (143
+  lines; 42 B off), tests added to the constant helpers (118 B off), Control_Animation_Art with one return (Art no longer expanded),
+  Art's two chat tests joined (40 B off; 134 lines at 1,072 B, the parent still in ebp), Loops' result through a named local (314 B
+  off). The tested arm's three stores in the other five orders are flat or worse (216 to 219 lines).
+- The read map again, with a global load (`Dropdown_Window`) in place of one window or parent read: O145's constant 0 adds zero-
+  register references (`push edi`, `mov edx, edi`), the global does not. Is_Image_Mode3_Control's or Is_Animated_Control's window
+  read so replaced makes the window the loser (window evicted after its first piece, `animated` at the image's local 0x12, frame
+  0x10); Control_Animation_Loops' window read or Is_Animated_Control's parent read gives the image's entry registers (parent edi,
+  zero ebp, the parent's home kept); every other read (the tested arm's, Get_Record's, Is_Image_Control's, Control_Image's, Art's,
+  Shape's, SetTimer's) changes nothing. Both of Is_Animated_Control's reads replaced give the image's entry registers and its slot for
+  `animated` (the parent's home kept) but move the inline state. So the window/parent choice is made on the Mode3-to-Loops stretch, by about one conditional
+  reference, and the original's own text cannot carry another read there (every read is in the image).
+- The mode-4 copies, the mechanism confirmed: a probe second predecessor of the shape test (a never-true test in Is_Animated_Control's
+  false path jumping to a label before it) gives all three copies of the two-store block, byte store first and each ending in a jump
+  to the shape test, as the image has them. VC6 otherwise merges the block into the shape test, its only predecessor, before layout
+  (mode 3 sharing the shape load compiles to the merged block). The image's last copy falls into the shape test, so whatever kept the
+  shape test a join was gone before the final layout; a jump-only `goto done` block between the two would be (threaded away after the
+  copy), but no natural text keeps the join until then. Is_Animated_Control's tests written out in the function with the two stores
+  in each true arm do not give the copies either: VC6 merges the identical arms into one store pair, and the written-out text raises
+  the function's own size enough to expand most lookups (1,456 B).
+- Parameter-slot packing is downstream here: `animated` takes the window's slot whenever the window is never reloaded, even declared
+  volatile, and every probe that makes the window the loser puts `animated` at the image's local 0x12. Struct and function
+  declaration rulers (1 to 34 ahead of the draft) change nothing.
+- Flat or worse: the reset statements written in each mode arm (VC6 does not merge the copies: 1,152 to 1,184 B), the mode tests
+  inverted or reordered (normalized to the draft's code), the tail with an explicit return, a named delay or a nested frame-count
+  arm (the nested arm falls to the 1,028 attractor), the parent declared unsigned, the flag assigned from Is_Animated_Control,
+  dead initialisations of record, parent, art or the view pointer (each moves the inline state: Typing_Sound's lookup expanded and
+  Control_Image's called, the 1,028 attractor; one dead `int` local anywhere does it), so the draft's own IL size is at the top of
+  the window that gives the image's call list.
+- The attractor is the budget, not the allocation. With the animation fields as WinData members (a header probe, not kept: F95's
+  header cost stands) the draft is 780 by position and 214 lines at the image's call list and has room for about three more dead
+  locals before the inline state moves; inside that room the nested frame-count arm, RobinDigitalPro's three temporaries, HWND
+  copies of the window or the parent and one to three dead initialisations all compile to the same registers (parent ebp with its
+  home, zero edi). So no statement of the function's own text tried moves the exchange once the inline state is held, and dead
+  stores (Scout980 T2) do not move it here.
+- The two questions are independent, measured with the inline state held: on the members probe a two-instruction second
+  predecessor of the shape test (`if (!window) goto shape;` in Is_Animated_Control's false path, the label just ahead of the
+  shape test) gives all three copies of the two-store block at the image's call list (1,104 B), and the registers stay exactly
+  the draft's (parent ebp with its home, zero edi). The inverse read map on the same probe is one-sided: one extra read of the
+  parent (a global store `Dropdown_Owner = parent;`) at any of eight places, the animated region included, never makes the parent
+  win, and one extra window read in the tested arm, at the else arm's start, after the mode-4 stores or at the reset makes the
+  window stronger still (edi, whole; the parent keeps its home). Two extra parent reads do move it, by place: at the else arm's
+  start and the reset, after the mode-4 stores and the reset, after the mode-4 stores and ahead of Shape, or at Typing_Sound and
+  the else arm's start, the parent is whole with no home (frame 0x10), zero takes the image's ebp, `animated` the image's 0x12 and
+  the window is evicted, at the image's call list (137 to 138 lines; 552 B by position for the pair around Shape), but the parent
+  takes ebx and the window edi, the image's pair exchanged; two reads at the top and the tested arm, ahead of Shape and the reset,
+  after the stores and at the timer test, or at the top and after the stores change nothing. So the image's parent outranks the
+  temporaries of the animated region (and the window) by about two references more than the draft's, and no statement the image
+  shows carries them: unused copies of the parent (dead, removed) and the skip written as a break out of `do { } while (0)` or
+  `for (;;)` in place of `goto done` (no loop weight survives) compile to the draft's registers on the same probe.
+- Next: the source of the window/parent margin on the Mode3-to-Loops stretch (a candidate or a reference the original has there
+  that the draft lacks, with every read and the IL size fixed by the image), and the construct that keeps the shape test a join until
+  after the copy; then the image's 1,110 B follows.
+- Calibration used: no.
+
+## A sum's operands go later-defined first (lane O169, 2026-11-30)
+
+VC6 orders the two operands of a sum with the value defined later first; a loop induction variable that VC6 derives itself counts as the newest. So an operand order in the image is evidence about where each value was defined. Draw_Tile's builder: the run-length store `[ebx + edx]` comes from the run pointer recomputed per right-clip value, and the scan-pointer `lea [ecx + edi]` from cell_offset recomputed per row (both confirmed in a builder lab). Related: lane O168 found that a sum of two struct fields follows which field the source names first.
