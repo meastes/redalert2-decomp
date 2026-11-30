@@ -89,7 +89,7 @@ class LocomotionClass : public IPersistStream, public ILocomotion
 		 */
 		HRESULT STDMETHODCALLTYPE Load(IStream * stream) const;
 
-		static bool Is_Cache_Key(int const * key) {return(key != NULL && *key != -1);} // RA2: ra2-decomp's helper, defined in the class as its include/loco.h:96 has it
+		static bool Is_Cache_Key(int const * key) { return(key != NULL && *key != -1); } // RA2: ra2-decomp's helper, defined in the class as its include/loco.h:96 has it
 
 	protected:
 		FootClass *Owner; // RA2: +0x08, set to the same object as LinkedTo by Link_To
