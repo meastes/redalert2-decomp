@@ -8767,9 +8767,16 @@ final.body.cpp the landed text, d020.body.cpp and g_iiii.body.cpp the two closes
   everywhere and differs only in loop 1's plots (cliprect.X not held, 7 hunks, 97 lines, 1,470 B). The order is global: any
   clip test written out in loop 1 flips it in every region (the extreme tests included); writing the sums either way round,
   or the other regions through Is_Point_Within, changes nothing.
-- Next: the text whose loop 1 plots hold cliprect.X as the written-out tests do while keeping the order that member access
-  gives (for example a TRect member reached from loop 1 whose body names the rect's fields directly, if the header can carry
-  it without moving another row), or another reason the written-out tests flip VC6's canonical order; with that, d020 is the
-  text to measure.
+- What the two halves need (probes on g_iiii, `probe_pr_A.body.cpp` and s36..s40 in the tools; probes only, not a text):
+  the order flips on a direct reference to cliprect.Y in the source (`pixel.Y >= cliprect.Y` ahead of Is_Point_Within flips
+  it, `pixel.X >= cliprect.X` or `cliprect.Height > 0` does not, and `cliprect.Height > 0 && pixel.Y >= cliprect.Y` restores
+  it: the field referenced first directly decides the commutative order of their sum), and loop 1's plots hold cliprect.X when
+  plot 2 or plot 3 names cliprect.X directly (plot 1, plot 4, part 0, the right and left tests or loop 2 do not). The redundant
+  probe `pixel.X >= cliprect.X && cliprect.Is_Point_Within(pixel)` in plot 2 (or 3) of g_iiii is 3 lines in 2 hunks, 8 bytes
+  by position, at 1,478 B and frame 0x38: the one remaining difference is loop 1's first `pt.Y + point.Y` (the image adds into
+  point.Y's register in plot 1 and into pt.Y's in plot 4; ours into pt.Y's in both, whichever way the source writes it).
+- Next: a natural loop-1 clip text that names cliprect.X directly in the middle plots and either never names cliprect.Y or
+  names cliprect.Height first (the redundant probe test is dead code, not a text); then plot 1's operand order, which neither
+  source order nor the statement order of pixel.X and pixel.Y moves.
 - Calibration used: yes for the landed part-2 order (permutation search, named in the guard); the loop shape, the pixel, the
   x count and the operand-order reading are labs and controlled variants.
