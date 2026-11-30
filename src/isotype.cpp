@@ -1552,7 +1552,7 @@ struct IsoBlitState {
 };
 
 
-#ifdef RA2_NON_MATCHING // not exact: 2234 bytes differ by position, 195 instruction lines in 84 hunks (stack offsets blind), ours 6,967 B of 6,967, with 7 references bound by the image's aligned sites (lane O152, 2026-11-29: 37 of 1,807 lines differ with registers and slots blind, was 39. Text changed: the Z blended-fog loop steps SrcPixel, DestPtr, DepthPtr, the order of its non-Z twin and of the checker loop (RobinDigitalPro's 1.001 study labels the same order for this loop, REMATCH 2026-11-29), which makes image lines 400 to 1347 exact (the reload order there was the last difference). Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; O133's diagnostic second ClipTop store, never kept, gives 130 lines); x never in a callee-saved register, where the image keeps it in ebx to the left clip although the extra origin reads it again (without that read, diagnosis only, x takes ebx); the tile count read through ecx; the builder's cell_offset; the ClipLeft zero; right_clip and clip_bottom early ([compiler-local]); the clipped row-table store order, which follows clip_top's register (held); notes O152) (lane O147, 2026-11-29: 2,245 by position, 204 lines, 87 hunks, 39 of 1,807 lines with registers and slots blind, was 57, and the image's size, was 6,976. Text changed, each measured alone and together: the record + 1 value is the local image defined at the SrcPixel store, where the image stores its slot (0x52C724); alone that makes the fog loops, the depth-end compare and the slot stores the image's (830 to 1100 exact) but loses the regime (271 lines); lane O143's frame-evidenced text, the unclipped Point2D work kept with the clipped lock_x and lock_y and the extra origin taken from work, the image's frame; next started from and compared with this, the image's head store of this; clip_bottom computed with the early declarations, a second [compiler-local] choice (the image computes it at the bottom clip; with the record + 1 local at its evidenced place it is what keeps the regime, 274 lines without it, and with right_clip late as well 309); Point2D work = Point2D(x, y), the copy-initialized spelling the tree uses elsewhere (214 to 207 lines, the alpha-only end check's multiply order with it; no dead-local count reproduces it); and the row clip in TibSun's order (spanh and clip_top from cliprect.Y, the stores, lock_y last), clip_bottom declared ahead of right_clip (with that order every order of the four early declarations gives this text's code but those with clip_bottom last, 213 or 214 lines) (207 to 204 lines, 48 to 39 with registers blind: cliprect.Y loaded twice and y kept, the image's row clip but for its registers). Kept from lanes F146 and O133: right_clip declared early ([compiler-local]), the file-static unpacked blit state, the twelve while (run > 0) loops. Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; a diagnostic second ClipTop store after table_off, never kept, gives 149 lines with that region 1 line off); the tile count read through ecx, so the halfbright mask takes dx and the scratch rotation before the table builder shifts; the builder's cell_offset (the image builds the mask in its register and reloads it); the ClipLeft zero; y in ebx for the image's edi in the row clip (edi holds the early right_clip); clip_bottom's place; one reload order in the blended-fog wrap loop; notes O147) (lane O133, 2026-11-29: 3,876 by position, 221 lines, 100 hunks, 57 with registers blind, ours 6,976 B; IsoDrawData file-static and unpacked; lane F146: 5,709 by position, 537 lines, 130 with registers blind; lane O107 prep, 2026-11-28: 6,354, 594 lines, 201 hunks; earlier readings in notes F86, F96, F146, O133 and O143)
+#ifdef RA2_NON_MATCHING // not exact: 2083 bytes differ by position, 177 instruction lines in 80 hunks (stack offsets blind), ours 6,967 B of 6,967, with 7 references bound by the image's aligned sites (lane O156, 2026-11-30: 32 of 1,807 lines differ with registers and slots blind, was 37. Text changed: clip_bottom computed at the bottom clip, where the image computes it (lane O147's early [compiler-local] declaration is gone); next started from and compared with tileptr (TibSun's text); the row clip sets lock_y first and takes spanh and clip_top from it, the operands the image subtracts (RobinDigitalPro's 1.001 text); ImageBase stored from image (RobinDigitalPro's text); the record + 1 local image defined after the FillDepth choice, RobinDigitalPro's place, which he labels steering: the image stores its slot at the SrcPixel store, so the place is [compiler-local] (found by search; at the SrcPixel store on this text the regime is lost, 258 lines). Together they give x ebx from the head to the left clip although the extra origin reads it again, and the head's mask, tile count read, drawer and Get_Table registers are the image's. Still different: clip_top in ecx for the image's edx, with a pooled zero for the ClipLeft and ClipTop stores, so the bottom clip and the extra-image clip are the image's with ecx and edx exchanged (O133's diagnostic second ClipTop store, never kept, gives 104 lines on this text); the builder's cell_offset, span_count and startcol registers; right_clip early ([compiler-local], lane F146; at the right clip the regime is lost, 272), which keeps y out of edi in the row clip; tileptr's home stored from ecx ahead of the copy, one slot higher than the image's this; the image local's slot stored after the FillDepth choice; the constructed Point2D work is still a lever (with no use left 187 lines); notes O156) (lane O152, 2026-11-29: 2,234 by position, 195 lines, 84 hunks, 37 of 1,807 lines differ with registers and slots blind, was 39. Text changed: the Z blended-fog loop steps SrcPixel, DestPtr, DepthPtr, the order of its non-Z twin and of the checker loop (RobinDigitalPro's 1.001 study labels the same order for this loop, REMATCH 2026-11-29), which makes image lines 400 to 1347 exact (the reload order there was the last difference). Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; O133's diagnostic second ClipTop store, never kept, gives 130 lines); x never in a callee-saved register, where the image keeps it in ebx to the left clip although the extra origin reads it again (without that read, diagnosis only, x takes ebx); the tile count read through ecx; the builder's cell_offset; the ClipLeft zero; right_clip and clip_bottom early ([compiler-local]); the clipped row-table store order, which follows clip_top's register (held); notes O152) (lane O147, 2026-11-29: 2,245 by position, 204 lines, 87 hunks, 39 of 1,807 lines with registers and slots blind, was 57, and the image's size, was 6,976. Text changed, each measured alone and together: the record + 1 value is the local image defined at the SrcPixel store, where the image stores its slot (0x52C724); alone that makes the fog loops, the depth-end compare and the slot stores the image's (830 to 1100 exact) but loses the regime (271 lines); lane O143's frame-evidenced text, the unclipped Point2D work kept with the clipped lock_x and lock_y and the extra origin taken from work, the image's frame; next started from and compared with this, the image's head store of this; clip_bottom computed with the early declarations, a second [compiler-local] choice (the image computes it at the bottom clip; with the record + 1 local at its evidenced place it is what keeps the regime, 274 lines without it, and with right_clip late as well 309); Point2D work = Point2D(x, y), the copy-initialized spelling the tree uses elsewhere (214 to 207 lines, the alpha-only end check's multiply order with it; no dead-local count reproduces it); and the row clip in TibSun's order (spanh and clip_top from cliprect.Y, the stores, lock_y last), clip_bottom declared ahead of right_clip (with that order every order of the four early declarations gives this text's code but those with clip_bottom last, 213 or 214 lines) (207 to 204 lines, 48 to 39 with registers blind: cliprect.Y loaded twice and y kept, the image's row clip but for its registers). Kept from lanes F146 and O133: right_clip declared early ([compiler-local]), the file-static unpacked blit state, the twelve while (run > 0) loops. Still different: clip_top in ecx for the image's edx, so the extra-image clip is the image's with ecx and edx exchanged (70 lines; a diagnostic second ClipTop store after table_off, never kept, gives 149 lines with that region 1 line off); the tile count read through ecx, so the halfbright mask takes dx and the scratch rotation before the table builder shifts; the builder's cell_offset (the image builds the mask in its register and reloads it); the ClipLeft zero; y in ebx for the image's edi in the row clip (edi holds the early right_clip); clip_bottom's place; one reload order in the blended-fog wrap loop; notes O147) (lane O133, 2026-11-29: 3,876 by position, 221 lines, 100 hunks, 57 with registers blind, ours 6,976 B; IsoDrawData file-static and unpacked; lane F146: 5,709 by position, 537 lines, 130 with registers blind; lane O107 prep, 2026-11-28: 6,354, 594 lines, 201 hunks; earlier readings in notes F86, F96, F146, O133 and O143)
 static IsoBlitState IsoDrawData;
 unsigned short _iso_row_offsets[ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT];
 unsigned char _iso_start_cols[ISO_DRAW_WIDTH*ISO_DRAW_HEIGHT];
@@ -1650,11 +1650,11 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				variation %= tileptr->NumTileTypesInSet;
 			}
 			if (variation != 0) {
-				IsometricTileTypeClass const * next = this;
+				IsometricTileTypeClass const * next = tileptr;
 				do {
 					next = next->NextTileTypeInSet;
 				} while (--variation != 0);
-				if (next != this) {
+				if (next != tileptr) {
 					next->Draw_Tile(drawer, subtile, surface, x, y, cliprect, height, brightness, use_z, 0, fill, depth_only, fog, fog_color);
 					return;
 				}
@@ -1743,7 +1743,6 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				}
 				int spanw = ISO_DRAW_WIDTH;
 				int clip_top = 0;
-				int clip_bottom = cliprect.Y + cliprect.Height;
 				int right_clip = ISO_DRAW_WIDTH - 1;
 
 				IsoDrawData.SpanWidth = spanw;
@@ -1764,11 +1763,11 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 					}
 				}
 				if (y < cliprect.Y) {
-					int spanh = y - cliprect.Y + ISO_DRAW_HEIGHT;
-					clip_top = cliprect.Y - y;
+					lock_y = cliprect.Y;
+					int spanh = y - lock_y + ISO_DRAW_HEIGHT;
+					clip_top = lock_y - y;
 					IsoDrawData.SpanHeight = spanh;
 					IsoDrawData.ClipTop = clip_top;
-					lock_y = cliprect.Y;
 					if (spanh <= 0) {
 						clipped_out = true;
 					}
@@ -1784,6 +1783,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						clipped_out = true;
 					}
 				}
+				int clip_bottom = cliprect.Y + cliprect.Height;
 				if (IsoDrawData.SpanHeight + lock_y > clip_bottom) {
 					IsoDrawData.SpanHeight = cliprect.Height - lock_y + cliprect.Y;
 					if (IsoDrawData.SpanHeight <= 0) {
@@ -1823,17 +1823,17 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 						IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, lock_y - TacticalRect.Y));
 						IsoDrawData.AlphaWidth = AlphaBuffer->Get_Buffer_Width();
 						IsoDrawData.SrcPixel = (int)(record + 1);
-						unsigned char * image = (unsigned char *)IsoDrawData.SrcPixel;
 						if (fill || fog) {
 							IsoDrawData.FillDepth = 0;
 						} else {
 							IsoDrawData.FillDepth = 0xFFFF;
 						}
+						unsigned char * image = (unsigned char *)IsoDrawData.SrcPixel;
 						IsoDrawData.FogColor = IsoDrawData.HalfbrightMask & (fog_color >> 1);
 						if (use_z && record->IsHasZData) {
 							IsoDrawData.SrcDepth = (int)record + record->ZDataOffset;
 						}
-						IsoDrawData.ImageBase = (unsigned char *)(record + 1);
+						IsoDrawData.ImageBase = image;
 						IsoDrawData.DepthBase = (unsigned char *)IsoDrawData.SrcDepth;
 
 						if (use_z) {
