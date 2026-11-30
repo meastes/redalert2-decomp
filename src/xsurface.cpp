@@ -952,7 +952,7 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <param name="cliprect">The clipping rectangle to draw within.</param>
 /// <param name="color">The raw color value to draw the ellipse with.</param>
 /// <returns>bool; Was the ellipse drawn?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 1254 bytes differ by position, 396 instruction lines in 70 hunks (stack offsets blind), ours 1,478 B of 1,478, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1254 bytes differ by position against the image-derived bound 007746c0 (1478 body bytes, 10 padding; ours 1,478 B, the frame 0x38 as the image, 7 of 7 calls, 406 instruction lines with the slots in view) (lane F96, 2026-11-27, text unchanged: the image has two Point2D slots, the upper one (0x40) holds the right and left end pixels and, in the flat loop, the first clip test's row (stored and read back twice), the lower one (0x38) holds the top and bottom end pixels and afterwards y and the never-read radx; the end pixels' x are stored to their slots 0x24 and 0x20 ahead of the clip tests and the steep arcs start from those slots with no recomputation; one allocation fact carries the rest: cliprect.X sits in ebp from the entry through both end tests, so top stays in memory and decision takes ebp before Lock, where this text gives ebp to top. About 490 measured variants, none with either register: 384 over eight axes (the end pixels through pt, temporaries or a second named point, counters x or xleft and xright, recomputed or carried ends and squares, one or two decision variables, the first row through the second point, clip tests written out), 56 loop and update spellings (all the same bytes), goto and middle-entry loops, the step ahead of a while loop (no merge, 1,584 B); notes F96) (lane F87, 2026-11-26, structure over position as the owner ruled for walk: ra2-decomp's bank for the identical Yuri's Revenge twin 0x7BB350 taken whole (branch banked-forms 41d009df, banks/0x007BB350.cpp; flag reference-borne if it lands): four pixel pointers walked around the ellipse, the steep arcs on a decision variable of their own. It replaces the TibSun renderer text, which was 1,229 by position at 1,456 B with the frame 0x44 and 601 lines (kept in private/dossiers/fable/f87_tools/xsurface_draw_ellipse_tibsun_draft.cpp). The bank records the twin at 39.6% with eight loop-head decision probes as its gauge; was 1229; the TibSun ellipse renderer, with all seven virtual calls in retail order
+#ifdef RA2_NON_MATCHING // not exact: 1049 bytes differ by position, 293 instruction lines in 43 hunks (stack offsets blind), ours 1,478 B of 1,478, the frame 0x38 as the image, no unbound references (lane O158, 2026-11-30: TibSun's renderer text with the top and bottom pixels through pt (the image's shared slot) and the side pixels through temporaries, loop 1 counting x, the steep arcs starting from the side pixels' xleft and xright, TibSun's left and centre offsets read through pt.X and the clip tests written out; it gives the image's entry block (cliprect.X in ebp, top and bottom stored) and sar ebp, 2 for decision; still 7 multiplies where the image has 8 (two pitch * point.Y), and VC6 still hoists loop 2's 2 * pitch, which the image reads each pass; notes O158); before: 1254 bytes differ by position, 396 instruction lines in 70 hunks (stack offsets blind), ours 1,478 B of 1,478, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1254 bytes differ by position against the image-derived bound 007746c0 (1478 body bytes, 10 padding; ours 1,478 B, the frame 0x38 as the image, 7 of 7 calls, 406 instruction lines with the slots in view) (lane F96, 2026-11-27, text unchanged: the image has two Point2D slots, the upper one (0x40) holds the right and left end pixels and, in the flat loop, the first clip test's row (stored and read back twice), the lower one (0x38) holds the top and bottom end pixels and afterwards y and the never-read radx; the end pixels' x are stored to their slots 0x24 and 0x20 ahead of the clip tests and the steep arcs start from those slots with no recomputation; one allocation fact carries the rest: cliprect.X sits in ebp from the entry through both end tests, so top stays in memory and decision takes ebp before Lock, where this text gives ebp to top. About 490 measured variants, none with either register: 384 over eight axes (the end pixels through pt, temporaries or a second named point, counters x or xleft and xright, recomputed or carried ends and squares, one or two decision variables, the first row through the second point, clip tests written out), 56 loop and update spellings (all the same bytes), goto and middle-entry loops, the step ahead of a while loop (no merge, 1,584 B); notes F96) (lane F87, 2026-11-26, structure over position as the owner ruled for walk: ra2-decomp's bank for the identical Yuri's Revenge twin 0x7BB350 taken whole (branch banked-forms 41d009df, banks/0x007BB350.cpp; flag reference-borne if it lands): four pixel pointers walked around the ellipse, the steep arcs on a decision variable of their own. It replaces the TibSun renderer text, which was 1,229 by position at 1,456 B with the frame 0x44 and 601 lines (kept in private/dossiers/fable/f87_tools/xsurface_draw_ellipse_tibsun_draft.cpp). The bank records the twin at 39.6% with eight loop-head decision probes as its gauge; was 1229; the TibSun ellipse renderer, with all seven virtual calls in retail order
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
 	int pitch = Stride() >> 1;
@@ -962,13 +962,17 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * Plot the bottom and top points of the ellipse if they are visible.
 	 */
 	int bottom = point.Y + rady;
-	if (cliprect.Is_Point_Within(Point2D(point.X, bottom))) {
-		Put_Pixel(Point2D(point.X, bottom), color);
+	if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width && bottom >= cliprect.Y && bottom < cliprect.Y + cliprect.Height) {
+		pt.X = point.X;
+		pt.Y = bottom;
+		Put_Pixel(pt, color);
 	}
 
 	int top = point.Y - rady;
-	if (cliprect.Is_Point_Within(Point2D(point.X, top))) {
-		Put_Pixel(Point2D(point.X, top), color);
+	if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width && top >= cliprect.Y && top < cliprect.Y + cliprect.Height) {
+		pt.X = point.X;
+		pt.Y = top;
+		Put_Pixel(pt, color);
 	}
 
 	int radx_squared = radx * radx;
@@ -981,13 +985,11 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	short * buffer = (short *)Lock();
 
-	int bottom_offset = pitch * bottom;
-	int top_offset = pitch * top;
 	int x = 0;
-	short * bottom_right = &buffer[bottom_offset + point.X + x];
-	short * top_left = &buffer[top_offset - x + point.X];
-	short * top_right = &buffer[top_offset + point.X + x];
-	short * bottom_left = &buffer[bottom_offset - x + point.X];
+	short * bottom_right = &buffer[pitch * bottom + point.X + x];
+	short * top_left = &buffer[pitch * top - x + point.X];
+	short * top_right = &buffer[pitch * top + point.X + x];
+	short * bottom_left = &buffer[pitch * bottom - x + point.X];
 
 	while (true) {
 		decision += rady_squared + xterm;
@@ -1014,35 +1016,31 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 			break;
 		}
 		int ypos = pt.Y + point.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X + x, ypos))) {
+		if ((point.X + x) >= cliprect.X && (point.X + x) < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*bottom_right = color;
 		}
 		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X - x, ypos))) {
+		if ((point.X - x) >= cliprect.X && (point.X - x) < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*top_left = color;
 		}
 		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X + x, ypos))) {
+		if ((point.X + x) >= cliprect.X && (point.X + x) < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*top_right = color;
 		}
 		ypos = point.Y + pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(point.X - x, ypos))) {
+		if ((point.X - x) >= cliprect.X && (point.X - x) < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*bottom_left = color;
 		}
 	}
 
 	int xright = point.X + radx;
-	if (cliprect.Is_Point_Within(Point2D(xright, point.Y))) {
-		pt.X = xright;
-		pt.Y = point.Y;
-		Put_Pixel(pt, color);
+	if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
+		Put_Pixel(Point2D(xright, point.Y), color);
 	}
 
 	int xleft = point.X - radx;
-	if (cliprect.Is_Point_Within(Point2D(xleft, point.Y))) {
-		pt.X = xleft;
-		pt.Y = point.Y;
-		Put_Pixel(pt, color);
+	if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
+		Put_Pixel(Point2D(xleft, point.Y), color);
 	}
 
 	rady_squared = rady * rady;
@@ -1054,14 +1052,12 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	pt.X = radx;
 	int steep_decision = rady_squared / 4 - product;
 
-	bottom_offset = pitch * (point.Y + pt.Y);
-	top_offset = pitch * (point.Y - pt.Y);
-	xleft = point.X - radx;
-	bottom_right = &buffer[bottom_offset + point.X + pt.X];
-	top_left = &buffer[top_offset - pt.X + point.X];
-	top_right = &buffer[top_offset + point.X + pt.X];
-	xright = point.X + radx;
-	bottom_left = &buffer[bottom_offset - pt.X + point.X];
+	int left_offset = pitch * point.Y - pt.X;
+	int center_offset = pitch * point.Y;
+	bottom_right = &buffer[point.X + center_offset + pt.X];
+	top_left = &buffer[point.X + center_offset - pt.X];
+	top_right = &buffer[point.X + center_offset + pt.X];
+	bottom_left = &buffer[point.X + left_offset];
 
 	while (true) {
 		steep_decision += radx_squared + yterm;
@@ -1087,19 +1083,19 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 			break;
 		}
 		int ypos = pt.Y + point.Y;
-		if (cliprect.Is_Point_Within(Point2D(xright, ypos))) {
+		if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*bottom_right = color;
 		}
 		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(xleft, ypos))) {
+		if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*top_left = color;
 		}
 		ypos = point.Y - pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(xright, ypos))) {
+		if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*top_right = color;
 		}
 		ypos = point.Y + pt.Y;
-		if (cliprect.Is_Point_Within(Point2D(xleft, ypos))) {
+		if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
 			*bottom_left = color;
 		}
 	}

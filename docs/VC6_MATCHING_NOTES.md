@@ -8550,3 +8550,47 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
 - Next: the builder's cell_offset at the loop head (ecx, killed by the scan pointer: about 45 of the 68 lines); then right_clip at the
   right clip with the regime kept (frees edi for y in the row clip); then ClipLeft's immediate (the shift).
 - Calibration used: yes (items 2 and 7, found by search and named in the guard); the probes and rulers were diagnosis only.
+
+## Draw_Ellipse: VC6 keeps loop 2's `2 * pitch` in the loop only when the doubled value has two or three uses and pitch is live beside it; the top and bottom pixels through pt give the image's frame, and TibSun's text with them is the new draft (found in the rebuild (lane O158, max))
+
+Found in the rebuild (lane O158, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
+exact; its guarded draft moved from 1,254 to 1,049 bytes by position, 396 to 293 instruction lines and 70 to 43 hunks, at the image's size
+and now its frame (0x38). About 700 compiles in the box (01:58 to 03:00Z); scripts in `private/dossiers/fable/o158_tools` (bt.py: every
+variant of a set compiled as its own unit in one Wine command and scored like prep.py, with the indicators frame, multiply count,
+cliprect.X in ebp at the entry, `sar ebp, 2`, and H/N for a hoisted or in-loop `2 * pitch`; lab.py and lab units of loop 2 alone; dbl.py
+the hoisted/in-loop reader for lab listings; ds.py the slot-blind diff; x0..x29 the variant sets).
+
+- The hoist test (labs and in place, probes only). VC6 hoists `2 * pitch` out of loop 2 whenever pitch is not otherwise live in or after
+  the loop, with any number of row steps. With pitch otherwise live it keeps the doubling in the loop only when the doubled value has at
+  most two uses (pitch also read at the loop head, or after the loop) or three (pitch also read in the decision arm); four row steps are
+  hoisted whatever else reads pitch (one to five other reads, in the head, the arm, the plots or after the loop). A hoisted value that
+  loses its register is spilled to a frame slot and reloaded, never recomputed (lab `Lab_Lose`), and in this function it never loses
+  (under heavy probes it took ebx from cliprect.X): so the image's in-loop `mov ecx, [pitch]; add ecx, ecx` is a value VC6 never hoisted.
+  The same test keeps `2 * radx_squared` in loop 2 (radx_squared is read plainly at the head; without that read it is hoisted) and keeps
+  every doubling of the squares in both loops. The squares' recomputation before part 2 moves the test (removed, two row steps with a head
+  read are hoisted again), so it weighs the loop's other webs as well; this was not resolved further.
+- Flat for the hoist: every spelling of the four steps (`a = a + pitch`, `&a[pitch]`, `+= -pitch`, a comma list, an `int const &` alias,
+  `short(pitch)`, char pointers with `pitch * 2` or `pitch << 1`, the bottom pair first), the steps ahead of or between the yterm and pt.Y
+  updates, inline step helpers by reference or by value (their parameter copies are propagated first), loop 2 left by its return or a
+  goto, `short volatile *` pointers (same bytes), named clip bounds or per-test rows in loop 2, arm and join statement orders, 4 to 128
+  dead initialised locals (dropped before the test), 8 to 96 dead call results or global stores ahead of pitch or of part 2.
+- The frame. With the hoist suppressed by probe, the image's 0x38 comes back only with the top and bottom pixels written through pt
+  (`pt.X = point.X; pt.Y = bottom; Put_Pixel(pt, color);`): the image's 0x38 slot holds those pixels and then y and the never-read x, one
+  object. The side pixels are a different object (the image's 0x40 slot, which loop 1's first clip row shares): temporaries.
+- The new draft (natural, nothing probed): TibSun's renderer text read through those slots. Top and bottom pixels through pt, side pixels
+  through temporaries, loop 1 counting x (TibSun's xleft and xright counters in loop 1 are worse: 1,456 B, frame 0x40), the steep arcs
+  starting from the side pixels' xleft and xright (no second assignment), TibSun's left and centre offsets read through pt.X (with radx
+  the same bytes, but pt.X = radx then does no work), every clip test written out (loop 1's must be; the rest are flat). It has the
+  image's entry block (cliprect.X in ebp, top and bottom stored) and `sar ebp, 2` for decision, and its first 140 instructions are the
+  image's with registers in view but for the operand order of two cliprect.Y + Height sums (symbol order). Still different: 7 multiplies
+  where the image has 8 (TibSun's centre offset is CSE'd; the draft's two products restore 8 and give pitch ebp again while the hoist
+  stands: 1,504 B), loop 2's hoist, loop 1's `xterm += 2 * rady_squared` (the image loads xterm first and folds the doubling into a
+  `lea`; this text doubles first: operand order again), and the plots' register pair. With only loop 1's first clip test through
+  Is_Point_Within (the image's stored first row) 291 lines; not kept (two spellings in one loop).
+- Structural leads, not at the image's size so not kept: O146's per-arm steep steps on the new draft remove the hoist and give 157 lines
+  at 1,456 B, and with the draft's two products (8 multiplies) 184 lines at 1,472 B, frame 0x38; with the hoist suppressed by probe the
+  right structure (8 multiplies, the top and bottom pixels through pt, the draft's part 2) is at 63 register-blind lines and 1,472 B.
+- Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or the web the
+  original has live in loop 2 that makes the test refuse four uses (the squares' recomputation shows the test counts other webs); the
+  per-arm form's 6-byte gap to the image's join form is the size of the difference.
+- Calibration used: no.
