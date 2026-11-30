@@ -8577,8 +8577,8 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
   lines), so those three are the template: the image's text mixes the two spellings, each site readable from its code.
 - Landed with it: the row clip in TibSun's order (spanh and the clip amount from cliprect.Y, the stores, lock_y last; TibSun's verbatim
   clip block with spanh declared beside spanw and the span read back from the field compiles byte-identically), and skip_extra declared
-  with clipped_out at the top ([compiler-local], found by search; every reference declares it at the clip test, where the RowAlpha row
-  step's two loads swap). Steps: MAX at the row offset 36 lines (28 with registers blind) at 6,976 B; with the run's MAX 34/26; TibSun's
+  with clipped_out at the top ([compiler-local], found by search; anywhere ahead of the span-table builder compiles the same, and from
+  the builder on, every reference's place at the clip test among them, the RowAlpha row step's two loads swap: a first-use effect). Steps: MAX at the row offset 36 lines (28 with registers blind) at 6,976 B; with the run's MAX 34/26; TibSun's
   row clip 30/21 at 6,967 B; skip_extra 27/17. Each reversed on the landed text: 75, 29, 34, 30.
 - The cost of the image's builder is two far ties: the RowAlpha row step's load order and the extra-image entry, where the record is
   reloaded after Unlock ahead of cliprect.X and cliprect.Y, so its load cannot be shared with the clipped path (a jmp and a second load,
