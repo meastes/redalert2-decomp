@@ -1022,7 +1022,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		if (pixel.X >= cliprect.X && pixel.X < cliprect.X + cliprect.Width && pixel.Y >= cliprect.Y && pixel.Y < cliprect.Y + cliprect.Height) {
 			*bottom_left = color;
 		}
-flat_step:
+	flat_step:
 		decision += rady_squared + xterm;
 		if (decision >= 0) {
 			yterm -= 2 * radx_squared;
@@ -1098,7 +1098,7 @@ flat_step:
 		if (pixel.X >= cliprect.X && pixel.X < cliprect.X + cliprect.Width && pixel.Y >= cliprect.Y && pixel.Y < cliprect.Y + cliprect.Height) {
 			*bottom_left = color;
 		}
-steep_step:
+	steep_step:
 		steep_decision += radx_squared + yterm;
 		if (steep_decision >= 0) {
 			xterm -= 2 * rady_squared;
