@@ -43,8 +43,8 @@ class TubeClass : public AbstractClass
 
 		bool Not_In_Tube(Cell const & cell) const;
 		void Add_Direction(FacingType dir);
-		Cell Get_Exit(void) const { return(Exit); } // RA2: ra2-decomp's tube.h declares it (out of line in Yuri's Revenge; RA2 has no copy of it, every site is expanded)
-		int Get_Count(void) const { return(Count); }
+		Cell Get_Exit(void) const; // RA2: declared here and defined after the class, as ra2-decomp's tube.h has it (RA2 has no copy of it, every site is expanded)
+		int Get_Count(void) const;
 
 		void Shift(Cell const & offset);
 
@@ -86,6 +86,18 @@ class TubeClass : public AbstractClass
 		 */
 		static char const * INI_NAME;
 };
+
+
+inline Cell TubeClass::Get_Exit(void) const
+{
+	return(Exit);
+}
+
+
+inline int TubeClass::Get_Count(void) const
+{
+	return(Count);
+}
 
 
 /*
