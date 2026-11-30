@@ -8589,9 +8589,13 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
   builder's code differs, 80 lines); every form that clamps the difference itself (MAX, both ternaries, a named offset with MAX, with an
   if or with the template) keeps it wrong; across the lane's 1,443 compiled variants none has both the image's builder and the
   extra entry (964 the builder only, 22 the entry only).
-- ClipLeft's immediate (item 2): eight orders of the init stores keep ClipLeft's zero in edx. Across the lane's compiled variants the
-  immediate appears only where the early right_clip's 59 is stored to a stack slot instead of edi (Get_Image_Data through tileptr, the
-  tile count through this with next = this), all with the regime lost: VC6 pools the zero while a register is free at the init group.
+- ClipLeft's immediate (item 2), read late in the box: VC6 stores ClipLeft's zero from ClipTop's edx only while right_clip's constant
+  is defined ahead of the init stores. Declared after them (still ahead of the left clip) the store is the image's immediate with the
+  regime kept, and with next started from this as well the whole frame is the image's (slots in view equal slots blind) at 2,433 B by
+  position, 30 lines, 20 with registers blind; the image defines right_clip at the right clip, after the stores too. Both held, not
+  landed: the body is then 6,971 or 6,973 B, since the extra entry's 6 bytes are no longer offset by the 4-byte register store and
+  next = this loads from this's home (o157_tools/isotype_held_clipleft_imm_31.cpp and isotype_held_clipleft_imm_nextthis_30.cpp).
+  Eight orders of the init stores themselves keep the zero in edx.
 - right_clip at its evidenced place (item 3): 127 to 255 lines on the MAX texts. The image local at the SrcPixel store keeps the regime
   only with clipped_out declared late (19 with registers blind), which the image contradicts (it stores clipped_out at the head and its
   frame is 4 bytes larger).
@@ -8600,8 +8604,9 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
   (byte-identical); per-loop `for (int row ...)` counters (the Z block's split flips the alpha-only end check's multiply, the same step as
   the column loop as RobinDigitalPro's for or the work point direct-initialized); the Lock-failure branch written as `DestPtr != NULL`
   with an else; the extra condition's operand order; the two-int frame; builder statement, declaration and loop forms.
-- Next: the extra entry with the image's builder (a row-offset text whose code is the difference clamped by its sign while the entry stays
-  right); the head's home store (6 of the 17 lines); ClipLeft's immediate with right_clip early.
+- Next: start from the held ClipLeft text (right_clip after the init stores, next = this: frame, builder and ClipLeft the image's); the
+  extra entry with the image's builder (a row-offset text whose code is the difference clamped by its sign while the entry stays right);
+  then the head's home store from esi and next copied from esi with the image's slot order.
 - Calibration used: yes (skip_extra's place, found by search, named in the guard); the MAX forms are readings of the builder's code and
   TibSun's row clip is reference text; probes, rulers and the lab were diagnosis only. The owner's ruling of 2026-11-30 stands: the
   constructed Point2D work kept alive by one use is acceptable, flagged [compiler-local].
