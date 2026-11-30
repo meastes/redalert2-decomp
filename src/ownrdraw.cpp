@@ -3717,7 +3717,7 @@ void __fastcall Assign_Button_Kinds(HWND window)
 
 namespace OwnerDraw {
 
-#ifdef RA2_NON_MATCHING // not exact: 1034 bytes differ by position, 81 instruction lines in 45 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (attempt of 2026-11-30, measured by lane O192; the attempt's scorer reads 81 lines in 45 hunks: the record through Get_Data, the tested-control arm returning on its own, the mode-3 test beside the image test, the animation test's result kept as the flag with a jump to the timer when it fails, the picture mode, drawer and animation state read through one view of the record from PictureMode; left: the record lookup (the image zeroes the record and tests it after the lookup, Get_Record's form), the parent spilled where the image keeps it in edi while the window stays in ebx (the image gives ebx to the animation test's id and reloads the window from its slot), two flags for the image's one at [esp+0x12], the mode-4 store pair the image copies into the animation test's three return-true arms with four direct rejection branches; its best by position 625 B at 169 lines); before: 779 bytes differ by position, 215 instruction lines in 49 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O167, 2026-11-30: Is_Animated_Control's 0x103 test written as one condition, as its 0xbc7 test and Control_Animation_Art's 0x103 test are, gives this expansion the image's jne/jmp at that test with the helper's own row exact; the draft's text is unchanged); lane O107 prep, 2026-11-28: the draft compiles with this guard open; before: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20
+#ifdef RA2_NON_MATCHING // not exact: 1035 bytes differ by position, 80 instruction lines in 44 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O194, 2026-11-30: allocated declared in the art block, where the image stores it, as the Yuri's Revenge twin does; before: 1034 bytes differ by position, 81 instruction lines in 45 hunks; attempt of 2026-11-30, measured by lane O192; the attempt's scorer reads 81 lines in 45 hunks: the record through Get_Data, the tested-control arm returning on its own, the mode-3 test beside the image test, the animation test's result kept as the flag with a jump to the timer when it fails, the picture mode, drawer and animation state read through one view of the record from PictureMode; left: the record lookup (the image zeroes the record and tests it after the lookup, Get_Record's form), the parent spilled where the image keeps it in edi while the window stays in ebx (the image gives ebx to the animation test's id and reloads the window from its slot), two flags for the image's one at [esp+0x12], the mode-4 store pair the image copies into the animation test's three return-true arms with four direct rejection branches; its best by position 625 B at 169 lines); before: 779 bytes differ by position, 215 instruction lines in 49 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O167, 2026-11-30: Is_Animated_Control's 0x103 test written as one condition, as its 0xbc7 test and Control_Animation_Art's 0x103 test are, gives this expansion the image's jne/jmp at that test with the helper's own row exact; the draft's text is unchanged); lane O107 prep, 2026-11-28: the draft compiles with this guard open; before: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20
 struct ControlAnimationState
 {
 		void const * AnimationShape;
@@ -3758,7 +3758,6 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
 		record->TypingSound = Control_Typing_Sound(parent, window);
 		return TRUE;
 	}
-	bool allocated = false;
 	bool animated = false;
 	if (Is_Image_Control(parent, window)) {
 		picture->PictureMode = 2;
@@ -3773,11 +3772,11 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
 			goto timer;
 		}
 		picture->PictureMode = 4;
-		void * art;
 		{
 			ControlAnimationState * drawing = &picture->State;
 			if (drawing->AnimationShape == NULL) {
-				art = Control_Animation_Art(parent, window);
+				bool allocated = false;
+				void * art = Control_Animation_Art(parent, window);
 				drawing->AnimationShape = Control_Animation_Shape(parent, window, allocated);
 				picture->Drawer = (int)art;
 				drawing->IsShapeAllocated = allocated;
