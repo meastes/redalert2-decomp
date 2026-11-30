@@ -5,7 +5,7 @@
  * Copyright 2026 OpenTS contributors
  * Copyright 2026 ra2-decomp contributors
  * Copyright 2025 Electronic Arts Inc.; EA's GPL Section 7 terms apply.
- * Control_Proc uses rectangle translations from gibbo101/ra2-decomp.
+ * Control_Proc's draft follows gibbo101/ra2-decomp's OwnerDraw::DefaultHandler (commit 637e885a).
  * List_Proc follows the list-box message order in gibbo101/ra2-decomp.
  * Ported to RA2 1.006 by RedAlert2 contributors, 2026 (from the RA2 recovery of
  * meastes/ra2-decomp and Ghidra).
@@ -5541,13 +5541,7 @@ int __fastcall Hash_CtrlMsg(int *);
 namespace OwnerDraw {
 LRESULT __stdcall Owner_Button_Proc(HWND, UINT, WPARAM, LPARAM);
 LRESULT __stdcall List_Proc(HWND, UINT, WPARAM, LPARAM);
-#ifdef RA2_NON_MATCHING // not exact: 6452 bytes differ by position, 76 instruction lines in 8 hunks (stack offsets blind), ours 7,040 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-30, third, measured by lane O176, taken for fewer lines: the explicit two-argument removal kept, a nullable paint record held across the final message release; the attempt's scorer reads the same 76 lines, 0 before OD_HASATTACHED, 0 from dispatch to the final release, 70 in the final release and 6 after it; its best by position 2,602 B at 117 lines in 21 hunks; with the final removal expanded (ordinary template, record in EBX) all 159 call operands are the image's, 0x602040 and 0x602890 exact, at 176 lines in 112 hunks, 5,875 B; next: the two EBX stores at the initial record lookup (image ESP+0x68 twice, ours +0x64) and the EDI reload after shrink with the OD_HASATTACHED result stores; the dropdown IntersectRect storage (image +0x8c, +0x7c, +0x30) traced back through the paint path with the tooltip and sibling outputs and the WinData output; the paint join near 0x5ef661 (ValidateRect and the paint-suppressed callback) against RA2 1.001 and YR with the six-call removal kept); before: 6462 bytes differ by position, 79 instruction lines in 3 hunks (stack offsets blind), ours 7,040 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-30, measured by lane O164, taken for structure over position: the attempt's scorer reads the same 79 lines, 78 of them in the last message release 0x5efc7d-0x5efd74 and 1 extra trailing; the tooltip, sibling, dropdown and paint intersection rectangles declared at the head of the function, the frame now the image's 0x36c, the Restore_Child WinData output at the image's +0xfc; left: 154 calls for 159, the last Dictionary<MessageKey, bool>::remove called where the image expands it (keyHash, operator== twice, delete twice, shrink after Remove_Audio_File_Window); the attempt's best by position is 2,616 B at 102 lines in 13 hunks; with the explicit specialization taken out the natural template remove emits 0x602040 exact (607 B) and 0x602890 too, 159 calls, best 83 lines in 4 hunks, 6,461 B; next: the first low-stack interference between the modal set-top index, the callback flag and the contains() result in the natural-template build (EBX record allocation), the shared IntersectRect output at 0x5ef6fe and 0x5efab2 (image ESP+0xd0, display rectangle +0x7c) with the dropdown overlap and class-name buffer mapped from their argument setups, the expanded final removal's two MessageKey equality calls and empty-table bypass against RA2 1.001 and the YR bank with 0x602040 and 0x602890 kept exact); before: 5289 bytes differ by position, 86 instruction lines in 10 hunks (stack offsets blind), ours 7,024 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-29, measured by lane O154: the two rectangles that give the window offset scoped to a block of their own, the tooltip and sibling intersection outputs separate block locals, the first two removals through the public one-argument remove(key), the WindowFromPoint call kept with its result unused as in RA2 1.001; left: 154 calls for 159, the frame 0x330 for 0x36c (8 one-instruction hunks), and the last Dictionary<MessageKey, bool>::remove called where the image expands it (keyHash, operator==, delete, operator==, delete, shrink between 0x5efcb9 and 0x5efd6f); next: the natural template remove in place of the explicit specialization with 0x602040 kept exact, the Restore_Child temporary at 0x5efc27 against the 0x36c frame, the tooltip and paint rectangles at 0x5ef6fe and 0x5efab2 against 1.001 and TibSun); before: 5815 bytes differ by position, 99 instruction lines in 13 hunks (stack offsets blind), ours 7,056 B of 7,252, with 11 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open; the 0x4B2 arm reads the typing animation's playing flag at +0xA8 as WinData::Reserved_94[0xA8 - 0x94], since IsPlaying is no longer a WinData member); before: 6108 bytes differ against the image-derived bound 005ee460 (7,252 body bytes, 12 padding) (lane F85: the "one inline decision" is this unit's own stand-in, not a budget: the explicit specialization of Dictionary<MessageKey, bool>::remove at the end of the file, which gives row 0x602040 a body while this draft is parked, is defined after its first use and so is always called; measured with that specialization taken out (it must leave when this draft opens; the template's own member then emits 0x602040 exact, 607 B) the draft has the image's call list (159 of 159: the first two removals called, the last expanded with keyHash and both operator== called), the image's frame 0x36c and 7,232 B of 7,252; the unit's Remove_Entry wrapper and dict.h's one-argument remove(key) decide alike, a direct two-argument call at the last site expands operator== too (157 calls); left: one allocation exchange from the contains() test to about +0x1700 (329 lines with statics blind, 6,160 by position): ours keeps zero in ebx, the message in edi and the constant 1 in ebp from contains() on and the record in esi, the image has the record in ebx, loads the message per test in the else-if chain and starts the constant 1 at Get_Record; the tail from the last removal on is the image's; with the entries==0 early return of remove() deleted as a diagnostic the head is the image's too (42 lines, all in the expansion), and moving that test below the percent lines, writing it entries<1 or returning TRUE from it changes nothing, so any early exit ahead of the keyHash call sets it; record probes (1 to 3 reads) and an extra plain call after the removal do not turn it; the same wall as ra2-decomp's twin 0x610CA0) (lane F84 read it with unbound statics blind: 20 hunks, 98 instruction lines, almost all one decision: the image expands the last Dictionary<MessageKey, bool>::remove (after Remove_Audio_File_Window: keyHash, two operator== and deletes, shrink) and calls the first two, ours calls all three (154 calls for 159), the frame is 4 bytes over (0x370 for 0x36c) and the message is loaded one test early in the image at 0x5EEE86; not moved by ra2-decomp's recorded levers for the twin (one or both rectangle sums written flat, int offsets, a Rect corner, the screen rectangle declared apart from its assignment, the archive's member-wise tail: 5,901 to 6,843 by position) nor by the removal written without its wrapper at the last site or at the first two; ra2-decomp banked-forms 41d009df banks/0x00610CA0.cpp DefaultHandler whole, RA2 fields and names: 157 of 159 calls in order, was 145, 1301 instruction lines off, was 1376; position score 6108, was 4863, taken for structure; before that 4863, was 4884: the 1.001 dialog copies the update rectangle for its destination (RobinDigitalPro/ra2-1001-decomp 1510aed); previously 4892; window offset and rectangle translations as ra2-decomp's banked form banks/0x00610CA0_odh.cpp (11df85d) has it); TibSun CtrlProc's getTail and named WM_SYSKEYUP/VK_TAB give the same score
-static inline void Remove_Entry(Dictionary<MessageKey, bool> & dict, MessageKey & key)
-{
-	bool value;
-	dict.remove(key, value);
-}
-
+#ifdef RA2_NON_MATCHING // not exact: 4561 bytes differ by position, 18 instruction lines in 10 hunks (stack offsets blind), ours 7,252 B of 7,252, the 18 lines being the nine unbound function-local static references and the padding, so with stack offsets blind the instruction stream is the image's (attempt of 2026-11-30, measured by lane O178: gibbo101/ra2-decomp's OwnerDraw::DefaultHandler 0x610CA0 (commit 637e885a, matched there) ported into this tree's names without its Yuri's Revenge-only Is_Web_Browser_Visible test: the CB_/LB_ string messages as separate else-if arms, bare pointer and GetWindowLong tests, the 0x4B3 copy without a size local, `for (int index = 0, scan = 0; ...)`, the TibSun and ra2-decomp `Rect corner` hover test with its mouse_over store (dead in RA2; without it the ODTooltip.window test's message load is not hoisted, 28 lines), the three removals through dict.h's one-argument remove(key) (ra2-decomp's Remove_Entry forwarder gives the same bytes); measured with the explicit Dictionary<MessageKey, bool>::remove specialization taken out (it must leave when this draft opens; the template then emits 0x602040 and 0x602890 exact, and every other row is exact with this guard open but the held 0x5F00C0 and 0x5F00E0 (this function's atexit thunks, to be retargeted to their _$E names) and List_Proc's 0x601410 and 0x602510); all 159 calls and every inline decision are the image's (both window-table keyHash calls 0x601C30, the final removal expanded with its keyHash 0x602340 called); left: the frame slots, 46 more lines with stack offsets visible: the window offset is a Point2D here, 8 bytes at +0x6C ahead of show_tooltip and Get_Record's window copy (its six references sort it first), where the image has two 4-byte locals at +0x74/+0x78, TibSun's and ra2-decomp's `int offset_x, offset_y`; with those ints the frame and every slot are the image's but the inline budget moves: with RECT rectangles both window-table keyHash sites expand (50 lines), with TibSun's `Rect corner`, `Rect drop_rect` and `Rect sibling_rect` they are refused but the final removal then expands keyHash 0x602340 (66 lines), and none of about 150 measured spellings (Point2D temporaries at the tail, TibSun's member-wise tail rectangles, `in_focus`, the nested dropdown test, bare or explicit comparisons, the size local, the separate scan counter, 1 to 12 file-scope declarations) gives both; next: the ints form with a lever that refuses only the final keyHash 0x602340 (sites after the last removal, or the root's size: the explicit `!= NULL` spellings raise the budget), read against RA2 1.001 and ra2-decomp's header sizes (dict.h, trect.h); lane tools in private/dossiers/fable/o178_tools); before: 6452 bytes differ by position, 76 instruction lines in 8 hunks (stack offsets blind), ours 7,040 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-30, third, measured by lane O176, taken for fewer lines: the explicit two-argument removal kept, a nullable paint record held across the final message release; the attempt's scorer reads the same 76 lines, 0 before OD_HASATTACHED, 0 from dispatch to the final release, 70 in the final release and 6 after it; its best by position 2,602 B at 117 lines in 21 hunks; with the final removal expanded (ordinary template, record in EBX) all 159 call operands are the image's, 0x602040 and 0x602890 exact, at 176 lines in 112 hunks, 5,875 B; next: the two EBX stores at the initial record lookup (image ESP+0x68 twice, ours +0x64) and the EDI reload after shrink with the OD_HASATTACHED result stores; the dropdown IntersectRect storage (image +0x8c, +0x7c, +0x30) traced back through the paint path with the tooltip and sibling outputs and the WinData output; the paint join near 0x5ef661 (ValidateRect and the paint-suppressed callback) against RA2 1.001 and YR with the six-call removal kept); before: 6462 bytes differ by position, 79 instruction lines in 3 hunks (stack offsets blind), ours 7,040 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-30, measured by lane O164, taken for structure over position: the attempt's scorer reads the same 79 lines, 78 of them in the last message release 0x5efc7d-0x5efd74 and 1 extra trailing; the tooltip, sibling, dropdown and paint intersection rectangles declared at the head of the function, the frame now the image's 0x36c, the Restore_Child WinData output at the image's +0xfc; left: 154 calls for 159, the last Dictionary<MessageKey, bool>::remove called where the image expands it (keyHash, operator== twice, delete twice, shrink after Remove_Audio_File_Window); the attempt's best by position is 2,616 B at 102 lines in 13 hunks; with the explicit specialization taken out the natural template remove emits 0x602040 exact (607 B) and 0x602890 too, 159 calls, best 83 lines in 4 hunks, 6,461 B; next: the first low-stack interference between the modal set-top index, the callback flag and the contains() result in the natural-template build (EBX record allocation), the shared IntersectRect output at 0x5ef6fe and 0x5efab2 (image ESP+0xd0, display rectangle +0x7c) with the dropdown overlap and class-name buffer mapped from their argument setups, the expanded final removal's two MessageKey equality calls and empty-table bypass against RA2 1.001 and the YR bank with 0x602040 and 0x602890 kept exact); before: 5289 bytes differ by position, 86 instruction lines in 10 hunks (stack offsets blind), ours 7,024 B of 7,252, with 11 references bound by the image's aligned sites (attempt of 2026-11-29, measured by lane O154: the two rectangles that give the window offset scoped to a block of their own, the tooltip and sibling intersection outputs separate block locals, the first two removals through the public one-argument remove(key), the WindowFromPoint call kept with its result unused as in RA2 1.001; left: 154 calls for 159, the frame 0x330 for 0x36c (8 one-instruction hunks), and the last Dictionary<MessageKey, bool>::remove called where the image expands it (keyHash, operator==, delete, operator==, delete, shrink between 0x5efcb9 and 0x5efd6f); next: the natural template remove in place of the explicit specialization with 0x602040 kept exact, the Restore_Child temporary at 0x5efc27 against the 0x36c frame, the tooltip and paint rectangles at 0x5ef6fe and 0x5efab2 against 1.001 and TibSun); before: 5815 bytes differ by position, 99 instruction lines in 13 hunks (stack offsets blind), ours 7,056 B of 7,252, with 11 references bound by the image's aligned sites (lane O107 prep, 2026-11-28: the draft compiles with this guard open; the 0x4B2 arm reads the typing animation's playing flag at +0xA8 as WinData::Reserved_94[0xA8 - 0x94], since IsPlaying is no longer a WinData member); before: 6108 bytes differ against the image-derived bound 005ee460 (7,252 body bytes, 12 padding) (lane F85: the "one inline decision" is this unit's own stand-in, not a budget: the explicit specialization of Dictionary<MessageKey, bool>::remove at the end of the file, which gives row 0x602040 a body while this draft is parked, is defined after its first use and so is always called; measured with that specialization taken out (it must leave when this draft opens; the template's own member then emits 0x602040 exact, 607 B) the draft has the image's call list (159 of 159: the first two removals called, the last expanded with keyHash and both operator== called), the image's frame 0x36c and 7,232 B of 7,252; the unit's Remove_Entry wrapper and dict.h's one-argument remove(key) decide alike, a direct two-argument call at the last site expands operator== too (157 calls); left: one allocation exchange from the contains() test to about +0x1700 (329 lines with statics blind, 6,160 by position): ours keeps zero in ebx, the message in edi and the constant 1 in ebp from contains() on and the record in esi, the image has the record in ebx, loads the message per test in the else-if chain and starts the constant 1 at Get_Record; the tail from the last removal on is the image's; with the entries==0 early return of remove() deleted as a diagnostic the head is the image's too (42 lines, all in the expansion), and moving that test below the percent lines, writing it entries<1 or returning TRUE from it changes nothing, so any early exit ahead of the keyHash call sets it; record probes (1 to 3 reads) and an extra plain call after the removal do not turn it; the same wall as ra2-decomp's twin 0x610CA0) (lane F84 read it with unbound statics blind: 20 hunks, 98 instruction lines, almost all one decision: the image expands the last Dictionary<MessageKey, bool>::remove (after Remove_Audio_File_Window: keyHash, two operator== and deletes, shrink) and calls the first two, ours calls all three (154 calls for 159), the frame is 4 bytes over (0x370 for 0x36c) and the message is loaded one test early in the image at 0x5EEE86; not moved by ra2-decomp's recorded levers for the twin (one or both rectangle sums written flat, int offsets, a Rect corner, the screen rectangle declared apart from its assignment, the archive's member-wise tail: 5,901 to 6,843 by position) nor by the removal written without its wrapper at the last site or at the first two; ra2-decomp banked-forms 41d009df banks/0x00610CA0.cpp DefaultHandler whole, RA2 fields and names: 157 of 159 calls in order, was 145, 1301 instruction lines off, was 1376; position score 6108, was 4863, taken for structure; before that 4863, was 4884: the 1.001 dialog copies the update rectangle for its destination (RobinDigitalPro/ra2-1001-decomp 1510aed); previously 4892; window offset and rectangle translations as ra2-decomp's banked form banks/0x00610CA0_odh.cpp (11df85d) has it); TibSun CtrlProc's getTail and named WM_SYSKEYUP/VK_TAB give the same score
 LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
 	static POINT min_update_rect = {0xFFFFFF, 0xFFFFFF};
@@ -5585,15 +5579,13 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	key.Window = (int)window;
 	key.Message = message;
 
-	Point2D offset;
-	{
-		RECT display_rect;
-		Get_Display_Rect(window, &display_rect);
-		RECT window_rect;
-		GetWindowRect(window, &window_rect);
-		offset.X = window_rect.left - display_rect.left;
-		offset.Y = window_rect.top - display_rect.top;
-	}
+	RECT display_rect;
+	Get_Display_Rect(window, &display_rect);
+	RECT window_rect;
+	GetWindowRect(window, &window_rect);
+	Point2D offset(window_rect.left - display_rect.left, window_rect.top - display_rect.top);
+
+	bool mouse_over = false;
 
 	static ArrayList<HWND> hwndarray;
 
@@ -5611,7 +5603,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		}
 
 		HWND parent = window;
-		while (parent != NULL) {
+		while (parent) {
 			if (parent == topwindow) {
 				allow = TRUE;
 				break;
@@ -5650,10 +5642,8 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	bool processing = true;
 	ctrlmessages.add(key, processing);
 
-	RECT tooltip_rect;
 	RECT client_rect;
 	GetClientRect(window, &client_rect);
-	RECT intersect;
 	RECT disp_rect;
 	Get_Display_Rect(window, &disp_rect);
 
@@ -5682,13 +5672,12 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		update_rect.bottom += disp_rect.top;
 	}
 
-	RECT sibling_rect;
 	WinData * data = Get_Record(window);
 
 	if (message == OD_HASATTACHED) {
-		result = (data != NULL && data->ScrollBar != NULL);
+		result = (data && data->ScrollBar);
 		call_proc = FALSE;
-	} else if (message == OD_SAVEDC && data != NULL) {
+	} else if (message == OD_SAVEDC && data) {
 		HDC hdc = (HDC)lparam;
 		HGDIOBJ old = SelectObject(hdc, GetStockObject(SYSTEM_FONT));
 		(*(HFONT *)((char *)data + 0x1E8)) = (HFONT)old;
@@ -5698,7 +5687,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		(*(COLORREF *)((char *)data + 0x1F4)) = GetTextColor(hdc);
 		result = 1;
 		call_proc = FALSE;
-	} else if (message == OD_RESTOREDC && data != NULL) {
+	} else if (message == OD_RESTOREDC && data) {
 		HDC hdc = (HDC)lparam;
 		SelectObject(hdc, (*(HFONT *)((char *)data + 0x1E8)));
 		SetBkMode(hdc, (*(int *)((char *)data + 0x1EC)));
@@ -5706,13 +5695,13 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		SetTextColor(hdc, (*(COLORREF *)((char *)data + 0x1F4)));
 		result = 1;
 		call_proc = FALSE;
-	} else if (message == OD_DISABLEPAINT && data != NULL) {
+	} else if (message == OD_DISABLEPAINT && data) {
 		result = data->SkipCheckPaint;
 		data->SkipCheckPaint = lparam;
-		if (data->ScrollBar != NULL) {
+		if (data->ScrollBar) {
 			WinData * linkeddata = NULL;
 			::Control_Table.getPointer((unsigned int const &)data->ScrollBar, &linkeddata);
-			if (linkeddata != NULL) {
+			if (linkeddata) {
 				linkeddata->SkipCheckPaint = lparam;
 			}
 		}
@@ -5722,12 +5711,11 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		result = (LRESULT)found;
 
 		HWND target = window;
-		if (wparam != 0) {
+		if (wparam) {
 			target = (HWND)wparam;
 		}
 
-		int scan = 0;
-		for (int index = 0; index < hwndarray.length(); index++) {
+		for (int index = 0, scan = 0; index < hwndarray.length(); index++) {
 			hwndarray.get(found, scan);
 			if (found == target) {
 				hwndarray.remove(scan);
@@ -5736,7 +5724,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			}
 		}
 
-		if (lparam != 0) {
+		if (lparam) {
 			hwndarray.addTail(target);
 			in_programmatic_reorder = 1;
 			SetWindowPos(target, NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
@@ -5750,7 +5738,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 				hwndarray.get(found, index);
 				if (found == window) {
 					WINDOWPOS * wp = (WINDOWPOS *)lparam;
-					if (index == hwndarray.length() - 1 && wp->hwndInsertAfter != NULL && (wp->flags & SWP_NOZORDER) == 0) {
+					if (index == hwndarray.length() - 1 && wp->hwndInsertAfter && (wp->flags & SWP_NOZORDER) == 0) {
 						wp->hwndInsertAfter = NULL;
 						InvalidateRect(window, NULL, FALSE);
 						result = 0;
@@ -5767,8 +5755,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	} else {
 		if (hwndarray.length() != 0 && message == WM_DESTROY) {
 			HWND found = NULL;
-			int scan = 0;
-			for (int index = 0; index < hwndarray.length(); index++) {
+			for (int index = 0, scan = 0; index < hwndarray.length(); index++) {
 				hwndarray.get(found, scan);
 				if (found == window) {
 					hwndarray.remove(scan);
@@ -5791,36 +5778,38 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 				if (specific_proc == OwnerDraw::Owner_Button_Proc || specific_proc == OwnerDraw::List_Proc) {
 					SetFocus((HWND)wparam);
 				}
-				if (data != NULL && !data->ImeState) {
+				if (data && !data->ImeState) {
 					IME_Cancel_Composition();
 					data->ImeState = TRUE;
 				}
 			} else if (message == WM_KILLFOCUS) {
 				data->ImeState = FALSE;
 			} else if (message == WM_SHOWWINDOW) {
-				if (wparam == 0 && data != NULL) {
+				if (wparam == 0 && data) {
 					(*(int *)((char *)data + 0x1FC)) = 0;
 				}
 			}
 
-			if (data != NULL && message == OD_SETIMAGE) {
+			if (data && message == OD_SETIMAGE) {
 				result = (LRESULT)data->Image;
 				data->Image = (Surface *)lparam;
 				call_proc = FALSE;
-			} else if (data != NULL && message == OD_SETALTIMAGE) {
+			} else if (data && message == OD_SETALTIMAGE) {
 				result = (LRESULT)data->AlternateImage;
 				data->AlternateImage = (Surface *)lparam;
 				call_proc = FALSE;
-			} else if (data != NULL && message == OD_TOOLTIPS) {
+			} else if (data && message == OD_TOOLTIPS) {
 				result = (*(int *)((char *)data + 0x24));
 				(*(int *)((char *)data + 0x24)) = lparam;
 				call_proc = FALSE;
 			} else {
-				if (data != NULL && (*(int *)((char *)data + 0x24))) {
+				if (data && (*(int *)((char *)data + 0x24))) {
 					if (message == WM_TIMER || (message >= WM_MOUSEMOVE && message <= WM_MOUSELAST)) {
-						RECT corner;
-						GetWindowRect(window, &corner);
-						WindowFromPoint(*(POINT *)&corner);
+						Rect corner;
+						GetWindowRect(window, (LPRECT)&corner);
+						if (WindowFromPoint(*(POINT *)&corner) == window) {
+							mouse_over = true;
+						}
 					}
 				}
 
@@ -5832,55 +5821,81 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 				} else if (message == LB_GETTEXT) {
 					call_proc = FALSE;
 					result = 0;
-				} else if (message == CB_ADDSTRING || message == CB_FINDSTRING || message == CB_FINDSTRINGEXACT
-					|| message == CB_SELECTSTRING || message == CB_INSERTSTRING || message == CB_GETLBTEXT
-					|| message == LB_ADDSTRING || message == LB_FINDSTRING || message == LB_FINDSTRINGEXACT
-					|| message == LB_SELECTSTRING || message == LB_INSERTSTRING) {
+				} else if (message == CB_ADDSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == CB_FINDSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == CB_FINDSTRINGEXACT) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == CB_SELECTSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == CB_INSERTSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == CB_GETLBTEXT) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == LB_ADDSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == LB_FINDSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == LB_FINDSTRINGEXACT) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == LB_SELECTSTRING) {
+					call_proc = FALSE;
+					result = -1;
+				} else if (message == LB_INSERTSTRING) {
 					call_proc = FALSE;
 					result = -1;
 				}
 
-				if (data != NULL && message == 0x4ce) {
+				if (data && message == 0x4ce) {
 					call_proc = FALSE;
 					result = (data->Reserved_2C == 0);
-				} else if (data != NULL && message == 0x4b5) {
+				} else if (data && message == 0x4b5) {
 					char * buffer = (char *)lparam;
-					if (buffer != NULL) {
+					if (buffer) {
 						*buffer = '\0';
-						if (data->Text != NULL) {
+						if (data->Text) {
 							OwnerDraw::WideToCharString(buffer, data->Text, wparam);
 							if (wparam > 0) {
 								buffer[wparam - 1] = '\0';
 							}
 						}
 					}
-				} else if (data != NULL && message == 0x4b3) {
+				} else if (data && message == 0x4b3) {
 					wchar_t * buffer = (wchar_t *)lparam;
-					if (buffer != NULL) {
+					if (buffer) {
 						*buffer = L'\0';
-						if (data->Text != NULL) {
-							int size = wparam;
-							wcsncpy(buffer, data->Text, size);
-							if (size > 0) {
-								buffer[size - 1] = L'\0';
+						if (data->Text) {
+							wcsncpy(buffer, data->Text, wparam);
+							if ((int)wparam > 0) {
+								buffer[wparam - 1] = L'\0';
 							}
 						}
 					}
-				} else if (data != NULL && message == 0x4eb) {
+				} else if (data && message == 0x4eb) {
 					data->Excluded = (wchar_t *)lparam;
-				} else if (data != NULL && message == 0x4b4) {
+				} else if (data && message == 0x4b4) {
 					data->Set_Text((char const *)lparam);
 					data->Reserved_2C = TRUE;
-				} else if (data != NULL && message == 0x4d1) {
+				} else if (data && message == 0x4d1) {
 					result = data->IsAsciiOnly;
 					data->IsAsciiOnly = wparam;
 					call_proc = FALSE;
-				} else if (data != NULL && message == 0x4b2) {
+				} else if (data && message == 0x4b2) {
 					wchar_t const * old_text = data->Text;
 					wchar_t const * new_text = (wchar_t const *)lparam;
-					bool either = (old_text != NULL || new_text != NULL);
-					bool added = (old_text == NULL && new_text != NULL);
-					bool removed = (old_text != NULL && new_text == NULL);
+					bool either = (old_text || new_text);
+					bool added = (!old_text && new_text);
+					bool removed = (old_text && !new_text);
 					bool changed = added || removed || (either && wcscmp(old_text, new_text) != 0);
 					data->Set_Wide_Text(new_text);
 					data->Reserved_2C = FALSE;
@@ -5892,7 +5907,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 				} else if (message == WM_MOUSEMOVE) {
 					HWND parent = GetParent(window);
 					HWND tip = GetDlgItem(parent, 0x695);
-					if (tip != NULL) {
+					if (tip) {
 						WideWstring text;
 						text = Get_Item_Tip_Text_At(parent, window, LOWORD(lparam), HIWORD(lparam));
 						if (wcscmp(text.get(), L"") == 0) {
@@ -5905,22 +5920,23 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 					}
 				}
 
-				RECT drop_rect;
-				if (is_paint && data != NULL) {
+				if (is_paint && data) {
 					if (data->SkipCheckPaint) {
 						ValidateRect(window, NULL);
 						result = CallWindowProcA(specific_proc, window, OD_REFRESHNOPAINT, wparam, lparam);
 					} else {
-						{
-							tooltip_rect.left = ODTooltip.bounds.X;
-							tooltip_rect.top = ODTooltip.bounds.Y;
-							tooltip_rect.right = ODTooltip.bounds.Width + ODTooltip.bounds.X + 1;
-							tooltip_rect.bottom = ODTooltip.bounds.Height + ODTooltip.bounds.Y + 1;
-							if (num_rect_updates == 1 && IntersectRect(&intersect, &disp_rect, &tooltip_rect)
-								&& OwnerDraw::Hide_Tooltip()) {
-								show_tooltip = TRUE;
-							}
+						RECT intersect;
+						RECT sibling_rect;
+						RECT tooltip_rect;
+						tooltip_rect.left = ODTooltip.bounds.X;
+						tooltip_rect.top = ODTooltip.bounds.Y;
+						tooltip_rect.right = ODTooltip.bounds.Width + ODTooltip.bounds.X + 1;
+						tooltip_rect.bottom = ODTooltip.bounds.Height + ODTooltip.bounds.Y + 1;
+						if (num_rect_updates == 1 && IntersectRect(&intersect, &disp_rect, &tooltip_rect)
+							&& OwnerDraw::Hide_Tooltip()) {
+							show_tooltip = TRUE;
 						}
+
 						if (min_update_rect.x >= disp_rect.left) {
 							min_update_rect.x = disp_rect.left;
 						}
@@ -5935,7 +5951,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 						}
 
 						HWND owner = window;
-						while (owner != NULL) {
+						while (owner) {
 							if (GetWindowLongA(owner, DWL_DLGPROC) != 0) {
 								break;
 							}
@@ -5943,12 +5959,12 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 						}
 
 						WinData * ownerdata = NULL;
-						if (owner != NULL) {
+						if (owner) {
 							::Control_Table.getPointer((unsigned int const &)owner, &ownerdata);
 						}
 
 						if (owner != window) {
-							if (ownerdata != NULL) {
+							if (ownerdata) {
 								anim_state = (*(int *)((char *)ownerdata + 0x1FC));
 							}
 						} else if ((*(int *)((char *)ownerdata + 0x1FC)) < 1) {
@@ -5962,7 +5978,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 							result = 1;
 						} else {
 							result = CallWindowProcA(specific_proc, window, message, wparam, lparam);
-							if (ownerdata != NULL) {
+							if (ownerdata) {
 								(*(int *)((char *)ownerdata + 0x1FC)) = anim_state;
 							}
 
@@ -5985,11 +6001,12 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 								}
 							}
 
-							if (combo_owner != NULL) {
+							if (combo_owner) {
 								InvalidateRect(combo_owner, NULL, FALSE);
 								UpdateWindow(combo_owner);
-							} else if (Dropdown_Window != NULL
+							} else if (Dropdown_Window
 								&& Dropdown_Owner == owner) {
+								RECT drop_rect;
 								Get_Display_Rect(Dropdown_Window, &drop_rect);
 								RECT overlap;
 								if (IntersectRect(&overlap, &disp_rect, &drop_rect)) {
@@ -6009,7 +6026,7 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 								if (sibling == NULL) {
 									break;
 								}
-								if (GetWindowLongA(sibling, DWL_DLGPROC) != 0) {
+								if (GetWindowLongA(sibling, DWL_DLGPROC)) {
 									Get_Display_Rect(sibling, &sibling_rect);
 									if (IntersectRect(&intersect, &disp_rect, &sibling_rect)) {
 										InvalidateRect(sibling, NULL, FALSE);
@@ -6027,14 +6044,14 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	}
 
 	if (call_proc) {
-		if (specific_proc != NULL) {
+		if (specific_proc) {
 			result = CallWindowProcA(specific_proc, window, message, wparam, lparam);
 		}
 	}
 
 	if (message == WM_NCDESTROY) {
 		WinData * destroydata = Get_Record(window);
-		if (destroydata != NULL && destroydata->Back != NULL) {
+		if (destroydata && destroydata->Back) {
 			delete destroydata->Back;
 			destroydata->Back = NULL;
 			::Surface_Count--;
@@ -6042,29 +6059,25 @@ LRESULT __stdcall Control_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		Restore_Child(window, 0);
 	}
 
-	WinData * paint_data = NULL;
-	if (is_paint) {
-		paint_data = data;
-	}
-	Remove_Entry(ctrlmessages, key);
+	ctrlmessages.remove(key);
 
-	if (paint_data != NULL) {
-		if (GetWindowLongA(window, DWL_DLGPROC) != 0) {
+	if (data && is_paint) {
+		if (GetWindowLongA(window, DWL_DLGPROC)) {
 			if (num_rect_updates > 1) {
-				(*(int *)((char *)paint_data + 0x1FC)) = 2;
+				(*(int *)((char *)data + 0x1FC)) = 2;
 			}
 		}
 
 		if (--num_rect_updates == 0) {
-			if (!paint_data->SkipCheckPaint && anim_state >= 1) {
+			if (!data->SkipCheckPaint && anim_state >= 1) {
 
 				Rect rect2(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
 				Rect screen_rect = rect2;
 
-				if ((*(int *)((char *)paint_data + 0x1FC)) == 1) {
-					(*(int *)((char *)paint_data + 0x1FC)) = 2;
-					if (GetWindowLongA(window, DWL_DLGPROC) != 0 && Play_Dialog_Move_In(window)) {
-						(*(int *)((char *)paint_data + 0x1FC)) = 3;
+				if ((*(int *)((char *)data + 0x1FC)) == 1) {
+					(*(int *)((char *)data + 0x1FC)) = 2;
+					if (GetWindowLongA(window, DWL_DLGPROC) && Play_Dialog_Move_In(window)) {
+						(*(int *)((char *)data + 0x1FC)) = 3;
 					}
 
 					Rect whole_rect(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
