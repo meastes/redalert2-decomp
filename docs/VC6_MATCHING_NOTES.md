@@ -8826,3 +8826,76 @@ AUTO=1 reading the slots from the frame; s0..s76 the sets; `bodies/` the texts n
   and the Height-first order without a dead test).
 - Calibration used: yes (the operator pair's placement, found by search over plot forms, named in the guard); the
   field-order and argument-order readings are probes and controlled variants.
+## Init_Control_Animation: an inlined helper's spelling is part of the caller's code even where the helper's own row cannot tell; one read of the window or the parent on the Mode3-to-Loops stretch decides the exchange (found in the rebuild (lane O167, max))
+
+Found in the rebuild (lane O167, Opus max standing in for the Fable lane): ownrdraw OwnerDraw::Init_Control_Animation 0x5E8130
+(1,110 B) is not exact; its guarded draft moved from 223 to 215 instruction lines (49 hunks; 778 to 779 bytes by position) with no
+change to the draft's own text: Is_Animated_Control's 0x103 test is now one condition, and every ownrdraw row stays exact (250/255,
+the five held rows as before; whole-file build exact). About 310 function compiles in the box (08:38 to 10:00Z); scripts in `private/dossiers/fable/o167_tools`
+(v.py and dd.py as O145's on this worktree, ind.py the register indicators, allrows.py every row of the unit from one source,
+hv*.py the helper-text variants with their own rows checked, g*.py the draft-text variant sets).
+
+- A helper's spelling that compiles the same out of line can still change the expansion. `else if (kind == 0x103) { if (id ==
+  0x72b) return true; }` and `else if ((kind == 0x103) && (id == 0x72b)) return true;` give Is_Animated_Control 0x5E1050 the same
+  bytes, but expanded in Init_Control_Animation the first tests the id with `je` to the mode-4 block and `jmp` to the timer test,
+  the second with the image's `jne` to the timer test (the block VC6 then copies there). The one-condition form is the one the helper
+  already uses for 0xbc7 and Control_Animation_Art uses for 0x103 (lane F94), and RobinDigitalPro's 1.001 text reached it for its own
+  image's expansion; it is in the tree now. Read every helper an expansion shows against the image before tuning the caller.
+- Spellings that do not move the expansion (flattened before it is read): the kind as an inverted ternary or as if/else, the list
+  test nested, getPointer for Get_Record, the dead kind or id removed from Is_Image_Mode3_Control and Control_Image, the 0x94 ids
+  joined to their kind test, Control_Animation_Loops' result as a conditional or a bool, Control_Typing_Sound's test nested or with
+  an else, every helper taking the dialog as an HWND (ra2-decomp's YR signatures). Spellings that do move it all turn the helper's own row: the kind assigned 0 before the record test (the
+  image's entry registers, parent edi and zero ebp, 149 lines; Is_Animated_Control 461 B off), 0x103 and 0xbc7 in one test (143
+  lines; 42 B off), tests added to the constant helpers (118 B off), Control_Animation_Art with one return (Art no longer expanded),
+  Art's two chat tests joined (40 B off; 134 lines at 1,072 B, the parent still in ebp), Loops' result through a named local (314 B
+  off). The tested arm's three stores in the other five orders are flat or worse (216 to 219 lines).
+- The read map again, with a global load (`Dropdown_Window`) in place of one window or parent read: O145's constant 0 adds zero-
+  register references (`push edi`, `mov edx, edi`), the global does not. Is_Image_Mode3_Control's or Is_Animated_Control's window
+  read so replaced makes the window the loser (window evicted after its first piece, `animated` at the image's local 0x12, frame
+  0x10); Control_Animation_Loops' window read or Is_Animated_Control's parent read gives the image's entry registers (parent edi,
+  zero ebp, the parent's home kept); every other read (the tested arm's, Get_Record's, Is_Image_Control's, Control_Image's, Art's,
+  Shape's, SetTimer's) changes nothing. Both of Is_Animated_Control's reads replaced give the image's entry registers and its slot for
+  `animated` (the parent's home kept) but move the inline state. So the window/parent choice is made on the Mode3-to-Loops stretch, by about one conditional
+  reference, and the original's own text cannot carry another read there (every read is in the image).
+- The mode-4 copies, the mechanism confirmed: a probe second predecessor of the shape test (a never-true test in Is_Animated_Control's
+  false path jumping to a label before it) gives all three copies of the two-store block, byte store first and each ending in a jump
+  to the shape test, as the image has them. VC6 otherwise merges the block into the shape test, its only predecessor, before layout
+  (mode 3 sharing the shape load compiles to the merged block). The image's last copy falls into the shape test, so whatever kept the
+  shape test a join was gone before the final layout; a jump-only `goto done` block between the two would be (threaded away after the
+  copy), but no natural text keeps the join until then. Is_Animated_Control's tests written out in the function with the two stores
+  in each true arm do not give the copies either: VC6 merges the identical arms into one store pair, and the written-out text raises
+  the function's own size enough to expand most lookups (1,456 B).
+- Parameter-slot packing is downstream here: `animated` takes the window's slot whenever the window is never reloaded, even declared
+  volatile, and every probe that makes the window the loser puts `animated` at the image's local 0x12. Struct and function
+  declaration rulers (1 to 34 ahead of the draft) change nothing.
+- Flat or worse: the reset statements written in each mode arm (VC6 does not merge the copies: 1,152 to 1,184 B), the mode tests
+  inverted or reordered (normalized to the draft's code), the tail with an explicit return, a named delay or a nested frame-count
+  arm (the nested arm falls to the 1,028 attractor), the parent declared unsigned, the flag assigned from Is_Animated_Control,
+  dead initialisations of record, parent, art or the view pointer (each moves the inline state: Typing_Sound's lookup expanded and
+  Control_Image's called, the 1,028 attractor; one dead `int` local anywhere does it), so the draft's own IL size is at the top of
+  the window that gives the image's call list.
+- The attractor is the budget, not the allocation. With the animation fields as WinData members (a header probe, not kept: F95's
+  header cost stands) the draft is 780 by position and 214 lines at the image's call list and has room for about three more dead
+  locals before the inline state moves; inside that room the nested frame-count arm, RobinDigitalPro's three temporaries, HWND
+  copies of the window or the parent and one to three dead initialisations all compile to the same registers (parent ebp with its
+  home, zero edi). So no statement of the function's own text tried moves the exchange once the inline state is held, and dead
+  stores (Scout980 T2) do not move it here.
+- The two questions are independent, measured with the inline state held: on the members probe a two-instruction second
+  predecessor of the shape test (`if (!window) goto shape;` in Is_Animated_Control's false path, the label just ahead of the
+  shape test) gives all three copies of the two-store block at the image's call list (1,104 B), and the registers stay exactly
+  the draft's (parent ebp with its home, zero edi). The inverse read map on the same probe is one-sided: one extra read of the
+  parent (a global store `Dropdown_Owner = parent;`) at any of eight places, the animated region included, never makes the parent
+  win, and one extra window read in the tested arm, at the else arm's start, after the mode-4 stores or at the reset makes the
+  window stronger still (edi, whole; the parent keeps its home). Two extra parent reads do move it, by place: at the else arm's
+  start and the reset, after the mode-4 stores and the reset, after the mode-4 stores and ahead of Shape, or at Typing_Sound and
+  the else arm's start, the parent is whole with no home (frame 0x10), zero takes the image's ebp, `animated` the image's 0x12 and
+  the window is evicted, at the image's call list (137 to 138 lines; 552 B by position for the pair around Shape), but the parent
+  takes ebx and the window edi, the image's pair exchanged; two reads at the top and the tested arm, ahead of Shape and the reset,
+  after the stores and at the timer test, or at the top and after the stores change nothing. So the image's parent outranks the
+  temporaries of the animated region (and the window) by about two references more than the draft's, and no statement the image
+  shows carries them: unused copies of the parent (dead, removed) and the skip written as a break out of `do { } while (0)` or
+  `for (;;)` in place of `goto done` (no loop weight survives) compile to the draft's registers on the same probe.
+- Next: the source of the window/parent margin on the Mode3-to-Loops stretch (a candidate or a reference the original has there
+  that the draft lacks, with every read and the IL size fixed by the image), and the construct that keeps the shape test a join until
+  after the copy; then the image's 1,110 B follows.
+- Calibration used: no.
