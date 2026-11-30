@@ -8551,14 +8551,16 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
   right clip with the regime kept (frees edi for y in the row clip); then ClipLeft's immediate (the shift).
 - Calibration used: yes (items 2 and 7, found by search and named in the guard); the probes and rulers were diagnosis only.
 
-## Draw_Ellipse: VC6 keeps loop 2's `2 * pitch` in the loop only when the doubled value has two or three uses and pitch is live beside it; the top and bottom pixels through pt give the image's frame, and TibSun's text with them is the new draft (found in the rebuild (lane O158, max))
+## Draw_Ellipse: VC6 keeps loop 2's `2 * pitch` in the loop only when the doubled value has two or three uses and pitch is live beside it; the top and bottom pixels through pt give the image's frame; TibSun's text with them and per-arm steep steps is the new draft (found in the rebuild (lane O158, max))
 
 Found in the rebuild (lane O158, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
-exact; its guarded draft moved from 1,254 to 1,049 bytes by position, 396 to 293 instruction lines and 70 to 43 hunks, at the image's size
-and now its frame (0x38). About 1,100 compiles in the box (01:58 to 03:20Z); scripts in `private/dossiers/fable/o158_tools` (bt.py: every
+exact; its guarded draft moved from 1,254 to 1,002 bytes by position and 396 to 278 instruction lines (70 to 63 hunks), at the image's
+size and now its frame (0x38) and multiply count (8). About 1,300 compiles in the box (01:58 to 03:20Z); scripts in
+`private/dossiers/fable/o158_tools` (bt.py: every
 variant of a set compiled as its own unit in one Wine command and scored like prep.py, with the indicators frame, multiply count,
 cliprect.X in ebp at the entry, `sar ebp, 2`, and H/N for a hoisted or in-loop `2 * pitch`; lab.py and lab units of loop 2 alone; dbl.py
-the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x35 the variant sets).
+the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x37 the variant sets;
+b_st.body.cpp the join-form text below, z_h2 the landed one).
 
 - The hoist test (labs and in place, probes only). VC6 hoists `2 * pitch` out of loop 2 whenever pitch is not otherwise live in or after
   the loop, with any number of row steps. With pitch otherwise live it keeps the doubling in the loop only when the doubled value has at
@@ -8579,7 +8581,8 @@ the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies
 - The frame. With the hoist suppressed by probe, the image's 0x38 comes back only with the top and bottom pixels written through pt
   (`pt.X = point.X; pt.Y = bottom; Put_Pixel(pt, color);`): the image's 0x38 slot holds those pixels and then y and the never-read x, one
   object. The side pixels are a different object (the image's 0x40 slot, which loop 1's first clip row shares): temporaries.
-- The new draft (natural, nothing probed): TibSun's renderer text read through those slots. Top and bottom pixels through pt, side pixels
+- The join-form text (natural, nothing probed; first landed by this lane, then replaced, kept as b_st.body.cpp): TibSun's renderer
+  text read through those slots. Top and bottom pixels through pt, side pixels
   through temporaries, loop 1 counting x (TibSun's xleft and xright counters in loop 1 are worse: 1,456 B, frame 0x40), the steep arcs
   starting from the side pixels' xleft and xright (no second assignment), TibSun's left and centre offsets read through pt.X (with radx
   the same bytes, but pt.X = radx then does no work), every clip test written out (loop 1's must be; the rest are flat). It has the
@@ -8588,10 +8591,16 @@ the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies
   where the image has 8 (TibSun's centre offset is CSE'd; the draft's two products restore 8 and give pitch ebp again while the hoist
   stands: 1,504 B), loop 2's hoist, loop 1's `xterm += 2 * rady_squared` (the image loads xterm first and folds the doubling into a
   `lea`; this text doubles first: operand order again), and the plots' register pair. With only loop 1's first clip test through
-  Is_Point_Within (the image's stored first row) 291 lines; not kept (two spellings in one loop).
-- Structural leads, not at the image's size so not kept: O146's per-arm steep steps on the new draft remove the hoist and give 157 lines
-  at 1,456 B, and with the draft's two products (8 multiplies) 184 lines at 1,472 B, frame 0x38; with the hoist suppressed by probe the
-  right structure (8 multiplies, the top and bottom pixels through pt, the draft's part 2) is at 63 register-blind lines and 1,472 B.
+  Is_Point_Within (the image's stored first row) 291 lines; not kept (two spellings in one loop). 1,049 by position, 293 lines.
+- The landed draft: O146's per-arm steep steps (diagonal in the decision arm, `+= pitch - 1` and `-= pitch + 1`, straight in an else arm)
+  on that text with the draft's two part-2 products (8 multiplies) and the repeated xleft and xright of TibSun's part 2, all four extreme
+  pixels through pt, the extreme-pixel tests written out and both loops' tests through Is_Point_Within: 1,002 by position, 278 lines at
+  1,478 B, frame 0x38, the image's entry block and decision register, and pitch read in the steep loop (VC6 does not hoist a step that
+  sits in both arms). Its steep loop is not the image's shape (VC6 folds each arm's two steps into one); the axes beside it are flat (one
+  decision variable, the squares' order, the part-2 statement order, which tests use the helper as long as the two loops and the extreme
+  pixels differ: all through the helper is 1,488 B). Without the repeated xleft and xright it is 1,472 B (177 to 251 lines), with loop
+  1's tests written out 1,488 B (223 lines), with the side pixels through temporaries 280 lines and frame 0x3C. With the hoist
+  suppressed by probe the join form with 8 multiplies is at 63 register-blind lines and 1,472 B.
 - Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or whatever
   else makes the test refuse four uses (no web count, symbol count or other read found here does); the per-arm form's 6-byte gap to
   the image's join form is the size of the difference.
