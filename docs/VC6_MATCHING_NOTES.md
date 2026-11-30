@@ -8785,10 +8785,10 @@ final.body.cpp the landed text, d020.body.cpp and g_iiii.body.cpp the two closes
 
 Found in the rebuild (lane O168, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not exact; its guarded draft
 moved from 90 to 87 instruction lines (27 to 25 hunks, 17 to 15 with registers blind; 310 to 304 bytes by position), at the
-image's size, frame and multiply count. About 2,100 function compiles in the box (08:52 to 10:52Z); scripts and bodies in
+image's size, frame and multiply count. About 2,500 function compiles in the box (08:52 to 10:16Z); scripts and bodies in
 `private/dossiers/o168/tools` (O166's bt.py and helpers on this worktree; go.py a batch driver over whole body texts that adds
 region counts and flags; sums.py, which register each `add` of a pt.Y load and a point.Y load writes, plot by plot, with
-AUTO=1 reading the slots from the frame; s0..s72 the sets; `bodies/` the texts named below).
+AUTO=1 reading the slots from the frame; s0..s76 the sets; `bodies/` the texts named below).
 
 - Field order (dead reads at the top of the function, probes only): VC6 orders `cliprect.Y + cliprect.Height` by which of
   the two fields the source names first, as O166 read. `int probe = cliprect.Height;` turns O166's d020 (24 lines, 1,476 B)
