@@ -8482,7 +8482,7 @@ ecx/edx swap can come from the colourer's rotating start) were read as hypothese
 Found in the rebuild (lane O156, Opus max standing in for the Fable lane): isotype IsometricTileTypeClass::Draw_Tile 0x52C230 (6,967 B) is
 not exact; its parked draft moved from 195 to 68 instruction lines, 84 to 37 hunks and 37 to 19 lines with registers and slots blind, at
 the image's size (6,516 bytes by position for 2,234: ClipLeft's zero comes from a register where the image stores an immediate, so
-everything after it is 4 bytes early). About 2,500 compiles in the box (22:59 to 02:59Z); tools, variant sets and logs in
+everything after it is 4 bytes early). About 3,300 compiles in the box (22:59 to 01:40Z of a box to 02:59Z); tools, variant sets and logs in
 `private/dossiers/fable/o156_tools` (O152's v.py/sv.py/reg.py/rb.py/mk.py/d.py on this worktree; bt.py: compiles every variant of a set as
 its own unit in one Wine command and scores them like prep.py, about five times the single-compile rate under the shared compiler lock;
 gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no matched text. The Yuri's Revenge retail body 0x547CF0 (gamemd
@@ -8525,7 +8525,13 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
   form), five operand orders of the scan index (flattened). In the image the two zero initialisations share one `xor ebp, ebp`
   (loop_pos's) and cell_offset copies it into ecx; the span scan's pointer then reuses cell_offset's ecx (`lea ecx, [ecx + edi + ...]`),
   so cell_offset is reloaded at the top of the column loop and startcol takes edx; ours keeps cell_offset in edx past the scan into the
-  column loop's first pass (the jump over the reload), which sends span_count and startcol to esi.
+  column loop's first pass (the jump over the reload), which sends span_count and startcol to esi. Also flattened on the 68-line text:
+  the outer loop as a for over the row with cell_offset, loop_pos and lut derived from it (VC6 strength-reduces it back: the same
+  builder), the scans as for loops, the not-found assignments swapped or chained, span_count and first_col declared at the builder's
+  top, a start-column row pointer. The builder alone in a lab unit (o156_tools mklab.py, mklab2.py, labcmp.py: the builder's text in its
+  own function, with and without values live across it) compiles to our pattern too (58 lines against the image's builder), so the
+  builder's registers come from its own text, not from the rest of Draw_Tile: the lab is the place to search it (each compile is
+  small).
 - The head follows from one register: the image's `mov cx, [mask]` at the loop head frees ecx, so the tile count is read through esi; in
   the old draft tileptr's web held ecx at the loop head and every cursor temporary after the loop was one place off. A cursor shift
   after a loop is read from the last temporary inside the loop before tuning the code after it. On the landed text the tile pointer's
