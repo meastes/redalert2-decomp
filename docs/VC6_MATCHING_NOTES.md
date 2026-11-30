@@ -8684,8 +8684,8 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
 
 Found in the rebuild (lane O163, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
 exact; its guarded draft moved from 171 to 158 instruction lines (63 to 62 hunks, 96 to 88 with registers blind; 970 to 978
-bytes by position), at the image's size, frame (0x38) and multiply count. About 2,500 function compiles and 45 lab compiles in the box
-(05:43 to 06:52Z); scripts in `private/dossiers/fable/o163_tools` (O158's bt.py, lab.py, dbl.py, pin.py and ds.py on this worktree; lb.py
+bytes by position), at the image's size, frame (0x38) and multiply count. About 3,100 function compiles and 50 lab compiles in the box
+(05:43 to 07:05Z); scripts in `private/dossiers/fable/o163_tools` (O158's bt.py, lab.py, dbl.py, pin.py and ds.py on this worktree; lb.py
 a lab batch driver; genlab*.py the loop-2 lab units; slots.py the image-to-ours frame-slot map; y0..y14 the variant sets; j0.body.cpp
 the draft with the image's join-form steep loop).
 
@@ -8700,7 +8700,8 @@ the draft with the image's join-form steep loop).
   image's loops were optimised as if their joins did not dominate an exit, yet neither has a second exit in the code.
 - What does not supply such an exit: loops on a flag (`bool more = true; while (more)` with `more = false` in place of the break
   and the plots in the else arm, `int done` with `while (!done)`, a flag recomputed each pass, `do .. while (more)`), `while
-  (yterm <= xterm)` with the inner break (a guard ahead of the loop, the back edges threaded past the test), `if (0) break;`: VC6
+  (yterm <= xterm)` with the inner break (a guard ahead of the loop, the back edges threaded past the test), `if (0) break;`, a
+  test the decision arm's own condition already decides (`if (steep_decision < 0) break;` inside the arm, either operand order): VC6
   threads or folds all of them before the loop optimizer and hoists. 16 to 200 live distinct expressions ahead of part 2 (stored
   to a global array) never stop the hoist (from 128 on VC6 also hoists `2 * radx_squared`); eight plots instead of four and a call
   in the loop do not either.
@@ -8718,7 +8719,7 @@ the draft with the image's join-form steep loop).
 - The new draft (search, not evidence, named in the guard): from O158's, loop 1's one-pixel steps as bottom-right, bottom-left,
   top-right, top-left (720 join orders: 169), part 2's offsets each set just ahead of its first pointer (bottom offset, bottom-right,
   top offset, top-right, top-left, bottom-left; 80 orders: 163), and the steep decision arm as xterm, top-right, xright,
-  bottom-left, xleft, bottom-right, the decision update, top-left (456 random arm orders and the 24 else orders: 158). The
+  bottom-left, xleft, bottom-right, the decision update, top-left (456 random arm orders and the 24 else orders: 158; 560 further joint draws over the five order axes: none below 158). The
   steep loop is still O146's per-arm form, not the image's join shape.
 - Next: the loop shape whose join does not dominate an exit when VC6's loop optimizer runs but whose code keeps one exit per loop
   (an exit the code generator merges into the main one, an entry the optimizer reads as a second loop entry, a test it drops only
