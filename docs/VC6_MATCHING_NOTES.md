@@ -8588,7 +8588,9 @@ toggle libraries tog.py to tog3.py with gen.py and gen2.py). Reference grep over
   the template or compares col with first_col (`col < first_col ? 0 : col - first_col` and two more spellings: entry right, but then the
   builder's code differs, 80 lines); every form that clamps the difference itself (MAX, both ternaries, a named offset with MAX, with an
   if or with the template) keeps it wrong; across the lane's 2,486 compiled variants none has both the image's builder and the
-  extra entry (1,607 the builder only, 47 the entry only).
+  extra entry (1,607 the builder only, 47 the entry only). With the start column as TibSun's ternary the entry is right as well, but
+  that site's code is then narrowed to a byte (no zeroing xor: the image's is the template's int); on the held ClipLeft text below the
+  template at the row offset no longer brings the entry back, the col-against-first_col forms and the ternary start column do.
 - ClipLeft's immediate (item 2), read late in the box: VC6 stores ClipLeft's zero from ClipTop's edx only while right_clip's constant
   is defined ahead of the init stores. Declared after them (still ahead of the left clip) the store is the image's immediate with the
   regime kept, and with next started from this as well the whole frame is the image's (slots in view equal slots blind) at 2,433 B by
