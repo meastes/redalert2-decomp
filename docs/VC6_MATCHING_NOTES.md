@@ -8554,13 +8554,13 @@ gen5.py to gen10.py: toggle libraries). Reference grep over every tree: no match
 ## Draw_Ellipse: VC6 keeps loop 2's `2 * pitch` in the loop only when the doubled value has two or three uses and pitch is live beside it; the top and bottom pixels through pt give the image's frame; TibSun's text with them and per-arm steep steps is the new draft (found in the rebuild (lane O158, max))
 
 Found in the rebuild (lane O158, Opus max standing in for the Fable lane): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B) is not
-exact; its guarded draft moved from 1,254 to 1,002 bytes by position and 396 to 278 instruction lines (70 to 63 hunks), at the image's
-size and now its frame (0x38) and multiply count (8). About 1,300 compiles in the box (01:58 to 03:20Z); scripts in
+exact; its guarded draft moved from 1,254 to 1,014 bytes by position and 396 to 235 instruction lines (70 to 63 hunks), at the image's
+size and now its frame (0x38) and multiply count (8). About 1,700 compiles in the box (01:58 to 03:20Z); scripts in
 `private/dossiers/fable/o158_tools` (bt.py: every
 variant of a set compiled as its own unit in one Wine command and scored like prep.py, with the indicators frame, multiply count,
 cliprect.X in ebp at the entry, `sar ebp, 2`, and H/N for a hoisted or in-loop `2 * pitch`; lab.py and lab units of loop 2 alone; dbl.py
-the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x37 the variant sets;
-b_st.body.cpp the join-form text below, z_h2 the landed one).
+the hoisted/in-loop reader for lab listings; pin.py the same for compiled bodies; ds.py the slot-blind diff; x0..x39 the variant sets;
+b_st.body.cpp the join-form text below, q175.cpp the landed one).
 
 - The hoist test (labs and in place, probes only). VC6 hoists `2 * pitch` out of loop 2 whenever pitch is not otherwise live in or after
   the loop, with any number of row steps. With pitch otherwise live it keeps the doubling in the loop only when the doubled value has at
@@ -8592,15 +8592,18 @@ b_st.body.cpp the join-form text below, z_h2 the landed one).
   stands: 1,504 B), loop 2's hoist, loop 1's `xterm += 2 * rady_squared` (the image loads xterm first and folds the doubling into a
   `lea`; this text doubles first: operand order again), and the plots' register pair. With only loop 1's first clip test through
   Is_Point_Within (the image's stored first row) 291 lines; not kept (two spellings in one loop). 1,049 by position, 293 lines.
-- The landed draft: O146's per-arm steep steps (diagonal in the decision arm, `+= pitch - 1` and `-= pitch + 1`, straight in an else arm)
-  on that text with the draft's two part-2 products (8 multiplies) and the repeated xleft and xright of TibSun's part 2, all four extreme
-  pixels through pt, the extreme-pixel tests written out and both loops' tests through Is_Point_Within: 1,002 by position, 278 lines at
-  1,478 B, frame 0x38, the image's entry block and decision register, and pitch read in the steep loop (VC6 does not hoist a step that
-  sits in both arms). Its steep loop is not the image's shape (VC6 folds each arm's two steps into one); the axes beside it are flat (one
+- The landed draft: O146's per-arm steep steps (diagonal in the decision arm, `+= pitch - 1` and `-= pitch + 1`, the four pointers
+  ahead of the xright and xleft counters, straight in an else arm) on that text with the draft's two part-2 products (8 multiplies), the
+  steep arcs starting from the side pixels' xleft and xright, all four extreme pixels through pt, the extreme-pixel tests written out and
+  both loops' tests through Is_Point_Within: 1,014 by position, 235 lines at 1,478 B, frame 0x38, the image's entry block and decision
+  register, and pitch read in the steep loop (VC6 does not hoist a step that sits in both arms). With TibSun's repeated xleft and xright
+  and the counters interleaved in the arm it was 278 lines (landed first, then replaced). Its steep loop is not the image's shape (VC6
+  folds each arm's two steps into one); the axes beside it are flat (one
   decision variable, the squares' order, the part-2 statement order, which tests use the helper as long as the two loops and the extreme
-  pixels differ: all through the helper is 1,488 B). Without the repeated xleft and xright it is 1,472 B (177 to 251 lines), with loop
-  1's tests written out 1,488 B (223 lines), with the side pixels through temporaries 280 lines and frame 0x3C. With the hoist
-  suppressed by probe the join form with 8 multiplies is at 63 register-blind lines and 1,472 B.
+  pixels differ: all through the helper is 1,488 B; 400 random joint draws of these axes, the arm orders and the counters' place).
+  With the counters interleaved in the arm and no repeated xleft and xright it is 1,472 B (177 to 251 lines), with loop 1's tests
+  written out 1,488 B (223 lines), with the side pixels through temporaries 280 lines and frame 0x3C. With the hoist suppressed by probe
+  the join form with 8 multiplies is at 63 register-blind lines and 1,472 B.
 - Next: the text whose loop-2 row step reaches VC6's test as a value with at most two or three uses beside a live pitch, or whatever
   else makes the test refuse four uses (no web count, symbol count or other read found here does); the per-arm form's 6-byte gap to
   the image's join form is the size of the difference.
