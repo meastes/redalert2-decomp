@@ -181,6 +181,10 @@
     "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
     "?AI@PowerClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": 6409264,
     "?Recalc@StripClass@SidebarClass@@QAE_NXZ": 6816464,
+    "?Session@@3VSessionClass@@A": 10736280,
+    "?Set_Buttons@RadarClass@@QAEX_N@Z": 6484688,
+    "?RadarButton@RadarClass@@1VRTacticalClass@1@A": 11232376,
+    "?Stop_Ingame_Movie@@YIXXZ": 5900768,
     "?SuperWeaponTypes@@3V?$DynamicVectorClass@PAVSuperWeaponTypeClass@@@@A": 10748728,
     "?Fetch_Techno_Type@@YIPBVTechnoTypeClass@@W4RTTIType@@H@Z": 4729856,
     "_wcscmp": 7878611,
@@ -249,7 +253,6 @@
     "?Set_Production_Pending@HouseClass@@QAEXW4RTTIType@@_NH@Z": 5158432,
     "?Build_Rate@FactoryClass@@QBEHXZ": 4953984,
     "?Is_Production_Pending@HouseClass@@QAE_NW4RTTIType@@_NH@Z": 5158768,
-    "?Session@@3VSessionClass@@A": 10736280,
     "?Action@ControlClass@@MAEHIAAW4KeyNumType@@@Z": 4732080,
     "?Save_Timer_Delay@ToolTipManager@@QAEXXZ": 7256080,
     "?Set_Timer_Delay@ToolTipManager@@QAEXH@Z": 7256064,
@@ -264,7 +267,6 @@
     "??_C@_0N@NNCD@SIDEGDI3?4SHP?$AA@": 8339236,
     "?Set_Position@GadgetClass@@UAEXHH@Z": 5043808,
     "?Flag_To_Redraw@GadgetClass@@UAEXXZ": 5043616,
-    "?RadarButton@RadarClass@@1VRTacticalClass@1@A": 11232376,
     "?Set_Size@GadgetClass@@UAEXHH@Z": 5043840,
     "?Remove@ToolTipManager@@QAEXI@Z": 7256592,
     "?Add@ToolTipManager@@QAE_NPBVToolTip@@@Z": 7256160,
@@ -361,7 +363,6 @@
     "??_R0?AVControlClass@@@8": 8204112,
     "??0SBGadgetClass@SidebarClass@@QAE@XZ": 6797024,
     "??0SidebarClass@@QAE@XZ": 6797056,
-    "?Activate@SidebarClass@@UAE_NH@Z": 6808080,
     "?Set_Tactical_Position@RadarClass@@UAEXABVCoord@@@Z": 6488864,
     "?Click_Cell_Calc@RadarClass@@UBE?AVCell@@ABVPoint2D@@@Z": 6486992,
     "?Mouse_Right_Release@DisplayClass@@MAEXABVPoint2D@@@Z": 4829072,
@@ -457,6 +458,7 @@
     "?Stop_Tab_Flash@SidebarClass@@QAE_NH@Z": 6806640,
     "?AI@SidebarClass@@UAEXAAW4KeyNumType@@ABVPoint2D@@@Z": 6806672,
     "?Recalc@SidebarClass@@QAEXXZ": 6808000,
+    "?Activate@SidebarClass@@UAE_NH@Z": 6808080,
     "?Cameos_Width@SidebarClass@@SIHH@Z": 6809152,
     "?Cameos_Height@SidebarClass@@SIHH@Z": 6809168,
     "?One_Time@StripClass@SidebarClass@@QAEXH@Z": 6809376,
@@ -583,7 +585,7 @@
           "resolved": 11245204
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6795968,
@@ -651,7 +653,7 @@
           "resolved": 11245216
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796000,
@@ -703,7 +705,7 @@
           "resolved": 11258960
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796048,
@@ -755,7 +757,7 @@
           "resolved": 11258848
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796080,
@@ -807,7 +809,7 @@
           "resolved": 11258840
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796112,
@@ -859,7 +861,7 @@
           "resolved": 11245224
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796144,
@@ -911,7 +913,7 @@
           "resolved": 11244664
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796176,
@@ -995,7 +997,7 @@
           "resolved": 11259064
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796208,
@@ -1055,7 +1057,7 @@
           "resolved": 11245232
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796272,
@@ -1115,7 +1117,7 @@
           "resolved": 11258832
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796320,
@@ -1175,7 +1177,7 @@
           "resolved": 11258952
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796368,
@@ -1219,7 +1221,7 @@
           "resolved": 11245210
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796416,
@@ -1271,7 +1273,7 @@
           "resolved": 11258824
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796432,
@@ -1347,7 +1349,7 @@
           "resolved": 1078448
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796464,
@@ -1407,7 +1409,7 @@
           "resolved": 4293213058
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796512,
@@ -1467,7 +1469,7 @@
           "resolved": 1078390
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796544,
@@ -1527,7 +1529,7 @@
           "resolved": 4294941618
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796576,
@@ -1587,7 +1589,7 @@
           "resolved": 1078326
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796608,
@@ -1647,7 +1649,7 @@
           "resolved": 4294941554
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796640,
@@ -1707,7 +1709,7 @@
           "resolved": 1078247
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796672,
@@ -1767,7 +1769,7 @@
           "resolved": 4294941462
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796720,
@@ -1827,7 +1829,7 @@
           "resolved": 1078166
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796768,
@@ -1887,7 +1889,7 @@
           "resolved": 4294941394
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796800,
@@ -1947,7 +1949,7 @@
           "resolved": 1078102
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796832,
@@ -2007,7 +2009,7 @@
           "resolved": 4294941330
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796864,
@@ -2075,7 +2077,7 @@
           "resolved": 1077998
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796896,
@@ -2135,7 +2137,7 @@
           "resolved": 4293212582
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6796976,
@@ -2179,7 +2181,7 @@
           "resolved": 8041204
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797024,
@@ -2255,7 +2257,7 @@
           "resolved": 11971
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797056,
@@ -2387,7 +2389,7 @@
           "resolved": 8041480
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797232,
@@ -2414,7 +2416,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797440,
@@ -2474,7 +2476,7 @@
           "resolved": 11244672
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797456,
@@ -2518,7 +2520,7 @@
           "resolved": 11918
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797488,
@@ -2770,7 +2772,7 @@
           "resolved": 11259264
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797584,
@@ -2894,7 +2896,7 @@
           "resolved": 11259252
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6797920,
@@ -3506,7 +3508,7 @@
           "resolved": 10908
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6798032,
@@ -4086,7 +4088,7 @@
           "resolved": 11259180
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6798736,
@@ -4466,7 +4468,7 @@
           "resolved": 4294938802
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6799296,
@@ -4518,7 +4520,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6799616,
@@ -4626,7 +4628,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6799696,
@@ -4670,7 +4672,7 @@
           "resolved": 4293281431
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6800080,
@@ -4722,7 +4724,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6800144,
@@ -4774,7 +4776,7 @@
           "resolved": 4293281119
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6800240,
@@ -4801,7 +4803,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6800464,
@@ -4828,7 +4830,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6800576,
@@ -5136,7 +5138,7 @@
           "resolved": 11259268
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6800688,
@@ -5316,7 +5318,7 @@
           "resolved": 4293208129
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6801488,
@@ -5528,7 +5530,7 @@
           "resolved": 4293207824
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6801680,
@@ -6100,7 +6102,7 @@
           "resolved": 4293206936
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6802000,
@@ -6168,7 +6170,7 @@
           "resolved": 8623652
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6802896,
@@ -6228,7 +6230,7 @@
           "resolved": 11259236
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6803088,
@@ -6944,7 +6946,7 @@
           "resolved": 8624476
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6803328,
@@ -7460,7 +7462,7 @@
           "resolved": 11259268
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6804512,
@@ -7736,7 +7738,7 @@
           "resolved": 4293203921
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6805472,
@@ -8084,7 +8086,7 @@
           "resolved": 4293203297
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6805904,
@@ -8160,7 +8162,7 @@
           "resolved": 4293274941
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6806528,
@@ -8204,7 +8206,7 @@
           "resolved": 4294932091
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6806640,
@@ -8704,7 +8706,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6806672,
@@ -8740,11 +8742,666 @@
           "resolved": 8440
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6808000,
       "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 6808080,
+      "method": "0067e210",
+      "body_bytes": 1067,
+      "body_sha256": "f17cfc0e4a510c79ca8717061f3f8783989debb4087e248cd5ad264d1b5f6c2b",
+      "padding_bytes": 5,
+      "full_extent_bytes": 1072,
+      "full_extent_sha256": "6fffb946b1b37733ed17451a0fd9262180c698dad8c52ab0c7668bf2c405def4",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start call@006a0dac +1, end bound row)",
+      "padding_provenance": null,
+      "bound": "image-derived",
+      "symbol": "?Activate@SidebarClass@@UAE_NH@Z",
+      "symbol_prefix": "?Activate@SidebarClass@@UAE_NH@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 5,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 9064,
+          "resolved": 10745344
+        },
+        {
+          "offset": 22,
+          "kind": 6,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 0,
+          "resolved": 10736280
+        },
+        {
+          "offset": 103,
+          "kind": 20,
+          "symbol": "?Set_Buttons@RadarClass@@QAEX_N@Z",
+          "target": 6484688,
+          "addend": 0,
+          "resolved": 4294643797
+        },
+        {
+          "offset": 132,
+          "kind": 6,
+          "symbol": "?Repair@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11245240,
+          "addend": 0,
+          "resolved": 11245240
+        },
+        {
+          "offset": 144,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635404
+        },
+        {
+          "offset": 151,
+          "kind": 6,
+          "symbol": "?Repair@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11245240,
+          "addend": 0,
+          "resolved": 11245240
+        },
+        {
+          "offset": 161,
+          "kind": 6,
+          "symbol": "?Upgrade@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258968,
+          "addend": 0,
+          "resolved": 11258968
+        },
+        {
+          "offset": 166,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635382
+        },
+        {
+          "offset": 173,
+          "kind": 6,
+          "symbol": "?Upgrade@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258968,
+          "addend": 0,
+          "resolved": 11258968
+        },
+        {
+          "offset": 183,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 0,
+          "resolved": 11244808
+        },
+        {
+          "offset": 190,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635358
+        },
+        {
+          "offset": 211,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 384,
+          "resolved": 11245192
+        },
+        {
+          "offset": 218,
+          "kind": 6,
+          "symbol": "?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258856,
+          "addend": 0,
+          "resolved": 11258856
+        },
+        {
+          "offset": 223,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635325
+        },
+        {
+          "offset": 228,
+          "kind": 6,
+          "symbol": "?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258856,
+          "addend": 0,
+          "resolved": 11258856
+        },
+        {
+          "offset": 233,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 238,
+          "kind": 20,
+          "symbol": "?Add_A_Button@GScreenClass@@UAE_NAAVGadgetClass@@@Z",
+          "target": 5114560,
+          "addend": 0,
+          "resolved": 4293273534
+        },
+        {
+          "offset": 243,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 248,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635300
+        },
+        {
+          "offset": 253,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 258,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 263,
+          "kind": 20,
+          "symbol": "?Add_A_Button@GScreenClass@@UAE_NAAVGadgetClass@@@Z",
+          "target": 5114560,
+          "addend": 0,
+          "resolved": 4293273509
+        },
+        {
+          "offset": 268,
+          "kind": 6,
+          "symbol": "?Background@SidebarClass@@2VSBGadgetClass@1@A",
+          "target": 11245336,
+          "addend": 0,
+          "resolved": 11245336
+        },
+        {
+          "offset": 273,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635275
+        },
+        {
+          "offset": 280,
+          "kind": 6,
+          "symbol": "?Background@SidebarClass@@2VSBGadgetClass@1@A",
+          "target": 11245336,
+          "addend": 0,
+          "resolved": 11245336
+        },
+        {
+          "offset": 290,
+          "kind": 6,
+          "symbol": "?RadarButton@RadarClass@@1VRTacticalClass@1@A",
+          "target": 11232376,
+          "addend": 0,
+          "resolved": 11232376
+        },
+        {
+          "offset": 295,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635253
+        },
+        {
+          "offset": 302,
+          "kind": 6,
+          "symbol": "?RadarButton@RadarClass@@1VRTacticalClass@1@A",
+          "target": 11232376,
+          "addend": 0,
+          "resolved": 11232376
+        },
+        {
+          "offset": 312,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 0,
+          "resolved": 11244808
+        },
+        {
+          "offset": 336,
+          "kind": 20,
+          "symbol": "?Enable@GadgetClass@@UAEXXZ",
+          "target": 5042496,
+          "addend": 0,
+          "resolved": 4293201372
+        },
+        {
+          "offset": 351,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 384,
+          "resolved": 11245192
+        },
+        {
+          "offset": 371,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 0,
+          "resolved": 11244808
+        },
+        {
+          "offset": 376,
+          "kind": 20,
+          "symbol": "?Turn_On@ToggleClass@@QAEXXZ",
+          "target": 7254368,
+          "addend": 0,
+          "resolved": 445908
+        },
+        {
+          "offset": 415,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 421,
+          "kind": 6,
+          "symbol": "?SidebarRect@@3V?$TRect@H@@A",
+          "target": 8623648,
+          "addend": 12,
+          "resolved": 8623660
+        },
+        {
+          "offset": 427,
+          "kind": 6,
+          "symbol": "?StripTop@SidebarClass@@2HA",
+          "target": 11259236,
+          "addend": 0,
+          "resolved": 11259236
+        },
+        {
+          "offset": 456,
+          "kind": 6,
+          "symbol": "?SidebarRect@@3V?$TRect@H@@A",
+          "target": 8623648,
+          "addend": 4,
+          "resolved": 8623652
+        },
+        {
+          "offset": 509,
+          "kind": 6,
+          "symbol": "?SelectButton@StripClass@SidebarClass@@2PAVSelectClass@12@A",
+          "target": 11245376,
+          "addend": 0,
+          "resolved": 11245376
+        },
+        {
+          "offset": 514,
+          "kind": 20,
+          "symbol": "?Zap@LinkClass@@UAEXXZ",
+          "target": 5476336,
+          "addend": 0,
+          "resolved": 4293635034
+        },
+        {
+          "offset": 522,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 543,
+          "kind": 6,
+          "symbol": "?SelectButton@StripClass@SidebarClass@@2PAVSelectClass@12@A",
+          "target": 11245376,
+          "addend": 0,
+          "resolved": 11245376
+        },
+        {
+          "offset": 549,
+          "kind": 20,
+          "symbol": "?Add_A_Button@GScreenClass@@UAE_NAAVGadgetClass@@@Z",
+          "target": 5114560,
+          "addend": 0,
+          "resolved": 4293273223
+        },
+        {
+          "offset": 560,
+          "kind": 6,
+          "symbol": "?SidebarRect@@3V?$TRect@H@@A",
+          "target": 8623648,
+          "addend": 12,
+          "resolved": 8623660
+        },
+        {
+          "offset": 566,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 572,
+          "kind": 6,
+          "symbol": "?IsSidebarRedrawPending@SidebarClass@@2_NA",
+          "target": 8614851,
+          "addend": 0,
+          "resolved": 8614851
+        },
+        {
+          "offset": 585,
+          "kind": 6,
+          "symbol": "?StripTop@SidebarClass@@2HA",
+          "target": 11259236,
+          "addend": 0,
+          "resolved": 11259236
+        },
+        {
+          "offset": 604,
+          "kind": 6,
+          "symbol": "?SidebarRect@@3V?$TRect@H@@A",
+          "target": 8623648,
+          "addend": 4,
+          "resolved": 8623652
+        },
+        {
+          "offset": 661,
+          "kind": 6,
+          "symbol": "?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258856,
+          "addend": 0,
+          "resolved": 11258856
+        },
+        {
+          "offset": 670,
+          "kind": 20,
+          "symbol": "?Is_Enabled@GadgetClass@@QBE_NXZ",
+          "target": 5042528,
+          "addend": 0,
+          "resolved": 4293201070
+        },
+        {
+          "offset": 679,
+          "kind": 6,
+          "symbol": "?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258856,
+          "addend": 0,
+          "resolved": 11258856
+        },
+        {
+          "offset": 684,
+          "kind": 20,
+          "symbol": "?Enable@GadgetClass@@UAEXXZ",
+          "target": 5042496,
+          "addend": 0,
+          "resolved": 4293201024
+        },
+        {
+          "offset": 689,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 694,
+          "kind": 20,
+          "symbol": "?Is_Enabled@GadgetClass@@QBE_NXZ",
+          "target": 5042528,
+          "addend": 0,
+          "resolved": 4293201046
+        },
+        {
+          "offset": 707,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 712,
+          "kind": 20,
+          "symbol": "?Enable@GadgetClass@@UAEXXZ",
+          "target": 5042496,
+          "addend": 0,
+          "resolved": 4293200996
+        },
+        {
+          "offset": 737,
+          "kind": 20,
+          "symbol": "?Is_Enabled@GadgetClass@@QBE_NXZ",
+          "target": 5042528,
+          "addend": 0,
+          "resolved": 4293201003
+        },
+        {
+          "offset": 746,
+          "kind": 6,
+          "symbol": "?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258856,
+          "addend": 0,
+          "resolved": 11258856
+        },
+        {
+          "offset": 751,
+          "kind": 20,
+          "symbol": "?Disable@GadgetClass@@UAEXXZ",
+          "target": 5042512,
+          "addend": 0,
+          "resolved": 4293200973
+        },
+        {
+          "offset": 756,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 761,
+          "kind": 20,
+          "symbol": "?Is_Enabled@GadgetClass@@QBE_NXZ",
+          "target": 5042528,
+          "addend": 0,
+          "resolved": 4293200979
+        },
+        {
+          "offset": 774,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 779,
+          "kind": 20,
+          "symbol": "?Disable@GadgetClass@@UAEXXZ",
+          "target": 5042512,
+          "addend": 0,
+          "resolved": 4293200945
+        },
+        {
+          "offset": 804,
+          "kind": 20,
+          "symbol": "?Stop_Ingame_Movie@@YIXXZ",
+          "target": 5900768,
+          "addend": 0,
+          "resolved": 4294059176
+        },
+        {
+          "offset": 811,
+          "kind": 6,
+          "symbol": "?Repair@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11245240,
+          "addend": 0,
+          "resolved": 11245240
+        },
+        {
+          "offset": 823,
+          "kind": 6,
+          "symbol": "?Upgrade@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258968,
+          "addend": 0,
+          "resolved": 11258968
+        },
+        {
+          "offset": 835,
+          "kind": 6,
+          "symbol": "?Background@SidebarClass@@2VSBGadgetClass@1@A",
+          "target": 11245336,
+          "addend": 0,
+          "resolved": 11245336
+        },
+        {
+          "offset": 845,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 0,
+          "resolved": 11244808
+        },
+        {
+          "offset": 862,
+          "kind": 6,
+          "symbol": "?TabButton@SidebarClass@@2PAVShapeButtonClass@@A",
+          "target": 11244808,
+          "addend": 384,
+          "resolved": 11245192
+        },
+        {
+          "offset": 871,
+          "kind": 6,
+          "symbol": "?ScrollDownButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11258856,
+          "addend": 0,
+          "resolved": 11258856
+        },
+        {
+          "offset": 883,
+          "kind": 6,
+          "symbol": "?ScrollUpButton@SidebarClass@@2VShapeButtonClass@@A",
+          "target": 11259072,
+          "addend": 0,
+          "resolved": 11259072
+        },
+        {
+          "offset": 913,
+          "kind": 6,
+          "symbol": "?Scen@@3PAVScenarioClass@@A",
+          "target": 10736272,
+          "addend": 0,
+          "resolved": 10736272
+        },
+        {
+          "offset": 919,
+          "kind": 6,
+          "symbol": "?SidebarRect@@3V?$TRect@H@@A",
+          "target": 8623648,
+          "addend": 12,
+          "resolved": 8623660
+        },
+        {
+          "offset": 943,
+          "kind": 6,
+          "symbol": "?StripTop@SidebarClass@@2HA",
+          "target": 11259236,
+          "addend": 0,
+          "resolved": 11259236
+        },
+        {
+          "offset": 960,
+          "kind": 6,
+          "symbol": "?SidebarRect@@3V?$TRect@H@@A",
+          "target": 8623648,
+          "addend": 4,
+          "resolved": 8623652
+        },
+        {
+          "offset": 999,
+          "kind": 6,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 0,
+          "resolved": 8594656
+        },
+        {
+          "offset": 1020,
+          "kind": 6,
+          "symbol": "?SelectButton@StripClass@SidebarClass@@2PAVSelectClass@12@A",
+          "target": 11245376,
+          "addend": 0,
+          "resolved": 11245376
+        },
+        {
+          "offset": 1026,
+          "kind": 20,
+          "symbol": "?Remove_A_Button@GScreenClass@@UAE_NAAVGadgetClass@@@Z",
+          "target": 5114624,
+          "addend": 0,
+          "resolved": 4293272810
+        },
+        {
+          "offset": 1038,
+          "kind": 6,
+          "symbol": "?RadarButton@RadarClass@@1VRTacticalClass@1@A",
+          "target": 11232376,
+          "addend": 0,
+          "resolved": 11232376
+        }
+      ],
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
+      "source": "src/sidebar.cpp",
+      "population": "rebuild-sidebar",
+      "source_order": 6808080,
+      "source_quality_family": "rebuild",
+      "bound_population": "image-bounds"
     },
     {
       "entry": 6809152,
@@ -8776,7 +9433,7 @@
           "resolved": 11259240
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809152,
@@ -8812,7 +9469,7 @@
           "resolved": 11259244
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809168,
@@ -8888,7 +9545,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809184,
@@ -8940,7 +9597,7 @@
           "resolved": 11244672
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809376,
@@ -8984,7 +9641,7 @@
           "resolved": 10748732
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809408,
@@ -9020,7 +9677,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809456,
@@ -9120,7 +9777,7 @@
           "resolved": 8600128
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809568,
@@ -9228,7 +9885,7 @@
           "resolved": 8614851
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6809840,
@@ -9312,7 +9969,7 @@
           "resolved": 4293271786
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6810016,
@@ -9396,7 +10053,7 @@
           "resolved": 1067737
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6810144,
@@ -9448,7 +10105,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6810896,
@@ -9516,7 +10173,7 @@
           "resolved": 8614851
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6811120,
@@ -9576,7 +10233,7 @@
           "resolved": 8623652
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6811232,
@@ -9636,7 +10293,7 @@
           "resolved": 8623652
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6811376,
@@ -9696,7 +10353,7 @@
           "resolved": 8623652
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6811504,
@@ -9740,7 +10397,7 @@
           "resolved": 4293269856
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6811696,
@@ -10265,7 +10922,7 @@
           "resolved": 6812702
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6811728,
@@ -10445,7 +11102,7 @@
           "resolved": 11244676
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6813056,
@@ -10553,7 +11210,7 @@
           "resolved": 8614851
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6813312,
@@ -10637,7 +11294,7 @@
           "resolved": 4293268310
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6813488,
@@ -10673,7 +11330,7 @@
           "resolved": 4293107987
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6813632,
@@ -11518,7 +12175,7 @@
           "resolved": 6814550
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6813696,
@@ -12164,7 +12821,7 @@
           "resolved": 1053632
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6816464,
@@ -12209,7 +12866,7 @@
           "resolved": 8041340
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6818208,
@@ -12236,7 +12893,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6818256,
@@ -13792,7 +14449,7 @@
           "resolved": 4292878023
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6818288,
@@ -13884,7 +14541,7 @@
           "resolved": 11259268
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821376,
@@ -13960,7 +14617,7 @@
           "resolved": 11259268
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821456,
@@ -13996,7 +14653,7 @@
           "resolved": 10751300
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821520,
@@ -14040,7 +14697,7 @@
           "resolved": 4294040466
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821552,
@@ -14085,7 +14742,7 @@
           "resolved": 4293259902
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821584,
@@ -14112,7 +14769,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821680,
@@ -14156,7 +14813,7 @@
           "resolved": 6
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821696,
@@ -14248,7 +14905,7 @@
           "resolved": 8614851
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6821840,
@@ -14292,7 +14949,7 @@
           "resolved": 10751304
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6822064,
@@ -14329,7 +14986,7 @@
           "resolved": 4293303350
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6822096,
@@ -14356,7 +15013,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6822208,
@@ -14384,7 +15041,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6822272,
@@ -15508,7 +16165,7 @@
           "resolved": 432550
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6822304,
@@ -15792,7 +16449,7 @@
           "resolved": 4294956281
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6823632,
@@ -15852,7 +16509,7 @@
           "resolved": 8623652
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824096,
@@ -15912,7 +16569,7 @@
           "resolved": 8623652
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824176,
@@ -16084,7 +16741,7 @@
           "resolved": 4292543001
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824256,
@@ -16120,7 +16777,7 @@
           "resolved": 4294642006
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824592,
@@ -16157,7 +16814,7 @@
           "resolved": 4294642534
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824608,
@@ -16274,7 +16931,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824624,
@@ -16310,7 +16967,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6824960,
@@ -16354,7 +17011,7 @@
           "resolved": 1046758
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825024,
@@ -16398,7 +17055,7 @@
           "resolved": 1046726
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825056,
@@ -16434,7 +17091,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825088,
@@ -16494,7 +17151,7 @@
           "resolved": 1046623
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825120,
@@ -16538,7 +17195,7 @@
           "resolved": 7989532
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825200,
@@ -16575,7 +17232,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825248,
@@ -16622,7 +17279,7 @@
           "resolved": 1046473
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825280,
@@ -16675,7 +17332,7 @@
           "resolved": 8023976
         }
       ],
-      "source_sha256": "76ba784a058b2940667ddc5c1bc89dae7e7201dff39da74d04fb0af4f745843c",
+      "source_sha256": "a3c180e1f4a1e1e3db7887b089b9fe14cfbdc81c0b68ec6eaf9184a9dc62f1c7",
       "source": "src/sidebar.cpp",
       "population": "rebuild-sidebar",
       "source_order": 6825344,

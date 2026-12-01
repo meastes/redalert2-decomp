@@ -8967,3 +8967,34 @@ hv*.py the helper-text variants with their own rows checked, g*.py the draft-tex
 ## A sum's operands go later-defined first (lane O169, 2026-11-30)
 
 VC6 orders the two operands of a sum with the value defined later first; a loop induction variable that VC6 derives itself counts as the newest. So an operand order in the image is evidence about where each value was defined. Draw_Tile's builder: the run-length store `[ebx + edx]` comes from the run pointer recomputed per right-clip value, and the scan-pointer `lea [ecx + edi]` from cell_offset recomputed per row (both confirmed in a builder lab). Related: lane O168 found that a sum of two struct fields follows which field the source names first.
+
+## Draw_Ellipse exact: a local whose address reaches a call is exposed for the whole function, and that alone set loop 1's plot-4 load order; TibSun's extreme points through temporaries keep the arcs' offset point unexposed (found in the rebuild (lane O206, max))
+
+Found in the rebuild (lane O206, Opus max): xsurface XSurface::Draw_Ellipse 0x7746C0 (1,478 B + 10 pad) is exact. About 600 function
+compiles in the box (05:33 to 06:48Z). The scripts are in `private/dossiers/o206/tools` (O197's go.py and bt.py on the lane worktree;
+rn.py and rn2.py are the random drivers, ex1.py the exhaustive part-2 pass). Notes: `private/dossiers/o206/section.md`.
+
+- **The rule.** VC6 marks a local as address-exposed for the whole function once its address is passed to a call, and the point
+  in the flow where that happens does not matter. An exposed field's web is cut at every store through a pointer. Those cuts decide
+  which operand of a later two-address add is loaded first and which register takes the result. In Draw_Ellipse, the draft drew the
+  top and bottom points through the arcs' offset point `pt` (`Put_Pixel(pt, color)`). With pt exposed, loop 1's fourth plot loaded
+  point.Y first in every one of the more than 8,000 spellings earlier lanes measured. The probes:
+  - an offset point of its own, never passed (codex1's diagnostic) gives the image's order;
+  - the same point with its address stored into a volatile local gives the image's order;
+  - the same point passed to Put_Pixel loses it;
+  - pt passed to a call only after loop 1 still loses it.
+- **What carried it into real text.** The TibSun archive draws the top and bottom points through temporaries
+  (`Put_Pixel(Point2D(point.X, bottom), color)`). VC6 shares their slot with pt (frame 0x38, the image's slots), and pt is never
+  passed. Two things then follow:
+  - The dead field store in part 2 survives only as a whole-struct assignment (`pt = Point2D(radx, 0)`). Field stores of an
+    unexposed struct are deleted when nothing reads them, but the assignment from a temporary is kept. The constructor
+    `Point2D pt(0, rady)` drops its unread X store.
+  - The steep arc's register assignment changes with pt unexposed. It comes back with the plots written as `point + pt`,
+    `point - pt` and the two cross mirrors field-wise (random draws), plus part 2's order (an exhaustive pass: 2 of 40 orders exact).
+- **Goto-free loops still hoist.** TibSun's `while (true) { step; if (done) break; plots; }`, `for (;;)` and a do/while that repeats
+  its test all compile to one graph. In it, `2 * rady_squared` (the join's invariant) moves out of the loop: 1,103 B by position on
+  the draft, 1,321 on the exact text. Only a loop entered in the middle keeps it, either through goto or through a switch.
+- **Where else to look.** For a parked row whose one difference is an operand load order, check whether a local the order touches has
+  its address passed to a call somewhere in the function, often only to draw or test a point that the reference builds as a
+  temporary.
+- Calibration used: no.

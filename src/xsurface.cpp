@@ -952,27 +952,22 @@ bool XSurface::Fill_Rect_Trans(Rect const & rect, RGBClass const & color, unsign
 /// <param name="cliprect">The clipping rectangle to draw within.</param>
 /// <param name="color">The raw color value to draw the ellipse with.</param>
 /// <returns>bool; Was the ellipse drawn?</returns>
-#ifdef RA2_NON_MATCHING // not exact: 2 bytes differ by position, 2 instruction lines in 1 hunk (0 with stack offsets blind), ours 1,478 B of 1,478, the frame 0x38 as the image, 8 multiplies as the image, no unbound references (lane O170, 2026-11-30: every clip test reads the rect's top-left corner through TRect's TopLeft property (cliprect.TopLeft.X, cliprect.TopLeft.Y), so the source names cliprect.Height directly before it names cliprect.Y and VC6 orders every Y + Height sum as the image (a read through an inline accessor names no field; search, not evidence: no reference reads TopLeft at these sites); part 2 back in O166's d020 order (product, pt.Y, xterm, pt.X, yterm, steep_decision; the top-right pointer after the top-left), the order at the image's size under this naming; the one difference left is loop 1's plot-4 load order (the image loads pt.Y first and adds point.Y into it), which no spelling of loop 1, its tests, the step, the declarations or the other regions moved; notes O170); before: 304 bytes differ by position, 87 instruction lines in 25 hunks (stack offsets blind; 15 with registers blind), ours 1,478 B of 1,478, the frame 0x38 as the image, 8 multiplies as the image, no unbound references (lane O168, 2026-11-30: loop 1's plot 1 and plot 4 through Point2D's operator+ (point + Point2D(x, pt.Y), the idiom of this unit's Draw_Circle), under which loop 1's first row sum writes point.Y's register as the image (search, not evidence); VC6 orders a sum of two fields by which one the source names first and names call arguments right to left, so the image's clip sums need cliprect.Height named before cliprect.Y, which here only dead reads or a coined range helper do; these plots on O166's d020 text (part 2 in its order) with a dead read naming Height first are 2 bytes by position from exact, loop 1's plot-4 load order; notes O168); before: 310 bytes differ by position, 90 instruction lines in 27 hunks (stack offsets blind; 17 with registers blind), ours 1,478 B of 1,478, the frame 0x38 as the image, 8 multiplies as the image, no unbound references (lane O166, 2026-11-30: both arcs as loops entered in the middle, a goto past the plots to the step of a do/while, the form under which VC6 leaves each join block's invariants in the loop as the image (the row step reads pitch in loop 2, the square updates fold into lea); the plot coordinates through a Point2D pixel with every clip test written out, which gives loop 1's plots the image's cliprect.X register and the image's frame; loop 2 counts x down from radx with the TibSun join form (one-pixel steps in the decision arm, the row steps after the join); part 2's statement order (product, yterm, steep_decision, xterm, pt.X, pt.Y) found by a permutation search (search, not evidence); part 2's rady_squared recomputation dropped (it compiled to nothing); registers blind, the rest is part 2's setup order, the spill of plot 1's y, one copy in loop 1's last plot; notes O166); before: 978 bytes differ by position, 158 instruction lines in 62 hunks (stack offsets blind), ours 1,478 B of 1,478, the frame 0x38 as the image, 8 multiplies as the image, no unbound references (lane O163, 2026-11-30: lane O158's text with loop 1's one-pixel steps as bottom-right, bottom-left, top-right, top-left, part 2's offsets each set just ahead of its first pointer, and the steep decision arm as xterm, top-right, xright, bottom-left, xleft, bottom-right, the decision update, top-left (these three orders found by permutation and random searches: search, not evidence); part 2 no longer repeats radx_squared = radx * radx, which compiled to nothing; VC6 makes a join block's invariants loop candidates only when the join dominates every exit of its loop, and the image's two joins read as if they did not (one probe exit ahead of either join gives that loop's image join block), so the image's join-form steep loop stays out of reach while that exit is unknown; notes O163); before: 970 bytes differ by position, 171 instruction lines in 63 hunks (lane O158, 2026-11-30: TibSun's renderer text with the four extreme pixels through pt (the image's shared slot for the top and bottom ones), every clip test through Is_Point_Within, loop 1 counting x, the draft's two part-2 products, the steep arcs starting from the side pixels' xleft and xright and stepping diagonally in the decision arm (pitch - 1, pitch + 1) and straight in an else arm, which VC6 does not hoist; the decision arm's statement order, the counters in its middle and the top-right pointer set ahead of the top-left were found by random draws (search, not evidence); it gives the image's entry block (cliprect.X in ebp) and sar ebp, 2 for decision; the image's own steep loop has one-pixel steps in the arm and the row step after the join, which VC6 hoists in every text so far: that text, kept in notes O158, is 293 lines at this size; notes O158); before: 1014 bytes differ by position, 235 lines (lane O158, the arm's pointers ahead of its counters); before: 1002 bytes differ by position, 278 lines (lane O158, xleft and xright repeated, the counters first in the arm); before: 1049 bytes differ by position, 293 instruction lines in 43 hunks (lane O158, the join form); before: 1254 bytes differ by position, 396 instruction lines in 70 hunks (stack offsets blind), ours 1,478 B of 1,478, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 1254 bytes differ by position against the image-derived bound 007746c0 (1478 body bytes, 10 padding; ours 1,478 B, the frame 0x38 as the image, 7 of 7 calls, 406 instruction lines with the slots in view) (lane F96, 2026-11-27, text unchanged: the image has two Point2D slots, the upper one (0x40) holds the right and left end pixels and, in the flat loop, the first clip test's row (stored and read back twice), the lower one (0x38) holds the top and bottom end pixels and afterwards y and the never-read radx; the end pixels' x are stored to their slots 0x24 and 0x20 ahead of the clip tests and the steep arcs start from those slots with no recomputation; one allocation fact carries the rest: cliprect.X sits in ebp from the entry through both end tests, so top stays in memory and decision takes ebp before Lock, where this text gives ebp to top. About 490 measured variants, none with either register: 384 over eight axes (the end pixels through pt, temporaries or a second named point, counters x or xleft and xright, recomputed or carried ends and squares, one or two decision variables, the first row through the second point, clip tests written out), 56 loop and update spellings (all the same bytes), goto and middle-entry loops, the step ahead of a while loop (no merge, 1,584 B); notes F96) (lane F87, 2026-11-26, structure over position as the owner ruled for walk: ra2-decomp's bank for the identical Yuri's Revenge twin 0x7BB350 taken whole (branch banked-forms 41d009df, banks/0x007BB350.cpp; flag reference-borne if it lands): four pixel pointers walked around the ellipse, the steep arcs on a decision variable of their own. It replaces the TibSun renderer text, which was 1,229 by position at 1,456 B with the frame 0x44 and 601 lines (kept in private/dossiers/fable/f87_tools/xsurface_draw_ellipse_tibsun_draft.cpp). The bank records the twin at 39.6% with eight loop-head decision probes as its gauge; was 1229; the TibSun ellipse renderer, with all seven virtual calls in retail order
+// RA2: the top and bottom points go through temporaries, as in the TibSun archive's renderer.
 bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
 {
 	int pitch = Stride() >> 1;
-	Point2D pt;
 
 	/*
 	 * Plot the bottom and top points of the ellipse if they are visible.
 	 */
 	int bottom = point.Y + rady;
-	if (point.X >= cliprect.TopLeft.X && point.X < cliprect.TopLeft.X + cliprect.Width && bottom >= cliprect.TopLeft.Y && bottom < cliprect.TopLeft.Y + cliprect.Height) {
-		pt.X = point.X;
-		pt.Y = bottom;
-		Put_Pixel(pt, color);
+	if (cliprect.Is_Point_Within(Point2D(point.X, bottom))) {
+		Put_Pixel(Point2D(point.X, bottom), color);
 	}
 
 	int top = point.Y - rady;
-	if (point.X >= cliprect.TopLeft.X && point.X < cliprect.TopLeft.X + cliprect.Width && top >= cliprect.TopLeft.Y && top < cliprect.TopLeft.Y + cliprect.Height) {
-		pt.X = point.X;
-		pt.Y = top;
-		Put_Pixel(pt, color);
+	if (cliprect.Is_Point_Within(Point2D(point.X, top))) {
+		Put_Pixel(Point2D(point.X, top), color);
 	}
 
 	/*
@@ -982,42 +977,34 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	int radx_squared = radx * radx;
 	int rady_squared = rady * rady;
 	int product = rady * radx_squared;
-	pt.Y = rady;
+	Point2D pt(0, rady);
 	int xterm = 0;
 	int yterm = 2 * product;
 	int decision = radx_squared / 4 - product;
 
 	short * buffer = (short *)Lock();
 
-	int x = 0;
-	short * bottom_right = &buffer[pitch * bottom + point.X + x];
-	short * top_left = &buffer[pitch * top - x + point.X];
-	short * top_right = &buffer[pitch * top + point.X + x];
-	short * bottom_left = &buffer[pitch * bottom - x + point.X];
+	short * bottom_right = &buffer[pitch * bottom + point.X + pt.X];
+	short * top_left = &buffer[pitch * top + point.X - pt.X];
+	short * top_right = &buffer[pitch * top + point.X + pt.X];
+	short * bottom_left = &buffer[pitch * bottom + point.X - pt.X];
 
 	/*
 	 * Step to the next point before plotting it: the extreme points are
 	 * already drawn, so the loop is entered at the step.
 	 */
-	Point2D pixel;
 	goto flat_step;
 	do {
-		pixel = point + Point2D(x, pt.Y);
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
 		}
-		pixel.X = point.X - x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point - pt)) {
 			*top_left = color;
 		}
-		pixel.X = point.X + x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X + pt.X, point.Y - pt.Y))) {
 			*top_right = color;
 		}
-		pixel = point + Point2D(-x, pt.Y);
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X - pt.X, point.Y + pt.Y))) {
 			*bottom_left = color;
 		}
 	flat_step:
@@ -1034,7 +1021,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		}
 		xterm += 2 * rady_squared;
 
-		x++;
+		pt.X++;
 
 		bottom_right++;
 		top_left--;
@@ -1046,12 +1033,12 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * Plot the right and left points of the ellipse if they are visible.
 	 */
 	int xright = point.X + radx;
-	if (xright >= cliprect.TopLeft.X && xright < cliprect.TopLeft.X + cliprect.Width && point.Y >= cliprect.TopLeft.Y && point.Y < cliprect.TopLeft.Y + cliprect.Height) {
+	if (cliprect.Is_Point_Within(Point2D(xright, point.Y))) {
 		Put_Pixel(Point2D(xright, point.Y), color);
 	}
 
 	int xleft = point.X - radx;
-	if (xleft >= cliprect.TopLeft.X && xleft < cliprect.TopLeft.X + cliprect.Width && point.Y >= cliprect.TopLeft.Y && point.Y < cliprect.TopLeft.Y + cliprect.Height) {
+	if (cliprect.Is_Point_Within(Point2D(xleft, point.Y))) {
 		Put_Pixel(Point2D(xleft, point.Y), color);
 	}
 
@@ -1060,49 +1047,39 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 * ellipse that extend away from the horizontal extreme points.
 	 */
 	product = radx * rady_squared;
-	pt.Y = 0;
+	pt = Point2D(radx, 0);
 	xterm = 2 * product;
-	pt.X = radx;
 	yterm = 0;
-	int steep_decision = rady_squared / 4 - product;
+	decision = rady_squared / 4 - product;
 
 	int bottom_offset = pitch * (point.Y + pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
 	int top_offset = pitch * (point.Y - pt.Y);
-	top_left = &buffer[top_offset - pt.X + point.X];
+	top_left = &buffer[top_offset + point.X - pt.X];
 	top_right = &buffer[top_offset + point.X + pt.X];
-	bottom_left = &buffer[bottom_offset - pt.X + point.X];
+	bottom_left = &buffer[bottom_offset + point.X - pt.X];
 
-	x = radx;
 	goto steep_step;
 	do {
-		pixel.X = point.X + x;
-		pixel.Y = pt.Y + point.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
 		}
-		pixel.X = point.X - x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(point - pt)) {
 			*top_left = color;
 		}
-		pixel.X = point.X + x;
-		pixel.Y = point.Y - pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X + pt.X, point.Y - pt.Y))) {
 			*top_right = color;
 		}
-		pixel.X = point.X - x;
-		pixel.Y = point.Y + pt.Y;
-		if (pixel.X >= cliprect.TopLeft.X && pixel.X < cliprect.TopLeft.X + cliprect.Width && pixel.Y >= cliprect.TopLeft.Y && pixel.Y < cliprect.TopLeft.Y + cliprect.Height) {
+		if (cliprect.Is_Point_Within(Point2D(point.X - pt.X, point.Y + pt.Y))) {
 			*bottom_left = color;
 		}
 	steep_step:
-		steep_decision += radx_squared + yterm;
-		if (steep_decision >= 0) {
+		decision += radx_squared + yterm;
+		if (decision >= 0) {
 			xterm -= 2 * rady_squared;
-			steep_decision -= xterm;
+			decision -= xterm;
 			bottom_right--;
-			x--;
+			pt.X--;
 			top_left++;
 			top_right--;
 			bottom_left++;
@@ -1118,7 +1095,6 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	return(Unlock());
 }
-#endif
 
 
 
