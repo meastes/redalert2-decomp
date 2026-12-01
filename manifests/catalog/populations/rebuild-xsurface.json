@@ -46,6 +46,7 @@
     "?Put_Pixel_Clip@XSurface@@UAE_NABVPoint2D@@HABV?$TRect@H@@@Z": 7815936,
     "?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z": 7816080,
     "?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z": 7816880,
+    "?Draw_Ellipse@XSurface@@UAE_NVPoint2D@@HHV?$TRect@H@@H@Z": 7816896,
     "?Draw_Circle@XSurface@@QAEXVPoint2D@@HV?$TRect@H@@H@Z": 7818384,
     "?Fill@XSurface@@UAE_NH@Z": 7818784,
     "?Blit_From@XSurface@@UAE_NABVSurface@@_N1@Z": 7818848,
@@ -127,7 +128,7 @@
           "resolved": 11710332
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7813424,
@@ -163,7 +164,7 @@
           "resolved": 7
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7813456,
@@ -207,7 +208,7 @@
           "resolved": 7202
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7813504,
@@ -234,7 +235,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814192,
@@ -261,7 +262,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814816,
@@ -288,7 +289,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814832,
@@ -315,7 +316,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814848,
@@ -342,7 +343,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814864,
@@ -369,7 +370,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814880,
@@ -396,7 +397,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814896,
@@ -442,7 +443,7 @@
           "resolved": 5797
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7814912,
@@ -479,7 +480,7 @@
           "resolved": 12
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7815424,
@@ -506,7 +507,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7815472,
@@ -533,7 +534,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7815632,
@@ -560,7 +561,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7815712,
@@ -587,7 +588,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7815808,
@@ -614,7 +615,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7815936,
@@ -650,7 +651,7 @@
           "resolved": 14
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7816080,
@@ -718,7 +719,7 @@
           "resolved": 4291563698
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7816128,
@@ -745,11 +746,41 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7816880,
       "source_quality_family": "rebuild"
+    },
+    {
+      "entry": 7816896,
+      "method": "007746c0",
+      "body_bytes": 1478,
+      "body_sha256": "4292fcb941b8d378f7060ad1e0cc7162a5e020b9dd6b39dff9911c0931269141",
+      "padding_bytes": 10,
+      "full_extent_bytes": 1488,
+      "full_extent_sha256": "e9395aa3748cd3e912c6d1040aa40d71260e10ca2d61a614c32eacfb5fe28ad6",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start dataslot@0079af18 +2, end bound row)",
+      "padding_provenance": null,
+      "bound": "image-derived",
+      "symbol": "?Draw_Ellipse@XSurface@@UAE_NVPoint2D@@HHV?$TRect@H@@H@Z",
+      "symbol_prefix": "?Draw_Ellipse@XSurface@@UAE_NVPoint2D@@HHV?$TRect@H@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [],
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
+      "source": "src/xsurface.cpp",
+      "population": "rebuild-xsurface",
+      "source_order": 7816896,
+      "source_quality_family": "rebuild",
+      "bound_population": "image-bounds"
     },
     {
       "entry": 7818384,
@@ -772,7 +803,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7818384,
@@ -799,7 +830,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7818784,
@@ -826,7 +857,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7818848,
@@ -918,7 +949,7 @@
           "resolved": 4291558049
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7819008,
@@ -1002,7 +1033,7 @@
           "resolved": 4291557738
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7819360,
@@ -1046,7 +1077,7 @@
           "resolved": 4291472094
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7819664,
@@ -1082,7 +1113,7 @@
           "resolved": 10
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7820128,
@@ -1166,7 +1197,7 @@
           "resolved": 4291559465
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7820208,
@@ -1218,7 +1249,7 @@
           "resolved": 4291556651
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7820640,
@@ -1270,7 +1301,7 @@
           "resolved": 4291556555
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7820736,
@@ -1330,7 +1361,7 @@
           "resolved": 38978
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7820832,
@@ -1357,7 +1388,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821552,
@@ -1384,7 +1415,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821696,
@@ -1433,7 +1464,7 @@
           "resolved": 50036
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821744,
@@ -1477,7 +1508,7 @@
           "resolved": 50004
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821776,
@@ -1521,7 +1552,7 @@
           "resolved": 49972
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821808,
@@ -1565,7 +1596,7 @@
           "resolved": 49940
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821840,
@@ -1592,7 +1623,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821872,
@@ -1619,7 +1650,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821920,
@@ -1655,7 +1686,7 @@
           "resolved": 55276
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7821968,
@@ -1682,7 +1713,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7822000,
@@ -1718,7 +1749,7 @@
           "resolved": 55193
         }
       ],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7822048,
@@ -1745,7 +1776,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7822080,
@@ -1772,7 +1803,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "518a127c54ecf8091b4d3b18d6fbde64a44c3b840a4219924bb06620612c0757",
+      "source_sha256": "789d40bf2578708f59e5935c350dca3ed629e0090e2a62a4beed3695228881f8",
       "source": "src/xsurface.cpp",
       "population": "rebuild-xsurface",
       "source_order": 7822128,
