@@ -450,11 +450,11 @@ void LoadProgressManager::Draw(void)
 		}
 		if (LoadBriefing != NULL) {
 			if (low_res) {
-				pt.X = Scen->LS640BriefLocX + PictureRect.X;
-				pt.Y = Scen->LS640BriefLocY + PictureRect.Y;
+				pt.X = Scen->LS640BriefLoc.X + PictureRect.X;
+				pt.Y = Scen->LS640BriefLoc.Y + PictureRect.Y;
 			} else {
-				pt.X = Scen->LS800BriefLocX + PictureRect.X;
-				pt.Y = Scen->LS800BriefLocY + PictureRect.Y;
+				pt.X = Scen->LS800BriefLoc.X + PictureRect.X;
+				pt.Y = Scen->LS800BriefLoc.Y + PictureRect.Y;
 			}
 			wchar_t buffer[2048];
 			wcscpy(buffer, LoadBriefing);

@@ -116,7 +116,6 @@ static inline bool Is_Occupy_Offset(Point2D const & offset) // RA2: an offset is
 {
 	return(offset.X != 0xFFFF || offset.Y != 0xFFFF);
 }
-bool __fastcall Is_Bridge_Span_End(int tile, int kind, CellClass const * cell); // RA2: 0x556B30, defined after its first caller
 
 Cell const MapClass::RadiusOffset[] = {
 	/* 0  */	Cell(0,0),
@@ -315,21 +314,24 @@ double Random_Fraction(void);
 
 
 
+
+
+
+
+
+
+
+
 /// <summary>
 /// RA2
 /// </summary>
-static inline void Destroy_Bridge_At(Cell const & cell)
+static inline void Update_Bridge_Zones(MapClass & map, Cell const & cell)
 {
-	Map[cell].Destroy_Bridge();
+	if (!map.Unregister_Subzone_Connections(cell)) {
+		return;
+	}
+	map.Zone_Reset();
 }
-
-
-
-
-
-
-
-
 
 
 /*
@@ -4616,6 +4618,14 @@ void MapClass::Internal_Damage_Train_Bridge_NS_TopRight(Cell const & cell, Facin
 
 
 /// <summary>
+/// RA2
+/// </summary>
+static inline void Destroy_Bridge_At(Cell const & cell)
+{
+	Map[cell].Destroy_Bridge();
+}
+
+/// <summary>
 /// Destroys the bottom-left half of a north-south train bridge.
 /// This routine takes over once a span has been damaged past saving. It works its way
 /// along the deck dropping each piece in turn, and lets the bridge cells back down onto
@@ -6056,6 +6066,8 @@ void MapClass::Repair_Bridge(Cell const & cell)
 }
 
 
+bool __fastcall Is_Bridge_Span_End(int tile, int kind, CellClass const * cell); // RA2: 0x556B30, defined after its first caller
+
 void MapClass::Destroy_Bridge2_Near(Cell const & cell)
 {
 	for (int x = -2; x < 3; ++x) {
@@ -6958,17 +6970,6 @@ void MapClass::Destroy_High_Bridge_Connections(Cell const & cell)
 	}
 }
 
-
-/// <summary>
-/// RA2
-/// </summary>
-static inline void Update_Bridge_Zones(MapClass & map, Cell const & cell)
-{
-	if (!map.Unregister_Subzone_Connections(cell)) {
-		return;
-	}
-	map.Zone_Reset();
-}
 
 /// <summary>
 /// Damages the high bridge at a cell.

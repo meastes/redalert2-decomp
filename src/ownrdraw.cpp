@@ -71,6 +71,7 @@
 #include "winstub.h"
 
 // RA2: the dialog code files its windows in the audio file window list (0x00A522B4), not in msgloop's modeless list
+void __fastcall Add_Audio_File_Window(HWND window); // RA2: 0x522B20
 void __fastcall Remove_Audio_File_Window(HWND window); // RA2: 0x522B80
 
 namespace OwnerDraw { class WindowList; }
@@ -359,7 +360,6 @@ inline int __cdecl Sidebar_Margin(HWND window, int width)
 }
 void __fastcall Show_Dialog_With_Flag(HWND dialog); // RA2: 0x5115F0
 namespace OwnerDraw { LRESULT __stdcall New_Edit_Window_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); } // RA2: 0x5EAD00
-void IME_Update_Composition(void); // RA2: 0x737E30
 
 namespace OwnerDraw { void Shutdown(void); } // RA2: 0x5EAC20
 
@@ -5280,8 +5280,6 @@ BOOL __stdcall Set_Paint_Disabled(HWND window, LPARAM lparam)
 }
 
 
-void __fastcall Add_Audio_File_Window(HWND window); // RA2: 0x522B20
-
 namespace OwnerDraw {
 
 LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
@@ -10128,6 +10126,8 @@ int __fastcall Clear_ComboBox(HWND combo)
 	return 0;
 }
 
+
+void IME_Update_Composition(void); // RA2: 0x737E30
 
 namespace OwnerDraw {
 

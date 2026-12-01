@@ -363,7 +363,6 @@ static int Connection_Index(int player);
 static inline Vector3 Normalized(Vector3 const & v);
 void __fastcall Calc_Frames_Behind(FrameSyncStruct *their, int index); // RA2: 0x0062E5C0, a player's latency in frames
 void Draw_Sync_Bars(HWND window); // RA2: 0x00626CB0, paints the reconnect dialog's response bars
-void Queue_Ipx_Set(void); // RA2: 0x00623260, switches the global channel to routed sending in an internet game
 void Queue_Ipx_Clear(void); // RA2: 0x00623280, switches it back
 void Reset_Reconnect_Pings(void); // RA2: 0x00627330, clears the reconnect dialog's ping counters
 void __fastcall Send_Port_Unreachable(void); // RA2: 0x0062E840, tells the router connections this port is unreachable
@@ -5071,6 +5070,8 @@ void __fastcall Enqueue_Event(EventClass * event) // RA2: 0x0062E6E0
 	}
 }
 
+
+void Queue_Ipx_Set(void); // RA2: 0x00623260, switches the global channel to routed sending in an internet game
 
 /// <summary>
 /// Tells the other players of an internet game that this port cannot be reached.

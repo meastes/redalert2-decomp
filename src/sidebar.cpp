@@ -168,7 +168,6 @@ int SidebarClass::SidebarEdgeWidth; // RA2: 0xABCD7C
 int SidebarClass::SidebarEdgeStep; // RA2: 0xABCD80
 bool IsCameoTextShown; // RA2: 0x8373C0; set, the cameos carry their names and the help text shows the cost only
 bool SidebarClass::IsSidebarRedrawPending; // RA2: 0x8373C3
-wchar_t ButtonHelpBuffer[256]; // RA2: 0xAB9274; the help text of a scroll or tab button marked as disabled
 wchar_t CameoHelpBuffer[66]; // RA2: 0xAB9484; the help text of a cameo
 
 /***************************************************************************
@@ -3336,6 +3335,8 @@ void SidebarClass::Reposition_Sidebar()
 	}
 }
 
+
+wchar_t ButtonHelpBuffer[256]; // RA2: 0xAB9274; the help text of a scroll or tab button marked as disabled
 
 /// <summary>
 /// Fetches the tooltip text for a sidebar gadget.
