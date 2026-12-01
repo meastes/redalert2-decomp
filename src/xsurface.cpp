@@ -977,19 +977,17 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	int radx_squared = radx * radx;
 	int rady_squared = rady * rady;
 	int product = rady * radx_squared;
-	Point2D pt;
-	pt.Y = rady;
+	Point2D pt(0, rady);
 	int xterm = 0;
 	int yterm = 2 * product;
 	int decision = radx_squared / 4 - product;
 
 	short * buffer = (short *)Lock();
 
-	int x = 0;
-	short * bottom_right = &buffer[pitch * bottom + point.X + x];
-	short * top_left = &buffer[pitch * top - x + point.X];
-	short * top_right = &buffer[pitch * top + point.X + x];
-	short * bottom_left = &buffer[pitch * bottom - x + point.X];
+	short * bottom_right = &buffer[pitch * bottom + point.X + pt.X];
+	short * top_left = &buffer[pitch * top - pt.X + point.X];
+	short * top_right = &buffer[pitch * top + point.X + pt.X];
+	short * bottom_left = &buffer[pitch * bottom - pt.X + point.X];
 
 	/*
 	 * Step to the next point before plotting it: the extreme points are
@@ -997,16 +995,16 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	 */
 	goto flat_step;
 	do {
-		if (cliprect.Is_Point_Within(point + Point2D(x, pt.Y))) {
+		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
 		}
-		if (cliprect.Is_Point_Within(point - Point2D(x, pt.Y))) {
+		if (cliprect.Is_Point_Within(point - pt)) {
 			*top_left = color;
 		}
-		if (cliprect.Is_Point_Within(Point2D(point.X + x, point.Y - pt.Y))) {
+		if (cliprect.Is_Point_Within(Point2D(point.X + pt.X, point.Y - pt.Y))) {
 			*top_right = color;
 		}
-		if (cliprect.Is_Point_Within(Point2D(-x, pt.Y) + point)) {
+		if (cliprect.Is_Point_Within(Point2D(point.X - pt.X, point.Y + pt.Y))) {
 			*bottom_left = color;
 		}
 	flat_step:
@@ -1023,7 +1021,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 		}
 		xterm += 2 * rady_squared;
 
-		x++;
+		pt.X++;
 
 		bottom_right++;
 		top_left--;
@@ -1061,19 +1059,18 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	top_right = &buffer[top_offset + point.X + pt.X];
 	bottom_left = &buffer[bottom_offset - pt.X + point.X];
 
-	x = radx;
 	goto steep_step;
 	do {
-		if (cliprect.Is_Point_Within(point + Point2D(x, pt.Y))) {
+		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
 		}
-		if (cliprect.Is_Point_Within(point - Point2D(x, pt.Y))) {
+		if (cliprect.Is_Point_Within(point - pt)) {
 			*top_left = color;
 		}
-		if (cliprect.Is_Point_Within(Point2D(point.X + x, point.Y - pt.Y))) {
+		if (cliprect.Is_Point_Within(Point2D(point.X + pt.X, point.Y - pt.Y))) {
 			*top_right = color;
 		}
-		if (cliprect.Is_Point_Within(Point2D(-x, pt.Y) + point)) {
+		if (cliprect.Is_Point_Within(Point2D(point.X - pt.X, point.Y + pt.Y))) {
 			*bottom_left = color;
 		}
 	steep_step:
@@ -1082,7 +1079,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 			xterm -= 2 * rady_squared;
 			steep_decision -= xterm;
 			bottom_right--;
-			x--;
+			pt.X--;
 			top_left++;
 			top_right--;
 			bottom_left++;
@@ -1098,7 +1095,6 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	return(Unlock());
 }
-
 
 
 
