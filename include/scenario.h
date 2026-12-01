@@ -584,10 +584,8 @@ class ScenarioClass {
 		char OverParMessage[31];
 		char LSLoadMessage[31];
 		char LSBrief[31];
-		int LS640BriefLocX;
-		int LS640BriefLocY;
-		int LS800BriefLocX;
-		int LS800BriefLocY;
+		Point2D LS640BriefLoc;
+		Point2D LS800BriefLoc;
 		char LS640BkgdName[64];
 		char LS800BkgdName[64]; // RA2: the class ends here (0x2460); no LS800BkgdPal
 };
@@ -600,8 +598,10 @@ int Scan_Place_Object(ObjectClass * obj, Cell const & cell, int start); // RA2: 
 void Assign_Houses(void);
 
 void Post_Load_Game(void);
+bool End_Game(void);
 bool Read_Scenario(char const * root);
 bool Start_Scenario(char const * name, bool briefing, CampaignType campaign);
+HousesType Select_House(void);
 void Clear_Scenario(void);
 void Do_Lose(void);
 void Do_Win(void);

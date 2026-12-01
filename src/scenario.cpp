@@ -269,7 +269,6 @@ ScenarioClass::ScenarioClass(void)
 /// This constructor is used by the load process, which is about to overwrite the object
 /// with the data it reads from the save game stream.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: 12 bytes longer (103 by position); the text is ra2-decomp's twin (Yuri's Revenge 0x00683560). One inline budget decision differs: the executable calls the DynamicVectorClass<int> constructor for AllowableUnitMaximums where ours expands it (both call it for AllowableUnitCounts). Scratch: one more inline call site, or one charged spend, in the body gives the executable's calls; five spellings of the label test and the conversion do not. Lane F103: a member with an empty inline constructor after the type lists is that site: with the briefing positions declared as Point2D (either pair, or both) this text is exact; both pairs turn three count rows (SelectClass::Action, WinMain, wonline 0x744090), one pair turns none; no reference declares them so, held (variation_candidates.csv; private/dossiers/fable/patches/f103_scenario_noinit_point2d_*.patch)
 ScenarioClass::ScenarioClass(NoInitClass const & x) :
 	ElapsedTimer(x), // RA2: the elapsed timer is left alone (no system timer read for it)
 	MissionTimer(x),
@@ -287,7 +286,6 @@ ScenarioClass::ScenarioClass(NoInitClass const & x) :
 		MissionTimerTextCSF = L"";
 	}
 }
-#endif
 
 
 /// <summary>
@@ -386,10 +384,10 @@ void ScenarioClass::Reset(void)
 	OverParMessage[0] = '\0';
 	LSLoadMessage[0] = '\0';
 	LSBrief[0] = '\0';
-	LS640BriefLocX = 0;
-	LS640BriefLocY = 0;
-	LS800BriefLocX = 0;
-	LS800BriefLocY = 0;
+	LS640BriefLoc.X = 0;
+	LS640BriefLoc.Y = 0;
+	LS800BriefLoc.X = 0;
+	LS800BriefLoc.Y = 0;
 	LS640BkgdName[0] = '\0';
 	LS800BkgdName[0] = '\0';
 
@@ -2127,16 +2125,16 @@ bool Read_Scenario_INI(CCINIClass const & ini, bool is_mapgen)
 			}
 
 			if (mini.Is_Present(Scen->ScenarioName, "LS640BriefLocX")) {
-				Scen->LS640BriefLocX = mini.Get_Int(Scen->ScenarioName, "LS640BriefLocX", Scen->LS640BriefLocX);
+				Scen->LS640BriefLoc.X = mini.Get_Int(Scen->ScenarioName, "LS640BriefLocX", Scen->LS640BriefLoc.X);
 			}
 			if (mini.Is_Present(Scen->ScenarioName, "LS640BriefLocY")) {
-				Scen->LS640BriefLocY = mini.Get_Int(Scen->ScenarioName, "LS640BriefLocY", Scen->LS640BriefLocY);
+				Scen->LS640BriefLoc.Y = mini.Get_Int(Scen->ScenarioName, "LS640BriefLocY", Scen->LS640BriefLoc.Y);
 			}
 			if (mini.Is_Present(Scen->ScenarioName, "LS800BriefLocX")) {
-				Scen->LS800BriefLocX = mini.Get_Int(Scen->ScenarioName, "LS800BriefLocX", Scen->LS800BriefLocX);
+				Scen->LS800BriefLoc.X = mini.Get_Int(Scen->ScenarioName, "LS800BriefLocX", Scen->LS800BriefLoc.X);
 			}
 			if (mini.Is_Present(Scen->ScenarioName, "LS800BriefLocY")) {
-				Scen->LS800BriefLocY = mini.Get_Int(Scen->ScenarioName, "LS800BriefLocY", Scen->LS800BriefLocY);
+				Scen->LS800BriefLoc.Y = mini.Get_Int(Scen->ScenarioName, "LS800BriefLocY", Scen->LS800BriefLoc.Y);
 			}
 
 			Scen->LS640BkgdName[0] = '\0';

@@ -133,12 +133,10 @@ int g_ServerType = -1;
 HRESULT g_OnConnectionResult;
 HRESULT g_LastIgnoredStatus; // RA2: 0x00B2AC00, TibSun's name: the chat's last net status while g_IgnoreNetStatus is set
 bool g_RememberLogin;
-int g_LobbyNumber;
 bool g_HasJoinedLobby = true;
 bool g_WDTSoundsInitialized;
 int g_NewNickResult;
 int g_AgeCheckResult;
-int g_BirthdateMonth;
 int g_BirthdateDay;
 int g_BirthdateYear;
 int g_BirthdateNewsletter;
@@ -290,6 +288,7 @@ Wstring Wstring_Narrow(WideWstring const & text);
 void Draw_Player_List(int keep_selection, bool force);
 void __fastcall Update_Buddy_Profile(HWND dialog);
 void Request_Buddy_Ladders(void);
+int Save_Nickname(char const * name, char const * password, bool mangle, int locale);
 void __fastcall Service_Pending_Player_Pings(void);
 void __fastcall Send_Pending_Ping_Report(void);
 BOOL CALLBACK WOL_Download_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
@@ -2118,6 +2117,8 @@ static inline void Show_Name(HWND window, Wstring const & name) // ra2-decomp's 
 	HWND label = GetDlgItem(window, 0x718);
 	SendMessageA(label, 0x4B4, 0, (LPARAM)name.text());
 }
+
+int g_LobbyNumber;
 
 class CChatEventSink : public CComObjectRoot, public IChatEvent
 {
@@ -4296,8 +4297,6 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 		STDMETHOD(OnSetLocalIP)(HRESULT, LPCSTR) { return(S_OK); }
 };
 
-int Save_Nickname(char const * name, char const * password, bool mangle, int locale);
-
 class CNetUtilEventSink : public CComObjectRoot, public INetUtilEvent
 {
 	public:
@@ -5865,6 +5864,8 @@ namespace OwnerDraw { void __fastcall Slide_Dialog(HWND dialog, bool reverse); }
 LRESULT CALLBACK Birthdate_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x007494D0, the dialog proc of the birthdate dialog (0xE7)
 LRESULT CALLBACK Account_Details_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x007498E0, the dialog proc of the account dialogs (0xE6, 0xF3, 0xF4)
 void __fastcall Show_Dialog(HWND dialog, int id); // RA2: 0x005FF7E0, defined in ownrdraw.cpp
+
+int g_BirthdateMonth;
 
 void __fastcall Create_Wonline_Account(HWND parent) // RA2: 0x00744A00, not in TibSun: asks the birthdate, checks the age with the server, asks the nickname, password and emails and requests the new nickname
 {
