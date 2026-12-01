@@ -8998,3 +8998,7 @@ rn.py and rn2.py are the random drivers, ex1.py the exhaustive part-2 pass). Not
   its address passed to a call somewhere in the function, often only to draw or test a point that the reference builds as a
   temporary.
 - Calibration used: no.
+
+## A compare constant is one node per value wherever one use reaches another (lane F13, 2026-12-01)
+
+C2 makes a constant a node, and hoists its load to the nearest common dominator of the uses, whenever one use of the value can reach a later use along any path; literal type, calls, loops, stores and switches in between change nothing. Only uses on exclusive or returning arms stay immediates, and hoisting is skipped only in functions with `try`/`__try`. So "make this constant an immediate" is never a source lever unless the two uses can be put on exclusive paths, and a hoisted load counts in its dominator block's node count (Init_Control_Animation: every id constant of the animation test is a node through the art block).
