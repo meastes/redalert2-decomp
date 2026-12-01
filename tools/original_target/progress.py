@@ -220,6 +220,20 @@ if line.get('data_with_generated_bytes') != '' and not any(r.get('data_with_gene
         '0x801DC4-0x827E04, 155,712 B) a tracked generator computes from formulas, proven whole with all seven names '
         'bound; flagged constant ATAN_STEP_BITS = 0x3CC7FE84 (derivation unknown); empty on earlier rows; no other '
         'column moves')) if n)
+# Lane O221 (2026-12-01, user decision): the data measure leaves out the kinds the build takes from the supplied
+# executable; data_reproduced_share and data_with_generated_share change denominator. Marked once, on the first row
+# that carries the new columns data_measured_bytes / data_excluded_bytes.
+if line.get('data_measured_bytes') != '' and not any(r.get('data_measured_bytes') for r in rows):
+    old = data_measure.FILE_BACKED_BYTES
+    line['note'] = '; '.join(n for n in (line['note'], (
+        'series break: data_reproduced_share and data_with_generated_share are shares of %s B (file-backed non-code '
+        'bytes less imports, resources and headers + debug directory, %s B taken from the supplied executable, user '
+        'decision 2026-12-01, lane O221; new columns data_measured_bytes, data_excluded_bytes); rows before this are '
+        'shares of %s B (here %.3f%% and %s by the old denominator); the byte columns do not move' % (
+            format(line['data_measured_bytes'], ','), format(line['data_excluded_bytes'], ','), format(old, ','),
+            100.0 * int(line['data_reproduced_bytes']) / old,
+            '' if line['data_with_generated_bytes'] == '' else '%.3f%%' % (
+                100.0 * int(line['data_with_generated_bytes']) / old)))) if n)
 rows.append({k: str(v) for k, v in line.items()})
 with open(path, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(line), restval=''); w.writeheader(); w.writerows(rows)

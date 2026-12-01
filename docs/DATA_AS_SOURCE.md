@@ -1,5 +1,30 @@
 # Data as source
 
+## Imports, headers and resources taken from the supplied executable (lane O221, 2026-12-01)
+
+User decision (2026-12-01, in the owner session): "For "Imports, file headers, resources (icons, dialogs)" we
+should exclude it as we won't reproduce this. The build should take that from the supplied executable instead."
+
+**New denominator: 607,960 B**, the 711,662 file-backed non-code bytes less the three kinds the build takes from
+the supplied executable: imports (descriptors, IAT, ILT, names) 9,538 B, resources (`.rsrc`) 90,040 B, headers and
+the debug directory 4,124 B, together **103,702 B**. These stay in the by-kind split, marked excluded, and STATUS
+prints them on their own row, "taken from the supplied executable, not reproduced", outside the measure as bss is.
+No build has ever reproduced any of these bytes, so the numerators stay the same and only the shares move. At current
+main (wfo625, commit c83ecf717e): authored **374,313 B, 52.6% -> 61.6%**; with generated modules **530,025 B,
+74.5% -> 87.2%**; lane D's sizing of the earlier tree 151,518 B, 21.3% -> 24.9%. `progress.csv` gains
+`data_measured_bytes` and `data_excluded_bytes`, and the series break is marked in the note of the first row that
+carries them. Item 5 of "Next gains" below is closed by this decision.
+
+What the build does with those bytes (unchanged; `build.py` `integrate` and `package`): every non-`.text` section
+of the supplied executable, `.rdata` (with the IAT, import descriptors, ILT, hint/name table and debug directory)
+and `.rsrc` included, is cut into `scaffold/<section>.bin` and `.incbin`'d into `original.obj` (`.rsrc` under the
+name `.rawres`, so LINK copies it as raw bytes). LINK runs with `/nodefaultlib` and no import libraries or `.res`
+input, so its output has no import, IAT, resource or debug directory of its own. `package` checks every linked
+section payload against the original byte for byte, then writes the original's first `SizeOfHeaders` bytes (4,096
+B, the original headers, not the linker's 1,024-byte header), the original file padding and the 272-byte overlay,
+and requires the whole file to equal the supplied executable. Nothing in these three kinds is authored or
+generated.
+
 ## Data reproduced from source: the measure on this tree (lane O89, 2026-11-25)
 
 User decision (2026-11-25): STATUS prints a second measured line, **data reproduced from source**, beside the
@@ -132,7 +157,7 @@ spelled in place rather than as externs (about 24 KB). The 222,266 B (31.2%) the
    code, data pointers or twins. Lane AG's rate was about 0.3 h per KB with the types right: 3 lane-days at best,
    5-8 with types and extents to establish. The 5.1 KB of library data belongs to the library ledger, not to
    authored source.
-5. **Not C++ definitions: 103.7 KB.** Imports (9.5 KB) and headers (4.1 KB) are linker products (import libraries,
+5. **Not C++ definitions: 103.7 KB** (closed: taken from the supplied executable and left out of the measure, user 2026-12-01, section at the top). Imports (9.5 KB) and headers (4.1 KB) are linker products (import libraries,
    a real link); resources (90.0 KB) need an .rc script and the binary resources (icons, dialog templates), which
    are original assets and cannot be tracked source. A user decision if ever.
 
