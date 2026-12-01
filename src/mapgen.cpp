@@ -702,7 +702,6 @@ double MapRegionClass::Get_Angle_Score(const Cell & cell1, const Cell & cell2, d
 
 
 static inline bool In_Zone_Map_Bounds(Cell const & cell);
-static inline Cell Offset_Cell(Cell const & cell, int dx, int dy);
 
 
 /// <summary>
@@ -773,9 +772,9 @@ MapRegionClass * MapRegionClass::Create_Region_From_Cell(CellClass * cptr) // RA
 
 			delete region_cells;
 		} else {
-			Cell side_cell = Offset_Cell(cptr->Fetch_CellID(), -1, 0);
+			Cell side_cell = cptr->Fetch_CellID() - Cell(1, 0);
 			if (!My_In_Radar(side_cell)) {
-				side_cell = Offset_Cell(cptr->Fetch_CellID(), 0, -1);
+				side_cell = cptr->Fetch_CellID() - Cell(0, 1);
 			}
 
 			if (In_Zone_Map_Bounds(side_cell)) {
@@ -2814,15 +2813,6 @@ MapRegionClass * MapRegionClass::From_ID(int id)
 /// <summary>
 /// RA2: is the cell within the playable diamond? (My_In_Radar with RA2's register use)
 /// </summary>
-/*
-**	RA2: the cell moved by (dx, dy); Create_Region_From_Cell's two side cells come through it (ra2-decomp 9f31c93,
-**	which took it from main's reconstruction).
-*/
-static inline Cell Offset_Cell(Cell const & cell, int dx, int dy)
-{
-	return Cell(cell.X + dx, cell.Y + dy);
-}
-
 static inline bool In_Zone_Map_Bounds(Cell const & cell)
 {
 	int x = cell.X;
