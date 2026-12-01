@@ -991,9 +991,11 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 
 	/*
 	 * Step to the next point before plotting it: the extreme points are
-	 * already drawn, so the loop is entered at the step.
+	 * already drawn, so the loop is entered at the step. The arithmetic is
+	 * the midpoint ellipse step (Hearn & Baker, Wilton) inside Kennedy's two
+	 * arc sets, each started from an extreme point.
 	 */
-	goto flat_step;
+	goto flat_step; // RA2: [spelling] each arc entered at its step by goto; the image's loops are step, test and exit, plot, jump back, and the plain for (;;) form hoists the loop invariants under VC6, so the original's spelling is not recovered
 	do {
 		if (cliprect.Is_Point_Within(point + pt)) {
 			*bottom_right = color;
