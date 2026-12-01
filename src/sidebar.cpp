@@ -842,25 +842,24 @@ void SidebarClass::Update_Column_Availability(int index)
 {
 	if (Column[index].BuildableCount > 0) {
 		Update_Build_Buttons();
-	} else {
-		TabButton[index].Disable();
-		int first = -1;
-		for (int i = 0; i < 4; i++) {
-			if (Column[i].BuildableCount > 0) {
-				first = i;
-				break;
-			}
-		}
-		if (first == -1) {
-			Update_Build_Buttons();
-			if (SidebarShapes[SBSHAPE_SHUTTER_BACK]) {
-				ShutterStep = -1;
-				ShutterFrame = (SidebarShapes[SBSHAPE_SHUTTER_BACK])->Get_Count();
-			}
-		} else {
-			Select_Tab(first);
-		}
+		return;
 	}
+	TabButton[index].Disable();
+	int first, i;
+	first = i = -1;
+	while (++i < 4)
+		if (Column[i].BuildableCount > 0) {
+			first = i;
+			break;
+		}
+	if (first == -1) {
+		Update_Build_Buttons();
+		if (!SidebarShapes[SBSHAPE_SHUTTER_BACK]) return;
+		ShutterStep = -1;
+		ShutterFrame = (SidebarShapes[SBSHAPE_SHUTTER_BACK])->Count; // RA2: Count read directly (shapeset.h friend line); through Get_Count() the member is 2 IL units over the inline limit and StripClass::Recalc calls it where the image expands it
+		return;
+	}
+	Select_Tab(first);
 }
 
 
@@ -2401,7 +2400,6 @@ void SidebarClass::StripClass::Draw_It(bool complete)
  *   01/19/1995 JLB : Created.                                                                 *
  *   06/26/1995 JLB : Doesn't collapse sidebar when buildables removed.                        *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 1663 bytes differ by position, 290 instruction lines in 96 hunks (stack offsets blind), ours 1,472 B of 1,732, no unbound references (lane O131, 2026-11-29): the one scan position of RobinDigitalPro's 1.001 text closes the old-position register exchange, so with Update_Column_Availability expanded (probe only: declared inline, which drops its own row 0x67CA50) this text is exact; the one cause left is that the plain member, 198 IL units, is over the plain-function limit (172 expands); before (lane O107 prep, 2026-11-28): 1660 bytes, 301 lines; 1660 bytes differ by position against the image-derived bound 006802d0 (1732 B; ours 1472 B, the frame the image's): ra2-decomp's twin statements (the named type, id and last entry; BuildType's constructor clears IsAlt, sidebar.h). The image expands the plain member Update_Column_Availability here with its loop, first Update_Build_Buttons and the tab lookup, and calls the second Update_Build_Buttons and Select_Tab inside it; ours calls the member: it is over the plain-function limit by its shutter block (without that block, or declared inline, it expands and 10 to 16 instructions are left: the scratch registers of the old-position search); written with First_Used_Column() it expands but First_Used_Column is then called (327 bytes) and the member's own exact row is lost (lane F33, 2026-11-23)
 bool SidebarClass::StripClass::Recalc(void)
 {
 	int ok;
@@ -2529,7 +2527,6 @@ bool SidebarClass::StripClass::Recalc(void)
 	delete[] unshifted;
 	return(redraw);
 }
-#endif
 
 
 /***********************************************************************************************
@@ -3216,8 +3213,7 @@ void SidebarClass::Reposition_Sidebar()
 	 * Position the sidebar.
 	 */
 	if (Options.IsSidebarOnRight) {
-		int right_edge = TacticalRect.X + TacticalRect.Width;
-		SidebarRect.X = right_edge;
+		SidebarRect.X = TacticalRect.X + TacticalRect.Width;
 	} else {
 		SidebarRect.X = 0;
 	}
@@ -3241,8 +3237,7 @@ void SidebarClass::Reposition_Sidebar()
 		SidebarShapes[SBSHAPE_BOTTOM] = (ShapeSet const *)MixFileClass::Retrieve("SIDEGDI3.SHP");
 	}
 
-	int background_x = SidebarRect.X + 0x10;
-	Background.Set_Position(background_x, TacticalRect.Y);
+	Background.Set_Position(SidebarRect.X + 0x10, TacticalRect.Y);
 	Background.Flag_To_Redraw();
 	int x = 0;
 	int y = RadarButton.Y + RadarButton.Height;
@@ -3284,8 +3279,7 @@ void SidebarClass::Reposition_Sidebar()
 	int rows = Max_Visible();
 	int count = rows * 2;
 	for (int column = 0; column < 4; column++) {
-		int first = column * 60;
-		StripClass::SelectClass * button = &StripClass::SelectButton[first];
+		StripClass::SelectClass * button = &StripClass::SelectButton[column * 60];
 		for (int row = 0; row < rows; row++) {
 			for (int side = 0; side < 2; side++, button++) {
 				int row_y = CameoHeight * row;

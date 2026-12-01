@@ -2032,7 +2032,7 @@
       },
       {
         "path": "include/shapeset.h",
-        "sha256": "3a333ddee5aa74541040a2810325b7a1a259e974e5e6f5fd5fedb1d3cd41caac"
+        "sha256": "7465451a5a780a83f0055f835f0db925f1ce565a3f0468286861946ca35814bb"
       },
       {
         "path": "include/shapipe.h",
@@ -4244,7 +4244,7 @@
     ["rebuild-shastraw", 2],
     ["rebuild-ship", 71],
     ["rebuild-side", 22],
-    ["rebuild-sidebar", 111],
+    ["rebuild-sidebar", 114],
     ["rebuild-skirmish", 24],
     ["rebuild-slider", 13],
     ["rebuild-smartdeform", 40],
@@ -5406,7 +5406,7 @@
     "rebuild-shastraw": "8e11daaf13bfc0ce54dfd82502f042396816b418cdd6b987610542fc50b1ef0b",
     "rebuild-ship": "40ae6a46d8d85feeeca51428f321ce748543c07c5cd8c655aaaf94ee0b1f2101",
     "rebuild-side": "76e2b70a128ee6fe2fbfc93fe93695c81686587fd6003d5ee982ada82ff00cc5",
-    "rebuild-sidebar": "a6ad73c8a842c294cdb4bea2360a16e708e1d4983cd62d89a1d0c70a9d315fd7",
+    "rebuild-sidebar": "9bcb9ff99a7ea33e125bf15f024bfaa0c2406deb79b86c20676cf74ecd84e5e0",
     "rebuild-skirmish": "866db95337489961cab1a2d2b8fbb5c57dad928da5342695a02c15541d7da855",
     "rebuild-slider": "699f4c5a72c27952c256866fd160753e7f1c4539685fbd1d29a5fb61e0c5bb0b",
     "rebuild-smartdeform": "15bb84735505e1d697fe23a68ba9b92dfb543218f8e21ff549d22bde2722727d",
@@ -5417,7 +5417,7 @@
     "rebuild-special": "6b4b8264727c05d9e63dca9b629f618161505de389882e5b530707ef12aa36bc",
     "rebuild-sprite": "a1c553070a115823656968e936ec70061727365a9184025e7e403f901667427f",
     "rebuild-srfcache": "057c4551c483b793b03afc299e9cf4a99fb1ad8b13a75b312b0b9ab2040b1235",
-    "rebuild-startup": "08ec8dd41ed0fa44b71f145cd269c748acd2550acdd8dfbec6136c7229eecc3e",
+    "rebuild-startup": "f61bb8d330f8c4ee0b87eb38caad44e90168b1ba3b9070142629e5020138878e",
     "rebuild-statbtn": "b3f470db49c27c41251b3414e3dfd186ea6cf4ba09ef90eae769f5e7d9cc904a",
     "rebuild-stats": "9c887410ec125eb12a7a8766311f0c56e3ff3dfd4af2986ef5f536d6b01a879e",
     "rebuild-stbuffer": "20238d590bcfad32cd8a6ad1ffa3c9aac8b13ac1d1f4a7e1b7dd556c43022751",
