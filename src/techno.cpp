@@ -5378,7 +5378,8 @@ bool TechnoClass::Can_Deploy_Now(void) const
 						north != NULL && north->IsUnderBridge) return(false);
 				}
 				if (House->IsHuman && hereptr->Land_Type() == LAND_WATER) return(false);
-				return(Get_Cell_Ptr()->Cell_Building() == NULL ? true : false); // RA2: no bunker exception (YR adds one); the archive's ? true : false idiom, the image's sete (judgment flag)
+				if (Get_Cell_Ptr()->Cell_Building() != NULL) return false;
+				return true;
 			}
 			break;
 		}
