@@ -5846,3 +5846,14 @@ int Get_Performance_Profile(void)
 	return(PerformanceProfile);
 }
 
+int AudioAllowed = 1;
+
+AudioController SideSound;
+int RecordPlayRequest;
+TimeStamp LoadingScreenHoldUntil;
+TimeStamp SideSoundTime;
+int HoveredSideButton;
+bool NoExceptionHandler;
+bool CampaignListShown;
+HWND PressedSideButton;
+int TrailerMovieIndex;

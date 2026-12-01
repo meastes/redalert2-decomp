@@ -11667,3 +11667,5 @@ bool IndexClass<int, MapRegionClass *>::Increase_Table_Size(int amount)
 	*/
 	return(false);
 }
+
+const double RMGRegionFillFloor = 0.45;

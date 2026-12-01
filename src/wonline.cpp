@@ -219,6 +219,8 @@ Wstring g_SelectedBuddy;
 Dictionary<Wstring, unsigned int> g_BuddyStatus(Wstring_Hash);
 Dictionary<Wstring, Channel> g_BuddyChannels(Wstring_Hash);
 
+int g_BuddyColumns[6] = { 4, 210, 227, 240, 257, 416 };
+
 int g_BuddyNameWidth = g_BuddyColumns[1] - g_BuddyColumns[0] - 4;
 int g_BuddyStatusWidth = g_BuddyColumns[5] - g_BuddyColumns[4] - 4;
 
@@ -6574,6 +6576,10 @@ void * g_OptionsDialogMemory; // RA2: freed when the options dialog (700) closes
 wchar_t g_PingTooltip[256]; // RA2: the text Player_Ping_Tooltip returns
 
 
+int g_ConnectionStatusRank[4] = { 1, 2, 0, 1 }; // RA2: 0x007FD324, 1, 2, 0, 1: the statuses a connection state may replace
+int g_PlayerCheckBoxIDs[8] = { 0x769, 0x761, 0x764, 0x762, 0x765, 0x768, 0x766, 0x767 }; // RA2: 0x007FD334, the ids of the check boxes of the players in the readiness dialog (0x12C)
+int g_GameSKU = 0x2100;
+
 int g_LastJoinedGameIndex = -1; // RA2: the game list entry the join button last tried
 int g_LastSelectedGameIndex = -1; // RA2: the game list entry last selected
 char g_LastSelectedGameName[17]; // RA2: the name of the game channel last selected
@@ -8651,7 +8657,6 @@ void __fastcall User_List_To_Session_Players(User * user) // RA2: 0x0074D7D0, no
 }
 
 User g_OwnerUser; // RA2: 0x00B2A658, the copy of the channel owner's user record Find_Owner_User returns
-int g_PlayerCheckBoxIDs[8] = { 0x769, 0x761, 0x764, 0x762, 0x765, 0x768, 0x766, 0x767 }; // RA2: 0x007FD334, the ids of the check boxes of the players in the readiness dialog (0x12C)
 bool g_PlayerChecked[8]; // RA2: 0x00B28DCC, which of them were ticked
 bool User_Is_Channel_Owner(Wstring const & name); // RA2: 0x0074D9E0, defined below
 
@@ -8770,7 +8775,6 @@ void Close_Readiness_Dialog(void) // RA2: 0x0074DD00, not in TibSun: closes the 
 }
 
 int g_ConnectionStatus[8]; // RA2: 0x00B26A2C, how the connection of each player of the game ended (0 reported, 1 local, 2 pserver port, 3 host aborted)
-int g_ConnectionStatusRank[4] = { 1, 2, 0, 1 }; // RA2: 0x007FD324, 1, 2, 0, 1: the statuses a connection state may replace
 
 void __fastcall Set_Connection_Status(int index, int status) // RA2: 0x0074DD20, not in TibSun: records how the connection of a player ended, unless the status it has is already worse; no caller (expanded where it is used)
 {

@@ -21,6 +21,26 @@
     "_$E17": 4248528,
     "?MoviesMixLocal@@3V?$DynamicVectorClass@PAVMixFileClass@@@@A": 8615072,
     "??2@YAPAXI@Z": 7872535,
+    "?Sounds01Mix@@3PAVMixFileClass@@A": 8615164,
+    "?MapsMix@@3PAVMixFileClass@@A": 8615156,
+    "?MainMix@@3PAVMixFileClass@@A": 8615132,
+    "?MoviesMix@@3PAVMixFileClass@@A": 8615124,
+    "?LocalMix@@3PAVMixFileClass@@A": 8615148,
+    "?SideCDMix@@3PAVMixFileClass@@A": 8615160,
+    "?CacheMix@@3PAVMixFileClass@@A": 8615144,
+    "?IsometricTheaterData@@3PAVMixFileClass@@A": 8615116,
+    "?TheaterData@@3PAVMixFileClass@@A": 8615104,
+    "?SideCMix@@3PAVMixFileClass@@A": 8615168,
+    "?MultiMix@@3PAVMixFileClass@@A": 8615064,
+    "?CameoMix@@3PAVMixFileClass@@A": 8615140,
+    "?GameMix@@3PAVMixFileClass@@A": 8615096,
+    "?GenericMix@@3PAVMixFileClass@@A": 8615112,
+    "?TheaterDat@@3PAVMixFileClass@@A": 8615108,
+    "?SideNCMix@@3PAVMixFileClass@@A": 8615172,
+    "?IsoGenericMix@@3PAVMixFileClass@@A": 8615120,
+    "?NeutralMix@@3PAVMixFileClass@@A": 8615152,
+    "?ConquerMix@@3PAVMixFileClass@@A": 8615136,
+    "?Scores01Mix@@3PAVMixFileClass@@A": 8615128,
     "_$E4": 4248080,
     "??_G?$DynamicVectorClass@PAVMixFileClass@@@@UAEPAXI@Z": 4249376,
     "??_7type_info@@6B@": 8066532,
@@ -142,7 +162,7 @@
           "resolved": 3626815
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248080,
@@ -235,7 +255,7 @@
           "resolved": 8615000
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248144,
@@ -344,7 +364,7 @@
           "resolved": 3626687
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248208,
@@ -437,7 +457,7 @@
           "resolved": 8615048
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248272,
@@ -546,7 +566,7 @@
           "resolved": 3626559
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248336,
@@ -639,7 +659,7 @@
           "resolved": 8615024
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248400,
@@ -748,7 +768,7 @@
           "resolved": 3626431
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248464,
@@ -841,7 +861,7 @@
           "resolved": 8615080
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248528,
@@ -878,7 +898,7 @@
           "resolved": 3623184
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248592,
@@ -905,7 +925,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248640,
@@ -932,7 +952,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248672,
@@ -959,7 +979,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248688,
@@ -1003,7 +1023,7 @@
           "resolved": 3622928
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248752,
@@ -1039,7 +1059,7 @@
           "resolved": 3622851
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248928,
@@ -1066,7 +1086,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4248976,
@@ -1093,7 +1113,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4249040,
@@ -1137,7 +1157,7 @@
           "resolved": 3622621
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4249072,
@@ -1164,7 +1184,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4249248,
@@ -1216,7 +1236,7 @@
           "resolved": 3622443
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4249296,
@@ -1269,7 +1289,7 @@
           "resolved": 3622363
         }
       ],
-      "source_sha256": "f8d905d79f19932c683457b402a7a6b0a3e27016f88b5b25a6a5a51690b34106",
+      "source_sha256": "2dbde5b4e4d0e9b523fec95c5ec3ec20e81b6b79f498162719406c19d157779a",
       "source": "src/_mixfile.cpp",
       "population": "rebuild--mixfile",
       "source_order": 4249376,

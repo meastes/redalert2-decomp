@@ -4474,3 +4474,6 @@ bool TechnoClass::CanCheer(void) const // RA2: 0x0041B3D0
 void TechnoClass::Cheer(void) // RA2: 0x0041B3E0
 {
 }
+
+bool AircraftRearmWhenEmpty;
+bool AircraftRearmWhenHalf;

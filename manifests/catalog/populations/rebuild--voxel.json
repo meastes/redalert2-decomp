@@ -14,6 +14,8 @@
     "_$E14": 4255888,
     "_atexit": 7874954,
     "??1StaticBufferClass@@QAE@XZ": 6922688,
+    "?DefaultCameraAngle@@3MB": 7974132,
+    "?DefaultLightAngle@@3MB": 7974128,
     "?VoxelLightAngle@@3MA": 8624812,
     "?VoxelCameraMatrix@@3VMatrix3D@@A": 8624752,
     "?VoxelShadowLightVector@@3VVector3@@A": 8624736,
@@ -80,7 +82,7 @@
           "resolved": 8624724
         }
       ],
-      "source_sha256": "246b9c5319f80d2d3b9fb33df18ae6f02324a47296e21110017bd46c03e6d532",
+      "source_sha256": "d4c798109e7f40cd73a48b0e092d532bcd5d29f56a894a89f0580cb7c33952af",
       "source": "src/_voxel.cpp",
       "population": "rebuild--voxel",
       "source_order": 4255776,
@@ -107,7 +109,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "246b9c5319f80d2d3b9fb33df18ae6f02324a47296e21110017bd46c03e6d532",
+      "source_sha256": "d4c798109e7f40cd73a48b0e092d532bcd5d29f56a894a89f0580cb7c33952af",
       "source": "src/_voxel.cpp",
       "population": "rebuild--voxel",
       "source_order": 4255808,
@@ -134,7 +136,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "246b9c5319f80d2d3b9fb33df18ae6f02324a47296e21110017bd46c03e6d532",
+      "source_sha256": "d4c798109e7f40cd73a48b0e092d532bcd5d29f56a894a89f0580cb7c33952af",
       "source": "src/_voxel.cpp",
       "population": "rebuild--voxel",
       "source_order": 4255824,
@@ -161,7 +163,7 @@
         "/Gr"
       ],
       "relocations": [],
-      "source_sha256": "246b9c5319f80d2d3b9fb33df18ae6f02324a47296e21110017bd46c03e6d532",
+      "source_sha256": "d4c798109e7f40cd73a48b0e092d532bcd5d29f56a894a89f0580cb7c33952af",
       "source": "src/_voxel.cpp",
       "population": "rebuild--voxel",
       "source_order": 4255840,
@@ -221,7 +223,7 @@
           "resolved": 3619073
         }
       ],
-      "source_sha256": "246b9c5319f80d2d3b9fb33df18ae6f02324a47296e21110017bd46c03e6d532",
+      "source_sha256": "d4c798109e7f40cd73a48b0e092d532bcd5d29f56a894a89f0580cb7c33952af",
       "source": "src/_voxel.cpp",
       "population": "rebuild--voxel",
       "source_order": 4255856,
@@ -264,7 +266,7 @@
           "resolved": 2666790
         }
       ],
-      "source_sha256": "246b9c5319f80d2d3b9fb33df18ae6f02324a47296e21110017bd46c03e6d532",
+      "source_sha256": "d4c798109e7f40cd73a48b0e092d532bcd5d29f56a894a89f0580cb7c33952af",
       "source": "src/_voxel.cpp",
       "population": "rebuild--voxel",
       "source_order": 4255888,

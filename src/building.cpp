@@ -12148,3 +12148,4 @@ int DynamicVectorClass<Reestablish *>::ID(Reestablish * const & object)
 	return(-1);
 }
 
+bool BuildingRunAwayOnDamage = true;

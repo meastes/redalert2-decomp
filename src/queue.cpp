@@ -6907,3 +6907,5 @@ void __fastcall Stamp_Their_Timing(int index)
 {
 	TheirFrameSync[index].heard = timeGetTime();
 }
+
+unsigned int DebugTime = -1;

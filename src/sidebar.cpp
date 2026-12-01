@@ -3596,3 +3596,5 @@ found:
 	Column[column].Set_Flash(index, frames);
 	RedrawUntilFrame = Frame + 1 + frames;
 }
+
+int PowerBarHeight;

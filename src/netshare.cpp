@@ -4712,3 +4712,6 @@ bool DynamicVectorClass<MultiMission const *>::Add(MultiMission const * const & 
 	(*this)[ActiveCount++] = object;
 	return(true);
 }
+
+HouseClass * ObserverHouse;
+bool LobbyDialogFlag;
