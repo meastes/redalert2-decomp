@@ -28,6 +28,13 @@ build (generated_data.py, manifests/generated_data.json: a tracked generator com
 from its formula; its flagged constants are named on the sub-line). The headline stays the
 authored figure.
 
+Tracked assembly data (owner ruling 2026-12-01, lane O223): the definition's "where a compiled unit's object or
+tracked assembly lays them" now holds for assembly too. The build places an archive module's whole initialised
+data section when accepted evidence binds every named symbol of it to one original address and every byte equals
+the original there (assembly_build.place_data, the rules of verify_manifest.defined_data_duplicate); those ranges
+count in the authored headline (tracked handwritten assembly from the TibSun archive is authored source) and are
+listed with their bytes per kind. A refused section counts nothing.
+
 Data stays out of acceptance and out of Reproduced .text: this is a report, never a credit
 (docs/DATA_AS_SOURCE.md). Nothing here is written into sources; outputs hold counts and addresses
 only.
@@ -401,16 +408,19 @@ def union(ranges):
     return out
 
 
-def measure(pe, catalog, proof, repository=REPOSITORY, generated=()):
+def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_data=()):
     """The by-kind table and the headline from a proof (prove()) and the original image. GENERATED: the receipts of
-    the generated data modules the build proved (generated_data.place): the "with generated modules" sub-line."""
+    the generated data modules the build proved (generated_data.place): the "with generated modules" sub-line.
+    ASSEMBLY_DATA: the receipts of the archive assembly modules' data sections the build placed
+    (assembly_build.place_data), counted in the authored headline."""
     image = classify(pe, catalog, repository)
     base = image.base
     backed = bytearray(len(image.kind))
     for start, end in image.backed:
         backed[start - base:end - base] = b'\1' * (end - start)
     proven = bytearray(len(image.kind))
-    for start, end in union((va, va + n) for va, n, _, _ in proof['copies']):
+    assembly_ranges = [tuple(int(x, 16) for x in section['range']) for section in assembly_data]
+    for start, end in union([(va, va + n) for va, n, _, _ in proof['copies']] + assembly_ranges):
         lo, hi = start - base, end - base
         proven[lo:hi] = bytes(backed[lo:hi])
     held_back = 0
@@ -469,6 +479,22 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=()):
     bss_laid = sum(e - s for s, e in union((va, va + n) for va, n in proof['bss'])
                    if image.kind_at(s) == BSS)
     copies = {(va, n) for va, n, _, _ in proof['copies']}
+    # Tracked assembly data: each placed section's counted bytes by kind (bytes compiled objects also prove are
+    # still listed here; the headline counts every address once).
+    names_by_code = {code: name for name, code in CODE.items()}
+    assembly_sections = []
+    for section, (start, end) in zip(assembly_data, assembly_ranges):
+        kinds = {}
+        for offset in range(start - base, end - base):
+            if proven[offset] and image.kind[offset] not in left_out:
+                name = names_by_code[image.kind[offset]]
+                kinds[name] = kinds.get(name, 0) + 1
+        assembly_sections.append(dict(source=section['source'], section=section['section'], range=section['range'],
+                                      bytes=section['bytes'], counted_bytes=sum(kinds.values()), kinds=kinds))
+    assembly_only = bytearray(proven)
+    for start, end in union((va, va + n) for va, n, _, _ in proof['copies']):
+        assembly_only[start - base:end - base] = bytes(end - start)
+    assembly_only = bytes(map(operator.and_, assembly_only, bytes(image.kind).translate(keep)))
     return dict(measure='data reproduced from source',
                 # file_backed_bytes: every file-backed non-code byte; measured_bytes: the measure's denominator,
                 # file-backed less the excluded kinds (excluded_bytes, taken from the supplied executable).
@@ -479,6 +505,9 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=()):
                 with_generated_percent=round(100.0 * (reproduced + generated_bytes) / measured, 3) if measured else 0.0,
                 generated_modules=[dict(name=m['name'], range=m['range'], bytes=m['bytes'],
                                         flagged_constants=m.get('flagged_constants', [])) for m in generated],
+                # Tracked assembly data (lane O223): counted in reproduced_bytes; assembly_data_bytes is what only
+                # an assembly module proves (no compiled object lays those addresses).
+                assembly_data_bytes=sum(assembly_only), assembly_data_sections=assembly_sections,
                 kinds=rows,
                 kind_labels=dict(KINDS, bss='Zero-initialised globals (bss)'),
                 vtable_slots_kept_from_original=len(proof['placeholders']), vtable_slot_bytes_left_out=held_back,
@@ -492,8 +521,17 @@ def run_on_build(audit, catalog, destination, groups):
     """Measure inside a whole-file build (build.py, objects still present); write data-measure.json."""
     proof = prove(audit, groups)
     integration = Path(destination) / 'integration-receipt.json'
-    generated = json.loads(integration.read_text()).get('generated_data_modules', []) if integration.exists() else []
-    result = measure(audit.pe, catalog, proof, generated=generated)
+    receipt = json.loads(integration.read_text()) if integration.exists() else {}
+    generated = receipt.get('generated_data_modules', [])
+    # Each placed assembly data section is checked against the image again before it counts.
+    import hashlib
+    assembly_data = [section for section in receipt.get('assembly_data_sections', [])
+                     if hashlib.sha256(audit.original(int(section['range'][0], 16), section['bytes'])).hexdigest()
+                     == section['sha256']]
+    result = measure(audit.pe, catalog, proof, generated=generated, assembly_data=assembly_data)
+    result['assembly_data_refused'] = [dict(source=r['source'], section=r['section'], bytes=r['bytes'],
+                                            reason=r['reason'], first_difference=r.get('first_difference'))
+                                       for r in receipt.get('assembly_data_refused', [])]
     result['rtti_known_differences'] = len(getattr(audit, 'rtti_known_differences', {}) or {})
     (Path(destination) / RECEIPT).write_text(json.dumps(result, indent=1) + '\n')
     return result
@@ -617,6 +655,14 @@ def main():
               result['measure'], format(result['reproduced_bytes'], ','), format(result['measured_bytes'], ','),
               result['reproduced_percent'], format(result['with_generated_bytes'], ','),
               result['with_generated_percent']))
+    if result.get('assembly_data_sections') or result.get('assembly_data_refused'):
+        print('tracked assembly data, in the authored figure: %s B placed (%s); refused: %s' % (
+            format(sum(s['counted_bytes'] for s in result.get('assembly_data_sections', [])), ','),
+            ', '.join('%s %s B at %s (%s)' % (Path(s['source']).stem, format(s['bytes'], ','), s['range'][0],
+                                             ', '.join('%s %s' % (k, format(v, ',')) for k, v in sorted(s['kinds'].items())))
+                      for s in result.get('assembly_data_sections', [])) or 'none',
+            ', '.join('%s %s B (%s)' % (Path(r['source']).stem, format(r['bytes'], ','), r['reason'])
+                      for r in result.get('assembly_data_refused', [])) or 'none'))
     print('taken from the supplied executable, not reproduced: %s B (%s)' % (
         format(result['excluded_bytes'], ','), ', '.join('%s %s' % (dict(KINDS)[n], format(result['kinds'][n]['bytes'], ','))
                                                          for n in EXCLUDED)))
