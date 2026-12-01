@@ -2154,18 +2154,6 @@ CellClass * Tactical::Find_Bridge_Owner_Cell(Cell const & cell)
 
 
 /// <summary>
-/// RA2
-/// </summary>
-static inline void Draw_Cell_Overlay_Shadow(Tactical & view, CellClass * cellptr, Rect const & cliprect, Coord const & coord)
-{
-	Point2D pixel;
-	view.Coord_To_Pixel(coord, pixel);
-	pixel.X -= ISO_TILE_PIXEL_W / 2;
-	cellptr->Draw_Overlay_Shadow(pixel, cliprect);
-}
-
-
-/// <summary>
 /// Draws the cell overlays that fall within the given region of the view.
 /// This routine is called by Render_Overlays for each part of the tactical view that needs
 /// refreshing. The overlay graphics are laid down first and their cast shadows afterwards.
@@ -2173,7 +2161,8 @@ static inline void Draw_Cell_Overlay_Shadow(Tactical & view, CellClass * cellptr
 /// <param name="area">The region of the tactical view to draw the overlays within.</param>
 void Tactical::Draw_Overlays(Rect const & area)
 {
-	Coord lepton = Coord(Pixel_To_Lepton(area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()), 0); // RA2: Draw_Overlays at 0x6A7350 matches only so
+	Point2D leptons = Pixel_To_Lepton(area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()); // RA2: the named steps (lepton point, a visible rect per loop, the shadow loop written like the first), as gibbo101/ra2-decomp's Yuri's Revenge Draw_Overlays does (src/tactical.cpp); its origin cell copy is left out, the function is exact without it
+	Coord lepton(leptons.X, leptons.Y, 0);
 	if (lepton.Y < 0) {
 		lepton.Y = 0;
 	}
@@ -2200,7 +2189,8 @@ void Tactical::Draw_Overlays(Rect const & area)
 				CellClass * cellptr = &Map[cell];
 				if (cellptr->Overlay != OVERLAY_NONE) {
 					Rect render = cellptr->Overlay_Render_Rect();
-					if (Intersect(cliprect, render).Is_Valid()) {
+					Rect visible = Intersect(cliprect, render);
+					if (visible.Is_Valid()) {
 						Point2D pixel;
 						Coord coord = Coord_Whole(Coord(cell));
 						Coord_To_Pixel(coord, pixel);
@@ -2224,11 +2214,13 @@ void Tactical::Draw_Overlays(Rect const & area)
 				CellClass * cellptr = &Map[cell];
 				if (cellptr->Overlay != OVERLAY_NONE) {
 					Rect shadow = cellptr->Overlay_Shadow_Render_Rect();
-					if (Intersect(cliprect, shadow).Is_Valid()) {
-						Coord center(cell);
-						Coord coord = Point3D(center.X / CELL_LEPTON_W * CELL_LEPTON_W,
-							center.Y / CELL_LEPTON_H * CELL_LEPTON_H, center.Z);
-						Draw_Cell_Overlay_Shadow(*this, cellptr, cliprect, coord);
+					Rect visible = Intersect(cliprect, shadow);
+					if (visible.Is_Valid()) {
+						Point2D pixel;
+						Coord coord = Coord_Whole(Coord(cell));
+						Coord_To_Pixel(coord, pixel);
+						pixel.X -= ISO_TILE_PIXEL_W / 2;
+						cellptr->Draw_Overlay_Shadow(pixel, cliprect);
 					}
 				}
 			}

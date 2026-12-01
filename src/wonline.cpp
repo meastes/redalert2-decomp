@@ -5119,21 +5119,6 @@ BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 
 int Select_WDT_Location(void); // RA2: 0x00751130, below: the country dialog for the persona's locale
 
-static inline void Set_Locale_Entry(Wstring & key, int locale) // RA2: as in ra2-decomp's twin
-{
-	int old;
-	if (g_UserLocales.remove(key, old)) {
-		g_UserLocales.add(key, locale);
-	}
-}
-
-static inline void Apply_Locale(Wstring & key, int locale, User & user) // RA2: as in ra2-decomp's twin
-{
-	g_pChat->RequestSetLocale((Locale)locale);
-	g_pChat->RequestUserLocale(&user);
-	Set_Locale_Entry(key, locale);
-}
-
 static inline void Check_Locale(Wstring & key, int & locale, rc_ptr<PlayerProfile> & profile, User & user) // RA2: as in ra2-decomp's twin
 {
 	if (profile.Get() != NULL && profile.Get()->Locale != locale) {
@@ -5145,10 +5130,7 @@ static inline void Check_Locale(Wstring & key, int & locale, rc_ptr<PlayerProfil
 		g_pChat->RequestSetLocale((Locale)value);
 		g_pChat->RequestUserLocale(&user);
 		locale = value;
-		int old;
-		if (g_UserLocales.remove(key, old)) {
-			g_UserLocales.add(key, locale);
-		}
+		g_UserLocales.updateValue(key, locale);
 	}
 }
 
@@ -5279,7 +5261,10 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 		}
 	}
 	if (pick != 0) {
-		Apply_Locale(key, pick, user);
+		g_pChat->RequestSetLocale((Locale)pick); // RA2: the two requests in place and the locale table updated through updateValue, as gibbo101/ra2-decomp's Yuri's Revenge does (src/wonline.cpp)
+		g_pChat->RequestUserLocale(&user);
+		int locale = pick;
+		g_UserLocales.updateValue(key, locale);
 	}
 	return(true);
 }
