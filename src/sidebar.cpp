@@ -1089,11 +1089,14 @@ void SidebarClass::Blit_Sidebar(bool complete)
  *   12/31/1994 JLB : Uses mouse coordinate parameters.                                        *
  *   06/27/1995 JLB : <TAB> key toggles sidebar.                                               *
  *=============================================================================================*/
+// RA2: the named button and strip follow Select_Tab and RobinDigitalPro's 1.001 Activate_Tab.
 void SidebarClass::Activate_Tab(int index)
 {
 	ActiveTabIndex = index;
-	TabButton[index].Turn_On();
-	Column[ActiveTabIndex].Activate();
+	ShapeButtonClass & button = TabButton[index];
+	button.Turn_On();
+	StripClass & current = Column[ActiveTabIndex];
+	current.Activate();
 	Update_Build_Buttons();
 }
 
@@ -1267,13 +1270,19 @@ void SidebarClass::Recalc(void)
  * HISTORY:                                                                                    *
  *   12/09/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: 58 bytes differ by position, 6 instruction lines in 5 hunks (stack offsets blind), ours 1,067 B of 1,067, no unbound references (lane O107 prep, 2026-11-28: the draft compiles with this guard open); before: 58 bytes differ against the image-derived bound 0067e210 (1067 B): three instructions in the else arm's expanded Remove_Buttons (the side's extra subtracted before StripTop, StripTop in a scratch register). The order follows the number of locals the function holds, its expanded members' locals included: exact with seven to ten more referenced locals in the function now that the uncalled Activate_Tab is called here (its parameter is one unit; lane F72), and seven is the only count that leaves SelectClass::Action exact; or three to six more in Max_Visible (probes, never a landing form); ra2-decomp's written-out loops with `Max_Visible() * 2` move the window the other way (lane F48, 2026-11-23); main: best 99.04
+// RA2: the four tabs follow gibbo101/ra2-decomp's YR SidebarClass::Activate (0x6A7D70).
+// RA2 1.006 removes only the active strip's visible buttons when closing the sidebar.
 bool SidebarClass::Activate(int control)
 {
 	bool old = IsSidebarActive;
 
-	if (Session.Play && Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH)
-		return(old);
+	if (Session.Play) {
+		GameType type = Session.Type;
+		bool multiplayer = type != GAME_NORMAL && type != GAME_SKIRMISH;
+		if (multiplayer) {
+			return(old);
+		}
+	}
 
 	/*
 	**	Determine the new state of the sidebar.
@@ -1309,8 +1318,9 @@ bool SidebarClass::Activate(int control)
 			Add_A_Button(Upgrade);
 			for (int tab = 0; tab < STRIPS; tab++) {
 				TabButton[tab].Zap();
-				TabButton[tab].IsPressed = false; // RA2: the exe clears the byte at +0x2C of the button (IsPressed), not IsOn at +0x2D
-				Add_A_Button(TabButton[tab]);
+				ShapeButtonClass & button = TabButton[tab];
+				button.IsPressed = false; // RA2: the exe clears the byte at +0x2C of the button (IsPressed), not IsOn at +0x2D
+				Add_A_Button(button);
 			}
 			ScrollDownButton.Zap();
 			Map.Add_A_Button(ScrollDownButton);
@@ -1322,7 +1332,8 @@ bool SidebarClass::Activate(int control)
 			Add_A_Button(RadarButton);
 			for (int index = 0; index < STRIPS; index++) {
 				Column[index].TopIndex = 0;
-				if (Column[index].BuildableCount > 0) {
+				bool has_buildables = Column[index].Has_Buildables();
+				if (has_buildables) {
 					TabButton[index].Enable();
 				}
 			}
@@ -1333,11 +1344,13 @@ bool SidebarClass::Activate(int control)
 			Remove_A_Button(Upgrade);
 			Remove_A_Button(Background);
 			for (int tab = 0; tab < STRIPS; tab++) {
-				Remove_A_Button(TabButton[tab]);
+				ShapeButtonClass & button = TabButton[tab];
+				Remove_A_Button(button);
 			}
 			Remove_A_Button(ScrollDownButton);
 			Remove_A_Button(ScrollUpButton);
-			Column[ActiveTabIndex].Remove_Buttons();
+			StripClass & current = Column[ActiveTabIndex];
+			current.Remove_Buttons();
 			Remove_A_Button(RadarButton);
 		}
 
@@ -1349,7 +1362,6 @@ bool SidebarClass::Activate(int control)
 	}
 	return changed;
 }
-#endif
 
 
 /***********************************************************************************************
@@ -2609,14 +2621,13 @@ int SidebarClass::StripClass::SelectClass::Action(unsigned flags, KeyNumType & k
 		return(1);
 	}
 
-	TechnoTypeClass const * choice = NULL;
-	int spc = SUPER_NONE;
-
 	int index = Strip->TopIndex * 2 + Index; // RA2: two cameo columns
 	RTTIType otype = Strip->Buildables[index].BuildableType;
 	int oid = Strip->Buildables[index].BuildableID;
 	int category = Strip->Buildables[index].IsAlt;
 	FactoryClass * factory = Strip->Buildables[index].Factory;
+	TechnoTypeClass const * choice = NULL; // TibSun reads the selected build entry before declaring the resolved type and special weapon.
+	int spc = SUPER_NONE;
 
 	Map.Override_Mouse_Shape(MOUSE_NORMAL);
 
@@ -3212,21 +3223,7 @@ void SidebarClass::Reposition_Sidebar()
 	/*
 	 * Position the sidebar.
 	 */
-	if (Options.IsSidebarOnRight) {
-		SidebarRect.X = TacticalRect.X + TacticalRect.Width;
-	} else {
-		SidebarRect.X = 0;
-	}
-	StripLeft = SidebarRect.X + 0x16;
-	if (Scen->IsGDI) {
-		TopButtonX = SidebarRect.X + 0x14;
-		TabButtonX = SidebarRect.X + 0x1A;
-		PowerBarLeft = SidebarRect.X + 0x27;
-	} else {
-		TopButtonX = SidebarRect.X + 0x21;
-		TabButtonX = SidebarRect.X + 0x14;
-		PowerBarLeft = SidebarRect.X + 0x27;
-	}
+	Recalc_Horizontal_Layout(); // RA2: the shared layout calculation is also called here in the matched YR Reposition_Sidebar.
 
 	/*
 	 * Position the sidebar's buttons.
