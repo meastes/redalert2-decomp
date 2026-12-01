@@ -355,7 +355,7 @@ void SidebarClass::Init_Clear(void)
  * HISTORY:                                                                                    *
  *   12/24/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void SidebarClass::Recalc_Layout()
+void SidebarClass::Recalc_Layout(void)
 {
 	SidebarRect.Width = SidebarWidth;
 	SidebarRect.Y = 0x9E;
@@ -395,7 +395,7 @@ void SidebarClass::Recalc_Layout()
 }
 
 
-void SidebarClass::Recalc_Horizontal_Layout()
+void SidebarClass::Recalc_Horizontal_Layout(void)
 {
 	if (Options.IsSidebarOnRight) {
 		SidebarRect.X = TacticalRect.X + TacticalRect.Width;
@@ -415,7 +415,7 @@ void SidebarClass::Recalc_Horizontal_Layout()
 }
 
 
-void SidebarClass::Init_IO()
+void SidebarClass::Init_IO(void)
 {
 	RadarClass::Init_IO();
 	Recalc_Layout();
@@ -497,7 +497,7 @@ void SidebarClass::Init_IO()
 }
 
 
-void SidebarClass::Init_For_House()
+void SidebarClass::Init_For_House(void)
 {
 	PowerClass::Init_For_House();
 	PaletteClass palette = *Get_Game_Palette();
@@ -543,7 +543,7 @@ void SidebarClass::Init_For_House()
 }
 
 
-void SidebarClass::DisposeOfArt()
+void SidebarClass::DisposeOfArt(void)
 {
 	PowerClass::DisposeOfArt();
 	if (SidebarShapeAllocated[SBSHAPE_TOP]) {
@@ -588,7 +588,7 @@ void SidebarClass::DisposeOfArt()
 }
 
 
-void SidebarClass::Request_Redraw()
+void SidebarClass::Request_Redraw(void)
 {
 	IsToRedraw = true;
 	Column[ActiveTabIndex].IsToRedraw = true;
@@ -801,7 +801,7 @@ bool SidebarClass::Add(RTTIType type, int id)
  * HISTORY:                                                                                    *
  *   10/28/94   JLB : Created.                                                                 *
  *=============================================================================================*/
-void SidebarClass::Update_Build_Buttons()
+void SidebarClass::Update_Build_Buttons(void)
 {
 	if (Column[ActiveTabIndex].BuildableCount > Get_Doubled_Row_Count()) {
 		if (!ScrollDownButton.Is_Enabled()) {
@@ -1472,7 +1472,7 @@ ShapeSet const * SidebarClass::StripClass::Get_Special_Cameo(SuperWeaponType typ
  * HISTORY:                                                                                    *
  *   12/24/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void SidebarClass::StripClass::Clear_Buildables()
+void SidebarClass::StripClass::Clear_Buildables(void)
 {
 	IsScrollingDown = false;
 	IsScrolling = false;
@@ -1543,7 +1543,7 @@ void SidebarClass::StripClass::Init_Buttons(int id)
  * HISTORY:                                                                                    *
  *   01/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void SidebarClass::StripClass::Add_Buttons()
+void SidebarClass::StripClass::Add_Buttons(void)
 {
 
 	int max = Map.Get_Doubled_Row_Count();
@@ -1555,7 +1555,7 @@ void SidebarClass::StripClass::Add_Buttons()
 }
 
 
-void SidebarClass::StripClass::Remove_Buttons()
+void SidebarClass::StripClass::Remove_Buttons(void)
 {
 	int max = Map.Get_Doubled_Row_Count();
 	for (int index = 0; index < max; index++) {
@@ -2074,14 +2074,14 @@ wchar_t const * SidebarClass::StripClass::Help_Text(int gadget_index)
 }
 
 
-void SidebarClass::StripClass::Activate()
+void SidebarClass::StripClass::Activate(void)
 {
 	AllowedToDraw = true;
 	Add_Buttons();
 }
 
 
-void SidebarClass::StripClass::Deactivate()
+void SidebarClass::StripClass::Deactivate(void)
 {
 	AllowedToDraw = false;
 	Remove_Buttons();
@@ -3205,7 +3205,7 @@ int Sidebar_Which_Tab_By_Category(RTTIType type, int category, bool naval) // RA
 /// and then the mode buttons, scroll arrows, cameo buttons and their tooltip regions are
 /// moved to suit.
 /// </summary>
-int SidebarClass::First_Used_Column()
+int SidebarClass::First_Used_Column(void)
 {
 	for (int index = 0; index < 4; index++) {
 		if (Column[index].BuildableCount > 0) {
@@ -3216,7 +3216,7 @@ int SidebarClass::First_Used_Column()
 }
 
 
-void SidebarClass::Reposition_Sidebar()
+void SidebarClass::Reposition_Sidebar(void)
 {
 	PowerClass::Reposition_Sidebar();
 
@@ -3276,11 +3276,11 @@ void SidebarClass::Reposition_Sidebar()
 	int rows = Max_Visible();
 	int count = rows * 2;
 	for (int column = 0; column < 4; column++) {
-		StripClass::SelectClass * button = &StripClass::SelectButton[column * 60];
 		for (int row = 0; row < rows; row++) {
-			for (int side = 0; side < 2; side++, button++) {
-				int row_y = CameoHeight * row;
-				int cameo_y = StripTop + row_y + 1;
+			for (int side = 0; side < 2; side++) {
+				int slot = column * 60 + row * 2 + side;
+				StripClass::SelectClass * button = &StripClass::SelectButton[slot];
+				int cameo_y = StripTop + CameoHeight * row + 1;
 				int cameo_x = StripLeft + CameoWidth * side;
 				button->Set_Position(cameo_x, cameo_y);
 				button->Flag_To_Redraw();
@@ -3397,7 +3397,7 @@ int SidebarClass::Max_Visible(void)
 }
 
 
-int SidebarClass::Get_Doubled_Row_Count()
+int SidebarClass::Get_Doubled_Row_Count(void)
 {
 	int const rows = Max_Visible();
 	int const count = rows + rows;
