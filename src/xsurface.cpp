@@ -985,9 +985,9 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	short * buffer = (short *)Lock();
 
 	short * bottom_right = &buffer[pitch * bottom + point.X + pt.X];
-	short * top_left = &buffer[pitch * top - pt.X + point.X];
+	short * top_left = &buffer[pitch * top + point.X - pt.X];
 	short * top_right = &buffer[pitch * top + point.X + pt.X];
-	short * bottom_left = &buffer[pitch * bottom - pt.X + point.X];
+	short * bottom_left = &buffer[pitch * bottom + point.X - pt.X];
 
 	/*
 	 * Step to the next point before plotting it: the extreme points are
@@ -1055,9 +1055,9 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	int bottom_offset = pitch * (point.Y + pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
 	int top_offset = pitch * (point.Y - pt.Y);
-	top_left = &buffer[top_offset - pt.X + point.X];
+	top_left = &buffer[top_offset + point.X - pt.X];
 	top_right = &buffer[top_offset + point.X + pt.X];
-	bottom_left = &buffer[bottom_offset - pt.X + point.X];
+	bottom_left = &buffer[bottom_offset + point.X - pt.X];
 
 	goto steep_step;
 	do {
