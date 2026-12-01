@@ -641,7 +641,13 @@ def integrate(config, audit, manifest, destination, library=None, assembly=None,
     library_notes = [r for r in library_receipts if 'superseded_by_accepted_source' in r]
     library_receipts = [r for r in library_receipts if 'entry' in r]
     import assembly_build
-    assembly_parts, assembly_receipts = assembly_build.parts(config, audit, assembly, destination, manifest['accepted'])
+    assembly_objects = assembly_build.assemble(config, assembly, destination)
+    assembly_parts, assembly_receipts = assembly_build.parts(config, audit, assembly, destination, manifest['accepted'],
+                                                             assembly_objects)
+    # Archive modules' data sections (owner ruling 2026-12-01, lane O223): placed when bound and exact, else refused.
+    assembly_data, assembly_data_refused = assembly_build.place_data(
+        config, audit, assembly, assembly_objects, assembly_receipts, manifest['accepted'], destination, scaffold,
+        [tuple(int(x, 16) for x in r['range']) for r in generated_receipts])
     library_notes += [r for r in assembly_receipts if 'superseded_by_accepted_source' in r]
     assembly_receipts = [r for r in assembly_receipts if 'entry' in r]
     library_parts = library_parts + assembly_parts
@@ -703,6 +709,8 @@ def integrate(config, audit, manifest, destination, library=None, assembly=None,
                library_bytes=sum(r['bytes'] for r in library_receipts),
                assembly_regions=assembly_receipts, assembly_bytes=sum(r['bytes'] for r in assembly_receipts),
                generated_data_modules=generated_receipts, generated_data_bytes=sum(r['bytes'] for r in generated_receipts),
+               assembly_data_sections=assembly_data, assembly_data_bytes=sum(r['bytes'] for r in assembly_data),
+               assembly_data_refused=assembly_data_refused,
                remaining_text_scaffold_bytes=limit-base-text.VirtualAddress-sum(r['bytes'] for r in receipts)-sum(r['bytes'] for r in library_receipts)-sum(r['bytes'] for r in assembly_receipts),
                assembler=assembler,assembler_sha256=sha(Path(assembler).read_bytes()),
                **({'shift': dict(module=plan['name'], source=plan['source'], pad_bytes=plan['pad_bytes'],
@@ -932,6 +940,8 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
                       'data_measured_bytes':data_measure_result['measured_bytes'],
                       'data_excluded_bytes':data_measure_result['excluded_bytes'],
                       'data_with_generated_bytes':data_measure_result['with_generated_bytes'],
+                      # Tracked assembly data (lane O223): inside data_reproduced_bytes; only-assembly bytes.
+                      'data_assembly_bytes':data_measure_result.get('assembly_data_bytes', 0),
                       'data_generated_flagged_constants':sorted({c for m in data_measure_result['generated_modules']
                                                                  for c in m['flagged_constants']})}
                      if data_measure_result and 'reproduced_bytes' in data_measure_result else

@@ -1,5 +1,35 @@
 # Data as source
 
+## Tracked assembly modules' data placed (lane O223, owner ruling 2026-12-01)
+
+Owner ruling (2026-12-01): the measure's definition already counts data "where a compiled unit's object or tracked
+assembly lays them", but the build placed only assembly procedures, never a module's data. The build now places an
+archive module's initialised data section (`assembly_build.place_data`, called from `build.py` `integrate`) under
+the rules compiled units' data meets (`verify_manifest.defined_data_duplicate`): bound by accepted evidence (the
+relocations of the module's procedures this build placed, each proven equal to the original, and accepted rows'
+references by the symbol's own name), every named symbol of the section bound and all bindings giving one original
+address, no relocations in the section, inside the raw part of one initialised non-code section, and every byte
+equal to the original there. The whole section or nothing; no masks. A section that fails keeps the original's
+bytes (as before) and is recorded in `integration-receipt.json` (`assembly_data_refused`) with its reasons and, per
+bound address, the first differing byte. Revised (binary-derived) sources place no data (that category is
+procedures only). `data_measure.py` counts placed sections in the authored headline (tracked handwritten assembly
+from the TibSun archive is authored source), re-checking each against the image, and lists them per kind
+(`assembly_data_sections`; build receipt `data_assembly_bytes`). No asm/ file changed.
+
+| Module | Section | Bytes | Result |
+| --- | --- | ---: | --- |
+| soscodec | .data at 0x8286F0 | 9,060 | placed (initialised globals 8,997, zero runs 63) |
+| vqa_sos | .data at 0x82C870 | 9,056 | placed (initialised globals 8,997, zero runs 59) |
+| olsosdec | .data at 0x828604 | 210 | placed (initialised globals 210) |
+| winasm | .data | 7,680 | refused: TopLine/BottomLine bind at 0x82AA60, LineBuffer at 0x82AA64 (RA2's 4 extra bytes) |
+| detproc | .data | 23 | refused: bytes differ at 0x8015A4 (RA2's CPUModel byte); _VendorID binds 1 B later; _UseMMX unbound |
+| smartdeform_ | .data at 0x8286E0 | 16 | refused: equal to the image, but only _DeformPointWidth is bound under its own name; the C++ rows reference `?DeformPointHeight@@3HA` etc. (C++ linkage) at the same addresses, which bind nothing for the C-linkage `_DeformPoint*` symbols the archive defines |
+
+**Gain: 18,326 B**, all in .data (initialised globals 18,204, zero-valued runs 122). Authored **375,850 B, 61.8% ->
+394,176 B, 64.8%** of 607,960; with generated modules **531,562 B, 87.4% -> 549,888 B, 90.4%**. Whole-file build
+exact. smartdeform_'s 16 B would follow if the declarations of DeformPointHeight/Width/XAdd/YAdd took C linkage
+(a header change, owner's call; it may move count-sensitive rows).
+
 ## Imports, headers and resources taken from the supplied executable (lane O221, 2026-12-01)
 
 User decision (2026-12-01, in the owner session): "For "Imports, file headers, resources (icons, dialogs)" we
