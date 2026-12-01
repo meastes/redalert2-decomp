@@ -11678,7 +11678,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			result = CallWindowProcA(previous, window, LB_GETITEMDATA, wparam, 0);
 			if (result != LB_ERR) {
 				TextNode * node = (TextNode *)result;
-				if (node == NULL) goto done; // RA2: the node tested after the error test, as gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler does (banked-forms 0x00618D40_refit.cpp; it breaks there)
+				if (node == NULL) goto done; // RA2: the node tested after the error test, as gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler does (src/ownrdraw.cpp; it breaks there)
 				if (message == 0x4cf) {
 					result = node->Reserved_0C;
 				} else {
