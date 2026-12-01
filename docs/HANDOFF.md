@@ -5,6 +5,12 @@ Current state only (2026-11-19 ~08:20Z; account 1 parked, 91% at 04:30Z). Number
 [VC6 notes](VC6_MATCHING_NOTES.md). Open misses and debt: [OPEN_MISSES.md](OPEN_MISSES.md).
 Earlier owner periods are in [history/](history/).
 
+## Code tail deadline 2026-12-08 (user, 2026-12-01)
+
+- List_Proc (base M0, private/dossiers/f9/e_m0a.py) and Init_Control_Animation (base qb_M_totbt, private/dossiers/f10) are the open code functions. Codex scored search until 2026-12-08: codex1 List_Proc (pointer 2 points at the GetParent address at WM_RBUTTONDOWN; one more node before the reset loop), codex2 ICA (caller block node counts; data/type tie at 91). Harness: coordination tools/c2score (lane O224).
+- Fable only with a named source form and a predicted count change; no reset for diagnosis.
+- On 2026-12-08, if unsolved, the user chooses: a flagged forced form or accept the guarded drafts (see DECISIONS, 2026-12-01).
+
 ## Owner handoff (2026-11-30 ~17:35Z, account 1, before a compaction): start here
 
 **Account 1 pacing.** The user switched to account 1 at about 17:25Z. Opening reading 17:27Z: all models 0%, Fable 0%; both reset Sun 6 Dec 14:00Z. Budget about 0.68 points an hour per meter (95% over 140 h, ~16/day); plan shows "Max", so treat the first hours as calibration. Start with two lanes, hold further attempt lanes until the review session ("Recovery process review", uds:/tmp/cc-socks/85165.sock) reads the meter: send it a reading request about 19:30Z. Attempt lanes may run on Fable or Opus Max (user 2026-11-29); landings/records on ordinary Opus. Account 2 closed at 96% (17:11Z); it was cancelled.
