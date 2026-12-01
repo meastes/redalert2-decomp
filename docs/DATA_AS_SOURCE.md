@@ -25,6 +25,37 @@ B, the original headers, not the linker's 1,024-byte header), the original file 
 and requires the whole file to equal the supplied executable. Nothing in these three kinds is authored or
 generated.
 
+## Late-linked and library regions: owners (lane O222, 2026-12-01; Windows workers codex3/codex4)
+
+The item 4 rows classed late-linked-region and library-region (worklist labels name the unit whose data they
+follow, not their owner) were traced to their real objects: (a) C++ data of a unit we compile, (b) data of a
+tracked assembly module, (c) library data and its section fill. **No C++ definition came out of it**, so the
+authored figure stays 375,850 B (61.8% of 607,960).
+
+- **(c) library, left alone (library ledger, not authored source): about 12.0 KB.** VC98 `UUID.LIB` interface
+  ids (IPersist, IPersistStream, IUnknown, IClassFactory, IEnumConnections, IConnectionPoint,
+  IConnectionPointContainer, IEnumConnectionPoints, IStream; 0x7AFCC4-0x7AFD50, 12 B each past the first dword);
+  DirectX 6.1 `DXGUID.LIB` dxguid.obj (its one 6,256-byte .rdata section whole at 0x7AFD70, 5,209 B in the
+  dsurface row); VC6 SP3 `LIBCMT.LIB` members typinfo, rtti, setlocal, output, testfdiv, cvt, stdexcpt, throw,
+  fpexcept, crt0msg/assert, getqloc, timeset, days, strftime, lconv, crtmbox, x10fout, initcon, getch, fpinit,
+  _file, exsup, ctype, cscanf, dosmap, input, ioinit, mbctype, winput, unhandld (0x7B1634-0x7B24FC in .rdata,
+  0x82EBE8-0x8307D0 in .data); VC6 `COMSUPP.LIB` comraise.obj's fill. Pooled literals present in two CRT members
+  keep both owners named.
+- **(b) tracked assembly modules: about 26.0 KB**, each the module's own `.data` section, which the archive text
+  already defines: soscodec.obj 9,060 B at 0x8286F0, vqa_sos.obj 9,056 B at 0x82C870, olsosdec.obj 210 B at
+  0x828604, smartdeform_.obj 16 B at 0x8286E0 (DeformPointHeight/Width/XAdd/YAdd), all four equal to the image
+  as assembled unchanged (re-checked on the Mac from the build's MASM objects); winasm.obj TopLine/BottomLine/
+  LineBuffer (7,680 B of zeros) and detproc.obj (UseCMOV .. VendorID, 23 B) whose archive layouts differ from the
+  image: RA2 has 4 more bytes before LineBuffer and a CPUModel byte (0x8015A4, symbols.csv) between CPUType and
+  VendorID. The build places assembly procedures only, never an assembly module's data sections, so none of
+  these bytes is measured yet; placing whole archive `.data` sections that compare exact is the next tool gain
+  (about 18.3 KB with the archive text unchanged). The CPUModel line codex4 offered for asm/detproc.asm (with
+  ra2-decomp's `DAT_0084E864` renamed in asm/ra2asm/detproc.asm) is held: both files are adopted unchanged, and
+  the line earns nothing until module data is placed.
+- **Unresolved, no definition:** 2,048 zero bytes at 0x827E04 after the fastmath tables (no owner evidenced);
+  4 zero bytes before winasm's LineBuffer; 8 bytes of auddev's bss between audioDataStruct's extent and
+  audioExclusiveSystemLoaded (0x830B40, layout only; no type or use).
+
 ## Data reproduced from source: the measure on this tree (lane O89, 2026-11-25)
 
 User decision (2026-11-25): STATUS prints a second measured line, **data reproduced from source**, beside the

@@ -8063,31 +8063,6 @@ void BuildingClass::Repair_AI(void)
 
 
 
-// RA2: the ore level of a silo, in quarters of the capacity rounded to nearest, clamped to 0..3 (an inline helper of 0x44BD40)
-static inline int Silo_Storage_Frame(BuildingClass * building)
-{
-	int frame = 0;
-	if (building->Class->Capacity > 0) {
-		int stored = (int)building->Storage.Get_Total_Amount();
-		stored = (int)((unsigned int)stored << 2);
-		frame = (int)((double)stored / building->Class->Capacity + 0.5);
-		if (frame < 0) return(0);
-		if (frame > 3) return(3);
-	}
-	return(frame);
-}
-
-// RA2: the ore level of a refinery, in quarters of the capacity truncated (an inline helper of 0x44BD40)
-static inline int Refinery_Storage_Stage(BuildingClass * building)
-{
-	int stored = (int)building->Storage.Get_Total_Amount();
-	if (stored != 0) {
-		stored = (int)building->Storage.Get_Total_Amount();
-		stored = (int)((unsigned int)stored << 2) / building->Class->Capacity;
-	}
-	return(stored);
-}
-
 /***********************************************************************************************
  * BuildingClass::Animation_AI -- Handles normal building animation processing.                *
  *                                                                                             *
@@ -8118,7 +8093,11 @@ void BuildingClass::Animation_AI(void)
 	}
 
 	if (Class->IsSiloDamage) {
-		int stage = Silo_Storage_Frame(this); // RA2: the frame of an inline helper
+		int amount = 0;
+		if (Class->Capacity > 0) {
+			amount = (int)((double)(4 * (int)Storage.Get_Total_Amount()) / Class->Capacity + 0.5);
+		}
+		int stage = amount < 0 ? 0 : (amount > 3 ? 3 : amount);
 		AnimClass * anim = Anims[BANIM_SPECIAL_ONE];
 		if (stage != 0) {
 			if (anim == NULL) {
@@ -8134,19 +8113,25 @@ void BuildingClass::Animation_AI(void)
 	}
 
 	if (Class->IsRefinery) { // RA2: the ore level of a refinery shows in the four active animations
-		int stage = Refinery_Storage_Stage(this);
-		if (StorageFilledSlots != stage) {
-			int previous = StorageFilledSlots;
-			if (previous >= 3) {
+		int level = (int)Storage.Get_Total_Amount();
+		if (level != 0) {
+			level = (4 * (int)Storage.Get_Total_Amount()) / Class->Capacity;
+		}
+		if (StorageFilledSlots != level) {
+			if (StorageFilledSlots >= 3) {
 				End_Anim(BANIM_ACTIVE_FOUR);
-			} else if (previous >= 2) {
+			} else if (StorageFilledSlots >= 2) {
 				End_Anim(BANIM_ACTIVE_THREE);
-			} else if (previous >= 1) {
+			} else if (StorageFilledSlots >= 1) {
 				End_Anim(BANIM_ACTIVE_TWO);
-			} else if (previous >= 0) {
+			} else if (StorageFilledSlots >= 0) {
 				End_Anim(BANIM_ACTIVE_ONE);
 			}
-			StorageFilledSlots = Refinery_Storage_Stage(this); // RA2: recomputed
+			level = (int)Storage.Get_Total_Amount();
+			if (level != 0) {
+				level = (4 * (int)Storage.Get_Total_Amount()) / Class->Capacity;
+			}
+			StorageFilledSlots = level;
 			if (StorageFilledSlots >= 3) {
 				Begin_Anim(BANIM_ACTIVE_FOUR, !(HealthRatio > Rule->ConditionYellow));
 			} else if (StorageFilledSlots >= 2) {
