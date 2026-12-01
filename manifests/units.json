@@ -135604,6 +135604,15 @@
     "main_source": "src/recovered/sidebar.cpp"
    },
    {
+    "entry": "006802d0",
+    "body": 1732,
+    "padding": 12,
+    "symbol": "?Recalc@StripClass@SidebarClass@@QAE_NXZ",
+    "main_symbol": "?Unknown_006802D0@StripClass@SidebarClass@@QAE_NXZ",
+    "main_source": "src/recovered/sidebar.cpp",
+    "bound": "image-derived"
+   },
+   {
     "entry": "006809a0",
     "body": 46,
     "padding": 2,
@@ -135839,9 +135848,18 @@
     "entry": "00682520",
     "body": 29,
     "padding": 3,
-    "symbol": "?get@Leaf_682520@@QAEIXZ",
+    "symbol": "??0StageClass@@QAE@XZ",
     "main_symbol": "?get@Leaf_682520@@QAEIXZ",
     "main_source": "src/recovered/sidebar.cpp"
+   },
+   {
+    "entry": "00682540",
+    "body": 59,
+    "padding": 5,
+    "symbol": "??_EBuildType@StripClass@SidebarClass@@QAEPAXI@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
    },
    {
     "entry": "00682580",
