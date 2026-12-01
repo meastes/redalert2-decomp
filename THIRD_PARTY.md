@@ -115,7 +115,7 @@ Paths under `src/recovered/` in these entries are the earlier tree's, at the tag
   (including the EA line where present) and the commit subject says "from TibSun <file>". Acceptance is unchanged.
 
 - **Pinned Yuri's Revenge sources (`yr/`, lane Y1, user decision 2026-11-15)**: `yr/ra2-decomp` is a pinned copy of
-  ra2-decomp at `cb43f59e092f9460365ecab2e6b414df7c1c26b4` (2026-11-27; moved from `ac45ee9e` by ports lane P81, earlier `8719494` by P64 and `f8d8d53`) (`src/`, `include/`, `COPYING.md`, `LICENSE`, `README.md`
+  ra2-decomp at `5d9f1c00ea36c1940f561b749f33e3e930092176` (2026-12-01; moved from `cb43f59e` by ports lane P90, earlier `ac45ee9e` by P81, `8719494` by P64 and `f8d8d53`) (`src/`, `include/`, `COPYING.md`, `LICENSE`, `README.md`
   and the `data/` function map, manifest, names, library and module tables), GPL-3.0-or-later with Electronic Arts'
   section 7 terms on files carrying an EA or OpenTS copyright line; `data/` and the tooling text are MIT. `yr/tibsun`
   is a pinned copy of the OpenTS TibSun archive's headers (`code/**/*.h`, `LICENSE.md`, `README.md`) at

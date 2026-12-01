@@ -7,7 +7,7 @@ are untouched.
 
 | Copy | Source | Commit | Licence |
 | --- | --- | --- | --- |
-| `ra2-decomp/` | gibbo101/ra2-decomp (local clone `private/reference/ra2-decomp`) | `cb43f59e092f9460365ecab2e6b414df7c1c26b4` (2026-11-27; moved from `ac45ee9e` by ports lane P81, earlier `8719494` by P64) | `src/`, `include/`: GPL-3.0-or-later (`ra2-decomp/COPYING.md`), EA's section 7 terms on files that carry EA or OpenTS material; `data/` (the function map, manifest and names used by the native pipeline): MIT (`ra2-decomp/LICENSE`) |
+| `ra2-decomp/` | gibbo101/ra2-decomp (local clone `private/reference/ra2-decomp`) | `5d9f1c00ea36c1940f561b749f33e3e930092176` (2026-12-01; moved from `cb43f59e` by ports lane P90, earlier `ac45ee9e` by P81 and `8719494` by P64) | `src/`, `include/`: GPL-3.0-or-later (`ra2-decomp/COPYING.md`), EA's section 7 terms on files that carry EA or OpenTS material; `data/` (the function map, manifest and names used by the native pipeline): MIT (`ra2-decomp/LICENSE`) |
 | `tibsun/` | OpenTS-Developers/TibSun (local clone `private/reference/TibSun`), headers only (`code/**/*.h`), which ra2-decomp's build falls back on | `dbfbfbfaac40364ce7e1cd8fad7bcade5c6fb0d4` (2026-08-27; ra2-decomp's pinned `TIBSUN_COMMIT`) | GPL-3.0-or-later with EA's section 7 terms (`tibsun/LICENSE.md`) |
 
 Copied with `git archive` at those commits; nothing was downloaded. To move the pin, archive the
