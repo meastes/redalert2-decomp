@@ -4065,3 +4065,5 @@ int Required_CD_Number(void) // RA2: ra2-decomp's twin is YR's 0x68BFE0
 	}
 	return(result);
 }
+
+int SavedSpeechVolume = AUDIO_VOLUME_MAX;

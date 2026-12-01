@@ -63,6 +63,36 @@
     "??RCRCEngine@@QAEXH@Z": 4800304,
     "??1ObjectClass@@UAE@XZ": 6104368,
     "??3@YAXPAX@Z": 7871803,
+    "??_C@_0M@EPLG@Attack?5Move?$AA@": 8181740,
+    "??_C@_04EGHG@Wait?$AA@": 8181752,
+    "??_C@_0BB@MGKP@Paradrop?5Overfly?$AA@": 8181760,
+    "??_C@_0BC@PJAB@Paradrop?5Approach?$AA@": 8181780,
+    "??_C@_06EBHE@Patrol?$AA@": 8181800,
+    "??_C@_04NKD@Open?$AA@": 8181808,
+    "??_C@_08IBNH@Harmless?$AA@": 8181816,
+    "??_C@_07OIEA@Missile?$AA@": 8181828,
+    "??_C@_06GPOE@Rescue?$AA@": 8181836,
+    "??_C@_06NNPN@Repair?$AA@": 8181844,
+    "??_C@_07PHLK@Selling?$AA@": 8181852,
+    "??_C@_0N@BLAM@Construction?$AA@": 8181860,
+    "??_C@_08NBJL@Sabotage?$AA@": 8181876,
+    "??_C@_06KBLF@Unload?$AA@": 8181888,
+    "??_C@_04MLBM@Hunt?$AA@": 8181896,
+    "??_C@_06BEMO@Ambush?$AA@": 8181904,
+    "??_C@_04DFLL@Stop?$AA@": 8181912,
+    "??_C@_06JCBD@Return?$AA@": 8181920,
+    "??_C@_0L@NKO@Area?5Guard?$AA@": 8181928,
+    "??_C@_07KEBN@Harvest?$AA@": 8181940,
+    "??_C@_05DDCD@Eaten?$AA@": 8181948,
+    "??_C@_07JNMH@Capture?$AA@": 8181956,
+    "??_C@_05LEJJ@Enter?$AA@": 8181964,
+    "??_C@_06JCLH@Sticky?$AA@": 8181972,
+    "??_C@_05ICEM@Guard?$AA@": 8181980,
+    "??_C@_07CACK@Retreat?$AA@": 8181988,
+    "??_C@_05BJMK@QMove?$AA@": 8181996,
+    "??_C@_04LCOO@Move?$AA@": 8182004,
+    "??_C@_06MBHJ@Attack?$AA@": 8182012,
+    "??_C@_05BKOF@Sleep?$AA@": 8182020,
     "_$E2": 5849872,
     "_$E5": 5849920,
     "_$E8": 5849952,
@@ -315,7 +345,7 @@
           "resolved": 10947688
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5849872,
@@ -367,7 +397,7 @@
           "resolved": 10947760
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5849920,
@@ -419,7 +449,7 @@
           "resolved": 10947744
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5849952,
@@ -471,7 +501,7 @@
           "resolved": 10947736
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5849984,
@@ -523,7 +553,7 @@
           "resolved": 10947696
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850016,
@@ -575,7 +605,7 @@
           "resolved": 10947656
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850048,
@@ -659,7 +689,7 @@
           "resolved": 10947768
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850080,
@@ -719,7 +749,7 @@
           "resolved": 10947704
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850144,
@@ -779,7 +809,7 @@
           "resolved": 10947728
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850192,
@@ -839,7 +869,7 @@
           "resolved": 10947752
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850240,
@@ -883,7 +913,7 @@
           "resolved": 10947682
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850288,
@@ -935,7 +965,7 @@
           "resolved": 10947720
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850304,
@@ -995,7 +1025,7 @@
           "resolved": 10947676
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850336,
@@ -1071,7 +1101,7 @@
           "resolved": 8020436
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850368,
@@ -1098,7 +1128,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850480,
@@ -1125,7 +1155,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850496,
@@ -1152,7 +1182,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850512,
@@ -1179,7 +1209,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850528,
@@ -1206,7 +1236,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850544,
@@ -1233,7 +1263,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850560,
@@ -1260,7 +1290,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850576,
@@ -1287,7 +1317,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850592,
@@ -1314,7 +1344,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850608,
@@ -1341,7 +1371,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850624,
@@ -1368,7 +1398,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850640,
@@ -1395,7 +1425,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850656,
@@ -1422,7 +1452,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850672,
@@ -1449,7 +1479,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850688,
@@ -1476,7 +1506,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850704,
@@ -1503,7 +1533,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850720,
@@ -1530,7 +1560,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850736,
@@ -1557,7 +1587,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850752,
@@ -1584,7 +1614,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850768,
@@ -1611,7 +1641,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850784,
@@ -1638,7 +1668,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850800,
@@ -1665,7 +1695,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850816,
@@ -1692,7 +1722,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850832,
@@ -1719,7 +1749,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850848,
@@ -1746,7 +1776,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850864,
@@ -1773,7 +1803,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850880,
@@ -1817,7 +1847,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850896,
@@ -1844,7 +1874,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5850992,
@@ -2361,7 +2391,7 @@
           "resolved": 5851975
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5851024,
@@ -2405,7 +2435,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852240,
@@ -2432,7 +2462,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852336,
@@ -2459,7 +2489,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852448,
@@ -2486,7 +2516,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852544,
@@ -2522,7 +2552,7 @@
           "resolved": 10748854
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852592,
@@ -2549,7 +2579,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852624,
@@ -2593,7 +2623,7 @@
           "resolved": 8181620
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852688,
@@ -2909,7 +2939,7 @@
           "resolved": 7976464
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5852720,
@@ -2961,7 +2991,7 @@
           "resolved": 8181740
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853152,
@@ -3005,7 +3035,7 @@
           "resolved": 8183500
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853216,
@@ -3097,7 +3127,7 @@
           "resolved": 4293914225
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853248,
@@ -3133,7 +3163,7 @@
           "resolved": 10748848
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853392,
@@ -3160,7 +3190,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853408,
@@ -3196,7 +3226,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853424,
@@ -3223,7 +3253,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853472,
@@ -3299,7 +3329,7 @@
           "resolved": 2018267
         }
       ],
-      "source_sha256": "63f0403d387986c84c1760b0fd3b093a4b28c1d18604c7dfcdcfa7dd3812e77e",
+      "source_sha256": "2b74d1157fe88cdfcf43678db33ecd9d24385eca1697b6c261e02037c22fcf4e",
       "source": "src/mission.cpp",
       "population": "rebuild-mission",
       "source_order": 5853488,

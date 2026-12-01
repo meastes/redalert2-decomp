@@ -121399,7 +121399,11 @@
     "result": "build/class-work/codex2/blight-answer-probes/reuse_rotation_vector.json",
     "guard": "#if 0"
    }
-  ]
+  ],
+  "data_bound_by": {
+   "?LightBehaviorNames@@3PAPBDA": "content"
+  },
+  "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220."
  },
  "teamtype": {
   "core": [

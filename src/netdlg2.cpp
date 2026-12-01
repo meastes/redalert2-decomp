@@ -2879,3 +2879,5 @@ void __cdecl Join_Lobby_Reset_Ready(void) // RA2: 0x005C2940; sends message 0x4D
 	HWND button = GetDlgItem(dialog, IDC_ACCEPT);
 	SendMessage(button, 0x4DC, 0, 0);
 }
+
+bool Net2JoinListEnabled = true;

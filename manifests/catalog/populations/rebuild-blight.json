@@ -97,6 +97,7 @@
     "??RCRCEngine@@QAEXN@Z": 4800368,
     "??RCRCEngine@@QAEXH@Z": 4800304,
     "??RCRCEngine@@QAEX_N@Z": 4800128,
+    "??_C@_06IHCL@Follow?$AA@": 8189276,
     "_$E2": 4402640,
     "_$E5": 4402688,
     "_$E8": 4402720,
@@ -272,6 +273,10 @@
       "full_extent_sha256": "2d61c888057cf5e0a88338e127ba30b34262e2bd8fc2ff34f6341ecab10679e0",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E2",
       "symbol_prefix": "_$E2",
       "options": [
@@ -324,7 +329,7 @@
           "resolved": 8710672
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402640,
@@ -340,6 +345,10 @@
       "full_extent_sha256": "ce00e31e68098f19f75e99f5bffdcd343e18b5e32a438080b3a38d30b59a94c5",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E5",
       "symbol_prefix": "_$E5",
       "options": [
@@ -376,7 +385,7 @@
           "resolved": 8710744
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402688,
@@ -392,6 +401,10 @@
       "full_extent_sha256": "c5d2fe2bed969c8d80175d8f7aad642212567b651e05eb067d0f13664131ec99",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E8",
       "symbol_prefix": "_$E8",
       "options": [
@@ -428,7 +441,7 @@
           "resolved": 8710728
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402720,
@@ -444,6 +457,10 @@
       "full_extent_sha256": "3f263f1061612bcf2ff69a8a3ce4d895bc8f61f29ce62b5d24e02db66b9774cc",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E11",
       "symbol_prefix": "_$E11",
       "options": [
@@ -480,7 +497,7 @@
           "resolved": 8710720
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402752,
@@ -496,6 +513,10 @@
       "full_extent_sha256": "b8d94d5039a5b4e971e8c791167fd35d256e5c8957d414c890d76f35f051f1b3",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E14",
       "symbol_prefix": "_$E14",
       "options": [
@@ -532,7 +553,7 @@
           "resolved": 8710680
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402784,
@@ -548,6 +569,10 @@
       "full_extent_sha256": "457dd65fa33cce7b5308eadf66db869e7b0ef5a3f3411552a8b69bc04c85c761",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E17",
       "symbol_prefix": "_$E17",
       "options": [
@@ -584,7 +609,7 @@
           "resolved": 8710640
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402816,
@@ -600,6 +625,10 @@
       "full_extent_sha256": "633dff9603223d04246e734f5092626b7d2b472eda224329516b9db04845eb92",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E20",
       "symbol_prefix": "_$E20",
       "options": [
@@ -668,7 +697,7 @@
           "resolved": 8710752
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402848,
@@ -684,6 +713,10 @@
       "full_extent_sha256": "154b24fb24ac0e9aaa769ab5c7520c665eef95af282fe0eca2bd4ae95b8191eb",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E23",
       "symbol_prefix": "_$E23",
       "options": [
@@ -728,7 +761,7 @@
           "resolved": 8710688
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402912,
@@ -744,6 +777,10 @@
       "full_extent_sha256": "76c1142a9abb83bd3fea4aa39e7de3b2d70227963f01c55d6c6b9cdfaf0f66ba",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E26",
       "symbol_prefix": "_$E26",
       "options": [
@@ -788,7 +825,7 @@
           "resolved": 8710712
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4402960,
@@ -804,6 +841,10 @@
       "full_extent_sha256": "07584313d49fb2f9391142c26861a3e8ee1d57279048c0074ec67486aa5709d0",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E29",
       "symbol_prefix": "_$E29",
       "options": [
@@ -848,7 +889,7 @@
           "resolved": 8710736
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4403008,
@@ -864,6 +905,10 @@
       "full_extent_sha256": "b5d6e459e117e13d836251f2d171e968c43266c8437ff094748f9afbf303ad30",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E32",
       "symbol_prefix": "_$E32",
       "options": [
@@ -892,7 +937,7 @@
           "resolved": 8710666
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4403056,
@@ -908,6 +953,10 @@
       "full_extent_sha256": "295935247f67e9a8bb81441fdf8985b78682ea1fcbf725bd5189d6037c4943d2",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E35",
       "symbol_prefix": "_$E35",
       "options": [
@@ -944,7 +993,7 @@
           "resolved": 8710704
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4403072,
@@ -960,6 +1009,10 @@
       "full_extent_sha256": "afa13dde0fd7b2f9c136132371404d8a82eefff2cd20595157ce72f37b5db2b1",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "_$E38",
       "symbol_prefix": "_$E38",
       "options": [
@@ -1004,7 +1057,7 @@
           "resolved": 8710660
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4403104,
@@ -1020,6 +1073,10 @@
       "full_extent_sha256": "305a999d952c43c1e7bf64d062cc7f21db6642b696d154985ca5357d7b600b33",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "??0BuildingLightClass@@QAE@PAVTechnoClass@@@Z",
       "symbol_prefix": "??0BuildingLightClass@@QAE@PAVTechnoClass@@@Z",
       "options": [
@@ -1368,7 +1425,7 @@
           "resolved": 8806948
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4403136,
@@ -1384,6 +1441,10 @@
       "full_extent_sha256": "8562f3ebe3c84c71e4e4b82f76da34cae3ff91f74d2d8554711adcf92aa028d6",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "??1BuildingLightClass@@UAE@XZ",
       "symbol_prefix": "??1BuildingLightClass@@UAE@XZ",
       "options": [
@@ -1508,7 +1569,7 @@
           "resolved": 1700285
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4403952,
@@ -1524,6 +1585,10 @@
       "full_extent_sha256": "da405e362ba8aaf671d9fa8b6479948e9291cbefb4eeaa412042c17167a431c9",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
       "symbol_prefix": "?Draw_It@BuildingLightClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
       "options": [
@@ -1944,7 +2009,7 @@
           "resolved": 8624476
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4404096,
@@ -1960,6 +2025,10 @@
       "full_extent_sha256": "e4a223a4300b7cac00c382d9606c477171cd76dc0ab03301509dd5d25e4c8f46",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?AI@BuildingLightClass@@UAEXXZ",
       "symbol_prefix": "?AI@BuildingLightClass@@UAEXXZ",
       "options": [
@@ -2276,7 +2345,7 @@
           "resolved": 2620800
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4405616,
@@ -2292,6 +2361,10 @@
       "full_extent_sha256": "a907b58aafff460f30ed4348c17566f65f8e3481d9f1956999f118f4f3213ab5",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Fetch_Object_Size@BuildingLightClass@@UBEHXZ",
       "symbol_prefix": "?Fetch_Object_Size@BuildingLightClass@@UBEHXZ",
       "options": [
@@ -2303,7 +2376,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407440,
@@ -2319,6 +2392,10 @@
       "full_extent_sha256": "1fcd9cd32697294799f5010cc6de9d821921403a087a7d26e7be547e8e083d34",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z",
       "symbol_prefix": "?GetClassID@BuildingLightClass@@UAGJPAU_GUID@@@Z",
       "options": [
@@ -2363,7 +2440,7 @@
           "resolved": 8002732
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407456,
@@ -2379,6 +2456,10 @@
       "full_extent_sha256": "6ec0bf9c1016fe815ec5202254abe6c2bb13cbb0a27e74ef1d4c3a00d2b02c3a",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z",
       "symbol_prefix": "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z",
       "options": [
@@ -2471,7 +2552,7 @@
           "resolved": 2537948
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407520,
@@ -2487,6 +2568,10 @@
       "full_extent_sha256": "4ba7aafe33c2c9b96424b7f65c0259d13a5e75750bfdc5c45b1f65e1e40e5a14",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z",
       "symbol_prefix": "?Save@BuildingLightClass@@UAGJPAUIStream@@H@Z",
       "options": [
@@ -2507,7 +2592,7 @@
           "resolved": 4294819676
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407632,
@@ -2523,6 +2608,10 @@
       "full_extent_sha256": "33cb7c6b5695e070548b4e7f33d43173b10670c306067b684edf21470a662ef2",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ",
       "symbol_prefix": "?Class_Of@BuildingLightClass@@UBEPBVObjectTypeClass@@XZ",
       "options": [
@@ -2534,7 +2623,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407664,
@@ -2550,6 +2639,10 @@
       "full_extent_sha256": "4e5a4d15a037f4b61cd89c9a7340ac78aebe6ffd6fb3a271865f643c9fc4d6fc",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ",
       "symbol_prefix": "?In_Which_Layer@BuildingLightClass@@UBE?AW4LayerType@@XZ",
       "options": [
@@ -2561,7 +2654,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407680,
@@ -2577,6 +2670,10 @@
       "full_extent_sha256": "f17819804b1744cf3e95f3818ea044c7c51d67968fcfa5e3ac5498e93a1f221a",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z",
       "symbol_prefix": "?Detach@BuildingLightClass@@UAEXPBVAbstractClass@@_N@Z",
       "options": [
@@ -2597,7 +2694,7 @@
           "resolved": 1702445
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407696,
@@ -2613,6 +2710,10 @@
       "full_extent_sha256": "9107ecbe4512713d32206ae934ba455398f39bd8f0ba983db0650117eae06881",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Init_Rotation_Arc@BuildingLightClass@@QAEXPAVTechnoClass@@@Z",
       "symbol_prefix": "?Init_Rotation_Arc@BuildingLightClass@@QAEXPAVTechnoClass@@@Z",
       "options": [
@@ -2737,7 +2838,7 @@
           "resolved": 3452373
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4407760,
@@ -2753,6 +2854,10 @@
       "full_extent_sha256": "b2e42e63973556c7e0855f2fa7daf4269634c7377e2b0eeaaa96d4b2756da4a7",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Set_Behavior_Type@BuildingLightClass@@QAEXW4LightBehaviorType@@@Z",
       "symbol_prefix": "?Set_Behavior_Type@BuildingLightClass@@QAEXW4LightBehaviorType@@@Z",
       "options": [
@@ -2805,7 +2910,7 @@
           "resolved": 3451975
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4408176,
@@ -2821,6 +2926,10 @@
       "full_extent_sha256": "d41d331ab0d09635f389bb4b70b5237b030562db61b9fabc9ffe91ff2a9719da",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Detection_Radius@BuildingLightClass@@QBEHXZ",
       "symbol_prefix": "?Detection_Radius@BuildingLightClass@@QBEHXZ",
       "options": [
@@ -2873,7 +2982,7 @@
           "resolved": 3451666
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4408624,
@@ -2889,6 +2998,10 @@
       "full_extent_sha256": "e21c74b4e5da7b1f98feeb8dc4a70d1cadadbc1d33ed5d58b153f160b9feb6df",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Sweep_Stage@BuildingLightClass@@QBEHXZ",
       "symbol_prefix": "?Sweep_Stage@BuildingLightClass@@QBEHXZ",
       "options": [
@@ -2925,7 +3038,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4408848,
@@ -2941,6 +3054,10 @@
       "full_extent_sha256": "93db3c15e6646e6fd1b34af2628c489c3df28a8c7c5cf3799d820733bc346274",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z",
       "symbol_prefix": "?Compute_CRC@BuildingLightClass@@UBEXAAVCRCEngine@@@Z",
       "options": [
@@ -3057,7 +3174,7 @@
           "resolved": 391040
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409040,
@@ -3073,6 +3190,10 @@
       "full_extent_sha256": "ace8ed2cf0e29efba30f365586930b5485143bdfc8f0699e6b1158307d80e005",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Limbo@BuildingLightClass@@UAE_NXZ",
       "symbol_prefix": "?Limbo@BuildingLightClass@@UAE_NXZ",
       "options": [
@@ -3109,7 +3230,7 @@
           "resolved": 1088409
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409280,
@@ -3125,6 +3246,10 @@
       "full_extent_sha256": "8ac4cb97dfa8828dfc5fcb3585af138bd647af369796ffe062b91f69ed9aef57",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z",
       "symbol_prefix": "?Unlimbo@BuildingLightClass@@UAE_NABVCoord@@W4Dir256@@@Z",
       "options": [
@@ -3161,7 +3286,7 @@
           "resolved": 1088299
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409312,
@@ -3177,6 +3302,10 @@
       "full_extent_sha256": "86d602c279b3d518baa9c9a9c1b95b383526f63f7d48accb01dff0369658b3be",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "??0Coord@@QAE@HHH@Z",
       "symbol_prefix": "??0Coord@@QAE@HHH@Z",
       "options": [
@@ -3188,7 +3317,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409376,
@@ -3205,6 +3334,10 @@
       "full_extent_sha256": "fbe4baecfb52139ca3fea50a6c3659e74957de6d2f458312bc3a550cfbc200ae",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "?Fetch_RTTI@BuildingLightClass@@UBE?AW4RTTIType@@XZ",
       "symbol_prefix": "?Fetch_RTTI@BuildingLightClass@@UBE?AW4RTTIType@@XZ",
       "options": [
@@ -3216,7 +3349,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409408,
@@ -3232,6 +3365,10 @@
       "full_extent_sha256": "800bed056ac320affea5e6fc8242ae1f63437a066eb7507dc1ef953adc1d03a3",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "??_GBuildingLightClass@@UAEPAXI@Z",
       "symbol_prefix": "??_GBuildingLightClass@@UAEPAXI@Z",
       "options": [
@@ -3364,7 +3501,7 @@
           "resolved": 3462235
         }
       ],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409424,
@@ -3380,6 +3517,10 @@
       "full_extent_sha256": "6cd73b5cc6f04f69d64354252be5b13b07c535d14e2b8a87e2b9ade9ef2b33ab",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "data_bound_by": {
+        "?LightBehaviorNames@@3PAPBDA": "content"
+      },
+      "data_bound_by_note": "DECISIONS 'An initialised object no code references, whose bytes locate it uniquely' (content): LightBehaviorNames (0x7CF54C, 16 B), four pointers to the unit's literals \"None (Invisible)\", \"Sweep\", \"Circle\", \"Follow\"; no code of the image reads it. Hypothesis: only the declaration (name, element type char const *, one array of LIGHT_BEHAVIOR_COUNT, from TibSun blight.cpp). Definition by Windows worker codex3, landed by lane O220.",
       "symbol": "??G?$TPoint3D@H@@QBE?BV0@ABV0@@Z",
       "symbol_prefix": "??G?$TPoint3D@H@@QBE?BV0@ABV0@@Z",
       "options": [
@@ -3391,7 +3532,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "5f6094305a898886abe62f2045bb53cad1dbf332b50695950322afaacdfe54cc",
+      "source_sha256": "6f023efde24cf5b5437816c27d767fe7cece1784881ab2f198803f3465bf4bbe",
       "source": "src/blight.cpp",
       "population": "rebuild-blight",
       "source_order": 4409584,

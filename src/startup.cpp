@@ -1721,3 +1721,6 @@ template class TClassFactory<AITriggerTypeClass>;
 template class TClassFactory<NeuronClass>;
 template class TClassFactory<FoggedObjectClass>;
 template class TClassFactory<AlphaShapeClass>;
+
+void * MouseShapes;
+bool MouseShapesAllocated;

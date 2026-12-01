@@ -1310,3 +1310,11 @@ static void Check_For_Focus_Loss(void)
 	return;
 }
 
+int ScrollSpeed = 21;
+
+float ScrollBoost = 2.5f;
+
+int LastNetFrameTimer;
+bool ScenarioSaveNameSet;
+int ScrollKeys;
+int ChatTarget;
