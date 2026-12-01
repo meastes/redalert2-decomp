@@ -928,6 +928,9 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
                   generated_data_bytes=json.loads((destination/'integration-receipt.json').read_text()).get('generated_data_bytes', 0),
                   **({'data_reproduced_bytes':data_measure_result['reproduced_bytes'],
                       'data_file_backed_bytes':data_measure_result['file_backed_bytes'],
+                      # The measure's denominator and the bytes taken from the supplied executable (user 2026-12-01).
+                      'data_measured_bytes':data_measure_result['measured_bytes'],
+                      'data_excluded_bytes':data_measure_result['excluded_bytes'],
                       'data_with_generated_bytes':data_measure_result['with_generated_bytes'],
                       'data_generated_flagged_constants':sorted({c for m in data_measure_result['generated_modules']
                                                                  for c in m['flagged_constants']})}

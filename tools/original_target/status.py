@@ -510,8 +510,10 @@ def fuzzy_cell(row, repository=REPOSITORY):
     return 'fuzzy (best draft scores): **{:.2f}%** (measured from the checkout; progress.csv from the next gated ' \
            'landing)'.format(value)
 
-# Lane D's sizing of the earlier tree (docs/DATA_AS_SOURCE.md, 2026-11-13): proven by module maps and other objects.
-SRC_FINAL_DATA = (151518, 711662)
+# Lane D's sizing of the earlier tree (docs/DATA_AS_SOURCE.md, 2026-11-13): proven by module maps and other objects,
+# on the measure's denominator since lane O221 (607,960 B: 711,662 file-backed less the 103,702 B the build takes from
+# the supplied executable; lane D proved none of those, so its numerator does not move).
+SRC_FINAL_DATA = (151518, 607960)
 
 
 def generated_constants(repository=REPOSITORY):
@@ -526,33 +528,48 @@ def generated_constants(repository=REPOSITORY):
 
 def data_line(rows, repository=REPOSITORY):
     """Data reproduced from source (user, 2026-11-25; data_measure.py names the measure): the file-backed non-code
-    bytes a compiled unit's object reproduces at their original addresses. A report beside the code figure: not in
-    Reproduced .text and not acceptance. From the newest progress row of the series, else the newest measured build.
-    Two rows, always together (review-session ruling 2026-11-26, lane O104): the headline "authored" (unit sources
-    and tracked assembly) and the sub-line "with generated modules" (plus the blocks generated data modules prove)."""
+    bytes a compiled unit's object reproduces at their original addresses, of the file-backed non-code bytes less the
+    three kinds the build takes from the supplied executable (imports, resources, headers + debug directory; user,
+    2026-12-01: "For "Imports, file headers, resources (icons, dialogs)" we should exclude it as we won't reproduce
+    this. The build should take that from the supplied executable instead."), printed on a third row outside the
+    measure. A report beside the code figure: not in Reproduced .text and not acceptance. From the newest progress row
+    of the series, else the newest measured build. Rows always together (review-session ruling 2026-11-26, lane
+    O104): the headline "authored" (unit sources and tracked assembly), the sub-line "with generated modules" (plus
+    the blocks generated data modules prove), and the excluded line."""
+    import data_measure
     row = next((r for r in reversed(rows) if r.get('data_reproduced_bytes')), None)
     if row is not None:
-        value, total, when = int(row['data_reproduced_bytes']), SRC_FINAL_DATA[1], 'gated landing ' + row['time_utc']
+        value, when = int(row['data_reproduced_bytes']), 'gated landing ' + row['time_utc']
+        # Rows from before lane O221 carry no denominator: the image's, restated (their excluded bytes proved none).
+        total = int(row['data_measured_bytes']) if row.get('data_measured_bytes') else \
+            data_measure.FILE_BACKED_BYTES - data_measure.EXCLUDED_BYTES
+        excluded = int(row['data_excluded_bytes']) if row.get('data_excluded_bytes') else data_measure.EXCLUDED_BYTES
         generated = int(row['data_with_generated_bytes']) if row.get('data_with_generated_bytes') else None
     else:
-        import data_measure
         figure = data_measure.latest_build_figure(repository)
         if figure is None:
             return ['| Data reproduced from source, authored | n/a | from the next gated landing |',
-                    '| Data reproduced from source, with generated modules | n/a | from the next gated landing |']
-        value, total, when, generated = figure[0], figure[1], 'whole-file build ' + figure[2], figure[3]
+                    '| Data reproduced from source, with generated modules | n/a | from the next gated landing |',
+                    '| Taken from the supplied executable, not reproduced | n/a | from the next gated landing |']
+        value, total, when, generated, excluded = figure[0], figure[1], 'whole-file build ' + figure[2], figure[3], \
+            figure[5]
     constants = generated_constants(repository)
-    return ('| Data reproduced from source, authored (file-backed non-code bytes, 711,662 B: headers, .rdata, raw '
-            '.data, .rsrc; equal to the original where a compiled unit\'s object or tracked assembly lays them; a '
-            'report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | {:,} B, {:.1f}% '
-            '(lane D sizing, 2026-11-13) | **{:,} B, {:.1f}%** ({}) |\n'  # split below: two rows, always together
+    return ('| Data reproduced from source, authored (of {:,} B: the file-backed non-code bytes, headers, .rdata, raw '
+            '.data, .rsrc, 711,662 B, less imports, resources and headers + debug directory, which the build takes '
+            'from the supplied executable (user, 2026-12-01; the line below); equal to the original where a compiled '
+            'unit\'s object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in '
+            'docs/DATA_AS_SOURCE.md) | {:,} B, {:.1f}% (lane D sizing, 2026-11-13) | **{:,} B, {:.1f}%** ({}) |\n'
             '| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator '
             'computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, '
-            '.data 0x801DC4-0x827E04, 155,712 B; flagged constants: {}) | n/a | {} |').format(
-                SRC_FINAL_DATA[0], 100.0 * SRC_FINAL_DATA[0] / SRC_FINAL_DATA[1], value, 100.0 * value / total, when,
-                '; '.join(constants) or 'none',
+            '.data 0x801DC4-0x827E04, 155,712 B; flagged constants: {}; same denominator) | n/a | {} |\n'
+            '| Taken from the supplied executable, not reproduced (imports: descriptors, IAT, ILT, names; resources, '
+            '.rsrc; headers and the debug directory; outside the data measure, like bss; user decision 2026-12-01: '
+            '"For "Imports, file headers, resources (icons, dialogs)" we should exclude it as we won\'t reproduce '
+            'this. The build should take that from the supplied executable instead.") | {:,} B | {:,} B |').format(
+                total, SRC_FINAL_DATA[0], 100.0 * SRC_FINAL_DATA[0] / SRC_FINAL_DATA[1], value, 100.0 * value / total,
+                when, '; '.join(constants) or 'none',
                 'from the next gated landing' if generated is None else '{:,} B, {:.1f}% ({})'.format(
-                    generated, 100.0 * generated / total, when)).split('\n')
+                    generated, 100.0 * generated / total, when), excluded, excluded).split('\n')
 
 
 def rebuild_first(line):

@@ -5,9 +5,13 @@
     data_measure.py --receipt BUILD_DIR  print the measure a whole-file build recorded (data-measure.json)
 
 The measure, named once ("data reproduced from source"): the file-backed non-code bytes of the
-original image (headers, .rdata, raw .data, .rsrc up to their virtual sizes; 711,662 bytes) that a
-compiled unit's object emits and that equal the original at the address the object's section is
-bound to. Each data section of every compile group of the whole-file build (string literals,
+original image (headers, .rdata, raw .data, .rsrc up to their virtual sizes; 711,662 bytes) less the three kinds
+taken from the supplied executable (imports, resources, headers and the debug directory; 103,702 bytes), so
+607,960 bytes, that a compiled unit's object emits and that equal the original at the address the object's
+section is bound to. User decision (2026-12-01, lane O221): "For "Imports, file headers, resources (icons,
+dialogs)" we should exclude it as we won't reproduce this. The build should take that from the supplied
+executable instead." Those three kinds stay in the by-kind split, marked excluded, and are reported on their own
+line ("taken from the supplied executable, not reproduced"), outside the measure like bss. Each data section of every compile group of the whole-file build (string literals,
 float constants, tables, vtables, RTTI, initialised globals, initializer tables, zero-filled
 globals inside raw .data) is laid out by the audit's own duplicate check
 (verify_manifest.original_duplicate, the check the build already requires of every allocatable data
@@ -41,6 +45,7 @@ to the next known item start (at most 4 KB) over bytes no object proves.
 import argparse
 from array import array
 import json
+import operator
 from pathlib import Path
 import struct
 import sys
@@ -48,6 +53,12 @@ import sys
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+# Kinds the build takes from the supplied executable and the measure leaves out (user, 2026-12-01, lane O221).
+EXCLUDED = ('imports', 'resources', 'headers')
+# The image's figures, for receipts and progress rows from before lane O221 that carry the old denominator only
+# (no row or receipt has ever proven a byte of the excluded kinds: the build never emits them).
+FILE_BACKED_BYTES = 711662
+EXCLUDED_BYTES = 103702
 KINDS = (
     ('strings', 'String literals'),
     ('floats', 'Float constants (`__real@`)'),
@@ -442,20 +453,30 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=()):
         else:
             row['rest'] += n
     file_backed = sum(row['bytes'] for name, row in rows.items() if name != 'bss')
-    reproduced = sum(row['proven'] for name, row in rows.items() if name != 'bss')
-    # With generated modules: the authored bytes plus each proven module's whole block, counted once.
+    excluded = sum(rows[name]['bytes'] for name in EXCLUDED)
+    measured = file_backed - excluded
+    reproduced = sum(row['proven'] for name, row in rows.items() if name != 'bss' and name not in EXCLUDED)
+    # With generated modules: the authored bytes plus each proven module's whole block, counted once (bytes of the
+    # excluded kinds never count).
+    left_out = {0, BSS} | {CODE[name] for name in EXCLUDED}
+    keep = bytes(0 if code in left_out else 1 for code in range(256))     # kind -> 1 where the measure counts it
     with_generated = bytearray(proven)
     for module in generated:
         lo, hi = (int(x, 16) - base for x in module['range'])
         with_generated[lo:hi] = bytes(backed[lo:hi])
+    with_generated = bytes(map(operator.and_, with_generated, bytes(image.kind).translate(keep)))
     generated_bytes = sum(with_generated) - reproduced
     bss_laid = sum(e - s for s, e in union((va, va + n) for va, n in proof['bss'])
                    if image.kind_at(s) == BSS)
     copies = {(va, n) for va, n, _, _ in proof['copies']}
-    return dict(measure='data reproduced from source', file_backed_bytes=file_backed, reproduced_bytes=reproduced,
-                reproduced_percent=round(100.0 * reproduced / file_backed, 3),
+    return dict(measure='data reproduced from source',
+                # file_backed_bytes: every file-backed non-code byte; measured_bytes: the measure's denominator,
+                # file-backed less the excluded kinds (excluded_bytes, taken from the supplied executable).
+                file_backed_bytes=file_backed, measured_bytes=measured, excluded_bytes=excluded,
+                excluded_kinds=list(EXCLUDED), reproduced_bytes=reproduced,
+                reproduced_percent=round(100.0 * reproduced / measured, 3) if measured else 0.0,
                 with_generated_bytes=reproduced + generated_bytes,
-                with_generated_percent=round(100.0 * (reproduced + generated_bytes) / file_backed, 3),
+                with_generated_percent=round(100.0 * (reproduced + generated_bytes) / measured, 3) if measured else 0.0,
                 generated_modules=[dict(name=m['name'], range=m['range'], bytes=m['bytes'],
                                         flagged_constants=m.get('flagged_constants', [])) for m in generated],
                 kinds=rows,
@@ -479,17 +500,23 @@ def run_on_build(audit, catalog, destination, groups):
 
 
 def table_markdown(result):
+    """The by-kind table: the measured kinds and their total, then the kinds taken from the supplied executable
+    (excluded, user 2026-12-01), then bss; both outside the measure."""
     lines = ['| Kind | Bytes | Reproduced from source | Referenced by matched code, not yet emitted | Rest |',
              '| --- | ---: | ---: | ---: | ---: |']
-    total = dict(bytes=0, proven=0, referenced=0, rest=0)
-    for name, label in KINDS:
-        row = result['kinds'][name]
-        lines.append('| %s | %s | %s | %s | %s |' % (label, *(format(row[k], ',') for k in
-                                                             ('bytes', 'proven', 'referenced', 'rest'))))
-        for k in total:
-            total[k] += row[k]
-    lines.append('| **File-backed total** | **%s** | **%s** | **%s** | **%s** |' % tuple(
-        format(total[k], ',') for k in ('bytes', 'proven', 'referenced', 'rest')))
+    columns = ('bytes', 'proven', 'referenced', 'rest')
+
+    def add(label, names, bold=False):
+        total = {k: sum(result['kinds'][n][k] for n in names) for k in columns}
+        cell = '**%s**' if bold else '%s'
+        lines.append('| %s | %s |' % (cell % label, ' | '.join(cell % format(total[k], ',') for k in columns)))
+    measured = [name for name, _ in KINDS if name not in EXCLUDED]
+    for name in measured:
+        add(dict(KINDS)[name], [name])
+    add('Measured total (file-backed, less the kinds taken from the supplied executable)', measured, bold=True)
+    for name in EXCLUDED:
+        add('%s: excluded, taken from the supplied executable' % dict(KINDS)[name], [name])
+    add('Taken from the supplied executable, not reproduced (user, 2026-12-01)', list(EXCLUDED), bold=True)
     row = result['kinds']['bss']
     lines.append('| Zero-initialised globals (bss), not file-backed | %s | (no bytes to prove; %s laid out) | %s | %s |' % (
         format(row['bytes'], ','), format(result['bss_laid_out_bytes'], ','), format(row['referenced'], ','),
@@ -498,9 +525,10 @@ def table_markdown(result):
 
 
 def latest_build_figure(repository=REPOSITORY):
-    """(reproduced bytes, file-backed bytes, receipt time, with-generated bytes or None, flagged constants) from the
-    newest exact whole-file build receipt under build/ that carries the measure (gated builds: build/r/wfo*), else
-    None."""
+    """(reproduced bytes, measured bytes (the denominator), receipt time, with-generated bytes or None, flagged
+    constants, excluded bytes) from the newest exact whole-file build receipt under build/ that carries the measure
+    (gated builds: build/r/wfo*), else None. A receipt from before lane O221 carries the file-backed total only: its
+    denominator is that total less the excluded kinds (their reproduced bytes were always zero)."""
     found = []
     for pattern in ('build/r/wfo*/build-receipt.json', 'build/*/build-receipt.json'):
         found.extend(Path(repository).glob(pattern))
@@ -512,22 +540,45 @@ def latest_build_figure(repository=REPOSITORY):
         if receipt.get('whole_file_exact') and 'data_reproduced_bytes' in receipt:
             import time
             when = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(path.stat().st_mtime))
-            return (receipt['data_reproduced_bytes'], receipt['data_file_backed_bytes'], when,
-                    receipt.get('data_with_generated_bytes'), receipt.get('data_generated_flagged_constants', []))
+            if 'data_measured_bytes' in receipt:
+                measured, excluded = receipt['data_measured_bytes'], receipt['data_excluded_bytes']
+            else:
+                excluded = EXCLUDED_BYTES if receipt['data_file_backed_bytes'] == FILE_BACKED_BYTES else 0
+                measured = receipt['data_file_backed_bytes'] - excluded
+            return (receipt['data_reproduced_bytes'], measured, when,
+                    receipt.get('data_with_generated_bytes'), receipt.get('data_generated_flagged_constants', []),
+                    excluded)
     return None
 
 
 def progress_columns(repository=REPOSITORY):
     """The progress.csv columns of the series (its own columns; no break in the others): bytes and share of the
-    file-backed non-code bytes, from the newest gated build's receipt; empty when no build measured it."""
+    measure's denominator, the denominator itself and the bytes taken from the supplied executable (lane O221), from
+    the newest gated build's receipt; empty when no build measured it."""
     figure = latest_build_figure(repository)
     if figure is None:
         return dict(data_reproduced_bytes='', data_reproduced_share='', data_with_generated_bytes='',
-                    data_with_generated_share='')
+                    data_with_generated_share='', data_measured_bytes='', data_excluded_bytes='')
     return dict(data_reproduced_bytes=figure[0], data_reproduced_share='%.3f%%' % (100.0 * figure[0] / figure[1]),
                 # The "with generated modules" sub-line (lane O104): its own series, empty before it started.
                 data_with_generated_bytes='' if figure[3] is None else figure[3],
-                data_with_generated_share='' if figure[3] is None else '%.3f%%' % (100.0 * figure[3] / figure[1]))
+                data_with_generated_share='' if figure[3] is None else '%.3f%%' % (100.0 * figure[3] / figure[1]),
+                # The denominator and the excluded line (user 2026-12-01, lane O221): new columns from that row on.
+                data_measured_bytes=figure[1], data_excluded_bytes=figure[5])
+
+
+def restate(result):
+    """A data-measure.json from before lane O221 restated on the new denominator from its own by-kind split (the
+    excluded kinds' reproduced bytes were always zero, so the numerators do not move)."""
+    if 'measured_bytes' in result:
+        return result
+    excluded = sum(result['kinds'][name]['bytes'] for name in EXCLUDED)
+    measured = result['file_backed_bytes'] - excluded
+    reproduced = sum(row['proven'] for name, row in result['kinds'].items() if name != 'bss' and name not in EXCLUDED)
+    with_generated = result.get('with_generated_bytes', reproduced) - (result['reproduced_bytes'] - reproduced)
+    return dict(result, measured_bytes=measured, excluded_bytes=excluded, excluded_kinds=list(EXCLUDED),
+                reproduced_bytes=reproduced, reproduced_percent=round(100.0 * reproduced / measured, 3),
+                with_generated_bytes=with_generated, with_generated_percent=round(100.0 * with_generated / measured, 3))
 
 
 def main():
@@ -538,7 +589,7 @@ def main():
     parser.add_argument('--table', action='store_true', help='print the by-kind table as Markdown')
     args = parser.parse_args()
     if args.receipt:
-        result = json.loads((args.build / RECEIPT).read_text())
+        result = restate(json.loads((args.build / RECEIPT).read_text()))
     else:
         import catalog_io
         from canonical import CanonicalAudit, compile_group_key, separate_unit_populations
@@ -561,9 +612,14 @@ def main():
         result = run_on_build(audit, catalog, args.build, groups)
     if args.table:
         print(table_markdown(result))
-    print('%s: %s of %s file-backed non-code bytes (%.1f%%)' % (
-        result['measure'], format(result['reproduced_bytes'], ','), format(result['file_backed_bytes'], ','),
-        result['reproduced_percent']))
+    print('%s: %s of %s file-backed non-code bytes less those taken from the supplied executable (%.1f%%); with '
+          'generated modules %s (%.1f%%)' % (
+              result['measure'], format(result['reproduced_bytes'], ','), format(result['measured_bytes'], ','),
+              result['reproduced_percent'], format(result['with_generated_bytes'], ','),
+              result['with_generated_percent']))
+    print('taken from the supplied executable, not reproduced: %s B (%s)' % (
+        format(result['excluded_bytes'], ','), ', '.join('%s %s' % (dict(KINDS)[n], format(result['kinds'][n]['bytes'], ','))
+                                                         for n in EXCLUDED)))
 
 
 if __name__ == '__main__':
