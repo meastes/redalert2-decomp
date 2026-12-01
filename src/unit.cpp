@@ -5080,25 +5080,6 @@ AbstractClass * UnitClass::Greatest_Threat(ThreatType threat, Coord const & coor
  * HISTORY:                                                                                    *
  *   05/24/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-static inline UnitTypeClass * Read_Unit_Health(UnitClass & unit, float health)
-{
-	UnitTypeClass * type = unit.Class;
-	unit.Strength = (int)((double)health * type->MaxStrength * (1.0 / 256.0));
-	return type;
-}
-
-static inline void Resolve_Unit_Link(int index, unsigned follower_index)
-{
-	UnitClass * unit = Units[index];
-	if (follower_index == (unsigned)-1 || follower_index >= (unsigned)Units.Count()) {
-		unit->FollowingMe = 0;
-	} else {
-		UnitClass * follower = Units[follower_index];
-		unit->FollowingMe = follower;
-		follower->IsFollowing = true;
-	}
-}
-
 void UnitClass::Read_INI(CCINIClass const & ini)
 {
 	UnitClass	* unit;         // Working unit pointer.
@@ -5187,8 +5168,8 @@ void UnitClass::Read_INI(CCINIClass const & ini)
 					}
 
 					if (unit->Unlimbo(coord, dir)) {
-						UnitTypeClass * type = Read_Unit_Health(*unit, (float)strength);
-						if (unit->Strength > type->MaxStrength - 3) unit->Strength = type->MaxStrength;
+						unit->Strength = (int)((double)(float)strength * unit->Class->MaxStrength / 256.0);
+						if (unit->Strength > unit->Class->MaxStrength - 3) unit->Strength = unit->Class->MaxStrength;
 						if (unit->Strength == 0) unit->Strength = 1;
 						unit->EstimatedHealth = unit->Strength; // RA2: the estimated health starts equal to the real one
 						if (Session.Type == GAME_NORMAL || unit->House->Is_Human_Player()) {
@@ -5215,7 +5196,14 @@ void UnitClass::Read_INI(CCINIClass const & ini)
 
 	for (int i = 0; i < Units.Count(); i++) {
 		unsigned follower_index = (unsigned)followers[i];
-		Resolve_Unit_Link(i, follower_index);
+		unit = Units[i];
+		if (follower_index == (unsigned)-1 || follower_index >= (unsigned)Units.Count()) {
+			unit->FollowingMe = 0;
+		} else {
+			UnitClass * follower = Units[follower_index];
+			unit->FollowingMe = follower;
+			follower->IsFollowing = true;
+		}
 	}
 }
 
