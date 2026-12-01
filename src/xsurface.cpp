@@ -1050,7 +1050,7 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 	pt = Point2D(radx, 0);
 	xterm = 2 * product;
 	yterm = 0;
-	int steep_decision = rady_squared / 4 - product;
+	decision = rady_squared / 4 - product;
 
 	int bottom_offset = pitch * (point.Y + pt.Y);
 	bottom_right = &buffer[bottom_offset + point.X + pt.X];
@@ -1074,10 +1074,10 @@ bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, in
 			*bottom_left = color;
 		}
 	steep_step:
-		steep_decision += radx_squared + yterm;
-		if (steep_decision >= 0) {
+		decision += radx_squared + yterm;
+		if (decision >= 0) {
 			xterm -= 2 * rady_squared;
-			steep_decision -= xterm;
+			decision -= xterm;
 			bottom_right--;
 			pt.X--;
 			top_left++;
