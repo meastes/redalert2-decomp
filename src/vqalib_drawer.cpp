@@ -1,8 +1,10 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Select_Frame and its three file-local helpers (VQA_CalcFramesSinceDrawn, VQA_SetCurrentFrameAsLast,
-// VQA_SetPreviousFrameNode) adopted from ra2-decomp src/vqalib/drawer.cpp (070a33c):
-// Copyright 2026 ra2-decomp contributors; Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors.
-// Derived from Electronic Arts source code; EA's GPL Section 7 terms apply.
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Select_Frame and its three file-local helpers (VQA_CalcFramesSinceDrawn, VQA_SetCurrentFrameAsLast,
+ * VQA_SetPreviousFrameNode) adopted from ra2-decomp src/vqalib/drawer.cpp (070a33c):
+ * Copyright 2026 ra2-decomp contributors; Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors.
+ * Derived from Electronic Arts source code; EA's GPL Section 7 terms apply.
+ ******************************************************************************/
 
 #include <stddef.h>
 #include "vqalib/vqaplayp.h"
