@@ -246,7 +246,7 @@ BuildingClass * BaseClass::Get_Building(int index) const
 				if (btype->PowersUpBuilding[0] != '\0') {
 
 					int upgrades = 0;
-					for (int u = 0; u < ARRAY_SIZE(bldg->Upgrades); u++) { // RA2: Get_Building at 0x42C0A0 matches only so
+					for (int u = 0; u < ARRAY_SIZE(bldg->Upgrades); u++) {
 						if (bldg->Upgrades[u] == btype) {
 							upgrades++;
 						}

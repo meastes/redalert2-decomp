@@ -356,7 +356,7 @@ HRESULT STDMETHODCALLTYPE HouseTypeClass::Load(IStream * stream)
 /// <returns>Returns with S_OK if the house type was written, otherwise a failure code.</returns>
 HRESULT STDMETHODCALLTYPE HouseTypeClass::Save(IStream * stream, BOOL cleardirty)
 {
-	HRESULT result = BASECLASS::Save(stream, cleardirty); // RA2: Save at 0x4FA150 matches only so
+	HRESULT result = BASECLASS::Save(stream, cleardirty);
 	if (SUCCEEDED(result)) {
 		VeteranInfantry.Save(stream);
 		VeteranUnits.Save(stream);

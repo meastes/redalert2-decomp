@@ -205,7 +205,7 @@ unsigned short WWKeyboardClass::Check(void) const
  *=============================================================================================*/
 unsigned short WWKeyboardClass::Get(void)
 {
-	while (!Check()) {} // RA2: Get at 0x532320 matches only so
+	while (!Check()) {}
 	return(Buff_Get());
 }
 
@@ -365,7 +365,7 @@ char WWKeyboardClass::To_ASCII(unsigned short key)
 	if (key & WWKEY_RLS_BIT) {
 		return('\0');
 	}
-	if ((key & 0xFF) == VK_HOME) { // RA2: To_ASCII at 0x532720 matches only so
+	if ((key & 0xFF) == VK_HOME) {
 		return('\b');
 	}
 	if ((key & 0xFF) == VK_END) {

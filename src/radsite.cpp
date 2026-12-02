@@ -18,22 +18,22 @@
 
 #define INCLUDE_COM // RA2: IStream
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include "_map.h" // RA2: the includes this file needs
-#include "_rules.h" // RA2: the includes this file needs
-#include "cell.h" // RA2: the includes this file needs
-#include "crc.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "light.h" // RA2: the includes this file needs
-#include "map.h" // RA2: the includes this file needs
-#include "noinit.h" // RA2: the includes this file needs
-#include "radsite.h" // RA2: the includes this file needs
-#include "rect.h" // RA2: the includes this file needs
-#include "rules.h" // RA2: the includes this file needs
-#include "scenario.h" // RA2: the includes this file needs
-#include "swizzle.h" // RA2: the includes this file needs
-#include "tracker.h" // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
+#include "always.h"
+#include "_map.h"
+#include "_rules.h"
+#include "cell.h"
+#include "crc.h"
+#include "globals.h"
+#include "light.h"
+#include "map.h"
+#include "noinit.h"
+#include "radsite.h"
+#include "rect.h"
+#include "rules.h"
+#include "scenario.h"
+#include "swizzle.h"
+#include "tracker.h"
+#include "vector.h"
 
 
 

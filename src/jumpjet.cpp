@@ -227,7 +227,7 @@ void STDMETHODCALLTYPE JumpjetLocomotionClass::Move_To(CoordStruct to)
 /// </summary>
 void STDMETHODCALLTYPE JumpjetLocomotionClass::Stop_Moving(void)
 {
-	if (!ScenarioInit && IsMoving) { // RA2: Stop_Moving at 0x52F960 matches only so
+	if (!ScenarioInit && IsMoving) {
 		if (HeadToCoord != COORD_NONE && CurrentState != GROUNDED && IsLanding) {
 			LinkedTo->Clear_Occupy_Bit(HeadToCoord);
 			IsLanding = false;

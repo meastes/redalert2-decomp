@@ -13,7 +13,7 @@
 **	the code is the executable's from 0x004D0EE0 (it carries the file name D:\Ra2\GDlgSupp.cpp).
 */
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "rect.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "geometry.h"
 #include <windows.h>

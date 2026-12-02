@@ -40,11 +40,11 @@
 
 #include "_keyboar.h"
 #include "_map.h"
-#include "_timer.h" // RA2: the anti-cheat timers; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "_timer.h" // RA2: the anti-cheat timers
 #include "data.h"
 #include "dbgprint.h"
 #include "gamedlg.h"
-#include "house.h" // RA2: the live human count; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "house.h" // RA2: the live human count
 #include "language\language.h"
 #include "loaddlg.h"
 #include "ownrdraw.h"
@@ -355,7 +355,7 @@ void Game_Options_On_INITDIALOG(HWND window)
 /// </summary>
 int Abort_Dialog(void) // RA2: at 0x4DDF20, returns the choice
 {
-	int result = 0; // RA2: Abort_Dialog at 0x4DDF20 matches only so
+	int result = 0;
 	HWND dialog = OwnerDraw::Begin_Dialog(IDD_MISSION_ABORT, Abort_Dialog_Proc, 0);
 	if (dialog) {
 		SetWindowLong(dialog, DWL_USER, (LONG)&result);

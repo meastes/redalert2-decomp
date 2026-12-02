@@ -843,7 +843,7 @@ int BulletClass::Shape_Number(void) const
  *=============================================================================================*/
 void BulletClass::Draw_It(Point2D const & point, Rect const & cliprect) const
 {
-	if (Scen->Special.IsFogOfWar && Map.Is_Fogged(Get_Coord())) return; // RA2: Draw_It at 0x4610D0 matches only so
+	if (Scen->Special.IsFogOfWar && Map.Is_Fogged(Get_Coord())) return;
 
 	if (Class->IsInvisible) return;
 
@@ -1060,7 +1060,7 @@ bool BulletClass::Unlimbo(Coord const &source, TVelocity3D<double> const &veloci
  *=============================================================================================*/
 LayerType BulletClass::In_Which_Layer(void) const
 {
-	return(Class->Flat ? LAYER_SURFACE : LAYER_AIR); // RA2: In_Which_Layer at 0x461BF0 matches only so
+	return(Class->Flat ? LAYER_SURFACE : LAYER_AIR);
 }
 
 
@@ -1155,7 +1155,7 @@ static inline int Coord_Dist(Coord const & a, Coord const & b)
 void BulletClass::Bullet_Explodes(bool forced)
 {
 	Coord coord = PositionCoord;
-	TechnoClass * target = NULL; // RA2: Bullet_Explodes at 0x461DE0 matches only so
+	TechnoClass * target = NULL;
 	if (TarCom != NULL && TarCom->In_Air()) {
 		target = (TechnoClass *)TarCom;
 	}

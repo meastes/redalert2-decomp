@@ -1495,7 +1495,7 @@ void UnitClass::Explode(void)
 			}
 		} // RA2: Explode at 0x6FD3A0 has no PositionCoord, Rule, C4Warhead
 
-		Shake_On_Explosion(Class->MaxStrength); // RA2: Explode at 0x6FD3A0 matches only so
+		Shake_On_Explosion(Class->MaxStrength);
 	}
 
 	if (Class->DestroyAnim.Count() > 0) {
@@ -3971,7 +3971,7 @@ FacingType UnitClass::Desired_Load_Dir(ObjectClass * passenger, Cell & moveto) c
 	FacingType face = FACING_N;
 	FacingType faceto;
 	if (passenger != NULL) {
-		DirType direction = _Direction(direction, this, passenger); // RA2: Desired_Load_Dir at 0x704730 matches only so
+		DirType direction = _Direction(direction, this, passenger);
 		faceto = (FacingType)direction.As_Dir256();
 	} else {
 		faceto = (FacingType)(PrimaryFacing.Current().Right_180()).As_Dir256();
@@ -5230,7 +5230,7 @@ void UnitClass::Write_INI(CCINIClass & ini)
 	for (int index = 0; index < Units.Count(); index++) {
 		UnitClass * unit = Units[index];
 		if (unit != NULL && !unit->IsInLimbo && unit->IsActive) {
-			char uname[10]; // RA2: Write_INI at 0x706F60 matches only so
+			char uname[10];
 			char buf[128];
 
 			sprintf(uname, "%d", index);
@@ -5459,7 +5459,7 @@ bool UnitClass::Limbo(void)
 {
 	if (BASECLASS::Limbo()) {
 		if (Flagged != HOUSE_NONE) {
-			Houses[Flagged]->Flag_Attach(Get_Cell(), false); // RA2: Limbo at 0x7078F0 matches only so
+			Houses[Flagged]->Flag_Attach(Get_Cell(), false);
 			Flagged = HOUSE_NONE;
 		}
 		return(true);
@@ -5530,7 +5530,7 @@ void UnitClass::Set_Occupy_Bit(Coord const & coord)
 void UnitClass::Clear_Occupy_Bit(Coord const & coord)
 {
 	CellClass &cell = Map[coord];
-	if (Map.Get_Height_GL(coord) + BRIDGE_LEPTON_HEIGHT <= coord.Z) { // RA2: Clear_Occupy_Bit at 0x7079E0 matches only so
+	if (Map.Get_Height_GL(coord) + BRIDGE_LEPTON_HEIGHT <= coord.Z) {
 		cell.BridgeFlag.Occupy.Vehicle = false;
 	} else {
 		cell.Flag.Occupy.Vehicle = false;
@@ -5595,7 +5595,7 @@ bool UnitClass::Ready_To_Commence(void)
 /// </summary>
 /// <param name="stream">The stream to read this unit from.</param>
 /// <returns>Returns with S_OK if the unit was read successfully.</returns>
-HRESULT STDMETHODCALLTYPE UnitClass::Load(IStream * stream) // RA2: Load at 0x707C20 matches only so
+HRESULT STDMETHODCALLTYPE UnitClass::Load(IStream * stream)
 {
 	TargetTracker.Remove_Index(Fetch_ID()); // RA2: Load at 0x707C20 has no int size = Fetch_Object_Size(false);
 	HRESULT result = BASECLASS::Load(stream);
@@ -6435,7 +6435,7 @@ DirType UnitClass::Turret_Facing(void) const
 		return(SecondaryFacing.Current());
 	}
 
-	return(PrimaryFacing.Current()); // RA2: Turret_Facing at 0x70A2E0 matches only so
+	return(PrimaryFacing.Current());
 }
 
 

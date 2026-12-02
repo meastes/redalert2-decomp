@@ -29,7 +29,7 @@
 #include "convert.h"
 #include "draw.h"
 #include "dsurface.h"
-#include "ftimer.h" // RA2: Draw_It reads Frame; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "ftimer.h" // RA2: Draw_It reads Frame
 #include "globals.h"
 #include "goptions.h"
 #include "house.h"

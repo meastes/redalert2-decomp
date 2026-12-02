@@ -34,7 +34,7 @@
 #include "mapgen.h"
 #include "mplayer.h"
 #include "msgbox.h"
-#include "multiplayer.h" // RA2: the includes this file needs
+#include "multiplayer.h"
 #include "netdlg.h"
 #include "netshare.h"
 #include "newmenu.h"
@@ -43,23 +43,23 @@
 #include "scenario.h"
 #include "sendfile.h"
 #include "srfcache.h"
-#include "stringtable.h" // RA2: the includes this file needs; include order from ra2-decomp netdlg2.cpp
+#include "stringtable.h" // RA2: include order from ra2-decomp netdlg2.cpp
 #include "stimer.h"
 #include "timer.h"
-#include "voc.h" // RA2: the includes this file needs
-#include "widewstring.h" // RA2: the includes this file needs; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
-#include "random.h" // RA2: the includes this file needs
+#include "voc.h"
+#include "widewstring.h" // RA2: at its alphabetical place (archive convention; no reference lists it for this unit)
+#include "random.h"
 #include "_rand.h"
-#include "msgloop.h" // RA2: the includes this file needs
+#include "msgloop.h"
 #include "windlg.h"
 #include "winstub.h"
 #include "wonline.h"
 #include "wsproto.h"
-#include "wstring.h" // RA2: the includes this file needs
+#include "wstring.h"
 
 #undef LoadString
-#include <stddef.h> // RA2: the includes this file needs
-#include <wchar.h> // RA2: the includes this file needs
+#include <stddef.h>
+#include <wchar.h>
 
 char * __fastcall Wide_To_Narrow(wchar_t const * text); // RA2: 0x6FA120, static buffer
 wchar_t * __fastcall Narrow_To_Wide(char const * narrow); // RA2: 0x6FA180, static buffer
@@ -88,8 +88,8 @@ void __fastcall Update_Observer_Buttons(HWND dialog); // RA2: 0x005CD540, the ob
 namespace OwnerDraw { char const * __fastcall Control_Tooltip_Label(unsigned int key, HWND window); void __fastcall Register_Window_Classes(void); bool __fastcall WS_Save_Dialog_Values(HWND dialog); } // RA2: ownrdraw.cpp's 0x005E22B0 (the label of a control's tool tip, or NULL), 0x005EAC30 and 0x005E5FC0
 bool __fastcall Focus_Next_Tab_Item(long lparam, bool flag); // RA2: 0x005DEF80, message 0x4DB
 void __fastcall Dialog_On_OD_4EC(HWND dialog); // RA2: 0x005E8710, message 0x4EC
-#include "progress.h" // RA2: the includes this file needs
-#include "preview.h" // RA2: the includes this file needs
+#include "progress.h"
+#include "preview.h"
 int __fastcall Side_Combo_Player(int id); // RA2: 0x004D13B0, the player a side combo box belongs to, or -1
 int __fastcall Color_Combo_Player(int id); // RA2: 0x004D1D10, the player a color combo box belongs to, or -1
 int __fastcall Player_Side_Combo_ID(int player); // RA2: 0x004D1350
@@ -1591,7 +1591,7 @@ void Send_Chat_Message(HWND dialog, int color, int recipients) // RA2: 0x005BEE2
 }
 
 
-LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005BEFE0; the lobby dialog of the host; ra2-decomp's twin text (Yuri's Revenge 0x005DE520) with RA2's statements; in the combo box tool tip case every call result that is passed on to a second call is held in a named local, as the side arm's `side` and the slot case's `node` are ([compiler-local], lane F142: with the colour, the entry and the names passed straight on, message and lparam take each other's registers; three or more of the colour arm's and the entry arm's four values named give the executable's registers, the side arm's name counts for nothing; no reference text has these names)
+LRESULT CALLBACK MPlayer_Host_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005BEFE0; the lobby dialog of the host; ra2-decomp's twin text (Yuri's Revenge 0x005DE520) with RA2's statements; [compiler-local] in the combo box tool tip case each call result passed on to a second call is held in a named local
 {
 	if (message != OD_SUBCLASSED) {
 		Options_Dialog_Proc(window, message, wparam, lparam);

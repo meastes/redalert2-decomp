@@ -49,7 +49,7 @@ ProgressScreenClass Progress;
 /// The screen starts out idle and with no artwork attached. Initialize and
 /// Set_Graphic_Data supply both before anything can be displayed.
 /// </summary>
-ProgressScreenClass::ProgressScreenClass(void) : // RA2: ProgressScreenClass at 0x61ED00 matches only so
+ProgressScreenClass::ProgressScreenClass(void) :
 	MainProgress(0), // RA2: the RA2 fields too, as an initializer list
 	String(NULL),
 	Shape(NULL),
@@ -383,7 +383,7 @@ int ProgressScreenClass::Text_Offset(bool flags)
 /// </summary>
 double ProgressScreenClass::Get_Current_Progress(void) const
 {
-	double progress = 0; // RA2: Get_Current_Progress at 0x61F8C0 matches only so
+	double progress = 0;
 	int count = PlayerCount;
 	for (int i = 0; i < count; i++) {
 		progress += PlayerProgress[i];
@@ -565,7 +565,7 @@ void ProgressScreenClass::Display_Progress(Point2D xpt)
 /// </summary>
 void ProgressScreenClass::Set_Progress_Percent(int index, double value, Point2D pt)
 {
-	int before = Get_Current_Progress() * 100.0; // RA2: Set_Progress_Percent at 0x6201C0 matches only so
+	int before = Get_Current_Progress() * 100.0;
 	double old = PlayerProgress[index];
 	PlayerProgress[index] = (MainProgress * 0.01) * value;
 	if (PlayerProgress[index] > MainProgress) {
@@ -591,7 +591,7 @@ void ProgressScreenClass::Set_Progress_Percent(int index, double value, Point2D 
 /// </summary>
 void ProgressScreenClass::Add_Progress_Percent(int index, double value, Point2D pt)
 {
-	int before = Get_Current_Progress() * 100.0; // RA2: Add_Progress_Percent at 0x6202C0 matches only so
+	int before = Get_Current_Progress() * 100.0;
 	double old = PlayerProgress[index];
 	PlayerProgress[index] += (MainProgress * 0.01) * value;
 	if (PlayerProgress[index] > MainProgress) {

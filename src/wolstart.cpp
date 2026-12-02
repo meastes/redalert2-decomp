@@ -25,8 +25,7 @@
 
 #include "geometry.h"
 
-// RA2: defined in wonline.cpp; declared here, not in wonline.h, where seven more declarations flip Draw_Player_List
-// (0x0073FEE0, 5,132 bytes) by count (probe: one to six exact, seven to nine off, whichever names).
+// RA2: defined in wonline.cpp; declared here, not in wonline.h
 int __fastcall Login_Wonline(void); // RA2: 0x00742FD0
 int __fastcall Run_Lobby_Session(HWND window, bool first_time); // RA2: 0x00743720
 int Run_Wonline_Selection_Dialog(void); // RA2: 0x00753110

@@ -859,9 +859,7 @@ bool Do_Chrono_Reinforcements(TeamTypeClass const * teamtype, WAYPOINT wp)
 		origin = Scen->Get_Waypoint_Cell(wp);
 	}
 
-	// RA2: the walk's cursor starts at the created group. [reference-borne] (lane F141): RobinDigitalPro/ra2-1001-decomp's
-	// matched 1.001 text has the group and the cursor as two names; under one name the executable's esi and edi are exchanged
-	// through the whole function.
+	// RA2: [reference-borne] the walk's cursor starts at the created group (RobinDigitalPro/ra2-1001-decomp's names)
 	FootClass * object = group;
 	FootClass * next = (FootClass *)(ObjectClass *)object->Next;
 	object->Next = NULL;

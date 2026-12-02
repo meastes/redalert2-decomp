@@ -17,7 +17,7 @@
 **	TibSun has no such file; the code is the executable's from 0x00738450.
 */
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "cdfile.h"
 #include "ini.h"
 #include "rect.h"

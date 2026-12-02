@@ -648,7 +648,7 @@ int TechnoTypeClass::Repair_Step(void) const
  *=============================================================================================*/
 bool TechnoTypeClass::Is_Two_Shooter(void) const
 {
-	WeaponTypeClass *pri = Weapons[0].Weapon; // RA2: Is_Two_Shooter at 0x6DAF20 matches only so
+	WeaponTypeClass * pri = Weapons[0].Weapon;
 
 	if (pri != NULL) {
 		WeaponTypeClass * sec = Weapons[1].Weapon;
@@ -1151,7 +1151,7 @@ bool TechnoTypeClass::Legal_Placement(Cell const & pos, HouseClass * house) cons
 	if (pos == CELL_NONE) return(0);
 
 	Cell const * offset = Occupy_List(true);
-	bool build = (Fetch_RTTI() == RTTI_BUILDINGTYPE); // RA2: Legal_Placement at 0x6DE0E0 matches only so
+	bool build = (Fetch_RTTI() == RTTI_BUILDINGTYPE);
 	bool any_blocked = false;
 	bool any_clear = false;
 

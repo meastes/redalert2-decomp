@@ -120,7 +120,7 @@ int Modify_Damage(int damage, WarheadTypeClass const * warhead, ArmorType armor,
 	if (!damage || Scen->Special.IsInert || warhead == NULL) return(0);
 
 	if (damage < 0) {
-		if (distance < 8) return(damage); // RA2: Modify_Damage at 0x47E1C0 matches only so
+		if (distance < 8) return(damage);
 		return(0);
 	}
 
@@ -507,7 +507,7 @@ AnimTypeClass const * Combat_Anim(int damage, WarheadTypeClass const * warhead, 
 		return(NULL);
 	}
 
-	if (land == LAND_WATER && warhead->IsConventional && !Map[coord].IsUnderBridge && coord.Z < Map.Get_Height_GL(coord) + LEVEL_LEPTON_H * 2) { // RA2: Combat_Anim at 0x47F4D0 matches only so
+	if (land == LAND_WATER && warhead->IsConventional && !Map[coord].IsUnderBridge && coord.Z < Map.Get_Height_GL(coord) + LEVEL_LEPTON_H * 2) {
 		if (Rule->SplashList.Count()) {
 			int val = MIN(damage, 35 * Rule->SplashList.Count() - 1);
 			return(Rule->SplashList[val / 35]);
@@ -618,7 +618,7 @@ void Wide_Area_Damage(Coord const & coord, LEPTON radius, int rawdamage, TechnoC
 			if (dist_from_center > 0) {
 				damagemod = 1.0 / ((double)cell_radius / dist_from_center);
 			}
-			Coord tcoord(tcell, coord.Z); // RA2: Wide_Area_Damage at 0x47F6E0 matches only so
+			Coord tcoord(tcell, coord.Z);
 			Explosion_Damage(tcoord, rawdamage * damagemod, source, warhead);
 		}
 	}
@@ -675,7 +675,7 @@ bool Calculate_Projectile_Pitch(bool high_arc, int speed, int distance, int heig
 /// <returns>bool; Was a firing solution found?</returns>
 bool Calculate_Projectile_Angle(bool high_arc, int speed, int distance, int height, double gravity, double & angle)
 {
-	if (height > 0) { // RA2: Calculate_Projectile_Angle at 0x47F9B0 matches only so
+	if (height > 0) {
 		angle = 0.7853822499999998;
 		return(true);
 	}
@@ -762,7 +762,7 @@ bool Is_Projectile_Trajectory_Valid(int speed, int distance, int height, double 
 {
 	double v = (double)speed;
 	double dx = (double)distance;
-	if (dx == 0.0) dx = 0.001; // RA2: Is_Projectile_Trajectory_Valid at 0x47FBA0 matches only so
+	if (dx == 0.0) dx = 0.001;
 	double dy = (double)height;
 
 	double y2 = dy * dy;

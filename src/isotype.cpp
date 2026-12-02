@@ -1599,7 +1599,7 @@ void __cdecl Iso_Blit_Asm2(IsoBlitState *state);
 /// At most one of fill, depth_only and fog may be set on any one call. With none of them
 /// set, the tile is drawn normally.
 /// </remarks>
-void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, Surface & surface, int x, int y, Rect cliprect, int height, int brightness, bool use_z, int cell_variation, bool fill, bool depth_only, bool fog, signed int fog_color) const // RA2: 0x0052C230; ra2-decomp's banked text of its twin (Yuri's Revenge 0x00547CF0, gibbo101/ra2-decomp branch banked-forms at 77ab6a3f, banks/0x00547CF0_c3.cpp and _c4.cpp, not matched there: the clip block on the IsoDrawData fields, ClipLeft and ClipTop signed, the span-table builder, the blit loops) in this tree's names, with the TibSun archive's `Point2D work(x, y);` at the head, which gives the no-Z alpha buffer-end multiply its order (the twin text alone is 4 lines off there); [compiler-local] (lane F147): lock_x and lock_y copied from work at the head (TibSun copies lock_x at the right clip and reads work.Y); [spelling] the row-offset clamp of the span-table builder with always.h's MAX macro (lane O157)
+void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, Surface & surface, int x, int y, Rect cliprect, int height, int brightness, bool use_z, int cell_variation, bool fill, bool depth_only, bool fog, signed int fog_color) const // RA2: 0x0052C230; ra2-decomp's banked text of its Yuri's Revenge twin (0x00547CF0) in this tree's names, with the TibSun archive's `Point2D work(x, y);` at the head; [compiler-local] lock_x and lock_y copied from work; [spelling] the span-table builder's row-offset clamp with always.h's MAX
 {
 	static int const _iso_row_bases[ISO_HEIGHT] = {
 		0, 4, 12, 24, 40, 60, 84, 112, 144, 180, 220, 264, 312, 364, 420, 480, 536, 588, 636, 680, 720, 756, 788, 816, 840, 860, 876, 888, 896, 900
@@ -1692,7 +1692,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
 				for (int i = 0; i < ISO_DRAW_WIDTH; ++i) {
 					int startcol = first_col - i;
 					_iso_start_cols[cell_offset + i] = max(0, startcol);
-					_iso_row_offsets[cell_offset + i] = (unsigned short)(base + MAX(0, i - first_col)); // RA2: [spelling] the MAX macro here, the max template in the other clamps of the builder (TibSun: max; with the template the builder's registers differ)
+					_iso_row_offsets[cell_offset + i] = (unsigned short)(base + MAX(0, i - first_col)); // RA2: [spelling] the MAX macro here, the max template in the builder's other clamps
 				}
 				unsigned char * runp = &_iso_run_lengths[ISO_DRAW_WIDTH - 1][cell_offset];
 				for (int width = ISO_DRAW_WIDTH; width > 0; --width) {

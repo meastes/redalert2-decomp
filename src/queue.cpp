@@ -180,7 +180,7 @@
 
 
 
-#include "stringtable.h" // RA2: the includes this file needs
+#include "stringtable.h"
 #include "wsproto.h"
 
 #include "special.hh"

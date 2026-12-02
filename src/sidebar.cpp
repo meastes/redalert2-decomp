@@ -79,7 +79,7 @@
 #include "geometry.h"
 
 #include "sidebar.h"
-#include "bitfont.h" // RA2: the includes this file needs
+#include "bitfont.h"
 
 #include "_bench.h"
 #include "_convert.h"
@@ -90,7 +90,7 @@
 #include "_surface.h"
 #include "_tooltip.h"
 #include "bench.h"
-#include "bittext.h" // RA2: the includes this file needs; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "bittext.h" // RA2: at its alphabetical place (archive convention; no reference lists it for this unit)
 #include "building.h"
 #include "cctooltip.h"
 #include "conquer.h"
@@ -101,14 +101,14 @@
 #include "event.h"
 #include "factory.h"
 #include "font.h"
-#include "ftimer.h" // RA2: the includes this file needs; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "ftimer.h" // RA2: at its alphabetical place (archive convention; no reference lists it for this unit)
 #include "globals.h"
 #include "goptions.h"
 #include "house.h"
-#include "stringtable.h" // RA2: the includes this file needs
-#include "dsurface.h" // RA2: the includes this file needs
-#include "scenario.h" // RA2: the includes this file needs
-#include "houstype.h" // RA2: the includes this file needs
+#include "stringtable.h"
+#include "dsurface.h"
+#include "scenario.h"
+#include "houstype.h"
 #include "incdec.h"
 #include "language\language.h"
 #include "map.h"

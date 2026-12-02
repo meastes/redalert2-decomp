@@ -15,7 +15,7 @@
 #include "ini.h"
 #include "wdtnet.h"
 #include "wdtcampaign.h"
-#include "wstring.h" // RA2: the includes this file needs
+#include "wstring.h"
 
 using namespace WorldDominationTour;
 

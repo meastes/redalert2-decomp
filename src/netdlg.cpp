@@ -17,29 +17,29 @@
 **	name and clearing a list box. RA2 moved the dialogs of that file to netdlg2.cpp.
 */
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "rect.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "geometry.h"
-#include <string.h> // RA2: the includes this file needs
-#include <stdio.h> // RA2: the includes this file needs
-#include <wchar.h> // RA2: the includes this file needs
+#include <string.h>
+#include <stdio.h>
+#include <wchar.h>
 #undef LoadString
-#include "_map.h" // RA2: the includes this file needs
-#include "_rules.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include "event.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "house.h" // RA2: the includes this file needs
-#include "houstype.h" // RA2: the includes this file needs
-#include "ipxmgr.h" // RA2: the includes this file needs
-#include "list.h" // RA2: the includes this file needs
-#include "msglist.h" // RA2: the includes this file needs
+#include "_map.h"
+#include "_rules.h"
+#include "dbgprint.h"
+#include "event.h"
+#include "globals.h"
+#include "house.h"
+#include "houstype.h"
+#include "ipxmgr.h"
+#include "list.h"
+#include "msglist.h"
 #include "netdlg.h"
 #include "ownertalk.h" // RA2: OwnerTalk
 #include "queue.h" // RA2: Add_CRC and OutList
-#include "rules.h" // RA2: the includes this file needs
-#include "session.h" // RA2: the includes this file needs
-#include "stringtable.h" // RA2: the includes this file needs
+#include "rules.h"
+#include "session.h"
+#include "stringtable.h"
 #include "wonline.h" // RA2: WestwoodOnline_Tournament
 #include "wsproto.h" // RA2: PacketTransport, deleted by Shutdown_Network
 

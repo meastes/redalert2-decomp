@@ -1368,7 +1368,7 @@ wchar_t WideWstring::operator[](unsigned int index) const
 /// </summary>
 wchar_t WideWstring::getChar(unsigned int index) const
 {
-	return(index < wcslen(str) ? str[index] : (wchar_t)0); // RA2: the conditional with a 16 bit zero gives xor eax, eax (the other index accessors give xor ax, ax)
+	return(index < wcslen(str) ? str[index] : (wchar_t)0); // RA2: the conditional with a 16 bit zero (the other index accessors differ)
 }
 
 

@@ -44,13 +44,13 @@
 #include <string.h> // RA2: strcmp
 #include "data.h" // RA2: Load_Alloc_Data
 #include "cctooltip.h" // RA2: the tool tips of the buttons
-#include "_tooltip.h" // RA2: the includes this file needs
-#include "_rect.h" // RA2: the includes this file needs
-#include "_xmouse.h" // RA2: the includes this file needs
+#include "_tooltip.h"
+#include "_rect.h"
+#include "_xmouse.h"
 #include "voc.h" // RA2: the GUI sounds
-#include "keyboard.h" // RA2: the includes this file needs
-#include "gadget.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
+#include "keyboard.h"
+#include "gadget.h"
+#include "globals.h"
 
 #include "_convert.h"
 #include "_map.h"

@@ -398,7 +398,7 @@ AnimType Anim_From_Name(char const * name)
 {
 	if (name == NULL) return(ANIM_NONE);
 
-	if (strcmpi(name, "<none>") == 0) return(ANIM_NONE); // RA2: Anim_From_Name at 0x420CD0 matches only so
+	if (strcmpi(name, "<none>") == 0) return(ANIM_NONE);
 
 	for (AnimType anim = ANIM_FIRST; anim < AnimTypes.Count(); anim++) {
 		if (stricmp(AnimTypes[anim]->IniName, name) == 0) {
@@ -1616,7 +1616,7 @@ Coord AnimClass::Next_Flaming_Guy_Coord(void)
 	if (any && mincell != CELL_NONE) {
 		int dx = mincell.X - cell.X;
 		int dy = mincell.Y - cell.Y;
-		Point2D step(0, 0); // RA2: Next_Flaming_Guy_Coord at 0x4237B0 matches only so
+		Point2D step(0, 0);
 		if (dx < 0) {
 			step.X = -1;
 		} else if (dx > 0) {

@@ -256,7 +256,7 @@ Tactical::~Tactical(void)
 Point2D Tactical::Rectangular_To_Isometric(Point2D point)
 {
 	Point2D iso;
-	iso.X = point.X * 60 / 2; // RA2: Rectangular_To_Isometric at 0x6A2740 matches only so
+	iso.X = point.X * 60 / 2;
 	iso.Y = point.X * 30 / 2;
 	iso.X += point.Y * 60 / -2;
 	iso.Y += point.Y * 30 / 2;
@@ -274,7 +274,7 @@ Point2D Tactical::Rectangular_To_Isometric(Point2D point)
 Point2D Tactical::Coord_To_Pixel_Absolute(Coord const & coord)
 {
 	Point2D pixel = Rectangular_To_Isometric(Point2D(coord.X, coord.Y));
-	pixel.X /= 256; // RA2: Coord_To_Pixel_Absolute at 0x6A2870 matches only so
+	pixel.X /= 256;
 	pixel.Y /= 256;
 	pixel.Y -= Z_Lepton_To_Pixel(coord.Z);
 	return(pixel);
@@ -291,7 +291,7 @@ Point2D Tactical::Coord_To_Pixel_Absolute(Coord const & coord)
 Point2D Tactical::Coord_To_Pixel_Absolute(Point2D const & point)
 {
 	Point2D pixel = Rectangular_To_Isometric(point);
-	pixel.X /= 256; // RA2: Coord_To_Pixel_Absolute at 0x6A2870 matches only so
+	pixel.X /= 256;
 	pixel.Y /= 256;
 	return(pixel);
 }
@@ -602,7 +602,7 @@ void Tactical::Wipe_Depth(bool fullredraw, int xoff, int yoff, Rect const & clip
 			coord.Z = 0;
 			Point2D pixel;
 			Coord_To_Pixel(coord, pixel);
-			Point2D at = TacticalRect.TopLeft + (pixel + Point2D(-30, -15)); // RA2: Wipe_Depth at 0x6A33F0 matches only so
+			Point2D at = TacticalRect.TopLeft + (pixel + Point2D(-30, -15));
 
 			if (MainWindow) {
 				CellRedraw[i]->Wipe_Depth(at, cliprect);
@@ -640,7 +640,7 @@ void Tactical::Render_Tiles(Rect const & xpanrect, Rect const & ypanrect, bool f
 			Point2D pixel;
 			Coord_To_Pixel(coord, pixel);
 			Rect rect;
-			(Point2D &)rect = Point2D(pixel.X - 30, pixel.Y); // RA2: Render_Tiles at 0x6A3670 matches only so
+			(Point2D &)rect = Point2D(pixel.X - 30, pixel.Y);
 			((Point2D *)&rect)[1] = Point2D(60, 30);
 			rect.Y += TacticalRect.Y;
 
@@ -697,7 +697,7 @@ void Tactical::Render_Tile_Shadows(Rect const & xpanrect, Rect const & ypanrect,
 			Coord_To_Pixel(coord, pixel);
 
 			Rect rect;
-			(Point2D &)rect = Point2D(pixel.X - ISO_TILE_PIXEL_W / 2, pixel.Y); // RA2: Render_Tile_Shadows at 0x6A38D0 matches only so
+			(Point2D &)rect = Point2D(pixel.X - ISO_TILE_PIXEL_W / 2, pixel.Y);
 			((Point2D *)&rect)[1] = Point2D(ISO_TILE_PIXEL_W, ISO_TILE_PIXEL_H);
 			rect.Y += TacticalRect.Y;
 
@@ -753,7 +753,7 @@ void Tactical::Render_Overlays(Rect const & xpanrect, Rect const & ypanrect, boo
 			Coord_To_Pixel(coord, pixel);
 
 			Rect rect;
-			rect.X = pixel.X - 30; // RA2: Render_Overlays at 0x6A3B20 matches only so
+			rect.X = pixel.X - 30;
 			rect.Width = 60;
 			rect.Height = 30;
 			rect.Y = pixel.Y;
@@ -799,7 +799,7 @@ static inline void Fogged_Rect(Rect const & r)
 void Tactical::Render_Fogged_Objects(Rect const & xpanrect, Rect const & ypanrect, bool fullredraw)
 {
 	if (fullredraw) {
-		::Draw_Fogged_Objects(TacticalRect); // RA2: Render_Fogged_Objects at 0x6A3D00 matches only so
+		::Draw_Fogged_Objects(TacticalRect);
 	} else {
 		if (xpanrect.Is_Valid()) {
 			::Draw_Fogged_Objects(xpanrect);
@@ -857,7 +857,7 @@ void Tactical::Render_Shroud(Rect const & xpanrect, Rect const & ypanrect, Rect 
 		for (int i = 0; i < CellRedrawCount; i++) {
 			Coord coord = CellRedraw[i]->Cell_Coord();
 			coord.Z = 0;
-			Point2D raw; // RA2: Render_Shroud at 0x6A3EF0 matches only so
+			Point2D raw;
 			Coord_To_Pixel(coord, raw);
 			Point2D pixel = raw - Point2D(30, 15) + TacticalRect.TopLeft;
 
@@ -1396,7 +1396,7 @@ void Tactical::Set_Caption_Text(wchar_t const * text, int frame) // RA2: the tex
 /// </summary>
 void Tactical::Clear_Caption_Text(void)
 {
-	EndGameGraphicsFrame = -1; // RA2: Clear_Caption_Text at 0x6A5440 matches only so
+	EndGameGraphicsFrame = -1;
 	ScreenText[0] = L'\0';
 }
 
@@ -1781,7 +1781,7 @@ void Tactical::Set_View_Dimensions(Rect const & dimensions)
 /// <param name="point">The desired view position, in absolute pixels.</param>
 void Tactical::Set_Tactical_Position(Point2D const & point)
 {
-	Point2D clamped = point; // RA2: Set_Tactical_Position at 0x6A6640 matches only so
+	Point2D clamped = point;
 	Point2D result;
 	if (Clamp_To_Tactical_Rect(clamped) && !Debug_Map) {
 		result = clamped;
@@ -1816,7 +1816,7 @@ static inline Point2D Project_Isometric_Point(Point2D const & iso, Coord const &
 /// <param name="coord">The world coordinate to move the view to.</param>
 void Tactical::Set_Tactical_Position(Coord const & coord)
 {
-	Point2D pixel; // RA2: Set_Tactical_Position at 0x6A66B0 matches only so
+	Point2D pixel;
 	World_To_View_Pixel(*this, coord, pixel);
 	pixel += Point2D(TacPixelX, TacPixelY);
 	Set_Tactical_Position(pixel);
@@ -1856,7 +1856,7 @@ Point2D Tactical::Get_Relative_Tactical_Position(void)
 /// </summary>
 void Tactical::Isometric_To_Rectangular(int xin, int yin, int & xout, int & yout)
 {
-	xout = ((60 / 2) * yin + (30 / 2) * xin) / 576 - 65536; // RA2: Isometric_To_Rectangular at 0x6A6860 matches only so
+	xout = ((60 / 2) * yin + (30 / 2) * xin) / 576 - 65536;
 	yout = ((60 / 2) * yin - (30 / 2) * xin) / 576 + 65536;
 }
 
@@ -1870,7 +1870,7 @@ void Tactical::Cell_To_Rectangular(int xin, int yin, int & xout, int & yout)
 {
 	int xsh = xin << 8;
 	int ysh = yin << 8;
-	xout = ((60 / 2) * ysh + (30 / 2) * xsh) / 576 - 65536; // RA2: Cell_To_Rectangular at 0x6A68C0 matches only so
+	xout = ((60 / 2) * ysh + (30 / 2) * xsh) / 576 - 65536;
 	yout = ((60 / 2) * ysh - (30 / 2) * xsh) / 576 + 65536;
 }
 
@@ -1884,7 +1884,7 @@ void Tactical::Lepton_To_Map_Pixel(int xin, int yin, int & xout, int & yout)
 {
 	Rectangular_To_Isometric(xin, yin, xout, yout);
 
-	xout = xout / 256; // RA2: Lepton_To_Map_Pixel at 0x6A6920 matches only so
+	xout = xout / 256;
 	yout = yout / 256;
 
 	xout += (60 / 2) * 512;
@@ -1942,7 +1942,7 @@ void Tactical::Cell_To_Rectangular_Centered(int xin, int yin, int & xout, int & 
 /// <returns>The cell visually under the coord; the source cell if none is found.</returns>
 Cell Tactical::Coord_To_Cell(Coord const & coord)
 {
-	Cell cell = coord.As_Cell(); // RA2: Coord_To_Cell at 0x6A6A50 matches only so
+	Cell cell = coord.As_Cell();
 	Coord center(cell);
 
 	bool isbridge = Map[cell].IsBridgeSurface;
@@ -2161,7 +2161,7 @@ CellClass * Tactical::Find_Bridge_Owner_Cell(Cell const & cell)
 /// <param name="area">The region of the tactical view to draw the overlays within.</param>
 void Tactical::Draw_Overlays(Rect const & area)
 {
-	Point2D leptons = Pixel_To_Lepton(area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()); // RA2: the named steps (lepton point, a visible rect per loop, the shadow loop written like the first), as gibbo101/ra2-decomp's Yuri's Revenge Draw_Overlays does (src/tactical.cpp); its origin cell copy is left out, the function is exact without it
+	Point2D leptons = Pixel_To_Lepton(area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()); // RA2: the named steps (lepton point, a visible rect per loop, the shadow loop written like the first), as gibbo101/ra2-decomp's Yuri's Revenge Draw_Overlays does, without its origin cell copy
 	Coord lepton(leptons.X, leptons.Y, 0);
 	if (lepton.Y < 0) {
 		lepton.Y = 0;
@@ -2328,7 +2328,7 @@ static inline void Project_Tile_Left(Tactical & view, Coord const & coord, Point
 /// <param name="cliprect">The clip rectangle passed to each cell's Draw_It.</param>
 void Tactical::Draw_Tiles(Rect const & area, Rect const & cliprect)
 {
-	Point2D point = Pixel_To_Ground_Point(PixelToCoordMatrix, area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()); // RA2: Draw_Tiles at 0x6A7BA0 matches only so
+	Point2D point = Pixel_To_Ground_Point(PixelToCoordMatrix, area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left());
 	Coord lepton(point.X, point.Y, 0);
 	Cell origin(lepton.X / CELL_LEPTON_W, lepton.Y / CELL_LEPTON_H);
 	Cell base = origin;
@@ -2458,7 +2458,7 @@ static inline Coord Tile_Center(Cell const & cell)
 /// <param name="cliprect">The clip rectangle passed to each cell's shadow caster.</param>
 void Tactical::Draw_Tile_Shadows(Rect const & area, Rect const & cliprect)
 {
-	Coord lepton(Pixel_To_Lepton(area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()), 0); // RA2: Draw_Tile_Shadows at 0x6A88A0 matches only so
+	Coord lepton(Pixel_To_Lepton(area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left()), 0);
 	Cell base = lepton.As_Cell();
 	base.X -= 2;
 	Cell cell = base;
@@ -2607,7 +2607,7 @@ void Tactical::Draw_Tiles(Cell const & cell, Rect const & cliprect)
 /// <param name="area">The area of the view to draw the tile shadows within.</param>
 void Tactical::Draw_Tile_Shadows(int, Rect const & area)
 {
-	Point2D sample = area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left(); // RA2: Draw_Tile_Shadows at 0x6A88A0 matches only so
+	Point2D sample = area.Top_Left() + Point2D(TacPixelX, TacPixelY) - TacticalRect.Top_Left();
 	Coord lepton;
 	Set_Ground_Position(lepton, Pixel_To_Lepton(sample));
 	if (lepton.Y < 0) {
@@ -2719,7 +2719,7 @@ void Tactical::Scroll_Map(FacingType facing, int distance)
 /// <returns>bool; Did the position have to be pulled back?</returns>
 bool Tactical::Clamp_To_Tactical_Rect(Point2D & pixel)
 {
-	int xmin = TacticalRect.Width / 2 - (60 >> 1) * (Map.PlayRect.Width - 2 * Map.LocalRect.X); // RA2: Clamp_To_Tactical_Rect at 0x6A8C80 matches only so
+	int xmin = TacticalRect.Width / 2 - (60 >> 1) * (Map.PlayRect.Width - 2 * Map.LocalRect.X);
 	int xmax = xmin + 60 * Map.LocalRect.Width - TacticalRect.Width;
 
 	int ymin = TacticalRect.Height / 2 + (30 >> 1) * (Map.PlayRect.Width + 2 * Map.LocalRect.Y - 5);
@@ -2813,7 +2813,7 @@ int Tactical::Cell_Shadow(Cell const & cell, bool fog)
 		// Presume solid black if that is what is here already.
 		if (!cellptr->IsFogVisible && !cellptr->IsFogMapped) value = -2;
 
-		if (cellptr->IsFogMapped) { // RA2: Cell_Shadow at 0x6A8D40 matches only so
+		if (cellptr->IsFogMapped) {
 			// Index the lookup table by which of the 8 surrounding cells are black; bit 0x80 is
 			// directly north and the bits run clockwise from the upper-right corner.
 			Cell c;
@@ -3416,7 +3416,7 @@ ObjectClass * Tactical::Get_Selectable_Object(Point2D const & point)
 	ObjectClass * best = NULL;
 	unsigned int bestdist = -1;
 
-	int pixelx = point.X + TacPixelX; // RA2: Get_Selectable_Object at 0x6AA990 matches only so
+	int pixelx = point.X + TacPixelX;
 	int pixely = point.Y + TacPixelY;
 
 	for (int index = 0; index < SelectableCount; index++) {
@@ -4032,7 +4032,7 @@ HRESULT STDMETHODCALLTYPE Tactical::Load(IStream * stream)
 			Swizzle_Pointer(&CellRedraw[i]);
 		}
 
-		Set_Tactical_Position(TacticalCoord); // RA2: Load at 0x6AC320 matches only so
+		Set_Tactical_Position(TacticalCoord);
 		result = S_OK;
 	}
 	return(result);
@@ -4162,7 +4162,7 @@ void Tactical_noop(int, int, int, int)
 /// </summary>
 void Tactical::Rectangular_To_Isometric(int xin, int yin, int & xout, int & yout)
 {
-	xout = xin * 60 / 2; // RA2: Rectangular_To_Isometric at 0x6A2740 matches only so
+	xout = xin * 60 / 2;
 	yout = xin * 30 / 2;
 	xout += yin * 60 / -2;
 	yout += yin * 30 / 2;

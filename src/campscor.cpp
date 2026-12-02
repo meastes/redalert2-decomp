@@ -20,15 +20,15 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "campscor.h" // RA2: the score screens' classes
-#include "conquer.h" // RA2: Call_Back; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "conquer.h" // RA2: Call_Back
 #include "dbgprint.h" // RA2: DebugString
 #include "globals.h" // RA2: Houses
 #include "houstype.h" // RA2: HouseTypeClass::IsMultiplayPassive
 #include "ipxmgr.h" // RA2: Ipx
 #include "mplayerscore.h" // RA2: MPlayerScoreType
-#include "msgloop.h" // RA2: Windows_Message_Handler; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "msgloop.h" // RA2: Windows_Message_Handler
 #include "netdlg2.h" // RA2: Net2Callback, Process_Global_Packet
 #include "ownrdraw.h" // RA2: OwnerDraw::Default_Dialog_Proc
 #include "scenario.h" // RA2: Scen

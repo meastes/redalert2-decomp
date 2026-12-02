@@ -21,13 +21,13 @@
 #include "audio.h" // RA2: whether a device is there
 #include "audplay.h" // RA2: the stream that plays the speech
 #include "audtimer.h" // RA2: the gap after a speech is counted in the audio library's time
-#include "ccini.h" // RA2: the includes this file needs
+#include "ccini.h"
 #include "globals.h"
-#include "vector.h" // RA2: the includes this file needs
+#include "vector.h"
 #include <objidl.h> // RA2: the speech queue is saved to a stream
 #include <stdio.h> // RA2: the taunt file names are made with sprintf
-#include <stdlib.h> // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
+#include <stdlib.h>
+#include <string.h>
 
 
 DynamicVectorClass<VoxClass *> Voxs; // RA2: 0x00AD0930; the EVA voices
@@ -59,11 +59,11 @@ VoxSpeech * __fastcall Speech_Find(VoxClass * vox); // RA2: 0x00715AC0; the wait
 
 int SpeechPlayingType; // RA2: 0x00AD0858; the type of the speech playing
 ListHead SpeechQueuedList; // RA2: 0x00AD0868; the queued interrupts
-volatile int SpeechHold; // RA2: 0x00AD0878; nonzero keeps speeches from queueing; volatile: without it Add_Speech_Hold (0x716940) and Remove_Speech_Hold (0x716950) no longer match (tested)
+volatile int SpeechHold; // RA2: 0x00AD0878; nonzero keeps speeches from queueing; volatile
 int SpeechPlayingPriority; // RA2: 0x00AD0880
 ListHead SpeechUrgentList; // RA2: 0x00AD0890; the critical speeches
-volatile int SpeechSuspend; // RA2: 0x00AD08C8; nonzero keeps speeches from starting; volatile: without it Speech_Service (0x715BA0), Theme_Suspend (0x716980) and Theme_Resume (0x7169F0) no longer match (tested)
-volatile int AuxStreamHold; // RA2: 0x00AD0910; nonzero keeps taunts from starting; volatile: without it Aux_Stream_Hold (0x7168F0) no longer matches (tested)
+volatile int SpeechSuspend; // RA2: 0x00AD08C8; nonzero keeps speeches from starting; volatile
+volatile int AuxStreamHold; // RA2: 0x00AD0910; nonzero keeps taunts from starting; volatile
 ListHead SpeechLists[4]; // RA2: 0x00AD08E0; the queued speeches by priority
 VoxSpeech * SpeechPending; // RA2: 0x00AD0948; the one other speech that waits
 int SpeechEnabled; // RA2: 0x00AD094C

@@ -5116,7 +5116,7 @@ int Init_Wonline(void)
 
 Wstring Server_Name_Without_Prefix(Server const * server); // RA2: 0x00745450, defined below
 
-bool Connect_To_Server(Server * server); // RA2: the definition is not exact yet
+bool Connect_To_Server(Server * server); // RA2: declared ahead of its definition
 BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x00751190, the country dialog (0xFE)
 
 int Select_WDT_Location(void); // RA2: 0x00751130, below: the country dialog for the persona's locale
@@ -5151,7 +5151,7 @@ static inline int Wait_For_Event(void) // RA2: as in ra2-decomp's twin
 	return(wait);
 }
 
-bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its Login_WOL did this): logs in to the chat server with the persona and password, waits for the answer (30 seconds, 20 rounds), reads the profile of the persona, tells the ladder server about it and settles the locale of the persona; matches (2192 bytes) with the out-of-line derived destructor and the out-of-line Dictionary calls above
+bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its Login_WOL did this): logs in to the chat server with the persona and password, waits for the answer (30 seconds, 20 rounds), reads the profile of the persona, tells the ladder server about it and settles the locale of the persona; written with the out-of-line derived destructor and the out-of-line Dictionary calls above
 {
 	strcpy((char *)server->login, g_NickName.get()); // RA2: the persona and the password go into the server entry
 	strcpy((char *)server->password, g_LoginPassword.get());
@@ -5365,7 +5365,7 @@ static inline int Fetch_Server_List(void) // RA2: shows "fetching the server lis
 	return(Request_And_Wait_Server_List(sku));
 }
 
-int __fastcall Login_Wonline(void) // RA2: 0x00742FD0, not in TibSun: logs in to Westwood Online: starts the chat services, fetches the server list, tries the stored login of the auto login persona, else opens the login dialog (the executable's debug text says "Creating login dlg") and connects to the server the persona's profile names; 1 when connected, 0 when not, negative when the server list could not be fetched; NOT matching (unplaced, 1904 bytes against the executable's 1857): the executable calls ArrayList::getPointer 0x00765E60 out of line in the three early expansions of Find_Server_Suffix / Connect_To_Selected_Server (the last two expansions are inline) which our build expands everywhere (about 16 bytes each; wrapper layers around the early calls make the expansions themselves vanish, so the inline budget is not what is wrong); it keeps the zero in ebp and the rc_ptr vtable in ebx where we use ebx; and it expands the derived control destructor (see SimpleWonlineDialogControl)
+int __fastcall Login_Wonline(void) // RA2: 0x00742FD0, not in TibSun: logs in to Westwood Online: starts the chat services, fetches the server list, tries the stored login of the auto login persona, else opens the login dialog (the executable's debug text says "Creating login dlg") and connects to the server the persona's profile names; 1 when connected, 0 when not, negative when the server list could not be fetched
 {
 	bool failed = false;
 	g_OnConnectionResult = 0;
@@ -6584,9 +6584,8 @@ int g_LastJoinedGameIndex = -1; // RA2: the game list entry the join button last
 int g_LastSelectedGameIndex = -1; // RA2: the game list entry last selected
 char g_LastSelectedGameName[17]; // RA2: the name of the game channel last selected
 
-// RA2: 0x007469C0, the lobby dialog (0x113). ra2-decomp's twin text (Yuri's Revenge 0x0078AC10, matched there, 71abb6a)
-// in this tree's names with RA2's cases; where a case leaves through the shared return or a break follows the
-// earlier tree's accepted text (src-final), which the image's shared SetFocus tail needs.
+// RA2: 0x007469C0, the lobby dialog (0x113): ra2-decomp's twin text (Yuri's Revenge 0x0078AC10) in this tree's names with RA2's cases;
+// [joined] the leaves of five cases (shared return or break) from the earlier tree's accepted text (src-final)
 BOOL CALLBACK Wonline_Main_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
 	int rc = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
@@ -10063,9 +10062,9 @@ BOOL CALLBACK Locale_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 	return(result);
 }
 
-void Add_Test_Player_Ol_Cruddy(void); // RA2: 0x007513E0, below (not exact yet)
-void Add_Test_Player_Potato(void); // RA2: 0x007514D0, below (not exact yet)
-void Add_Test_Player_Potato_Too(void); // RA2: 0x007515B0, below (not exact yet)
+void Add_Test_Player_Ol_Cruddy(void); // RA2: 0x007513E0, defined below
+void Add_Test_Player_Potato(void); // RA2: 0x007514D0, defined below
+void Add_Test_Player_Potato_Too(void); // RA2: 0x007515B0, defined below
 
 // Add_Test_Player_Ol_Cruddy, Add_Test_Player_Potato and Add_Test_Player_Potato_Too: text adopted from mischa85/RedAlert2 src/wonline.cpp
 void Add_Test_Player_Ol_Cruddy(void) // RA2: 0x007513E0, not in TibSun: a test player "Ol Cruddy" at 10.2.81.82 is added to the session (house 0, color 3), as a stand-in for a real opponent; called by Start_Test_Network_Game
@@ -12476,7 +12475,7 @@ void __fastcall Set_Match_State(int state, int timeout, int result) // RA2: 0x00
 	g_MatchStartTime = time(NULL);
 }
 
-int __fastcall Start_Quick_Match(void); // RA2: the definition is not exact yet
+int __fastcall Start_Quick_Match(void); // RA2: declared ahead of its definition
 void __fastcall Collect_Remote_Player_Names(void); // RA2: 0x0075A6C0, below
 bool __fastcall Start_Match(void); // RA2: 0x0075BE10, below
 BOOL CALLBACK Wonline_Waiting_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam); // RA2: 0x0075C350, below

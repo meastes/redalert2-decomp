@@ -180,7 +180,7 @@ void LoadOptionsClass::Load_Dialog_On_WM_COMMAND(HWND window, WPARAM wparam, LPA
 {
 	LoadOptionsClass * _this = (LoadOptionsClass *)GetWindowLong(window, DWL_USER);
 	switch ((int)wparam) {
-		case IDC_MISSION_LOAD_LIST: // RA2: Load_Dialog_On_WM_COMMAND at 0x53B200 matches only so
+		case IDC_MISSION_LOAD_LIST:
 			if (id == LBN_DBLCLK && ListBox_GetCount((HWND)lparam) > 0) {
 				_this->State = (LoadDialogState)0x40F;
 			}
@@ -212,7 +212,7 @@ void LoadOptionsClass::Save_Dialog_On_WM_COMMAND(HWND window, WPARAM wparam, LPA
 {
 	LoadOptionsClass * _this = (LoadOptionsClass *)GetWindowLong(window, DWL_USER);
 	switch ((int)wparam) {
-		case IDC_MISSION_SAVE_LIST: // RA2: Save_Dialog_On_WM_COMMAND at 0x53B280 matches only so
+		case IDC_MISSION_SAVE_LIST:
 			if (id == LBN_SELCHANGE && ListBox_GetCount((HWND)lparam) > 0) {
 				HWND list = (HWND)lparam;
 				int row = ListBox_GetCurSel(list);
@@ -260,7 +260,7 @@ void LoadOptionsClass::Delete_Dialog_On_WM_COMMAND(HWND window, WPARAM wparam, L
 {
 	LoadOptionsClass * _this = (LoadOptionsClass *)GetWindowLong(window, DWL_USER);
 	switch ((int)wparam) {
-		case 0x686: // RA2: Delete_Dialog_On_WM_COMMAND at 0x53B390 matches only so
+		case 0x686:
 			if (id == BN_CLICKED) {
 				_this->State = (LoadDialogState)STATE_CLOSE;
 			}
@@ -620,7 +620,7 @@ bool LoadOptionsClass::Dialog(void)
 /// </summary>
 /// <param name="name">Buffer to fill in with the filename chosen.</param>
 /// <remarks>Be sure the buffer is big enough to hold a complete filename.</remarks>
-void LoadOptionsClass::Pick_Filename(char * file_name) // RA2: Pick_Filename at 0x53BF90 matches only so
+void LoadOptionsClass::Pick_Filename(char * file_name)
 {
 	CCFileClass file;
 	do {
@@ -938,7 +938,7 @@ bool LoadOptionsClass::Read_File(FileEntryClass * fdata, WIN32_FIND_DATAA * ff)
 			return(false);
 		}
 
-		if (savever.Get_Internal_Version() != ExpectedGameVersion) { // RA2: Read_File at 0x53C7F0 matches only so
+		if (savever.Get_Internal_Version() != ExpectedGameVersion) {
 			wcscpy(fdata->Descr, savever.Get_Scenario_Description());
 			fdata->Old = true;
 		} else {

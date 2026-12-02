@@ -1162,12 +1162,12 @@ bool RulesClass::Audio_Visual_Rules(CCINIClass const & ini)
 /// <returns>bool; Was a crate rules section found in the control file?</returns>
 bool RulesClass::Crate_Rules(CCINIClass const & ini)
 {
-	static char const * CRATERULES = "CrateRules"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * CRATERULES = "CrateRules"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	if (ini.Is_Present(CRATERULES)) {
 		IsFreeMCV = ini.Get_Bool(CRATERULES, "FreeMCV", IsFreeMCV);
 		WoodCrateImg = TGet_Class(ini, CRATERULES, "WoodCrateImg", WoodCrateImg);
 		CrateImg = TGet_Class(ini, CRATERULES, "CrateImg", CrateImg);
-		WaterCrateImg = TGet_Class(ini, CRATERULES, "WaterCrateImg", WaterCrateImg); // RA2: Crate_Rules at 0x6469B0 matches only so
+		WaterCrateImg = TGet_Class(ini, CRATERULES, "WaterCrateImg", WaterCrateImg);
 		HealCrateSound = ini.Get_VocType(CRATERULES, "HealCrateSound", HealCrateSound);
 		CrateMinimum = ini.Get_Int(CRATERULES, "CrateMinimum", CrateMinimum);
 		CrateMaximum = ini.Get_Int(CRATERULES, "CrateMaximum", CrateMaximum);
@@ -1763,7 +1763,7 @@ bool RulesClass::MPlayer(CCINIClass const & ini)
  *=============================================================================================*/
 bool RulesClass::Heap_Maximums(CCINIClass const & ini)
 {
-	static char const * MAXIMUMS = "Maximums"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * MAXIMUMS = "Maximums"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	if (ini.Is_Present(MAXIMUMS)) {
 		MaxPlayers = ini.Get_Int(MAXIMUMS, "Players", MaxPlayers);
 	}
@@ -1779,7 +1779,7 @@ bool RulesClass::Heap_Maximums(CCINIClass const & ini)
 /// <returns>bool; Were any infantry declared?</returns>
 bool RulesClass::Do_InfantryTypes(CCINIClass const & ini)
 {
-	static char const * INFANTRYTYPES = "InfantryTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * INFANTRYTYPES = "InfantryTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(INFANTRYTYPES);
 	for (int i = 0; i < count; i++) {
@@ -1799,7 +1799,7 @@ bool RulesClass::Do_InfantryTypes(CCINIClass const & ini)
 /// <returns>bool; Were any houses declared?</returns>
 bool RulesClass::Do_HouseTypes(CCINIClass const & ini)
 {
-	static char const * HOUSES = "Countries"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * HOUSES = "Countries"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(HOUSES);
 	for (int i = 0; i < count; i++) {
@@ -1819,7 +1819,7 @@ bool RulesClass::Do_HouseTypes(CCINIClass const & ini)
 /// <returns>bool; Were any vehicles declared?</returns>
 bool RulesClass::Do_VehicleTypes(CCINIClass const & ini)
 {
-	static char const * VEHICLETYPES = "VehicleTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * VEHICLETYPES = "VehicleTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(VEHICLETYPES);
 	for (int i = 0; i < count; i++) {
@@ -1839,7 +1839,7 @@ bool RulesClass::Do_VehicleTypes(CCINIClass const & ini)
 /// <returns>bool; Were any aircraft declared?</returns>
 bool RulesClass::Do_AircraftTypes(CCINIClass const & ini)
 {
-	static char const * AIRCRAFTTYPES = "AircraftTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * AIRCRAFTTYPES = "AircraftTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(AIRCRAFTTYPES);
 	for (int i = 0; i < count; i++) {
@@ -1860,7 +1860,7 @@ bool RulesClass::Do_AircraftTypes(CCINIClass const & ini)
 /// <returns>bool; Were any sides declared?</returns>
 bool RulesClass::Do_Sides(CCINIClass const & ini)
 {
-	static char const * SIDES = "Sides"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * SIDES = "Sides"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	int count = ini.Entry_Count(SIDES);
 	DebugString("Processing sides.\n");
 	for (int i = 0; i < count; i++) {
@@ -1892,7 +1892,7 @@ bool RulesClass::Do_Sides(CCINIClass const & ini)
 /// <returns>bool; Were any super weapons declared?</returns>
 bool RulesClass::Do_SuperWeaponTypes(CCINIClass const & ini)
 {
-	static char const * SUPERWEAPONTYPES = "SuperWeaponTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * SUPERWEAPONTYPES = "SuperWeaponTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(SUPERWEAPONTYPES);
 	for (int i = 0; i < count; i++) {
@@ -1912,7 +1912,7 @@ bool RulesClass::Do_SuperWeaponTypes(CCINIClass const & ini)
 /// <returns>bool; Were any buildings declared?</returns>
 bool RulesClass::Do_BuildingTypes(CCINIClass const & ini)
 {
-	static char const * BUILDINGTYPES = "BuildingTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * BUILDINGTYPES = "BuildingTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(BUILDINGTYPES);
 	for (int i = 0; i < count; i++) {
@@ -1932,7 +1932,7 @@ bool RulesClass::Do_BuildingTypes(CCINIClass const & ini)
 /// <returns>bool; Were any terrain objects declared?</returns>
 bool RulesClass::Do_TerrainTypes(CCINIClass const & ini)
 {
-	static char const * TERRAINTYPES = "TerrainTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * TERRAINTYPES = "TerrainTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(TERRAINTYPES);
 	for (int i = 0; i < count; i++) {
@@ -1970,7 +1970,7 @@ bool RulesClass::Do_TeamTypes(CCINIClass & ini) // RA2: a writable INI
 /// <returns>bool; Were any smudges declared?</returns>
 bool RulesClass::Do_SmudgeTypes(CCINIClass const & ini)
 {
-	static char const * SMUDGETYPES = "SmudgeTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * SMUDGETYPES = "SmudgeTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(SMUDGETYPES);
 	for (int i = 0; i < count; i++) {
@@ -1990,7 +1990,7 @@ bool RulesClass::Do_SmudgeTypes(CCINIClass const & ini)
 /// <returns>bool; Were any overlays declared?</returns>
 bool RulesClass::Do_OverlayTypes(CCINIClass const & ini)
 {
-	static char const * OVERLAYTYPES = "OverlayTypes"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * OVERLAYTYPES = "OverlayTypes"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	char buffer[32];
 	int count = ini.Entry_Count(OVERLAYTYPES);
 	for (int i = 0; i < count; i++) {
@@ -2291,7 +2291,7 @@ bool RulesClass::Powerups(CCINIClass const & ini) // RA2: at 0x64D490
  *=============================================================================================*/
 bool RulesClass::Land_Types(CCINIClass const & ini)
 {
-	static char const * _lands[LAND_COUNT] = { // RA2: Land_Types at 0x64D610 matches only so
+	static char const * _lands[LAND_COUNT] = {
 		"Clear", "Road", "Water", "Rock", "Wall", "Tiberium",
 		"Beach", "Rough", "Ice", "Railroad", "Tunnel", "Weeds",
 	};
@@ -2331,7 +2331,7 @@ bool RulesClass::Land_Types(CCINIClass const & ini)
  *=============================================================================================*/
 bool RulesClass::IQ(CCINIClass const & ini)
 {
-	static char const * IQCONTROL = "IQ"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * IQCONTROL = "IQ"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	if (ini.Is_Present(IQCONTROL)) {
 		MaxIQ = ini.Get_Int(IQCONTROL, "MaxIQLevels", MaxIQ);
 		IQSuperWeapons = ini.Get_Int(IQCONTROL, "SuperWeapons", IQSuperWeapons);
@@ -2358,7 +2358,7 @@ bool RulesClass::IQ(CCINIClass const & ini)
 /// <returns>bool; Was a jumpjet control section found in the control file?</returns>
 bool RulesClass::Jumpjet_Controls(CCINIClass const & ini)
 {
-	static char const * SECTION = "JumpjetControls"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * SECTION = "JumpjetControls"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	if (ini.Is_Present(SECTION)) {
 		JumpjetTurnRate = ini.Get_Int(SECTION, "TurnRate", JumpjetTurnRate);
 		JumpjetSpeed = ini.Get_Int(SECTION, "Speed", JumpjetSpeed);
@@ -2445,9 +2445,9 @@ bool RulesClass::Do_Movies(CCINIClass const & ini)
 /// </summary>
 bool RulesClass::Read_AdvancedCommandBar(CCINIClass const & ini, bool multiplayer) // RA2: at 0x64DD90 (YR's body)
 {
-	static char const * BAR = "AdvancedCommandBar"; // RA2: a plain pointer (the Do_ readers match only so)
-	static char const * MPBAR = "MultiplayerAdvancedCommandBar"; // RA2: a plain pointer (the Do_ readers match only so)
-	static char const * BUTTONLIST = "ButtonList"; // RA2: a plain pointer (the Do_ readers match only so)
+	static char const * BAR = "AdvancedCommandBar"; // RA2: a plain pointer, not an array (as the Do_ readers need)
+	static char const * MPBAR = "MultiplayerAdvancedCommandBar"; // RA2: a plain pointer, not an array (as the Do_ readers need)
+	static char const * BUTTONLIST = "ButtonList"; // RA2: a plain pointer, not an array (as the Do_ readers need)
 	static char const * NONE = "";
 	char const * section = multiplayer ? MPBAR : BAR;
 	char buffer[512];
@@ -3481,7 +3481,7 @@ int RulesClass::Get_Rule_Unique_ID(void)
 /// <returns>Returns with the unique ID of the art rules currently in force.</returns>
 int RulesClass::Get_Art_Unique_ID(void)
 {
-	return ArtINI.Get_Unique_ID(); // RA2: no Firestorm add-on art (0x652710 matches only so)
+	return ArtINI.Get_Unique_ID(); // RA2: no Firestorm add-on art
 } // RA2: no return(id); (not in RA2's layout)
 
 
@@ -3494,7 +3494,7 @@ int RulesClass::Get_Art_Unique_ID(void)
 /// <returns>Returns with the unique ID of the AI rules currently in force.</returns>
 int RulesClass::Get_AI_Unique_ID(void)
 {
-	return AIINI.Get_Unique_ID(); // RA2: no Firestorm add-on AI (0x652720 matches only so)
+	return AIINI.Get_Unique_ID(); // RA2: no Firestorm add-on AI
 } // RA2: no return(id); (not in RA2's layout)
 
 

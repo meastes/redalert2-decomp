@@ -50,10 +50,10 @@
 #include <commctrl.h>
 #include <ctime>
 #include <sys\timeb.h>
-#include <mbstring.h> // RA2: the includes this file needs
-#include "bittext.h" // RA2: the includes this file needs
+#include <mbstring.h>
+#include "bittext.h"
 #include "dsurface.h"
-#include "init.h" // RA2: the includes this file needs
+#include "init.h"
 #include "bitfont.h" // RA2: BitFont
 #include "scenario.h" // RA2: IsGDI
 #include "shapeset.h" // RA2: the dialog art
@@ -1194,7 +1194,7 @@ int __fastcall Control_Animation_Loops(unsigned int key, HWND window)
 	if ((kind == 0x94 && (id == 0x6ea || id == 0x6ec || id == 0x6eb)) ||
 		(kind == 0x103 && id == 0x72b) ||
 		(kind == 0xbc7 && id == 0x72b))
-		return 0; // RA2: [evidenced-no-op] the other animated controls (Is_Animated_Control's list) named with the delay the fall-through gives: the compiler deletes the test, and this helper's own row 0x5E1490 is exact with or without it. Init_Control_Animation 0x5E8130 expands this helper and is exact only with it: the deleted compares are still counted when the compiler ranks that function's values for registers (the seven compare constants get a third use, so their loads leave the animation test's block, and this helper's kind and id get the animation pair's references), which gives the image's allocation (record esi, parent edi, the window in ebx only up to the animation id, this helper's kind in ebx and id in edi). The image cannot tell which delay the original gave each listed control (only that it equals the default) nor how the list was spelled beyond its tests: one condition with one return is exact, as is a ternary with equal arms; the animation test's three separate returns leave 199 lines, the two 0x72b kinds in one test 28 (lane F16). Replaced when reference text shows the real statement.
+		return 0; // RA2: [evidenced-no-op] the other animated controls (Is_Animated_Control's list) with the delay the fall-through gives; the compiler deletes the test (full note on Init_Control_Animation 0x5E8130)
 	return 0;
 }
 
@@ -7083,8 +7083,8 @@ LRESULT __stdcall New_Edit_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 }
 
 
-#include "movie.h" // RA2: the includes this file needs
-#include "movies.h" // RA2: the includes this file needs
+#include "movie.h"
+#include "movies.h"
 MovieHandle * __fastcall OwnerDraw_InitMovieHandle(char const * name, Surface * surface, Rect * bounds); // RA2: 0x5A1D30 (movie.cpp)
 
 /*
@@ -9536,7 +9536,7 @@ namespace OwnerDraw {
 void On_WM_NCDESTROY(HWND window) // RA2: 0x5FF380 (ra2-decomp's twin 0x6223C0)
 {
 	WinData * record;
-	if (Control_Table.getPointer((unsigned int const &)window, &record)) { // RA2: the lookup's result tested before the record, the form of TibSun's own WM_NCDESTROY surface release (archive code/ownrdraw.cpp:1268-1278) and of gibbo101/ra2-decomp's Yuri's Revenge twin; List_Proc inlines this function, and with the record pre-cleared and the result unused that expansion leaves the add case's wide flag and the get-text case's message in the other registers (lane O247)
+	if (Control_Table.getPointer((unsigned int const &)window, &record)) { // RA2: the lookup's result tested before the record, as TibSun's own WM_NCDESTROY surface release (archive code/ownrdraw.cpp:1268-1278) and ra2-decomp's twin do
 		if (record && record->Back) {
 			delete record->Back;
 			record->Back = 0;
@@ -11262,7 +11262,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				}
 				TextNode * node = ((NodeList *)data)->Add_Node(length);
 				if (node != NULL) {
-					node->ID = 0; // RA2: [evidenced-no-op] a new item's data set to 0 after Add_Node, which has already cleared it. The store the image keeps at 0x5F8EA3 is this statement's own (C2 deletes Add_Node's inlined clear) and appears only here, not in Combo_Proc's copy of the same helper (0x5F60DA), so the inlined Add_Node's clear falls after the list head store as in the image; Copy_List (0x6004E4) writes the field after Add_Node's clear in the image too. The sister texts are exact with the same statement: gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler (e6d7bf2b) and RobinDigitalPro/ra2-1001-decomp's RA2 1.001 List_Proc (9f1adc2), whose image shows the same residue. Exact with it, 2 instruction lines off without it (lanes O245, O247, O250). The image cannot tell which statement the original had here (a second clear, or another store of the item data).
+					node->ID = 0; // RA2: [evidenced-no-op] a new item's data set to 0 after Add_Node, which has already cleared it (the image keeps this store at 0x5F8EA3; full note on List_Proc's row)
 					node->Reserved_0C = wide_messages;
 					if (wide_messages) {
 						wcscpy(node->Data, (wchar_t *)lparam);
@@ -11859,7 +11859,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		}
 
 		case LB_DELETESTRING: {
-			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists, as in the reset case (lane O241)
+			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists, as in the reset case
 			if (list != NULL && list->length() > (int)wparam) {
 				list->remove((int)wparam);
 			}
@@ -11880,7 +11880,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 
 		case WM_NCDESTROY:
 		case LB_RESETCONTENT: {
-			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists. The exact YR handler uses one. The separate pointers in RA2 1.001 change this row.
+			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists, as the Yuri's Revenge handler has it
 			if (list != NULL) {
 				delete list;
 			}

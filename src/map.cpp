@@ -1046,7 +1046,7 @@ void MapClass::Init_Cells(void)
  * HISTORY:                                                                                    *
  *   05/14/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_height, bool refresh_map) // RA2: 0x005484E0; ra2-decomp's matched text of its twin (Yuri's Revenge 0x00565C10, dk8827's 655045e2, recorded in 1ca278c7) in this tree's names, less the twin's Yuri's Revenge Houses loop; the bridge test as the TibSun archive writes it (the twin's reversed !Is_Overlay_Bridge() arms take the Coord constructor out of line here); TubeClass::Shift as the twin's include/tube.h defines it; [compiler-local] (lane O149): four loops on their own counters and every In_Radar test held in a named bool (the twin text alone has one bit copy of the restore copy in the long form, 1,722 B by position, and turns Zone_Reset)
+void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_height, bool refresh_map) // RA2: 0x005484E0; ra2-decomp's matched text of its Yuri's Revenge twin (0x00565C10) in this tree's names, less the twin's Houses loop; the bridge test as the TibSun archive writes it; TubeClass::Shift as the twin's include/tube.h defines it; [compiler-local] four loops on their own counters and every In_Radar test held in a named bool
 {
 	int i = 0;
 
@@ -1177,7 +1177,7 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 			}
 		}
 
-		for (int tube_index = 0; tube_index < Tubes.Count(); tube_index++) { // RA2: [compiler-local] its own counter: the fewest loops of the restore block on their own counters that give the image's code, first in file order (lane O149)
+		for (int tube_index = 0; tube_index < Tubes.Count(); tube_index++) { // RA2: [compiler-local] its own counter (one of the restore block's four)
 			TubeClass * tube = Tubes[tube_index];
 			tube->Shift(offset);
 		}
