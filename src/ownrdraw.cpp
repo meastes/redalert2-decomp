@@ -11137,19 +11137,20 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 	}
 
 	int index;
-	int height; // RA2: [compiler-local] one height for the cell tip's row height and the surface cell's, as index serves several cases: the surface cell's height is then first referenced ahead of item_rect.top, so its rectangle sum takes the image's order (gibbo101/ra2-decomp's Yuri's Revenge lead, attempts 2026-11-30, pass 6); with one pointer for each of the delete and reset cases' two row lists, the inlined ArrayList loops keep the image's address orders and the field-split cap stays where the image has it (lanes O241, O247: three sites, the only set of three or fewer of O241's seven that holds)
+	int height;
+	ColumnData * column;
 	wchar_t converted[0x1400];
 	switch (message) {
 		case OD_GETCELLTIP: {
 			int count = SendMessage(window, LB_GETCOUNT, 0, 0);
-			height = SendMessage(window, LB_GETITEMHEIGHT, 0, 0);
+			int item_height = SendMessage(window, LB_GETITEMHEIGHT, 0, 0);
 			ArrayList<ColumnData> * columns = (ArrayList<ColumnData> *)data->HadTabStop;
 			if (columns == NULL) return 0;
 			int x = LOWORD(wparam);
-			ColumnData * column = NULL;
+			column = NULL;
 			int best_x = 0;
 			int best = -1;
-			int row = HIWORD(wparam) / height + data->Position;
+			int row = HIWORD(wparam) / item_height + data->Position;
 			for (int col = 0; col < columns->length(); ++col) {
 				columns->getPointer(&column, col);
 				if (column->xPos <= x && column->xPos > best_x) {
@@ -11260,7 +11261,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				}
 				TextNode * node = ((NodeList *)data)->Add_Node(length);
 				if (node != NULL) {
-					node->ID = 0; // RA2: [evidenced-no-op] (the user's word, 2026-12-02, landed with condition (ii) unmet: the Yuri's Revenge twin takes the same statement but is not yet exact there): a new item's data set to 0 after Add_Node, which has already cleared it. The store the image keeps at 0x5F8EA3 is this statement's own (C2 deletes Add_Node's inlined clear), and the image has it only here, not in Combo_Proc's copy of the same helper (0x5F60DA), so the inlined Add_Node's clear falls after the list head store as in the image (its out-of-line row 0x6003D0 and Combo_Proc keep Add_Node's order). Copy_List (0x6004E4) is an in-image precedent of a caller writing the field after Add_Node's clear. gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler takes the same statement for the same residue (data/attempts.csv 2026-12-01, H7: a redundant node->id = 0 before node->data = wide). The function is exact with it and 2 instruction lines off without it (lanes O245, O247). The image cannot tell which statement the original had here (a second clear, or another store of the item data).
+					node->ID = 0; // RA2: [evidenced-no-op] a new item's data set to 0 after Add_Node, which has already cleared it. The store the image keeps at 0x5F8EA3 is this statement's own (C2 deletes Add_Node's inlined clear) and appears only here, not in Combo_Proc's copy of the same helper (0x5F60DA), so the inlined Add_Node's clear falls after the list head store as in the image; Copy_List (0x6004E4) writes the field after Add_Node's clear in the image too. The sister texts are exact with the same statement: gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler (e6d7bf2b) and RobinDigitalPro/ra2-1001-decomp's RA2 1.001 List_Proc (9f1adc2), whose image shows the same residue. Exact with it, 2 instruction lines off without it (lanes O245, O247, O250). The image cannot tell which statement the original had here (a second clear, or another store of the item data).
 					node->Reserved_0C = wide_messages;
 					if (wide_messages) {
 						wcscpy(node->Data, (wchar_t *)lparam);
@@ -11324,7 +11325,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				columns = new ArrayList<ColumnData>;
 				data->HadTabStop = (int)columns;
 			}
-			ColumnData * column = NULL;
+			column = NULL;
 			int col = 0;
 			while (col < columns->length()) {
 				columns->getPointer(&column, col);
@@ -11350,7 +11351,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			if (columns == NULL) {
 				return -1;
 			}
-			ColumnData * column = NULL;
+			column = NULL;
 			for (int col = 0; col < columns->length(); col++) {
 					columns->getPointer(&column, col);
 					if (column->xPos == lparam) {
@@ -11368,7 +11369,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 			}
 			int column_id = LOWORD(wparam);
 			int row = HIWORD(wparam);
-			ColumnData * column = NULL;
+			column = NULL;
 			int found = -1;
 			for (int col = 0; col < columns->length(); col++) {
 				columns->getPointer(&column, col);
@@ -11396,7 +11397,8 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 
 		case OD_SUBCLASSED:
 			data->IsEditFocus = -1;
-			SendMessage(window, LB_SETITEMHEIGHT, (WPARAM)-1, ((data->Font->LineHeight + 2) & 0xFFFF));
+			height = data->Font->LineHeight;
+			SendMessage(window, LB_SETITEMHEIGHT, (WPARAM)-1, ((height + 2) & 0xFFFF));
 			break;
 
 		case LB_GETITEMDATA:
@@ -11877,7 +11879,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 
 		case WM_NCDESTROY:
 		case LB_RESETCONTENT: {
-			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists (TibSun's text names two): with one fewer own symbol ahead of the columns the delete-columns loop's address sorts as the image's [Vector_ + i*20 + 8]; RA2 1.001's direct deletes lose the inline budget (lane O241)
+			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists. The exact YR handler uses one. The separate pointers in RA2 1.001 change this row.
 			if (list != NULL) {
 				delete list;
 			}
