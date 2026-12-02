@@ -265,7 +265,8 @@ def classify(pe, catalog, repository=REPOSITORY):
     accepted_targets = set()
     for table in catalog['population_references'].values():
         accepted_targets.update(v for v in table.values() if isinstance(v, int))
-    library = json.loads((repository / 'manifests/original_target/library.json').read_text())
+    # The tree's library ledger (lane O274; src-final's frozen copy until then: the same by-kind table, measured).
+    library = json.loads((repository / 'manifests/library.json').read_text())
     starts = item_starts(image, repository)
     for region in library['regions']:
         for relocation in region.get('relocations', []):
