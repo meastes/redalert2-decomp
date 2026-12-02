@@ -8566,6 +8566,22 @@ void Show_Wait_Window(unsigned int event, WideWstring const & text, bool block) 
 
 int g_WaitDialogDelay = 7000; // RA2: 0x007FD384, 7000 milliseconds: how long the wait dialog stays hidden
 
+char TCPStateNames[13][32] = {
+	"?",
+	"CLOSED",
+	"LISTENING",
+	"SYN_SENT",
+	"SEN_RECEIVED",
+	"ESTABLISHED",
+	"FIN_WAIT",
+	"FIN_WAIT2",
+	"CLOSE_WAIT",
+	"LAST_ACK",
+	"CLOSING",
+	"TIME_WAIT",
+	"DELETE_TCB"
+};
+
 LRESULT CALLBACK Wonline_Wait_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x0074D5E0, not in TibSun: the dialog proc of the wait dialog (0xC4): the abort button sets the first wait event, the other opens the network status page; the dialog shows itself after a delay
 {
 	switch (message) {

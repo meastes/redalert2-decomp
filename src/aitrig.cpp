@@ -42,6 +42,12 @@
 #include "vector.h"
 
 
+char const * TRIG_DIFFICULTIES[DIFF_COUNT] = { // RA2: 0x007CEAC0
+	"Easy",
+	"Medium",
+	"Hard"
+};
+
 char const * NONE_STRING = "<none>";
 char const * ALL_STRING = "<all>";
 

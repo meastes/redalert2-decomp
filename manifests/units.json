@@ -40363,7 +40363,8 @@
    "?Resize@?$VectorClass@VBaseNodeClass@@@@UAE_NHPBVBaseNodeClass@@@Z": "0042d1b0",
    "?Clear@?$VectorClass@VBaseNodeClass@@@@UAEXXZ": "0042d2a0",
    "?ID@?$VectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": "0042d2d0",
-   "?ID@?$VectorClass@VBaseNodeClass@@@@UAEHPBVBaseNodeClass@@@Z": "0042d320"
+   "?ID@?$VectorClass@VBaseNodeClass@@@@UAEHPBVBaseNodeClass@@@Z": "0042d320",
+   "??_C@_04FCAC@Base?$AA@": "007cf260"
   }
  },
  "keyboard": {
@@ -72923,7 +72924,10 @@
    "?Fetch_Object_Size@AITriggerTypeClass@@UBEHXZ": "0041e280",
    "?Compute_CRC@AITriggerTypeClass@@UBEXAAVCRCEngine@@@Z": "0041c850",
    "?Read_INI@AITriggerTypeClass@@UAE_NABVCCINIClass@@@Z": "0041d7e0",
-   "?Write_INI@AITriggerTypeClass@@UBE_NAAVCCINIClass@@@Z": "0041dd60"
+   "?Write_INI@AITriggerTypeClass@@UBE_NAAVCCINIClass@@@Z": "0041dd60",
+   "??_C@_04PPCI@Easy?$AA@": "007ceaec",
+   "??_C@_06LPDI@Medium?$AA@": "007ceae4",
+   "??_C@_04IOAL@Hard?$AA@": "007ceadc"
   }
  },
  "ini": {
