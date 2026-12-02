@@ -112,6 +112,21 @@ class MeasureTest(unittest.TestCase):
         r = D.measure(None, catalog, proof, generated=[module])
         self.assertEqual(r['with_generated_bytes'], 8)
 
+    def test_build_stamps_are_outside_the_measure(self):
+        # Post-link build stamps (user approval 2026-12-03, lane O282): proven by the object's placeholder plus the
+        # stamp step, yet never credited; their own figure, outside the denominator.
+        def stamped(pe, catalog, repository=None):
+            image = FakeImage()
+            image.kind[40:48] = bytes([D.CODE['stamps']]) * 8
+            return image
+        D.classify = stamped
+        r = self.run_measure([(BASE + 32, 16, 'g', '.data')])
+        self.assertEqual(r['stamped_bytes'], 8)
+        self.assertEqual(r['measured_bytes'], 40)
+        self.assertEqual(r['excluded_bytes'], 16)
+        self.assertEqual(r['reproduced_bytes'], 8)
+        self.assertIn('Post-link build stamps', D.table_markdown(r))
+
     def test_restate_old_receipt(self):
         r = self.run_measure([(BASE, 16, 's', '.data')])
         old = {k: v for k, v in r.items() if k not in ('measured_bytes', 'excluded_bytes', 'excluded_kinds')}
@@ -136,7 +151,8 @@ class ReceiptTest(unittest.TestCase):
             root = Path(folder)
             self.assertEqual(D.progress_columns(root), dict(data_reproduced_bytes='', data_reproduced_share='',
                                                             data_with_generated_bytes='', data_with_generated_share='',
-                                                            data_measured_bytes='', data_excluded_bytes=''))
+                                                            data_measured_bytes='', data_excluded_bytes='',
+                                                            data_stamped_bytes=''))
             for name, exact, value, age in (('wfo1', True, 100, 20), ('wfo2', False, 300, 10), ('wfo3', True, 200, 0)):
                 path = root / 'build' / 'r' / name / 'build-receipt.json'
                 path.parent.mkdir(parents=True)
@@ -146,7 +162,8 @@ class ReceiptTest(unittest.TestCase):
                 os.utime(path, (stamp, stamp))
             self.assertEqual(D.progress_columns(root), dict(data_reproduced_bytes=200, data_reproduced_share='50.000%',
                                                             data_with_generated_bytes='', data_with_generated_share='',
-                                                            data_measured_bytes=400, data_excluded_bytes=0))
+                                                            data_measured_bytes=400, data_excluded_bytes=0,
+                                                            data_stamped_bytes=''))
             path = root / 'build' / 'r' / 'wfo4' / 'build-receipt.json'
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps(dict(whole_file_exact=True, data_reproduced_bytes=200, data_file_backed_bytes=400,
@@ -154,7 +171,8 @@ class ReceiptTest(unittest.TestCase):
             self.assertEqual(D.progress_columns(root), dict(data_reproduced_bytes=200, data_reproduced_share='50.000%',
                                                             data_with_generated_bytes=300,
                                                             data_with_generated_share='75.000%',
-                                                            data_measured_bytes=400, data_excluded_bytes=0))
+                                                            data_measured_bytes=400, data_excluded_bytes=0,
+                                                            data_stamped_bytes=''))
             # A receipt after lane O221 names its denominator; one before it on the real image is restated.
             path = root / 'build' / 'r' / 'wfo5' / 'build-receipt.json'
             path.parent.mkdir(parents=True)

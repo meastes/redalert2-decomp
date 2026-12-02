@@ -275,6 +275,16 @@ if data_units and not any(r.get('data_units') not in (None, '', '0') for r in ro
         'series break: units counts the data-only units too (lane O281: %d code units + %d data-only units, new '
         'column data_units); rows before this count code units only; no other column moves' % (
             units - data_units, data_units))) if n)
+# Post-link build stamps (user approval 2026-12-03, lane O282): BuildNumber and BuildDate (128 B) leave the data
+# measure's denominator for their own line; new column data_stamped_bytes (last). Marked once.
+line['data_stamped_bytes'] = line.pop('data_stamped_bytes', '')
+if line['data_stamped_bytes'] not in ('', 0) and not any(r.get('data_stamped_bytes') for r in rows):
+    line['note'] = '; '.join(n for n in (line['note'], (
+        'series break: data_measured_bytes leaves out the %s B of post-link build stamps (BuildNumber, BuildDate; '
+        'user approval 2026-12-03, lane O282; new column data_stamped_bytes): rows before this count them in the '
+        'denominator (%s B); data_reproduced_bytes never credited them' % (
+            format(int(line['data_stamped_bytes']), ','),
+            format(int(line['data_measured_bytes']) + int(line['data_stamped_bytes']), ',')))) if n)
 rows.append({k: str(v) for k, v in line.items()})
 with open(path, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(line), restval=''); w.writeheader(); w.writerows(rows)

@@ -1,0 +1,33 @@
+{
+ "schema": "original-target-build-stamps-v1",
+ "note": "The post-link build stamps (user approval 2026-12-03, \"Yes\"; review session's second opinion; docs/DECISIONS.md \"Post-link build stamps\"). The original's build stamped the build number, the author and the build time into two 64-byte records after linking (TibSun globals.cpp: \"A post build step will stamp the build number into here.\"). The source defines the records as the archive's unstamped placeholders; tools/original_target/build_stamps.py finds each record by its marker and writes the fields from the values below, held by meaning (a number, text, an ISO date and time converted to a FILETIME by the tool), never as bytes. The whole records count on their own data-measure line (\"Post-link build stamps\"), outside the measure: no data-from-source credit.",
+ "citation": "TibSun code/globals.cpp:518-541 (BuildNumber[64], BuildDate[64]: the placeholder for the unstamped build and the stamped forms of two historical builds, 28-character marker, then the 32-bit build number and the author's NUL-terminated name, or the 64-bit FILETIME)",
+ "records": [
+  {
+   "name": "BuildNumber",
+   "unit": "globals",
+   "symbol": "?BuildNumber@@3PADA",
+   "address": "007d88e4",
+   "size": 64,
+   "marker": "Insert1Build2Number3Here4   ",
+   "fields": [
+    {"name": "build_number", "offset": 28, "type": "uint32", "value": 39,
+     "meaning": "the build number the post-link step recorded"},
+    {"name": "author", "offset": 32, "type": "cstring", "value": "gsmallwoo",
+     "meaning": "the login name of the person who made the build (NUL-terminated)"}
+   ]
+  },
+  {
+   "name": "BuildDate",
+   "unit": "globals",
+   "symbol": "?BuildDate@@3PADA",
+   "address": "007d8924",
+   "size": 64,
+   "marker": "Insert1Build2Date3Here4     ",
+   "fields": [
+    {"name": "build_time", "offset": 28, "type": "filetime", "value": "2001-06-06T16:26:10",
+     "meaning": "the build machine's local wall-clock time of the stamp, stored as a FILETIME (100 ns since 1601-01-01); it follows vqalib_vertag's __DATE__/__TIME__ (Jun 6 2001 16:25:28) and the PE time stamp (2001-06-06 23:25:33Z, 16:25:33 at UTC-7)"}
+   ]
+  }
+ ]
+}

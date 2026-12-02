@@ -582,14 +582,17 @@ def data_line(rows, repository=REPOSITORY):
             data_measure.FILE_BACKED_BYTES - data_measure.EXCLUDED_BYTES
         excluded = int(row['data_excluded_bytes']) if row.get('data_excluded_bytes') else data_measure.EXCLUDED_BYTES
         generated = int(row['data_with_generated_bytes']) if row.get('data_with_generated_bytes') else None
+        stamped = int(row['data_stamped_bytes']) if row.get('data_stamped_bytes') else None
     else:
         figure = data_measure.latest_build_figure(repository)
         if figure is None:
             return ['| Data reproduced from source, authored | n/a | from the next gated landing |',
                     '| Data reproduced from source, with generated modules | n/a | from the next gated landing |',
-                    '| Taken from the supplied executable, not reproduced | n/a | from the next gated landing |']
+                    '| Taken from the supplied executable, not reproduced | n/a | from the next gated landing |',
+                    stamp_line(None, repository)]
         value, total, when, generated, excluded = figure[0], figure[1], 'whole-file build ' + figure[2], figure[3], \
             figure[5]
+        stamped = figure[6]
     constants = generated_constants(repository)
     return ('| Data reproduced from source, authored (of {:,} B: the file-backed non-code bytes, headers, .rdata, raw '
             '.data, .rsrc, 711,662 B, less imports, resources and headers + debug directory, which the build takes '
@@ -606,7 +609,21 @@ def data_line(rows, repository=REPOSITORY):
                 total, SRC_FINAL_DATA[0], 100.0 * SRC_FINAL_DATA[0] / SRC_FINAL_DATA[1], value, 100.0 * value / total,
                 when, '; '.join(constants) or 'none',
                 'from the next gated landing' if generated is None else '{:,} B, {:.1f}% ({})'.format(
-                    generated, 100.0 * generated / total, when), excluded, excluded).split('\n')
+                    generated, 100.0 * generated / total, when), excluded, excluded).split('\n') + \
+        [stamp_line(stamped, repository)]
+
+
+def stamp_line(stamped, repository=REPOSITORY):
+    """Post-link build stamps (user approval 2026-12-03; build_stamps.py): the records the original's build stamped
+    after linking, laid by the source as placeholders and written by the build's stamp step from the meaning-level
+    values in manifests/build_stamps.json; outside the data measure (its denominator leaves them out), no credit."""
+    path = Path(repository) / 'manifests/build_stamps.json'
+    records = json.loads(path.read_text())['records'] if path.exists() else []
+    label = ('| Post-link build stamps (written after linking by the build\'s stamp step from manifests/build_stamps.json: '
+             '{}; build number, author and build time held by meaning, never as bytes; the source lays the TibSun '
+             'placeholders; outside the data measure, no data-from-source credit; user approval 2026-12-03)').format(
+                 ', '.join('{} 0x{} {} B'.format(r['name'], r['address'].upper(), r['size']) for r in records) or 'none')
+    return '{} | n/a | {} |'.format(label, 'from the next gated landing' if stamped is None else '{:,} B'.format(stamped))
 
 
 def rebuild_first(line):

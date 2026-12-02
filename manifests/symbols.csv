@@ -1587,7 +1587,6 @@ symbol,address,evidence
 ?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1ABVRGBClass@@MHH@Z,0x00773EF0,slot +44 of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABVRect@@ABUPoint2D@@1ABVRGBClass@@MHH@Z
 ?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z,0x0041B2F0,slot +12c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_41b2f0@@QAEXI@Z
 ?Draw_Radial_Indicators@Tactical@@QAEXXZ,0x006AC420,"inferred: tactical rows 006a45a0 differ only at its sites (Render calls it at 006a4f0d; image_bounds.csv has the bound 006ac420, 893 B)
-
 "
 ?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z,0x00774130,slot +58 of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_Rect@XSurface@@UAE_NABVRect@@0H@Z
 ?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z,0x00774100,slot +5c of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_Rect@XSurface@@UAE_NABVRect@@H@Z
@@ -3056,6 +3055,7 @@ symbol,address,evidence
 ?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ,0x005B7820,slot +6c of ??_7FreeForAll@@6B@ at 007a6910; main row ?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ
 ?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z,0x007005B0,slot +4e0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot311@UnitClass@@UAEXUPoint2D@@VRect@@H@Z
 ?UnkBuffer@@3PAVBuffer@@A,0x00A35E20,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by globals, lane O220"
+?UnknownGlobalBool@@3_NA,0x007D88D4,"image: TibSun globals.cpp:261 defines bool UnknownGlobalBool = true directly ahead of DrawShapeShadows; its offset (-1) from the bound DrawShapeShadows (0x7d88d5) in the same COFF section and its byte (01) equal the image there; no code operand names it (globals); codex1 data4 packet, lane O282"
 ?Unknown_Virtual_0@AbstractClass@@UAEXH@Z,0x00410330,slot +00 of ??_7HouseClass@@6BINoticeSource@@@ at 007a2db4; main row ?INoticeSource_Unknown@AbstractClass@@UAGXXZ
 ?Unknown_Virtual_0@AbstractClass@@UAE_NHH@Z,0x00410320,slot +00 of ??_7HouseClass@@6BINoticeSink@@@ at 007a2dbc; main row ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z
 ?Unknown_Virtual_0@TabClass@@UAE_NHH@Z,0x006A2020,slot +00 of ??_7MouseClass@@6BINoticeSink@@@ at 0079a94c; main row ?INoticeSink_Unknown@TabClass@@UAE_NHH@Z
@@ -3330,6 +3330,7 @@ _Draw_Voxel_Regular_Normals_ASM,0x00798A00,entry +00 of ?VoxelDrawFunctions@@3PA
 _Draw_Voxel_Reverse_ASM,0x00798F40,entry +24 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Reverse_Lighting_Normals_ASM,0x00798D20,entry +14 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Reverse_Normals_ASM,0x00798B00,entry +04 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
+_FPU_FLAG,0x007D8964,"image: the absolute operands of the accepted tracked assembly set_control_word (0x77F10A) and __ftol (0x77F125, 0x77F138) in asm/cmathstuff.asm (FPU_FLAG); TibSun globals.cpp:554 defines it after the build records (globals); codex2 data3 packet, lane O282"
 _IID_IAxWinAmbientDispatch,0x007AF6A0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
 _IID_IAxWinHostWindow,0x007AF6B0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
 _IID_IDocHostUIHandlerDispatch,0x007AF680,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"

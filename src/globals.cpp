@@ -14,8 +14,8 @@
 /*
 **	Command & Conquer Red Alert 2
 **	GLOBALS.CPP: the game's global objects that have constructors, in the order the original
-**	constructs them (its .CRT$XCU initializer table, 0x004D2D90-0x004D4920). The plain globals
-**	are not defined here yet.
+**	constructs them (its .CRT$XCU initializer table, 0x004D2D90-0x004D4920), and the build records
+**	with their neighbouring settings (.data 0x007D88D4-0x007D8967).
 **
 **	Text adapted from TibSun's globals.cpp and ra2-decomp's src/globals.cpp (the same objects
 **	in the same order for Yuri's Revenge); Red Alert 2 has no RGB colour globals here, no
@@ -183,3 +183,22 @@ int CustomSeed;
 bool IgnoreInput;
 bool drag_select_aborted;
 int ReadyToQuit;
+
+bool UnknownGlobalBool = true;
+bool DrawShapeShadows = true;
+bool AllowVoice = true;
+int BuildLevel = 10;
+TheaterType LastTheater = THEATER_NONE;
+bool _special_dialog_flag = true;
+
+/*
+**
+** This is just a placeholder for the build number.
+** A post build step will stamp the build number into here
+** (tools/original_target/build_stamps.py, from manifests/build_stamps.json).
+**
+*/
+char BuildNumber[64] = { "Insert1Build2Number3Here4   xxxx                               " };
+char BuildDate[64] = { "Insert1Build2Date3Here4     xxxx                               " };
+
+int FPU_FLAG = 0x00000E7F; /// double precision, rounding towards zero (chop mode).
