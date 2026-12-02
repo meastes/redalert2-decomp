@@ -336,7 +336,7 @@ def write_text_lf(path, text):
 
 def config_path(repository, environ=None, default='private/original-target.local.json'):
     """The compiler config a tool uses when no --config is given: RA2_CONFIG when set
-    (as check_plans.py and seed_integer_candidate.py read it), else the repository's
+    (as the earlier tree's tools read it), else the repository's
     local config."""
     import os
     from pathlib import Path

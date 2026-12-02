@@ -453,7 +453,7 @@ supported via `private/original-target.crossover.json`. Stop the server with
 
 ## Optional remote compile host
 
-`build.py`, `rebuild.py check` and `compile_candidates.py` (all through `build.compile_units`) can send
+`build.py` and `rebuild.py check` (both through `build.compile_units`) can send
 their VC6 compiles to a Windows host over ssh;
 assembly, link, verification and packaging stay local. Opt in per shell or
 per config:
