@@ -7924,7 +7924,7 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 			Rect full_rect(display_rect.left, display_rect.top, client_rect.right, client_rect.bottom);
 			HWND parent = GetParent(window);
 		WinData * parent_data = 0;
-			if (parent) {
+		if (parent) {
 			Control_Table.getPointer((unsigned int const &)parent, &parent_data);
 			}
 			RECT parent_display;
@@ -8018,7 +8018,7 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 		Draw_Edge_Glows(AlternateSurface, down_rect, down_pressed == 0, 2, Glow_Color,
 			Glow_Color, Glow_Color, Glow_Color);
 		Draw_Arrow(AlternateSurface, down_rect, 0, down_pressed, data->IsAlternateColors);
-			ValidateRect(window, 0);
+		ValidateRect(window, 0);
 			break;
 		}
 		case WM_TIMER: {
