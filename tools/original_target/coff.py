@@ -95,8 +95,13 @@ class Coff:
         start = symbol['value']
         offsets = self._section_offsets[symbol['section']]
         later = bisect_right(offsets, start)
-        end = (start + symbol['size'] if symbol['size'] else
-               min(offsets[later], len(section['data'])) if later < len(offsets) else len(section['data']))
+        natural = min(offsets[later], len(section['data'])) if later < len(offsets) else len(section['data'])
+        end = start + symbol['size'] if symbol['size'] else natural
+        # Under /Z7 (lane O281) VC6 gives each function an auxiliary record whose TotalSize stops before the nop
+        # fill VC6 leaves at the end of the function's own section; the extent runs on over that fill, as the
+        # same function compiled without debug information has it.
+        if symbol['size'] and end < natural and set(section['data'][end:natural]) == {0x90}:
+            end = natural
         if not 0 <= start < end <= len(section['data']):
             raise ValueError('Invalid COFF function extent')
         return symbol, section, start, end

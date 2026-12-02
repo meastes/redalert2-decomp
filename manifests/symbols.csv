@@ -6,9 +6,9 @@ symbol,address,evidence
 ??0?$TypeList@PBVUnitTypeClass@@@@QAE@ABV0@@Z,0x00654690,inferred: rules rows 00647f40 00647f40 differ only at its sites
 ??0?$TypeList@PBVVoxelAnimTypeClass@@@@QAE@ABV0@@Z,0x00654570,inferred: rules rows 00643e10 00643e10 differ only at its sites
 ??0?$ValueGameOption@E@WorldDominationTour@@QAE@IP6IHPBVWDTTerritory@@@ZVWstring@@H@Z,0x00727DA0,inferred: wdtconflict rows 00727c10 differ only at its sites
+??0?$VectorClass@PAUKamikazeControl@@@@QAE@HPBQAUKamikazeControl@@@Z,0x00531EE0,inferred: kamikaze rows 00531550 differ only at its sites
 ??0?$VectorClass@PAUSpawnControl@@@@QAE@HPBQAUSpawnControl@@@Z,0x0068B0E0,inferred: spawnmanager rows 00689710 00689910 0068a7d0 0068a7d0 differ only at its sites
 ??0?$VectorClass@PAUtConnInfoStruct@@@@QAE@HPBQAUtConnInfoStruct@@@Z,0x007680C0,inferred: wonline rows 0074fcb0 differ only at its sites
-??0?$VectorClass@PAUKamikazeControl@@@@QAE@HPBQAUKamikazeControl@@@Z,0x00531EE0,inferred: kamikaze rows 00531550 differ only at its sites
 ??0?$VectorClass@PAVMSAnim@@@@QAE@HPBQAVMSAnim@@@Z,0x00730470,kept copy: wdtsel's object with Do_Target_Anim compiled emits it byte-identical to 00730470 (74 B + 6; main row ?get@Storage_730470@@QAEPAXIPAI@Z); the image's Do_Target_Anim calls it at +0x7C and +0x9D
 ??0?$VectorClass@PAVMSSfxEntry@@@@QAE@HPBQAVMSSfxEntry@@@Z,0x007304C0,inferred: wdtsel rows 0072d560 differ only at its sites
 ??0?$VectorClass@PBD@@QAE@HPBQBD@Z,0x006F8B90,kept copy: uicmnds's object with Command_Type_Select compiled emits it byte-identical to 006f8b90 (74 B + 6; main row ?get@Storage_6f8b90@@QAEPAXIPAI@Z); the image's call at 006f73a8 (lane F33)
@@ -41,6 +41,7 @@ symbol,address,evidence
 ??8?$VectorClass@N@@UBE_NABV0@@Z,0x0058E960,slot +08 of ??_7?$VectorClass@N@@6B@ at 007a5f88; main row ??8?$VectorClass@N@@UBE_NABV0@@Z
 ??8?$VectorClass@PAD@@UBE_NABV0@@Z,0x004910E0,slot +08 of ??_7?$VectorClass@PAD@@6B@ at 0079e578; main row ??8?$VectorClass@PAD@@UBE_NABV0@@Z
 ??8?$VectorClass@PAG@@UBE_NABV0@@Z,0x0052E790,slot +08 of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ??8?$VectorClass@PAG@@UBE_NABV0@@Z
+??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z,0x0072B460,slot +04 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAUButtonFadeEffect@@@@UBE_NABV0@@Z,0x004A9BC0,slot +08 of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ??8?$VectorClass@PAVButtonFadeEffect@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAUCrossDissolveEffect@@@@UBE_NABV0@@Z,0x004A9E20,slot +08 of ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b2c; main row ??8?$VectorClass@PAVCrossDissolveEffect@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAUGlobalPacketType@@@@UBE_NABV0@@Z,0x006742D0,slot +04 of ??_7?$DynamicVectorClass@PAUGlobalPacketType@@@@6B@ at 007a9584; main row ??8?$VectorClass@PAVGlobalPacketType@@@@UBE_NABV0@@Z
@@ -52,7 +53,6 @@ symbol,address,evidence
 ??8?$VectorClass@PAUtConnInfoStruct@@@@UBE_NABV0@@Z,0x00766520,slot +04 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ??8?$VectorClass@PAVAbstractClass@@@@UBE_NABV0@@Z,0x004CDFE0,slot +08 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ??8?$VectorClass@PAVAbstractClass@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAVAlphaLightingRemapClass@@@@UBE_NABV0@@Z,0x0041E670,slot +08 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ??8?$VectorClass@PAVAlphaLightingRemapClass@@@@UBE_NABV0@@Z
-??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z,0x0072B460,slot +04 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ??8?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAVBuildingClass@@@@UBE_NABV0@@Z,0x004D5B70,slot +08 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2360; main row ??8?$VectorClass@PAVBuildingClass@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAVBulletClass@@@@UBE_NABV0@@Z,0x00463FA0,slot +08 of ??_7?$DynamicVectorClass@PAVBulletClass@@@@6B@ at 0079d304; main row ??8?$VectorClass@PAVBulletClass@@@@UBE_NABV0@@Z
 ??8?$VectorClass@PAVCCINIClass@@@@UBE_NABV0@@Z,0x0051E100,slot +04 of ??_7?$VectorClass@PAVCCINIClass@@@@6B@ at 007a3c04; main row ??8?$VectorClass@PAVCCINIClass@@@@UBE_NABV0@@Z
@@ -152,6 +152,41 @@ symbol,address,evidence
 ??F?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@UAEAAV0@XZ,0x00730440,slot +10 of ??_7?$VectorCursor@V?$rc_ptr@VTerritory@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@@@6B@ at 007af38c; main row ?get@Leaf_730440@@QAEIXZ
 ??XVector3@@QAEAAV0@M@Z,0x004376B0,inferred: particle rows 00608bb0 differ only at its sites
 ??YVector3@@QAEAAV0@ABV0@@Z,0x004376E0,inferred: particle rows 00608bb0 differ only at its sites
+??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@,0x007AF1FC,RTTI: the complete object locator before 0x007AF1FC names .?AV?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)
+??_7?$DynamicVectorClass@PAUKamikazeControl@@@@6B@,0x007A53B4,RTTI: the complete object locator before 0x007A53B4 names .?AV?$DynamicVectorClass@PAUKamikazeControl@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)
+??_7?$DynamicVectorClass@PBVAnimTypeClass@@@@6B@,0x007A3B7C,"RTTI: the complete object locator before 0x007A3B7C names .?AV?$DynamicVectorClass@PBVAnimTypeClass@@ (manifests/rtti_classes.json); its /GR copy in rules, techtype, weapon, tiberium, warhead (lane O103)"
+??_7?$DynamicVectorClass@PBVInfantryTypeClass@@@@6B@,0x007A3178,RTTI: the complete object locator before 0x007A3178 names .?AV?$DynamicVectorClass@PBVInfantryTypeClass@@ (manifests/rtti_classes.json); its /GR copy in rules (lane O103)
+??_7?$DynamicVectorClass@PBVUnitTypeClass@@@@6B@,0x007A3198,RTTI: the complete object locator before 0x007A3198 names .?AV?$DynamicVectorClass@PBVUnitTypeClass@@ (manifests/rtti_classes.json); its /GR copy in rules (lane O103)
+??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@,0x007AF25C,RTTI: the complete object locator before 0x007AF25C names .?AV?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)
+??_7?$VectorClass@PAUKamikazeControl@@@@6B@,0x007A53D4,RTTI: the complete object locator before 0x007A53D4 names .?AV?$VectorClass@PAUKamikazeControl@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)
+??_C@_03EDOL@PAL?$AA@,0x007EB5E8,"image: the pointer at 0x007EB5E4 (PaletteExtension, palette) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_04EGHG@Wait?$AA@,0x007CD7F8,"image: the pointer at 0x007CD7E4 (Missions +112, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_04LCOO@Move?$AA@,0x007CD8F4,"image: the pointer at 0x007CD77C (Missions +8, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_04MLBM@Hunt?$AA@,0x007CD888,"image: the pointer at 0x007CD7B0 (Missions +60, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_04NKD@Open?$AA@,0x007CD830,"image: the pointer at 0x007CD7D4 (Missions +96, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_05BJMK@QMove?$AA@,0x007CD8EC,"image: the pointer at 0x007CD780 (Missions +12, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_05BKOF@Sleep?$AA@,0x007CD904,"image: the pointer at 0x007CD774 (Missions, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_05DDCD@Eaten?$AA@,0x007CD8BC,"image: the pointer at 0x007CD798 (Missions +36, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_05LEJJ@Enter?$AA@,0x007CD8CC,"image: the pointer at 0x007CD790 (Missions +28, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_06BEMO@Ambush?$AA@,0x007CD890,"image: the pointer at 0x007CD7AC (Missions +56, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_06EBHE@Patrol?$AA@,0x007CD828,"image: the pointer at 0x007CD7D8 (Missions +100, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_06GPOE@Rescue?$AA@,0x007CD84C,"image: the pointer at 0x007CD7C8 (Missions +84, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_06JCBD@Return?$AA@,0x007CD8A0,"image: the pointer at 0x007CD7A4 (Missions +48, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_06KBLF@Unload?$AA@,0x007CD880,"image: the pointer at 0x007CD7B4 (Missions +64, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_06NNPN@Repair?$AA@,0x007CD854,"image: the pointer at 0x007CD7C4 (Missions +80, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_07CACK@Retreat?$AA@,0x007CD8E4,"image: the pointer at 0x007CD784 (Missions +16, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_07JNMH@Capture?$AA@,0x007CD8C4,"image: the pointer at 0x007CD794 (Missions +32, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_07KEBN@Harvest?$AA@,0x007CD8B4,"image: the pointer at 0x007CD79C (Missions +40, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_07OIEA@Missile?$AA@,0x007CD844,"image: the pointer at 0x007CD7CC (Missions +88, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_07PHLK@Selling?$AA@,0x007CD85C,"image: the pointer at 0x007CD7C0 (Missions +76, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_08IBNH@Harmless?$AA@,0x007CD838,"image: the pointer at 0x007CD7D0 (Missions +92, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_08NBJL@Sabotage?$AA@,0x007CD874,"image: the pointer at 0x007CD7B8 (Missions +68, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_0BB@MGKP@Paradrop?5Overfly?$AA@,0x007CD800,"image: the pointer at 0x007CD7E0 (Missions +108, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_0BC@PJAB@Paradrop?5Approach?$AA@,0x007CD814,"image: the pointer at 0x007CD7DC (Missions +104, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_0L@HEFN@OPTBTN?4SHP?$AA@,0x007EE0EC,"image: the pointer at 0x007EE068 (OptionsButtonShapeName, radar) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_0L@NKO@Area?5Guard?$AA@,0x007CD8A8,"image: the pointer at 0x007CD7A0 (Missions +44, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_0M@EPLG@Attack?5Move?$AA@,0x007CD7EC,"image: the pointer at 0x007CD7E8 (Missions +116, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_0N@KNCB@DIPLOBTN?4SHP?$AA@,0x007EE0F8,"image: the pointer at 0x007EE064 (BriefingButtonShapeName, radar) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_1BA@MEGH@?$AAN?$AAo?$AA?5?$AAn?$AAa?$AAm?$AAe?$AA?$AA@,0x007CECB0,"the literal L""No name"" ObjectClass::Full_Name returns; its one copy (0x423D40, kept in anim) loads it from there"
 ??_E?$BlitPlain@E@@UAEPAXI@Z,0x007759B0,slot +04 of ??_7?$BlitPlain@E@@6B@ at 007afc90; main row ??_G?$BlitPlain@E@@UAEPAXI@Z
 ??_E?$BlitPlain@G@@UAEPAXI@Z,0x007759D0,slot +04 of ??_7?$BlitPlain@G@@6B@ at 007afc80; main row ??_G?$BlitPlain@G@@UAEPAXI@Z
@@ -217,12 +252,14 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@N@@UAEPAXI@Z,0x0058EE80,slot +04 of ??_7?$DynamicVectorClass@N@@6B@ at 007a5fa8; main row ??_G?$DynamicVectorClass@N@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAD@@UAEPAXI@Z,0x00491390,slot +04 of ??_7?$DynamicVectorClass@PAD@@6B@ at 0079e558; main row ?get@Leaf_491390@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAG@@UAEPAXI@Z,0x0052ECA0,slot +04 of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ??_G?$DynamicVectorClass@PAG@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z,0x0072BA50,slot +00 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ??_G?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z,0x004F86C0,slot +00 of ??_7?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@6B@ at 007a2cf4; main row ??_G?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z,0x004AA120,slot +04 of ??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b78; main row ??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@UAEPAXI@Z,0x00640220,slot +04 of ??_7?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@ at 007a8fe8; main row ?get@Leaf_640220@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z,0x004AA1C0,slot +04 of ??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b58; main row ??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUGlobalPacketType@@@@UAEPAXI@Z,0x006749B0,slot +00 of ??_7?$DynamicVectorClass@PAUGlobalPacketType@@@@6B@ at 007a9584; main row ?get@Leaf_6749b0@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z,0x00493060,slot +00 of ??_7?$DynamicVectorClass@PAUIConnectionPoint@@@@6B@ at 0079e6a0; main row ??_G?$DynamicVectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z
+??_E?$DynamicVectorClass@PAUKamikazeControl@@@@UAEPAXI@Z,0x00531E90,slot +00 of ??_7?$DynamicVectorClass@PAUKamikazeControl@@@@6B@ at 007a53b4; main row ?get@Leaf_531e90@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUMPlayerScoreType@@@@UAEPAXI@Z,0x005A6360,slot +00 of ??_7?$DynamicVectorClass@PAUMPlayerScoreType@@@@6B@ at 007a68e4; main row ??_G?$DynamicVectorClass@PAVMPlayerScoreType@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUNodeNameType@@@@UAEPAXI@Z,0x005A6C90,slot +00 of ??_7?$DynamicVectorClass@PAUNodeNameType@@@@6B@ at 007a6864; main row ??_G?$DynamicVectorClass@PAUNodeNameType@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAUSpawnControl@@@@UAEPAXI@Z,0x0068AFF0,slot +04 of ??_7?$DynamicVectorClass@PAUSpawnControl@@@@6B@ at 007ab928; main row ?get@Leaf_68aff0@@QAEPAXI@Z
@@ -239,7 +276,6 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEPAXI@Z,0x0041E920,slot +04 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ??_G?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVAnimClass@@@@UAEPAXI@Z,0x00520F50,slot +00 of ??_7?$DynamicVectorClass@PAVAnimClass@@@@6B@ at 007a4554; main row ??_G?$DynamicVectorClass@PAVAnimClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVAnimTypeClass@@@@UAEPAXI@Z,0x004DD090,slot +00 of ??_7?$DynamicVectorClass@PAVAnimTypeClass@@@@6B@ at 007a2824; main row ?get@Leaf_4dd090@@QAEPAXI@Z
-??_E?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z,0x0072BA50,slot +00 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ??_G?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBombClass@@@@UAEPAXI@Z,0x0040BB20,slot +04 of ??_7?$DynamicVectorClass@PAVBombClass@@@@6B@ at 0079a7b8; main row ??_G?$DynamicVectorClass@PAVBombClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBCE0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2364; main row ?get@Leaf_4dbce0@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVBuildingLightClass@@@@UAEPAXI@Z,0x004DBEC0,slot +00 of ??_7?$DynamicVectorClass@PAVBuildingLightClass@@@@6B@ at 007a2164; main row ?get@Leaf_4dbec0@@QAEPAXI@Z
@@ -269,7 +305,6 @@ symbol,address,evidence
 ??_E?$DynamicVectorClass@PAVIonBlastClass@@@@UAEPAXI@Z,0x005224B0,slot +04 of ??_7?$DynamicVectorClass@PAVIonBlastClass@@@@6B@ at 007a45d0; main row ??_G?$DynamicVectorClass@PAVIonBlastClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVIsometricTileClass@@@@UAEPAXI@Z,0x0040CA20,slot +04 of ??_7?$DynamicVectorClass@PAVIsometricTileClass@@@@6B@ at 0079a8a8; main row ??_G?$DynamicVectorClass@PAVIsometricTileClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVIsometricTileTypeClass@@@@UAEPAXI@Z,0x004DD310,slot +00 of ??_7?$DynamicVectorClass@PAVIsometricTileTypeClass@@@@6B@ at 007a2924; main row ?get@Leaf_4dd310@@QAEPAXI@Z
-??_E?$DynamicVectorClass@PAUKamikazeControl@@@@UAEPAXI@Z,0x00531E90,slot +00 of ??_7?$DynamicVectorClass@PAUKamikazeControl@@@@6B@ at 007a53b4; main row ?get@Leaf_531e90@@QAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z,0x00534660,slot +04 of ??_7?$DynamicVectorClass@PAVLaserDrawClass@@@@6B@ at 007a5410; main row ??_G?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVLightConvertClass@@@@UAEPAXI@Z,0x0040C450,slot +00 of ??_7?$DynamicVectorClass@PAVLightConvertClass@@@@6B@ at 0079a85c; main row ??_G?$DynamicVectorClass@PAVLightConvertClass@@@@UAEPAXI@Z
 ??_E?$DynamicVectorClass@PAVLightSourceClass@@@@UAEPAXI@Z,0x005382B0,slot +04 of ??_7?$DynamicVectorClass@PAVLightSourceClass@@@@6B@ at 007a54b0; main row ??_G?$DynamicVectorClass@PAVLightSourceClass@@@@UAEPAXI@Z
@@ -463,12 +498,14 @@ symbol,address,evidence
 ??_E?$VectorClass@N@@UAEPAXI@Z,0x0058EE30,slot +04 of ??_7?$VectorClass@N@@6B@ at 007a5f88; main row ??_G?$VectorClass@N@@UAEPAXI@Z
 ??_E?$VectorClass@PAD@@UAEPAXI@Z,0x00491340,slot +04 of ??_7?$VectorClass@PAD@@6B@ at 0079e578; main row ?get@Leaf_491340@@QAEPAXI@Z
 ??_E?$VectorClass@PAG@@UAEPAXI@Z,0x0052EC50,slot +04 of ??_7?$VectorClass@PAG@@6B@ at 007a5268; main row ??_G?$VectorClass@PAG@@UAEPAXI@Z
+??_E?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z,0x0072BA00,slot +00 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ??_G?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z,0x004F8670,slot +00 of ??_7?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@6B@ at 007a2d14; main row ??_G?$VectorClass@PAUBuildChoiceClass@HouseClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z,0x004AA0D0,slot +04 of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@UAEPAXI@Z,0x006401D0,slot +04 of ??_7?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@ at 007a9008; main row ?get@Leaf_6401d0@@QAEPAXI@Z
 ??_E?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z,0x004AA170,slot +04 of ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b2c; main row ??_G?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAUGlobalPacketType@@@@UAEPAXI@Z,0x00674960,slot +00 of ??_7?$VectorClass@PAUGlobalPacketType@@@@6B@ at 007a95e4; main row ?get@Leaf_674960@@QAEPAXI@Z
 ??_E?$VectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z,0x004936F0,slot +00 of ??_7?$VectorClass@PAUIConnectionPoint@@@@6B@ at 0079e660; main row ??_G?$VectorClass@PAUIConnectionPoint@@@@UAEPAXI@Z
+??_E?$VectorClass@PAUKamikazeControl@@@@UAEPAXI@Z,0x00531E40,slot +00 of ??_7?$VectorClass@PAUKamikazeControl@@@@6B@ at 007a53d4; main row ?get@Leaf_531e40@@QAEPAXI@Z
 ??_E?$VectorClass@PAUMPlayerScoreType@@@@UAEPAXI@Z,0x005A6BF0,slot +00 of ??_7?$VectorClass@PAUMPlayerScoreType@@@@6B@ at 007a68c4; main row ??_G?$VectorClass@PAVMPlayerScoreType@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAUNodeNameType@@@@UAEPAXI@Z,0x005A6C40,slot +00 of ??_7?$VectorClass@PAUNodeNameType@@@@6B@ at 007a6884; main row ??_G?$VectorClass@PAUNodeNameType@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAUSpawnControl@@@@UAEPAXI@Z,0x0068AFA0,slot +04 of ??_7?$VectorClass@PAUSpawnControl@@@@6B@ at 007ab948; main row ?get@Leaf_68afa0@@QAEPAXI@Z
@@ -486,7 +523,6 @@ symbol,address,evidence
 ??_E?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEPAXI@Z,0x0041E8D0,slot +04 of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ??_G?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVAnimClass@@@@UAEPAXI@Z,0x00520F00,slot +00 of ??_7?$VectorClass@PAVAnimClass@@@@6B@ at 007a4574; main row ??_G?$VectorClass@PAVAnimClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVAnimTypeClass@@@@UAEPAXI@Z,0x004DD040,slot +00 of ??_7?$VectorClass@PAVAnimTypeClass@@@@6B@ at 007a2844; main row ?get@Leaf_4dd040@@QAEPAXI@Z
-??_E?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z,0x0072BA00,slot +00 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ??_G?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVBombClass@@@@UAEPAXI@Z,0x0040BAD0,slot +04 of ??_7?$VectorClass@PAVBombClass@@@@6B@ at 0079a7d8; main row ??_G?$VectorClass@PAVBombClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVBuildingClass@@@@UAEPAXI@Z,0x004DBC90,slot +00 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2384; main row ?get@Leaf_4dbc90@@QAEPAXI@Z
 ??_E?$VectorClass@PAVBuildingLightClass@@@@UAEPAXI@Z,0x004DBE70,slot +00 of ??_7?$VectorClass@PAVBuildingLightClass@@@@6B@ at 007a2184; main row ?get@Leaf_4dbe70@@QAEPAXI@Z
@@ -516,7 +552,6 @@ symbol,address,evidence
 ??_E?$VectorClass@PAVIonBlastClass@@@@UAEPAXI@Z,0x00522460,slot +04 of ??_7?$VectorClass@PAVIonBlastClass@@@@6B@ at 007a45f0; main row ??_G?$VectorClass@PAVIonBlastClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVIsometricTileClass@@@@UAEPAXI@Z,0x0040C9D0,slot +04 of ??_7?$VectorClass@PAVIsometricTileClass@@@@6B@ at 0079a8c8; main row ??_G?$VectorClass@PAVIsometricTileClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVIsometricTileTypeClass@@@@UAEPAXI@Z,0x004DD2C0,slot +00 of ??_7?$VectorClass@PAVIsometricTileTypeClass@@@@6B@ at 007a2944; main row ?get@Leaf_4dd2c0@@QAEPAXI@Z
-??_E?$VectorClass@PAUKamikazeControl@@@@UAEPAXI@Z,0x00531E40,slot +00 of ??_7?$VectorClass@PAUKamikazeControl@@@@6B@ at 007a53d4; main row ?get@Leaf_531e40@@QAEPAXI@Z
 ??_E?$VectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z,0x00534610,slot +04 of ??_7?$VectorClass@PAVLaserDrawClass@@@@6B@ at 007a5430; main row ??_G?$VectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVLightConvertClass@@@@UAEPAXI@Z,0x0040C400,slot +00 of ??_7?$VectorClass@PAVLightConvertClass@@@@6B@ at 0079a87c; main row ??_G?$VectorClass@PAVLightConvertClass@@@@UAEPAXI@Z
 ??_E?$VectorClass@PAVLightSourceClass@@@@UAEPAXI@Z,0x00538260,slot +04 of ??_7?$VectorClass@PAVLightSourceClass@@@@6B@ at 007a54d0; main row ??_G?$VectorClass@PAVLightSourceClass@@@@UAEPAXI@Z
@@ -1137,6 +1172,7 @@ symbol,address,evidence
 ?Broadcast@WinsockInterfaceClass@@UAEXPAXH_N@Z,0x0076B7A0,slot +14 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Broadcast@WinsockInterfaceClass@@UAEXPAXH_N@Z
 ?BuildChoice@HouseClass@@0V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A,0x00A40F20,inferred: house rows 004e15e0 004e15e0 004e15e0 004e15e0 differ only at its sites
 ?Build_Packet_CRC@WinsockInterfaceClass@@MAEXPAUWinsockBufferType@1@@Z,0x0076B290,slot +58 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Build_Packet_CRC@WinsockInterfaceClass@@UAEXPAVWinsockBufferType@1@@Z
+?BuildingRunAwayOnDamage@@3_NA,0x007CF670,"main: accepted row 0043ee70 (BuildingClass::Take_Damage, src-final) refers to it there (Damage_Radio_Runaway_007cf670); mischa85 building.cpp names the address"
 ?Bump@ListClass@@UAEXH@Z,0x0053A3E0,slot +94 of ??_7ColorListClass@@6B@ at 0079dc68; main row ?Bump@ListClass@@UAEXH@Z
 ?Bytes_Per_Pixel@BSurface@@UBEHXZ,0x004113B0,slot +74 of ??_7BSurface@@6B@ at 0079aef4; main row ?Bytes_Per_Pixel@BSurface@@UAEHXZ
 ?CELL_DIAG_SLOPE_ANGLE@@3NB,0x00A71750,inferred: mpsiegeteam rows 005abd30 differ only at its sites
@@ -1148,6 +1184,7 @@ symbol,address,evidence
 ?CPUModel@@3DA,0x008015A4,"the CPUID model byte detproc.asm stores (mov [x], dl after the family); the address mischa85 names _CPUModel; read twice by Get_CPU_Type 0x004D2A60"
 ?CSFName@@3PADA,0x00AC5388,strtable: the name buffer LoadFile 0x6F8E30 copies the file name into (+0x57); used only by the parked draft
 ?CacheBMP@SurfaceCacheClass@@QAE_NPBDPAXHH@Z,0x0068C040,inferred: wonline rows 0075ef30 differ only at its sites
+?CameoDrawer@@3PAVConvertClass@@A,0x008323B0,"exact rows 005116a0 (Init_Game), 006909e0 (Prog_End), 0067f800 (StripClass::Draw_It), 004a6b90 (Dropship_Screen) refer to it there; defined by _convert, lane O220"
 ?CanAttackOnTheMove@TechnoClass@@UBE_NXZ,0x006D8F40,slot +450 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?CanAttackOnTheMove@TechnoClass@@UAE_NXZ
 ?CanBeSelected@ObjectClass@@UBE_NXZ,0x005D54B0,slot +134 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?CanBeSelected@ObjectClass@@UAE_NXZ
 ?CanCheer@TechnoClass@@UBE_NXZ,0x0041B3D0,slot +334 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_41b3d0@@QAE_NXZ
@@ -1175,6 +1212,7 @@ symbol,address,evidence
 ?Capture_Mouse@WWMouseClass@@UAEXXZ,0x00772DD0,slot +1c of ??_7WWMouseClass@@6B@ at 007afbe8; main row ?Capture_Mouse@WWMouseClass@@UAEXXZ
 ?Captured@FootClass@@UAE_NPAVHouseClass@@_N@Z,0x004CA7D0,slot +37c of ??_7InfantryClass@@6BIPersistStream@@@ at 007a353c; main row ?Captured@FootClass@@UAE_NPAVHouseClass@@H@Z
 ?Catch_Fire@ObjectClass@@UAE_NXZ,0x005D2D00,slot +164 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Catch_Fire@ObjectClass@@UAE_NXZ
+?CellCount@@3HA,0x00A35F28,"exact row 00475680 (CellClass::Draw_It, cell) refers to it there; defined by globals, lane O220"
 ?Center_Coord@AbstractClass@@UBE?AVCoord@@XZ,0x00410260,slot +4c of ??_7TeamClass@@6BIPersistStream@@@ at 007ac94c; main row ?Center_Coord@AbstractClass@@UBE?AUCoordStruct@@XZ
 ?Center_Coord@ObjectClass@@UBE?AVCoord@@XZ,0x005D4E40,slot +4c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Center_Coord@ObjectClass@@UBE?AUCoordStruct@@XZ
 ?Change_Slot_Type@@YIXPAUHWND__@@HPAUNodeNameType@@H@Z,0x005CBF20,image bound 005cbf20 (2003 B): the entry is a NodeNameType pointer as in ra2-decomp's banked text for the twin 0x005EC9F0 (lane F59); mischa85's names.csv has the int form ?Change_Slot_Type@@YIXPAUHWND__@@HHH@Z (inferred)
@@ -1190,6 +1228,7 @@ symbol,address,evidence
 ?Clear@?$DynamicVectorClass@N@@UAEXXZ,0x0058DE60,slot +10 of ??_7?$DynamicVectorClass@N@@6B@ at 007a5fa8; main row ?get@Cleanup_58de60@@QAEXXZ
 ?Clear@?$DynamicVectorClass@PAD@@UAEXXZ,0x00491060,slot +10 of ??_7?$DynamicVectorClass@PAD@@6B@ at 0079e558; main row ?Clear@?$DynamicVectorClass@PAD@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAG@@UAEXXZ,0x0052E6D0,slot +10 of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ?Clear@?$DynamicVectorClass@PAG@@UAEXXZ
+?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ,0x0072B000,slot +0c of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ,0x004A9B00,slot +10 of ??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b78; main row ?get@Cleanup_4a9b00@@QAEXXZ
 ?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ,0x004A9B60,slot +10 of ??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b58; main row ?get@Cleanup_4a9b60@@QAEXXZ
 ?Clear@?$DynamicVectorClass@PAUNodeNameType@@@@UAEXXZ,0x005A6410,slot +0c of ??_7?$DynamicVectorClass@PAUNodeNameType@@@@6B@ at 007a6864; main row ?Clear@?$DynamicVectorClass@PAUNodeNameType@@@@UAEXXZ
@@ -1200,7 +1239,6 @@ symbol,address,evidence
 ?Clear@?$DynamicVectorClass@PAUtConnInfoStruct@@@@UAEXXZ,0x00765E00,slot +0c of ??_7?$DynamicVectorClass@PAUtConnInfoStruct@@@@6B@ at 007af984
 ?Clear@?$DynamicVectorClass@PAVAbstractClass@@@@UAEXXZ,0x004CDE30,slot +10 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?Clear@?$DynamicVectorClass@PAVAbstractClass@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ,0x0041E610,slot +10 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ
-?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ,0x0072B000,slot +0c of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Clear@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAVBuildingClass@@@@UAEXXZ,0x004D4A00,slot +10 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2360; main row ?Clear@?$DynamicVectorClass@PAVBuildingClass@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAVBulletClass@@@@UAEXXZ,0x00463F20,slot +10 of ??_7?$DynamicVectorClass@PAVBulletClass@@@@6B@ at 0079d304; main row ?Clear@?$DynamicVectorClass@PAVBulletClass@@@@UAEXXZ
 ?Clear@?$DynamicVectorClass@PAVCCINIClass@@@@UAEXXZ,0x0051E0A0,slot +0c of ??_7?$DynamicVectorClass@PAVCCINIClass@@@@6B@ at 007a3c24; main row ?Clear@?$DynamicVectorClass@PAVCCINIClass@@@@UAEXXZ
@@ -1274,6 +1312,7 @@ symbol,address,evidence
 ?Clear@?$VectorClass@N@@UAEXXZ,0x0058EA60,slot +10 of ??_7?$VectorClass@N@@6B@ at 007a5f88; main row ?Clear@?$VectorClass@N@@UAEXXZ
 ?Clear@?$VectorClass@PAD@@UAEXXZ,0x004911D0,slot +10 of ??_7?$VectorClass@PAD@@6B@ at 0079e578; main row ?Clear@?$VectorClass@PAD@@UAEXXZ
 ?Clear@?$VectorClass@PAG@@UAEXXZ,0x0052E880,slot +10 of ??_7?$VectorClass@PAG@@6B@ at 007a5268; main row ?Clear@?$VectorClass@PAG@@UAEXXZ
+?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ,0x0072B550,slot +0c of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ
 ?Clear@?$VectorClass@PAUButtonFadeEffect@@@@UAEXXZ,0x004A9CB0,slot +10 of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ?Clear@?$VectorClass@PAVButtonFadeEffect@@@@UAEXXZ
 ?Clear@?$VectorClass@PAUCrossDissolveEffect@@@@UAEXXZ,0x004A9F10,slot +10 of ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b2c; main row ?Clear@?$VectorClass@PAVCrossDissolveEffect@@@@UAEXXZ
 ?Clear@?$VectorClass@PAUGlobalPacketType@@@@UAEXXZ,0x006743C0,slot +0c of ??_7?$VectorClass@PAUGlobalPacketType@@@@6B@ at 007a95e4; main row ?Clear@?$VectorClass@PAVGlobalPacketType@@@@UAEXXZ
@@ -1285,7 +1324,6 @@ symbol,address,evidence
 ?Clear@?$VectorClass@PAUtConnInfoStruct@@@@UAEXXZ,0x00766610,slot +0c of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?Clear@?$VectorClass@PAVAbstractClass@@@@UAEXXZ,0x004CE0D0,slot +10 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?Clear@?$VectorClass@PAVAbstractClass@@@@UAEXXZ
 ?Clear@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ,0x0041E760,slot +10 of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?Clear@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ
-?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ,0x0072B550,slot +0c of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?Clear@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ
 ?Clear@?$VectorClass@PAVBuildingClass@@@@UAEXXZ,0x004D5C60,slot +10 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2380; main row ?Clear@?$VectorClass@PAVBuildingClass@@@@UAEXXZ
 ?Clear@?$VectorClass@PAVBulletClass@@@@UAEXXZ,0x00464090,slot +10 of ??_7?$VectorClass@PAVBulletClass@@@@6B@ at 0079d324; main row ?Clear@?$VectorClass@PAVBulletClass@@@@UAEXXZ
 ?Clear@?$VectorClass@PAVCCINIClass@@@@UAEXXZ,0x0051E1F0,slot +0c of ??_7?$VectorClass@PAVCCINIClass@@@@6B@ at 007a3c04; main row ?Clear@?$VectorClass@PAVCCINIClass@@@@UAEXXZ
@@ -1426,7 +1464,9 @@ symbol,address,evidence
 ?DarkRedColor1@@3VRGBClass@@A,0x00AC109C,inferred: txtlabel2 rows 006f1a20 006f1a20 006f1a20 differ only at its sites
 ?DarkRedColor2@@3VRGBClass@@A,0x00AC1100,inferred: txtlabel2 rows 006f1a60 006f1a60 006f1a60 differ only at its sites
 ?Death_Announcement@FootClass@@UBEXPBVTechnoClass@@@Z,0x004C83C0,slot +364 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot216@FootClass@@UAEXH@Z
+?DefaultCameraAngle@@3MB,0x0079ACF4,"exact row 005116a0 (Init_Game, init) refers to it there; defined by _voxel (TibSun _voxel.cpp), lane O220"
 ?DefaultCountry@MultiplayerGameMode@@UAEHXZ,0x005B6EB0,slot +2c of ??_7FreeForAll@@6B@ at 007a6910; main row ?unknown_slot10@MultiplayerGameMode@@UAEHXZ
+?DefaultLightAngle@@3MB,0x0079ACF0,"exact row 005116a0 (Init_Game, init) refers to it there; defined by _voxel (TibSun _voxel.cpp), lane O220"
 ?Defense_Tab_Building@@YIPAVBuildingClass@@XZ,0x006F8A60,inferred: init rows 0051b0f0 differ only at its sites
 ?Delete@RawFileClass@@UAEHXZ,0x00639240,slot +14 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Delete@RawFileClass@@UAEHXZ
 ?Delete_Caption@LoadOptionsClass@@UBEPBGXZ,0x0053C9B0,slot +1c of ??_7LoadOptionsClass@@6B@ at 007a581c; main row _recover_53c9b0
@@ -1541,7 +1581,9 @@ symbol,address,evidence
 ?Draw_Pre_Render@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,0x006C3B30,slot +108 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot65@TechnoClass@@UAEXHH@Z
 ?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABV?$TRect@H@@ABVPoint2D@@1ABVRGBClass@@MHH@Z,0x00773EF0,slot +44 of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_RGB_Multiplying_Line@XSurface@@UAE_NABVRect@@ABUPoint2D@@1ABVRGBClass@@MHH@Z
 ?Draw_Radial_Indicator@ObjectClass@@UAEXK@Z,0x0041B2F0,slot +12c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_41b2f0@@QAEXI@Z
-?Draw_Radial_Indicators@Tactical@@QAEXXZ,0x006AC420,"inferred: tactical rows 006a45a0 differ only at its sites (Render calls it at 006a4f0d; image_bounds.csv has the bound 006ac420, 893 B)"
+?Draw_Radial_Indicators@Tactical@@QAEXXZ,0x006AC420,"inferred: tactical rows 006a45a0 differ only at its sites (Render calls it at 006a4f0d; image_bounds.csv has the bound 006ac420, 893 B)
+
+"
 ?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z,0x00774130,slot +58 of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_Rect@XSurface@@UAE_NABVRect@@0H@Z
 ?Draw_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z,0x00774100,slot +5c of ??_7BSurface@@6B@ at 0079aef4; main row ?Draw_Rect@XSurface@@UAE_NABVRect@@H@Z
 ?Draw_Text_Overlay@TechnoClass@@UBEXABVPoint2D@@0ABV?$TRect@H@@@Z,0x006D5510,slot +3f0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot251@TechnoClass@@UAEXABUPoint2D@@0ABVRect@@@Z
@@ -1690,6 +1732,7 @@ symbol,address,evidence
 ?GetItem@?$VectorClass@N@@UBENH@Z,0x0058DEB0,slot +1c of ??_7?$VectorClass@N@@6B@ at 007a5f88; main row ?Fetch@?$VectorClass@N@@UBENH@Z
 ?GetItem@?$VectorClass@PAD@@UBEPADH@Z,0x004910B0,slot +1c of ??_7?$VectorClass@PAD@@6B@ at 0079e578; main row ?Fetch@?$VectorClass@PAD@@UBEPADH@Z
 ?GetItem@?$VectorClass@PAG@@UBEPAGH@Z,0x0052E720,slot +1c of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ?Fetch@?$VectorClass@PAG@@UBEPAGH@Z
+?GetItem@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z,0x0072B050,slot +18 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Fetch@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z
 ?GetItem@?$VectorClass@PAUButtonFadeEffect@@@@UBEPAUButtonFadeEffect@@H@Z,0x004A9B50,slot +1c of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ?Fetch@?$VectorClass@PAVButtonFadeEffect@@@@UBEPAVButtonFadeEffect@@H@Z
 ?GetItem@?$VectorClass@PAUCrossDissolveEffect@@@@UBEPAUCrossDissolveEffect@@H@Z,0x004A9BB0,slot +1c of ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b2c; main row ?Fetch@?$VectorClass@PAVCrossDissolveEffect@@@@UBEPAVCrossDissolveEffect@@H@Z
 ?GetItem@?$VectorClass@PAUNodeNameType@@@@UBEPAUNodeNameType@@H@Z,0x005A6460,slot +18 of ??_7?$DynamicVectorClass@PAUNodeNameType@@@@6B@ at 007a6864; main row ?Fetch@?$VectorClass@PAUNodeNameType@@@@UBEPAUNodeNameType@@H@Z
@@ -1700,7 +1743,6 @@ symbol,address,evidence
 ?GetItem@?$VectorClass@PAUtConnInfoStruct@@@@UBEPAUtConnInfoStruct@@H@Z,0x00765E50,slot +18 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?GetItem@?$VectorClass@PAVAbstractClass@@@@UBEPAVAbstractClass@@H@Z,0x004CDE80,slot +1c of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?Fetch@?$VectorClass@PAVAbstractClass@@@@UBEPAVAbstractClass@@H@Z
 ?GetItem@?$VectorClass@PAVAlphaLightingRemapClass@@@@UBEPAVAlphaLightingRemapClass@@H@Z,0x0041E660,slot +1c of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?Fetch@?$VectorClass@PAVAlphaLightingRemapClass@@@@UBEPAVAlphaLightingRemapClass@@H@Z
-?GetItem@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z,0x0072B050,slot +18 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Fetch@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UBEPAUAnimationPalette@Map@WorldDominationTour@@H@Z
 ?GetItem@?$VectorClass@PAVBuildingClass@@@@UBEPAVBuildingClass@@H@Z,0x004D4A50,slot +1c of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2360; main row ?Fetch@?$VectorClass@PAVBuildingClass@@@@UBEPAVBuildingClass@@H@Z
 ?GetItem@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z,0x004D54E0,slot +18 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?Fetch@?$VectorClass@PAVBuildingTypeClass@@@@UBEPAVBuildingTypeClass@@H@Z
 ?GetItem@?$VectorClass@PAVBulletClass@@@@UBEPAVBulletClass@@H@Z,0x00463F70,slot +1c of ??_7?$DynamicVectorClass@PAVBulletClass@@@@6B@ at 0079d304; main row ?Fetch@?$VectorClass@PAVBulletClass@@@@UBEPAVBulletClass@@H@Z
@@ -1887,6 +1929,8 @@ symbol,address,evidence
 ?ID@?$DynamicVectorClass@PAD@@UAEHPBQAD@Z,0x00491090,slot +18 of ??_7?$DynamicVectorClass@PAD@@6B@ at 0079e558; main row ?ID@?$DynamicVectorClass@PAD@@UAEHPBQAD@Z
 ?ID@?$DynamicVectorClass@PAG@@UAEHABQAG@Z,0x0052E9C0,slot +14 of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ?ID@?$DynamicVectorClass@PAG@@UAEHABQAG@Z
 ?ID@?$DynamicVectorClass@PAG@@UAEHPBQAG@Z,0x0052E700,slot +18 of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ?unknown_vector_index_of_0052e700@Owner_0052e700@seed_0052e700@@QAEIH@Z
+?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B690,slot +10 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z
+?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B030,slot +14 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z,0x004A9DF0,slot +14 of ??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b78; main row ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z
 ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z,0x004A9B30,slot +18 of ??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b78; main row ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z
 ?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z,0x004AA050,slot +14 of ??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b58; main row ?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z
@@ -1908,8 +1952,6 @@ symbol,address,evidence
 ?ID@?$DynamicVectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z,0x004CDE60,slot +18 of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?ID@?$DynamicVectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z
 ?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z,0x0041E8A0,slot +14 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z
 ?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z,0x0041E640,slot +18 of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z
-?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B690,slot +10 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z
-?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B030,slot +14 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?ID@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?ID@?$DynamicVectorClass@PAVBuildingClass@@@@UAEHABQAVBuildingClass@@@Z,0x004D5DA0,slot +14 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2360; main row ?ID@?$DynamicVectorClass@PAVBuildingClass@@@@UAEHABQAVBuildingClass@@@Z
 ?ID@?$DynamicVectorClass@PAVBuildingClass@@@@UAEHPBQAVBuildingClass@@@Z,0x004D4A30,slot +18 of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2360; main row ?ID@?$DynamicVectorClass@PAVBuildingClass@@@@UAEHPBQAVBuildingClass@@@Z
 ?ID@?$DynamicVectorClass@PAVBulletClass@@@@UAEHABQAVBulletClass@@@Z,0x004641D0,slot +14 of ??_7?$DynamicVectorClass@PAVBulletClass@@@@6B@ at 0079d304; main row ?ID@?$DynamicVectorClass@PAVBulletClass@@@@UAEHABQAVBulletClass@@@Z
@@ -2063,6 +2105,8 @@ symbol,address,evidence
 ?ID@?$VectorClass@PAD@@UAEHPBQAD@Z,0x00491240,slot +18 of ??_7?$VectorClass@PAD@@6B@ at 0079e578; main row ?ID@?$VectorClass@PAD@@UAEHPBQAD@Z
 ?ID@?$VectorClass@PAG@@UAEHABQAG@Z,0x0052E8B0,slot +14 of ??_7?$VectorClass@PAG@@6B@ at 007a5268; main row ?ID@?$VectorClass@PAG@@UAEHABQAG@Z
 ?ID@?$VectorClass@PAG@@UAEHPBQAG@Z,0x0052E8F0,slot +18 of ??_7?$VectorClass@PAG@@6B@ at 007a5268; main row ?ID@?$VectorClass@PAG@@UAEHPBQAG@Z
+?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B580,slot +10 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z
+?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B5C0,slot +14 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z,0x004A9CE0,slot +14 of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ?ID@?$VectorClass@PAVButtonFadeEffect@@@@UAEHABQAVButtonFadeEffect@@@Z
 ?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z,0x004A9D20,slot +18 of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ?ID@?$VectorClass@PAVButtonFadeEffect@@@@UAEHPBQAVButtonFadeEffect@@@Z
 ?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z,0x004A9F40,slot +14 of ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b2c; main row ?ID@?$VectorClass@PAVCrossDissolveEffect@@@@UAEHABQAVCrossDissolveEffect@@@Z
@@ -2085,8 +2129,6 @@ symbol,address,evidence
 ?ID@?$VectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z,0x004CE140,slot +18 of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?ID@?$VectorClass@PAVAbstractClass@@@@UAEHPBQAVAbstractClass@@@Z
 ?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z,0x0041E790,slot +14 of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z
 ?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z,0x0041E7D0,slot +18 of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z
-?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B580,slot +10 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHABQAUAnimationPalette@Map@WorldDominationTour@@@Z
-?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B5C0,slot +14 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?ID@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAEHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?ID@?$VectorClass@PAVBuildingClass@@@@UAEHABQAVBuildingClass@@@Z,0x004D5C90,slot +14 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2380; main row ?ID@?$VectorClass@PAVBuildingClass@@@@UAEHABQAVBuildingClass@@@Z
 ?ID@?$VectorClass@PAVBuildingClass@@@@UAEHPBQAVBuildingClass@@@Z,0x004D5CD0,slot +18 of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2380; main row ?ID@?$VectorClass@PAVBuildingClass@@@@UAEHPBQAVBuildingClass@@@Z
 ?ID@?$VectorClass@PAVBuildingTypeClass@@@@UAEHPBQAVBuildingTypeClass@@@Z,0x004DA0D0,slot +14 of ??_7?$VectorClass@PAVBuildingTypeClass@@@@6B@ at 007a2784; main row ?ID@?$VectorClass@PAVBuildingTypeClass@@@@UAEHPBQAVBuildingTypeClass@@@Z
@@ -2236,6 +2278,7 @@ symbol,address,evidence
 ?ID@?$VectorClass@VRGBClass@@@@UAEHPBVRGBClass@@@Z,0x0046D900,slot +18 of ??_7?$VectorClass@VRGBClass@@@@6B@ at 0079da50; main row ?ID@?$VectorClass@URGBClass@@@@UAEHPBURGBClass@@@Z
 ?ID@?$VectorClass@_N@@UAEHAB_N@Z,0x004F7F60,slot +14 of ??_7?$VectorClass@_N@@6B@ at 007a2f60; main row ?ID@?$VectorClass@_N@@UAEHAB_N@Z
 ?ID@?$VectorClass@_N@@UAEHPB_N@Z,0x004F7FA0,slot +18 of ??_7?$VectorClass@_N@@6B@ at 007a2f60; main row ?ID@?$VectorClass@_N@@UAEHPB_N@Z
+?INI_NAME@BaseClass@@2QBDB,0x0079C588,"image: the COFF object bytes (string relocations resolved) equal the image there (base); codex1 data3 packet, lane O280"
 ?ISO_TILE_SIZE@@3NB,0x007A6C40,inferred: mpsiegeteam rows 005abc20 differ only at its sites
 ?InAuxiliarySearchRange@TechnoClass@@UBE_NPAVAbstractClass@@@Z,0x006C51A0,slot +360 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot215@TechnoClass@@UAE_NPAVAbstractClass@@@Z
 ?In_Air@AbstractClass@@UBE_NXZ,0x004102D0,slot +58 of ??_7CellClass@@6BIPersistStream@@@ at 0079db00; main row ?In_Air@AbstractClass@@UBE_NXZ
@@ -2396,8 +2439,15 @@ symbol,address,evidence
 ?Load@RadioClass@@UAGJPAUIStream@@@Z,0x00636C60,slot +18 of ??_7RadioClass@@6BIPersistStream@@@ at 007a88e4; main row ?Load@RadioClass@@UAGJPAUIStream@@@Z
 ?Load@SidebarClass@@UAEJPAUIStream@@@Z,0x00682290,slot +78 of ??_7TabClass@@6BSidebarClass@@@ at 007a64e4; main row ?get@Leaf_682290@@QAEII@Z
 ?Load_Caption@LoadOptionsClass@@UBEPBGXZ,0x0053C970,slot +14 of ??_7LoadOptionsClass@@6B@ at 007a581c; main row _recover_53c970
+?LobbyClosedEntry@@3PAUNodeNameType@@A,0x00A72D30,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
+?LobbyEasyAIEntry@@3PAUNodeNameType@@A,0x00A72D34,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
 ?LobbyExtraSlot@@3HA,0x00A72D5C,inferred: netshare rows 005cb8d0 005cb8d0 005cb8d0 005cb8d0 differ only at its sites
+?LobbyHardAIEntry@@3PAUNodeNameType@@A,0x00A72D3C,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
+?LobbyNormalAIEntry@@3PAUNodeNameType@@A,0x00A72D38,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
+?LobbyObserverEntry@@3PAUNodeNameType@@A,0x00A72D44,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
+?LobbyOpenEntry@@3PAUNodeNameType@@A,0x00A72D2C,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
 ?LobbySlotCount@@3HA,0x007E6DE4,inferred: netshare rows 005cb8d0 005cb8d0 005cb8d0 005cb8d0 differ only at its sites
+?LobbyWaitingEntry@@3PAUNodeNameType@@A,0x00A72D40,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
 ?Lock@BSurface@@UBEPAXVPoint2D@@@Z,0x00411370,slot +60 of ??_7BSurface@@6B@ at 0079aef4; main row ?Lock@BSurface@@UAEPAXUPoint2D@@@Z
 ?Lock@LocomotionClass@@UAGXXZ,0x004A65D0,slot +b4 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Lock@LocomotionClass@@UAGXXZ
 ?Lock@XSurface@@UBEPAXVPoint2D@@@Z,0x004112E0,slot +60 of ??_7XSurface@@6B@ at 0079af88; main row ?Lock@XSurface@@UAEPAXUPoint2D@@@Z
@@ -2450,6 +2500,7 @@ symbol,address,evidence
 ?Net2DecodeGameopt@@YI_NPBD0@Z,0x005C3FF0,inferred: netdlg2 rows 005c08a0 differ only at its sites
 ?New_Edit_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F22A0,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Next@SchemeTable@@QAEPAVHashString@@PAUHashIterator@@@Z,0x00605120,"main row ?Next@?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAEPAVHashString@@AAUUnknownSchemeListIterator@@@Z (palette.cpp), the scheme table's iterator step"
+?NoExceptionHandler@@3_NA,0x00A4168C,"exact row 0068e280 (WinMain, startup) refers to it there; defined by init, lane O220"
 ?Not_Underground@ObjectClass@@UBE_NXZ,0x005D5490,slot +7c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Not_Underground@ObjectClass@@UBE_NXZ
 ?ONE_RAD@@3NB,0x007A6C48,inferred: mpsiegeteam rows 005abc60 005abc80 005abca0 differ only at its sites
 ?OcclusionOffset@MapClass@@2QBVCell@@B,0x00A6ED18,inferred: map rows 005461a0 005461a0 005461a0 005461a0 differ only at its sites
@@ -2641,6 +2692,7 @@ symbol,address,evidence
 ?Resize@?$DynamicVectorClass@N@@UAE_NHPBN@Z,0x0058EB00,slot +0c of ??_7?$DynamicVectorClass@N@@6B@ at 007a5fa8; main row ?Resize@?$DynamicVectorClass@N@@UAE_NHPBN@Z
 ?Resize@?$DynamicVectorClass@PAD@@UAE_NHPBQAD@Z,0x00491260,slot +0c of ??_7?$DynamicVectorClass@PAD@@6B@ at 0079e558; main row ?Resize@?$DynamicVectorClass@PAD@@UAE_NHPBQAD@Z
 ?Resize@?$DynamicVectorClass@PAG@@UAE_NHPBQAG@Z,0x0052E910,slot +0c of ??_7?$DynamicVectorClass@PAG@@6B@ at 007a5248; main row ?Resize@?$DynamicVectorClass@PAG@@UAE_NHPBQAG@Z
+?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B5E0,slot +08 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?Resize@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z,0x004A9D40,slot +0c of ??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b78; main row ?Resize@?$DynamicVectorClass@PAVCrossDissolveEffect@@@@UAE_NHPBQAVCrossDissolveEffect@@@Z
 ?Resize@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z,0x004A9FA0,slot +0c of ??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b58; main row ?Resize@?$DynamicVectorClass@PAVButtonFadeEffect@@@@UAE_NHPBQAVButtonFadeEffect@@@Z
 ?Resize@?$DynamicVectorClass@PAUGlobalPacketType@@@@UAE_NHPBQAUGlobalPacketType@@@Z,0x00674450,slot +08 of ??_7?$DynamicVectorClass@PAUGlobalPacketType@@@@6B@ at 007a9584; main row ?Resize@?$DynamicVectorClass@PAUGlobalPacketType@@@@UAE_NHPBQAUGlobalPacketType@@@Z
@@ -2651,7 +2703,6 @@ symbol,address,evidence
 ?Resize@?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@UAE_NHPBQAU_WIN32_FIND_DATAA@@@Z,0x0058E450,slot +0c of ??_7?$DynamicVectorClass@PAU_WIN32_FIND_DATAA@@@@6B@ at 007a5e88; main row ?Resize@?$DynamicVectorClass@PAUWIN32_FIND_DATA@@@@UAE_NHPBQAUWIN32_FIND_DATA@@@Z
 ?Resize@?$DynamicVectorClass@PAVAbstractClass@@@@UAE_NHPBQAVAbstractClass@@@Z,0x004CE160,slot +0c of ??_7?$DynamicVectorClass@PAVAbstractClass@@@@6B@ at 007a1778; main row ?Resize@?$DynamicVectorClass@PAVAbstractClass@@@@UAE_NHPBQAVAbstractClass@@@Z
 ?Resize@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z,0x0041E7F0,slot +0c of ??_7?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b7fc; main row ?Resize@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z
-?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B5E0,slot +08 of ??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af1fc; main row ?Resize@?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?Resize@?$DynamicVectorClass@PAVBuildingClass@@@@UAE_NHPBQAVBuildingClass@@@Z,0x004D5CF0,slot +0c of ??_7?$DynamicVectorClass@PAVBuildingClass@@@@6B@ at 007a2360; main row ?Resize@?$DynamicVectorClass@PAVBuildingClass@@@@UAE_NHPBQAVBuildingClass@@@Z
 ?Resize@?$DynamicVectorClass@PAVBulletClass@@@@UAE_NHPBQAVBulletClass@@@Z,0x00464120,slot +0c of ??_7?$DynamicVectorClass@PAVBulletClass@@@@6B@ at 0079d304; main row ?Resize@?$DynamicVectorClass@PAVBulletClass@@@@UAE_NHPBQAVBulletClass@@@Z
 ?Resize@?$DynamicVectorClass@PAVCCINIClass@@@@UAE_NHPBQAVCCINIClass@@@Z,0x0051E280,slot +08 of ??_7?$DynamicVectorClass@PAVCCINIClass@@@@6B@ at 007a3c24; main row ?Resize@?$DynamicVectorClass@PAVCCINIClass@@@@UAE_NHPBQAVCCINIClass@@@Z
@@ -2732,6 +2783,7 @@ symbol,address,evidence
 ?Resize@?$VectorClass@N@@UAE_NHPBN@Z,0x0058E9A0,slot +0c of ??_7?$VectorClass@N@@6B@ at 007a5f88; main row ?Resize@?$VectorClass@N@@UAE_NHPBN@Z
 ?Resize@?$VectorClass@PAD@@UAE_NHPBQAD@Z,0x00491120,slot +0c of ??_7?$VectorClass@PAD@@6B@ at 0079e578; main row ?Resize@?$VectorClass@PAD@@UAE_NHPBQAD@Z
 ?Resize@?$VectorClass@PAG@@UAE_NHPBQAG@Z,0x0052E7D0,slot +0c of ??_7?$VectorClass@PAG@@6B@ at 007a5268; main row ?Resize@?$VectorClass@PAG@@UAE_NHPBQAG@Z
+?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B4A0,slot +08 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?Resize@?$VectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z,0x004A9C00,slot +0c of ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@ at 007a0b0c; main row ?Resize@?$VectorClass@PAVButtonFadeEffect@@@@UAE_NHPBQAVButtonFadeEffect@@@Z
 ?Resize@?$VectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z,0x004A9E60,slot +0c of ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@ at 007a0b2c; main row ?Resize@?$VectorClass@PAVCrossDissolveEffect@@@@UAE_NHPBQAVCrossDissolveEffect@@@Z
 ?Resize@?$VectorClass@PAUGlobalPacketType@@@@UAE_NHPBQAUGlobalPacketType@@@Z,0x00674310,slot +08 of ??_7?$VectorClass@PAUGlobalPacketType@@@@6B@ at 007a95e4; main row ?Resize@?$VectorClass@PAVGlobalPacketType@@@@UAE_NHPBQAVGlobalPacketType@@@Z
@@ -2743,7 +2795,6 @@ symbol,address,evidence
 ?Resize@?$VectorClass@PAUtConnInfoStruct@@@@UAE_NHPBQAUtConnInfoStruct@@@Z,0x00766560,slot +08 of ??_7?$VectorClass@PAUtConnInfoStruct@@@@6B@ at 007af964
 ?Resize@?$VectorClass@PAVAbstractClass@@@@UAE_NHPBQAVAbstractClass@@@Z,0x004CE020,slot +0c of ??_7?$VectorClass@PAVAbstractClass@@@@6B@ at 007a1798; main row ?Resize@?$VectorClass@PAVAbstractClass@@@@UAE_NHPBQAVAbstractClass@@@Z
 ?Resize@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z,0x0041E6B0,slot +0c of ??_7?$VectorClass@PAVAlphaLightingRemapClass@@@@6B@ at 0079b81c; main row ?Resize@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z
-?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z,0x0072B4A0,slot +08 of ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@ at 007af25c; main row ?Resize@?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAUAnimationPalette@Map@WorldDominationTour@@@Z
 ?Resize@?$VectorClass@PAVBuildingClass@@@@UAE_NHPBQAVBuildingClass@@@Z,0x004D5BB0,slot +0c of ??_7?$VectorClass@PAVBuildingClass@@@@6B@ at 007a2380; main row ?Resize@?$VectorClass@PAVBuildingClass@@@@UAE_NHPBQAVBuildingClass@@@Z
 ?Resize@?$VectorClass@PAVBulletClass@@@@UAE_NHPBQAVBulletClass@@@Z,0x00463FE0,slot +0c of ??_7?$VectorClass@PAVBulletClass@@@@6B@ at 0079d324; main row ?Resize@?$VectorClass@PAVBulletClass@@@@UAE_NHPBQAVBulletClass@@@Z
 ?Resize@?$VectorClass@PAVCCINIClass@@@@UAE_NHPBQAVCCINIClass@@@Z,0x0051E140,slot +08 of ??_7?$VectorClass@PAVCCINIClass@@@@6B@ at 007a3c04; main row ?Resize@?$VectorClass@PAVCCINIClass@@@@UAE_NHPBQAVCCINIClass@@@Z
@@ -2850,6 +2901,7 @@ symbol,address,evidence
 ?ScenUnusedTimer@@3V?$CDTimerClass@VSystemTimerClass@@@@A,0x00AB6EA8,inferred: scenario rows 0065b4b0 0065b4b0 0065b4b0 differ only at its sites
 ?Scenario_DlgProc@@YGHPAUHWND__@@IIJ@Z,0x005C69E0,inferred: netshare rows 005c6960 differ only at its sites
 ?ScorePalette@@3VPaletteClass@@A,0x00837B10,"inferred: _palette 0040d850 (its seventh initializer, TibSun _palette.cpp order) constructs it"
+?Scores01Mix@@3PAVMixFileClass@@A,0x008374D8,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by _mixfile, lane O220"
 ?Scroll_Bar_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F9FB0,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Scroll_Map@DisplayClass@@UAE_NW4FacingType@@AAH_N@Z,0x00499B60,slot +a4 of ??_7RadarClass@@6B@ at 007a871c; main row ?Scroll_Map@DisplayClass@@UAE_NHPAH_N@Z
 ?Seek@BufferIOFileClass@@UAEHHH@Z,0x0042FC90,slot +2c of ??_7CDFileClass@@6B@ at 0079a654; main row ?Seek@BufferIOFileClass@@UAEJJH@Z
@@ -2921,6 +2973,7 @@ symbol,address,evidence
 ?SnmpUtilMemAllocPtr@@3P6GPAXK@ZA,0x00B2A718,inferred: wonline rows 0074fcb0 0074fcb0 0074fcb0 0074fcb0 differ only at its sites
 ?SnmpUtilMemFreePtr@@3P6GXPAX@ZA,0x00B2A8DC,inferred: wonline rows 0074fcb0 0074fcb0 0074fcb0 0074fcb0 differ only at its sites
 ?Sort_Y@ObjectClass@@UBEHXZ,0x005D5450,slot +b8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Sort_Y@ObjectClass@@UBEHXZ
+?Sounds01Mix@@3PAVMixFileClass@@A,0x008374FC,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by _mixfile, lane O220"
 ?SpawnBaseUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@I@Z,0x005B7F90,slot +b0 of ??_7FreeForAll@@6B@ at 007a6910; main row ?SpawnBaseUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@PAH@Z
 ?Speed@?$TVelocity2D@N@@QBENXZ,0x0041B830,"aircraft emission order: TVelocity2D::Set_Yaw in AircraftClass::Fire_At calls Nonzero_Check (0x41B860) then this copy, emitted just before it as the 3D pair is (Speed 0x41B7C0, Nonzero_Check 0x41B7F0); main names the byte-identical copies the other way round (its own header), so its population binding is not ours"
 ?Start_Driver@FootClass@@UAE_NAAVCoord@@@Z,0x004C4B90,slot +48c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot290@FootClass@@UAE_NAAUCoordStruct@@@Z
@@ -2952,6 +3005,7 @@ symbol,address,evidence
 ?Subzone_Span@MapClass@@QAEHPAUCellSubzoneStruct@@HHABV?$TRect@H@@ABVCell@@@Z,0x00564290,inferred: map rows 00563d80 differ only at its sites
 ?Swap@CD@@UAE_NW4DiskID@@@Z,0x0046E750,slot +08 of ??_7CD@@6B@ at 0079d868; main row ?Swap_Disk@CD@@UAE_NH@Z
 ?SyncBarOutlineColor@@3VRGBClass@@A,0x00AB6831,"image: Draw_Sync_Bars 0x626CB0 (image-derived bound) reads its red byte at 0xAB6831 and its green and blue as one word at 0xAB6832 for the outline colour, the only difference of the row with the name unbound; ra2-decomp's twin reads DAT_00A8EAE4 the same way (lane O39)"
+?TCPStateNames@@3PAY0CA@DA,0x007FD388,"image: the COFF object bytes (string relocations resolved) equal the image there (wonline); codex2 data3 packet, lane O280"
 ?TFind_Or_Make@@YIPAVVoxelAnimTypeClass@@PBDABV?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@@Z,0x0070EF40,inferred: vanimtype rows 0070e470 differ only at its sites
 ?TGet_Class@@YIPBVAircraftTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x006540B0,inferred: rules rows 00647f40 00647f40 differ only at its sites
 ?TGet_Class@@YIPBVBuildingTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x00654060,inferred: rules rows 00647f40 differ only at its sites
@@ -2959,11 +3013,13 @@ symbol,address,evidence
 ?TGet_Class@@YIPBVWarheadTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x00653DA0,inferred: rules rows 00647f40 differ only at its sites
 ?TGet_TypeList@@YI?AV?$TypeList@PBVInfantryTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z,0x00653E90,inferred: rules rows 00647f40 00647f40 differ only at its sites
 ?TGet_TypeList@@YI?AV?$TypeList@PBVTerrainTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z,0x00654150,inferred: rules rows 00647f40 differ only at its sites
+?TRIG_DIFFICULTIES@@3PAPBDA,0x007CEAC0,"image: the COFF object bytes (string relocations resolved) equal the image there (aitrig); codex2 data3 packet, lane O280"
 ?Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F0F40,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Tail_Of_List@LinkClass@@UAEAAV1@XZ,0x00539070,slot +1c of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Tail_Of_List@LinkClass@@UAEAAV1@XZ
 ?Take_Damage@ObjectClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,0x005D3D20,slot +15c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Take_Damage@ObjectClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z
 ?Take_Damage@TechnoClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAV1@_N3@Z,0x006CDC40,slot +15c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Take_Damage@TechnoClass@@UAEHPAHHPAVWarheadTypeClass@@PAV1@_NH@Z
 ?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,0x006E3170,slot +158 of ??_7TerrainClass@@6BIPersistStream@@@ at 007ad3cc; main row ?Take_Damage@TerrainClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z
+?TargetScan@@3HA,0x00A40BE4,"exact row 006c6530 (TechnoClass::Greatest_Threat, techno) refers to it there; defined by globals, lane O220"
 ?Target_Coord@ObjectClass@@UBE?AVCoord@@XZ,0x0041B240,slot +a4 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot40@ObjectClass@@UAE?AUCoordStruct@@XZ
 ?Target_Something_Nearby@TechnoClass@@UAE_NABVCoord@@W4ThreatType@@@Z,0x006D46D0,slot +348 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot209@TechnoClass@@UAE_NPBUCoordStruct@@H@Z
 ?TealColor@@3VRGBClass@@A,0x00AC1008,inferred: txtlabel2 rows 006f1a40 006f1a40 006f1a40 differ only at its sites
@@ -2993,6 +3049,7 @@ symbol,address,evidence
 ?UnVQ2_4x2_Table@@YAXPAE00KKK@Z,0x0070BBC0,inferred: vqa rows 0071ccd0 differ only at its sites
 ?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ,0x005B7820,slot +6c of ??_7FreeForAll@@6B@ at 007a6910; main row ?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ
 ?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z,0x007005B0,slot +4e0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot311@UnitClass@@UAEXUPoint2D@@VRect@@H@Z
+?UnkBuffer@@3PAVBuffer@@A,0x00A35E20,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by globals, lane O220"
 ?Unknown_Virtual_0@AbstractClass@@UAEXH@Z,0x00410330,slot +00 of ??_7HouseClass@@6BINoticeSource@@@ at 007a2db4; main row ?INoticeSource_Unknown@AbstractClass@@UAGXXZ
 ?Unknown_Virtual_0@AbstractClass@@UAE_NHH@Z,0x00410320,slot +00 of ??_7HouseClass@@6BINoticeSink@@@ at 007a2dbc; main row ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z
 ?Unknown_Virtual_0@TabClass@@UAE_NHH@Z,0x006A2020,slot +00 of ??_7MouseClass@@6BINoticeSink@@@ at 0079a94c; main row ?INoticeSink_Unknown@TabClass@@UAE_NHH@Z
@@ -3202,7 +3259,64 @@ symbol,address,evidence
 ?vt_entry_98@MultiplayerGameMode@@UAEXXZ,0x005A24C0,slot +98 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot38@MultiplayerGameMode@@UAEXXZ
 ?vt_entry_9C@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z,0x005A24D0,slot +9c of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot39@MultiplayerGameMode@@UAE_NV?$DynamicVectorClass@H@@PAH@Z
 ?vt_entry_A0@MultiplayerGameMode@@UAE_NXZ,0x005A24F0,slot +a0 of ??_7MultiplayerGameMode@@6B@ at 007a71b8; main row ?unknown_slot40@MultiplayerGameMode@@UAE_NXZ
+_?_button_width@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A14,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_count@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0990,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_gap_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09A4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_gap_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09A8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_height@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09A0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_width@?1??Dropship_Screen@@YIXXZ@4HB,0x007A099C,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0994,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_cameo_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0998,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_click_delay@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A10,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_damage@?BA@??Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z@4HB,0x007AD394,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (terrain .rdata); codex1 data3 packet, lane O281"
+_?_dissolve_rate@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A00,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_dissolve_scale@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09FC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_down_index@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09C0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_down_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09B4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_down_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09B8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_fade_low@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09E8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_fade_rate@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09E4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_fade_scale@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09EC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_frame_divisor@?1??Flaming_Guy_AI@AnimClass@@QAEXXZ@4HB,0x0079C050,"image: AnimClass::Flaming_Guy_AI keeps TibSun anim.cpp:1487-1489 named constants; under /Z7 the unit lays them here and the bytes equal the image; codex1 data3 packet, lane O281"
+_?_height@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4HB,0x007A0AF4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_height@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0B04,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_light_rate@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09DC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_light_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09E0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_limit@?1??AI@BulletClass@@UAEXXZ@4HB,0x0079D300,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (bullet .rdata); codex1 data3 packet, lane O281"
+_?_loadout_rate@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09F0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_loadout_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09F4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_loadout_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09F8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_max_counts@?1??Generate_Urban_Units@MapGeneratorClass@@QAEXABV?$DynamicVectorClass@VCell@@@@@Z@4PAHA,0x007E0C4C,"image: its offset (+28) from the bound _names table at 0x7e0c30 in the same COFF section and its bytes equal the image there (mapgen); codex2 data3 packet, lane O280"
+_?_max_distance@?1??Flaming_Guy_AI@AnimClass@@QAEXXZ@4HB,0x0079C048,"image: AnimClass::Flaming_Guy_AI keeps TibSun anim.cpp:1487-1489 named constants; under /Z7 the unit lays them here and the bytes equal the image; codex1 data3 packet, lane O281"
+_?_max_tries@?1??Flaming_Guy_AI@AnimClass@@QAEXXZ@4HB,0x0079C04C,"image: AnimClass::Flaming_Guy_AI keeps TibSun anim.cpp:1487-1489 named constants; under /Z7 the unit lays them here and the bytes equal the image; codex1 data3 packet, lane O281"
+_?_minimum_cost@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09D8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_mod@?1??Shrink@VeinholeMonsterClass@@QAEXXZ@4HB,0x007AE72C,"image: vein .rdata under /Z7; the dword 4 after the unit's ONE_RAD (0x7AE710) and three constants the unit does not emit yet (double 0.004 at 0x7AE718, double 0.1 at 0x7AE720, dword 5 at 0x7AE728); Shrink's _mod = 4; lane O281"
+_?_money_rate@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A0C,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_money_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A04,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_money_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A08,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_offset@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0B08,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_pilot_delay@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A28,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_pilot_rate@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A18,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_pilot_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A20,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_pilot_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A0A24,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_scale@?1??TAction_METEOR_SHOWER@TActionClass@@AAE_NPAVHouseClass@@PAVObjectClass@@PAVTriggerClass@@ABVCell@@@Z@4HB,0x007AC5E8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (taction .rdata); codex1 data3 packet, lane O281"
+_?_slot_gap_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09CC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_slot_height@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09D4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_slot_index@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09C4,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_slot_width@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09C8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_slot_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09D0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_up_index@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09BC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_up_x@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09AC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_up_y@?1??Dropship_Screen@@YIXXZ@4HB,0x007A09B0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_width@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4HB,0x007A0AF0,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_width@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0B00,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_xpos@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0AF8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_?_ypos@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0AFC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
 _CLSID_Registrar,0x007AF6D0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_DeformPointHeight,0x008286E0,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointHeight@@3HA); codex2 data3 packet, lane O280"
+_DeformPointWidth,0x008286E4,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointWidth@@3HA); codex2 data3 packet, lane O280"
+_DeformPointXAdd,0x008286E8,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointXAdd@@3HA); codex2 data3 packet, lane O280"
+_DeformPointYAdd,0x008286EC,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointYAdd@@3HA); codex2 data3 packet, lane O280"
 _Draw_Voxel_Regular_ASM,0x00798E40,entry +20 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Regular_Lighting_Normals_ASM,0x00798C00,entry +10 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
 _Draw_Voxel_Regular_Normals_ASM,0x00798A00,entry +00 of ?VoxelDrawFunctions@@3PAP6AXPAUVoxelFuncArgumentStruct@@@ZA at 007f9de0 (voxlib's data section; the rest of it compares); assembled code with no row
@@ -3217,63 +3331,3 @@ _IID_IRegistrar,0x007AF6C0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes o
 _LIBID_ATLLib,0x007AF6E0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
 __GUID_92fea800_a184_11d1_b70a_00a024ddafd1,0x007CFC30,"main: accepted rows of 7 populations refer to the __uuidof(IPiggyback) copy there (writable data, the select-any GUID); IID_IPiggyback is the .rdata copy at 0x007A2050"
 __purecall,0x004B8960,slot +10 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4b8960@@QAEHXZ
-?LobbyOpenEntry@@3PAUNodeNameType@@A,0x00A72D2C,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?LobbyClosedEntry@@3PAUNodeNameType@@A,0x00A72D30,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?LobbyEasyAIEntry@@3PAUNodeNameType@@A,0x00A72D34,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?LobbyNormalAIEntry@@3PAUNodeNameType@@A,0x00A72D38,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?LobbyHardAIEntry@@3PAUNodeNameType@@A,0x00A72D3C,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?LobbyWaitingEntry@@3PAUNodeNameType@@A,0x00A72D40,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?LobbyObserverEntry@@3PAUNodeNameType@@A,0x00A72D44,lane F67: the seven lobby entries as separate globals (was LobbyEntries[7] at 0x00A72D2C)
-?BuildingRunAwayOnDamage@@3_NA,0x007CF670,"main: accepted row 0043ee70 (BuildingClass::Take_Damage, src-final) refers to it there (Damage_Radio_Runaway_007cf670); mischa85 building.cpp names the address"
-??_7?$DynamicVectorClass@PBVAnimTypeClass@@@@6B@,0x007A3B7C,"RTTI: the complete object locator before 0x007A3B7C names .?AV?$DynamicVectorClass@PBVAnimTypeClass@@ (manifests/rtti_classes.json); its /GR copy in rules, techtype, weapon, tiberium, warhead (lane O103)"
-??_7?$DynamicVectorClass@PBVInfantryTypeClass@@@@6B@,0x007A3178,RTTI: the complete object locator before 0x007A3178 names .?AV?$DynamicVectorClass@PBVInfantryTypeClass@@ (manifests/rtti_classes.json); its /GR copy in rules (lane O103)
-??_7?$DynamicVectorClass@PBVUnitTypeClass@@@@6B@,0x007A3198,RTTI: the complete object locator before 0x007A3198 names .?AV?$DynamicVectorClass@PBVUnitTypeClass@@ (manifests/rtti_classes.json); its /GR copy in rules (lane O103)
-??_7?$DynamicVectorClass@PAUKamikazeControl@@@@6B@,0x007A53B4,"RTTI: the complete object locator before 0x007A53B4 names .?AV?$DynamicVectorClass@PAUKamikazeControl@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)"
-??_7?$VectorClass@PAUKamikazeControl@@@@6B@,0x007A53D4,"RTTI: the complete object locator before 0x007A53D4 names .?AV?$VectorClass@PAUKamikazeControl@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)"
-??_7?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@,0x007AF1FC,"RTTI: the complete object locator before 0x007AF1FC names .?AV?$DynamicVectorClass@PAUAnimationPalette@Map@WorldDominationTour@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)"
-??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@,0x007AF25C,"RTTI: the complete object locator before 0x007AF25C names .?AV?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)"
-?DefaultLightAngle@@3MB,0x0079ACF0,"exact row 005116a0 (Init_Game, init) refers to it there; defined by _voxel (TibSun _voxel.cpp), lane O220"
-?DefaultCameraAngle@@3MB,0x0079ACF4,"exact row 005116a0 (Init_Game, init) refers to it there; defined by _voxel (TibSun _voxel.cpp), lane O220"
-?CameoDrawer@@3PAVConvertClass@@A,0x008323B0,"exact rows 005116a0 (Init_Game), 006909e0 (Prog_End), 0067f800 (StripClass::Draw_It), 004a6b90 (Dropship_Screen) refer to it there; defined by _convert, lane O220"
-?Scores01Mix@@3PAVMixFileClass@@A,0x008374D8,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by _mixfile, lane O220"
-?Sounds01Mix@@3PAVMixFileClass@@A,0x008374FC,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by _mixfile, lane O220"
-?TargetScan@@3HA,0x00A40BE4,"exact row 006c6530 (TechnoClass::Greatest_Threat, techno) refers to it there; defined by globals, lane O220"
-?CellCount@@3HA,0x00A35F28,"exact row 00475680 (CellClass::Draw_It, cell) refers to it there; defined by globals, lane O220"
-?UnkBuffer@@3PAVBuffer@@A,0x00A35E20,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by globals, lane O220"
-?NoExceptionHandler@@3_NA,0x00A4168C,"exact row 0068e280 (WinMain, startup) refers to it there; defined by init, lane O220"
-??_C@_03EDOL@PAL?$AA@,0x007EB5E8,"image: the pointer at 0x007EB5E4 (PaletteExtension, palette) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_0N@KNCB@DIPLOBTN?4SHP?$AA@,0x007EE0F8,"image: the pointer at 0x007EE064 (BriefingButtonShapeName, radar) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_0L@HEFN@OPTBTN?4SHP?$AA@,0x007EE0EC,"image: the pointer at 0x007EE068 (OptionsButtonShapeName, radar) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_05BKOF@Sleep?$AA@,0x007CD904,"image: the pointer at 0x007CD774 (Missions, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_04LCOO@Move?$AA@,0x007CD8F4,"image: the pointer at 0x007CD77C (Missions +8, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_05BJMK@QMove?$AA@,0x007CD8EC,"image: the pointer at 0x007CD780 (Missions +12, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_07CACK@Retreat?$AA@,0x007CD8E4,"image: the pointer at 0x007CD784 (Missions +16, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_05LEJJ@Enter?$AA@,0x007CD8CC,"image: the pointer at 0x007CD790 (Missions +28, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_07JNMH@Capture?$AA@,0x007CD8C4,"image: the pointer at 0x007CD794 (Missions +32, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_05DDCD@Eaten?$AA@,0x007CD8BC,"image: the pointer at 0x007CD798 (Missions +36, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_07KEBN@Harvest?$AA@,0x007CD8B4,"image: the pointer at 0x007CD79C (Missions +40, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_0L@NKO@Area?5Guard?$AA@,0x007CD8A8,"image: the pointer at 0x007CD7A0 (Missions +44, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_06JCBD@Return?$AA@,0x007CD8A0,"image: the pointer at 0x007CD7A4 (Missions +48, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_06BEMO@Ambush?$AA@,0x007CD890,"image: the pointer at 0x007CD7AC (Missions +56, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_04MLBM@Hunt?$AA@,0x007CD888,"image: the pointer at 0x007CD7B0 (Missions +60, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_06KBLF@Unload?$AA@,0x007CD880,"image: the pointer at 0x007CD7B4 (Missions +64, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_08NBJL@Sabotage?$AA@,0x007CD874,"image: the pointer at 0x007CD7B8 (Missions +68, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_07PHLK@Selling?$AA@,0x007CD85C,"image: the pointer at 0x007CD7C0 (Missions +76, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_06NNPN@Repair?$AA@,0x007CD854,"image: the pointer at 0x007CD7C4 (Missions +80, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_06GPOE@Rescue?$AA@,0x007CD84C,"image: the pointer at 0x007CD7C8 (Missions +84, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_07OIEA@Missile?$AA@,0x007CD844,"image: the pointer at 0x007CD7CC (Missions +88, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_08IBNH@Harmless?$AA@,0x007CD838,"image: the pointer at 0x007CD7D0 (Missions +92, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_04NKD@Open?$AA@,0x007CD830,"image: the pointer at 0x007CD7D4 (Missions +96, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_06EBHE@Patrol?$AA@,0x007CD828,"image: the pointer at 0x007CD7D8 (Missions +100, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_0BC@PJAB@Paradrop?5Approach?$AA@,0x007CD814,"image: the pointer at 0x007CD7DC (Missions +104, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_0BB@MGKP@Paradrop?5Overfly?$AA@,0x007CD800,"image: the pointer at 0x007CD7E0 (Missions +108, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_04EGHG@Wait?$AA@,0x007CD7F8,"image: the pointer at 0x007CD7E4 (Missions +112, mission) holds it and the literal's bytes equal the image's there; lane O220"
-??_C@_0M@EPLG@Attack?5Move?$AA@,0x007CD7EC,"image: the pointer at 0x007CD7E8 (Missions +116, mission) holds it and the literal's bytes equal the image's there; lane O220"
-?TRIG_DIFFICULTIES@@3PAPBDA,0x007CEAC0,"image: the COFF object bytes (string relocations resolved) equal the image there (aitrig); codex2 data3 packet, lane O280"
-?INI_NAME@BaseClass@@2QBDB,0x0079C588,"image: the COFF object bytes (string relocations resolved) equal the image there (base); codex1 data3 packet, lane O280"
-_?_max_counts@?1??Generate_Urban_Units@MapGeneratorClass@@QAEXABV?$DynamicVectorClass@VCell@@@@@Z@4PAHA,0x007E0C4C,"image: its offset (+28) from the bound _names table at 0x7e0c30 in the same COFF section and its bytes equal the image there (mapgen); codex2 data3 packet, lane O280"
-?TCPStateNames@@3PAY0CA@DA,0x007FD388,"image: the COFF object bytes (string relocations resolved) equal the image there (wonline); codex2 data3 packet, lane O280"
-_DeformPointHeight,0x008286E0,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointHeight@@3HA); codex2 data3 packet, lane O280"
-_DeformPointWidth,0x008286E4,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointWidth@@3HA); codex2 data3 packet, lane O280"
-_DeformPointXAdd,0x008286E8,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointXAdd@@3HA); codex2 data3 packet, lane O280"
-_DeformPointYAdd,0x008286EC,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointYAdd@@3HA); codex2 data3 packet, lane O280"

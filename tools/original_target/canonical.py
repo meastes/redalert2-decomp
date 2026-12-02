@@ -26,6 +26,25 @@ RECORDED_OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy']
                     ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR'],
                     # Rebuild tree (lane R): __fastcall default with RTTI, mischa85's measured flag set
                     ['/O2', '/Ob2', '/G5', '/Gy', '/Gr', '/GR']]
+# /Z7 (debug information in the object; owner ruling with the review session, lane O281, 2026-12-02) may follow
+# any recorded set, recorded per unit as /GR is. Evidence: the image's debug directory (one entry, type 4
+# IMAGE_DEBUG_TYPE_MISC, DataType 1 EXENAME, 0x110 bytes, time 0x3B1EBBED, data "tsun.dbg" then "SUN.exe": the
+# image was linked with debug information that was split out to tsun.dbg). Under /Z7 VC6 keeps the storage of a
+# function's `static const` locals it otherwise folds away (anim, bullet, dropship, taction, terrain, vein place
+# those constants at their original addresses); every code row of a unit carrying it stays exact. Thirteen units
+# lose rows under it and do not carry it (manifests/units.json z7_refused, docs/DECISIONS.md "/Z7 per unit").
+DEBUG_OPTION = '/Z7'
+
+
+def recorded_options(options):
+    """Whether an option set is one a canonical region may be accepted under: a recorded set, optionally
+    followed by /Z7."""
+    options = list(options)
+    if options and options[-1] == DEBUG_OPTION:
+        options = options[:-1]
+    return options in RECORDED_OPTIONS
+
+
 BASE_COMPILER_ARGUMENTS = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3']
 
 
@@ -1257,7 +1276,7 @@ def validate_catalog(repository, catalog, modules=True):
                     'Joined row without its own frozen population: %08x' % va)
             require(row['population'] not in policies and row['bound_population'] not in policies,
                     'Joined row in a closed compiler-output population: %08x' % va)
-        require(row['options'] in RECORDED_OPTIONS, 'Unsupported accepted options')
+        require(recorded_options(row['options']), 'Unsupported accepted options')
         # A module source backs several rows: read, hash and scan its includes once (same bytes,
         # same result); each row's own hash is still compared.
         if row['source'] not in sources:

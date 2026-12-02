@@ -171,6 +171,9 @@
     "_CLSID_AnimClass": 8002528,
     "??1AnimClass@@UAE@XZ": 4328080,
     "??3@YAXPAX@Z": 7871803,
+    "_?_frame_divisor@?1??Flaming_Guy_AI@AnimClass@@QAEXXZ@4HB": 7979088,
+    "_?_max_tries@?1??Flaming_Guy_AI@AnimClass@@QAEXXZ@4HB": 7979084,
+    "_?_max_distance@?1??Flaming_Guy_AI@AnimClass@@QAEXXZ@4HB": 7979080,
     "_$E2": 4325152,
     "_$E5": 4325184,
     "_$E8": 4325232,
@@ -359,7 +362,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -395,7 +399,7 @@
           "resolved": 8701596
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325152,
@@ -419,7 +423,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -463,7 +468,7 @@
           "resolved": 8701608
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325184,
@@ -487,7 +492,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -515,7 +521,7 @@
           "resolved": 8701696
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325232,
@@ -539,7 +545,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -567,7 +574,7 @@
           "resolved": 8701680
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325264,
@@ -591,7 +598,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -619,7 +627,7 @@
           "resolved": 8701672
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325296,
@@ -643,7 +651,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -671,7 +680,7 @@
           "resolved": 8701624
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325328,
@@ -695,7 +704,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -723,7 +733,7 @@
           "resolved": 8701576
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325360,
@@ -747,7 +757,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -807,7 +818,7 @@
           "resolved": 8701704
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325392,
@@ -831,7 +842,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -867,7 +879,7 @@
           "resolved": 8701640
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325456,
@@ -891,7 +903,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -927,7 +940,7 @@
           "resolved": 8701664
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325504,
@@ -951,7 +964,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -987,7 +1001,7 @@
           "resolved": 8701688
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325552,
@@ -1011,7 +1025,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1031,7 +1046,7 @@
           "resolved": 8701602
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325600,
@@ -1055,7 +1070,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1083,7 +1099,7 @@
           "resolved": 8701656
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325616,
@@ -1107,7 +1123,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1655,7 +1672,7 @@
           "resolved": 7688
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4325648,
@@ -1679,7 +1696,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1835,7 +1853,7 @@
           "resolved": 4294857073
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4327648,
@@ -1859,7 +1877,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2175,7 +2194,7 @@
           "resolved": 1775734
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4328080,
@@ -2199,7 +2218,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2251,7 +2271,7 @@
           "resolved": 8806896
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4328656,
@@ -2275,7 +2295,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2303,7 +2324,7 @@
           "resolved": 10750320
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4328752,
@@ -2327,7 +2348,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2339,7 +2361,7 @@
           "resolved": 1787608
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4328816,
@@ -2363,7 +2385,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2383,7 +2406,7 @@
           "resolved": 1785931
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4328848,
@@ -2407,7 +2430,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2419,7 +2443,7 @@
           "resolved": 1779357
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4328992,
@@ -2443,7 +2467,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2751,7 +2776,7 @@
           "resolved": 514475
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4329040,
@@ -2775,7 +2800,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2787,7 +2813,7 @@
           "resolved": 1780822
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4330752,
@@ -2811,7 +2837,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2863,7 +2890,7 @@
           "resolved": 8701616
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4330784,
@@ -2887,10 +2914,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4330864,
@@ -2914,7 +2942,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -2998,7 +3027,7 @@
           "resolved": 88207
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4330880,
@@ -3022,7 +3051,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -3754,7 +3784,7 @@
           "resolved": 440
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4331280,
@@ -3778,7 +3808,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -3862,7 +3893,7 @@
           "resolved": 488405
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4334912,
@@ -3886,10 +3917,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4335232,
@@ -3913,10 +3945,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4335248,
@@ -3941,10 +3974,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4335264,
@@ -3968,7 +4002,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4156,7 +4191,7 @@
           "resolved": 1325660
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4335312,
@@ -4180,7 +4215,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4328,7 +4364,7 @@
           "resolved": 2513988
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4335856,
@@ -4352,7 +4388,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4380,7 +4417,7 @@
           "resolved": 487242
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4336416,
@@ -4404,7 +4441,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4456,7 +4494,7 @@
           "resolved": 469449
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4336544,
@@ -4480,10 +4518,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4336656,
@@ -4507,10 +4546,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4336672,
@@ -4534,7 +4574,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4682,7 +4723,7 @@
           "resolved": 1967725
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4336688,
@@ -4706,7 +4747,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4734,7 +4776,7 @@
           "resolved": 4294890273
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4336976,
@@ -4758,7 +4800,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4890,7 +4933,7 @@
           "resolved": 462809
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337072,
@@ -4914,10 +4957,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337328,
@@ -4941,10 +4985,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337344,
@@ -4968,7 +5013,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -5012,7 +5058,7 @@
           "resolved": 486228
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337360,
@@ -5036,7 +5082,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -5096,7 +5143,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337488,
@@ -5120,7 +5167,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -5156,7 +5204,7 @@
           "resolved": 1777090
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337776,
@@ -5180,10 +5228,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337888,
@@ -5207,7 +5256,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -5771,7 +5821,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4337952,
@@ -5795,7 +5845,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -5991,7 +6042,7 @@
           "resolved": 8701656
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4339632,
@@ -6015,7 +6066,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -6051,7 +6103,7 @@
           "resolved": 10706412
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4340624,
@@ -6075,7 +6127,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -6143,7 +6196,7 @@
           "resolved": 10750320
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4340848,
@@ -6167,10 +6220,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341008,
@@ -6195,10 +6249,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341024,
@@ -6223,10 +6278,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341040,
@@ -6251,7 +6307,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -6263,7 +6320,7 @@
           "resolved": 8187056
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341056,
@@ -6288,10 +6345,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341072,
@@ -6316,10 +6374,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341136,
@@ -6343,10 +6402,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341152,
@@ -6371,10 +6431,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341168,
@@ -6399,10 +6460,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341184,
@@ -6427,10 +6489,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341200,
@@ -6455,10 +6518,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341216,
@@ -6483,10 +6547,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341232,
@@ -6511,10 +6576,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341248,
@@ -6539,10 +6605,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341264,
@@ -6567,10 +6634,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341280,
@@ -6595,10 +6663,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341296,
@@ -6623,10 +6692,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341312,
@@ -6651,10 +6721,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341328,
@@ -6679,10 +6750,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341344,
@@ -6707,10 +6779,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341360,
@@ -6734,7 +6807,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -6770,7 +6844,7 @@
           "resolved": 8002540
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341376,
@@ -6794,10 +6868,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341440,
@@ -6821,7 +6896,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -6841,7 +6917,7 @@
           "resolved": 3530326
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341456,
@@ -6865,7 +6941,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -6901,7 +6978,7 @@
           "resolved": 3518927
         }
       ],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341488,
@@ -6925,10 +7002,11 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
-      "source_sha256": "711d6dcbf8025e9fa38561b4cf9cbbf6bb915bd31a9505ca36a0ffc324ca929f",
+      "source_sha256": "90de76af933280a13156dcc2d0621dbcac09d88f9dbdd062e9a82b1165182d00",
       "source": "src/anim.cpp",
       "population": "rebuild-anim",
       "source_order": 4341600,

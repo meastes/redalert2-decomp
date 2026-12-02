@@ -1498,16 +1498,20 @@ static inline Coord _Move_Coord(Coord const & start, DirType const & dir, int di
 /// <remarks>Only call this routine once per animation per game logic loop.</remarks>
 void AnimClass::Flaming_Guy_AI(void)
 {
+	static int const _max_distance = 18;
+	static int const _max_tries = 7;
+	static int const _frame_divisor = 3;
+
 	if (!IsFlamingGuyEnd) {
 		Set_Rate(0);
 	}
 
 	if (FlamingGuyCoords != COORD_NONE && !IsFlamingGuyEnd) {
-		if (_Flat_Distance(FlamingGuyCoords, PositionCoord) <= 18) { // RA2: the length of the offset between the two flat coordinates
+		if (_Flat_Distance(FlamingGuyCoords, PositionCoord) <= _max_distance) { // RA2: the length of the offset between the two flat coordinates
 			if (!IsFalling) {
 				Coord nextcoord = Next_Flaming_Guy_Coord();
 				bool sink = (Map[FlamingGuyCoords].Land_Type() == LAND_WATER || Map[FlamingGuyCoords].Land_Type() == LAND_BEACH) && HeightAGL <= LEVEL_LEPTON_H; // RA2: beach sinks the victim as well
-				if (nextcoord != COORD_NONE && FlamingGuyRetries < 7 && !sink) {
+				if (nextcoord != COORD_NONE && FlamingGuyRetries < _max_tries && !sink) {
 					FlamingGuyRetries++;
 					int z = PositionCoord.Z;
 					Coord oldcoord = FlamingGuyCoords;
@@ -1529,7 +1533,7 @@ void AnimClass::Flaming_Guy_AI(void)
 		} else {
 			int z = PositionCoord.Z;
 			DirType direction = Direction(FlamingGuyCoords); // RA2: ObjectClass::Direction
-			Coord newcoord = _Move_Coord(PositionCoord, direction, 18);
+			Coord newcoord = _Move_Coord(PositionCoord, direction, _max_distance);
 			if (z <= Map.Get_Height_GL(newcoord) + 2 * LEVEL_LEPTON_H) {
 				newcoord.Z = Map.Get_Height_GL(newcoord);
 			} else {
@@ -1567,7 +1571,7 @@ void AnimClass::Flaming_Guy_AI(void)
 		if (FlamingGuyCoords != COORD_NONE) {
 			stage = Class->RunningFrames * (Facing_Sub(-1, ::Direction(Center_Coord(), FlamingGuyCoords).As_Dir8()));
 		}
-		Set_Stage(stage + Frame / 3 % Class->RunningFrames);
+		Set_Stage(stage + Frame / _frame_divisor % Class->RunningFrames);
 		return;
 	} else {
 		int stage = ((ShapeSet const *)Get_Image_Data())->Get_Count() / 2 - 1;
