@@ -310,7 +310,7 @@ def group_units(units):
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import catalog_io
             from canonical import compile_group_key, separate_unit_populations
-            catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+            catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
         except Exception:
             catalog = None
         if catalog is not None:

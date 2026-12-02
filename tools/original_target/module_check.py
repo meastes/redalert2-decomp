@@ -254,7 +254,7 @@ def check(catalog, modules=None, read=None):
 
 def main():
     import catalog_io
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     problems, known = check(catalog)
     for line in known:
         print('known difference: ' + line)

@@ -229,7 +229,7 @@ def constructor_pin(repository, audit, inventory, binding):
     """Verify the accepted constructor interface and its native cleanup."""
     import catalog_io
     address = binding["constructor"]
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     matches = [row for row in catalog["regions"] if row["entry"] == address]
     require(len(matches) == 1, "Constructor is not uniquely accepted")
     row = matches[0]

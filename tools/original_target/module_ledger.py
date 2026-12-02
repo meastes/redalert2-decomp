@@ -318,7 +318,7 @@ def main():
         if len(data) != count:
             raise ValueError('outside the image')
         return data
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=True)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=True)
     modules = load_modules()
     if not modules:
         raise SystemExit('no modules declared in %s' % MODULES)

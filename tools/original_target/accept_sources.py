@@ -489,7 +489,7 @@ def main():
     audit = Audit(REPOSITORY, config['executable'])
     for note in contradicted_vtables(stated, audit):
         print('warning: ' + note, file=sys.stderr)
-    catalog_path = catalog_io.locate(REPOSITORY)
+    catalog_path = catalog_io.locate_frozen(REPOSITORY)
     catalog = catalog_io.load(catalog_path)
     sync_headers(catalog); catalog_io.dump(catalog, catalog_path)
     existing = {r['entry']: r for r in catalog['regions']}

@@ -1,4 +1,5 @@
-"""Read and write the canonical catalog (manifests/original_target/).
+"""Read and write a canonical catalog: this tree's (manifests/catalog/, locate_tree) or the frozen src-final
+evidence catalog (manifests/original_target/, locate_frozen; read-only since the layout move of 2026-11-25).
 
 Every region carries the reference bindings (mangled name -> address) used to
 verify its relocations. Regions of one population share nearly all of them,
@@ -12,8 +13,8 @@ regions and refuses a name bound to two addresses within one population.
 On disk the catalog is sharded by population, so a landing rewrites only the
 populations it touches and no tracked file approaches a size limit:
 
-    manifests/original_target/index.json              global keys and order
-    manifests/original_target/populations/<id>.json   one per population
+    <catalog>/index.json              global keys and order
+    <catalog>/populations/<id>.json   one per population
 
 A shard holds a population's `populations` entry, its reference table and
 its regions (in catalog order). index.json holds the top-level key order,
@@ -36,8 +37,9 @@ from pathlib import Path
 import re
 import subprocess
 
-SHARDED = 'manifests/original_target'
+SHARDED = 'manifests/original_target'                # the frozen src-final catalog (evidence the tree's rows cite)
 LEGACY = 'manifests/original_target.json'
+TREE = 'manifests/catalog'                          # this tree's catalog (rebuild.py catalog writes it)
 INDEX = 'index.json'
 SHARDS = 'populations'
 SCHEMA = 'ra2-original-target-shards-v1'
@@ -49,14 +51,27 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def locate(repository):
-    """The repository's catalog: the sharded directory, else a legacy file."""
+def locate_frozen(repository):
+    """The frozen src-final catalog (manifests/original_target/, read-only evidence: bounds, hashes,
+    bound_population, the earlier tree's references): the sharded directory, else a legacy file. Not this
+    tree's catalog: that is locate_tree()."""
     sharded, legacy = Path(repository) / SHARDED, Path(repository) / LEGACY
     if sharded.exists():
         if legacy.exists():
             raise ValueError('Both %s and %s exist; remove the stale one' % (SHARDED, LEGACY))
         return sharded
     return legacy
+
+
+def locate_tree(repository):
+    """This tree's catalog (manifests/catalog/: the accepted rows of src/, the one the build and the gate read)."""
+    return Path(repository) / TREE
+
+
+# Former name of locate_frozen (it always returned the frozen catalog, though its docstring called it "the
+# repository's catalog"; lane O275 audit, 2026-12-02). Kept only for bytematch_report.py and status.py (lane
+# O274's files at the time); remove once they call locate_frozen or locate_tree.
+locate = locate_frozen
 
 
 def is_sharded(path):
@@ -287,7 +302,7 @@ def header_document(document):
 
 
 def load_git(repository, commit, references=True):
-    """The catalog as committed at `commit` (sharded or legacy), or None."""
+    """The frozen catalog (locate_frozen's paths) as committed at `commit` (sharded or legacy), or None."""
     def git(*args, **kw):
         return subprocess.run(['git', *args], cwd=repository, capture_output=True, check=True, **kw).stdout
     blobs = {}
