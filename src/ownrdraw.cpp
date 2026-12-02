@@ -82,7 +82,7 @@ namespace OwnerDraw { class WindowList; }
 */
 struct TextNode {
 		TextNode * Next;
-		int Reserved_04;
+		int ID;			// RA2: the item data (LB_/CB_GETITEMDATA and SETITEMDATA; ra2-decomp's id)
 	unsigned short * Data;		// RA2: its own Text
 		int Reserved_0C;
 	unsigned short Text[1];	// RA2: allocated with room for the text
@@ -9980,7 +9980,7 @@ inline void WinData::Copy_List(TextNode const * source)
 	for (; source; source = source->Next) {
 		TextNode * node = ((NodeList *)this)->Add_Node(wcslen(source->Data));
 		node->Reserved_0C = source->Reserved_0C;
-		node->Reserved_04 = source->Reserved_04;
+		node->ID = source->ID;
 		wcscpy(node->Data, source->Data);
     }
 }
@@ -10085,7 +10085,7 @@ WinData::WinData(WinData const & other) // RA2: 0x6006E0 (ra2-decomp's twin 0x62
 		for (; source_list; source_list = source_list->Next) {
 			TextNode * node = ((NodeList *)this)->Add_Node(wcslen(source_list->Data));
 			node->Reserved_0C = source_list->Reserved_0C;
-			node->Reserved_04 = source_list->Reserved_04;
+			node->ID = source_list->ID;
 			wcscpy(node->Data, source_list->Data);
     }
     }
@@ -10497,7 +10497,7 @@ TextNode * NodeList::Add_Node(int length)
 	if (node != 0) {
 		node->Data = node->Text;
 		node->Next = Head;
-		node->Reserved_04 = 0;
+		node->ID = 0;
 		Head = node;
     }
 	return node;
@@ -10548,9 +10548,9 @@ LRESULT __stdcall Combo_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 				} else {
 					TextNode * item = (TextNode *)result;
 					if (message == CB_GETITEMDATA || message == 0x199) {
-						result = item->Reserved_04;
+						result = item->ID;
 					} else {
-						item->Reserved_04 = lparam;
+						item->ID = lparam;
 				}
 			}
 		}
@@ -11260,7 +11260,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				}
 				TextNode * node = ((NodeList *)data)->Add_Node(length);
 				if (node != NULL) {
-					node->Reserved_04 = 0; // RA2: [evidenced-no-op] (the user's word, 2026-12-02, landed with condition (ii) unmet: the Yuri's Revenge twin takes the same statement but is not yet exact there): Add_Node has already cleared it; stored again here, the later store is the one C2 keeps, so the inlined Add_Node clears Reserved_04 after the list head store as the image does (its out-of-line row 0x6003D0 and Combo_Proc keep Add_Node's order); gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler takes the same statement for the same residue (data/attempts.csv 2026-12-01, H7: a redundant node->id = 0 before node->data = wide); the function is exact with it and 2 instruction lines off without it (lanes O245, O247); the image cannot tell whether the original cleared the field twice
+					node->ID = 0; // RA2: [evidenced-no-op] (the user's word, 2026-12-02, landed with condition (ii) unmet: the Yuri's Revenge twin takes the same statement but is not yet exact there): a new item's data set to 0 after Add_Node, which has already cleared it. The store the image keeps at 0x5F8EA3 is this statement's own (C2 deletes Add_Node's inlined clear), and the image has it only here, not in Combo_Proc's copy of the same helper (0x5F60DA), so the inlined Add_Node's clear falls after the list head store as in the image (its out-of-line row 0x6003D0 and Combo_Proc keep Add_Node's order). Copy_List (0x6004E4) is an in-image precedent of a caller writing the field after Add_Node's clear. gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler takes the same statement for the same residue (data/attempts.csv 2026-12-01, H7: a redundant node->id = 0 before node->data = wide). The function is exact with it and 2 instruction lines off without it (lanes O245, O247). The image cannot tell which statement the original had here (a second clear, or another store of the item data).
 					node->Reserved_0C = wide_messages;
 					if (wide_messages) {
 						wcscpy(node->Data, (wchar_t *)lparam);
@@ -11412,9 +11412,9 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				} else {
 					TextNode * item = (TextNode *)result;
 					if (message == LB_GETITEMDATA || message == CB_GETITEMDATA) {
-						result = item->Reserved_04;
+						result = item->ID;
 					} else {
-						item->Reserved_04 = lparam;
+						item->ID = lparam;
 					}
 				}
 			}
