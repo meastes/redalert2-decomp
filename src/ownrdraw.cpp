@@ -9978,13 +9978,7 @@ inline void WinData::Copy_List(TextNode const * source)
         }
     }
 	for (; source; source = source->Next) {
-		TextNode * node = (TextNode *)operator new(wcslen(source->Data) * 2 + 0x12);
-		if (node) {
-			node->Data = node->Text;
-			node->Next = Nodes;
-			node->Reserved_04 = 0;
-			Nodes = node;
-        }
+		TextNode * node = ((NodeList *)this)->Add_Node(wcslen(source->Data));
 		node->Reserved_0C = source->Reserved_0C;
 		node->Reserved_04 = source->Reserved_04;
 		wcscpy(node->Data, source->Data);
@@ -10089,13 +10083,7 @@ WinData::WinData(WinData const & other) // RA2: 0x6006E0 (ra2-decomp's twin 0x62
         }
     }
 		for (; source_list; source_list = source_list->Next) {
-			TextNode * node = (TextNode *)operator new(wcslen(source_list->Data) * 2 + 0x12);
-			if (node) {
-				node->Data = node->Text;
-				node->Next = Nodes;
-				node->Reserved_04 = 0;
-				Nodes = node;
-        }
+			TextNode * node = ((NodeList *)this)->Add_Node(wcslen(source_list->Data));
 			node->Reserved_0C = source_list->Reserved_0C;
 			node->Reserved_04 = source_list->Reserved_04;
 			wcscpy(node->Data, source_list->Data);
