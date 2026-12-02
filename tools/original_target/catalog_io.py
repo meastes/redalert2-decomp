@@ -30,12 +30,12 @@ checks. dump() writes only the files whose bytes changed, the index last.
 A path ending in .json is the legacy monolithic form (test fixtures, older
 commits); it loads and dumps as before, including the older per-region form.
 """
-import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
+from common import sha
 
 SHARDED = 'manifests/original_target'                # the frozen src-final catalog (evidence the tree's rows cite)
 LEGACY = 'manifests/original_target.json'
@@ -45,10 +45,6 @@ SHARDS = 'populations'
 SCHEMA = 'ra2-original-target-shards-v1'
 SPECIAL = ('populations', 'population_references', 'regions')
 SHARD_ID = re.compile(r'[A-Za-z0-9_][A-Za-z0-9._-]*')
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def locate_frozen(repository):
@@ -336,7 +332,7 @@ def write_text_lf(path, text):
 
 def config_path(repository, environ=None, default='private/original-target.local.json'):
     """The compiler config a tool uses when no --config is given: RA2_CONFIG when set
-    (as check_plans.py and seed_integer_candidate.py read it), else the repository's
+    (as the earlier tree's tools read it), else the repository's
     local config."""
     import os
     from pathlib import Path

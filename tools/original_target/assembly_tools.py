@@ -6,7 +6,6 @@ The sources are the TibSun archive's `.asm` files adopted unchanged (THIRD_PARTY
 the original executable was assembled with MASM 6.13 (Rich header, 48 objects) and
 MASM 6.15 from the VC6 Processor Pack reproduces the same bytes for these files.
 """
-import hashlib
 import json
 import os
 import shutil
@@ -15,6 +14,7 @@ import subprocess
 from pathlib import Path
 
 import tree
+from common import sha
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 DEFAULT_ASSEMBLER = REPOSITORY / 'private/original-target-20261020/toolchain/masm615'
@@ -87,10 +87,6 @@ def validate_manifest(doc, repository=REPOSITORY):
         require(row['symbol'] not in seen, 'procedure %s placed twice (%s, %s)'
                 % (row['symbol'], seen.get(row['symbol']), row['source']))
         seen[row['symbol']] = row['source']
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def assembler_directory(config):

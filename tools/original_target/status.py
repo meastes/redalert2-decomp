@@ -272,7 +272,7 @@ def text_bytes(executable):
     return next(s.Misc_VirtualSize for s in pe.sections if s.Characteristics & 0x20)
 
 
-# Tracked manifests carry no absolute local path (tests/test_original_target_refile_unit.py checks the tree).
+# Tracked manifests carry no absolute local path (tests/test_acceptance_path.py checks the tree).
 LOCAL_PATH_MARK = re.compile(r'(?<![\w.\-])(?:[A-Za-z]:)?[\\/]{1,2}(?:Users|home|private|var|tmp|Volumes)[\\/]'
                              r'|\.claude[\\/]+worktrees')
 

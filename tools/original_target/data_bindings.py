@@ -345,9 +345,6 @@ def content(coff, name, references, find, original, below_ends, above_starts, po
     """{symbol: (address, detail)} for one content-bound object and the literals it points to,
     or BindingRefused (see the module text, "content")."""
     import struct
-    import tree
-    if not tree.REBUILD:
-        raise BindingRefused('%s: content binding is the rebuild tree ruling only' % name)
     if find is None or pointed is None:
         raise BindingRefused('%s: content binding needs the image search' % name)
     if name in references:
@@ -454,9 +451,7 @@ def bind(coff, declared_bindings, references, original, below_ends, above_starts
             base, symbols = layout_base(coff, index, references)
             low, high = enclosed(base, section['size'], alignment(section['flags']), below_ends, above_starts, original)
         except BindingRefused as whole:
-            import tree
-            if not tree.REBUILD:
-                raise   # the run-anchored fallback is the rebuild's ruling A (DECISIONS); main's tree keeps whole-section binding only
+            # the run-anchored fallback is the tree's ruling A (DECISIONS)
             try:
                 address, detail = run_anchored(coff, index, name, references, pending_ranges, set(layout),
                                                above_starts)

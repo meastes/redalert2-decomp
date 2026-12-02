@@ -538,7 +538,7 @@ def differs_from(result):
 def check(config_path, output, only=None, update=False):
     import build, canonical, catalog_io, diff_candidate as dc
     from coff import Coff
-    import capstone
+    import common
     from verify_manifest import Audit
     from source_paths import source_path
     config = json.loads(Path(config_path).read_bytes())
@@ -563,7 +563,7 @@ def check(config_path, output, only=None, update=False):
     if units:
         build.compile_units(config, output, units, 'guarded-compile')
     audit = Audit(REPOSITORY, config['executable'])
-    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    decoder = common.capstone_x86()
     refs_base = dc.known_references(catalog)
     for name, value in audit.original_type_descriptors().items():
         refs_base.setdefault(name, value)
