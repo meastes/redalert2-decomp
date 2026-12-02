@@ -160313,6 +160313,15 @@
     "bound": "image-derived"
    },
    {
+    "entry": "005f6690",
+    "body": 14618,
+    "padding": 6,
+    "symbol": "?List_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+    "main_symbol": "",
+    "main_source": "",
+    "bound": "image-derived"
+   },
+   {
     "entry": "005f9fb0",
     "body": 4152,
     "padding": 8,
@@ -161168,7 +161177,9 @@
    "_?in_programmatic_reorder@?1??Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4DA": "00a7640c",
    "_?min_update_rect@?1??Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4UtagPOINT@@A": "007e8d44",
    "_?max_update_rect@?1??Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4UtagPOINT@@A": "00a76404",
-   "__imp__WindowFromPoint@8": "0079a394"
+   "__imp__WindowFromPoint@8": "0079a394",
+   "_wcsnicmp": "007970a0",
+   "_wcsicmp": "00796318"
   },
   "partial_ok": true,
   "count_watch": {

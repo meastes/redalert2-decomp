@@ -750,6 +750,24 @@
     "?Wide_To_Narrow@@YIPADPBG@Z": 7315744,
     "??_C@_07EOKN@listbox?$AA@": 8302332,
     "_stricmp": 7872288,
+    "__imp__GetDC@4": 7971928,
+    "__imp__GetTextMetricsA@8": 7970988,
+    "__imp__ReleaseDC@8": 7971960,
+    "?Draw_Progress_Fill@OwnerDraw@@YIXABV?$TRect@H@@PAVSurface@@HH@Z": 6285248,
+    "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z": 4396208,
+    "??1CellData@OwnerDraw@@QAE@XZ": 6296592,
+    "?shrinkVector@?$ArrayList@H@@AAEDXZ": 6300656,
+    "?growVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ": 6302160,
+    "??0ColumnData@OwnerDraw@@QAE@AAU01@@Z": 6301088,
+    "?clear@?$ArrayList@UCellData@OwnerDraw@@@@QAEXXZ": 6296720,
+    "?shrinkVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ": 6300800,
+    "??0CellData@OwnerDraw@@QAE@ABU01@@Z": 6297472,
+    "?shrinkVector@?$ArrayList@UCellData@OwnerDraw@@@@AAEDXZ": 6297680,
+    "_wcsnicmp": 7958688,
+    "_wcsicmp": 7955224,
+    "?growVector@?$ArrayList@H@@AAEDXZ": 6300512,
+    "?growVector@?$ArrayList@UCellData@OwnerDraw@@@@AAEDXZ": 6297536,
+    "??_G?$DNode@IUWinData@OwnerDraw@@@@QAEPAXI@Z": 6300944,
     "__real@8@3ffcccccccccccccd000": 7979616,
     "__imp__GetCursorPos@4": 7971752,
     "__imp__ScreenToClient@8": 7971920,
@@ -760,13 +778,11 @@
     "??_C@_0N@CNPN@gsbgripb?4pcx?$AA@": 8302352,
     "??_C@_0M@OLJK@sbgripb?4pcx?$AA@": 8302340,
     "?Draw_Edge_Glows@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HHHHHH@Z": 6281232,
-    "?Draw_Progress_Fill@OwnerDraw@@YIXABV?$TRect@H@@PAVSurface@@HH@Z": 6285248,
     "??_C@_09FKJE@trofm?4pcx?$AA@": 8302464,
     "??_C@_09PKLB@trofl?4pcx?$AA@": 8302452,
     "??_C@_09DJBB@trofr?4pcx?$AA@": 8302440,
     "??_C@_0N@EK@trakgrip?4pcx?$AA@": 8302424,
     "??_C@_15KLDP@?$AA?$CF?$AAd?$AA?$AA@": 8197528,
-    "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z": 4396208,
     "?Hotkey_Text@OwnerDraw@@YIXGPAG@Z": 6276608,
     "?Draw_Text_In_Rect@OwnerDraw@@YIHPAVSurface@@PBGPAUtagRECT@@PAVBitFont@@KH@Z": 6283072,
     "__imp__GetKeyNameTextA@12": 7971916,
@@ -959,8 +975,6 @@
     "??_7DialogControl@OwnerDraw@@6B@": 8026920,
     "??_7SimpleDialogControl@OwnerDraw@@6B@": 8026944,
     "?Title_Screen_Restore@@YIX_N@Z": 5337968,
-    "?growVector@?$ArrayList@UCellData@OwnerDraw@@@@AAEDXZ": 6297536,
-    "??0CellData@OwnerDraw@@QAE@ABU01@@Z": 6297472,
     "_$E2": 6153824,
     "_$E5": 6153856,
     "_$E8": 6153904,
@@ -978,7 +992,6 @@
     "??_I@YGXPAXIHP6EX0@Z@Z": 4239104,
     "_$E162": 6154320,
     "?Init_Default_Colors@OwnerDraw@@YIXXZ": 6154368,
-    "??0ColumnData@OwnerDraw@@QAE@AAU01@@Z": 6301088,
     "??0CellData@OwnerDraw@@QAE@XZ": 6154560,
     "_$E167": 6154688,
     "_$E172": 6155152,
@@ -1141,16 +1154,6 @@
     "?Controlled_Dialog@OwnerDraw@@YIHHP6GHPAUHWND__@@IIJ@ZPAVDialogControl@1@@Z": 6295968,
     "?Control_Test@OwnerDraw@@YI_NPAUHWND__@@@Z": 6296160,
     "?Add_Node@NodeList@@QAEPAUTextNode@@H@Z": 6292432,
-    "__imp__ReleaseDC@8": 7971960,
-    "__imp__GetTextMetricsA@8": 7970988,
-    "__imp__GetDC@4": 7971928,
-    "??1CellData@OwnerDraw@@QAE@XZ": 6296592,
-    "?growVector@?$ArrayList@H@@AAEDXZ": 6300512,
-    "?shrinkVector@?$ArrayList@H@@AAEDXZ": 6300656,
-    "?clear@?$ArrayList@UCellData@OwnerDraw@@@@QAEXXZ": 6296720,
-    "?shrinkVector@?$ArrayList@UCellData@OwnerDraw@@@@AAEDXZ": 6297680,
-    "?shrinkVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ": 6300800,
-    "?growVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ": 6302160,
     "??_EWstring@@QAEPAXI@Z": 4239168,
     "??1Wstring@@QAE@XZ": 7789024,
     "??_ESubzoneTrackingStruct@@QAEPAXI@Z": 4239264,
@@ -1161,8 +1164,7 @@
     "?Resize@?$VectorClass@USubzoneConnectionStruct@@@@UAE_NHPBUSubzoneConnectionStruct@@@Z": 4239536,
     "?Clear@?$VectorClass@USubzoneConnectionStruct@@@@UAEXXZ": 4239776,
     "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHABUSubzoneConnectionStruct@@@Z": 4239824,
-    "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHPBUSubzoneConnectionStruct@@@Z": 4239888,
-    "??_G?$DNode@IUWinData@OwnerDraw@@@@QAEPAXI@Z": 6300944
+    "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHPBUSubzoneConnectionStruct@@@Z": 4239888
   },
   "regions": [
     {
@@ -31892,6 +31894,3374 @@
       "source": "src/ownrdraw.cpp",
       "population": "rebuild-ownrdraw",
       "source_order": 6245280,
+      "source_quality_family": "rebuild",
+      "bound_population": "image-bounds"
+    },
+    {
+      "entry": 6252176,
+      "method": "005f6690",
+      "body_bytes": 14618,
+      "body_sha256": "71236d8637f4533062fd9e3de9fc1445d2270ce55e539eb75e80cf787a744a11",
+      "padding_bytes": 6,
+      "full_extent_bytes": 14624,
+      "full_extent_sha256": "be2742494c97161b90f906bbccb2b1f125b4804c5d1aa8e0e6eab1027735b45e",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Image-derived bound (manifests/image_bounds.csv, image_bounds.py; start codeptr@005ef090 +1, end bound row)",
+      "switch_data_bytes": 398,
+      "padding_provenance": null,
+      "bound": "image-derived",
+      "symbol": "?List_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+      "symbol_prefix": "?List_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/Gr",
+        "/GR"
+      ],
+      "relocations": [
+        {
+          "offset": 6,
+          "kind": 20,
+          "symbol": "__chkstk",
+          "target": 7878736,
+          "addend": 0,
+          "resolved": 1626550
+        },
+        {
+          "offset": 11,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 45,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 51,
+          "kind": 20,
+          "symbol": "?keyHash@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEIABQAUHWND__@@@Z",
+          "target": 6298672,
+          "addend": 0,
+          "resolved": 46441
+        },
+        {
+          "offset": 57,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 117,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 142,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 184,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 189,
+          "kind": 20,
+          "symbol": "?keyHash@?$Dictionary@IUWinData@OwnerDraw@@@@AAEIABI@Z",
+          "target": 6299680,
+          "addend": 0,
+          "resolved": 47311
+        },
+        {
+          "offset": 195,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 249,
+          "kind": 6,
+          "symbol": "?Border_Width@@3HA",
+          "target": 10959144,
+          "addend": 0,
+          "resolved": 10959144
+        },
+        {
+          "offset": 279,
+          "kind": 6,
+          "symbol": "__imp__GetClientRect@8",
+          "target": 7972024,
+          "addend": 0,
+          "resolved": 7972024
+        },
+        {
+          "offset": 295,
+          "kind": 20,
+          "symbol": "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z",
+          "target": 7558800,
+          "addend": 0,
+          "resolved": 1306325
+        },
+        {
+          "offset": 300,
+          "kind": 6,
+          "symbol": "?Border_Width@@3HA",
+          "target": 10959144,
+          "addend": 0,
+          "resolved": 10959144
+        },
+        {
+          "offset": 409,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 626,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 632,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 638,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 718,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266420,
+          "addend": 0,
+          "resolved": 6266420
+        },
+        {
+          "offset": 725,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266396,
+          "addend": 0,
+          "resolved": 6266396
+        },
+        {
+          "offset": 798,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1618825
+        },
+        {
+          "offset": 838,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 852,
+          "kind": 20,
+          "symbol": "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z",
+          "target": 7558800,
+          "addend": 0,
+          "resolved": 1305768
+        },
+        {
+          "offset": 871,
+          "kind": 20,
+          "symbol": "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z",
+          "target": 7558800,
+          "addend": 0,
+          "resolved": 1305749
+        },
+        {
+          "offset": 928,
+          "kind": 6,
+          "symbol": "__imp__MoveWindow@24",
+          "target": 7971808,
+          "addend": 0,
+          "resolved": 7971808
+        },
+        {
+          "offset": 1006,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 1024,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 24,
+          "resolved": 10958424
+        },
+        {
+          "offset": 1030,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 12,
+          "resolved": 10958412
+        },
+        {
+          "offset": 1045,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 1127,
+          "kind": 6,
+          "symbol": "?Surface_Count@@3HA",
+          "target": 10970072,
+          "addend": 0,
+          "resolved": 10970072
+        },
+        {
+          "offset": 1133,
+          "kind": 6,
+          "symbol": "?Surface_Count@@3HA",
+          "target": 10970072,
+          "addend": 0,
+          "resolved": 10970072
+        },
+        {
+          "offset": 1152,
+          "kind": 6,
+          "symbol": "__imp__GetDC@4",
+          "target": 7971928,
+          "addend": 0,
+          "resolved": 7971928
+        },
+        {
+          "offset": 1169,
+          "kind": 6,
+          "symbol": "__imp__GetTextMetricsA@8",
+          "target": 7970988,
+          "addend": 0,
+          "resolved": 7970988
+        },
+        {
+          "offset": 1184,
+          "kind": 6,
+          "symbol": "__imp__ReleaseDC@8",
+          "target": 7971960,
+          "addend": 0,
+          "resolved": 7971960
+        },
+        {
+          "offset": 1221,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 1295,
+          "kind": 20,
+          "symbol": "?Draw_Dimmed_Back@OwnerDraw@@YIXABV?$TRect@H@@PAUHWND__@@H@Z",
+          "target": 6284432,
+          "addend": 0,
+          "resolved": 30957
+        },
+        {
+          "offset": 1301,
+          "kind": 6,
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
+          "target": 8624472,
+          "addend": 0,
+          "resolved": 8624472
+        },
+        {
+          "offset": 1317,
+          "kind": 20,
+          "symbol": "?Draw_Frame@OwnerDraw@@YIXPAVSurface@@ABV?$TRect@H@@HH@Z",
+          "target": 6282016,
+          "addend": 0,
+          "resolved": 28519
+        },
+        {
+          "offset": 1322,
+          "kind": 6,
+          "symbol": "?Fill_Color@@3HA",
+          "target": 10969404,
+          "addend": 0,
+          "resolved": 10969404
+        },
+        {
+          "offset": 1339,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 1347,
+          "kind": 6,
+          "symbol": "?Fill_Color@@3HA",
+          "target": 10969404,
+          "addend": 2,
+          "resolved": 10969406
+        },
+        {
+          "offset": 1357,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 1370,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 1378,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 1386,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 1394,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 1402,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 1436,
+          "kind": 6,
+          "symbol": "__imp__GetUpdateRect@12",
+          "target": 7971956,
+          "addend": 0,
+          "resolved": 7971956
+        },
+        {
+          "offset": 1457,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 1549,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 1585,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 1614,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 24,
+          "resolved": 10958496
+        },
+        {
+          "offset": 1620,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 12,
+          "resolved": 10958484
+        },
+        {
+          "offset": 1639,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 1678,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 1752,
+          "kind": 20,
+          "symbol": "_wcsncpy",
+          "target": 7878178,
+          "addend": 0,
+          "resolved": 1624246
+        },
+        {
+          "offset": 1773,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1624196
+        },
+        {
+          "offset": 1822,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 1879,
+          "kind": 6,
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
+          "target": 8624472,
+          "addend": 0,
+          "resolved": 8624472
+        },
+        {
+          "offset": 1934,
+          "kind": 6,
+          "symbol": "__imp__GetDC@4",
+          "target": 7971928,
+          "addend": 0,
+          "resolved": 7971928
+        },
+        {
+          "offset": 2156,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 2188,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 2203,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 2211,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 2219,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 2234,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 2242,
+          "kind": 6,
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
+          "target": 8624472,
+          "addend": 0,
+          "resolved": 8624472
+        },
+        {
+          "offset": 2263,
+          "kind": 6,
+          "symbol": "?SurfaceCache@@3VSurfaceCacheClass@@A",
+          "target": 10969976,
+          "addend": 0,
+          "resolved": 10969976
+        },
+        {
+          "offset": 2268,
+          "kind": 20,
+          "symbol": "?DrawTrans@SurfaceCacheClass@@QAE_NABV?$TRect@H@@AAVSurface@@1F@Z",
+          "target": 6868608,
+          "addend": 0,
+          "resolved": 614160
+        },
+        {
+          "offset": 2355,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 2368,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 2380,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 2388,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 2396,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 2404,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 2433,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 2443,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 2456,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 2464,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 2485,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 2495,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 2510,
+          "kind": 6,
+          "symbol": "?BlueLeft@DSurface@@2HA",
+          "target": 8728516,
+          "addend": 0,
+          "resolved": 8728516
+        },
+        {
+          "offset": 2520,
+          "kind": 6,
+          "symbol": "?BlueRight@DSurface@@2HA",
+          "target": 8728512,
+          "addend": 0,
+          "resolved": 8728512
+        },
+        {
+          "offset": 2530,
+          "kind": 6,
+          "symbol": "?GreenLeft@DSurface@@2HA",
+          "target": 8728524,
+          "addend": 0,
+          "resolved": 8728524
+        },
+        {
+          "offset": 2538,
+          "kind": 6,
+          "symbol": "?GreenRight@DSurface@@2HA",
+          "target": 8728520,
+          "addend": 0,
+          "resolved": 8728520
+        },
+        {
+          "offset": 2553,
+          "kind": 6,
+          "symbol": "?RedLeft@DSurface@@2HA",
+          "target": 8728508,
+          "addend": 0,
+          "resolved": 8728508
+        },
+        {
+          "offset": 2561,
+          "kind": 6,
+          "symbol": "?RedRight@DSurface@@2HA",
+          "target": 8728504,
+          "addend": 0,
+          "resolved": 8728504
+        },
+        {
+          "offset": 2601,
+          "kind": 6,
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
+          "target": 8624472,
+          "addend": 0,
+          "resolved": 8624472
+        },
+        {
+          "offset": 2607,
+          "kind": 20,
+          "symbol": "?Draw_Progress_Fill@OwnerDraw@@YIXABV?$TRect@H@@PAVSurface@@HH@Z",
+          "target": 6285248,
+          "addend": 0,
+          "resolved": 30461
+        },
+        {
+          "offset": 2689,
+          "kind": 20,
+          "symbol": "?get@WideWstring@@QBEPAGXZ",
+          "target": 7799792,
+          "addend": 0,
+          "resolved": 1544923
+        },
+        {
+          "offset": 2703,
+          "kind": 20,
+          "symbol": "_wcscpy",
+          "target": 7878281,
+          "addend": 0,
+          "resolved": 1623398
+        },
+        {
+          "offset": 2725,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 2752,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 24,
+          "resolved": 10958496
+        },
+        {
+          "offset": 2758,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 12,
+          "resolved": 10958484
+        },
+        {
+          "offset": 2777,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 2820,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 2898,
+          "kind": 20,
+          "symbol": "_wcsncpy",
+          "target": 7878178,
+          "addend": 0,
+          "resolved": 1623100
+        },
+        {
+          "offset": 2921,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1623048
+        },
+        {
+          "offset": 2945,
+          "kind": 6,
+          "symbol": "?Text_Color@@3HA",
+          "target": 10957796,
+          "addend": 0,
+          "resolved": 10957796
+        },
+        {
+          "offset": 2961,
+          "kind": 6,
+          "symbol": "?Disabled_Text_Color@@3HA",
+          "target": 10958828,
+          "addend": 0,
+          "resolved": 10958828
+        },
+        {
+          "offset": 3047,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 3060,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1622909
+        },
+        {
+          "offset": 3094,
+          "kind": 20,
+          "symbol": "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z",
+          "target": 4396208,
+          "addend": 0,
+          "resolved": 4293108230
+        },
+        {
+          "offset": 3126,
+          "kind": 6,
+          "symbol": "??_C@_17LKCM@?$AA?4?$AA?4?$AA?4?$AA?$AA@",
+          "target": 8301872,
+          "addend": 0,
+          "resolved": 8301872
+        },
+        {
+          "offset": 3138,
+          "kind": 20,
+          "symbol": "_wcscat",
+          "target": 7878239,
+          "addend": 0,
+          "resolved": 1622921
+        },
+        {
+          "offset": 3170,
+          "kind": 20,
+          "symbol": "?Text_Dimensions@BitFont@@QAE_NPBGPAH1H@Z",
+          "target": 4396208,
+          "addend": 0,
+          "resolved": 4293108154
+        },
+        {
+          "offset": 3195,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1622774
+        },
+        {
+          "offset": 3226,
+          "kind": 20,
+          "symbol": "?OD_Draw_Text@@YIHIPAVBitFont@@ABV?$TRect@H@@PBGHHHPAVSurface@@H@Z",
+          "target": 6283696,
+          "addend": 0,
+          "resolved": 28290
+        },
+        {
+          "offset": 3299,
+          "kind": 6,
+          "symbol": "__imp__ReleaseDC@8",
+          "target": 7971960,
+          "addend": 0,
+          "resolved": 7971960
+        },
+        {
+          "offset": 3341,
+          "kind": 6,
+          "symbol": "?Text_Color@@3HA",
+          "target": 10957796,
+          "addend": 0,
+          "resolved": 10957796
+        },
+        {
+          "offset": 3357,
+          "kind": 6,
+          "symbol": "?Disabled_Text_Color@@3HA",
+          "target": 10958828,
+          "addend": 0,
+          "resolved": 10958828
+        },
+        {
+          "offset": 3378,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 3435,
+          "kind": 6,
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
+          "target": 8624472,
+          "addend": 0,
+          "resolved": 8624472
+        },
+        {
+          "offset": 3552,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1622417
+        },
+        {
+          "offset": 3583,
+          "kind": 20,
+          "symbol": "?OD_Draw_Text@@YIHIPAVBitFont@@ABV?$TRect@H@@PBGHHHPAVSurface@@H@Z",
+          "target": 6283696,
+          "addend": 0,
+          "resolved": 27933
+        },
+        {
+          "offset": 3622,
+          "kind": 6,
+          "symbol": "__imp__ValidateRect@8",
+          "target": 7971832,
+          "addend": 0,
+          "resolved": 7971832
+        },
+        {
+          "offset": 3648,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 3676,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266484,
+          "addend": 0,
+          "resolved": 6266484
+        },
+        {
+          "offset": 3683,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266464,
+          "addend": 0,
+          "resolved": 6266464
+        },
+        {
+          "offset": 3693,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 3856,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1621228
+        },
+        {
+          "offset": 3914,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1616441
+        },
+        {
+          "offset": 3959,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615664
+        },
+        {
+          "offset": 4061,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1621023
+        },
+        {
+          "offset": 4119,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1616236
+        },
+        {
+          "offset": 4164,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615459
+        },
+        {
+          "offset": 4294,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1540854
+        },
+        {
+          "offset": 4302,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1540846
+        },
+        {
+          "offset": 4335,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1620749
+        },
+        {
+          "offset": 4392,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1615963
+        },
+        {
+          "offset": 4440,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615183
+        },
+        {
+          "offset": 4521,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615102
+        },
+        {
+          "offset": 4527,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615096
+        },
+        {
+          "offset": 4555,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615068
+        },
+        {
+          "offset": 4561,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1615062
+        },
+        {
+          "offset": 4669,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1540479
+        },
+        {
+          "offset": 4677,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1540471
+        },
+        {
+          "offset": 4811,
+          "kind": 20,
+          "symbol": "??1CellData@OwnerDraw@@QAE@XZ",
+          "target": 6296592,
+          "addend": 0,
+          "resolved": 39601
+        },
+        {
+          "offset": 4836,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1614787
+        },
+        {
+          "offset": 4880,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1614743
+        },
+        {
+          "offset": 4886,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1614737
+        },
+        {
+          "offset": 4922,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 4941,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 4964,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 5024,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1615331
+        },
+        {
+          "offset": 5064,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 5235,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1615120
+        },
+        {
+          "offset": 5298,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1614325
+        },
+        {
+          "offset": 5316,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 5393,
+          "kind": 20,
+          "symbol": "?shrinkVector@?$ArrayList@H@@AAEDXZ",
+          "target": 6300656,
+          "addend": 0,
+          "resolved": 43083
+        },
+        {
+          "offset": 5510,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 5529,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 5557,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266640,
+          "addend": 0,
+          "resolved": 6266640
+        },
+        {
+          "offset": 5564,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266596,
+          "addend": 0,
+          "resolved": 6266596
+        },
+        {
+          "offset": 5676,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 5811,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 6149,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 6235,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 6249,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 6268,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 6305,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 6391,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 6588,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 6644,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1613711
+        },
+        {
+          "offset": 6759,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1613596
+        },
+        {
+          "offset": 6822,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1612801
+        },
+        {
+          "offset": 6914,
+          "kind": 20,
+          "symbol": "?shrinkVector@?$ArrayList@H@@AAEDXZ",
+          "target": 6300656,
+          "addend": 0,
+          "resolved": 41562
+        },
+        {
+          "offset": 6980,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 6999,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 7022,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 7126,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 7153,
+          "kind": 6,
+          "symbol": "__imp__PostMessageA@16",
+          "target": 7971952,
+          "addend": 0,
+          "resolved": 7971952
+        },
+        {
+          "offset": 7181,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 7222,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 7267,
+          "kind": 6,
+          "symbol": "__imp__SetFocus@4",
+          "target": 7971724,
+          "addend": 0,
+          "resolved": 7971724
+        },
+        {
+          "offset": 7322,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 7350,
+          "kind": 20,
+          "symbol": "?PlayGlobal@VocClass@@SIPAXHMHPAUAudioController@@@Z",
+          "target": 7421360,
+          "addend": 0,
+          "resolved": 1161830
+        },
+        {
+          "offset": 7381,
+          "kind": 6,
+          "symbol": "?Rule@@3PAVRulesClass@@A",
+          "target": 8624200,
+          "addend": 0,
+          "resolved": 8624200
+        },
+        {
+          "offset": 7404,
+          "kind": 20,
+          "symbol": "?PlayGlobal@VocClass@@SIPAXHMHPAUAudioController@@@Z",
+          "target": 7421360,
+          "addend": 0,
+          "resolved": 1161776
+        },
+        {
+          "offset": 7462,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 7476,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 7558,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 7603,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 7655,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 7713,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1612642
+        },
+        {
+          "offset": 7833,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1612522
+        },
+        {
+          "offset": 7896,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1611727
+        },
+        {
+          "offset": 7987,
+          "kind": 20,
+          "symbol": "?shrinkVector@?$ArrayList@H@@AAEDXZ",
+          "target": 6300656,
+          "addend": 0,
+          "resolved": 40489
+        },
+        {
+          "offset": 8046,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 8102,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 8130,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1612225
+        },
+        {
+          "offset": 8263,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ",
+          "target": 6302160,
+          "addend": 0,
+          "resolved": 41717
+        },
+        {
+          "offset": 8279,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ",
+          "target": 6302160,
+          "addend": 0,
+          "resolved": 41701
+        },
+        {
+          "offset": 8319,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1616765
+        },
+        {
+          "offset": 8348,
+          "kind": 20,
+          "symbol": "??0ColumnData@OwnerDraw@@QAE@AAU01@@Z",
+          "target": 6301088,
+          "addend": 0,
+          "resolved": 40560
+        },
+        {
+          "offset": 8383,
+          "kind": 20,
+          "symbol": "??1CellData@OwnerDraw@@QAE@XZ",
+          "target": 6296592,
+          "addend": 0,
+          "resolved": 36029
+        },
+        {
+          "offset": 8418,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1611205
+        },
+        {
+          "offset": 8459,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266684,
+          "addend": 0,
+          "resolved": 6266684
+        },
+        {
+          "offset": 8466,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266664,
+          "addend": 0,
+          "resolved": 6266664
+        },
+        {
+          "offset": 8479,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 8777,
+          "kind": 20,
+          "symbol": "?get@WideWstring@@QBEPAGXZ",
+          "target": 7799792,
+          "addend": 0,
+          "resolved": 1538835
+        },
+        {
+          "offset": 8784,
+          "kind": 20,
+          "symbol": "_wcscpy",
+          "target": 7878281,
+          "addend": 0,
+          "resolved": 1617317
+        },
+        {
+          "offset": 8794,
+          "kind": 20,
+          "symbol": "?get@WideWstring@@QBEPAGXZ",
+          "target": 7799792,
+          "addend": 0,
+          "resolved": 1538818
+        },
+        {
+          "offset": 8800,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1617169
+        },
+        {
+          "offset": 8962,
+          "kind": 20,
+          "symbol": "?clear@?$ArrayList@UCellData@OwnerDraw@@@@QAEXXZ",
+          "target": 6296720,
+          "addend": 0,
+          "resolved": 35578
+        },
+        {
+          "offset": 8971,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1610652
+        },
+        {
+          "offset": 9003,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1616081
+        },
+        {
+          "offset": 9030,
+          "kind": 20,
+          "symbol": "?shrinkVector@?$ArrayList@UColumnData@OwnerDraw@@@@AAEDXZ",
+          "target": 6300800,
+          "addend": 0,
+          "resolved": 39590
+        },
+        {
+          "offset": 9214,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 9234,
+          "kind": 20,
+          "symbol": "??0WideWstring@@QAE@XZ",
+          "target": 7797168,
+          "addend": 0,
+          "resolved": 1535754
+        },
+        {
+          "offset": 9246,
+          "kind": 20,
+          "symbol": "??0WideWstring@@QAE@XZ",
+          "target": 7797168,
+          "addend": 0,
+          "resolved": 1535742
+        },
+        {
+          "offset": 9371,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1610984
+        },
+        {
+          "offset": 9441,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1610182
+        },
+        {
+          "offset": 9513,
+          "kind": 20,
+          "symbol": "??0CellData@OwnerDraw@@QAE@ABU01@@Z",
+          "target": 6297472,
+          "addend": 0,
+          "resolved": 35779
+        },
+        {
+          "offset": 9544,
+          "kind": 20,
+          "symbol": "?shrinkVector@?$ArrayList@UCellData@OwnerDraw@@@@AAEDXZ",
+          "target": 6297680,
+          "addend": 0,
+          "resolved": 35956
+        },
+        {
+          "offset": 9585,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1535563
+        },
+        {
+          "offset": 9593,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1535555
+        },
+        {
+          "offset": 9613,
+          "kind": 20,
+          "symbol": "??0CellData@OwnerDraw@@QAE@ABU01@@Z",
+          "target": 6297472,
+          "addend": 0,
+          "resolved": 35679
+        },
+        {
+          "offset": 9629,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1535519
+        },
+        {
+          "offset": 9641,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1535507
+        },
+        {
+          "offset": 9679,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266736,
+          "addend": 0,
+          "resolved": 6266736
+        },
+        {
+          "offset": 9686,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6266700,
+          "addend": 0,
+          "resolved": 6266700
+        },
+        {
+          "offset": 9710,
+          "kind": 20,
+          "symbol": "?Char_To_Wide@@YIXPAGPBDH@Z",
+          "target": 7315648,
+          "addend": 0,
+          "resolved": 1053758
+        },
+        {
+          "offset": 9759,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 9817,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 9853,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1616116
+        },
+        {
+          "offset": 9868,
+          "kind": 20,
+          "symbol": "_wcsnicmp",
+          "target": 7958688,
+          "addend": 0,
+          "resolved": 1696640
+        },
+        {
+          "offset": 9887,
+          "kind": 20,
+          "symbol": "_wcsicmp",
+          "target": 7955224,
+          "addend": 0,
+          "resolved": 1693157
+        },
+        {
+          "offset": 9957,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 10051,
+          "kind": 20,
+          "symbol": "?Wide_To_Narrow@@YIPADPBG@Z",
+          "target": 7315744,
+          "addend": 0,
+          "resolved": 1053513
+        },
+        {
+          "offset": 10119,
+          "kind": 20,
+          "symbol": "?Wide_To_Narrow@@YIPADPBG@Z",
+          "target": 7315744,
+          "addend": 0,
+          "resolved": 1053445
+        },
+        {
+          "offset": 10187,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1615782
+        },
+        {
+          "offset": 10220,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1610135
+        },
+        {
+          "offset": 10279,
+          "kind": 20,
+          "symbol": "_wcscpy",
+          "target": 7878281,
+          "addend": 0,
+          "resolved": 1615822
+        },
+        {
+          "offset": 10296,
+          "kind": 20,
+          "symbol": "?Char_To_Wide@@YIXPAGPBDH@Z",
+          "target": 7315648,
+          "addend": 0,
+          "resolved": 1053172
+        },
+        {
+          "offset": 10326,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 10469,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1609886
+        },
+        {
+          "offset": 10532,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1609091
+        },
+        {
+          "offset": 10570,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@H@@AAEDXZ",
+          "target": 6300512,
+          "addend": 0,
+          "resolved": 37762
+        },
+        {
+          "offset": 10607,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1614477
+        },
+        {
+          "offset": 10719,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1609636
+        },
+        {
+          "offset": 10782,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1608841
+        },
+        {
+          "offset": 10820,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@H@@AAEDXZ",
+          "target": 6300512,
+          "addend": 0,
+          "resolved": 37512
+        },
+        {
+          "offset": 10857,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1614227
+        },
+        {
+          "offset": 10906,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 10939,
+          "kind": 20,
+          "symbol": "??0WideWstring@@QAE@XZ",
+          "target": 7797168,
+          "addend": 0,
+          "resolved": 1534049
+        },
+        {
+          "offset": 10951,
+          "kind": 20,
+          "symbol": "??0WideWstring@@QAE@XZ",
+          "target": 7797168,
+          "addend": 0,
+          "resolved": 1534037
+        },
+        {
+          "offset": 11049,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 11213,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1609142
+        },
+        {
+          "offset": 11283,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1608340
+        },
+        {
+          "offset": 11317,
+          "kind": 20,
+          "symbol": "?growVector@?$ArrayList@UCellData@OwnerDraw@@@@AAEDXZ",
+          "target": 6297536,
+          "addend": 0,
+          "resolved": 34039
+        },
+        {
+          "offset": 11358,
+          "kind": 20,
+          "symbol": "_memmove",
+          "target": 7877264,
+          "addend": 0,
+          "resolved": 1613726
+        },
+        {
+          "offset": 11387,
+          "kind": 20,
+          "symbol": "??0CellData@OwnerDraw@@QAE@ABU01@@Z",
+          "target": 6297472,
+          "addend": 0,
+          "resolved": 33905
+        },
+        {
+          "offset": 11432,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1533716
+        },
+        {
+          "offset": 11444,
+          "kind": 20,
+          "symbol": "??1WideWstring@@QAE@XZ",
+          "target": 7797328,
+          "addend": 0,
+          "resolved": 1533704
+        },
+        {
+          "offset": 11471,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1608152
+        },
+        {
+          "offset": 11494,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1608129
+        },
+        {
+          "offset": 11599,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 11654,
+          "kind": 20,
+          "symbol": "_wcslen",
+          "target": 7878149,
+          "addend": 0,
+          "resolved": 1614315
+        },
+        {
+          "offset": 11688,
+          "kind": 20,
+          "symbol": "_wcscpy",
+          "target": 7878281,
+          "addend": 0,
+          "resolved": 1614413
+        },
+        {
+          "offset": 11704,
+          "kind": 20,
+          "symbol": "?WideToCharString@OwnerDraw@@YIXPADPBGH@Z",
+          "target": 7315696,
+          "addend": 0,
+          "resolved": 1051812
+        },
+        {
+          "offset": 11797,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 11955,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 11969,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 11985,
+          "kind": 20,
+          "symbol": "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z",
+          "target": 7558800,
+          "addend": 0,
+          "resolved": 1294635
+        },
+        {
+          "offset": 12004,
+          "kind": 20,
+          "symbol": "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z",
+          "target": 7558800,
+          "addend": 0,
+          "resolved": 1294616
+        },
+        {
+          "offset": 12038,
+          "kind": 6,
+          "symbol": "?ProgramInstance@@3PAUHINSTANCE__@@A",
+          "target": 11690368,
+          "addend": 0,
+          "resolved": 11690368
+        },
+        {
+          "offset": 12101,
+          "kind": 6,
+          "symbol": "??_C@_09LALL@Scrollbar?$AA@",
+          "target": 8301832,
+          "addend": 0,
+          "resolved": 8301832
+        },
+        {
+          "offset": 12109,
+          "kind": 6,
+          "symbol": "__imp__CreateWindowExA@48",
+          "target": 7972040,
+          "addend": 0,
+          "resolved": 7972040
+        },
+        {
+          "offset": 12135,
+          "kind": 20,
+          "symbol": "?Subclass_Control@OwnerDraw@@YGHPAUHWND__@@J@Z",
+          "target": 6214016,
+          "addend": 0,
+          "resolved": 4294916997
+        },
+        {
+          "offset": 12140,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 12160,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 24,
+          "resolved": 10958424
+        },
+        {
+          "offset": 12166,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 12,
+          "resolved": 10958412
+        },
+        {
+          "offset": 12181,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 12323,
+          "kind": 6,
+          "symbol": "__imp__SendMessageA@16",
+          "target": 7972000,
+          "addend": 0,
+          "resolved": 7972000
+        },
+        {
+          "offset": 12388,
+          "kind": 6,
+          "symbol": "__imp__SetWindowPos@28",
+          "target": 7971792,
+          "addend": 0,
+          "resolved": 7971792
+        },
+        {
+          "offset": 12399,
+          "kind": 6,
+          "symbol": "__imp__ShowWindow@8",
+          "target": 7971992,
+          "addend": 0,
+          "resolved": 7971992
+        },
+        {
+          "offset": 12408,
+          "kind": 6,
+          "symbol": "__imp__BringWindowToTop@4",
+          "target": 7972028,
+          "addend": 0,
+          "resolved": 7972028
+        },
+        {
+          "offset": 12421,
+          "kind": 6,
+          "symbol": "__imp__InvalidateRect@12",
+          "target": 7971988,
+          "addend": 0,
+          "resolved": 7971988
+        },
+        {
+          "offset": 12430,
+          "kind": 6,
+          "symbol": "__imp__UpdateWindow@4",
+          "target": 7971948,
+          "addend": 0,
+          "resolved": 7971948
+        },
+        {
+          "offset": 12529,
+          "kind": 6,
+          "symbol": "__imp__DestroyWindow@4",
+          "target": 7971796,
+          "addend": 0,
+          "resolved": 7971796
+        },
+        {
+          "offset": 12534,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 12555,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 8,
+          "resolved": 10958480
+        },
+        {
+          "offset": 12596,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 24,
+          "resolved": 10958496
+        },
+        {
+          "offset": 12602,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 12,
+          "resolved": 10958484
+        },
+        {
+          "offset": 12617,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12651,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1606972
+        },
+        {
+          "offset": 12657,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12672,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 12678,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 32,
+          "resolved": 10958504
+        },
+        {
+          "offset": 12684,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 12700,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 8,
+          "resolved": 10958480
+        },
+        {
+          "offset": 12706,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 48,
+          "resolved": 10958520
+        },
+        {
+          "offset": 12720,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 20,
+          "resolved": 10958492
+        },
+        {
+          "offset": 12733,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 12,
+          "resolved": 10958484
+        },
+        {
+          "offset": 12739,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12749,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 8,
+          "resolved": 10958480
+        },
+        {
+          "offset": 12762,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 12,
+          "resolved": 10958484
+        },
+        {
+          "offset": 12768,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1607587
+        },
+        {
+          "offset": 12774,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 8,
+          "resolved": 10958480
+        },
+        {
+          "offset": 12787,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12809,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12814,
+          "kind": 20,
+          "symbol": "?keyHash@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEIABQAUHWND__@@@Z",
+          "target": 6298672,
+          "addend": 0,
+          "resolved": 33678
+        },
+        {
+          "offset": 12820,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12850,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1606773
+        },
+        {
+          "offset": 12890,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 12897,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 4,
+          "resolved": 10958476
+        },
+        {
+          "offset": 12902,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1606721
+        },
+        {
+          "offset": 12915,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 32,
+          "resolved": 10958504
+        },
+        {
+          "offset": 12927,
+          "kind": 6,
+          "symbol": "?Window_Proc_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10958472,
+          "addend": 0,
+          "resolved": 10958472
+        },
+        {
+          "offset": 12932,
+          "kind": 20,
+          "symbol": "?shrink@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEXXZ",
+          "target": 6301488,
+          "addend": 0,
+          "resolved": 36376
+        },
+        {
+          "offset": 12955,
+          "kind": 6,
+          "symbol": "?Instance@BitFont@@2PAV1@A",
+          "target": 8710632,
+          "addend": 0,
+          "resolved": 8710632
+        },
+        {
+          "offset": 12978,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1607377
+        },
+        {
+          "offset": 12994,
+          "kind": 20,
+          "symbol": "??0WideWstring@@QAE@XZ",
+          "target": 7797168,
+          "addend": 0,
+          "resolved": 1531994
+        },
+        {
+          "offset": 13010,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 13049,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 8,
+          "resolved": 10958408
+        },
+        {
+          "offset": 13088,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 24,
+          "resolved": 10958424
+        },
+        {
+          "offset": 13094,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 12,
+          "resolved": 10958412
+        },
+        {
+          "offset": 13105,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 13147,
+          "kind": 20,
+          "symbol": "??4WinData@OwnerDraw@@QAEAAU01@ABU01@@Z",
+          "target": 6292928,
+          "addend": 0,
+          "resolved": 27601
+        },
+        {
+          "offset": 13152,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 13173,
+          "kind": 20,
+          "symbol": "??1WinData@OwnerDraw@@QAE@XZ",
+          "target": 6292304,
+          "addend": 0,
+          "resolved": 26951
+        },
+        {
+          "offset": 13179,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1606444
+        },
+        {
+          "offset": 13188,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 13200,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 13206,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 32,
+          "resolved": 10958432
+        },
+        {
+          "offset": 13212,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 13265,
+          "kind": 20,
+          "symbol": "??4WinData@OwnerDraw@@QAEAAU01@ABU01@@Z",
+          "target": 6292928,
+          "addend": 0,
+          "resolved": 27483
+        },
+        {
+          "offset": 13283,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 13292,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 4,
+          "resolved": 10958404
+        },
+        {
+          "offset": 13303,
+          "kind": 20,
+          "symbol": "??_G?$DNode@IUWinData@OwnerDraw@@@@QAEPAXI@Z",
+          "target": 6300944,
+          "addend": 0,
+          "resolved": 35461
+        },
+        {
+          "offset": 13313,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 32,
+          "resolved": 10958432
+        },
+        {
+          "offset": 13325,
+          "kind": 6,
+          "symbol": "?Control_Table@@3V?$Dictionary@IUWinData@OwnerDraw@@@@A",
+          "target": 10958400,
+          "addend": 0,
+          "resolved": 10958400
+        },
+        {
+          "offset": 13330,
+          "kind": 20,
+          "symbol": "?shrink@?$Dictionary@IUWinData@OwnerDraw@@@@AAEXXZ",
+          "target": 6301664,
+          "addend": 0,
+          "resolved": 36154
+        },
+        {
+          "offset": 13343,
+          "kind": 20,
+          "symbol": "?Set_Wide_Text@WinData@OwnerDraw@@QAEXPBG@Z",
+          "target": 6292752,
+          "addend": 0,
+          "resolved": 27229
+        },
+        {
+          "offset": 13367,
+          "kind": 20,
+          "symbol": "?Remove_Node@NodeList@@QAEXPAUTextNode@@@Z",
+          "target": 6292496,
+          "addend": 0,
+          "resolved": 26949
+        },
+        {
+          "offset": 13396,
+          "kind": 20,
+          "symbol": "??_GWideWstring@@QAEPAXI@Z",
+          "target": 6296624,
+          "addend": 0,
+          "resolved": 31048
+        },
+        {
+          "offset": 13401,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 4,
+          "resolved": 10957828
+        },
+        {
+          "offset": 13415,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 8,
+          "resolved": 10957832
+        },
+        {
+          "offset": 13454,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 24,
+          "resolved": 10957848
+        },
+        {
+          "offset": 13460,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 12,
+          "resolved": 10957836
+        },
+        {
+          "offset": 13471,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 0,
+          "resolved": 10957824
+        },
+        {
+          "offset": 13510,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1606113
+        },
+        {
+          "offset": 13515,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 0,
+          "resolved": 10957824
+        },
+        {
+          "offset": 13530,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 4,
+          "resolved": 10957828
+        },
+        {
+          "offset": 13536,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 32,
+          "resolved": 10957856
+        },
+        {
+          "offset": 13542,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 4,
+          "resolved": 10957828
+        },
+        {
+          "offset": 13558,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 8,
+          "resolved": 10957832
+        },
+        {
+          "offset": 13564,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 48,
+          "resolved": 10957872
+        },
+        {
+          "offset": 13578,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 20,
+          "resolved": 10957844
+        },
+        {
+          "offset": 13591,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 12,
+          "resolved": 10957836
+        },
+        {
+          "offset": 13597,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 0,
+          "resolved": 10957824
+        },
+        {
+          "offset": 13611,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 8,
+          "resolved": 10957832
+        },
+        {
+          "offset": 13624,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 12,
+          "resolved": 10957836
+        },
+        {
+          "offset": 13630,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 1606725
+        },
+        {
+          "offset": 13636,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 8,
+          "resolved": 10957832
+        },
+        {
+          "offset": 13649,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 0,
+          "resolved": 10957824
+        },
+        {
+          "offset": 13673,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 24,
+          "resolved": 10957848
+        },
+        {
+          "offset": 13679,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 12,
+          "resolved": 10957836
+        },
+        {
+          "offset": 13694,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 0,
+          "resolved": 10957824
+        },
+        {
+          "offset": 13728,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605895
+        },
+        {
+          "offset": 13768,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 4,
+          "resolved": 10957828
+        },
+        {
+          "offset": 13775,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 4,
+          "resolved": 10957828
+        },
+        {
+          "offset": 13780,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605843
+        },
+        {
+          "offset": 13793,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 32,
+          "resolved": 10957856
+        },
+        {
+          "offset": 13805,
+          "kind": 6,
+          "symbol": "?Window_Table@@3V?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A",
+          "target": 10957824,
+          "addend": 0,
+          "resolved": 10957824
+        },
+        {
+          "offset": 13810,
+          "kind": 20,
+          "symbol": "?shrink@?$Dictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@AAEXXZ",
+          "target": 6301488,
+          "addend": 0,
+          "resolved": 35498
+        },
+        {
+          "offset": 13823,
+          "kind": 6,
+          "symbol": "__imp__GetWindowLongA@8",
+          "target": 7971980,
+          "addend": 0,
+          "resolved": 7971980
+        },
+        {
+          "offset": 13833,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605790
+        },
+        {
+          "offset": 13850,
+          "kind": 6,
+          "symbol": "__imp__SetWindowLongA@12",
+          "target": 7971976,
+          "addend": 0,
+          "resolved": 7971976
+        },
+        {
+          "offset": 13859,
+          "kind": 20,
+          "symbol": "?Remove_Audio_File_Window@@YIXPAUHWND__@@@Z",
+          "target": 5385088,
+          "addend": 0,
+          "resolved": 4294086345
+        },
+        {
+          "offset": 13883,
+          "kind": 6,
+          "symbol": "?Border_Width@@3HA",
+          "target": 10959144,
+          "addend": 0,
+          "resolved": 10959144
+        },
+        {
+          "offset": 13933,
+          "kind": 6,
+          "symbol": "__imp__SetWindowPos@28",
+          "target": 7971792,
+          "addend": 0,
+          "resolved": 7971792
+        },
+        {
+          "offset": 13947,
+          "kind": 6,
+          "symbol": "__imp__GetParent@4",
+          "target": 7972096,
+          "addend": 0,
+          "resolved": 7972096
+        },
+        {
+          "offset": 13963,
+          "kind": 20,
+          "symbol": "?Get_Display_Rect@@YIHPAUHWND__@@PAUtagRECT@@@Z",
+          "target": 7558800,
+          "addend": 0,
+          "resolved": 1292657
+        },
+        {
+          "offset": 14054,
+          "kind": 6,
+          "symbol": "__imp__ValidateRect@8",
+          "target": 7971832,
+          "addend": 0,
+          "resolved": 7971832
+        },
+        {
+          "offset": 14105,
+          "kind": 6,
+          "symbol": "__imp__CallWindowProcA@20",
+          "target": 7972032,
+          "addend": 0,
+          "resolved": 7972032
+        },
+        {
+          "offset": 14155,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605468
+        },
+        {
+          "offset": 14161,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605462
+        },
+        {
+          "offset": 14189,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605434
+        },
+        {
+          "offset": 14195,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1605428
+        },
+        {
+          "offset": 14220,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6252994,
+          "addend": 0,
+          "resolved": 6252994
+        },
+        {
+          "offset": 14224,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6253433,
+          "addend": 0,
+          "resolved": 6253433
+        },
+        {
+          "offset": 14228,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6253418,
+          "addend": 0,
+          "resolved": 6253418
+        },
+        {
+          "offset": 14232,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6252905,
+          "addend": 0,
+          "resolved": 6252905
+        },
+        {
+          "offset": 14236,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6253318,
+          "addend": 0,
+          "resolved": 6253318
+        },
+        {
+          "offset": 14240,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6264082,
+          "addend": 0,
+          "resolved": 6264082
+        },
+        {
+          "offset": 14288,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6255863,
+          "addend": 0,
+          "resolved": 6255863
+        },
+        {
+          "offset": 14292,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6257744,
+          "addend": 0,
+          "resolved": 6257744
+        },
+        {
+          "offset": 14296,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6255945,
+          "addend": 0,
+          "resolved": 6255945
+        },
+        {
+          "offset": 14300,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6256672,
+          "addend": 0,
+          "resolved": 6256672
+        },
+        {
+          "offset": 14304,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6264082,
+          "addend": 0,
+          "resolved": 6264082
+        },
+        {
+          "offset": 14420,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258304,
+          "addend": 0,
+          "resolved": 6258304
+        },
+        {
+          "offset": 14424,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258220,
+          "addend": 0,
+          "resolved": 6258220
+        },
+        {
+          "offset": 14428,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258500,
+          "addend": 0,
+          "resolved": 6258500
+        },
+        {
+          "offset": 14432,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6263690,
+          "addend": 0,
+          "resolved": 6263690
+        },
+        {
+          "offset": 14436,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258006,
+          "addend": 0,
+          "resolved": 6258006
+        },
+        {
+          "offset": 14440,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258029,
+          "addend": 0,
+          "resolved": 6258029
+        },
+        {
+          "offset": 14444,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258111,
+          "addend": 0,
+          "resolved": 6258111
+        },
+        {
+          "offset": 14448,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6257843,
+          "addend": 0,
+          "resolved": 6257843
+        },
+        {
+          "offset": 14452,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6258523,
+          "addend": 0,
+          "resolved": 6258523
+        },
+        {
+          "offset": 14456,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6257744,
+          "addend": 0,
+          "resolved": 6257744
+        },
+        {
+          "offset": 14460,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6264082,
+          "addend": 0,
+          "resolved": 6264082
+        },
+        {
+          "offset": 14488,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6261009,
+          "addend": 0,
+          "resolved": 6261009
+        },
+        {
+          "offset": 14492,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6261230,
+          "addend": 0,
+          "resolved": 6261230
+        },
+        {
+          "offset": 14496,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6260646,
+          "addend": 0,
+          "resolved": 6260646
+        },
+        {
+          "offset": 14500,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6263690,
+          "addend": 0,
+          "resolved": 6263690
+        },
+        {
+          "offset": 14504,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6264082,
+          "addend": 0,
+          "resolved": 6264082
+        },
+        {
+          "offset": 14524,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6263690,
+          "addend": 0,
+          "resolved": 6263690
+        },
+        {
+          "offset": 14528,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6263682,
+          "addend": 0,
+          "resolved": 6263682
+        },
+        {
+          "offset": 14532,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6261866,
+          "addend": 0,
+          "resolved": 6261866
+        },
+        {
+          "offset": 14536,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6262146,
+          "addend": 0,
+          "resolved": 6262146
+        },
+        {
+          "offset": 14540,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6261904,
+          "addend": 0,
+          "resolved": 6261904
+        },
+        {
+          "offset": 14544,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6262154,
+          "addend": 0,
+          "resolved": 6262154
+        },
+        {
+          "offset": 14548,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6263905,
+          "addend": 0,
+          "resolved": 6263905
+        },
+        {
+          "offset": 14552,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6264054,
+          "addend": 0,
+          "resolved": 6264054
+        },
+        {
+          "offset": 14556,
+          "kind": 6,
+          "symbol": "$local",
+          "target": 6264082,
+          "addend": 0,
+          "resolved": 6264082
+        }
+      ],
+      "source_sha256": "6c53e1193edbbb9bdaae28caab44c557342e55639e11cfbf4b9d34b0e3c2d6d2",
+      "source": "src/ownrdraw.cpp",
+      "population": "rebuild-ownrdraw",
+      "source_order": 6252176,
       "source_quality_family": "rebuild",
       "bound_population": "image-bounds"
     },
