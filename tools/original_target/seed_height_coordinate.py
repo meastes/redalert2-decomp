@@ -199,7 +199,7 @@ def native_binding(graph, callee):
 
 def accepted_height(repository, audit, inventory, callee):
     import catalog_io
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     rows = [row for row in catalog["regions"] if row["entry"] == callee]
     require(len(rows) == 1, "Height routine is not uniquely accepted")
     row = rows[0]

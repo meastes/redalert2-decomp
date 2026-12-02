@@ -54,7 +54,7 @@ def _environment(repository,inventory):
     from seed_fp_native import NativeProofs
     repository=Path(repository)
     audit=Audit(repository,'private/original-target-20261020/inputs/game.exe')
-    catalog=catalog_io.load(catalog_io.locate(repository),references=False)
+    catalog=catalog_io.load(catalog_io.locate_frozen(repository),references=False)
     return NativeProofs(repository,inventory,audit,catalog['regions'])
 
 

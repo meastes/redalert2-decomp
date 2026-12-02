@@ -132,7 +132,7 @@ def new_name(row, in_class_folder):
 def plan(catalog=None):
     """{'moves': {old: new}, 'kept': {path: reason}}."""
     import refile_unit
-    catalog = catalog or catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog or catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     by_source = collections.defaultdict(list)
     for row in catalog['regions']:
         if row.get('source') and row.get('symbol'):

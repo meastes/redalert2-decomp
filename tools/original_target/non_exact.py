@@ -419,7 +419,7 @@ def add_prelude(text, switches):
 
 def place(list_path, date):
     import catalog_io
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     accepted = {r['entry'] for r in catalog['regions']}
     manifest = load_manifest()
     rows = {int(r['entry'], 16): r for r in manifest['rows']}
@@ -542,7 +542,7 @@ def check(config_path, output, only=None, update=False):
     from verify_manifest import Audit
     from source_paths import source_path
     config = json.loads(Path(config_path).read_bytes())
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     manifest = load_manifest()
     accepted_symbols = {r['symbol'] for r in catalog['regions'] if r.get('symbol')}
     groups = groups_for(catalog, manifest, only)
@@ -673,7 +673,7 @@ def main():
     os.chdir(REPOSITORY)
     if args.command == 'audit':
         import catalog_io
-        catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+        catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
         problems = validate(REPOSITORY, catalog)
         print('\n'.join(problems) or 'non_exact: %d draft(s), %d bytes, mean score %.2f; no problems' % summary())
         sys.exit(1 if problems else 0)

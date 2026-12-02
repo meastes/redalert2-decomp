@@ -218,7 +218,7 @@ def accepted_member_view(repository, inventory, caller, callee, body, root_param
         if key not in _CONTEXTS:
             import catalog_io
             from verify_manifest import Audit
-            catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+            catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
             rows = defaultdict(list)
             for row in catalog.get('regions', []): rows[row['entry']].append(row)
             _CONTEXTS[key] = rows, Audit(repository, 'private/original-target-20261020/inputs/game.exe')

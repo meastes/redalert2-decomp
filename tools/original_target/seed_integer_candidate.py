@@ -76,7 +76,7 @@ def _environment(repository,inventory):
     config_path=Path(os.environ.get('RA2_CONFIG',str(repository/'private/original-target.local.json')))
     if not config_path.is_absolute():config_path=repository/config_path
     config=json.loads(config_path.read_text())
-    audit=Audit(repository,config['executable']);catalog=catalog_io.load(catalog_io.locate(repository),references=False)
+    audit=Audit(repository,config['executable']);catalog=catalog_io.load(catalog_io.locate_frozen(repository),references=False)
     proofs=NativeProofs(repository,inventory,audit,catalog['regions']);pins={row['path']:row['sha256'] for row in catalog['headers']}
     library=json.loads((repository/'manifests/original_target/library.json').read_text());archives={}
     expected={row['archive_sha256'] for row in library['regions'] if row.get('archive')=='LIBCMT.LIB' and row.get('archive_role')=='VC6 SP3'}

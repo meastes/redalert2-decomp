@@ -140,7 +140,7 @@ def optional_capture(body,params,entry,inventory,repository,seed):
     try:
         import catalog_io
         from verify_manifest import Audit
-        catalog=catalog_io.load(catalog_io.locate(repository),references=False)
+        catalog=catalog_io.load(catalog_io.locate_frozen(repository),references=False)
         audit=Audit(repository,'private/original-target-20261020/inputs/game.exe')
         proof=qualify_capture(repository,catalog,audit,inventory,entry,body,params,binding,seed)
         return rewrite_capture(body,binding,proof,seed)

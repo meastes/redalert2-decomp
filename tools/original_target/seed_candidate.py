@@ -1134,7 +1134,7 @@ def native_carrier_stores(body, params, entry, inventory):
     if key not in _CARRIER_ORIGINAL:
         from verify_manifest import Audit
         _CARRIER_ORIGINAL[key] = (Audit(REPOSITORY, 'private/original-target-20261020/inputs/game.exe'),
-                                  {r['entry'] for r in catalog_io.load(catalog_io.locate(REPOSITORY), references=False)['regions']})
+                                  {r['entry'] for r in catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)['regions']})
     audit, accepted = _CARRIER_ORIGINAL[key]
     try:
         facts = inspect_carrier_stores(audit, entry, inventory, groups, accepted)
@@ -3137,7 +3137,7 @@ def original_index_switch(entry, dispatch, table):
     if not _SWITCH_ORIGINAL:
         from verify_manifest import Audit
         audit = Audit(REPOSITORY, 'private/original-target-20261020/inputs/game.exe')
-        catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+        catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
         _SWITCH_ORIGINAL.append((audit, {row['entry'] for row in catalog['regions']}))
     audit, accepted = _SWITCH_ORIGINAL[0]
     return inspect_index_switch(audit, entry, dispatch, table, accepted)
@@ -3588,7 +3588,7 @@ def main():
     inventory = Inventory()
     from seed_fallback import frozen_inventory,has_fallback,choose_seed
     baseline=frozen_inventory();failed=False
-    accepted = accepted_sources(catalog_io.load(catalog_io.locate(REPOSITORY), references=False))
+    accepted = accepted_sources(catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False))
     for item in args.entries:
         entry = int(item, 16)
         if entry in accepted and not args.even_accepted:

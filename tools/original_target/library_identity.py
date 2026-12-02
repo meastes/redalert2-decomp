@@ -118,7 +118,7 @@ def accepted_regions():
     sys.path.insert(0, str(REPOSITORY / 'tools/original_target'))
     try:
         import catalog_io
-        cat = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+        cat = catalog_io.load(catalog_io.locate_tree(REPOSITORY), references=False)
         return sorted(((r['entry'], r['entry'] + r['body_bytes'], r.get('symbol') or '') for r in cat['regions']))
     except Exception as e:                        # the catalog is optional for identification
         print('catalog not read (%s): accepted overlaps not reported' % e, file=sys.stderr)

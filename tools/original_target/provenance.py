@@ -1,5 +1,7 @@
 """provenance.py UNIT [ENTRY=CLASS:FIRST:MINUTES:NOTE ...]: (re)write the unit's lines of
-manifests/provenance.csv from its last check. Every exact row is listed once.
+manifests/provenance.csv from its last check. Every exact row of a unit it runs on is listed once; rows landed
+without it have no line (806 of 18,018 accepted rows on 2026-12-02, lane O275; provenance_rollup.py counts them as
+"mixed"), so the file's row count is not the accepted count.
 
 CLASS  a  text adopted (TibSun archive / mischa85 / ra2-decomp), including compiler-emitted
           initializers and template copies of adopted headers
