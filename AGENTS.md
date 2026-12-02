@@ -80,6 +80,13 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
   (`??_R3`) is accepted as a recorded known difference, because VC6 SP3 fills it
   from uninitialised memory per compile; every other byte is still compared,
   nothing is credited for it, and STATUS counts the affected descriptors.
+- **Secondary goal: data as source** (user, 2026-12-02, in the owner session: "Let's make it a secondary goal so you
+  don't mistake it as not worth doing later due to being report only."). Reproducing the image's file-backed data
+  (strings, constant tables, vtables/RTTI, initialised globals) from real source in its owning unit, measured by
+  the STATUS line "Data reproduced from source, authored" (`tools/original_target/data_measure.py`), is a standing
+  secondary goal: it gets workers whenever the code tail leaves capacity, and is never dropped as "report only".
+  Acceptance, Reproduced .text and the exact-match completion criteria are unchanged (data earns no .text credit);
+  imports, resources and headers stay taken from the supplied executable (user, 2026-12-01). Real source only.
 - **Fidelity:** preserve widths, wrapping, signed division, FP stores, layouts and
   ordered reads/writes/calls. Type/ABI/class hypotheses stay explicit until evidenced.
 - **Private material:** executables, assets, compiler/media, extracted data,
