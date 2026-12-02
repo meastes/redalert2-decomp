@@ -308,7 +308,7 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
         # (lane R4).
         named = sorted((int(m['start'], 16), int(m['end'], 16)) for k, m in modules.items()
                        if not k.startswith('unk_') and k != unit)
-        claimed = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit]
+        claimed = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit and i.get('range')]
         inside = lambda a, spans: any(lo <= a < hi for lo, hi in spans)
         mine_src = lambda r: r['source'].rsplit('/', 1)[-1] == unit + '.cpp'
         walk = list(before)
@@ -329,7 +329,7 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
             while lo_i > 0 and mine(table[lo_i - 1]): lo_i -= 1
             while hi_i + 1 < len(table) and mine(table[hi_i + 1]): hi_i += 1
             group = [a for a in table[lo_i:hi_i + 1] if mine(a)]
-            others = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit]
+            others = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit and i.get('range')]
             first = min(group + [start])
             if first < start and not any(s < start and e > first for s, e in others):
                 start = first
@@ -475,8 +475,9 @@ def resolver(unit, info):
     extra = extra_symbols()
     mischa = mischa_names()
     # The unit's own main populations bind per-unit names (string literals, _$E, statics) first.
+    # A data-only unit (kind "data", lane O281) has no code range and no main population.
     pops = {r['population'] for r in catalog['regions']
-            if int(info['range'][0], 16) <= r['entry'] < int(info['range'][1], 16)}
+            if info.get('range') and int(info['range'][0], 16) <= r['entry'] < int(info['range'][1], 16)}
     own = {}
     for p in sorted(pops):
         for name, address in catalog['population_references'].get(p, {}).items():
@@ -631,6 +632,10 @@ def last_check(unit, info):
         return None
     if [(r['entry'], r['symbol']) for r in last['results']] != [(r['entry'], r['symbol']) for r in info['rows']]:
         return None
+    # A check made under another option set (a unit taking /Z7, lane O281) is stale too; checks written before
+    # the options were recorded in them carry none.
+    if last.get('options', info['options']) != info['options']:
+        return None
     return last
 
 
@@ -723,6 +728,7 @@ def check(unit, asm=(), learn=False):
         address, label = resolve(n)
         print('    other: %s -> %s (%s)' % (n[:110], '%08x' % address if address is not None else '-', label))
     write_json(WORK / 'last' / (unit + '.json'), dict(unit=unit, object=str(obj), results=results, others=others,
+                                                       options=info['options'],
                                                        source_sha256=__import__('hashlib').sha256(
                                                            (ROOT / info['source']).read_bytes()).hexdigest(),
                                                        time=time.time()))

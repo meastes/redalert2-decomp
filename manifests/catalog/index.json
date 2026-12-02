@@ -8,7 +8,8 @@
     "population_references",
     "regions",
     "headers",
-    "source_quality_checkpoint"
+    "source_quality_checkpoint",
+    "data_units"
   ],
   "catalog": {
     "schema": "ra2-canonical-source-v1",
@@ -2746,7 +2747,100 @@
       "bounded_catchup": "823 existing regions named/navigable;789 multiline sources use four bounded storage views. Zero new recovery/body credit; full counts unchanged.",
       "connected_storage": "17 new copy methods share 16/24-byte layouts; seven initializer/copy pairs share both dispatch tables and one class declaration; concrete game identities and tails0c/10/14 remain uncertain.",
       "connected_message": "Actual base/node constructors, admission/focus and accepted gadget operations share observed layouts and original base-call/table connections. Node30 is UTF16 pointer, correcting native slot vocabulary; larger drawing caller and HSV remain unrecovered."
-    }
+    },
+    "data_units": [
+      {
+        "unit": "_source",
+        "source": "src/_source.cpp",
+        "source_sha256": "090a2469ab4db3ac57607627d2ee6d9835ab788d22bf2abb08397cafa3e9000a",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_source.cpp (SourceName); its own object: link order puts its .rdata between _script's (0x79AB00) and _vanim's (0x79ACA0), not conquer's (codex2 data3 _source packet, lane O280)",
+        "references": {
+          "??_C@_03ML@Air?$AA@": 8183780,
+          "??_C@_04KLFL@East?$AA@": 8183800,
+          "??_C@_04PMIE@West?$AA@": 8183784,
+          "??_C@_05EIBM@North?$AA@": 8183808,
+          "??_C@_05NFLC@South?$AA@": 8183792,
+          "?SourceName@@3QBQBDB": 7973712
+        }
+      },
+      {
+        "unit": "_surface",
+        "source": "src/_surface.cpp",
+        "source_sha256": "ab7c7cf68764943e003b586ba416de29225f91147e41e75ea832e480927ee4d8",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_surface.cpp (HicolorFlag; codex2 data3 _surface packet)",
+        "references": {
+          "?HicolorFlag@@3_NA": 8183816
+        }
+      },
+      {
+        "unit": "_theater",
+        "source": "src/_theater.cpp",
+        "source_sha256": "574f4ff9cf4e879a80f03ccd14c519551c3f054921f7c0043096411f47c24c4a",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_theater.cpp (Theaters, RA2's three records from the codex1 data3 conquer packet); its own object: link order puts it after _source's .rdata, before _vanim's (lane O280)",
+        "references": {
+          "?Theaters@@3QBUTheaterDataType@@B": 7973736
+        }
+      },
+      {
+        "unit": "_zbuffer",
+        "source": "src/_zbuffer.cpp",
+        "source_sha256": "3813716c3b3ad815b126523177dd1b34e582cabddb10c9cd6ca999809172c7ca",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_zbuffer.cpp:16 (ZGradients; codex2 data3 _zbuffer packet)",
+        "references": {
+          "?ZGradients@@3PAUZGradStruct@@A": 8184168
+        }
+      },
+      {
+        "unit": "vqalib_vertag",
+        "source": "src/vqalib_vertag.cpp",
+        "source_sha256": "1ab1d0b9c7f02e902278e3cede63a7a54ead500d37e33e1514307873c394992c",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/vqalib/vertag.cpp:55-56 (VerTag, ReqTag; archive vqalib/task.cpp:1614-1615 keeps their symbols; codex2 data3 vqalib_vertag packet)",
+        "references": {
+          "?ReqTag@@3PADA": 8394096,
+          "?VerTag@@3PADA": 8394020
+        }
+      }
+    ]
   },
   "populations": [
     "rebuild-audattr",
@@ -5113,7 +5207,7 @@
     "rebuild-aitrig": "b17468d4a1b58ce3a04a3cb8e67c6d53a710e930580336be99a4a0014aa82b8f",
     "rebuild-alphalighting": "7646f549ef04e524e984ebcf2a6c5b280d5d68f6fc40c883bbec0a14dc3b64ab",
     "rebuild-alphashp": "51fcc475ef004b55f0151e0239897a9ae3884c94184fb3e65e3ba84a03eb5722",
-    "rebuild-anim": "7ce297dc1d8e877c82f699e2d7439ff1637dcad764c0abce84c0a8b6b10cfe35",
+    "rebuild-anim": "431497d38df423751edb34f15af446f5728d0742bba579695b8509122d242f6c",
     "rebuild-animfile": "6d30a5acd8eb60474fc39fff955af92b42573240cf8b99569fbac4e7311736a6",
     "rebuild-animtype": "7b875cbd382eeedd14bf750eb33971eb205d4e09740abbc497b4a8fae6a1b6fe",
     "rebuild-app": "ce6ddd112f500974a547bcd45efae47f585952a6fe7886afde73f92e2fb6ff61",
@@ -5157,7 +5251,7 @@
     "rebuild-buffer": "4470ce6d49d225b2db7f22d40d27963c5a1d726c11ce46df737a4b5e598e18c6",
     "rebuild-building": "be509cfcf726501f021960594068e7e0770bb3365e23c56e0fa79dc026ab1778",
     "rebuild-builtype": "4716117b9137b499a767d7b7cacaea6a00b48d0f7df07a4d7892418729f76068",
-    "rebuild-bullet": "71d3a583621c8786c94a9cc0455287bf2d5df00df8b116a60aba77d357f9663b",
+    "rebuild-bullet": "1543365b0a9cc2e2c90ad2692c6d238520877ccfa0f4ecb0d6e84c23f1ad471f",
     "rebuild-bullettype": "6c972588de36c9eab78ff7ce5609a2a5ce87b5776ef71c38a9b46fc4a312b03b",
     "rebuild-campaign": "f3a1d0a3a0cb00f3c93359627cdf4e45a89bd225ec40cecb9b3d2e2b1a6b00e6",
     "rebuild-campscor": "647dcb7b14bbf2fb0447a36eb47455c2fe3ce1bd99079a47a09658ba9611c737",
@@ -5208,7 +5302,7 @@
     "rebuild-drive": "32c38d214034641faa7ce3faf463d2523f65e0912f861ca5c7f28c34ae7c7d43",
     "rebuild-drop": "4ea58b120a736ef1919c8998ced72e80e436d97b9835656d8606e30678788fa6",
     "rebuild-droppod": "e04c0d17ac2897ad4a369a8e9f841925faca57ac0b70bfb8e225ca2e95deb380",
-    "rebuild-dropship": "950470c2234f4994a7c59064692ce9e9af4d34a10c8904cfffdb5a3ebb16a78a",
+    "rebuild-dropship": "3cb1430731db3acab39b94d1ab1b21e5e250af4e735855e5befdb4b90425b897",
     "rebuild-drv-dsnd": "73b6ae3a694adf0e79d6686a097459c08ce5595da0b08acc69abde8bd0b59ced",
     "rebuild-dsurface": "97662ca4c6cd49ae21febcb53b41b2d3b47298e9038130db3478ea936fbf6ed4",
     "rebuild-ebolt": "6dcb9fd521bd3119fba72242982d06e5bd92a158631acd40e17110684b078296",
@@ -5433,7 +5527,7 @@
     "rebuild-swizzle": "f9a7276f75999a5e947019e4200ea0657f1d6484afcfd9618949443e36a1e1ae",
     "rebuild-tab": "fbdb48f8c2b563b8a12d0fdb55dd6a222696865edd06820b96bb35f7b71c5dbe",
     "rebuild-tactical": "50397c84cdd19c18643dfca5370701043e4e76eaaaa75cbbbb91abab59e4d82c",
-    "rebuild-taction": "8f112e67fe033eabbd161f4691549486469eaf39bb73f63b5caa85661fbb1a9c",
+    "rebuild-taction": "d07b57dcf141b34fe5aa66821126b34929cb8d149db40bb0801e3c692187926a",
     "rebuild-tag": "b49b2ffc3acf2c7f6db447a9a25154566beffdfdcd4afc709724614e7721bdca",
     "rebuild-tagtype": "edc3bf766cb0718e1a0f0f260044631c5cbb33dd50aa7b3e7c4121c392d32789",
     "rebuild-target": "261262c3854fd1303c5807d2bc2d20eec4c8e97a625a2f8820f8828b495c7103",
@@ -5444,7 +5538,7 @@
     "rebuild-techtype": "07617f7131e58f92ada82c67f99e6fc73e08b3b7d4ef84894661ea3f122f6d35",
     "rebuild-teleport": "75aaa1322ae46a07500a39d19d79892bf3fd0f85d9fd3e9b8736694ef8c36982",
     "rebuild-temporal": "0e226e38bce75a99cdab6aeeb23ae892a5f52d7881ce35a9220dcdc1dede741c",
-    "rebuild-terrain": "d49b5563b12bfba23212e42ba2f3d05173848606590cabd65e91dfd603d83a8c",
+    "rebuild-terrain": "9619a81ca0f722c9722f9b5756e522c95ae0296251ab4ad6c39485aee9c91a31",
     "rebuild-terrtype": "2ef989c78d53af8c282821afa922294b3eaf181ee1f51489a46383b885dce609",
     "rebuild-tevent": "cda32d37a306b15cb82c26ba3f5ad9a4c7bdea9cae43a27503a90030e5e88ca3",
     "rebuild-textbtn": "2259ae252ec203afb413893c9f21cab484ea2eb805251e57d3e2693716a198b9",
@@ -5469,7 +5563,7 @@
     "rebuild-vanim": "2df219ac8dac66f2c94d5c87ba641484091bd802042641700b335bb076c396bc",
     "rebuild-vanimtype": "c6d99dbf7d8dcf91f80403333d5590c4ef061429b7a14a7e832fd1106618c15e",
     "rebuild-vector": "050c889f2d5ffe68984ffdedb47cde3597b90f7723ac067b7704c02a53752e86",
-    "rebuild-vein": "1eeef839e9733108d8b8dd7bd6f6462d44c85dcabe32dd4a7588b83f3cbae0e7",
+    "rebuild-vein": "429516de60222ae7804c79cda42063ac4c97aebc22206828b9ca7f222f384ec2",
     "rebuild-version": "c9153492c8ca68458604eed7bc336f7f54abca86b76623d635636e3c37e27a2e",
     "rebuild-veteran": "bc855731831ec45ef15e55e4ec350fae3167a115e16da7e612b96cdfb53840e5",
     "rebuild-voc": "9daf3605a6367686c832eb85f271f7a693dd5dd85bea7d1c17415da603f6309b",

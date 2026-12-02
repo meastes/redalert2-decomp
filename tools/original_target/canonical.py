@@ -26,6 +26,25 @@ RECORDED_OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy']
                     ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR'],
                     # Rebuild tree (lane R): __fastcall default with RTTI, mischa85's measured flag set
                     ['/O2', '/Ob2', '/G5', '/Gy', '/Gr', '/GR']]
+# /Z7 (debug information in the object; owner ruling with the review session, lane O281, 2026-12-02) may follow
+# any recorded set, recorded per unit as /GR is. Evidence: the image's debug directory (one entry, type 4
+# IMAGE_DEBUG_TYPE_MISC, DataType 1 EXENAME, 0x110 bytes, time 0x3B1EBBED, data "tsun.dbg" then "SUN.exe": the
+# image was linked with debug information that was split out to tsun.dbg). Under /Z7 VC6 keeps the storage of a
+# function's `static const` locals it otherwise folds away (anim, bullet, dropship, taction, terrain, vein place
+# those constants at their original addresses); every code row of a unit carrying it stays exact. Thirteen units
+# lose rows under it and do not carry it (manifests/units.json z7_refused, docs/DECISIONS.md "/Z7 per unit").
+DEBUG_OPTION = '/Z7'
+
+
+def recorded_options(options):
+    """Whether an option set is one a canonical region may be accepted under: a recorded set, optionally
+    followed by /Z7."""
+    options = list(options)
+    if options and options[-1] == DEBUG_OPTION:
+        options = options[:-1]
+    return options in RECORDED_OPTIONS
+
+
 BASE_COMPILER_ARGUMENTS = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3']
 
 
@@ -1257,7 +1276,7 @@ def validate_catalog(repository, catalog, modules=True):
                     'Joined row without its own frozen population: %08x' % va)
             require(row['population'] not in policies and row['bound_population'] not in policies,
                     'Joined row in a closed compiler-output population: %08x' % va)
-        require(row['options'] in RECORDED_OPTIONS, 'Unsupported accepted options')
+        require(recorded_options(row['options']), 'Unsupported accepted options')
         # A module source backs several rows: read, hash and scan its includes once (same bytes,
         # same result); each row's own hash is still compared.
         if row['source'] not in sources:
@@ -1289,6 +1308,7 @@ def validate_catalog(repository, catalog, modules=True):
         entries.add(va); orders.add(row['source_order'])
         cursor = va + row['full_extent_bytes']
     require(bool(entries), 'Empty canonical source catalog')
+    validate_data_units(repository, catalog, headers, paths, read)
     validate_assembly_ledger(repository)
     # Draft-only files (non_exact.json: a non-exact draft of a unit without a module, guarded by
     # RA2_NON_MATCHING) are the only uncatalogued sources; the exact build never compiles them.
@@ -1300,6 +1320,31 @@ def validate_catalog(repository, catalog, modules=True):
     require(set(paths) | pending == actual, 'Uncatalogued/missing rebuild sources')
     validate_provenance(repository)
     return read
+
+
+DATA_UNIT_FIELDS = {'unit', 'source', 'source_sha256', 'options', 'evidence', 'references'}
+
+
+def validate_data_units(repository, catalog, headers, paths, read):
+    """Data-only units (lane O281, owner ruling with the review session): an original translation unit that
+    defines data and no code (TibSun's _source.cpp, _theater.cpp, ...). It has no rows; the catalog lists it under
+    `data_units` with its source, options, the evidence that it is a separate object (its TibSun file, or link
+    order) and the reference table its data binds through. The build compiles it and requires every data section
+    to equal the original at its bound address (CanonicalAudit.verify_data_units); it earns no .text credit."""
+    names = set()
+    for unit in catalog.get('data_units', []):
+        require(set(unit) == DATA_UNIT_FIELDS, 'Data-only unit fields')
+        require(unit['unit'] not in names and unit['source'] not in paths, 'Data-only unit listed twice or with rows')
+        names.add(unit['unit'])
+        require(recorded_options(unit['options']), 'Unsupported data-only unit options')
+        require(isinstance(unit['evidence'], str) and unit['evidence'], 'Data-only unit without evidence')
+        require(all(isinstance(v, int) for v in unit['references'].values()), 'Data-only unit reference not an address')
+        resolved = source_path(repository, unit['source'])
+        data = read[resolved] = resolved.read_bytes()
+        require(sha(data) == unit['source_sha256'], 'Source hash drift')
+        validate_includes(data, headers)
+        require(not inline_asm_blocks(data.decode(errors='replace')), 'Inline assembly (__asm) in a data-only unit')
+        paths[unit['source']] = 'data-only'
 
 
 def rebuild_pending_sources(repository):
@@ -1403,6 +1448,34 @@ class CanonicalAudit(Audit):
         return classify(self, coff, reference, list(candidates.values()), case['options'], compiler,
                         population['inventory_sha256'], population['gaps_sha256'],
                         dependency_headers(self, list(candidates.values())), (inventory, gaps))
+
+    def verify_data_units(self, compiled):
+        """Each data-only unit's object (validate_data_units): no code, and every allocatable data section an
+        exact original duplicate at its bound address, by the rules a code unit's data sections meet. Returns
+        one receipt per unit; its candidates (the unit's reference table) stay for the data measure."""
+        expected = [u['unit'] for u in self.catalog.get('data_units', [])]
+        require([u['unit'] for u, _ in compiled] == expected, 'Fresh data-only units differ from the catalog')
+        self.data_unit_candidates, receipts = {}, []
+        for unit, object_path in compiled:
+            data = Path(object_path).read_bytes()
+            coff = Coff(data)
+            candidates = {'data-only:' + unit['unit']: dict(references=unit['references'], population='data-' + unit['unit'],
+                                                             source=unit['source'], entry=0)}
+            self.data_unit_candidates['data-' + unit['unit']] = candidates
+            require(not coff._functions, 'Data-only unit emits functions: %s' % unit['unit'])
+            proven = 0
+            for index, section in enumerate(coff.sections, 1):
+                if not section['size'] or section['name'] in ('.drectve', '.debug$F', '.debug$S', '.debug$T'):
+                    continue
+                require(not section['flags'] & 0x20 and section['flags'] & 0xc0,
+                        'Data-only unit emits code or unclassified section %s: %s' % (section['name'], unit['unit']))
+                require(self.original_duplicate(coff, index, section, candidates),
+                        'Unsupported data section %s #%d in data-only unit %s' % (section['name'], index, unit['unit']))
+                proven += 1
+            require(proven, 'Data-only unit emits no data: %s' % unit['unit'])
+            receipts.append(dict(unit=unit['unit'], source=unit['source'], object=str(object_path),
+                                 object_sha256=sha(data), data_sections=proven))
+        return receipts
 
     def verify_fresh(self, destination, compiled_groups, complete=True, jobs=None):
         # Full-file equality can hide omitted source behind original scaffold.

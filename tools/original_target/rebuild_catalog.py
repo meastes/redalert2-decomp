@@ -22,6 +22,44 @@ KEEP = ('entry', 'method', 'body_bytes', 'body_sha256', 'padding_bytes', 'full_e
         'bound')
 
 
+def data_only_units(units, refused):
+    """Catalog entries of the data-only units (kind "data" in units.json; canonical.validate_data_units): each needs
+    a check of its current text whose object emits no function and every data symbol of which binds (its
+    reference table is every name the object defines or uses that resolves), and the unit's structure budget."""
+    from coff import Coff
+    import rebuild_census
+    out = []
+    for unit, info in sorted(units.items()):
+        if info.get('kind') != 'data':
+            continue
+        source = R.ROOT / info['source']
+        last = R.last_check(unit, info)
+        if last is None:
+            refused.append('%s: no check of the current text (data-only unit)' % unit); continue
+        coff = Coff(Path(last['object']).read_bytes())
+        if coff._functions or any(s['flags'] & 0x20 and s['size'] for s in coff.sections):
+            refused.append('%s: a data-only unit emits code' % unit); continue
+        resolve = R.resolver(unit, info)
+        table, loose = {}, []
+        for symbol in coff.symbols.values():
+            name = symbol['name']
+            if name.startswith(('.', '$L', '$SG')) or symbol['storage'] not in (2, 3):
+                continue
+            address, _ = resolve(name)
+            if address is not None:
+                table[name] = address
+            elif symbol['section'] > 0:
+                loose.append(name)
+        if loose:
+            refused.append('%s: data with no binding: %s' % (unit, ' '.join(loose)[:100])); continue
+        faults = rebuild_census.unit_faults(unit, source.read_text(errors='replace'))
+        if faults:
+            refused.append('%s: structure: %s' % (unit, '; '.join(faults))); continue
+        out.append(dict(unit=unit, source=info['source'], source_sha256=last['source_sha256'], options=info['options'],
+                        evidence=info['evidence'], references=dict(sorted(table.items()))))
+    return out
+
+
 def external_omitted(coff, exact_names, resolve):
     """No-duplicates COMDATs (external functions under /Gy) the object emits that are not exact rows
     but bind to an image address: the audit would omit them as copies kept elsewhere, which the review
@@ -246,7 +284,9 @@ def write():
                                                               gaps=IMAGE_BOUNDS_DIR + '/unassigned-executable.jsonl')
     regions, pops, tables, needed, refused = [], [], {}, set(), []
     omitted_total = [0]
-    for unit, info in sorted(units.items(), key=lambda kv: kv[1]['range'][0]):
+    for unit, info in sorted(units.items(), key=lambda kv: kv[1]['range'][0] if kv[1].get('range') else ''):
+        if info.get('kind') == 'data':
+            continue                # data-only units: data_units() below
         last = R.load_json(R.WORK / 'last' / (unit + '.json'), None)
         source = R.ROOT / info['source']
         if last is None or last['source_sha256'] != sha(source.read_bytes()):
@@ -423,21 +463,23 @@ def write():
                for p in sorted((R.ROOT / 'include').rglob('*')) if p.is_file()]
     for region in regions:
         region['references'] = tables[region['population']]
+    data_units = data_only_units(units, refused)
     out = dict(schema=catalog['schema'], target=catalog['target'],
                baseline_manifest_sha256=catalog['baseline_manifest_sha256'],
                populations=pops, population_references={}, regions=sorted(regions, key=lambda r: r['entry']),
-               headers=headers, source_quality_checkpoint=catalog.get('source_quality_checkpoint'))
+               headers=headers, source_quality_checkpoint=catalog.get('source_quality_checkpoint'),
+               **({'data_units': data_units} if data_units else {}))
     import catalog_io
     target = R.MANIFEST / 'catalog'
     catalog_io.dump(out, target)
     # Units with no catalogued row stay pending (canonical.rebuild_pending_sources).
-    catalogued = {r['source'] for r in regions}
+    catalogued = {r['source'] for r in regions} | {u['source'] for u in data_units}
     for unit, info in units.items():
         info['status'] = 'catalogued' if info['source'] in catalogued else 'pending'
     R.write_json(R.UNITS, units)
     R.write_json(R.WORK / 'rebuild-config.json', config)
-    print('catalog: %d units, %d rows, %d body bytes; %d populations (%d bound-only); external functions omitted %d' % (
-        len(catalogued), len(regions), sum(r['body_bytes'] for r in regions), len(pops),
-        len(pops) - len(catalogued), omitted_total[0]))
+    print('catalog: %d units (%d data-only), %d rows, %d body bytes; %d populations (%d bound-only); external functions omitted %d' % (
+        len(catalogued), len(data_units), len(regions), sum(r['body_bytes'] for r in regions), len(pops),
+        len(pops) - len(catalogued) + len(data_units), omitted_total[0]))
     for line in refused:
         print('  left out: ' + line)

@@ -64,7 +64,9 @@ for row in cat['regions']:
         workers[0] += 1; workers[1] += row['full_extent_bytes']; continue      # reported apart
     cls = prov.get('%08x' % row['entry'], 'a')
     split[cls][0] += 1; split[cls][1] += row['full_extent_bytes']
-units = len({r['source'] for r in cat['regions']})
+# Data-only units (lane O281) count as units from their first row (series break marked below); data_units apart.
+data_units = len(cat.get('data_units', []))
+units = len({r['source'] for r in cat['regions']}) + data_units
 now = datetime.datetime.now(datetime.timezone.utc)
 total_b = sum(v[1] for v in split.values())    # this lane's rows; worker rows are in workers_*
 all_b = total_b + workers[1]                   # every catalogued row (as functions_exact counts them)
@@ -98,7 +100,7 @@ line = dict(time_utc=now.strftime('%Y-%m-%dT%H:%MZ'), units=units, functions_exa
 import rebuild_census
 m = rebuild_census.main(quiet=True)
 units_info = R.load_json(R.UNITS, {})
-landed = {r['source'] for r in cat['regions']}
+landed = {r['source'] for r in cat['regions']} | {u['source'] for u in cat.get('data_units', [])}
 import cleanup_census as C
 ext_landed = sum(len(C.extern_names(C.code_only((R.ROOT / i['source']).read_text(errors='replace'))))
                  for i in units_info.values() if i['source'] in landed)
@@ -265,6 +267,14 @@ if line.get('data_measured_bytes') != '' and not any(r.get('data_measured_bytes'
             100.0 * int(line['data_reproduced_bytes']) / old,
             '' if line['data_with_generated_bytes'] == '' else '%.3f%%' % (
                 100.0 * int(line['data_with_generated_bytes']) / old)))) if n)
+# Lane O281 (2026-12-02, owner ruling with the review session): data-only units (TibSun's _source.cpp, _theater.cpp
+# and the like: data, no code) are catalogued units; `units` counts them from here, data_units on its own. Marked once.
+line['data_units'] = data_units
+if data_units and not any(r.get('data_units') not in (None, '', '0') for r in rows):
+    line['note'] = '; '.join(n for n in (line['note'], (
+        'series break: units counts the data-only units too (lane O281: %d code units + %d data-only units, new '
+        'column data_units); rows before this count code units only; no other column moves' % (
+            units - data_units, data_units))) if n)
 rows.append({k: str(v) for k, v in line.items()})
 with open(path, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(line), restval=''); w.writeheader(); w.writerows(rows)

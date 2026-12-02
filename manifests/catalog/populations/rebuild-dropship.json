@@ -144,6 +144,51 @@
     "??_C@_1BE@KFNG@?$AAA?$AAr?$AAm?$AAo?$AAr?$AA?3?$AA?5?$AA?$CF?$AAs?$AA?$AA@": 8217092,
     "??_C@_05DKMC@Green?$AA@": 8217084,
     "??_C@_03GOGG@Red?$AA@": 8217080,
+    "_?_offset@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB": 7998216,
+    "_?_height@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB": 7998212,
+    "_?_width@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB": 7998208,
+    "_?_ypos@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB": 7998204,
+    "_?_xpos@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB": 7998200,
+    "_?_height@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4HB": 7998196,
+    "_?_width@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBlitter@@@Z@4HB": 7998192,
+    "_?_pilot_delay@?1??Dropship_Screen@@YIXXZ@4HB": 7997992,
+    "_?_pilot_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997988,
+    "_?_pilot_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997984,
+    "_?_pilot_rate@?1??Dropship_Screen@@YIXXZ@4HB": 7997976,
+    "_?_button_width@?1??Dropship_Screen@@YIXXZ@4HB": 7997972,
+    "_?_click_delay@?1??Dropship_Screen@@YIXXZ@4HB": 7997968,
+    "_?_money_rate@?1??Dropship_Screen@@YIXXZ@4HB": 7997964,
+    "_?_money_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997960,
+    "_?_money_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997956,
+    "_?_dissolve_rate@?1??Dropship_Screen@@YIXXZ@4HB": 7997952,
+    "_?_dissolve_scale@?1??Dropship_Screen@@YIXXZ@4HB": 7997948,
+    "_?_loadout_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997944,
+    "_?_loadout_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997940,
+    "_?_loadout_rate@?1??Dropship_Screen@@YIXXZ@4HB": 7997936,
+    "_?_fade_scale@?1??Dropship_Screen@@YIXXZ@4HB": 7997932,
+    "_?_fade_low@?1??Dropship_Screen@@YIXXZ@4HB": 7997928,
+    "_?_fade_rate@?1??Dropship_Screen@@YIXXZ@4HB": 7997924,
+    "_?_light_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997920,
+    "_?_light_rate@?1??Dropship_Screen@@YIXXZ@4HB": 7997916,
+    "_?_minimum_cost@?1??Dropship_Screen@@YIXXZ@4HB": 7997912,
+    "_?_slot_height@?1??Dropship_Screen@@YIXXZ@4HB": 7997908,
+    "_?_slot_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997904,
+    "_?_slot_gap_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997900,
+    "_?_slot_width@?1??Dropship_Screen@@YIXXZ@4HB": 7997896,
+    "_?_slot_index@?1??Dropship_Screen@@YIXXZ@4HB": 7997892,
+    "_?_down_index@?1??Dropship_Screen@@YIXXZ@4HB": 7997888,
+    "_?_up_index@?1??Dropship_Screen@@YIXXZ@4HB": 7997884,
+    "_?_down_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997880,
+    "_?_down_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997876,
+    "_?_up_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997872,
+    "_?_up_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997868,
+    "_?_cameo_gap_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997864,
+    "_?_cameo_gap_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997860,
+    "_?_cameo_height@?1??Dropship_Screen@@YIXXZ@4HB": 7997856,
+    "_?_cameo_width@?1??Dropship_Screen@@YIXXZ@4HB": 7997852,
+    "_?_cameo_y@?1??Dropship_Screen@@YIXXZ@4HB": 7997848,
+    "_?_cameo_x@?1??Dropship_Screen@@YIXXZ@4HB": 7997844,
+    "_?_cameo_count@?1??Dropship_Screen@@YIXXZ@4HB": 7997840,
     "??_C@_0M@BGLH@DGREEN4?4SHP?$AA@": 8216588,
     "??_C@_0M@HGEN@DGREEN3?4SHP?$AA@": 8216600,
     "??_C@_0M@NGGI@DGREEN2?4SHP?$AA@": 8216612,
@@ -217,6 +262,8 @@
     "?Is_Available@CCFileClass@@UAE_NH@Z": 4624800,
     "??_GCCFileClass@@UAEPAXI@Z": 4200864,
     "??_R0?AVCCFileClass@@@8": 8177840,
+    "??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890832,
+    "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890912,
     "??_G?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z": 4890992,
     "??_G?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z": 4891072,
     "?Error@RawFileClass@@UAEXHHPBD@Z": 6523696,
@@ -238,10 +285,8 @@
     "??_R0?AVFileClass@@@8": 8177872,
     "??_R0?AVRawFileClass@@@8": 8177896,
     "??_R0?AVBufferIOFileClass@@@8": 8177928,
-    "??_R0?AVCDFileClass@@@8": 8177960,
-    "??_G?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890832,
-    "??_G?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z": 4890912,
     "??_7type_info@@6B@": 8066532,
+    "??_R0?AVCDFileClass@@@8": 8177960,
     "??_GSurface@@UAEPAXI@Z": 4264784,
     "??_7Surface@@6B@": 7974944,
     "?Can_Lock@Surface@@UBE_NHH@Z": 4264560,
@@ -318,7 +363,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -386,7 +432,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -438,7 +485,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -490,7 +538,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -542,7 +591,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -594,7 +644,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -646,7 +697,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -730,7 +782,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -790,7 +843,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -850,7 +904,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -910,7 +965,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -954,7 +1010,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1006,7 +1063,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1066,7 +1124,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1102,7 +1161,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -1130,7 +1190,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1174,7 +1235,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1210,7 +1272,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1246,7 +1309,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1290,7 +1354,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -1317,7 +1382,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -1353,7 +1419,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -3461,7 +3528,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -3657,7 +3725,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -3981,7 +4050,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4018,7 +4088,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4046,7 +4117,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4074,7 +4146,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4111,7 +4184,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4139,7 +4213,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4167,7 +4242,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4195,7 +4271,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4240,7 +4317,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4277,7 +4355,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4305,7 +4384,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4333,7 +4413,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4378,7 +4459,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4406,7 +4488,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4434,7 +4517,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4479,7 +4563,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4516,7 +4601,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4544,7 +4630,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4572,7 +4659,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4617,7 +4705,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [],
       "source_sha256": "d08eb339a2eafb7bfe7b8508b87dd8d3fe3f98e22a26d68ed6e6510f289da8de",
@@ -4645,7 +4734,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4698,7 +4788,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4751,7 +4842,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4804,7 +4896,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4857,7 +4950,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
@@ -4902,7 +4996,8 @@
         "/G5",
         "/Gy",
         "/Gr",
-        "/GR"
+        "/GR",
+        "/Z7"
       ],
       "relocations": [
         {
