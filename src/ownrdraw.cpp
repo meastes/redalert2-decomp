@@ -1241,18 +1241,15 @@ void * __fastcall Control_Animation_Art(unsigned int key, HWND window)
 	int kind = record != 0 ? record->Kind : 0;
 	int id = GetDlgCtrlID(window);
 	void * art = Get_Drawer();
-	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) {
+	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c)
 		art = Get_Listed_Drawer();
-	}
 	if (kind == 0x94) {
-		if (id == 0x6ea || id == 0x6eb || id == 0x6ec) {
-			return Get_Slot_Art();
-		}
-	} else if (kind == 0x103 && id == 0x72b) {
-		return Get_Chat_Art();
-	} else if (kind == 0xbc7 && id == 0x72b) {
-		return Get_Chat_Art();
-	}
+		if (id == 0x6ea || id == 0x6eb || id == 0x6ec)
+			art = Get_Slot_Art();
+	} else if (kind == 0x103 && id == 0x72b)
+		art = Get_Chat_Art();
+	else if (kind == 0xbc7 && id == 0x72b)
+		art = Get_Chat_Art();
 	return art;
 }
 
@@ -3717,84 +3714,78 @@ void __fastcall Assign_Button_Kinds(HWND window)
 
 namespace OwnerDraw {
 
-#ifdef RA2_NON_MATCHING // not exact: 1035 bytes differ by position, 78 instruction lines in 42 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O202, 2026-12-01: the image, mode-3 and animation arms store the picture mode, and the art block the drawer, through the record's own WinData members, so the image arm loads Image ahead of its PictureMode store as the image does; the typed-text arm keeps the view, where the image stores the mode after the argument setup; the parent is GetParent's HWND, cast to the helpers' unsigned key at each call, and the three further pointers to the animation state are gone (the casts' IL carries the same inline budget); before: 1035 bytes differ by position, 80 instruction lines in 44 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O194, 2026-11-30: allocated declared in the art block, where the image stores it, as the Yuri's Revenge twin does; before: 1034 bytes differ by position, 81 instruction lines in 45 hunks; attempt of 2026-11-30, measured by lane O192; the attempt's scorer reads 81 lines in 45 hunks: the record through Get_Data, the tested-control arm returning on its own, the mode-3 test beside the image test, the animation test's result kept as the flag with a jump to the timer when it fails, the picture mode, drawer and animation state read through one view of the record from PictureMode; left: the record lookup (the image zeroes the record and tests it after the lookup, Get_Record's form), the parent spilled where the image keeps it in edi while the window stays in ebx (the image gives ebx to the animation test's id and reloads the window from its slot), two flags for the image's one at [esp+0x12], the mode-4 store pair the image copies into the animation test's three return-true arms with four direct rejection branches; its best by position 625 B at 169 lines); before: 779 bytes differ by position, 215 instruction lines in 49 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O167, 2026-11-30: Is_Animated_Control's 0x103 test written as one condition, as its 0xbc7 test and Control_Animation_Art's 0x103 test are, gives this expansion the image's jne/jmp at that test with the helper's own row exact; the draft's text is unchanged); lane O107 prep, 2026-11-28: the draft compiles with this guard open; before: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20)
-struct ControlAnimationState
+#ifdef RA2_NON_MATCHING // not exact: 696 bytes differ by position, 57 instruction lines in 18 hunks (stack offsets blind), ours 1,120 B of 1,110, no unbound references (lane O235, 2026-12-02: the record through Get_Record and a view of its picture members (lane F4), the parent typed as the helpers' key (lane O231), allocated assigned where the image block and the animation path meet and the art block tested with its own `if (animated && ...)`: that assignment keeps the join out of C2's threading, so the seven compare constants' entry loads go to the else block's first block (as lane O233's kh2) and the front half has the image's registers (record esi, parent edi whole, animation kind ebp and id ebx, art kind ebx and id ebp, zero ebp); left: the join's flag test and its layout (the art lookup laid out after the image fetch, one mode-4 store pair for the image's three copies), the window's tail piece in ebx and the Loops pair in edi and ebp; before: 1035 bytes differ by position, 78 instruction lines in 42 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O202, 2026-12-01: the image, mode-3 and animation arms store the picture mode, and the art block the drawer, through the record's own WinData members, so the image arm loads Image ahead of its PictureMode store as the image does; the typed-text arm keeps the view, where the image stores the mode after the argument setup; the parent is GetParent's HWND, cast to the helpers' unsigned key at each call, and the three further pointers to the animation state are gone (the casts' IL carries the same inline budget); before: 1035 bytes differ by position, 80 instruction lines in 44 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O194, 2026-11-30: allocated declared in the art block, where the image stores it, as the Yuri's Revenge twin does; before: 1034 bytes differ by position, 81 instruction lines in 45 hunks; attempt of 2026-11-30, measured by lane O192; the attempt's scorer reads 81 lines in 45 hunks: the record through Get_Data, the tested-control arm returning on its own, the mode-3 test beside the image test, the animation test's result kept as the flag with a jump to the timer when it fails, the picture mode, drawer and animation state read through one view of the record from PictureMode; left: the record lookup (the image zeroes the record and tests it after the lookup, Get_Record's form), the parent spilled where the image keeps it in edi while the window stays in ebx (the image gives ebx to the animation test's id and reloads the window from its slot), two flags for the image's one at [esp+0x12], the mode-4 store pair the image copies into the animation test's three return-true arms with four direct rejection branches; its best by position 625 B at 169 lines); before: 779 bytes differ by position, 215 instruction lines in 49 hunks (stack offsets blind), ours 1,088 B of 1,110, no unbound references (lane O167, 2026-11-30: Is_Animated_Control's 0x103 test written as one condition, as its 0xbc7 test and Control_Animation_Art's 0x103 test are, gives this expansion the image's jne/jmp at that test with the helper's own row exact; the draft's text is unchanged); lane O107 prep, 2026-11-28: the draft compiles with this guard open; before: 778 bytes differ by position against the image-derived bound 005e8130 (1,110 B; ours 1,088 B): the image's 29 calls and its two epilogues inside the expanded Control_Typing_Sound; left: zero and the parent exchanged (the image keeps the parent in edi and zero in ebp, gives the window up to Is_Animated_Control's id and reloads it from its parameter slot) and the mode-4 store pair, which the image copies into the fall-through return-true arms of the expanded Is_Animated_Control (lanes F57, F94, F95); main: best 49.20)
+struct PictureRecord
 {
-		void const * AnimationShape;
-		bool IsShapeAllocated;
-		int Typed;
-		int TypeRate;
-		int TypeStep;
-		int TypeExtra;
-		int Reserved_90;
-		int FrameCount;
-		int Frame;
-		int StartTime;
-		int Delay;
-		int Reserved_A4;
-		bool IsPlaying;
+		char Reserved_00[0x14];
+	Surface * Image;
+		char Reserved_18[0x70 - 0x18];
+	int PictureMode;
+	void * Drawer;
+	void const * Shape;
+	bool IsShapeAllocated;
+	int Typed;
+	int TypeRate;
+	int TypeStep;
+	int TypeExtra;
+	int TypingSound;
+	int FrameCount;
+	int Frame;
+	int StartTime;
+	int Delay;
+	HWND Notify;
+	bool IsPlaying;
 };
 /* The control-mode and timer flow follows gibbo101/ra2-decomp, ResetControlDrawModeAndTimerProc, with the RA2 1.006 mode paths. */
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
 {
-	HWND parent = GetParent(window);
-	WinData * record = Get_Data(window);
-	if (record == NULL) {
+	unsigned int parent = (unsigned int)GetParent(window);
+	PictureRecord * record = (PictureRecord *)Get_Record(window);
+	if (record == NULL)
 		return TRUE;
-	}
-	struct PictureAnimation {
-			int PictureMode;
-			int Drawer;
-			ControlAnimationState State;
-	};
-	PictureAnimation * picture = (PictureAnimation *)&record->PictureMode;
-	if (Is_Tested_Control((unsigned int)parent, window)) {
-		picture->PictureMode = 1;
-		picture->State.IsPlaying = false;
-		picture->State.Typed = 1;
-		picture->State.TypeRate = OwnerDraw_Control_Height((unsigned int)parent, window);
-		picture->State.TypeStep = OwnerDraw_Control_Kind((unsigned int)parent, window);
-		picture->State.TypeExtra = OwnerDraw_Control_Flags((unsigned int)parent, window);
-		record->TypingSound = Control_Typing_Sound((unsigned int)parent, window);
-		return TRUE;
-	}
-	bool animated = false;
-	if (Is_Image_Control((unsigned int)parent, window)) {
-		record->PictureMode = 2;
-		if (record->Image == NULL) {
-			record->Image = (Surface *)Control_Image((unsigned int)parent, window);
-		}
-	} else if (Is_Image_Mode3_Control((unsigned int)parent, window)) {
-		record->PictureMode = 3;
+	if (Is_Tested_Control(parent, window)) {
+		record->PictureMode = 1;
+		record->IsPlaying = false;
+		record->Typed = 1;
+		record->TypeRate = OwnerDraw_Control_Height(parent, window);
+		record->TypeStep = OwnerDraw_Control_Kind(parent, window);
+		record->TypeExtra = OwnerDraw_Control_Flags(parent, window);
+		record->TypingSound = Control_Typing_Sound(parent, window);
 	} else {
-		animated = Is_Animated_Control((unsigned int)parent, window);
-		if (!animated) {
+		bool animated = false;
+		bool allocated;
+		if (Is_Image_Control(parent, window))
+			record->PictureMode = 2;
+		else if (Is_Image_Mode3_Control(parent, window))
+			record->PictureMode = 3;
+		else if (Is_Animated_Control(parent, window)) {
+			animated = true;
+			record->PictureMode = 4;
+		} else
 			goto timer;
+		if (!animated) {
+			if (record->Image == NULL)
+				record->Image = (Surface *)Control_Image(parent, window);
 		}
-		record->PictureMode = 4;
-		if (picture->State.AnimationShape == NULL) {
-			bool allocated = false;
-			void * art = Control_Animation_Art((unsigned int)parent, window);
-			picture->State.AnimationShape = Control_Animation_Shape((unsigned int)parent, window, allocated);
-			record->Drawer = (int)art;
-			picture->State.IsShapeAllocated = allocated;
+		allocated = false;
+		if (animated && record->Shape == NULL) {
+			void * art = Control_Animation_Art(parent, window);
+			record->Shape = Control_Animation_Shape(parent, window, allocated);
+			record->Drawer = art;
+			record->IsShapeAllocated = allocated;
 		}
-	}
-	picture->State.Frame = 0;
-	picture->State.StartTime = GetTickCount();
-	picture->State.Delay = Control_Animation_Loops((unsigned int)parent, window);
-
+		record->Frame = 0;
+		record->StartTime = GetTickCount();
+		record->Delay = Control_Animation_Loops(parent, window);
 timer:
-	if (picture->State.Delay > 0) {
-		SetTimer(window, 0, picture->State.Delay, NULL);
-		if (animated) {
-			picture->State.IsPlaying = true;
+		if (record->Delay > 0) {
+			SetTimer(window, 0, record->Delay, NULL);
+			if (animated)
+				record->IsPlaying = true;
+		} else if (animated && record->Shape != NULL) {
+			record->FrameCount = ((short const *)record->Shape)[3];
+			record->IsPlaying = false;
 		}
-		return TRUE;
-	}
-	if (animated && picture->State.AnimationShape != NULL) {
-		picture->State.FrameCount = ((short const *)picture->State.AnimationShape)[3];
-		picture->State.IsPlaying = false;
 	}
 	return TRUE;
 }
