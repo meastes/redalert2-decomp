@@ -5,15 +5,21 @@ ByteMatch (https://bytematch.dev) reads objdiff reports. Our build needs the pri
 VC6 toolchain, so it cannot run in GitHub Actions; this tool converts the landing numbers instead and
 posts them through ByteMatch's upload API.
 
-Input is build/treemap.json (treemap.py --json, last written at src-final; frozen) plus the tree's
-catalog and units.json. The report holds only names, addresses, sizes and match percentages; no
-bytes from the target. Scope matches STATUS "In-scope functions matched": game code below the C
-runtime, handwritten-assembly ranges, evidenced inline-asm regions and known false rows excluded. Accepted handwritten assembly
-procedures count as matched, as they do in the treemap.
+Input is build/treemap.json (treemap.py --json, last written at src-final; frozen; the function list) plus the
+tree's catalog and units.json. The report holds only names, addresses, sizes and match percentages; no bytes from
+the target. Scope is the tree's own (lane O274, 2026-12-02; status.ledger's in-scope game code): .text below the C
+runtime, less the handwritten-assembly ranges (status.HANDWRITTEN) and the tree's evidenced inline-asm rows, less
+the frozen padding of the rows in scope; known false rows excluded. Binary-derived inline-asm rows (user,
+2026-11-29) are in scope and count as matched functions (their HANDWRITTEN range is left out of the asm set when
+the tree's catalog holds the row with that exact body), as accepted handwritten procedures count in the treemap.
 
 One unit per unit of the tree (manifests/units.json, source src/<unit>.cpp); in-scope functions in no
 unit go to unplaced/<treemap group>. Matched = catalogued in manifests/catalog; count-sensitive rows are not
-matched. Library and handwritten assembly stay out of scope.
+matched. Library and handwritten assembly stay out of scope. In-scope bytes no treemap function holds go to one
+remainder unit, unplaced/outside_inventoried_functions, complete when every byte of it is matched and left out
+when it is empty; the in-scope bytes no accepted body or credited padding covers (linker int3 fill after COMDAT
+thunks and after the evidenced inline-asm routines, lane O274) are listed beside the report
+(<report>-gap.json, not uploaded).
 
 Fuzzy (lane O90, user 2026-11-25: "ByteMatch supports fuzzy match so we should report that number too"): each
 function not exact carries fuzzy_match_percent = (body bytes - differing bytes) / body bytes, clamped to [0, 100],
@@ -26,10 +32,12 @@ project's figure is ByteMatch's "Fuzzy match" and STATUS's "fuzzy (best draft sc
 fuzzy_best_draft). Where each function's score came from is written beside the report
 (<report>-fuzzy-sources.json, not uploaded).
 
-The in-scope function set and byte denominator are src-final's, so the series stays comparable: the
-frozen treemap (build/treemap.json, written by treemap.py at src-final) and the in-scope row of
-docs/history/SRC_FINAL_STATUS.md. The earlier src/ series (version ra2) had its last upload at src-final;
-since the layout move (lane O88, 2026-11-25) there is one tree and one series (version ra2-rebuild).
+The function list is src-final's frozen treemap (build/treemap.json, written by treemap.py at src-final); the byte
+denominator is the tree's own scope (above). Until lane O274 the denominator was src-final's frozen in-scope row
+(docs/history/SRC_FINAL_STATUS.md, 3,514,967 B), which still counted the two binary-derived rows' 765 B the
+numerator left out; the change is a marked series break in progress.csv (fuzzy_best_draft). The earlier src/
+series (version ra2) had its last upload at src-final; since the layout move (lane O88, 2026-11-25) there is one
+tree and one series (version ra2-rebuild).
 
     python3 tools/original_target/bytematch_report.py                  # build/bytematch/rebuild-report.json
     python3 tools/original_target/bytematch_report.py --upload         # token from private/bytematch.token
@@ -108,27 +116,38 @@ def wire(m):
 
 
 def load_catalog():
-    return catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    """src-final's frozen catalog (callers that compare with the earlier tree); the report reads the tree's."""
+    return catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
 
 
 def asm_ranges(catalog):
-    return [(a, b) for a, b, _ in status.HANDWRITTEN] + [
+    """The assembly scope of `catalog` (the tree's): status.HANDWRITTEN ranges plus its evidenced inline-asm row
+    bodies. A HANDWRITTEN range a binary-derived row covers exactly (entry and body) is left out: that row is in
+    scope and counts as a matched function (lane O274)."""
+    derived = {(r['entry'], r['entry'] + r['body_bytes']) for r in catalog['regions']
+               if 'entry' in r and status.binary_derived_inline_asm(r)}
+    return [(a, b) for a, b, _ in status.HANDWRITTEN if (a, b) not in derived] + [
         (r['entry'], r['entry'] + r['body_bytes']) for r in catalog['regions']
-        if 'entry' in r and status.inline_asm_region(r)]
+        if 'entry' in r and status.evidenced_inline_asm(r)]
+
+
+def false_rows():
+    path = REPOSITORY / 'manifests/original_target/false_rows.json'
+    return {int(r['entry'], 16) for r in json.loads(path.read_text())['rows']} if path.exists() else set()
 
 
 def in_scope(rows, catalog):
-    """STATUS's in-scope set: below the CRT, outside handwritten ranges and accepted evidenced
-    inline-asm regions (status.ledger counts both as assembly), known false rows excluded."""
+    """The treemap rows in the tree's scope: below the CRT, outside asm_ranges(catalog), known false rows
+    excluded."""
     asm = asm_ranges(catalog)
-    false_path = REPOSITORY / 'manifests/original_target/false_rows.json'
-    false_rows = {int(r['entry'], 16) for r in json.loads(false_path.read_text())['rows']} if false_path.exists() else set()
-    return [r for r in rows if r['entry'] < status.CRT_START and r['entry'] not in false_rows
+    false = false_rows()
+    return [r for r in rows if r['entry'] < status.CRT_START and r['entry'] not in false
             and not status.inside(r['entry'], asm)]
 
 
 def status_in_scope():
-    """src-final's in-scope matched and total C/C++ bytes (its frozen STATUS table)."""
+    """src-final's in-scope matched and total C/C++ bytes (its frozen STATUS table; the denominator before lane
+    O274, kept for the series-break note)."""
     for line in SRC_FINAL_STATUS.read_text().splitlines():
         if line.startswith('| In-scope matched C/C++ bytes'):
             found = re.search(r'\| ([\d,]+) of ([\d,]+) \(', line)
@@ -136,24 +155,58 @@ def status_in_scope():
     sys.exit('%s has no in-scope bytes row' % SRC_FINAL_STATUS)
 
 
-def reconcile(units, matched=None):
-    """In-scope bytes the treemap places in no function (non-contiguous or uninventoried bodies), as one
-    unit with no functions, so the report's byte totals equal STATUS's in-scope C/C++ row. Rebuild mode
-    passes its own in-scope matched body bytes; the total stays main's."""
-    main_matched, total = status_in_scope()
-    matched = main_matched if matched is None else matched
+def tree_scope(catalog, sensitive=frozenset()):
+    """(matched body bytes, total bytes, [uncovered (start, end)]) of the tree's scope (module docstring): the scope
+    is [TEXT_START, CRT_START) less asm_ranges(catalog); the total leaves out the frozen padding of the rows in it;
+    matched is the body bytes of the rows in it (count-sensitive and false rows not matched); uncovered is the part of
+    the scope no accepted row's body or padding covers."""
+    asm = [tuple(i) for i in status.merge(status.clip(asm_ranges(catalog), status.TEXT_START, status.CRT_START))]
+    scope = status.TEXT_START, status.CRT_START
+    false = false_rows()
+    rows = [r for r in catalog['regions'] if 'entry' in r and scope[0] <= r['entry'] < scope[1]
+            and not status.inside(r['entry'], asm)]
+    outside = lambda iv: status.measure(iv) - status.measure(  # noqa: E731
+        [(max(a, c), min(b, d)) for a, b in iv for c, d in asm if min(b, d) > max(a, c)])
+    # Frozen padding of every accepted row whose padding lies in the scope (an evidenced inline-asm row's padding
+    # included: the row is out of scope, its credited padding after the range is not code of the scope).
+    located = [r for r in catalog['regions'] if 'entry' in r]
+    padding = outside(status.clip(status.merge([(r['entry'] + r['body_bytes'], r['entry'] + r['body_bytes'] + r['padding_bytes'])
+                                                for r in located]), *scope))
+    total = (scope[1] - scope[0]) - status.measure(asm) - padding
+    matched = sum(r['body_bytes'] for r in rows if r['entry'] not in sensitive and r['entry'] not in false)
+    covered = [tuple(i) for i in status.merge([(r['entry'], r['entry'] + r['body_bytes'] + r['padding_bytes'])
+                                               for r in located] + asm)]
+    uncovered, cursor = [], scope[0]
+    for a, b in covered:
+        if a > cursor:
+            uncovered.append((cursor, min(a, scope[1])))
+        cursor = max(cursor, b)
+    if cursor < scope[1]:
+        uncovered.append((cursor, scope[1]))
+    return matched, total, uncovered
+
+
+def reconcile(units, matched, total):
+    """In-scope bytes the treemap places in no function (non-contiguous or uninventoried bodies, and in-scope bytes
+    no row covers), as one unit with no functions, so the report's byte totals equal the tree's scope (tree_scope).
+    Complete when its remainder is all matched; None when it is empty."""
     m = empty()
     m['total_code'] = total - sum(u['m']['total_code'] for u in units)
     m['matched_code'] = matched - sum(u['m']['matched_code'] for u in units)
     if m['total_code'] < 0 or not 0 <= m['matched_code'] <= m['total_code']:
-        sys.exit('treemap and STATUS disagree (%d/%d left over): regenerate both at the same landing'
+        sys.exit('treemap and the tree\'s scope disagree (%d/%d left over): regenerate the treemap'
                  % (m['matched_code'], m['total_code']))
-    m['fuzzy_match_percent'] = 100.0 * m['matched_code'] / m['total_code'] if m['total_code'] else 100.0
+    if not m['total_code']:
+        return None
+    complete = m['matched_code'] == m['total_code']
+    m['fuzzy_match_percent'] = 100.0 * m['matched_code'] / m['total_code']
     m['total_units'] = 1
+    m['complete_units'] = int(complete)
+    m['complete_code'] = m['total_code'] if complete else 0
     finish(m, weighted=False)
     unit = dict(name='unplaced/outside_inventoried_functions', measures=wire(m),
                 sections=[dict(name='.text', size=str(m['total_code']), fuzzy_match_percent=m['fuzzy_match_percent'])],
-                functions=[], metadata=dict(complete=False, progress_categories=['other'], auto_generated=True))
+                functions=[], metadata=dict(complete=complete, progress_categories=['other'], auto_generated=True))
     return dict(unit=unit, m=m, cat='other')
 
 
@@ -364,12 +417,12 @@ def rebuild_scores(worktree):
 
 
 def build_rebuild(treemap, worktree):
-    """The tree over src-final's in-scope function set and denominator (see the module docstring)."""
-    catalog = load_catalog()
-    rebuilt = catalog_io.load(worktree / 'manifests/catalog', references=False)
+    """The tree over src-final's function list and the tree's own scope (see the module docstring). Returns
+    (report, total measures, fuzzy sources, uncovered in-scope ranges)."""
+    rebuilt = catalog_io.load(catalog_io.locate_tree(worktree), references=False)
     accepted = {r['entry'] for r in rebuilt['regions']}
     units_info, owner, score, sensitive = rebuild_scores(worktree)
-    rows = in_scope(treemap, catalog)
+    rows = in_scope(treemap, rebuilt)
     groups = defaultdict(list)
     for r in rows:
         unit = owner.get(r['entry'])
@@ -383,19 +436,10 @@ def build_rebuild(treemap, worktree):
             units.append(make_unit(key, group_rows, units_info[key]['source'], is_exact, score_of))
         else:
             units.append(make_unit('unplaced/%s' % key, group_rows, None, is_exact, score_of))
-    # Rebuild in-scope matched body bytes by main's ledger scope (CRT, handwritten ranges and evidenced
-    # inline asm out; false rows are not catalogued bodies of real functions, so they are left out too).
-    asm = asm_ranges(catalog)
-    # Evidenced inline asm by main's flags, so the scope matches the in-scope rows above (the rebuild
-    # flags more rows, e.g. through file-static helpers; those stay in scope here as main counts them).
-    main_asm = {r['entry'] for r in catalog['regions'] if status.evidenced_inline_asm(r)}
-    false_path = REPOSITORY / 'manifests/original_target/false_rows.json'
-    false_rows = {int(r['entry'], 16) for r in json.loads(false_path.read_text())['rows']} if false_path.exists() else set()
-    matched = sum(r['body_bytes'] for r in rebuilt['regions']
-                  if r['entry'] < status.CRT_START and not status.inside(r['entry'], asm)
-                  and r['entry'] not in false_rows and r['entry'] not in sensitive
-                  and r['entry'] not in main_asm)
-    units.append(reconcile(units, matched))
+    matched, total, uncovered = tree_scope(rebuilt, sensitive)
+    remainder = reconcile(units, matched, total)
+    if remainder:
+        units.append(remainder)
     # Where each in-scope function that is not exact took its fuzzy score from (not uploaded; the report's
     # sidecar and the print line).
     sources = []
@@ -404,8 +448,8 @@ def build_rebuild(treemap, worktree):
             pct, name = score.get(r['entry'], (0.0, 'none'))
             sources.append(dict(entry='%08x' % r['entry'], name=r['name'] or '', bytes=r['bytes'],
                                 fuzzy=round(pct, 3), source=name))
-    report, total = assemble(units)
-    return report, total, sources
+    report, total_m = assemble(units)
+    return report, total_m, sources, uncovered
 
 
 def fuzzy_figure(worktree=REPOSITORY, treemap=None):
@@ -434,11 +478,13 @@ def main():
     treemap = json.loads(args.treemap.read_text())
     if not treemap:
         sys.exit('empty treemap: regenerate it with treemap.py --json build/treemap.json')
-    report, total, sources = build_rebuild(treemap, args.worktree)
+    report, total, sources, uncovered = build_rebuild(treemap, args.worktree)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(report, separators=(',', ':')).encode()
     args.out.write_bytes(data)
     args.out.with_name(args.out.stem + '-fuzzy-sources.json').write_text(json.dumps(sources, indent=1) + '\n')
+    args.out.with_name(args.out.stem + '-gap.json').write_text(json.dumps(
+        [dict(start='%08x' % a, bytes=b - a) for a, b in uncovered], indent=1) + '\n')
     by = Counter()
     for s in sources:
         by[s['source'], 'n'] += 1
@@ -448,6 +494,8 @@ def main():
     print('%s: %d units, %d/%d functions, %d/%d code bytes (%.2f%%), fuzzy %.2f%%' % (
         args.out, total['total_units'], total['matched_functions'], total['total_functions'],
         total['matched_code'], total['total_code'], total['matched_code_percent'], total['fuzzy_match_percent']))
+    print('in scope, covered by no accepted body or credited padding: %d ranges, %d B (%s)' % (
+        len(uncovered), sum(b - a for a, b in uncovered), args.out.stem + '-gap.json'))
 
     if args.upload:
         token = os.environ.get('BYTEMATCH_TOKEN')

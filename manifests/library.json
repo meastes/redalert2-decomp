@@ -10,7 +10,7 @@
    "name": "LIBCMT.LIB",
    "role": "VC6 SP3",
    "sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
-   "members_used": 563
+   "members_used": 565
   },
   {
    "name": "COMSUPP.LIB",
@@ -120,6 +120,13 @@
    "evidence": "_fpclear: the member's section 1, directly before section 2 __cfltcvt_init at 0x78215E; .data 0x82EBFC and 0x82EC00 (_FPmtinit, _FPmtterm, after _FPinit = __fpmath 0x782146) point at it"
   },
   {
+   "entry": "00782196",
+   "archive_role": "VC6 SP3",
+   "member": "fpinit.obj",
+   "section_index": 3,
+   "evidence": "___setfflag (lane O274): its two references to ___fastflag resolve to 0xB2AF94, as in the ledger's other sections that reference ___fastflag; the member's section 3, directly after section 2 __cfltcvt_init at 0x78215E (the other 16-byte matches, user.obj and handler.obj setters, reference other variables)"
+  },
+  {
    "entry": "007829cb",
    "archive_role": "VC6 SP3",
    "member": "toupper.obj",
@@ -181,6 +188,13 @@
    "member": "matherr.obj",
    "section_index": 0,
    "evidence": "_matherr: called from __umatherr (fpexcept.obj, 0x78D3DE) and __87except (87except.obj, 0x791434)"
+  },
+  {
+   "entry": "00794ad8",
+   "archive_role": "VC6 SP3",
+   "member": "lconv.obj",
+   "section_index": 0,
+   "evidence": "_localeconv (lane O274): its reference to ___lconv resolves to 0x830440, as in the ledger's other sections that reference ___lconv; the other 6-byte getters with these bytes (__get_sbh_threshold, _query_new_handler, _query_new_mode, __getmaxstdio) read variables the ledger's sections resolve to 0x82F214, 0xB2B0C0, 0xB2B0BC and 0xB2C9C0"
   }
  ],
  "regions": [
@@ -7233,6 +7247,34 @@
     }
    ],
    "sha256": "f3c0ed8d31faf2a74b4feb5287044fb91561c6f9c4c0bfe8e19f4bf3dcf24ee8"
+  },
+  {
+   "entry": "00782196",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "fpinit.obj",
+   "member_index": 580,
+   "section_index": 3,
+   "assignment": "identified: ___setfflag (lane O274): its two references to ___fastflag resolve to 0xB2AF94, as in the ledger's other sections that reference ___fastflag; the member's section 3, directly after section 2 __cfltcvt_init at 0x78215E (the other 16-byte matches, user.obj and handler.obj setters, reference other variables)",
+   "section": ".text",
+   "symbols": [
+    "___setfflag"
+   ],
+   "relocations": [
+    {
+     "offset": 5,
+     "type": 6,
+     "resolved": 11710356
+    },
+    {
+     "offset": 11,
+     "type": 6,
+     "resolved": 11710356
+    }
+   ],
+   "sha256": "d10b6309e76ad079e85cbf8a8ab9e2df5bad25492e569e82a4c78f1167c2d052"
   },
   {
    "entry": "007821b0",
@@ -30516,6 +30558,29 @@
     }
    ],
    "sha256": "260326417260a639916a593fa535539ffe6db6615a42eb36645c63572d7f9be2"
+  },
+  {
+   "entry": "00794ad8",
+   "bytes": 6,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "lconv.obj",
+   "member_index": 291,
+   "section_index": 0,
+   "assignment": "identified: _localeconv (lane O274): its reference to ___lconv resolves to 0x830440, as in the ledger's other sections that reference ___lconv; the other 6-byte getters with these bytes (__get_sbh_threshold, _query_new_handler, _query_new_mode, __getmaxstdio) read variables the ledger's sections resolve to 0x82F214, 0xB2B0C0, 0xB2B0BC and 0xB2C9C0",
+   "section": ".text",
+   "symbols": [
+    "_localeconv"
+   ],
+   "relocations": [
+    {
+     "offset": 1,
+     "type": 6,
+     "resolved": 8586304
+    }
+   ],
+   "sha256": "b6488d0ce87f40d22cf777ec1a87c13bbede23705acaee68132264aef13fa2e3"
   },
   {
    "entry": "00794ade",
