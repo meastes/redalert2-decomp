@@ -8925,6 +8925,14 @@ void MapGeneratorClass::Generate_Urban_Units(const DynamicVectorClass<Cell> & ce
 		"CAR"
 	};
 
+	static int _max_counts[BIOME_COUNT] = { // RA2: 0x007E0C4C, TibSun's per-biome limit; RA2 keeps the table but draws from a fixed 1-5
+		4, /// Tundra
+		6, /// Taiga
+		6, /// Temperate
+		3, /// Desert
+		0  /// Mutated
+	};
+
 	HouseClass * neutral = House_From_HousesType(HouseTypeClass::From_Name("Neutral"));
 	int count = Pick_Random_UInt(1, 5);
 
