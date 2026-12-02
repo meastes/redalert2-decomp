@@ -13,11 +13,11 @@ same function, without compiling anything:
   population,       main's population today, its source, and the region's flags (count_calibrated,
   main_source,      split_declaration, declarations_only, inline_asm, data_bound_by) with notes cut short
   flags
-  best, tries,      docs/MISSES_INDEX.md (best score, tries, last lane, causes) and docs/MISSES_RESCORE.tsv; for
+  best, tries,      docs/history/MISSES_INDEX.md (best score, tries, last lane, causes) and docs/history/MISSES_RESCORE.tsv; for
   causes            non_exact rows the score main's draft holds
   sessions          distinct lane tags (Scout603, Inf65, codex2 ...) in main's commit messages that name the
                     address (rebuild landings and merges excluded), and the highest round (r2, r3 ...) they give
-  open_misses,      lines of docs/OPEN_MISSES.md and files of docs/history/ naming the address
+  open_misses,      lines of docs/history/OPEN_MISSES.md and files of docs/history/ naming the address
   history
   notes             VC6_MATCHING_NOTES.md sections naming the address (their study tags: Study37, Big49, Scout1114 ...)
   difficulty        first-try on main: exact on main, no miss record, at most one session, no round past r1 and no
@@ -89,11 +89,11 @@ def catalog():
 
 def misses():
     out = {}
-    for line in (ROOT / 'docs/MISSES_INDEX.md').read_text().splitlines():
+    for line in (ROOT / 'docs/history/MISSES_INDEX.md').read_text().splitlines():
         c = [x.strip() for x in line.strip().strip('|').split('|')]
         if len(c) >= 9 and c[0].startswith('0x'):
             out[int(c[0], 16)] = dict(best=c[2], tries=c[3], last=c[4], causes=' '.join(c[6].split()))
-    p = ROOT / 'docs/MISSES_RESCORE.tsv'
+    p = ROOT / 'docs/history/MISSES_RESCORE.tsv'
     if p.exists():
         for r in csv.DictReader(open(p), delimiter='\t'):
             try:
@@ -167,9 +167,11 @@ def main():
     nonexact = {int(r['entry'], 16): r for r in json.loads((ROOT / 'manifests/original_target/non_exact.json').read_text())['rows']}
     miss = misses()
     sess = commit_sessions()
-    open_m = mentions((ROOT / 'docs/OPEN_MISSES.md').read_text(errors='replace'))
+    open_m = mentions((ROOT / 'docs/history/OPEN_MISSES.md').read_text(errors='replace'))
     hist = collections.defaultdict(set)
     for p in sorted((ROOT / 'docs/history').glob('*')):
+        if p.name in ('OPEN_MISSES.md', 'MISSES_INDEX.md', 'MISSES_RESCORE.tsv'):
+            continue                     # archived there on 2026-12-02 (lane O276); read above, not as history
         for a in mentions(p.read_text(errors='replace')):
             hist[a].add(p.stem)
     notes = notes_sections()

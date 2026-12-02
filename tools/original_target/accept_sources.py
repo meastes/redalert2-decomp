@@ -81,7 +81,7 @@ def carry_count_calibration(plan, existing):
 
 def refuse_module_sources(plan, catalog):
     """A plan carries one file per region. A module source (one original translation unit holding
-    several rows, docs/SOURCE_FORM_TRIAL.md) changes through apply_rename.py: refuse a plan that
+    several rows, docs/history/SOURCE_FORM_TRIAL.md) changes through apply_rename.py: refuse a plan that
     names one or replaces a row of a population holding one."""
     from collections import Counter
     counts = Counter(r['source'] for r in catalog['regions'])
