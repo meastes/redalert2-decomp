@@ -18,7 +18,7 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
   using addresses. The exact decompilation is base RA2 only. User decision (2026-11-15):
   a native Yuri's Revenge port proceeds as a separate native target built from
   ra2-decomp's tree (GPL-3.0-or-later, pinned, notices kept, `THIRD_PARTY.md`), sharing
-  our native platform layer, staged per `docs/YR_PORT_SIZING.md` (plan 1, a unified
+  our native platform layer, staged per `docs/history/YR_PORT_SIZING.md` (plan 1, a unified
   menu with per-game match logic as the later target); it earns no exact-match credit
   and never edits `src/`. (Since the layout move of 2026-11-25 the native ports, the YR port among
   them, live in github.com/meastes/redalert2-modern; this repository keeps only the pinned `yr/` copies
