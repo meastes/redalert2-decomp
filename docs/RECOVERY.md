@@ -67,8 +67,9 @@ unchanged original/native matrices, native-owner adaptations or broad SDL tests
 merely to accept a source batch. No original game was launched for the baseline;
 no gameplay/whole-frame/Windows/Linux/native-port claim follows from byte matching.
 
-Reference/license rules remain in [REFERENCES.md](REFERENCES.md). Canonical accepted recovered C/C++ is tracked in root `src/recovered/`; its
-byte-free manifest is authoritative for fresh builds. Proprietary inputs,
+Reference/license rules remain in [REFERENCES.md](REFERENCES.md). Accepted recovered C/C++ is tracked in `src/` (one file per
+original unit) with its headers in `include/` (the earlier `src/recovered/` is the tag `src-final`); the byte-free
+catalog `manifests/catalog/` is authoritative for fresh builds. Proprietary inputs,
 extracted data, disassembly, original-byte scaffolding, failed experiments, bulky
 evidence and all binaries remain private. Frozen historical source/receipts are
 unchanged; relocation mappings and hashes are recorded separately.

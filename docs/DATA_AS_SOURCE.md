@@ -363,7 +363,7 @@ about 50 KB is left to author).
 
 ### Type findings that keep populations without /GR
 
-48 units (docs/ROUTE_A_RESIDUALS.md section 4 lists each with the refused classes):
+48 units (docs/history/ROUTE_A_RESIDUALS.md section 4 lists each with the refused classes):
 
 - **Const element types of the type lists.** The original names `TypeList`/`VectorClass`/
   `DynamicVectorClass` of `AnimTypeClass const *`, `BuildingTypeClass const *`,

@@ -259,5 +259,5 @@ build/gate-UNIT`, `refile_unit.py maps build/gate-UNIT`, the native configure, b
 - **Second landing.** `join-template-batch` over the other units with container member residuals: 64 units, 707
   rows, 49,104 B in one apply_rename batch (wdtnet, revent and alphashp leave: without their member switches they
   emit a vtable that is not an original copy). With the first landing: 1,140 rows, 80,446 B. Three native fixups
-  of removed per-row files were obsolete and dropped. Residuals left, by cause: docs/ROUTE_A_CONTAINER_RESIDUALS.md
+  of removed per-row files were obsolete and dropped. Residuals left, by cause: docs/history/ROUTE_A_CONTAINER_RESIDUALS.md
   (280 rows, 20,863 B).

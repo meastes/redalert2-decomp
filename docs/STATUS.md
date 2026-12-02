@@ -5,10 +5,11 @@ Generated numbers below come from `tools/original_target/status.py --write`
 edit only the text outside the markers. Since the layout move of 2026-11-25 there is one tree at
 the repository root (`src/`, `include/`, `asm/`; first column); the earlier tree is the tag
 `src-final` (reference column; its full frozen table is in
-[history/SRC_FINAL_STATUS.md](history/SRC_FINAL_STATUS.md)). The decompilation is not finished: the
-table says how much of the original is reproduced from source and what is still taken from the
-original. The native ports live in github.com/meastes/redalert2-modern. Per-batch evidence through
-A15 is in [history/](history/); current work is in [HANDOFF.md](HANDOFF.md).
+[history/SRC_FINAL_STATUS.md](history/SRC_FINAL_STATUS.md)). Every code function is matched (parked 0
+since 2026-12-02); the table says how much of the original's .text is reproduced from real inputs, how,
+and what is still taken from the original, plus the data measure beside it. The native ports live in
+github.com/meastes/redalert2-modern. Per-batch evidence through A15 is in [history/](history/); current
+work is in [HANDOFF.md](HANDOFF.md).
 
 <!-- generated:status -->
 
@@ -80,22 +81,24 @@ The sources build on one another (mischa85's on the TibSun reconstruction; the Y
 ## Notes that the numbers do not show
 
 - **Target:** 4,485,392 bytes, SHA256
-  `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/class-work/Owner/C1Ordinary-29c31b59-v1/landing/fresh-build/`)
-  compiles all 12,971 accepted sources and reproduces every supplied byte; raw linker output
-  differs and original PE metadata is retained explicitly.
+  `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. Every gated landing
+  runs the fresh whole-file build (`./build.command`: compile every unit, strict audit, link,
+  package), which reproduces every supplied byte; raw linker output differs and original PE
+  metadata is retained explicitly.
 - **Headline:** quote **Reproduced .text** (everything the build produces from real inputs) with
   **in-scope matched C/C++** (Westwood's C/C++ recovered). "Matched C/C++ body bytes" alone cannot reach
   100%: padding, the linked C runtime and handwritten assembly are never C/C++ source.
-- **Not source credit:** linked library members (SP3 LIBCMT/COMSUPP) and evidenced inline assembly are
-  their own ledgers; handwritten ranges not yet assembled from TibSun .asm (Iso_Blit_Asm1, Detect_MMX_Availability,
-  RA2-only MMX code at 0x7989C1, blitters) and the unexplained CRT runs remain scaffold.
+- **Not source credit:** linked library members (SP3 LIBCMT/COMSUPP), handwritten assembly (archive and
+  revised) and both kinds of inline assembly are their own ledgers. Whatever .text is on none of the ledger
+  lines above (about 1.1 KB, no C/C++ function among it, for example the 33 import thunks) is still taken from
+  the original.
 - **Inventory is not a denominator:** baseline Ghidra found 8,077 function
   hypotheses, the seeded pass 16,331; region counts are not verified functions.
-- **Readability debt:** early accepted sources include register-transliterated
-  leaf functions and per-address owner classes. Replace them with typed source
-  during class sweeps when the replacement stays exact; the current directory
-  and naming counts are in [RECOVERED_SOURCE_INDEX.md](RECOVERED_SOURCE_INDEX.md).
+- **Readability debt:** placeholder names (`unknown_0xNN`, `Reserved_` fields), raw offset casts and
+  file-local second views of a class remain in some units. Replace them when the replacement stays
+  exact; `tools/original_target/cleanup_census.py --block` measures the clean-up end point
+  ([process](ORIGINAL_TARGET_PROCESS.md)). src-final's directory and naming index is
+  [history/RECOVERED_SOURCE_INDEX.md](history/RECOVERED_SOURCE_INDEX.md).
 - **Rebuild "declared, never defined" 60 -> 31 (lane O14, 2026-11-21): 21 false listings and 8 real
   removals, reported apart** (review session's condition on the measure fix). *False listings (measure
   correction, no source change, 21):* 0f85b91f4 read 16 unqualified friend declarations as class members

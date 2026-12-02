@@ -4,8 +4,7 @@ This project rebuilds the source code of Command & Conquer: Red Alert 2 (the 200
 game, version 1.006 of its `game.exe`) so that, compiled with the compiler Westwood used, it
 produces the original program again, byte for byte, in one source file per original source file,
 laid out like Westwood's own code. Most of the code is adopted from other projects, with credit; the
-largest source is mischa85's RedAlert2 (STATUS gives the split by source). What is not yet rebuilt from
-source is still taken from the original; [docs/STATUS.md](docs/STATUS.md) says how much. It is a
+largest source is mischa85's RedAlert2 (STATUS gives the split by source). It is a
 decompilation (source code worked back out of a compiled program by hand and with tools), not a
 remake: the game logic is the original's.
 
@@ -18,11 +17,22 @@ What it is not: it contains no game files. There are no graphics, sounds, movies
 executables from the game here, and no downloads; you need your own copy of Red Alert 2. The
 exact rebuild covers base Red Alert 2 1.006 only.
 
+## State
+
+Every code function of the game is matched: all 18,018 functions in 444 source files compile to the
+original bytes, and no function is left as a draft. That is 99.97% of the program's machine code
+reproduced from real inputs (the definition is below); the last 0.03%, about 1.1 KB with no C/C++
+function among it, is still taken from the original, and [docs/STATUS.md](docs/STATUS.md) lists it. Two
+of those functions (OwnerDraw::List_Proc and OwnerDraw::Init_Control_Animation) each carry one flagged
+statement under an exception the user approved on 2 December 2026; both are recorded in
+[docs/DECISIONS.md](docs/DECISIONS.md). Beside the code, 64.8% of the program's data is written as source
+(90.4% counting the generated math tables); that work continues. Figures as of 2 December 2026.
+
 ## Where it stands
 
-Current figures (Reproduced .text, functions matched, the drafts still open, the data line, the split by source)
-are generated into [docs/STATUS.md](docs/STATUS.md) at each landing and shown on
-[bytematch.dev](https://bytematch.dev/meastes/redalert2-decomp); this README carries none, so it never goes stale.
+Current figures (Reproduced .text, functions matched, the data line, the split by source) are generated into
+[docs/STATUS.md](docs/STATUS.md) at each landing and shown on
+[bytematch.dev](https://bytematch.dev/meastes/redalert2-decomp); the State paragraph above is a dated summary.
 
 A small share of the matched functions use a form chosen by this project rather than one found in Westwood's code or a
 reference decompilation, allowed since 24 November and flagged by kind (a small inline helper whose existence the
@@ -34,18 +44,15 @@ measure; its frozen table is [docs/history/SRC_FINAL_STATUS.md](docs/history/SRC
 - **Reproduced**: the share of the program's machine code (its `.text` section) that the build
   makes from real inputs (source code, identified compiler library code, and handwritten
   assembly) instead of copying it from the original file. 100% is the finish line.
-- **Fuzzy (best draft scores)**: the figure ByteMatch shows as "Fuzzy match": each function not
-  yet exact counts at the share of its bytes its best measured draft already reproduces. It earns
-  no exact-match credit; [docs/STATUS.md](docs/STATUS.md) carries it.
 - **Matched exactly**: a function counts only when the compiler, given its recovered source,
   emits exactly the original bytes.
-- **Non-exact draft**: a readable best attempt at a function that does not yet compile to the
-  exact bytes. Drafts are kept in the source behind a switch, labelled with their score; the
-  exact build never uses them.
+- **Fuzzy (best draft scores)**: the figure ByteMatch shows as "Fuzzy match", which counted each
+  function not yet exact at the share of its bytes its best draft reproduced. With every function
+  matched it no longer measures open work; [docs/STATUS.md](docs/STATUS.md) still carries it.
 
-The whole-file build already reproduces the original executable exactly (4,485,392 bytes,
-SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`), because whatever is
-not yet rebuilt from source is still taken from the original. STATUS counts exactly what that is.
+The whole-file build reproduces the original executable exactly (4,485,392 bytes,
+SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`); the few bytes not
+rebuilt from source are taken from the original, and STATUS counts exactly what they are.
 
 [docs/STATUS.md](docs/STATUS.md) also reports, on a line of its own, how much of the program's data (text strings,
 tables, vtables and other non-code bytes) the compiled source reproduces exactly at the original addresses. That
@@ -64,8 +71,9 @@ working notes (provenance classes, how the parked tail is worked, rulings) are i
 - **Placeholder names.** Many fields and variables, and some classes, still have honest
   stand-in names where nobody has worked out what they mean yet: a field such as `unknown_0x0c`,
   a class such as `UnknownAnimTechno`.
-- **Functions not yet exact** are kept as labelled drafts behind a switch (STATUS counts them); the
-  exact build takes their bytes from the original.
+- **Leftover drafts and process notes.** Some source files still hold earlier draft text behind
+  a `RA2_NON_MATCHING` guard (never compiled by the exact build) and long matching notes in comments;
+  both are being tidied.
 
 ## How exact matching works
 
@@ -106,7 +114,8 @@ own copies: Visual C++ 6.0 with Service Pack 3 (the compiler and linker), Wine o
 it, the original `game.exe` 1.006 (its SHA256 is checked), and a Python environment from
 `requirements-research.txt`. The build also reads per-file inventories made from the original
 executable, which are not in the repository, and a build configuration the gate writes under
-`build/r/`, so a fresh clone is not yet a one-command build. With those in place:
+`build/r/`, so a fresh clone is not yet a one-command build; the section "Fresh clone" of the build
+document lists every input and the commands in order. With those in place:
 
 ```sh
 ./test.command
