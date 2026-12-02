@@ -349,7 +349,7 @@ would be cleaner); `UnknownMap8324E0` vs `Map`; a very long
 
 ```text
 You are the owner/integrator of the Red Alert 2 exact-match decompilation in
-/Users/ivalice/Code/redalert2-native (macOS; the build runs VC6 under Wine).
+<repo> (macOS; the build runs VC6 under Wine).
 Read AGENTS.md, then docs/HANDOFF.md ("Owner handoff (2026-10-24)" is your
 starting point), docs/ORIGINAL_TARGET_PROCESS.md (workflow, Worker rules,
 completion criteria), docs/ORIGINAL_TARGET_BUILD.md and
@@ -428,5 +428,5 @@ address order with `accept_sources.py`, full build, commit. Record names in
 
 - Python with capstone/pefile: `private/matching-pilot/20261020T123117Z/env/bin/python`
   (set `RA2_PYTHON` for `build.command`/`test.command`).
-- Canonical working copy: `/Users/ivalice/Code/redalert2-native` on the
+- Canonical working copy: `<repo>` on the
   internal SSD. Current owner commands use that absolute path.

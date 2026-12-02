@@ -5,7 +5,7 @@ one source per original translation unit, with each unit keeping its own header 
 work ran from 04:00Z to about 18:00Z on account 2.
 
 The numbers below were read from docs/STATUS.md at main `c7577f385`. Residual detail is in
-docs/ROUTE_A_RESIDUALS.md, and per-landing records are in docs/HANDOFF.md.
+docs/history/ROUTE_A_RESIDUALS.md, and per-landing records are in docs/HANDOFF.md.
 
 This report contains no code bytes.
 
