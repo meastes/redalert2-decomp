@@ -13,6 +13,7 @@ import time
 import capstone
 import pefile
 from coff import Coff
+import common
 from compiler_output import classify
 import data_bindings
 
@@ -179,16 +180,13 @@ class Audit:
         require(len(raw) == TARGET_BYTES and self.sha(raw) == TARGET_SHA256, 'Wrong supplied executable')
         self.pe = pefile.PE(data=raw)
         self.base = self.pe.OPTIONAL_HEADER.ImageBase
-        self.decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-        self.decoder.detail = True
+        self.decoder = common.capstone_x86(detail=True)
 
     def path(self, path):
         path = Path(path)
         return path if path.is_absolute() else self.repository / path
 
-    @staticmethod
-    def sha(data):
-        return hashlib.sha256(data).hexdigest()
+    sha = staticmethod(common.sha)
 
     def read(self, path, expected=None):
         path = self.path(path)

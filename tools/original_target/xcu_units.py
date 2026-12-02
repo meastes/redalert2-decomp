@@ -76,8 +76,8 @@ class Image:
             name = data[o:o + 8].rstrip(b'\0').decode()
             vsize, va, rsize, raw = struct.unpack_from('<IIII', data, o + 8)
             self.sections.append((name, base + va, vsize, rsize, raw))
-        import capstone
-        self.decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        import common
+        self.decoder = common.capstone_x86()
 
     def offset(self, address):
         for _, va, _, rsize, raw in self.sections:

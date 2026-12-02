@@ -5,19 +5,15 @@ an entire emitted object's structure, all section bytes, symbols and relocations
 in addition to a single positively identified implicit helper and closed sources.
 Unknown output and references refuse. Game-region comparison stays in V4.
 """
-import hashlib
 import json
 from pathlib import Path
 import struct
+from common import sha
 
 
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def object_structure(coff):
