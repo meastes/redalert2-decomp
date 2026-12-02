@@ -8,6 +8,9 @@ Earlier owner periods are in [history/](history/).
 ## Secondary goal: data as source (user, 2026-12-02)
 - Data reproduced from source is a standing secondary goal (AGENTS.md); acceptance and .text unchanged. Now: 394,176 of 607,960 B authored (64.8%), 90.4% with the generated fastmath tables. codex1 (.rdata) and codex2 (.data) work data\\data_worklist_1202.csv in the coordination folder (referenced ranges first); codex3/codex4 stay paused.
 
+## Code tail closed 2026-12-02
+- Init_Control_Animation 0x5E8130 landed exact (lane F16, user's word; [evidenced-no-op] with condition (ii) unmet, counted on 0x5E8130 and its Loops helper 0x5E1490) and List_Proc 0x5F6690 earlier the same day: no parked code function remains. Data as source (secondary goal) now takes the capacity: codex1 and codex2 on data\\data_worklist_1202.csv.
+
 ## Code tail deadline 2026-12-08 (user, 2026-12-01)
 
 - List_Proc (base M0, private/dossiers/f9/e_m0a.py) and Init_Control_Animation (base qb_M_totbt, private/dossiers/f10) are the open code functions. Codex scored search until 2026-12-08: codex1 List_Proc (pointer 2 points at the GetParent address at WM_RBUTTONDOWN; one more node before the reset loop), codex2 ICA (caller block node counts; data/type tie at 91). Harness: coordination tools/c2score (lane O224).
