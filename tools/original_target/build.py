@@ -636,6 +636,9 @@ def integrate(config, audit, manifest, destination, library=None, assembly=None,
         (scaffold/(name+'.bin')).write_bytes(bytes(data))
     import generated_data
     generated_receipts = generated_data.place(config, generated, manifest['accepted'], audit.original, destination, scaffold, pe)
+    # Post-link build stamps (user approval 2026-12-03): the fields written from manifests/build_stamps.json.
+    import build_stamps
+    stamp_receipts = build_stamps.place(build_stamps.load(), audit.original, scaffold, pe)
     if plan:
         parts, receipts, symbolic = transferred_parts(audit,manifest,(plan['symbols'],plan['source']))
     else:
@@ -713,6 +716,7 @@ def integrate(config, audit, manifest, destination, library=None, assembly=None,
                library_bytes=sum(r['bytes'] for r in library_receipts),
                assembly_regions=assembly_receipts, assembly_bytes=sum(r['bytes'] for r in assembly_receipts),
                generated_data_modules=generated_receipts, generated_data_bytes=sum(r['bytes'] for r in generated_receipts),
+               build_stamps=stamp_receipts, build_stamp_bytes=sum(r['bytes'] for r in stamp_receipts),
                assembly_data_sections=assembly_data, assembly_data_bytes=sum(r['bytes'] for r in assembly_data),
                assembly_data_refused=assembly_data_refused,
                remaining_text_scaffold_bytes=limit-base-text.VirtualAddress-sum(r['bytes'] for r in receipts)-sum(r['bytes'] for r in library_receipts)-sum(r['bytes'] for r in assembly_receipts),
@@ -868,15 +872,15 @@ def main():
 
 
 def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,generated,destination,started,stages,phase):
-    import library_build, assembly_build, generated_data
+    import library_build, assembly_build, generated_data, build_stamps
     # A gate that fails from here on still leaves a receipt (whole_file_receipt.py).
     global GATE_STARTED; GATE_STARTED=not args.shift_module
     # Pin authored tools and source catalog at build start. Verify again at end.
     inputs=[REPOSITORY/'manifests/toolchain.json',
             *[Path(__file__).with_name(name) for name in ['build.py','remote_compile.py','canonical.py','catalog_io.py','source_paths.py','verify_manifest.py','coff.py','compiler_output.py',
                                                            'library_build.py','library_identity.py','library_link.py',
-                                                           'assembly_tools.py','assembly_build.py','assembly_link.py','generated_data.py','job_control.py','data_measure.py']],
-            *generated_data.inputs(generated),
+                                                           'assembly_tools.py','assembly_build.py','assembly_link.py','generated_data.py','build_stamps.py','job_control.py','data_measure.py']],
+            *generated_data.inputs(generated), build_stamps.MANIFEST,
             *([library_build.MANIFEST] if library else []),
             *([assembly_build.MANIFEST, *[REPOSITORY/s for s in assembly['sources'] + assembly_build.revised_sources(assembly)], *[REPOSITORY/s for s in assembly.get('includes', {})]] if assembly else [])]
     for population in catalog['populations']:
@@ -946,6 +950,8 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
                       # The measure's denominator and the bytes taken from the supplied executable (user 2026-12-01).
                       'data_measured_bytes':data_measure_result['measured_bytes'],
                       'data_excluded_bytes':data_measure_result['excluded_bytes'],
+                      # Post-link build stamps (user approval 2026-12-03): outside the measure, their own line.
+                      'data_stamped_bytes':data_measure_result.get('stamped_bytes', 0),
                       'data_with_generated_bytes':data_measure_result['with_generated_bytes'],
                       # Tracked assembly data (lane O223): inside data_reproduced_bytes; only-assembly bytes.
                       'data_assembly_bytes':data_measure_result.get('assembly_data_bytes', 0),

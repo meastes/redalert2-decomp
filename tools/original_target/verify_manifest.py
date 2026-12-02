@@ -765,7 +765,13 @@ class Audit:
         address = bases.pop()
         if address < self.base:
             return False
-        return bytes(section['data']) == self.original(address, len(section['data']))
+        # A post-link build stamp record (build_stamps.py) is compared after the step writes it.
+        import build_stamps
+        try:
+            data = build_stamps.stamp(bytes(section['data']), address)
+        except ValueError:
+            return False
+        return data == self.original(address, len(section['data']))
 
     def relocated_data_duplicate(self, coff, index, section, candidates):
         """Initialized data with pointers a unit defines (string-name tables,
@@ -817,7 +823,8 @@ class Audit:
                 addend = struct.unpack_from('<I', piece, offset - value)[0]
                 struct.pack_into('<I', piece, offset - value, (bound + addend) & 0xffffffff)
             try:
-                if bytes(piece) != self.original(address, len(piece)):
+                import build_stamps
+                if build_stamps.stamp(bytes(piece), address) != self.original(address, len(piece)):
                     return False
             except ValueError:
                 return False

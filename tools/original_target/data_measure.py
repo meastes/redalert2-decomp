@@ -35,6 +35,11 @@ the original there (assembly_build.place_data, the rules of verify_manifest.defi
 count in the authored headline (tracked handwritten assembly from the TibSun archive is authored source) and are
 listed with their bytes per kind. A refused section counts nothing.
 
+Post-link build stamps (user approval 2026-12-03; build_stamps.py, manifests/build_stamps.json): the two 64-byte
+records the original's build stamped after linking (BuildNumber, BuildDate) are their own kind, outside the measure
+like the excluded kinds and on their own line ("Post-link build stamps"): the source lays the placeholders and the
+build's stamp step writes the fields from meaning-level values, so no data-from-source credit.
+
 Data stays out of acceptance and out of Reproduced .text: this is a report, never a credit
 (docs/DATA_AS_SOURCE.md). Nothing here is written into sources; outputs hold counts and addresses
 only.
@@ -78,7 +83,11 @@ KINDS = (
     ('imports', 'Import (descriptors, IAT, ILT, names)'),
     ('resources', 'Resources (.rsrc)'),
     ('headers', 'Headers, debug directory'),
+    ('stamps', 'Post-link build stamps (BuildNumber, BuildDate)'),
 )
+# The post-link build stamps (user approval 2026-12-03): outside the measure, on their own line, never credited.
+STAMPED = ('stamps',)
+OUTSIDE = EXCLUDED + STAMPED
 CODE = {name: index + 1 for index, (name, _) in enumerate(KINDS)}
 BSS = len(KINDS) + 1
 STRING_TYPES = ('string', 'TerminatedCString', 'unicode', 'TerminatedUnicode')
@@ -293,6 +302,9 @@ def classify(pe, catalog, repository=REPOSITORY):
             if name.startswith('__real@') and isinstance(value, int):
                 image.mark(value, value + (4 if name.startswith('__real@4') else 8), CODE['floats'])
     _rtti(image, repository)
+    import build_stamps
+    for start, end in build_stamps.ranges():
+        image.mark(start, end, CODE['stamps'])
     return image
 
 
@@ -467,11 +479,12 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_da
             row['rest'] += n
     file_backed = sum(row['bytes'] for name, row in rows.items() if name != 'bss')
     excluded = sum(rows[name]['bytes'] for name in EXCLUDED)
-    measured = file_backed - excluded
-    reproduced = sum(row['proven'] for name, row in rows.items() if name != 'bss' and name not in EXCLUDED)
+    stamped = sum(rows[name]['bytes'] for name in STAMPED)
+    measured = file_backed - excluded - stamped
+    reproduced = sum(row['proven'] for name, row in rows.items() if name != 'bss' and name not in OUTSIDE)
     # With generated modules: the authored bytes plus each proven module's whole block, counted once (bytes of the
     # excluded kinds never count).
-    left_out = {0, BSS} | {CODE[name] for name in EXCLUDED}
+    left_out = {0, BSS} | {CODE[name] for name in OUTSIDE}
     keep = bytes(0 if code in left_out else 1 for code in range(256))     # kind -> 1 where the measure counts it
     with_generated = bytearray(proven)
     for module in generated:
@@ -503,6 +516,8 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_da
                 # file-backed less the excluded kinds (excluded_bytes, taken from the supplied executable).
                 file_backed_bytes=file_backed, measured_bytes=measured, excluded_bytes=excluded,
                 excluded_kinds=list(EXCLUDED), reproduced_bytes=reproduced,
+                # Post-link build stamps: outside the measure (measured_bytes leaves them out), never credited.
+                stamped_bytes=stamped,
                 reproduced_percent=round(100.0 * reproduced / measured, 3) if measured else 0.0,
                 with_generated_bytes=reproduced + generated_bytes,
                 with_generated_percent=round(100.0 * (reproduced + generated_bytes) / measured, 3) if measured else 0.0,
@@ -551,13 +566,16 @@ def table_markdown(result):
         total = {k: sum(result['kinds'][n][k] for n in names) for k in columns}
         cell = '**%s**' if bold else '%s'
         lines.append('| %s | %s |' % (cell % label, ' | '.join(cell % format(total[k], ',') for k in columns)))
-    measured = [name for name, _ in KINDS if name not in EXCLUDED]
+    measured = [name for name, _ in KINDS if name not in OUTSIDE]
     for name in measured:
         add(dict(KINDS)[name], [name])
     add('Measured total (file-backed, less the kinds taken from the supplied executable)', measured, bold=True)
     for name in EXCLUDED:
         add('%s: excluded, taken from the supplied executable' % dict(KINDS)[name], [name])
     add('Taken from the supplied executable, not reproduced (user, 2026-12-01)', list(EXCLUDED), bold=True)
+    if 'stamps' in result['kinds']:
+        add('Post-link build stamps: written by the build\'s stamp step from manifests/build_stamps.json, outside the '
+            'measure (user, 2026-12-03)', list(STAMPED), bold=True)
     row = result['kinds']['bss']
     lines.append('| Zero-initialised globals (bss), not file-backed | %s | (no bytes to prove; %s laid out) | %s | %s |' % (
         format(row['bytes'], ','), format(result['bss_laid_out_bytes'], ','), format(row['referenced'], ','),
@@ -588,7 +606,7 @@ def latest_build_figure(repository=REPOSITORY):
                 measured = receipt['data_file_backed_bytes'] - excluded
             return (receipt['data_reproduced_bytes'], measured, when,
                     receipt.get('data_with_generated_bytes'), receipt.get('data_generated_flagged_constants', []),
-                    excluded)
+                    excluded, receipt.get('data_stamped_bytes'))
     return None
 
 
@@ -599,13 +617,16 @@ def progress_columns(repository=REPOSITORY):
     figure = latest_build_figure(repository)
     if figure is None:
         return dict(data_reproduced_bytes='', data_reproduced_share='', data_with_generated_bytes='',
-                    data_with_generated_share='', data_measured_bytes='', data_excluded_bytes='')
+                    data_with_generated_share='', data_measured_bytes='', data_excluded_bytes='',
+                    data_stamped_bytes='')
     return dict(data_reproduced_bytes=figure[0], data_reproduced_share='%.3f%%' % (100.0 * figure[0] / figure[1]),
                 # The "with generated modules" sub-line (lane O104): its own series, empty before it started.
                 data_with_generated_bytes='' if figure[3] is None else figure[3],
                 data_with_generated_share='' if figure[3] is None else '%.3f%%' % (100.0 * figure[3] / figure[1]),
                 # The denominator and the excluded line (user 2026-12-01, lane O221): new columns from that row on.
-                data_measured_bytes=figure[1], data_excluded_bytes=figure[5])
+                data_measured_bytes=figure[1], data_excluded_bytes=figure[5],
+                # Post-link build stamps (user approval 2026-12-03): their own column, outside the denominator.
+                data_stamped_bytes='' if figure[6] is None else figure[6])
 
 
 def restate(result):
@@ -615,7 +636,7 @@ def restate(result):
         return result
     excluded = sum(result['kinds'][name]['bytes'] for name in EXCLUDED)
     measured = result['file_backed_bytes'] - excluded
-    reproduced = sum(row['proven'] for name, row in result['kinds'].items() if name != 'bss' and name not in EXCLUDED)
+    reproduced = sum(row['proven'] for name, row in result['kinds'].items() if name != 'bss' and name not in OUTSIDE)
     with_generated = result.get('with_generated_bytes', reproduced) - (result['reproduced_bytes'] - reproduced)
     return dict(result, measured_bytes=measured, excluded_bytes=excluded, excluded_kinds=list(EXCLUDED),
                 reproduced_bytes=reproduced, reproduced_percent=round(100.0 * reproduced / measured, 3),
@@ -674,6 +695,9 @@ def main():
     print('taken from the supplied executable, not reproduced: %s B (%s)' % (
         format(result['excluded_bytes'], ','), ', '.join('%s %s' % (dict(KINDS)[n], format(result['kinds'][n]['bytes'], ','))
                                                          for n in EXCLUDED)))
+    if result.get('stamped_bytes'):
+        print('post-link build stamps, outside the measure: %s B (written from manifests/build_stamps.json)' % format(
+            result['stamped_bytes'], ','))
 
 
 if __name__ == '__main__':
