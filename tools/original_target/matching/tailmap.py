@@ -29,6 +29,10 @@ Each bucket's summary line is followed by the docs/VC6_MATCHING_NOTES.md section
 manifests/bucket_notes.csv (lane L1); print one with
 `python3 tools/original_target/notes_index.py --section "<title>"`. --notes prints the summary of the
 tail_buckets.csv already written, with those sections, without compiling anything."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
+import common  # noqa: E402
 import collections
 import csv
 import hashlib
@@ -50,7 +54,7 @@ OUT = R.MANIFEST / 'tail_buckets.csv'
 NOTES = R.MANIFEST / 'bucket_notes.csv'
 CACHE = R.WORK / 'tailmap'
 GUARD = re.compile(r'^#ifdef RA2_NON_MATCHING\b[^\n]*', re.M)
-MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+MD = common.capstone_x86()
 
 
 def family(name):

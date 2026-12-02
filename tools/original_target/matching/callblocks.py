@@ -26,6 +26,10 @@ blockers as 'unit:entry:symbol:status[:worker]' joined by ' | ', carry = blocker
 prints the callers whose blockers are all exact now (released) and those still blocked. Nothing is written.
 
 Results are cached per unit under build/r/callblocks/ by source, header and rows state."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
+import common  # noqa: E402
 import collections
 import contextlib
 import csv
@@ -46,7 +50,7 @@ VERSION = 'v1'
 OUT = R.MANIFEST / 'caller_blocks.csv'
 CACHE = R.WORK / 'callblocks'
 BUCKETS = ('inline_call', 'calls_differ', 'inline_body')
-MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+MD = common.capstone_x86()
 
 
 def compile_variant(unit, info, text, options, tag):

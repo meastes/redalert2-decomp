@@ -1,6 +1,9 @@
 """ptrbind.py UNIT: an unbound data symbol (.bss/.data) the unit defines, pointed to by a dir32 field of a
 bound data section of the same object, takes the original pointer's value at that field (every field
 that points to it must agree). The whole-file audit compares that pointer again. Run from tools/original_target."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import json, os, struct, sys
 sys.path.insert(0, os.getcwd())
 import rebuild as R

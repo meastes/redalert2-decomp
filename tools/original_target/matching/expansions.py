@@ -10,6 +10,10 @@ reproduces). Their difference is the number of sites the exact row expands.
 
 Prints per unit and in total: image call sites in exact rows, source sites in exact rows, expanded sites; and
 the image's call sites in rows that are not exact. Nothing in rebuild/ is written."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
+import common  # noqa: E402
 import collections
 import hashlib
 import json
@@ -32,7 +36,7 @@ def main():
     if text.count(old) != 1:
         sys.exit('OLD must occur exactly once in %s (found %d)' % (header, text.count(old)))
     audit = Audit(R.ROOT, json.loads(R.CONFIG.read_text())['executable'])
-    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md = common.capstone_x86()
     units = R.load_json(R.UNITS, {})
     totals = collections.Counter()
     try:

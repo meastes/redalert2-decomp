@@ -31,6 +31,9 @@ build/r/flex/<unit>.txt and reused while the unit's source is unchanged). Allowa
 allowed for the function to be compiled into the build rather than only counted: nothing; a count-holding
 declaration; a mask; an unverified reference; the parent landing (a row exact only inside one parked parent,
 named in gap_reason; the parent's row carries `brings`, the rows and bytes its landing would add)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import csv
 import collections
 import re
@@ -86,7 +89,7 @@ def probe(unit, entries):
         if '--probe' not in sys.argv:
             return None
         out.parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/guardprobe.py'), unit] + sorted(entries),
+        r = subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/matching/guardprobe.py'), unit] + sorted(entries),
                            capture_output=True, text=True)
         out.write_text(r.stdout + r.stderr)
     text = out.read_text()

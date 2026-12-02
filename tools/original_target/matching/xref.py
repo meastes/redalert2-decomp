@@ -2,6 +2,9 @@
 name mischa85's names.csv and the rebuild tree (symbols.csv) give that address. A translation table
 for carrying an old body into the rebuild tree's names (lane R)."""
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
+import sys
 import rebuild as R
 cat = R.main_catalog()
 by = {r['entry']: r for r in cat['regions']}

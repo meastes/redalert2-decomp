@@ -9,6 +9,9 @@ Worker and the catalog-derived kinds are recomputed every run; a header or tooli
 hand (--note) and kept until the unit lands or a new note replaces it, because the catalog line alone
 does not say why a header is wrong; any kind set with --note is kept the same way (held_manual). Units that are no longer pending lose both fields.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import collections
 import csv
 import re

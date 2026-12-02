@@ -7,6 +7,9 @@ reference. Step 2 binds the `_$S<n>` guard bytes the thunks test: each is read f
 row at the offset where the object's thunk refers to it, and bound only when every reference of the
 name in the unit's rows agrees (the audit later compares every byte again). Run `rebuild.py check
 UNIT --learn` afterwards."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import json, struct, sys
 import rebuild as R
 from coff import Coff

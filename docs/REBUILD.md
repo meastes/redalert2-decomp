@@ -74,7 +74,7 @@ compile all count. A check is current only when it is of the same source and the
 symbol, `rebuild.last_check`); before this the test was the source alone, so a unit given rows after its
 check counted them as parked (2,006 rows / 560 KB on the progress line of 2026-11-19 21:51Z; 1,168 rows /
 497 KB, tailmap's count, once the 113 units with such checks were checked again). Functions inside a unit's range with no row at all
-(main has no bound for them) are not parked rows: `tools/original_target/nodraft_queue.py` lists them as `no_main_row` in
+(main has no bound for them) are not parked rows: `tools/original_target/matching/nodraft_queue.py` lists them as `no_main_row` in
 `manifests/no_draft_queue.csv` beside the no_draft rows main has an exact body for (`main_exact`).
 Two counts of exact functions sit side by side (review session, 2026-11-20; no rule or credit change;
 `rebuild_census.function_level`, the census line "Exact functions", progress.py's `function_level_*` columns):
@@ -97,7 +97,7 @@ Series break (lane O41, 2026-11-22T22:31Z): from the first row with `c_body_byte
 
 Lane guidance (lane L1, 2026-11-19). Before working a parked row, read three things:
 
-1. Its bucket in `manifests/tail_buckets.csv` (`tools/original_target/tailmap.py`; `tools/original_target/tailmap.py --notes` prints the summary
+1. Its bucket in `manifests/tail_buckets.csv` (`tools/original_target/matching/tailmap.py`; `tools/original_target/matching/tailmap.py --notes` prints the summary
    without compiling) and the compiler notes for that bucket from `manifests/bucket_notes.csv`. Each bucket lists
    the sections of main's `docs/VC6_MATCHING_NOTES.md` that address it; read only those, one at a time:
    `python3 tools/original_target/notes_index.py --section "Register allocation"` (the index of every section is
@@ -108,7 +108,7 @@ Lane guidance (lane L1, 2026-11-19). Before working a parked row, read three thi
    frame layout (Study42)" and the frame-slot sections; unbound is binding ("Literals, function statics and data
    order", "Select-any COMDAT copies"); calls_differ, no_draft and text_if0 start from the reference texts
    ("Westwood source idioms", "From the ra2-decomp guide", "YR twin adoption").
-2. Its history on main in `manifests/tail_history.csv` (`tools/original_target/mainhist.py`, no compile): main's accepting commit
+2. Its history on main in `manifests/tail_history.csv` (`tools/original_target/matching/mainhist.py`, no compile): main's accepting commit
    and date, flags, miss-index tries, the sessions whose commits name it, the notes sections that cite it, and
    "first-try on main" or "hard on main". A hard row's main source (`main_source`) and the sessions named are the
    first evidence; a first-try row that is hard here points at this tree's context (headers, unit order, a
@@ -144,7 +144,7 @@ index regenerated (`python3 tools/original_target/notes_index.py --write docs/VC
 - **The head of a unit's object contribution** (lane R4). `rebuild.py init --auto` also takes the rows
   before mischa85's range that its map leaves to no named module and that main files under the unit's
   source (initializers, then class-factory or constructor code), never reaching another unit's range.
-  Drafts guarded as unplaced are tried again without their guard (`tools/original_target/unguard.py`) and kept unguarded
+  Drafts guarded as unplaced are tried again without their guard (`tools/original_target/matching/unguard.py`) and kept unguarded
   only when the unit gains exact rows and loses none.
 - **`MapClass::Place_Firestorm_Wall` and `Place_Wall` take a non-const `BuildingTypeClass *`** (lane R4).
   The original's mangled names say so (`...PAVBuildingTypeClass@@@Z`, mischa85 names.csv at 0x56A480 and
@@ -306,7 +306,7 @@ and lists them on their own Gate line.
 
 Statements kept only to steer the inliner (review session, 2026-11-19) are a budget that may not grow
 (`inliner_statements`, 0): an explicit trailing `return;` or a like statement that does no work and only stops or
-forces an expansion is a last resort, after definition order, the caller's inline budget (`tools/original_target/inline_probe.py`)
+forces an expansion is a last resort, after definition order, the caller's inline budget (`tools/original_target/matching/inline_probe.py`)
 and the reference texts are checked; it carries a judgment note starting `inliner:` that records those checks,
 and the census counts such rows on their own Gate line. The first one (Reset_Buddy_Ladders) is gone: its cause
 was upstream, main's helper standing in for `Request_Game_Channel_List(1, false)` (lane R33).
@@ -353,20 +353,20 @@ the adopted text does.
   adoption index, progress, time log and worker rows.
 - `tools/original_target/`: adopt, check, catalog and census tools. They need this repository's private inputs (the
   original executable and the compiler), which are not published.
-  `tools/original_target/ptrbind.py UNIT` binds an unbound data symbol of the unit (.bss/.data) that a bound data section of
+  `tools/original_target/matching/ptrbind.py UNIT` binds an unbound data symbol of the unit (.bss/.data) that a bound data section of
   the same object points to, from the original pointer at that field (every pointer must agree; the audit
   compares it again); first used for auddev's `_audioDataStruct` (codex2 landing, 2026-11-18).
-  `tools/original_target/keptcopy.py` also binds a select-any template copy when the image holds several copies byte-identical
+  `tools/original_target/matching/keptcopy.py` also binds a select-any template copy when the image holds several copies byte-identical
   to ours (every relocation bound and agreeing), in the unit's own table with the count in `kept_copies`.
-  `tools/original_target/tblbind.py UNIT` binds data tables made only of pointers to string literals (which databind cannot
+  `tools/original_target/matching/tblbind.py UNIT` binds data tables made only of pointers to string literals (which databind cannot
   place): each literal where its own bytes occur exactly once, then the table filled with those addresses where
   it occurs exactly once; anything not unique is refused (owner ruling, 2026-11-18). First used for mainopt's
   label tables and options' HotkeyName (codex2 landing).
-  `tools/original_target/held.py CATALOG_LOG [--write] [--note UNIT=KIND:TEXT]` refreshes `held_reason` and `held_note` on
+  `tools/original_target/matching/held.py CATALOG_LOG [--write] [--note UNIT=KIND:TEXT]` refreshes `held_reason` and `held_note` on
   every pending unit of `units.json` from a catalog run's "left out" lines (worker, header, tooling,
   mismatch, binding, owner) and prints the breakdown by kind with bytes; header and tooling notes are set by
   hand with `--note` and kept until the unit lands.
-  `tools/original_target/order_search.py UNIT ENTRY [--split] [--alt ALTS.json]` searches ordinary matching iteration for one
+  `tools/original_target/matching/order_search.py UNIT ENTRY [--split] [--alt ALTS.json]` searches ordinary matching iteration for one
   function in a scratch copy of its unit (the tree's file is not written): the order of adjacent independent
   statements and declarations, declared-then-assigned locals, pre/post increment, for/while form, and statement
   texts from the twin, the archive or main given in ALTS. Each variant is compiled under the compiler lock and

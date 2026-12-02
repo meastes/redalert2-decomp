@@ -1,6 +1,9 @@
 """carry.py ENTRY...: main's accepted body for each row (class b work): its source file, symbol and the
 function text cut from main's source, followed by the names its references take in the rebuild tree
 (xref). Read-only (lane R2)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import re, sys, subprocess
 import rebuild as R
 import guard
@@ -20,4 +23,4 @@ for arg in sys.argv[1:]:
         print(text[m.start():end])
     if not hits:
         print('(definition of %s not found by name)' % name)
-subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/xref.py')] + sys.argv[1:])
+subprocess.run([sys.executable, '-B', str(R.ROOT / 'tools/original_target/matching/xref.py')] + sys.argv[1:])

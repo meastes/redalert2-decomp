@@ -5,6 +5,9 @@ and the original vtable holds A there, or (b) main's row at A carries the same C
 after the unit's range, before the next unit mischa85 places by evidence, and outside every other
 unit's range. The unit's range then ends after the last such row, and every main row in between joins
 the unit (rows outside mischa85's module range need not be exact; learning names the ones that are)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import json, struct, sys
 import rebuild as R
 import guard

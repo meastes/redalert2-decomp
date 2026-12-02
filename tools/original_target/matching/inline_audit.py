@@ -14,6 +14,10 @@ difference, reports:
 A family the image calls out of line from exact rows while parked rows expand it is consistent (a budget
 case); one the image never calls out of line but parked rows call (ours_calls), or one the image always calls
 out of line at depth one, points at the header's definition. Nothing is written."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
+import common  # noqa: E402
 import collections
 import csv
 import hashlib
@@ -49,7 +53,7 @@ def main():
     for r in catalog['regions']:
         if r.get('symbol'):
             names.setdefault(r['entry'], r['symbol'])
-    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md = common.capstone_x86()
     sites = collections.defaultdict(collections.Counter)     # target -> Counter(state)
     callers = collections.defaultdict(list)
     for r in catalog['regions']:

@@ -13,6 +13,9 @@ Two groups, per unit (address order inside a unit):
 Columns: group, unit, held_by (the worker holding the unit in workers.csv, else empty), entry, bytes (body bytes
 for main_exact; empty for no_main_row, whose extent is unknown), symbol, main_source, main_symbol, evidence.
 Reads tail_buckets.csv as tailmap.py last wrote it; run tailmap.py --write first for a fresh queue."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import csv
 
 import rebuild as R

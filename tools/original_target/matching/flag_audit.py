@@ -20,6 +20,9 @@ them by class:
                       units.json; a row that only moves another row's window is not itself a judgment).
 
 Only rows of units.json (accepted rows of the tree) are read. Output: one line per finding, then the counts."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import argparse
 import csv
 import io
@@ -28,7 +31,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 PROVENANCE = ROOT / 'manifests/provenance.csv'
 UNITS = ROOT / 'manifests/units.json'
 RULING = 'flag_audit.py, owner ruling 2026-11-25 after the independent review, lane O93'

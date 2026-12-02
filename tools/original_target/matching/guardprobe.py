@@ -7,6 +7,9 @@ it loses, and whether the guard's own functions are all exact when it is open (t
 it stands). Per wanted row (the given entries, else every row not exact now): the guards that make it exact
 alone, or "none alone" (it needs several guards together, a binding, or a bound). Count-sensitive guards are
 listed but never opened."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import collections
 import json
 import re

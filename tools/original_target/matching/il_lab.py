@@ -31,6 +31,9 @@ past the 1000 floor, 8 per statement, to reach thresholds above 1000); LABSHORT=
 Measured with it (ownrdraw, 2026-11-20): Dictionary<unsigned, WinData>::keyHash 48, the node's ??_G 50,
 ~WinData 50, ??_GWideWstring 50, getPointer 132, WinData::operator= 132, Set_Wide_Text 116, Remove_Node 140,
 shrink 248, remove(key, value) 378, remove(key) 62, Restore_Child 106, Copy_List about 280."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import json
 import os
 import re
