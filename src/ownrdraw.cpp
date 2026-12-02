@@ -11261,6 +11261,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				}
 				TextNode * node = ((NodeList *)data)->Add_Node(length);
 				if (node != NULL) {
+					node->Reserved_04 = 0; // RA2: [evidenced-no-op] candidate (owner's ruling): Add_Node has already cleared it; stored again here, the later store is the one C2 keeps, so the inlined Add_Node clears Reserved_04 after the list head store as the image does (its out-of-line row 0x6003D0 and Combo_Proc keep Add_Node's order); gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler takes the same statement for the same residue (data/attempts.csv 2026-12-01, H7: a redundant node->id = 0 before node->data = wide); the function is exact with it and 2 instruction lines off without it (lanes O245, O247); the image cannot tell whether the original cleared the field twice
 					node->Reserved_0C = wide_messages;
 					if (wide_messages) {
 						wcscpy(node->Data, (wchar_t *)lparam);
