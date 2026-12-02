@@ -308,7 +308,7 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
         # (lane R4).
         named = sorted((int(m['start'], 16), int(m['end'], 16)) for k, m in modules.items()
                        if not k.startswith('unk_') and k != unit)
-        claimed = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit]
+        claimed = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit and i.get('range')]
         inside = lambda a, spans: any(lo <= a < hi for lo, hi in spans)
         mine_src = lambda r: r['source'].rsplit('/', 1)[-1] == unit + '.cpp'
         walk = list(before)
@@ -329,7 +329,7 @@ def init_unit(unit, source=None, option_index=None, start=None, end=None, auto=F
             while lo_i > 0 and mine(table[lo_i - 1]): lo_i -= 1
             while hi_i + 1 < len(table) and mine(table[hi_i + 1]): hi_i += 1
             group = [a for a in table[lo_i:hi_i + 1] if mine(a)]
-            others = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit]
+            others = [(int(i['range'][0], 16), int(i['range'][1], 16)) for k, i in units.items() if k != unit and i.get('range')]
             first = min(group + [start])
             if first < start and not any(s < start and e > first for s, e in others):
                 start = first

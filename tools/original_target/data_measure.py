@@ -154,7 +154,9 @@ def prove(audit, groups):
     audit.original_type_descriptors()
     for key, path in groups:
         coff = Coff(Path(path).read_bytes())
-        candidates = audit.population(dict(canonical_compile_group=key))[0]
+        # A data-only unit's group carries its own reference table (canonical.CanonicalAudit.verify_data_units).
+        candidates = getattr(audit, 'data_unit_candidates', {}).get(key) or \
+            audit.population(dict(canonical_compile_group=key))[0]
         audit.bind_data_only(coff, candidates)
         audit.rtti_layout(coff, candidates)
         for index, section in enumerate(coff.sections, 1):
@@ -648,6 +650,11 @@ def main():
             compiled.append((rows, path))
             groups.append(('fresh-%03d' % index, path))
         audit.verify_fresh(args.build, compiled, jobs=1)
+        data_units = []
+        for offset, unit in enumerate(catalog.get('data_units', [])):
+            data_units.append((unit, args.build / ('compile-%03d' % (len(compiled) + offset)) / 'accepted.obj'))
+            groups.append(('data-' + unit['unit'], data_units[-1][1]))
+        audit.verify_data_units(data_units)
         result = run_on_build(audit, catalog, args.build, groups)
     if args.table:
         print(table_markdown(result))

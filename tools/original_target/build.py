@@ -442,19 +442,22 @@ def compile_sources(config, catalog, destination):
         pinned = json.loads((REPOSITORY/'manifests/toolchain.json').read_text())['compiler']
         memo = {}
     units, planned, keys, pending = [], [], [], []
-    for index, (key, rows) in enumerate(groups.items()):
+    # Data-only units (canonical.validate_data_units) compile after the code groups, one group each, no rows.
+    items = [(key, rows, None) for key, rows in groups.items()] + \
+        [(('data-' + u['unit'], tuple(u['options'])), [], u) for u in catalog.get('data_units', [])]
+    for index, (key, rows, data_unit) in enumerate(items):
         population, options = key[0], key[1]
         directory = destination/('compile-%03d'%index); directory.mkdir()
         source = directory/'accepted.cpp'
         # A module source holds several of the group's regions: read it once, in source order.
-        unit_sources = list(OrderedDict.fromkeys(r['source'] for r in rows))
+        unit_sources = [data_unit['source']] if data_unit else list(OrderedDict.fromkeys(r['source'] for r in rows))
         text = b'\n'.join(source_path(REPOSITORY,s).read_bytes() for s in unit_sources)
         source.write_bytes(text)
         obj = directory/'accepted.obj'
         args = compiler_arguments(options)
         units.append(dict(cwd=directory, source=source, obj=obj, log=directory/'compile.log',
                           returncode=directory/'returncode.txt', args=args))
-        planned.append((population, options, rows, directory, source, obj))
+        planned.append((population, options, rows, directory, source, obj, data_unit))
         cached = None
         if cache is not None:
             cached = group_cache_key(text, args, include_closure(text, headers, memo), headers, pinned)
@@ -478,8 +481,8 @@ def compile_sources(config, catalog, destination):
     if failed and session['killed_hung_compilers']:
         # Only a killed (hung) compiler earns a retry; real errors still fail.
         session['retry'] = compile_units(config, destination, [units[i] for i in failed], 'compile-retry')
-    outputs, receipts = [], []
-    for index, (population, options, rows, directory, source, obj) in enumerate(planned):
+    outputs, data_outputs, receipts = [], [], []
+    for index, (population, options, rows, directory, source, obj, data_unit) in enumerate(planned):
         returncode = int((directory/'returncode.txt').read_text().strip())
         require(returncode == 0 and obj.exists(), 'Compile failed: '+str(directory/'compile.log'))
         cached, reused = keys[index]
@@ -490,9 +493,13 @@ def compile_sources(config, catalog, destination):
                 temporary = folder/(cached+name+'.tmp%d' % os.getpid())
                 shutil.copyfile(path, temporary); os.replace(temporary, folder/(cached+name))
         receipts.append(dict(group=index, returncode=returncode, population=population, options=list(options),
-                             source_sha256=sha(source.read_bytes()), sources=[r['source'] for r in rows],
+                             source_sha256=sha(source.read_bytes()),
+                             sources=[data_unit['source']] if data_unit else [r['source'] for r in rows],
                              object_sha256=sha(obj.read_bytes()), cache_key=cached, reused=reused))
-        outputs.append((rows,obj))
+        if data_unit:
+            data_outputs.append((data_unit, obj))
+        else:
+            outputs.append((rows,obj))
     print('Compiled %d groups (%d tracked sources) in %d %s sessions, %.1fs'%(
         len(planned), sum(len(p[2]) for p in planned), len(session['sessions']), session['backend'],
         session['seconds'] + session.get('retry', {}).get('seconds', 0)), flush=True)
@@ -501,7 +508,7 @@ def compile_sources(config, catalog, destination):
             cache, sum(1 for k in keys if k[1]), len(keys), len(pending)), flush=True)
     write_json(destination/'compile-receipt.json', dict(session=session, groups=receipts,
                                                          object_cache=None if cache is None else str(cache)))
-    return outputs
+    return outputs, data_outputs
 
 
 def transferred_parts(audit, manifest, shift=None):
@@ -882,8 +889,9 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
     # The catalog is pinned by its digest (a sharded index pins every shard).
     catalog_key=str(args.manifest.resolve().relative_to(REPOSITORY))
     fingerprints[catalog_key]=catalog_io.digest(args.manifest,catalog_blobs)
-    compiled=compile_sources(config,catalog,destination); phase('compile')
+    compiled,data_compiled=compile_sources(config,catalog,destination); phase('compile')
     manifest=audit.verify_fresh(destination,compiled,jobs=args.verify_jobs); phase('verify fresh objects')
+    data_unit_receipts=audit.verify_data_units(data_compiled)
     integrate(config,audit,manifest,destination,library,assembly,args.shift_module,generated); phase('integrate and link')
     original=audit.read(config['executable'])
     if args.shift_module:
@@ -917,11 +925,13 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
         try:
             import data_measure
             data_measure_result=data_measure.run_on_build(audit,catalog,destination,
-                                                          [('fresh-%03d'%i,obj) for i,(_,obj) in enumerate(compiled)])
+                                                          [('fresh-%03d'%i,obj) for i,(_,obj) in enumerate(compiled)] +
+                                                          [('data-'+u['unit'],obj) for u,obj in data_compiled])
         except Exception as error:
             data_measure_result=dict(error='%s: %s'%(type(error).__name__,str(error)[:300]))
         phase('data measure')
     report.update(canonical_manifest_sha256=fingerprints[catalog_key],tracked_sources=len(catalog['regions']),
+                  data_only_units=data_unit_receipts,
                   tracked_headers=catalog.get('headers', []),
                   discarded_output_receipt_sha256=sha((destination/'discarded-output-receipt.json').read_bytes()),
                   body_bytes=manifest['body_bytes'],padding_bytes=manifest['frozen_padding_bytes'],
@@ -958,7 +968,7 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
         whole_file_receipt.record('build.command',report['whole_file_exact'],report['output_sha256'],
                                   build_receipt=str(destination/'build-receipt.json'))
     if not args.keep_intermediates:
-        remove_intermediates(destination,len(compiled))
+        remove_intermediates(destination,len(compiled)+len(data_compiled))
     print(stages.table('build stages'),file=sys.stderr,flush=True)
     waits=report['lock_waits']
     if waits:

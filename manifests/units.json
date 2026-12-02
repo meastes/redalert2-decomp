@@ -172768,5 +172768,80 @@
    "_RAD_60": "00a6fcd8",
    "_RAD_90": "00a6fcb0"
   }
+ },
+ "_source": {
+  "kind": "data",
+  "source": "src/_source.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_source.cpp (SourceName); its own object: link order puts its .rdata between _script's (0x79AB00) and _vanim's (0x79ACA0), not conquer's (codex2 data3 _source packet, lane O280)"
+ },
+ "_theater": {
+  "kind": "data",
+  "source": "src/_theater.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_theater.cpp (Theaters, RA2's three records from the codex1 data3 conquer packet); its own object: link order puts it after _source's .rdata, before _vanim's (lane O280)"
+ },
+ "_surface": {
+  "kind": "data",
+  "source": "src/_surface.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_surface.cpp (HicolorFlag; codex2 data3 _surface packet)"
+ },
+ "_zbuffer": {
+  "kind": "data",
+  "source": "src/_zbuffer.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_zbuffer.cpp:16 (ZGradients; codex2 data3 _zbuffer packet)"
+ },
+ "vqalib_vertag": {
+  "kind": "data",
+  "source": "src/vqalib_vertag.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/vqalib/vertag.cpp:55-56 (VerTag, ReqTag; archive vqalib/task.cpp:1614-1615 keeps their symbols; codex2 data3 vqalib_vertag packet)"
  }
 }

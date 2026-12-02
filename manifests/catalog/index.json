@@ -8,7 +8,8 @@
     "population_references",
     "regions",
     "headers",
-    "source_quality_checkpoint"
+    "source_quality_checkpoint",
+    "data_units"
   ],
   "catalog": {
     "schema": "ra2-canonical-source-v1",
@@ -2746,7 +2747,100 @@
       "bounded_catchup": "823 existing regions named/navigable;789 multiline sources use four bounded storage views. Zero new recovery/body credit; full counts unchanged.",
       "connected_storage": "17 new copy methods share 16/24-byte layouts; seven initializer/copy pairs share both dispatch tables and one class declaration; concrete game identities and tails0c/10/14 remain uncertain.",
       "connected_message": "Actual base/node constructors, admission/focus and accepted gadget operations share observed layouts and original base-call/table connections. Node30 is UTF16 pointer, correcting native slot vocabulary; larger drawing caller and HSV remain unrecovered."
-    }
+    },
+    "data_units": [
+      {
+        "unit": "_source",
+        "source": "src/_source.cpp",
+        "source_sha256": "090a2469ab4db3ac57607627d2ee6d9835ab788d22bf2abb08397cafa3e9000a",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_source.cpp (SourceName); its own object: link order puts its .rdata between _script's (0x79AB00) and _vanim's (0x79ACA0), not conquer's (codex2 data3 _source packet, lane O280)",
+        "references": {
+          "??_C@_03ML@Air?$AA@": 8183780,
+          "??_C@_04KLFL@East?$AA@": 8183800,
+          "??_C@_04PMIE@West?$AA@": 8183784,
+          "??_C@_05EIBM@North?$AA@": 8183808,
+          "??_C@_05NFLC@South?$AA@": 8183792,
+          "?SourceName@@3QBQBDB": 7973712
+        }
+      },
+      {
+        "unit": "_surface",
+        "source": "src/_surface.cpp",
+        "source_sha256": "ab7c7cf68764943e003b586ba416de29225f91147e41e75ea832e480927ee4d8",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_surface.cpp (HicolorFlag; codex2 data3 _surface packet)",
+        "references": {
+          "?HicolorFlag@@3_NA": 8183816
+        }
+      },
+      {
+        "unit": "_theater",
+        "source": "src/_theater.cpp",
+        "source_sha256": "574f4ff9cf4e879a80f03ccd14c519551c3f054921f7c0043096411f47c24c4a",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_theater.cpp (Theaters, RA2's three records from the codex1 data3 conquer packet); its own object: link order puts it after _source's .rdata, before _vanim's (lane O280)",
+        "references": {
+          "?Theaters@@3QBUTheaterDataType@@B": 7973736
+        }
+      },
+      {
+        "unit": "_zbuffer",
+        "source": "src/_zbuffer.cpp",
+        "source_sha256": "3813716c3b3ad815b126523177dd1b34e582cabddb10c9cd6ca999809172c7ca",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/_zbuffer.cpp:16 (ZGradients; codex2 data3 _zbuffer packet)",
+        "references": {
+          "?ZGradients@@3PAUZGradStruct@@A": 8184168
+        }
+      },
+      {
+        "unit": "vqalib_vertag",
+        "source": "src/vqalib_vertag.cpp",
+        "source_sha256": "1ab1d0b9c7f02e902278e3cede63a7a54ead500d37e33e1514307873c394992c",
+        "options": [
+          "/O2",
+          "/Ob2",
+          "/G5",
+          "/Gy",
+          "/Gr",
+          "/GR"
+        ],
+        "evidence": "TibSun code/vqalib/vertag.cpp:55-56 (VerTag, ReqTag; archive vqalib/task.cpp:1614-1615 keeps their symbols; codex2 data3 vqalib_vertag packet)",
+        "references": {
+          "?ReqTag@@3PADA": 8394096,
+          "?VerTag@@3PADA": 8394020
+        }
+      }
+    ]
   },
   "populations": [
     "rebuild-audattr",

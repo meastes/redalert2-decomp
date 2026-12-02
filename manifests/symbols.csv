@@ -160,14 +160,19 @@ symbol,address,evidence
 ??_7?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@@@6B@,0x007AF25C,RTTI: the complete object locator before 0x007AF25C names .?AV?$VectorClass@PAUAnimationPalette@Map@WorldDominationTour@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)
 ??_7?$VectorClass@PAUKamikazeControl@@@@6B@,0x007A53D4,RTTI: the complete object locator before 0x007A53D4 names .?AV?$VectorClass@PAUKamikazeControl@@ (the element is a struct; mischa85 names.csv has the class spelling) (lane O103)
 ??_C@_03EDOL@PAL?$AA@,0x007EB5E8,"image: the pointer at 0x007EB5E4 (PaletteExtension, palette) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_03ML@Air?$AA@,0x007CDFE4,"image: SourceName (0x79AB50) points here; codex2 data3 _source packet, lane O281"
 ??_C@_04EGHG@Wait?$AA@,0x007CD7F8,"image: the pointer at 0x007CD7E4 (Missions +112, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_04KLFL@East?$AA@,0x007CDFF8,"image: SourceName (0x79AB50) points here; codex2 data3 _source packet, lane O281"
 ??_C@_04LCOO@Move?$AA@,0x007CD8F4,"image: the pointer at 0x007CD77C (Missions +8, mission) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_04MLBM@Hunt?$AA@,0x007CD888,"image: the pointer at 0x007CD7B0 (Missions +60, mission) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_04NKD@Open?$AA@,0x007CD830,"image: the pointer at 0x007CD7D4 (Missions +96, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_04PMIE@West?$AA@,0x007CDFE8,"image: SourceName (0x79AB50) points here; codex2 data3 _source packet, lane O281"
 ??_C@_05BJMK@QMove?$AA@,0x007CD8EC,"image: the pointer at 0x007CD780 (Missions +12, mission) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_05BKOF@Sleep?$AA@,0x007CD904,"image: the pointer at 0x007CD774 (Missions, mission) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_05DDCD@Eaten?$AA@,0x007CD8BC,"image: the pointer at 0x007CD798 (Missions +36, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_05EIBM@North?$AA@,0x007CE000,"image: SourceName (0x79AB50) points here; codex2 data3 _source packet, lane O281"
 ??_C@_05LEJJ@Enter?$AA@,0x007CD8CC,"image: the pointer at 0x007CD790 (Missions +28, mission) holds it and the literal's bytes equal the image's there; lane O220"
+??_C@_05NFLC@South?$AA@,0x007CDFF0,"image: SourceName (0x79AB50) points here; codex2 data3 _source packet, lane O281"
 ??_C@_06BEMO@Ambush?$AA@,0x007CD890,"image: the pointer at 0x007CD7AC (Missions +56, mission) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_06EBHE@Patrol?$AA@,0x007CD828,"image: the pointer at 0x007CD7D8 (Missions +100, mission) holds it and the literal's bytes equal the image's there; lane O220"
 ??_C@_06GPOE@Rescue?$AA@,0x007CD84C,"image: the pointer at 0x007CD7C8 (Missions +84, mission) holds it and the literal's bytes equal the image's there; lane O220"
@@ -2681,6 +2686,7 @@ symbol,address,evidence
 ?Reposition_Sidebar@PowerClass@@UAEXXZ,0x0061D130,slot +88 of ??_7PowerClass@@6B@ at 007a832c; main row ?Reposition_Sidebar@PowerClass@@UAEXXZ
 ?Reposition_Sidebar@RadarClass@@UAEXXZ,0x006306D0,slot +88 of ??_7RadarClass@@6B@ at 007a871c; main row ?Reposition_Sidebar@RadarClass@@UAEXXZ
 ?Reposition_Sidebar@SidebarClass@@UAEXXZ,0x006819A0,slot +88 of ??_7MouseClass@@6BSidebarClass@@@ at 0079a954; main row ?Reposition_Sidebar@SidebarClass@@UAEXXZ
+?ReqTag@@3PADA,0x00801570,"image: the $REQ$ string at 0x801570 (36 B with its terminator); codex2 data3 vqalib_vertag packet, lane O281"
 ?Request_Channel_Join@@YIHPAUChannel@WOL@@ABVWstring@@VWideWstring@@@Z,0x00744700,inferred: wonline rows 00744930 differ only at its sites
 ?Request_Disk@CD@@UAE_NW4DiskID@@@Z,0x0046E520,slot +04 of ??_7CD@@6B@ at 0079d868; main row ?Insert_Disk@CD@@UAE_NH@Z
 ?Request_Match@@YI_NXZ,0x0075A920,"main row ?Unknown_0075a920@@YI_NXZ, which sends the Match request (wonline rows 00759e20)"
@@ -3075,6 +3081,7 @@ symbol,address,evidence
 ?User_Tooltip@@YI?AVWideWstring@@ABUUser@WOL@@@Z,0x0073F250,inferred: wonline rows 0073f5f0 0073f850 differ only at its sites
 ?Value@ObjectClass@@UBEHXZ,0x005D2D20,slot +16c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Value@ObjectClass@@UAEHXZ
 ?Value@TechnoClass@@UBEHXZ,0x006D3150,slot +16c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Value@TechnoClass@@UAEHXZ
+?VerTag@@3PADA,0x00801524,"image: the $VER$ string at 0x801524 (73 B with its terminator); codex2 data3 vqalib_vertag packet, lane O281"
 ?VideoBackBufferAllowed@@3_NA,0x007F4CC4,"TibSun startup.cpp global ([Video] VideoBackBuffer, read in WinMain); main binds 0x7F4CC4 in Allocate_Surfaces 0x519500"
 ?Visual_Character@FootClass@@UBE?AW4VisualType@@_NPBVHouseClass@@@Z,0x004C8FA0,slot +68 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot25@FootClass@@UAEH_NH@Z
 ?Visual_Character@LocomotionClass@@UAG?AW4VisualType@@E@Z,0x0053D4C0,slot +38 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Visual_Character@LocomotionClass@@UAGH_N@Z

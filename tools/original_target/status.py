@@ -18,6 +18,13 @@ import subprocess
 import sys
 
 import catalog_io
+
+
+def _z7_units():
+    """Units (code and data-only) whose recorded option set ends with /Z7 (canonical.recorded_options)."""
+    units = json.loads((Path(__file__).resolve().parents[2] / 'manifests/units.json').read_text())
+    named = sorted(u for u, i in units.items() if i['options'][-1:] == ['/Z7'])
+    return '{:,} of {:,} ({})'.format(len(named), len(units), ', '.join(named) or 'none')
 from build import FIXED_LAYOUT
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -492,9 +499,16 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
              '| Matched in src-final (main), not yet in the rebuild (main\'s accepted entries with no rebuild catalog '
              'row; body bytes; stays until it reaches zero) | | {} |'.format(
                  '{:,} functions / {:,} B'.format(*cat['main_only']) if cat.get('main_only') else 'n/a'),
-             '| Accepted | {:,} regions | {:,} functions in {:,} units{} |'.format(main['regions'],
-                 int(r['functions_exact']), int(r['units']), '; function-level {:,} functions'.format(
+             '| Accepted | {:,} regions | {:,} functions in {:,} units{}{} |'.format(main['regions'],
+                 int(r['functions_exact']), int(r['units']),
+                 # Data-only units (lane O281): counted in units from their first row, named apart.
+                 ' ({:,} with code, {:,} data-only: no code, data placed from source; 444 before lane O281)'.format(
+                     int(r['units']) - int(r['data_units']), int(r['data_units'])) if r.get('data_units') not in
+                 (None, '', '0') else '',
+                 '; function-level {:,} functions'.format(
                      int(r['function_level_functions'])) if r.get('function_level_functions') else ''),
+             '| Units compiled with /Z7 (debug information, recorded per unit as /GR is; lane O281: the image\'s MISC '
+             'debug directory names tsun.dbg; 13 units lose rows under it) | | {} |'.format(_z7_units()),
              '| Provenance (docs/REBUILD.md; body plus padding) | | adopted {:,} fn / {:,} B; reshaped from '
              'src/ {:,} / {:,} B; fresh {:,} / {:,} B; Windows workers {:,} / {:,} B |'.format(
                  int(r['a_functions']), int(r['a_bytes']), int(r['b_functions']), int(r['b_bytes']),
