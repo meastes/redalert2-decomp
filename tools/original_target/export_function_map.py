@@ -72,7 +72,7 @@ def render(table):
 
 def load(repository=REPOSITORY):
     repository = Path(repository)
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     path = repository / 'manifests/original_target/non_exact.json'
     drafts = json.loads(path.read_text()).get('rows', []) if path.exists() else []
     return catalog, drafts

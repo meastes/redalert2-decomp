@@ -84,7 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    catalog_path = catalog_io.locate(REPOSITORY)
+    catalog_path = catalog_io.locate_frozen(REPOSITORY)
     catalog = catalog_io.load(catalog_path)
     accepted = accepted_sources(catalog)
     # Regenerate each seed from the inventory pass its population was accepted

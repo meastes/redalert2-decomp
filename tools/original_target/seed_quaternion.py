@@ -22,7 +22,7 @@ def verify_native(inventory, repository):
     audit = Audit(repository, "private/original-target-20261020/inputs/game.exe")
     graph = guarded_graph(audit, inventory, ENTRY)
     require(graph["body_sha256"] == BODY_SHA256, "Frozen quaternion body differs")
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     receivers = Receivers(repository, catalog, audit, inventory, graph, None)
     for target, (symbol, cleanup) in PROVIDERS.items():
         require(receivers.accepted(target)["symbol"] == symbol and receivers.cleanup(target) == cleanup,

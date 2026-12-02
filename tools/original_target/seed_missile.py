@@ -29,7 +29,7 @@ def verify_native(inventory, repository):
     require(graph["body_sha256"] == BODY_SHA256, "Frozen missile body differs")
     require([switch["bound"] for switch in graph["switches"]] == [5, 4],
             "Missile dispatch shapes differ")
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     receivers = Receivers(repository, catalog, audit, inventory, graph, None)
     for target, (symbol, cleanup) in PROVIDERS.items():
         require(receivers.accepted(target)["symbol"] == symbol and receivers.cleanup(target) == cleanup,

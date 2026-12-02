@@ -44,7 +44,7 @@ class Locations(unittest.TestCase):
   if configured:
    wrong_dir=root/'configured';wrong_dir.mkdir(exist_ok=True);(wrong_dir/'LIBCMT.LIB').write_bytes(b'wrong configured archive');config['libraries']=[str(wrong_dir)]
   path=root/'config.json';path.write_text(json.dumps(config),encoding='utf-8')
-  with patch.dict(os.environ,{'RA2_CONFIG':str(path)}),patch('verify_manifest.Audit'),patch('catalog_io.locate',return_value=root/'manifest.json'),patch('catalog_io.load',return_value=dict(regions=[],headers=[])):
+  with patch.dict(os.environ,{'RA2_CONFIG':str(path)}),patch('verify_manifest.Audit'),patch('catalog_io.locate_frozen',return_value=root/'manifest.json'),patch('catalog_io.load',return_value=dict(regions=[],headers=[])):
    return _environment(root,None)[3],default
  def test_default_sp3_media_location_supported(self):archives,path=self.environment();self.assertEqual(archives,{'LIBCMT.LIB':path})
  def test_wrong_configured_archive_does_not_hide_pinned_default(self):archives,path=self.environment(configured=True);self.assertEqual(archives,{'LIBCMT.LIB':path})

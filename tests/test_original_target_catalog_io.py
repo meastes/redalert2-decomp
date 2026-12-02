@@ -101,21 +101,28 @@ class CatalogShardTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'shard name'):
             catalog_io.dump(catalog, self.path)
 
-    def test_legacy_form_and_locate(self):
+    def test_legacy_form_and_locate_frozen(self):
         legacy = self.root / catalog_io.LEGACY
         legacy.parent.mkdir(parents=True)
         catalog_io.dump(sample(), legacy)
-        self.assertEqual(catalog_io.locate(self.root), legacy)
+        self.assertEqual(catalog_io.locate_frozen(self.root), legacy)
         self.assertEqual(catalog_io.load(legacy), sample())
         self.assertEqual(catalog_io.digest(legacy), catalog_io.sha(legacy.read_bytes()))
         catalog_io.dump(sample(), self.path)
         with self.assertRaisesRegex(ValueError, 'Both'):
-            catalog_io.locate(self.root)
+            catalog_io.locate_frozen(self.root)
         legacy.unlink()
-        self.assertEqual(catalog_io.locate(self.root), self.path)
+        self.assertEqual(catalog_io.locate_frozen(self.root), self.path)
         self.assertEqual(catalog_io.digest(self.path), catalog_io.sha((self.path / catalog_io.INDEX).read_bytes()))
         index = json.loads((self.path / catalog_io.INDEX).read_bytes())
         self.assertEqual(catalog_io.header_document(index)['headers'], sample()['headers'])
+
+    def test_locate_tree_is_not_the_frozen_catalog(self):
+        # lane O275: this tree's catalog (manifests/catalog) and the frozen src-final one are distinct paths;
+        # the former name `locate` stays the frozen one until its last callers move.
+        self.assertEqual(catalog_io.locate_tree(self.root), self.root / 'manifests/catalog')
+        self.assertNotEqual(catalog_io.locate_tree(self.root), catalog_io.locate_frozen(self.root))
+        self.assertIs(catalog_io.locate, catalog_io.locate_frozen)
 
     def test_load_git_reads_both_forms(self):
         def git(*args):

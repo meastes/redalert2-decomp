@@ -242,7 +242,7 @@ def optional_rect_scan(body, frozen, params, conv, entry, inventory, repository,
         require(frozen == seed.nonnegative_tests(seed.reindent(source[span[1]:].strip())),
                 "Scan source differs from the frozen export")
         audit = Audit(repository, "private/original-target-20261020/inputs/game.exe")
-        catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+        catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
         native_binding(repository, audit, inventory, entry,
                        tuple(int(call[1][4:], 16) for call in proof[2]), catalog)
     except (ValueError, TypeError, KeyError, OSError):

@@ -29,7 +29,7 @@ def verify_native(repository, inventory):
     audit = Audit(repository, "private/original-target-20261020/inputs/game.exe")
     graph = guarded_graph(audit, inventory, ENTRY)
     require(graph["body_sha256"] == BODY_SHA256, "Frozen Bullet extent differs")
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     receivers = Receivers(repository, catalog, audit, inventory, graph, None)
     signatures = {
         0x437690: ("?Set_00437690@Vector3@@", 12),

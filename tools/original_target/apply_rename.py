@@ -160,7 +160,7 @@ from canonical import CanonicalAudit, compile_group_key, separate_unit_populatio
 from source_paths import source_path
 import catalog_io
 
-CATALOG = catalog_io.locate(REPOSITORY)
+CATALOG = catalog_io.locate_frozen(REPOSITORY)
 SYMBOLS = REPOSITORY / 'manifests/symbols.json'
 
 

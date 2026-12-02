@@ -263,7 +263,7 @@ def accepted_wide_member_view(repository,inventory,caller,callee,body,root_param
             import catalog_io
             from verify_manifest import Audit
             from collections import defaultdict
-            catalog=catalog_io.load(catalog_io.locate(repository),references=False);mapped=defaultdict(list)
+            catalog=catalog_io.load(catalog_io.locate_frozen(repository),references=False);mapped=defaultdict(list)
             for row in catalog.get('regions',[]):mapped[row['entry']].append(row)
             _CONTEXTS[key]=mapped,Audit(repository,'private/original-target-20261020/inputs/game.exe')
         mapped,audit=_CONTEXTS[key]

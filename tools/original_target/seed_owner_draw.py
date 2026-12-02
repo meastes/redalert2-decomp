@@ -50,7 +50,7 @@ def verify_native(inventory,repository):
             if value in addresses:found.add(value)
     require(found==addresses,'OwnerDraw local-static references differ')
 
-    catalog=catalog_io.load(catalog_io.locate(repository),references=False)
+    catalog=catalog_io.load(catalog_io.locate_frozen(repository),references=False)
     receivers=Receivers(repository,catalog,audit,inventory,graph,None)
     verify_graph(graph,receivers)
 

@@ -87,7 +87,7 @@ def main():
     from verify_manifest import Audit, TARGET_SHA256
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
-    catalog_path = catalog_io.locate(REPOSITORY)
+    catalog_path = catalog_io.locate_frozen(REPOSITORY)
     catalog = catalog_io.load(catalog_path)
     accepted = accepted_sources(catalog)
     inventory = Inventory()

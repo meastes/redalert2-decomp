@@ -41,7 +41,7 @@ class SeedBatchRefusalTests(unittest.TestCase):
             stack.enter_context(mock.patch('inventory.Inventory', return_value=object()))
             stack.enter_context(mock.patch('seed_fallback.frozen_inventory', return_value=object()))
             stack.enter_context(mock.patch('seed_fallback.has_fallback', return_value=False))
-            stack.enter_context(mock.patch.object(seed.catalog_io, 'locate', return_value=self.root))
+            stack.enter_context(mock.patch.object(seed.catalog_io, 'locate_frozen', return_value=self.root))
             stack.enter_context(mock.patch.object(seed.catalog_io, 'load', return_value={}))
             stack.enter_context(mock.patch.object(seed, 'accepted_sources', return_value={}))
             stack.enter_context(mock.patch.object(seed, 'seed', side_effect=render))

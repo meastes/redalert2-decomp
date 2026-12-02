@@ -394,7 +394,7 @@ def hidden_unit_groups(records, rows_by_file, unit_bindings, group_of):
 def load_inputs(repository, executable):
     import catalog_io
     import rename_files
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     regions = {r['entry']: r for r in catalog['regions']}
     code_owner = {}
     for path in sorted((repository / 'manifests/original_target/modules').glob('*.json')):

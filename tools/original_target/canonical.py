@@ -1136,7 +1136,7 @@ def validate_includes(data, headers, name=None, sdk=None):
 
 
 def dependency_headers(audit, sources):
-    location = catalog_io.locate(audit.repository)
+    location = catalog_io.locate_tree(audit.repository)
     stored = audit.document(location / catalog_io.INDEX if catalog_io.is_sharded(location) else location)
     headers = validate_headers(audit.repository, catalog_io.header_document(stored))
     pending = set()
@@ -1186,6 +1186,24 @@ def validate_assembly_ledger(repository):
     if path.exists():
         import assembly_tools
         assembly_tools.validate_manifest(json.loads(path.read_text()), repository)
+
+
+def validate_provenance(repository):
+    """manifests/provenance.csv (one line per accepted function, rebuild.py): every row has exactly the header's
+    field count. A note with an unquoted comma or quote shifts its text into the next columns (review 2026-12-02,
+    lane O275: one row had 18 fields, part of a C++ signature in first_try), and every reader then takes the wrong
+    value without an error."""
+    path = Path(repository) / 'manifests/provenance.csv'
+    if not path.exists():
+        return
+    import csv
+    import io
+    rows = csv.reader(io.StringIO(path.read_text(encoding='utf-8'), newline=''))
+    header = next(rows, None)
+    require(bool(header), 'provenance.csv has no header')
+    bad = ['line %d: %d fields' % (rows.line_num, len(row)) for row in rows if len(row) != len(header)]
+    require(not bad, 'provenance.csv rows whose field count differs from the header (%d): %s' % (
+        len(header), '; '.join(bad[:5])))
 
 
 def validate_catalog(repository, catalog, modules=True):
@@ -1293,6 +1311,7 @@ def validate_catalog(repository, catalog, modules=True):
         actual = {p.relative_to(repository).as_posix() for p in (repository/tree.SOURCES).rglob('*')
                   if p.suffix in tree.SOURCE_SUFFIXES}
         require(set(paths) | pending == actual, 'Uncatalogued/missing rebuild sources')
+        validate_provenance(repository)
         return read
     import non_exact
     drafts = non_exact.draft_only_sources(repository, catalog)
