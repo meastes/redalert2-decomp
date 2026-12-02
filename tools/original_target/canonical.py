@@ -35,8 +35,7 @@ def compiler_arguments(options):
     # Rebuild tree (tree.py): structure packing at the compiler's default (/Zp8), as the class
     # headers it adopts were matched with; main's tree keeps /Zp4.
     # It also defines NDEBUG and WIN32, the release settings of the original project (assert off).
-    base = [a for a in BASE_COMPILER_ARGUMENTS if not (tree.REBUILD and a == '/Zp4')]
-    base += ['/DNDEBUG', '/DWIN32'] if tree.REBUILD else []
+    base = [a for a in BASE_COMPILER_ARGUMENTS if a != '/Zp4'] + ['/DNDEBUG', '/DWIN32']
     if '/GR' in options:
         return ['/GR' if a == '/GR-' else a for a in base] + [o for o in options if o != '/GR']
     return base + options
@@ -527,7 +526,7 @@ def validate_inline_asm(data, row, archive=None, require_archive=False, blocks=N
     if not blocks:
         require(flag is None and citations is None, 'inline_asm flag on a source without an __asm block')
         return 0
-    if flag == 'binary-derived' and tree.REBUILD:
+    if flag == 'binary-derived':
         # Binary-derived inline assembly (user, 2026-11-29): allowlisted rows only, cited to the image.
         return validate_binary_derived_asm(row, blocks)
     require(flag == 'evidenced', 'Inline assembly (__asm) in a C/C++ candidate without inline_asm: evidenced '
@@ -1002,8 +1001,6 @@ def atl_pin_record(manifest=None):
 def uses_atl(data):
     """Whether a rebuild unit text includes an ATL wrapper header (its compile then also searches
     the pinned ATL tree)."""
-    if not tree.REBUILD:
-        return False
     text = data.decode('latin-1') if isinstance(data, bytes) else data
     return any(re.search(r'^[ \t]*#[ \t]*include[ \t]*"%s"' % re.escape(w), text, flags=re.M) for w in ATL_WRAPPERS)
 
@@ -1072,7 +1069,7 @@ def validate_includes(data, headers, name=None, sdk=None):
     an RA2_SDK_HEADERS block, naming a pinned SDK file (`sdk`, default the pin)."""
     # Apply preprocessing character/line/comment phases before recognizing
     # directives, so comments or continuations cannot hide a dependency.
-    text = data.decode('latin-1') if tree.REBUILD else data.decode()   # the rebuild keeps OEM-encoded units byte for byte (combuf.cpp's box-drawing literals); directives are ASCII
+    text = data.decode('latin-1')   # the tree keeps OEM-encoded units byte for byte (combuf.cpp's box-drawing literals); directives are ASCII
     for old, new in [] if '??' not in text else [('??=', '#'), ('??/', chr(92)), ('??\'', '^'), ('??(', '['),
                      ('??)', ']'), ('??!', '|'), ('??<', '{'), ('??>', '}'), ('??-', '~')]:
         text = text.replace(old, new)
@@ -1101,7 +1098,7 @@ def validate_includes(data, headers, name=None, sdk=None):
             switch.pop()
         elif kind.startswith('include'):
             angle = re.fullmatch(r'\s*#\s*include\s*<([^<>"\n]+)>\s*', line)
-            if angle is not None and tree.REBUILD:
+            if angle is not None:
                 # Rebuild tree: every unit compiles with the pinned system headers after its own;
                 # an angle include may also name a tracked header (searched first, as /I is).
                 if angle[1].replace('\\', '/') in headers:
@@ -1114,22 +1111,16 @@ def validate_includes(data, headers, name=None, sdk=None):
                 require(sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is not None,
                         'SDK include does not resolve to a pinned header: <%s>' % angle[1])
                 continue
-            if angle is not None:
-                require(name in SDK_WRAPPERS, 'Angle include outside an SDK wrapper header (canonical.SDK_WRAPPERS)')
-                require(any(switch), 'SDK include outside an #ifdef %s block' % SDK_SWITCH)
-                require(sdk_resolve(angle[1], sdk_pin() if sdk is None else sdk) is not None,
-                        'SDK include does not resolve to a pinned header: <%s>' % angle[1])
-                continue
             match = re.fullmatch(r'\s*#\s*include\s+"([^"\n]+)"\s*', line)
-            spelled = match[1].replace('\\', '/') if match is not None and tree.REBUILD else match and match[1]
-            if match is not None and tree.REBUILD and name and '/' in name and \
+            spelled = match[1].replace('\\', '/') if match is not None else None
+            if match is not None and name and '/' in name and \
                     name.rpartition('/')[0] + '/' + spelled in headers:
                 spelled = name.rpartition('/')[0] + '/' + spelled     # beside the including header first
-            if match is not None and tree.REBUILD and spelled not in headers and \
+            if match is not None and spelled not in headers and \
                     sdk_resolve(spelled, sdk_pin() if sdk is None else sdk) is not None:
                 continue    # a quoted include of a pinned system header (found through /I, as VC6 does)
             require(match is not None and spelled in headers, 'Untracked/noncanonical include dependency' +
-                    (': "%s"' % match[1] if match is not None and tree.REBUILD else ''))
+                    (': "%s"' % match[1] if match is not None else ''))
             includes.add(spelled)
     require(not switch, 'Unbalanced conditional directive')
     return includes
@@ -1220,7 +1211,7 @@ def validate_catalog(repository, catalog, modules=True):
         require(re.search(r'^\s*#\s*define\s+%s\b' % SDK_SWITCH, data.decode(errors='replace'), flags=re.M) is None,
                 '%s defined in a shared header' % SDK_SWITCH)
         blocks = inline_asm_blocks(data.decode(errors='replace'))
-        if blocks and tree.REBUILD:
+        if blocks:
             # Rebuild tree: a header adopted from the TibSun archive may keep the author's own __asm
             # when every block is in the archive's same-named file (evidenced inline assembly).
             archive = repository / TIBSUN_ARCHIVE / Path(name).name
@@ -1232,7 +1223,7 @@ def validate_catalog(repository, catalog, modules=True):
                     'Inline assembly (__asm) in a shared header not in the TibSun archive: ' + name)
             continue
         require(not blocks, 'Inline assembly (__asm) in a shared header')
-    specializations = header_asm_specializations(headers) if tree.REBUILD else {}
+    specializations = header_asm_specializations(headers)
     ids = [p['id'] for p in catalog['populations']]
     require(len(ids) == len(set(ids)), 'Duplicate populations')
     entries, paths, orders = set(), {}, set()
@@ -1280,12 +1271,12 @@ def validate_catalog(repository, catalog, modules=True):
         data, digest, switched = sources[row['source']]
         require(digest == row['source_sha256'], 'Source hash drift')
         # Rebuild tree: a row emitting a header's explicit asm specialization takes its blocks (lane O16).
-        special = header_asm_rows(row, specializations) if tree.REBUILD else []
+        special = header_asm_rows(row, specializations)
         if len(module_rows.get(row['source'], ())) > 1:
             if row['source'] not in module_blocks:
                 # Rebuild tree: blocks in the unit's file-static/inline helpers reach their rows (2026-11-20).
                 module_blocks[row['source']] = module_inline_asm_blocks(
-                    data.decode(errors='replace'), module_rows[row['source']], helpers=tree.REBUILD)
+                    data.decode(errors='replace'), module_rows[row['source']], helpers=True)
             validate_inline_asm(data, row, repository / TIBSUN_ARCHIVE,
                                 blocks=module_blocks[row['source']][va] + special, unit=Path(row['source']).name)
         elif special:
@@ -1304,23 +1295,13 @@ def validate_catalog(repository, catalog, modules=True):
     validate_assembly_ledger(repository)
     # Draft-only files (non_exact.json: a non-exact draft of a unit without a module, guarded by
     # RA2_NON_MATCHING) are the only uncatalogued sources; the exact build never compiles them.
-    if tree.REBUILD:
-        # Rebuild tree: every unit file is catalogued once it holds an exact row; a unit file
-        # still being matched is listed in manifests/units.json as pending.
-        pending = rebuild_pending_sources(repository)
-        actual = {p.relative_to(repository).as_posix() for p in (repository/tree.SOURCES).rglob('*')
-                  if p.suffix in tree.SOURCE_SUFFIXES}
-        require(set(paths) | pending == actual, 'Uncatalogued/missing rebuild sources')
-        validate_provenance(repository)
-        return read
-    import non_exact
-    drafts = non_exact.draft_only_sources(repository, catalog)
-    require(set(paths) | drafts == {p.relative_to(repository).as_posix() for p in (repository/'src/recovered').rglob('*.cpp')},
-            'Uncatalogued/missing canonical sources')
-    problems = non_exact.validate(repository, catalog)
-    require(not problems, 'Non-exact drafts: ' + '; '.join(problems[:5]))
-    if modules:
-        validate_modules(repository, catalog)
+    # Every unit file is catalogued once it holds an exact row; a unit file still being matched is
+    # listed in manifests/units.json as pending.
+    pending = rebuild_pending_sources(repository)
+    actual = {p.relative_to(repository).as_posix() for p in (repository/tree.SOURCES).rglob('*')
+              if p.suffix in tree.SOURCE_SUFFIXES}
+    require(set(paths) | pending == actual, 'Uncatalogued/missing rebuild sources')
+    validate_provenance(repository)
     return read
 
 
