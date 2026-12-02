@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Adopted from mischa85/RedAlert2 (src/mono.cpp, commit 32ed14c); that file carries no notice of its own.
  * Contains material derived from ra2-decomp, copyright 2026 its contributors, under GPL-3.0-or-later.
- * See rebuild/LICENSE.md and THIRD_PARTY.md.
+ * See LICENSE.md and THIRD_PARTY.md.
  ******************************************************************************/
 
 /**
