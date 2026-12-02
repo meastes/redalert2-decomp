@@ -42,7 +42,7 @@
     "_atexit": 7874954,
     "??_7?$VectorClass@UUndoInfoStruct@@@@6B@": 8041772,
     "??3@YAXPAX@Z": 7871803,
-    "?DeformPointWidth@@3HA": 8554212,
+    "_DeformPointWidth": 8554212,
     "_DeformPoints": 11259564,
     "?MapStartDiagonal@MapRegionClass@@2HA": 10947100,
     "?MapEndDiagonal@MapRegionClass@@2HA": 10947104,
@@ -53,9 +53,9 @@
     "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z": 5537904,
     "?In_Radar@MapClass@@QBE_NABVCell@@@Z": 5548720,
     "??2@YAPAXI@Z": 7872535,
-    "?DeformPointHeight@@3HA": 8554208,
-    "?DeformPointYAdd@@3HA": 8554220,
-    "?DeformPointXAdd@@3HA": 8554216,
+    "_DeformPointHeight": 8554208,
+    "_DeformPointYAdd": 8554220,
+    "_DeformPointXAdd": 8554216,
     "__ramp_corners": 8339828,
     "?Can_Deform_Cell@@YI_NPAVCellClass@@_N@Z": 6836560,
     "?My_In_Radar@@YI_NABVCell@@@Z": 5822992,
@@ -1252,7 +1252,7 @@
         {
           "offset": 46,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -1624,7 +1624,7 @@
         {
           "offset": 134,
           "kind": 6,
-          "symbol": "?DeformPointHeight@@3HA",
+          "symbol": "_DeformPointHeight",
           "target": 8554208,
           "addend": 0,
           "resolved": 8554208
@@ -1640,7 +1640,7 @@
         {
           "offset": 146,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -1656,7 +1656,7 @@
         {
           "offset": 237,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -1664,7 +1664,7 @@
         {
           "offset": 256,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -1696,7 +1696,7 @@
         {
           "offset": 376,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -1704,7 +1704,7 @@
         {
           "offset": 382,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -1880,7 +1880,7 @@
         {
           "offset": 829,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -1996,7 +1996,7 @@
         {
           "offset": 122,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -2020,7 +2020,7 @@
         {
           "offset": 140,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -2028,7 +2028,7 @@
         {
           "offset": 204,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -2036,7 +2036,7 @@
         {
           "offset": 210,
           "kind": 6,
-          "symbol": "?DeformPointHeight@@3HA",
+          "symbol": "_DeformPointHeight",
           "target": 8554208,
           "addend": 0,
           "resolved": 8554208
@@ -2052,7 +2052,7 @@
         {
           "offset": 287,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -2060,7 +2060,7 @@
         {
           "offset": 293,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -2340,7 +2340,7 @@
         {
           "offset": 1159,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -2348,7 +2348,7 @@
         {
           "offset": 1178,
           "kind": 6,
-          "symbol": "?DeformPointHeight@@3HA",
+          "symbol": "_DeformPointHeight",
           "target": 8554208,
           "addend": 0,
           "resolved": 8554208
@@ -2440,7 +2440,7 @@
         {
           "offset": 322,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -2448,7 +2448,7 @@
         {
           "offset": 328,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -2480,7 +2480,7 @@
         {
           "offset": 384,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -2852,7 +2852,7 @@
         {
           "offset": 44,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -2860,7 +2860,7 @@
         {
           "offset": 50,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -2868,7 +2868,7 @@
         {
           "offset": 70,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3024,7 +3024,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3040,7 +3040,7 @@
         {
           "offset": 71,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3048,7 +3048,7 @@
         {
           "offset": 97,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3056,7 +3056,7 @@
         {
           "offset": 159,
           "kind": 6,
-          "symbol": "?DeformPointHeight@@3HA",
+          "symbol": "_DeformPointHeight",
           "target": 8554208,
           "addend": 0,
           "resolved": 8554208
@@ -3316,7 +3316,7 @@
         {
           "offset": 84,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -3324,7 +3324,7 @@
         {
           "offset": 90,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -3332,7 +3332,7 @@
         {
           "offset": 177,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3472,7 +3472,7 @@
         {
           "offset": 65,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -3480,7 +3480,7 @@
         {
           "offset": 96,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -3504,7 +3504,7 @@
         {
           "offset": 187,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3616,7 +3616,7 @@
         {
           "offset": 516,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3648,7 +3648,7 @@
         {
           "offset": 582,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3748,7 +3748,7 @@
         {
           "offset": 7,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220
@@ -3756,7 +3756,7 @@
         {
           "offset": 14,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3764,7 +3764,7 @@
         {
           "offset": 24,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -3848,7 +3848,7 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?DeformPointWidth@@3HA",
+          "symbol": "_DeformPointWidth",
           "target": 8554212,
           "addend": 0,
           "resolved": 8554212
@@ -3856,7 +3856,7 @@
         {
           "offset": 22,
           "kind": 6,
-          "symbol": "?DeformPointXAdd@@3HA",
+          "symbol": "_DeformPointXAdd",
           "target": 8554216,
           "addend": 0,
           "resolved": 8554216
@@ -3864,7 +3864,7 @@
         {
           "offset": 35,
           "kind": 6,
-          "symbol": "?DeformPointYAdd@@3HA",
+          "symbol": "_DeformPointYAdd",
           "target": 8554220,
           "addend": 0,
           "resolved": 8554220

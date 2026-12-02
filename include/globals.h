@@ -408,10 +408,11 @@ extern bool MovieAudioSuspended; // RA2: set while the movie has the audio suspe
 extern "C" int __cdecl _wcsicmp(wchar_t const * left, wchar_t const * right); // RA2: the category compare
 extern SchemeLibrary * TheSchemeLibrary; // RA2: 0x00A76414
 extern bool IsReadingAudioFile; // RA2: set while the streamer reads from a file
-extern int DeformPointXAdd;
-extern int DeformPointYAdd;
-extern int DeformPointWidth;
-extern int DeformPointHeight;
+// TibSun smartdeform.cpp declares these four inside extern "C"; smartdeform_.asm defines them.
+extern "C" int DeformPointXAdd;
+extern "C" int DeformPointYAdd;
+extern "C" int DeformPointWidth;
+extern "C" int DeformPointHeight;
 extern int g_WDTGameSKU; // RA2: 0x00B2668C, 0x2300, the product of the tournament ladder, set at game start in wonline.cpp
 extern long GameStartTime; // RA2: 0x00B2A638, time(0) when the game started
 extern char GameHostName[]; // RA2: 0x00B2A808, the name of the first user of the channel, the host
