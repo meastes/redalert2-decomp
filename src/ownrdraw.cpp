@@ -3718,23 +3718,23 @@ namespace OwnerDraw {
 struct PictureRecord
 {
 		char Reserved_00[0x14];
-	Surface * Image;
+		Surface * Image;
 		char Reserved_18[0x70 - 0x18];
-	int PictureMode;
-	void * Drawer;
-	void const * Shape;
-	bool IsShapeAllocated;
-	int Typed;
-	int TypeRate;
-	int TypeStep;
-	int TypeExtra;
-	int TypingSound;
-	int FrameCount;
-	int Frame;
-	int StartTime;
-	int Delay;
-	HWND Notify;
-	bool IsPlaying;
+		int PictureMode;
+		void * Drawer;
+		void const * Shape;
+		bool IsShapeAllocated;
+		int Typed;
+		int TypeRate;
+		int TypeStep;
+		int TypeExtra;
+		int TypingSound;
+		int FrameCount;
+		int Frame;
+		int StartTime;
+		int Delay;
+		HWND Notify;
+		bool IsPlaying;
 };
 /* The control-mode and timer flow follows gibbo101/ra2-decomp, ResetControlDrawModeAndTimerProc, with the RA2 1.006 mode paths. */
 BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
@@ -3778,13 +3778,13 @@ BOOL __stdcall Init_Control_Animation(HWND window, LPARAM)
 		record->StartTime = GetTickCount();
 		record->Delay = Control_Animation_Loops(parent, window);
 timer:
-		if (record->Delay > 0) {
-			SetTimer(window, 0, record->Delay, NULL);
-			if (animated)
-				record->IsPlaying = true;
-		} else if (animated && record->Shape != NULL) {
-			record->FrameCount = ((short const *)record->Shape)[3];
-			record->IsPlaying = false;
+	if (record->Delay > 0) {
+		SetTimer(window, 0, record->Delay, NULL);
+		if (animated)
+			record->IsPlaying = true;
+	} else if (animated && record->Shape != NULL) {
+		record->FrameCount = ((short const *)record->Shape)[3];
+		record->IsPlaying = false;
 		}
 	}
 	return TRUE;
