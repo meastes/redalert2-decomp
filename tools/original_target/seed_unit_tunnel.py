@@ -19,7 +19,7 @@ def verify_native(inventory, repository):
     from verify_manifest import Audit
     audit=Audit(repository, 'private/original-target-20261020/inputs/game.exe')
     graph=guarded_graph(audit, inventory, ENTRY)
-    catalog=catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog=catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     receivers=Receivers(repository,catalog,audit,inventory,graph,None)
     verify_graph(graph,receivers)
 

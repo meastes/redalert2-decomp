@@ -19,8 +19,8 @@ def covered_spans(root=ROOT):
     """Sorted (start, end) spans of everything we already reproduce."""
     spans = []
     # The tree of record's catalog (manifests/catalog), not src-final's frozen one (manifests/original_target, which
-    # catalog_io.locate finds): reading the frozen catalog listed rows this tree already accepts (lane O99, 2026-11-26).
-    cat = catalog_io.load(Path(root) / 'manifests/catalog')
+    # catalog_io.locate_frozen finds): reading the frozen catalog listed rows this tree already accepts (lane O99, 2026-11-26).
+    cat = catalog_io.load(catalog_io.locate_tree(root))
     for r in cat['regions']:
         spans.append((r['entry'], r['entry'] + max(r.get('full_extent_bytes') or 0, r.get('body_bytes') or 0, 1)))
     for name in ('library.json', 'assembly.json'):

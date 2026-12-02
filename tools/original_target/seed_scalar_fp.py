@@ -198,7 +198,7 @@ def recover(repository,inventory,caller,callee,body,params,prototype,accepted,se
         if key not in _CONTEXTS:
             import catalog_io
             from verify_manifest import Audit
-            cat=catalog_io.load(catalog_io.locate(repository),references=False);rows={}
+            cat=catalog_io.load(catalog_io.locate_frozen(repository),references=False);rows={}
             for row in cat['regions']:rows.setdefault(row['entry'],[]).append(row)
             _CONTEXTS[key]=(rows,Audit(repository,'private/original-target-20261020/inputs/game.exe'),cat)
         rows,audit,cat=_CONTEXTS[key];require(len(rows.get(callee,[]))==1,'Ambiguous accepted scalar')

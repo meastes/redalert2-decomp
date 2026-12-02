@@ -434,7 +434,9 @@ def main():
     catalog = B.load_catalog()
     tm = {r['entry']: r for r in treemap_rows}
     inscope = {r['entry'] for r in B.in_scope(treemap_rows, catalog)}
-    accepted = {r['entry'] for r in catalog_io.load(ROOT / 'manifests/catalog', references=False)['regions']}
+    tree_regions = catalog_io.load(catalog_io.locate_tree(ROOT), references=False)['regions']
+    accepted = {r['entry'] for r in tree_regions}
+    tree_units = len({r['source'] for r in tree_regions})
     sensitive = {int(e, 16) for info in units.values() for e in (info.get('count_sensitive') or {})}
     asm = B.asm_ranges(catalog)
 
@@ -492,9 +494,11 @@ def main():
            'manifests/tail_twins.csv, manifests/b_log_*.csv). Do not edit by hand: edit tail_state.csv and regenerate.'
            % (today, commit), '',
            '| measure | functions | bytes | within %d B | held on a ruling |' % NEAR, '|---|---|---|---|---|',
-           '| ByteMatch unmatched (the upload at this commit: %s of %s functions matched, %s of %s units complete) | %d | %s | %d | %d |'
+           '| ByteMatch unmatched (the upload at this commit, over ByteMatch\'s function list, src-final\'s frozen treemap: '
+           '%s of %s functions matched, %s of %s units complete; STATUS\'s Accepted line counts this tree\'s catalog '
+           'instead, %s functions in %d units) | %d | %s | %d | %d |'
            % (format(total['matched_functions'], ','), format(total['total_functions'], ','), total['complete_units'],
-              total['total_units'], bn, format(bb, ','), bnear, bheld),
+              total['total_units'], format(len(tree_regions), ','), tree_units, bn, format(bb, ','), bnear, bheld),
            '| STATUS parked (%d of 1 KB or more) | %d | %s | %d | %d |' % (large, pn, format(pb, ','), pnear, pheld),
            '| in both | %d | %s | | |' % (len([r for r in main_rows if r['entry'] in parked]),
                                          format(sum(r['body'] for r in main_rows if r['entry'] in parked), ',')),

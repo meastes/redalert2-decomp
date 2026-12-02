@@ -47,7 +47,7 @@ def recover_pairs(repository,inventory,caller,callee,body,params,prototype,accep
   if key not in _CONTEXTS:
    import catalog_io
    from verify_manifest import Audit
-   cat=catalog_io.load(catalog_io.locate(repository),references=False);rows={}
+   cat=catalog_io.load(catalog_io.locate_frozen(repository),references=False);rows={}
    for row in cat['regions']:rows.setdefault(row['entry'],[]).append(row)
    _CONTEXTS[key]=(rows,Audit(repository,'private/original-target-20261020/inputs/game.exe'),cat)
   rows,audit,cat=_CONTEXTS[key];require(len(rows.get(callee,[]))==1,'Ambiguous accepted scalar');row=rows[callee][0];require(row['source']==accepted[callee] and row['source'].startswith('src/recovered/'),'Noncanonical scalar source');path=repository/row['source'];require(path.resolve().is_relative_to((repository/'src/recovered').resolve()),'Escaped scalar source');require(hashlib.sha256(path.read_bytes()).hexdigest()==row['source_sha256'],'Accepted source hash differs');scalar_signature(path.read_text(encoding='utf-8'),row['symbol'],seed)

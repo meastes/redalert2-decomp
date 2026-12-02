@@ -44,7 +44,7 @@ ARCHIVE = dict(name='OpenTS-Developers/TibSun', commit='dbfbfbfaac40364ce7e1cd8f
 def accepted_extents():
     sys.path.insert(0, str(REPOSITORY / 'tools/original_target'))
     import catalog_io
-    cat = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    cat = catalog_io.load(catalog_io.locate_tree(REPOSITORY), references=False)
     return sorted((r['entry'], r['entry'] + r['full_extent_bytes'], r.get('symbol') or '') for r in cat['regions'])
 
 

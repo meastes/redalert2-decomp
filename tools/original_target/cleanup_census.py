@@ -229,7 +229,7 @@ def load_inputs(repository=REPOSITORY):
         modules[entry['module']] = entry
     declared = repository / 'manifests/original_target/modules.json'
     declared = json.loads(declared.read_text()) if declared.exists() else {}
-    catalog = catalog_io.load(catalog_io.locate(repository), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     drafts = repository / 'manifests/original_target/non_exact.json'
     drafts = json.loads(drafts.read_text()).get('rows', []) if drafts.exists() else []
     generated = repository / 'manifests/original_target/generated_data.json'

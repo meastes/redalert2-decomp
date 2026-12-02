@@ -255,7 +255,7 @@ def main():
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     references = diff.canonical_references(catalog)
     inventory = Inventory(); accepted = accepted_sources(catalog)
     output = args.output.resolve(); output.mkdir(parents=True, exist_ok=True)

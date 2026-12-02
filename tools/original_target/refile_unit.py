@@ -762,7 +762,7 @@ def flipped_cause(miss):
 def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     units = load_unit_map()
     if unit not in units:
         raise SystemExit('%s: not in %s' % (unit, UNIT_MAP.relative_to(REPOSITORY)))
@@ -964,7 +964,7 @@ def join_one(unit, entry, config_path):
     residual = next((r for r in item.get('residuals', []) if int(r['entry'], 16) == entry), None)
     if residual is None:
         raise SystemExit('%08x is not a residual row of %s' % (entry, unit))
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     module = item['source']
     rows = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
     row = next(r for r in catalog['regions'] if r['entry'] == entry)
@@ -1517,7 +1517,7 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None, famil
     header_copies = header_copies or {}
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
     item = modules.get(unit)
     if item is None or item.get('route') != 'A':
@@ -1696,7 +1696,7 @@ def join_template_batch(units, config_path, attempts=8, family='vector'):
         report = join_template(unit, config_path, dry_run=True, family=family)
         if report['screened_exact']:
             screened[unit] = report
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
     by_entry = {r['entry']: r for r in catalog['regions']}
     read = lambda path: (REPOSITORY / path).read_text(errors='replace')
@@ -2187,7 +2187,7 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
     adopt_gr = adopt_gr or adopt_options
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
     read = lambda path: (REPOSITORY / path).read_text(errors='replace')
     from build import include_closure
@@ -2559,7 +2559,7 @@ def join_xcu(tier, config_path, units=None, dry_run=False, attempts=80, apply_at
         raise SystemExit('join-xcu joins the single tier or a flagged tier, not %s' % tier)
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
     read = lambda path: (REPOSITORY / path).read_text(errors='replace')
     from build import include_closure
@@ -2782,7 +2782,7 @@ def unjoin(unit, entries, base, unit_evidence=None):
     if wanted - set(joined):
         raise SystemExit('not joined rows of %s: %s' % (unit, ' '.join('%08x' % e for e in sorted(wanted - set(joined)))))
     whole = wanted == set(joined)
-    cpath = catalog_io.locate(REPOSITORY)
+    cpath = catalog_io.locate_frozen(REPOSITORY)
     catalog = catalog_io.load(cpath)
     old = {r['entry']: r for r in catalog_io.load_git(REPOSITORY, base)['regions']}
     # The unit text is rebuilt from `base`: its text then, with the parts of the rows joined
@@ -2935,7 +2935,7 @@ def restore_native(moved, base):
 
 def units_with_own_join_rows(classes):
     """Route A units with split rows of the given classes, largest bytes first."""
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
     modules = json.loads(MODULES.read_text())
     read = lambda path: (REPOSITORY / path).read_text(errors='replace')
     items = [dict(e, unit=u) for u, e in modules.items() if e.get('route') == 'A']
@@ -2947,7 +2947,7 @@ def units_with_own_join_rows(classes):
 
 
 def list_units(top):
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     units = load_unit_map()
     modules = json.loads(MODULES.read_text()) if MODULES.exists() else {}
     counts = collections.Counter(r['source'] for r in catalog['regions'])
@@ -3033,7 +3033,7 @@ def main():
         list_units(args.top)
     elif args.command == 'plan':
         config = json.loads(args.config.read_text())
-        catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+        catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY))
         modules = json.loads(MODULES.read_text()) if MODULES.exists() else {}
         plan = plan_unit(catalog, args.unit, load_unit_map()[args.unit],
                          lambda path: (REPOSITORY / path).read_text(errors='replace'), modules,
