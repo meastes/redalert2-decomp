@@ -7,22 +7,18 @@ enter the placement container as fixed-address `.text$VA` fragments.
 Library code is its own ledger category (identified, reproducibly supplied
 components); it is never source credit and the whole-file comparison is unchanged.
 """
-import hashlib
 import json
 import struct
 from pathlib import Path
 
 from library_identity import archive_members
 from library_link import coff_sections_with_types, short_imports
+from common import sha
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 MANIFEST = REPOSITORY / 'manifests/library.json'          # the tree's ledger (tree.LIBRARY)
 DEFAULT_DIRECTORIES = [REPOSITORY / 'private/original-target-20261020/toolchain/media-sp3/VC98/LIB',
                        REPOSITORY / 'private/original-target-20261020/toolchain/media/VC98/LIB']
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def require(condition, message):

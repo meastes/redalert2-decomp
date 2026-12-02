@@ -14,6 +14,7 @@ from coff import Coff
 from compiler_output import classify
 from source_paths import source_path
 from verify_manifest import Audit, require, TARGET_BYTES, TARGET_SHA256
+from common import sha
 
 
 # Compiler option sets a canonical region may be accepted under. /Gr, /Ob1 and
@@ -39,10 +40,6 @@ def compiler_arguments(options):
     if '/GR' in options:
         return ['/GR' if a == '/GR-' else a for a in base] + [o for o in options if o != '/GR']
     return base + options
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def validate_headers(repository, catalog, read=None):

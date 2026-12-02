@@ -330,11 +330,11 @@ def main():
     parser.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
     args = parser.parse_args()
     args.output = args.output or REPOSITORY / 'build/diff' / args.entry.lower()
-    import capstone
+    import common
     from verify_manifest import Audit
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
-    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    decoder = common.capstone_x86()
     references = known_references(catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False))
     # RTTI type descriptors (??_R0) and the type_info vtable, read from the
     # original's RTTI, for dynamic_cast/typeid under the /GR variant.

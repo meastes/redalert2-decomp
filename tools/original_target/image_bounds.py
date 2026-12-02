@@ -49,8 +49,9 @@ import struct
 import sys
 from pathlib import Path
 
-import capstone
 from capstone import x86_const as X
+
+import common
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
@@ -138,8 +139,7 @@ class Bounds:
         self.row_starts = [r[0] for r in self.rows]
         self.bound_starts = set(self.row_starts)
         self.catalog = catalog or {}
-        self.md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-        self.md.detail = True
+        self.md = common.capstone_x86(detail=True)
         self._linear = {}
         self.derived, self.derived_starts = {}, []
         self.strict = False

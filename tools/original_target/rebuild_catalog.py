@@ -11,19 +11,15 @@ config plus one entry per rebuild population, pointing at the home population's 
 Every row of a catalogued unit must be exact in the last `rebuild.py check` of the unit's
 current source text; otherwise the unit is left out and reported.
 """
-import hashlib
 import json
 from pathlib import Path
 
 import rebuild as R
+from common import sha
 
 KEEP = ('entry', 'method', 'body_bytes', 'body_sha256', 'padding_bytes', 'full_extent_bytes',
         'full_extent_sha256', 'padding_sha256', 'boundary_confidence', 'switch_data_bytes', 'padding_provenance',
         'bound')
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def external_omitted(coff, exact_names, resolve):

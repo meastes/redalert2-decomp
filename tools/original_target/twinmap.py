@@ -59,8 +59,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-import capstone
 from capstone import x86_const as X
+
+import common
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
@@ -105,8 +106,7 @@ class Image:
         return None
 
 
-MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-MD.detail = True
+MD = common.capstone_x86(detail=True)
 MD.skipdata = True
 BRANCH = {X.X86_INS_CALL, X.X86_INS_JMP} | {getattr(X, 'X86_INS_' + j) for j in (
     'JA JAE JB JBE JE JG JGE JL JLE JNE JNO JNP JNS JO JP JS'.split())}
