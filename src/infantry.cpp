@@ -5200,13 +5200,14 @@ RTTIType InfantryClass::Fetch_RTTI(void) const
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Is the infantry unable to move at the moment?
 /// A soldier struggling back to its feet after being knocked prone is pinned in place
 /// until it has finished doing so.
 /// </summary>
 /// <returns>bool; Is the infantry immobilized?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 bool InfantryClass::Is_Immobilized(void) const
 {
 	return(BASECLASS::IsUnderEMP()); // RA2: no ProneStruggleTimer

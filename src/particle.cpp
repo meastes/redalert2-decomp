@@ -856,12 +856,12 @@ ObjectTypeClass const * ParticleClass::Class_Of(void) const
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Handles the per frame logic for a web particle.
 /// The web applies its warhead to everything sharing its cell, which is how the
 /// tangling effect is delivered, and then advances its animation state.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void ParticleClass::Web_Behavior_AI(void) // RA2: RA2's Behavior_AI never calls it; defined last
 {
 	CellClass * cptr = &Map[Get_Coord()];

@@ -480,6 +480,7 @@ bool WDTState::Create_Territories(void * data, int size)
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Fetches the game options this territory is fought under.
 /// This routine is used to set up the rules for the conflict over this territory. Options
@@ -488,7 +489,6 @@ bool WDTState::Create_Territories(void * data, int size)
 /// </summary>
 /// <returns>Returns with a newly allocated option block. The caller is responsible for
 /// deleting it.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 GameOptionsType *WDTTerritory::Get_Game_Options(void)
 {
 	GameOptionsType *opts = new GameOptionsType;
@@ -511,6 +511,7 @@ GameOptionsType *WDTTerritory::Get_Game_Options(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Builds a printable listing of this campaign state.
 /// This routine is used to examine the tour data that arrives from the ladder server. It
@@ -519,7 +520,6 @@ GameOptionsType *WDTTerritory::Get_Game_Options(void)
 /// </summary>
 /// <returns>Returns with a newly allocated string holding the listing. The caller is
 /// responsible for deleting it.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 char *WDTState::To_String(void)
 {
 	int i;
@@ -586,6 +586,7 @@ char *WDTState::To_String(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Builds a printable listing of this territory's settings.
 /// This routine is used to examine the tour data that arrives from the ladder server.
@@ -593,7 +594,6 @@ char *WDTState::To_String(void)
 /// </summary>
 /// <returns>Returns with a newly allocated string holding the listing. The caller is
 /// responsible for deleting it.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 char *WDTTerritory::To_String(void)
 {
 	char *retbuf = new char[2048];

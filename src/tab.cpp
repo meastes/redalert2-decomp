@@ -954,6 +954,7 @@ char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Draws the specified tab in its highlighted state.
 /// This routine is used to give the player some feedback while a tab is being pressed.
@@ -961,7 +962,6 @@ char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
 /// </summary>
 /// <param name="tab">The tab to highlight; zero for the controls tab, non-zero for the
 /// sidebar tab.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 ShapeSet const * TabClass::TabShape = NULL; // RA2: no reference in the executable; read only by this draft, so parked with it
 
 void TabClass::Hilite_Tab(int tab)
@@ -984,6 +984,7 @@ void TabClass::Hilite_Tab(int tab)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * TabClass::Set_Active -- Activates a "filefolder tab" button.                                *
  *                                                                                             *
@@ -999,7 +1000,6 @@ void TabClass::Hilite_Tab(int tab)
  * HISTORY:                                                                                    *
  *   12/15/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void TabClass::Set_Active(int select)
 {
 	switch (select) {

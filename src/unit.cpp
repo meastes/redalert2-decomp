@@ -6660,6 +6660,7 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * UnitClass::Reload_AI -- Perform reload logic for this unit.                                 *
  *                                                                                             *
@@ -6675,19 +6676,19 @@ void UnitClass::Unit_Draw_Voxel(Point2D xdrawpoint, Rect xcliprect, int brightne
  * HISTORY:                                                                                    *
  *   07/30/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void UnitClass::Reload_AI(void)
 {
 } // RA2: no IsNoFireWhileMoving (not in RA2's layout)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Handles the per frame logic for a jellyfish.
 /// This routine lets the jellyfish sting anything hostile that drifts into the cells
 /// around it, and drives its animation between the idle and stinging states.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void UnitClass::Jellyfish_AI(void)
 {
 	Cell pos = PositionCell;
@@ -6790,6 +6791,7 @@ void UnitClass::Jellyfish_AI(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * UnitClass::Weed_Load -- Determine the Weed load as a percentage.                            *
  *                                                                                             *
@@ -6804,7 +6806,6 @@ void UnitClass::Jellyfish_AI(void)
  * HISTORY:                                                                                    *
  *   03/17/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 double UnitClass::Weed_Load(void) const
 {
 	if (Class->IsToVeinHarvest) {
@@ -6815,12 +6816,13 @@ double UnitClass::Weed_Load(void) const
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Fetches the maximum speed this unit may travel at.
 /// A limpet drone clamped to the vehicle drags its top speed down; otherwise this is the
 /// normal speed for any foot object.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 int UnitClass::Get_Max_Speed(void) const
 {
 	int speed = BASECLASS::Get_Max_Speed();
@@ -6829,12 +6831,13 @@ int UnitClass::Get_Max_Speed(void) const
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Discharges this unit's stored EM pulse charge.
 /// This routine is used by the mobile EM pulse cannon once it has built up a full charge.
 /// The pulse goes off at the vehicle's own position and the charge is spent.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void UnitClass::EMPulse_Blast(void)
 {
 } // RA2: no MaxCharge, ProjectileRange (not in RA2's layout)

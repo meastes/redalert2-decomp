@@ -78,8 +78,8 @@ void Stop_Execution(void)
 }
 
 
-/// Appeared in TS 2.00
 #ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+/// Appeared in TS 2.00
 int WWKeyboardClass::Noop(void) const
 {
 	return(0);

@@ -982,12 +982,12 @@ ObjectTypeClass const * ParticleSystemClass::Class_Of(void) const
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Handles the per-frame logic for a web particle system.
 /// This routine drifts the system's particles along and, as each one expires,
 /// spawns the successor particle its type calls for in its place.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void ParticleSystemClass::Web_AI(void) // RA2: RA2's AI never calls it; defined last
 {
 	int i;

@@ -10533,6 +10533,7 @@ double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & 
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Sets up one of the map generation sliders.
 /// This routine is used by Set_Settings to point a slider at the span of values its setting
@@ -10544,7 +10545,6 @@ double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & 
 /// <param name="max">The highest value the slider may be dragged to.</param>
 /// <param name="position">Where the thumb should sit.</param>
 /// <param name="enable">Should the player be allowed to move this slider?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int max, int position, bool enable)
 {
 	if (max <= min) {
@@ -10560,6 +10560,7 @@ void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int ma
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Sets up one of the map generation checkboxes.
 /// This routine is the companion of Set_Scroll_Bar, and is used by Set_Settings to show a
@@ -10569,7 +10570,6 @@ void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int ma
 /// <param name="handle">The checkbox control to set up.</param>
 /// <param name="state">Should the box be shown checked?</param>
 /// <param name="enable">Should the player be allowed to change this setting?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
 {
 	Button_SetCheck(handle, state != 0);
@@ -10578,6 +10578,7 @@ void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Forces a setting back within its legal range.
 /// This routine is used to hold a single map generation setting to the limits imposed upon
@@ -10588,7 +10589,6 @@ void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
 /// <param name="max">The highest legal value.</param>
 /// <param name="use_midpoint">Should an illegal value land in the middle of the range rather
 /// than on the boundary it broke?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpoint) const
 {
 	int value = setting;
@@ -10612,6 +10612,7 @@ void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpo
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Turns part of a water body into swamp.
 /// This routine is used on a mutated map to spoil an otherwise respectable lake. The water is
@@ -10623,7 +10624,6 @@ void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpo
 /// spread.</param>
 /// <param name="nodes">Scratch storage for the spread.</param>
 /// <param name="queue">The queue that orders the spread.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last, CellNode *nodes, PriorityQueueClass<CellNode> *queue)
 {
 	Cell swamp_origin = CELL_NONE;
@@ -10758,6 +10758,7 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Seeds a frozen lake on an arctic map.
 /// This is the tundra counterpart of Seed_Lake. The sheet spreads out from a seed cell until the
@@ -10767,7 +10768,6 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 /// <param name="cell">The cell to grow the lake from, or Cell(0,0) to let the routine choose
 /// one.</param>
 /// <returns>bool; Was a lake of usable size seeded?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 {
 	float ratios[BIOME_COUNT] = {
@@ -10924,6 +10924,7 @@ bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Scatters an edge variant over a sheet of ice.
 /// This routine is run over an ice sheet once it has been laid down, dabbing blotches of one of
@@ -10932,7 +10933,6 @@ bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 /// </summary>
 /// <param name="cells">The ice cells that may be painted.</param>
 /// <param name="last">The ice variant to paint with.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTileType last)
 {
 	double rand_scale = last == IsometricTileTypeClass::Ice1Set + ICE_CRACKED ? ICE_CRACKED - 1 : 1;
@@ -10995,6 +10995,7 @@ void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTile
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Scores a candidate cell for a spreading patch of ice.
 /// This is the ice counterpart of Get_Spread_Score. Ground near the seed is claimed first, and
@@ -11004,7 +11005,6 @@ void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTile
 /// <param name="cell2">The candidate cell being scored.</param>
 /// <param name="random_range">How much randomness to allow into the score.</param>
 /// <returns>Returns with the candidate's priority. Lower is claimed first.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, double random_range) const
 {
 	int x = cell1.X - cell2.X;
@@ -11015,6 +11015,7 @@ double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, 
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Draws a wandering "river of ice" polyline of Ice1Set tiles across the map.
 /// Each step perturbs the heading and length, occasionally recurses to spawn a
@@ -11024,7 +11025,6 @@ double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, 
 /// <param name="cell">Seed cell, or Cell(0, 0) to pick a random edge seed.</param>
 /// <param name="start_angle">Initial heading angle in radians (used when cell is given).</param>
 /// <returns>True if enough ice was painted, false otherwise.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapGeneratorClass::Seed_Arctic_River(const Cell & cell, double start_angle)
 {
 	bool success = true;
@@ -11166,13 +11166,13 @@ bool MapGeneratorClass::Seed_Arctic_River(const Cell & cell, double start_angle)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Grows one patch of blue mold on a mutated map.
 /// This routine hunts for an unobstructed spot, spreads mold outward from it, then blends the
 /// patch into the surrounding ground and dresses it with a little foliage. If nowhere suitable
 /// turns up it does nothing rather than force a patch into a bad place.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Generate_Mold(void)
 {
 	Cell mold_origin = CELL_NONE;
@@ -11291,6 +11291,7 @@ void MapGeneratorClass::Generate_Mold(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Grows one crystal deposit on a mutated map.
 /// The seed may be open ground or a cliff face; on a cliff the routine hangs a crystal
@@ -11298,7 +11299,6 @@ void MapGeneratorClass::Generate_Mold(void)
 /// into its surroundings and dressed with a little foliage.
 /// </summary>
 /// <param name="cell">The cell to seed the deposit at.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Generate_Crystals(const Cell & cell)
 {
 	bool on_cliff = false;
@@ -11443,6 +11443,7 @@ void MapGeneratorClass::Generate_Crystals(const Cell & cell)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Determines if an area of the map is clear ground.
 /// This routine is used before dropping down something that needs elbow room -- a mold seed,
@@ -11452,7 +11453,6 @@ void MapGeneratorClass::Generate_Crystals(const Cell & cell)
 /// <param name="rect">The area of cells to examine.</param>
 /// <param name="check_data">Should cells the generator has protected be rejected too?</param>
 /// <returns>bool; Is the whole area clear?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapGeneratorClass::Is_Cell_Area_Clear(Rect const & rect, bool check_data)
 {
 	if (My_In_Radar(Cell(rect.X, rect.Y)) &&
@@ -11480,12 +11480,12 @@ bool MapGeneratorClass::Is_Cell_Area_Clear(Rect const & rect, bool check_data)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Blends the edges of the ice laid down on the map.
 /// This routine runs once the ice is in place, so that every sheet of it meets the ground
 /// around it with the proper transition tiles rather than a hard edge.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Smooth_Ice(void)
 {
 	int frst = IsometricTileTypeClass::Ice1Set;
@@ -11504,13 +11504,14 @@ void MapGeneratorClass::Smooth_Ice(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Plants the veinhole monsters the map calls for.
 /// This routine looks for flat open ground with room for a monster and the patch of veins
 /// it starts out with. A crowded map simply gets fewer monsters rather than holding the
 /// generator up.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void MapGeneratorClass::Generate_Veinholes(void)
 {
 	int tries = 0;

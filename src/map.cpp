@@ -13226,6 +13226,7 @@ int MapClass::Validate(void)
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Deforms the terrain at a cell into a crater.
 /// This routine is used when a sizeable explosion goes off. One randomly chosen corner of
@@ -13236,7 +13237,6 @@ int MapClass::Validate(void)
 /// <param name="forced">Should the ground be reshaped even where that is normally
 /// refused?</param>
 /// <returns>bool; Was the terrain deformed?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapClass::Deform_Terrain(Cell const & cell, bool forced)
 {
 	FacingType face = FACING_FIRST;
@@ -13258,13 +13258,14 @@ bool MapClass::Deform_Terrain(Cell const & cell, bool forced)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Handles the second half of a terrain deformation.
 /// This routine is called once per game frame. Deform_Terrain leaves the remainder of a
 /// crater to settle a few frames after the blast that started it, and this is where that
 /// deferred work is carried out.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void MapClass::Terrain_Deformation_AI(void)
 {
 }
@@ -13280,6 +13281,7 @@ void MapClass::Terrain_Deformation_AI(void)
  */
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Re-dresses a cell of ice and the ice around it.
 /// This is the routine the rest of the ice code calls once it has changed a cell. The cell
@@ -13287,7 +13289,6 @@ void MapClass::Terrain_Deformation_AI(void)
 /// which keeps the sheet looking whole however it was cut about.
 /// </summary>
 /// <param name="smooth_shore">Should the shoreline around the cell be redressed too?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapClass::Smoothen_Ice(Cell const & cell, bool smooth_shore)
 {
 	if (Scen->Theater == THEATER_SNOW) {
@@ -13352,13 +13353,13 @@ void MapClass::Smoothen_Ice(Cell const & cell, bool smooth_shore)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Picks the solid ice tile that suits a cell's surroundings.
 /// Full ice comes in variants according to which of the four neighboring cells are ice as
 /// well, so that a sheet reads as one surface rather than a patchwork of squares.
 /// </summary>
 /// <param name="not_cracked">Should a cell of cracked ice be left as it is?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapClass::Smoothen_Full_Ice(Cell const & cell, bool not_cracked)
 {
 	if (Scen->Theater == THEATER_SNOW) {
@@ -13437,12 +13438,12 @@ void MapClass::Smoothen_Full_Ice(Cell const & cell, bool not_cracked)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Picks the shore tile that suits a cell's surroundings.
 /// This routine dresses the land where it runs up against an ice sheet. A cell that ends
 /// up hemmed in by ice on every side stops being a shore at all and becomes plain ice.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapClass::Smoothen_Ice_Shore(Cell const & cell)
 {
 	if (Scen->Theater == THEATER_SNOW) {
@@ -13531,12 +13532,12 @@ void MapClass::Smoothen_Ice_Shore(Cell const & cell)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Picks the ice edge tile that suits a cell's surroundings.
 /// This routine dresses the boundary where an ice sheet meets the water it floats in, so
 /// that the two read as one continuous surface after the ice has grown or been broken.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapClass::Smoothen_Ice_Edge(Cell const & cell)
 {
 	if (Scen->Theater == THEATER_SNOW) {
@@ -13683,6 +13684,7 @@ void MapClass::Smoothen_Ice_Edge(Cell const & cell)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Cracks the ice at a cell.
 /// This is what the ice does the first time something heavy crosses it -- it splits, makes
@@ -13693,7 +13695,6 @@ void MapClass::Smoothen_Ice_Edge(Cell const & cell)
 /// <param name="object">The object crossing the ice. Nothing happens if it is riding a
 /// bridge over the top. May be NULL.</param>
 /// <returns>bool; Did the ice give way?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapClass::Crack_Ice(CellClass * cellptr, FootClass * object)
 {
 	if (Scen->Theater == THEATER_SNOW) {
@@ -13736,12 +13737,12 @@ bool MapClass::Crack_Ice(CellClass * cellptr, FootClass * object)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Tests whether the given isometric tile type is water or any ice tile.
 /// </summary>
 /// <param name="tile">Isometric tile type to test.</param>
 /// <returns>True if the tile is in the water set or any ice set; otherwise false.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapClass::Is_Tile_Water_Ice(IsometricTileType tile)
 {
 	int ice_start = IsometricTileTypeClass::Ice1Set;
@@ -13752,6 +13753,7 @@ bool MapClass::Is_Tile_Water_Ice(IsometricTileType tile)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Breaks a patch of ice open into water.
 /// A two by two block of ice, laid out ahead of whatever broke it, gives way and becomes
@@ -13762,7 +13764,6 @@ bool MapClass::Is_Tile_Water_Ice(IsometricTileType tile)
 /// <param name="object">The object breaking the ice; its facing decides which way the
 /// block lies. May be NULL.</param>
 /// <returns>bool; Was the ice broken?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapClass::Break_Ice(CellClass * cellptr, FootClass * object)
 {
 	static const Point2D _directions[] = {
@@ -13855,6 +13856,7 @@ bool MapClass::Break_Ice(CellClass * cellptr, FootClass * object)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Handles the spread of ice across the water.
 /// This routine is called once per game frame. Where the scenario allows ice to grow, the
@@ -13862,7 +13864,6 @@ bool MapClass::Break_Ice(CellClass * cellptr, FootClass * object)
 /// re-dressed to suit, so the sheet creeps outward as the mission wears on.
 /// </summary>
 /// <returns>bool; Did any ice grow this frame?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapClass::Ice_Growth_AI(void)
 {
 	if (Scen->Theater == THEATER_SNOW && Scen->IsIceGrowth) {
@@ -13911,13 +13912,14 @@ bool MapClass::Ice_Growth_AI(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Handles the refreezing of cracked ice.
 /// This routine is called once per game frame. Ice that was cracked by something crossing
 /// it heals back to solid after IceSolidifyDelay has passed, taking any cracked neighbors
 /// along with it. Away from the snow theater there is no ice to look after.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void MapClass::Ice_Solidification_AI(void)
 {
 	if (Scen->Theater != THEATER_SNOW) {
@@ -14059,13 +14061,14 @@ void MapClass::Reset_Subzone(int subzone)
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Brings the cells that have lost their ice up to date.
 /// Ice is broken a cell at a time, but the terrain and zone bookkeeping it disturbs is far
 /// cheaper to redo in one go. This routine is called once the damage for the frame has been
 /// tallied, and it clears the pending list as it goes.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void MapClass::Recalc_Ice_Cells(void)
 {
 	Zone_Reset();

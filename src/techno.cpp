@@ -11252,6 +11252,7 @@ bool TechnoClass::TargetingTimerFinished(void) // RA2: 0x6D9710 (YR's name)
 // RA2: no Get_Collateral_Damage (all of YR's uses YR-only members)
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * TechnoClass::Find_Docking_Bay -- Searches for a close docking bay.                          *
  *                                                                                             *
@@ -11273,7 +11274,6 @@ bool TechnoClass::TargetingTimerFinished(void) // RA2: 0x6D9710 (YR's name)
  *   07/18/1995 JLB : Created.                                                                 *
  *   08/13/1995 JLB : Recognizes the "IsLeader" method of building preference.                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 BuildingClass * TechnoClass::Find_Docking_Bay(BuildingTypeClass const * b, bool friendly, bool evenoccupied) const
 {
 	BuildingClass * best = 0;
@@ -11322,12 +11322,12 @@ BuildingClass * TechnoClass::Find_Docking_Bay(BuildingTypeClass const * b, bool 
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Returns the object's current weed (tiberium weed) load.
 /// Base implementation always returns 0; overridden by derived classes that carry weed.
 /// </summary>
 /// <returns>Current weed load (always 0.0 in this base implementation).</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 double TechnoClass::Weed_Load(void) const
 {
 	return(0.0);

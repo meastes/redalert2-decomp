@@ -3052,6 +3052,7 @@ int SidebarClass::Which_Tab(RTTIType type, int id, bool naval) // RA2: 0x6818D0;
 
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * SidebarClass::Abandon_Production -- Stops production of the object specified.               *
  *                                                                                             *
@@ -3071,7 +3072,6 @@ int SidebarClass::Which_Tab(RTTIType type, int id, bool naval) // RA2: 0x6818D0;
  * HISTORY:                                                                                    *
  *   05/18/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool SidebarClass::Abandon_Production(RTTIType type, FactoryClass * factory)
 {
 	return(Column[Which_Column(type)].Abandon_Production(factory));
@@ -3475,6 +3475,7 @@ void SidebarClass::StripClass::Set_Flash(int id, int delay)
 		}
 	}
 }
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * SidebarClass::Reload_Sidebar -- Loads appropriate sidebar shapes depending on house         *
  *                                                                                             *
@@ -3487,7 +3488,6 @@ void SidebarClass::StripClass::Set_Flash(int id, int delay)
  * HISTORY:                                                                                    *
  *   9/18/1996 BWG : Created.                                                                  *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void SidebarClass::Reload_Sidebar(void)
 {
 	Column[0].X = COLUMN_ONE_X;
@@ -3501,6 +3501,7 @@ void SidebarClass::Reload_Sidebar(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * SidebarClass::Which_Column -- Determines which column a given type should appear.           *
  *                                                                                             *
@@ -3516,7 +3517,6 @@ void SidebarClass::Reload_Sidebar(void)
  * HISTORY:                                                                                    *
  *   01/01/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 int SidebarClass::Which_Column(RTTIType type)
 {
 	if (type == RTTI_BUILDINGTYPE || type == RTTI_BUILDING) {
@@ -3527,6 +3527,7 @@ int SidebarClass::Which_Column(RTTIType type)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * SidebarClass::Activate_Upgrade -- Controls the upgrade button on the sidebar.               *
  *                                                                                             *
@@ -3545,7 +3546,7 @@ int SidebarClass::Which_Column(RTTIType type)
  * HISTORY:                                                                                    *
  *   12/24/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 bool SidebarClass::Activate_Upgrade(int control)
 {
 	return(false); // RA2: RA2 has no upgrade button

@@ -11981,6 +11981,7 @@ void BuildingClass::Debug_Dump(MonoClass * mono) const
 
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * BuildingClass::Charging_AI -- Handles the special charging logic for Tesla coils.           *
  *                                                                                             *
@@ -11997,7 +11998,6 @@ void BuildingClass::Debug_Dump(MonoClass * mono) const
  * HISTORY:                                                                                    *
  *   07/29/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void BuildingClass::Charging_AI(void)
 {
 	if (PrimaryWeapon != NULL && PrimaryWeapon->IsElectric && BState != BSTATE_CONSTRUCTION) {
@@ -12031,13 +12031,13 @@ void BuildingClass::Charging_AI(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Fetches the extra damage this building deals when it is destroyed.
 /// Any tiberium sitting in the building's storage adds to the blast, which is why a full
 /// refinery makes such a spectacular wreck.
 /// </summary>
 /// <returns>Returns with the collateral damage to inflict on the surroundings.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 int BuildingClass::Get_Collateral_Damage(void) const
 {
 	int damage = 0;
@@ -12054,13 +12054,13 @@ int BuildingClass::Get_Collateral_Damage(void) const
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Starts this building's turret charging up.
 /// A building with a charge up weapon plays its turret animation while the charge builds,
 /// which is what warns everyone nearby that the obelisk is about to fire. The request is
 /// ignored if the turret is already charged.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void BuildingClass::Charge_Turret(void)
 {
 	if (!IsCharged) {
@@ -12073,13 +12073,13 @@ void BuildingClass::Charge_Turret(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Dumps whatever charge this building's turret was holding.
 /// This routine is called once the charged weapon has fired, or when the charge up must
 /// be abandoned. Buildings whose turret animation locks out the active animation have
 /// that animation started up again here.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void BuildingClass::Discharge_Turret(void)
 {
 	IsCharging = false;

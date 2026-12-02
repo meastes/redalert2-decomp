@@ -1592,6 +1592,7 @@ void __fastcall Load_Techno_Palettes(void)
 
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * TechnoClass::In_Range -- Determines if specified target is within weapon range.             *
  *                                                                                             *
@@ -1609,7 +1610,6 @@ void __fastcall Load_Techno_Palettes(void)
  * HISTORY:                                                                                    *
  *   11/14/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool TechnoTypeClass::In_Range(Coord const & coord, AbstractClass * target, WeaponTypeClass * weapon) const
 {
 //	//assert(IsActive);
@@ -1690,11 +1690,11 @@ bool TechnoTypeClass::In_Range(Coord const & coord, AbstractClass * target, Weap
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Sets one of this object type's weapon slots.
 /// </summary>
 /// <param name="which">The weapon slot to fill in.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void TechnoTypeClass::Set_Weapon(WeaponDataStruct const & weapon, int which)
 {
 	Weapons[which] = weapon;
