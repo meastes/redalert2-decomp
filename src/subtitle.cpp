@@ -16,22 +16,22 @@
 **	movie plays. TibSun has no such file; the code is the executable's from 0x0069B190.
 */
 
-#include "always.h" // RA2: the includes this file needs
-#include "movies.h" // RA2: the includes this file needs
-#include "subtitle.h" // RA2: the includes this file needs
-#include "bsurface.h" // RA2: the includes this file needs
-#include "straw.h" // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
-#include "bitfont.h" // RA2: the includes this file needs
-#include "bittext.h" // RA2: the includes this file needs
-#include "dsurface.h" // RA2: the includes this file needs
-#include "ccfile.h" // RA2: the includes this file needs
-#include "xstraw.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include <stddef.h> // RA2: the includes this file needs
-#include <stdlib.h> // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
-#include <wchar.h> // RA2: the includes this file needs
+#include "always.h"
+#include "movies.h"
+#include "subtitle.h"
+#include "bsurface.h"
+#include "straw.h"
+#include "vector.h"
+#include "bitfont.h"
+#include "bittext.h"
+#include "dsurface.h"
+#include "ccfile.h"
+#include "xstraw.h"
+#include "dbgprint.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+#include <wchar.h>
 
 /// <summary>
 /// RA2: loads the subtitles of a movie; the surface they are drawn on exists only when the movie has some.

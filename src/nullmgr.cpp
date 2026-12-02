@@ -911,10 +911,10 @@ int NullModemClass::Service (void)
 
 #if (0)
 // Mono_Printf( "received %d bytes \n", sendlen );
- Debug_Modem_Dump = true;
- Smart_Printf( "Received tick=%d, Protocol=%d \n",  TickCount, Session.CommProtocol );
- Hex_Dump_Data( (RXBuf + pos), (sizeof( SerialHeaderType) + length) );
- Debug_Modem_Dump = false;
+	Debug_Modem_Dump = true;
+	Smart_Printf("Received tick=%d, Protocol=%d \n", TickCount, Session.CommProtocol);
+	Hex_Dump_Data((RXBuf + pos), (sizeof(SerialHeaderType) + length));
+	Debug_Modem_Dump = false;
 #endif
 
 	/*------------------------------------------------------------------------
@@ -928,9 +928,9 @@ int NullModemClass::Service (void)
 #if (0)
 	else {
 // Mono_Printf( "added packet \n", sendlen );
- Debug_Modem_Dump = true;
- Smart_Printf( "Received Packet \n" );
- Debug_Modem_Dump = false;
+Debug_Modem_Dump = true;
+Smart_Printf("Received Packet \n");
+Debug_Modem_Dump = false;
 	}
 #endif
 

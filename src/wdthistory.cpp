@@ -12,7 +12,7 @@
 #include "rect.h"
 #include "geoconst1.h" // RA2: this unit holds its own copy of the geometry constants (its first initializers)
 
-#include "globals.h" // RA2: the includes this file needs
+#include "globals.h"
 #include "wdtnet.h"
 #include "geoconst2.h" // RA2: the slope and bridge constants (after globals.h)
 

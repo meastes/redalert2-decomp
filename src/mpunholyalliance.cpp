@@ -1,3 +1,8 @@
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * See LICENSE.md and THIRD_PARTY.md.
+ ******************************************************************************/
+
 /*
 **	Command & Conquer Red Alert 2
 **	MPUNHOLYALLIANCE.CPP: the Unholy Alliance game mode.

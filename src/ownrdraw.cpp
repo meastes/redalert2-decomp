@@ -50,10 +50,10 @@
 #include <commctrl.h>
 #include <ctime>
 #include <sys\timeb.h>
-#include <mbstring.h> // RA2: the includes this file needs
-#include "bittext.h" // RA2: the includes this file needs
+#include <mbstring.h>
+#include "bittext.h"
 #include "dsurface.h"
-#include "init.h" // RA2: the includes this file needs
+#include "init.h"
 #include "bitfont.h" // RA2: BitFont
 #include "scenario.h" // RA2: IsGDI
 #include "shapeset.h" // RA2: the dialog art
@@ -446,7 +446,7 @@ bool MessageKey::operator==(MessageKey const & other) const
 {
 	if (other.Window == Window && other.Message == Message) {
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -475,21 +475,21 @@ inline void NodeList::Remove_Node(TextNode * node)
 	TextNode * current = Head;
 	while (current != 0) {
 		if (node == current) {
-            break;
-        }
+			break;
+		}
 		previous = current;
 		current = current->Next;
-    }
+	}
 	if (current != 0) {
 		if (previous != 0) {
 			TextNode * next = current->Next;
 			previous->Next = next;
-        } else {
+		} else {
 			TextNode * next = current->Next;
 			Head = next;
-        }
+		}
 		operator delete(current);
-    }
+	}
 }
 
 namespace OwnerDraw {
@@ -499,7 +499,7 @@ inline WinData::~WinData()
 	Set_Wide_Text(0);
 	while (Nodes) {
 		((NodeList *)this)->Remove_Node(Nodes);
-    }
+	}
 	delete WideText;
 }
 
@@ -522,7 +522,7 @@ bool __fastcall Focus_Next_Tab_Item(HWND window, unsigned int previous)
 	if (item != window) {
 		SetFocus(item);
 		return 1;
-    }
+	}
 	return 0;
 }
 
@@ -553,18 +553,18 @@ int __fastcall OwnerDraw_Control_Height(unsigned int key, HWND window)
 		(id == 0x694);
 	if (general) {
 		return (0x1e);
-    }
+	}
 	bool dual_rail = (((kind == 0xbc) || (kind == 0xbd)) ||
 						 ((kind == 0x102 || ((kind == 0xc2 || (kind == 0xc9)))))) &&
 		((id == 0x6ec || (id == 0x5a8)));
 	if (dual_rail) {
 		return (0x1e);
-    }
+	}
 	if ((kind == 0x103) || (kind == 0xbc7)) {
 		if (id != 0x6f4) {
 			if (id == 0x6f3 || id == 0x69f || id == 0x6f6 || id == 0x6ef || id == 0x6f1 || id == 0x6f0 || id == 0x6f2 || id == 0x73c || id == 0x73d || id == 0x73e || id == 0x73f || id == 0x740 || id == 0x735 || id == 0x732 || id == 0x3ea || id == 0x733) {
 				return 0x1e;
-            }
+			}
 			bool tall = ((((((id == 0x411) || (id == 0x412)) || (id == 0x419)) ||
 							  ((id == 0x41a || (id == 0x6a3)))) ||
 							 ((id == 0x6a4 || ((id == 0x6a5 || (id == 0x6a7)))))) || (id == 0x6a6)) ||
@@ -572,15 +572,15 @@ int __fastcall OwnerDraw_Control_Height(unsigned int key, HWND window)
 					((id == 0x73b || (id == 0x738)))));
 			if (tall) {
 				return (0x3c);
-            }
-        } else {
+			}
+		} else {
 			return 0xf;
-        }
-    }
+		}
+	}
 	if ((kind == 0x108) || (kind == 0xbc6)) {
 		if (id == 0x6d2 || id == 0x3ea || id == 0x733 || id == 0x71b || id == 0x732 || id == 0x69d || id == 0x69f || id == 0x69e || id == 0x6a0 || id == 0x6a1 || id == 0x5c8 || id == 0x411 || id == 0x412 || id == 0x413 || id == 0x414 || id == 0x415 || id == 0x416 || id == 0x417 || id == 0x418) {
 			return 0x1e;
-        }
+		}
 		bool tall2 = ((((id == 0x419) || (id == 0x41a)) || (id == 0x41b)) ||
 						 (((((((id == 0x41c || (id == 0x41d)) ||
 								  ((id == 0x41e || ((id == 0x41f || (id == 0x420)))))) || (id == 0x6a3)) ||
@@ -599,11 +599,11 @@ int __fastcall OwnerDraw_Control_Height(unsigned int key, HWND window)
                   ))));
 		if (tall2) {
 			return (0x3c);
-        }
-    }
+		}
+	}
 	if (Kind_Test(kind) != 0 && id == 0x695) {
 		return 0xf;
-    }
+	}
 	return 0xf;
 }
 
@@ -640,7 +640,7 @@ unsigned char __fastcall Kind_Test(int kind)
 				  ((kind != 0xf3 && (((kind != 0xf4 && (kind != 700)) && (kind != 0x11b)))))) &&
 				(kind != 0x10e)))))) {
 		return 0;
-    }
+	}
 	return 1;
 }
 
@@ -684,104 +684,104 @@ int __fastcall OwnerDraw_Control_Kind(unsigned int key, HWND window)
 		if ((kind == 0x103) || (kind == 0xbc7)) {
 			if (id == 0x6f4) {
 				return (3);
-            }
+			}
 			if (id == 0x6f3) {
 				return (1);
-            }
+			}
 			if (id == 0x69f) {
 				return (1);
-            }
+			}
 			if (id == 0x6f6) {
 				return (1);
-            }
+			}
 			if (id == 0x6ef) {
 				return (1);
-            }
+			}
 			if (id == 0x6f1) {
 				return (1);
-            }
+			}
 			if (id == 0x6f0) {
 				return (1);
-            }
+			}
 			if (id == 0x6f2) {
 				return (1);
-            }
+			}
 			if (id == 0x733) {
 				return (1);
-            }
+			}
 			if (id == 0x735) {
 				return (1);
-            }
+			}
 			if (id == 0x732) {
 				return (1);
-            }
+			}
 			if (id == 0x3ea) {
 				return (1);
-            }
+			}
 			if (id == 0x73c) {
 				return (1);
-            }
+			}
 			if (id == 0x73d) {
 				return (1);
-            }
+			}
 			if (id == 0x73e) {
 				return (1);
-            }
+			}
 			if (id == 0x73f) {
 				return (1);
-            }
+			}
 			if (id == 0x740) {
 				return (1);
-            }
+			}
 			if (id == 0x736) {
 				return (1);
-            }
+			}
 			if (id == 0x737) {
 				return (1);
-            }
+			}
 			if (id == 0x411) {
 				return (1);
-            }
+			}
 			if (id == 0x412) {
 				return (1);
-            }
+			}
 			if (id == 0x419) {
 				return (1);
-            }
+			}
 			if (id == 0x41a) {
 				return (1);
-            }
+			}
 			if (id == 0x6a3) {
 				return (1);
-            }
+			}
 			if (id == 0x6a4) {
 				return (1);
-            }
+			}
 			if (id == 0x6a5) {
 				return (1);
-            }
+			}
 			if (id == 0x6a7) {
 				return (1);
-            }
+			}
 			if (id == 0x6a6) {
 				return (1);
-            }
+			}
 			if (id == 0x6a8) {
 				return (1);
-            }
+			}
 			if (id == 0x73a) {
 				return (1);
-            }
+			}
 			if (id == 0x739) {
 				return (1);
-            }
+			}
 			if (id == 0x73b) {
 				return (1);
-            }
+			}
 			if (id == 0x738) {
 				return (1);
-            }
-        }
+			}
+		}
 		if ((((kind != 0x108) && (kind != 0xbc6)) ||
 				((((((id != 0x6d2 && (((id != 0x3ea && (id != 0x733)) && (id != 0x71b)))) &&
 						((((((id != 0x732 && (id != 0x69d)) && (id != 0x69f)) &&
@@ -807,8 +807,8 @@ int __fastcall OwnerDraw_Control_Kind(unsigned int key, HWND window)
 						((((id != 0x70e && (id != 0x70f)) && (id != 0x710)) && (id != 0x711)))))))) &&
 			((Kind_Test(kind) != 0 && id == 0x695))) {
 			return (3);
-        }
-    }
+		}
+	}
 	return (1);
 }
 
@@ -854,18 +854,18 @@ int __fastcall OwnerDraw_Control_Flags(unsigned int key, HWND window)
 		if ((kind == 0x103) || (kind == 0xbc7)) {
 			if (id == 0x6f4) {
 				return 0x10;
-            }
+			}
 			if (id == 0x6f3 || id == 0x69f || id == 0x6f6 || id == 0x6ef || id == 0x6f1 || id == 0x6f0 || id == 0x6f2 || id == 0x733 || id == 0x735 || id == 0x732 || id == 0x3ea) {
 				return 8;
-            }
+			}
 			if (id == 0x73c || id == 0x73d || id == 0x73e || id == 0x73f || id == 0x740) {
 				return 0x10;
-            }
+			}
 			bool wide = id == 0x411 || id == 0x412 || id == 0x419 || id == 0x41a || id == 0x6a3 || id == 0x6a4 || id == 0x6a5 || id == 0x6a7 || id == 0x6a6 || id == 0x6a8 || id == 0x73a || id == 0x739 || id == 0x73b || id == 0x738;
 			if (wide) {
 				return 0x20;
-            }
-        }
+			}
+		}
 		if ((kind == 0x108) || (kind == 0xbc6)) {
 			if (((((id == 0x6d2) || (((id == 0x3ea || (id == 0x733)) || (id == 0x71b)))) ||
 					 (((id == 0x732 || (id == 0x69d)) || (id == 0x69f)))) ||
@@ -875,7 +875,7 @@ int __fastcall OwnerDraw_Control_Flags(unsigned int key, HWND window)
 						   ((id == 0x413 || (id == 0x414)))))) ||
 					  ((id == 0x415 || ((id == 0x416 || (id == 0x417)))))) || (id == 0x418)))) {
 				return (0x20);
-            }
+			}
 			bool tall = ((((((((id == 0x419) || (id == 0x41a)) || (id == 0x41b)) ||
 								((((id == 0x41c || (id == 0x41d)) ||
 									  ((id == 0x41e || ((id == 0x41f || (id == 0x420)))))) || (id == 0x6a3))))
@@ -893,13 +893,13 @@ int __fastcall OwnerDraw_Control_Flags(unsigned int key, HWND window)
                         ))))) || (id == 0x711));
 			if (tall) {
 				return (0x40);
-            }
-        }
+			}
+		}
 		char special = Kind_Test(kind);
 		if ((special != 0) && (id == 0x695)) {
 			return (0x10);
-        }
-    }
+		}
+	}
 	return (8);
 }
 
@@ -918,7 +918,7 @@ int __fastcall Control_Typing_Sound(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (((kind == 0x103) || (kind == 0xbc7)) && (id == 0x6f4)) {
 		return Rule->MessageCharTyped;
-    }
+	}
 	return -1;
 }
 
@@ -1070,7 +1070,7 @@ bool __fastcall Is_Image_Control(unsigned int key, HWND window)
 				  (((id != 0x757 && (id != 0x758)) && (id != 0x759)))) &&
 				((id != 0x75a && (id != 0x75b)))))))) {
 		return false;
-    }
+	}
 	return true;
 }
 
@@ -1112,18 +1112,18 @@ bool __fastcall Is_Animated_Control(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) {
 		return true;
-    }
+	}
 	if (kind == 0x94) {
 		if (((id == 0x6ea) || (id == 0x6ec)) || (id == 0x6eb)) {
 			return true;
-        }
-    }
+		}
+	}
     else if ((kind == 0x103) && (id == 0x72b)) {
 		return true;
-    }
+	}
     else if ((kind == 0xbc7) && (id == 0x72b)) {
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -1170,11 +1170,11 @@ int __fastcall Control_Sound_Slot(HWND dialog, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) {
 		return 0x25;
-    }
+	}
 	if (((((kind == 0xbc) || (kind == 0xbd)) || (kind == 0xc2)) ||
 			((kind == 0xc9 || (kind == 0x102)))) && ((id == 0x6ec || (id == 0x5a8)))) {
 		return 0xe;
-    }
+	}
 	return 0;
 }
 
@@ -1190,11 +1190,11 @@ int __fastcall Control_Animation_Loops(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) {
 		return 1;
-    }
+	}
 	if ((kind == 0x94 && (id == 0x6ea || id == 0x6ec || id == 0x6eb)) ||
 		(kind == 0x103 && id == 0x72b) ||
 		(kind == 0xbc7 && id == 0x72b))
-		return 0; // RA2: [evidenced-no-op] the other animated controls (Is_Animated_Control's list) named with the delay the fall-through gives: the compiler deletes the test, and this helper's own row 0x5E1490 is exact with or without it. Init_Control_Animation 0x5E8130 expands this helper and is exact only with it: the deleted compares are still counted when the compiler ranks that function's values for registers (the seven compare constants get a third use, so their loads leave the animation test's block, and this helper's kind and id get the animation pair's references), which gives the image's allocation (record esi, parent edi, the window in ebx only up to the animation id, this helper's kind in ebx and id in edi). The image cannot tell which delay the original gave each listed control (only that it equals the default) nor how the list was spelled beyond its tests: one condition with one return is exact, as is a ternary with equal arms; the animation test's three separate returns leave 199 lines, the two 0x72b kinds in one test 28 (lane F16). Replaced when reference text shows the real statement.
+		return 0; // RA2: [evidenced-no-op] the other animated controls (Is_Animated_Control's list) with the delay the fall-through gives; the compiler deletes the test (full note on Init_Control_Animation 0x5E8130)
 	return 0;
 }
 
@@ -1211,20 +1211,20 @@ int __fastcall Control_Animation_Rate(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) {
 		return 100;
-    }
+	}
 	if (kind == 0x94) {
 		if (id == 0x6ea || id == 0x6ec || id == 0x6eb) {
 			return 100;
-        }
-    }
+		}
+	}
     else if (kind == 0x103) {
 		if (id == 0x72b) {
 			return 100;
-        }
-    }
+		}
+	}
     else if (kind == 0xbc7 && id == 0x72b) {
 		return 100;
-    }
+	}
 	return 0;
 }
 
@@ -1282,20 +1282,20 @@ void const * __fastcall Control_Animation_Shape(unsigned int key, HWND window, b
 	int id = GetDlgCtrlID(window);
 	if (Is_Listed_Dialog_Kind(kind) && id == 0x71c) {
 		return Load_Alloc_Data(Listed_Kind_Art_Name, allocated);
-    }
+	}
 	if (kind == 0x94) {
 		if (id == 0x6ea) {
 			return Art_Side_Animation;
-        }
+		}
 		if (id == 0x6eb) {
 			return Art_Button_Corner;
-        }
+		}
 		if (id == 0x6ec) {
 			return Art_Side_Strip;
-        }
+		}
 	} else if ((kind == 0x103 || kind == 0xbc7) && id == 0x72b) {
 		return Art_Score_Frame;
-    }
+	}
 	return 0;
 }
 
@@ -1311,19 +1311,19 @@ inline bool __fastcall Is_Text_Control(HWND control)
 	GetClassNameA(control, name, 128);
 	if (strcmp(name, "Edit") == 0) {
 		return true;
-    }
+	}
 	if (strcmp(name, "NewEdit") == 0) {
 		return true;
-    }
+	}
 	if (strcmp(name, "ListBox") == 0) {
 		WinData * record = 0;
 		if (Control_Table.getPointer(key, &record)) {
 			return record->SkipTests == 1;
-        }
-    }
+		}
+	}
 	if (strcmp(name, "ComboBox") == 0) {
 		return (GetWindowLongA((HWND)key, GWL_STYLE) & 3) != 3;
-    }
+	}
 	return false;
 }
 
@@ -1339,9 +1339,9 @@ int __fastcall Control_Text_Style(HWND dialog, HWND window)
 			record->ButtonKind = 2;
 			if (Is_Text_Control(window)) {
 				return 0xc0;
-            }
-        }
-    }
+			}
+		}
+	}
 	return 0;
 }
 
@@ -1358,7 +1358,7 @@ void __fastcall Set_Control_Image(HWND control, Surface * image)
 		record->PictureMode = 2;
 		record->Image = image;
 		InvalidateRect(control, 0, TRUE);
-    }
+	}
 }
 
 }
@@ -1400,7 +1400,7 @@ void __fastcall Set_Control_Result(HWND control, int value)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->Result = value;
-    }
+	}
 }
 
 }
@@ -1414,7 +1414,7 @@ int __fastcall Get_Control_Result(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		return record->Result;
-    }
+	}
 	return -1;
 }
 
@@ -1468,7 +1468,7 @@ WideWstring __fastcall Control_Tooltip(unsigned int key, HWND window)
 	char const * label = Control_Tooltip_Label(key, window);
 	if (label) {
 		return WideWstring(StringTable::LoadString(label, 0, "D:\\Ra2\\ownrdraw.cpp", 1902));
-    }
+	}
 	return WideWstring(L"");
 }
 
@@ -1490,1169 +1490,1169 @@ char const * __fastcall Control_Tooltip_Label(unsigned int key, HWND window)
 	if (kind == 0xe2) {
 		if (id == 0x683) {
 			return "STT:MainButtonSinglePlayer";
-        }
+		}
 		if (id == 0x684) {
 			return "STT:MainButtonWWOnline";
-        }
+		}
 		if (id == 0x578) {
 			return "STT:MainButtonNetwork";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:MainButtonMovies";
-        }
+		}
 		if (id == 0x55c) {
 			return "STT:MainButtonOptions";
-        }
+		}
 		if (id == 0x3ee) {
 			return "STT:MainButtonExitGame";
-        }
+		}
 	} else if (kind == 0x100) {
 		if (id == 0x688) {
 			return "STT:SingleButtonNewCampaign";
-        }
+		}
 		if (id == 0x689) {
 			return "STT:SingleButtonLoadSavedGame";
-        }
+		}
 		if (id == 0x579) {
 			return "STT:SingleButtonSkirmish";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:SingleButtonBack";
-        }
+		}
 	} else if (kind == 0x94) {
 		if (id == 0x6ea) {
 			return "STT:CampaignAnimAllied";
-        }
+		}
 		if (id == 0x6eb) {
 			return "STT:CampaignAnimTutorial";
-        }
+		}
 		if (id == 0x6ec) {
 			return "STT:CampaignAnimSoviet";
-        }
+		}
 		if (id == 0x50f) {
 			return "STT:CampaignSliderDifficulty";
-        }
+		}
 		if (id == 0x40e) {
 			return "STT:CampaignButtonLoad";
-        }
+		}
 		if (id == 0x455) {
 			return "STT:CampaignList";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:CampaignButtonBack";
-        }
+		}
 	} else if (kind == 0xb7) {
 		if (id == 0x525) {
 			return "STT:LoadList";
-        }
+		}
 		if (id == 0x40f) {
 			return "STT:LoadButtonLoad";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:LoadButtonBack";
-        }
+		}
 	} else if (kind == 0x102) {
 		if (id == 0x6a0) {
 			return "STT:SkirmishEditPlayer";
-        }
+		}
 		if ((((id == 0x50b) || (id == 0x50e)) || (id == 0x516)) || (((id == 0x51a || (id == 0x51b)) || ((id == 0x51c || (id == 0x51d)))))) {
 			return "STT:SkirmishComboAIPlayer";
-        }
+		}
 		if (((id == 0x6da) || (id == 0x6db)) || (((id == 0x6dc || (((id == 0x6dd || (id == 0x6de)) || (id == 0x6df)))) || ((id == 0x6e0 || (id == 0x6e1)))))) {
 			return "STT:SkirmishPictureFlag";
-        }
+		}
 		if (((id == 0x6a1) || (id == 0x510)) || ((id == 0x513 || ((((id == 0x51e || (id == 0x514)) || (id == 0x51f)) || ((id == 0x520 || (id == 0x521)))))))) {
 			return "STT:SkirmishComboCountry";
-        }
+		}
 		if (((id == 0x6a2) || (id == 0x522)) || (((id == 0x523 || (((id == 0x524 || (id == 0x525)) || (id == 0x526)))) || ((id == 0x527 || (id == 0x528)))))) {
 			return "STT:SkirmishComboColor";
-        }
+		}
 		if (id == 0x529) {
 			return "STT:SkirmishSliderSpeed";
-        }
+		}
 		if (id == 0x511) {
 			return "STT:SkirmishSliderCredits";
-        }
+		}
 		if (id == 0x50c) {
 			return "STT:SkirmishSliderUnit";
-        }
+		}
 		if (id == 0x5aa) {
 			return "STT:SkirmishButtonChooseMap";
-        }
+		}
 		if (id == 0x693) {
 			return "STT:SkirmishCBoxRedeploys";
-        }
+		}
 		if (id == 0x54e) {
 			return "STT:SkirmishCBoxShortGame";
-        }
+		}
 		if (id == 0x69a) {
 			return "STT:SkirmishCBoxSWAllowed";
-        }
+		}
 		if (id == 0x69d) {
 			return "STT:SkirmishCBoxBuildOffAlly";
-        }
+		}
 		if (id == 0x696) {
 			return "STT:SkirmishCBoxCrates";
-        }
+		}
 		if (id == 0x468) {
 			return "STT:SkirmishMapThumbnail";
-        }
+		}
 		if (id == 0x6ec) {
 			return "STT:SkirmishLabelGameType";
-        }
+		}
 		if (id == 0x5a8) {
 			return "STT:SkirmishLabelScenario";
-        }
+		}
 		if (id == 0x617) {
 			return "STT:SkirmishButtonStartGame";
-        }
+		}
 		if (id == 0x5c0) {
 			return "STT:SkirmishButtonBack";
-        }
+		}
 	} else if (kind == 0xbb) {
 		if (id == 0x541) {
 			return "STT:LobbyEditYourName";
-        }
+		}
 		if (id == 0x53e) {
 			return "STT:LobbyListUsers";
-        }
+		}
 		if (id == 0x549) {
 			return "STT:LobbyListGames";
-        }
+		}
 		if (id == 0x53f) {
 			return "STT:LobbyEditOutput";
-        }
+		}
 		if (id == 0x540) {
 			return "STT:LobbyEditInput";
-        }
+		}
 		if (id == 0x6cc) {
 			return "STT:LobbyButtonNew";
-        }
+		}
 		if (id == 0x6cd) {
 			if (ObserverMode == 0) {
 				return "STT:LobbyButtonJoin";
-            }
+			}
 			return "STT:LobbyButtonObserve";
-        }
+		}
 		if (id == 0x760) {
 			return "STT:ObserverToggle";
-        }
+		}
 		if (id == 0x6ce) {
 			return "STT:LobbyButtonObserve";
-        }
+		}
 		if (id == 0x5c0) {
 			return "STT:LobbyButtonBack";
-        }
+		}
 	} else if (kind == 0xbc || kind == 0xc2) {
 		if ((((id == 0x6d2) || (((id == 0x6d3 || (id == 0x6d4)) || (id == 0x6d5)))) || (((id == 0x6d6 || (id == 0x6d7)) || (id == 0x6d8)))) || (id == 0x6d9)) {
 			return "STT:HostPictureAcceptance";
-        }
+		}
 		if (((id == 0x411) || (id == 0x412)) || ((id == 0x413 || ((((id == 0x414 || (id == 0x415)) || (id == 0x416)) || ((id == 0x417 || (id == 0x418)))))))) {
 			return "STT:HostComboPlayer";
-        }
+		}
 		if (((id == 0x6da) || (id == 0x6db)) || (((id == 0x6dc || (((id == 0x6dd || (id == 0x6de)) || (id == 0x6df)))) || ((id == 0x6e0 || (id == 0x6e1)))))) {
 			return "STT:HostPictureFlag";
-        }
+		}
 		if ((((id == 0x6a1) || (id == 0x510)) || ((id == 0x513 || (((id == 0x51e || (id == 0x514)) || (id == 0x51f)))))) || ((id == 0x520 || (id == 0x521)))) {
 			return "STT:HostComboCountry";
-        }
+		}
 		if (((id == 0x6a2) || (id == 0x522)) || ((id == 0x523 || ((((id == 0x524 || (id == 0x525)) || (id == 0x526)) || ((id == 0x527 || (id == 0x528)))))))) {
 			return "STT:HostComboColor";
-        }
+		}
 		if (id == 0x529) {
 			return "STT:HostSliderSpeed";
-        }
+		}
 		if (id == 0x402) {
 			return "STT:HostSliderCredits";
-        }
+		}
 		if (id == 0x54f) {
 			return "STT:HostSliderUnit";
-        }
+		}
 		if (id == 1000) {
 			return "STT:HostCBoxRedeploys";
-        }
+		}
 		if (id == 0x54e) {
 			return "STT:HostCBoxShortGame";
-        }
+		}
 		if (id == 0x69a) {
 			return "STT:HostCBoxSWAllowed";
-        }
+		}
 		if (id == 0x69d) {
 			return "STT:HostCBoxBuildOffAlly";
-        }
+		}
 		if (id == 0x54d) {
 			return "STT:HostCBoxCrates";
-        }
+		}
 		if (id == 0x53f) {
 			return "STT:HostEditOutput";
-        }
+		}
 		if (id == 0x540) {
 			return "STT:HostEditInput";
-        }
+		}
 		if (id == 0x468) {
 			return "STT:HostMapThumbnail";
-        }
+		}
 		if (id == 0x5a8) {
 			return "STT:HostLabelScenario";
-        }
+		}
 		if (id == 0x588) {
 			return "STT:HostButtonGo";
-        }
+		}
 		if (id == 0x5aa) {
 			return "STT:HostButtonChooseMap";
-        }
+		}
 		if (id == 2) {
 			if (kind == 0xc2) {
 				return "STT:WOLNewGameCancel";
-            }
+			}
 			return "STT:HostButtonBack";
-        }
+		}
 	} else if (kind == 0xbd || kind == 0xc9) {
 		if (((id == 0x6d2) || (((id == 0x6d3 || (id == 0x6d4)) || (id == 0x6d5)))) || ((((id == 0x6d6 || (id == 0x6d7)) || (id == 0x6d8)) || (id == 0x6d9)))) {
 			return "STT:GuestPictureAcceptance";
-        }
+		}
 		if ((((id == 0x411) || (id == 0x412)) || ((id == 0x413 || (((id == 0x414 || (id == 0x415)) || (id == 0x416)))))) || ((id == 0x417 || (id == 0x418)))) {
 			return "STT:GuestComboPlayer";
-        }
+		}
 		if (((id == 0x6da) || (id == 0x6db)) || ((id == 0x6dc || ((((id == 0x6dd || (id == 0x6de)) || (id == 0x6df)) || ((id == 0x6e0 || (id == 0x6e1)))))))) {
 			return "STT:GuestPictureFlag";
-        }
+		}
 		if (((id == 0x6a1) || (id == 0x510)) || (((id == 0x513 || (((id == 0x51e || (id == 0x514)) || (id == 0x51f)))) || ((id == 0x520 || (id == 0x521)))))) {
 			return "STT:GuestComboCountry";
-        }
+		}
 		if ((((id == 0x6a2) || (id == 0x522)) || ((id == 0x523 || (((id == 0x524 || (id == 0x525)) || (id == 0x526)))))) || ((id == 0x527 || (id == 0x528)))) {
 			return "STT:GuestComboColor";
-        }
+		}
 		if (id == 0x529) {
 			return "STT:GuestSliderSpeed";
-        }
+		}
 		if (id == 0x402) {
 			return "STT:GuestSliderCredits";
-        }
+		}
 		if (id == 0x54f) {
 			return "STT:GuestSliderUnit";
-        }
+		}
 		if (id == 1000) {
 			return "STT:GuestCBoxRedeploys";
-        }
+		}
 		if (id == 0x54e) {
 			return "STT:GuestCBoxShortGame";
-        }
+		}
 		if (id == 0x69a) {
 			return "STT:GuestCBoxSWAllowed";
-        }
+		}
 		if (id == 0x69d) {
 			return "STT:GuestCBoxBuildOffAlly";
-        }
+		}
 		if (id == 0x54d) {
 			return "STT:GuestCBoxCrates";
-        }
+		}
 		if (id == 0x53f) {
 			return "STT:GuestEditOutput";
-        }
+		}
 		if (id == 0x540) {
 			return "STT:GuestEditInput";
-        }
+		}
 		if (id == 0x468) {
 			return "STT:GuestMapThumbnail";
-        }
+		}
 		if (id == 0x5a8) {
 			return "STT:GuestLabelScenario";
-        }
+		}
 		if (id == 0x59f) {
 			return "STT:GuestButtonAccept";
-        }
+		}
 		if (id == 2) {
 			if (kind == 0xc9) {
 				return "STT:WOLNewGameCancel";
-            }
+			}
 			return "STT:GuestButtonBack";
-        }
+		}
 	} else if (kind == 0x101) {
 		if (id == 0x68d) {
 			return "STT:OptionsButtonSneak";
-        }
+		}
 		if (id == 0x68e) {
 			return "STT:OptionsButtonMovies";
-        }
+		}
 		if (id == 0x68f) {
 			return "STT:OptionsButtonCredits";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:OptionsButtonBack";
-        }
+		}
 	} else if (kind == 0x129) {
 		if (id == 0x745) {
 			return "GUI:PlayMovie";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:MsnDltButtonBack";
-        }
+		}
 		if (id == 0x744) {
 			return "GUI:SelectMovie";
-        }
+		}
 	} else if (kind == 0xd5) {
 		if (id == 0x5ce) {
 			return "STT:MainOptButtonKeyboard";
-        }
+		}
 		if (id == 0x5cd) {
 			return "STT:MainOptButtonNetwork";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:MainOptButtonBack";
-        }
+		}
 		if (id == 0x674) {
 			return "STT:MainOptCBoxStretch";
-        }
+		}
 		if (id == 0x52b) {
 			return "STT:MainOptSliderVisual";
-        }
+		}
 		if (id == 0x6ed) {
 			return "STT:MainOptComboModes";
-        }
+		}
 		if (id == 0x529) {
 			return "STT:MainOptSliderSpeed";
-        }
+		}
 		if (id == 0x50f) {
 			return "STT:MainOptSliderDifficulty";
-        }
+		}
 		if (id == 0x601) {
 			return "STT:MainOptCBoxTargetLines";
-        }
+		}
 		if (id == 0x604) {
 			return "STT:MainOptCBoxHidden";
-        }
+		}
 		if (id == 0x602) {
 			return "STT:MainOptCBoxTooltips";
-        }
+		}
 		if (id == 0x52a) {
 			return "STT:MainOptSliderScroll";
-        }
+		}
 		if (id == 0x51a) {
 			return "STT:MainOptCBoxScrollCoasting";
-        }
+		}
 		if (id == 0x52f) {
 			return "STT:MainOptSliderMusic";
-        }
+		}
 		if (id == 0x532) {
 			return "STT:MainOptSliderSound";
-        }
+		}
 		if (id == 0x536) {
 			return "STT:MainOptSliderVoice";
-        }
+		}
 	} else if (kind == 0xd7) {
 		if (id == 0x5d4) {
 			return "STT:MultiOptComboCard";
-        }
+		}
 		if (id == 0x5d1) {
 			return "STT:MultiOptEditSocketNum";
-        }
+		}
 		if (id == 0x5d3) {
 			return "STT:MultiOptEditDestAddr";
-        }
+		}
 		if (id == 0x762) {
 			return "STT:MultiOptSendDelay";
-        }
+		}
 		if (id == 0x5d7) {
 			return "STT:MultiOptPortNumber";
-        }
+		}
 		if (id == 1) {
 			return "STT:MultiOptButtonOk";
-        }
+		}
 		if (id == 2) {
 			return "STT:MultiOptButtonCancel";
-        }
+		}
 	} else if (kind == 0xa3) {
 		if (id == 0x4c7) {
 			return "STT:KeyboardComboCategory";
-        }
+		}
 		if (id == 0x6e9) {
 			return "STT:KeyboardGroupDescription";
-        }
+		}
 		if (id == 0x4c8) {
 			return "STT:KeyboardListCommands";
-        }
+		}
 		if (id == 0x63c) {
 			return "STT:KeyboardLabelShortcut";
-        }
+		}
 		if (id == 0x63d) {
 			return "STT:KeyboardLabelError";
-        }
+		}
 		if (id == 0x4cd) {
 			return "STT:KeyboardEditEntry";
-        }
+		}
 		if (id == 0x4cf) {
 			return "STT:KeyboardButtonAssign";
-        }
+		}
 		if (id == 0x63b) {
 			return "STT:KeyboardLabelAssigned";
-        }
+		}
 		if (id == 0x4d0) {
 			return "STT:KeyboardButtonResetAll";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:KeyboardButtonBack";
-        }
+		}
 	} else if (kind == 0x10c) {
 		if (id == 0x6e7) {
 			return "STT:BriefingLabelContent";
-        }
+		}
 		if (id == 0x423) {
 			return "STT:BriefingButtonReturn";
-        }
+		}
 	} else if (kind == 0xb6) {
 		if (id == 0x6c9) {
 			int state = Get_Control_Result(window);
 			if (state == 3) {
 				return "STT:ConfirmExitButtonLeaveEx";
-            }
+			}
 			if (state == 2) {
 				return "STT:ConfirmExitButtonLeave";
-            }
+			}
 			return "STT:Empty";
-        }
+		}
 		if (id == 0x712) {
 			int state = Get_Control_Result(window);
 			if (state == 4) {
 				return "STT:ConfirmExitButtonObserve";
-            }
+			}
 			if (state == 5) {
 				return "STT:ConfirmExitButtonRestart";
-            }
+			}
 			return "STT:Empty";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:ConfirmExitButtonResume";
-        }
+		}
 	} else if (kind == 0xd9) {
 		if (id == 0x5c1) {
 			return "STT:ConfirmModeButtonOk";
-        }
+		}
 		if (id == 0x6ca) {
 			return "STT:ConfirmModeButtonCancel";
-        }
+		}
 	} else if (kind == 0x73) {
 		if ((((((id == 0x411) || (id == 0x412)) || (id == 0x413)) || ((id == 0x414 || (id == 0x415)))) || (id == 0x416)) || ((id == 0x417 || (id == 0x418)))) {
 			return "STT:DiplomacyLabelPlayer";
-        }
+		}
 		if ((((id == 0x6cf) || (id == 0x6d0)) || (id == 0x6d1)) || (((id == 0x6d2 || (id == 0x6d3)) || ((id == 0x6d4 || (id == 0x6d5)))))) {
 			return "STT:DiplomacyCBoxAllies";
-        }
+		}
 		if ((((id == 0x6d6) || (id == 0x6d7)) || ((id == 0x6d8 || (((id == 0x6d9 || (id == 0x6e2)) || (id == 0x6e3)))))) || (id == 0x6e4)) {
 			return "STT:DiplomacyCBoxListeners";
-        }
+		}
 		if ((((id == 0x419) || (id == 0x41a)) || ((id == 0x41b || ((id == 0x41c || (id == 0x41d)))))) || ((id == 0x41e || ((id == 0x41f || (id == 0x420)))))) {
 			return "STT:DiplomacyCBoxKills";
-        }
+		}
 		if (id == 0x423) {
 			return "STT:DiplomacyButtonReturn";
-        }
+		}
 		if (id == 0x730) {
 			return "STT:TauntsOn";
-        }
+		}
 	} else if (kind == 0xbbb) {
 		if (id == 0x529) {
 			return "STT:IGGameOptSliderSpeed";
-        }
+		}
 		if (id == 0x52a) {
 			return "STT:IGGameOptSliderScroll";
-        }
+		}
 		if (id == 0x52b) {
 			return "STT:IGGameOptSliderVisual";
-        }
+		}
 		if (id == 0x602) {
 			return "STT:IGGameOptCBoxTooltips";
-        }
+		}
 		if (id == 0x601) {
 			return "STT:IGGameOptCBoxTargetLines";
-        }
+		}
 		if (id == 0x604) {
 			return "STT:IGGameOptCBoxHidden";
-        }
+		}
 		if (id == 0x51a) {
 			return "STT:IGGameOptCBoxScrollCoast";
-        }
+		}
 		if (id == 0x52d) {
 			return "STT:IGGameOptButtonSound";
-        }
+		}
 		if (id == 0x52c) {
 			return "STT:IGGameOptButtonKeyboard";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:IGGameOptButtonBack";
-        }
+		}
 	} else if (kind == 0x105) {
 		if (id == 0x405) {
 			return "STT:GenerateCBoxEnvironment";
-        }
+		}
 		if (id == 0x3ea) {
 			return "STT:GenerateCBoxTime";
-        }
+		}
 		if (id == 0x407) {
 			return "STT:GenerateCBoxTheater";
-        }
+		}
 		if (id == 0x406) {
 			return "STT:GenerateCBoxMapSize";
-        }
+		}
 		if (id == 0x408) {
 			return "STT:GenerateCBoxResources";
-        }
+		}
 		if (id == 0x3eb) {
 			return "STT:GenerateSliderNumPlayers";
-        }
+		}
 		if (id == 0x621) {
 			return "STT:GenerateButtonSurprise";
-        }
+		}
 		if (id == 0x620) {
 			return "STT:GenerateButtonPreview";
-        }
+		}
 		if (id == 0x6c2) {
 			return "STT:GenerateButtonLoadMap";
-        }
+		}
 		if (id == 0x6c3) {
 			return "STT:GenerateButtonSaveMap";
-        }
+		}
 		if (id == 0x6c4) {
 			return "STT:GenerateButtonDeleteMap";
-        }
+		}
 		if (id == 0x6c5) {
 			return "STT:GenerateButtonUseMap";
-        }
+		}
 		if (id == 0x5c0) {
 			return "STT:GenerateButtonCancel";
-        }
+		}
 	} else if (kind == 0x2b5) {
 		if (id == 0x528) {
 			return "STT:MsnDltListMission";
-        }
+		}
 		if (id == 0x6c8) {
 			return "STT:MsnDltButtonDelete";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:MsnDltButtonBack";
-        }
+		}
 	} else if (kind == 0x2b4) {
 		if (id == 0x527) {
 			return "STT:MsnSaveListMission";
-        }
+		}
 		if (id == 0x526) {
 			return "STT:MsnSaveEditName";
-        }
+		}
 		if (id == 0x6c7) {
 			return "STT:MsnSaveButtonSave";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:MsnSaveButtonBack";
-        }
+		}
 	} else if (kind == 0x108) {
 		if (id == 0x6d2) {
 			return "STT:MPScoreLabelGame";
-        }
+		}
 		if (id == 0x3ea) {
 			return "STT:MPScoreLabelTime";
-        }
+		}
 		if ((id == 0x411) || (id == 0x412) || (id == 0x413) || (id == 0x414) || (id == 0x415) || (id == 0x416) || (id == 0x417) || (id == 0x418)) {
 			return "STT:MPScoreLabelPlayer";
-        }
+		}
 		if ((id == 0x419) || (id == 0x41a) || (id == 0x41b) || (id == 0x41c) || (id == 0x41d) || (id == 0x41e) || (id == 0x41f) || (id == 0x420)) {
 			return "STT:MPScoreLabelKills";
-        }
+		}
 		if ((id == 0x6a3) || (id == 0x6a4) || (id == 0x6a9) || (id == 0x6ac) || (id == 0x6af) || (id == 0x6b2) || (id == 0x6b5) || (id == 0x6b8)) {
 			return "STT:MPScoreLabelLosses";
-        }
+		}
 		if ((id == 0x6a5) || (id == 0x6a7) || (id == 0x6aa) || (id == 0x6ad) || (id == 0x6b0) || (id == 0x6b3) || (id == 0x6b6) || (id == 0x6b9)) {
 			return "STT:MPScoreLabelBuilt";
-        }
+		}
 		if ((id == 0x6a6) || (id == 0x6a8) || (id == 0x6ab) || (id == 0x6ae) || (id == 0x6b1) || (id == 0x6b4) || (id == 0x6b7) || (id == 0x6ba)) {
 			return "STT:MPScoreLabelScore";
-        }
+		}
 		if (id == 0x6d1) {
 			return "STT:MPScoreButtonContinue";
-        }
+		}
 	} else if (kind == 0xb5) {
 		if (id == 0x521) {
 			return "STT:IGSingleOptButtonControls";
-        }
+		}
 		if (id == 0x51e) {
 			return "STT:IGSingleOptButtonLoad";
-        }
+		}
 		if (id == 0x51f) {
 			return "STT:IGSingleOptButtonSave";
-        }
+		}
 		if (id == 0x520) {
 			return "STT:IGSingleOptButtonDelete";
-        }
+		}
 		if (id == 0x522) {
 			return "STT:IGSingleOptButtonAbort";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:IGSingleOptButtonBack";
-        }
+		}
 	} else if (kind == 0xbba) {
 		if (id == 0x521) {
 			return "STT:IGMultiOptButtonControls";
-        }
+		}
 		if (id == 0x522) {
 			return "STT:IGMultiOptButtonAbort";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:IGMultiOptButtonResume";
-        }
+		}
 	} else if (kind == 0xea) {
 		if ((((id == 0x640) || (id == 0x642)) || (id == 0x641)) || (((id == 0x643 || (id == 0x644)) || ((id == 0x645 || ((id == 0x646 || (id == 0x647)))))))) {
 			return "STT:ReconnectButtonPlayer";
-        }
+		}
 		if ((((id == 0x648) || (id == 0x649)) || (id == 0x64a)) || (((id == 0x64b || (id == 0x64c)) || ((id == 0x64d || ((id == 0x64e || (id == 0x64f)))))))) {
 			return "STT:ReconnectProgressPlayer";
-        }
+		}
 		if (id == 0x650) {
 			return "STT:ReconnectLabelTime";
-        }
+		}
 		if (id == 0x651) {
 			return "STT:ReconnectEditInfo";
-        }
+		}
 		if (id == 2) {
 			return "STT:ReconnectButtonLeaveGame";
-        }
+		}
 	} else if (kind == 0x6b) {
 		if (id == 0x6eb) {
 			return "STT:ScenarioListGameType";
-        }
+		}
 		if (id == 0x553) {
 			return "STT:ScenarioListMaps";
-        }
+		}
 		if (id == 0x468) {
 			return "STT:ScenarioMapThumbnail";
-        }
+		}
 		if (id == 0x6c5) {
 			return "STT:ScenarioButtonUseMap";
-        }
+		}
 		if (id == 0x583) {
 			return "STT:ScenarioButtonRandom";
-        }
+		}
 		if (id == 0x5c0) {
 			return "STT:ScenarioButtonCancel";
-        }
+		}
 	} else if (kind == 0xb8) {
 		if (id == 0x52f) {
 			return "STT:SoundOptSliderMusic";
-        }
+		}
 		if (id == 0x532) {
 			return "STT:SoundOptSliderSound";
-        }
+		}
 		if (id == 0x536) {
 			return "STT:SoundOptSliderVoice";
-        }
+		}
 		if (id == 0x530) {
 			return "STT:SoundOptListScore";
-        }
+		}
 		if (id == 0x533) {
 			return "STT:SoundOptCBoxShuffle";
-        }
+		}
 		if (id == 0x534) {
 			return "STT:SoundOptCBoxRepeat";
-        }
+		}
 		if (id == 0x531) {
 			return "STT:SoundOptButtonPlay";
-        }
+		}
 		if (id == 0x535) {
 			return "STT:SoundOptButtonStop";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:SoundOptButtonBack";
-        }
+		}
 	} else if (kind == 0x103) {
 		if (id == 0x6f1) {
 			return "STT:StandScoreParTime";
-        }
+		}
 		if (id == 0x6f2) {
 			return "STT:StandScoreYourTime";
-        }
+		}
 		if (id == 0x6f3) {
 			return "STT:StandScoreTitle";
-        }
+		}
 		if (id == 0x6f4) {
 			return "STT:StandScoreMessage";
-        }
+		}
 		if (id == 0x6f6) {
 			return "STT:StandScoreKills";
-        }
+		}
 		if (id == 0x423) {
 			return "STT:StandScoreButtonReturn";
-        }
+		}
 	} else if (kind == 0xff) {
 		if (id == 0x3ef) {
 			return "STT:OptionInternetLatency";
-        }
+		}
 		if (id == 0x529) {
 			return "STT:OptionInternetSpeedSlider";
-        }
+		}
 		if (id == 0x521) {
 			return "STT:OptionInternetGameControls";
-        }
+		}
 		if (id == 0x522) {
 			return "STT:OptionInternetAbortMission";
-        }
+		}
 		if (id == 0x675) {
 			return "STT:IGMultiOptButtonResume";
-        }
+		}
 	} else if (kind == 0x122) {
 		if (id == 0x6f9) {
 			return "STT:WOLAddBuddyQueryDoNotAsk";
-        }
+		}
 		if (id == 1) {
 			return "STT:WOLAddBuddyQueryYes";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLAddBuddyQueryNo";
-        }
+		}
 	} else if (kind == 0x112) {
 		if (id == 0x6f9) {
 			return "STT:WOLAutoLoginDoNotAsk";
-        }
+		}
 		if (id == 1) {
 			return "STT:WOLAutoLoginYes";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLAutoLoginNo";
-        }
+		}
 	} else if (kind == 0x116) {
 		if (id == 0x689) {
 			return "STT:WOLBuddyBuddyList";
-        }
+		}
 		if (id == 0x6f0) {
 			return "STT:WOLBuddyWins";
-        }
+		}
 		if (id == 0x6f1) {
 			return "STT:WOLBuddyLosses";
-        }
+		}
 		if (id == 0x701) {
 			return "STT:WOLBuddyDisconnects";
-        }
+		}
 		if (id == 0x6f4) {
 			return "STT:WOLBuddyRank";
-        }
+		}
 		if (id == 0x6f5) {
 			return "STT:WOLBuddyPoints";
-        }
+		}
 		if (id == 0x62b) {
 			return "STT:WOLBuddyCreateGame";
-        }
+		}
 		if (id == 0x62d) {
 			return "STT:WOLBuddyJoin";
-        }
+		}
 		if (id == 0x760) {
 			return "STT:ObserverToggle";
-        }
+		}
 		if (id == 0x5c2) {
 			return "STT:WOLBuddyPage";
-        }
+		}
 		if (id == 0x702) {
 			return "STT:WOLBuddyAdd";
-        }
+		}
 		if (id == 0x703) {
 			return "STT:WOLBuddyRemove";
-        }
+		}
 		if (id == 0x704) {
 			return "STT:WOLBuddyRefresh";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLBuddyBack";
-        }
+		}
 	} else if (kind == 0x113) {
 		if (id == 0x55d) {
 			return "STT:WOLLobbyRefreshChannels";
-        }
+		}
 		if (id == 0x53f) {
 			return "STT:LobbyEditOutput";
-        }
+		}
 		if (id == 0x540) {
 			return "STT:LobbyEditInput";
-        }
+		}
 		if (id == 0x3ed) {
 			return "STT:EmoteButton";
-        }
+		}
 		if (id == 0x53d) {
 			return "STT:WOLLobbyChannelList";
-        }
+		}
 		if (id == 0x62b) {
 			return "STT:LobbyButtonNew";
-        }
+		}
 		if (id == 0x62d) {
 			if (ObserverMode == 0) {
 				return "STT:LobbyButtonJoin";
-            }
+			}
 			return "STT:LobbyButtonObserve";
-        }
+		}
 		if (id == 0x760) {
 			return "STT:ObserverToggle";
-        }
+		}
 		if (id == 0x689) {
 			return "STT:WOLBuddy";
-        }
+		}
 		if (id == 0x558) {
 			return "STT:WOLClanLadder";
-        }
+		}
 		if (id == 0x61f) {
 			return "STT:WOLLobbyOptions";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLLobbyBack";
-        }
+		}
 	} else if (kind == 0xfe) {
 		if (id == 0x3f0) {
 			return "STT:WOLMyInformationLocale";
-        }
+		}
 		if (id == 1) {
 			return "STT:WOLLocaleOK";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLLocaleCancel";
-        }
+		}
 	} else if (kind == 0x10f) {
 		if (id == 0x628) {
 			return "STT:WOLLoginNickname";
-        }
+		}
 		if (id == 0x72c) {
 			return "STT:WOLLoginPassword";
-        }
+		}
 		if (id == 0x72d) {
 			return "STT:WOLLoginRemember";
-        }
+		}
 		if (id == 0x539) {
 			return "STT:WOLLoginLogin";
-        }
+		}
 		if (id == 0x6ea) {
 			return "STT:WOLNewAccount";
-        }
+		}
 		if (id == 0x6eb) {
 			return "STT:WOLLoginForget";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLLoginBack";
-        }
+		}
 		if (id == 0x6ec) {
 			return "STT:WOLManageAccount";
-        }
+		}
 	} else if (kind == 0x11d) {
 		if (id == 0x628) {
 			return "STT:IGRLogin";
-        }
+		}
 		if (id == 0x72c) {
 			return "STT:WOLLoginPassword";
-        }
+		}
 		if (id == 0x539) {
 			return "STT:WOLLoginLogin";
-        }
+		}
 		if (id == 0x6ea) {
 			return "STT:WOLNewAccount";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLLoginBack";
-        }
+		}
 		if (id == 0x6ec) {
 			return "STT:WOLManageAccount";
-        }
+		}
 		if (id == 0x629) {
 			return "STT:WOLMyInformationServer";
-        }
+		}
 		if (id == 0x62a) {
 			return "STT:WOLMyInformationLocale";
-        }
+		}
 		if (id == 0x6a1) {
 			return "STT:WOLMyInformationCountry";
-        }
+		}
 		if (id == 0x6a2) {
 			return "STT:WOLMyInformationColor";
-        }
+		}
 	} else if (kind == 0x117) {
 		if (id == 0x53f) {
 			return "STT:WOLMatchOutput";
-        }
+		}
 		if (id == 0x5c0) {
 			return (Session.Type == GAME_INTERNET) && (Online_Session_State == 2) ? "WOL:WDTMatchBack" : "STT:WOLMatchCancel";
-        }
+		}
 	} else if (kind == 0x114) {
 		if (id == 0x628) {
 			return "STT:WOLMyInformationName";
-        }
+		}
 		if (id == 0x629) {
 			return "STT:WOLMyInformationServer";
-        }
+		}
 		if (id == 0x62a) {
 			return "STT:WOLMyInformationLocale";
-        }
+		}
 		if (id == 0x6a1) {
 			return "STT:WOLMyInformationCountry";
-        }
+		}
 		if (id == 0x6a2) {
 			return "STT:WOLMyInformationColor";
-        }
+		}
 		if (id == 0x6ff) {
 			return "STT:WOLMyInformationAutoLogin";
-        }
+		}
 		if (id == 0x6f0) {
 			return "STT:WOLMyInformationWins";
-        }
+		}
 		if (id == 0x6f1) {
 			return "STT:WOLMyInformationLosses";
-        }
+		}
 		if (id == 0x701) {
 			return "STT:WOLMyInformationDisconnects";
-        }
+		}
 		if (id == 0x6f4) {
 			return "STT:WOLMyInformationRank";
-        }
+		}
 		if (id == 0x6f5) {
 			return "STT:WOLMyInformationPoints";
-        }
+		}
 		if (id == 0x687) {
 			return "STT:WOLBuddy";
-        }
+		}
 		if (id == 0x688) {
 			return "STT:WOLClanLadder";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLMyInformationBack";
-        }
+		}
 		if (id == 0x6ea) {
 			return "STT:WOLNewAccount";
-        }
+		}
 		if (id == 0x6eb) {
 			return "STT:WOLLoginForget";
-        }
+		}
 		if (id == 0x6ec) {
 			return "STT:WOLManageAccount";
-        }
+		}
 	} else if (kind == 0xc3) {
 		if (id == 0x548) {
 			return "STT:WOLNewGameMaxPlayers";
-        }
+		}
 		if (id == 0x72c) {
 			return "STT:WOLNewGamePassword";
-        }
+		}
 		if (id == 0x629) {
 			return "STT:WOLNewGameTournament";
-        }
+		}
 		if (id == 0x66c) {
 			return "STT:WOLNewGameClanTournament";
-        }
+		}
 		if (id == 1) {
 			return "STT:WOLNewGameOK";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLNewGameCancel";
-        }
+		}
 		if (id == 0x71e) {
 			return "STT:WOLLimitScreenResolution";
-        }
+		}
 	} else if (kind == 0x2bc) {
 		if (id == 0x5f5) {
 			return "STT:WOLOptionsPage";
-        }
+		}
 		if (id == 0x5f6) {
 			return "STT:WOLOptionsLanguageFilter";
-        }
+		}
 		if (id == 0x5f7) {
 			return "STT:WOLOptionsFind";
-        }
+		}
 		if (id == 0x5f8) {
 			return "STT:WOLOptionsMusic";
-        }
+		}
 		if (id == 0x5f9) {
 			return "STT:WOLOptionsShowAllInLobby";
-        }
+		}
 		if (id == 1) {
 			return "STT:WOLOptionsOk";
-        }
+		}
 		if (id == 0x63a) {
 			return "STT:WOLOptionsSoundOptions";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLOptionsCancel";
-        }
+		}
 		if (id == 0x6ed) {
 			return "STT:MainOptComboModes";
-        }
+		}
 		if (id == 0x5fa) {
 			return "STT:WOLOptionFilterAsian";
-        }
+		}
 		if (id == 0x5fb) {
 			return "STT:WOLOptionFilterNonAsian";
-        }
+		}
 	} else if (kind == 0x10e) {
 		if (id == 0x6f0) {
 			return "STT:WOLMyInformationWins";
-        }
+		}
 		if (id == 0x6f1) {
 			return "STT:WOLMyInformationLosses";
-        }
+		}
 		if (id == 0x701) {
 			return "STT:WOLMyInformationDisconnects";
-        }
+		}
 		if (id == 0x6f4) {
 			return "STT:WOLMyInformationRank";
-        }
+		}
 		if (id == 0x6f5) {
 			return "STT:WOLMyInformationPoints";
-        }
+		}
 		if (id == 0x6e0) {
 			return "STT:WOLWelcomeQuickMatch";
-        }
+		}
 		if (id == 0x6e1) {
 			return "STT:WOLWelcomeCustomMatch";
-        }
+		}
 		if (id == 0x6e2) {
 			return "STT:WOLBuddy";
-        }
+		}
 		if (id == 0x6e3) {
 			return "STT:WOLWelcomeWDT";
-        }
+		}
 		if (id == 0x6e4) {
 			return "STT:WOLWelcomeMyInformation";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLWelcomeBack";
-        }
+		}
 	} else if (kind == 0x11c) {
 		if (id == 0x6e0) {
 			return "STT:WOLWelcomeQuickMatch";
-        }
+		}
 		if (id == 0x6e1) {
 			return "STT:WOLWelcomeCustomMatch";
-        }
+		}
 		if (id == 0x6e2) {
 			return "STT:WOLBuddy";
-        }
+		}
 		if (id == 0x6e3) {
 			return "STT:WOLWelcomeWDT";
-        }
+		}
 		if (id == 0x686) {
 			return "STT:WOLWelcomeBack";
-        }
+		}
 	} else if (kind == 0xe7) {
 		if (id == 0x62e) {
 			return "STT:WOLBeginNickMonth";
-        }
+		}
 		if (id == 0x62f) {
 			return "STT:WOLBeginNickDay";
-        }
+		}
 		if (id == 0x630) {
 			return "STT:WOLBeginNickYear";
-        }
+		}
 		if (id == 0x626) {
 			return "STT:WOLBeginNickEmail";
-        }
+		}
 		if ((id == 0x631) || (id == 0x70a)) {
 			return "STT:WOLBeginNickNewsletter";
-        }
+		}
 		if (id == 1) {
 			return "STT:WOLBeginNickContinue";
-        }
+		}
 		if (id == 0x576) {
 			return "STT:WOLBeginNickViewPrivacy";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLBeginNickCancel";
-        }
+		}
 	} else if (kind == 0xe6 || kind == 0xf3 || kind == 0xf4) {
 		if (id == 1) {
 			return "STT:WOLNewNickOk";
-        }
+		}
 		if (id == 2) {
 			return "STT:WOLNewNickCancel";
-        }
+		}
 		if (id == 0x628) {
 			return "STT:WOLNewNickNickname";
-        }
+		}
 		if (id == 0x72c) {
 			return "STT:WOLNewNickPassword";
-        }
+		}
 		if (id == 0x627) {
 			return "STT:WOLNewNickVerify";
-        }
+		}
 		if (id == 0x5e5) {
 			return "STT:WOLNewNickParentEMail";
-        }
+		}
 		if ((id == 0x66b) || (id == 0x70b)) {
 			return "STT:WOLNewNickSellInfo";
-        }
+		}
 	} else if (kind == 0x125) {
 		if (id == 0x686) {
 			return "WOL:WDTFactionBack";
-        }
+		}
 		if (id != 0) {
 			return "WDT:FactionSelectToolTip";
-        }
+		}
 	} else if (kind == 0xbc6) {
 		if (((id == 0x411) || (id == 0x412)) || ((id == 0x413 || ((((id == 0x414 || (id == 0x415)) || (id == 0x416)) || ((id == 0x417 || (id == 0x418)))))))) {
 			return "STT:MPScoreLabelPlayer";
-        }
+		}
 		if (((id == 0x419) || ((id == 0x41a || (id == 0x41b)))) || (((id == 0x41c || (((id == 0x41d || (id == 0x41e)) || (id == 0x41f)))) || (id == 0x420)))) {
 			return "STT:MPScoreLabelKills";
-        }
+		}
 		if ((((id == 0x6a3) || (id == 0x6a4)) || ((id == 0x6a9 || ((id == 0x6ac || (id == 0x6af)))))) || ((id == 0x6b2 || ((id == 0x6b5 || (id == 0x6b8)))))) {
 			return "STT:MPScoreLabelLosses";
-        }
+		}
 		if ((((id == 0x6a5) || (((id == 0x6a7 || (id == 0x6aa)) || (id == 0x6ad)))) || (((id == 0x6b0 || (id == 0x6b3)) || (id == 0x6b6)))) || (id == 0x6b9)) {
 			return "STT:MPScoreLabelBuilt";
-        }
+		}
 		if (((id == 0x6a6) || (id == 0x6a8)) || ((id == 0x6ab || ((((id == 0x6ae || (id == 0x6b1)) || (id == 0x6b4)) || ((id == 0x6b7 || (id == 0x6ba)))))))) {
 			return "STT:MPScoreLabelScore";
-        }
+		}
 		if (((id == 0x70a) || ((id == 0x70b || (id == 0x70c)))) || (((id == 0x70d || (((id == 0x70e || (id == 0x70f)) || (id == 0x710)))) || (id == 0x711)))) {
 			return "STT:MPScoreLabelStatus";
-        }
+		}
 		if (id == 0x733) {
 			return "STT:MPScoreLabelCampaignName";
-        }
+		}
 		if (id == 0x71b) {
 			return "STT:MPScoreLabelMapName";
-        }
+		}
 		if (id == 0x732) {
 			return "STT:MPScoreLabelDifficulty";
-        }
+		}
 		if (id == 0x6d1) {
 			return "STT:MPCampScoreContinue";
-        }
+		}
 		if (id == 0x5c0) {
 			return "STT:MPCampScoreQuit";
-        }
+		}
 		if (id == 0x3ea) {
 			return "STT:MPScoreLabelTime";
-        }
+		}
 	} else if (kind == 0xbc7) {
 		if (id == 0x733) {
 			return "STT:MPScoreLabelCampaignName";
-        }
+		}
 		if (id == 0x735) {
 			return "STT:MPCampEndCampaignNumber";
-        }
+		}
 		if (id == 0x732) {
 			return "STT:MPScoreLabelDifficulty";
-        }
+		}
 		if (id == 0x3ea) {
 			return "STT:MPCampEndTime";
-        }
+		}
 		if (((id == 0x411) || (id == 0x412)) || ((id == 0x73a || (id == 0x739)))) {
 			return "STT:MPScoreLabelPlayer";
-        }
+		}
 		if ((id == 0x419) || (id == 0x41a)) {
 			return "STT:MPScoreLabelKills";
-        }
+		}
 		if ((id == 0x6a3) || (id == 0x6a4)) {
 			return "STT:MPScoreLabelLosses";
-        }
+		}
 		if ((id == 0x6a5) || (id == 0x6a7)) {
 			return "STT:MPScoreLabelBuilt";
-        }
+		}
 		if ((((id == 0x6a6) || (id == 0x6a8)) || (id == 0x73b)) || (id == 0x738)) {
 			return "STT:MPScoreLabelScore";
-        }
+		}
 		if (id == 0x6d1) {
 			return "STT:MPScoreButtonContinue";
-        }
-    }
+		}
+	}
 	return 0;
 }
 
@@ -2667,7 +2667,7 @@ void __fastcall Set_Control_Disabled(HWND control, bool value)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsDisabled = value;
-    }
+	}
 }
 
 }
@@ -2681,7 +2681,7 @@ bool __fastcall Is_Control_Disabled(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		return record->IsDisabled;
-    }
+	}
 	return false;
 }
 
@@ -2807,7 +2807,7 @@ inline int __cdecl Last_Step(int const * order, int pieces)
 	int steps = 0;
 	for (int j = 0; j < pieces; j++) {
 		if (steps <= order[j]) steps = order[j];
-    }
+	}
 	return steps;
 }
 
@@ -2836,7 +2836,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 	Rect rect_b4 = *SlideButtonRect;
 	Rect rect_c0 = *DialogBackRect;
 
-    RECT client;
+	RECT client;
 	Get_Display_Rect(dialog, &client);
 	RECT screen;
 	GetWindowRect(dialog, &screen);
@@ -2852,7 +2852,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 		width = rect_bc.Width;
 		y = rect_bc.Y;
 		height += rect_b4.Y;
-    }
+	}
 	Rect from(x, y, width, height);
 	Rect to = from;
 	to.X += dx;
@@ -2888,7 +2888,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 	int value = 1;
 	for (int i = 0; i < limit; i++) {
 		order[i] = value++;
-    }
+	}
 	order[total - 1] = 0;
 	order[limit] = value + 1;
 	order[pieces - 3] = 0;
@@ -2903,9 +2903,9 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 			} else if (phase == -2) {
 				if (!reverse) {
 					Draw_Shape(*AlternateSurface, *drawer, shape_ec, 6, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-                }
-            }
-        }
+				}
+			}
+		}
 		if (has_d5) {
 			Point2D point = Point_Copy((Point2D const *)&rect_bc);
 			int phase = Slide_Phase(step - order[pieces - 2]);
@@ -2913,24 +2913,24 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 				Draw_Shape(*AlternateSurface, *drawer, shape_e8, !reverse, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				Draw_Shape(*AlternateSurface, *drawer, shape_e8, reverse != 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            } else {
+			} else {
 				point = Point_Copy((Point2D const *)&rect_c4);
 				Draw_Shape(*AlternateSurface, *drawer, shape_e8, 1, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 				point = Point_Copy((Point2D const *)&rect_bc);
 				Draw_Shape(*AlternateSurface, *drawer, shape_b4, phase * dir + base_88, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            }
-        }
+			}
+		}
 		if (has_d6) {
 			Point2D point = Point_Copy((Point2D const *)&rect_b8);
 			int phase = Slide_Phase(step - order[pieces - 3]);
 			if (phase == -2) {
 				if (reverse) {
 					Draw_Shape(*AlternateSurface, *drawer, shape_ec, 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-                }
-            } else {
+				}
+			} else {
 				Draw_Shape(*AlternateSurface, *drawer, shape_ec, phase * dir + base_94, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            }
-        }
+			}
+		}
 		int k;
 		for (k = 0; k < buttons; k++) {
 			Point2D point(rect_b4.X, k * rect_b4.Height + top);
@@ -2939,10 +2939,10 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, reverse ? 10 : 1, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, reverse ? 1 : 10, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            } else {
+			} else {
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, phase * dir + base_64, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            }
-        }
+			}
+		}
 		for (k = buttons; k < last; k++) {
 			Point2D point(rect_b4.X, k * rect_b4.Height + top);
 			int phase = Slide_Phase(step - order[k]);
@@ -2950,10 +2950,10 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, reverse ? 10 : 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, reverse ? 0 : 10, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            } else {
+			} else {
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, phase * dir + base_8c, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            }
-        }
+			}
+		}
 		if (any) {
 			Point2D point(rect_b4.X, Button_Strip_Bottom->Y - rect_b4.Height);
 			int phase = Slide_Phase(step - order[count - 1]);
@@ -2961,49 +2961,49 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, reverse ? 10 : 1, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, reverse ? 1 : 10, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            } else {
+			} else {
 				Draw_Shape(*AlternateSurface, *drawer_b, shape_b8, phase * dir + base_64, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            }
-        }
+			}
+		}
 		if (has_d7) {
 			Point2D point = Point_Copy((Point2D const *)&rect_c0);
 			int phase = Slide_Phase(step - order[total - 1]);
 			if (phase == -1) {
 				if (!reverse) {
 					if (VideoModeWidth >= Base_Screen_Width) point.X += 0x50;
-                }
+				}
 				Draw_Shape(*AlternateSurface, *drawer_c, (reverse ? Art_Chat_Back : shape_f0), 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				if (reverse) {
 					if (VideoModeWidth >= Base_Screen_Width) point.X += 0x50;
-                }
+				}
 				Draw_Shape(*AlternateSurface, *drawer_c, (reverse ? shape_f0 : Art_Chat_Back), 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            } else {
+			} else {
 				if (VideoModeWidth >= Base_Screen_Width) point.X += 0x50;
 				Draw_Shape(*AlternateSurface, *drawer_c, shape_f0, phase * dir + base_90, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-            }
-        }
-        VisibleSurface->Lock();
-        AlternateSurface->Lock();
+			}
+		}
+		VisibleSurface->Lock();
+		AlternateSurface->Lock();
 		VisibleSurface->Blit_From(to, *AlternateSurface, from, false, true);
 		if (has_d7) {
 			VisibleSurface->Blit_From(to_c0, *AlternateSurface, from_c0, false, true);
-        }
-        AlternateSurface->Unlock();
-        VisibleSurface->Unlock();
+		}
+		AlternateSurface->Unlock();
+		VisibleSurface->Unlock();
 		Audio_Update();
 		Sleep(30);
-    }
+	}
 	delete[] order;
 	if (reverse) {
 		VocClass::PlayGlobal(Rule->ShellButtonSlideSound, 1.0f, 0x2000, 0);
 		while (MouseCursor->Get_Mouse_State()) {
 			MouseCursor->Show_Mouse();
-        }
+		}
 		SendMessageA(dialog, 0x4ec, 0, 0);
-    } else {
+	} else {
 		SendMessageA(dialog, 0x4ed, 0, 0);
-    }
+	}
 }
 
 }
@@ -3016,10 +3016,10 @@ void __fastcall Slide_Pending_Dialog(HWND window)
 		HWND item = GetDlgItem(window, 0x71a);
 		if (item) {
 			SendMessageA(item, 0x4e2, 0, 0);
-        }
+		}
 		OwnerDraw::Slide_Dialog(window, false);
 		record->IsNotifyPending = false;
-    }
+	}
 }
 
 
@@ -3029,17 +3029,17 @@ bool __fastcall WS_Save_Dialog_Values(HWND dialog)
 {
 	if (Session.Is_In_Game()) {
 		return false;
-    }
+	}
 	WinData * record = 0;
 	Control_Table.getPointer((unsigned int)dialog, &record);
 	if (!record) {
 		return false;
-    }
+	}
 	bool active = record->IsHidden && record->ButtonKind == 1;
 	bool visible = IsWindowVisible(dialog) != 0;
 	if (!active || !visible) {
 		return false;
-    }
+	}
 	VocClass::PlayGlobal(Rule->GUIMoveOutSound, 1.0f, 0x2000, 0);
 	bool enabled = IsWindowEnabled(dialog) != 0;
 	EnableWindow(dialog, FALSE);
@@ -3048,16 +3048,16 @@ bool __fastcall WS_Save_Dialog_Values(HWND dialog)
 	Control_Table.getPointer((unsigned int)dialog, &record);
 	if (!record) {
 		return false;
-    }
+	}
 	record->IsNotifyPending = true;
 	InvalidateRect(dialog, 0, FALSE);
 	DWORD start = GetTickCount();
 	while (!Dialog_Message_Handler()) {
 		int done = !record->IsNotifyPending;
 		if ((int)(GetTickCount() - start) > 5000 || done) {
-            break;
-        }
-    }
+			break;
+		}
+	}
 	EnumChildWindows(dialog, Enable_Animated_Control, 0);
 	EnableWindow(dialog, enabled);
 	return true;
@@ -3072,17 +3072,17 @@ bool __fastcall Play_Dialog_Move_In(HWND dialog)
 {
 	if (Session.Is_In_Game()) {
 		return false;
-    }
+	}
 	WinData * record = 0;
 	Control_Table.getPointer((unsigned int)dialog, &record);
 	if (!record) {
 		return false;
-    }
+	}
 	bool active = record->IsHidden && record->ButtonKind == 1;
 	bool visible = IsWindowVisible(dialog) != 0;
 	if (!active || !visible) {
 		return false;
-    }
+	}
 	VocClass::PlayGlobal(Rule->GUIMoveInSound, 1.0f, 0x2000, 0);
 	bool enabled = IsWindowEnabled(dialog) != 0;
 	EnableWindow(dialog, FALSE);
@@ -3105,7 +3105,7 @@ void __fastcall Set_Dialog_Hidden(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsHidden = true;
-    }
+	}
 }
 
 }
@@ -3119,7 +3119,7 @@ void __fastcall Clear_Dialog_Hidden(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsHidden = false;
-    }
+	}
 }
 
 }
@@ -3133,7 +3133,7 @@ void __fastcall Set_Dialog_Waiting(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsWaiting = true;
-    }
+	}
 }
 
 }
@@ -3147,7 +3147,7 @@ void __fastcall Clear_Dialog_Waiting(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsWaiting = false;
-    }
+	}
 }
 
 }
@@ -3169,51 +3169,51 @@ bool __fastcall Select_Control_Rect(HWND dialog, HWND control, Rect * bounds)
 		else if (id == 0x71e) selected = new Rect(0xb1, 0x1dc, 0x8d, 0x14);
 		else if (id == 0x670) selected = new Rect(0x135, 0x1dc, 0x8d, 0x14);
 		else return false;
-    }
+	}
     else if (kind == 0x103) {
 		if (id != 0x72b) return false;
 		if (VideoModeWidth >= MedResWidth) {
 			if (Scen->IsGDI) selected = new Rect(0x68, 0x8e, 0x1a8, 0xdc);
 			else selected = new Rect(0x67, 0x82, 0x1a8, 0xe6);
-        } else {
+		} else {
 			if (Scen->IsGDI) selected = new Rect(0x18, 0x8e, 0x1a8, 0xdc);
 			else selected = new Rect(0x17, 0x82, 0x1a8, 0xe6);
-        }
-    }
+		}
+	}
     else if (kind == 0xbc7) {
 		if (id != 0x72b) return false;
 		if (VideoModeWidth >= MedResWidth) {
 			if (Scen->IsGDI) selected = new Rect(0x68, 0x8e, 0x1a8, 0xdc);
 			else selected = new Rect(0x67, 0x82, 0x1a8, 0xe6);
-        } else {
+		} else {
 			if (Scen->IsGDI) selected = new Rect(0x18, 0x8e, 0x1a8, 0xdc);
 			else selected = new Rect(0x17, 0x82, 0x1a8, 0xe6);
-        }
-    }
+		}
+	}
     else if (kind == 0xbc) {
 		if (id != 0x72f) return false;
 		if (VideoModeWidth == LowResWidth) selected = new Rect(0x34, 0x4e, 0x18c, 0x8f);
 		else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84, 0x8a, 0x18c, 0x8f);
 		else return false;
-    }
+	}
     else if (kind == 0xbd) {
 		if (id != 0x72f) return false;
 		if (VideoModeWidth == LowResWidth) selected = new Rect(0x34, 0x4e, 0x18c, 0x8f);
 		else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84, 0x8a, 0x18c, 0x8f);
 		else return false;
-    }
+	}
     else if (kind == 0xc2) {
 		if (id != 0x72f) return false;
 		if (VideoModeWidth == LowResWidth) selected = new Rect(0x34, 0x4e, 0x18c, 0x8f);
 		else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84, 0x8a, 0x18c, 0x8f);
 		else return false;
-    }
+	}
     else if (kind == 0xc9) {
 		if (id != 0x72f) return false;
 		if (VideoModeWidth == LowResWidth) selected = new Rect(0x34, 0x4e, 0x18c, 0x8f);
 		else if (VideoModeWidth == MedResWidth || VideoModeWidth == HighResWidth) selected = new Rect(0x84, 0x8a, 0x18c, 0x8f);
 		else return false;
-    }
+	}
     else return false;
 	if (!selected) return false;
     *bounds = *selected;
@@ -3247,7 +3247,7 @@ bool __fastcall Is_Owner_Tested_Control(unsigned int key, HWND window)
 					((kind == 0xe6 || (((kind == 0xf3 || (kind == 0xf4)) || (kind == 0x10e)))))))))) &&
 		(id == 0x694)) {
 		return true;
-    }
+	}
 	if ((((((kind == 0x94) || (kind == 0xd8)) ||
 			  ((kind == 0xf5 || ((kind == 0xe2 || (kind == 0xd5)))))) ||
 			 ((kind == 0x101 ||
@@ -3260,124 +3260,124 @@ bool __fastcall Is_Owner_Tested_Control(unsigned int key, HWND window)
 					(((kind == 0xf3 || (((kind == 0xf4 || (kind == 700)) || (kind == 0x10e)))) ||
 						((kind == 0xbc6 || (kind == 0xbc7)))))))))) && (id == 0x71c)) {
 		return true;
-    }
+	}
 	if ((((kind == 0xbc) || (kind == 0xbd)) ||
 			((kind == 0x102 ||
 				((((kind == 0xc2 || (kind == 0xc9)) || (kind == 0x105)) ||
 					((kind == 0x6b || (kind == 0x113)))))))) && (id == 0x468)) {
 		return true;
-    }
+	}
 	if (kind == 0xe2) {
 		return id == 0x686 || id == 0x578 || id == 0x55c || id == 0x683 || id == 0x684;
-    }
+	}
 	if (kind == 0x101) {
 		return id == 0x68e || id == 0x68d || id == 0x68f;
-    }
+	}
 	if (kind == 0x129) {
 		return id == 0x745;
-    }
+	}
 	if (kind == 0x100) {
 		return id == 0x689 || id == 0x688 || id == 0x579;
-    }
+	}
 	if (kind == 0x94) {
 		return id == 0x40e;
-    }
+	}
 	if (kind == 0xb7) {
 		return id == 0x40f;
-    }
+	}
 	if (kind == 0x2b4) {
 		return id == 0x6c7;
-    }
+	}
 	if (kind == 0x2b5) {
 		return id == 0x6c8;
-    }
+	}
 	if (kind == 0x105) {
 		return id == 0x6c4 || id == 0x6c2 || id == 0x6c3 || id == 0x6c5;
-    }
+	}
 	if (kind == 0x102) {
 		return id == 0x6ec || id == 0x5aa || id == 0x5a8 || id == 0x617;
-    }
+	}
 	if (kind == 0xb5) {
 		return id == 0x522 || id == 0x521 || id == 0x51e || id == 0x51f || id == 0x520;
-    }
+	}
 	if (kind == 0xbba) {
 		return id == 0x522 || id == 0x521;
-    }
+	}
 	if (kind == 0xbbb) {
 		return id == 0x52c || id == 0x52d;
-    }
+	}
 	if (kind == 0xd5) {
 		return id == 0x5ce || id == 0x5cd;
-    }
+	}
 	if (kind == 0xfb) {
 		return id == 6 || id == 1;
-    }
+	}
 	if (kind == 0xd8) {
 		return id == 0x6cb;
-    }
+	}
 	if (kind == 0xd7) {
 		return id == 1;
-    }
+	}
 	if (kind == 0xbc || kind == 0xc2) {
 		return id == 0x6ec || id == 0x588 || id == 0x5aa || id == 0x5a8;
-    }
+	}
 	if (kind == 0xbd || kind == 0xc9) {
 		return id == 0x59f || id == 0x6ec || id == 0x5a8;
-    }
+	}
 	if (kind == 0xbb) {
 		return id == 0x6cd || id == 0x6cc || id == 0x6ce;
-    }
+	}
 	if (kind == 0xb6) {
 		return id == 0x6c9 || id == 0x712 || id == 0x524;
-    }
+	}
 	if (kind == 0x6b) {
 		return id == 0x583 || id == 0x6c5;
-    }
+	}
 	if (kind == 0xbc6) {
 		return id == 0x6d1;
-    }
+	}
 	if (kind == 0xbc7) {
 		return id == 0x6d1;
-    }
+	}
 	if (kind == 0x10f || kind == 0x11d) {
 		return id == 0x539 || id == 0x6ea || id == 0x6ec || id == 0x6eb;
-    }
+	}
 	if (kind == 0x109) {
 		return id == 1 || id == 0x625 || id == 0x53b;
-    }
+	}
 	if (kind == 0x10e || kind == 0x11c) {
 		return id == 0x6e0 || id == 0x6e1 || id == 0x6e2 || id == 0x6e4 || id == 0x6e3;
-    }
+	}
 	if (kind == 0x114) {
 		return id == 0x687 || id == 0x6ea || id == 0x6ec || id == 0x6eb || id == 0x688;
-    }
+	}
 	if (kind == 0x113) {
 		return id == 0x61f || id == 0x558 || id == 0x689 || id == 0x62d || id == 0x62b || id == 0x53d;
-    }
+	}
 	if (kind == 700) {
 		return id == 1 || id == 0x63a;
-    }
+	}
 	if (kind == 0x116) {
 		return id == 0x62b || id == 0x62d || id == 0x5c2 || id == 0x702 || id == 0x703;
-    }
+	}
 	if (kind == 0xff) {
 		return id == 0x521 || id == 0x522;
-    }
+	}
 	if (kind == 0x122) {
 		return id == 1 || id == 2;
-    }
+	}
 	if (kind == 0x112) {
 		return id == 1;
-    }
+	}
 	if (kind == 0xe7) {
 		return id == 1 || id == 0x576;
-    }
+	}
 	if (kind == 0xfe) {
 		return id == 1;
-    }
+	}
 	if (kind == 0xe6 || kind == 0xf3 || kind == 0xf4) {
 		return id == 1;
-    }
+	}
 	return false;
 }
 
@@ -3388,13 +3388,13 @@ bool __fastcall Is_Free_Owner_Button(unsigned int key, HWND window)
 {
 	if ((GetWindowLongA(window, GWL_STYLE) & BS_OWNERDRAW) != BS_OWNERDRAW) {
 		return false;
-    }
+	}
 	HWND control = window;
 	WinData * record = 0;
 	Control_Table.getPointer((unsigned int const &)control, &record);
 	if (record && record->SkipTests == 0) {
 		return Is_Owner_Tested_Control(key, window);
-    }
+	}
 	return false;
 }
 
@@ -3411,13 +3411,13 @@ bool __fastcall Is_Default_Button(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (kind == 0xe2) {
 		return id == 0x3ee;
-    }
+	}
 	if (((kind == 0x73) || (kind == 0x10c)) || (kind == 0x103)) {
 		return id == 0x423;
-    }
+	}
 	if (kind == 0x108) {
 		return id == 0x6d1;
-    }
+	}
 	if ((((kind != 0x94) && (kind != 0xb6)) &&
 			((kind != 0xa3 && ((kind != 0xd8 && (kind != 0xbbb)))))) &&
 		((((kind != 0xf5 &&
@@ -3432,7 +3432,7 @@ bool __fastcall Is_Default_Button(unsigned int key, HWND window)
 			((((kind == 0x105 || (kind == 0x6b)) || (kind == 0xbb)) ||
 				((kind == 0x117 || (kind == 0xbc6)))))) {
 			return id == 0x5c0;
-        }
+		}
 		if (((((kind == 0xbc) || (kind == 0xbd)) ||
 				 ((kind == 0xea || (((kind == 0xd7 || (kind == 0xc2)) || (kind == 0xc9)))))) ||
 				((kind == 700 || (kind == 0xe7)))) ||
@@ -3440,18 +3440,18 @@ bool __fastcall Is_Default_Button(unsigned int key, HWND window)
 				(((kind == 0xf3 || (kind == 0xf4)) ||
 					((kind == 0x122 || (((kind == 0x112 || (kind == 0xfe)) || (kind == 0xfc)))))))))) {
 			return id == 2;
-        }
+		}
 		if (kind == 0xd4) {
 			return id == 1;
-        }
+		}
 		if (kind == 0xfb) {
 			return id == 7;
-        }
+		}
 		if (kind == 0xff) {
 			return id == 0x675;
-        }
+		}
 		return false;
-    }
+	}
 	return id == 0x686;
 }
 
@@ -3464,12 +3464,12 @@ bool __fastcall Is_Owner_Default_Button(unsigned int key, HWND window)
 {
 	if ((GetWindowLongA(window, GWL_STYLE) & BS_OWNERDRAW) != BS_OWNERDRAW) {
 		return false;
-    }
+	}
 	WinData * record = 0;
 	Control_Table.getPointer((unsigned int)window, &record);
 	if (record && record->SkipTests == 0) {
 		return Is_Default_Button(key, window);
-    }
+	}
 	return false;
 }
 
@@ -3486,7 +3486,7 @@ bool __fastcall Is_Flag_Control(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (Kind_Test(kind) && id == 0x695) {
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -3499,13 +3499,13 @@ bool __fastcall Is_Campaign_Button(unsigned int key, HWND window)
 {
 	if (Session.Is_In_Game()) {
 		return false;
-    }
+	}
 	if (Is_Free_Owner_Button(key, window)) {
 		return true;
-    }
+	}
 	if (Is_Plain_Control(window) && Is_Default_Button(key, window)) {
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -3518,13 +3518,13 @@ bool __fastcall Is_Network_Button(unsigned int key, HWND window)
 {
 	if (!Session.Is_In_Game()) {
 		return false;
-    }
+	}
 	if (Is_Free_Owner_Button(key, window)) {
 		return true;
-    }
+	}
 	if (Is_Plain_Control(window) && Is_Default_Button(key, window)) {
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -3541,70 +3541,70 @@ bool __fastcall Is_Cancel_Button(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (kind == 0x10d) {
 		return id == 0x5c1 || id == 0x5c0;
-    }
+	}
 	if (kind == 0xd9) {
 		return id == 0x5c1 || id == 0x6ca;
-    }
+	}
 	if (kind == 0xa3) {
 		return id == 0x4cf || id == 0x4d0;
-    }
+	}
 	if (kind == 0x105) {
 		return id == 0x620 || id == 0x621;
-    }
+	}
 	if (kind == 0xf0) {
 		return id == 0x5c0;
-    }
+	}
 	if (kind == 0xce) {
 		return id == 0x5ae;
-    }
+	}
 	if (kind == 0x120) {
 		return id == 0x5ae || id == 2;
-    }
+	}
 	if (kind == 0x121) {
 		return id == 0x5ae || id == 0x5af || id == 2;
-    }
+	}
 	if (kind == 0xea) {
 		return id == 0x640 || id == 0x642 || id == 0x641 || id == 0x643 || id == 0x644 || id == 0x645 || id == 0x646 || id == 0x647;
-    }
+	}
 	if (kind == 0xb8) {
 		return id == 0x531 || id == 0x535;
-    }
+	}
 	if (kind == 0x11f) {
 		return id == 0x5c0;
-    }
+	}
 	if (kind == 0x115) {
 		return id == 0x702 || id == 0x686;
-    }
+	}
 	if (kind == 0xd3) {
 		return id == 2;
-    }
+	}
 	if (kind == 0xcf) {
 		return id == 0x5c2 || id == 2;
-    }
+	}
 	if (kind == 0xc3) {
 		return id == 1 || id == 2;
-    }
+	}
 	if (kind == 0x11b) {
 		return id == 0x5c2 || id == 0x686;
-    }
+	}
 	if (kind == 0xe1) {
 		return id == 1 || id == 2;
-    }
+	}
 	if (kind == 0x11e) {
 		return id == 0x5c2 || id == 0x686;
-    }
+	}
 	if (kind == 0xc4) {
 		return id == 0x58d || id == 0x58e;
-    }
+	}
 	if (kind == 0xd0) {
 		return id == 1;
-    }
+	}
 	if (kind == 0xfc) {
 		return id == 1 || id == 2;
-    }
+	}
 	if (kind == 0x126) {
 		return id == 6 || id == 7;
-    }
+	}
 	return false;
 }
 
@@ -3621,7 +3621,7 @@ bool __fastcall Is_Main_Menu_Movie(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (kind == 0xe2) {
 		return id == 0x71d;
-    }
+	}
 	return false;
 }
 
@@ -3632,10 +3632,10 @@ namespace OwnerDraw {
 
 BOOL __stdcall Count_Visible_Free_Buttons(HWND window, LPARAM)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	if (Is_Free_Owner_Button((unsigned int)parent, window) && IsWindowVisible(window)) {
 		Visible_Free_Buttons++;
-    }
+	}
 	return TRUE;
 }
 
@@ -3654,10 +3654,10 @@ namespace OwnerDraw {
 
 BOOL __stdcall Count_Visible_Default_Buttons(HWND window, LPARAM)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	if (Is_Owner_Default_Button((unsigned int)parent, window) && IsWindowVisible(window)) {
 		Visible_Default_Buttons++;
-    }
+	}
 	return TRUE;
 }
 
@@ -3682,19 +3682,19 @@ BOOL __stdcall Assign_Button_Kind(HWND window, LPARAM)
 {
 	WinData * record = Get_Record(window);
 	if (record != 0) {
-        HWND parent = GetParent(window);
+		HWND parent = GetParent(window);
 		if (Is_Campaign_Button((unsigned int)parent, window)) {
 			record->ButtonKind = 1;
 			return TRUE;
-        }
+		}
 		if (Is_Network_Button((unsigned int)parent, window)) {
 			record->ButtonKind = 2;
 			return TRUE;
-        }
+		}
 		if (Is_Cancel_Button((unsigned int)parent, window)) {
 			record->ButtonKind = 3;
-        }
-    }
+		}
+	}
 	return TRUE;
 }
 
@@ -3847,10 +3847,10 @@ namespace OwnerDraw {
 
 BOOL __stdcall Reset_Tested_Control(HWND window, LPARAM)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	if (Is_Tested_Control((unsigned int)parent, window)) {
 		SendMessageA(window, 0x4ee, 0, 0);
-    }
+	}
 	return TRUE;
 }
 
@@ -3866,7 +3866,7 @@ namespace OwnerDraw {
 
 void __fastcall Dialog_On_OD_4EC(HWND window)
 {
-    using namespace OwnerDraw;
+	using namespace OwnerDraw;
 	EnumChildWindows(window, Reset_Tested_Control, 0);
 }
 
@@ -3879,12 +3879,12 @@ namespace OwnerDraw {
 
 BOOL __stdcall Assign_Control_Sounds(HWND window, LPARAM)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	WinData * record = Get_Record(window);
 	if (record) {
 		record->SoundSlot = Control_Sound_Slot(parent, window);
 		record->TextStyle = Control_Text_Style(parent, window);
-    }
+	}
 	return TRUE;
 }
 
@@ -3901,20 +3901,20 @@ namespace OwnerDraw {
 
 void __fastcall Move_Control_To_Rect(HWND window, Rect const & rect)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
+	RECT parent_rect;
 	GetWindowRect(parent, &parent_rect);
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
 		offset = (((area.Width - Base_Screen_Width) / 2) < 0 ? 0 : ((area.Width - Base_Screen_Width) / 2));
-    }
+	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
 		shift = (((area2.Height - Base_Screen_Height) / 2) < 0 ? 0 : ((area2.Height - Base_Screen_Height) / 2));
-    }
+	}
 	MoveWindow(window, rect.X + offset, rect.Y + shift, rect.Width, rect.Height, FALSE);
 }
 
@@ -3926,10 +3926,10 @@ namespace OwnerDraw {
 
 void __fastcall Move_Free_Button(HWND window, Point2D const & size)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
-    RECT rect;
+	RECT parent_rect;
+	RECT rect;
 	GetWindowRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
@@ -3937,15 +3937,15 @@ void __fastcall Move_Free_Button(HWND window, Point2D const & size)
 	if (!flag) {
 		offset = (area.Width - Base_Screen_Width) / 2;
 		offset = offset < 0 ? 0 : offset;
-    }
+	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
 		shift = (((area2.Height - Base_Screen_Height) / 2) < 0 ? 0 : ((area2.Height - Base_Screen_Height) / 2));
 		shift -= (((size.Y - Base_Screen_Height) / 2) < 0 ? 0 : ((size.Y - Base_Screen_Height) / 2));
-    }
-    int x;
-    int y;
+	}
+	int x;
+	int y;
 	int width;
 	int height;
 	if (flag) {
@@ -3955,12 +3955,12 @@ void __fastcall Move_Free_Button(HWND window, Point2D const & size)
 		x = parent_rect.right - offset - parent_rect.left - 0x93;
 		HWND dialog = GetParent(window);
 		RECT parent2;
-        RECT rect2;
+		RECT rect2;
 		GetWindowRect(dialog, &parent2);
-        GetWindowRect(window, &rect2);
+		GetWindowRect(window, &rect2);
 		int top = rect2.top - parent2.top;
 		y = ((rect2.bottom - parent2.top - top) / 2 - 0xc6 + top) / 0x2c * height + strip->Y;
-    } else {
+	} else {
 		width = Slide_Button_Shape->Get_Width();
 		height = Slide_Button_Shape->Get_Height();
 		Rect * strip = Button_Strip_Top;
@@ -3972,7 +3972,7 @@ void __fastcall Move_Free_Button(HWND window, Point2D const & size)
 		int up = abs(strip->Height - pos + prod);
 		int down = abs(pos - prod);
 		y = (down < up ? row : row + 1) * strip->Height + top;
-    }
+	}
 	MoveWindow(window, x, y, width, height, FALSE);
 }
 
@@ -3983,10 +3983,10 @@ namespace OwnerDraw {
 
 void __fastcall Move_Tested_Control(HWND window, Point2D const & size)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
-    RECT rect;
+	RECT parent_rect;
+	RECT rect;
 	GetWindowRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
@@ -3994,13 +3994,13 @@ void __fastcall Move_Tested_Control(HWND window, Point2D const & size)
 	if (!flag) {
 		int excess = (area.Width - Base_Screen_Width) / 2;
 		offset = excess < 0 ? 0 : excess;
-    }
+	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
 		shift = (((area2.Height - Base_Screen_Height) / 2) < 0 ? 0 : ((area2.Height - Base_Screen_Height) / 2));
 		shift -= (((size.Y - Base_Screen_Height) / 2) < 0 ? 0 : ((size.Y - Base_Screen_Height) / 2));
-    }
+	}
 	Rect box(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 	MoveWindow(window, parent_rect.right - Sidebar_Margin(window, box.Width) - box.Width - offset - parent_rect.left, rect.top - parent_rect.top + shift, box.Width, box.Height, FALSE);
 }
@@ -4012,16 +4012,16 @@ namespace OwnerDraw {
 
 void __fastcall Move_Default_Button_Owner(HWND window)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
-    RECT rect;
+	RECT parent_rect;
+	RECT rect;
 	GetWindowRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = Sidebar_Inset(area.Width, flag);
-    int x;
-    int y;
+	int x;
+	int y;
 	int width;
 	int height;
 	if (flag) {
@@ -4029,14 +4029,14 @@ void __fastcall Move_Default_Button_Owner(HWND window)
 		width = Button_Strip_Shape->Get_Width();
 		height = Button_Strip_Shape->Get_Height();
 		y = Default_Button_Y->Y - height;
-    } else {
+	} else {
 		width = Slide_Button_Shape->Get_Width();
 		x = parent_rect.right - offset - parent_rect.left - 0x9c;
 		height = Slide_Button_Shape->Get_Height();
 		int top = Button_Strip_Top->Y;
 		int cell = Button_Strip_Top->Height;
 		y = ((Button_Strip_Bottom->Y - top) / cell - 1) * cell + top;
-    }
+	}
 	MoveWindow(window, x, y, width, height, FALSE);
 }
 
@@ -4047,10 +4047,10 @@ namespace OwnerDraw {
 
 void __fastcall Move_Default_Button(HWND window)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
-    RECT rect;
+	RECT parent_rect;
+	RECT rect;
 	GetClientRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
@@ -4058,7 +4058,7 @@ void __fastcall Move_Default_Button(HWND window)
 	if (!flag) {
 		int excess = (area.Width - Base_Screen_Width) / 2;
 		offset = excess < 0 ? 0 : excess;
-    }
+	}
 	Rect box(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 	box.X = parent_rect.right - Sidebar_Margin(window, box.Width) - box.Width - offset - parent_rect.left;
 	int bottom;
@@ -4075,10 +4075,10 @@ namespace OwnerDraw {
 
 void __fastcall Move_Flag_Control(HWND window)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
-    RECT rect;
+	RECT parent_rect;
+	RECT rect;
 	GetClientRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	int left = parent_rect.left;
@@ -4087,13 +4087,13 @@ void __fastcall Move_Flag_Control(HWND window)
 	if (!flag) {
 		offset = (area.Width - Base_Screen_Width) / 2;
 		offset = offset < 0 ? 0 : offset;
-    }
+	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
 		shift = (area2.Height - Base_Screen_Height) / 2;
 		shift = shift < 0 ? 0 : shift;
-    }
+	}
 	int width = rect.right - rect.left;
 	int height = rect.bottom - rect.top;
 	MoveWindow(window, offset + 10 + left, parent_rect.bottom - shift - height - 1, width, height, FALSE);
@@ -4106,10 +4106,10 @@ namespace OwnerDraw {
 
 void __fastcall Move_Lobby_Control(HWND window)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	unsigned char flag = Session.Is_In_Game();
-    RECT parent_rect;
-    RECT rect;
+	RECT parent_rect;
+	RECT rect;
 	GetClientRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
@@ -4117,7 +4117,7 @@ void __fastcall Move_Lobby_Control(HWND window)
 	if (!flag) {
 		int excess = (area.Width - Base_Screen_Width) / 2;
 		offset = excess < 0 ? 0 : excess;
-    }
+	}
 	Rect box(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 	box.X = parent_rect.right - Sidebar_Margin(window, box.Width) - box.Width - offset - parent_rect.left;
 	Rect * strip = Default_Button_Strip;
@@ -4134,9 +4134,9 @@ namespace OwnerDraw {
 
 void __fastcall Move_Centred_Control(HWND window, Point2D const & size)
 {
-    HWND parent = GetParent(window);
-    RECT parent_rect;
-    RECT rect;
+	HWND parent = GetParent(window);
+	RECT parent_rect;
+	RECT rect;
 	GetWindowRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	MoveWindow(window, (VideoModeWidth - size.X) / 2 - parent_rect.left + rect.left,
@@ -4151,9 +4151,9 @@ namespace OwnerDraw {
 
 void __fastcall Adjust_Control_Position(HWND window)
 {
-    HWND parent = GetParent(window);
-    RECT parent_rect;
-    RECT rect;
+	HWND parent = GetParent(window);
+	RECT parent_rect;
+	RECT rect;
 	GetWindowRect(parent, &parent_rect);
 	GetWindowRect(window, &rect);
 	int x = rect.left - parent_rect.left;
@@ -4171,28 +4171,28 @@ void __fastcall Adjust_Control_Position(HWND window)
 			if (Is_Extended_Option_Kind(kind)) {
 				if (!Session.Is_In_Game()) {
 					y += 1;
-                }
-            } else {
+				}
+			} else {
 				if (!Session.Is_In_Game()) {
 					y += 7;
 					height += 1;
-                }
-            }
+				}
+			}
 		} else if (Is_Listed_Kind(kind)) {
 			if (kind != 0xc2 && kind != 0xc9 && kind != 0x113) {
 				y += 2;
-            }
-        }
+			}
+		}
 	} else if (kind == 0x102) {
 		if (id == 0x50c) {
 			y -= 1;
 		} else if (id == 0x54e || id == 0x693 || id == 0x696 || id == 0x69a) {
 			x -= 1;
-        }
+		}
 	} else if (kind == 0xbb) {
 		if (id == 0x540) {
 			width -= 1;
-        }
+		}
 	} else if (kind == 0xbc || kind == 0xbd) {
 		if (id == 0x53f) {
 			width += 1;
@@ -4200,20 +4200,20 @@ void __fastcall Adjust_Control_Position(HWND window)
 			y -= 1;
 		} else if (id == 0x54e || id == 1000 || id == 0x54d || id == 0x69a) {
 			x -= 1;
-        }
+		}
 	} else if (kind == 0x103) {
 		if (Is_Quick_Control_A(id)) {
 			if (VideoModeWidth >= Base_Screen_Width) {
 				y -= (Base_Screen_Height - LowResHeight) / 2;
-            }
-        }
+			}
+		}
 	} else if (kind == 0xbc7) {
 		if (id == 0x733 || id == 0x735 || id == 0x732 || id == 0x3ea || id == 0x73c || id == 0x411 || id == 0x412 || id == 0x73d || id == 0x419 || id == 0x41a || id == 0x73e || id == 0x6a3 || id == 0x6a4 || id == 0x73f || id == 0x6a5 || id == 0x6a7 || id == 0x740 || id == 0x6a6 || id == 0x6a8 || id == 0x736 || id == 0x73a || id == 0x73b || id == 0x737 || id == 0x739 || id == 0x738) {
 			if (VideoModeWidth >= Base_Screen_Width) {
 				y -= (Base_Screen_Height - LowResHeight) / 2;
-            }
-        }
-    }
+			}
+		}
+	}
 	// [evidenced-no-op] a statement the compiler deletes stands here; the Yuri's Revenge twin 0x60B950 is exact
 	// with the same one, and the image cannot say which constant or variable it held.
 	if (kind == 0x102) {
@@ -4221,7 +4221,7 @@ void __fastcall Adjust_Control_Position(HWND window)
 	}
 	if (x != old_x || y != old_y || width != old_width || height != old_height) {
 		MoveWindow(window, x, y, width, height, FALSE);
-    }
+	}
 }
 
 }
@@ -4237,12 +4237,12 @@ inline bool __cdecl Is_Lobby_Control(unsigned int key, HWND window)
 	int id = GetDlgCtrlID(window);
 	if (kind == 0xe2) {
 		return id == 0x71d;
-    }
+	}
 	return false;
 }
 BOOL __stdcall Move_Child_For_Resolution(HWND window, LPARAM lparam)
 {
-    HWND parent = GetParent(window);
+	HWND parent = GetParent(window);
 	if (Current_Dialog == parent) {
 		Rect rect(0, 0, 0, 0);
 		Point2D const & size = *(Point2D const *)lparam;
@@ -4260,11 +4260,11 @@ BOOL __stdcall Move_Child_For_Resolution(HWND window, LPARAM lparam)
 			Move_Flag_Control(window);
 		} else if (Is_Lobby_Control((unsigned int)parent, window)) {
 			Move_Lobby_Control(window);
-        } else {
+		} else {
 			Move_Centred_Control(window, size);
-        }
+		}
 		Adjust_Control_Position(window);
-    }
+	}
 	return TRUE;
 }
 
@@ -4359,7 +4359,7 @@ bool __fastcall Is_Framed_Dialog(HWND dialog)
 	if (special) {
 		record->ButtonKind = 1;
 		record->IsHidden = true;
-    }
+	}
 	return special;
 }
 }
@@ -4381,7 +4381,7 @@ bool __fastcall Centre_Dialog(HWND control)
 	Control_Table.getPointer(*(unsigned int *)&control, &record);
 	if (!record) {
 		return false;
-    }
+	}
 	int kind = record->Kind;
 	bool special = kind == 0x10d ||
 		kind == 0xd9 ||
@@ -4404,7 +4404,7 @@ bool __fastcall Centre_Dialog(HWND control)
 		kind == 0x126;
 	if (special) {
 		record->ButtonKind = 2;
-    }
+	}
 	return special;
 }
 
@@ -4419,7 +4419,7 @@ bool __fastcall Is_Lobby_Frame_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		return record->IsLobbyFrame;
-    }
+	}
 	return false;
 }
 
@@ -4433,7 +4433,7 @@ bool __fastcall Update_Lobby_Frame_Dialog(HWND control)
 	WinData * record = Control_Record(control);
 	if (!record) {
 		return false;
-    }
+	}
 	return record->IsLobbyFrame = record->Kind == 0xbc || record->Kind == 0xbd || record->Kind == 0x102 || record->Kind == 0xc2 || record->Kind == 0xc9;
 }
 
@@ -4448,7 +4448,7 @@ void __fastcall Set_Lobby_Frame_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsLobbyFrame = true;
-    }
+	}
 }
 
 }
@@ -4462,7 +4462,7 @@ void __fastcall Clear_Lobby_Frame_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsLobbyFrame = false;
-    }
+	}
 }
 
 }
@@ -4476,7 +4476,7 @@ bool __fastcall Is_Lobby_Art_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		return record->IsLobbyArt;
-    }
+	}
 	return false;
 }
 
@@ -4490,7 +4490,7 @@ bool __fastcall Update_Lobby_Art_Dialog(HWND control)
 	WinData * record = Control_Record(control);
 	if (!record) {
 		return false;
-    }
+	}
 	return record->IsLobbyArt = record->Kind == 0xbc || record->Kind == 0xbd || record->Kind == 0x102 || record->Kind == 0xc2 || record->Kind == 0xc9 || record->Kind == 0x105 || record->Kind == 0x6b || record->Kind == 0x113;
 }
 
@@ -4505,7 +4505,7 @@ void __fastcall Set_Lobby_Art_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsLobbyArt = true;
-    }
+	}
 }
 
 }
@@ -4519,7 +4519,7 @@ void __fastcall Clear_Lobby_Art_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		record->IsLobbyArt = false;
-    }
+	}
 }
 
 }
@@ -4544,7 +4544,7 @@ bool __fastcall Update_Chat_Dialog(HWND control)
 	WinData * record = Control_Record(control);
 	if (!record) {
 		return false;
-    }
+	}
 	return record->IsChat = record->Kind == 0x103 || record->Kind == 0xbc7;
 }
 
@@ -4559,7 +4559,7 @@ bool __fastcall Is_Setup_Dialog(HWND control)
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		return record->IsSetup;
-    }
+	}
 	return false;
 }
 
@@ -4573,7 +4573,7 @@ bool __fastcall Update_Setup_Dialog(HWND control)
 	WinData * record = Control_Record(control);
 	if (!record) {
 		return false;
-    }
+	}
 	return record->IsSetup = record->Kind == 0x108 || record->Kind == 0xbc6;
 }
 
@@ -4635,12 +4635,12 @@ void __fastcall Set_Control_Art(unsigned int key)
 			record->Drawer = (int)Get_Chat_Art();
 			record->Shape640 = (int)Art_Chat_Back;
 			record->Shape = (int)Art_Chat_Back;
-        } else {
+		} else {
 			record->Drawer = (int)Get_Drawer();
 			record->Shape640 = (int)Art_Dialog_Back640;
 			record->Shape = (int)Art_Dialog_Back;
-        }
-    }
+		}
+	}
 }
 
 }
@@ -4653,19 +4653,19 @@ void __fastcall Set_Dialog_Kind(HWND control, int value)
 	WinData * record = Get_Record(control); // RA2: ra2-decomp's Find_Data (Yuri's Revenge 0x0060D2C0)
 	if (record) {
 		record->Kind = value;
-    }
+	}
 }
 
 }
 
 int __fastcall Dialog_ID_Of_Window(HWND control)
 {
-    using namespace OwnerDraw;
+	using namespace OwnerDraw;
 	WinData * record = 0;
 	Control_Table.getPointer((unsigned int)control, &record);
 	if (record) {
 		return record->Kind;
-    }
+	}
 	return 0;
 }
 
@@ -4678,14 +4678,14 @@ int __fastcall Dialog_Box(int resource, int(__stdcall * proc)(struct HWND__ *, u
 		OwnerDraw::Display_Dialog(dialog);
 		if (Show) {
 			Show_Dialog_With_Flag(dialog);
-        }
+		}
 		while (result == 0) {
 			if (OwnerDraw::Dialog_Message_Handler()) {
-                break;
-            }
-        }
+				break;
+			}
+		}
 		OwnerDraw::End_Dialog(dialog);
-    }
+	}
 	return result;
 }
 
@@ -4711,8 +4711,8 @@ namespace OwnerDraw {
 void __fastcall Register_Window_Classes()
 {
 	if (Classes_Registered == 1) {
-        return;
-    }
+		return;
+	}
 	Classes_Registered = 1;
 	WNDCLASSA window_class;
 	memset(&window_class, 0, sizeof(window_class));
@@ -4783,12 +4783,12 @@ inline int __cdecl Get_Item_Text(HWND owner, int const & index, wchar_t * text, 
 	int item = CallWindowProcA(proc, owner, 0x199, index, 0);
 	if (item == -1 || item == 0) {
 		item = CallWindowProcA(proc, owner, 0x150, index, 0);
-    }
+	}
 	if (item != -1 && item != 0) {
 		wcsncpy(text, ((ListItemData *)item)->text, size);
 		text[size - 1] = 0;
 		return wcslen(text);
-    }
+	}
 	return 0;
 }
 
@@ -4797,106 +4797,106 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 {
 	static void * solid_brush = CreateSolidBrush(0x306030);
 	(void)solid_brush; // RA2: the reference text's own statement here: TibSun archive code/ownrdraw.cpp:263, ComboDropWinCtrlProc (adopted text)
-    RECT rect;
-    Get_Display_Rect(window, &rect);
-    RECT client;
-    GetClientRect(window, &client);
-    Rect fill;
-    RECT parent_rect;
-    memset(&parent_rect, 0, sizeof(parent_rect));
+	RECT rect;
+	Get_Display_Rect(window, &rect);
+	RECT client;
+	GetClientRect(window, &client);
+	Rect fill;
+	RECT parent_rect;
+	memset(&parent_rect, 0, sizeof(parent_rect));
 	int scrollbar_width = 2 * Border_Width + 18;
-    int need_scrollbar = -1;
+	int need_scrollbar = -1;
 	int max_top = 0;
 	HWND parent = 0;
 	if (Combo_Owner) {
 		parent = GetParent(Combo_Owner);
-    }
+	}
 	WinData * parent_data = 0;
-    if (parent) {
+	if (parent) {
 		Control_Table.getPointer((unsigned int const &)parent, &parent_data);
-        Get_Display_Rect(parent, &parent_rect);
-    }
+		Get_Display_Rect(parent, &parent_rect);
+	}
 	Dropdown_Owner = parent;
 	Dropdown_Window = window;
 	WinData * data = 0;
 	Control_Table.getPointer((unsigned int const &)window, &data);
 	if (data == 0) {
-        DebugString("ComboBox dropdown windata = NULL\n");
-    }
+		DebugString("ComboBox dropdown windata = NULL\n");
+	}
 	WinData * master = 0;
 	if (Combo_Owner) {
 		Control_Table.getPointer((unsigned int const &)Combo_Owner, &master);
-    }
+	}
 	if (message != CB_GETCOUNT && message != CB_GETITEMHEIGHT && message != WM_VSCROLL) {
 		int item_count = SendMessageA(Combo_Owner, CB_GETCOUNT, 0, 0);
 		int item_height = SendMessageA(Combo_Owner, CB_GETITEMHEIGHT, 0, 0);
-        if (item_height <= 1) {
-            item_height = 1;
-        }
+		if (item_height <= 1) {
+			item_height = 1;
+		}
 		need_scrollbar = item_count * item_height > client.bottom - client.top;
 		max_top = item_count - (client.bottom - client.top) / item_height;
-        if (data) {
+		if (data) {
 			if ((unsigned int)data->ScrollBar > 1) {
 				ScrollBarInfo info;
 				info.fMask = 5;
-                info.nMin = 0;
+				info.nMin = 0;
 				info.nMax = max_top;
 				info.nPos = data->Position;
 				info.cbSize = 0x1c;
 				SendMessageA(data->ScrollBar, SBM_SETSCROLLINFO, 0, (LPARAM)&info);
-            }
+			}
 			if (data->ScrollBar) {
 				BringWindowToTop(data->ScrollBar);
-            }
-        }
-    }
-    switch (message) {
+			}
+		}
+	}
+	switch (message) {
 		case WM_ERASEBKGND:
 			return 0;
 		case WM_CREATE: {
-        SetCapture(window);
+			SetCapture(window);
 			Combo_Owner = *(HWND *)lparam;
 			char buffer[100];
 			sprintf(buffer, "Dropd=%p  Master=%p  Dlg=%p", window, Combo_Owner, GetParent(Combo_Owner));
 			DebugString(buffer);
 			SetTimer(window, 0, 20, 0);
 			return 0;
-    }
+		}
 		case WM_NCDESTROY:
 			Dropdown_Window = 0;
 			Dropdown_Owner = 0;
-        ReleaseCapture();
-        KillTimer(window, 0);
-        break;
+			ReleaseCapture();
+			KillTimer(window, 0);
+			break;
 		case WM_VSCROLL: {
 			int top = SendMessageA(data->ScrollBar, SBM_GETPOS, 0, 0);
 			if (top != SendMessageA(window, CB_GETTOPINDEX, 0, 0)) {
 				SendMessageA(window, CB_SETTOPINDEX, top, 0);
-        }
-        break;
-    }
+			}
+			break;
+		}
 		case WM_TIMER: {
 			HWND capture = GetCapture();
 			if (capture == window) {
-            ReleaseCapture();
-            Sleep(0);
+				ReleaseCapture();
+				Sleep(0);
 				SetCapture(capture);
-        }
-        break;
-    }
+			}
+			break;
+		}
 		case CB_GETTOPINDEX:
-        if (data) {
+			if (data) {
 				return data->Position;
-        }
-        break;
+			}
+			break;
 		case WM_MOUSEMOVE: {
 			int x = lparam & 0xffff;
 			int y = (unsigned int)lparam >> 16;
 			int index = SendMessageA(window, 0x4e8, 0, (y << 16) | x);
-        if (index != -1) {
+			if (index != -1) {
 				if (data->ItemState != index) {
 					InvalidateRect(window, 0, 0);
-            }
+				}
 				data->ItemState = index;
 				HWND tip = GetDlgItem(parent, 0x695);
 				if (tip) {
@@ -4904,96 +4904,96 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 					text = Get_Item_Tip_Text(parent, (int)Combo_Owner, index);
 					if (wcscmp((wchar_t const *)text.get(), L"")) {
 						SendMessageA(tip, 0x4b2, 0, (LPARAM)text.text());
-                } else {
+					} else {
 						text = Get_Control_Tip_Text(parent, (int)Combo_Owner);
 						if (wcscmp((wchar_t const *)text.get(), L"")) {
 							SendMessageA(tip, 0x4b2, 0, (LPARAM)text.text());
-                    }
-                }
-            }
-        }
+						}
+					}
+				}
+			}
 			return 0;
-    }
+		}
 		case CB_SETTOPINDEX: {
 			int top = wparam;
 			int item_count = SendMessageA(Combo_Owner, CB_GETCOUNT, 0, 0);
 			int item_height = SendMessageA(Combo_Owner, CB_GETITEMHEIGHT, 0, 0);
-        if (!item_count || !item_height) {
-            break;
-        }
-        int visible = (client.bottom - client.top) / item_height;
+			if (!item_count || !item_height) {
+				break;
+			}
+			int visible = (client.bottom - client.top) / item_height;
 			if (top < 0) {
 				top = 0;
-        }
+			}
 			int limit = item_count - visible;
 			if (limit > 0) {
 				if (top > limit) {
 					top = limit;
-            }
-        } else {
+				}
+			} else {
 				top = 0;
-        }
+			}
 			if (top != data->Position) {
 				data->Position = top;
 				InvalidateRect(window, 0, 0);
-        }
+			}
 			return 0;
-    }
+		}
 		case WM_LBUTTONDOWN:
 		case WM_LBUTTONDBLCLK: {
 			int x = lparam & 0xffff;
 			int y = (unsigned int)lparam >> 16;
 			if (x > client.right && x < client.right + data->ScrollWidth && y > 0 && y < client.bottom) {
 				SendMessageA(data->ScrollBar, message, wparam, lparam);
-            break;
-        }
+				break;
+			}
 			VocClass::PlayGlobal(Rule->GUIComboCloseSound, 1.0f, 0x2000, 0);
-        if (x >= 0 && y >= 0 && x <= client.right && y <= client.bottom) {
+			if (x >= 0 && y >= 0 && x <= client.right && y <= client.bottom) {
 				int item_height = SendMessageA(Combo_Owner, CB_GETITEMHEIGHT, 0, 0);
 				int item_count = SendMessageA(Combo_Owner, CB_GETCOUNT, 0, 0);
-            int index = y / item_height;
-            if (data) {
+				int index = y / item_height;
+				if (data) {
 					index += data->Position;
-            }
-            int clamped = index < 0 ? 0 : index;
+				}
+				int clamped = index < 0 ? 0 : index;
 				int max_index = item_count - 1;
-            if (max_index < clamped) {
-                clamped = max_index;
-            }
+				if (max_index < clamped) {
+					clamped = max_index;
+				}
 				SendMessageA(Combo_Owner, CB_SETCURSEL, clamped, 0);
 				int id = GetWindowLongA(Combo_Owner, GWL_ID);
-            if (need_scrollbar) {
+				if (need_scrollbar) {
 					DestroyWindow(data->ScrollBar);
-            }
-            ReleaseCapture();
+				}
+				ReleaseCapture();
 				SendMessageA(Combo_Owner, CB_SHOWDROPDOWN, 0, 0);
 				PostMessageA(parent, WM_COMMAND, (id & 0xffff) | 0x10000, (LPARAM)Combo_Owner);
 				return 0;
-        }
-        if (need_scrollbar) {
+			}
+			if (need_scrollbar) {
 				DestroyWindow(data->ScrollBar);
-        }
-        ReleaseCapture();
+			}
+			ReleaseCapture();
 			SendMessageA(Combo_Owner, CB_SHOWDROPDOWN, 0, 0);
 			return 0;
-    }
+		}
 		case 0x4e8: {
 			int x = lparam & 0xffff;
 			int y = (unsigned int)lparam >> 16;
 			int result = -1;
-        if (x >= 0 && y >= 0 && x < client.right && y < client.bottom) {
+			if (x >= 0 && y >= 0 && x < client.right && y < client.bottom) {
 				int item_height = SendMessageA(Combo_Owner, CB_GETITEMHEIGHT, 0, 0);
 				int item_count = SendMessageA(Combo_Owner, CB_GETCOUNT, 0, 0);
 				int index = y / item_height + data->Position;
-            int clamped = index < 0 ? 0 : index;
+				int clamped = index < 0 ? 0 : index;
 				int max_index = item_count - 1;
-            if (max_index < clamped) {
-                clamped = max_index;
-            }
+				if (max_index < clamped) {
+					clamped = max_index;
+				}
 				result = clamped;
-        }
+			}
 			return result;
-    }
+		}
 		case 0x4ea:
 			return (LRESULT)Combo_Owner;
 		case 0x7e8:
@@ -5003,49 +5003,49 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 			BitFont * font = parent_data->Font;
 			int item_count = SendMessageA(Combo_Owner, CB_GETCOUNT, 0, 0);
 			int item_height = SendMessageA(Combo_Owner, CB_GETITEMHEIGHT, 0, 0);
-        int client_height = client.bottom - client.top;
-        Rect dest_rect(rect.left, rect.top, rect.right - rect.left, client_height);
+			int client_height = client.bottom - client.top;
+			Rect dest_rect(rect.left, rect.top, rect.right - rect.left, client_height);
 			int selected = data->ItemState;
-        Rect src;
+			Rect src;
 			src.X = rect.left - parent_rect.left;
 			src.Y = rect.top - parent_rect.top;
 			src.Width = client.right;
 			src.Height = client.bottom;
 			if (data->Back == 0) {
-            Rect dst(0, 0, client.right, client.bottom);
+				Rect dst(0, 0, client.right, client.bottom);
 				BSurface * surface = new BSurface(client.right, client.bottom, 2);
 				data->Back = surface;
 				Surface_Count++;
 				if (parent_data && parent_data->Back) {
 					surface->Blit_From(dst, *parent_data->Back, src, false, true);
-            }
-            int total = client.right * client.bottom;
+				}
+				int total = client.right * client.bottom;
 				unsigned short * pixels = (unsigned short *)surface->Lock();
 				for (int i = 0; i < total; i++) {
 					unsigned short pixel = pixels[i];
 					pixels[i] = Blend_Color(pixel, 0, data->TextStyle);
-            }
-            surface->Unlock();
-        }
-        {
+				}
+				surface->Unlock();
+			}
+			{
 				Rect from;
 				from.X = 0;
 				from.Y = 0;
 				from.Width = dest_rect.Width;
 				from.Height = dest_rect.Height;
 				AlternateSurface->Blit_From(dest_rect, *data->Back, from, false, true);
-        }
+			}
 			Rect frame(dest_rect);
 			int color = Color_To_Pixel(Default_Frame_Color);
 			if (master && master->IsAlternateColors) {
 				color = Color_To_Pixel(Alternate_Frame_Color);
-        }
+			}
 			Draw_Frame(AlternateSurface, frame, 1, color);
 			if (need_scrollbar && data && data->ScrollBar) {
 				Rect outer(dest_rect);
 				outer.Width += scrollbar_width;
 				Draw_Frame(AlternateSurface, outer, 1, color);
-        }
+			}
 			int first = data->Position;
 			Rect row;
 			for (int index = first; index < item_count; index++) {
@@ -5053,8 +5053,8 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 				int width = rect.right - rect.left;
 				row.Y = (index - first) * item_height + rect.top;
 				if ((index - first) * item_height + item_height > client_height) {
-                break;
-            }
+					break;
+				}
 				wchar_t text[128];
 				Get_Item_Text(Combo_Owner, index, text, 0x80);
 				if (index == selected) {
@@ -5065,12 +5065,12 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 					int fill_color;
 					if (master ? master->IsAlternateColors : false) {
 						fill_color = Color_To_Pixel(Pressed_Fill_Color);
-                } else {
+					} else {
 						fill_color = Color_To_Pixel(Fill_Color);
-                }
-                AlternateSurface->Fill_Rect(fill, fill_color);
-            }
-            RECT text_rect;
+					}
+					AlternateSurface->Fill_Rect(fill, fill_color);
+				}
+				RECT text_rect;
 				text_rect.top = row.Y;
 				text_rect.left = row.X + 3;
 				text_rect.right = row.X + width;
@@ -5078,7 +5078,7 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 				unsigned long text_color = Text_Color;
 				if (master && master->IsAlternateColors) {
 					text_color = Highlight_Text_Color;
-            }
+				}
 				if (index < 50 && master && master->ItemColors[index] >= 0) {
 					text_color = master->ItemColors[index];
 					if (master->IsItemFilled) {
@@ -5089,8 +5089,8 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 						fill2.Height = item_height;
 						Inflate_Rect(fill2, 2);
 						AlternateSurface->Fill_Rect(fill2, Color_To_Pixel(text_color));
-                }
-            }
+					}
+				}
 				int max_width = client.right - 20;
 				int length = wcslen(text);
 				int text_width = font->String_Pixel_Width(text, 0);
@@ -5099,33 +5099,33 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 					text[length] = 0;
 					wcscat(text, L"...");
 					text_width = font->String_Pixel_Width(text, 0);
-            }
+				}
 				Draw_Text_In_Rect_Ex(AlternateSurface, text, &text_rect, font, text_color, 4, 12, 0, 0, 0);
-        }
-        AlternateSurface->Lock();
-        VisibleSurface->Lock();
+			}
+			AlternateSurface->Lock();
+			VisibleSurface->Lock();
 			Rect screen(dest_rect);
-        RECT window_rect;
-        GetWindowRect(window, &window_rect);
+			RECT window_rect;
+			GetWindowRect(window, &window_rect);
 			screen.X += window_rect.left - rect.left;
 			screen.Y += window_rect.top - rect.top;
 			VisibleSurface->Blit_From(screen, *AlternateSurface, dest_rect, false, true);
-        VisibleSurface->Unlock();
-        AlternateSurface->Unlock();
-        ValidateRect(window, 0);
+			VisibleSurface->Unlock();
+			AlternateSurface->Unlock();
+			ValidateRect(window, 0);
 			return 0;
-    }
+		}
 		case WM_DESTROY:
 			Remove_Audio_File_Window(window);
-        break;
-    }
-    if (need_scrollbar == 1) {
+			break;
+	}
+	if (need_scrollbar == 1) {
 		if (data && !data->ScrollBar) {
 			data->ScrollBar = (HWND)1;
 			GetWindowLongA(window, GWL_ID);
-            parent = GetParent(window);
-            RECT parent_display;
-            Get_Display_Rect(parent, &parent_display);
+			parent = GetParent(window);
+			RECT parent_display;
+			Get_Display_Rect(parent, &parent_display);
 			RECT drop_display;
 			Get_Display_Rect(window, &drop_display);
 			int left = drop_display.left - parent_display.left;
@@ -5136,7 +5136,7 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 			int height = drop_display.bottom - drop_display.top;
 			if (master) {
 				alternate = master->IsAlternateColors;
-            }
+			}
 			HWND scroll = CreateWindowExA(0, "Scrollbar", 0, 0x50010001, x, y, scrollbar_width, height, parent, 0,
 				ProgramInstance, 0);
 			data->ScrollBar = scroll;
@@ -5149,7 +5149,7 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 			ScrollBarInfo info;
 			info.nMax = max_top;
 			info.fMask = 5;
-            info.nMin = 0;
+			info.nMin = 0;
 			info.nPos = data->Position;
 			info.cbSize = 0x1c;
 			SendMessageA(data->ScrollBar, SBM_SETSCROLLINFO, 0, (LPARAM)&info);
@@ -5167,14 +5167,14 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 			validate.right = left + client.right + 1;
 			validate.bottom = top + client.bottom + 1;
 			ValidateRect(parent, &validate);
-        }
+		}
 	} else if (need_scrollbar == 0 && data && data->ScrollBar && !data->SkipCheckPaint) {
 		DestroyWindow(data->ScrollBar);
 		Restore_Child(data->ScrollBar, 0);
 		data->ScrollBar = 0;
 		data->ScrollWidth = 0;
 		SetWindowPos(window, 0, 0, 0, client.right - client.left + scrollbar_width, client.bottom - client.top, SWP_NOMOVE);
-        parent = GetParent(window);
+		parent = GetParent(window);
 		RECT validate_parent;
 		Get_Display_Rect(parent, &validate_parent);
 		RECT validate;
@@ -5183,7 +5183,7 @@ LRESULT __stdcall Combo_Drop_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 		validate.right = validate.left + client.right + scrollbar_width;
 		validate.bottom = validate.top + client.bottom + 1;
 		ValidateRect(parent, &validate);
-    }
+	}
 	return DefWindowProcA(window, message, wparam, lparam);
 }
 
@@ -5200,17 +5200,17 @@ BOOL __stdcall Replace_Edit(HWND window, LPARAM)
 		char name[128];
 		GetClassNameA(window, name, sizeof(name));
 		if (strcmp(name, "Edit") == 0) {
-            HWND parent = GetParent(window);
-            RECT rect;
-            RECT parent_rect;
-            Get_Display_Rect(window, &rect);
-            Get_Display_Rect(parent, &parent_rect);
+			HWND parent = GetParent(window);
+			RECT rect;
+			RECT parent_rect;
+			Get_Display_Rect(window, &rect);
+			Get_Display_Rect(parent, &parent_rect);
 			int x = rect.left - parent_rect.left;
 			int y = rect.top - parent_rect.top;
 			DWORD list_style = (WS_CHILD | LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT);
 			if (style & WS_TABSTOP) {
 				list_style = (WS_CHILD | WS_TABSTOP | LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT);
-            }
+			}
 			HWND list = CreateWindowExA(0, "ListBox", 0, list_style, x, y,
 				rect.right - rect.left, rect.bottom - rect.top, parent, 0, ProgramInstance, 0);
 			LONG * data = (LONG *)operator new(8);
@@ -5224,8 +5224,8 @@ BOOL __stdcall Replace_Edit(HWND window, LPARAM)
 			LONG id = GetWindowLongA(window, GWL_ID);
 			SetWindowLongA(window, GWL_ID, GetWindowLongA(list, GWL_ID));
 			SetWindowLongA(list, GWL_ID, id);
-        }
-    }
+		}
+	}
 	return TRUE;
 }
 
@@ -5258,10 +5258,10 @@ BOOL __stdcall Set_Paint_Disabled(HWND window, LPARAM lparam)
 {
 	WinData * data = 0;
 	if (!Control_Table.getPointer((unsigned int const &)window, &data)) {
-        WinData temp;
+		WinData temp;
 		Control_Table.add((unsigned int const &)window, temp);
 		Control_Table.getPointer((unsigned int const &)window, &data);
-    }
+	}
 	data->SkipCheckPaint = lparam;
 	return TRUE;
 }
@@ -5279,26 +5279,26 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 
 BOOL __stdcall Subclass_Control(HWND window, LPARAM lparam)
 {
-    char class_name[128];
+	char class_name[128];
 	GetClassNameA(window, class_name, sizeof(class_name));
 	LONG style = GetWindowLongA(window, GWL_STYLE);
-    RECT rect1;
-    Get_Display_Rect(window, &rect1);
-    RECT rect2;
-    GetClientRect(window, &rect2);
+	RECT rect1;
+	Get_Display_Rect(window, &rect1);
+	RECT rect2;
+	GetClientRect(window, &rect2);
 	Add_Audio_File_Window(window);
 	Init_Default_Colors();
 	if (!Masks_Ready) {
 		Init_Color_Masks();
 		Load_Dialog_Images();
 		Masks_Ready = 1;
-    }
+	}
 	WNDPROC custom_proc = 0;
 	int kind = 0xb;
 	LONG * user_data = (LONG *)GetWindowLongA(window, GWL_USERDATA);
 	if (user_data) {
 		strcpy(class_name, (char const *)user_data[0]);
-    }
+	}
 	if (strcmp(class_name, "ScrollBar") == 0) {
 		custom_proc = Scroll_Bar_Proc;
 		kind = 8;
@@ -5335,42 +5335,42 @@ BOOL __stdcall Subclass_Control(HWND window, LPARAM lparam)
 			custom_proc = Checkbox_Proc;
 		} else if ((style & (unsigned char)BS_AUTORADIOBUTTON) == (unsigned char)BS_AUTORADIOBUTTON) {
 			custom_proc = Button_Proc;
-        }
+		}
 		kind = 0;
 	} else if (strcmp(class_name, "msctls_hotkey32") == 0) {
 		custom_proc = Hotkey_Proc;
 		kind = 9;
-    } else {
+	} else {
 		custom_proc = Default_Proc;
-    }
+	}
 	WNDPROC original_proc = (WNDPROC)SetWindowLongA(window, GWL_WNDPROC, (LONG)Control_Proc);
 	if (!Window_Table.contains(window)) {
 		Window_Table.add(window, custom_proc);
-    }
+	}
 	if (!Window_Proc_Table.contains(window)) {
 		Window_Proc_Table.add(window, original_proc);
-    }
+	}
 	WinData * data = 0;
 	if (!Control_Table.getPointer((unsigned int const &)window, &data)) {
-        WinData temp;
+		WinData temp;
 		Control_Table.add((unsigned int const &)window, temp);
 		Control_Table.getPointer((unsigned int const &)window, &data);
-    }
+	}
 	data->SubclassParam = lparam;
 	data->SkipTests = kind;
 	if (user_data) {
 		data->UserDataWord = user_data[1];
-    }
+	}
 	WNDPROC proc = 0;
 	Window_Proc_Table.getValue(window, proc);
-    char text[2048];
+	char text[2048];
 	text[0] = 0;
 	CallWindowProcA(proc, window, WM_GETTEXT, sizeof(text), (LPARAM)text);
 	if (text[0]) {
 		data->Set_Wide_Text(StringTable::LoadString(text, 0, "D:\\Ra2\\ownrdraw.cpp", 0x1a47));
-    } else {
+	} else {
 		data->Set_Wide_Text(0);
-    }
+	}
 	data->Reserved_2C = 0;
 	SendMessageA(window, OD_SUBCLASSED, 0, 0);
 	return TRUE;
@@ -5407,7 +5407,7 @@ BOOL __stdcall Restore_Child(HWND window, LPARAM lparam)
 	void * data = (void *)GetWindowLongA(window, GWL_USERDATA);
 	if (data != 0) {
 		operator delete(data);
-    }
+	}
 	SetWindowLongA(window, GWL_USERDATA, 0);
 	Remove_Audio_File_Window(window);
 	return 1;
@@ -5445,7 +5445,7 @@ bool __fastcall Start_Tooltip(Rect const & area, unsigned short const * text, HW
 	if (text) wcscpy(ODTooltip.text, text);
 	ODTooltip.bounds = area;
 	ODTooltip.isActive = 1;
-    ODTooltip.window = window;
+	ODTooltip.window = window;
 	return Show_Tooltip(true);
 }
 }
@@ -5455,20 +5455,20 @@ namespace OwnerDraw {
 bool __fastcall Show_Tooltip(bool save_background)
 {
 	if (!ODTooltip.isActive) return false;
-    if (save_background) {
+	if (save_background) {
 		if (ODTooltip.background) delete ODTooltip.background;
 		ODTooltip.background = 0;
 		Surface * background = new BSurface(ODTooltip.bounds.Width, ODTooltip.bounds.Height, 2);
 		ODTooltip.background = background;
 		Rect destination(0, 0, ODTooltip.bounds.Width, ODTooltip.bounds.Height);
 		background->Blit_From(destination, *VisibleSurface, ODTooltip.bounds, false, true);
-    }
+	}
 	ODTooltip.isHidden = 0;
 	Rect area = ODTooltip.bounds;
 	int color = Color_To_Pixel(Dark_Brown_Color);
-    VisibleSurface->Lock();
+	VisibleSurface->Lock();
 	VisibleSurface->Fill_Rect(area, color);
-    VisibleSurface->Unlock();
+	VisibleSurface->Unlock();
 	Shade_Edges(area, *VisibleSurface, 8, 4);
 	OD_Draw_Text(Text_Color, 0, area, ODTooltip.text,
 		wcslen(ODTooltip.text), 1, 1, VisibleSurface, 0);
@@ -5488,13 +5488,13 @@ bool Hide_Tooltip()
 {
 	if (!ODTooltip.isActive) {
 		return false;
-    }
+	}
 	if (ODTooltip.isHidden == 1) {
 		return false;
-    }
+	}
 	if (!ODTooltip.background) {
 		return false;
-    }
+	}
 	Rect area = ODTooltip.bounds;
 	VisibleSurface->Blit_From(area, *ODTooltip.background, Rect(0, 0, area.Width, area.Height),
 		false, true);
@@ -5511,16 +5511,16 @@ bool End_Tooltip()
 {
 	if (!ODTooltip.isActive) {
 		return false;
-    }
+	}
 	if (ODTooltip.isHidden != 1 && ODTooltip.background) {
 		Rect area = ODTooltip.bounds;
 		VisibleSurface->Blit_From(area, *ODTooltip.background, Rect(0, 0, area.Width, area.Height),
 			false, true);
 		ODTooltip.isHidden = 1;
-    }
+	}
 	if (ODTooltip.background) {
-        delete ODTooltip.background;
-    }
+		delete ODTooltip.background;
+	}
 	ODTooltip.background = 0;
 	ODTooltip.isActive = 0;
 	ODTooltip.isHidden = 0;
@@ -6154,15 +6154,15 @@ LRESULT __stdcall Default_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	Window_Proc_Table.getValue(window, proc);
 	RECT area;
 	Get_Display_Rect(window, &area);
-    RECT client;
-    GetClientRect(window, &client);
+	RECT client;
+	GetClientRect(window, &client);
 	WinData * record = 0;
 	Control_Table.getPointer((unsigned int const &)window, &record);
 	if (message == WM_CTLCOLOREDIT) {
 		SetTextColor((HDC)wparam, Text_Color);
 		SetBkMode((HDC)wparam, TRANSPARENT);
 		return (LRESULT)GetStockObject(NULL_BRUSH);
-    }
+	}
 	return CallWindowProcA(proc, window, message, wparam, lparam);
 }
 }
@@ -6701,14 +6701,14 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 	Window_Proc_Table.getValue(window, previous);
 	WinData * data = 0;
 	Control_Table.getPointer((unsigned int)window, &data);
-    char class_name[32];
+	char class_name[32];
 	char narrow[0x800];
 	unsigned short wide[0x800];
 	if (!data) return CallWindowProcA(previous, window, message, wparam, lparam);
 	if (GetFocus() == window && !data->IsEditFocus) {
 		data->Position = 1;
-        SetFocus(MainWindow);
-    }
+		SetFocus(MainWindow);
+	}
 	LONG style = GetWindowLongA(window, GWL_STYLE);
 	if ((message == WM_KEYUP || message == WM_KEYDOWN) && wparam == 9) return 0;
 	if (message == OD_SUBCLASSED) {
@@ -6720,19 +6720,19 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 			client.right - 2, client.bottom - 2, 0);
 		if (GetFocus() == window) {
 			data->Position = 1;
-            SetFocus(MainWindow);
-        }
+			SetFocus(MainWindow);
+		}
 		if (style & WS_TABSTOP) {
 			data->HadTabStop = 1;
 			SetWindowLongA(window, GWL_STYLE, style & ~WS_TABSTOP);
-        }
+		}
 		return 0;
-    }
+	}
 	if (message == WM_SETFOCUS) {
 		SendMessageA(window, EM_SETSEL, (WPARAM)-1, -1);
 		if (!data->IsEditFocus) PostMessageA(window, OD_REFOCUS, 0, 0);
 		goto invalidate;
-    }
+	}
 	if (message == 0x4b5 || message == 0x4b3 || message == WM_GETTEXTLENGTH) {
 		wide[0] = 0;
 		Edit_Text(window, wide, 0x800, 0);
@@ -6741,16 +6741,16 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 			wcsncpy((unsigned short *)lparam, wide, wparam);
 			((unsigned short *)lparam)[wparam - 1] = 0;
 			return wcslen((unsigned short *)lparam);
-        }
+		}
 		WideToCharString((char *)lparam, wide, wparam);
 		((char *)lparam)[wparam - 1] = 0;
 		return strlen((char *)lparam);
-    }
+	}
 	if (message == 0x4b4 || message == OD_SETTEXTW) {
 		narrow[0] = 0;
 		if (data->Text) WideCharToMultiByte(CP_ACP, 0, data->Text, -1, narrow, 0x800, 0, 0);
 		return CallWindowProcA(previous, window, WM_SETTEXT, 0, (LPARAM)narrow);
-    }
+	}
 	if (message == WM_CHAR) {
 		if (wparam == 0xd) {
 			if (style & ES_MULTILINE) {
@@ -6763,27 +6763,27 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 				unsigned int id = GetWindowLongA(window, GWL_ID) & 0xffff;
 				SendMessageA(GetParent(window), WM_COMMAND, id | 0x5010000, (LPARAM)window);
 				return 0;
-            }
+			}
 		} else if (wparam == 9) {
 			HWND next = window;
 			HWND parent = GetParent(next);
 			HWND tab = GetNextDlgTabItem(parent, next, 0);
 			if (tab) next = tab;
-            SetFocus(next);
+			SetFocus(next);
 			return 0;
-        }
+		}
 		goto call_previous;
-    }
+	}
 	if (message == OD_ACTIVATE) {
 		int pending = data->Position;
 		data->IsEditFocus = 1;
 		if (pending) {
-            SetFocus(window);
+			SetFocus(window);
 			data->Position = 0;
-        }
+		}
 		if (data->HadTabStop) SetWindowLongA(window, GWL_STYLE, style | WS_TABSTOP);
 		return 0;
-    }
+	}
 	if (message == WM_PAINT || message == WM_ERASEBKGND) {
 		RECT display, update;
 		Get_Display_Rect(window, &display);
@@ -6794,7 +6794,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 			update.right += display.left;
 			update.top += display.top;
 			update.bottom += display.top;
-        }
+		}
 		Rect background(display.left, display.top, display.right - display.left + 1, display.bottom - display.top + 1);
 		Draw_Dimmed_Back(background, window, data->TextStyle);
 		if (!combo) Draw_Frame(AlternateSurface, background, 1, -1);
@@ -6805,7 +6805,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 		Draw_Edit_Text(AlternateSurface, text, Edit_Buffer, caret,
 			data->Font, Text_Color, &data->EditScroll, data->ImeState, ((unsigned int)text_style >> 5) & 1, 0, 0);
 		ValidateRect(window, 0);
-    }
+	}
 	if (message == WM_CONTEXTMENU) return 1;
 	if (message == WM_MOUSEMOVE) return 1;
 	if (message == WM_KEYDOWN || message == WM_KEYUP || message == WM_SYSKEYDOWN || message == WM_SYSKEYUP || message == WM_SYSCHAR || message == WM_SYSDEADCHAR || message == WM_KILLFOCUS || message == WM_LBUTTONDOWN) {
@@ -6813,7 +6813,7 @@ LRESULT __stdcall Edit_Control_Proc(HWND window, UINT message, WPARAM wparam, LP
 		GetClassNameA(GetParent(window), class_name, 32);
 		if (strcmp(class_name, "ComboBox") == 0) InvalidateRect(GetParent(window), 0, 0);
 		InvalidateRect(window, 0, 0);
-    }
+	}
 call_previous:
 	return CallWindowProcA(previous, window, message, wparam, lparam);
 }
@@ -6834,28 +6834,28 @@ int __fastcall Edit_Text(HWND window, wchar_t * text, int size, int * caret)
 		DWORD selection_start;
 		DWORD selection_end;
 		start = (unsigned long)CallWindowProcA(proc, window, EM_GETSEL, (WPARAM)&selection_start, (LPARAM)&selection_end) >> 16;
-    }
+	}
     *text = 0;
 	MultiByteToWideChar(CP_ACP, 0, buffer, -1, text, size);
 	if (caret) {
         *caret = _mbsnbcnt((unsigned char *)buffer, start);
-    }
+	}
 	if (size > 0) {
 		text[size - 1] = 0;
-    }
+	}
 	int length = wcslen(text);
 	wchar_t * copy = new wchar_t[length + 3];
 	memset(copy, 0, (length + 3) * sizeof(wchar_t));
 	int count = 0;
-    int i = 0;
+	int i = 0;
 	for (; i < length; i++) {
 		if (text[i] != '\r' && text[i] != '\n') {
 			copy[count++] = text[i];
-        }
-    }
+		}
+	}
 	if (i != count) {
 		wcscat(copy, L"\r\n");
-    }
+	}
 	wcscpy(text, copy);
 	delete[] copy;
 	return wcslen(text);
@@ -7083,8 +7083,8 @@ LRESULT __stdcall New_Edit_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 }
 
 
-#include "movie.h" // RA2: the includes this file needs
-#include "movies.h" // RA2: the includes this file needs
+#include "movie.h"
+#include "movies.h"
 MovieHandle * __fastcall OwnerDraw_InitMovieHandle(char const * name, Surface * surface, Rect * bounds); // RA2: 0x5A1D30 (movie.cpp)
 
 /*
@@ -7553,8 +7553,8 @@ LRESULT __stdcall Checkbox_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 		switch (message) {
 			case WM_PAINT:
 				if (data->SkipCheckPaint) break;
-        {
-            RECT client;
+				{
+					RECT client;
 					struct PaintBounds { RECT display; RECT text; } bounds;
 					GetClientRect(window, &client);
 					Get_Display_Rect(window, &bounds.text);
@@ -7573,15 +7573,15 @@ LRESULT __stdcall Checkbox_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 						if (checked) {
 							if (alternate)strcpy(image_name, "cce_i.pcx");
 							else strcpy(image_name, "cce_il.pcx");
-                } else {
+						} else {
 							if (alternate)strcpy(image_name, "cce_ir.pcx");
 							else strcpy(image_name, "cue_i.pcx");
-                }
-            } else {
+						}
+					} else {
 						char letter = 'u';
 						if (checked) letter = 'c';
 						sprintf(image_name, "c%ce_i.pcx", letter);
-            }
+					}
 					Surface * image = SurfaceCache.GetSurface(image_name, 0);
 					int height = image->Get_Height();
 					Rect source(0, 0, image->Get_Width(), height);
@@ -7593,9 +7593,9 @@ LRESULT __stdcall Checkbox_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 						unsigned int color = Text_Color;
 						if (style & WS_DISABLED) color = Disabled_Text_Color;
 						Draw_Text_In_Rect_Ex(AlternateSurface, text, &bounds.text, data->Font, color, 4, 0xc, 0, 0, 0);
-            }
+					}
 					ValidateRect(window, 0);
-        }
+				}
 			zero_result:
 				return 0;
 			case BM_GETCHECK: return data->ItemState;
@@ -7615,31 +7615,31 @@ LRESULT __stdcall Checkbox_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 				HWND parent = GetParent(window);
 				SendMessageA(parent, WM_COMMAND, (unsigned int)(unsigned short)GetWindowLongA(window, GWL_ID) | ((unsigned int)(unsigned short)checked << 16), (LPARAM)window);
 				return 0;
-    }
+			}
 			case OD_SUBCLASSED: {
 				WNDPROC previous = 0;
 				Window_Proc_Table.getValue(window, previous);
 				data->ItemState = CallWindowProcA(previous, window, BM_GETCHECK, 0, 0);
-        break;
-    }
+				break;
+			}
 			case 0x4e5: {
 				bool previous = data->IsCheckAltSelected;
 				data->IsCheckAltArt = lparam != 0;
 				if (previous != data->IsCheckAltArt) InvalidateRect(window, 0, 0);
-        break;
-    }
+				break;
+			}
 			case 0x4e6: {
 				bool previous = data->IsCheckAltSelected;
 				data->IsCheckAltSelected = lparam != 0;
 				if (previous != data->IsCheckAltSelected) InvalidateRect(window, 0, 0);
-        break;
-    }
+				break;
+			}
 			case 0x4e7: return data->IsCheckAltSelected;
-    }
+		}
 		WNDPROC previous = 0;
 		Window_Proc_Table.getValue(window, previous);
 		return CallWindowProcA(previous, window, message, wparam, lparam);
-    }
+	}
 	return 0;
 }
 }
@@ -7673,14 +7673,14 @@ LRESULT __stdcall Button_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 				source.X = display.left;source.Y = display.top;
 				source.Width = client.right + 1;source.Height = client.bottom + 1;
 				captured->Blit_From(destination, *AlternateSurface, source, false, true);
-        }
+			}
 			if (data->Image) {
 				Surface * image = data->Image;
 				if ((state & 1) && data->AlternateImage) image = data->AlternateImage;
 				Rect source = rect;
 				source.Y = source.X = 0;
 				AlternateSurface->Blit_From(rect, *image, source, false, true);
-        } else {
+			} else {
 				char updown = 'u';
 				if (state & 1) updown = 'd';
 				if (style & WS_DISABLED) updown = 'u';
@@ -7691,7 +7691,7 @@ LRESULT __stdcall Button_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 				for (unsigned i = 0; i < 2; i++) {
 					if (heights[i] > rect.Height && i != 0) break;
 					index = i;
-            }
+				}
 				int width = widths[index];
 				int height = heights[index];
 				int margin = margins[index];
@@ -7703,7 +7703,7 @@ LRESULT __stdcall Button_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 					destination.Width = client.right + 1;destination.Height = client.bottom + 1;
 					AlternateSurface->Blit_From(destination, *data->Back, source, false, true);
 					InvalidateRect(window, 0, 0);
-            }
+				}
 				origin.Y += (rect.Height - height) / 2;
 				if (state & 1) origin.Y += 2;
 				char name[40];
@@ -7737,40 +7737,40 @@ LRESULT __stdcall Button_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 				source.Y = 0;
 				source.X = 0;
 				AlternateSurface->Blit_From(destination, *image, source, false, true);
-        }
+			}
 			if (!data->Image && data->Text) {
 				RECT unused_client;
 				GetClientRect(window, &unused_client);
-            RECT text_rect;
+				RECT text_rect;
 				text_rect.left = origin.X;
 				text_rect.top = origin.Y + 1;
 				text_rect.right = origin.Width + origin.X - 2;
 				text_rect.bottom = origin.Height + origin.Y - 2;
 				if (state & 1) {text_rect.left += 2;text_rect.top += 4;}
 				Draw_Text_In_Rect_Ex(AlternateSurface, data->Text, &text_rect, data->Font, color, 5, 0xc, 0, 0, 0);
-        }
+			}
 			if (style & WS_DISABLED) Blend_Rect(&rect, AlternateSurface, 0, 128);
 			ValidateRect(window, 0);
 			return 0;
-    }
+		}
 		case BM_GETCHECK: return data->ItemState;
 		case BM_SETCHECK:
 			data->ItemState = wparam;
 			InvalidateRect(window, 0, 1);
-        break;
+			break;
 		case OD_SUBCLASSED: {
 			WNDPROC previous = 0;
 			Window_Proc_Table.getValue(window, previous);
 			data->ItemState = CallWindowProcA(previous, window, BM_GETCHECK, 0, 0);
-        break;
-    }
+			break;
+		}
 		case WM_LBUTTONDOWN:case WM_LBUTTONDBLCLK:
 			if (!data->ItemState) {
 				data->ItemState = 1;
 				InvalidateRect(window, 0, 1);
 				VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000, 0);
-            break;
-        }
+				break;
+			}
 			return 0;
 		case WM_LBUTTONUP: {
 			LockWindowUpdate(GetParent(window));
@@ -7779,8 +7779,8 @@ LRESULT __stdcall Button_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 			LRESULT result = CallWindowProcA(previous, window, WM_LBUTTONUP, wparam, lparam);
 			LockWindowUpdate(0);
 			return result;
-    }
-    }
+		}
+	}
 	WNDPROC previous = 0;
 	Window_Proc_Table.getValue(window, previous);
 	return CallWindowProcA(previous, window, message, wparam, lparam);
@@ -7824,10 +7824,10 @@ struct ScrollBarRecord {
 
 LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    RECT client_rect;
-    RECT display_rect;
-    GetClientRect(window, &client_rect);
-    Get_Display_Rect(window, &display_rect);
+	RECT client_rect;
+	RECT display_rect;
+	GetClientRect(window, &client_rect);
+	Get_Display_Rect(window, &display_rect);
 	client_rect.bottom -= 2 * Border_Width;
 	client_rect.right -= 2 * Border_Width;
 	display_rect.left += Border_Width;
@@ -7837,174 +7837,174 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 	ScrollBarRecord * data = (ScrollBarRecord *)Get_Record(window);
 	if (data == 0) {
 		return 0;
-    }
-    bool keep_parent_capture = false;
+	}
+	bool keep_parent_capture = false;
 	if (data->keep_capture) {
-        keep_parent_capture = true;
-    }
+		keep_parent_capture = true;
+	}
 	int message_result = data->result;
 	int dragging = data->dragging;
 	int range = data->range;
 	int position = data->position;
 	int up_pressed = data->up_pressed;
 	int down_pressed = data->down_pressed;
-    if (!range) {
-        range = 100;
-    }
-    int grip_top = 0;
-    int grip_bottom = 0;
+	if (!range) {
+		range = 100;
+	}
+	int grip_top = 0;
+	int grip_bottom = 0;
 	int scroll_code = SB_LINEUP;
-    int width = client_rect.right - client_rect.left;
+	int width = client_rect.right - client_rect.left;
 	int travel = client_rect.bottom - client_rect.top - 44;
 	int grip_height = (int)((double)travel - log((double)(range + 1)) * (double)travel * 0.2);
-    if (grip_height <= 14) {
-        grip_height = 14;
-    }
+	if (grip_height <= 14) {
+		grip_height = 14;
+	}
 	travel -= grip_height;
-    if (travel <= 1) {
-        travel = 1;
-    }
+	if (travel <= 1) {
+		travel = 1;
+	}
 	if (message < WM_USER || message == 0x4a5) {
-        if (!dragging) {
-            grip_top = position * travel / range + client_rect.top + 22;
-            grip_bottom = grip_top + grip_height;
-        } else {
-            POINT cursor;
-            GetCursorPos(&cursor);
-            ScreenToClient(window, &cursor);
-            grip_top = cursor.y - grip_height / 2;
-            if (grip_top < 22) {
-                grip_top = 22;
-            }
-            if (client_rect.bottom - grip_height - 22 < grip_top) {
-                grip_top = client_rect.bottom - grip_height - 22;
-            }
-            grip_bottom = grip_top + grip_height;
+		if (!dragging) {
+			grip_top = position * travel / range + client_rect.top + 22;
+			grip_bottom = grip_top + grip_height;
+		} else {
+			POINT cursor;
+			GetCursorPos(&cursor);
+			ScreenToClient(window, &cursor);
+			grip_top = cursor.y - grip_height / 2;
+			if (grip_top < 22) {
+				grip_top = 22;
+			}
+			if (client_rect.bottom - grip_height - 22 < grip_top) {
+				grip_top = client_rect.bottom - grip_height - 22;
+			}
+			grip_bottom = grip_top + grip_height;
 			scroll_code = SB_THUMBTRACK;
-            position = range * (grip_top - 22) / travel;
-        }
-    }
-    switch (message) {
+			position = range * (grip_top - 22) / travel;
+		}
+	}
+	switch (message) {
 		case SBM_GETPOS:
 			return position;
 		case SBM_SETPOS:
-        if ((int)wparam <= range && (int)wparam > 0) {
-            position = (int)wparam;
-        }
-        break;
+			if ((int)wparam <= range && (int)wparam > 0) {
+				position = (int)wparam;
+			}
+			break;
 		case SBM_SETRANGE:
-        range = (int)lparam;
-        if (position > range) {
-            position = range;
-        }
-        break;
+			range = (int)lparam;
+			if (position > range) {
+				position = range;
+			}
+			break;
 		case SBM_SETSCROLLINFO: {
 			SCROLLINFO * info = (SCROLLINFO *)lparam;
-        range = info->nMax;
-        position = info->nPos;
-        break;
-    }
+			range = info->nMax;
+			position = info->nPos;
+			break;
+		}
 		case WM_NCHITTEST:
 		case WM_GETDLGCODE: {
 			WNDPROC proc = 0;
 			Window_Proc_Table.getValue(window, proc);
 			return CallWindowProcA(proc, window, message, wparam, lparam);
-    }
+		}
 		case WM_ERASEBKGND:
 			return 0;
 		case WM_PAINT: {
 			if (data->IsDisabled) {
-            ValidateRect(window, 0);
-            break;
-        }
+				ValidateRect(window, 0);
+				break;
+			}
 			if (data->SkipCheckPaint) {
 				return 0;
-        }
+			}
 			Rect src_rect(0, 0, client_rect.right, client_rect.bottom);
 			Rect full_rect(display_rect.left, display_rect.top, client_rect.right, client_rect.bottom);
-        HWND parent = GetParent(window);
+			HWND parent = GetParent(window);
 		WinData * parent_data = 0;
-        if (parent) {
+		if (parent) {
 			Control_Table.getPointer((unsigned int const &)parent, &parent_data);
-        }
-        RECT parent_display;
-        Get_Display_Rect(parent, &parent_display);
-        Rect source_rect = src_rect;
+			}
+			RECT parent_display;
+			Get_Display_Rect(parent, &parent_display);
+			Rect source_rect = src_rect;
 		if (parent_data && parent_data->Back) {
-            source_rect.X = display_rect.left + source_rect.X - parent_display.left;
-            source_rect.Y += display_rect.top - parent_display.top;
-        }
+				source_rect.X = display_rect.left + source_rect.X - parent_display.left;
+				source_rect.Y += display_rect.top - parent_display.top;
+			}
 		if (data->Back) {
 			if (data->Back->Get_Width() != client_rect.right || data->Back->Get_Height() != client_rect.bottom) {
 				delete data->Back;
 				data->Back = 0;
-            }
-        }
+			}
+		}
 		if (!data->Back) {
 			BSurface * background = new BSurface(client_rect.right, client_rect.bottom, 2);
 			data->Back = background;
 			Surface_Count++;
 			if (parent_data && parent_data->Back) {
 				background->Blit_From(src_rect, *parent_data->Back, source_rect, false, true);
-            }
+			}
 			int count = client_rect.bottom * client_rect.right;
 				unsigned short * pixels = (unsigned short *)background->Lock();
-            for (int i = 0; i < count; i++) {
+				for (int i = 0; i < count; i++) {
 				pixels[i] = Blend_Color(pixels[i], 0xffff, data->TextStyle);
-            }
+				}
 			if (pixels) {
-                background->Unlock();
-            }
-        }
+				background->Unlock();
+			}
+		}
 		if (parent_data && parent_data->Back) {
 			AlternateSurface->Blit_From(full_rect, *parent_data->Back, source_rect, false, true);
-        }
+		}
 		int color = Color_To_Pixel(Default_Frame_Color);
 		if (data->IsAlternateColors) {
 			color = Color_To_Pixel(Alternate_Frame_Color);
-        }
+		}
 		Draw_Frame(AlternateSurface, full_rect, Border_Width, color);
 			Rect grip_rect(display_rect.left, grip_top + display_rect.top, client_rect.right, grip_bottom - grip_top);
 			full_rect = grip_rect;
 			src_rect = grip_rect;
-        src_rect.X = 0;
-        src_rect.Y = grip_top;
+			src_rect.X = 0;
+			src_rect.Y = grip_top;
 		Surface * grip_middle;
 		if (data->IsAlternateColors) {
 			grip_middle = SurfaceCache.GetSurface("gsbgripm.pcx", 0);
-        } else {
+			} else {
 			grip_middle = SurfaceCache.GetSurface("sbgripm.pcx", 0);
-        }
+			}
 		if (grip_middle) {
 			grip_rect.Width = grip_middle->Get_Width();
-        }
+		}
 		SurfaceCache.Draw(grip_rect, *AlternateSurface, *grip_middle, 0, 0);
 		Rect grip_src(0, 0, grip_middle->Get_Height(), grip_middle->Get_Width());
 		Surface * grip_top_image;
 		if (data->IsAlternateColors) {
 			grip_top_image = SurfaceCache.GetSurface("gsbgript.pcx", 0);
-        } else {
+		} else {
 			grip_top_image = SurfaceCache.GetSurface("sbgript.pcx", 0);
-        }
+		}
 		if (grip_top_image) {
 			full_rect.Height = grip_top_image->Get_Height();
-        }
+		}
 		AlternateSurface->Blit_From(full_rect, *grip_top_image, grip_src, false, true);
 		Surface * grip_bottom_image;
 		if (data->IsAlternateColors) {
 			grip_bottom_image = SurfaceCache.GetSurface("gsbgripb.pcx", 0);
-        } else {
+		} else {
 			grip_bottom_image = SurfaceCache.GetSurface("sbgripb.pcx", 0);
-        }
+		}
 		if (grip_bottom_image) {
 			full_rect.Y = display_rect.top + grip_bottom - grip_bottom_image->Get_Height();
-        }
+		}
 		AlternateSurface->Blit_From(full_rect, *grip_bottom_image, grip_src, false, true);
 			Rect up_rect(display_rect.left, display_rect.top, client_rect.right, 22);
 			full_rect = up_rect;
 			src_rect = up_rect;
-        src_rect.X = 0;
-        src_rect.Y = 0;
+			src_rect.X = 0;
+			src_rect.Y = 0;
 		AlternateSurface->Blit_From(full_rect, *data->Back, src_rect, false, true);
 		Draw_Edge_Glows(AlternateSurface, up_rect, up_pressed == 0, 2, Glow_Color,
 			Glow_Color, Glow_Color, Glow_Color);
@@ -8012,152 +8012,152 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 			Rect down_rect(display_rect.left, display_rect.bottom - 22, client_rect.right, 22);
 			full_rect = down_rect;
 			src_rect = down_rect;
-        src_rect.X = 0;
-        src_rect.Y = client_rect.bottom - 22;
+			src_rect.X = 0;
+			src_rect.Y = client_rect.bottom - 22;
 		AlternateSurface->Blit_From(full_rect, *data->Back, src_rect, false, true);
 		Draw_Edge_Glows(AlternateSurface, down_rect, down_pressed == 0, 2, Glow_Color,
 			Glow_Color, Glow_Color, Glow_Color);
 		Draw_Arrow(AlternateSurface, down_rect, 0, down_pressed, data->IsAlternateColors);
-        ValidateRect(window, 0);
-        break;
-    }
+		ValidateRect(window, 0);
+			break;
+		}
 		case WM_TIMER: {
-        POINT cursor;
-        GetCursorPos(&cursor);
-        ScreenToClient(window, &cursor);
-        up_pressed = 0;
-        down_pressed = 0;
-        if (message_result && cursor.x > client_rect.right - width) {
-            if (cursor.y < 22) {
-                if (!dragging) {
-                    up_pressed = 1;
-                }
-                if (position != 0) {
+			POINT cursor;
+			GetCursorPos(&cursor);
+			ScreenToClient(window, &cursor);
+			up_pressed = 0;
+			down_pressed = 0;
+			if (message_result && cursor.x > client_rect.right - width) {
+				if (cursor.y < 22) {
+					if (!dragging) {
+						up_pressed = 1;
+					}
+					if (position != 0) {
 						scroll_code = SB_LINEUP;
 						position--;
-                }
-            } else if (cursor.y > client_rect.bottom - 22) {
-                if (!dragging) {
-                    down_pressed = 1;
-                }
-                if (position + 1 <= range) {
+					}
+				} else if (cursor.y > client_rect.bottom - 22) {
+					if (!dragging) {
+						down_pressed = 1;
+					}
+					if (position + 1 <= range) {
 						scroll_code = SB_LINEDOWN;
 						position++;
-                }
-            }
-        }
+					}
+				}
+			}
 		SetTimer(window, 0, 0x19, 0);
-        break;
-    }
+		break;
+		}
 		case WM_MOUSEMOVE:
-        if (dragging) {
+			if (dragging) {
 			RECT area = client_rect;
 			area.left = client_rect.right - width;
 			InvalidateRect(window, &area, 0);
-        }
+			}
 			if (wparam & MK_LBUTTON) {
-            break;
-        }
+				break;
+			}
 		case WM_LBUTTONUP:
-        message_result = 0;
-        dragging = 0;
-        if (up_pressed || down_pressed) {
+			message_result = 0;
+			dragging = 0;
+			if (up_pressed || down_pressed) {
 			InvalidateRect(window, 0, 0);
-        }
-        up_pressed = 0;
-        down_pressed = 0;
-        KillTimer(window, 0);
-        ReleaseCapture();
-        if (keep_parent_capture) {
+			}
+			up_pressed = 0;
+			down_pressed = 0;
+			KillTimer(window, 0);
+			ReleaseCapture();
+			if (keep_parent_capture) {
 			SetCapture(data->ScrollOwner);
-        }
+			}
 			scroll_code = SB_ENDSCROLL;
-        break;
+			break;
 		case WM_LBUTTONDOWN:
 		case WM_LBUTTONDBLCLK: {
 			if (message == WM_LBUTTONDOWN) {
-            message_result = 1;
-            SetCapture(window);
+				message_result = 1;
+				SetCapture(window);
 			SetTimer(window, 0, 500, 0);
-        } else {
-            message_result = 0;
-            dragging = 0;
-            KillTimer(window, 0);
-            ReleaseCapture();
-            if (keep_parent_capture) {
+			} else {
+				message_result = 0;
+				dragging = 0;
+				KillTimer(window, 0);
+				ReleaseCapture();
+				if (keep_parent_capture) {
 				SetCapture(data->ScrollOwner);
-            }
-        }
+				}
+			}
 			POINT click;
 			click.x = (unsigned short)lparam;
 			click.y = (unsigned short)(((unsigned long)lparam >> 16) & 0xffff);
 			int repeat = 1;
 			if (message == WM_LBUTTONDBLCLK) {
 				repeat = 2;
-        }
-        down_pressed = 0;
-        up_pressed = 0;
-        while (repeat > 0) {
+			}
+			down_pressed = 0;
+			up_pressed = 0;
+			while (repeat > 0) {
 			if (click.x > client_rect.right - width) {
 					if (click.y < 22 && position) {
-                    up_pressed = 1;
+						up_pressed = 1;
 						scroll_code = SB_LINEUP;
 						position--;
-                } else {
+					} else {
 					bool skip_thumb = false;
 						if (click.y > client_rect.bottom - 22) {
-                        if (position + 1 <= range) {
-                            down_pressed = 1;
+							if (position + 1 <= range) {
+								down_pressed = 1;
 								scroll_code = SB_LINEDOWN;
 								position++;
 								skip_thumb = true;
-                        }
-                    }
+							}
+						}
 					if (!skip_thumb) {
 							if (click.y < grip_top || click.y >= grip_bottom) {
 								grip_top = click.y - grip_height / 2;
-                            if (grip_top < 22) {
-                                grip_top = 22;
-                            }
-                            if (client_rect.bottom - grip_height - 22 < grip_top) {
-                                grip_top = client_rect.bottom - grip_height - 22;
-                            }
-                            grip_bottom = grip_top + grip_height;
+								if (grip_top < 22) {
+									grip_top = 22;
+								}
+								if (client_rect.bottom - grip_height - 22 < grip_top) {
+									grip_top = client_rect.bottom - grip_height - 22;
+								}
+								grip_bottom = grip_top + grip_height;
 								scroll_code = SB_THUMBTRACK;
-                            position = range * (grip_top - 22) / travel;
+								position = range * (grip_top - 22) / travel;
 							} else if (message == WM_LBUTTONDOWN) {
-                            dragging = 1;
-                        }
-                    }
-                }
-            }
+								dragging = 1;
+							}
+					}
+					}
+				}
 			repeat--;
-        }
-        break;
-    }
+			}
+			break;
+		}
 	case 0x4d2:
 		data->keep_capture = lparam != 0;
-        break;
+		break;
 	case 0x4f1:
 		data->IsAlternateColors = lparam == 1;
-        break;
-    }
-    int send_notify = 0;
+		break;
+	}
+	int send_notify = 0;
 	if (position != data->position || range != data->range) {
 		if (data->ScrollOwner) {
-            send_notify = 1;
-        }
-    }
+			send_notify = 1;
+		}
+	}
 	data->result = message_result;
 	data->dragging = dragging;
 	data->range = range;
 	data->position = position;
 	data->up_pressed = up_pressed;
 	data->down_pressed = down_pressed;
-    if (send_notify) {
+	if (send_notify) {
 		SendMessageA(data->ScrollOwner, WM_VSCROLL, (unsigned short)position << 16 | (unsigned short)scroll_code, (LPARAM)window);
 		InvalidateRect(window, 0, 0);
-    }
+	}
 	return 0;
 }
 
@@ -8167,27 +8167,27 @@ LRESULT __stdcall Scroll_Bar_Proc(HWND window, UINT message, WPARAM wparam, LPAR
 namespace OwnerDraw {
 LRESULT __stdcall Progress_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    RECT rect;
-    Get_Display_Rect(window, &rect);
+	RECT rect;
+	Get_Display_Rect(window, &rect);
 	WinData * data = 0;
 	Control_Table.getPointer((unsigned int)window, &data);
-    if (data) {
-        switch (message) {
+	if (data) {
+		switch (message) {
 			case OD_SUBCLASSED:
 				data->RangeMax = 100;
-            break;
+				break;
 			case PBM_SETRANGE:
 				data->ItemState = (unsigned int)lparam & 0xffff;
 				data->RangeMax = (unsigned int)lparam >> 16;
-            break;
+				break;
 			case PBM_SETPOS: {
-            int position = (int)wparam;
+				int position = (int)wparam;
 				if (position < data->ItemState) position = data->ItemState;
 				if (position > data->RangeMax) position = data->RangeMax;
 				data->Position = position;
 				InvalidateRect(window, 0, 0);
-            break;
-        }
+				break;
+			}
 			case WM_PAINT: {
 				Rect source(0, 0, rect.right - rect.left + 1, rect.bottom - rect.top + 1);
 				Rect destination(rect.left, rect.top, rect.right - rect.left + 1, rect.bottom - rect.top + 1);
@@ -8196,16 +8196,16 @@ LRESULT __stdcall Progress_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 					data->Back = background;
 					++Surface_Count;
 					background->Blit_From(source, *AlternateSurface, destination, false, true);
-            }
+				}
 				AlternateSurface->Blit_From(destination, *data->Back, source, false, true);
 				int position = (data->Position * 65536) / (data->RangeMax - data->ItemState);
 				int color = Color_To_Pixel(0xff);
 				Draw_Progress_Fill(destination, AlternateSurface, color, position);
-            ValidateRect(window, 0);
-            break;
-        }
-        }
-    }
+				ValidateRect(window, 0);
+				break;
+			}
+		}
+	}
 	return 0;
 }
 }
@@ -8227,18 +8227,18 @@ struct TrackBarState {
 
 LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    bool play_click = true;
+	bool play_click = true;
 
-    RECT client_rect;
-    RECT display_rect;
-    GetClientRect(window, &client_rect);
-    Get_Display_Rect(window, &display_rect);
-    int number_width = 50;
+	RECT client_rect;
+	RECT display_rect;
+	GetClientRect(window, &client_rect);
+	Get_Display_Rect(window, &display_rect);
+	int number_width = 50;
 
 	WinData * data = Get_Record(window);
 	if (data == 0) {
 		return 0;
-    }
+	}
 	TrackBarState * track = (TrackBarState *)&data->ItemState;
 
 	int message_result = track->result;
@@ -8246,32 +8246,32 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 	int range = track->range;
 	int value = track->value;
 	int minimum = track->minimum;
-    int maximum;
+	int maximum;
 	int thumb_pos = track->thumb_pos;
 	int step = track->step;
 	int show_numbers = track->show_numbers;
 
-    if (!show_numbers) {
-        number_width = 0;
-    }
+	if (!show_numbers) {
+		number_width = 0;
+	}
 
-    int slider_width = client_rect.right - client_rect.left - number_width - 13;
-    if (slider_width <= 1) {
-        slider_width = 1;
-    }
+	int slider_width = client_rect.right - client_rect.left - number_width - 13;
+	if (slider_width <= 1) {
+		slider_width = 1;
+	}
 
-    if (!range) {
+	if (!range) {
 		WNDPROC proc = 0;
 		Window_Proc_Table.getValue(window, proc);
 
 		int range_max = CallWindowProcA(proc, window, 0x402, 0, 0);
 		minimum = CallWindowProcA(proc, window, 0x401, 0, 0);
-        range = range_max - minimum;
+		range = range_max - minimum;
 		value = CallWindowProcA(proc, window, 0x400, 0, 0) - minimum;
-        thumb_pos = value * slider_width / range;
-        if (!range) {
-            range = 100;
-        }
+		thumb_pos = value * slider_width / range;
+		if (!range) {
+			range = 100;
+		}
 
 		track->thumb_pos = thumb_pos;
 		track->range = range;
@@ -8279,54 +8279,54 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 		track->minimum = minimum;
 		track->step = step;
 		track->show_numbers = show_numbers;
-    }
+	}
 
-    if (!step) {
-        number_width = 50;
-        step = 1;
-        show_numbers = 1;
-    }
+	if (!step) {
+		number_width = 50;
+		step = 1;
+		show_numbers = 1;
+	}
 
-    LONG grip_left;
-    LONG grip_right;
-    if (!dragging) {
-        grip_left = client_rect.left + thumb_pos + 1;
-        grip_right = grip_left + 12;
-    } else {
-        POINT point;
-        GetCursorPos(&point);
-        ScreenToClient(window, &point);
+	LONG grip_left;
+	LONG grip_right;
+	if (!dragging) {
+		grip_left = client_rect.left + thumb_pos + 1;
+		grip_right = grip_left + 12;
+	} else {
+		POINT point;
+		GetCursorPos(&point);
+		ScreenToClient(window, &point);
 
-        int xpos = point.x - 6;
-        if (xpos < 1) {
-            xpos = 1;
-        }
+		int xpos = point.x - 6;
+		if (xpos < 1) {
+			xpos = 1;
+		}
 		if (client_rect.right - number_width - 12 < xpos) {
 			xpos = client_rect.right - number_width - 12;
-        }
+		}
 
-        int idx = ((range + 1) * (xpos - 1)) / slider_width;
-        if (idx >= range) {
-            idx = range;
-        }
+		int idx = ((range + 1) * (xpos - 1)) / slider_width;
+		if (idx >= range) {
+			idx = range;
+		}
 
-        value = step * ((minimum + idx) / step) - minimum;
-        thumb_pos = value * slider_width / range;
-        grip_left = thumb_pos + 1;
-        grip_right = grip_left + 12;
-    }
+		value = step * ((minimum + idx) / step) - minimum;
+		thumb_pos = value * slider_width / range;
+		grip_left = thumb_pos + 1;
+		grip_right = grip_left + 12;
+	}
 
-    switch (message) {
+	switch (message) {
 		case 0x84:
 		case 0x87: {
 			WNDPROC proc = 0;
 			Window_Proc_Table.getValue(window, proc);
 			return CallWindowProcA(proc, window, message, wparam, lparam);
-    }
+		}
 
 		case 0xa:
 			InvalidateRect(window, 0, FALSE);
-        break;
+			break;
 
 		case 0xf: {
 			RECT paint_rect;
@@ -8335,47 +8335,47 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 			LONG style = GetWindowLongA(window, -16);
 
 			if (data->Back == 0) {
-            RECT disp_copy;
-            RECT client_copy;
-            Get_Display_Rect(window, &disp_copy);
-            GetClientRect(window, &client_copy);
+				RECT disp_copy;
+				RECT client_copy;
+				Get_Display_Rect(window, &disp_copy);
+				GetClientRect(window, &client_copy);
 
 				Surface * surf = new BSurface(client_copy.right + 1, client_copy.bottom + 1, 2);
 				data->Back = surf;
 				Surface_Count++;
 
-            Rect src_rect(0, 0, client_copy.right + 1, client_copy.bottom + 1);
-            Rect dst_rect(disp_copy.left, disp_copy.top, client_copy.right + 1, client_copy.bottom + 1);
+				Rect src_rect(0, 0, client_copy.right + 1, client_copy.bottom + 1);
+				Rect dst_rect(disp_copy.left, disp_copy.top, client_copy.right + 1, client_copy.bottom + 1);
 				surf->Blit_From(src_rect, *AlternateSurface, dst_rect, false, true);
 				Blend_Rect(&src_rect, surf, 0, data->TextStyle);
-        }
+			}
 
 			if (data->Back != 0) {
-            RECT disp_copy;
-            RECT client_copy;
-            Get_Display_Rect(window, &disp_copy);
-            GetClientRect(window, &client_copy);
+				RECT disp_copy;
+				RECT client_copy;
+				Get_Display_Rect(window, &disp_copy);
+				GetClientRect(window, &client_copy);
 
-            Rect src_rect(0, 0, client_copy.right + 1, client_copy.bottom + 1);
-            Rect dst_rect(disp_copy.left, disp_copy.top, client_copy.right + 1, client_copy.bottom + 1);
+				Rect src_rect(0, 0, client_copy.right + 1, client_copy.bottom + 1);
+				Rect dst_rect(disp_copy.left, disp_copy.top, client_copy.right + 1, client_copy.bottom + 1);
 				AlternateSurface->Blit_From(dst_rect, *data->Back, src_rect, false, true);
-        }
+			}
 
-        if (show_numbers) {
-            {
+			if (show_numbers) {
+				{
 				Surface * center = SurfaceCache.GetSurface("trofm.pcx", 0);
 					Rect center_rect(disp_rect.X + disp_rect.Width - number_width + 1, disp_rect.Y - 1, number_width, center->Get_Height());
-                SurfaceCache.Draw(center_rect, *AlternateSurface, *center, 0, 0);
-            }
-            {
+					SurfaceCache.Draw(center_rect, *AlternateSurface, *center, 0, 0);
+				}
+				{
 				Surface * left = SurfaceCache.GetSurface("trofl.pcx", 0);
 					Rect left_dst(disp_rect.X + disp_rect.Width - number_width + 1, disp_rect.Y - 1, left->Get_Width(), left->Get_Height());
 					Rect left_src = left_dst;
 					left_src.Y = 0;
 					left_src.X = 0;
 				AlternateSurface->Blit_From(left_dst, *left, left_src, false, true);
-            }
-            {
+				}
+				{
 				Surface * right = SurfaceCache.GetSurface("trofr.pcx", 0);
 					Rect right_dst(disp_rect.X + disp_rect.Width - right->Get_Width() + 1, disp_rect.Y - 1, right->Get_Width(), right->Get_Height());
 					Rect right_src = right_dst;
@@ -8383,8 +8383,8 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 					right_src.X = 0;
 
 				AlternateSurface->Blit_From(right_dst, *right, right_src, false, true);
-            }
-        }
+				}
+			}
 
 			Rect grip_rect(paint_rect.left + grip_left, paint_rect.top, grip_right - grip_left, paint_rect.bottom - paint_rect.top);
 			Surface * grip = SurfaceCache.GetSurface("trakgrip.pcx", 0);
@@ -8398,12 +8398,12 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 			int disabled = style & 0x8000000;
 			if (disabled) {
 				Blend_Rect(&grip_rect, AlternateSurface, 0, Dim_Alpha);
-        }
+			}
 
 		int frame_color = Color_To_Pixel(Default_Frame_Color);
 			if (disabled) {
 			frame_color = Color_To_Pixel(Frame_Color);
-        }
+			}
 
 			Rect frame_rect = disp_rect;
 			frame_rect.Width = disp_rect.Width - number_width;
@@ -8415,7 +8415,7 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 			number_rect.Width = number_width - inset;
 			Draw_Frame(AlternateSurface, number_rect, 1, frame_color);
 
-        if (show_numbers) {
+			if (show_numbers) {
 				wchar_t buffer[32];
 
 
@@ -8424,116 +8424,116 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 				int text_color = Text_Color;
 				if (disabled) {
 					text_color = Disabled_Text_Color;
-            }
+				}
 
 				RECT text_rect = paint_rect;
 				text_rect.left = paint_rect.right - 49;
 				Draw_Text_In_Rect_Ex(AlternateSurface, buffer, &text_rect, data->Font, text_color, 5, 0xc, 0, 0, 0);
-        }
+			}
 
-        ValidateRect(window, 0);
-        break;
-    }
+			ValidateRect(window, 0);
+			break;
+		}
 
 		case 0x14:
 			return 0;
 
 		case 0x200:
-        if (dragging) {
-            RECT rect = client_rect;
-            InvalidateRect(window, &rect, FALSE);
-        }
+			if (dragging) {
+				RECT rect = client_rect;
+				InvalidateRect(window, &rect, FALSE);
+			}
 			if (wparam & 1) {
-            break;
-        }
+				break;
+			}
 
 		case 0x202:
-        message_result = 0;
-        dragging = 0;
-        ReleaseCapture();
-        break;
+			message_result = 0;
+			dragging = 0;
+			ReleaseCapture();
+			break;
 
 		case 0x201:
 		case 0x203: {
 			if (message == WM_LBUTTONDOWN) {
-            message_result = 1;
-            SetCapture(window);
-        } else {
-            message_result = 0;
-            ReleaseCapture();
-        }
+				message_result = 1;
+				SetCapture(window);
+			} else {
+				message_result = 0;
+				ReleaseCapture();
+			}
 
 		int xpos = (unsigned short)lparam;
 		int ypos = (unsigned short)((unsigned int)lparam >> 16);
-        if (ypos > client_rect.bottom - 18) {
-            if (xpos >= grip_left && xpos < grip_right) {
+		if (ypos > client_rect.bottom - 18) {
+			if (xpos >= grip_left && xpos < grip_right) {
 					if (message == WM_LBUTTONDOWN) {
-                    dragging = 1;
-                }
-            } else {
-                int x = xpos - 6;
-                if (x < 1) {
-                    x = 1;
-                }
+					dragging = 1;
+				}
+			} else {
+				int x = xpos - 6;
+				if (x < 1) {
+					x = 1;
+				}
 					if (client_rect.right - number_width - 12 < x) {
 						x = client_rect.right - number_width - 12;
-                }
+				}
 
 
-                int idx = ((range + 1) * (x - 1)) / slider_width;
-                if (idx >= range) {
-                    idx = range;
-                }
+				int idx = ((range + 1) * (x - 1)) / slider_width;
+				if (idx >= range) {
+					idx = range;
+				}
 
-                value = step * ((minimum + idx) / step) - minimum;
-                thumb_pos = value * slider_width / range;
-            }
-        }
-        break;
-    }
+				value = step * ((minimum + idx) / step) - minimum;
+				thumb_pos = value * slider_width / range;
+			}
+		}
+		break;
+		}
 
 		case 0x400:
 			return step * ((minimum + value) / step);
 
 		case 0x405:
-        if (lparam - minimum <= range && lparam - minimum >= 0) {
-            value = lparam - minimum;
-        }
-        play_click = false;
-        thumb_pos = value * slider_width / range;
-        break;
+			if (lparam - minimum <= range && lparam - minimum >= 0) {
+				value = lparam - minimum;
+			}
+			play_click = false;
+			thumb_pos = value * slider_width / range;
+			break;
 
 		case 0x406:
 			minimum = (unsigned short)lparam;
 			maximum = (unsigned short)((unsigned int)lparam >> 16);
-        range = maximum - minimum;
-        if (value > range) {
-            value = range;
-        }
-        if (value < minimum) {
-            value = minimum;
-        }
-        play_click = false;
-        thumb_pos = value * slider_width / range;
-        break;
+			range = maximum - minimum;
+			if (value > range) {
+				value = range;
+			}
+			if (value < minimum) {
+				value = minimum;
+			}
+			play_click = false;
+			thumb_pos = value * slider_width / range;
+			break;
 
 		case 0x4ab:
-        step = lparam;
-        break;
+			step = lparam;
+			break;
 
 		case 0x4ac:
-        show_numbers = lparam;
-        break;
+			show_numbers = lparam;
+			break;
 
 		case 0x4ae:
 			track->click_suppress = (wparam == 0);
-        break;
-    }
+			break;
+	}
 
-    int changed = 0;
+	int changed = 0;
 	if (value != track->value || range != track->range || minimum != track->minimum) {
-        changed = 1;
-    }
+		changed = 1;
+	}
 
 	track->result = message_result;
 	track->dragging = dragging;
@@ -8544,16 +8544,16 @@ LRESULT __stdcall Trackbar_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 	track->step = step;
 	track->show_numbers = show_numbers;
 
-    if (changed) {
+	if (changed) {
 		InvalidateRect(window, 0, FALSE);
 
-        HWND parent = GetParent(window);
+		HWND parent = GetParent(window);
 		SendMessageA(parent, 0x114, (WPARAM)((unsigned short)5 | (unsigned long)(unsigned short)(value + minimum) << 16), (LPARAM)window);
 
 		if (play_click == true && !track->click_suppress) {
 			VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000, 0);
-        }
-    }
+		}
+	}
 
 	return 0;
 }
@@ -8565,17 +8565,17 @@ namespace OwnerDraw {
 
 LRESULT __stdcall Group_Box_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    switch (message) {
+	switch (message) {
 		case WM_PAINT: {
 			int gap = 0;
 			WinData * record = Get_Record(window);
 			if (!record) {
 				return 0;
-        }
+			}
 			wchar_t const * text = record->Text;
 			if (!text) {
 				text = L"";
-        }
+			}
 			RECT area;
 			Get_Display_Rect(window, &area);
 			int width = area.right - area.left;
@@ -8589,19 +8589,19 @@ LRESULT __stdcall Group_Box_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 			AlternateSurface->Draw_Line(Point2D(area.left, middle), Point2D(area.left + 8, middle), color);
 			if (text_width) {
 				gap = 12;
-        }
+			}
 			AlternateSurface->Draw_Line(Point2D(area.left + text_width + gap, middle), Point2D(area.right, middle), color);
 			AlternateSurface->Draw_Line(Point2D(area.left, middle), Point2D(area.left, area.bottom), color);
 			AlternateSurface->Draw_Line(Point2D(area.left, area.bottom), Point2D(area.right, area.bottom), color);
 			AlternateSurface->Draw_Line(Point2D(area.right, middle), Point2D(area.right, area.bottom), color);
-        ValidateRect(window, 0);
+			ValidateRect(window, 0);
 			return 0;
-    }
+		}
 		case WM_ERASEBKGND:
 			return 1;
 		case WM_NCPAINT:
 			return 0;
-    }
+	}
 	WNDPROC proc = 0;
 	Window_Proc_Table.getValue(window, proc);
 	return CallWindowProcA(proc, window, message, wparam, lparam);
@@ -8614,7 +8614,7 @@ namespace OwnerDraw {
 
 LRESULT __stdcall Hotkey_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    switch (message) {
+	switch (message) {
 		case WM_PAINT: {
 			RECT area;
 			Get_Display_Rect(window, &area);
@@ -8624,19 +8624,19 @@ LRESULT __stdcall Hotkey_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 			Control_Table.getPointer((unsigned int)window, &record);
 			if (!record) {
 				return 0;
-        }
+			}
 			if (!record->Back) {
 				Surface * surface = new BSurface(screen.Width, screen.Height, 2);
 				record->Back = surface;
 				Surface_Count++;
 				surface->Blit_From(local, *AlternateSurface, screen, false, true);
-        }
+			}
 			wchar_t text[64];
 			unsigned short hotkey = (unsigned short)SendMessageA(window, HKM_GETHOTKEY, 0, 0);
 			Hotkey_Text(hotkey, text);
 			if (record->Back) {
 				AlternateSurface->Blit_From(screen, *record->Back, local, false, true);
-        }
+			}
 			Draw_Frame(AlternateSurface, screen, 1, -1);
 			if (wcslen(text) > 0) {
 				area.left += 4;
@@ -8644,15 +8644,15 @@ LRESULT __stdcall Hotkey_Proc(HWND window, UINT message, WPARAM wparam, LPARAM l
 				area.right -= 4;
 				area.bottom -= 4;
 				Draw_Text_In_Rect(AlternateSurface, text, &area, record->Font, Text_Color, 0x24);
-        }
-        ValidateRect(window, 0);
+			}
+			ValidateRect(window, 0);
 		return 0;
-    }
+		}
 		case WM_ERASEBKGND:
 			return 1;
 		case WM_NCPAINT:
 			return 0;
-    }
+	}
 	WNDPROC proc = 0;
 	Window_Proc_Table.getValue(window, proc);
 	return CallWindowProcA(proc, window, message, wparam, lparam);
@@ -8671,26 +8671,26 @@ void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t * text)
 	buffer[0] = 0;
     *text = 0;
 	if (modifiers & 8) {
-        return;
-    }
+		return;
+	}
 	if (modifiers & 4) {
 		LONG key = MapVirtualKeyA(0x12, 0) << 16 | 0x2000001;
 		GetKeyNameTextA(key, name, sizeof(name));
 		strcat(buffer, name);
-        strcat(buffer, "+");
-    }
+		strcat(buffer, "+");
+	}
 	if (modifiers & 2) {
 		LONG key = MapVirtualKeyA(0x11, 0) << 16 | 0x2000001;
 		GetKeyNameTextA(key, name, sizeof(name));
 		strcat(buffer, name);
-        strcat(buffer, "+");
-    }
+		strcat(buffer, "+");
+	}
 	if (modifiers & 1) {
 		LONG key = MapVirtualKeyA(0x10, 0) << 16 | 0x2000001;
 		GetKeyNameTextA(key, name, sizeof(name));
 		strcat(buffer, name);
-        strcat(buffer, "+");
-    }
+		strcat(buffer, "+");
+	}
 	LONG key = MapVirtualKeyA(hotkey & 0xff, 0) << 16 | 0x2000001;
 	GetKeyNameTextA(key, name, sizeof(name));
 	strcat(buffer, name);
@@ -8758,7 +8758,7 @@ void __fastcall Load_Dialog_Images()
 	SurfaceCache.CachePCX("bar_ul.pcx", 2, 0);
 	SurfaceCache.CachePCX("bar_ur.pcx", 2, 0);
 	SurfaceCache.CachePCX("dlgsysi.pcx", 1, 0);
-    SurfaceCache.CachePalettedPCX("dlgsysa.pcx");
+	SurfaceCache.CachePalettedPCX("dlgsysa.pcx");
 	SurfaceCache.CachePCX("wouban.pcx", 2, 0);
 	SurfaceCache.CachePCX("wodban.pcx", 2, 0);
 	SurfaceCache.CachePCX("wouleave.pcx", 2, 0);
@@ -8870,78 +8870,78 @@ namespace OwnerDraw {
 bool __fastcall Draw_Edge_Glow(Surface * surface, Point2D const & start, Point2D const & end, int color,
 	int alpha)
 {
-    Point2D startpoint = start;
-    Point2D endpoint = end;
-    if (startpoint.X > endpoint.X) {
-        swap(startpoint, endpoint);
-    }
+	Point2D startpoint = start;
+	Point2D endpoint = end;
+	if (startpoint.X > endpoint.X) {
+		swap(startpoint, endpoint);
+	}
 	int bpp = surface->Bytes_Per_Pixel();
 	void * buffer = surface->Lock(startpoint);
 	if (buffer != 0) {
-        if (startpoint.Y == endpoint.Y) {
-            if (bpp == 1) {
-                memset(buffer, color, endpoint.X - startpoint.X + 1);
-            } else {
-                for (int i = 0; i <= endpoint.X - startpoint.X; i++) {
+		if (startpoint.Y == endpoint.Y) {
+			if (bpp == 1) {
+				memset(buffer, color, endpoint.X - startpoint.X + 1);
+			} else {
+				for (int i = 0; i <= endpoint.X - startpoint.X; i++) {
                     *((unsigned short *)buffer + i) = Blend_Color(*((unsigned short *)buffer + i), color, alpha);
-                }
-            }
-        } else if (startpoint.X == endpoint.X) {
+				}
+			}
+		} else if (startpoint.X == endpoint.X) {
 			int pitch = startpoint.Y > endpoint.Y ? -surface->Stride() : surface->Stride();
-            int dy = abs(endpoint.Y - startpoint.Y);
-            for (int i = 0; i <= dy; i++) {
-                if (bpp == 1) {
+			int dy = abs(endpoint.Y - startpoint.Y);
+			for (int i = 0; i <= dy; i++) {
+				if (bpp == 1) {
                     *(unsigned char *)buffer = color;
-                } else {
+				} else {
                     *(unsigned short *)buffer = Blend_Color(*(unsigned short *)buffer, color, alpha);
-                }
-                buffer = (unsigned char *)buffer + pitch;
-            }
-        } else {
-            int dx = endpoint.X - startpoint.X;
-            int dy = endpoint.Y - startpoint.Y;
+				}
+				buffer = (unsigned char *)buffer + pitch;
+			}
+		} else {
+			int dx = endpoint.X - startpoint.X;
+			int dy = endpoint.Y - startpoint.Y;
 			int pitch = surface->Stride();
-            if (dy < 0) {
-                pitch = -pitch;
-            }
-            dy = abs(dy);
-            int dx2 = 2 * dx;
-            int dy2 = 2 * dy;
-            if (dx > dy) {
-                int delta = dy2 - dx;
-                for (int i = 0; i < dx; i++) {
-                    if (bpp == 1) {
+			if (dy < 0) {
+				pitch = -pitch;
+			}
+			dy = abs(dy);
+			int dx2 = 2 * dx;
+			int dy2 = 2 * dy;
+			if (dx > dy) {
+				int delta = dy2 - dx;
+				for (int i = 0; i < dx; i++) {
+					if (bpp == 1) {
                         *((unsigned char *)buffer + i) = color;
-                    } else {
+					} else {
                         *((unsigned short *)buffer + i) = Blend_Color(*((unsigned short *)buffer + i), color, alpha);
-                    }
-                    if (delta > 0) {
-                        buffer = (unsigned char *)buffer + pitch;
-                        delta -= dx2;
-                    }
-                    delta += dy2;
-                }
-            } else {
-                int delta = dx2 - dy;
-                int k = 0;
-                for (int i = 0; i < dy; i++) {
-                    if (bpp == 1) {
+					}
+					if (delta > 0) {
+						buffer = (unsigned char *)buffer + pitch;
+						delta -= dx2;
+					}
+					delta += dy2;
+				}
+			} else {
+				int delta = dx2 - dy;
+				int k = 0;
+				for (int i = 0; i < dy; i++) {
+					if (bpp == 1) {
                         *((unsigned char *)buffer + k) = color;
-                    } else {
+					} else {
                         *((unsigned short *)buffer + k) = Blend_Color(*((unsigned short *)buffer + k), color, alpha);
-                    }
-                    if (delta > 0) {
-                        k++;
-                        delta -= dy2;
-                    }
-                    delta += dx2;
-                    buffer = (unsigned char *)buffer + pitch;
-                }
-            }
-        }
-        surface->Unlock();
+					}
+					if (delta > 0) {
+						k++;
+						delta -= dy2;
+					}
+					delta += dx2;
+					buffer = (unsigned char *)buffer + pitch;
+				}
+			}
+		}
+		surface->Unlock();
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -8958,11 +8958,11 @@ void __fastcall Draw_Edge_Glows(Surface * surface, Rect const & rect, int raised
 {
 	int light = 0xffff;
 	int dark = 0;
-    if (!raised) {
+	if (!raised) {
 		dark = 0xffff;
 		light = 0;
-    }
-    for (int i = 0; i < count; i++) {
+	}
+	for (int i = 0; i < count; i++) {
 		Draw_Edge_Glow(surface, Point2D(rect.X + i, rect.Y + i), Point2D(rect.X + rect.Width - 2 - i, rect.Y + i), light, top_alpha);
 		Draw_Edge_Glow(surface, Point2D(rect.X + i, rect.Y + rect.Height - 1 - i),
 			Point2D(rect.X + rect.Width - 1 - i, rect.Y + rect.Height - 1 - i), dark, bottom_alpha);
@@ -8970,7 +8970,7 @@ void __fastcall Draw_Edge_Glows(Surface * surface, Rect const & rect, int raised
 			left_alpha);
 		Draw_Edge_Glow(surface, Point2D(rect.X + rect.Width - 1 - i, rect.Y + i),
 			Point2D(rect.X + rect.Width - 1 - i, rect.Y + rect.Height - 2 - i), dark, right_alpha);
-    }
+	}
 }
 
 }
@@ -8981,15 +8981,15 @@ namespace OwnerDraw {
 void __fastcall Draw_Arrow(Surface * surface, Rect const & rect, int upward, int pressed, bool prefixed)
 {
 	char name[32];
-    char state = 'r';
-    if (pressed) {
-        state = 'p';
-    }
-    if (upward) {
+	char state = 'r';
+	if (pressed) {
+		state = 'p';
+	}
+	if (upward) {
 		sprintf(name, "guparrow%c.pcx", state);
-    } else {
+	} else {
 		sprintf(name, "gdnarrow%c.pcx", state);
-    }
+	}
 	Surface * arrow = SurfaceCache.GetSurface(name + !prefixed, 0);
 	Rect destination = rect;
 	destination.Width = arrow->Get_Width();
@@ -9011,7 +9011,7 @@ int __fastcall Color_To_Pixel(unsigned long color)
 {
 	if (color == 0xffffffff) {
 		return -1;
-    }
+	}
 	union ColorChannels {
 			struct { unsigned int red : 8; unsigned int green : 8; unsigned int blue : 8; unsigned int alpha : 8; } channels;
 			int value;
@@ -9038,9 +9038,9 @@ namespace OwnerDraw {
 
 void __fastcall Draw_Frame(Surface * surface, Rect const & rect, int thickness, int color)
 {
-    if (color == -1) {
+	if (color == -1) {
 		color = Color_To_Pixel(Default_Frame_Color);
-    }
+	}
 	Rect frame = rect;
 	frame.X -= thickness;
 	frame.Y -= thickness;
@@ -9053,7 +9053,7 @@ void __fastcall Draw_Frame(Surface * surface, Rect const & rect, int thickness, 
 		surface->Draw_Line(Point2D(frame.X + i, frame.Y + i + 1), Point2D(frame.X + i, frame.Y + frame.Height - 1 - i), color);
 		surface->Draw_Line(Point2D(frame.X + frame.Width - 1 - i, frame.Y + i),
 			Point2D(frame.X + frame.Width - 1 - i, frame.Y + frame.Height - 2 - i), color);
-    }
+	}
 }
 
 }
@@ -9079,7 +9079,7 @@ void __fastcall Draw_Button_Frame(Surface * surface, Rect const & rect, int thic
 		surface->Draw_Line(Point2D(frame.X + i, frame.Y + i + 1), Point2D(frame.X + i, frame.Y + frame.Height - 1 - i), left_color);
 		surface->Draw_Line(Point2D(frame.X + frame.Width - 1 - i, frame.Y + i),
 			Point2D(frame.X + frame.Width - 1 - i, frame.Y + frame.Height - 2 - i), right_color);
-    }
+	}
 }
 
 }
@@ -9098,7 +9098,7 @@ int __fastcall Draw_Text_In_Rect(Surface * surface, wchar_t const * text, RECT *
 	int height = area->bottom - y;
 	if (font == 0) {
 		font = BitFont::Instance;
-    }
+	}
 	font->Set_Clip(1);
 	font->Set_Bounds((LTRBStruct *)(tagRECT const *)area);
 	font->Set_Color((unsigned short)pixel);
@@ -9123,7 +9123,7 @@ int __fastcall Draw_Text_In_Rect_Ex(Surface * surface, wchar_t const * text, REC
 		int text_width, text_height;
 		font->Text_Dimensions(text, &text_width, &text_height, width);
 		y += (height - text_height) / 2;
-    }
+	}
 	font->Set_Clip(1);
 	font->Set_Bounds((LTRBStruct *)(tagRECT const *)area);
 	font->Set_Color((unsigned short)pixel);
@@ -9139,14 +9139,14 @@ float __fastcall Glow_Factor(int value)
 {
 	int centers[3] = { 0x2b, 0x80, 0xd5 };
 	float factor = 1.0f;
-    for (int i = 0; i < 3; i++) {
+	for (int i = 0; i < 3; i++) {
 		int center = centers[i];
 		if (value > center - 16 && value <= center) {
 			factor = 0.6f * ((center - value) * 0.0625f) + 0.4f;
 		} else if (value > center && value <= center + 16) {
 			factor = 0.6f * ((value - center) * 0.0625f) + 0.4f;
-        }
-    }
+		}
+	}
 	return factor;
 }
 
@@ -9193,7 +9193,7 @@ void __fastcall Dialog_On_WM_DRAWITEM(long item)
 	DRAWITEMSTRUCT * draw = (DRAWITEMSTRUCT *)item;
 	if (VisibleSurface && AlternateSurface) {
 		RECT area;
-        RECT client;
+		RECT client;
 		Get_Display_Rect(draw->hwndItem, &area);
 		GetClientRect(draw->hwndItem, &client);
 		if (GetWindowLongA(draw->hwndItem, GWL_STYLE) & WS_BORDER) {
@@ -9203,7 +9203,7 @@ void __fastcall Dialog_On_WM_DRAWITEM(long item)
 			area.right -= border_x;
 			area.top += border_y;
 			area.bottom -= border_y;
-        }
+		}
 		if (draw->CtlType == ODT_BUTTON) {
 			HWND window = draw->hwndItem;
 			OwnerDraw::WinData * record = 0;
@@ -9211,10 +9211,10 @@ void __fastcall Dialog_On_WM_DRAWITEM(long item)
 			if (record) {
 				record->ItemState = draw->itemState;
 				InvalidateRect(window, &draw->rcItem, FALSE);
-                UpdateWindow(window);
-            }
-        }
-    }
+				UpdateWindow(window);
+			}
+		}
+	}
 }
 
 
@@ -9225,8 +9225,8 @@ void __fastcall Draw_Dimmed_Back(Rect const & area, HWND window, int alpha)
 	WinData * record = 0;
 	WinData * parent_record = 0;
 	Control_Table.getPointer(*(unsigned int *)&window, &record);
-    RECT client;
-    GetClientRect(window, &client);
+	RECT client;
+	GetClientRect(window, &client);
 	RECT screen;
 	Get_Display_Rect(window, &screen);
 	Surface * surface = record->Back;
@@ -9235,7 +9235,7 @@ void __fastcall Draw_Dimmed_Back(Rect const & area, HWND window, int alpha)
 		record->Back = surface;
 		Surface_Count++;
 		Rect full(0, 0, client.right + 1, client.bottom + 1);
-        HWND parent = GetParent(window);
+		HWND parent = GetParent(window);
 		Control_Table.getPointer(*(unsigned int *)&parent, &parent_record);
 		Surface * parent_surface = parent_record->Back;
 		if (parent_surface) {
@@ -9247,7 +9247,7 @@ void __fastcall Draw_Dimmed_Back(Rect const & area, HWND window, int alpha)
 			from.Width = screen.right - screen.left + 1;
 			from.Height = screen.bottom - screen.top + 1;
 			surface->Blit_From(full, *parent_surface, from, false, true);
-        } else {
+		} else {
 			Surface * source = VisibleSurface;
 			Rect from;
 			from.X = screen.left;
@@ -9256,16 +9256,16 @@ void __fastcall Draw_Dimmed_Back(Rect const & area, HWND window, int alpha)
 			from.Height = screen.bottom - screen.top + 1;
 			if (source) {
 				surface->Blit_From(full, *source, from, false, true);
-            }
-        }
+			}
+		}
 		unsigned short * pixels = (unsigned short *)surface->Lock();
 		if (pixels) {
 			for (int i = 0; i < surface->Get_Width() * surface->Get_Height(); i++) {
 				pixels[i] = Blend_Color(pixels[i], 0, alpha);
-            }
-            surface->Unlock();
-        }
-    }
+			}
+			surface->Unlock();
+		}
+	}
 	Rect from;
 	from.X = area.X;
 	from.Y = area.Y;
@@ -9283,35 +9283,35 @@ namespace OwnerDraw {
 
 void __fastcall Draw_Progress_Fill(Rect const & area, Surface * surface, int color, int fraction)
 {
-    int fade = 1;
+	int fade = 1;
 	int run = (area.Width * fraction) >> 16;
-    if (run < 0) return;
-    if (run == 0) run = 1;
+	if (run < 0) return;
+	if (run == 0) run = 1;
 	unsigned short * pixels = (unsigned short *)surface->Lock();
 	if (!pixels) return;
 	for (int row = 0; row < area.Height; row++) {
 		int index = area.X + (area.Y + row) * (surface->Stride() / 2);
 		int quarter = area.Height / 4;
 		if (row == quarter * 3) {
-            fade = 1;
-        }
+			fade = 1;
+		}
 		if (row == quarter) {
-            fade = 0;
-        }
-        if (run > 0) {
+			fade = 0;
+		}
+		if (run > 0) {
 			unsigned short * pixel = &pixels[index];
-            for (int i = 0; i < run; i++) {
-                if (fade) {
+			for (int i = 0; i < run; i++) {
+				if (fade) {
 					int alpha = (255 * (i + 1)) / area.Width;
                     *pixel = Blend_Color(*pixel, color, alpha);
-                } else {
+				} else {
                     *pixel = color;
-                }
+				}
 				pixel++;
-            }
-        }
-    }
-    surface->Unlock();
+			}
+		}
+	}
+	surface->Unlock();
 }
 
 }
@@ -9323,8 +9323,8 @@ void __fastcall Shade_Edges(Rect const & area, Surface & surface, int left_width
 	unsigned short * pixels = (unsigned short *)surface.Lock();
 
 	if (pixels != 0) {
-        int stride = surface.Stride() / 2;
-        int y;
+		int stride = surface.Stride() / 2;
+		int y;
 
 		for (y = area.Y; y < area.Y + area.Height; ++y) {
 			int index = y * stride + area.X;
@@ -9336,9 +9336,9 @@ void __fastcall Shade_Edges(Rect const & area, Surface & surface, int left_width
 					((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) |
 					((pixel >> 1) & (Blue_Mask >> 1));
 
-                index++;
-            }
-        }
+				index++;
+			}
+		}
 
 		for (y = area.Y; y < area.Y + top_height; ++y) {
 			int index = y * stride + area.X + left_width;
@@ -9350,12 +9350,12 @@ void __fastcall Shade_Edges(Rect const & area, Surface & surface, int left_width
 					((pixel >> 1) & ((Green_Mask >> 1) & Green_Mask)) |
 					((pixel >> 1) & (Blue_Mask >> 1));
 
-                index++;
-            }
-        }
+				index++;
+			}
+		}
 
-        surface.Unlock();
-    }
+		surface.Unlock();
+	}
 }
 }
 
@@ -9369,11 +9369,11 @@ void __fastcall Blend_Rect(Rect * area, Surface * surface, int color, int alpha)
 			int index = y * stride + area->X;
 			for (int x = area->X; x < area->X + area->Width; ++x) {
 				pixels[index] = OwnerDraw::Blend_Color(pixels[index], color, alpha);
-                ++index;
-            }
-        }
-        surface->Unlock();
-    }
+				++index;
+			}
+		}
+		surface->Unlock();
+	}
 }
 
 
@@ -9389,7 +9389,7 @@ void __fastcall Draw_Bits(Rect const * area, Surface * surface)
 	int x = 0;
 	Rect rect = *area;
 	if (x < area->Width) {
-        do {
+		do {
 			int frame = rand() % 8;
 			rect.X = area->X + x;
 			rect.Y = area->Y + 1;
@@ -9404,11 +9404,11 @@ void __fastcall Draw_Bits(Rect const * area, Surface * surface)
 			SurfaceCache.DrawMasked(rect, *surface, *image, *alpha, palette, 0, frame * 10, 0);
 			count++;
 			if (count % 6 == 0) {
-                x += 10;
-            }
-            x += 10;
+				x += 10;
+			}
+			x += 10;
 		} while (x < area->Width);
-    }
+	}
 }
 
 }
@@ -9536,20 +9536,20 @@ namespace OwnerDraw {
 void On_WM_NCDESTROY(HWND window) // RA2: 0x5FF380 (ra2-decomp's twin 0x6223C0)
 {
 	WinData * record;
-	if (Control_Table.getPointer((unsigned int const &)window, &record)) { // RA2: the lookup's result tested before the record, the form of TibSun's own WM_NCDESTROY surface release (archive code/ownrdraw.cpp:1268-1278) and of gibbo101/ra2-decomp's Yuri's Revenge twin; List_Proc inlines this function, and with the record pre-cleared and the result unused that expansion leaves the add case's wide flag and the get-text case's message in the other registers (lane O247)
+	if (Control_Table.getPointer((unsigned int const &)window, &record)) { // RA2: the lookup's result tested before the record, as TibSun's own WM_NCDESTROY surface release (archive code/ownrdraw.cpp:1268-1278) and ra2-decomp's twin do
 		if (record && record->Back) {
 			delete record->Back;
 			record->Back = 0;
 			--Surface_Count;
 		}
-    }
+	}
 }
 
 
 BOOL __stdcall Redraw_Window(HWND window, RECT * rect)
 {
 	InvalidateRect(window, rect, 0);
-    UpdateWindow(window);
+	UpdateWindow(window);
 	return 1;
 }
 
@@ -9562,7 +9562,7 @@ class WindowList {
 		int Capacity;
 		HWND * Items;
 		char Grow()
-    {
+		{
 			if (Count < Capacity) return 0;
 			int capacity = Count * 2;
 			if (capacity < 10) capacity = 10;
@@ -9573,9 +9573,9 @@ class WindowList {
 			Items = items;
 			Capacity = capacity;
 			return 1;
-    }
+		}
 		char Add(HWND & window, int index)
-    {
+		{
 			if (index > Count) index = Count;
 			if (index >= Capacity) Grow();
 			if (Count >= Capacity) Grow();
@@ -9583,7 +9583,7 @@ class WindowList {
 			new ((void *)(Items + index)) HWND((HWND &)window);
 			Count++;
 			return 1;
-    }
+		}
 		int Length() const { return Count; }
 };
 
@@ -9591,7 +9591,7 @@ BOOL __stdcall Add_Window(HWND window, WindowList * list)
 {
 	if (list != 0) {
 		list->Add(window, list->Length());
-    }
+	}
 	return TRUE;
 }
 
@@ -9603,8 +9603,8 @@ namespace OwnerDraw {
 int Release_Mouse_For_Dialog()
 {
 	if (MouseCursor && MouseCursor->Is_Captured() == true) {
-        MouseCursor->Release_Mouse();
-    }
+		MouseCursor->Release_Mouse();
+	}
 	return ++Mouse_Release_Depth;
 }
 
@@ -9617,10 +9617,10 @@ int Capture_Mouse_After_Dialog()
 {
 	if (Mouse_Release_Depth > 0) {
 		--Mouse_Release_Depth;
-    }
+	}
 	if (Mouse_Release_Depth == 0 && MouseCursor && !MouseCursor->Is_Captured()) {
-        MouseCursor->Capture_Mouse();
-    }
+		MouseCursor->Capture_Mouse();
+	}
 	return Mouse_Release_Depth;
 }
 
@@ -9635,19 +9635,19 @@ HWND __fastcall Begin_Dialog(int resource, DLGPROC proc, LPARAM param)
 	DLGTEMPLATE const * dialog_template = (DLGTEMPLATE const *)Fetch_Resource((char const *)id, (char const *)5);
 	if (!dialog_template) {
 		return 0;
-    }
+	}
 	int index = g_DialogCount;
 	DialogInitParam init;
 	g_Dialogs[index].handle = 0;
 	g_Dialogs[index].id = 0;
-    g_DialogCount++;
+	g_DialogCount++;
 	init.Resource = id;
 	init.Param = param;
 	HWND window = CreateDialogIndirectParamA(ProgramInstance, dialog_template, MainWindow, (DLGPROC)proc, (LPARAM)&init);
 	if (!window) {
-        g_DialogCount--;
+		g_DialogCount--;
 		return 0;
-    }
+	}
 	g_Dialogs[index].handle = window;
 	g_Dialogs[index].id = id;
 	Add_Modeless_Dialog(window); // RA2: 0x005B6000, the modeless dialog list (its byte-identical twin 0x522B20 is the audio file window list)
@@ -9663,29 +9663,29 @@ namespace OwnerDraw {
 
 void __fastcall End_Dialog(HWND window)
 {
-    Keyboard->Clear();
+	Keyboard->Clear();
 	OwnerDraw::WS_Save_Dialog_Values(window);
-    DestroyWindow(window);
-    for (int index = 0; index < g_DialogCount; index++) {
-        if (g_Dialogs[index].handle == window) {
+	DestroyWindow(window);
+	for (int index = 0; index < g_DialogCount; index++) {
+		if (g_Dialogs[index].handle == window) {
 			memmove(&g_Dialogs[index], &g_Dialogs[index + 1], (g_DialogCount - (index + 1)) * sizeof(WSDialogStruct));
 			g_Dialogs[g_DialogCount - 1].handle = 0;
 			g_Dialogs[g_DialogCount - 1].id = 0;
-            g_DialogCount--;
-            if (g_DialogCount > 0) {
+			g_DialogCount--;
+			if (g_DialogCount > 0) {
 				g_TopWindow = g_Dialogs[g_DialogCount - 1].handle;
-                g_TopWindowID = g_Dialogs[g_DialogCount - 1].id;
-                SetForegroundWindow(g_TopWindow);
-                SetFocus(g_TopWindow);
-            } else {
+				g_TopWindowID = g_Dialogs[g_DialogCount - 1].id;
+				SetForegroundWindow(g_TopWindow);
+				SetFocus(g_TopWindow);
+			} else {
 				g_TopWindow = 0;
-                g_TopWindowID = 0;
-                SetForegroundWindow(MainWindow);
-                SetFocus(MainWindow);
-            }
-            return;
-        }
-    }
+				g_TopWindowID = 0;
+				SetForegroundWindow(MainWindow);
+				SetFocus(MainWindow);
+			}
+			return;
+		}
+	}
 }
 
 }
@@ -9695,9 +9695,9 @@ namespace OwnerDraw {
 
 void __fastcall Display_Dialog(HWND window)
 {
-    ShowWindow(window, SW_SHOWNORMAL);
-    SetForegroundWindow(window);
-    Keyboard->Clear();
+	ShowWindow(window, SW_SHOWNORMAL);
+	SetForegroundWindow(window);
+	Keyboard->Clear();
 }
 
 }
@@ -9835,15 +9835,15 @@ namespace OwnerDraw {
 
 bool Dialog_Message_Handler()
 {
-    Windows_Message_Handler();
+	Windows_Message_Handler();
 	if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH || Session_Busy ||
 		Session.Suspended != 0) {
-        Call_Back();
+		Call_Back();
 		return false;
-    }
+	}
 	if (!Is_In_Main_Loop() && Main_Loop()) {
 		return true;
-    }
+	}
 	return false;
 }
 
@@ -9861,7 +9861,7 @@ bool Dialog_Message_Handler()
 void __fastcall Move_Window(HWND window, int x, int y)
 {
 	RECT screen;
-    RECT rect;
+	RECT rect;
 	screen.right = VideoModeWidth;
 	screen.left = 0;
 	screen.top = 0;
@@ -9903,8 +9903,8 @@ HWND __fastcall Custom_Message_Box(unsigned short const * text, unsigned short c
 			SendMessageA(item, OD_SETTEXTW, 0, (LPARAM)button);
 			EnableWindow(item, TRUE);
 			ShowWindow(item, SW_SHOW);
-        }
-    }
+		}
+	}
 	return dialog;
 }
 
@@ -9923,14 +9923,14 @@ int __stdcall Cancel_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return result;
-    }
+	}
 	if (message == WM_COMMAND && wparam == 0x5c0) {
 		bool * cancelled = (bool *)GetWindowLongA(window, DWL_USER);
-        if (cancelled) {
+		if (cancelled) {
 			Keyboard->Put((KeyNumType)KN_ESC);
             *cancelled = true;
-        }
-    }
+		}
+	}
 	return 0;
 }
 
@@ -9965,25 +9965,25 @@ inline void WinData::Copy_List(TextNode const * source)
 		TextNode * current;
 		for (current = Nodes; current; current = current->Next) {
 			if (node == current) {
-                break;
-            }
+				break;
+			}
 			previous = current;
-        }
+		}
 		if (current) {
 			if (previous) {
 				previous->Next = current->Next;
-            } else {
+			} else {
 				Nodes = current->Next;
-            }
+			}
 			operator delete(current);
-        }
-    }
+		}
+	}
 	for (; source; source = source->Next) {
 		TextNode * node = ((NodeList *)this)->Add_Node(wcslen(source->Data));
 		node->Reserved_0C = source->Reserved_0C;
 		node->ID = source->ID;
 		wcscpy(node->Data, source->Data);
-    }
+	}
 }
 }
 
@@ -10007,11 +10007,11 @@ void WinData::Set_Text(char const * text)
 	if (Text) {
 		operator delete(Text);
 		Text = 0;
-    }
+	}
 	if (text && *text) {
 		Text = (wchar_t *)operator new((strlen(text) + 1) * sizeof(wchar_t));
 		swprintf(Text, L"%hs", text);
-    }
+	}
 }
 
 }
@@ -10026,7 +10026,7 @@ inline WinData & WinData::operator=(WinData const & other)
 	WideWstring * kept_3c = WideText;
 	if (this == &other) {
 		return *this;
-    }
+	}
 	memcpy(this, &other, sizeof(WinData));
 	Text = text;
 	WideText = kept_3c;
@@ -10057,12 +10057,12 @@ WinData::WinData(WinData const & other) // RA2: 0x6006E0 (ra2-decomp's twin 0x62
 	if (Text) {
 		operator delete(Text);
 		Text = 0;
-    }
+	}
 	if (source && *source) {
 		Text = (wchar_t *)operator new(wcslen(source) * 2 + 2);
 		wcscpy(Text, source);
-    }
-    {
+	}
+	{
 		TextNode const * source_list = other.Nodes;
 		while (Nodes) {
 			TextNode * node = Nodes;
@@ -10070,26 +10070,26 @@ WinData::WinData(WinData const & other) // RA2: 0x6006E0 (ra2-decomp's twin 0x62
 			TextNode * current;
 			for (current = Nodes; current; current = current->Next) {
 				if (node == current) {
-                break;
-            }
+					break;
+				}
 				previous = current;
-        }
+			}
 			if (current) {
 				if (previous) {
 					previous->Next = current->Next;
-            } else {
+				} else {
 					Nodes = current->Next;
-            }
+				}
 				operator delete(current);
-        }
-    }
+			}
+		}
 		for (; source_list; source_list = source_list->Next) {
 			TextNode * node = ((NodeList *)this)->Add_Node(wcslen(source_list->Data));
 			node->Reserved_0C = source_list->Reserved_0C;
 			node->ID = source_list->ID;
 			wcscpy(node->Data, source_list->Data);
-    }
-    }
+		}
+	}
 }
 
 }
@@ -10100,7 +10100,7 @@ int __fastcall Clear_ComboBox(HWND combo)
 	int index = SendMessageA(combo, CB_GETCOUNT, 0, 0);
 	while (index--) {
 		SendMessageA(combo, CB_DELETESTRING, index, 0);
-    }
+	}
 	return 0;
 }
 
@@ -10122,95 +10122,95 @@ void __fastcall Draw_Edit_Text(Surface * surface, Rect & rect, wchar_t const * t
 	int composing = 0;
 	if (text == 0) {
 		text = L"";
-    }
+	}
 	int text_length = wcslen(text);
 	if (caret < 0 || caret > text_length) {
 		caret = 0;
-    }
+	}
 	if (ime) {
 		IME_Update_Composition();
 		composition_length = IMECompositionStringLength;
 		composing = IMEComposing;
-    }
+	}
 	buffer[0] = 0;
 	wcsncpy(buffer, text, 0x800);
 	if (composition_length) {
 		wcsncpy(&buffer[caret], IMECompositionString, 0x800 - caret);
 		wcsncpy(&buffer[composition_length + caret], &text[caret], 0x800 - composition_length - caret);
-    }
+	}
 	buffer[0x7FF] = 0;
 	int length = wcslen(buffer);
 	if (password && length > 0) {
 		wchar_t * p = buffer;
 		for (int i = length; i != 0; i--) {
             *p++ = '*';
-        }
-    }
+		}
+	}
 	int cursor;
 	if (composing || composition_length) {
 		cursor = IMECompositionCursorPos + caret;
-    } else {
+	} else {
 		cursor = caret;
-    }
+	}
 	if (cursor < *scroll + 5) {
 		if (cursor >= 5) {
             *scroll = cursor - 5;
-        } else {
+		} else {
             *scroll = 0;
-        }
-    }
+		}
+	}
 	while (*scroll < length) {
 		if (font->Chars_In_Width(&buffer[*scroll], rect.Width - 5, 0, 0) >= cursor - *scroll) {
-            break;
-        }
+			break;
+		}
 		(*scroll)++;
-    }
+	}
 	int before = caret - *scroll;
 	int lead = Max_Of(before, 0);
 	int composed = composition_length;
 	if (before < 0) {
 		before += composition_length;
 		composed = Max_Of(before, 0);
-    }
+	}
 	int after = length - composition_length - caret;
 	if (before < 0) {
 		after += before;
-    }
+	}
 	if (after < 0) {
 		after = 0;
-    }
+	}
 	text = &buffer[*scroll];
 	if (frame) {
 		Rect area(rect.X - 1, rect.Y - 1, font->String_Pixel_Width(text, 0) + 5, rect.Height + 2);
 		surface->Fill_Rect(area, 0);
-    }
+	}
 	if (lead) {
 		int width = OD_Draw_Text(color, font, rect, text, lead, 0, 0, surface, shown);
 		rect.X += width;
 		rect.Width -= width;
 		if (rect.Width < 0) {
 			rect.Width = 0;
-        }
+		}
 		text += lead;
-    }
+	}
 	if (composed) {
 		cursor -= *scroll + lead;
 		int rest;
 		if (cursor < 0 || cursor > composed) {
 			rest = -1;
-        } else {
+		} else {
 			rest = composed - cursor;
 			composed -= rest;
-        }
+		}
 		if (composed > 0) {
 			int width = OD_Draw_Text(Tab_Text_Color, font, rect, text, composed, 0, 0, surface, shown);
 			rect.X += width;
 			rect.Width -= width;
 			if (rect.Width < 0) {
 				rect.Width = 0;
-            }
+			}
 			text += composed;
-        }
+		}
 		if (rest >= 0) {
 			caret_x = rect.X;
 			if (rest) {
@@ -10219,27 +10219,27 @@ void __fastcall Draw_Edit_Text(Surface * surface, Rect & rect, wchar_t const * t
 				rect.Width -= width;
 				if (rect.Width < 0) {
 					rect.Width = 0;
-                }
+				}
 				text += rest;
-            }
-        }
-    } else {
+			}
+		}
+	} else {
 		caret_x = rect.X;
-    }
+	}
 	if (after) {
 		int width = OD_Draw_Text(color, font, rect, text, after, 0, 0, surface, shown);
 		rect.X += width;
 		rect.Width -= width;
 		if (rect.Width < 0) {
 			rect.Width = 0;
-        }
-    }
+		}
+	}
 	if (ime && caret_x > 0 && !Caret_Hidden) {
 		Draw_Edge_Glow(surface, Point2D(caret_x, rect.Y), Point2D(caret_x, rect.Y + rect.Height - 2),
 			White_Color, 0xFF);
 		Draw_Edge_Glow(surface, Point2D(caret_x + 1, rect.Y), Point2D(caret_x + 1, rect.Y + rect.Height - 2),
 			White_Color, 0xFF);
-    }
+	}
 	Caret_Hidden = 0;
 }
 
@@ -10256,14 +10256,14 @@ bool __fastcall Prompt_Dialog(unsigned short const * text)
 		SetWindowLongA(dialog, DWL_USER, (LONG)&result);
 		OwnerDraw::Display_Dialog(dialog);
 		while (result < 0) {
-            Windows_Message_Handler();
+			Windows_Message_Handler();
 			if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session_Busy &&
 				Session.Suspended == 0 && !Is_In_Main_Loop() && Main_Loop()) {
-                break;
-            }
-        }
+				break;
+			}
+		}
 		OwnerDraw::End_Dialog(dialog);
-    }
+	}
 	return result == 0x5c1;
 }
 
@@ -10273,14 +10273,14 @@ int __stdcall Choice_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 	int result = OwnerDraw::Default_Dialog_Proc(window, message, wparam, lparam);
 	if (result) {
 		return result;
-    }
+	}
 	int * choice = (int *)GetWindowLongA(window, DWL_USER);
 	if (message == WM_COMMAND) {
 		int id = wparam & 0xffff;
 		if (id >= 0x5c0 && id <= 0x5c1) {
             *choice = id;
-        }
-    }
+		}
+	}
 	return 0;
 }
 
@@ -10293,7 +10293,7 @@ int __fastcall Clear_List_Box(HWND listbox)
 	int index = SendMessageA(listbox, LB_GETCOUNT, 0, 0);
 	while (index--) {
 		SendMessageA(listbox, LB_DELETESTRING, index, 0);
-    }
+	}
 	return 0;
 }
 
@@ -10304,7 +10304,7 @@ LRESULT __fastcall Get_Control_Text(HWND window, Wstring & text)
 	if (length <= 0) {
 		text.clear();
 		return 0;
-    }
+	}
 	char * buffer = new char[length + 2];
 	LRESULT result = SendMessageA(window, 0x4B5, length + 1, (LPARAM)buffer);
 	text = buffer;
@@ -10319,7 +10319,7 @@ LRESULT __fastcall Get_Control_Wide_Text(HWND window, WideWstring & text)
 	if (length <= 0) {
 		text.clear();
 		return 0;
-    }
+	}
 	unsigned short * buffer = new unsigned short[length + 2];
 	LRESULT result = SendMessageA(window, 0x4B3, length + 1, (LPARAM)buffer);
 	text = buffer;
@@ -10333,7 +10333,7 @@ LRESULT __fastcall Get_List_Item_Text(HWND window, WPARAM index, Wstring & text)
 	LRESULT length = SendMessageA(window, LB_GETTEXTLEN, index, 0);
 	if (length <= 0) {
 		text.clear();
-    }
+	}
 	char * buffer = new char[length + 2];
 	LRESULT result = SendMessageA(window, 0x4B7, index, (LPARAM)buffer);
 	text = buffer;
@@ -10347,7 +10347,7 @@ LRESULT __fastcall Get_List_Item_Wide_Text(HWND window, WPARAM index, WideWstrin
 	LRESULT length = SendMessageA(window, LB_GETTEXTLEN, index, 0);
 	if (length <= 0) {
 		text.clear();
-    }
+	}
 	unsigned short * buffer = new unsigned short[length + 2];
 	LRESULT result = SendMessageA(window, 0x4B6, index, (LPARAM)buffer);
 	text = buffer;
@@ -10361,7 +10361,7 @@ LRESULT __fastcall Get_Combo_Item_Text(HWND window, WPARAM index, Wstring & text
 	LRESULT length = SendMessageA(window, CB_GETLBTEXTLEN, index, 0);
 	if (length <= 0) {
 		text.clear();
-    }
+	}
 	char * buffer = new char[length + 2];
 	LRESULT result = SendMessageA(window, 0x4BD, index, (LPARAM)buffer);
 	text = buffer;
@@ -10375,7 +10375,7 @@ LRESULT __fastcall Get_Combo_Item_Wide_Text(HWND window, WPARAM index, WideWstri
 	LRESULT length = SendMessageA(window, CB_GETLBTEXTLEN, index, 0);
 	if (length <= 0) {
 		text.clear();
-    }
+	}
 	unsigned short * buffer = new unsigned short[length + 2];
 	LRESULT result = SendMessageA(window, 0x4C3, index, (LPARAM)buffer);
 	text = buffer;
@@ -10443,14 +10443,14 @@ int __fastcall Controlled_Dialog(int resource, DLGPROC procedure, DialogControl 
 	if (!window) {
 		control->Set_Window(0, 0);
 		return 0;
-    }
+	}
 	ShowWindow(window, SW_SHOWNORMAL);
-    SetForegroundWindow(window);
-    Keyboard->Clear();
+	SetForegroundWindow(window);
+	Keyboard->Clear();
 	while (!control->Is_Done() && !control->Is_Cancelled()) {
 		if (Dialog_Message_Handler()) break;
 		Title_Screen_Restore(false);
-    }
+	}
 	End_Dialog(window);
 	return (int)control->Get_Window();
 }
@@ -10468,7 +10468,7 @@ bool __fastcall Control_Test(HWND window)
 		WinData * record = 0;
 		unsigned int const & key = (unsigned int const &)window;
 		if (Control_Table.getPointer(key, &record)) return record->SkipTests == 1;
-    }
+	}
 	if (!strcmp(name, "ComboBox")) return (GetWindowLongA(window, GWL_STYLE) & 3) != CBS_DROPDOWNLIST;
 	return false;
 }
@@ -10500,7 +10500,7 @@ TextNode * NodeList::Add_Node(int length)
 		node->Next = Head;
 		node->ID = 0;
 		Head = node;
-    }
+	}
 	return node;
 }
 
@@ -11262,7 +11262,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 				}
 				TextNode * node = ((NodeList *)data)->Add_Node(length);
 				if (node != NULL) {
-					node->ID = 0; // RA2: [evidenced-no-op] a new item's data set to 0 after Add_Node, which has already cleared it. The store the image keeps at 0x5F8EA3 is this statement's own (C2 deletes Add_Node's inlined clear) and appears only here, not in Combo_Proc's copy of the same helper (0x5F60DA), so the inlined Add_Node's clear falls after the list head store as in the image; Copy_List (0x6004E4) writes the field after Add_Node's clear in the image too. The sister texts are exact with the same statement: gibbo101/ra2-decomp's Yuri's Revenge ListBoxHandler (e6d7bf2b) and RobinDigitalPro/ra2-1001-decomp's RA2 1.001 List_Proc (9f1adc2), whose image shows the same residue. Exact with it, 2 instruction lines off without it (lanes O245, O247, O250). The image cannot tell which statement the original had here (a second clear, or another store of the item data).
+					node->ID = 0; // RA2: [evidenced-no-op] a new item's data set to 0 after Add_Node, which has already cleared it (the image keeps this store at 0x5F8EA3; full note on List_Proc's row)
 					node->Reserved_0C = wide_messages;
 					if (wide_messages) {
 						wcscpy(node->Data, (wchar_t *)lparam);
@@ -11859,7 +11859,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 		}
 
 		case LB_DELETESTRING: {
-			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists, as in the reset case (lane O241)
+			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists, as in the reset case
 			if (list != NULL && list->length() > (int)wparam) {
 				list->remove((int)wparam);
 			}
@@ -11880,7 +11880,7 @@ LRESULT __stdcall List_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
 
 		case WM_NCDESTROY:
 		case LB_RESETCONTENT: {
-			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists. The exact YR handler uses one. The separate pointers in RA2 1.001 change this row.
+			ArrayList<int> * list = (ArrayList<int> *)data->ItemState; // RA2: [compiler-local] one pointer for both row lists, as the Yuri's Revenge handler has it
 			if (list != NULL) {
 				delete list;
 			}

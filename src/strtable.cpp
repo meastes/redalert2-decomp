@@ -19,7 +19,7 @@
 
 #define _WCTYPE_INLINE_DEFINED // RA2: the executable calls the library's iswspace (0x00784AA8); the inline version in wchar.h would call iswctype instead
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>

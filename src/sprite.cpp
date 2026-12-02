@@ -134,7 +134,7 @@ void Scale_Rotate(Surface &surf, BitmapClass &bmp,Point2D const &pt,int scale,un
 	{
 		angle &= DIR_MAX;
 		int c = _CosineTab[angle];
- 		int s = _SineTab[angle];
+		int s = _SineTab[angle];
 		int W = (scale*bmp.Width)>>1;
 		int L = (scale*bmp.Height)>>1;
 

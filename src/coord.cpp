@@ -110,8 +110,7 @@ Point2D const AdjacentPoint[FACING_COUNT] = {
  *   02/01/1992 JLB : Created.                                                                 *
  *   05/13/1992 JLB : Only uses Random().                                                      *
  *=============================================================================================*/
-// RA2: ra2-decomp's coord.cpp reaches Move_Coord through this pass-through (reference-borne: it does no work of its
-// own, but the original's 4 bytes larger frame comes with it; a clean form replaces it if one ever stays exact).
+// RA2: [reference-borne] ra2-decomp's coord.cpp reaches Move_Coord through this pass-through
 static inline Coord _Move_Coord(Coord const & start, DirType const & dir, int distance)
 {
 	return(Move_Coord(start, dir, distance));

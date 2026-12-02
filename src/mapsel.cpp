@@ -26,7 +26,7 @@
 #include "dbgprint.h"
 #include "globals.h"
 #include "houstype.h"
-#include "side.h" // RA2: the includes this file needs
+#include "side.h"
 #include "msanim.h"
 #include "mschoice.h"
 #include "msengine.h"
@@ -34,7 +34,7 @@
 #include "msgbox.h"
 #include "scenario.h"
 #include "stimer.h"
-#include "stringtable.h" // RA2: the includes this file needs
+#include "stringtable.h"
 #include "surface.h"
 #include "theme.h"
 #include "timer.h"
@@ -207,7 +207,7 @@ bool MapSelect::Set_Next_Scenario(ScenarioClass * scenario) // RA2: 0x0058F900
 		stage = Choices.Find_Stage_By_Scenario(name); // RA2: the stage is found by the scenario's file name
 	}
 
-	DebugString("MapSelect: Stage: %s\n", *(char const * const *)&stage->Get_Stage_Label()); // RA2: the executable reads the label's string pointer in place without calling text(); Wstring's pointer is private and a new accessor in wstring.h unmatches wonline Draw_Player_List
+	DebugString("MapSelect: Stage: %s\n", *(char const * const *)&stage->Get_Stage_Label()); // RA2: the executable reads the label's string pointer in place without calling text()
 
 	if (stage->Get_Map_VQ_Name() != NULL) { // RA2: only a stage with a map movie picks the next map
 		Theme.Play_Song(Theme.From_Name("LOADING")); // RA2: the loading theme is played while the choices are worked out

@@ -395,8 +395,8 @@ Coord Lerp(Coord const & a, Coord const & b, float t)
 {
 	double inv = 1.0 - t;
 	return(Coord(int((a.X * inv) + (b.X * t)),
-				 int((a.Y * inv) + (b.Y * t)),
-				 int((a.Z * inv) + (b.Z * t))));
+		int((a.Y * inv) + (b.Y * t)),
+		int((a.Z * inv) + (b.Z * t))));
 }
 
 

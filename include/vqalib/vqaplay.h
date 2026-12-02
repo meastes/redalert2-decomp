@@ -155,7 +155,7 @@ class VQAClass;
  * STRUCTURES AND RELATED DEFINITIONS
  *-------------------------------------------------------------------------*/
 
- typedef struct _VQAHandle VQAHandle;
+typedef struct _VQAHandle VQAHandle;
 
 // UnVQ functions must be this type
 typedef void  (__cdecl *UNVQ_FUNC)(unsigned char *codebook, unsigned char *pointers, unsigned char *buffer, unsigned long blocksperrow, unsigned long numrows, unsigned long bufwidth);

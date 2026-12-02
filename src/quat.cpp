@@ -1,7 +1,9 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright 2026 ra2-decomp contributors
-// Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
-// Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2026 ra2-decomp contributors
+ * Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
+ * Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
+ ******************************************************************************/
 
 #include "always.h"
 #include "quat.h"
@@ -218,7 +220,7 @@ Quaternion Slerp(const Quaternion &a, const Quaternion &b, float t)
 	cos_t = a.X * b.X + a.Y * b.Y + a.Z * b.Z + a.W * b.W;
 
 	if ((cos_t + 1.0) > SLERP_EPSILON) {
-		
+
 		if ((1.0 - cos_t) > SLERP_EPSILON) {
 			theta = fastmath::acos(cos_t);
 			sin_t = fastmath::sin(theta);

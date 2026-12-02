@@ -15,7 +15,7 @@
 **	frames. TibSun has no such file; the code is the executable's from 0x004B17F0.
 */
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "geometry.h" // RA2: the header statics, in the order of the unit's initializer table
 #include <math.h>
 #include <string.h>

@@ -17,7 +17,7 @@
 **	0x005AAA20 to 0x005AB3B0.
 */
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "rect.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "geometry.h"
 #include "_surface.h" // RA2: HiddenSurface and AlternateSurface

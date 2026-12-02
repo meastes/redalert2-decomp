@@ -135,7 +135,7 @@
 #include "script.h"
 #include "session.h"
 #include "smudge.h"
-#include "stlscore.h" // RA2: the single player score screen (0x69A640); moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "stlscore.h" // RA2: the single player score screen (0x69A640)
 #include "surface.h"
 #include "swizzle.h"
 #include "tactical.h"
@@ -690,7 +690,7 @@ void Unlock_Scenario_Input(void)
 {
 	if (Scen->IsInputLocked == true) { // RA2: as YR
 		while (Get_Mouse_State()) { // RA2: as YR
-			Show_Mouse(); // RA2: Unlock_Scenario_Input at 0x65C420 matches only so
+			Show_Mouse();
 		}
 	}
 
@@ -3187,7 +3187,7 @@ int Scan_Place_Object(ObjectClass * obj, Cell const & cell, int start) // RA2: t
 void ScenarioClass::Save(IStream * stream) const
 {
 	DebugString("Scenario Save: ElapsedTimer = %ld\n", ElapsedTimer);
-	bool was_stopped = !ElapsedTimer.Is_Active(); // RA2: Save at 0x660F60 matches only so
+	bool was_stopped = !ElapsedTimer.Is_Active();
 	if (!was_stopped) {
 		ElapsedTimer.Stop();
 	}
@@ -3971,7 +3971,7 @@ void ScenarioClass::Read_Waypoints(CCINIClass const & ini)
 		}
 
 		if (Is_Valid_Waypoint(i)) {
-			Map[Waypoint[i]].IsWaypoint = 1; // RA2: Read_Waypoints at 0x663280 matches only so
+			Map[Waypoint[i]].IsWaypoint = 1;
 		}
 	}
 }

@@ -104,7 +104,7 @@ class TriggerClass : public AbstractClass
 
 		void Mark_To_Delete(void);
 		bool Is_Marked_To_Delete(void) const;
-		
+
 		bool Is_Enters_Zone(void) const;
 		bool Is_Cross_Horizontal(void) const;
 		bool Is_Cross_Vertical(void) const;

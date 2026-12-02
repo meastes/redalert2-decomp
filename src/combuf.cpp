@@ -865,6 +865,7 @@ struct CommHdr {
 		unsigned int PacketID;
 };
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***************************************************************************
  * Mono_Debug_Print -- Debug output routine                                *
  *                                                                         *
@@ -882,7 +883,6 @@ struct CommHdr {
  * HISTORY:                                                                *
  *   05/02/1995 BRR : Created.                                             *
  *=========================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void CommBufferClass::Mono_Debug_Print(int refresh)
 {
 //#ifdef MONO_H
@@ -1001,6 +1001,7 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***************************************************************************
  * CommBufferClass::Mono_Debug_Print2 -- Debug output; alternate format    *
  *                                                                         *
@@ -1020,7 +1021,6 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
  * HISTORY:                                                                *
  *   05/31/1995 BRR : Created.                                             *
  *=========================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void CommBufferClass::Mono_Debug_Print2(int refresh)
 {
 //#ifdef MONO_H

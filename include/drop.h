@@ -45,7 +45,7 @@ class DropListClass : public EditClass {
 
 	public:
 		DropListClass(int id, wchar_t * text, // RA2: wide
-			 int max_len, TextPrintType flags, int x, int y, int w, int h, ShapeSet const * up, ShapeSet const * down);
+			int max_len, TextPrintType flags, int x, int y, int w, int h, ShapeSet const * up, ShapeSet const * down);
 		virtual ~DropListClass(void) override {};
 
 		virtual LinkClass & Add(LinkClass & object) override;

@@ -37,9 +37,9 @@ void Play_Named_Sound(char const * name, int volume); // RA2: plays a sound effe
 
 
 ShapeFlags_Type FadeStages[4] = { ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_TRANSLUCENT75),
-								  ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_TRANSLUCENT50),
-								  ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_TRANSLUCENT25),
-								  ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_NORMAL) };
+	ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_TRANSLUCENT50),
+	ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_TRANSLUCENT25),
+	ShapeFlags_Type(SHAPE_WIN_REL | SHAPE_NORMAL) };
 
 
 /// <summary>

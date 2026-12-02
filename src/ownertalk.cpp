@@ -17,22 +17,22 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
-#include "_timer.h" // RA2: the includes this file needs
-#include "conquer.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include "event.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "house.h" // RA2: the includes this file needs
-#include "ipxaddr.h" // RA2: the includes this file needs
-#include "ipxmgr.h" // RA2: the includes this file needs
-#include "session.h" // RA2: the includes this file needs
-#include "ownertalk.h" // RA2: the includes this file needs
-#include "queue.h" // RA2: the includes this file needs
+#include "always.h"
+#include <string.h>
+#include "vector.h"
+#include "_timer.h"
+#include "conquer.h"
+#include "dbgprint.h"
+#include "event.h"
+#include "globals.h"
+#include "house.h"
+#include "ipxaddr.h"
+#include "ipxmgr.h"
+#include "session.h"
+#include "ownertalk.h"
+#include "queue.h"
 #include "win.h" // RA2: MainWindow
-#include "wsproto.h" // RA2: the includes this file needs
+#include "wsproto.h"
 #include "_WSProto.h" // RA2: PacketTransport
 
 

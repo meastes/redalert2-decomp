@@ -235,7 +235,7 @@ bool SurfaceCacheClass::CacheBMP(char const * name, void * bitmap, int bytes, in
 /// <returns>True on success, false if the file could not be read.</returns>
 bool SurfaceCacheClass::CachePCX(char const *name, int bpp, int red_channel)
 {
-    int i;
+	int i;
 	/*
 	 * The 16-bit palette scratch buffer doubles as the storage for the old
 	 * cache entry fetched below.

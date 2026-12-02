@@ -17,29 +17,29 @@
 
 #define INCLUDE_COM // RA2: IStream
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include "_map.h" // RA2: the includes this file needs
-#include "_rules.h" // RA2: the includes this file needs
-#include "anim.h" // RA2: the includes this file needs
-#include "bomb.h" // RA2: the includes this file needs
-#include "bomblist.h" // RA2: the includes this file needs
-#include "builtype.h" // RA2: the includes this file needs
-#include "building.h" // RA2: the includes this file needs
-#include "cell.h" // RA2: the includes this file needs
-#include "combat.h" // RA2: the includes this file needs
-#include "crc.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "house.h" // RA2: the includes this file needs
-#include "isotype.h" // RA2: the includes this file needs
-#include "map.h" // RA2: the includes this file needs
-#include "noinit.h" // RA2: the includes this file needs
-#include "rect.h" // RA2: the includes this file needs
-#include "rules.h" // RA2: the includes this file needs
-#include "swizzle.h" // RA2: the includes this file needs
-#include "techno.h" // RA2: the includes this file needs
-#include "techtype.h" // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
-#include "voc.h" // RA2: the includes this file needs
+#include "always.h"
+#include "_map.h"
+#include "_rules.h"
+#include "anim.h"
+#include "bomb.h"
+#include "bomblist.h"
+#include "builtype.h"
+#include "building.h"
+#include "cell.h"
+#include "combat.h"
+#include "crc.h"
+#include "globals.h"
+#include "house.h"
+#include "isotype.h"
+#include "map.h"
+#include "noinit.h"
+#include "rect.h"
+#include "rules.h"
+#include "swizzle.h"
+#include "techno.h"
+#include "techtype.h"
+#include "vector.h"
+#include "voc.h"
 
 
 

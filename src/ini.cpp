@@ -683,7 +683,7 @@ int INIClass::Save(Pipe & pipe) const
 INIClass::INISection * INIClass::Find_Section(char const * section) const
 {
 	if (section != NULL) {
-		long crc = CRCEngine()(section, strlen(section)); // RA2: Find_Section at 0x50C9B0 matches only so
+		long crc = CRCEngine()(section, strlen(section));
 
 		if (SectionIndex.Is_Present(crc)) {
 			return(SectionIndex[crc]);
@@ -964,7 +964,7 @@ bool INIClass::Put_TextBlock(char const * section, char const * text)
 			if (count >= 75) {
 				while (count) {
 					char c = buffer[count];
-					if (c != 0 && (unsigned char)c <= ' ') break; // RA2: Put_TextBlock at 0x50D310 matches only so
+					if (c != 0 && (unsigned char)c <= ' ') break;
 					count--;
 				}
 
@@ -1181,7 +1181,7 @@ CLSID const INIClass::Get_CLSID(char const * section, char const * entry, CLSID 
 
 	if (Get_String(section, entry, "", buffer, sizeof(buffer))) {
 		wchar_t olestr[128];
-		MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, buffer, -1, olestr, sizeof(olestr) / sizeof(olestr[0])); // RA2: Get_CLSID at 0x50DA00 matches only so
+		MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, buffer, -1, olestr, sizeof(olestr) / sizeof(olestr[0]));
 		CLSID clsid;
 		if (SUCCEEDED(CLSIDFromString(olestr, &clsid))) {
 			return(clsid);

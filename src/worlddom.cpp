@@ -26,7 +26,7 @@
 #include "wdtnet.h"
 #include "wdtcampaign.h"
 #include "wonline.h"
-#include "wstring.h" // RA2: the includes this file needs
+#include "wstring.h"
 #include "goptions.h" // RA2: Setup_Game switches the screen to 640x480 for the tour
 #include "session.h"
 #include "misc.h" // RA2: VideoModeWidth

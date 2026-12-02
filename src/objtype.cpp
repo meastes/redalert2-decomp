@@ -1182,6 +1182,7 @@ void ObjectTypeClass::Clear_Voxel_Indexes(void)
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Converts an artwork name to the current theater's spelling.
 /// This routine handles the new theater naming convention, where the second letter of a
@@ -1189,7 +1190,6 @@ void ObjectTypeClass::Clear_Voxel_Indexes(void)
 /// that do not follow the convention are left untouched.
 /// </summary>
 /// <param name="name">The artwork name to adjust in place.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void ObjectTypeClass::Theater_Naming_Convention(char * name, TheaterType theater) const // RA2: defined here
 {
 	char prefix[4];

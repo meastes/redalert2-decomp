@@ -37,7 +37,7 @@
 #include "noinit.h"
 #include "overtype.h"
 #include "rules.h"
-#include "spawnmanager.h" // RA2: Start_Of_Move asks the spawn manager about launching spawns; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "spawnmanager.h" // RA2: Start_Of_Move asks the spawn manager about launching spawns
 #include "tube.h"
 #include "unit.h"
 #include "unittype.h"

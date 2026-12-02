@@ -186,7 +186,7 @@ InfantryClass::InfantryClass(InfantryTypeClass const * type, HouseClass * house)
 	IsBerzerk(false),
 	IsZoneCheat(false),
 	WasSelected(false),
-	Fear(FEAR_NONE), // RA2: InfantryClass at 0x4FF640 matches only so
+	Fear(FEAR_NONE),
 	Unused_5C8(0), // RA2: as RA2 initializes it
 	ShouldDeploy(false),
 	LastSurface(2)
@@ -230,7 +230,7 @@ void InfantryClass::Init(void)
 	}
 
 	if (Class != NULL) {
-		if (House != NULL) { // RA2: Init at 0x4FF8B0 matches only so
+		if (House != NULL) {
 			TypeList<InfantryTypeClass const *> & list = House->Class->VeteranInfantry;
 			for (int index = 0; index < list.Count(); index++) {
 				if (list[index] == Class) {
@@ -2540,7 +2540,7 @@ bool InfantryClass::Do_Action(DoType todo, bool force, bool randomize)
  *=============================================================================================*/
 bool InfantryClass::Stop_Driver(void)
 {
-	if (Doing == DO_DEPLOY) goto deploy_fire; // RA2: Stop_Driver at 0x504AE0 matches only so
+	if (Doing == DO_DEPLOY) goto deploy_fire;
 	if (Doing == DO_DEPLOYED) goto deploy_fire;
 	if (Doing == DO_DEPLOYED_FIRE) goto deploy_fire;
 	if (Doing == DO_DEPLOYED_IDLE) {
@@ -2666,7 +2666,7 @@ BulletClass * InfantryClass::Fire_At(AbstractClass * target, int which)
 	BulletClass * bullet = BASECLASS::Fire_At(target, which);
 	if (bullet != NULL && !IsInLimbo) {
 		if (Class->IsFraidyCat && !Ammo) {
-			Fear = (FearType)0x12c; // RA2: Fire_At at 0x504F50 matches only so
+			Fear = (FearType)0x12c;
 			if (Get_Mission() == MISSION_ATTACK || Get_Mission() == MISSION_HUNT) {
 				QueueMission(MISSION_GUARD, false);
 			}
@@ -2886,7 +2886,7 @@ ActionType InfantryClass::What_Action(ObjectClass const * object, bool disallow_
 	}
 
 	if (object->RTTI == RTTI_BUILDING && House->Is_Player_Control() && ((BuildingClass const *)object)->CanBeOccupiedBy((InfantryClass *)this) && !force_fire) { // RA2: garrisoning
-capture: // RA2: structured forms do not match; the exe shares this return between the engineer capture-level test and the garrison test, and the goto form matches
+	capture: // RA2: the executable shares this return between the engineer capture-level test and the garrison test
 		return(ACTION_CAPTURE);
 	}
 
@@ -3096,7 +3096,7 @@ capture: // RA2: structured forms do not match; the exe shares this return betwe
 		return(object->Owner_HouseClass() != PlayerPtr ? ACTION_NO_ENTER : ACTION_EATEN);
 	}
 
-finish: // RA2: structured forms do not match; the exe skips the tests above for the capture cases, and the goto form matches
+finish: // RA2: the executable skips the tests above for the capture cases
 	if (House->Is_Player_Control() && action == ACTION_NONE) {
 		if (IsBeingWarpedOut() || IsWarpingIn()) {
 			goto done; // RA2: the exe returns through the shared tail with the action in its register
@@ -3112,7 +3112,7 @@ finish: // RA2: structured forms do not match; the exe skips the tests above for
 		action = ACTION_NOMOVE;
 	}
 
-done: // RA2: structured forms do not match; the exe returns the action register through this shared tail, and the goto form matches
+done: // RA2: the executable returns the action through this shared tail
 	return(action);
 }
 
@@ -3266,7 +3266,7 @@ void InfantryClass::Reacquire_Target(void)
  *=============================================================================================*/
 int InfantryClass::Do_MISSION_ATTACK(void)
 {
-	if ((Class->IsBomber || Has_Ability(ABILITY_C4)) && TarCom != NULL && TarCom->Fetch_RTTI() == RTTI_BUILDING && ((BuildingClass *)TarCom)->Class->CanC4 && !((BuildingClass *)TarCom)->Class->IsInvisibleInGame) { // RA2: Do_MISSION_ATTACK at 0x506280 matches only so
+	if ((Class->IsBomber || Has_Ability(ABILITY_C4)) && TarCom != NULL && TarCom->Fetch_RTTI() == RTTI_BUILDING && ((BuildingClass *)TarCom)->Class->CanC4 && !((BuildingClass *)TarCom)->Class->IsInvisibleInGame) {
 		Assign_Destination(TarCom, true);
 		QueueMission(MISSION_SABOTAGE, false);
 		return(1);
@@ -3323,7 +3323,7 @@ int InfantryClass::Do_MISSION_HUNT(void)
 /// </summary>
 int InfantryClass::Do_MISSION_GUARD(void)
 {
-	int delay = Update_Deployed_Attack(); // RA2: Do_MISSION_GUARD at 0x506470 matches only so (its bytes equal Do_MISSION_GUARD_AREA's)
+	int delay = Update_Deployed_Attack(); // RA2: Do_MISSION_GUARD, whose bytes equal Do_MISSION_GUARD_AREA's
 	if (delay == -1) {
 		return(BASECLASS::Do_MISSION_GUARD());
 	}
@@ -3505,7 +3505,7 @@ ActionType InfantryClass::What_Action(Cell const & cell, bool check_fog, bool di
 	if (action == ACTION_ATTACK && !Is_Weapon_Equipped()) {
 		action = ACTION_ATTACK_SUPPORT;
 	}
-done: // RA2: the structured if/else forms do not match; the exe shares this tail between the engineer cases and the fall-through
+done: // RA2: the executable shares this tail between the engineer cases and the fall-through
 	if (House->Is_Player_Control() && action == ACTION_NONE && !Class->JumpJet && !IsBeingWarpedOut() && !IsWarpingIn()) { // RA2: a soldier that is not warping may move
 		action = ACTION_NOMOVE;
 	}
@@ -3715,7 +3715,7 @@ void InfantryClass::Write_INI(CCINIClass & ini)
 	for (int index = 0; index < Infantry.Count(); index++) {
 		InfantryClass * infantry = Infantry[index];
 		if (!infantry->IsInLimbo) {
-			char uname[10]; // RA2: Write_INI at 0x506D70 matches only so
+			char uname[10];
 			char buf[128];
 
 			sprintf(uname, "%d", index);
@@ -3853,7 +3853,7 @@ bool InfantryClass::Theft_AI(void)
 {
 	if (!Class->IsThief) return(false);
 	if (NavCom == NULL) return(false);
-	if (NavCom->Fetch_RTTI() != RTTI_UNIT) return(false); // RA2: Theft_AI at 0x507170 matches only so
+	if (NavCom->Fetch_RTTI() != RTTI_UNIT) return(false);
 
 	UnitClass * unit = (UnitClass *)NavCom;
 	if (House->Is_Ally(unit)) return(false);
@@ -4291,7 +4291,7 @@ bool InfantryClass::Is_Ready_To_Random_Animate(void) const
 	if (IsFiring) {
 		return(false);
 	}
-	if (Doing == DO_DEPLOY) goto not_ready; // RA2: Is_Ready_To_Random_Animate at 0x508320 matches only so
+	if (Doing == DO_DEPLOY) goto not_ready;
 	if (Doing == DO_DEPLOYED) goto not_ready;
 	if (Doing == DO_DEPLOYED_FIRE) goto not_ready;
 	if (Doing == DO_DEPLOYED_IDLE) {
@@ -4378,7 +4378,7 @@ void InfantryClass::Set_Occupy_Bit(Coord const & coord)
 void InfantryClass::Clear_Occupy_Bit(Coord const & coord)
 {
 	int spot_index = CellClass::Spot_Index(coord);
-	CellClass & cell = Map[coord]; // RA2: Clear_Occupy_Bit at 0x5084A0 matches only so
+	CellClass & cell = Map[coord];
 	int height = Map.Get_Height_GL(coord);
 
 	if (height + BRIDGE_LEPTON_HEIGHT <= coord.Z) {
@@ -4430,7 +4430,7 @@ HRESULT STDMETHODCALLTYPE InfantryClass::Load(IStream * stream)
 
 		TargetTracker.Add_Index(Fetch_ID(), this);
 		Swizzle_Pointer(&Class);
-		Swizzle_Pointer(&Disguise); // RA2: Load at 0x508570 matches only so
+		Swizzle_Pointer(&Disguise);
 		Swizzle_Pointer(&DisguisedAsHouse);
 
 		result = S_OK;
@@ -4456,7 +4456,7 @@ HRESULT STDMETHODCALLTYPE InfantryClass::Save(IStream * stream, BOOL cleardirty)
 /// </summary>
 void InfantryClass::Stop_Movement_Animation(void)
 {
-	if (Doing == DO_CRAWL || Doing == DO_WALK || Doing == DO_SWIM) { // RA2: Stop_Movement_Animation at 0x508730 matches only so
+	if (Doing == DO_CRAWL || Doing == DO_WALK || Doing == DO_SWIM) {
 		Doing = DO_NOTHING;
 	}
 }
@@ -4510,7 +4510,7 @@ bool InfantryClass::Ready_To_Commence(void)
 void InfantryClass::Start_Fear(void)
 {
 	if (!Class->IsFearless && !Has_Ability(ABILITY_FEARLESS)) {
-		Fear = (FearType)0x12c; // RA2: Start_Fear at 0x508820 matches only so
+		Fear = (FearType)0x12c;
 	}
 }
 
@@ -4682,7 +4682,7 @@ static inline bool Is_Deploy_Doing(int doing)
 /// <returns>bool; Is the jumpjet locomotor the one in control?</returns>
 bool InfantryClass::Is_JumpJet(void) const
 {
-	if (!Class->JumpJet) { // RA2: Is_JumpJet at 0x508D00 matches only so
+	if (!Class->JumpJet) {
 		return(false);
 	}
 
@@ -5200,13 +5200,14 @@ RTTIType InfantryClass::Fetch_RTTI(void) const
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Is the infantry unable to move at the moment?
 /// A soldier struggling back to its feet after being knocked prone is pinned in place
 /// until it has finished doing so.
 /// </summary>
 /// <returns>bool; Is the infantry immobilized?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 bool InfantryClass::Is_Immobilized(void) const
 {
 	return(BASECLASS::IsUnderEMP()); // RA2: no ProneStruggleTimer

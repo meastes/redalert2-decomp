@@ -1,7 +1,9 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright 2026 ra2-decomp contributors
-// Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
-// Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2026 ra2-decomp contributors
+ * Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
+ * Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
+ ******************************************************************************/
 
 #include "always.h"
 #include <stdio.h>
@@ -598,7 +600,7 @@ long VQA_Play(VQAHandle *vqa, long mode, int flags)
 								vqabuf->Flags |= VQADATF_AUDIOSYNC;
 								audio->Flags &= ~VQAAUDF_ISSTARVED;
 							}
- 						}
+						}
 					}
 				}else{
 				}
@@ -650,7 +652,7 @@ long VQA_Play(VQAHandle *vqa, long mode, int flags)
 							SetPalette(pal, palsize, slowpal);
 							curframe->Flags &= ~VQAFRMF_PALETTE;
 							drawer->Flags &= ~VQADRWF_SETPAL;
- 						}
+						}
 						#endif
 
 					}else {
@@ -725,7 +727,7 @@ long VQA_SeekFrame(VQAHandle *vqa, long framenum, long fromwhere)
 	#if(VQAAUDIO_ON)
 	VQAAudio     *audio;
 	long         audio_on;
- 	#endif
+#endif
 
 	vqap = (VQAHandleP *)vqa;
 	loader = &vqap->Loader;

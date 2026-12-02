@@ -113,7 +113,7 @@ EditClass::EditClass(int id, wchar_t * text, int max_len, TextPrintType flags, i
 			} else {
 				Width = (font->String_Pixel_Width(L"X", 0) * (MaxLength + 1)) + 2;
 			}
-    	}
+		}
 	}
 
 	IsReadOnly = 0;

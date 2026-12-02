@@ -7,21 +7,21 @@
  * See LICENSE.md for applicable additional terms and warranty disclaimers.
  ******************************************************************************/
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 
 #include "rect.h"
 #include "geoconst1.h" // RA2: this unit holds its own copy of the geometry constants (the first initializer, at 0x00730990, is RECT_NONE from rect.h)
 
 #include "ccfile.h" // RA2: the shape of a territory is looked up through the game's file system
-#include "convert.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "ini.h" // RA2: the includes this file needs
+#include "convert.h"
+#include "globals.h"
+#include "ini.h"
 #include "misc.h" // RA2: VideoModeWidth
-#include "msengine.h" // RA2: the includes this file needs
+#include "msengine.h"
 #include "stringtable.h" // RA2: the territory name comes from the string table
-#include "vector.h" // RA2: the includes this file needs
-#include "wdtnet.h" // RA2: the includes this file needs
-#include "wstring.h" // RA2: the includes this file needs
+#include "vector.h"
+#include "wdtnet.h"
+#include "wstring.h"
 #include "geoconst2.h" // RA2: the slope and bridge constants (after globals.h)
 
 using namespace WorldDominationTour;
