@@ -393,7 +393,7 @@ def hidden_unit_groups(records, rows_by_file, unit_bindings, group_of):
 
 def load_inputs(repository, executable):
     import catalog_io
-    import rename_files
+    import common
     catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     regions = {r['entry']: r for r in catalog['regions']}
     code_owner = {}
@@ -409,7 +409,7 @@ def load_inputs(repository, executable):
     for row in catalog['regions']:
         by_source[row['source']].append(row)
     e_sources = {s: rows for s, rows in by_source.items()
-                 if rename_files.address_named(s) and any((r.get('symbol') or '').startswith('_$E') for r in rows)}
+                 if common.address_named(s) and any((r.get('symbol') or '').startswith('_$E') for r in rows)}
     image = Image(Path(executable).read_bytes())
     return catalog, regions, code_owner, source_owner, unit_of, e_sources, image
 

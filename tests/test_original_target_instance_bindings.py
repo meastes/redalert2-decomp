@@ -7,7 +7,6 @@ from types import SimpleNamespace
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/original_target'))
-from accept_sources import contradicted_vtables, restate_canonical_bounds  # noqa: E402
 from verify_manifest import Audit  # noqa: E402
 
 BASE = 0x400000
@@ -147,59 +146,6 @@ class InstanceBindingTest(unittest.TestCase):
         # Any other static symbol stays refused.
         symbols[0]['name'] = '_local_helper'
         self.assertFalse(self.audit.original_duplicate(coff, 1, section, {'unit': {'references': {'_local_helper': 0x403900}}}))
-
-    def test_contradicting_reference_is_reported(self):
-        stated = {DYNAMIC: '%08x' % self.image.vtables[VECTOR], CONST: '%08x' % self.image.vtables[CONST],
-                  '??_7Invented@@6B@': '%08x' % self.image.vtables[VECTOR]}
-        notes = contradicted_vtables(stated, self.audit)
-        self.assertEqual(len(notes), 1)
-        self.assertIn('places it at %08x' % self.image.vtables[DYNAMIC], notes[0])
-        self.assertIn('is ' + VECTOR, notes[0])
-
-
-class CanonicalBoundTest(unittest.TestCase):
-    def test_switch_region_keeps_its_recorded_extent(self):
-        existing = {0x401000: dict(body_bytes=120, switch_data_bytes=24, population='population-7'),
-                    0x402000: dict(body_bytes=40, population='population-7')}
-        plan = {'sources': [{'entry': '00401000'}, {'entry': '00402000'}, {'entry': '00403000'},
-                            {'entry': '00401000', 'body_bytes': 96}]}
-        self.assertEqual(restate_canonical_bounds(plan, existing), ['00401000'])
-        first, plain, new, stated = plan['sources']
-        self.assertEqual((first['body_bytes'], first['canonical_switch_data_bytes']), (120, 24))
-        self.assertIn('population-7', first['bound_evidence'])
-        self.assertNotIn('body_bytes', plain)
-        self.assertNotIn('body_bytes', new)
-        self.assertEqual(stated, {'entry': '00401000', 'body_bytes': 96})
-
-
-
-class CompositeNameTest(unittest.TestCase):
-    def test_composite_pass_of_another_plan_with_the_same_name_refuses(self):
-        import json
-        import tempfile
-        import accept_sources
-        with tempfile.TemporaryDirectory() as root:
-            frozen = Path(root) / 'inventory'
-            frozen.mkdir()
-            (frozen / 'unassigned-executable.jsonl').write_text('')
-            known = {0x401000: {'name': 'FUN_00401000', 'entry_references': [{'from': '00402000'}]}}
-            inventory = SimpleNamespace(rows=lambda directory: known)
-            audit = SimpleNamespace(original=lambda va, count: b'\xc3' * count)
-            saved = accept_sources.PASSES, accept_sources.REPOSITORY
-            accept_sources.PASSES, accept_sources.REPOSITORY = [frozen], Path(root)
-            try:
-                plan = {'name': 'unit', 'sources': [{'entry': '00401000', 'body_bytes': 16}]}
-                target = accept_sources.composite_pass(plan, inventory, {}, {}, audit)
-                rows = (target / 'functions.jsonl').read_text()
-                # The same plan again reuses its own frozen pass.
-                self.assertEqual(accept_sources.composite_pass(plan, inventory, {}, {}, audit), target)
-                plan['sources'][0]['body_bytes'] = 32
-                with self.assertRaises(SystemExit):
-                    accept_sources.composite_pass(plan, inventory, {}, {}, audit)
-                self.assertEqual((target / 'functions.jsonl').read_text(), rows)
-                self.assertEqual(json.loads(rows)['ranges'][0]['length'], 16)
-            finally:
-                accept_sources.PASSES, accept_sources.REPOSITORY = saved
 
 
 if __name__ == '__main__':

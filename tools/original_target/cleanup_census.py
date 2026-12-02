@@ -47,7 +47,7 @@ Placeholder names (counted separately; allowed only when no real name can be est
   (unknown_0x24, Unknown_004F52F0, UnknownSessionA3D29C), and the address-named view and seed scopes
   (Leaf_/Call_/Cleanup_/Target_/Append_/Thunk_/View_/Owner_<hex>, seed_<hex>).
 Address-named paths (lane CN2, 2026-11-16): a path is address-named when its file stem or any folder
-on it carries a 6-8 digit hex address token (rename_files.ADDRESS_TOKEN), so a file inside
+on it carries a 6-8 digit hex address token (common.ADDRESS_TOKEN), so a file inside
 header_statics/<address>/ counts like a file named <address>.cpp. The tree line below the five
 counts every tracked file under src/ that is address-named and every folder under src/ whose own
 name is, which is what a reader of the tree sees. Files under src/recovered/unidentified/
@@ -111,7 +111,7 @@ COMPILER_NUMBERED = re.compile(r'^_?\$[ES]\d+$')
 HEADER_STATICS = 'src/recovered/header_statics/'
 UNIDENTIFIED = 'src/recovered/unidentified/'
 AWAITING_JOIN = 'src/recovered/awaiting_join/'
-from rename_files import ADDRESS_TOKEN
+from common import ADDRESS_TOKEN
 
 
 def address_named(path):

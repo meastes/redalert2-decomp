@@ -93,45 +93,7 @@ class HiddenUnitTest(unittest.TestCase):
 
 
 class XcuJoinTest(unittest.TestCase):
-    """refile_unit.py join-xcu placement, the unit_evidence flag (canonical) and its STATUS lines."""
-
-    def test_place_xcu(self):
-        import refile_unit
-        module = ('// unit.cpp: banner\n//\n#include "shared/a.hpp"\n\n'
-                  '// Fn (0x00401100)\nvoid Fn() {}\n\n// Gn (0x00401300)\nvoid Gn() {}\n')
-        chunks = [(0x401000, '#include "shared/s.hpp"'), (0x401010, '// emitted'),
-                  (0x401200, 'int joined;'), (0x401400, '// tail')]
-        where = {0x401000: ('prelude', 5), 0x401010: ('prelude', 6), 0x401200: ('address', 9), 0x401400: ('append', 99)}
-        text, spans = refile_unit.place_xcu(module, [0x401100, 0x401300], chunks, where)
-        lines = text.split('\n')
-        self.assertEqual(lines[:4], ['// unit.cpp: banner', '//', '', '#include "shared/s.hpp"'])
-        self.assertLess(text.index('// emitted'), text.index('#include "shared/a.hpp"'))
-        self.assertLess(text.index('void Fn()'), text.index('int joined;'))
-        self.assertLess(text.index('int joined;'), text.index('// Gn (0x00401300)'))
-        self.assertTrue(text.rstrip().endswith('// tail'))
-        for entry, (first, last) in spans.items():
-            self.assertIn(dict(chunks)[entry].split('\n')[0], lines[first - 1])
-        # the unit text alone comes back when nothing is placed
-        self.assertEqual(refile_unit.place_xcu(module, [0x401100, 0x401300], [], {})[0], module)
-
-    def test_drop_redundant_externs(self):
-        import refile_unit
-        text = ('a\nrc_ptr<X> g_one;\nWstring w1;\nb\nextern rc_ptr<X> g_one;\nextern Wstring w0,w1,w2;\n'
-                'extern Wstring w1;\nextern "C" int g_one;\nextern int g_two;')
-        out, dropped = refile_unit.drop_redundant_externs(text, {1: (2, 3)})
-        self.assertEqual(out.split('\n')[4:], ['', 'extern Wstring w0, w2;', '', 'extern "C" int g_one;',
-                                               'extern int g_two;'])
-        self.assertEqual(len(dropped), 3)
-        # an array definition and its redeclaration (the bound stays out of the name)
-        out, dropped = refile_unit.drop_redundant_externs('Rec g_list[64];\nextern Rec g_list[64];   // note\n',
-                                                          {1: (1, 1)})
-        self.assertEqual(out.split('\n')[1], '')
-        self.assertEqual(len(dropped), 1)
-        out, _ = refile_unit.drop_redundant_externs('Rec g_a[4];\nextern Rec g_b[8], g_a[4];\n', {1: (1, 1)})
-        self.assertEqual(out.split('\n')[1], 'extern Rec g_b[8];')
-        # a redeclaration before the definition stays
-        out, dropped = refile_unit.drop_redundant_externs('extern int g;\nint g;\n', {1: (2, 2)})
-        self.assertEqual(dropped, [])
+    """The unit_evidence flag (canonical) and its STATUS lines."""
 
     def test_unit_evidence(self):
         import canonical

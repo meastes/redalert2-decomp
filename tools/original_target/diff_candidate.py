@@ -4,7 +4,7 @@
 This is the fast iteration loop: edit a candidate source, rerun (or use
 --watch), read the aligned diff, repeat. It never installs a candidate or
 touches the canonical catalog; acceptance still goes through
-compile_candidates.py and the strict audit.
+`rebuild.py check`, the catalog and the strict audit.
 
 Relocations are resolved from in-source `// @ref NAME=ADDRESS` comments, canonical accepted symbols/references, from
 address-named symbols (FUN_00401000, DAT_00830b50, _data_402190_4022c0) and
