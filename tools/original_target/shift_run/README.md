@@ -1,6 +1,6 @@
 # Running a rebuilt image under Wine (the shift test)
 
-Research helpers for docs/SOURCE_FORM_TRIAL.md; nothing here is part of the exact build.
+Research helpers for docs/history/SOURCE_FORM_TRIAL.md; nothing here is part of the exact build.
 
 What the game needs to start under the project's Wine host (private config `wine`,
 `wine_prefix`):

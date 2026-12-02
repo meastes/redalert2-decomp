@@ -9,7 +9,7 @@ reached a steady state, else its exit status, and the files it created. WINEDEBU
 errors only; with "+relay" and KEEP_REGEX the log keeps only matching lines (a relay trace is
 about half a million lines for a start-up). Wine and the prefix come from the private config
 (wine, wine_prefix); RA2_CONFIG names another config. Used by the shift test
-(docs/SOURCE_FORM_TRIAL.md); the exact and the shifted image should behave the same."""
+(docs/history/SOURCE_FORM_TRIAL.md); the exact and the shifted image should behave the same."""
 import json, os, re, shutil, signal, subprocess, sys, time
 from pathlib import Path
 

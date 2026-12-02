@@ -6,7 +6,7 @@ at **`cec6c563cb0e4cca1b923e362bfcb03cd6f35e66`**, a fully closed exact checkpoi
 not resume recovery or change another chat's goal. When the user starts Claude
 as owner, continue from this state with one integration owner.
 
-The authoritative checkout is `/Users/user/Code/redalert2-native`, branch
+The authoritative checkout is `<repo>`, branch
 `main`. The former `/Volumes/Lesalia/Code/redalert2-native` path is absent on this
 host. The source tree was clean at the checkpoint; a later documentation-only
 handoff commit does not change its build identity. No owner compiler, acceptance,

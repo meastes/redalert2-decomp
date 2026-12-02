@@ -93,7 +93,7 @@ executable link (`tools/exelink`) fills the unmatched 15% with the original's by
 build cannot do that.
 
 Of the 281 unmatched, what we hold as exact RA2 counterparts (unchanged from the 2026-11-14
-measurement in `docs/YR_OVERLAP.md`):
+measurement in `docs/history/YR_OVERLAP.md`):
 
 | Our counterpart | Functions | Bytes |
 | --- | ---: | ---: |

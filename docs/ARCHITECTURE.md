@@ -68,16 +68,15 @@ subsystem notes remain evidence at their stated scope, not current work orders.
 
 The earlier native project lived at `historical/native-reconstruction/` (CMake, source,
 tools, tests, scripts, notices and native documents); it was removed on 2026-11-17 at the user's request, recoverable from git history at tag `historical-final`.
-The current native port is `native/`. The root CMake target invokes the active original
+The native ports (Mac, iPhone, Windows, Yuri's Revenge) live in github.com/meastes/redalert2-modern since
+2026-11-25; this repository's `native/` folder was removed then. The root CMake target invokes the active original
 build and does not configure SDL. Historical private inputs/build caches remain
 in place; relocation is not native validation.
 
-Canonical source may include pinned shared declarations beneath `src/shared/`.
-The compiler includes root `src/`; the catalog and verifier check header hashes
-and a closed tracked include set before compilation and again at completion.
-Shared names/layouts express evidence-backed relationships without assigning
-unknown concrete class identities. Family generators render fresh ignored
-candidates for review and never replace canonical manual source improvements.
+Units include shared declarations from `include/` (one header per class; `src/shared/` in src-final).
+The catalog and verifier check header hashes and a closed tracked include set before compilation and again at
+completion. Shared names/layouts express evidence-backed relationships without assigning
+unknown concrete class identities.
 
 ## Connected recovery and source navigation
 

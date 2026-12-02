@@ -2,7 +2,7 @@
 
 Plain facts about the native Mac, iPhone and Windows ports as of 2026-11-18 (lanes Y14-Y16, written by lane P1), each with how
 it was checked. "Not verified" marks anything nobody has confirmed. Numbers for the exact
-decompilation are in [STATUS.md](STATUS.md); this file covers only the ports.
+decompilation are in [STATUS.md](../STATUS.md); this file covers only the ports.
 
 ## Platforms
 
@@ -473,6 +473,6 @@ platform layer. It earns no exact-match credit.
 From source only; there are no binary downloads.
 `native/build.sh mac`, `mac-one`, `ios`, `windows`, `yr-windows` and `windows-one` build each app with
 one command (native/README.md "Building the apps"). The repository's
-[native/README.md](../native/README.md) has the build steps for Mac, iPhone and Windows (the
+[native/README.md](../../native/README.md) has the build steps for Mac, iPhone and Windows (the
 Windows build is cross-compiled on a Mac). The iPhone build needs the builder's own Apple
 developer signing.

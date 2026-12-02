@@ -9,110 +9,49 @@ Per-batch records up to A15 are in [history/](history/).
 
 1. **Reference foundation (done):** original-byte scaffolding, original data and
    PE metadata link and package to the exact supplied file. Zero source credit.
-2. **Source recovery (active):** replace scaffolding with exact-matching C/C++.
-3. **Native adaptation (later):** portable C++20/SDL on Apple Silicon from the
-   recovered source. Not a gate on phase 2.
+2. **Source recovery (code done, 2026-12-02):** every code function is exact from C/C++, linked
+   library members or assembled handwritten assembly (Reproduced .text 99.97%; STATUS lists the
+   remainder). Data as source is the standing secondary goal (user, 2026-12-02), reported beside
+   the code figure and outside acceptance.
+3. **Clean-up (active):** the clean-up end point below and the 2026-12-02 quality review
+   (readable source, retired tools, documents), each source change byte-neutral under the
+   whole-file build.
+4. **Native adaptation:** lives in github.com/meastes/redalert2-modern, which builds this tree at a
+   pinned commit. Not a gate on this repository's phases.
 
 ## The recovery loop
 
-Since 2026-11-25 there is one tree at the repository root (section "One tree" below): lanes match
-in `src/` and `include/`, check units with `tools/original_target/rebuild.py check`, and land
-through the owner's landing (catalog, structure gate, whole-file build). The loop below is the
-method the earlier tree (now the tag `src-final`) was built with; its candidate and acceptance tools
-(`compile_candidates.py`, `accept_sources.py`) wrote `src/recovered/`, so they are retired with it.
-
-The unit of progress is matched body bytes. The loop is designed to be short:
+There is one tree at the repository root (section "One tree" below). The loop:
 
 ```text
-select ──> seed ──> diff/iterate ──> promote exact ──> build ──> commit
-  ^                     │                                          │
-  └──── best-score misses stay in the queue ◄──────────────────────┘
+edit src/<unit>.cpp ──> rebuild.py check <unit> ──> iterate on the misses ──> landing ──> commit
+                                                     (catalog, structure gate, whole-file build)
 ```
 
-**Select.** Two ranked queues:
+**Check.** `tools/original_target/rebuild.py check UNIT` compiles the unit once with the real
+compiler and compares every row with the original, references resolved by name; it lists the
+object's other functions. `diff_candidate.py` scores a scratch draft instruction by instruction.
+Change statement order, temporaries, types, signedness, expression grouping, loop form, inlining or
+the option variant; the source-shape rules are in [VC6_MATCHING_NOTES.md](VC6_MATCHING_NOTES.md).
+Time-box each function (about 30 minutes per KB of body, capped at four hours); record the best score
+and move on. A miss is never closed; anyone may resume it.
 
-- `class_inventory.py` → `build/classes/classes.md`: vtables, their slot
-  functions, vptr writers (constructor/destructor candidates), accepted vs
-  remaining bytes, and the vtable sharing most slots (base/sibling hint).
-- `sweep_seeds.py` → `build/sweep/queue.md`: every unrecovered contiguous
-  function seeded from Ghidra, compiled and scored. Byte-exact rows promote
-  directly; rows scoring ≥75 are quick iteration targets.
+**Land.** The owner's landing runs `rebuild.py catalog` (the structure gate), the whole-file build and
+`manifests/progress.csv`. No separate reviewer is required for source, tool or build changes: the
+catalog audit and the exact whole-file build are the checks. Rulings follow the decision policy in
+[AGENTS.md](../AGENTS.md) and the precedents in [DECISIONS.md](DECISIONS.md).
 
-Prefer class work for the large connected hierarchies (recover the layout once,
-then sweep members) and seed sweeps for bulk. Consult
-the earlier native reconstruction's notes for names and field meanings (at tag
-`historical-final`, `historical/native-reconstruction/docs/`), checking that their addresses
-refer to this target.
+**Honest source.** Nothing added only to steer the inliner or register allocator: no empty or dead
+inline calls, `if (0)` code, `__forceinline`, or aliases declared only to force an out-of-line call,
+except the flagged kinds AGENTS.md lists. A natural Westwood shape (an inline helper that is a real
+operation, a macro, a local) is fine.
 
-**Seed and iterate.** `seed_candidate.py ENTRY` writes
-`build/candidates/ENTRY/candidate.cpp`. `diff_candidate.py FILE --entry ENTRY
-[--watch]` compiles under each recorded option set and prints:
+The earlier tree's loop (seed, sweep, plans, `compile_candidates.py` promotion) and the worker rules
+of that time are in [history/ORIGINAL_TARGET_PROCESS_LOOP_SRC_FINAL.md](history/ORIGINAL_TARGET_PROCESS_LOOP_SRC_FINAL.md).
 
-- `score`: exact instruction agreement after alignment (100 = identical).
-- `loose`: agreement ignoring absolute addresses and unresolved references.
-- `shape`: agreement of the mnemonic sequence (structure, ignoring registers).
-
-High shape with low score means control flow is right and register allocation
-or scheduling differs. Change statement order, temporaries, types, signedness,
-expression grouping, loop form, inlining or the option variant. Replace Ghidra
-type names with shared types as the layout becomes clear. Time-box each function
-(about 30 minutes per KB of body, capped at four hours; big functions get the controlled-study method: lab experiments that yield a rule, then the rule applied); record the best score in the handoff or queue
-and move on. Misses are never closed permanently; anyone may resume one.
-
-**Promote.** Build a candidate population (bounds from the frozen inventory,
-padding from the gap inventory, references bound by name) and run
-`compile_candidates.py`. Its strict audit is the acceptance test. Install exact
-sources under a descriptive path in `src/recovered/` and add the regions to
-the catalog `manifests/original_target/`. No separate reviewer is required for
-source, tool or build changes: the strict audit and the exact whole-file build
-are the checks.
-
-**Worker rules.** Workers iterate in private scratch folders and hand the owner
-plans; the owner accepts, builds and commits.
-
-- **Writes.** Write only under your own `build/class-work/<Worker>/` folder plus
-  plan JSONs beside it. Never write `src/`, `manifests/`, `docs/`, `tools/` or
-  the private configs, and never run `accept_sources.py` or `build.command`
-  against the main tree.
-- **Frozen inputs.** Once a plan is delivered, its drafts and header copies are
-  frozen. A later round uses a new folder; never edit or rename a delivered draft
-  in place, since acceptance reads it.
-- **Plan shape.** A plan is one translation unit in address order. It takes a
-  hand-written population whole unless it sets `allow_split`, which is only for
-  separate-unit populations. Where the inventory bound is wrong, state
-  `body_bytes` with evidence.
-- **Shared headers.** Propose changes as header copies (`<Worker>/shared/`),
-  based on the current `src/shared`; rebase after each commit.
-- **Honest source.** Nothing added only to steer the inliner or register
-  allocator: no empty or dead inline calls, `if (0)` code, `__forceinline`, or
-  aliases declared only to force an out-of-line call. A natural Westwood shape
-  (an inline helper that is a real operation, a macro, a local) is fine.
-- **Kept elsewhere.** Bind a compiler-generated copy as kept elsewhere only to a
-  real copy found at another address. Never bind a non-matching instance to its
-  own address, and never treat output that the original has no copy of as dead:
-  its absence means the source shape is wrong.
-- **Check before delivery.** `tools/original_target/check_plans.sh NAME HEADER_DIR
-  PLAN...` runs the real acceptance in a throwaway worktree (set `RA2_CONFIG` to
-  your own compiler config). A plan is deliverable only when it accepts there
-  with nothing missed. When a delivery changes a shared header, add `--build`
-  (`check_plans.py --build ...`): the full build then runs in the same worktree
-  and catches units outside the plans that the header change breaks.
-- **Reports.** One consolidated report per round: plans with item counts and
-  bytes, header changes, best-score misses, and decisions needed. Append notes
-  to your folder's `NOTES` file so a successor can resume.
-- **Shell.** On the owner's Mac `cp`, `mv` and `rm` are interactive aliases
-  that hang background commands at a prompt; use `/bin/cp -f`, `/bin/mv -f`,
-  `/bin/rm -f`. On Windows, `check_plans.py` needs `RA2_CHECK_ROOT` set to a
-  short folder (paths stay under 260 characters).
-- **Keep running.** Send round reports as messages and continue straight into
-  the next round; a final hand-back ends the run. End it only when you are
-  blocked on an owner decision with nothing else to do, or out of work.
-
-**Build and commit.** Run `./build.command` (the rebuild; `--tree src` for the frozen tree when a
-shared tool changed) once before committing accepted source or build-logic changes; it must
-reproduce the complete packaged file.
-Run `status.py --write` and `source_index.py`, update `HANDOFF.md` in a few
-lines, commit.
+**Build and commit.** Run `./build.command` once before committing accepted source or build-logic
+changes; it must reproduce the complete packaged file. Run `status.py --write`, update `HANDOFF.md`
+in a few lines, commit.
 
 **One tree (user decision 2026-11-24/25: layout move at port parity; before it, the rebuild was the
 tree of record from 2026-11-24 under the decision of 2026-11-22).** The tree at the root (`src/`,
@@ -193,7 +132,8 @@ demonstrates all of these:
       initialisers, rows held by Print_CRCs/WinMain, the true .CRT$XCU groups);
    4. all typed data is produced from source; untyped data stays original bytes
       and is counted;
-   5. the non-exact drafts stay labelled drafts, counted with their bytes.
+   5. the non-exact drafts stay labelled drafts, counted with their bytes (none is left in the
+      count since 2026-12-02; the guarded draft texts still in some files are review item 9).
 
 These complete base original-target decompilation, not native porting,
 playability, YR recovery or distribution. Never mark unfinished work complete
@@ -204,7 +144,6 @@ because time, usage or a ready queue ran out.
 Accepted source lives in tracked `src/` (one file per original translation unit) with
 one header per class in `include/`, catalogued in `manifests/catalog`. The earlier tree
 (`src/recovered/` with descriptive purpose directories and address suffixes, and `src/shared/`) is
-the tag `src-final`, pinned by its catalog `manifests/original_target/`. Fresh builds compile tracked sources grouped by recorded
-population/options in source order. Scratch candidates, sweeps and Ghidra seeds
-live under ignored `build/`. Private inputs are configured, pinned by hash, and
+the tag `src-final`, pinned by its catalog `manifests/original_target/`. Fresh builds compile each tracked unit with its recorded options.
+Scratch drafts live under ignored `build/` or `private/`. Private inputs are configured, pinned by hash, and
 never executed as authored tooling.
