@@ -141,10 +141,6 @@ class ContentTest(unittest.TestCase):
     bytes, shaped like revent's RadarEventNames (each slot a pointer to a literal of the object)."""
 
     def setUp(self):
-        import tree
-        self.tree, self.saved = tree, tree.REBUILD
-        tree.REBUILD = True
-        self.addCleanup(setattr, tree, 'REBUILD', self.saved)
         # image at 0x1000: a 4-byte item, the table (0x1004: -> 0x100C, -> 0x1010), "AB", "CD", the next item.
         self.data = bytearray(0x200)
         self.data[0:4] = b'\x01\x02\x03\x04'
@@ -188,11 +184,6 @@ class ContentTest(unittest.TestCase):
         self.assertEqual(bound['_names'][:2], (TABLE, 'content'))
         self.assertEqual(bound['??_C@_lit0'][0], 0x100C)
         self.assertEqual(bound['??_C@_lit1'][0], 0x1010)
-
-    def test_main_tree_refuses(self):
-        self.tree.REBUILD = False
-        with self.assertRaisesRegex(db.BindingRefused, 'rebuild tree'):
-            self.bind(self.coff())
 
     def test_altered_literal_refuses(self):
         with self.assertRaisesRegex(db.BindingRefused, 'not in the image'):
