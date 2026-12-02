@@ -76,8 +76,8 @@ class Image:
             name = data[o:o + 8].rstrip(b'\0').decode()
             vsize, va, rsize, raw = struct.unpack_from('<IIII', data, o + 8)
             self.sections.append((name, base + va, vsize, rsize, raw))
-        import capstone
-        self.decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        import common
+        self.decoder = common.capstone_x86()
 
     def offset(self, address):
         for _, va, _, rsize, raw in self.sections:
@@ -393,7 +393,7 @@ def hidden_unit_groups(records, rows_by_file, unit_bindings, group_of):
 
 def load_inputs(repository, executable):
     import catalog_io
-    import rename_files
+    import common
     catalog = catalog_io.load(catalog_io.locate_frozen(repository), references=False)
     regions = {r['entry']: r for r in catalog['regions']}
     code_owner = {}
@@ -409,7 +409,7 @@ def load_inputs(repository, executable):
     for row in catalog['regions']:
         by_source[row['source']].append(row)
     e_sources = {s: rows for s, rows in by_source.items()
-                 if rename_files.address_named(s) and any((r.get('symbol') or '').startswith('_$E') for r in rows)}
+                 if common.address_named(s) and any((r.get('symbol') or '').startswith('_$E') for r in rows)}
     image = Image(Path(executable).read_bytes())
     return catalog, regions, code_owner, source_owner, unit_of, e_sources, image
 

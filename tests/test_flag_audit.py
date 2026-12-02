@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/original_target'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/original_target/matching'))
 import flag_audit
 
 

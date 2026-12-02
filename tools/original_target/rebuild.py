@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/original_target'))
 
 import catalog_io                                   # noqa: E402
+import common                                       # noqa: E402
 from verify_manifest import Audit, SCOPE_TABLE_NAME, SCOPE_TABLE_REFERENCE   # noqa: E402
 
 MANIFEST = ROOT / 'manifests'
@@ -580,8 +581,8 @@ def problems_names(problems):
 
 
 def disasm_diff(audit, actual_bytes, entry, body):
-    import capstone, difflib
-    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    import difflib
+    md = common.capstone_x86()
     import re
     def norm(i, lo, hi):
         text = '%s %s' % (i.mnemonic, i.op_str)

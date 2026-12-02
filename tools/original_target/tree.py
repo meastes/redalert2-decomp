@@ -8,9 +8,8 @@ headers directly). Handwritten assembly lives under asm/ with its ledger manifes
 The former two-tree switch (RA2_TREE=main|rebuild, 2026-11-17 to 2026-11-25) is gone: the earlier tree
 (src/recovered + src/shared, catalog manifests/original_target/) survives only at the tag src-final, and
 its catalog stays under manifests/original_target/ as read-only evidence the catalog rows cite.
-REBUILD stays True for the code paths that once branched on the tree.
+The REBUILD constant that kept the old branches alive went with them (lane O277, 2026-12-02).
 """
-REBUILD = True
 SOURCES = 'src'                                     # catalogued sources
 HEADERS = 'include'                                 # catalogued headers
 INCLUDE_ROOT = 'include'                            # the compile's /I directory

@@ -7,11 +7,14 @@ LOCK=build/r/batch.lock
 mkdir $LOCK 2>/dev/null || { echo "batch lock held ($(cat $LOCK/owner 2>/dev/null)); not starting"; exit 1; }
 echo "pid $$ finish $(date -u +%H:%MZ)" > $LOCK/owner
 trap 'rm -rf $LOCK' EXIT INT TERM
+# Step output goes to one log per run (lane O277): build/r/finish.log, or RA2_LOG.
+LOG=${RA2_LOG:-$PWD/build/r/finish.log}; print "finish.sh $* ($(date -u +%H:%M:%SZ))" >| $LOG
 units=("$@"); [[ ${#units} -eq 0 ]] && units=($($P -c "import json;print(' '.join(json.load(open('manifests/units.json'))))"))
-$P -B tools/original_target/rebuild.py catalog >/dev/null 2>&1
-for u in $units; do (cd tools/original_target && $P vtables.py $u --learn >/dev/null 2>&1); done
+$P -B tools/original_target/rebuild.py catalog >>$LOG 2>&1
+for u in $units; do (cd tools/original_target && $P vtables.py $u --learn >>$LOG 2>&1); done
 for u in $units; do
-  missing=$($P -B tools/original_target/rebuild.py check $u --learn 2>/dev/null | grep -c "missing  _\$E\|differs  _\$E")
+  missing=$($P -B tools/original_target/rebuild.py check $u --learn 2>>$LOG | grep -c "missing  _\$E\|differs  _\$E")
   if (( missing > 0 )); then tools/original_target/prologue.sh $u; fi
 done
 $P -B tools/original_target/rebuild.py catalog 2>&1 | head -1
+echo "step output: ${LOG#$PWD/}"

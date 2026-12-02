@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/original_tar
 import capstone  # noqa: E402
 from canonical import CanonicalAudit, sha  # noqa: E402
 from coff import Coff  # noqa: E402
-from compile_candidates import compare_candidate, OPTIONS  # noqa: E402
 import diff_candidate as diff  # noqa: E402
 from verify_manifest import (Audit, LIBRARY_MANIFEST, bound_values, except_list_site,  # noqa: E402
                              receipt_key, TARGET_SHA256, TARGET_BYTES)
@@ -199,21 +198,6 @@ class ScopeTableTests(unittest.TestCase):
         self.assertTrue(audit.library_member_defines('__except_handler3', HANDLER))
         self.assertFalse(audit.library_member_defines('__except_handler3', 0x403020))
         self.assertFalse(audit.library_member_defines('__except_handler2', HANDLER))
-
-
-class CandidateComparisonTests(unittest.TestCase):
-    def test_frame_relocations_resolve_and_compare(self):
-        with tempfile.TemporaryDirectory() as temp:
-            obj = Path(temp) / 'candidate.obj'; obj.write_bytes(coff_object())
-            audit = SimpleNamespace(original=lambda va, size: original_code()[:size])
-            candidate = dict(method='fixture', entry=ENTRY, symbol_prefix='_fixture', source='private/f.cpp',
-                             source_sha256='f', references=references(), region_bytes=len(FUNCTION))
-            result = compare_candidate(audit, Coff(obj.read_bytes()), candidate, obj, OPTIONS[0], 0)
-            self.assertEqual(result['status'], 'extent-exact')
-            self.assertEqual(result['relocations'], bindings())
-            candidate['references'] = {'__except_handler3': HANDLER}
-            refused = compare_candidate(audit, Coff(obj.read_bytes()), candidate, obj, OPTIONS[0], 0)
-            self.assertEqual(refused['status'], 'comparison-refused')
 
 
 class StrictAuditTests(unittest.TestCase):

@@ -181,10 +181,7 @@ def wine_parallel(config, directory, units, name, timeout=3600, hang_seconds=600
 def defines_sdk_switch(data):
     """Whether a unit text defines the RA2_SDK_HEADERS migration switch (a
     converted unit: its compile also searches the pinned SDK header tree)."""
-    import re
-    if tree.REBUILD:
-        return True         # rebuild tree: every unit searches the pinned system headers (tree.py)
-    return re.search(rb'^[ \t]*#[ \t]*define[ \t]+RA2_SDK_HEADERS\b', data, flags=re.M) is not None
+    return True         # every unit searches the pinned system headers (tree.py)
 
 
 _SDK_VERIFIED = {}

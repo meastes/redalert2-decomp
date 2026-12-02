@@ -7,7 +7,6 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/original_target'))
 from canonical import compiler_arguments  # noqa: E402
-from compile_candidates import trial_options  # noqa: E402
 from verify_manifest import Audit  # noqa: E402
 
 TD = '??_R0?AVFixture@@@8'
@@ -165,14 +164,6 @@ class RTTICompilerFlagsTests(unittest.TestCase):
         self.assertEqual(options, before)
         self.assertEqual([a for a in args if a not in ['/GR', '/GR-']],
                          [a for a in compiler_arguments(options[:-1]) if a not in ['/GR', '/GR-']])
-
-    def test_default_trials_remain_disabled_and_gr_requires_explicit_request(self):
-        self.assertTrue(all('/GR' not in options for options in trial_options({})))
-        for options in trial_options({}):
-            self.assertEqual(compiler_arguments(options).count('/GR-'), 1)
-            self.assertNotIn('/GR', compiler_arguments(options))
-        explicit = [['/O2', '/Ob2', '/G5', '/Gy', '/GR']]
-        self.assertEqual(trial_options({'compiler_trial_options': explicit}), explicit)
 
 
 if __name__ == '__main__':

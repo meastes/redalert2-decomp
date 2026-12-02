@@ -25,7 +25,6 @@ This is identified library code: its own ledger category, never source credit.
     python3 tools/original_target/library_link.py                  # report only
 """
 import argparse
-import hashlib
 import json
 import struct
 import sys
@@ -33,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library_identity as LI  # noqa: E402
+from common import sha  # noqa: E402
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 MANIFEST = REPOSITORY / 'manifests/library.json'                     # the tree's ledger
@@ -46,10 +46,6 @@ DEFAULT_ARCHIVES = [('LIBCMT.LIB', 'VC6 SP3', TOOLCHAIN / 'media-sp3/VC98/LIB/LI
                     ('LIBCMT.LIB', 'VC6 RTM', TOOLCHAIN / 'media/VC98/LIB/LIBCMT.LIB'),
                     ('COMSUPP.LIB', 'VC6 RTM', TOOLCHAIN / 'media/VC98/LIB/COMSUPP.LIB')]
 REL_WIDTH = {0x06: 4, 0x07: 4, 0x14: 4}
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def archive_sections(path):
