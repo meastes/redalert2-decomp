@@ -648,7 +648,7 @@ int TechnoTypeClass::Repair_Step(void) const
  *=============================================================================================*/
 bool TechnoTypeClass::Is_Two_Shooter(void) const
 {
-	WeaponTypeClass *pri = Weapons[0].Weapon; // RA2: Is_Two_Shooter at 0x6DAF20 matches only so
+	WeaponTypeClass * pri = Weapons[0].Weapon;
 
 	if (pri != NULL) {
 		WeaponTypeClass * sec = Weapons[1].Weapon;
@@ -1151,7 +1151,7 @@ bool TechnoTypeClass::Legal_Placement(Cell const & pos, HouseClass * house) cons
 	if (pos == CELL_NONE) return(0);
 
 	Cell const * offset = Occupy_List(true);
-	bool build = (Fetch_RTTI() == RTTI_BUILDINGTYPE); // RA2: Legal_Placement at 0x6DE0E0 matches only so
+	bool build = (Fetch_RTTI() == RTTI_BUILDINGTYPE);
 	bool any_blocked = false;
 	bool any_clear = false;
 
@@ -1592,6 +1592,7 @@ void __fastcall Load_Techno_Palettes(void)
 
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * TechnoClass::In_Range -- Determines if specified target is within weapon range.             *
  *                                                                                             *
@@ -1609,7 +1610,6 @@ void __fastcall Load_Techno_Palettes(void)
  * HISTORY:                                                                                    *
  *   11/14/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool TechnoTypeClass::In_Range(Coord const & coord, AbstractClass * target, WeaponTypeClass * weapon) const
 {
 //	//assert(IsActive);
@@ -1690,11 +1690,11 @@ bool TechnoTypeClass::In_Range(Coord const & coord, AbstractClass * target, Weap
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Sets one of this object type's weapon slots.
 /// </summary>
 /// <param name="which">The weapon slot to fill in.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void TechnoTypeClass::Set_Weapon(WeaponDataStruct const & weapon, int which)
 {
 	Weapons[which] = weapon;

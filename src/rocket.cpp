@@ -17,25 +17,25 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include "rocket.h" // RA2: the includes this file needs
-#include "fastmath.h" // RA2: the includes this file needs
-#include "_map.h" // RA2: the includes this file needs
-#include "_rules.h" // RA2: the includes this file needs
-#include "aircraft.h" // RA2: the includes this file needs
-#include "airctype.h" // RA2: the includes this file needs
-#include "anim.h" // RA2: the includes this file needs
-#include "animtype.h" // RA2: the includes this file needs
-#include "cell.h" // RA2: the includes this file needs
-#include "combat.h" // RA2: the includes this file needs
-#include "foot.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "ilocos.h" // RA2: the includes this file needs
-#include "inline.h" // RA2: the includes this file needs
-#include "rules.h" // RA2: the includes this file needs
-#include "tracker.h" // RA2: the includes this file needs
-#include "veteran.h" // RA2: the includes this file needs
-#include "voc.h" // RA2: the includes this file needs
+#include "always.h"
+#include "rocket.h"
+#include "fastmath.h"
+#include "_map.h"
+#include "_rules.h"
+#include "aircraft.h"
+#include "airctype.h"
+#include "anim.h"
+#include "animtype.h"
+#include "cell.h"
+#include "combat.h"
+#include "foot.h"
+#include "globals.h"
+#include "ilocos.h"
+#include "inline.h"
+#include "rules.h"
+#include "tracker.h"
+#include "veteran.h"
+#include "voc.h"
 
 
 char const * RocketTakeoffAnimName = "V3TAKOFF"; // RA2: 0x007EE804; the animation played where the rocket leaves its launcher

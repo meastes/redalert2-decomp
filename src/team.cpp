@@ -89,7 +89,7 @@
 #include "cast.h"
 #include "cell.h"
 #include "crc.h"
-#include "dbgprint.h" // RA2: the seven RA2 functions; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "dbgprint.h" // RA2: the seven RA2 functions
 #include "foot.h"
 #include "globals.h"
 #include "house.h"
@@ -362,7 +362,7 @@ void TeamClass::Assign_Mission_Target(AbstractClass * new_target)
 				bool tar = (unit->TarCom == MissionTarget);
 				bool nav = (unit->NavCom == MissionTarget);
 				if (tar || nav) {
-					unit->QueueMission(MISSION_GUARD, false); // RA2: Assign_Mission_Target at 0x6B79E0 matches only so
+					unit->QueueMission(MISSION_GUARD, false);
 					if (nav) {
 						unit->Assign_Destination(NULL);
 					}
@@ -590,10 +590,10 @@ void TeamClass::AI(void)
 		*/
 		TeamMissionClass mission = Script->Get_Current_Mission();
 
-		/* 
+		/*
 		 * AircraftClass debug prints expose that mission functions were named Do_MISSION_X.
 		 * This suggests that switches on enums like this used a macro taking the enum as input.
-		 * 
+		 *
 		 * Simplifies invoking the right function and checking we aren't missing any case.
 		 */
 		#define INVOKE(e) case TMISSION_ ## e: TMission_ ## e (&mission, is_next); break;
@@ -708,7 +708,7 @@ void TeamClass::Regroup(void)
 	Script->Stop_Script();
 	if (Total > 0) {
 		Calc_Center(Zone, ClosestMember);
-		if (Zone == NULL) { // RA2: Regroup at 0x6B88B0 matches only so
+		if (Zone == NULL) {
 			if (ClosestMember == NULL) {
 				return;
 			}
@@ -1542,7 +1542,7 @@ void TeamClass::Calc_Center(AbstractClass *& center, AbstractClass *& close_memb
  * HISTORY:                                                                                    *
  *   12/29/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-void TeamClass::Took_Damage(FootClass *, ResultType result, TechnoClass * source) // RA2: Took_Damage at 0x6B9AA0 matches only so
+void TeamClass::Took_Damage(FootClass *, ResultType result, TechnoClass * source)
 {
 	if ((source != NULL) && (result != RESULT_NONE) && (!Class->IsSuicide)) {
 		if (!IsMoving) {
@@ -1670,7 +1670,7 @@ void TeamClass::Coordinate_Attack(void)
  *=============================================================================================*/
 bool TeamClass::Coordinate_Regroup(void)
 {
-	FootClass * unit = Member; // RA2: Coordinate_Regroup at 0x6B9F40 matches only so
+	FootClass * unit = Member;
 	bool retval = true;
 
 	while (unit != NULL) {
@@ -1850,7 +1850,7 @@ bool TeamClass::Lagging_Units(void)
 	while (unit != NULL) {
 
 		if (_Is_It_Playing(unit)) {
-			TeamMissionType action = Script->Get_Current_Mission().Mission; // RA2: Lagging_Units at 0x6BA600 matches only so
+			TeamMissionType action = Script->Get_Current_Mission().Mission;
 			int stray = (action == TMISSION_GATHER_AT_BASE || action == TMISSION_GATHER_AT_ENEMY_BASE) ? Rule->RelaxedStray : Rule->StrayDistance;
 			if (unit->RTTI == RTTI_AIRCRAFT) {
 				stray *= 3;
@@ -1898,7 +1898,7 @@ bool TeamClass::Lagging_Units(void)
  *=============================================================================================*/
 bool TeamClass::Coordinate_Conscript(FootClass * unit)
 {
-	return(_Conscript(this, unit)); // RA2: Coordinate_Conscript at 0x6BA7D0 matches only so
+	return(_Conscript(this, unit));
 } // RA2: Coordinate_Conscript at 0x6BA7D0 has no IsInitiated
 
 
@@ -2065,7 +2065,7 @@ void TeamClass::Scan_Limit(void)
  *=============================================================================================*/
 FootClass * TeamClass::Fetch_A_Leader(void) const
 {
-	FootClass * m = Member; // RA2: Fetch_A_Leader at 0x6BAA60 matches only so
+	FootClass * m = Member;
 	FootClass * leader = m;
 	int best = -1;
 	for (; m != NULL; m = m->Member) {
@@ -2324,7 +2324,7 @@ void TeamClass::TMission_ATT_WAYPT(TeamMissionClass * mission, bool first_time)
 	if (first_time) {
 		CellClass * trgt = (CellClass *)Scen->Get_Waypoint_Target(mission->Data.Value);
 		if (Is_Target_Cell(trgt)) {
-			ObjectClass * otrgt = trgt->Cell_Object(Point2D(0, 0), trgt->IsUnderBridge); // RA2: TMission_ATT_WAYPT at 0x6BB020 matches only so
+			ObjectClass * otrgt = trgt->Cell_Object(Point2D(0, 0), trgt->IsUnderBridge);
 			if (otrgt) {
 				trgt = (CellClass *)otrgt;
 			}
@@ -2378,7 +2378,7 @@ void TeamClass::TMission_ATT_WAYPT(TeamMissionClass * mission, bool first_time)
  *=============================================================================================*/
 void TeamClass::TMission_PATROL(TeamMissionClass * mission, bool first_time)
 {
-	CellClass * trgt = (CellClass *)Scen->Get_Waypoint_Target(mission->Data.Value); // RA2: TMission_PATROL at 0x6BB0F0 matches only so
+	CellClass * trgt = (CellClass *)Scen->Get_Waypoint_Target(mission->Data.Value);
 	if (first_time) {
 		Assign_Mission_Target(trgt);
 	}
@@ -2459,7 +2459,7 @@ void TeamClass::TMission_SPY(TeamMissionClass * mission, bool first_time)
 /// </summary>
 void TeamClass::TMission_SCATTER(TeamMissionClass * mission, bool)
 {
-	FootClass * unit = Member; // RA2: TMission_SCATTER at 0x6BB310 matches only so
+	FootClass * unit = Member;
 	while (unit != NULL) {
 		unit->Scatter(COORD_NONE, true);
 		unit = unit->Member;
@@ -2475,7 +2475,7 @@ void TeamClass::TMission_SCATTER(TeamMissionClass * mission, bool)
 /// </summary>
 void TeamClass::TMission_CHANGE_HOUSE(TeamMissionClass * mission, bool)
 {
-	FootClass * unit = Member; // RA2: TMission_CHANGE_HOUSE at 0x6BB350 matches only so
+	FootClass * unit = Member;
 	while (unit != NULL) {
 		FootClass * next = unit->Member;
 		unit->Captured(House_From_HousesType(mission->Data.House));
@@ -2623,7 +2623,7 @@ void TeamClass::TMission_LOAD(TeamMissionClass * mission, bool)
 		return;
 	}
 
-	if (trans->HasAnyLink()) { // RA2: TMission_LOAD at 0x6BB5F0 matches only so
+	if (trans->HasAnyLink()) {
 		return;
 	}
 
@@ -2744,7 +2744,7 @@ void TeamClass::TMission_DO(TeamMissionClass * mission, bool)
 		Coordinate_Conscript(unit);
 
 		if (_Is_It_Playing(unit)) {
-			if (unit->TarCom == NULL && unit->NavCom == NULL) { // RA2: TMission_DO at 0x6BBBB0 matches only so
+			if (unit->TarCom == NULL && unit->NavCom == NULL) {
 				TeamMissionType action = Script->Get_Current_Mission().Mission;
 				int stray = (action == TMISSION_GATHER_AT_BASE || action == TMISSION_GATHER_AT_ENEMY_BASE) ? Rule->RelaxedStray : Rule->StrayDistance;
 				if (unit->Distance(Zone) > stray * 2 && do_mission != MISSION_GUARD_AREA) {
@@ -2859,7 +2859,7 @@ void TeamClass::TMission_HOUND_DOG(TeamMissionClass * mission, bool)
 				}
 				if (trgt->TarCom != NULL) {
 					if (!unit->Locomotion->Is_Moving() && unit->Is_Weapon_Equipped() && unit->Mission == MISSION_GUARD) {
-						unit->QueueMission(MISSION_ATTACK, false); // RA2: TMission_HOUND_DOG at 0x6BBF20 matches only so
+						unit->QueueMission(MISSION_ATTACK, false);
 						unit->Assign_Target(trgt->TarCom);
 					}
 				}
@@ -3016,7 +3016,7 @@ void TeamClass::TMission_PLAY_SPEECH(TeamMissionClass * mission, bool)
 /// </summary>
 void TeamClass::TMission_PLAY_SOUND(TeamMissionClass * mission, bool)
 {
-	VocClass::PlayGlobal(mission->Data.Sound, 1.0f, 0x2000); // RA2: TMission_PLAY_SOUND at 0x6BC260 matches only so
+	VocClass::PlayGlobal(mission->Data.Sound, 1.0f, 0x2000);
 	IsNextMission = true;
 }
 
@@ -3256,7 +3256,7 @@ void TeamClass::TMission_LOAD_TRUCK(TeamMissionClass * mission, bool)
 /// This routine picks the enemy building that best matches the scripted property and then
 /// turns the team loose on it.
 /// </summary>
-void TeamClass::TMission_ATTACK_BUILDING_WITH_PROPERTY(TeamMissionClass * mission, bool first_time) // RA2: TMission_ATTACK_BUILDING_WITH_PROPERTY at 0x6BC6D0 matches only so
+void TeamClass::TMission_ATTACK_BUILDING_WITH_PROPERTY(TeamMissionClass * mission, bool first_time)
 {
 	if (first_time && MissionTarget == NULL) {
 		FootClass *unit = Member;
@@ -3309,7 +3309,7 @@ void TeamClass::TMission_MOVETO_BUILDING_WITH_PROPERTY(TeamMissionClass * missio
 			if (bptr != NULL) {
 				MZoneType mzone = unit->TClass->MZone;
 				Cell cell = bptr->PositionCoord.As_Cell();
-				Cell newcell = Map.Nearby_Location(cell, unit->TClass->Speed, Map.Get_Cell_Zone(unit->Center_Coord().As_Cell(), mzone, unit->IsOnBridge), mzone); // RA2: TMission_MOVETO_BUILDING_WITH_PROPERTY at 0x6BC7B0 matches only so
+				Cell newcell = Map.Nearby_Location(cell, unit->TClass->Speed, Map.Get_Cell_Zone(unit->Center_Coord().As_Cell(), mzone, unit->IsOnBridge), mzone);
 				if (newcell != CELL_NONE) {
 					Assign_Mission_Target(&Map[newcell]);
 				} else {
@@ -3373,7 +3373,7 @@ void TeamClass::TMission_MOVETO_FRIENDLY_BUILDING_WITH_PROPERTY(TeamMissionClass
 void TeamClass::TMission_SCOUT(TeamMissionClass * mission, bool)
 {
 	int i;
-	FootClass * leader; // RA2: TMission_SCOUT at 0x6BCBB0 matches only so
+	FootClass * leader;
 
 	bool should_continue = true;
 	if (HouseToScout == NULL) {

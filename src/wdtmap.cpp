@@ -542,7 +542,7 @@ void __fastcall WDT_Write_Map_Ini(Wstring const & prefix, Wstring const & filena
 	}
 	int i = 0;
 	while (cursor) {
-		Wstring section = operator+(prefix, Wstring_FromInt(i, 2)); // RA2: the free join, prefix in edx
+		Wstring section = operator+(prefix, Wstring_FromInt(i, 2)); // RA2: the free operator+
 		Wstring number = Wstring_FromInt(VideoModeWidth);
 		ini.Put_Point(section, Wstring("Target_").operator+(number), To_Point(centroids[i].Center_Point()));
 		++cursor;

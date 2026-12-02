@@ -216,8 +216,8 @@ inline Vector3 operator - (const Vector3 &a,const Vector3 &b)
 inline float operator * (const Vector3 &a,const Vector3 &b)
 {
 	return	(a.X*b.X +
-			 a.Y*b.Y +
-			 a.Z*b.Z);
+		a.Y * b.Y +
+		a.Z * b.Z);
 }
 
 /**************************************************************************

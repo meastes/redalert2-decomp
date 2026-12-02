@@ -29,14 +29,14 @@ typedef TRect<int> Rect;
 
 int Format_Window_String(char * string, FontClass const * font, int maxlinelen, int & width, int & height);
 Point2D Conquer_Clip_Text_Print(wchar_t const *, // RA2: wide
- Surface & surface, Rect const &rect, Point2D const & pt, ColorScheme * fore, int back=TBLACK, TextPrintType flag=TextPrintType(TPF_8POINT|TPF_DROPSHADOW), int width=-1, int const * tabs=0);
+	Surface & surface, Rect const & rect, Point2D const & pt, ColorScheme * fore, int back = TBLACK, TextPrintType flag = TextPrintType(TPF_8POINT | TPF_DROPSHADOW), int width = -1, int const * tabs = 0);
 void Draw_Box(Rect const & rect, BoxStyleEnum up, bool filled);
 Point2D __cdecl Fancy_Text_Print(char const * text, Surface & surface, Rect const & rect, Point2D const &pt, ColorScheme * fore, int back, TextPrintType flag, ...);
 Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface & surface, Rect const & rect, Point2D const &pt, ColorScheme * fore, int back, TextPrintType flag, ...); // RA2: wide text
 Point2D __cdecl Fancy_Text_Print(wchar_t const * text, Surface & surface, Rect const & rect, Point2D const &pt, unsigned fore, unsigned back, TextPrintType flag, ...); // RA2: wide text in a pixel colour
 Point2D __cdecl Fancy_Text_Print(int text, Surface & surface, Rect const & rect, Point2D const & pt, ColorScheme * fore, int back, TextPrintType flag, ...);
 Point2D Simple_Text_Print(wchar_t const * text, // RA2: wide
-	 Surface & surface, Rect const & rect, Point2D const & pt, ColorScheme * scheme, int back, TextPrintType flag, int fore);
+	Surface & surface, Rect const & rect, Point2D const & pt, ColorScheme * scheme, int back, TextPrintType flag, int fore);
 Point2D Simple_Text_Print(wchar_t const * text, Surface & surface, Rect const & rect, Point2D const & pt, unsigned fore, unsigned back, TextPrintType flag, int unused); // RA2: pixel colour (0x497830)
 Point2D Conquer_Clip_Text_Print(wchar_t const * text, Surface & surface, Rect const & rect, Point2D const & pt, unsigned fore, unsigned back, TextPrintType flag, int width, int const * tabs); // RA2: pixel colour (0x497CE0)
 Point2D Plain_Text_Print(wchar_t const * text, Surface & surface, Rect const & rect, Point2D const & pt, unsigned fore, unsigned back, TextPrintType flag, int scheme, int unused); // RA2: wide (0x497F40)

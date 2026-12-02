@@ -161,13 +161,13 @@
 #include "overtype.h"
 #include "partsys.h"
 #include "queue.h"
-#include "reestablish.h" // RA2: Captured remembers the captured contacts; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "reestablish.h" // RA2: Captured remembers the captured contacts
 #include "revent.h"
 #include "rules.h"
 #include "scheme.h"
 #include "session.h"
 #include "shapeset.h"
-#include "side.h" // RA2: SideClass::From_Name for the garrison owner; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "side.h" // RA2: SideClass::From_Name for the garrison owner
 #include "smudtype.h"
 #include "stimer.h"
 #include "sun.h"
@@ -901,7 +901,7 @@ void BuildingClass::Editor_Draw_It(Point2D const & xdrawpoint, Rect const & xcli
 
 		if (Mission == MISSION_UNLOAD) {
 			if (Class->DeployingAnim != NULL) {
-				TechnoClass * object = Factory->Get_Object(); // RA2: Editor_Draw_It at 0x43A380 matches only so
+				TechnoClass * object = Factory->Get_Object();
 				if (object != NULL && object->Techno_Type_Class()->JumpJet) {
 					shapefile = Class->RoofDeployingAnim;
 				} else {
@@ -1329,7 +1329,7 @@ int BuildingClass::Get_Z_Adjust(void) const
 DirType BuildingClass::Barrel_Pitch(AbstractClass * target) const
 {
 	if (PrimaryWeapon->IsLaser) { // RA2: Barrel_Pitch at 0x43B7E0 has no DirType
-		Techno_Type_Class(); // RA2: Barrel_Pitch at 0x43B7E0 matches only so
+		Techno_Type_Class();
 		if (target != NULL) {
 			Coord predicted = Predict_Target_Coord();
 			WeaponDataStruct const * weap = Get_Class_Weapon_Data();
@@ -3126,7 +3126,7 @@ void BuildingClass::Assign_Rally_Point(Cell const & cell, bool announce) // RA2:
  *=============================================================================================*/
 void BuildingClass::Assign_Target(AbstractClass * target)
 {
-	if (CurrentMission == MISSION_DECONSTRUCTION) goto none; // RA2: Assign_Target at 0x440450 matches only so
+	if (CurrentMission == MISSION_DECONSTRUCTION) goto none;
 	if (!IsPowerOnline()) {
 	none:
 		target = NULL;
@@ -4513,7 +4513,7 @@ void BuildingClass::Begin_Mode(BStateType bstate)
  *=============================================================================================*/
 Coord BuildingClass::Center_Coord(void) const
 {
-	int h = (Class->Height() * (CELL_LEPTON_H / 2)) - (CELL_LEPTON_H / 2); // RA2: Center_Coord at 0x444080 matches only so
+	int h = (Class->Height() * (CELL_LEPTON_H / 2)) - (CELL_LEPTON_H / 2);
 	int w = (Class->Width() * (CELL_LEPTON_W / 2)) - (CELL_LEPTON_W / 2);
 
 	return(PositionCoord + Coord(w, h));
@@ -6568,7 +6568,7 @@ bool BuildingClass::Revealed(HouseClass * house)
 			House->IsBuiltSomething = true;
 		}
 		House->IsRecalcNeeded = true;
-		if (!HasAnyLink() && House->Is_Human_Player() && Get_Mission() != MISSION_CONSTRUCTION && MissionQueue != MISSION_CONSTRUCTION) { // RA2: Revealed at 0x448FE0 matches only so
+		if (!HasAnyLink() && House->Is_Human_Player() && Get_Mission() != MISSION_CONSTRUCTION && MissionQueue != MISSION_CONSTRUCTION) {
 			Grand_Opening();
 		} else {
 			if (!HasAnyLink() && !House->Is_Human_Player() && house == House && Get_Mission() != MISSION_CONSTRUCTION) {
@@ -6606,7 +6606,7 @@ bool BuildingClass::Enter_Idle_Mode(bool initial, bool)
 		Begin_Mode(BSTATE_CONSTRUCTION);
 		mission = MISSION_CONSTRUCTION;
 	}
-	QueueMission(mission, false); // RA2: Enter_Idle_Mode at 0x4490B0 matches only so
+	QueueMission(mission, false);
 	return(false);
 }
 
@@ -6633,7 +6633,7 @@ int BuildingClass::Pip_Count(void) const
 			if (Class->IsWeeder) {
 				return(int(Class->Max_Pips() * House->Weed_Fraction()));
 			}
-			return(0); // RA2: Pip_Count at 0x449110 matches only so
+			return(0);
 	}
 	return(BASECLASS::Pip_Count()); // RA2: Pip_Count at 0x449110 has no Class, House
 }
@@ -6933,7 +6933,7 @@ int BuildingClass::Do_MISSION_OPEN(void)
 						Door.Reverse();
 					} else {
 						Door.Open_Door(Class->DeployTime);
-						VocClass::PlayAt(Rule->GateDownSound, PositionCoord, NULL); // RA2: Do_MISSION_OPEN at 0x4499D0 matches only so
+						VocClass::PlayAt(Rule->GateDownSound, PositionCoord, NULL);
 						Rect redrawrect = Get_Render_Rect();
 						TacticalMap->Register_Dirty_Area(redrawrect, false);
 					}
@@ -7035,7 +7035,7 @@ int BuildingClass::Power_Output(void) const
 /// <returns>Returns with the amount of power drained from the owning house.</returns>
 int BuildingClass::Power_Drain(void) const
 {
-	if (!IsBeingWarpedOut() && IsOn) { // RA2: Power_Drain at 0x449DD0 matches only so
+	if (!IsBeingWarpedOut() && IsOn) {
 		int drain = Class->Drain;
 		if (HasExtraPowerDrain) {
 			drain += Class->ExtraDrain;
@@ -7410,7 +7410,7 @@ Coord BuildingClass::Exit_Coord(int) const // RA2: an index
  *=============================================================================================*/
 Cell BuildingClass::Check_Point(CheckPointType cp) const
 {
-	int xoffset = 6; // RA2: Check_Point at 0x44AA40 matches only so
+	int xoffset = 6;
 	int yoffset = 5;
 	Cell cell = Center_Coord().As_Cell();
 
@@ -7458,7 +7458,7 @@ Cell BuildingClass::Check_Point(CheckPointType cp) const
 void BuildingClass::Update_Radar_Spied(void)
 {
 	House->RadarSpied = 0;
-	int count = House->Buildings.Count(); // RA2: Update_Radar_Spied at 0x44AB00 matches only so
+	int count = House->Buildings.Count();
 	for (int index = 0; index < count; index++) {
 		BuildingClass * obj = House->Buildings[index];
 		if (obj && !obj->IsInLimbo && obj->Class->IsRadar) {
@@ -7739,7 +7739,7 @@ void BuildingClass::Write_INI(CCINIClass & ini)
 		tag_name = "None";
 	}
 	sprintf(buf, "%s,%s,%d,%d,%d,%d,%s,%d,%d,%d,%d,%d", // RA2: Write_INI at 0x44B250 has no Dir256, PrimaryFacing, Current
-		(char const *)House->IniName, // RA2: Write_INI at 0x44B250 matches only so
+		(char const *)House->IniName,
 		(char const *)Class->IniName,
 		(int)(HealthRatio*256 + .5),
 		Get_Cell().X,
@@ -7781,7 +7781,7 @@ void BuildingClass::Write_INI(CCINIClass & ini)
  *=============================================================================================*/
 Coord BuildingClass::Target_Coord(void) const
 {
-	Coord center = Center_Coord(); // RA2: Target_Coord at 0x44B430 matches only so
+	Coord center = Center_Coord();
 	return(Class->TargetCoordOffset + center);
 }
 
@@ -8894,7 +8894,7 @@ bool BuildingClass::Open_Gate(void)
 	if (!Class->IsGate) {
 		return(true);
 	}
-	if (Get_Mission() == MISSION_OPEN && !Door.Is_Door_Closing() && !Door.Is_Door_Closed()) { // RA2: Open_Gate at 0x44D7D0 matches only so
+	if (Get_Mission() == MISSION_OPEN && !Door.Is_Door_Closing() && !Door.Is_Door_Closed()) {
 		return(Is_Gate_Open());
 	}
 	Set_Mission(MISSION_NONE);
@@ -8914,7 +8914,7 @@ bool BuildingClass::Is_Gate_Open(void) const
 	if (!Class->IsGate) {
 		return(true);
 	}
-	if (Get_Mission() == MISSION_OPEN && Door.Is_Door_Open()) { // RA2: Is_Gate_Open at 0x44D880 matches only so
+	if (Get_Mission() == MISSION_OPEN && Door.Is_Door_Open()) {
 		return(true);
 	}
 	return(false);
@@ -9220,7 +9220,7 @@ void BuildingClass::Connect_Laser_Fence(FacingType dir)
 
 			if (fenceid < BuildingTypes.Count()) {
 				Cell working_cell = Center_Coord().As_Cell();
-				bool linked = false; // RA2: Connect_Laser_Fence at 0x44DFC0 matches only so
+				bool linked = false;
 				while (range > 0) {
 					working_cell = Adjacent_Cell(Cell(working_cell), dir);
 					building = Map[working_cell].Cell_Building();
@@ -9313,7 +9313,7 @@ void BuildingClass::Unlimbo_Laser_Fence_Helper(Cell const & cell)
 			Cell old_cell = cell;
 
 			Cell working_cell = Adjacent_Cell(old_cell, (FacingType)facing);
-			while (working_cell.X != old_cell.X || working_cell.Y != old_cell.Y) { // RA2: Unlimbo_Laser_Fence_Helper at 0x44E440 matches only so
+			while (working_cell.X != old_cell.X || working_cell.Y != old_cell.Y) {
 				building = Map[working_cell].Cell_Building();
 				if (building == NULL) {
 					break;
@@ -9371,7 +9371,7 @@ void BuildingClass::Toggle_Laser_Fence_Post(bool force)
 		range = MAX(range, 1);
 
 		bool on = false;
-		if (IsPowerOnline() && IsPoweredOn && Mission != MISSION_DECONSTRUCTION && Mission != MISSION_CONSTRUCTION) { // RA2: Toggle_Laser_Fence_Post at 0x44E5A0 matches only so
+		if (IsPowerOnline() && IsPoweredOn && Mission != MISSION_DECONSTRUCTION && Mission != MISSION_CONSTRUCTION) {
 			on = true;
 		}
 
@@ -9730,7 +9730,7 @@ HRESULT STDMETHODCALLTYPE BuildingClass::Load(IStream *stream)
 /// </summary>
 /// <returns>Returns with S_OK if the building was written, or the failure code from the
 /// underlying stream.</returns>
-HRESULT STDMETHODCALLTYPE BuildingClass::Save(IStream * stream, BOOL cleardirty) // RA2: Save at 0x44F2F0 matches only so
+HRESULT STDMETHODCALLTYPE BuildingClass::Save(IStream * stream, BOOL cleardirty)
 {
 	HRESULT result = BASECLASS::Save(stream, cleardirty);
 	if (SUCCEEDED(result)) {
@@ -10041,7 +10041,7 @@ void BuildingClass::Disable_Cloak_Generator(void)
 /// occupants are given the chance; buildings look after their own cloaking.
 /// </summary>
 /// <param name="cellptr">Pointer to the cell whose occupants are to be prompted.</param>
-void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr) // RA2: Cloak_Cell_Occupiers at 0x44FB10 matches only so
+void __fastcall Cloak_Cell_Occupiers(CellClass * cellptr)
 {
 	ObjectClass * occupier = cellptr->Cell_Occupier();
 	while (occupier != NULL) {
@@ -10582,7 +10582,7 @@ BuildingClass * Find_Unit_Repair_Facility(HouseClass * house, TechnoClass * obj)
 
 	static int max_dist = int(CELL_LEPTON_DIAG * 20.0);
 
-	int count = house->UnitRepairStations.Count(); // RA2: Find_Unit_Repair_Facility at 0x450F90 matches only so
+	int count = house->UnitRepairStations.Count();
 	for (int i = 0; i < count; i++) {
 		BuildingClass * bld = house->UnitRepairStations[i];
 		if (obj->Transmit_Message(RADIO_CAN_LOAD, bld) != RADIO_STATIC) {
@@ -10852,7 +10852,7 @@ int BuildingClass::GetRadialIndicatorRange(void) const // RA2: not in TibSun, at
 		range = type->CloakRadiusInCells;
 	} else {
 		WeaponDataStruct const * weapon = TechnoClass::GetTurretWeapon();
-		if (Is_Weapon_Valid(weapon) && weapon->Weapon->Range > 0) { // RA2: Is_Weapon_Valid (0x6D8640, this in ecx) instead of the NULL tests
+		if (Is_Weapon_Valid(weapon) && weapon->Weapon->Range > 0) { // RA2: Is_Weapon_Valid (0x6D8640) instead of the NULL tests
 			range = weapon->Weapon->Range / 256;
 		}
 	}
@@ -11934,7 +11934,7 @@ ObjectTypeClass const * BuildingClass::Class_Of(void) const
 /// <returns>Returns with the coordinate to render this building at.</returns>
 Coord BuildingClass::Render_Coord(void) const
 {
-	return(PositionCoord - Coord(CELL_LEPTON/2, CELL_LEPTON/2, 0)); // RA2: Render_Coord at 0x453C70 matches only so
+	return(PositionCoord - Coord(CELL_LEPTON / 2, CELL_LEPTON / 2, 0));
 }
 
 
@@ -11981,6 +11981,7 @@ void BuildingClass::Debug_Dump(MonoClass * mono) const
 
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * BuildingClass::Charging_AI -- Handles the special charging logic for Tesla coils.           *
  *                                                                                             *
@@ -11997,7 +11998,6 @@ void BuildingClass::Debug_Dump(MonoClass * mono) const
  * HISTORY:                                                                                    *
  *   07/29/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void BuildingClass::Charging_AI(void)
 {
 	if (PrimaryWeapon != NULL && PrimaryWeapon->IsElectric && BState != BSTATE_CONSTRUCTION) {
@@ -12031,13 +12031,13 @@ void BuildingClass::Charging_AI(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Fetches the extra damage this building deals when it is destroyed.
 /// Any tiberium sitting in the building's storage adds to the blast, which is why a full
 /// refinery makes such a spectacular wreck.
 /// </summary>
 /// <returns>Returns with the collateral damage to inflict on the surroundings.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 int BuildingClass::Get_Collateral_Damage(void) const
 {
 	int damage = 0;
@@ -12054,13 +12054,13 @@ int BuildingClass::Get_Collateral_Damage(void) const
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Starts this building's turret charging up.
 /// A building with a charge up weapon plays its turret animation while the charge builds,
 /// which is what warns everyone nearby that the obelisk is about to fire. The request is
 /// ignored if the turret is already charged.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void BuildingClass::Charge_Turret(void)
 {
 	if (!IsCharged) {
@@ -12073,13 +12073,13 @@ void BuildingClass::Charge_Turret(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Dumps whatever charge this building's turret was holding.
 /// This routine is called once the charged weapon has fired, or when the charge up must
 /// be abandoned. Buildings whose turret animation locks out the active animation have
 /// that animation started up again here.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void BuildingClass::Discharge_Turret(void)
 {
 	IsCharging = false;

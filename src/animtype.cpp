@@ -145,7 +145,7 @@ AnimTypeClass::AnimTypeClass(char const *ininame) :
 	IsSticky(false),
 	IsPingPong(false),
 	IsReverse(false),
-	IsShouldFogRemove(true), // RA2: AnimTypeClass at 0x424E30 matches only so
+	IsShouldFogRemove(true),
 	StopSound(VOC_NONE), // RA2: the RA2 fields, as RA2 initializes them
 	ZAdjust(0),
 	HideIfNoOre(false),

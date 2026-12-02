@@ -227,7 +227,7 @@ void EgoClass::Render(bool fresh)
  *=============================================================================================*/
 void EgoClass::Wipe (Surface *background)
 {
-	BitFont * font = Font_From_TPF(Flags); // RA2: Wipe at 0x4B3760 matches only so
+	BitFont * font = Font_From_TPF(Flags);
 	font->String_Pixel_Width(Text, 0);
 
 	Rect r(0, YPos, VideoModeWidth, 18);

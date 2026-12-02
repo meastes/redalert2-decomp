@@ -66,13 +66,13 @@
  *=========================================================================*/
 #define	POOL_SIZE 2048
 #define	READ_CHAR()  *file_ptr++ ; \
-							 if ( file_ptr	>= & pool [ POOL_SIZE ]	) { \
-								 file_handle.Read (pool, POOL_SIZE ); \
-								 file_ptr = pool ; \
+							 if (file_ptr >= &pool[POOL_SIZE]) { \
+								 file_handle.Read(pool, POOL_SIZE); \
+								 file_ptr = pool; \
 							 }
 #define	READ_CHARx()  *file_ptr++ ; \
-							 if ( file_ptr	>= & pool [ POOL_SIZE ]	) { \
-								 file_handle.Read (pool, POOL_SIZE ); \
+							 if (file_ptr >= &pool[POOL_SIZE]) { \
+								 file_handle.Read(pool, POOL_SIZE); \
 							 }
 
 

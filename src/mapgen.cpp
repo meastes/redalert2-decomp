@@ -33,7 +33,7 @@
 #include "data.h"
 #include "dbgprint.h"
 #include "fastmath.h"
-#include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI; with rcptr.h moved here from the appended tail to its alphabetical place: archive convention (27/27 units), no reference lists it for this unit, the image cannot confirm
+#include "findmake.h" // RA2: TGet_TypeList, used by Read_RMG_INI
 #include "house.h"
 #include "houstype.h"
 #include "incdec.h"
@@ -51,7 +51,7 @@
 #include "pcx.h"
 #include "progress.h"
 #include "queue.h"
-#include "rcptr.h" // RA2: rc_ptr; moved with findmake.h from the appended tail to its alphabetical place (the same rows exact either way)
+#include "rcptr.h" // RA2: rc_ptr
 #include "rules.h"
 #include "smartdeform.h"
 #include "smudtype.h"
@@ -487,7 +487,7 @@ void MapRegionClass::CellData::Clear_Inviolates(void)
 /// <returns>Returns with a reference to the cell's working record.</returns>
 MapRegionClass::CellData & MapRegionClass::Get_Cell_Data(Cell const & cell)
 {
-	return(RMGCellData[cell.X + cell.Y * (int)MapCellStride]); // RA2: Get_Cell_Data at 0x56DBA0 matches only so
+	return(RMGCellData[cell.X + cell.Y * (int)MapCellStride]);
 }
 
 
@@ -622,7 +622,7 @@ Cell MapRegionClass::Pick_Random_Clear_Cell_In_Zone(int zone, int region_id)
 	MapRegionClass::CellData & data = RMGCellData[0];
 	int grid_size = MapCellStride * MapCellStride;
 	int tries = 0;
-	CellClass * cellptr; // RA2: Pick_Random_Clear_Cell_In_Zone at 0x56DEA0 matches only so
+	CellClass * cellptr;
 	do {
 		data = RMGCellData[Pick_Random_UInt(0, grid_size - 1)];
 		if (++tries >= 100) {
@@ -2954,7 +2954,7 @@ void MapRegionClass::Place_Start_Points(int first_waypoint) // RA2: not in TibSu
 /// tech building.
 /// </summary>
 /// <returns>bool; Was a start location found for every player? RA2 always says so.</returns>
-bool Generate_Starting_Points(void); // RA2: the definition is not exact yet
+bool Generate_Starting_Points(void); // RA2: declared ahead of its definition
 // FUNCTION: GAMEMD 0x00594B50
 bool Generate_Starting_Points(void)
 {
@@ -3229,7 +3229,7 @@ MapGeneratorClass::MapGeneratorClass(void) :
 	MapPreview(NULL),
 	LocalWidth(0),
 	LocalHeight(0),
-	RMGMinimumTiberium(2500), // RA2: MapGeneratorClass at 0x577010 matches only so
+	RMGMinimumTiberium(2500),
 	RMGMaximumTiberium(5500),
 	MaxTrees(500),
 	PreviewStale(true),
@@ -3273,7 +3273,7 @@ static inline void Delete_Regions(void)
 /// </summary>
 MapGeneratorClass::~MapGeneratorClass(void)
 {
-	Reset_Cell_Data(); // RA2: ~MapGeneratorClass at 0x5771B0 matches only so
+	Reset_Cell_Data();
 	Delete_Regions();
 	MapRegionClass::TotalCount = 0;
 
@@ -4144,7 +4144,7 @@ void MapSeedClass::Fixup_WDT_Settings(void)
 /// </summary>
 void MapSeedClass::Fixup_Settings(void)
 {
-	if (Resources >= 4) { // RA2: Fixup_Settings at 0x578D80 matches only so
+	if (Resources >= 4) {
 		Resources = 3;
 	} else if (Resources < 0) {
 		Resources = 0;
@@ -5915,7 +5915,7 @@ void MapGeneratorClass::Seed_Water(void)
 	int i;
 	int j;
 
-	if (Is_Inland_Water_Map(SeedData.MapType) && SeedData.WaterAmount > 20) { // RA2: Seed_Water at 0x57DD60 matches only so
+	if (Is_Inland_Water_Map(SeedData.MapType) && SeedData.WaterAmount > 20) {
 		i = 0;
 		river_seeded = false;
 		while (!river_seeded && i < 10) {
@@ -6255,7 +6255,7 @@ int MapGeneratorClass::Get_Target_Water_Amount(void)
 	if (SeedData.WaterAmount == 0) { // RA2: Get_Target_Water_Amount at 0x57EC20 has no float ratios[BIOME_COUNT] = {
 		return(0);
 	}
-	return(0.008 * SeedData.WaterAmount * LocalWidth * LocalHeight + 100.0); // RA2: Get_Target_Water_Amount at 0x57EC20 matches only so
+	return(0.008 * SeedData.WaterAmount * LocalWidth * LocalHeight + 100.0);
 }
 
 
@@ -6548,7 +6548,7 @@ bool MapGeneratorClass::Seed_River(const Cell & cell, double start_angle, bool i
 void MapGeneratorClass::Set_Height_Of_ID(int id, char cell_height)
 {
 	Map.Reset_Iterator();
-	CellClass * cptr = Map.Iterate(); // RA2: Set_Height_Of_ID at 0x57FE20 matches only so
+	CellClass * cptr = Map.Iterate();
 	while (cptr != NULL) {
 		if (MapRegionClass::CellData::Get_Region(cptr->Fetch_CellID()) == id) {
 			cptr->Height = cell_height;
@@ -6568,7 +6568,7 @@ void MapGeneratorClass::Set_Height_Of_ID(int id, char cell_height)
 void MapGeneratorClass::Increase_Height_Of_ID(int id, char cell_height)
 {
 	Map.Reset_Iterator();
-	CellClass * cptr = Map.Iterate(); // RA2: Increase_Height_Of_ID at 0x57FEA0 matches only so
+	CellClass * cptr = Map.Iterate();
 	while (cptr != NULL) {
 		if (MapRegionClass::CellData::Get_Region(cptr->Fetch_CellID()) == id) {
 			cptr->Height += cell_height;
@@ -7133,7 +7133,7 @@ DynamicVectorClass<Cell> *MapGeneratorClass::Build_Region_Border_Cell_List(int i
 		Cell cell = RMGCellData[i].CellID;
 		if (cell != Cell(0, 0) && MapRegionClass::CellData::Get_Region(cell) == id) {
 			bool add = false;
-			for (FacingType facing = FACING_FIRST; facing < FACING_COUNT; facing++) { // RA2: Build_Region_Border_Cell_List at 0x581EE0 matches only so
+			for (FacingType facing = FACING_FIRST; facing < FACING_COUNT; facing++) {
 				Cell ncell = Adjacent_Cell(cell, facing);
 				if (My_In_Radar(ncell)) {
 					if (MapRegionClass::CellData::Get_Region(ncell) != id) {
@@ -7614,7 +7614,7 @@ bool MapGeneratorClass::Init_Start_Points(void)
 	int player_index = 0;
 
 	if (SeedData.NumPlayers > 0) {
-		do { // RA2: Init_Start_Points at 0x583790 matches only so
+		do {
 			Cell seed = Scen->Get_Waypoint_Cell((WAYPOINT)player_index);
 
 			CellNode * nodes = new CellNode[800];
@@ -7923,7 +7923,7 @@ double MapGeneratorClass::Get_Tiberium_Score(const Cell & cell1, const Cell & ce
 /// </summary>
 void MapGeneratorClass::Seed_Hill_Heights(void)
 {
-	static const double scale = 0.025; // RA2: Seed_Hill_Heights at 0x584730 matches only so
+	static const double scale = 0.025;
 
 	int i;
 	int grid_size = MapCellStride * MapCellStride;
@@ -8125,7 +8125,7 @@ void MapGeneratorClass::Seed_Vegetation(void)
 	Map.Reset_Iterator();
 	CellClass * cptr = Map.Iterate();
 
-	static const double rough = 0.005; // RA2: Seed_Vegetation at 0x5850A0 matches only so
+	static const double rough = 0.005;
 	static const double green = 0.02;
 	static const double sand = 0.005;
 	double density = SeedData.Vegetation * 0.01;
@@ -8159,7 +8159,7 @@ void MapGeneratorClass::Seed_Vegetation(void)
 /// </summary>
 void MapGeneratorClass::Seed_Arctic_Vegetation(void)
 {
-	static const double rough = 0.005; // RA2: Seed_Arctic_Vegetation at 0x585240 matches only so
+	static const double rough = 0.005;
 	static const double sand = 0.001;
 
 	Map.Reset_Iterator();
@@ -8199,7 +8199,7 @@ void MapGeneratorClass::Generate_Vegetation(void)
 	Map.Reset_Iterator();
 	cptr = Map.Iterate();
 
-	int rough_mean = Pick_Random_UInt(20, 40); // RA2: Generate_Vegetation at 0x5852C0 matches only so
+	int rough_mean = Pick_Random_UInt(20, 40);
 	int sand_mean = Pick_Random_UInt(20, 40);
 	int green_mean = Pick_Random_UInt(20, 40);
 
@@ -8272,7 +8272,7 @@ void MapGeneratorClass::Generate_Arctic_Vegetation(void)
 	while (cptr != NULL) { // RA2: Generate_Arctic_Vegetation at 0x585A60 has no SeedData, Biome
 		MapRegionClass::CellData & data = MapRegionClass::Get_Cell_Data(cptr->Fetch_CellID());
 		if (cptr->Is_Tile_Clear() && cptr->Ramp == RAMP_NONE && !data.Inviolate) {
-			Cell cell = cptr->Fetch_CellID(); // RA2: Generate_Arctic_Vegetation at 0x585A60 matches only so
+			Cell cell = cptr->Fetch_CellID();
 			int origin_id = cell.X + cell.Y * MAP_CELL_W;
 			if ((unsigned int)RMGRandom() * (1.0 / 4294967295.0) < data.RoughTileChance) {
 				double patch_size = Sample_Truncated_Normal_Inline(20, 15, 4, 60);
@@ -8316,7 +8316,7 @@ static inline void Delete_Forest_Search(CellNode * nodes, PriorityQueueClass<Cel
 /// <param name="cellptr">The cell the wood grows out from.</param>
 /// <param name="count">The number of cells the wood may spread over.</param>
 /// <param name="density">The chance, from 0 to 1, that a cell reached is given a tree.</param>
-int MapGeneratorClass::Place_Forest(CellClass const * cellptr, int count, double density) // RA2: Place_Forest at 0x585DC0 matches only so
+int MapGeneratorClass::Place_Forest(CellClass const * cellptr, int count, double density)
 {
 	CellNode * nodes = new CellNode[25 * count];
 	PriorityQueueClass<CellNode> * queue = new PriorityQueueClass<CellNode>(25 * count);
@@ -8387,7 +8387,7 @@ int MapGeneratorClass::Place_Forest(CellClass const * cellptr, int count, double
 /// <param name="on_pavement">May the patch spread over pavement as well as open ground?</param>
 void MapGeneratorClass::Place_Tile_Patch(CellClass * cellptr, IsometricTileType ittype, int count, int origin_id, bool on_pavement)
 {
-	CellNode * node = NULL; // RA2: Place_Tile_Patch at 0x586340 matches only so
+	CellNode * node = NULL;
 	CellNode * nodes = new CellNode[10 * count];
 	PriorityQueueClass<CellNode> * queue = new PriorityQueueClass<CellNode>(10 * count);
 	int i = 0;
@@ -8473,7 +8473,7 @@ void MapGeneratorClass::Generate_Urban_Areas(void)
 			}
 		} else {
 			if (tries_here != 20) {
-				int size = Sample_Truncated_Normal_Inline(2 * Map.PlayRect.Width * Map.PlayRect.Height / 30, 300, 100, 2000); // RA2: Generate_Urban_Areas at 0x586800 matches only so
+				int size = Sample_Truncated_Normal_Inline(2 * Map.PlayRect.Width * Map.PlayRect.Height / 30, 300, 100, 2000);
 				DynamicVectorClass<Cell> * cells = Create_Urban_Area(cell, size);
 				if (cells != NULL) {
 					Generate_Urban_Roads(*cells);
@@ -8504,7 +8504,7 @@ void MapGeneratorClass::Generate_Urban_Areas(void)
 /// <returns>The collected urban area cells, or NULL if the area is too small or sparse.</returns>
 DynamicVectorClass<Cell> * MapGeneratorClass::Create_Urban_Area(Cell const & cell, int size)
 {
-	DynamicVectorClass<Cell> * cells; // RA2: Create_Urban_Area at 0x586B40 matches only so
+	DynamicVectorClass<Cell> * cells;
 	CellNode * nodes = new CellNode[10 * size];
 	PriorityQueueClass<CellNode> * queue = new PriorityQueueClass<CellNode>(10 * size);
 	int processed = 0;
@@ -9072,7 +9072,7 @@ Cell MapGeneratorClass::Plan_Paved_Road_Junction(Cell const & cell, Rect const &
 	int margin_y = 0;
 	int margin_width = 0;
 	int margin_height = 0;
-	Rect tile_size; // RA2: Plan_Paved_Road_Junction at 0x588560 matches only so
+	Rect tile_size;
 
 	bool south = dir == FACING_S;
 
@@ -9132,7 +9132,7 @@ Cell MapGeneratorClass::Plan_Paved_Road(Cell const & cell, Rect const & rect, Fa
 	bool south = dir == FACING_S;
 	Cell wcell = cell;
 
-	int margin_x = 0; // RA2: Plan_Paved_Road at 0x588850 matches only so
+	int margin_x = 0;
 	int margin_y = 0;
 	int margin_width = 0;
 	int margin_height = 0;
@@ -9331,7 +9331,7 @@ void MapGeneratorClass::Generate_Urban_Pavement(DynamicVectorClass<Cell> & cells
 		int size = 0;
 		bool place = false;
 		Rect area(cell.X, cell.Y, 0, 0);
-		while (!place) { // RA2: Generate_Urban_Pavement at 0x5890B0 matches only so
+		while (!place) {
 			if (size >= 5) {
 				break;
 			}
@@ -9503,7 +9503,7 @@ void MapGeneratorClass::Generate_Rural_Areas(void)
 		if (placed >= count) {
 			break;
 		}
-		Cell cell(0, 0); // RA2: Generate_Rural_Areas at 0x589890 matches only so
+		Cell cell(0, 0);
 		int tries_here = 0;
 		while (true) {
 			cell = MapRegionClass::Pick_Random_Clear_Map_Cell();
@@ -9582,7 +9582,7 @@ void MapGeneratorClass::Generate_Rural_Buildings(const Cell & cell)
 	int tries = 0;
 	int placed = 0;
 
-	CellClass & center = Map[cell]; // RA2: Generate_Rural_Buildings at 0x589AC0 matches only so
+	CellClass & center = Map[cell];
 	int height = center.Height;
 
 	int min_building = 0;
@@ -9668,7 +9668,7 @@ void MapGeneratorClass::Generate_Rural_Units(const Cell & cell)
 	};
 
 	HouseClass * neutral = House_From_HousesType(HouseTypeClass::From_Name("Neutral")); // RA2: Generate_Rural_Units at 0x589F00 has no static int _max_counts[BIOME_COUNT] = {
-	int count = Pick_Random_UInt(1, 4); // RA2: Generate_Rural_Units at 0x589F00 matches only so
+	int count = Pick_Random_UInt(1, 4);
 
 	int tries = 0;
 	int placed = 0;
@@ -10074,7 +10074,7 @@ void MapGeneratorClass::Generate_Lights(void)
 					can_place = true;
 
 					for (j = 0; j < light_count; j++) {
-						Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, 8 * CELL_LEPTON); // RA2: Generate_Lights at 0x58A9C0 matches only so
+						Coord pc = Move_Coord(Coord(waypoint), j * DEG_TO_RAD(360) / light_count + angle, 8 * CELL_LEPTON);
 						Cell place_cell = pc.As_Cell();
 						if (!BuildingTypes[glite]->Legal_Placement(place_cell, hptr) || !Map.In_Radar(place_cell)) {
 							can_place = false;
@@ -10455,7 +10455,7 @@ DirtRoadTile DirtRoadTiles[] = {
 /// <returns>Returns with the index of the matching dirt road entry.</returns>
 int Dirt_Road_Tile_Index(IsometricTileType ittype)
 {
-	if (ittype >= IsometricTileTypeClass::DirtRoadCurve && ittype < IsometricTileTypeClass::DirtRoadCurve + 101) { // RA2: Dirt_Road_Tile_Index at 0x58D9A0 matches only so
+	if (ittype >= IsometricTileTypeClass::DirtRoadCurve && ittype < IsometricTileTypeClass::DirtRoadCurve + 101) {
 		return(ittype - IsometricTileTypeClass::DirtRoadCurve);
 	}
 	if (ittype < IsometricTileTypeClass::DirtRoadSlopes || ittype >= IsometricTileTypeClass::DirtRoadSlopes + 8) {
@@ -10474,7 +10474,7 @@ int Dirt_Road_Tile_Index(IsometricTileType ittype)
 void Init_Dirt_Roads(void)
 {
 	int i;
-	for (i = 0; i < 101; i++) { // RA2: Init_Dirt_Roads at 0x58D9D0 matches only so
+	for (i = 0; i < 101; i++) {
 		DirtRoadTiles[i].ITType = IsometricTileType(IsometricTileTypeClass::DirtRoadCurve + i);
 	}
 	for (i = 0; i < FACING_COUNT; i++) {
@@ -10533,6 +10533,7 @@ double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & 
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Sets up one of the map generation sliders.
 /// This routine is used by Set_Settings to point a slider at the span of values its setting
@@ -10544,7 +10545,6 @@ double MapGeneratorClass::Get_Tile_Patch_Score(const Cell & cell1, const Cell & 
 /// <param name="max">The highest value the slider may be dragged to.</param>
 /// <param name="position">Where the thumb should sit.</param>
 /// <param name="enable">Should the player be allowed to move this slider?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int max, int position, bool enable)
 {
 	if (max <= min) {
@@ -10560,6 +10560,7 @@ void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int ma
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Sets up one of the map generation checkboxes.
 /// This routine is the companion of Set_Scroll_Bar, and is used by Set_Settings to show a
@@ -10569,7 +10570,6 @@ void MapSeedClass::Set_Scroll_Bar(HWND handle, unsigned int min, unsigned int ma
 /// <param name="handle">The checkbox control to set up.</param>
 /// <param name="state">Should the box be shown checked?</param>
 /// <param name="enable">Should the player be allowed to change this setting?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
 {
 	Button_SetCheck(handle, state != 0);
@@ -10578,6 +10578,7 @@ void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Forces a setting back within its legal range.
 /// This routine is used to hold a single map generation setting to the limits imposed upon
@@ -10588,7 +10589,6 @@ void MapSeedClass::Set_Checkbox(HWND handle, bool state, bool enable)
 /// <param name="max">The highest legal value.</param>
 /// <param name="use_midpoint">Should an illegal value land in the middle of the range rather
 /// than on the boundary it broke?</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpoint) const
 {
 	int value = setting;
@@ -10612,6 +10612,7 @@ void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpo
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Turns part of a water body into swamp.
 /// This routine is used on a mutated map to spoil an otherwise respectable lake. The water is
@@ -10623,7 +10624,6 @@ void MapSeedClass::Clamp_Setting(int & setting, int min, int max, bool use_midpo
 /// spread.</param>
 /// <param name="nodes">Scratch storage for the spread.</param>
 /// <param name="queue">The queue that orders the spread.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last, CellNode *nodes, PriorityQueueClass<CellNode> *queue)
 {
 	Cell swamp_origin = CELL_NONE;
@@ -10758,6 +10758,7 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Seeds a frozen lake on an arctic map.
 /// This is the tundra counterpart of Seed_Lake. The sheet spreads out from a seed cell until the
@@ -10767,7 +10768,6 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 /// <param name="cell">The cell to grow the lake from, or Cell(0,0) to let the routine choose
 /// one.</param>
 /// <returns>bool; Was a lake of usable size seeded?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 {
 	float ratios[BIOME_COUNT] = {
@@ -10924,6 +10924,7 @@ bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Scatters an edge variant over a sheet of ice.
 /// This routine is run over an ice sheet once it has been laid down, dabbing blotches of one of
@@ -10932,7 +10933,6 @@ bool MapGeneratorClass::Seed_Arctic_Lake(const Cell & cell)
 /// </summary>
 /// <param name="cells">The ice cells that may be painted.</param>
 /// <param name="last">The ice variant to paint with.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTileType last)
 {
 	double rand_scale = last == IsometricTileTypeClass::Ice1Set + ICE_CRACKED ? ICE_CRACKED - 1 : 1;
@@ -10995,6 +10995,7 @@ void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTile
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Scores a candidate cell for a spreading patch of ice.
 /// This is the ice counterpart of Get_Spread_Score. Ground near the seed is claimed first, and
@@ -11004,7 +11005,6 @@ void MapGeneratorClass::Seed_Ice(DynamicVectorClass<Cell> & cells, IsometricTile
 /// <param name="cell2">The candidate cell being scored.</param>
 /// <param name="random_range">How much randomness to allow into the score.</param>
 /// <returns>Returns with the candidate's priority. Lower is claimed first.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, double random_range) const
 {
 	int x = cell1.X - cell2.X;
@@ -11015,6 +11015,7 @@ double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, 
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Draws a wandering "river of ice" polyline of Ice1Set tiles across the map.
 /// Each step perturbs the heading and length, occasionally recurses to spawn a
@@ -11024,7 +11025,6 @@ double MapGeneratorClass::Get_Ice_Score(const Cell & cell1, const Cell & cell2, 
 /// <param name="cell">Seed cell, or Cell(0, 0) to pick a random edge seed.</param>
 /// <param name="start_angle">Initial heading angle in radians (used when cell is given).</param>
 /// <returns>True if enough ice was painted, false otherwise.</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapGeneratorClass::Seed_Arctic_River(const Cell & cell, double start_angle)
 {
 	bool success = true;
@@ -11166,13 +11166,13 @@ bool MapGeneratorClass::Seed_Arctic_River(const Cell & cell, double start_angle)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Grows one patch of blue mold on a mutated map.
 /// This routine hunts for an unobstructed spot, spreads mold outward from it, then blends the
 /// patch into the surrounding ground and dresses it with a little foliage. If nowhere suitable
 /// turns up it does nothing rather than force a patch into a bad place.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Generate_Mold(void)
 {
 	Cell mold_origin = CELL_NONE;
@@ -11291,6 +11291,7 @@ void MapGeneratorClass::Generate_Mold(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Grows one crystal deposit on a mutated map.
 /// The seed may be open ground or a cliff face; on a cliff the routine hangs a crystal
@@ -11298,7 +11299,6 @@ void MapGeneratorClass::Generate_Mold(void)
 /// into its surroundings and dressed with a little foliage.
 /// </summary>
 /// <param name="cell">The cell to seed the deposit at.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Generate_Crystals(const Cell & cell)
 {
 	bool on_cliff = false;
@@ -11443,6 +11443,7 @@ void MapGeneratorClass::Generate_Crystals(const Cell & cell)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Determines if an area of the map is clear ground.
 /// This routine is used before dropping down something that needs elbow room -- a mold seed,
@@ -11452,7 +11453,6 @@ void MapGeneratorClass::Generate_Crystals(const Cell & cell)
 /// <param name="rect">The area of cells to examine.</param>
 /// <param name="check_data">Should cells the generator has protected be rejected too?</param>
 /// <returns>bool; Is the whole area clear?</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 bool MapGeneratorClass::Is_Cell_Area_Clear(Rect const & rect, bool check_data)
 {
 	if (My_In_Radar(Cell(rect.X, rect.Y)) &&
@@ -11480,12 +11480,12 @@ bool MapGeneratorClass::Is_Cell_Area_Clear(Rect const & rect, bool check_data)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Blends the edges of the ice laid down on the map.
 /// This routine runs once the ice is in place, so that every sheet of it meets the ground
 /// around it with the proper transition tiles rather than a hard edge.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void MapGeneratorClass::Smooth_Ice(void)
 {
 	int frst = IsometricTileTypeClass::Ice1Set;
@@ -11504,13 +11504,14 @@ void MapGeneratorClass::Smooth_Ice(void)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Plants the veinhole monsters the map calls for.
 /// This routine looks for flat open ground with room for a monster and the patch of veins
 /// it starts out with. A crowded map simply gets fewer monsters rather than holding the
 /// generator up.
 /// </summary>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
+// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
 void MapGeneratorClass::Generate_Veinholes(void)
 {
 	int tries = 0;

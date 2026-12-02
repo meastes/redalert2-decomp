@@ -18,35 +18,35 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
-#include "convert.h" // RA2: the includes this file needs
-#include "draw.h" // RA2: the includes this file needs
-#include "dsurface.h" // RA2: the includes this file needs
-#include "rect.h" // RA2: the includes this file needs
-#include "shapeset.h" // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
-#include "_tactica.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "house.h" // RA2: the includes this file needs
-#include "tactical.h" // RA2: the includes this file needs
-#include "techno.h" // RA2: the includes this file needs
-#include "foot.h" // RA2: the includes this file needs
-#include "event.h" // RA2: the includes this file needs
-#include "target.h" // RA2: the includes this file needs
-#include "planning.h" // RA2: the includes this file needs
-#include <stddef.h> // RA2: the includes this file needs
+#include "always.h"
+#include <string.h>
+#include "convert.h"
+#include "draw.h"
+#include "dsurface.h"
+#include "rect.h"
+#include "shapeset.h"
+#include "vector.h"
+#include "_tactica.h"
+#include "globals.h"
+#include "house.h"
+#include "tactical.h"
+#include "techno.h"
+#include "foot.h"
+#include "event.h"
+#include "target.h"
+#include "planning.h"
+#include <stddef.h>
 #undef LoadString
-#include "stringtable.h" // RA2: the includes this file needs
-#include "voc.h" // RA2: the includes this file needs
-#include "_rules.h" // RA2: the includes this file needs
-#include "rules.h" // RA2: the includes this file needs
-#include "queue.h" // RA2: the includes this file needs
-#include "mission.h" // RA2: the includes this file needs; include order from ra2-decomp planmgr.cpp
-#include "_surface.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include "planmgr.h" // RA2: the includes this file needs
-#include "cell.h" // RA2: the includes this file needs
+#include "stringtable.h"
+#include "voc.h"
+#include "_rules.h"
+#include "rules.h"
+#include "queue.h"
+#include "mission.h" // RA2: include order from ra2-decomp planmgr.cpp
+#include "_surface.h"
+#include "dbgprint.h"
+#include "planmgr.h"
+#include "cell.h"
 #include "_map.h" // RA2: Map, the mouse of the tactical view
 #include "_convert.h" // RA2: MouseDrawer
 #include "mouse.h" // RA2: MOUSE_NORMAL
@@ -1845,7 +1845,7 @@ PlanningNodeClass * __fastcall Planning_Node_At(Point2D point) // RA2: 0x00615D3
 	return Hover_Node_At(point);
 }
 
-bool __fastcall Is_Planning_Selection_Valid(void); // RA2: the definition is not exact yet
+bool __fastcall Is_Planning_Selection_Valid(void); // RA2: declared ahead of its definition
 bool __fastcall Is_Planning_Selection_Valid(void) // RA2: 0x00615DE0; whether planning mode accepts the selected objects: every selected techno has a path that ends at a node of the same members
 {
 	if (!PlanningNodeClass::PlanningModeActive) {
@@ -2381,7 +2381,7 @@ void __stdcall Planning_Right_Release(int x, int y) // RA2: 0x006178A0; planning
 	}
 }
 
-bool __stdcall Planning_Mouse_AI(int x, int y); // RA2: the definition is not exact yet
+bool __stdcall Planning_Mouse_AI(int x, int y); // RA2: declared ahead of its definition
 bool __stdcall Planning_Mouse_AI(int x, int y) // RA2: 0x00617900; planning mode's mouse cursor: the plain one over the picked node or when none is picked, else the small one; true when planning mode set it
 {
 	if (!PlanningNodeClass::PlanningModeActive) {
@@ -2931,7 +2931,7 @@ void __fastcall Planning_Fill_Dot(Point2D center, int color) // RA2: 0x0061A210;
 	CompositeSurface->Fill_Rect(clip, rect, color);
 }
 
-int __fastcall Planning_Guard_Frame(TechnoClass * techno); // RA2: the definition is not exact yet
+int __fastcall Planning_Guard_Frame(TechnoClass * techno); // RA2: declared ahead of its definition
 int __fastcall Planning_Guard_Frame(TechnoClass * techno) // RA2: 0x0061A290; the first cursor frame of the guard order of a techno on guard, else -1
 {
 	if (techno->Get_Mission() == MISSION_GUARD_AREA) {
@@ -2940,7 +2940,7 @@ int __fastcall Planning_Guard_Frame(TechnoClass * techno) // RA2: 0x0061A290; th
 	return -1;
 }
 
-int __fastcall Planning_Mega_Frame(TechnoClass * techno); // RA2: the definition is not exact yet
+int __fastcall Planning_Mega_Frame(TechnoClass * techno); // RA2: declared ahead of its definition
 int __fastcall Planning_Mega_Frame(TechnoClass * techno) // RA2: 0x0061A2B0; the first cursor frame of the attack move order of a techno, else -1
 {
 	if (techno->GetMegaMission() == MISSION_ATTACK_MOVE) {
@@ -2999,7 +2999,7 @@ void __fastcall Planning_Draw_Midpoint_Shape(Point2D start, Point2D end, int col
 
 static bool const PlanningDashes[16] = {true, true, true, true, false, false, false, false, true, true, true, true, false, false, false, false}; // RA2: 0x007EB9F8; the dash pattern of the dashed lines
 
-void __fastcall Planning_Draw_Line(Point2D start, Point2D end, int offset, int color, bool dashed); // RA2: the definition is not exact yet
+void __fastcall Planning_Draw_Line(Point2D start, Point2D end, int offset, int color, bool dashed); // RA2: declared ahead of its definition
 void __fastcall Planning_Draw_Line(Point2D start, Point2D end, int offset, int color, bool dashed) // RA2: 0x0061A5A0; draws a line on the tactical view moved sideways by offset (clipped to it), dashed or solid
 {
 	bool steep = abs(end.X - start.X) > abs(end.Y - start.Y);

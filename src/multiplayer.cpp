@@ -19,33 +19,33 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
-#include "multiplayer.h" // RA2: the includes this file needs
-#include "mpsiege.h" // RA2: the includes this file needs
+#include "always.h"
+#include "vector.h"
+#include "multiplayer.h"
+#include "mpsiege.h"
 #include "mpmanbattle.h"
-#include "mpfreeforall.h" // RA2: the includes this file needs
+#include "mpfreeforall.h"
 #include "mpcoop.h" // RA2: the real MPCooperative class (this file only constructs it)
-#include "ccini.h" // RA2: the includes this file needs
-#include "ccfile.h" // RA2: the includes this file needs
-#include "stringtable.h" // RA2: the includes this file needs
-#include "session.h" // RA2: the includes this file needs
-#include "scenario.h" // RA2: the includes this file needs
-#include "house.h" // RA2: the includes this file needs
-#include "houstype.h" // RA2: the includes this file needs
-#include "unittype.h" // RA2: the includes this file needs
-#include "unit.h" // RA2: the includes this file needs
-#include "techno.h" // RA2: the includes this file needs
-#include "infatype.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
+#include "ccini.h"
+#include "ccfile.h"
+#include "stringtable.h"
+#include "session.h"
+#include "scenario.h"
+#include "house.h"
+#include "houstype.h"
+#include "unittype.h"
+#include "unit.h"
+#include "techno.h"
+#include "infatype.h"
+#include "globals.h"
 #include "win.h"
-#include "_rules.h" // RA2: the includes this file needs
-#include "rules.h" // RA2: the includes this file needs
-#include "ccrand.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include <windows.h> // RA2: the includes this file needs
+#include "_rules.h"
+#include "rules.h"
+#include "ccrand.h"
+#include "dbgprint.h"
+#include <windows.h>
 #undef LoadString
-#include "rect.h" // RA2: the includes this file needs
+#include "rect.h"
 #include "wonline.h"
 #include "unholyalliance.h"
 

@@ -767,7 +767,7 @@ Coord TechnoClass::Fire_Coord(int which) const
 Coord TechnoClass::Turret_Coord(int which) const
 {
 	TechnoTypeClass const * tclass = TClass;
-	Matrix3D matrix; // RA2: Turret_Coord at 0x6C1A70 matches only so
+	Matrix3D matrix;
 	double angle;
 	FootClass const * foot = static_cast<FootClass const *>(this);
 
@@ -816,7 +816,7 @@ void TechnoClass::Init(void)
 	}
 
 	if (TClass != NULL) { // RA2: 0x6C1C50 has no planning token, slave manager or airstrike
-		if (TClass->Spawns != NULL) { // RA2: Init at 0x6C1C50 matches only so
+		if (TClass->Spawns != NULL) {
 			SpawnManager = new SpawnManagerClass(this, TClass->Spawns, TClass->SpawnsNumber, TClass->SpawnRegenRate, TClass->SpawnReloadRate);
 		}
 
@@ -1012,7 +1012,7 @@ int TechnoClass::Time_To_Build(void) const
  *=============================================================================================*/
 bool TechnoClass::Revealed(HouseClass * house)
 {
-	if (house == PlayerPtr) { // RA2: Revealed at 0x6C2440 matches only so
+	if (house == PlayerPtr) {
 		if (IsDiscoveredByPlayer) {
 			return(false);
 		}
@@ -1067,7 +1067,7 @@ bool TechnoClass::Revealed(HouseClass * house)
  *=============================================================================================*/
 void TechnoClass::Hidden(void)
 {
-	if (IsDiscoveredByPlayer) { // RA2: Hidden at 0x6C2520 matches only so
+	if (IsDiscoveredByPlayer) {
 		if (!House->Is_Human_Player()) {
 			IsDiscoveredByPlayer = false;
 		}
@@ -3048,7 +3048,7 @@ int TechnoClass::Evaluate_Just_Cell(Cell const & cell) const
 	/*
 	**	See if the object has a weapon that can damage walls.
 	*/
-	WeaponDataStruct const * data = GetTurretWeapon(); // RA2: Evaluate_Just_Cell at 0x6C6350 matches only so
+	WeaponDataStruct const * data = GetTurretWeapon();
 	if (data == NULL || data->Weapon == NULL || data->Weapon->WarheadPtr == NULL) {
 		return(0);
 	}
@@ -5330,7 +5330,7 @@ bool TechnoClass::Can_Player_Move(void) const
 /// <returns>bool; can the object attack right now?</returns>
 bool TechnoClass::Can_Attack_Now(void) const
 {
-	if (this != NULL && Fetch_RTTI() == RTTI_UNIT) { // RA2: Can_Attack_Now at 0x6CD300 matches only so
+	if (this != NULL && Fetch_RTTI() == RTTI_UNIT) {
 		FootClass const * foot = (FootClass const *)this;
 		if ((foot->CurrentTube >= 0 && foot->Deploy_To_Fire()) || IsUnderEMP()) {
 			return(false);
@@ -5467,7 +5467,7 @@ bool TechnoClass::Is_Weapon_Equipped(void) const
  *=============================================================================================*/
 bool TechnoClass::Can_Repair(void) const
 {
-	if (Fetch_RTTI() != RTTI_BUILDING) { // RA2: Can_Repair at 0x6CD690 matches only so
+	if (Fetch_RTTI() != RTTI_BUILDING) {
 		return(false);
 	}
 	return(Techno_Type_Class()->IsRepairable && Strength != Class_Of()->MaxStrength);
@@ -5583,7 +5583,7 @@ int TechnoClass::Weapon_Range(int which) const
 void TechnoClass::Override_Mission(MissionType mission, AbstractClass * tarcom, AbstractClass * navcom)
 {
 	SuspendedTarCom = TarCom;
-	MissionClass::Override_Mission(mission, tarcom, navcom); // RA2: Override_Mission at 0x6CD840 matches only so
+	MissionClass::Override_Mission(mission, tarcom, navcom);
 	Assign_Target(tarcom);
 }
 
@@ -5602,7 +5602,7 @@ void TechnoClass::Override_Mission(MissionType mission, AbstractClass * tarcom, 
  *=========================================================================*/
 bool TechnoClass::Restore_Mission(void)
 {
-	if (MissionClass::Restore_Mission()) { // RA2: Restore_Mission at 0x6CD880 matches only so
+	if (MissionClass::Restore_Mission()) {
 		Assign_Target(SuspendedTarCom);
 		return(true);
 	}
@@ -5626,7 +5626,7 @@ bool TechnoClass::Restore_Mission(void)
 void TechnoClass::Renovate(void)
 {
 	Mark(MARK_CHANGE);
-	int max_strength = Techno_Type_Class()->MaxStrength; // RA2: Renovate at 0x6CD8B0 matches only so
+	int max_strength = Techno_Type_Class()->MaxStrength;
 	Strength = max_strength;
 	EstimatedHealth = max_strength;
 	if (Fetch_RTTI() == RTTI_BUILDING) {
@@ -5735,7 +5735,7 @@ bool TechnoClass::Captured(HouseClass * newowner, bool announce) // RA2: signatu
 void TechnoClass::Set_Owner(HouseClass * newowner)
 {
 	House = newowner;
-	IsOwnedByPlayer = (newowner == PlayerPtr && PlayerPtr != NULL); // RA2: Set_Owner at 0x6CDC00 matches only so
+	IsOwnedByPlayer = (newowner == PlayerPtr && PlayerPtr != NULL);
 }
 
 
@@ -6100,7 +6100,7 @@ void TechnoClass::Record_The_Kill(TechnoClass * source)
  *=============================================================================================*/
 Cell TechnoClass::Nearby_Location(TechnoClass const * techno) const
 {
-	SpeedType speed = Techno_Type_Class()->Speed; // RA2: Nearby_Location at 0x6CF130 matches only so
+	SpeedType speed = Techno_Type_Class()->Speed;
 	if (speed == SPEED_WINGED) {
 		speed = SPEED_TRACK;
 	}
@@ -6135,7 +6135,7 @@ void TechnoClass::Do_Uncloak(bool silent)
 	if (Cloak == CLOAKED || Cloak == CLOAKING) { // RA2: Do_Uncloak at 0x6CF250 has no CloakDelay, Rule
 		Cloak = UNCLOAKING;
 		CloakingDevice.Set_Stage(Rule->CloakingStages - 1);
-		CloakingDevice.Set_Rate(Techno_Type_Class()->CloakingSpeed); // RA2: Do_Uncloak at 0x6CF250 matches only so
+		CloakingDevice.Set_Rate(Techno_Type_Class()->CloakingSpeed);
 		CloakingDevice.Set_Step(-1);
 		if (!silent) {
 			VocClass::PlayAt(Rule->CloakSound, PositionCoord);
@@ -6216,7 +6216,7 @@ void TechnoClass::Do_Shimmer(void)
  *=============================================================================================*/
 VisualType TechnoClass::Visual_Character(bool raw, HouseClass const * house) const
 {
-	if (Techno_Type_Class()->IsInvisible && IsOwnedByPlayer) return(VISUAL_NORMAL); // RA2: Visual_Character at 0x6CF3C0 matches only so
+	if (Techno_Type_Class()->IsInvisible && IsOwnedByPlayer) return(VISUAL_NORMAL);
 	if (Techno_Type_Class()->IsInvisible && !IsOwnedByPlayer && !Debug_Map) return(VISUAL_HIDDEN);
 	if (Cloak == UNCLOAKED || Debug_Map || Fetch_RTTI() == RTTI_BUILDING) return(VISUAL_NORMAL);
 	if (Cloak == CLOAKED) {
@@ -6320,7 +6320,7 @@ int TechnoClass::Get_Z_Fudge_Column(void) const
 		CellClass * south_east = &Map[Adjacent_Cell(cell, FACING_SE)];
 
 		if (south != NULL && east != NULL && south_east != NULL) {
-			if (south->ITType != (IsometricTileType)ISOTILE_NONE && south->ITType != (IsometricTileType)ISOTILE_NONE_LEGACY) { // RA2: Get_Z_Fudge_Column at 0x6CF9D0 matches only so
+			if (south->ITType != (IsometricTileType)ISOTILE_NONE && south->ITType != (IsometricTileType)ISOTILE_NONE_LEGACY) {
 				int tile = south->ITType - IsometricTileTypeClass::BridgeSet + 1;
 				if (tile >= 7 && tile <= 16) {
 					fudge = 1;
@@ -7595,7 +7595,7 @@ bool TechnoClass::Is_In_Same_Zone(Coord const & coord) const
 	if (zone != MZONE_NONE) {
 		if (coord != COORD_NONE) {
 			Cell cell1 = coord.As_Cell();
-			Cell cell2 = Destination_Coord(NULL).As_Cell(); // RA2: Is_In_Same_Zone at 0x6D32E0 matches only so
+			Cell cell2 = Destination_Coord(NULL).As_Cell();
 
 			return(Map.Is_Same_Cell_Zone(cell2, cell1, zone, ((ObjectClass *)this)->Is_Moving_Onto_Bridge(NULL), Map[cell1].IsUnderBridge, Is_Allowed_To_Leave_Map()));
 		}
@@ -8946,7 +8946,7 @@ Cell TechnoClass::Find_Exit_Cell(TechnoClass const * techno) const
  *=============================================================================================*/
 int TechnoClass::Refund_Amount(void) const
 {
-	return(Techno_Type_Class()->GetRefund(House, false)); // RA2: Refund_Amount at 0x6D5850 matches only so
+	return(Techno_Type_Class()->GetRefund(House, false));
 } // RA2: Refund_Amount at 0x6D5850 has no return(cost);
 
 
@@ -9419,7 +9419,7 @@ bool TechnoClass::Should_Self_Heal_Now(void) const
 	if ((Frame % (int)(Rule->RepairRate * TICKS_PER_MINUTE)) != 0) {
 		return(false);
 	}
-	int health = Strength; // RA2: Should_Self_Heal_Now at 0x6D6780 matches only so
+	int health = Strength;
 	if (health == TClass->MaxStrength) {
 		return(false);
 	}
@@ -9823,7 +9823,7 @@ double TechnoClass::Target_Threat(TechnoClass * target, Coord const & firing_coo
 	double target_strength_coefficient;
 	double target_distance_coefficient;
 
-	TechnoTypeClass const * ttype = Techno_Type_Class(); // RA2: Target_Threat at 0x6D7550 matches only so
+	TechnoTypeClass const * ttype = Techno_Type_Class();
 
 	if (target->Class_Of() == NULL) {
 		return(0);
@@ -9903,7 +9903,7 @@ double TechnoClass::Target_Threat(TechnoClass * target, Coord const & firing_coo
 bool TechnoClass::Has_Ability(AbilityType ability) const
 {
 	if (Veterancy.Is_Veteran() || Veterancy.Is_Elite()) {
-		TechnoTypeClass const * ttype = Techno_Type_Class(); // RA2: Has_Ability at 0x6D7910 matches only so
+		TechnoTypeClass const * ttype = Techno_Type_Class();
 		if (Veterancy.Is_Veteran() && ttype->VeteranAbilities[ability]) {
 			return(true);
 		}
@@ -10152,7 +10152,7 @@ int TechnoClass::FireDeathWeapon(int additional_damage) // RA2: not in TibSun, a
 void TechnoClass::Remove_Damage_Particle(void)
 {
 	if (HealthRatio > Rule->ConditionYellow || HeightAGL < -10) {
-		if (ParticleSystems[3]) { // RA2: Remove_Damage_Particle at 0x6D7F30 matches only so
+		if (ParticleSystems[3]) {
 			ParticleSystems[3]->Delete_Me();
 		}
 	}
@@ -10211,7 +10211,7 @@ bool TechnoClass::Enter_Object_Nearby(void)
 /// <returns>True if a move mission was assigned; false otherwise.</returns>
 bool TechnoClass::Move_To_Object_Nearby(void)
 {
-	TechnoClass * techno = QueueUpToEnter; // RA2: Move_To_Object_Nearby at 0x6D8080 matches only so
+	TechnoClass * techno = QueueUpToEnter;
 	if (techno != NULL) {
 		if ((techno->AbstractFlags & ABSTRACT_TECHNO) && techno->IsActive) {
 			Cell cell = Nearby_Location(techno);
@@ -10909,7 +10909,7 @@ bool TechnoClass::IsUnderEMP(void) const
 /// <returns>The type's MaxSpeed, or 0 when no type is present.</returns>
 int TechnoClass::Get_Max_Speed(void) const
 {
-	TechnoTypeClass const * type = Techno_Type_Class(); // RA2: Get_Max_Speed at 0x6D8E90 matches only so
+	TechnoTypeClass const * type = Techno_Type_Class();
 	if (type != NULL) {
 		return(type->MaxSpeed);
 	}
@@ -11252,6 +11252,7 @@ bool TechnoClass::TargetingTimerFinished(void) // RA2: 0x6D9710 (YR's name)
 // RA2: no Get_Collateral_Damage (all of YR's uses YR-only members)
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * TechnoClass::Find_Docking_Bay -- Searches for a close docking bay.                          *
  *                                                                                             *
@@ -11273,7 +11274,6 @@ bool TechnoClass::TargetingTimerFinished(void) // RA2: 0x6D9710 (YR's name)
  *   07/18/1995 JLB : Created.                                                                 *
  *   08/13/1995 JLB : Recognizes the "IsLeader" method of building preference.                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 BuildingClass * TechnoClass::Find_Docking_Bay(BuildingTypeClass const * b, bool friendly, bool evenoccupied) const
 {
 	BuildingClass * best = 0;
@@ -11322,12 +11322,12 @@ BuildingClass * TechnoClass::Find_Docking_Bay(BuildingTypeClass const * b, bool 
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Returns the object's current weed (tiberium weed) load.
 /// Base implementation always returns 0; overridden by derived classes that carry weed.
 /// </summary>
 /// <returns>Current weed load (always 0.0 in this base implementation).</returns>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 double TechnoClass::Weed_Load(void) const
 {
 	return(0.0);

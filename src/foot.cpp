@@ -367,7 +367,7 @@ bool FootClass::Mark(MarkType mark)
 /// <returns>bool; Are the two locations in the same movement zone?</returns>
 bool FootClass::Is_In_Same_Zone(Coord const & coord) const
 {
-	MZoneType zone = Techno_Type_Class()->MZone; // RA2: Is_In_Same_Zone at 0x4C2EF0 matches only so
+	MZoneType zone = Techno_Type_Class()->MZone;
 	if (zone == MZONE_NONE) {
 		return(true);
 	}
@@ -808,7 +808,7 @@ int FootClass::Do_MISSION_PATROL(void)
  *=============================================================================================*/
 int FootClass::Do_MISSION_CAPTURE(void)
 {
-	InfantryClass * inf = (this == NULL) ? NULL : (RTTI == RTTI_INFANTRY) ? (InfantryClass *)this : NULL; // RA2: Do_MISSION_CAPTURE at 0x4C41E0 matches only so
+	InfantryClass * inf = (this == NULL) ? NULL : (RTTI == RTTI_INFANTRY) ? (InfantryClass *)this : NULL;
 
 	if (TarCom != NULL && TarCom->RTTI == RTTI_BUILDING && NavCom == NULL && inf != NULL && (inf->Class->IsBomber || inf->Has_Ability(ABILITY_C4) || inf->Class->IsEngineer || inf->Class->Occupier || inf->Class->Assaulter || inf->Class->IsCapture)) {
 		Assign_Destination(TarCom);
@@ -2887,7 +2887,7 @@ int FootClass::Rescue_Mission(AbstractClass * tarcom)
 		return(-Risk());
 	}
 
-	if (TarCom != NULL && (TarCom->AbstractFlags & ABSTRACT_TECHNO) && ((TechnoClass *)TarCom)->Is_Weapon_Equipped()) { // RA2: Rescue_Mission at 0x4C82A0 matches only so
+	if (TarCom != NULL && (TarCom->AbstractFlags & ABSTRACT_TECHNO) && ((TechnoClass *)TarCom)->Is_Weapon_Equipped()) {
 		return(0);
 	}
 
@@ -2960,7 +2960,7 @@ AbstractClass * FootClass::Greatest_Threat(ThreatType method, Coord const & coor
 		method = ThreatType(method | THREAT_RANGE);
 	}
 
-	AbstractClass * target = BASECLASS::Greatest_Threat(method, coord, onlyenemy); // RA2: Greatest_Threat at 0x4C8420 matches only so
+	AbstractClass * target = BASECLASS::Greatest_Threat(method, coord, onlyenemy);
 
 	if (IsScanLimited && target == NULL) {
 		const_cast<FootClass *>(this)->IsScanLimited = false;
@@ -3121,7 +3121,7 @@ int FootClass::Offload_Tiberium_Bail(void)
 MoveType FootClass::Can_Enter_Cell(CellClass const * cell, FacingType, int cell_height, CellClass const *, bool use_locomotor_enter_check) const
 {
 	if (Locomotion != NULL && use_locomotor_enter_check) {
-		CellStruct cellnum = (CellStruct &)cell->CellID; // RA2: Can_Enter_Cell at 0x4C86E0 matches only so
+		CellStruct cellnum = (CellStruct &)cell->CellID;
 		return(Locomotion->Can_Enter_Cell(cellnum));
 	}
 	return(MOVE_OK);
@@ -3162,7 +3162,7 @@ MoveType FootClass::Can_Reach(CellClass const * current_cell, FacingType facing,
 			}
 		}
 
-		int height_difference = adjacent_cell->IsUnderBridge ? adjacent_cell->Height - current_cell->Height : cell_height - current_cell->Height; // RA2: Can_Reach at 0x4C8730 matches only so
+		int height_difference = adjacent_cell->IsUnderBridge ? adjacent_cell->Height - current_cell->Height : cell_height - current_cell->Height;
 		int current_height = current_cell->Height;
 
 		switch (abs(height_difference)) {
@@ -4045,7 +4045,7 @@ HRESULT STDMETHODCALLTYPE FootClass::Load(IStream * stream)
 /// <returns>Returns with S_OK if the object was written successfully.</returns>
 HRESULT STDMETHODCALLTYPE FootClass::Save(IStream * stream, BOOL cleardirty)
 {
-	HRESULT result = TechnoClass::Save(stream, cleardirty); // RA2: Save at 0x4C9FE0 matches only so
+	HRESULT result = TechnoClass::Save(stream, cleardirty);
 	if (SUCCEEDED(result)) {
 		int index;
 		int count = RouteQueue.Count();
@@ -4176,7 +4176,7 @@ void FootClass::Stop_Movement_Animation(void)
 /// <returns>bool; Are the two in the same movement zone?</returns>
 bool FootClass::Is_In_Same_Zone_As(ObjectClass const * object) const
 {
-	return(Is_In_Same_Zone(object->Destination_Coord((TechnoClass *)this).As_Cell())); // RA2: Is_In_Same_Zone_As at 0x4CA350 matches only so
+	return(Is_In_Same_Zone(object->Destination_Coord((TechnoClass *)this).As_Cell()));
 }
 
 
@@ -4227,7 +4227,7 @@ void FootClass::Compute_CRC(CRCEngine & crc) const
 bool FootClass::Is_Allowed_To_Recloak(void) const
 {
 	if (BASECLASS::Is_Allowed_To_Recloak()) {
-		if (!Techno_Type_Class()->IsCloakStop || !Locomotion->Is_Moving_Now()) { // RA2: Is_Allowed_To_Recloak at 0x4CA6A0 matches only so
+		if (!Techno_Type_Class()->IsCloakStop || !Locomotion->Is_Moving_Now()) {
 			return(true);
 		}
 	}
@@ -4288,7 +4288,7 @@ bool FootClass::Is_Considered_Slow(void)
 	if (Get_Class_Weapon_Data(0) == NULL) {
 		return(true);
 	}
-	if (Techno_Type_Class()->Level == -1) { // RA2: Is_Considered_Slow at 0x4CA820 matches only so
+	if (Techno_Type_Class()->Level == -1) {
 		return(true);
 	}
 	if (Techno_Type_Class()->DeploysInto != NULL) {
@@ -4308,7 +4308,7 @@ bool FootClass::Is_Considered_Slow(void)
 /// </summary>
 void FootClass::On_Movement_Blocked(void)
 {
-	if (Get_Mission() == MISSION_HUNT) { // RA2: On_Movement_Blocked at 0x4CA880 matches only so
+	if (Get_Mission() == MISSION_HUNT) {
 		Assign_Target(NULL);
 		Assign_Destination(NULL);
 	}
@@ -4509,7 +4509,7 @@ void FootClass::Set_Waypoint_Path(PathType path, char index)
 	if (path != PATH_NONE) {
 		CurrentPath = path;
 		NextWaypoint = index;
-		WaypointClass * wpc = PlayerPtr->Paths[path]->Get_Waypoint(index); // RA2: Set_Waypoint_Path at 0x4CB060 matches only so
+		WaypointClass * wpc = PlayerPtr->Paths[path]->Get_Waypoint(index);
 		WaypointTargetCell = wpc->Location.As_Cell();
 	} else {
 		CurrentPath = PATH_NONE;
@@ -4692,7 +4692,7 @@ bool FootClass::Tiberium_Check(Cell & center)
 	if ((Session.Type != GAME_NORMAL || (!IsOwnedByPlayer || !Map.Is_Shrouded(center.As_Coord(Map.Get_Height_GL(center)))))) {
 		if (!Map.Is_Same_Cell_Zone(Destination_Coord().As_Cell(), center, TClass->MZone, Is_Moving_Onto_Bridge(), false, false)) return(false);
 		CellClass * cptr = &Map[center];
-		if (cptr->Land_Type() == LAND_TIBERIUM && !Can_Enter_Cell(cptr)) { // RA2: Tiberium_Check at 0x4CB6D0 matches only so
+		if (cptr->Land_Type() == LAND_TIBERIUM && !Can_Enter_Cell(cptr)) {
 			return(true);
 		}
 	}
@@ -4911,7 +4911,7 @@ Cell FootClass::Search_For_Weed(int rad)
 	if (Weed_Check(center, 0, 0)) {
 		return(center);
 	} else {
-		Cell cell(0, 0); // RA2: Search_For_Weed at 0x4CC100 matches only so
+		Cell cell(0, 0);
 		for (int radius = 1; radius < rad; radius++) {
 			for (int x = -radius; x <= radius; x++) {
 				cell = center;
@@ -5094,7 +5094,7 @@ ActionType FootClass::What_Action(Cell const & cell, bool check_fog, bool disall
 	}
 
 	if (Map.Is_Shrouded(coord) && action != ACTION_NONE) {
-		if (Techno_Type_Class()->IsMoveToShroud && Map.In_Local_Radar(cell)) { // RA2: What_Action at 0x4CC650 matches only so
+		if (Techno_Type_Class()->IsMoveToShroud && Map.In_Local_Radar(cell)) {
 			if (action != ACTION_PATROL_WAYPOINT) {
 				action = ACTION_MOVE;
 			}
@@ -5125,7 +5125,7 @@ ActionType FootClass::What_Action(ObjectClass const * target, bool disallow_forc
 	}
 
 	if (Map.Is_Shrouded(coord) && action != ACTION_NONE && Session.Type == GAME_NORMAL) {
-		if (Techno_Type_Class()->IsMoveToShroud) { // RA2: What_Action at 0x4CC740 matches only so
+		if (Techno_Type_Class()->IsMoveToShroud) {
 			action = ACTION_MOVE;
 		} else {
 			action = ACTION_NOMOVE;
@@ -5146,7 +5146,7 @@ ActionType FootClass::What_Action(ObjectClass const * target, bool disallow_forc
 int FootClass::Do_MISSION_RESCUE(void)
 {
 	enum {
-		ENGAGE_THREATS, // RA2: Do_MISSION_RESCUE at 0x4CC800 matches only so
+		ENGAGE_THREATS,
 		TRAVELLING
 	};
 

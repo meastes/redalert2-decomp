@@ -24,14 +24,14 @@
 #include "audlist.h" // RA2: the static sounds are in a list of the audio library
 #include "audmem.h" // RA2: and in a pool of it
 #include "ccini.h"
-#include "cell.h" // RA2: the includes this file needs
+#include "cell.h"
 #include "globals.h"
-#include "map.h" // RA2: the includes this file needs
+#include "map.h"
 #include "tactical.h"
 #include "vector.h"
 #include <objidl.h> // RA2: the static sounds are saved to a stream
-#include <stdlib.h> // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
+#include <stdlib.h>
+#include <string.h>
 
 
 DynamicVectorClass<VocClass *> Vocs; // RA2: 0x00AD0818

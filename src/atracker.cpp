@@ -17,14 +17,14 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include "swizzle.h" // RA2: the includes this file needs
-#include "_map.h" // RA2: the includes this file needs
-#include "cell.h" // RA2: the includes this file needs
-#include "foot.h" // RA2: the includes this file needs
+#include "always.h"
+#include "dbgprint.h"
+#include "swizzle.h"
+#include "_map.h"
+#include "cell.h"
+#include "foot.h"
 #include "targetcell.h" // RA2: Append_Radius_Bins takes the center cell through Target_Cell (ra2-decomp)
-#include "tracker.h" // RA2: the includes this file needs
+#include "tracker.h"
 
 
 inline AircraftTrackerClass::~AircraftTrackerClass(void) // RA2: the exit-time destructor at 0x00412650 empties the bins first

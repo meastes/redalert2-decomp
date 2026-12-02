@@ -563,11 +563,11 @@ KeyNumType GadgetClass::Input(void)
 	**	rather the the mouse position at the time we get around to this function.
 	*/
 	if (((key&0xFF) == KN_LMOUSE) || ((key&0xFF) == KN_RMOUSE)) {
-	   mousex = Keyboard->MouseQX;
-	   mousey = Keyboard->MouseQY;
+		mousex = Keyboard->MouseQX;
+		mousey = Keyboard->MouseQY;
 	} else {
-	   mousex = Get_Mouse_X();
-	   mousey = Get_Mouse_Y();
+		mousex = Get_Mouse_X();
+		mousey = Get_Mouse_Y();
 	}
 
 	GadgetClass * over = Extract_Gadget_At(mousex, mousey); // RA2: tells gadgets when the mouse enters or leaves them

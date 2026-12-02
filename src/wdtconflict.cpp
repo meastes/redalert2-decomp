@@ -14,7 +14,7 @@
 #include "data.h"
 #include "language\language.h"
 #include "wdtgameoptions.h"
-#include "wstring.h" // RA2: the includes this file needs
+#include "wstring.h"
 
 using namespace WorldDominationTour;
 

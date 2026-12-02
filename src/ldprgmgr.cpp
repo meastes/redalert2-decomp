@@ -369,10 +369,7 @@ static wchar_t const * Country_Brief(int country)
 static void Upper_Case(wchar_t * text)
 {
 	for (; *text; text++) {
-		// RA2 [spelling]: one arm for each range of letters, each with its own subtraction, where ra2-decomp's
-		// text joins the two ranges in one test. The image has one subtraction; the compiler joins the two arms
-		// after it has given out Draw's registers, and with the arms joined in the source Draw's ebx and ebp
-		// are exchanged through the whole function (lane F137).
+		// RA2: [spelling] one arm for each range of letters, each with its own subtraction (ra2-decomp joins the ranges in one test)
 		if (*text >= 'a' && *text <= 'z') {
 			*text -= 0x20;
 		} else if (*text >= 0xe0 && *text <= 0xfe) {

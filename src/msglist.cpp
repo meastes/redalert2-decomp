@@ -365,7 +365,7 @@ TextLabelClass * MessageListClass::Add_Message(wchar_t const * name, int id, wch
  * HISTORY:                                                                *
  *   11/07/1995 BRR : Created.                                             *
  *=========================================================================*/
-wchar_t * MessageListClass::Get_Message(int id) // RA2: Get_Message at 0x5B5160 matches only so
+wchar_t * MessageListClass::Get_Message(int id)
 {
 	TextLabelClass * gadg;
 
@@ -665,7 +665,7 @@ void MessageListClass::Remove_Edit(void)
  * HISTORY:                                                                *
  *   05/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-wchar_t * MessageListClass::Get_Edit_Buf(void) // RA2: Get_Edit_Buf at 0x5B55E0 matches only so
+wchar_t * MessageListClass::Get_Edit_Buf(void)
 {
 	return(EditBuf + EditInitPos);
 }
@@ -711,7 +711,7 @@ void MessageListClass::Set_Edit_Color(int color)
  * HISTORY:                                                                *
  *   05/05/1995 BRR : Created.                                             *
  *=========================================================================*/
-int MessageListClass::Manage(void) // RA2: Manage at 0x5B5610 matches only so
+int MessageListClass::Manage(void)
 {
 	TextLabelClass * txtlabel;
 	TextLabelClass * next;
@@ -901,7 +901,7 @@ int MessageListClass::Input(KeyNumType &input, wchar_t definput) // RA2: YR's wi
  *=========================================================================*/
 void MessageListClass::Draw(void)
 {
-	wchar_t txt[2] = {0,0}; // RA2: Draw at 0x5B5B30 matches only so
+	wchar_t txt[2] = { 0, 0 };
 
 	if (IsEdit) {
 		Hide_Mouse();

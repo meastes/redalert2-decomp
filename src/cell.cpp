@@ -289,7 +289,7 @@ CellClass::~CellClass(void)
 CellClass::CellClass(void) :
 	BASECLASS(),
 	CellID(CELL_NONE),
-	IsFogVisible(false), // RA2: CellClass at 0x470F10 matches only so
+	IsFogVisible(false),
 	IsFogMapped(false),
 	IsWaypoint(false), // RA2: CellClass at 0x470F10 has no IsFogVisible
 	IsRadarCursor(false),
@@ -898,7 +898,7 @@ bool CellClass::Fixup_LAT(void)
 	 * Fetch the ranges of the LAT transition tile sets. A range is invalid
 	 * (and its family is skipped) if the theater lacks the tile set.
 	 */
-	IsometricTileType waterbridge1 = IsometricTileTypeClass::WaterBridge; // RA2: Fixup_LAT at 0x471D10 matches only so
+	IsometricTileType waterbridge1 = IsometricTileTypeClass::WaterBridge;
 	IsometricTileType waterbridge2 = IsometricTileType(waterbridge1 + 1);
 	if (waterbridge1 == ISOTILE_INVALID) waterbridge2 = ISOTILE_INVALID;
 	IsometricTileType shore1 = IsometricTileTypeClass::ShorePieces;
@@ -1868,7 +1868,7 @@ bool CellClass::Draw_Placement_Cursor(Point2D const & xpoint, Rect const & clipr
 /// <param name="cliprect">The clipping rectangle to draw within.</param>
 /// <param name="shapenum">The shroud shape to draw.</param>
 static int const ShroudTransparent = 0xFE; // RA2: 0x0079DAD0, the constant the inline-assembly copy loop compares against (cell's own .rdata, after ONE_RAD)
-void CellClass::Draw_Shroud_Or_Fog_Shape(Point2D const & drawpoint, Rect const & cliprect, int shapenum) // RA2: 0x00474260; RobinDigitalPro/ra2-1001-decomp's text (src/m85/src/cell.cpp at b389f3b, 1.001) in this tree's names. Inline assembly with no archive __asm here (TibSun cell.cpp has no fast path): binary-derived inline assembly (user, 2026-11-29; lane O140, landed by lane O141)
+void CellClass::Draw_Shroud_Or_Fog_Shape(Point2D const & drawpoint, Rect const & cliprect, int shapenum) // RA2: 0x00474260; RobinDigitalPro/ra2-1001-decomp's text (1.001, b389f3b) in this tree's names, with binary-derived inline assembly (TibSun cell.cpp has no fast path)
 {
 	static bool shapes_loaded = false;
 	static ShapeSet const * shadow_shapes = NULL;
@@ -2445,7 +2445,7 @@ void CellClass::Draw_Shadow_Cast(Point2D const & point, Rect const & cliprect)
 
 	Fetch_Icon(isotype, subtile, NULL, false);
 	if (isotype->IsShadowCaster) {
-		isotype->Draw_Shadow_Caster(subtile, LogicalSurface, Point2D(point.X, point.Y - 15 * Height), cliprect, -2 - 15 * (Height - 4)); // RA2: Draw_Shadow_Cast at 0x4755D0 matches only so
+		isotype->Draw_Shadow_Caster(subtile, LogicalSurface, Point2D(point.X, point.Y - 15 * Height), cliprect, -2 - 15 * (Height - 4));
 	}
 }
 
@@ -3261,7 +3261,7 @@ int CellClass::Tiberium_Adjust(bool pregame)
 	if (Overlay != OVERLAY_NONE) {
 		static int _adj[13] = {0,1,3,4,6,7,8,10,11,7,0,1,6};
 
-		TiberiumType tibtype = Which_Tiberium_Type(Overlay); // RA2: Tiberium_Adjust at 0x476BA0 matches only so
+		TiberiumType tibtype = Which_Tiberium_Type(Overlay);
 		if (tibtype != TIBERIUM_NONE) {
 			TiberiumClass * tiberium = Tiberiums[tibtype];
 			int	count = 0;
@@ -3971,7 +3971,7 @@ bool CellClass::Is_Clear_To_Move(SpeedType loco, bool ignoreinfantry, bool ignor
 	*/
 	OverlayTypeClass const * overlay = NULL;
 	if (Overlay != OVERLAY_NONE) {
-	 	overlay = OverlayTypes[Overlay];
+		overlay = OverlayTypes[Overlay];
 	}
 	if (overlay != NULL && overlay->IsWall) {
 		if (check != MZONE_DESTROYER && check != MZONE_AMPHIBIOUS_DESTROYER && check != MZONE_INFANTRY_DESTROYER && (check != MZONE_CRUSHER && check != MZONE_AMPHIBIOUS_CRUSHER || !overlay->IsCrushable)) {
@@ -4041,7 +4041,7 @@ bool CellClass::Can_Tiberium_Grow(void) const
 {
 	if (!Scen->IsTibGrowth) return(false);
 
-	TiberiumType tiberium = Which_Tiberium_Type(Overlay); // RA2: Can_Tiberium_Grow at 0x4788E0 matches only so
+	TiberiumType tiberium = Which_Tiberium_Type(Overlay);
 
 	if (tiberium == TIBERIUM_NONE) return(false);
 
@@ -4078,7 +4078,7 @@ bool CellClass::Can_Tiberium_Spread(void) const
 {
 	if (!Scen->Special.IsTSpread) return(false);
 
-	TiberiumType tiberium = Which_Tiberium_Type(Overlay); // RA2: Can_Tiberium_Spread at 0x478950 matches only so
+	TiberiumType tiberium = Which_Tiberium_Type(Overlay);
 
 	if (tiberium == TIBERIUM_NONE) return(false);
 
@@ -4117,7 +4117,7 @@ inline TiberiumType Overlay_Tiberium(CellClass const * cell) { return Which_Tibe
 bool CellClass::Grow_Tiberium(void)
 {
 	if (Can_Tiberium_Grow()) {
-		return(Place_Tiberium(Overlay_Tiberium(this), 1)); // RA2: Grow_Tiberium at 0x4789D0 matches only so
+		return(Place_Tiberium(Overlay_Tiberium(this), 1));
 	}
 	return(false);
 }
@@ -4145,7 +4145,7 @@ bool CellClass::Spread_Tiberium(bool forced)
 		if (!Can_Tiberium_Spread()) return(false);
 	}
 
-	TiberiumType tibtype = Which_Tiberium_Type(Overlay); // RA2: Spread_Tiberium at 0x478A40 matches only so
+	TiberiumType tibtype = Which_Tiberium_Type(Overlay);
 
 	if (!forced) {
 		if (tibtype == TIBERIUM_NONE) return(false);
@@ -4211,7 +4211,7 @@ bool CellClass::Can_Tiberium_Germinate(TiberiumClass const * tiberium) const
 
 	if (Overlay != OVERLAY_NONE) return(false);
 
-	if (Ramp != RAMP_NONE) return(false); // RA2: Can_Tiberium_Germinate at 0x478BA0 matches only so
+	if (Ramp != RAMP_NONE) return(false);
 
 	if (ITType >= ISOTILE_FIRST && ITType < IsometricTileTypes.Count() && !IsometricTileTypes[ITType]->IsAllowTiberium) return(false);
 
@@ -4254,7 +4254,7 @@ HRESULT STDMETHODCALLTYPE CellClass::Load(IStream * stream)
 			}
 		}
 
-		PixelFX = NULL; // RA2: Load at 0x478CB0 matches only so
+		PixelFX = NULL;
 
 		int id = CellID.X + CellID.Y * MAP_CELL_W;
 		if (Map.Array[id] != NULL) {
@@ -4341,7 +4341,7 @@ void CellClass::Recalc_Passability(void)
 			Passability = PASSABLE_NO;
 			return;
 		}
-		if (overlay->IsARock) { // RA2: Recalc_Passability at 0x478F40 matches only so
+		if (overlay->IsARock) {
 			Passability = PASSABLE_NO;
 			return;
 		}
@@ -4416,7 +4416,7 @@ void CellClass::Init_Drawer(LightConvertClass * drawer, int intensity, int ambie
 	int red_tint, green_tint, blue_tint;
 
 	if (drawer != NULL) {
-		if (Drawer != NULL) { // RA2: Init_Drawer at 0x4790F0 matches only so
+		if (Drawer != NULL) {
 			Dec_Drawer_Ref_Count(Drawer);
 		}
 		Drawer = drawer;
@@ -4688,7 +4688,7 @@ FacingType CellClass::Bounce_Direction(Coord const & xorigin) const
 	int dx = CellID.X - origin.X;
 	int dy = CellID.Y - origin.Y;
 
-	static FacingType const facing_lookup[9] = { // RA2: Bounce_Direction at 0x479AC0 matches only so
+	static FacingType const facing_lookup[9] = {
 		FACING_NW, FACING_N, FACING_NE,
 		FACING_W, FACING_NONE, FACING_E,
 		FACING_SW, FACING_S, FACING_SE
@@ -4752,7 +4752,7 @@ void CellClass::Dec_Drawer_Ref_Count(LightConvertClass * convert) const
 /// <returns>bool; Is this cell part of a tunnel?</returns>
 bool CellClass::Has_Tunnel(void) const
 {
-	int count = Tubes.Count(); // RA2: Has_Tunnel at 0x479CC0 matches only so
+	int count = Tubes.Count();
 	return(Tube >= TUBE_FIRST && Tube < count && Land == LAND_TUNNEL);
 }
 
@@ -4794,7 +4794,7 @@ bool CellClass::Is_Near_Tunnel_NW(void) const
 			}
 			CellClass const * west3 = &west2->Adjacent_Cell(FACING_W);
 			if (west3 != NULL) {
-				if (west2->Has_Tunnel() && !west3->Has_Tunnel()) { // RA2: Is_Near_Tunnel_NW at 0x479CF0 matches only so
+				if (west2->Has_Tunnel() && !west3->Has_Tunnel()) {
 					return(true);
 				}
 			}
@@ -4917,7 +4917,7 @@ wchar_t const * CellClass::Tiberium_Name(void) const // RA2: returns the type's 
 /// <returns>Returns with the tiberium type found, or TIBERIUM_NONE if there is none.</returns>
 TiberiumType CellClass::Tiberium_Type_Here(void) const
 {
-	return(Which_Tiberium_Type(Overlay)); // RA2: Tiberium_Type_Here at 0x47A220 matches only so
+	return(Which_Tiberium_Type(Overlay));
 } // RA2: Tiberium_Type_Here at 0x47A220 has no return(TIBERIUM_NONE);
 
 
@@ -4951,7 +4951,7 @@ int CellClass::Tiberium_Value(void) const
 /// <returns>bool; Is this a water tile?</returns>
 bool CellClass::Is_Tile_Water(void) const
 {
-	return(ITType >= IsometricTileTypeClass::WaterSet && ITType < IsometricTileTypeClass::WaterSet + 14); // RA2: Is_Tile_Water at 0x47A270 matches only so
+	return(ITType >= IsometricTileTypeClass::WaterSet && ITType < IsometricTileTypeClass::WaterSet + 14);
 }
 
 
@@ -4967,7 +4967,7 @@ LEPTON CellClass::Occupier_Height(void) const
 	Coord coord(CELL_LEPTON_W / 2, CELL_LEPTON_H / 2, 0);
 	coord.Z = Get_Height(coord);
 
-	BuildingClass * building = NULL; // RA2: Occupier_Height at 0x47A290 matches only so
+	BuildingClass * building = NULL;
 	if (GameActive) {
 		ObjectClass * object = Cell_Occupier();
 		while (object != NULL) {
@@ -5015,7 +5015,7 @@ void CellClass::Detach(AbstractClass const * target)
 		UnusedCell = NULL;
 	}
 	if (FoggedObjects != NULL) {
-		if (target->Fetch_RTTI() == RTTI_FOGGEDOBJECT) { // RA2: Detach at 0x47A340 matches only so
+		if (target->Fetch_RTTI() == RTTI_FOGGEDOBJECT) {
 			FoggedObjects->Delete((FoggedObjectClass *)target);
 		}
 	}
@@ -5075,7 +5075,7 @@ void CellClass::Register_As_Dirty(void)
 {
 	Point2D point;
 	TacticalMap->Coord_To_Pixel(Coord_Whole(CellID), point);
-	point.Y += TacticalRect.Y - 15 * Height; // RA2: Register_As_Dirty at 0x47A4E0 matches only so
+	point.Y += TacticalRect.Y - 15 * Height;
 	point -= Point2D(30, 15);
 	TacticalMap->Register_Dirty_Area(Rect(point, 60, 30));
 }
@@ -5115,7 +5115,7 @@ bool CellClass::Can_Place_Veins(void)
 	if (Ramp <= RAMP_SOUTH) {
 		if (Land != LAND_WATER && Land != LAND_ROCK && Land != LAND_ICE && Land != LAND_BEACH) {
 			if (Overlay == OVERLAY_NONE || OverlayTypes[Overlay]->IsVeins) {
-				for (FacingType dir = FACING_N; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) { // RA2: Can_Place_Veins at 0x47A670 matches only so
+				for (FacingType dir = FACING_N; dir < FACING_COUNT; dir = FacingType(dir + FACING_90)) {
 					CellClass const & adjacent = ((CellClass const *)this)->Adjacent_Cell(dir);
 					if (adjacent.Ramp > RAMP_SOUTH && Ramp == RAMP_NONE) {
 						if (adjacent.Overlay == OVERLAY_NONE || !OverlayTypes[adjacent.Overlay]->IsVeins) {
@@ -5348,7 +5348,7 @@ bool CellClass::Is_Tile_Cliff(void) const
 	}
 
 	if (IS_TILE_IN_VALID_SET(CliffRamps, CLIFF_RAMPS_COUNT)) return(true);
-	if (IS_TILE_IN_VALID_SET(WaterCaves, 4)) return(true); // RA2: Is_Tile_Cliff at 0x47B5E0 matches only so
+	if (IS_TILE_IN_VALID_SET(WaterCaves, 4)) return(true);
 	if (IS_TILE_IN_VALID_SET(BridgeSet, BRIDGE_COUNT)) return(true);
 	if (IS_TILE_IN_VALID_SET(TrainBridgeSet, TRAIN_BRIDGE_COUNT)) return(true);
 	if (IS_TILE_IN_VALID_SET(DestroyableCliffs, DESTROYABLE_CLIFFS_COUNT)) return(true);
@@ -5550,7 +5550,7 @@ bool CellClass::Is_Tile_Clear_To_Sand_LAT(void) const
 /// <returns>bool; Is this one of the clear to green transition tiles?</returns>
 bool CellClass::Is_Tile_Clear_To_Green_LAT(void) const
 {
-	if (ITType == IsometricTileTypeClass::GreenTile || (ITType >= IsometricTileTypeClass::ClearToGreenLat && ITType < IsometricTileTypeClass::ClearToGreenLat + 16)) { // RA2: Is_Tile_Clear_To_Green_LAT at 0x47B9C0 matches only so
+	if (ITType == IsometricTileTypeClass::GreenTile || (ITType >= IsometricTileTypeClass::ClearToGreenLat && ITType < IsometricTileTypeClass::ClearToGreenLat + 16)) {
 		return(true);
 	}
 
@@ -5584,7 +5584,7 @@ bool CellClass::Should_Draw_As_Cloaked(HousesType house) const
 {
 	if (PlayerPtr != NULL) {
 		if (Is_Cloaked(house)) {
-			if (house == PlayerPtr->HeapID) { // RA2: Should_Draw_As_Cloaked at 0x47BA10 matches only so
+			if (house == PlayerPtr->HeapID) {
 				return(true);
 			}
 			if (!Is_Sensed(PlayerPtr->HeapID)) {
@@ -5877,7 +5877,7 @@ bool CellClass::Is_Cloaked(HousesType house) const
 /// <returns>bool; Is the cell sensed by that house?</returns>
 bool CellClass::Is_Sensed(HousesType house) const
 {
-	return((short)SensorsOfHouses[house] > 0); // RA2: Is_Sensed at 0x47C2E0 matches only so
+	return((short)SensorsOfHouses[house] > 0);
 }
 
 
@@ -5919,7 +5919,7 @@ void CellClass::Uncloaked_By(HousesType house)
 /// </summary>
 void CellClass::Sensed_By(HousesType house)
 {
-	SensorsOfHouses[house]++; // RA2: Sensed_By at 0x47C360 matches only so
+	SensorsOfHouses[house]++;
 }
 
 
@@ -5930,7 +5930,7 @@ void CellClass::Sensed_By(HousesType house)
 /// </summary>
 void CellClass::Unsensed_By(HousesType house)
 {
-	SensorsOfHouses[house]--; // RA2: Unsensed_By at 0x47C370 matches only so
+	SensorsOfHouses[house]--;
 }
 
 
@@ -6065,7 +6065,7 @@ void CellClass::Unshroud(void) // RA2: not in TibSun, at 0x47C900
 /// </summary>
 void CellClass::On_Bridge_Collapse(void)
 {
-	ObjectClass * next; // RA2: On_Bridge_Collapse at 0x47C930 matches only so
+	ObjectClass * next;
 	if (BridgeFlag.Composite) {
 		Point2D pt(CellID.X * CELL_LEPTON_W + CELL_LEPTON_W / 2, CellID.Y * CELL_LEPTON_H + CELL_LEPTON_H / 2);
 		Coord coord;

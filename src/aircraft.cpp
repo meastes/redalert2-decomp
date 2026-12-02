@@ -548,7 +548,7 @@ void AircraftClass::Draw_It(Point2D const & xpoint, Rect const & cliprect) const
 
 		brightness = (HeightAGL / (2 * LEVEL_LEPTON_H)) * brightness; // RA2: height term first
 		int newbrightness = Map[coord].Brightness + Rule->ExtraAircraftLight; // RA2: cell light + extra, then the height term
-		newbrightness += brightness; // RA2: Draw_It at 0x4141C0 matches only so
+		newbrightness += brightness;
 
 		/*
 		**	Actually draw the root body of the unit.
@@ -1362,7 +1362,7 @@ int AircraftClass::Do_MISSION_MOVE_Normal(void)
 			if (NavCom == NULL) {
 				Enter_Idle_Mode();
 			} else {
-				Assign_Destination(New_LZ(NavCom), true); // RA2: Do_MISSION_MOVE_Normal at 0x416010 matches only so
+				Assign_Destination(New_LZ(NavCom), true);
 				Status = TAKE_OFF;
 			}
 			break;
@@ -1997,7 +1997,7 @@ bool AircraftClass::Active_Click_With(ActionType action, ObjectClass * object, b
 	switch (action) {
 
 		case ACTION_TOTE:
-			return(Player_Assign_Mission(MISSION_MOVE, NULL, object)); // RA2: Active_Click_With at 0x4174B0 matches only so
+			return(Player_Assign_Mission(MISSION_MOVE, NULL, object));
 
 		case ACTION_NOMOVE:
 			return(false);
@@ -2087,7 +2087,7 @@ ActionType AircraftClass::What_Action(ObjectClass const * target, bool disallow_
 {
 	ActionType action = BASECLASS::What_Action(target, disallow_force);
 
-	if (action == ACTION_TOGGLE_SELECT) { // RA2: What_Action at 0x417840 matches only so
+	if (action == ACTION_TOGGLE_SELECT) {
 		return(action);
 	}
 
@@ -2180,7 +2180,7 @@ ActionType AircraftClass::What_Action(Cell const & cell, bool check_fog, bool di
 
 	ActionType action = BASECLASS::What_Action(cell, check_fog, disallow_force);
 
-	if (action == ACTION_ATTACK && Get_Class_Weapon_Data(0)->Weapon == NULL) { // RA2: What_Action at 0x417840 matches only so
+	if (action == ACTION_ATTACK && Get_Class_Weapon_Data(0)->Weapon == NULL) {
 		action = ACTION_NONE;
 	}
 
@@ -2881,7 +2881,7 @@ FacingType AircraftClass::Desired_Load_Dir(ObjectClass * object, Cell & moveto) 
 	moveto = CELL_NONE;
 
 	Cell center = Center_Coord().As_Cell();
-	for (int face = FACING_N; face < FACING_COUNT; face++) { // RA2: Desired_Load_Dir at 0x418CF0 matches only so
+	for (int face = FACING_N; face < FACING_COUNT; face++) {
 		moveto = AdjacentCell[(int)_toface[face] & 7] + center;
 		if (Map.In_Radar(moveto) && (object->Center_Coord().As_Cell() == moveto || Map[moveto].Is_Clear_To_Move(SPEED_FOOT, false, false))) {
 			return(FACING_N);
@@ -2967,7 +2967,7 @@ AbstractClass * AircraftClass::Good_Fire_Location(AbstractClass * target) const
 		**	Try to get closer to a target that is moving.
 		*/
 		Coord altcoord = COORD_NONE;
-		if (target->AbstractFlags & ABSTRACT_FOOT) { // RA2: Good_Fire_Location at 0x418F10 matches only so
+		if (target->AbstractFlags & ABSTRACT_FOOT) {
 			AbstractClass * alttarg = ((FootClass *)target)->NavCom;
 			if (alttarg != NULL) {
 				altcoord = alttarg->Center_Coord();
@@ -3045,7 +3045,7 @@ bool AircraftClass::Cell_Seems_Ok(Cell const & cell, bool strict) const
 		return(true);
 	}
 
-	if (Class->Spawned) { // RA2: Cell_Seems_Ok at 0x419250 matches only so
+	if (Class->Spawned) {
 		TechnoClass * techno = Map[cell].Cell_Techno();
 		if (techno != NULL) {
 			if (techno->SpawnManager != NULL || techno->Techno_Type_Class()->Spawned) {
@@ -3814,7 +3814,7 @@ void AircraftClass::Write_INI(CCINIClass & ini)
 			sprintf(uname, "%d", index);
 
 			sprintf(buf, "%s,%s,%d,%d,%d,%d,%s,%s,%d,%d,%d,%d",
-				(char const *)air->House->IniName, // RA2: Write_INI at 0x41A6C0 matches only so
+				(char const *)air->House->IniName,
 				(char const *)air->Class->IniName,
 				(int)(air->HealthRatio * 256),
 				air->PositionCell.X,
@@ -3973,7 +3973,7 @@ HRESULT STDMETHODCALLTYPE AircraftClass::Load(IStream * stream)
 		TargetTracker.Add_Index(Fetch_ID(), this);
 
 		Swizzle_Pointer(&Class);
-		Swizzle_Pointer(&DockNowHeadingTo); // RA2: Load at 0x41AB80 matches only so
+		Swizzle_Pointer(&DockNowHeadingTo);
 
 		result = S_OK;
 	}
@@ -4066,7 +4066,7 @@ void AircraftClass::Compute_CRC(CRCEngine & crc) const
 void AircraftClass::Detach(AbstractClass const * target, bool all)
 {
 	BASECLASS::Detach(target, all);
-	if (DockNowHeadingTo == target) { // RA2: Detach at 0x41ADB0 matches only so
+	if (DockNowHeadingTo == target) {
 		DockNowHeadingTo = NULL;
 	}
 	if (Class == target) {

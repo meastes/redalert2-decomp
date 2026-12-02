@@ -902,7 +902,7 @@ class HouseClass : public AbstractClass, public IHouse, public IPublicHouse, pub
 		void Clear_Production_Pending(RTTIType type, bool naval, int category); // RA2: 0x4EB6D0; production of the kind is no longer pending
 		bool Is_Production_Pending(RTTIType type, bool naval, int category); // RA2: 0x4EB770; production of the kind is pending
 		void Assign_Production_Pending(RTTIType type, bool naval, int category, bool value); // RA2: 0x4EB810; sets the pending state of the kind
-		// RA2: TibSun's QuantityB/U/I/A (inline, called nowhere) are dropped: the parameters added below would otherwise unmatch wonline Draw_Player_List, ownrdraw Slide_Dialog and astar Build_Final_Path and firewall Analyse_Ports (header-count effect; Suspend_Production 0x4E63F0 stays held for the same reason)
+		// RA2: TibSun's QuantityB/U/I/A (inline, called nowhere) are not in this header
 		void Set_Factory(FactoryClass * factory, RTTIType rtti, bool = false, int = 0); // RA2: 0x4EB8C0 takes the factory first, then the kind, the ship flag and the build category
 		void Update_Production_Mode(RTTIType type);
 		void Production_Status_Changed(void) { IsRecalcNeeded = true; } // RA2: TibSun's inline member (house.h; ra2-decomp's house.h has it too), used by BuildingClass::Captured

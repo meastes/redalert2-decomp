@@ -1,5 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright 2026 ra2-decomp contributors
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2026 ra2-decomp contributors
+ ******************************************************************************/
 
 #include <stdlib.h>
 #include "always.h"

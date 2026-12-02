@@ -13,7 +13,7 @@
 #include "wdtnet.h"
 
 /*
- * RA2: WorldDominationTour::Campaign in a header of its own (lane O99), out of wdtnet.h. A unit that sees this class
+ * RA2: WorldDominationTour::Campaign in a header of its own, out of wdtnet.h. A unit that sees this class
  * instantiates DynamicVectorClass<rc_ptr<Conflict> > for its Conflicts member, and VC6 then gives rc_ptr<Conflict>'s
  * vtable the vector deleting destructor; wdtconflict's object carries the scalar one (0x00727CC0), so its unit never
  * saw the class.

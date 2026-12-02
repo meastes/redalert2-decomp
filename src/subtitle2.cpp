@@ -17,16 +17,16 @@
 **	from 0x0069B680.
 */
 
-#include "always.h" // RA2: the includes this file needs
-#include <stddef.h> // RA2: the includes this file needs
-#include <stdlib.h> // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
-#include <wchar.h> // RA2: the includes this file needs
-#include "subtitle.h" // RA2: the includes this file needs
+#include "always.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+#include <wchar.h>
+#include "subtitle.h"
 #include "subtitleparser.h"
-#include "straw.h" // RA2: the includes this file needs
-#include "vector.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
+#include "straw.h"
+#include "vector.h"
+#include "dbgprint.h"
 #include "globals.h"
 #include "readline.h"
 

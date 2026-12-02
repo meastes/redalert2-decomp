@@ -57,7 +57,7 @@
 #include "building.h"
 #include "builtype.h"
 #include "bullet.h"
-#include "bullettype.h" // RA2: the missile actions create bullets through their type; moved from the appended tail to its alphabetical place: archive convention, no reference lists it for this unit, the image cannot confirm
+#include "bullettype.h" // RA2: the missile actions create bullets through their type
 #include "ccrand.h"
 #include "cell.h"
 #include "combat.h"
@@ -278,7 +278,7 @@ TActionClass::~TActionClass(void)
 	AbstractTypePtrTracker.Delete(this);
 	EventActionPtrTracker.Delete(this);
 	Actions.Delete(this);
-	Text[0] = 0; // RA2: ~TActionClass at 0x6AD4F0 matches only so
+	Text[0] = 0;
 }
 
 
@@ -588,10 +588,10 @@ bool TActionClass::operator() (HouseClass * house, ObjectClass * object, Trigger
 		object = NULL;
 	}
 
-	/* 
+	/*
 	 * AircraftClass debug prints expose that mission functions were named TAction_MISSION_X.
 	 * This suggests that switches on enums like this used a macro taking the enum as input.
-	 * 
+	 *
 	 * Simplifies invoking the right function and checking we aren't missing any case.
 	 */
 	#define INVOKE(e) case TACTION_ ## e: success = TAction_ ## e (house, object, trig, cell); break;
@@ -753,7 +753,7 @@ bool TActionClass::TAction_ACTIVATE_FIRESTORM(HouseClass *, ObjectClass *, Trigg
 /// <summary>
 /// Calls down a lightning bolt at the effect waypoint.
 /// </summary>
-bool TActionClass::TAction_ION_LIGHTNING_STRIKE(HouseClass * , ObjectClass * , TriggerClass * , Cell const & ) // RA2: TAction_ION_LIGHTNING_STRIKE at 0x6AF950 matches only so
+bool TActionClass::TAction_ION_LIGHTNING_STRIKE(HouseClass *, ObjectClass *, TriggerClass *, Cell const &)
 {
 	IonStormClass::Lightning_Bolt(Scen->Get_Waypoint_Cell(EffectLocation));
 	return(true);
@@ -804,7 +804,7 @@ bool TActionClass::TAction_WAKEUP_SELF(HouseClass * , ObjectClass * , TriggerCla
 		TechnoClass * techno = Technos[index];
 		if (techno->RTTI != RTTI_BUILDING && techno->IsActive && techno->IsDown && techno->Tag != NULL && techno->Tag->Is_Trigger_Attached(trigger)) {
 			if (techno->Mission == MISSION_SLEEP || techno->Mission == MISSION_HARMLESS) {
-				techno->QueueMission(MISSION_GUARD, false); // RA2: TAction_WAKEUP_SELF at 0x6AFAB0 matches only so
+				techno->QueueMission(MISSION_GUARD, false);
 			}
 		}
 	}
@@ -851,7 +851,7 @@ bool TActionClass::TAction_WAKEUP_ALL_SLEEP(HouseClass * house, ObjectClass * , 
 	for (int index = 0; index < Feet.Count(); index++) {
 		FootClass * techno = Feet[index];
 		if (techno->Mission == MISSION_SLEEP && techno->Strength > 0 && techno->IsActive && techno->IsDown && !techno->IsInLimbo && house != techno->House ) {
-			techno->QueueMission(MISSION_GUARD, false); // RA2: TAction_WAKEUP_ALL_SLEEP at 0x6AFBA0 matches only so
+			techno->QueueMission(MISSION_GUARD, false);
 		}
 	}
 	return(true);
@@ -866,7 +866,7 @@ bool TActionClass::TAction_WAKEUP_ALL_HARMLESS(HouseClass * house, ObjectClass *
 	for (int index = 0; index < Feet.Count(); index++) {
 		FootClass * techno = Feet[index];
 		if (techno->Mission == MISSION_HARMLESS && techno->Strength > 0 && techno->IsActive && techno->IsDown && !techno->IsInLimbo && techno->House == house) {
-			techno->QueueMission(MISSION_GUARD, false); // RA2: TAction_WAKEUP_ALL_HARMLESS at 0x6AFC20 matches only so
+			techno->QueueMission(MISSION_GUARD, false);
 		}
 	}
 	return(true);
@@ -881,7 +881,7 @@ bool TActionClass::TAction_WAKEUP_ALL_HARMLESS(HouseClass * house, ObjectClass *
 bool TActionClass::TAction_WAKEUP_GROUP(HouseClass * , ObjectClass * , TriggerClass * , Cell const & )
 {
 	for (int index = 0; index < Technos.Count(); index++) {
-		TechnoClass * foot = Technos[index]; // RA2: TAction_WAKEUP_GROUP at 0x6AFCA0 matches only so
+		TechnoClass * foot = Technos[index];
 		if (foot->Group == Data.Value &&
 				(foot->Mission == MISSION_SLEEP || foot->Mission == MISSION_HARMLESS) &&
 				foot->Strength > 0 &&
@@ -1524,7 +1524,7 @@ bool TActionClass::TAction_PLAY_INGAME_MOVIE_PAUSE(HouseClass * , ObjectClass * 
 /// </summary>
 bool TActionClass::TAction_PLAY_SOUND(HouseClass * , ObjectClass * , TriggerClass * , Cell const & )
 {
-	VocClass::PlayGlobal(Data.Sound, 1.0f, 0x2000); // RA2: TAction_PLAY_SOUND at 0x6B0D70 matches only so
+	VocClass::PlayGlobal(Data.Sound, 1.0f, 0x2000);
 	return(true);
 }
 
@@ -1793,7 +1793,7 @@ bool TActionClass::TAction_CREATE_TEAM(HouseClass * , ObjectClass * , TriggerCla
 {
 	ScenarioInit++;
 	if (Team != NULL) {
-		Team->Create_One_Of(NULL); // RA2: TAction_CREATE_TEAM at 0x6B1420 matches only so
+		Team->Create_One_Of(NULL);
 	}
 	ScenarioInit--;
 	return(true);
@@ -2325,7 +2325,7 @@ bool TActionClass::TAction_ENABLE_TRIGGER(HouseClass * , ObjectClass * , Trigger
 	if (Trigger != NULL) {
 		for (int index = 0; index < Triggers.Count(); index++) {
 			if (Triggers[index]->Class == Trigger) {
-				if ((Scen->Difficulty != 0 || Triggers[index]->Class->IsEnabledOnEasy) && // RA2: TAction_ENABLE_TRIGGER at 0x6B1F10 matches only so
+				if ((Scen->Difficulty != 0 || Triggers[index]->Class->IsEnabledOnEasy) &&
 					(Scen->Difficulty != 1 || Triggers[index]->Class->IsEnabledOnMedium) &&
 					(Scen->Difficulty != 2 || Triggers[index]->Class->IsEnabledOnHard)) {
 					Triggers[index]->Enable();
@@ -2863,7 +2863,7 @@ char const * Name_From_Action(TActionType action)
 NeedType Action_Needs(TActionType action) // RA2: 0x6B2AB0, RA2's actions and needs
 {
 	switch (action) {
-		case TACTION_TEXT_TRIGGER: // RA2: Action_Needs at 0x6B2AB0 matches only so
+		case TACTION_TEXT_TRIGGER:
 		case TACTION_SET_TIMER_TEXT:
 			return(NEED_TEXT);
 

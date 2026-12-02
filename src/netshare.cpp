@@ -1065,7 +1065,7 @@ int IsColorChangePending; // RA2: set by wonline when the host accepts, tested a
 /// <param name="options">The encoded option string as received.</param>
 /// <param name="name">Name of the player the options came from.</param>
 /// <returns>bool; Did the scenario change?</returns>
-bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA2: 0x005C3FF0, replaces TibSun's DecodePubGameopt; ra2-decomp's text for the Yuri's Revenge twin (DecodePubGameopt 0x005E3D10, src/netshare.cpp) in this tree's names, without the Yuri's Revenge parts (NAT debug line, waypoints, coop start spots, difficulty, teams and starts); the executable decodes every kind of game options string (Z, O, A, C, L, G, K, P and the host's full options) and returns true when the scenario changed. This executable's shapes where it differs from the twin (lanes F65, F71): no lock wrapper (an early return), the observer dialog test as one condition, the twin's predicate Is_Real_Player_Entry in the observer test, one number a slot in AI_Slot_String and 32-byte lists. The map-state case is the twin's (three calls) and the slot's narrow name is held in a named local at both slot name comparisons ([compiler-local], lane F143: with the name passed straight on to _stricmp the sender, the string's copy and zero take other registers through the whole function, 7,828 B by position; the three map-state calls or the named value alone leave it so, each is half of the turn)
+bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA2: 0x005C3FF0, replaces TibSun's DecodePubGameopt: decodes every kind of game options string (Z, O, A, C, L, G, K, P and the host's full options), true when the scenario changed; ra2-decomp's Yuri's Revenge twin text (0x005E3D10) without its Yuri's Revenge parts; [compiler-local] the slot's narrow name in a named local
 {
 	static int _last_game_speed = -1; // RA2: 0x007E6DD8, the previous options are kept in function statics: three ints in the data segment
 	static int _last_credits = -1; // RA2: 0x007E6DDC
@@ -1087,7 +1087,7 @@ bool __fastcall Net2DecodeGameopt(char const * options, char const * name) // RA
 		switch (token[1]) {
 			case '1': {
 				for (int i = 0; i < 8; i++) {
-					char * slot_name = Wide_To_Narrow(Session.Slots[i]->Name); // RA2: the slot's narrow name is held in a named local at both of this function's slot name comparisons ([compiler-local], lane F143)
+					char * slot_name = Wide_To_Narrow(Session.Slots[i]->Name); // RA2: [compiler-local] the slot's narrow name in a named local
 					if (_stricmp(name, slot_name) == 0) {
 						char buffer[128];
 						strcpy(buffer, &token[3]);
@@ -2028,10 +2028,7 @@ static inline void Populate_Scenario_List(HWND window, MultiplayerGameMode * mod
 }
 
 
-// RA2: the tool tip request's item and text as the map dialog reads them. [helper] (lane F140): the executable's inline
-// decisions in Scenario_DlgProc count four code-free inline calls in its tool tip case (with them the mode list's copy of
-// Populate_Scenario_List calls the vector's constructor and expands Clear as the executable does); the control's window is
-// read directly (through an accessor the code is not the executable's). No reference text has these two.
+// RA2: [helper] the tool tip request's item and text as the map dialog reads them (no reference text has these two)
 inline int Request_Item(ToolTipTextRequest * request) { return(request->Item); }
 inline WideWstring & Request_Text(ToolTipTextRequest * request) { return(request->Text); }
 
@@ -2042,7 +2039,7 @@ inline WideWstring & Request_Text(ToolTipTextRequest * request) { return(request
 /// </summary>
 /// <returns>Returns with TRUE if the message was dealt with here, FALSE to leave it to the
 /// dialog manager.</returns>
-int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005C69E0, ra2-decomp's twin text (Yuri's Revenge 0x005E6920) in this tree's names; RA2's differences (lane F140): the mode list's case looks its mode up in place as Accept_Map_Selection does, the start passes the mode's index through Get_ID and tests the scenario index in place ([spelling]: the random map case keeps Select_Scenario_Index, where the executable calls Select_List_Item_By_Data), the tool tip case reads the request through Request_Item and Request_Text ([helper])
+int CALLBACK Scenario_DlgProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) // RA2: 0x005C69E0, ra2-decomp's twin text (Yuri's Revenge 0x005E6920) with RA2's differences: the mode looked up in place as Accept_Map_Selection does, the start's index through Get_ID with the scenario index tested in place, the tool tip request read through Request_Item and Request_Text ([helper]); [spelling] the random map case keeps Select_Scenario_Index
 {
 	switch (message) {
 		case WM_DRAWITEM:
@@ -2561,7 +2558,7 @@ bool Set_Scenario_Info_From_Index(int index)
 /// have all answered, the compressed image is handed to the remote file sender.
 /// </summary>
 /// <remarks>Only the game host should call this routine.</remarks>
-void __fastcall Send_Map_Preview(MapPreviewClass * preview); // RA2: the definition is not exact yet
+void __fastcall Send_Map_Preview(MapPreviewClass * preview); // RA2: declared ahead of its definition
 void __fastcall Send_Map_Preview(MapPreviewClass * preview) // RA2: 0x005C7EF0, TibSun's Send_Preview_To_Guests takes no preview; it is called when a guest asks for the preview
 {
 	CDTimerClass<SystemTimerClass> response_timer;
@@ -3170,7 +3167,7 @@ void __fastcall Release_Slot_By_Name(char const * name) // RA2: 0x005C9270, not 
 	}
 }
 
-bool __fastcall Is_Real_Player_Entry(NodeNameType * entry) // RA2: 0x005C9320, not in TibSun; the entry is a player: not open, closed, waiting, observer or a computer player; the value is a plain expression, the executable returns it in eax
+bool __fastcall Is_Real_Player_Entry(NodeNameType * entry) // RA2: 0x005C9320, not in TibSun; the entry is a player: not open, closed, waiting, observer or a computer player
 {
 	return(entry != NULL && entry != LobbyOpenEntry && entry != LobbyClosedEntry && entry != LobbyWaitingEntry && entry != LobbyObserverEntry && entry != LobbyEasyAIEntry && entry != LobbyNormalAIEntry && entry != LobbyHardAIEntry);
 }
@@ -3366,7 +3363,7 @@ int __fastcall Get_Slot_Control_Id(int slot) // RA2: 0x005C97A0, the id of the c
 	return(-1);
 }
 
-int __fastcall Control_Slot(int id) // RA2: 0x005C9800, not in TibSun; the slot a control belongs to, or -1; the last test written as ra2-decomp's twin has it (FUN_005E9950): Change_Slot_Type expands this function and is exact only with it
+int __fastcall Control_Slot(int id) // RA2: 0x005C9800, not in TibSun; the slot a control belongs to, or -1; the last test written as ra2-decomp's twin has it (FUN_005E9950)
 {
 	if (id == 1041) {
 		return(0);
@@ -4010,7 +4007,7 @@ void __fastcall Change_Slot_Range(HWND dialog, int first, int count) // RA2: 0x0
 		int id = Get_Slot_Control_Id(i);
 		int index = SendDlgItemMessageA(dialog, id, CB_GETCURSEL, 0, 0);
 		NodeNameType * entry = (NodeNameType *)SendDlgItemMessageA(dialog, id, CB_GETITEMDATA, index, 0);
-		NodeNameType * open = LobbyOpenEntry; // RA2: the open and closed entries are read once, before the test: the executable loads both into registers there
+		NodeNameType * open = LobbyOpenEntry; // RA2: the open and closed entries are read once, before the test
 		NodeNameType * closed = LobbyClosedEntry;
 		if (entry != (NodeNameType *)-1 && entry != NULL && entry != open && entry != closed && entry != LobbyObserverEntry && entry != LobbyWaitingEntry) {
 			Change_Slot_Type(dialog, id, entry, 0);

@@ -114,7 +114,7 @@
 #include "sidebar.h"
 #include "sounddlg.h"
 #include "stats.h"
-#include "stringtable.h" // RA2: the includes this file needs
+#include "stringtable.h"
 #include "movies.h"	// RA2: needed by the functions below
 #include "surface.h"
 #include "tactical.h"
@@ -152,8 +152,8 @@ void Print_MP_Stats(void);
 //
 
 void __fastcall Reload_Art_Set(void);	// RA2: 0x006F31B0 (txtlabel2.cpp), frees and loads again the art the end of a game replaced
-void __fastcall Diplomacy_Dialog(MouseClass * map);	// RA2: 0x00634A00 (radar.cpp), shows the diplomacy dialog (resource 115) and redraws the map; a member of RadarClass once radar.cpp lands (a declaration in radar.h would unmatch base.cpp)
-void __fastcall Register_Game_Start_Time(void);	// RA2: 0x0069A130, notes when the game started; the sibling of Register_Game_End_Time in internet.h (a declaration there would risk unmatching other files)
+void __fastcall Diplomacy_Dialog(MouseClass * map); // RA2: 0x00634A00 (radar.cpp), shows the diplomacy dialog (resource 115) and redraws the map; to become a member of RadarClass
+void __fastcall Register_Game_Start_Time(void); // RA2: 0x0069A130, notes when the game started; the sibling of Register_Game_End_Time in internet.h
 void Game_Options_Dialog(void);	// RA2: 0x004DD7D0, the options menu that Ingame_Menu_Dialog opens (dialog 181, 3002 or 255 by game type)
 void Set_Type_Select_Mode(unsigned mode);	// RA2: 0x006F6780 (uicmnds.cpp), the select-by-type mode; 0 leaves it
 void Audio_Service(void);	// RA2: 0x00406EA0 (audio.cpp), the sound callback, theme and speech in one routine

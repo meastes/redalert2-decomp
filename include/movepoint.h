@@ -12,5 +12,5 @@ inline Point2D Move_Point(Point2D const & start, DirType const & dir, int distan
 {
 	double radians = dir.As_Radian();
 	return(Point2D(start.X + fastmath::cos(radians) * distance,
-	               start.Y - fastmath::sin(radians) * distance));
+		start.Y - fastmath::sin(radians) * distance));
 }

@@ -105,7 +105,7 @@ bool ThemeControl::Fill_In(CCINIClass const & ini)
 		ini.Get_String(Name, "Sound", "", Sound, sizeof(Sound)); // RA2: the sound file
 		char * sound = Sound;
 		while (*sound == '$' || *sound == '#') {
-			sound++; // RA2: Fill_In at 0x6E7780 matches only so
+			sound++;
 		}
 		strcpy(Sound, sound);
 		Scenario = ini.Get_Int(Name, "Scenario", Scenario);
@@ -267,7 +267,7 @@ ThemeClass::ThemeClass(void) :
 	Pending(THEME_NONE),
 	Volume(255),
 	IsRepeat(false),
-	IsFading(false), // RA2: ThemeClass at 0x6E7C60 matches only so
+	IsFading(false),
 	IsShuffle(false),
 	Stream(NULL)
 {
@@ -385,7 +385,7 @@ ThemeType ThemeClass::Next_Song(ThemeType theme) const
 			i = Themes.Count();
 			i++;
 			do {
-				theme = ThemeType(theme + 1); // RA2: Next_Song at 0x6E7D80 matches only so
+				theme = ThemeType(theme + 1);
 				if (theme >= Themes.Count()) {
 					theme = THEME_FIRST;
 				}
@@ -534,7 +534,7 @@ char const * ThemeClass::Theme_File_Name(ThemeType theme)
 int ThemeClass::Track_Length(ThemeType theme) const
 {
 	if ((unsigned)theme < (unsigned)Themes.Count()) {
-		return (int)Themes[theme]->Duration; // RA2: Track_Length at 0x6E8150 matches only so
+		return (int)Themes[theme]->Duration;
 	}
 	return 0;
 }
@@ -688,7 +688,7 @@ long ThemeClass::Load(IStream * stream) // RA2: at 0x6E8340
  *=============================================================================================*/
 bool ThemeClass::Is_Allowed(ThemeType index) const
 {
-	if (index == THEME_QUIET || index == THEME_PICK_ANOTHER) return true; // RA2: Is_Allowed at 0x6E8440 matches only so
+	if (index == THEME_QUIET || index == THEME_PICK_ANOTHER) return true;
 	if ((unsigned)index >= (unsigned)Themes.Count()) return false;
 	if (!Themes[index]->Available) return false;
 	if (!Themes[index]->Normal) return false;

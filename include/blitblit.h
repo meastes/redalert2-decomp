@@ -2495,7 +2495,7 @@ again:
 
 /*
 **	RA2: a sixth assembly specialization, written in the archive's form beside the five above (binary-derived:
-**	no TibSun text has it; the body is read from the image at 0x00487080, lane O140; RobinDigitalPro/ra2-1001-decomp
+**	no TibSun text has it; the body is read from the image at 0x00487080; RobinDigitalPro/ra2-1001-decomp
 **	writes the same block out of line, src/ra2/templates/BLIT_INSTANCES.cpp at b389f3b). Binary-derived inline
 **	assembly (user, 2026-11-29; inline_asm: binary-derived in the catalog row). Optimization stays on, as the image
 **	shows (the count lives in the length's own stack slot), and the block is one __asm statement: the archive's

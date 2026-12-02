@@ -161,7 +161,7 @@ class MessageListClass {
 		// Message parsing
 		//.....................................................................
 		int Trim_Message(wchar_t *dest, wchar_t *src, // RA2: wide
-			 int min_chars, int max_chars,
+			int min_chars, int max_chars,
 			int scandir);
 
 		//.....................................................................

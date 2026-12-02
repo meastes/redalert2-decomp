@@ -1,7 +1,10 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Adopted from mischa85/RedAlert2 (src/mono.cpp, commit 32ed14c); that file carries no notice of its own.
-// Contains material derived from ra2-decomp, copyright 2026 its contributors, under GPL-3.0-or-later.
-// See rebuild/LICENSE.md and THIRD_PARTY.md.
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Adopted from mischa85/RedAlert2 (src/mono.cpp, commit 32ed14c); that file carries no notice of its own.
+ * Contains material derived from ra2-decomp, copyright 2026 its contributors, under GPL-3.0-or-later.
+ * See rebuild/LICENSE.md and THIRD_PARTY.md.
+ ******************************************************************************/
+
 /**
  *  RA2: the monochrome debug window (MonoClass): an 80 x 25 character page drawn with GDI.
  *  In the executable the unit runs from its head initializers to motlib.cpp (0x0059D590-0x0059EB60): the window functions, then MonoPoint and MonoClass.

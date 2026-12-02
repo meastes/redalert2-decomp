@@ -16,7 +16,7 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "linetrail.h"
 #include "dsurface.h"
 #include "fastmath.h"

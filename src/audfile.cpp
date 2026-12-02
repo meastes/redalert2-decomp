@@ -1,8 +1,11 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright 2026 ra2-decomp contributors
-// Copyright 2025 Electronic Arts Inc.
-// Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
-#include "always.h" // RA2: the includes this file needs
+/*******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2026 ra2-decomp contributors
+ * Copyright 2025 Electronic Arts Inc.
+ * Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
+ ******************************************************************************/
+
+#include "always.h"
 #include <windows.h> // RA2: the critical sections, the thread and the window messages
 #include <stdio.h> // RA2: the stream file: fopen, fflush, fclose
 #include <string.h> // RA2: memset

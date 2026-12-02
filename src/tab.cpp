@@ -44,13 +44,13 @@
 #include <string.h> // RA2: strcmp
 #include "data.h" // RA2: Load_Alloc_Data
 #include "cctooltip.h" // RA2: the tool tips of the buttons
-#include "_tooltip.h" // RA2: the includes this file needs
-#include "_rect.h" // RA2: the includes this file needs
-#include "_xmouse.h" // RA2: the includes this file needs
+#include "_tooltip.h"
+#include "_rect.h"
+#include "_xmouse.h"
 #include "voc.h" // RA2: the GUI sounds
-#include "keyboard.h" // RA2: the includes this file needs
-#include "gadget.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
+#include "keyboard.h"
+#include "gadget.h"
+#include "globals.h"
 
 #include "_convert.h"
 #include "_map.h"
@@ -954,6 +954,7 @@ char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
 }
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
 /// Draws the specified tab in its highlighted state.
 /// This routine is used to give the player some feedback while a tab is being pressed.
@@ -961,7 +962,6 @@ char const * TabClass::Help_Text(int id)	// RA2: only the sidebar's
 /// </summary>
 /// <param name="tab">The tab to highlight; zero for the controls tab, non-zero for the
 /// sidebar tab.</param>
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 ShapeSet const * TabClass::TabShape = NULL; // RA2: no reference in the executable; read only by this draft, so parked with it
 
 void TabClass::Hilite_Tab(int tab)
@@ -984,6 +984,7 @@ void TabClass::Hilite_Tab(int tab)
 #endif
 
 
+#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /***********************************************************************************************
  * TabClass::Set_Active -- Activates a "filefolder tab" button.                                *
  *                                                                                             *
@@ -999,7 +1000,6 @@ void TabClass::Hilite_Tab(int tab)
  * HISTORY:                                                                                    *
  *   12/15/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 void TabClass::Set_Active(int select)
 {
 	switch (select) {

@@ -17,22 +17,22 @@
 */
 
 #include "geometry.h" // RA2: the geometry constants come before the rectangle of rect.h (the executable initializes them first)
-#include "always.h" // RA2: the includes this file needs
-#include <string.h> // RA2: the includes this file needs
-#include "_rules.h" // RA2: the includes this file needs
-#include "_timer.h" // RA2: the includes this file needs
-#include "conquer.h" // RA2: the includes this file needs
-#include "dbgprint.h" // RA2: the includes this file needs
-#include "globals.h" // RA2: the includes this file needs
-#include "ipxmgr.h" // RA2: the includes this file needs
-#include "rawfile.h" // RA2: the includes this file needs
-#include "session.h" // RA2: the includes this file needs
-#include "stimer.h" // RA2: the includes this file needs
-#include "timer.h" // RA2: the includes this file needs
-#include "wsproto.h" // RA2: the includes this file needs
-#include "wspudp.h" // RA2: the includes this file needs
+#include "always.h"
+#include <string.h>
+#include "_rules.h"
+#include "_timer.h"
+#include "conquer.h"
+#include "dbgprint.h"
+#include "globals.h"
+#include "ipxmgr.h"
+#include "rawfile.h"
+#include "session.h"
+#include "stimer.h"
+#include "timer.h"
+#include "wsproto.h"
+#include "wspudp.h"
 #include "firewall.h" // RA2: FirewallHelperClass
-#include "rect.h" // RA2: the includes this file needs
+#include "rect.h"
 
 
 

@@ -17,7 +17,7 @@
 **	is the executable's from 0x0048DE60.
 */
 
-#include "always.h" // RA2: the includes this file needs
+#include "always.h"
 #include "geometry.h" // RA2: the header statics, in the order of the unit's initializer table
 #include "rect.h"
 #include <string.h>
@@ -678,7 +678,7 @@ bool CoopCampaignClass::Saved_Map_Is_Undefined(char * map) // RA2: 0x0048FE70
 		CCINIClass ini;
 		if (!ini.Load(saved, false, false)) {
 			saved.Close();
-			return(false); // RA2: leaves at once when the file cannot be read; without this return the compiler expands Quoted_Printable_Encode and Hex_Digit differently from the executable (32 bytes longer)
+			return(false); // RA2: leaves at once when the file cannot be read
 		} else {
 			saved.Close();
 			char section[100];
