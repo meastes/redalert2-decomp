@@ -90,7 +90,7 @@ authored figure stays 375,850 B (61.8% of 607,960).
 
 User decision (2026-11-25): STATUS prints a second measured line, **data reproduced from source**, beside the
 code figure. It is a report only: data stays out of acceptance, out of Reproduced .text and out of the completion
-criteria. Whether to work data deliberately is the user's later decision.
+criteria. Whether to work data deliberately is the user's later decision. (Decided, user 2026-12-02: data as source is a standing secondary goal; see AGENTS.md.)
 
 **The measure** (named once; `tools/original_target/data_measure.py`): the file-backed non-code bytes of the
 original image (headers, `.rdata`, raw `.data`, `.rsrc`, each up to its virtual size: 711,662 bytes) that a
