@@ -75,22 +75,22 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
 ### Exceptions
 
 Each exception is the user's. The table is an index; the full text below it is the rule. Precedent rows cited are
-in [docs/DECISIONS.md](docs/DECISIONS.md) (named by their pattern; line numbers as of 2026-12-02).
+in [docs/DECISIONS.md](docs/DECISIONS.md) (named by their pattern title).
 
 | # | Kind | Date | User's words or decision | Manifest flag | STATUS line |
 |---|---|---|---|---|---|
-| E1 | Evidenced inline assembly | 2026-11-07 | User decision. Extensions: file-static helpers, 2026-11-20 ("I'm ok with assembly in cases like this"); header explicit specializations, 2026-11-22 (DECISIONS line 89) | `inline_asm: evidenced` (with a citation per block) | "Evidenced inline assembly" |
-| E2 | Revised, binary-derived lines (MASM) | 2026-11-24 | "I'm ok with widening the assembly rule" (owner session; DECISIONS line 101) | `revised: binary-derived` (with the cited archive parent); per-source allowlist | "Assembled handwritten assembly, revised" |
+| E1 | Evidenced inline assembly | 2026-11-07 | User decision. Extensions: file-static helpers, 2026-11-20 ("I'm ok with assembly in cases like this"); header explicit specializations, 2026-11-22 (DECISIONS row "Evidenced inline assembly inside a unit's file-static helper") | `inline_asm: evidenced` (with a citation per block) | "Evidenced inline assembly" |
+| E2 | Revised, binary-derived lines (MASM) | 2026-11-24 | "I'm ok with widening the assembly rule" (owner session; DECISIONS row "Handwritten asm revised from the archive: binary-derived lines") | `revised: binary-derived` (with the cited archive parent); per-source allowlist | "Assembled handwritten assembly, revised" |
 | E3 | Flagged variation forms: helper, spelling, compiler-local, readability-alias | 2026-11-24 | User decision (owner session) | `[helper]`, `[spelling]`, `[compiler-local]`, `[readability-alias]` in provenance.csv notes | Judgment lines and "Rebuild judgment calls by kind" (the kinds line) |
-| E4 | `[count-anchor]` | 2026-11-27 | User decision, agreeing with the review session (DECISIONS lines 111, 112, 123) | `[count-anchor]` | Judgment line and the kinds line |
-| E5 | `[evidenced-no-op]` | 2026-11-29 | User decision, proposed by the review session (DECISIONS line 115) | `[evidenced-no-op]` | Judgment line and the kinds line |
-| E5a | One-row: OwnerDraw::List_Proc 0x5F6690, condition (ii) unmet | 2026-12-02 | "Let's land it flagged." (DECISIONS line 135) | `[evidenced-no-op]` | as E5. Closed the same day: condition (ii) met (ra2-decomp e6d7bf2b), now an ordinary E5 row |
-| E5b | One-row: OwnerDraw::Init_Control_Animation 0x5E8130 with Control_Animation_Loops 0x5E1490, condition (ii) unmet | 2026-12-02 | "Agreed. Let's land it flagged and post the update." (via the review session; DECISIONS line 138) | `[evidenced-no-op]`, counted on the helper's row and the caller's | as E5. In force (one row only, not a relaxation of the kind) |
+| E4 | `[count-anchor]` | 2026-11-27 | User decision, agreeing with the review session (DECISIONS rows "Evidenced header text that shifts total-count rows"; "Count anchors when a landing changes the header state of an already anchored unit"; "Count-anchor pool when a unit has several total-count rows") | `[count-anchor]` | Judgment line and the kinds line |
+| E5 | `[evidenced-no-op]` | 2026-11-29 | User decision, proposed by the review session (DECISIONS row "One statement the compiler deletes, closing a residue both games share") | `[evidenced-no-op]` | Judgment line and the kinds line |
+| E5a | One-row: OwnerDraw::List_Proc 0x5F6690, condition (ii) unmet | 2026-12-02 | "Let's land it flagged." (DECISIONS row "An [evidenced-no-op] statement whose sister-image twin takes the same statement but is not exact there") | `[evidenced-no-op]` | as E5. Closed the same day: condition (ii) met (ra2-decomp e6d7bf2b), now an ordinary E5 row |
+| E5b | One-row: OwnerDraw::Init_Control_Animation 0x5E8130 with Control_Animation_Loops 0x5E1490, condition (ii) unmet | 2026-12-02 | "Agreed. Let's land it flagged and post the update." (via the review session; DECISIONS row "A same-outcome test in an inlined helper that sets its caller's register allocation") | `[evidenced-no-op]`, counted on the helper's row and the caller's | as E5. In force (one row only, not a relaxation of the kind) |
 | E6 | Binary-derived inline `__asm` in C++ | 2026-11-29 | User decision (owner session) | `inline_asm: binary-derived` (with a citation per block); per-row allowlist | "Binary-derived inline assembly" |
-| E7 | Non-matching guarded drafts (`RA2_NON_MATCHING`) | 2026-11-13 | "Let's go with option 2 then" (confirmed in the owner session; DECISIONS line 38) | `non_exact` with score | Their own category ("Non-exact drafts in source", DECISIONS line 38) |
-| E8 | `??_R3` attributes bit 4 | 2026-11-13 | User decision, confirmed in the owner session (DECISIONS line 39) | recorded by the audit (`rtti_known_differences`); no credit | STATUS counts the affected descriptors |
-| E9 | Copied or conditional headers for Init_Control_Animation | 2026-12-02 | "If we absolutely have to, we can use conditional or copied headers for this case. Generally we avoid that, but it may be a useful starting point." (to the review session; DECISIONS line 137) | would be its own kind, wording put to the user first | none. Unused: the function landed under E5b; recorded in DECISIONS only |
-| E10 | Data as source, secondary goal | 2026-12-02 | "Let's make it a secondary goal so you don't mistake it as not worth doing later due to being report only." (DECISIONS line 136) | none (data earns no .text credit) | "Data reproduced from source, authored" |
+| E7 | Non-matching guarded drafts (`RA2_NON_MATCHING`) | 2026-11-13 | "Let's go with option 2 then" (confirmed in the owner session; DECISIONS row "Non-exact drafts in source") | `non_exact` with score | Their own category ("Non-exact drafts in source", DECISIONS row "Non-exact drafts in source") |
+| E8 | `??_R3` attributes bit 4 | 2026-11-13 | User decision, confirmed in the owner session (DECISIONS row "Class hierarchy descriptor ambiguous bit") | recorded by the audit (`rtti_known_differences`); no credit | STATUS counts the affected descriptors |
+| E9 | Copied or conditional headers for Init_Control_Animation | 2026-12-02 | "If we absolutely have to, we can use conditional or copied headers for this case. Generally we avoid that, but it may be a useful starting point." (to the review session; DECISIONS row "Copied or conditional headers for Init_Control_Animation") | would be its own kind, wording put to the user first | none. Unused: the function landed under E5b; recorded in DECISIONS only |
+| E10 | Data as source, secondary goal | 2026-12-02 | "Let's make it a secondary goal so you don't mistake it as not worth doing later due to being report only." (DECISIONS row "Data as source becomes a standing secondary goal") | none (data earns no .text credit) | "Data reproduced from source, authored" |
 | E11 | Adopted reference text | 2026-11-06, 2026-11-09 (later sources dated in the text) | User decisions (DECISIONS: "A matching function in a third-party decomp...") | provenance (adoption attribution) | Provenance table |
 
 **E1. Evidenced inline assembly.** Exception
@@ -135,7 +135,7 @@ twin shows the same residue and is exact with the same statement; (iii) it fits 
 constant, which variable). Counted on the judgment line and the STATUS kinds line; replaced when reference text
 shows the real statement. Dead code otherwise stays refused.
 
-**E5a, E5b. One-row exceptions to condition (ii).** Recorded in DECISIONS (lines 135 and 138), not restated here:
+**E5a, E5b. One-row exceptions to condition (ii).** Recorded in DECISIONS (rows "An [evidenced-no-op] statement whose sister-image twin takes the same statement but is not exact there"; "A same-outcome test in an inlined helper that sets its caller's register allocation"), not restated here:
 List_Proc (closed the same day, now an ordinary E5 row) and Init_Control_Animation with Control_Animation_Loops
 (in force).
 
@@ -163,7 +163,7 @@ session): bit 4 of the attributes field of each class hierarchy descriptor
 from uninitialised memory per compile; every other byte is still compared,
 nothing is credited for it, and STATUS counts the affected descriptors.
 
-**E9. Copied or conditional headers for Init_Control_Animation.** Recorded in DECISIONS (line 137), not restated
+**E9. Copied or conditional headers for Init_Control_Animation.** Recorded in DECISIONS (row "Copied or conditional headers for Init_Control_Animation"), not restated
 here; unused.
 
 **E10. Data as source.**
@@ -185,7 +185,7 @@ and the STATUS kinds line, replaced whenever matching reference text appears).
 
 ## 3. Current phase
 
-State as of 2026-12-02; [docs/HANDOFF.md](docs/HANDOFF.md) is current and wins where this differs.
+State as of 2026-12-02; [docs/HANDOFF.md](docs/HANDOFF.md) is the more current record of state; the rules here govern.
 
 - **Code matching is complete (2026-12-02).** Every code function is matched (parked 0); the last two landed on
   the user's word under E5 and E5b.
