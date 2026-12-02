@@ -253,6 +253,7 @@ def history(repository=REPOSITORY, cache_path=None):
     for line in log.splitlines():
         full, commit, stamp, subject = line.split(' ', 3)
         if full not in cache:
+            # Intended: the frozen src-final catalog's history (catalog_io.LEGACY/SHARDED), the reference column's series.
             catalog = catalog_io.load_git(repository, full, references=False)
             cache[full] = None if catalog is None else coverage(catalog)   # None: the commit removed the catalog
             changed = True
@@ -345,6 +346,19 @@ def kb(value):
     return '{:,.1f} KB'.format(value / 1000.0)
 
 
+def provenance_coverage(repository=REPOSITORY):
+    """'provenance.csv covers N of M accepted rows' over the tree's catalog (printed until the rows missing from
+    provenance.csv are backfilled; owner, 2026-12-02)."""
+    import csv
+    path = Path(repository) / 'manifests/provenance.csv'
+    catalog = catalog_io.locate_tree(repository)
+    if not path.exists() or not catalog.exists():
+        return 'provenance.csv coverage n/a'
+    entries = {r['entry'] for r in catalog_io.load(catalog, references=False)['regions'] if 'entry' in r}
+    listed = {int(r['entry'], 16) for r in csv.DictReader(open(path)) if r.get('entry')}
+    return 'provenance.csv covers {:,} of {:,} accepted rows'.format(len(entries & listed), len(entries))
+
+
 def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, repository=REPOSITORY, categories=None,
                   main_catalog=None, revised_bytes=0, main_lib_bytes=None, unlinked=()):
     """Main's tree and the rebuild tree (rebuild/, on main since 2026-11-19) side by side, never added, on the same
@@ -360,6 +374,8 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
     path = Path(repository) / 'manifests/progress.csv'
     if not path.exists():
         return []
+    # The tree's series label in progress.csv ('rebuild-trial', kept from lane R; 'main' for the earlier layout):
+    # intended, it leaves out the worker-branch and merge-check rows.
     rows = [r for r in csv.DictReader(path.open()) if r.get('tree') in ('rebuild-trial', 'main')]
     if not rows:
         return []
@@ -424,7 +440,9 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
              '| Reproduced .text (both trees: C/C++ body + evidenced and binary-derived inline asm + frozen padding + '
              'linked library members + assembled handwritten asm, the seven lines below) | {} ({:,} B) | {} |'.format(
                  pct(reproduced), reproduced, repro_cell),
-             '| Fuzzy (best draft scores): ByteMatch\'s fuzzy match, in-scope C/C++ bytes with each function not exact '
+             '| Fuzzy (best draft scores): ByteMatch\'s fuzzy match, the tree\'s in-scope bytes (game code below the C '
+             'runtime less handwritten ranges, evidenced inline asm and frozen padding; binary-derived inline-asm rows '
+             'in scope as matched functions; since lane O274) with each function not exact '
              'counted at its best measured draft score against its image-derived bound, (body - differing) / body; no '
              'exact-match credit (bytematch_report.py; progress.csv fuzzy_best_draft) | | {} |'.format(
                  fuzzy_cell(r, repository)),
@@ -482,10 +500,15 @@ def rebuild_lines(text, main, lib_bytes, asm_bytes, judgment, main_clean, reposi
                  int(r['a_functions']), int(r['a_bytes']), int(r['b_functions']), int(r['b_bytes']),
                  int(r['c_functions']), int(r['c_bytes']), int(r['workers_functions']), int(r['workers_bytes'])),
              '| Rebuild structure | | duplicates {}, externs {} landed / {} all, address-suffixed {}; parked {:,} functions '
-             '/ {:,} B (>=1 KB: {} / {:,} B); judgment {} rows / {:,} B; count-sensitive {} rows / {:,} B |'.format(
+             '/ {:,} B (>=1 KB: {} / {:,} B); judgment {} rows / {:,} B (provenance.csv notes only{}); count-sensitive {} '
+             'rows / {:,} B; {} |'.format(
                  r['duplicates'], r['externs_landed'], r['externs_all'], r['address_suffixed'], int(r['parked_functions']),
                  int(r['parked_bytes']), r['parked_large_functions'], int(r['parked_large_bytes']), r['judgment_rows'],
-                 int(r['judgment_bytes']), r['count_sensitive_rows'], int(r['count_sensitive_bytes']))]
+                 int(r['judgment_bytes']),
+                 '; with the {} header-form dependents, {:,} rows / {:,} B as on the judgment line'.format(
+                     int(r['header_dependent_rows']), int(r['judgment_any_rows']), int(r['judgment_any_bytes']))
+                 if r.get('judgment_any_rows') else '',
+                 r['count_sensitive_rows'], int(r['count_sensitive_bytes']), provenance_coverage(repository))]
     if r.get('inline_asm_rows'):
         # Rows reached through a unit's file-static helper on their own line (review session and user, 2026-11-20).
         lines += ['| Rebuild evidenced inline assembly reached through a file-static helper of its unit | | {:,} rows '
@@ -590,6 +613,7 @@ def rebuild_history_lines(repository=REPOSITORY, limit=12):
     path = Path(repository) / 'manifests/progress.csv'
     if not path.exists():
         return []
+    # The tree's series label, as in the reader above (intended).
     rows = [r for r in csv.DictReader(path.open()) if r.get('tree') in ('rebuild-trial', 'main') and r.get('c_body_bytes')]
     kept = []
     for r in rows:
@@ -656,7 +680,7 @@ def main():
     parser.add_argument('--write', action='store_true', help='replace the generated block in docs/STATUS.md')
     args = parser.parse_args()
     # src-final's catalog (frozen evidence): the reference column; each tree's library ledger, the shared assembly ledger.
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+    catalog = catalog_io.load(catalog_io.locate_frozen(REPOSITORY), references=False)
     text = args.text_bytes or text_bytes(json.loads(args.config.read_bytes())['executable'])
     block = render(catalog, text, lib=load_library(), asm=load_assembly(), main_lib=load_library(frozen=True))
     if not args.write:

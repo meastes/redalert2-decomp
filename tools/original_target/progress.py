@@ -4,7 +4,13 @@ and padding). Lane-hours count from the rebuild's start, 2026-11-17 18:17Z (lane
 import csv, json, time, datetime
 import rebuild as R, catalog_io
 START = datetime.datetime(2026, 11, 17, 18, 17, tzinfo=datetime.timezone.utc)
-TEXT = 3769805                       # .text bytes (docs/STATUS.md denominator)
+# .text bytes (docs/STATUS.md denominator): the supplied executable's section header (status.text_bytes, lane O274),
+# as status.py reads it; the recorded 3,769,805 B only where no local config names the executable.
+try:
+    import status as _status
+    TEXT = _status.text_bytes(json.loads((R.ROOT / 'private/original-target.local.json').read_bytes())['executable'])
+except (OSError, ValueError, KeyError):
+    TEXT = 3769805
 # Linked library bytes the build reproduces, read from the tree's ledger (manifests/library.json, src-final's
 # 89,127 B plus the 12 libcmt rows src-final took as C, +110 B, lane O96 menu R1 2026-11-26).
 LIBRARY = sum(r['bytes'] for r in json.load(open(R.ROOT / 'manifests/library.json'))['regions'])
@@ -22,6 +28,21 @@ def _fuzzy():
     import bytematch_report
     value = bytematch_report.fuzzy_figure(R.ROOT)
     return '' if value is None else '%.3f%%' % value
+
+
+def _fuzzy_old():
+    """The ByteMatch figure by the definition before lane O274, for the series-break note: the tree's matched
+    in-scope bytes as counted then (binary-derived rows out, the tree-only evidenced row 0x774390 in) over src-final's
+    frozen denominator. Every in-scope function is exact at lane O274, so the fuzzy figure is the matched share."""
+    import bytematch_report
+    path = R.ROOT / 'build/treemap.json'
+    if not path.exists():
+        path = bytematch_report.REPOSITORY / 'build/treemap.json'
+    _report, total, _sources, _uncovered = bytematch_report.build_rebuild(json.loads(path.read_text()), R.ROOT)
+    _main, denominator = bytematch_report.status_in_scope()
+    derived = sum(r['body_bytes'] for r in cat['regions'] if r.get('inline_asm') == 'binary-derived')
+    tree_only = sum(r['body_bytes'] for r in cat['regions'] if r['entry'] == 0x774390)
+    return 100.0 * (total['matched_code'] - derived + tree_only) / denominator
 
 
 prov = {r['entry']: r['class'] for r in csv.DictReader(open(R.MANIFEST / 'provenance.csv'))}
@@ -152,7 +173,7 @@ line.update(duplicates=m['duplicates'], externs_landed=ext_landed, externs_all=m
             # Fuzzy, best draft scores (lane O90, user 2026-11-25): ByteMatch's whole-project fuzzy_match_percent, every
             # in-scope function not exact at its best measured draft score (bytematch_report.py), its own series.
             fuzzy_best_draft=_fuzzy(),
-            tree='rebuild-trial')
+            tree='rebuild-trial')   # the series label every row since lane R carries (status.py reads it); kept
 # Data reproduced from source (user, 2026-11-25, lane O89): its own series, two new columns, no break in the others;
 # a report beside the code figure, never acceptance or credit (data_measure.py, docs/DATA_AS_SOURCE.md). Read from
 # the gated build's receipt; inserted before `tree`, so the columns read with the measures.
@@ -195,6 +216,16 @@ if not any(r.get('fuzzy_best_draft') for r in rows):
     line['note'] = '; '.join(n for n in (line['note'], (
         'new series fuzzy_best_draft (lane O90): ByteMatch\'s fuzzy figure, each in-scope function not exact at its '
         'best measured draft score against its image-derived bound; empty on earlier rows; no other column moves')) if n)
+# Lane O274 (2026-12-02, owner after the review session): ByteMatch's scope is the tree's own; marked once.
+if not any('lane O274' in r.get('note', '') for r in rows):
+    line['note'] = '; '.join(n for n in (line['note'], (
+        'series break: fuzzy_best_draft (ByteMatch) takes its denominator from the tree\'s own scope (lane O274): game '
+        'code below the C runtime less status.HANDWRITTEN, the tree\'s evidenced inline-asm rows and the frozen padding '
+        'of every accepted row (an evidenced row\'s padding outside its range included), with the two binary-derived '
+        'rows (765 B) in scope as matched functions; before, src-final\'s frozen in-scope row (3,514,967 B), which '
+        'counted 1,118 B of padding the tree has credited since and 50 B of credited asm-row padding as code; by the '
+        'old definition this landing reads %.3f%%; the in-scope bytes no accepted body or padding covers (linker int3 '
+        'fill, 397 B at lane O274) stay in the denominator' % _fuzzy_old())) if n)
 # Lane O96 (2026-11-26, owner after the review of lane O95's dossier): the parked tail counts the parked drafts with
 # no row; marked once, with the old and the new figure side by side.
 if not any(r.get('parked_no_row_functions') for r in rows):
