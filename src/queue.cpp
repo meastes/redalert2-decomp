@@ -222,31 +222,31 @@ void __fastcall Write_Sync_File(int slot, EventClass * event); // RA2: 0x0062DBA
 #define WAIT_TEXT(label, line) StringTable::LoadString(label, NULL, "D:\\Ra2\\Queue.CPP", line) // RA2: the string table lookup carries the source path and line
 static unsigned int CRC[256] =
 	{0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0,0,0,0,0,
-	 0,0,0,0,0,0};
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0 };
 
 
 //...........................................................................
@@ -1787,7 +1787,7 @@ static void Send_FrameSync(ConnManClass *net, int cmd_count)
 	packet.Type = EventClass::FRAMESYNC;
 	if (Session.CommProtocol == COMM_PROTOCOL_MULTI_E_COMP) {
 		packet.Frame = ((Frame + Session.MaxAhead + (Session.FrameSendRate - 1)) /
-			 Session.FrameSendRate) * Session.FrameSendRate;
+						   Session.FrameSendRate) * Session.FrameSendRate;
 	}
 	else {
 		packet.Frame = Frame + Session.MaxAhead;
@@ -2099,7 +2099,7 @@ static RetcodeType Process_Serial_Packet(char *multi_packet_buf,
 	if ( (serial_packet->Command >= SERIAL_CONNECT &&
 		serial_packet->Command < SERIAL_LAST_COMMAND) ||
 		(serial_packet->Command >= SERIAL_REQ_SCENARIO &&
-		 serial_packet->Command <= SERIAL_ACCEPT_OPTIONS) ||
+			serial_packet->Command <= SERIAL_ACCEPT_OPTIONS) ||
 		Session.NumPlayers == 1) {
 		return(RC_SERIAL_PROCESSED);
 	}
@@ -3045,7 +3045,7 @@ int Extract_Compressed_Events(void * buf, int bufsize)
 				// Adjust position past the common data
 				//...............................................................
 				pos += (offsetof(EventClass, Data) -
-						 size_of(EventClass, Type));
+					size_of(EventClass, Type));
 				leftover -= (offsetof(EventClass, Data) -
 								size_of(EventClass, Type));
 			}
@@ -3422,8 +3422,8 @@ int Execute_DoList(int max_houses, HousesType base_house,
 		int mission = MISSION_NONE;
 		TargetClass target;
 		TargetClass destination;
-        
-        
+
+
         int start = 0;
 		for (k = 0; k < MegaMissionQueue.Count; k++) {
 			bool differ = false;
@@ -5607,7 +5607,7 @@ static int Extract_Uncompressed_Events(void * buf, int bufsize)
 			if (event->Type == EventClass::ADDPLAYER) {
 				event->Data.Variable.Pointer = new char[event->Data.Variable.Size];
 				memcpy(event->Data.Variable.Pointer, ((char *)buf) + sizeof(EventClass),
-					   event->Data.Variable.Size);
+					event->Data.Variable.Size);
 				pos += event->Data.Variable.Size;
 				leftover -= event->Data.Variable.Size;
 			}
@@ -6031,10 +6031,10 @@ static void Generate_Timing_Event(ConnManClass *net, int my_sent)
 			else {
 				if (Session.Type == GAME_MODEM || Session.Type == GAME_NULL_MODEM) {
 					ev.Data.FrameInfo.Delay = MAX( (resp_time / 8),
-						 MODEM_MIN_MAX_AHEAD );
+						MODEM_MIN_MAX_AHEAD);
 				} else if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) {
 					ev.Data.FrameInfo.Delay = MAX( (resp_time / 8),
-						 NETWORK_MIN_MAX_AHEAD );
+						NETWORK_MIN_MAX_AHEAD);
 				}
 			}
 			OutList.Add(ev);

@@ -4774,7 +4774,7 @@ class ScreenCaptureCommandClass : public CommandClass // RA2: the executable's m
 		virtual void Execute(int key) const
 		{
 			RECT win_rect;
-			
+
 			if (GetClientRect(MainWindow, &win_rect)) {
 				POINT upper_left;
 				upper_left.x = win_rect.left;

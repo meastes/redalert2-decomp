@@ -260,7 +260,7 @@ bool IPXAddressClass::operator == (IPXAddressClass & addr)
 			NetworkNumber[1]==0 &&
 			NetworkNumber[2]==0 &&
 			NetworkNumber[3]==0) ||
-		  (addr.NetworkNumber[0]==0 &&
+		(addr.NetworkNumber[0] == 0 &&
 			addr.NetworkNumber[1]==0 &&
 			addr.NetworkNumber[2]==0 &&
 			addr.NetworkNumber[3]==0) ) {
@@ -337,7 +337,7 @@ bool IPXAddressClass::operator != (IPXAddressClass & addr)
 			NetworkNumber[1]==0 &&
 			NetworkNumber[2]==0 &&
 			NetworkNumber[3]==0) ||
-		  (addr.NetworkNumber[0]==0 &&
+		(addr.NetworkNumber[0] == 0 &&
 			addr.NetworkNumber[1]==0 &&
 			addr.NetworkNumber[2]==0 &&
 			addr.NetworkNumber[3]==0) ) {
@@ -478,7 +478,7 @@ const char *IPXAddressClass::As_String(IPXAddressClass * address)
 	if (AddressProtocol == 1) {
 		memcpy(num,address->NetworkNumber,4);
 		sprintf (_addr_str, "%02X %02X %02X %02X : %02X %02X %02X %02X %02X %02X",
-				 num[0], num[1], num[2], num[3], node[0], node[1], node[2], node[3], node[4], node[5]
+			num[0], num[1], num[2], num[3], node[0], node[1], node[2], node[3], node[4], node[5]
 		);
 	} else {
 		/*

@@ -471,8 +471,8 @@ HANDLE	WinModemClass::Serial_Port_Open (int com, int baud, int parity, int wordl
 	timeouts.ReadIntervalTimeout 			= 10000;    //10 seconds between incoming packets
 	timeouts.ReadTotalTimeoutMultiplier = 0;            //disable total timeouts
 	timeouts.ReadTotalTimeoutConstant	= 0;            //disable total timeouts
-    timeouts.WriteTotalTimeoutMultiplier= 0;            //disable total timeouts
-    timeouts.WriteTotalTimeoutConstant	= 0;            //disable total timeouts
+	timeouts.WriteTotalTimeoutMultiplier = 0;            //disable total timeouts
+	timeouts.WriteTotalTimeoutConstant = 0;            //disable total timeouts
 
 	if (SetCommTimeouts(com_handle, &timeouts) !=TRUE){
 		Serial_Port_Close();
@@ -1523,8 +1523,8 @@ int WinModemClass::Send_Command_To_Modem(char const *command, char terminator, c
 		*/
 		if (strlen(tmp_buff)==3){
 			if ( (tmp_buff[0] >= '0' && tmp_buff[0] <='9') &&
-				  (tmp_buff[1] >= '0' && tmp_buff[1] <='9') &&
-				  (tmp_buff[2] >= '0' && tmp_buff[2] <='9')) {
+				(tmp_buff[1] >= '0' && tmp_buff[1] <= '9') &&
+				(tmp_buff[2] >= '0' && tmp_buff[2] <= '9')) {
 				strncpy(buffer, tmp_buff, MIN(buflen, 80));
 				return(MODEM_CMD_OK);
 			}

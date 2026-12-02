@@ -501,7 +501,7 @@ STATIC void FreeBuffers(VQAHandleP *vqap)
 		}
 	}
 
-	
+
 
 	if (vqap->PaletteInfo.Data != NULL) {
 		config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, vqap->PaletteInfo.Data, vqap->PaletteInfo.Header.Count * sizeof(*vqap->PaletteInfo.Data));

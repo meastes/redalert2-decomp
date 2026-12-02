@@ -158,9 +158,9 @@ extern WORD __cdecl  Processor(void);
 extern WORD __cdecl Operating_System(void);
 
 extern int __cdecl Clip_Rect ( int * x , int * y , int * dw , int * dh ,
-	       	   			 int width , int height ) ;
+	int width, int height);
 extern int __cdecl Confine_Rect ( int * x , int * y , int dw , int dh ,
-	      	      			 int width , int height ) ;
+	int width, int height);
 
 
 

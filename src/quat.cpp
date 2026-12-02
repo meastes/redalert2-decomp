@@ -218,7 +218,7 @@ Quaternion Slerp(const Quaternion &a, const Quaternion &b, float t)
 	cos_t = a.X * b.X + a.Y * b.Y + a.Z * b.Z + a.W * b.W;
 
 	if ((cos_t + 1.0) > SLERP_EPSILON) {
-		
+
 		if ((1.0 - cos_t) > SLERP_EPSILON) {
 			theta = fastmath::acos(cos_t);
 			sin_t = fastmath::sin(theta);

@@ -705,7 +705,7 @@ bool Calculate_Projectile_Angle(bool high_arc, int speed, int distance, int heig
 	}
 
 	double numerator = !high_arc ? base + fastmath::sqrt(value)
-								  : base - fastmath::sqrt(value);
+								 : base - fastmath::sqrt(value);
 
 	value = numerator / denominator;
 

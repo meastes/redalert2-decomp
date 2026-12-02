@@ -202,21 +202,21 @@ void ModemGuest::InitDialog(void)
 	if (control) {
 		Send_Control_Message(control, CB_RESETCONTENT);
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_GOLD", 0, "D:\\Ra2\\ModemGst.cpp", 0x118));
+			(LPARAM)StringTable::LoadString("TXT_GOLD", 0, "D:\\Ra2\\ModemGst.cpp", 0x118));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_RED", 0, "D:\\Ra2\\ModemGst.cpp", 0x119));
+			(LPARAM)StringTable::LoadString("TXT_RED", 0, "D:\\Ra2\\ModemGst.cpp", 0x119));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_BLUE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11A));
+			(LPARAM)StringTable::LoadString("TXT_BLUE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11A));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_GREEN", 0, "D:\\Ra2\\ModemGst.cpp", 0x11B));
+			(LPARAM)StringTable::LoadString("TXT_GREEN", 0, "D:\\Ra2\\ModemGst.cpp", 0x11B));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_ORANGE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11C));
+			(LPARAM)StringTable::LoadString("TXT_ORANGE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11C));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_SKY_BLUE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11D));
+			(LPARAM)StringTable::LoadString("TXT_SKY_BLUE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11D));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_PURPLE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11E));
+			(LPARAM)StringTable::LoadString("TXT_PURPLE", 0, "D:\\Ra2\\ModemGst.cpp", 0x11E));
 		Send_Control_Message(control, 0x4C1, -1,
-		             (LPARAM)StringTable::LoadString("TXT_PINK", 0, "D:\\Ra2\\ModemGst.cpp", 0x11F));
+			(LPARAM)StringTable::LoadString("TXT_PINK", 0, "D:\\Ra2\\ModemGst.cpp", 0x11F));
 		for (int index = 0; index < 8; index++) {
 			Send_Control_Message(control, OD_SETCOLOR, index, PlayerColorTable[index]);
 		}
@@ -241,7 +241,7 @@ void ModemGuest::InitDialog(void)
 	control = GetDlgItem(_Dialog, IDC_MODEM_UNITCOUNT);
 	if (control) {
 		Send_Control_Message(control, 0x406, 1,
-		             ((unsigned long)(unsigned short)Rule->MaxUnitCount << 16) | (unsigned short)Rule->MinUnitCount);
+			((unsigned long)(unsigned short)Rule->MaxUnitCount << 16) | (unsigned short)Rule->MinUnitCount);
 		Send_Control_Message(control, 0x405, 1, Session.Options.UnitCount);
 	}
 	DebugString("UnitCount: %d\n", Session.Options.UnitCount);
@@ -256,7 +256,7 @@ void ModemGuest::InitDialog(void)
 	control = GetDlgItem(_Dialog, IDC_CREDITS);
 	if (control) {
 		Send_Control_Message(control, 0x406, 1,
-		             ((unsigned long)(unsigned short)Rule->MPMaxMoney << 16) | (unsigned short)Rule->MinMoney);
+			((unsigned long)(unsigned short)Rule->MPMaxMoney << 16) | (unsigned short)Rule->MinMoney);
 		Send_Control_Message(control, 0x405, 1, Session.Options.Credits);
 	}
 	DebugString("Credits: %d\n", Session.Options.Credits);

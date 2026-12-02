@@ -368,13 +368,13 @@ bool BufferIOFileClass::Commit( void )
 
 			if (IsDiskOpen) {
 				BASECLASS::Seek( TrueFileStart + BufferFilePos +
-										  BufferChangeBeg, SEEK_SET );
+						BufferChangeBeg, SEEK_SET);
 				BASECLASS::Write( Buffer, size );
 				BASECLASS::Seek( TrueFileStart + FilePos, SEEK_SET );
 			} else {
 				BASECLASS::Open();
 				BASECLASS::Seek( TrueFileStart + BufferFilePos +
-										  BufferChangeBeg, SEEK_SET );
+						BufferChangeBeg, SEEK_SET);
 				BASECLASS::Write( Buffer, size );
 				BASECLASS::Close();
 			}
@@ -527,7 +527,7 @@ int BufferIOFileClass::Open(int rights)
 		BufferRights = rights;		// save rights requested for checks later
 
 		if (rights != READ ||
-			 (rights == READ && FileSize > BufferSize) ) {
+			(rights == READ && FileSize > BufferSize)) {
 
 			if (rights == WRITE) {
 				BASECLASS::Open( rights );
@@ -890,7 +890,7 @@ int BufferIOFileClass::Seek(int pos, int dir)
 			BufferPos = FilePos;
 		} else {
 			if (FilePos >= BufferFilePos &&
-				 FilePos < (BufferFilePos + BufferSize) ) {
+				FilePos < (BufferFilePos + BufferSize)) {
 				BufferPos = FilePos - BufferFilePos;
 			} else {
 				Commit();

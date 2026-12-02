@@ -289,9 +289,9 @@ class ScoreFontClass
 		virtual int Char_Width(wchar_t ch); // RA2: 0x667AA0 takes a wide character
 		virtual int String_Width(const wchar_t * string); // RA2: 0x667A60 takes a wide string
 		virtual void Print_String(Surface *surf, const wchar_t * string, // RA2: 0x667C70 takes a wide string
-			 int x, int y, int brightness_frame);
+			int x, int y, int brightness_frame);
 		virtual void Print_Char(Surface *surf, wchar_t ch, // RA2: 0x667B60 takes a wide character
-			 int x, int y, int v, bool play_sound);
+			int x, int y, int v, bool play_sound);
 
 		void Load_Sounds(void);
 		int Get_Width(void) { return(Width); }

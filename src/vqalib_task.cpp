@@ -598,7 +598,7 @@ long VQA_Play(VQAHandle *vqa, long mode, int flags)
 								vqabuf->Flags |= VQADATF_AUDIOSYNC;
 								audio->Flags &= ~VQAAUDF_ISSTARVED;
 							}
- 						}
+						}
 					}
 				}else{
 				}
@@ -650,7 +650,7 @@ long VQA_Play(VQAHandle *vqa, long mode, int flags)
 							SetPalette(pal, palsize, slowpal);
 							curframe->Flags &= ~VQAFRMF_PALETTE;
 							drawer->Flags &= ~VQADRWF_SETPAL;
- 						}
+						}
 						#endif
 
 					}else {
@@ -725,7 +725,7 @@ long VQA_SeekFrame(VQAHandle *vqa, long framenum, long fromwhere)
 	#if(VQAAUDIO_ON)
 	VQAAudio     *audio;
 	long         audio_on;
- 	#endif
+#endif
 
 	vqap = (VQAHandleP *)vqa;
 	loader = &vqap->Loader;

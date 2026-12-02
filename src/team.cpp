@@ -590,10 +590,10 @@ void TeamClass::AI(void)
 		*/
 		TeamMissionClass mission = Script->Get_Current_Mission();
 
-		/* 
+		/*
 		 * AircraftClass debug prints expose that mission functions were named Do_MISSION_X.
 		 * This suggests that switches on enums like this used a macro taking the enum as input.
-		 * 
+		 *
 		 * Simplifies invoking the right function and checking we aren't missing any case.
 		 */
 		#define INVOKE(e) case TMISSION_ ## e: TMission_ ## e (&mission, is_next); break;

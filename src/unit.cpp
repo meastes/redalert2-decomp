@@ -2428,7 +2428,7 @@ void UnitClass::Unit_Draw_Shape(Point2D point, Rect window, int brightness) cons
 		Draw_Object(shape, frame, composite_point, composite_window, DIR_N, 256, 0, ZGRAD_GROUND, 0, brightness, 0, 0, Point2D(0, 0), ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 		voxel = &Class->AuxVoxel2;
 		if ((voxel->VoxLib != NULL && voxel->MotLib != NULL) && !barrel_above) {
-			
+
 			Draw_Voxel(Class->AuxVoxel2, 0, -1, 0, composite_window, composite_point, (Get_Isometric_View_Matrix() * barrel_matrix), brightness, ShapeFlags_Type(SHAPE_ALPHA | SHAPE_ZGRAD));
 		}
 		unsigned turret_frame = ((SecondaryFacing.Current().As_Dir32() + 4) & 31) + 8 * Class->WalkFrames;
@@ -2649,233 +2649,233 @@ bool UnitClass::Harvesting(void)
  *=============================================================================================*/
 int UnitClass::Do_MISSION_UNLOAD()
 {
-    Cell cell;
-    if (Class->MaxPassengers>0) {
-        switch (Status) {
-            case 0: {
-                if (Locomotion->Is_Moving()) return 10;
-                Cell current=Get_Cell();
-                CellClass &current_cell=Map[current];
+	Cell cell;
+	if (Class->MaxPassengers > 0) {
+		switch (Status) {
+			case 0: {
+				if (Locomotion->Is_Moving()) return 10;
+				Cell current = Get_Cell();
+				CellClass & current_cell = Map[current];
 				if (!NavCom && current_cell.Land_Type() == LAND_WATER) {
-                    Cell destination=Map.Nearby_Location(Get_Cell(),SPEED_WHEEL,-1,MZONE_NORMAL,false,Point2D(1,1),0,0,0,1,Cell(0,0),0);
-                    Assign_Destination(&Map[destination],true);
-                    return 10;
-                }
-                int passengers=Cargo.How_Many();
-                int facing=Desired_Load_Dir(0,cell);
-                if (passengers && cell!=CELL_NONE) {
-                    if (Has_Turret_Weapons()) {
-                        if (passengers==1) NonPassengerCount=0;
-                        else NonPassengerCount=1;
-                    }
-                    DirType direction((unsigned short)(facing<<13));
-                    Locomotion->Do_Turn((DirStruct &)direction);
-                    Status=1;
-                    return 1;
-                }
+					Cell destination = Map.Nearby_Location(Get_Cell(), SPEED_WHEEL, -1, MZONE_NORMAL, false, Point2D(1, 1), 0, 0, 0, 1, Cell(0, 0), 0);
+					Assign_Destination(&Map[destination], true);
+					return 10;
+				}
+				int passengers = Cargo.How_Many();
+				int facing = Desired_Load_Dir(0, cell);
+				if (passengers && cell != CELL_NONE) {
+					if (Has_Turret_Weapons()) {
+						if (passengers == 1) NonPassengerCount = 0;
+						else NonPassengerCount = 1;
+					}
+					DirType direction((unsigned short)(facing << 13));
+					Locomotion->Do_Turn((DirStruct &)direction);
+					Status = 1;
+					return 1;
+				}
 				QueueMission(MISSION_GUARD, false);
-                break;
-            }
-            case 1:
-            if (!IsRotating) { Status=3;return 1; }
-            break;
-            case 3:
-            if (Cargo.How_Many()>NonPassengerCount) {
-                FootClass *passenger=Unload_Passenger();
-                if (passenger) {
-                    DirType opposite((unsigned short)(PrimaryFacing.Current().Raw+0x7fff));
-                    int attempt=0;
-                    int start=(((unsigned)opposite.Raw>>12)+1)>>1;
-                    bool prefer_far=true;
-                    bool placed=false;
-                    for (;attempt<8;++attempt) {
-                        int facing=(start+attempt)&7;
-                        Cell const &near_cell=Adjacent_Cell(Get_Cell(),(FacingType)facing);
-                        Cell far_cell=Adjacent_Cell(near_cell,(FacingType)facing);
-                        bool far_allowed=passenger->Can_Enter_Cell(&Map[far_cell],(FacingType)facing,Get_Cell_Height(),0,1)==0;
-                        bool near_allowed=passenger->Can_Enter_Cell(&Map[near_cell],(FacingType)facing,Get_Cell_Height(),0,1)==0;
-                        if (!near_allowed || (!far_allowed && prefer_far)) {
-                            if (prefer_far && attempt+1==8) { attempt=0;prefer_far=false; }
-                            continue;
-                        }
-                        if (Map[near_cell].IsUnderBridge) continue;
-                        ++ScenarioInit;
-                        Coord position=near_cell.As_Coord();
-                        position=Map.Closest_Free_Spot(position,false);
-                        DirType direction((unsigned short)(facing<<13));
-                        placed=passenger->Unlimbo(position,direction.As_Dir256());
-                        --ScenarioInit;
-                        if (placed) {
+				break;
+			}
+			case 1:
+				if (!IsRotating) { Status = 3;return 1; }
+				break;
+			case 3:
+				if (Cargo.How_Many() > NonPassengerCount) {
+					FootClass * passenger = Unload_Passenger();
+					if (passenger) {
+						DirType opposite((unsigned short)(PrimaryFacing.Current().Raw + 0x7fff));
+						int attempt = 0;
+						int start = (((unsigned)opposite.Raw >> 12) + 1) >> 1;
+						bool prefer_far = true;
+						bool placed = false;
+						for (; attempt < 8; ++attempt) {
+							int facing = (start + attempt) & 7;
+							Cell const & near_cell = Adjacent_Cell(Get_Cell(), (FacingType)facing);
+							Cell far_cell = Adjacent_Cell(near_cell, (FacingType)facing);
+							bool far_allowed = passenger->Can_Enter_Cell(&Map[far_cell], (FacingType)facing, Get_Cell_Height(), 0, 1) == 0;
+							bool near_allowed = passenger->Can_Enter_Cell(&Map[near_cell], (FacingType)facing, Get_Cell_Height(), 0, 1) == 0;
+							if (!near_allowed || (!far_allowed && prefer_far)) {
+								if (prefer_far && attempt + 1 == 8) { attempt = 0;prefer_far = false; }
+								continue;
+							}
+							if (Map[near_cell].IsUnderBridge) continue;
+							++ScenarioInit;
+							Coord position = near_cell.As_Coord();
+							position = Map.Closest_Free_Spot(position, false);
+							DirType direction((unsigned short)(facing << 13));
+							placed = passenger->Unlimbo(position, direction.As_Dir256());
+							--ScenarioInit;
+							if (placed) {
 							passenger->QueueMission(MISSION_MOVE, false);
-                            if (prefer_far) passenger->Assign_Destination(&Map[far_cell],true);
-                            else passenger->Assign_Destination(&Map[near_cell],true);
-                            if (Team) Team->Add(passenger);
-                        }
-                        break;
-                    }
-                    if (!placed) { Cargo.Attach(passenger);passenger->Hidden(); }
-                }
-            } else Status=4;
-            break;
-            case 4:
+								if (prefer_far) passenger->Assign_Destination(&Map[far_cell], true);
+								else passenger->Assign_Destination(&Map[near_cell], true);
+								if (Team) Team->Add(passenger);
+							}
+							break;
+						}
+						if (!placed) { Cargo.Attach(passenger);passenger->Hidden(); }
+					}
+				} else Status = 4;
+				break;
+			case 4:
 				QueueMission(MISSION_GUARD, false);
-            IsMissionUnloadStandby=true;
-            break;
-        }
-        int delay=Current_Mission_Control().Normal_Delay();
-        return delay+Random_Pick(0,2);
-    }
-    if (!Class->IsToHarvest && !Class->IsToVeinHarvest) {
-        if (Class->DeploysInto) {
-            switch (Status) {
-                case 2:
-                if (!IsDeploying) {
-                    Enter_Idle_Mode(false,true);
-                    Commence();
-                } else if (!Try_To_Deploy() && NavCom) IsDeploying=false;
-                break;
-                case 0:
+				IsMissionUnloadStandby = true;
+				break;
+		}
+		int delay = Current_Mission_Control().Normal_Delay();
+		return delay + Random_Pick(0, 2);
+	}
+	if (!Class->IsToHarvest && !Class->IsToVeinHarvest) {
+		if (Class->DeploysInto) {
+			switch (Status) {
+				case 2:
+					if (!IsDeploying) {
+						Enter_Idle_Mode(false, true);
+						Commence();
+					} else if (!Try_To_Deploy() && NavCom) IsDeploying = false;
+					break;
+				case 0:
 					Transmit_Message(RADIO_OVER_OUT);
-                Path[0]=FACING_NONE;
-                Status=1;
+					Path[0] = FACING_NONE;
+					Status = 1;
                 // Initial setup falls through into the movement check.
-                case 1:
-                if (!Locomotion->Is_Moving()) {
-                    Try_To_Deploy();
-                    if (IsActive) {
-                        if (IsDeploying) Status=2;
+				case 1:
+					if (!Locomotion->Is_Moving()) {
+						Try_To_Deploy();
+						if (IsActive) {
+							if (IsDeploying) Status = 2;
 						else if (!House->Is_Human_Player() && Session.Type) QueueMission(MISSION_HUNT, false);
 						else QueueMission(MISSION_GUARD, false);
-                    }
+						}
 				} else if (MissionQueue != MISSION_NONE && MissionQueue != MISSION_UNLOAD) Commence();
-                break;
-                default: break;
-            }
-        } else {
-            if (Class->IsSimpleDeployer) {
+					break;
+				default: break;
+			}
+		} else {
+			if (Class->IsSimpleDeployer) {
 				QueueMission(MISSION_GUARD, false);
-                Commence();
-            }
-            return FootClass::Do_MISSION_UNLOAD();
-        }
-        int delay=Current_Mission_Control().Normal_Delay();
-        return delay+Random_Pick(0,2);
-    }
-    if (!HasAnyLink()) {
-        Enter_Idle_Mode(false,true);
-        IsDumping=false;
-        if (Locomotion->Is_Moving()) Stop_Driver();
-        if (Ready_To_Commence()) Commence();
-        return 1;
-    }
-    int current_dir=PrimaryFacing.Current().As_Dir256();
-    if (current_dir!=64) {
-        if (!IsRotating) { DirType direction(0x4000); Locomotion->Do_Turn((DirStruct &)direction); }
-        return 5;
-    }
-    if (!IsDumping) {
-        IsDumping=true;
-        Set_Stage(0);
-        Set_Rate(1);
-        if (Class->IsToHarvest) {
-            BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
+				Commence();
+			}
+			return FootClass::Do_MISSION_UNLOAD();
+		}
+		int delay = Current_Mission_Control().Normal_Delay();
+		return delay + Random_Pick(0, 2);
+	}
+	if (!HasAnyLink()) {
+		Enter_Idle_Mode(false, true);
+		IsDumping = false;
+		if (Locomotion->Is_Moving()) Stop_Driver();
+		if (Ready_To_Commence()) Commence();
+		return 1;
+	}
+	int current_dir = PrimaryFacing.Current().As_Dir256();
+	if (current_dir != 64) {
+		if (!IsRotating) { DirType direction(0x4000); Locomotion->Do_Turn((DirStruct &)direction); }
+		return 5;
+	}
+	if (!IsDumping) {
+		IsDumping = true;
+		Set_Stage(0);
+		Set_Rate(1);
+		if (Class->IsToHarvest) {
+			BuildingClass * building = (BuildingClass *)Map[Get_Cell() + AdjacentCell[6]].Cell_Building();
 			if (building) building->Begin_Anim(BANIM_PRE_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0);
-        }
-        Status=3;
-    } else {
-        switch (Status) {
-            case 4: {
-                if (Class->IsToVeinHarvest) {
-                    IsDumping=false;
+		}
+		Status = 3;
+	} else {
+		switch (Status) {
+			case 4: {
+				if (Class->IsToVeinHarvest) {
+					IsDumping = false;
 					if (NavCom && MissionQueue != MISSION_NONE && MissionQueue != MISSION_HARVEST) {
-                        if (Locomotion->Is_Moving()) Stop_Driver();
-                        if (Ready_To_Commence()) Commence();
-                    } else {
+						if (Locomotion->Is_Moving()) Stop_Driver();
+						if (Ready_To_Commence()) Commence();
+					} else {
 						QueueMission(MISSION_HARVEST, false);
 						if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);Commence(); }
-                    }
-                } else {
-                    BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
-                    bool active=false;
+					}
+				} else {
+					BuildingClass * building = (BuildingClass *)Map[Get_Cell() + AdjacentCell[6]].Cell_Building();
+					bool active = false;
 					if (building && building->Class->IsRefinery) active = building->Anims[BANIM_PRODUCTION] != 0;
-                    if (active) return 1;
-                    IsDumping=false;
+					if (active) return 1;
+					IsDumping = false;
 					if (NavCom && MissionQueue != MISSION_NONE && MissionQueue != MISSION_HARVEST) {
-                        if (Locomotion->Is_Moving()) Stop_Driver();
-                        if (Ready_To_Commence()) Commence();
-                    } else {
+						if (Locomotion->Is_Moving()) Stop_Driver();
+						if (Ready_To_Commence()) Commence();
+					} else {
 						QueueMission(MISSION_HARVEST, false);
 						if (Ready_To_Commence()) { if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);Commence(); }
-                    }
-                }
-                break;
-            }
-            case 3: {
-                BuildingClass *building=(BuildingClass *)Map[Get_Cell()+AdjacentCell[6]].Cell_Building();
-                if (!building) {
+					}
+				}
+				break;
+			}
+			case 3: {
+				BuildingClass * building = (BuildingClass *)Map[Get_Cell() + AdjacentCell[6]].Cell_Building();
+				if (!building) {
 					if (HasAnyLink()) Transmit_Message(RADIO_OVER_OUT);
 					QueueMission(MISSION_HARVEST, true);
-                    int delay=Current_Mission_Control().Normal_Delay();
-                    return delay+Random_Pick(0,2);
-                } else {
-                    if (Fetch_Stage()>=Rule->HarvesterDumpRate*900.0) {
-                        DynamicVectorClass<ParticleSystemTypeClass const *> smoke;
-                        for (int n=building->Techno_Type_Class()->DamageParticleSystems.Count()-1;n>=0;--n) {
-                            if (building->Techno_Type_Class()->DamageParticleSystems[n]->BehavesLike==PSYS_BEHAVIOR_SMOKE) smoke.Add(building->Techno_Type_Class()->DamageParticleSystems[n]);
-                        }
-                        if (!building->ParticleSystems[5] && smoke.Count()>0 && Get_Height_AGL()>-10) {
-                            TechnoTypeClass const *type=building->Techno_Type_Class();
-                            TPoint3D<int> const &o=type->RefinerySmokeOffsetOne; Coord offset=o;
-                            building->ParticleSystems[5]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0,smoke.Count()-1)]),building->Get_Coord()+offset,0,building,COORD_NONE);
-                        }
-                        if (!building->ParticleSystems[6] && smoke.Count()>0 && Get_Height_AGL()>-10) {
-                            TechnoTypeClass const *type=building->Techno_Type_Class();
-                            TPoint3D<int> const &o=type->RefinerySmokeOffsetTwo; Coord offset=o;
-                            building->ParticleSystems[6]=new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0,smoke.Count()-1)]),building->Get_Coord()+offset,0,building,COORD_NONE);
-                        }
+					int delay = Current_Mission_Control().Normal_Delay();
+					return delay + Random_Pick(0, 2);
+				} else {
+					if (Fetch_Stage() >= Rule->HarvesterDumpRate * 900.0) {
+						DynamicVectorClass<ParticleSystemTypeClass const *> smoke;
+						for (int n = building->Techno_Type_Class()->DamageParticleSystems.Count() - 1; n >= 0; --n) {
+							if (building->Techno_Type_Class()->DamageParticleSystems[n]->BehavesLike == PSYS_BEHAVIOR_SMOKE) smoke.Add(building->Techno_Type_Class()->DamageParticleSystems[n]);
+						}
+						if (!building->ParticleSystems[5] && smoke.Count() > 0 && Get_Height_AGL() > -10) {
+							TechnoTypeClass const * type = building->Techno_Type_Class();
+							TPoint3D<int> const & o = type->RefinerySmokeOffsetOne; Coord offset = o;
+							building->ParticleSystems[5] = new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0, smoke.Count() - 1)]), building->Get_Coord() + offset, 0, building, COORD_NONE);
+						}
+						if (!building->ParticleSystems[6] && smoke.Count() > 0 && Get_Height_AGL() > -10) {
+							TechnoTypeClass const * type = building->Techno_Type_Class();
+							TPoint3D<int> const & o = type->RefinerySmokeOffsetTwo; Coord offset = o;
+							building->ParticleSystems[6] = new ParticleSystemClass(const_cast<ParticleSystemTypeClass *>(smoke[Scen->RandomNumber(0, smoke.Count() - 1)]), building->Get_Coord() + offset, 0, building, COORD_NONE);
+						}
 						if (!building->Anims[BANIM_SPECIAL_ONE]) building->Begin_Anim(BANIM_SPECIAL_ONE, building->HealthRatio <= Rule->ConditionYellow, false, 0);
-                        int slot=Storage.First_Used_Slot();
-                        HouseClass *owner=building->Owner_HouseClass();
-                        int purifiers=owner->NumOrePurifiers;
-                        if (owner->Power_Fraction()<1.0) purifiers=0;
+						int slot = Storage.First_Used_Slot();
+						HouseClass * owner = building->Owner_HouseClass();
+						int purifiers = owner->NumOrePurifiers;
+						if (owner->Power_Fraction() < 1.0) purifiers = 0;
 						if (!owner->IsHuman && Session.Type != GAME_NORMAL) purifiers += Rule->AIVirtualPurifiers[owner->Difficulty];
-                        float amount=slot!=-1 ? Storage.Get_Amount(slot) : 0.0f;
-                        float bonus=(float)purifiers*Rule->PurifierBonus*amount;
-                        float removed;
-                        if (slot!=-1 && (removed=Storage.Decrease_Amount(amount,slot))>0.0f) {
-                            if (Class->IsToVeinHarvest) {
-                                House->Harvested_Weed((int)removed,slot);
-                                Set_Stage(0);
-                            } else {
-                                owner->Give_Tiberium(removed,slot);
-                                if (bonus>0.0f) owner->Give_Tiberium(bonus,slot);
-                                Set_Stage(0);
-                            }
-                        } else {
+						float amount = slot != -1 ? Storage.Get_Amount(slot) : 0.0f;
+						float bonus = (float)purifiers * Rule->PurifierBonus * amount;
+						float removed;
+						if (slot != -1 && (removed = Storage.Decrease_Amount(amount, slot)) > 0.0f) {
+							if (Class->IsToVeinHarvest) {
+								House->Harvested_Weed((int)removed, slot);
+								Set_Stage(0);
+							} else {
+								owner->Give_Tiberium(removed, slot);
+								if (bonus > 0.0f) owner->Give_Tiberium(bonus, slot);
+								Set_Stage(0);
+							}
+						} else {
 							if (building->Class->IsRefinery) building->Begin_Anim(BANIM_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0);
-                            Status=4;
-                            if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
-                            if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
+							Status = 4;
+							if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
+							if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
 							if (building->Anims[BANIM_SPECIAL_ONE]) building->End_Anim(BANIM_SPECIAL_ONE);
-                        }
-                    }
+						}
+					}
 					if (NavCom && MissionQueue != MISSION_NONE && MissionQueue != MISSION_HARVEST) {
 						if (building->Class->IsRefinery) building->Begin_Anim(BANIM_PRODUCTION, building->HealthRatio <= Rule->ConditionYellow, false, 0);
-                        Status=4;
-                        if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
-                        if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
+						Status = 4;
+						if (building->ParticleSystems[5]) building->ParticleSystems[5]->Delete_Me();
+						if (building->ParticleSystems[6]) building->ParticleSystems[6]->Delete_Me();
 						if (building->Anims[BANIM_SPECIAL_ONE]) building->End_Anim(BANIM_SPECIAL_ONE);
-                    }
-                    return 1;
-                }
+					}
+					return 1;
+				}
 
-                break;
-            }
-            default: break;
-        }
-    }
-    int delay=Current_Mission_Control().Normal_Delay();
-    return delay+Random_Pick(0,2);
+				break;
+			}
+			default: break;
+		}
+	}
+	int delay = Current_Mission_Control().Normal_Delay();
+	return delay + Random_Pick(0, 2);
 }
 
 
@@ -2905,17 +2905,17 @@ static inline int Unit_Distance_ZYX(ObjectClass const * from, ObjectClass const 
 
 static inline int Unit_Chrono_Refinery_Distance(ObjectClass const *from, ObjectClass const *to)
 {
-    Coord delta = Unit_Coord_Delta(from->Center_Coord(), to->Center_Coord());
-    return (int)fastmath::sqrt((double)delta.Z * delta.Z + (double)delta.Y * delta.Y + (double)delta.X * delta.X);
+	Coord delta = Unit_Coord_Delta(from->Center_Coord(), to->Center_Coord());
+	return (int)fastmath::sqrt((double)delta.Z * delta.Z + (double)delta.Y * delta.Y + (double)delta.X * delta.X);
 }
 
 static inline int Unit_Refinery_Queue_Distance(ObjectClass const *from, ObjectClass const *to)
 {
-    Coord delta = Unit_Coord_Delta(from->Center_Coord(), to->Center_Coord());
-    double y = delta.Y;
-    double z = delta.Z;
-    double x = delta.X;
-    return (int)fastmath::sqrt(x * x + z * z + y * y);
+	Coord delta = Unit_Coord_Delta(from->Center_Coord(), to->Center_Coord());
+	double y = delta.Y;
+	double z = delta.Z;
+	double x = delta.X;
+	return (int)fastmath::sqrt(x * x + z * z + y * y);
 }
 
 /***********************************************************************************************
@@ -4625,10 +4625,10 @@ void UnitClass::Overrun_Square(Cell const & cell, bool threaten)
  *=============================================================================================*/
 static inline bool Unit_Type_Has_Dock(UnitTypeClass const * type, BuildingTypeClass const * building)
 {
-    for (int i=0; i<type->Dock.Count(); ++i) {
-        if (type->Dock[i]==building) return true;
-    }
-    return false;
+	for (int i = 0; i < type->Dock.Count(); ++i) {
+		if (type->Dock[i] == building) return true;
+	}
+	return false;
 }
 
 void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
@@ -4638,15 +4638,15 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 	**	or the unit already is assigned the specified destination.
 	*/
 	if (Class->BalloonHover && !target && NavCom && TarCom) {
-        if (NavCom==TarCom) return;
-        if (Unit_Is_Cell(NavCom)) {
+		if (NavCom == TarCom) return;
+		if (Unit_Is_Cell(NavCom)) {
 			CellClass * destination = As_Cell(NavCom);
-            if(destination->Cell_Occupier()==TarCom) return;
-        }
-    }
-    if(target==NavCom && !UnlimboingInfantry) return;
-    UnlimboingInfantry=false;
-    if(Deployed) {FootClass::Abort_Motion();return;}
+			if (destination->Cell_Occupier() == TarCom) return;
+		}
+	}
+	if (target == NavCom && !UnlimboingInfantry) return;
+	UnlimboingInfantry = false;
+	if (Deployed) {FootClass::Abort_Motion();return;}
 
 	/*
 	**	Transport vehicles must tell all passengers that are about to load, that they
@@ -4670,14 +4670,14 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 
 	BuildingClass * b = As_Building(target);
 	if (Get_Mission() == MISSION_UNLOAD || MissionQueue == MISSION_UNLOAD) {
-        Cell unload_cell=Get_Cell()+AdjacentCell[6];
-        BuildingClass *refinery=(BuildingClass *)Map[unload_cell].Cell_Building();
-        if(refinery && Class->IsToHarvest) {
-            if(refinery->ParticleSystems[5]) refinery->ParticleSystems[5]->Delete_Me();
-            if(refinery->ParticleSystems[6]) refinery->ParticleSystems[6]->Delete_Me();
+		Cell unload_cell = Get_Cell() + AdjacentCell[6];
+		BuildingClass * refinery = (BuildingClass *)Map[unload_cell].Cell_Building();
+		if (refinery && Class->IsToHarvest) {
+			if (refinery->ParticleSystems[5]) refinery->ParticleSystems[5]->Delete_Me();
+			if (refinery->ParticleSystems[6]) refinery->ParticleSystems[6]->Delete_Me();
 			if (refinery->Anims[BANIM_SPECIAL_ONE]) refinery->End_Anim(BANIM_SPECIAL_ONE);
-        }
-    }
+		}
+	}
 
 	/*
 	**	Handle entry logic here.
@@ -4693,7 +4693,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 			TechnoClass *destination_techno=Dynamic_Cast<TechnoClass *>(target);
 			if (destination_techno && destination_techno->Fetch_RTTI() == RTTI_UNIT) {
 				QueueUpToEnter = As_Unit(target);
-                Assign_Archive_Target(0);target=0;
+				Assign_Archive_Target(0);target = 0;
 			} else if (b != 0 && b->Fetch_RTTI() == RTTI_BUILDING) {
 
 				/*
@@ -4738,7 +4738,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 						if (Transmit_Message(RADIO_HELLO, techno) == 1) {
 							if (Transmit_Message(RADIO_DOCKING) == 1) {
                             // RA2 retains the destination and continues after the handshake.
-                        } else
+							} else
 								Transmit_Message(RADIO_OVER_OUT);
 						}
 					}
@@ -4840,42 +4840,42 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 
 	} else { RouteQueue.Clear(); }
 
-    if(Class->Teleporter && !IsImmobilized) {
-        TechnoClass *contact=Radio_Link(0);
-        IPersistPtr persist(Locomotion);
-        GUID tclsid;
-        persist->GetClassID(&tclsid);
-        bool drive=true;
-        if(contact) {
+	if (Class->Teleporter && !IsImmobilized) {
+		TechnoClass * contact = Radio_Link(0);
+		IPersistPtr persist(Locomotion);
+		GUID tclsid;
+		persist->GetClassID(&tclsid);
+		bool drive = true;
+		if (contact) {
 			if (contact->Fetch_RTTI() == RTTI_BUILDING) {
 				BuildingClass * building = As_Building(contact);
 				CellClass * cell = As_Cell(target);
-                if(building->Class->IsDockUnload && cell && !cell->Cell_Unit(false)) {
-                    drive=false;
-                    if(memcmp(&tclsid,&CLSID_TeleportLocomotion,sizeof(GUID))!=0) {
-                        IPiggybackPtr piggy(Locomotion);
-                        if(piggy != 0 && piggy->Is_Piggybacking() && piggy->Is_Ok_To_End()) {
-                            piggy->End_Piggyback(&Locomotion);
-                        } else {
-                            Locomotion->Stop_Moving();
-                            Set_Mission(MISSION_NONE);
+				if (building->Class->IsDockUnload && cell && !cell->Cell_Unit(false)) {
+					drive = false;
+					if (memcmp(&tclsid, &CLSID_TeleportLocomotion, sizeof(GUID)) != 0) {
+						IPiggybackPtr piggy(Locomotion);
+						if (piggy != 0 && piggy->Is_Piggybacking() && piggy->Is_Ok_To_End()) {
+							piggy->End_Piggyback(&Locomotion);
+						} else {
+							Locomotion->Stop_Moving();
+							Set_Mission(MISSION_NONE);
 							QueueMission(MISSION_ENTER, false);
-                            IsMoveToSkipped=true;
-                            UnlimboingInfantry=true;
-                        }
-                    }
-                }
-            }
-        }
-        if((contact == 0 || drive == true) && memcmp(&tclsid,&CLSID_DriveLocomotion,sizeof(GUID))!=0) {
-            IPiggybackPtr piggy(Locomotion);
-            if(piggy != 0 && piggy->Is_Piggybacking() && piggy->Is_Ok_To_End()) piggy->End_Piggyback(&Locomotion);
-            ILocomotionPtr walk(CLSID_DriveLocomotion);
-            walk->Link_To_Object(this);
-            piggy=IPiggybackPtr(walk);
-            if(piggy) {piggy->Begin_Piggyback(Locomotion);Locomotion=walk;}
-        }
-    }
+							IsMoveToSkipped = true;
+							UnlimboingInfantry = true;
+						}
+					}
+				}
+			}
+		}
+		if ((contact == 0 || drive == true) && memcmp(&tclsid, &CLSID_DriveLocomotion, sizeof(GUID)) != 0) {
+			IPiggybackPtr piggy(Locomotion);
+			if (piggy != 0 && piggy->Is_Piggybacking() && piggy->Is_Ok_To_End()) piggy->End_Piggyback(&Locomotion);
+			ILocomotionPtr walk(CLSID_DriveLocomotion);
+			walk->Link_To_Object(this);
+			piggy = IPiggybackPtr(walk);
+			if (piggy) {piggy->Begin_Piggyback(Locomotion);Locomotion = walk;}
+		}
+	}
 	/*
 	 * If the locomotor is a tunnel locomotor and the unit is on the ground,
 	 * surface the tunneler by swapping the tunnel locomotor for a drive one.
@@ -4886,7 +4886,7 @@ void UnitClass::Assign_Destination(AbstractClass *target, bool immediate)
 		GUID clsid;
 		persist->GetClassID(&clsid);
 		if (memcmp(&clsid,&CLSID_TunnelLocomotion,sizeof(GUID))==0 && Get_Height_AGL() == 0) {
-            Coord tc = target->Center_Coord();
+			Coord tc = target->Center_Coord();
 			int gl = Map.Get_Height_GL(tc);
 			if (tc.Z < gl) tc.Z = gl;
 
@@ -5356,85 +5356,85 @@ bool UnitClass::Should_Crush_It(TechnoClass const * it) const
  *=============================================================================================*/
 void UnitClass::Scatter(Coord const &threat, bool forced, bool nokidding)
 {
-    if (!Can_Scatter()) {
-        return;
-    }
-    IPersistPtr persist(Locomotion);
-    GUID clsid;
-    persist->GetClassID(&clsid);
-    if (memcmp(&clsid, &CLSID_TeleportLocomotion, sizeof(GUID)) == 0) {
-        return;
-    }
-    if (!Current_Mission_Control().IsScatter && !forced) {
-        return;
-    }
-    if (PrimaryFacing.Is_Rotating()) {
-        return;
-    }
-    if (NavCom != 0 && !nokidding) {
-        return;
-    }
-    if (Deployed) {
-        return;
-    }
-    if (threat == COORD_NONE) {
-        Cell found = Map.Nearby_Location(Destination_Coord().As_Cell(),Class->Speed,-1,MZONE_NORMAL,IsOnBridge,Point2D(1, 1),0,1,0,1,Cell(0, 0),0);
-        if (found != CELL_NONE) {
-            Assign_Destination(&Map[found], true);
-        }
-    } else {
-        if (Current_Mission_Control().IsParalyzed) {
-            return;
-        }
+	if (!Can_Scatter()) {
+		return;
+	}
+	IPersistPtr persist(Locomotion);
+	GUID clsid;
+	persist->GetClassID(&clsid);
+	if (memcmp(&clsid, &CLSID_TeleportLocomotion, sizeof(GUID)) == 0) {
+		return;
+	}
+	if (!Current_Mission_Control().IsScatter && !forced) {
+		return;
+	}
+	if (PrimaryFacing.Is_Rotating()) {
+		return;
+	}
+	if (NavCom != 0 && !nokidding) {
+		return;
+	}
+	if (Deployed) {
+		return;
+	}
+	if (threat == COORD_NONE) {
+		Cell found = Map.Nearby_Location(Destination_Coord().As_Cell(), Class->Speed, -1, MZONE_NORMAL, IsOnBridge, Point2D(1, 1), 0, 1, 0, 1, Cell(0, 0), 0);
+		if (found != CELL_NONE) {
+			Assign_Destination(&Map[found], true);
+		}
+	} else {
+		if (Current_Mission_Control().IsParalyzed) {
+			return;
+		}
 		if ((Fetch_RTTI() != RTTI_UNIT || !IsDumping)
             && (NavCom == 0 || (nokidding && !IsRotating))
             && (TarCom == 0 || forced || Random_Pick(1, 4) == 1)) {
-            int facing;
-            if (threat != COORD_NONE) {
-                Coord here = PositionCoord;
-                DirType direction(fastmath::atan2((double)threat.Y - here.Y, (double)here.X - threat.X));
-                facing = (direction.As_Dir8() + Random_Pick(0, 2) - 1) & 7;
-            } else {
-                facing = (PrimaryFacing.Current().As_Dir8() + Random_Pick(0, 2) - 1) & 7;
-            }
-            Cell alt(0, 0);
-            Cell found(0, 0);
-            Cell center = Destination_Coord().As_Cell();
-            CellClass *cell = &Map[center];
-            int level = (Is_Moving_Onto_Bridge() + cell->Height) ? 4 : 0;
-            Coord here = Destination_Coord();
-            here.Z = LEVEL_LEPTON_H * level;
-            for (int index = 0; index < 8; index++) {
-                int dir = (facing + index) & 7;
-                Cell adjacent = center + AdjacentCell[dir & 7];
-                CellClass *next = &Map[adjacent];
+			int facing;
+			if (threat != COORD_NONE) {
+				Coord here = PositionCoord;
+				DirType direction(fastmath::atan2((double)threat.Y - here.Y, (double)here.X - threat.X));
+				facing = (direction.As_Dir8() + Random_Pick(0, 2) - 1) & 7;
+			} else {
+				facing = (PrimaryFacing.Current().As_Dir8() + Random_Pick(0, 2) - 1) & 7;
+			}
+			Cell alt(0, 0);
+			Cell found(0, 0);
+			Cell center = Destination_Coord().As_Cell();
+			CellClass * cell = &Map[center];
+			int level = (Is_Moving_Onto_Bridge() + cell->Height) ? 4 : 0;
+			Coord here = Destination_Coord();
+			here.Z = LEVEL_LEPTON_H * level;
+			for (int index = 0; index < 8; index++) {
+				int dir = (facing + index) & 7;
+				Cell adjacent = center + AdjacentCell[dir & 7];
+				CellClass * next = &Map[adjacent];
 				if (Map.In_Local_Radar(adjacent, true) && Can_Enter_Cell(next, (FacingType)dir, Get_Cell_Height(), 0, 1) == MOVE_OK) {
-                    if (alt.X == CELL_NONE.X) {
-                        if (alt.Y == CELL_NONE.Y) {
-                            alt = adjacent;
-                        }
-                    }
-                    if (found == CELL_NONE) {
-                        Coord coord = adjacent.As_Coord();
-                        coord.Z = here.Z;
-                        if (adjacent == TacticalMap->Coord_To_Cell(coord)
+					if (alt.X == CELL_NONE.X) {
+						if (alt.Y == CELL_NONE.Y) {
+							alt = adjacent;
+						}
+					}
+					if (found == CELL_NONE) {
+						Coord coord = adjacent.As_Coord();
+						coord.Z = here.Z;
+						if (adjacent == TacticalMap->Coord_To_Cell(coord)
                             && !Map[adjacent].IsUnderBridge) {
-                            found = adjacent;
-                            break;
-                        }
-                    }
-                }
-            }
-            Cell dest = found;
-            if (found == CELL_NONE) {
-                dest = alt;
-            }
-            if (dest != CELL_NONE) {
-                QueueMission(MISSION_MOVE, false);
-                Assign_Destination(&Map[dest], true);
-            }
-        }
-    }
+							found = adjacent;
+							break;
+						}
+					}
+				}
+			}
+			Cell dest = found;
+			if (found == CELL_NONE) {
+				dest = alt;
+			}
+			if (dest != CELL_NONE) {
+				QueueMission(MISSION_MOVE, false);
+				Assign_Destination(&Map[dest], true);
+			}
+		}
+	}
 }
 
 
@@ -6853,45 +6853,45 @@ void UnitClass::EMPulse_Blast(void)
 /// </summary>
 void UnitClass::Visceroid_AI()
 {
-    Cell position = Get_Cell();
-    if (Fetch_Stage() >= 90) {
-        if (Fetch_Stage() % 5 != 4) return;
-        Set_Stage(Random_Pick(0, 2) * 30);
-        StageClass::Set_Rate(1);
-        return;
-    }
-    if (Fetch_Stage() % 30 == 29) {
-        Set_Stage(Random_Pick(0, 2) * 30);
-    }
-    StageClass::Set_Rate(1);
-    if (Locomotion->Is_Moving()) return;
-    if (Class->IsSmallVisceroid) {
-        int direction = 7;
-        for (int index = 0; index < 8; index++) {
-            direction = (direction + 1) & 7;
-            Cell const &neighbor = Adjacent_Cell(position, (FacingType)direction);
-            ObjectClass *object = Map[neighbor].Cell_Occupier();
+	Cell position = Get_Cell();
+	if (Fetch_Stage() >= 90) {
+		if (Fetch_Stage() % 5 != 4) return;
+		Set_Stage(Random_Pick(0, 2) * 30);
+		StageClass::Set_Rate(1);
+		return;
+	}
+	if (Fetch_Stage() % 30 == 29) {
+		Set_Stage(Random_Pick(0, 2) * 30);
+	}
+	StageClass::Set_Rate(1);
+	if (Locomotion->Is_Moving()) return;
+	if (Class->IsSmallVisceroid) {
+		int direction = 7;
+		for (int index = 0; index < 8; index++) {
+			direction = (direction + 1) & 7;
+			Cell const & neighbor = Adjacent_Cell(position, (FacingType)direction);
+			ObjectClass * object = Map[neighbor].Cell_Occupier();
 			if (object && object->Fetch_RTTI() == RTTI_UNIT && ((UnitClass *)object)->Class->IsSmallVisceroid) {
-                UnitClass *other = (UnitClass *)object;
-                if (other->NavCom || other->TarCom) return;
-                other->Assign_Destination(this, true);
-                VisceroidFacing = FACING_NONE;
-                return;
-            }
-        }
-    }
-    if (NavCom || TarCom) return;
-    int direction;
+				UnitClass * other = (UnitClass *)object;
+				if (other->NavCom || other->TarCom) return;
+				other->Assign_Destination(this, true);
+				VisceroidFacing = FACING_NONE;
+				return;
+			}
+		}
+	}
+	if (NavCom || TarCom) return;
+	int direction;
 	if (VisceroidFacing == FACING_NONE || Random_Pick(0, 2) == 0) {
-        direction = Random_Pick(0, 7);
-        VisceroidFacing = (FacingType)direction;
-    } else {
-        direction = VisceroidFacing;
-    }
-    CellClass *destination = &Map[Adjacent_Cell(position, FacingType(direction))];
+		direction = Random_Pick(0, 7);
+		VisceroidFacing = (FacingType)direction;
+	} else {
+		direction = VisceroidFacing;
+	}
+	CellClass * destination = &Map[Adjacent_Cell(position, FacingType(direction))];
 	if (Can_Enter_Cell(destination, (FacingType)direction, Get_Cell_Height(), &Map[position], 1) == MOVE_OK) {
-        Assign_Destination(destination, true);
-        return;
-    }
-    VisceroidFacing = FACING_NONE;
+		Assign_Destination(destination, true);
+		return;
+	}
+	VisceroidFacing = FACING_NONE;
 }

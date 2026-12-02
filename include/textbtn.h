@@ -44,7 +44,7 @@ class TextButtonClass : public ToggleClass
 	public:
 		TextButtonClass(void);
 		TextButtonClass(unsigned id, wchar_t const * text, // RA2: wide; no int text form
-			 TextPrintType style, int x, int y, int w=-1, int h=-1, bool blackborder=false, bool nobackground=false);
+			TextPrintType style, int x, int y, int w = -1, int h = -1, bool blackborder = false, bool nobackground = false);
 		virtual int Draw_Me(int forced=false) override;
 		virtual void Set_Text(wchar_t const * text, bool resize = false); // RA2: wide; no Set_Text(int)
 		virtual void Set_Style (TextPrintType style) {PrintFlags = style;}

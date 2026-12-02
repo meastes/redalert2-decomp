@@ -458,9 +458,9 @@ SessionClass::~SessionClass(void)
 void SessionClass::One_Time(void)
 {
 	//Read_MultiPlayer_Settings();
-    Read_Scenario_Descriptions();
-    UniqueID = Compute_Unique_ID();
-    DebugString("Session one time init. UniqueID is %08x\n", UniqueID);
+	Read_Scenario_Descriptions();
+	UniqueID = Compute_Unique_ID();
+	DebugString("Session one time init. UniqueID is %08x\n", UniqueID);
 }
 
 
@@ -511,82 +511,82 @@ void SessionClass::Init(void)
  *=========================================================================*/
 int SessionClass::Create_Connections(void)
 {
-    NetNumType net;
-    NetNodeType node;
+	NetNumType net;
+	NetNodeType node;
 
-    DebugString("Entering Create_Connections\n");
-    if (Session.Type != GAME_IPX && Session.Type != GAME_INTERNET) {
-        return(0);
-    }
+	DebugString("Entering Create_Connections\n");
+	if (Session.Type != GAME_IPX && Session.Type != GAME_INTERNET) {
+		return(0);
+	}
 
-    for (int i = 0; i < Players.Count(); i++) {
-        DebugString("Player %d, Name: %s, ID %d\n", i, Players[i]->Name, Players[i]->Player.ID);
-        if (wcsicmp(Players[i]->Name, Houses[Players[i]->Player.ID]->UIName) != 0) {
-            return(0);
-        }
-        if (wcsicmp(Players[i]->Name, MasterPlayerName) == 0) {
-            MasterPlayerID = Players[i]->Player.ID;
-            Session.Players[i]->Address.Get_Address(net, node);
-            Session.PacketRouterAddress.Set_Address(net, node, 0);
-            Ipx.Set_Lobby_Address(&Session.PacketRouterAddress);
-        }
-        Houses[Players[i]->Player.ID]->SquadID = Players[i]->Player.SquadID;
-        Session.Players[i]->Address.Get_Address(net, node);
-        unsigned long ip = 0;
-        for (int j = 0; j < 4; j++) {
-            ip = (ip << 8) | node[j];
-        }
-        DebugString("House[%d] IP = %X  Clan=%d\n", Players[i]->Player.ID, ip, Players[i]->Player.SquadID);
-        Houses[Players[i]->Player.ID]->IPAddress = ip;
-        Houses[Players[i]->Player.ID]->LostConnection = false;
-        if (i > 0) {
-            Ipx.Create_Connection(Players[i]->Player.ID, Players[i]->Name, &Players[i]->Address);
-            Players[i]->Player.ProcessTime = -1;
-        }
-    }
+	for (int i = 0; i < Players.Count(); i++) {
+		DebugString("Player %d, Name: %s, ID %d\n", i, Players[i]->Name, Players[i]->Player.ID);
+		if (wcsicmp(Players[i]->Name, Houses[Players[i]->Player.ID]->UIName) != 0) {
+			return(0);
+		}
+		if (wcsicmp(Players[i]->Name, MasterPlayerName) == 0) {
+			MasterPlayerID = Players[i]->Player.ID;
+			Session.Players[i]->Address.Get_Address(net, node);
+			Session.PacketRouterAddress.Set_Address(net, node, 0);
+			Ipx.Set_Lobby_Address(&Session.PacketRouterAddress);
+		}
+		Houses[Players[i]->Player.ID]->SquadID = Players[i]->Player.SquadID;
+		Session.Players[i]->Address.Get_Address(net, node);
+		unsigned long ip = 0;
+		for (int j = 0; j < 4; j++) {
+			ip = (ip << 8) | node[j];
+		}
+		DebugString("House[%d] IP = %X  Clan=%d\n", Players[i]->Player.ID, ip, Players[i]->Player.SquadID);
+		Houses[Players[i]->Player.ID]->IPAddress = ip;
+		Houses[Players[i]->Player.ID]->LostConnection = false;
+		if (i > 0) {
+			Ipx.Create_Connection(Players[i]->Player.ID, Players[i]->Name, &Players[i]->Address);
+			Players[i]->Player.ProcessTime = -1;
+		}
+	}
 
-    for (int k = 0; k < 8; k++) {
-        Session.PlayerLastTime[k] = TickCount;
-    }
+	for (int k = 0; k < 8; k++) {
+		Session.PlayerLastTime[k] = TickCount;
+	}
 
 	//------------------------------------------------------------------------
 	// Loop through all entries in 'Players'
 	//------------------------------------------------------------------------
-    if (Type == GAME_INTERNET && UseRouter) {
-        NetNumType net2;
-        NetNodeType node2;
-        net2[0] = 0;
-        net2[1] = 0;
-        net2[2] = 0;
-        net2[3] = 0;
-        node2[0] = 0;
-        node2[1] = 0;
-        node2[2] = 0;
-        node2[3] = 0;
-        node2[4] = 0;
-        node2[5] = 0;
-        Session.PacketRouterAddressTranslate.Set_Address(net2, node2, 0);
-        ViaPacketRouter = true;
-        SlowestResponse = 0;
-        RouterResponse = 20;
-        LastTimingID = -1;
-        Ipx.Create_Multicast_Connection();
-        OwnerTalk.Build_Connection_List();
-        if (Session.Am_I_Master(0)) {
-            bool connected = OwnerTalk.Start_Router(NULL);
-            if (connected) {
-                connected = OwnerTalk.Send_Player_List();
-            }
-            if (!connected) {
-                Session.ViaPacketRouter = false;
-            }
-        }
-    } else {
-        Session.ViaPacketRouter = false;
-    }
-    DebugString("Session.ViaPacketRouter = %s\n", Session.ViaPacketRouter ? "true" : "false");
-    DebugString("Leaving Create_Connections\n");
-    return(1);
+	if (Type == GAME_INTERNET && UseRouter) {
+		NetNumType net2;
+		NetNodeType node2;
+		net2[0] = 0;
+		net2[1] = 0;
+		net2[2] = 0;
+		net2[3] = 0;
+		node2[0] = 0;
+		node2[1] = 0;
+		node2[2] = 0;
+		node2[3] = 0;
+		node2[4] = 0;
+		node2[5] = 0;
+		Session.PacketRouterAddressTranslate.Set_Address(net2, node2, 0);
+		ViaPacketRouter = true;
+		SlowestResponse = 0;
+		RouterResponse = 20;
+		LastTimingID = -1;
+		Ipx.Create_Multicast_Connection();
+		OwnerTalk.Build_Connection_List();
+		if (Session.Am_I_Master(0)) {
+			bool connected = OwnerTalk.Start_Router(NULL);
+			if (connected) {
+				connected = OwnerTalk.Send_Player_List();
+			}
+			if (!connected) {
+				Session.ViaPacketRouter = false;
+			}
+		}
+	} else {
+		Session.ViaPacketRouter = false;
+	}
+	DebugString("Session.ViaPacketRouter = %s\n", Session.ViaPacketRouter ? "true" : "false");
+	DebugString("Leaving Create_Connections\n");
+	return(1);
 }
 
 
@@ -608,28 +608,28 @@ int SessionClass::Create_Connections(void)
  *=========================================================================*/
 bool SessionClass::Am_I_Master(HouseClass *house)
 {
-    if (house == 0) {
-        house = PlayerPtr;
-    }
-    if (Session.Type == GAME_INTERNET && house != 0) {
-        if (MasterPlayerID != -1) {
-            return house->HeapID == MasterPlayerID;
-        }
-        if (_wcsicmp(house->UIName, MasterPlayerName) == 0) {
-            return(true);
-        }
-    }
-    for (int i = 0; i < Houses.Count(); i++) {
-        HouseClass *player = Houses[i];
-        if (player->IsHuman && !player->IsDefeated) {
-            if (house == player) {
-                return(true);
-            } else {
-                return(false);
-            }
-        }
-    }
-    return(false);
+	if (house == 0) {
+		house = PlayerPtr;
+	}
+	if (Session.Type == GAME_INTERNET && house != 0) {
+		if (MasterPlayerID != -1) {
+			return house->HeapID == MasterPlayerID;
+		}
+		if (_wcsicmp(house->UIName, MasterPlayerName) == 0) {
+			return(true);
+		}
+	}
+	for (int i = 0; i < Houses.Count(); i++) {
+		HouseClass * player = Houses[i];
+		if (player->IsHuman && !player->IsDefeated) {
+			if (house == player) {
+				return(true);
+			} else {
+				return(false);
+			}
+		}
+	}
+	return(false);
 }
 
 void SessionOptionsClass::Read(CCINIClass & ini, char const * section, int default_slot, int default_first_slot)
@@ -1049,65 +1049,65 @@ void SessionOptionsClass::Write(CCINIClass & ini, char const * section)
  *=========================================================================*/
 void SessionClass::Write_MultiPlayer_Settings(void)
 {
-    RawFileClass file("RA2.INI");
+	RawFileClass file("RA2.INI");
 
-    ConfigINI.Put_Int("MultiPlayer", "PhoneIndex", CurPhoneIdx);
-    ConfigINI.Put_Bool("MultiPlayer", "WOLLimitResolution", WOLLimitResolution);
-    ConfigINI.Put_Int("MultiPlayer", "LastNickSlot", LastNicknameSlot);
-    ConfigINI.Put_UnicodeString("MultiPlayer", "Handle", Narrow_To_Wide(Handle));
-    ConfigINI.Put_Int("MultiPlayer", "Color", Color);
-    ConfigINI.Put_Int("MultiPlayer", "ColorEx", Color2);
-    ConfigINI.Put_HousesType("MultiPlayer", "Side", (HousesType)Side);
-    ConfigINI.Put_Int("MultiPlayer", "SideEx", Side2);
-    if (MPGameMode) {
-        ConfigINI.Put_Int("MultiPlayer", "GameMode", MPGameMode->MPModeIndex);
-    } else {
-        ConfigINI.Put_Int("MultiPlayer", "GameMode", 0);
-    }
-    Skirmish.Write(ConfigINI, "Skirmish");
-    LAN.Write(ConfigINI, "LAN");
-    WOL.Write(ConfigINI, "WonlinePref");
+	ConfigINI.Put_Int("MultiPlayer", "PhoneIndex", CurPhoneIdx);
+	ConfigINI.Put_Bool("MultiPlayer", "WOLLimitResolution", WOLLimitResolution);
+	ConfigINI.Put_Int("MultiPlayer", "LastNickSlot", LastNicknameSlot);
+	ConfigINI.Put_UnicodeString("MultiPlayer", "Handle", Narrow_To_Wide(Handle));
+	ConfigINI.Put_Int("MultiPlayer", "Color", Color);
+	ConfigINI.Put_Int("MultiPlayer", "ColorEx", Color2);
+	ConfigINI.Put_HousesType("MultiPlayer", "Side", (HousesType)Side);
+	ConfigINI.Put_Int("MultiPlayer", "SideEx", Side2);
+	if (MPGameMode) {
+		ConfigINI.Put_Int("MultiPlayer", "GameMode", MPGameMode->MPModeIndex);
+	} else {
+		ConfigINI.Put_Int("MultiPlayer", "GameMode", 0);
+	}
+	Skirmish.Write(ConfigINI, "Skirmish");
+	LAN.Write(ConfigINI, "LAN");
+	WOL.Write(ConfigINI, "WonlinePref");
 
-    ConfigINI.Clear("SerialDefaults");
-    ConfigINI.Put_String("SerialDefaults", "CallWaitString", SerialDefaults.CallWaitString);
-    ConfigINI.Put_Int("SerialDefaults", "CallWaitStringIndex", SerialDefaults.CallWaitStringIndex);
-    ConfigINI.Put_Int("SerialDefaults", "InitStringIndex", SerialDefaults.InitStringIndex);
-    ConfigINI.Put_String("SerialDefaults", "DialMethod", DialMethodCheck[SerialDefaults.DialMethod]);
-    ConfigINI.Put_Int("SerialDefaults", "Baud", SerialDefaults.Baud);
-    ConfigINI.Put_Int("SerialDefaults", "IRQ", SerialDefaults.IRQ);
-    ConfigINI.Put_Int("SerialDefaults", "Port", SerialDefaults.Port, 1);
-    ConfigINI.Put_Int("SerialDefaults", "Compression", SerialDefaults.Compression);
-    ConfigINI.Put_Int("SerialDefaults", "ErrorCorrection", SerialDefaults.ErrorCorrection);
-    ConfigINI.Put_String("SerialDefaults", "ModemName", SerialDefaults.ModemName);
+	ConfigINI.Clear("SerialDefaults");
+	ConfigINI.Put_String("SerialDefaults", "CallWaitString", SerialDefaults.CallWaitString);
+	ConfigINI.Put_Int("SerialDefaults", "CallWaitStringIndex", SerialDefaults.CallWaitStringIndex);
+	ConfigINI.Put_Int("SerialDefaults", "InitStringIndex", SerialDefaults.InitStringIndex);
+	ConfigINI.Put_String("SerialDefaults", "DialMethod", DialMethodCheck[SerialDefaults.DialMethod]);
+	ConfigINI.Put_Int("SerialDefaults", "Baud", SerialDefaults.Baud);
+	ConfigINI.Put_Int("SerialDefaults", "IRQ", SerialDefaults.IRQ);
+	ConfigINI.Put_Int("SerialDefaults", "Port", SerialDefaults.Port, 1);
+	ConfigINI.Put_Int("SerialDefaults", "Compression", SerialDefaults.Compression);
+	ConfigINI.Put_Int("SerialDefaults", "ErrorCorrection", SerialDefaults.ErrorCorrection);
+	ConfigINI.Put_String("SerialDefaults", "ModemName", SerialDefaults.ModemName);
 
-    ConfigINI.Clear("InitStrings");
-    for (int index = 0; index < InitStrings.Count(); index++) {
-        char buf[10];
-        wsprintfA(buf, "%03d", index);
-        ConfigINI.Put_String("InitStrings", buf, InitStrings[index]);
-    }
+	ConfigINI.Clear("InitStrings");
+	for (int index = 0; index < InitStrings.Count(); index++) {
+		char buf[10];
+		wsprintfA(buf, "%03d", index);
+		ConfigINI.Put_String("InitStrings", buf, InitStrings[index]);
+	}
 
-    ConfigINI.Clear("PhoneBook");
-    for (int i = PhoneBook.Count() - 1; i >= 0; i--) {
-        char buf[128];
-        char entrytext[10];
-        wsprintfA(buf, "%s|%s|%x|%d|%d|%d|%d|%s|%d|%d|%s",
-                  PhoneBook[i]->Name,
-                  PhoneBook[i]->Number,
-                  PhoneBook[i]->Settings.Port,
-                  PhoneBook[i]->Settings.IRQ,
-                  PhoneBook[i]->Settings.Baud,
-                  PhoneBook[i]->Settings.Compression,
-                  PhoneBook[i]->Settings.ErrorCorrection,
-                  DialMethodCheck[PhoneBook[i]->Settings.DialMethod],
-                  PhoneBook[i]->Settings.InitStringIndex,
-                  PhoneBook[i]->Settings.CallWaitStringIndex,
-                  PhoneBook[i]->Settings.CallWaitString);
-        wsprintfA(entrytext, "%03d", i);
-        ConfigINI.Put_String("PhoneBook", entrytext, buf);
-    }
+	ConfigINI.Clear("PhoneBook");
+	for (int i = PhoneBook.Count() - 1; i >= 0; i--) {
+		char buf[128];
+		char entrytext[10];
+		wsprintfA(buf, "%s|%s|%x|%d|%d|%d|%d|%s|%d|%d|%s",
+			PhoneBook[i]->Name,
+			PhoneBook[i]->Number,
+			PhoneBook[i]->Settings.Port,
+			PhoneBook[i]->Settings.IRQ,
+			PhoneBook[i]->Settings.Baud,
+			PhoneBook[i]->Settings.Compression,
+			PhoneBook[i]->Settings.ErrorCorrection,
+			DialMethodCheck[PhoneBook[i]->Settings.DialMethod],
+			PhoneBook[i]->Settings.InitStringIndex,
+			PhoneBook[i]->Settings.CallWaitStringIndex,
+			PhoneBook[i]->Settings.CallWaitString);
+		wsprintfA(entrytext, "%03d", i);
+		ConfigINI.Put_String("PhoneBook", entrytext, buf);
+	}
 
-    ConfigINI.Save(file, false);
+	ConfigINI.Save(file, false);
 }
 
 void SessionClass::Write_Chat_Settings(void)
@@ -1464,10 +1464,10 @@ void SessionClass::Free_Scenario_Descriptions(void)
 	//------------------------------------------------------------------------
 	// Clear the dialing entries
 	//------------------------------------------------------------------------
-    for (i = 0; i < PhoneBook.Count(); i++) {
-        delete PhoneBook[i];
-    }
-    PhoneBook.Clear();
+	for (i = 0; i < PhoneBook.Count(); i++) {
+		delete PhoneBook[i];
+	}
+	PhoneBook.Clear();
 }
 
 
@@ -1508,13 +1508,13 @@ int SessionClass::Color_Index_To_Scheme(int color)
 	 * The list holds each scheme twice, and the odd entry of each pair is the lighting-aware
 	 * one, so the index is doubled and stepped one past the plain copy.
 	 */
-    if (color == -2) {
-        color = 8;
-    }
-    if ((unsigned)color < 9) {
-        return ColorSchemes[color];
-    }
-    return color;
+	if (color == -2) {
+		color = 8;
+	}
+	if ((unsigned)color < 9) {
+		return ColorSchemes[color];
+	}
+	return color;
 }
 
 
@@ -1537,16 +1537,16 @@ int SessionClass::Color_Index_To_Scheme(int color)
 unsigned int SessionClass::Compute_Unique_ID(void)
 {
 //	time_t tm;
-    unsigned int id = timeGetTime();
-    unsigned int free = Disk_Space_Available();
-    Add_CRC(&id, free);
-    char *path = getenv("PATH");
-    if (path != 0) {
-        for (unsigned i = 0; i < strlen(path); i++) {
-            Add_CRC(&id, path[i]);
-        }
-    }
-    return id;
+unsigned int id = timeGetTime();
+unsigned int free = Disk_Space_Available();
+Add_CRC(&id, free);
+char * path = getenv("PATH");
+if (path != 0) {
+	for (unsigned i = 0; i < strlen(path); i++) {
+		Add_CRC(&id, path[i]);
+	}
+}
+return id;
 }
 
 
@@ -1891,61 +1891,61 @@ void SessionClass::Update_Progress(int percent)
 /// </summary>
 void SessionClass::Init_Fixed_Alliances(void)
 {
-    SquadAlliances = false;
-    if (Type != GAME_INTERNET) {
-        return;
-    }
-    Scen->Special.IsAllianceFixed = false;
-    DebugString("Squad 1 = %s\n", Squad1Names);
-    DebugString("Squad 2 = %s\n", Squad2Names);
-    if (strlen(Squad1Names) == 0 || strlen(Squad2Names) == 0) {
-        return;
-    }
-    int i;
-    int j;
-    char *name;
-    DynamicVectorClass<HouseClass *> squad1;
-    DynamicVectorClass<HouseClass *> squad2;
-    char *names = new char[(strlen(Squad1Names) > strlen(Squad2Names) ? strlen(Squad1Names) : strlen(Squad2Names)) + 0x20];
-    strcpy(names, Squad1Names);
-    for (name = strtok(names, ","); name && *name; name = strtok(0, ",")) {
-        for (i = 0; i < Houses.Count(); i++) {
-            HouseClass *house = Houses[i];
-            if (house->IsHuman && stricmp(house->IniName, name) == 0) {
-                squad1.Add(house);
-            }
-        }
-    }
-    strcpy(names, Squad2Names);
-    for (name = strtok(names, ","); name && *name; name = strtok(0, ",")) {
-        for (i = 0; i < Houses.Count(); i++) {
-            HouseClass *house = Houses[i];
-            if (house->IsHuman && stricmp(house->IniName, name) == 0) {
-                squad2.Add(house);
-            }
-        }
-    }
-    if (squad1.Count() > 1) {
-        for (i = 0; i < squad1.Count(); i++) {
-            for (j = 0; j < squad1.Count(); j++) {
-                if (squad1[i]->HeapID != squad1[j]->HeapID) {
-                    squad1[i]->Make_Ally(squad1[j]);
-                }
-            }
-        }
-    }
-    if (squad2.Count() > 1) {
-        for (i = 0; i < squad2.Count(); i++) {
-            for (j = 0; j < squad2.Count(); j++) {
-                if (squad2[i]->HeapID != squad2[j]->HeapID) {
-                    squad2[i]->Make_Ally(squad2[j]);
-                }
-            }
-        }
-    }
-    delete [] names;
-    SquadAlliances = true;
-    Scen->Special.IsAllianceFixed = true;
+	SquadAlliances = false;
+	if (Type != GAME_INTERNET) {
+		return;
+	}
+	Scen->Special.IsAllianceFixed = false;
+	DebugString("Squad 1 = %s\n", Squad1Names);
+	DebugString("Squad 2 = %s\n", Squad2Names);
+	if (strlen(Squad1Names) == 0 || strlen(Squad2Names) == 0) {
+		return;
+	}
+	int i;
+	int j;
+	char * name;
+	DynamicVectorClass<HouseClass *> squad1;
+	DynamicVectorClass<HouseClass *> squad2;
+	char * names = new char[(strlen(Squad1Names) > strlen(Squad2Names) ? strlen(Squad1Names) : strlen(Squad2Names)) + 0x20];
+	strcpy(names, Squad1Names);
+	for (name = strtok(names, ","); name && *name; name = strtok(0, ",")) {
+		for (i = 0; i < Houses.Count(); i++) {
+			HouseClass * house = Houses[i];
+			if (house->IsHuman && stricmp(house->IniName, name) == 0) {
+				squad1.Add(house);
+			}
+		}
+	}
+	strcpy(names, Squad2Names);
+	for (name = strtok(names, ","); name && *name; name = strtok(0, ",")) {
+		for (i = 0; i < Houses.Count(); i++) {
+			HouseClass * house = Houses[i];
+			if (house->IsHuman && stricmp(house->IniName, name) == 0) {
+				squad2.Add(house);
+			}
+		}
+	}
+	if (squad1.Count() > 1) {
+		for (i = 0; i < squad1.Count(); i++) {
+			for (j = 0; j < squad1.Count(); j++) {
+				if (squad1[i]->HeapID != squad1[j]->HeapID) {
+					squad1[i]->Make_Ally(squad1[j]);
+				}
+			}
+		}
+	}
+	if (squad2.Count() > 1) {
+		for (i = 0; i < squad2.Count(); i++) {
+			for (j = 0; j < squad2.Count(); j++) {
+				if (squad2[i]->HeapID != squad2[j]->HeapID) {
+					squad2[i]->Make_Ally(squad2[j]);
+				}
+			}
+		}
+	}
+	delete[] names;
+	SquadAlliances = true;
+	Scen->Special.IsAllianceFixed = true;
 }
 
 void GameOptionsType::Reset_AI(void)
@@ -2214,8 +2214,8 @@ int SessionClass::Player_To_Slot(int index)
 	char * b;
 
 	for (NodeNameType ** slot = Session.Slots;
-		 (int)slot < (int)&Session.Slots[8];
-		 i++, slot++) {
+		(int)slot < (int)&Session.Slots[8];
+		i++, slot++) {
 		node = *slot;
 		a = Wide_To_Narrow(Session.Players[index]->Name);
 		b = Wide_To_Narrow(node->Name);

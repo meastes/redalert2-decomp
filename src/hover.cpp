@@ -703,7 +703,7 @@ void HoverLocomotionClass::Motion_AI(void)
 
 		if (Is_Powered() && Facing.Current().Is_Complete_Turn(newdir, DIR_STEP_8 << 8) || WasPushed) {
 			if ((DestinationCoord == COORD_NONE && LinkedTo->Distance(HeadToCoord) < CELL_LEPTON) || // RA2: ObjectClass::Distance
-				 DestinationCoord != COORD_NONE && LinkedTo->Distance(DestinationCoord) < CELL_LEPTON) { // RA2: ObjectClass::Distance
+				DestinationCoord != COORD_NONE && LinkedTo->Distance(DestinationCoord) < CELL_LEPTON) { // RA2: ObjectClass::Distance
 
 				Height = 0.5;
 			} else {

@@ -131,7 +131,7 @@ DiskID DiskSwap::Get_Disk_ID(int cd_drive, int timeout)
 			{
 				count++;
 				if (count >= 2) {
-					 return(DISK_ANY);
+					return(DISK_ANY);
 				}
 			}
 		}

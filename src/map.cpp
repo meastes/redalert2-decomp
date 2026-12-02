@@ -2421,26 +2421,26 @@ void MapClass::Repair_High_Bridge_From_Cell(Cell const &origin)
 			for (int dx = -radius; dx < radius; ++dx) {
 				Cell cell = origin + Cell(dx, dy);
 				if (cell.X < MapRect.X || cell.X > MapRect.X + MapRect.Width || cell.Y < MapRect.Y ||
-				    cell.Y > MapRect.Y + MapRect.Height || !Is_Valid(cell))
+					cell.Y > MapRect.Y + MapRect.Height || !Is_Valid(cell))
 					continue;
 				CellClass *piece = &Map[cell];
 				int tile = piece->ITType - IsometricTileTypeClass::BridgeSet + 1;
 				if ((tile == IsometricTileTypeClass::BridgeTopLeft1 || tile == IsometricTileTypeClass::BridgeTopLeft2) &&
-				    piece->SubTile == 8) {
+					piece->SubTile == 8) {
 					Set_Bridge_End_State(cell, false, false);
 					Repair_High_Bridge_Span(piece, FACING_E, 0);
 					return;
 				}
 				if ((tile == IsometricTileTypeClass::BridgeMiddle1 || tile == IsometricTileTypeClass::BridgeMiddle1 + 3 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle1 + 4 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
-				    piece->SubTile == 5) {
+						tile == IsometricTileTypeClass::BridgeMiddle1 + 4 ||
+						tile == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
+						tile == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
+					piece->SubTile == 5) {
 					if (tile == IsometricTileTypeClass::BridgeMiddle1 + 4) {
 						Set_Bridge_Middle_State(
-						    cell,
-						    IsometricTileType(IsometricTileTypeClass::BridgeMiddle1 - 1 + IsometricTileTypeClass::BridgeSet),
-						    ISOTILE_INVALID, -1, false);
+							cell,
+							IsometricTileType(IsometricTileTypeClass::BridgeMiddle1 - 1 + IsometricTileTypeClass::BridgeSet),
+							ISOTILE_INVALID, -1, false);
 						Cell const &base = Adjacent_Cell(cell, FACING_W);
 						Map[base].Height += BRIDGE_CELL_HEIGHT;
 						Map[Adjacent_Cell(base, FACING_N)].Height += BRIDGE_CELL_HEIGHT;
@@ -2450,21 +2450,21 @@ void MapClass::Repair_High_Bridge_From_Cell(Cell const &origin)
 					return;
 				}
 				if ((tile == IsometricTileTypeClass::BridgeTopRight1 || tile == IsometricTileTypeClass::BridgeTopRight2) &&
-				    piece->SubTile == 12) {
+					piece->SubTile == 12) {
 					Set_Bridge_End_State(cell, false, false);
 					Repair_High_Bridge_Span(piece, FACING_S, 0);
 					return;
 				}
 				if ((tile == IsometricTileTypeClass::BridgeMiddle2 || tile == IsometricTileTypeClass::BridgeMiddle2 + 3 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle2 + 4 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle2 + 2 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle2 + 1) &&
-				    piece->SubTile == 7) {
+						tile == IsometricTileTypeClass::BridgeMiddle2 + 4 ||
+						tile == IsometricTileTypeClass::BridgeMiddle2 + 2 ||
+						tile == IsometricTileTypeClass::BridgeMiddle2 + 1) &&
+					piece->SubTile == 7) {
 					if (tile == IsometricTileTypeClass::BridgeMiddle2 + 4) {
 						Set_Bridge_Middle_State(
-						    cell,
-						    IsometricTileType(IsometricTileTypeClass::BridgeMiddle2 - 1 + IsometricTileTypeClass::BridgeSet),
-						    ISOTILE_INVALID, -1, false);
+							cell,
+							IsometricTileType(IsometricTileTypeClass::BridgeMiddle2 - 1 + IsometricTileTypeClass::BridgeSet),
+							ISOTILE_INVALID, -1, false);
 						Cell const &base = Adjacent_Cell(cell, FACING_N);
 						Map[base].Height += BRIDGE_CELL_HEIGHT;
 						Map[Adjacent_Cell(base, FACING_E)].Height += BRIDGE_CELL_HEIGHT;
@@ -2498,26 +2498,26 @@ void MapClass::Repair_Train_Bridge_From_Cell(Cell const &origin)
 			for (int dx = -radius; dx < radius; ++dx) {
 				Cell cell = origin + Cell(dx, dy);
 				if (cell.X < MapRect.X || cell.X > MapRect.X + MapRect.Width || cell.Y < MapRect.Y ||
-				    cell.Y > MapRect.Y + MapRect.Height || !Is_Valid(cell))
+					cell.Y > MapRect.Y + MapRect.Height || !Is_Valid(cell))
 					continue;
 				CellClass *piece = &Map[cell];
 				int tile = piece->ITType - IsometricTileTypeClass::TrainBridgeSet + 1;
 				if ((tile == IsometricTileTypeClass::BridgeTopLeft1 || tile == IsometricTileTypeClass::BridgeTopLeft2) &&
-				    piece->SubTile == 8) {
+					piece->SubTile == 8) {
 					Set_Bridge_End_State(cell, false, false);
 					Repair_Train_Bridge_Span(piece, FACING_E, 0);
 					return;
 				}
 				if ((tile == IsometricTileTypeClass::BridgeMiddle1 || tile == IsometricTileTypeClass::BridgeMiddle1 + 3 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle1 + 4 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
-				    piece->SubTile == 5) {
+						tile == IsometricTileTypeClass::BridgeMiddle1 + 4 ||
+						tile == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
+						tile == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
+					piece->SubTile == 5) {
 					if (tile == IsometricTileTypeClass::BridgeMiddle1 + 4) {
 						Set_Bridge_Middle_State(cell,
-						                        IsometricTileType(IsometricTileTypeClass::BridgeMiddle1 - 1 +
-						                                          IsometricTileTypeClass::TrainBridgeSet),
-						                        ISOTILE_INVALID, -1, false);
+							IsometricTileType(IsometricTileTypeClass::BridgeMiddle1 - 1 +
+								IsometricTileTypeClass::TrainBridgeSet),
+							ISOTILE_INVALID, -1, false);
 						Cell const &base = Adjacent_Cell(cell, FACING_W);
 						Map[base].Height += BRIDGE_CELL_HEIGHT;
 						Map[Adjacent_Cell(base, FACING_N)].Height += BRIDGE_CELL_HEIGHT;
@@ -2527,21 +2527,21 @@ void MapClass::Repair_Train_Bridge_From_Cell(Cell const &origin)
 					return;
 				}
 				if ((tile == IsometricTileTypeClass::BridgeTopRight1 || tile == IsometricTileTypeClass::BridgeTopRight2) &&
-				    piece->SubTile == 12) {
+					piece->SubTile == 12) {
 					Set_Bridge_End_State(cell, false, false);
 					Repair_Train_Bridge_Span(piece, FACING_S, 0);
 					return;
 				}
 				if ((tile == IsometricTileTypeClass::BridgeMiddle2 || tile == IsometricTileTypeClass::BridgeMiddle2 + 3 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle2 + 4 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle2 + 2 ||
-				     tile == IsometricTileTypeClass::BridgeMiddle2 + 1) &&
-				    piece->SubTile == 7) {
+						tile == IsometricTileTypeClass::BridgeMiddle2 + 4 ||
+						tile == IsometricTileTypeClass::BridgeMiddle2 + 2 ||
+						tile == IsometricTileTypeClass::BridgeMiddle2 + 1) &&
+					piece->SubTile == 7) {
 					if (tile == IsometricTileTypeClass::BridgeMiddle2 + 4) {
 						Set_Bridge_Middle_State(cell,
-						                        IsometricTileType(IsometricTileTypeClass::BridgeMiddle2 - 1 +
-						                                          IsometricTileTypeClass::TrainBridgeSet),
-						                        ISOTILE_INVALID, -1, false);
+							IsometricTileType(IsometricTileTypeClass::BridgeMiddle2 - 1 +
+								IsometricTileTypeClass::TrainBridgeSet),
+							ISOTILE_INVALID, -1, false);
 						Cell const &base = Adjacent_Cell(cell, FACING_N);
 						Map[base].Height += BRIDGE_CELL_HEIGHT;
 						Map[Adjacent_Cell(base, FACING_E)].Height += BRIDGE_CELL_HEIGHT;
@@ -3879,7 +3879,7 @@ void MapClass::Compute_Zone_Connections(void)
 	};
 	static int _bridge_subtiles2[] = {
 		-1, -1, 4, -1, -1, 2, 4, 4,
-		 4,  4, 4,  2,  2, 2, 2, 2
+		4, 4, 4, 2, 2, 2, 2, 2
 	};
 
 	ZoneConnections.Clear();
@@ -4954,12 +4954,12 @@ bool MapClass::Destroy_Train_Bridge_Span(Cell const &cell, FacingType dir, Rect 
 
 		if (dir == FACING_E) {
 			if (ittype == IsometricTileTypeClass::BridgeBottomRight1 && cellptr->SubTile == 4 ||
-			    ittype == IsometricTileTypeClass::BridgeBottomRight2 && cellptr->SubTile == 4 ||
-			    (ittype == IsometricTileTypeClass::BridgeMiddle1 ||
-			     ittype == IsometricTileTypeClass::BridgeMiddle1 + 3 ||
-			     ittype == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
-			     ittype == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
-			        cellptr->SubTile == 4) {
+				ittype == IsometricTileTypeClass::BridgeBottomRight2 && cellptr->SubTile == 4 ||
+				(ittype == IsometricTileTypeClass::BridgeMiddle1 ||
+					ittype == IsometricTileTypeClass::BridgeMiddle1 + 3 ||
+					ittype == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
+					ittype == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
+					cellptr->SubTile == 4) {
 				break;
 			}
 		} else if (dir == FACING_S && (ittype == IsometricTileTypeClass::BridgeBottomLeft1 && cellptr->SubTile == 2 ||
@@ -6103,7 +6103,7 @@ void MapClass::Destroy_Bridge2_Near(Cell const & cell)
 	} else {
 		Cell walk = cellptr->Fetch_CellID();
 		int count = 0;
-		
+
 		if (cellptr->IsBridgeEastWest) step = FACING_S;
 		else step = FACING_E;
 		CellClass *walkptr;
@@ -6120,7 +6120,7 @@ void MapClass::Destroy_Bridge2_Near(Cell const & cell)
 		FacingType back = Facing_Sub(step, FACING_180);
 		origin = (AdjacentCell[back & 7] + walk) + AdjacentCell[back & 7];
 	}
-	
+
 	FacingType shared_direction = cellptr->IsBridgeEastWest ? FACING_W : FACING_N;
 	Cell spancell = origin;
 	DynamicVectorClass<Cell> cells;
@@ -6298,7 +6298,7 @@ void MapClass::Destroy_Low_Bridge_Near(Cell const & cell)
 	} else {
 		Cell walk = cellptr->Fetch_CellID();
 		int count = 0;
-		
+
 		if (cellptr->IsBridgeEastWest) step = FACING_S;
 		else step = FACING_E;
 		CellClass *walkptr;
@@ -6315,7 +6315,7 @@ void MapClass::Destroy_Low_Bridge_Near(Cell const & cell)
 		FacingType back = Facing_Sub(step, FACING_180);
 		origin = (AdjacentCell[back & 7] + walk) + AdjacentCell[back & 7];
 	}
-	
+
 	FacingType shared_direction = cellptr->IsBridgeEastWest ? FACING_W : FACING_N;
 	Cell spancell = origin;
 	DynamicVectorClass<Cell> cells;
@@ -6734,12 +6734,12 @@ bool MapClass::Destroy_High_Bridge_Span(Cell const &cell, FacingType dir, Rect *
 
 		if (dir == FACING_E) {
 			if (ittype == IsometricTileTypeClass::BridgeBottomRight1 && cellptr->SubTile == 4 ||
-			    ittype == IsometricTileTypeClass::BridgeBottomRight2 && cellptr->SubTile == 4 ||
-			    (ittype == IsometricTileTypeClass::BridgeMiddle1 ||
-			     ittype == IsometricTileTypeClass::BridgeMiddle1 + 3 ||
-			     ittype == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
-			     ittype == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
-			        cellptr->SubTile == 4) {
+				ittype == IsometricTileTypeClass::BridgeBottomRight2 && cellptr->SubTile == 4 ||
+				(ittype == IsometricTileTypeClass::BridgeMiddle1 ||
+					ittype == IsometricTileTypeClass::BridgeMiddle1 + 3 ||
+					ittype == IsometricTileTypeClass::BridgeMiddle1 + 1 ||
+					ittype == IsometricTileTypeClass::BridgeMiddle1 + 2) &&
+					cellptr->SubTile == 4) {
 				break;
 			}
 		} else if (dir == FACING_S && (ittype == IsometricTileTypeClass::BridgeBottomLeft1 && cellptr->SubTile == 2 ||
@@ -8100,17 +8100,17 @@ bool MapClass::Expand_High_Ground(CellClass * cellptr, int region_id)
 
 	if ((mask & (MG_FACINGF_SW | MG_FACINGF_NE)) == (MG_FACINGF_SW | MG_FACINGF_NE) &&
 		((mask & (MG_FACINGF_S | MG_FACINGF_E)) != (MG_FACINGF_S | MG_FACINGF_E) ||
-		 (mask & (MG_FACINGF_N | MG_FACINGF_NW | MG_FACINGF_W)) != 0) &&
+			(mask & (MG_FACINGF_N | MG_FACINGF_NW | MG_FACINGF_W)) != 0) &&
 		((mask & (MG_FACINGF_N | MG_FACINGF_W)) != (MG_FACINGF_N | MG_FACINGF_W) ||
-		 (mask & (MG_FACINGF_S | MG_FACINGF_SE | MG_FACINGF_E)) != 0)) {
+			(mask & (MG_FACINGF_S | MG_FACINGF_SE | MG_FACINGF_E)) != 0)) {
 		expand = true;
 	}
 
 	if ((mask & (MG_FACINGF_NW | MG_FACINGF_SE)) == (MG_FACINGF_NW | MG_FACINGF_SE) &&
 		((mask & (MG_FACINGF_W | MG_FACINGF_S)) != (MG_FACINGF_W | MG_FACINGF_S) ||
-		 (mask & (MG_FACINGF_N | MG_FACINGF_E | MG_FACINGF_NE)) != 0) &&
+			(mask & (MG_FACINGF_N | MG_FACINGF_E | MG_FACINGF_NE)) != 0) &&
 		((mask & (MG_FACINGF_N | MG_FACINGF_E)) != (MG_FACINGF_N | MG_FACINGF_E) ||
-		 (mask & (MG_FACINGF_W | MG_FACINGF_SW | MG_FACINGF_S)) != 0)) {
+			(mask & (MG_FACINGF_W | MG_FACINGF_SW | MG_FACINGF_S)) != 0)) {
 		expand = true;
 	}
 

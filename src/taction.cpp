@@ -588,10 +588,10 @@ bool TActionClass::operator() (HouseClass * house, ObjectClass * object, Trigger
 		object = NULL;
 	}
 
-	/* 
+	/*
 	 * AircraftClass debug prints expose that mission functions were named TAction_MISSION_X.
 	 * This suggests that switches on enums like this used a macro taking the enum as input.
-	 * 
+	 *
 	 * Simplifies invoking the right function and checking we aren't missing any case.
 	 */
 	#define INVOKE(e) case TACTION_ ## e: success = TAction_ ## e (house, object, trig, cell); break;

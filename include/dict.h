@@ -23,7 +23,7 @@ public:
 template <class K,class V>
 class Dictionary
 {
- public:
+	public:
 					Dictionary(unsigned int (* hashFn)(K &key));
 					~Dictionary(void);
 

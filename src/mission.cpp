@@ -238,10 +238,10 @@ void MissionClass::AI(void)
 		return;
 	}
 
-	/* 
+	/*
 	 * AircraftClass debug prints expose that mission functions were named Do_MISSION_X.
 	 * This suggests that switches on enums like this used a macro taking the enum as input.
-	 * 
+	 *
 	 * Simplifies invoking the right function and checking we aren't missing any case.
 	 */
 	#define INVOKE(e) case MISSION_ ## e: Timer = Do_MISSION_ ## e (); break;
@@ -416,7 +416,7 @@ bool MissionClass::Restore_Mission(void)
 {
 	if (SuspendedMission != MISSION_NONE) {
 		CurrentMission = SuspendedMission;
-	 	SuspendedMission= MISSION_NONE;
+		SuspendedMission = MISSION_NONE;
 		IsMissionUnloadStandby = false;
 		return(true);
 	}

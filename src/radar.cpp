@@ -1233,7 +1233,7 @@ void RadarClass::Compute_Radar_Image(void)
 /// <param name="fill_in">Should the background colors be gathered from the map first?</param>
 /// <returns>Returns with the region of the radar surface that was rewritten.</returns>
 static inline void Radar_Pixel_Bounds(Rect const &rect, float zoom, int width, int height,
-                                     int &left, int &right, int &top, int &bottom)
+	int & left, int & right, int & top, int & bottom)
 {
 	left = (int)(rect.X * zoom);
 	right = MIN((int)((rect.X + rect.Width) * zoom) + 1, width);
