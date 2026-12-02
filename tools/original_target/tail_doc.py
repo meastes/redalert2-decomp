@@ -396,7 +396,7 @@ def main():
 
     units = R.load_json(R.UNITS, {})
     treemap_rows = json.loads(args.treemap.read_text())
-    _report, total, sources = B.build_rebuild(treemap_rows, ROOT)
+    _report, total, sources, _uncovered = B.build_rebuild(treemap_rows, ROOT)
     bm = {s['entry']: s for s in sources}
     parked = {r['entry']: r for r in C.parked_rows()}
 
@@ -431,14 +431,14 @@ def main():
     logs = fable_logs()
     elsewhere = Elsewhere()
 
-    catalog = B.load_catalog()
+    tree_catalog = catalog_io.load(catalog_io.locate_tree(ROOT), references=False)
     tm = {r['entry']: r for r in treemap_rows}
-    inscope = {r['entry'] for r in B.in_scope(treemap_rows, catalog)}
-    tree_regions = catalog_io.load(catalog_io.locate_tree(ROOT), references=False)['regions']
+    inscope = {r['entry'] for r in B.in_scope(treemap_rows, tree_catalog)}
+    tree_regions = tree_catalog['regions']
     accepted = {r['entry'] for r in tree_regions}
     tree_units = len({r['source'] for r in tree_regions})
     sensitive = {int(e, 16) for info in units.values() for e in (info.get('count_sensitive') or {})}
-    asm = B.asm_ranges(catalog)
+    asm = B.asm_ranges(tree_catalog)
 
     def row(e):
         p, s, st = parked.get(e), bm.get(e), states.get(e, {})
