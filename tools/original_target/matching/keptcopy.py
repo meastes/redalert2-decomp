@@ -10,6 +10,9 @@ docs/DECISIONS.md), one section at a time:
 (2) no copy: the original did not instantiate it here or inlined it - a source question, reported;
 (3) a no-duplicates COMDAT (a non-inline external function under /Gy) is never bound this way.
 Lane R7."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import json, struct, sys
 import rebuild as R
 from coff import Coff

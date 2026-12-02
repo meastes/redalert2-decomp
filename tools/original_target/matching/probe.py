@@ -1,5 +1,8 @@
 """probe.py UNIT START END [OPTIONS-INDEX] [--asm ENTRY]: check src/UNIT.cpp against main's rows in
 [START, END) without touching units.json (for drafting a unit while a batch owns the manifest)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import json, sys
 import rebuild as R
 from coff import Coff

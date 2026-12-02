@@ -15,6 +15,10 @@ units of TEXT's expansion; when the original calls a site that k=0 expands, the 
 much cheaper our text is than the original's before that site.
 
 The compile is the check's own (options, include path); nothing in manifests is written."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
+import common  # noqa: E402
 import argparse
 import difflib
 import json
@@ -46,7 +50,7 @@ def our_calls(coff, symbol, resolve):
 def original_calls(audit, entry, body):
     """[(offset, target address)] of the direct calls in the original body."""
     import capstone
-    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md = common.capstone_x86()
     out = []
     for insn in md.disasm(audit.original(entry, body), entry):
         if insn.mnemonic == 'call' and insn.op_str.startswith('0x'):

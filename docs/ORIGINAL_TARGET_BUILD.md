@@ -379,6 +379,12 @@ Run them with the research Python (`$RA2_PYTHON`, which needs capstone and pefil
 They write only under ignored `build/` (or `private/`) folders; only `rebuild.py catalog` writes the catalog.
 The earlier tree's candidate, seed, sweep and plan tools are described in
 [history/ORIGINAL_TARGET_BUILD_SRC_FINAL_SECTIONS.md](history/ORIGINAL_TARGET_BUILD_SRC_FINAL_SECTIONS.md).
+Those tools, the rename tools and refile_unit.py were deleted on 2026-12-02 (lane O277); the tag `src-final` and git
+history keep them. The matching phase's analysis and binding tools that nothing in the landing, status, census,
+catalog or build calls (tail, tailmap, permute, order_search, the probes, guard probes, il_lab, mainhist, nodraft_queue,
+ptrbind, tblbind, keptcopy, flag_audit and the like) live in `tools/original_target/matching/`; each puts
+`tools/original_target` on its path, so it runs from anywhere. twinmap.py (the landing's twin refresh), guard.py,
+countsens.py and notes_index.py stay at the top.
 
 ```sh
 # Compile one unit (src/<unit>.cpp) and compare every row with the original; --learn records symbols
@@ -412,7 +418,7 @@ bodies. A scratch match is a candidate, not a landing: it lands through `rebuild
 
 ### Source-permutation search (permute.py, lane O108, 2026-11-27)
 
-`tools/original_target/permute.py UNIT FUNC --entry ADDR [...]` is an unattended beam search over one parked
+`tools/original_target/matching/permute.py UNIT FUNC --entry ADDR [...]` is an unattended beam search over one parked
 function's text (its RA2_NON_MATCHING guard opened in a scratch copy; the tree's file is never written). It
 extends `order_search.py`'s rules (statement and declaration order, `++` spelling, for/while) with
 commutative operand order, flipped relational operators, `!x`/`x == 0`/`x != 0` spellings, `&&` against nested
@@ -425,7 +431,7 @@ picks the mangled name). A variant counts only when every row exact in the base 
 by text in `WORK/UNIT-ENTRY/cache.jsonl` (default `private/scratch/permute/`), so a rerun resumes.
 
 ```sh
-$RA2_PYTHON -B tools/original_target/permute.py ownrdraw Adjust_Control_Position --entry 5e9410 \
+$RA2_PYTHON -B tools/original_target/matching/permute.py ownrdraw Adjust_Control_Position --entry 5e9410 \
     --beam 6 --depth 4 --slack 2 --budget 2500 --hours 1.25 --report private/dossiers/fable/permute/X.md
 # --list prints the base's single mutations; --open TEXT also opens a guard holding TEXT (a guarded
 # declaration the draft uses); --ref NAME=ADDR binds an unbound static (NAME may be a substring);

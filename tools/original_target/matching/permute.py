@@ -43,6 +43,9 @@ Output: WORK/UNIT-ENTRY/cache.jsonl (text hash -> score, kept across runs: a rer
 With --report, a markdown record: base and best scores, the whole-unit result, each exact hit's diff. A hit is a
 candidate, not a landing: it lands only under the normal rules (catalog, flags, whole-file build).
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import csv
 import difflib
 import hashlib

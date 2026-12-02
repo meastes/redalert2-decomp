@@ -25,6 +25,9 @@ table and the best variants' texts are written to build/r/order_search/UNIT-ENTR
 best-N.diff). A variant that is exact still lands under the normal rules only (a twin statement flagged as
 a judgment call); anything outside them goes to manifests/variation_candidates.csv as a finding.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import difflib
 import hashlib
 import itertools

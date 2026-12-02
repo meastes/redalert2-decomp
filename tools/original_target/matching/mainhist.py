@@ -26,6 +26,9 @@ same function, without compiling anything:
 
 Writes manifests/tail_history.csv and prints the counts and bytes per difficulty and bucket. --refresh
 rebuilds the catalog-history cache from the first commit (about 7 minutes)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import collections
 import csv
 import json
@@ -34,7 +37,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / 'manifests'
 TAIL = MANIFEST / 'tail_buckets.csv'
 OUT = MANIFEST / 'tail_history.csv'

@@ -23,6 +23,9 @@ TibSun archive) is compared with include and src in four sections, one CSV
 A call is attributed to an entry when the entry is a free function, or its owner is the parked row's class, one of
 that class's bases, or a class (or base of a class) named in the twin's body. Rows: ranked by parked bytes.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import argparse
 import collections
 import csv
@@ -31,7 +34,7 @@ import re
 import sys
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent
+TOOLS = Path(__file__).resolve().parents[1]
 ROOT = TOOLS.parents[1]
 MANIFEST = ROOT / 'manifests'
 THEIRS = ROOT / 'private/reference/ra2-decomp'

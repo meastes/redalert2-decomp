@@ -20,6 +20,9 @@ kinds (each copy's index replaces {k}):
 positions: start, end (before the body's last return), before:REGEX, after:REGEX (first matching line of the
 body). Declarations a kind needs go just above the function at every k, k = 0 included.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # tools/original_target (archived matching tool, lane O277)
 import argparse
 import json
 import re
