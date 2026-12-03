@@ -13,12 +13,12 @@ work is in [HANDOFF.md](HANDOFF.md).
 
 <!-- generated:status -->
 
-| Tree (numbers side by side, never added) | this tree (`src/`, `include/`; last gated landing 2026-12-03T16:48Z) | src-final (the earlier tree, frozen 2026-11-24; tag src-final) |
+| Tree (numbers side by side, never added) | this tree (`src/`, `include/`; last gated landing 2026-12-03T16:59Z) | src-final (the earlier tree, frozen 2026-11-24; tag src-final) |
 | --- | ---: | ---: |
 | Reproduced .text (both trees: C/C++ body + evidenced and binary-derived inline asm + frozen padding + linked library members + assembled handwritten asm, the seven lines below) | **99.97% whole-unit** (3,768,727 B) (99.97% function-level, 3,768,727 B) | 93.58% (3,527,731 B) |
 | Fuzzy (best draft scores): ByteMatch's fuzzy match, the tree's in-scope bytes (game code below the C runtime less handwritten ranges, evidenced inline asm and frozen padding; binary-derived inline-asm rows in scope as matched functions; since lane O274) with each function not exact counted at its best measured draft score against its image-derived bound, (body - differing) / body; no exact-match credit (bytematch_report.py; progress.csv fuzzy_best_draft) | fuzzy (best draft scores): **99.989%** | |
-| Data reproduced from source, authored (of 607,832 B: the file-backed non-code bytes, headers, .rdata, raw .data, .rsrc, 711,662 B, less imports, resources and headers + debug directory, which the build takes from the supplied executable (user, 2026-12-01; the line below); equal to the original where a compiled unit's object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | **395,618 B, 65.1%** (gated landing 2026-12-03T16:48Z) | 151,518 B, 24.9% (lane D sizing, 2026-11-13) |
-| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, .data 0x801DC4-0x827E04, 155,712 B; flagged constants: ATAN_STEP_BITS = 0x3CC7FE84 (fastmath_tables, derivation unknown); same denominator) | 551,330 B, 90.7% (gated landing 2026-12-03T16:48Z) | n/a |
+| Data reproduced from source, authored (of 607,832 B: the file-backed non-code bytes, headers, .rdata, raw .data, .rsrc, 711,662 B, less imports, resources and headers + debug directory, which the build takes from the supplied executable (user, 2026-12-01; the line below); equal to the original where a compiled unit's object or tracked assembly lays them; a report, not in Reproduced .text or acceptance; by kind in docs/DATA_AS_SOURCE.md) | **395,618 B, 65.1%** (gated landing 2026-12-03T16:59Z) | 151,518 B, 24.9% (lane D sizing, 2026-11-13) |
+| Data reproduced from source, with generated modules (authored plus the blocks a tracked generator computes entry by entry from formulas, proven whole at their original addresses: the fastmath tables, .data 0x801DC4-0x827E04, 155,712 B; flagged constants: ATAN_STEP_BITS = 0x3CC7FE84 (fastmath_tables, derivation unknown); same denominator) | 551,330 B, 90.7% (gated landing 2026-12-03T16:59Z) | n/a |
 | Taken from the supplied executable, not reproduced (imports: descriptors, IAT, ILT, names; resources, .rsrc; headers and the debug directory; outside the data measure, like bss; user decision 2026-12-01: "For "Imports, file headers, resources (icons, dialogs)" we should exclude it as we won't reproduce this. The build should take that from the supplied executable instead.") | 103,702 B | 103,702 B |
 | Post-link build stamps (written after linking by the build's stamp step from manifests/build_stamps.json: BuildNumber 0x007D88E4 64 B, BuildDate 0x007D8924 64 B; build number, author and build time held by meaning, never as bytes; the source lays the TibSun placeholders; outside the data measure, no data-from-source credit; user approval 2026-12-03) | 128 B | n/a |
 | C/C++ bodies matched (body bytes: no padding, no inline asm of either kind; the parity line) | **3,513,361 B, 93.20% whole-unit** (3,513,361 B, 93.20% function-level); gap to src-final -238.9 KB (-238.9 KB function-level) | 3,274,492 B, 86.86% |
@@ -36,8 +36,8 @@ work is in [HANDOFF.md](HANDOFF.md).
 | Matched in src-final (main), not yet in the rebuild (main's accepted entries with no rebuild catalog row; body bytes; stays until it reaches zero) | 0 functions / 0 B | |
 | Accepted | 18,018 functions in 454 units (444 with code, 10 data-only: no code, data placed from source; 444 before lane O281); function-level 18,018 functions | 17,910 regions |
 | Units compiled with /Z7 (debug information, recorded per unit as /GR is; lane O281: the image's MISC debug directory names tsun.dbg; 13 units lose rows under it) | 6 of 454 (anim, bullet, dropship, taction, terrain, vein) | |
-| Provenance (docs/REBUILD.md; body plus padding) | adopted 17,068 fn / 3,134,175 B; reshaped from src/ 192 / 228,308 B; fresh 164 / 20,016 B; Windows workers 594 / 278,368 B | |
-| Rebuild structure | duplicates 0, externs 7 landed / 12 all, address-suffixed 0; parked 0 functions / 0 B (>=1 KB: 0 / 0 B); judgment 175 rows / 390,951 B (provenance.csv notes only; with the 18 header-form dependents, 193 rows / 416,499 B as on the judgment line); count-sensitive 0 rows / 0 B; provenance.csv covers 17,212 of 18,018 accepted rows | |
+| Provenance (docs/REBUILD.md; body plus padding) | adopted 17,010 fn / 3,108,927 B; reshaped from src/ 222 / 251,652 B; fresh 192 / 21,920 B; Windows workers 594 / 278,368 B | |
+| Rebuild structure | duplicates 0, externs 7 landed / 12 all, address-suffixed 0; parked 0 functions / 0 B (>=1 KB: 0 / 0 B); judgment 175 rows / 390,951 B (provenance.csv notes only; with the 18 header-form dependents, 193 rows / 416,499 B as on the judgment line); count-sensitive 0 rows / 0 B; provenance.csv covers 18,018 of 18,018 accepted rows | |
 | Rebuild evidenced inline assembly reached through a file-static helper of its unit | 2 rows / 789 B | |
 | Rebuild asm bytes not yet flagged (main flags them; header-template attribution to fix) | 0 rows / 0 B | |
 
@@ -64,17 +64,17 @@ Where the accepted text came from (tools/original_target/provenance_rollup.py ov
 
 | Source of the text | Functions | Body bytes | Share of body bytes | Of the functions: placed by the unit file's adopted origin |
 | --- | ---: | ---: | ---: | ---: |
-| mischa85 | 14,384 | 2,330,878 | 66.3% | 906 |
-| ra2-decomp | 1,059 | 330,471 | 9.4% | 1 |
-| tibsun | 759 | 68,575 | 1.9% | 1 |
+| mischa85 | 15,109 | 2,520,618 | 71.7% | 907 |
+| ra2-decomp | 1,073 | 340,214 | 9.7% | 1 |
+| tibsun | 764 | 70,138 | 2.0% | 1 |
 | robin | 2 | 1,541 | 0.0% |  |
-| renegade | 0 | 0 | 0.0% |  |
+| renegade | 2 | 264 | 0.0% |  |
 | generals | 3 | 2,097 | 0.1% |  |
-| reshaped-from-main (this project's earlier tree) | 192 | 226,917 | 6.5% |  |
-| fresh (written here from the seed and the class layout) | 164 | 18,653 | 0.5% |  |
+| reshaped-from-main (this project's earlier tree) | 222 | 250,058 | 7.1% |  |
+| fresh (written here from the seed and the class layout) | 192 | 20,299 | 0.6% |  |
 | windows-workers (this project's own matching, done on its Windows machines) | 594 | 273,532 | 7.8% |  |
-| mixed (template copies and header scans in files not adopted from one source) | 861 | 264,017 | 7.5% |  |
-| total | 18,018 | 3,516,681 | 100.0% | 908 |
+| mixed (template copies and header scans in files not adopted from one source) | 57 | 37,920 | 1.1% |  |
+| total | 18,018 | 3,516,681 | 100.0% | 909 |
 
 The sources build on one another (mischa85's on the TibSun reconstruction; the Yuri's Revenge and 1.001 projects on each other and on this one), so this records where each function's text was taken from, not who first wrote it.
 
