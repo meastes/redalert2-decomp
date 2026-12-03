@@ -3821,3 +3821,5 @@ void Release_Direct3D()
 		Direct3DObject2 = 0;
 	}
 }
+
+bool UseDirect3D;
