@@ -40,6 +40,15 @@ records the original's build stamped after linking (BuildNumber, BuildDate) are 
 like the excluded kinds and on their own line ("Post-link build stamps"): the source lays the placeholders and the
 build's stamp step writes the fields from meaning-level values, so no data-from-source credit.
 
+Library data placed from the pinned archives (lane O288, the counterpart of identified library code in .text): the
+library ledger's data rows (library_link.data_rows, manifests/library.json `data_regions`) are the initialised data
+sections of the linked LIBCMT/COMSUPP members, the data-only LIBCMT members and the UUID.LIB interface ids accepted
+rows reference, each placed by the build at its evidenced address and proven equal to the original
+(library_build.place_data). Like library code they are their own kind, never source credit: their ranges are
+classified as library data (over the string, table and global kinds the generic rules gave them), and the bytes no
+compiled object proves are counted in their own column ("Placed from pinned libraries") and on their own line,
+outside the authored headline, which does not move.
+
 Data stays out of acceptance and out of Reproduced .text: this is a report, never a credit
 (docs/DATA_AS_SOURCE.md). Nothing here is written into sources; outputs hold counts and addresses
 only.
@@ -79,7 +88,7 @@ KINDS = (
     ('rtti', 'RTTI (COL, CHD, BCA, BCD, TD)'),
     ('globals', 'Initialised globals (non-zero)'),
     ('zero_runs', 'Initialised globals (zero-valued runs in .data)'),
-    ('library', 'Library data (CRT only)'),
+    ('library', 'Library data (C runtime, COM support, interface ids)'),
     ('imports', 'Import (descriptors, IAT, ILT, names)'),
     ('resources', 'Resources (.rsrc)'),
     ('headers', 'Headers, debug directory'),
@@ -235,8 +244,9 @@ class Image:
         return self.pe.get_data(va - self.base, count)
 
 
-def classify(pe, catalog, repository=REPOSITORY):
-    """Kind of every byte (Image.kind); bss bytes get BSS, code and unbacked bytes 0."""
+def classify(pe, catalog, repository=REPOSITORY, library_data=()):
+    """Kind of every byte (Image.kind); bss bytes get BSS, code and unbacked bytes 0. LIBRARY_DATA: [(start, end)]
+    the build placed from the pinned library archives (lane O288), library data over the generic kinds."""
     base = pe.OPTIONAL_HEADER.ImageBase
     image = Image(pe, base)
     image.mark(base, base + pe.OPTIONAL_HEADER.SizeOfHeaders, CODE['headers'])
@@ -302,6 +312,8 @@ def classify(pe, catalog, repository=REPOSITORY):
             if name.startswith('__real@') and isinstance(value, int):
                 image.mark(value, value + (4 if name.startswith('__real@4') else 8), CODE['floats'])
     _rtti(image, repository)
+    for start, end in library_data:
+        image.mark_if(start, end, CODE['library'], (CODE['strings'], CODE['tables'], CODE['globals'], CODE['zero_runs']))
     import build_stamps
     for start, end in build_stamps.ranges():
         image.mark(start, end, CODE['stamps'])
@@ -423,12 +435,14 @@ def union(ranges):
     return out
 
 
-def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_data=()):
+def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_data=(), library_data=()):
     """The by-kind table and the headline from a proof (prove()) and the original image. GENERATED: the receipts of
     the generated data modules the build proved (generated_data.place): the "with generated modules" sub-line.
     ASSEMBLY_DATA: the receipts of the archive assembly modules' data sections the build placed
-    (assembly_build.place_data), counted in the authored headline."""
-    image = classify(pe, catalog, repository)
+    (assembly_build.place_data), counted in the authored headline. LIBRARY_DATA: the receipts of the library members'
+    data sections the build placed (library_build.place_data): their own column and line, never source credit."""
+    library_ranges = [tuple(int(x, 16) for x in section['range']) for section in library_data]
+    image = classify(pe, catalog, repository, library_ranges)
     base = image.base
     backed = bytearray(len(image.kind))
     for start, end in image.backed:
@@ -460,19 +474,25 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_da
         end = end if stop < 0 else stop
         if end > offset:
             referenced[offset:end] = b'\1' * (end - offset)
-    rows = {name: dict(bytes=0, proven=0, referenced=0, rest=0) for name, _ in KINDS}
-    rows['bss'] = dict(bytes=0, proven=0, referenced=0, rest=0)
+    # Library data placed from the pinned archives (lane O288): file-backed bytes of the placed sections.
+    library = bytearray(len(image.kind))
+    for start, end in union(library_ranges):
+        library[start - base:end - base] = bytes(backed[start - base:end - base])
+    rows = {name: dict(bytes=0, proven=0, library=0, referenced=0, rest=0) for name, _ in KINDS}
+    rows['bss'] = dict(bytes=0, proven=0, library=0, referenced=0, rest=0)
     names = {code: name for name, code in CODE.items()}
     names[BSS] = 'bss'
     counts = {}
-    for code, p, r in zip(image.kind, proven, referenced):
+    for code, p, l, r in zip(image.kind, proven, library, referenced):
         if code:
-            counts[code, p, r] = counts.get((code, p, r), 0) + 1
-    for (code, p, r), n in counts.items():
+            counts[code, p, l, r] = counts.get((code, p, l, r), 0) + 1
+    for (code, p, l, r), n in counts.items():
         row = rows[names[code]]
         row['bytes'] += n
         if p:
             row['proven'] += n
+        elif l:
+            row['library'] += n
         elif r:
             row['referenced'] += n
         else:
@@ -482,6 +502,7 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_da
     stamped = sum(rows[name]['bytes'] for name in STAMPED)
     measured = file_backed - excluded - stamped
     reproduced = sum(row['proven'] for name, row in rows.items() if name != 'bss' and name not in OUTSIDE)
+    library_placed = sum(row['library'] for name, row in rows.items() if name != 'bss' and name not in OUTSIDE)
     # With generated modules: the authored bytes plus each proven module's whole block, counted once (bytes of the
     # excluded kinds never count).
     left_out = {0, BSS} | {CODE[name] for name in OUTSIDE}
@@ -526,6 +547,10 @@ def measure(pe, catalog, proof, repository=REPOSITORY, generated=(), assembly_da
                 # Tracked assembly data (lane O223): counted in reproduced_bytes; assembly_data_bytes is what only
                 # an assembly module proves (no compiled object lays those addresses).
                 assembly_data_bytes=sum(assembly_only), assembly_data_sections=assembly_sections,
+                # Library data (lane O288): placed from the pinned archives, not proven by a compiled object; its own
+                # kind, outside reproduced_bytes (library_data_placed_bytes: every placed byte, proven or not).
+                library_data_bytes=library_placed, library_data_sections=len(library_data),
+                library_data_placed_bytes=sum(library),
                 kinds=rows,
                 kind_labels=dict(KINDS, bss='Zero-initialised globals (bss)'),
                 vtable_slots_kept_from_original=len(proof['placeholders']), vtable_slot_bytes_left_out=held_back,
@@ -546,7 +571,11 @@ def run_on_build(audit, catalog, destination, groups):
     assembly_data = [section for section in receipt.get('assembly_data_sections', [])
                      if hashlib.sha256(audit.original(int(section['range'][0], 16), section['bytes'])).hexdigest()
                      == section['sha256']]
-    result = measure(audit.pe, catalog, proof, generated=generated, assembly_data=assembly_data)
+    library_data = [section for section in receipt.get('library_data_sections', [])
+                    if hashlib.sha256(audit.original(int(section['range'][0], 16), section['bytes'])).hexdigest()
+                    == section['sha256']]
+    result = measure(audit.pe, catalog, proof, generated=generated, assembly_data=assembly_data,
+                     library_data=library_data)
     result['assembly_data_refused'] = [dict(source=r['source'], section=r['section'], bytes=r['bytes'],
                                             reason=r['reason'], first_difference=r.get('first_difference'))
                                        for r in receipt.get('assembly_data_refused', [])]
@@ -558,12 +587,13 @@ def run_on_build(audit, catalog, destination, groups):
 def table_markdown(result):
     """The by-kind table: the measured kinds and their total, then the kinds taken from the supplied executable
     (excluded, user 2026-12-01), then bss; both outside the measure."""
-    lines = ['| Kind | Bytes | Reproduced from source | Referenced by matched code, not yet emitted | Rest |',
-             '| --- | ---: | ---: | ---: | ---: |']
-    columns = ('bytes', 'proven', 'referenced', 'rest')
+    lines = ['| Kind | Bytes | Reproduced from source | Placed from pinned libraries (own kind, not source credit) | '
+             'Referenced by matched code, not yet emitted | Rest |',
+             '| --- | ---: | ---: | ---: | ---: | ---: |']
+    columns = ('bytes', 'proven', 'library', 'referenced', 'rest')
 
     def add(label, names, bold=False):
-        total = {k: sum(result['kinds'][n][k] for n in names) for k in columns}
+        total = {k: sum(result['kinds'][n].get(k, 0) for n in names) for k in columns}
         cell = '**%s**' if bold else '%s'
         lines.append('| %s | %s |' % (cell % label, ' | '.join(cell % format(total[k], ',') for k in columns)))
     measured = [name for name, _ in KINDS if name not in OUTSIDE]
@@ -577,7 +607,7 @@ def table_markdown(result):
         add('Post-link build stamps: written by the build\'s stamp step from manifests/build_stamps.json, outside the '
             'measure (user, 2026-12-03)', list(STAMPED), bold=True)
     row = result['kinds']['bss']
-    lines.append('| Zero-initialised globals (bss), not file-backed | %s | (no bytes to prove; %s laid out) | %s | %s |' % (
+    lines.append('| Zero-initialised globals (bss), not file-backed | %s | (no bytes to prove; %s laid out) | 0 | %s | %s |' % (
         format(row['bytes'], ','), format(result['bss_laid_out_bytes'], ','), format(row['referenced'], ','),
         format(row['bytes'] - row['referenced'], ',')))
     return '\n'.join(lines)
@@ -692,6 +722,11 @@ def main():
                       for s in result.get('assembly_data_sections', [])) or 'none',
             ', '.join('%s %s B (%s)' % (Path(r['source']).stem, format(r['bytes'], ','), r['reason'])
                       for r in result.get('assembly_data_refused', [])) or 'none'))
+    if result.get('library_data_sections'):
+        print('library data placed from the pinned archives (own kind, not source credit): %s B in %d sections, %s B of '
+              'them not proven by a compiled object' % (format(result['library_data_placed_bytes'], ','),
+                                                       result['library_data_sections'],
+                                                       format(result['library_data_bytes'], ',')))
     print('taken from the supplied executable, not reproduced: %s B (%s)' % (
         format(result['excluded_bytes'], ','), ', '.join('%s %s' % (dict(KINDS)[n], format(result['kinds'][n]['bytes'], ','))
                                                          for n in EXCLUDED)))

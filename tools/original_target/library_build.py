@@ -40,7 +40,7 @@ def load(config, pinned=None):
             require(pinned.get(key) == archive['sha256'], 'archive %s not pinned in manifests/toolchain.json' % key)
     files = {}
     for archive in doc['archives']:
-        if not any(r['archive_sha256'] == archive['sha256'] for r in doc['regions']):
+        if not any(r['archive_sha256'] == archive['sha256'] for r in doc['regions'] + doc.get('data_regions', [])):
             continue
         found = None
         for directory in directories:
@@ -113,3 +113,43 @@ def parts(audit, library, accepted=()):
     if superseded:
         receipts.append(dict(superseded_by_accepted_source=superseded))
     return parts, receipts
+
+
+def place_data(audit, library, scaffold, pe, taken=()):
+    """The ledger's data rows (library_link.data_rows, lane O288): each member's initialised data section taken
+    from the pinned archive, its recorded relocation values patched in, proven equal to the original at its address
+    and written over the scaffold section there. Library data is its own kind (identified, reproducibly supplied
+    components), never source credit. TAKEN: ranges another placement (generated modules) already holds, refused.
+    Returns the receipts."""
+    if not library or not library.get('data_regions'):
+        return []
+    from coff import Coff
+    base = pe.OPTIONAL_HEADER.ImageBase
+    objects, receipts = {}, []
+    for row in library['data_regions']:
+        address = int(row['address'], 16)
+        require(not any(a < address + row['bytes'] and address < b for a, b in taken),
+                'data of %s at %08x overlaps another placement' % (row['member'], address))
+        path = library['files'][row['archive_sha256']]
+        if path not in objects:
+            objects[path] = list(archive_members(path))
+        coff = Coff(objects[path][row['member_index']][1])
+        section = coff.sections[row['section_number'] - 1]
+        require(section['name'] == row['section'] and section['size'] == row['bytes'],
+                'member %s section %d differs from the manifest' % (row['member'], row['section_number']))
+        data = bytearray(section['data'])
+        for relocation in row['relocations']:
+            struct.pack_into('<I', data, relocation['offset'], relocation['resolved'])
+        require(sha(data) == row['sha256'] and bytes(data) == audit.original(address, len(data)),
+                'library data of %s differs from the original at %08x' % (row['member'], address))
+        target = next(s for s in pe.sections if s.VirtualAddress <= address - base < s.VirtualAddress + s.SizeOfRawData)
+        file = Path(scaffold) / (target.Name.rstrip(b'\0').decode() + '.bin')
+        image = bytearray(file.read_bytes())
+        offset = address - base - target.VirtualAddress
+        require(offset + len(data) <= len(image), 'library data of %s outside the raw section' % row['member'])
+        image[offset:offset + len(data)] = data
+        file.write_bytes(bytes(image))
+        receipts.append(dict(range=['%08x' % address, '%08x' % (address + len(data))], bytes=len(data),
+                             archive=row['archive'], archive_role=row['archive_role'], member=row['member'],
+                             section=row['section'], sha256=row['sha256'], credit='library'))
+    return receipts

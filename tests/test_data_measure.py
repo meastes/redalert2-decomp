@@ -37,7 +37,7 @@ class FakeImage:
 class MeasureTest(unittest.TestCase):
     def setUp(self):
         self.saved = D.classify, D.item_starts
-        D.classify = lambda pe, catalog, repository=None: FakeImage()
+        D.classify = lambda pe, catalog, repository=None, library_data=(): FakeImage()
         D.item_starts = lambda image, repository=None, extra=(): sorted(set(extra) | {BASE + 40})
 
     def tearDown(self):
@@ -115,7 +115,7 @@ class MeasureTest(unittest.TestCase):
     def test_build_stamps_are_outside_the_measure(self):
         # Post-link build stamps (user approval 2026-12-03, lane O282): proven by the object's placeholder plus the
         # stamp step, yet never credited; their own figure, outside the denominator.
-        def stamped(pe, catalog, repository=None):
+        def stamped(pe, catalog, repository=None, library_data=()):
             image = FakeImage()
             image.kind[40:48] = bytes([D.CODE['stamps']]) * 8
             return image
@@ -139,10 +139,24 @@ class MeasureTest(unittest.TestCase):
         r = self.run_measure([(BASE, 16, 's', '.data')])
         table = D.table_markdown(r)
         self.assertIn('| **Measured total (file-backed, less the kinds taken from the supplied executable)** | **48** '
-                      '| **16** | **0** | **32** |', table)
-        self.assertIn('| Resources (.rsrc): excluded, taken from the supplied executable | 4 | 0 | 0 | 4 |', table)
+                      '| **16** | **0** | **0** | **32** |', table)
+        self.assertIn('| Resources (.rsrc): excluded, taken from the supplied executable | 4 | 0 | 0 | 0 | 4 |', table)
         self.assertIn('| **Taken from the supplied executable, not reproduced (user, 2026-12-01)** | **16** | **0** '
-                      '| **0** | **16** |', table)
+                      '| **0** | **0** | **16** |', table)
+
+    def test_library_data_is_its_own_column(self):
+        # Library data placed from the pinned archives (lane O288): its own column and figure, never in the headline;
+        # bytes a compiled object also proves stay reproduced from source.
+        catalog = dict(regions=[])
+        proof = dict(copies=[(BASE + 16, 4, 'x', '.rdata')], placeholders=[], bss=[], refused=[])
+        section = dict(range=['%08x' % (BASE + 16), '%08x' % (BASE + 28)], bytes=12, sha256='')
+        r = D.measure(None, catalog, proof, library_data=[section])
+        self.assertEqual(r['reproduced_bytes'], 4)
+        self.assertEqual(r['library_data_bytes'], 8)
+        self.assertEqual(r['library_data_placed_bytes'], 12)
+        self.assertEqual(r['kinds']['tables']['library'], 8)
+        self.assertEqual(r['kinds']['tables']['rest'], 4)
+        self.assertIn('Placed from pinned libraries', D.table_markdown(r))
 
 
 class ReceiptTest(unittest.TestCase):
