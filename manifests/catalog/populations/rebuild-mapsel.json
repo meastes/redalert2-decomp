@@ -13,29 +13,29 @@
     "__real@8@40008000000000000000": 7972600,
     "__CIpow": 7872944,
     "?sqrt@fastmath@@YANN@Z": 4957200,
-    "?CELL_LEPTON_DIAG@@3NB": 10947208,
-    "?ISO_TILE_SIZE@@3NB": 8020088,
+    "_CELL_LEPTON_DIAG": 10947208,
+    "_ISO_TILE_SIZE": 8020088,
     "_LEPTONS_PER_PIXEL": 10947280,
     "__real@8@3fff8000000000000000": 7972616,
     "_PIXELS_PER_LEPTON": 10947264,
-    "?ONE_RAD@@3NB": 8020096,
+    "_ONE_RAD": 8020096,
     "__real@8@4004b400000000000000": 7972624,
-    "?RAD_45@@3NB": 10947256,
+    "_RAD_45": 10947256,
     "__real@8@4004f000000000000000": 7972632,
-    "?RAD_60@@3NB": 10947216,
+    "_RAD_60": 10947216,
     "__real@8@4005b400000000000000": 7972640,
-    "?RAD_90@@3NB": 10947176,
+    "_RAD_90": 10947176,
     "?tan@fastmath@@YANN@Z": 4957472,
     "__real@8@3ffe8000000000000000": 7972648,
     "__ftol": 7860496,
     "_LEVEL_LEPTON_H": 10947288,
     "__real@8@3ff78000000000000000": 7972656,
     "?atan@fastmath@@YANN@Z": 4957616,
-    "?CELL_SLOPE_ANGLE@@3NB": 10947224,
-    "?CELL_DIAG_SLOPE_ANGLE@@3NB": 10947248,
-    "?BRIDGE_LEPTON_HEIGHT@@3HB": 10947272,
-    "?CELL_NONE@@3VCell@@B": 10947200,
-    "?COORD_NONE@@3VCoord@@B": 10947232,
+    "_CELL_SLOPE_ANGLE": 10947224,
+    "_CELL_DIAG_SLOPE_ANGLE": 10947248,
+    "_BRIDGE_LEPTON_HEIGHT": 10947272,
+    "_CELL_NONE": 10947200,
+    "_COORD_NONE": 10947232,
     "??0MSEngine@@QAE@XZ": 5975008,
     "??0MapChoice@@QAE@XZ": 5963536,
     "??0Wstring@@QAE@XZ": 7788816,
@@ -244,7 +244,7 @@
         {
           "offset": 32,
           "kind": 6,
-          "symbol": "?CELL_LEPTON_DIAG@@3NB",
+          "symbol": "_CELL_LEPTON_DIAG",
           "target": 10947208,
           "addend": 0,
           "resolved": 10947208
@@ -280,7 +280,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "?CELL_LEPTON_DIAG@@3NB",
+          "symbol": "_CELL_LEPTON_DIAG",
           "target": 10947208,
           "addend": 0,
           "resolved": 10947208
@@ -288,7 +288,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?ISO_TILE_SIZE@@3NB",
+          "symbol": "_ISO_TILE_SIZE",
           "target": 8020088,
           "addend": 0,
           "resolved": 8020088
@@ -384,7 +384,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "?ONE_RAD@@3NB",
+          "symbol": "_ONE_RAD",
           "target": 8020096,
           "addend": 0,
           "resolved": 8020096
@@ -400,7 +400,7 @@
         {
           "offset": 14,
           "kind": 6,
-          "symbol": "?RAD_45@@3NB",
+          "symbol": "_RAD_45",
           "target": 10947256,
           "addend": 0,
           "resolved": 10947256
@@ -436,7 +436,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "?ONE_RAD@@3NB",
+          "symbol": "_ONE_RAD",
           "target": 8020096,
           "addend": 0,
           "resolved": 8020096
@@ -452,7 +452,7 @@
         {
           "offset": 14,
           "kind": 6,
-          "symbol": "?RAD_60@@3NB",
+          "symbol": "_RAD_60",
           "target": 10947216,
           "addend": 0,
           "resolved": 10947216
@@ -488,7 +488,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "?ONE_RAD@@3NB",
+          "symbol": "_ONE_RAD",
           "target": 8020096,
           "addend": 0,
           "resolved": 8020096
@@ -504,7 +504,7 @@
         {
           "offset": 14,
           "kind": 6,
-          "symbol": "?RAD_90@@3NB",
+          "symbol": "_RAD_90",
           "target": 10947176,
           "addend": 0,
           "resolved": 10947176
@@ -540,7 +540,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "?RAD_90@@3NB",
+          "symbol": "_RAD_90",
           "target": 10947176,
           "addend": 0,
           "resolved": 10947176
@@ -548,7 +548,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?RAD_60@@3NB",
+          "symbol": "_RAD_60",
           "target": 10947216,
           "addend": 0,
           "resolved": 10947216
@@ -564,7 +564,7 @@
         {
           "offset": 25,
           "kind": 6,
-          "symbol": "?CELL_LEPTON_DIAG@@3NB",
+          "symbol": "_CELL_LEPTON_DIAG",
           "target": 10947208,
           "addend": 0,
           "resolved": 10947208
@@ -648,7 +648,7 @@
         {
           "offset": 25,
           "kind": 6,
-          "symbol": "?CELL_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_SLOPE_ANGLE",
           "target": 10947224,
           "addend": 0,
           "resolved": 10947224
@@ -692,7 +692,7 @@
         {
           "offset": 22,
           "kind": 6,
-          "symbol": "?CELL_LEPTON_DIAG@@3NB",
+          "symbol": "_CELL_LEPTON_DIAG",
           "target": 10947208,
           "addend": 0,
           "resolved": 10947208
@@ -708,7 +708,7 @@
         {
           "offset": 36,
           "kind": 6,
-          "symbol": "?CELL_DIAG_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_DIAG_SLOPE_ANGLE",
           "target": 10947248,
           "addend": 0,
           "resolved": 10947248
@@ -768,7 +768,7 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "?BRIDGE_LEPTON_HEIGHT@@3HB",
+          "symbol": "_BRIDGE_LEPTON_HEIGHT",
           "target": 10947272,
           "addend": 0,
           "resolved": 10947272
@@ -804,7 +804,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 10947200,
           "addend": 0,
           "resolved": 10947200
@@ -812,7 +812,7 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 10947200,
           "addend": 2,
           "resolved": 10947202
@@ -848,7 +848,7 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 10947232,
           "addend": 0,
           "resolved": 10947232
@@ -856,7 +856,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 10947232,
           "addend": 4,
           "resolved": 10947236
@@ -864,7 +864,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 10947232,
           "addend": 8,
           "resolved": 10947240

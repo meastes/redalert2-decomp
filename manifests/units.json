@@ -7109,7 +7109,7 @@
     "entry": "005abbf0",
     "body": 40,
     "padding": 8,
-    "symbol": "_$E29",
+    "symbol": "_$E5",
     "main_symbol": "_$E5",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7117,7 +7117,7 @@
     "entry": "005abc20",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E32",
+    "symbol": "_$E8",
     "main_symbol": "_$E8",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7125,7 +7125,7 @@
     "entry": "005abc40",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E35",
+    "symbol": "_$E11",
     "main_symbol": "_$E11",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7133,7 +7133,7 @@
     "entry": "005abc60",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E38",
+    "symbol": "_$E14",
     "main_symbol": "_$E14",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7141,7 +7141,7 @@
     "entry": "005abc80",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E41",
+    "symbol": "_$E17",
     "main_symbol": "_$E17",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7149,7 +7149,7 @@
     "entry": "005abca0",
     "body": 19,
     "padding": 13,
-    "symbol": "_$E44",
+    "symbol": "_$E20",
     "main_symbol": "_$E20",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7157,7 +7157,7 @@
     "entry": "005abcc0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E47",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7165,7 +7165,7 @@
     "entry": "005abd00",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E50",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7173,7 +7173,7 @@
     "entry": "005abd30",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E53",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7181,7 +7181,7 @@
     "entry": "005abd60",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E56",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7189,7 +7189,7 @@
     "entry": "005abd90",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E59",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7197,7 +7197,7 @@
     "entry": "005abda0",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E62",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/mpsiegeteam.cpp"
    },
@@ -7263,7 +7263,18 @@
    "_LEVEL_LEPTON_H": "00a71778",
    "_PIXELS_PER_LEPTON": "00a71760",
    "_RECT_NONE": "00a71710",
-   "?IsTeamIncluded@MultiplayerSiegeDefenderTeam@@UAE_NH@Z": "005abe20"
+   "?IsTeamIncluded@MultiplayerSiegeDefenderTeam@@UAE_NH@Z": "005abe20",
+   "_ONE_RAD": "007a6c48",
+   "_ISO_TILE_SIZE": "007a6c40",
+   "_BRIDGE_LEPTON_HEIGHT": "00a71768",
+   "_CELL_SLOPE_ANGLE": "00a71738",
+   "_CELL_LEPTON_DIAG": "00a71728",
+   "_COORD_NONE": "00a71740",
+   "_CELL_NONE": "00a71720",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a71750",
+   "_RAD_90": "00a71708",
+   "_RAD_60": "00a71730",
+   "_RAD_45": "00a71758"
   },
   "partial_ok": true
  },
@@ -8092,7 +8103,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00b257b0",
    "?CELL_NONE@@3VCell@@B": "00b25780",
    "?CELL_SLOPE_ANGLE@@3NB": "00b25798",
-   "?COORD_NONE@@3VCoord@@B": "00b257a0"
+   "?COORD_NONE@@3VCoord@@B": "00b257a0",
+   "_BRIDGE_LEPTON_HEIGHT": "00b257c8",
+   "_CELL_SLOPE_ANGLE": "00b25798",
+   "_COORD_NONE": "00b257a0",
+   "_CELL_NONE": "00b25780",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b257b0"
   }
  },
  "hicolor": {
@@ -11207,7 +11223,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00b25a08",
    "?CELL_NONE@@3VCell@@B": "00b259d8",
    "?CELL_SLOPE_ANGLE@@3NB": "00b259f0",
-   "?COORD_NONE@@3VCoord@@B": "00b259f8"
+   "?COORD_NONE@@3VCoord@@B": "00b259f8",
+   "_BRIDGE_LEPTON_HEIGHT": "00b25a20",
+   "_CELL_SLOPE_ANGLE": "00b259f0",
+   "_COORD_NONE": "00b259f8",
+   "_CELL_NONE": "00b259d8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b25a08"
   }
  },
  "goptions": {
@@ -20108,7 +20129,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00b25738",
    "?CELL_NONE@@3VCell@@B": "00b25708",
    "?CELL_SLOPE_ANGLE@@3NB": "00b25720",
-   "?COORD_NONE@@3VCoord@@B": "00b25728"
+   "?COORD_NONE@@3VCoord@@B": "00b25728",
+   "_BRIDGE_LEPTON_HEIGHT": "00b25750",
+   "_CELL_SLOPE_ANGLE": "00b25720",
+   "_COORD_NONE": "00b25728",
+   "_CELL_NONE": "00b25708",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b25738"
   }
  },
  "draw": {
@@ -23107,7 +23133,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00b25a80",
    "?CELL_NONE@@3VCell@@B": "00b25a50",
    "?CELL_SLOPE_ANGLE@@3NB": "00b25a68",
-   "?COORD_NONE@@3VCoord@@B": "00b25a70"
+   "?COORD_NONE@@3VCoord@@B": "00b25a70",
+   "_BRIDGE_LEPTON_HEIGHT": "00b25a98",
+   "_CELL_SLOPE_ANGLE": "00b25a68",
+   "_COORD_NONE": "00b25a70",
+   "_CELL_NONE": "00b25a50",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b25a80"
   }
  },
  "msfont": {
@@ -25810,7 +25841,18 @@
    "?RAD_60@@3NB": "00a70a90",
    "?RAD_90@@3NB": "00a70a68",
    "_LEVEL_LEPTON_H": "00a70ad8",
-   "?Do_Custom_Draw@MSEngine@@UAEXPAVSurface@@@Z": "0058fd90"
+   "?Do_Custom_Draw@MSEngine@@UAEXPAVSurface@@@Z": "0058fd90",
+   "_ONE_RAD": "007a6080",
+   "_ISO_TILE_SIZE": "007a6078",
+   "_BRIDGE_LEPTON_HEIGHT": "00a70ac8",
+   "_CELL_SLOPE_ANGLE": "00a70a98",
+   "_CELL_LEPTON_DIAG": "00a70a88",
+   "_COORD_NONE": "00a70aa0",
+   "_CELL_NONE": "00a70a80",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a70ab0",
+   "_RAD_90": "00a70a68",
+   "_RAD_60": "00a70a90",
+   "_RAD_45": "00a70ab8"
   },
   "partial_ok": true
  },
@@ -40471,7 +40513,7 @@
     "entry": "00532020",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E47",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/header_statics/keyboard/HeaderStatics_g_init.cpp"
    },
@@ -40479,7 +40521,7 @@
     "entry": "00532060",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E50",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/header_statics/keyboard/HeaderStatics_h_init.cpp"
    },
@@ -40487,7 +40529,7 @@
     "entry": "00532090",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E53",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/header_statics/keyboard/HeaderStatics_i_init.cpp"
    },
@@ -40495,7 +40537,7 @@
     "entry": "005320c0",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E56",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/header_statics/keyboard/HeaderStatics_j_init.cpp"
    },
@@ -40503,7 +40545,7 @@
     "entry": "005320f0",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E59",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/header_statics/keyboard/HeaderStatics_k_init.cpp"
    },
@@ -40511,7 +40553,7 @@
     "entry": "00532100",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E62",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/header_statics/keyboard/HeaderStatics_l_init.cpp"
    },
@@ -40715,7 +40757,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00a6e508",
    "?CELL_NONE@@3VCell@@B": "00a6e4d8",
    "?CELL_SLOPE_ANGLE@@3NB": "00a6e4f0",
-   "?COORD_NONE@@3VCoord@@B": "00a6e4f8"
+   "?COORD_NONE@@3VCoord@@B": "00a6e4f8",
+   "_BRIDGE_LEPTON_HEIGHT": "00a6e520",
+   "_CELL_SLOPE_ANGLE": "00a6e4f0",
+   "_COORD_NONE": "00a6e4f8",
+   "_CELL_NONE": "00a6e4d8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a6e508"
   },
   "partial_ok": true
  },
@@ -48882,7 +48929,7 @@
     "entry": "007372a0",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E122",
+    "symbol": "_$E23",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/winstub.cpp"
    },
@@ -48890,7 +48937,7 @@
     "entry": "007372e0",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E125",
+    "symbol": "_$E26",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/winstub.cpp"
    },
@@ -48898,7 +48945,7 @@
     "entry": "00737310",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E128",
+    "symbol": "_$E29",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/winstub.cpp"
    },
@@ -48906,7 +48953,7 @@
     "entry": "00737340",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E131",
+    "symbol": "_$E32",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/winstub.cpp"
    },
@@ -48914,7 +48961,7 @@
     "entry": "00737370",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E134",
+    "symbol": "_$E35",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/winstub.cpp"
    },
@@ -48922,7 +48969,7 @@
     "entry": "00737380",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E137",
+    "symbol": "_$E38",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/winstub.cpp"
    },
@@ -49144,7 +49191,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00b26198",
    "?CELL_NONE@@3VCell@@B": "00b25f58",
    "?CELL_SLOPE_ANGLE@@3NB": "00b25f70",
-   "?COORD_NONE@@3VCoord@@B": "00b26188"
+   "?COORD_NONE@@3VCoord@@B": "00b26188",
+   "_BRIDGE_LEPTON_HEIGHT": "00b263b8",
+   "_CELL_SLOPE_ANGLE": "00b25f70",
+   "_COORD_NONE": "00b26188",
+   "_CELL_NONE": "00b25f58",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b26198"
   },
   "partial_ok": true
  },
@@ -159226,7 +159278,7 @@
     "entry": "005de750",
     "body": 49,
     "padding": 15,
-    "symbol": "_$E71",
+    "symbol": "_$E38",
     "main_symbol": "_$E23",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -159234,7 +159286,7 @@
     "entry": "005de790",
     "body": 33,
     "padding": 15,
-    "symbol": "_$E74",
+    "symbol": "_$E41",
     "main_symbol": "_$E26",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -159242,7 +159294,7 @@
     "entry": "005de7c0",
     "body": 44,
     "padding": 4,
-    "symbol": "_$E77",
+    "symbol": "_$E44",
     "main_symbol": "_$E29",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -159250,7 +159302,7 @@
     "entry": "005de7f0",
     "body": 39,
     "padding": 9,
-    "symbol": "_$E80",
+    "symbol": "_$E47",
     "main_symbol": "_$E32",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -159258,7 +159310,7 @@
     "entry": "005de820",
     "body": 15,
     "padding": 1,
-    "symbol": "_$E83",
+    "symbol": "_$E50",
     "main_symbol": "_$E35",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -159266,7 +159318,7 @@
     "entry": "005de830",
     "body": 18,
     "padding": 14,
-    "symbol": "_$E86",
+    "symbol": "_$E53",
     "main_symbol": "_$E38",
     "main_source": "src/recovered/ownrdraw.cpp"
    },
@@ -161286,7 +161338,12 @@
    "_wcsicmp": "00796318",
    "?Audio_Service@@YIXXZ": "00406ea0",
    "?Get_Button_Anim_Drawer@@YAPAVConvertClass@@XZ": "006f34c0",
-   "?Hash_Key@@YIIAAI@Z": "005de970"
+   "?Hash_Key@@YIIAAI@Z": "005de970",
+   "_BRIDGE_LEPTON_HEIGHT": "00a763bc",
+   "_CELL_SLOPE_ANGLE": "00a737d8",
+   "_COORD_NONE": "00a73930",
+   "_CELL_NONE": "00a73678",
+   "_CELL_DIAG_SLOPE_ANGLE": "00a76148"
   },
   "partial_ok": true,
   "count_watch": {
@@ -162403,7 +162460,12 @@
    "?CELL_DIAG_SLOPE_ANGLE@@3NB": "00b25918",
    "?BRIDGE_LEPTON_HEIGHT@@3HB": "00b25930",
    "?CELL_NONE@@3VCell@@B": "00b258e8",
-   "?COORD_NONE@@3VCoord@@B": "00b25908"
+   "?COORD_NONE@@3VCoord@@B": "00b25908",
+   "_BRIDGE_LEPTON_HEIGHT": "00b25930",
+   "_CELL_SLOPE_ANGLE": "00b25900",
+   "_COORD_NONE": "00b25908",
+   "_CELL_NONE": "00b258e8",
+   "_CELL_DIAG_SLOPE_ANGLE": "00b25918"
   }
  },
  "mpmanbattle": {

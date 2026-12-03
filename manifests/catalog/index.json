@@ -1001,11 +1001,11 @@
       },
       {
         "path": "include/geoconst2.h",
-        "sha256": "45935eef0207c9424c3e1ba88dd74a72acd823c45c17f6be6582a821a1e3772f"
+        "sha256": "d5a7ac5f283c1840565e981c8bbb6456f484ef05703fbb5ae435fd89c2a74710"
       },
       {
         "path": "include/geometry.h",
-        "sha256": "5d818f3327a2731511f0115ddbd84184768849c65655f2c2975ea8d9b815275f"
+        "sha256": "63a509e4ae16f85bca5027345c14ac99e8d4f903273151c3d8784856ecce0513"
       },
       {
         "path": "include/getcpu.h",
@@ -1013,7 +1013,7 @@
       },
       {
         "path": "include/globals.h",
-        "sha256": "6999e48af53d3f5664ba293a151f0d2c65a93d8cef58391ebff875e6586dddc1"
+        "sha256": "e3ff9cc11b998415b67f60d62ff300706db9f1b2c23305f6a6044d499ef293ce"
       },
       {
         "path": "include/goptions.h",
@@ -5461,7 +5461,7 @@
     "rebuild-jshell": "ca96354b15c8cdea729b44b7ee35ea1808639e244c91ece25eb1aa15b304ba62",
     "rebuild-jumpjet": "e4266795da1d502243834667322bdcf21fda1cc103101acc904ce5557f4c8e09",
     "rebuild-kamikaze": "e2ad25d0de607290320efd1844c1e49d8b99b92429278948d18c7a2a0a03e7b5",
-    "rebuild-keyboard": "6cb7bcd9102b51a9b1c179389387580eb9559c5d72fe22ce44c8dc9e829b10bd",
+    "rebuild-keyboard": "08a43f979f604db561356dfeb528c04ee094c05d067ee725e162fa601cd9923b",
     "rebuild-laser": "b2f627cdd37fcd561cb67bd41816d326a9b68f3a35ce54a290dec2fb8b1a3b85",
     "rebuild-layer": "442fa9624fef557a7eedafcc0e74b50641dcd296082780551ed000155de6c24d",
     "rebuild-lcw": "d9e9ca4b812648c145ab7e9386527f43d0360eb688585078753971bd121b62fd",
@@ -5489,7 +5489,7 @@
     "rebuild-map2": "ada39b98833cc9c53ab49e1583d5965ba67e96d59b51a99e804c66b34203e72d",
     "rebuild-map3": "577e26823263020f48f87525e4bff9d8420982e35c4e45dcaa6dd583bcb8e9bb",
     "rebuild-mapgen": "82cbf400ff4421a4519fd06f7b5fc58fcb7b09fbdfd3bec3fc00c433dc4dedb1",
-    "rebuild-mapsel": "b9d6250f34b804c3e16d0e0ce5eea6997a2cb3df9791f094897bb0054d875e6a",
+    "rebuild-mapsel": "c43d8b7d87f7a31aa5b236cfb4d976369cccbb38972c9b7ce0d04ba3ef9c8078",
     "rebuild-matrix3d": "b038db540f91e324c5270cbca7c66351cc759426f0bfd029866da8fc58d92c52",
     "rebuild-mech": "6022558e51d740a40a3fdacb0ae3480165c8cbe2b14aeb28bd6ee71d346d4bba",
     "rebuild-milsectmr": "1d01a8b584cbaed479c10a31279ff6f5c33330ed4225cd689fe2dc2c96603d71",
@@ -5512,7 +5512,7 @@
     "rebuild-mpobserver": "8d07e066613e73cb013d5c9e282d27f06106e14e06fe68e40178a5f6ccb0babf",
     "rebuild-mpscore": "3dffb799880638986f04ed521639cd5c0031d60ad0675093c624f16e759cf024",
     "rebuild-mpsiege": "40e3e83557278a14f02aa37cbfef03cb6c114822e2163558ba69e2d5f693cb0a",
-    "rebuild-mpsiegeteam": "a8836e8bb73c95f9cfe05384bbb8ec002f8e3b3dc077db5a11f7cb00aa97c4e9",
+    "rebuild-mpsiegeteam": "3474159b805ee7aa0a8ef5dbee9ecc815882ac13eb1a9ce4a7e25d9515b4a7dd",
     "rebuild-mpu": "1b61bdb3bc52735ceb723cc2b9752c9b6d8a3936eaf598d40b12e91b4aeef3e3",
     "rebuild-mpunholyalliance": "66a427f10c75821e03ca4221f2c847d235ea3748ecf5fd6b67cdab65e0e9ac94",
     "rebuild-msanim": "d2eebb383d9ef247d379ff7e565f2dbe17af6026a35777c155e18e09d0ef3ac2",
@@ -5540,7 +5540,7 @@
     "rebuild-overtype": "89250a9bb0afbd6d4820a2a21ef10a3552dd11441e3c060e39b23b2683f4387b",
     "rebuild-ovrlight": "de3f2db7300b0c2eece662705308e57e6b12076a5c4ade3be355190560631abc",
     "rebuild-ownertalk": "3d1b0b3f28c10d0a1d5a5b4dcc7325df4ee706a69deb9e18b88846f065795357",
-    "rebuild-ownrdraw": "0963d83a873757cdd234c1db7bb4c46e54831c48ceab284a806231b75c2030be",
+    "rebuild-ownrdraw": "5a72408a54886989104ba077db8541e89982d57696d3332695a3fe0ce79523ab",
     "rebuild-packet": "7017a8681f868d09326ce9c1cc72c90a9232dcee554cd82dcebfea4461ca78fb",
     "rebuild-palette": "160de42ff51e39c646d1c1d586c4d04267d2e81f68c6e179c3cd6501a9a30ed2",
     "rebuild-parasite": "c0423982235a610d6d648929f0e1ffdb9ffbd6df7f268f078b86ac7ba3dc5a44",
@@ -5687,20 +5687,20 @@
     "rebuild-waypoint": "0ff289d3d572690a7e28bdbbf355c51ea57b41f2b7af7384d0288d15e2cce84c",
     "rebuild-wdtcampaign": "3e2e5479dea16bdb632ad0b734e23d62aaf872525561024a988efc27138eff9d",
     "rebuild-wdtconflict": "b04e7dedef68be3da119f7d49665c3682f53309ea8e549ee7fec9ec33176b0c9",
-    "rebuild-wdtgameoptions": "80ea2a7e4ad54ffdbefe64ae411767536435c2ec7d78622c45abdb6e143dd2d4",
-    "rebuild-wdthistory": "f02c6bfd3d92b1fdf7aa9e548ebc5823ac7dde8e8a9b4b1935f585ccd10e8306",
+    "rebuild-wdtgameoptions": "11b69087118444ff174776dd713f6f98fd3f509a9fb5717c91df678d0f62170c",
+    "rebuild-wdthistory": "8b0031b194d2d54272b60ac535ea96d38846a7ed8c7b26c22d5ed4a4b49cbf2a",
     "rebuild-wdtmap": "b04a1ff6966979b16f9c99cc1a4e39fe6657eeb287f0d03fb429c8f34af537e6",
     "rebuild-wdtnet": "e45d4fb9da999c64abf32e9ec1fdea8add0d3afad7813c2eb8282ae194a79622",
-    "rebuild-wdtprops": "bd9aa932809f9b104323a89de1358b1d3901408c602013288110ffd2c4145a34",
+    "rebuild-wdtprops": "33a039840a13347c9db7cbbc50401a12df42f05a2fe45f6d0d80e6be42d55818",
     "rebuild-wdtsel": "0c069d84c454489e777a0e430f8bac7a4d00441f8ba392f440aa4c14d1f49f2e",
-    "rebuild-wdtstate": "92bde9c99c06ba8db6e1cffacbceb47b84587ca5900911da624af837ed9b9948",
-    "rebuild-wdtterr": "c88b809b4980026005737b5c7b3e1b10a3d9f98efe15f9896132f393aa7ede0a",
+    "rebuild-wdtstate": "4688e07c23ece1b464cb8a5b6ae5fca8f58deba27e01aa02f9cdaf9114c9d512",
+    "rebuild-wdtterr": "86d3b04328c7caad20524ca46c8d20ce792b2f169e94c98d114ff976db44acd8",
     "rebuild-wdtvoice": "dd520c53198c97832f2b31d3aa85389d37d8a8eb921b85ad4b9985b8da831c7a",
     "rebuild-weapon": "6fa4361d7a2b26e4989dd6ff2befed3d7dde48df1762691ff2192067d79fb227",
     "rebuild-wincomm": "6323735e7a740bb5c3e3bd232eafa158760f927ee091bd326e27a457a34ffe2f",
     "rebuild-windlg": "086623daa8b2cd885a82d1e941c2daa9105299c7607191e83594a961f017e9be",
     "rebuild-winfix": "e47dc89e1d88c4f904adf92ab19cea02edc52921a93257fb3fb7c1da2574741d",
-    "rebuild-winstub": "8c93218ac12bc33d7f34d49961a1cadf20989cb2564c3b5be314860f7eb45a9f",
+    "rebuild-winstub": "2e033db7b3f0cedf5a449045980781d8be557ebff582073fd64bedc9684ed4a9",
     "rebuild-wolpersonainformation": "e834967682d9141f390f9f56a1536ede34dd0801c3f5b98698cb90daba92899c",
     "rebuild-wolstart": "e2bf2dd77360e29c0f562d4929471fca04ea3b06c096fad5f424debabeea5ce5",
     "rebuild-wonline": "0a7312d4a91f82af911a864aa60ae3e08fc041ff6ff9dbdd8578899867664591",

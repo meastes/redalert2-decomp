@@ -54,11 +54,11 @@
 
 #include "keyboard.h"
 #include "geoconst1.h" // RA2: this unit holds its own copy of the geometry constants (after RECT_NONE from rect.h)
+#include "geoconst2.h"
 #include "session.h" // RA2: the message list
 
 #include "_xmouse.h"
 #include "msgloop.h"
-#include "geoconst2.h" // RA2: the slope and bridge constants (after coord.h)
 
 #include <cmath>
 

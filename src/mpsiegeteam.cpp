@@ -5,11 +5,12 @@
  * Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
  ******************************************************************************/
 
-#include "always.h" // geometry.h follows the includes
+#include "always.h"
 #include <math.h>
 #include "rect.h"
 
 #include "mpsiege.h"
+#include "geometry.h"
 #include "session.h"
 #include <windows.h>
 #undef LoadString
@@ -17,7 +18,6 @@
 #include "stringtable.h"
 
 
-#include "geometry.h"
 
 MultiplayerSiegeDefenderTeam::MultiplayerSiegeDefenderTeam(void) :
 	MultiplayerTeam(StringTable::LoadString("MP:DefenderTeam", NULL, "D:\\Ra2\\MPSiegeTeam.cpp", 6), 1)

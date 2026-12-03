@@ -293,29 +293,8 @@ extern TheaterType LastTheater;
 
 extern bool _special_dialog_flag;
 
-/*
- * These used to be defined in the header, polluting every module. Moved to globals.cpp to not do that.
- */
-extern const double ONE_RAD;
-extern const double RAD_45;
-extern const double RAD_60;
-extern const double RAD_90;
-
-extern const double CELL_LEPTON_DIAG;
-
-extern const double ISO_TILE_SIZE;
 extern const int LEVEL_PIXEL_H;
-extern const double CELL_SLOPE_ANGLE;
-extern const double CELL_DIAG_SLOPE_ANGLE;
 extern const int LEVEL_PIXEL_H_1;
-extern const int BRIDGE_LEPTON_HEIGHT;
-
-
-#ifndef GEOMETRY_NONE_DEFINED // geometry.h defines its own copies; redeclaring them extern after that makes VC6 register an empty initializer for each
-extern const Cell CELL_NONE;
-extern const Coord COORD_NONE;
-#endif
-
 
 extern char BuildNumber[64];
 extern char BuildDate[64];

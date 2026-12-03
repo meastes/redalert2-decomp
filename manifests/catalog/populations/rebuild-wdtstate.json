@@ -31,11 +31,11 @@
     "_LEVEL_LEPTON_H": 11688496,
     "__real@8@3ff78000000000000000": 7972656,
     "?atan@fastmath@@YANN@Z": 4957616,
-    "?CELL_SLOPE_ANGLE@@3NB": 11688432,
-    "?CELL_DIAG_SLOPE_ANGLE@@3NB": 11688456,
-    "?BRIDGE_LEPTON_HEIGHT@@3HB": 11688480,
-    "?CELL_NONE@@3VCell@@B": 11688408,
-    "?COORD_NONE@@3VCoord@@B": 11688440,
+    "_CELL_SLOPE_ANGLE": 11688432,
+    "_CELL_DIAG_SLOPE_ANGLE": 11688456,
+    "_BRIDGE_LEPTON_HEIGHT": 11688480,
+    "_CELL_NONE": 11688408,
+    "_COORD_NONE": 11688440,
     "??2@YAPAXI@Z": 7872535,
     "??_7ReferenceCounted@@6B@": 8031508,
     "??0rc_ptr_base@@QAE@XZ": 6526176,
@@ -60,14 +60,14 @@
     "_$E35": 7538384,
     "_$E38": 7538400,
     "?Create@State@WorldDominationTour@@SI?AV?$rc_ptr@VState@WorldDominationTour@@@@ABV?$rc_ptr@VWDTState@@@@H@Z": 7538432,
-    "??_G?$rc_ptr@VWDTState@@@@UAEPAXI@Z": 7507872,
     "??_G?$rc_ptr@VState@WorldDominationTour@@@@UAEPAXI@Z": 7498608,
-    "??_R0?AVrc_ptr_base@@@8": 8248008,
-    "??_GReferenceCounted@@UAEPAXI@Z": 6526800,
+    "??_GState@WorldDominationTour@@UAEPAXI@Z": 7539024,
     "?Release@ReferenceCounted@@UAEXXZ": 6526752,
     "?Unknown_Virtual_4@ReferenceCounted@@UAE_NH@Z": 6526784,
-    "??_GState@WorldDominationTour@@UAEPAXI@Z": 7539024,
+    "??_GReferenceCounted@@UAEPAXI@Z": 6526800,
     "??_R0?AVReferenceCounted@@@8": 8316240,
+    "??_G?$rc_ptr@VWDTState@@@@UAEPAXI@Z": 7507872,
+    "??_R0?AVrc_ptr_base@@@8": 8248008,
     "??_7type_info@@6B@": 8066532,
     "?Create@State@WorldDominationTour@@SI?AV?$rc_ptr@VState@WorldDominationTour@@@@XZ": 7538576,
     "??0State@WorldDominationTour@@QAE@XZ": 7538672,
@@ -607,7 +607,7 @@
         {
           "offset": 25,
           "kind": 6,
-          "symbol": "?CELL_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_SLOPE_ANGLE",
           "target": 11688432,
           "addend": 0,
           "resolved": 11688432
@@ -667,7 +667,7 @@
         {
           "offset": 36,
           "kind": 6,
-          "symbol": "?CELL_DIAG_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_DIAG_SLOPE_ANGLE",
           "target": 11688456,
           "addend": 0,
           "resolved": 11688456
@@ -727,7 +727,7 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "?BRIDGE_LEPTON_HEIGHT@@3HB",
+          "symbol": "_BRIDGE_LEPTON_HEIGHT",
           "target": 11688480,
           "addend": 0,
           "resolved": 11688480
@@ -763,7 +763,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 11688408,
           "addend": 0,
           "resolved": 11688408
@@ -771,7 +771,7 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 11688408,
           "addend": 2,
           "resolved": 11688410
@@ -807,7 +807,7 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11688440,
           "addend": 0,
           "resolved": 11688440
@@ -815,7 +815,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11688440,
           "addend": 4,
           "resolved": 11688444
@@ -823,7 +823,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11688440,
           "addend": 8,
           "resolved": 11688448

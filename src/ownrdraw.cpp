@@ -30,6 +30,7 @@
 #include "dict.h"
 #include "dsaudio.h"
 #include "dsurface.h"
+#include "geoconst2.h"
 #include "globals.h"
 #include "goptions.h"
 #include "hsv.h"
@@ -64,7 +65,6 @@
 #include "stringtable.h" // RA2: string-table text
 #include "dict.h" // RA2: wlib's Dictionary (the control and window tables)
 #include "arraylist.h" // RA2: wlib's ArrayList
-#include "geoconst2.h" // RA2: the module's slope and bridge constants (after globals.h)
 #include "scroll.h"
 #include "txtlabel2.h"
 #include "win.h"
