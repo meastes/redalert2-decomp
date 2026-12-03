@@ -3531,7 +3531,7 @@ class TauntCommandClass : public CommandClass // RA2: the executable's methods o
 		virtual void Execute(int key) const
 		{
 			if (Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) {
-				if (!MuteSWLaunches) {
+				if (!Session.MultiplayerObserver) {
 					unsigned long now = timeGetTime();
 					if (LastTauntTime == -1 || (int)(now - LastTauntTime) > 5000) {
 						if ((Session.LANTaunts && Session.Type == GAME_IPX) || (Session.WOLTaunts && Session.Type == GAME_INTERNET)) {
@@ -5851,6 +5851,9 @@ int AudioAllowed = 1;
 AudioController SideSound;
 int RecordPlayRequest;
 TimeStamp LoadingScreenHoldUntil;
+void * EndGameGraphicsPalette;
+ShapeSet const * EndGameGraphicsShape;
+ConvertClass * EndGameGraphicsConvert;
 TimeStamp SideSoundTime;
 int HoveredSideButton;
 bool NoExceptionHandler;
