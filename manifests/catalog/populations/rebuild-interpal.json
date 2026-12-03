@@ -30,9 +30,9 @@
     "?Create_Palette_Interpolation_Table@@YIXXZ": 5368096,
     "?Wait_Blit@@YIXXZ": 4809168,
     "?CopyType@@3HA": 10819560,
-    "?Asm_Interpolate_Line_Interpolate@@YAXPAE0HHH@Z": 7967803,
-    "?Asm_Interpolate_Line_Double@@YAXPAE0HHH@Z": 7967462,
-    "?Asm_Interpolate@@YAXPAE0HHH@Z": 7967297,
+    "_Asm_Interpolate_Line_Interpolate": 7967803,
+    "_Asm_Interpolate_Line_Double": 7967462,
+    "_Asm_Interpolate": 7967297,
     "?Borrow@?$Int@$0EA@@@2_NA": 10753989,
     "?Carry@?$Int@$0EA@@@2_NA": 10753988,
     "?Error@?$Int@$0EA@@@2HA": 10753984,
@@ -757,7 +757,7 @@
         {
           "offset": 394,
           "kind": 20,
-          "symbol": "?Asm_Interpolate_Line_Interpolate@@YAXPAE0HHH@Z",
+          "symbol": "_Asm_Interpolate_Line_Interpolate",
           "target": 7967803,
           "addend": 0,
           "resolved": 2598829
@@ -765,7 +765,7 @@
         {
           "offset": 416,
           "kind": 20,
-          "symbol": "?Asm_Interpolate_Line_Double@@YAXPAE0HHH@Z",
+          "symbol": "_Asm_Interpolate_Line_Double",
           "target": 7967462,
           "addend": 0,
           "resolved": 2598466
@@ -773,7 +773,7 @@
         {
           "offset": 438,
           "kind": 20,
-          "symbol": "?Asm_Interpolate@@YAXPAE0HHH@Z",
+          "symbol": "_Asm_Interpolate",
           "target": 7967297,
           "addend": 0,
           "resolved": 2598279

@@ -58,9 +58,9 @@
     "?AudioLevelAdjust@@YIXPAUAudioLevel@@H@Z": 4223136,
     "?AudioGroupAttribs2@@3PAUAudioAttribs@@A": 8590432,
     "?Audio_Pause_Channels@@YIXXZ": 4222432,
-    "?Set_Primary_Audio_Format@@YIXHHH@Z": 4237024,
+    "?AudioSetPrimaryFormat@@YIXHHH@Z": 4237024,
     "?Play@BinkHandle@@QAEXXZ": 4391984,
-    "?Restore_Primary_Audio_Format@@YIXXZ": 4237168,
+    "?AudioSetDeviceFormat@@YIXXZ": 4237168,
     "?Audio_Resume_Channels@@YIXXZ": 4222464,
     "?AudioStreamerUnlockAllStreams@@YIXXZ": 4227408,
     "?AudioStreamerResumeAllStreams@@YIXXZ": 4227600,
@@ -184,7 +184,7 @@
           "resolved": 10948540
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898336,
@@ -252,7 +252,7 @@
           "resolved": 10948552
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898368,
@@ -304,7 +304,7 @@
           "resolved": 10948624
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898416,
@@ -356,7 +356,7 @@
           "resolved": 10948608
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898448,
@@ -408,7 +408,7 @@
           "resolved": 10948600
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898480,
@@ -460,7 +460,7 @@
           "resolved": 10948560
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898512,
@@ -512,7 +512,7 @@
           "resolved": 10948520
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898544,
@@ -596,7 +596,7 @@
           "resolved": 10948632
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898576,
@@ -656,7 +656,7 @@
           "resolved": 10948568
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898640,
@@ -716,7 +716,7 @@
           "resolved": 10948592
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898688,
@@ -776,7 +776,7 @@
           "resolved": 10948616
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898736,
@@ -820,7 +820,7 @@
           "resolved": 10948546
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898784,
@@ -872,7 +872,7 @@
           "resolved": 10948584
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898800,
@@ -899,7 +899,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898832,
@@ -935,7 +935,7 @@
           "resolved": 10
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898928,
@@ -1157,7 +1157,7 @@
         {
           "offset": 272,
           "kind": 20,
-          "symbol": "?Set_Primary_Audio_Format@@YIXHHH@Z",
+          "symbol": "?AudioSetPrimaryFormat@@YIXHHH@Z",
           "target": 4237024,
           "addend": 0,
           "resolved": 4293305084
@@ -1173,7 +1173,7 @@
         {
           "offset": 286,
           "kind": 20,
-          "symbol": "?Restore_Primary_Audio_Format@@YIXXZ",
+          "symbol": "?AudioSetDeviceFormat@@YIXXZ",
           "target": 4237168,
           "addend": 0,
           "resolved": 4293305214
@@ -1621,7 +1621,7 @@
         {
           "offset": 881,
           "kind": 20,
-          "symbol": "?Set_Primary_Audio_Format@@YIXHHH@Z",
+          "symbol": "?AudioSetPrimaryFormat@@YIXHHH@Z",
           "target": 4237024,
           "addend": 0,
           "resolved": 4293304475
@@ -1637,7 +1637,7 @@
         {
           "offset": 901,
           "kind": 20,
-          "symbol": "?Restore_Primary_Audio_Format@@YIXXZ",
+          "symbol": "?AudioSetDeviceFormat@@YIXXZ",
           "target": 4237168,
           "addend": 0,
           "resolved": 4293304599
@@ -1819,7 +1819,7 @@
           "resolved": 4294517490
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5898960,
@@ -2071,7 +2071,7 @@
           "resolved": 4294517260
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900048,
@@ -2147,7 +2147,7 @@
           "resolved": 10748800
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900272,
@@ -2295,7 +2295,7 @@
           "resolved": 11505628
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900352,
@@ -2339,7 +2339,7 @@
           "resolved": 83085
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900528,
@@ -2503,7 +2503,7 @@
           "resolved": 11505628
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900576,
@@ -2691,7 +2691,7 @@
           "resolved": 10948636
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900768,
@@ -2735,7 +2735,7 @@
           "resolved": 11505628
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900944,
@@ -2771,7 +2771,7 @@
           "resolved": 11505640
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900976,
@@ -2879,7 +2879,7 @@
           "resolved": 10948636
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5900992,
@@ -2979,7 +2979,7 @@
           "resolved": 10948636
         }
       ],
-      "source_sha256": "802b902c47078fde01900b313312502dad720d8e8bdb926429652c2daecbeee1",
+      "source_sha256": "4f8c7b2c7073018371bf6caaaa457f2858130cc71222116cf07f4b05af00e7c7",
       "source": "src/movie.cpp",
       "population": "rebuild-movie",
       "source_order": 5901072,
