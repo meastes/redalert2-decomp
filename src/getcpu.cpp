@@ -41,6 +41,8 @@
 
 #include "getcpu.h"
 
+extern "C" char CPUModel;
+
 #include <cstdio>
 #include <cstring>
 
@@ -91,7 +93,6 @@ void Get_CPU_Type(int & cpu_type, bool & mmx, char * vendor_id, int vendor_id_le
  *=============================================================================================*/
 int Get_CPU_Type(void)
 {
-	extern char CPUModel;	// RA2: 0x008015A4, the CPUID model number detproc.asm stores
 	char vendor[64];
 
 	Detect_MMX_Availability();
