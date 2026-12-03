@@ -177,7 +177,7 @@
     "__imp__AdjustWindowRectEx@16": 7971812,
     "__imp__MoveWindow@24": 7971808,
     "?Get_Title_Screen_Area@@YI?AV?$TRect@H@@XZ": 7282480,
-    "?SidebarWidth@@3HA": 8052096,
+    "?SidebarWidth@@3HB": 8052096,
     "?Allocate_Surfaces@@YI_NABV?$TRect@H@@000_N@Z": 5346560,
     "??_C@_0BL@JIDJ@Recalc?5color?5remap?5tables?6?$AA@": 8257316,
     "?LogicalSurface@@3PAVSurface@@A": 8624476,
@@ -4439,7 +4439,7 @@
         {
           "offset": 966,
           "kind": 6,
-          "symbol": "?SidebarWidth@@3HA",
+          "symbol": "?SidebarWidth@@3HB",
           "target": 8052096,
           "addend": 0,
           "resolved": 8052096
