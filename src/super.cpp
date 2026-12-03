@@ -370,7 +370,7 @@ bool SuperClass::Discharged(bool player, Cell const & cell)
  *=============================================================================================*/
 bool SuperClass::AI(bool player)
 {
-	if (CurrentSuperWeaponType != SUPER_CHRONO_WARP && Animation != NULL) {
+	if (Map.IsTargettingMode != SUPER_CHRONO_WARP && Animation != NULL) {
 		Animation->IsInvisible = true;
 		Animation->StartSoundAudioController.End();
 	}
@@ -602,6 +602,7 @@ bool SuperClass::Can_Place() // RA2: is not const (0x0069D820)
 
 
 #include "cast.h" // RA2: As_Unit, included here as in ra2-decomp's super.cpp
+#include "session.h"
 
 
 /// <summary>
@@ -610,7 +611,7 @@ bool SuperClass::Can_Place() // RA2: is not const (0x0069D820)
 /// <param name="name">The name of the speech to cancel.</param>
 static inline void Ready_Voice(char const * name) // RA2: ra2-decomp's file helper (YR SuperClass::Launch)
 {
-	CurrentSuperWeaponType = SUPER_NONE;
+	Map.IsTargettingMode = SUPER_NONE;
 	Speech_Cancel(Vox_From_Name(name));
 }
 
@@ -638,7 +639,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 			}
 				Create_Chrono_Anim(coord + Coord(0, 0, 5));
 			if (player) {
-					CurrentSuperWeaponType = SUPER_CHRONO_WARP;
+				Map.IsTargettingMode = SUPER_CHRONO_WARP;
 					return;
 			}
 				if (Animation != 0) {
@@ -712,7 +713,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 					object = object->Next;
 			}
 		}
-			if (!MuteSWLaunches) {
+		if (!Session.MultiplayerObserver) {
 				Queue_Speech("EVA_ChronosphereActivated", -1, -1);
 		}
 		if (player) {
@@ -725,7 +726,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 		case SUPER_LIGHTNING_STORM:
 		if (Is_Ready()) {
 				IonStormClass::Ion_Storm_Begin(Rule->LightningStormDuration, Rule->LightningDeferment, cell, House);
-				if (!MuteSWLaunches) {
+				if (!Session.MultiplayerObserver) {
 					Queue_Speech("EVA_LightningStormCreated", -1, -1);
 			}
 			if (player) {
@@ -739,7 +740,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 		if (Is_Ready()) {
 				Coord coord = Map[cell].Center_Coord();
 				new AnimClass(Rule->IronCurtainInvokeAnim, coord + Coord(0, 0, 5), 0, 1, ShapeFlags_Type(SHAPE_CENTER | SHAPE_WIN_REL), 0);
-				if (!MuteSWLaunches) {
+				if (!Session.MultiplayerObserver) {
 					Queue_Speech("EVA_IronCurtainActivated", -1, -1);
 			}
 				Submit_Radar_Event(RADAREVENT_SUPERWEAPON_ACTIVATED, cell);
@@ -844,7 +845,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 					if (bullet != 0) {
 					TVelocity3D<double> velocity(Dir256(DIR_N), Dir256(DIR_N), -100.0); // RA2: the same downward motion as TAction_MULTI_MISSILE
 						bullet->Unlimbo(launch, velocity);
-						if (!MuteSWLaunches) {
+						if (!Session.MultiplayerObserver) {
 							Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
 					}
 						VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0);
@@ -868,7 +869,7 @@ void SuperClass::Place(Cell const & cell, bool player) // RA2: does each weapon 
 							House->NukeDest = cell;
 								site->LastSuperWeaponIndex = Class->Type;
 								VocClass::PlayIndexAtPos(Rule->DigSound, sound, 0);
-								if (!MuteSWLaunches) {
+								if (!Session.MultiplayerObserver) {
 									Queue_Speech("EVA_NuclearMissileLaunched", -1, -1);
 							}
 						}
