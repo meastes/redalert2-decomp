@@ -44,8 +44,8 @@ int Online_Login_Kind = 0;
 /// </summary>
 int Online_Session_Kind(void)
 {
-	if (Online_Session_State != 0 && Online_Session_State != 5) {
-		return((Online_Session_State == 2) + 1);
+	if (Session.TournamentState != 0 && Session.TournamentState != 5) {
+		return((Session.TournamentState == 2) + 1);
 	}
 	return(0);
 }
@@ -89,15 +89,15 @@ int __fastcall Wonline_Main(bool returning)
 			result = Login_Wonline();
 			switch (result) {
 			case 0:
-				if (Online_Session_State == 0) {
+				if (Session.TournamentState == 0) {
 					Session.Type = GAME_NORMAL;
 					Shutdown_Chat();
 					Theme.Set_Shuffle(shuffle);
 					Close_All_Dialogs();
 					return(result);
 				}
-				Online_Session_State = 0;
-				Online_Session_Return = 0;
+				Session.TournamentState = 0;
+				Session.TournamentReturnState = 0;
 				break;
 
 			case 1:
@@ -106,8 +106,8 @@ int __fastcall Wonline_Main(bool returning)
 
 			default:
 				Session.Type = GAME_NORMAL;
-				Online_Session_State = 0;
-				Online_Session_Return = 0;
+				Session.TournamentState = 0;
+				Session.TournamentReturnState = 0;
 				Shutdown_Chat();
 				Theme.Set_Shuffle(shuffle);
 				Close_All_Dialogs();
@@ -116,7 +116,7 @@ int __fastcall Wonline_Main(bool returning)
 		}
 
 		Apply_WOL_Settings();
-		switch (Online_Session_State) {
+		switch (Session.TournamentState) {
 		case 0:
 			returning = false;
 			result = Run_Wonline_Selection_Dialog();
@@ -126,13 +126,13 @@ int __fastcall Wonline_Main(bool returning)
 		case 1:
 			if (returning) {
 				Open_Buddy_Dialog();
-				Online_Session_State = 0;
+					Session.TournamentState = 0;
 				break;
 			}
 			result = Start_Quick_Match();
 			returning = false;
 			if (result == 0) {
-				Online_Session_State = 0;
+					Session.TournamentState = 0;
 			} else {
 				done = true;
 			}
@@ -142,8 +142,8 @@ int __fastcall Wonline_Main(bool returning)
 			result = Run_Lobby_Session(0, returning);
 			returning = false;
 			if (result == 0) {
-				if (Online_Session_State == 3) {
-					Online_Session_State = 0;
+					if (Session.TournamentState == 3) {
+						Session.TournamentState = 0;
 				}
 			} else {
 				done = true;
@@ -157,7 +157,7 @@ int __fastcall Wonline_Main(bool returning)
 			result = WDT_Setup_Game(returning);
 			returning = false;
 			if (result == 0) {
-				Online_Session_State = 0;
+					Session.TournamentState = 0;
 			} else {
 				done = true;
 			}
@@ -167,9 +167,9 @@ int __fastcall Wonline_Main(bool returning)
 			result = Run_Online_Menu(returning);
 			returning = false;
 			if (result == 0) {
-				if (Online_Session_State == 4) {
-					Online_Session_State = Online_Session_Return;
-					Online_Session_Return = 0;
+					if (Session.TournamentState == 4) {
+						Session.TournamentState = Session.TournamentReturnState;
+						Session.TournamentReturnState = 0;
 				}
 			} else {
 				done = true;
@@ -181,15 +181,15 @@ int __fastcall Wonline_Main(bool returning)
 			returning = false;
 			if (result == -2 || result == -1) {
 				Session.Type = GAME_NORMAL;
-				Online_Session_State = 0;
-				Online_Session_Return = 0;
+					Session.TournamentState = 0;
+					Session.TournamentReturnState = 0;
 				Shutdown_Chat();
 				Theme.Set_Shuffle(shuffle);
 				Close_All_Dialogs();
 				return(result);
 			}
 			if (result == 0) {
-				Online_Session_State = 0;
+					Session.TournamentState = 0;
 			}
 			break;
 		}
@@ -213,8 +213,8 @@ int __fastcall Wonline_Main(bool returning)
 			Shutdown_Chat();
 			Session.Type = GAME_NORMAL;
 			Theme.Set_Shuffle(shuffle);
-			Online_Session_State = 0;
-			Online_Session_Return = 0;
+			Session.TournamentState = 0;
+			Session.TournamentReturnState = 0;
 			Close_All_Dialogs();
 			return(0);
 		}
