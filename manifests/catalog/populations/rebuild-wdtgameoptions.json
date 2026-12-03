@@ -31,11 +31,11 @@
     "_LEVEL_LEPTON_H": 11687776,
     "__real@8@3ff78000000000000000": 7972656,
     "?atan@fastmath@@YANN@Z": 4957616,
-    "?CELL_SLOPE_ANGLE@@3NB": 11687712,
-    "?CELL_DIAG_SLOPE_ANGLE@@3NB": 11687736,
-    "?BRIDGE_LEPTON_HEIGHT@@3HB": 11687760,
-    "?CELL_NONE@@3VCell@@B": 11687688,
-    "?COORD_NONE@@3VCoord@@B": 11687720,
+    "_CELL_SLOPE_ANGLE": 11687712,
+    "_CELL_DIAG_SLOPE_ANGLE": 11687736,
+    "_BRIDGE_LEPTON_HEIGHT": 11687760,
+    "_CELL_NONE": 11687688,
+    "_COORD_NONE": 11687720,
     "??_7GameOption@WorldDominationTour@@6B@": 8057112,
     "??1ReferenceCounted@@UAE@XZ": 6526736,
     "?Wstring_FromInt@@YI?AVWstring@@H@Z": 7796096,
@@ -640,7 +640,7 @@
         {
           "offset": 25,
           "kind": 6,
-          "symbol": "?CELL_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_SLOPE_ANGLE",
           "target": 11687712,
           "addend": 0,
           "resolved": 11687712
@@ -700,7 +700,7 @@
         {
           "offset": 36,
           "kind": 6,
-          "symbol": "?CELL_DIAG_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_DIAG_SLOPE_ANGLE",
           "target": 11687736,
           "addend": 0,
           "resolved": 11687736
@@ -760,7 +760,7 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "?BRIDGE_LEPTON_HEIGHT@@3HB",
+          "symbol": "_BRIDGE_LEPTON_HEIGHT",
           "target": 11687760,
           "addend": 0,
           "resolved": 11687760
@@ -796,7 +796,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 11687688,
           "addend": 0,
           "resolved": 11687688
@@ -804,7 +804,7 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 11687688,
           "addend": 2,
           "resolved": 11687690
@@ -840,7 +840,7 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11687720,
           "addend": 0,
           "resolved": 11687720
@@ -848,7 +848,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11687720,
           "addend": 4,
           "resolved": 11687724
@@ -856,7 +856,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11687720,
           "addend": 8,
           "resolved": 11687728

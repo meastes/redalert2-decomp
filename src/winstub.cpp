@@ -9,6 +9,7 @@
 #include "winstub.h"
 #include "rect.h"
 #include "geoconst1.h"
+#include "geoconst2.h"
 #include "_keyboar.h"
 #include "_map.h"
 #include "_rect.h"
@@ -33,7 +34,6 @@
 #include "wsproto.h"
 #include "wwmouse.h"
 #include "bsurface.h"
-#include "geoconst2.h"
 namespace Game { bool __fastcall IsMoviePlaying(void); void __fastcall BlitMovie(void); } // RA2: 0x5A1ED0 and 0x5A1EF0
 #include <commctrl.h>
 #include <math.h>

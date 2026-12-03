@@ -31,11 +31,11 @@
     "_LEVEL_LEPTON_H": 11688256,
     "__real@8@3ff78000000000000000": 7972656,
     "?atan@fastmath@@YANN@Z": 4957616,
-    "?CELL_SLOPE_ANGLE@@3NB": 11688192,
-    "?CELL_DIAG_SLOPE_ANGLE@@3NB": 11688216,
-    "?BRIDGE_LEPTON_HEIGHT@@3HB": 11688240,
-    "?CELL_NONE@@3VCell@@B": 11688168,
-    "?COORD_NONE@@3VCoord@@B": 11688200,
+    "_CELL_SLOPE_ANGLE": 11688192,
+    "_CELL_DIAG_SLOPE_ANGLE": 11688216,
+    "_BRIDGE_LEPTON_HEIGHT": 11688240,
+    "_CELL_NONE": 11688168,
+    "_COORD_NONE": 11688200,
     "??2@YAPAXI@Z": 7872535,
     "??0CampaignProperties@WorldDominationTour@@QAE@ABV?$rc_ptr@VWDTState@@@@@Z": 7524848,
     "??0rc_ptr_base@@QAE@XZ": 6526176,
@@ -73,11 +73,11 @@
     "??_R0?AVrc_ptr_base@@@8": 8248008,
     "??_7type_info@@6B@": 8066532,
     "??1CampaignProperties@WorldDominationTour@@UAE@XZ": 7524800,
-    "??_G?$rc_ptr@VWDTState@@@@UAEPAXI@Z": 7507872,
     "?Release@ReferenceCounted@@UAEXXZ": 6526752,
     "?Unknown_Virtual_4@ReferenceCounted@@UAE_NH@Z": 6526784,
     "??_GCampaignProperties@WorldDominationTour@@UAEPAXI@Z": 7525152,
     "??_R0?AVReferenceCounted@@@8": 8316240,
+    "??_G?$rc_ptr@VWDTState@@@@UAEPAXI@Z": 7507872,
     "??_GReferenceCounted@@UAEPAXI@Z": 6526800,
     "?Get_Cycle_ID@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525008,
     "?Get_Layout@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525024,
@@ -616,7 +616,7 @@
         {
           "offset": 25,
           "kind": 6,
-          "symbol": "?CELL_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_SLOPE_ANGLE",
           "target": 11688192,
           "addend": 0,
           "resolved": 11688192
@@ -676,7 +676,7 @@
         {
           "offset": 36,
           "kind": 6,
-          "symbol": "?CELL_DIAG_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_DIAG_SLOPE_ANGLE",
           "target": 11688216,
           "addend": 0,
           "resolved": 11688216
@@ -736,7 +736,7 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "?BRIDGE_LEPTON_HEIGHT@@3HB",
+          "symbol": "_BRIDGE_LEPTON_HEIGHT",
           "target": 11688240,
           "addend": 0,
           "resolved": 11688240
@@ -772,7 +772,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 11688168,
           "addend": 0,
           "resolved": 11688168
@@ -780,7 +780,7 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 11688168,
           "addend": 2,
           "resolved": 11688170
@@ -816,7 +816,7 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11688200,
           "addend": 0,
           "resolved": 11688200
@@ -824,7 +824,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11688200,
           "addend": 4,
           "resolved": 11688204
@@ -832,7 +832,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 11688200,
           "addend": 8,
           "resolved": 11688208

@@ -31,11 +31,11 @@
     "_LEVEL_LEPTON_H": 10937648,
     "__real@8@3ff78000000000000000": 7972656,
     "?atan@fastmath@@YANN@Z": 4957616,
-    "?CELL_SLOPE_ANGLE@@3NB": 10937584,
-    "?CELL_DIAG_SLOPE_ANGLE@@3NB": 10937608,
-    "?BRIDGE_LEPTON_HEIGHT@@3HB": 10937632,
-    "?CELL_NONE@@3VCell@@B": 10937560,
-    "?COORD_NONE@@3VCoord@@B": 10937592,
+    "_CELL_SLOPE_ANGLE": 10937584,
+    "_CELL_DIAG_SLOPE_ANGLE": 10937608,
+    "_BRIDGE_LEPTON_HEIGHT": 10937632,
+    "_CELL_NONE": 10937560,
+    "_COORD_NONE": 10937592,
     "?Is_Buffer_Full@WWKeyboardClass@@ABE_NXZ": 5450112,
     "?Windows_Message_Handler@@YIXXZ": 5988064,
     "?Is_Buffer_Empty@WWKeyboardClass@@ABE_NXZ": 5450144,
@@ -62,12 +62,12 @@
     "_$E14": 5447616,
     "_$E17": 5447648,
     "_$E20": 5447680,
-    "_$E47": 5447712,
-    "_$E50": 5447776,
-    "_$E53": 5447824,
-    "_$E56": 5447872,
-    "_$E59": 5447920,
-    "_$E62": 5447936,
+    "_$E23": 5447712,
+    "_$E26": 5447776,
+    "_$E29": 5447824,
+    "_$E32": 5447872,
+    "_$E35": 5447920,
+    "_$E38": 5447936,
     "?Stop_Execution@@YIXXZ": 5447968,
     "??0WWKeyboardClass@@QAE@XZ": 5447984,
     "?Buff_Get@WWKeyboardClass@@AAEGXZ": 5448032,
@@ -145,7 +145,7 @@
           "resolved": 10937556
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447472,
@@ -214,7 +214,7 @@
           "resolved": 10937568
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447504,
@@ -267,7 +267,7 @@
           "resolved": 10937640
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447552,
@@ -320,7 +320,7 @@
           "resolved": 10937624
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447584,
@@ -373,7 +373,7 @@
           "resolved": 10937616
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447616,
@@ -426,7 +426,7 @@
           "resolved": 10937576
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447648,
@@ -479,7 +479,7 @@
           "resolved": 10937536
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447680,
@@ -496,8 +496,8 @@
       "full_extent_sha256": "066bf4b25fd6ca08560ee884ee222d1aa4e374b1502524b3b841dea0d7b1b255",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "_$E47",
-      "symbol_prefix": "_$E47",
+      "symbol": "_$E23",
+      "symbol_prefix": "_$E23",
       "options": [
         "/O2",
         "/Ob2",
@@ -564,7 +564,7 @@
           "resolved": 10937648
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447712,
@@ -581,8 +581,8 @@
       "full_extent_sha256": "e83a87b86772ab0371b4fa4282d675e9710af225e90b9a6736cf43e390aed4ef",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "_$E50",
-      "symbol_prefix": "_$E50",
+      "symbol": "_$E26",
+      "symbol_prefix": "_$E26",
       "options": [
         "/O2",
         "/Ob2",
@@ -619,13 +619,13 @@
         {
           "offset": 25,
           "kind": 6,
-          "symbol": "?CELL_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_SLOPE_ANGLE",
           "target": 10937584,
           "addend": 0,
           "resolved": 10937584
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447776,
@@ -642,8 +642,8 @@
       "full_extent_sha256": "0204563c2531bb356ad850cc09d36e9c37c6333a4b896c2267a57cdf745f3b0c",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "_$E53",
-      "symbol_prefix": "_$E53",
+      "symbol": "_$E29",
+      "symbol_prefix": "_$E29",
       "options": [
         "/O2",
         "/Ob2",
@@ -680,13 +680,13 @@
         {
           "offset": 36,
           "kind": 6,
-          "symbol": "?CELL_DIAG_SLOPE_ANGLE@@3NB",
+          "symbol": "_CELL_DIAG_SLOPE_ANGLE",
           "target": 10937608,
           "addend": 0,
           "resolved": 10937608
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447824,
@@ -703,8 +703,8 @@
       "full_extent_sha256": "8e358e66b15be2ec00cafb7ef56bee4dda6d3cff45fa65ac13d4cb74d81f4c45",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "_$E56",
-      "symbol_prefix": "_$E56",
+      "symbol": "_$E32",
+      "symbol_prefix": "_$E32",
       "options": [
         "/O2",
         "/Ob2",
@@ -741,13 +741,13 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "?BRIDGE_LEPTON_HEIGHT@@3HB",
+          "symbol": "_BRIDGE_LEPTON_HEIGHT",
           "target": 10937632,
           "addend": 0,
           "resolved": 10937632
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447872,
@@ -764,8 +764,8 @@
       "full_extent_sha256": "673d53a0301bed085dfabf781ec856030ccaa50fda5da8aae90c55a8d384e38e",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "_$E59",
-      "symbol_prefix": "_$E59",
+      "symbol": "_$E35",
+      "symbol_prefix": "_$E35",
       "options": [
         "/O2",
         "/Ob2",
@@ -778,7 +778,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 10937560,
           "addend": 0,
           "resolved": 10937560
@@ -786,13 +786,13 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?CELL_NONE@@3VCell@@B",
+          "symbol": "_CELL_NONE",
           "target": 10937560,
           "addend": 2,
           "resolved": 10937562
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447920,
@@ -809,8 +809,8 @@
       "full_extent_sha256": "18e1c0469edd7f577ce946dd287911b10f5aab2a888ceb0455792654663481fe",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "_$E62",
-      "symbol_prefix": "_$E62",
+      "symbol": "_$E38",
+      "symbol_prefix": "_$E38",
       "options": [
         "/O2",
         "/Ob2",
@@ -823,7 +823,7 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 10937592,
           "addend": 0,
           "resolved": 10937592
@@ -831,7 +831,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 10937592,
           "addend": 4,
           "resolved": 10937596
@@ -839,13 +839,13 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "?COORD_NONE@@3VCoord@@B",
+          "symbol": "_COORD_NONE",
           "target": 10937592,
           "addend": 8,
           "resolved": 10937600
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447936,
@@ -873,7 +873,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447968,
@@ -901,7 +901,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5447984,
@@ -953,7 +953,7 @@
           "resolved": 2069
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448032,
@@ -980,7 +980,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448336,
@@ -1007,7 +1007,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448384,
@@ -1043,7 +1043,7 @@
           "resolved": 539627
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448400,
@@ -1103,7 +1103,7 @@
           "resolved": 1432
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448480,
@@ -1130,7 +1130,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448848,
@@ -1198,7 +1198,7 @@
           "resolved": 4294905466
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5448912,
@@ -1242,7 +1242,7 @@
           "resolved": 4294966958
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5449152,
@@ -1286,7 +1286,7 @@
           "resolved": 4294966772
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5449376,
@@ -1330,7 +1330,7 @@
           "resolved": 7971744
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5449504,
@@ -1415,7 +1415,7 @@
           "resolved": 5449807
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5449728,
@@ -1459,7 +1459,7 @@
           "resolved": 4294904613
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5449872,
@@ -1486,7 +1486,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5449952,
@@ -1513,7 +1513,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450016,
@@ -1540,7 +1540,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450048,
@@ -1567,7 +1567,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450112,
@@ -1594,7 +1594,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450144,
@@ -1630,7 +1630,7 @@
           "resolved": 537854
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450176,
@@ -1674,7 +1674,7 @@
           "resolved": 537763
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450224,
@@ -2127,7 +2127,7 @@
           "resolved": 5451046
         }
       ],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5450336,
@@ -2154,7 +2154,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "972f450127f43788aa88659d0ad6357eafc1fdde96eedbc28dba529edafad314",
+      "source_sha256": "b3bc2aed376f1a67444ddb5dc870892eaef465b65f5b86289ecd91e7ab786604",
       "source": "src/keyboard.cpp",
       "population": "rebuild-keyboard",
       "source_order": 5451360,
