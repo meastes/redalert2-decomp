@@ -1270,7 +1270,7 @@ int HouseClass::Can_Build(ObjectTypeClass const * type, bool forced, bool includ
 		if (ttype->ForbiddenHouses != -1 && (ttype->ForbiddenHouses & House_Owner_Bit(Class)) != 0) { // RA2: houses that may never build it
 			return(0);
 		}
-		if (!AllowDisableableSupers && type->Fetch_RTTI() == RTTI_BUILDINGTYPE) { // RA2: a building's super weapon can be disabled from the shell
+		if (!Session.Options.SWAllowed && type->Fetch_RTTI() == RTTI_BUILDINGTYPE) { // RA2: a building's super weapon can be disabled from the shell
 			BuildingTypeClass const * btype = (BuildingTypeClass const *)type;
 			if (btype->SuperWeapon != SUPER_NONE && SuperWeapon[btype->SuperWeapon]->Class->DisableableFromShell) {
 				return(0);
@@ -1519,7 +1519,7 @@ void HouseClass::AI(void)
 		Recalc_Power_Drain();
 		RecalcRadar = true;
 	}
-	if (RecalcRadar && !MuteSWLaunches) { // RA2: update both radar and satellite coverage
+	if (RecalcRadar && !Session.MultiplayerObserver) { // RA2: update both radar and satellite coverage
 		Recalc_Radar_Availability();
 		Update_Spy_Satellite();
 	}
@@ -2452,7 +2452,7 @@ void HouseClass::Make_Ally(HouseClass * house, bool announce) // RA2: the execut
 
 				if (announce) { // RA2: EVA announces the alliance, or the request for one
 					if (house->Is_Ally(this)) {
-						if (!MuteSWLaunches) {
+						if (!Session.MultiplayerObserver) {
 							if (PlayerPtr->Is_Ally(house) && PlayerPtr->Is_Ally(this)) {
 								Queue_Speech("EVA_AllianceFormed", -1, -1);
 							} else {
@@ -3656,12 +3656,12 @@ void HouseClass::MPlayer_Defeated(void)
 		}
 		Planning_End(); // RA2: planning and beacon placement end
 		Map.Place_Beacon_Mode_Control(0);
-		MuteSWLaunches = 1;
+		Session.MultiplayerObserver = 1;
 		Map.Reveal_The_Map();
 		Map.Toggle_Radar(true); // RA2: the radar comes up
 		HiddenSurface->Fill(0);
 		Map.Flag_To_Redraw(GS_REDRAW_ALL);
-		memset(DiplomacyChatFlags, 1, sizeof(DiplomacyChatFlags)); // RA2: chat goes to every player
+		memset(Session.PlayerChatEnabled, 1, sizeof(Session.PlayerChatEnabled)); // RA2: chat goes to every player
 		if (WS_Top_Window_ID() == 0x73) {
 			Map.Update_Diplomacy_Rows(WS_Top_Window()); // RA2: an open diplomacy dialog is refreshed
 		}
@@ -3671,7 +3671,7 @@ void HouseClass::MPlayer_Defeated(void)
 		*/
 		if (ObserverHouse != PlayerPtr) { // RA2: an observer is told nothing
 			swprintf(txt, StringTable::LoadString("TXT_PLAYER_DEFEATED", NULL, "D:\\Ra2\\House.CPP", 4703), UIName);
-			Session.Messages.Add_Message(NULL, 0, txt, Session.Color_Index_To_Scheme(Game::PlayerColor), TextPrintType(TPF_6PT_GRAD | TPF_FULLSHADOW | TPF_USE_GRAD_PAL), (int)(Rule->MessageDelay * 900), false);
+			Session.Messages.Add_Message(NULL, 0, txt, Session.Color_Index_To_Scheme(Session.PrefColor), TextPrintType(TPF_6PT_GRAD | TPF_FULLSHADOW | TPF_USE_GRAD_PAL), (int)(Rule->MessageDelay * 900), false);
 			Queue_Speech("EVA_YouHaveLost", -1, -1);
 		}
 		Map.Flag_To_Redraw();
@@ -7793,7 +7793,7 @@ BuildingTypeClass const * HouseClass::Get_First_Ownable(DynamicVectorClass<Build
 			&& (building->RequiredHouses == -1 || (building->RequiredHouses & (1 << Class->House)) != 0)
 			&& (building->ForbiddenHouses == -1 || (building->ForbiddenHouses & (1 << Class->House)) == 0)
 			&& (building->AIBasePlanningSide == SIDE_NONE || building->AIBasePlanningSide == Class->Side)) {
-			if (AllowDisableableSupers || building->SuperWeapon == SUPER_NONE || !SuperWeapon[building->SuperWeapon]->Class->DisableableFromShell) {
+			if (Session.Options.SWAllowed || building->SuperWeapon == SUPER_NONE || !SuperWeapon[building->SuperWeapon]->Class->DisableableFromShell) {
 				return(building);
 			}
 		}
@@ -7929,7 +7929,7 @@ void HouseClass::Make_Base_Nodes(void) // RA2: the body follows the executable
 			&& type->CanAIBuildThis && type->Level <= Control.TechLevel
 			&& (type->RequiredHouses == -1 || (type->RequiredHouses & (1 << Class->House)))
 			&& (type->ForbiddenHouses == -1 || !(type->ForbiddenHouses & (1 << Class->House)))
-			&& (AllowDisableableSupers || type->SuperWeapon == SUPER_NONE || !SuperWeapon[type->SuperWeapon]->Class->DisableableFromShell)) {
+			&& (Session.Options.SWAllowed || type->SuperWeapon == SUPER_NONE || !SuperWeapon[type->SuperWeapon]->Class->DisableableFromShell)) {
 			eligible.Add(type);
 			included.Add(false);
 		}

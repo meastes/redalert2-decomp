@@ -255,7 +255,7 @@ int CheerFrame;
 /// </summary>
 void __cdecl Command_Cheer(void)
 {
-	if (Frame >= CheerFrame && MuteSWLaunches == 0) {
+	if (Frame >= CheerFrame && Session.MultiplayerObserver == 0) {
 		OutList.Add(EventClass(PlayerPtr->HeapID, EventClass::ALL_CHEER));
 		CheerFrame = Rule->MaximumCheerRate + Frame;
 	}
@@ -466,7 +466,7 @@ void __cdecl Command_Delete_Plan_Or_Beacon(void)
 /// </summary>
 void __cdecl Command_Beacon(void)
 {
-	if (MuteSWLaunches == 0) {
+	if (Session.MultiplayerObserver == 0) {
 		Map.Place_Beacon_Mode_Control(-1);
 	}
 }
@@ -477,7 +477,7 @@ void __cdecl Command_Beacon(void)
 /// </summary>
 void __fastcall Command_Planning_Mode_On(bool sound)
 {
-	if (MuteSWLaunches == 0) {
+	if (Session.MultiplayerObserver == 0) {
 		Planning_Begin();
 		Planning_Show_Help(sound, true);
 	}
@@ -490,7 +490,7 @@ void __fastcall Command_Planning_Mode_On(bool sound)
 void __fastcall Command_Planning_Mode_Off(bool sound)
 {
 	Planning_End();
-	if (MuteSWLaunches == 0) {
+	if (Session.MultiplayerObserver == 0) {
 		Planning_Show_Help(sound, false);
 	}
 }
@@ -824,7 +824,7 @@ inline void __fastcall Select_Techno(TechnoClass * techno, int argument) // RA2:
 /// </summary>
 void __fastcall Select_All_Combatants(bool clear)
 {
-	if (MuteSWLaunches != 0) {
+	if (Session.MultiplayerObserver != 0) {
 		return;
 	}
 	TacticalMap->Unselect_Foreign_Object();
@@ -935,7 +935,7 @@ static bool __fastcall Named_Selection_Test(TechnoClass * techno, int context)
 void __fastcall Command_Type_Select(void)
 {
 	wchar_t text[256];
-	if (MuteSWLaunches) {
+	if (Session.MultiplayerObserver) {
 		return;
 	}
 	TacticalMap->Unselect_Foreign_Object();
@@ -1185,7 +1185,7 @@ static int __fastcall Is_Of_Type(TechnoClass * techno, char const * name)
 void __fastcall Select_By_Health(bool flag)
 {
 	wchar_t buffer[256];
-	if (MuteSWLaunches != 0) {
+	if (Session.MultiplayerObserver != 0) {
 		return;
 	}
 	int kind;
@@ -1235,7 +1235,7 @@ void __fastcall Select_By_Health(bool flag)
 void __fastcall Select_By_Rank(bool flag)
 {
 	wchar_t buffer[256];
-	if (MuteSWLaunches != 0) {
+	if (Session.MultiplayerObserver != 0) {
 		return;
 	}
 	int kind;
@@ -1292,7 +1292,7 @@ int LastTypeCost;
 void __fastcall Select_By_Type(bool flag)
 {
 	wchar_t buffer[256];
-	if (MuteSWLaunches != 0) {
+	if (Session.MultiplayerObserver != 0) {
 		return;
 	}
 	int cost;

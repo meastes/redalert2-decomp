@@ -2381,7 +2381,7 @@ void DisplayClass::Mouse_Left_Release(Coord const & coord, Cell const & cell, Ob
 						}
 					}
 				} else if (action == ACTION_PLACE_BEACON) {
-					if (MuteSWLaunches == 0) {
+					if (Session.MultiplayerObserver == 0) {
 						Coord point = cell.As_Coord(Map[cell].Height * LEVEL_LEPTON_H);
 						BeaconManager.Place_Beacon(PlayerPtr->HeapID, point, -1);
 					}

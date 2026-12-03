@@ -238,7 +238,7 @@ BOOL CALLBACK Game_Controls_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 				Slider_SetPos(handle, (OptionsClass::MAX_SPEED_SETTING - 1) - Options.GameSpeed);
 			}
 
-			if (MuteSWLaunches) { // RA2: muted launches hide the game speed slider as well
+			if (Session.MultiplayerObserver) { // RA2: muted launches hide the game speed slider as well
 				handle = GetDlgItem(window, IDC_GAME_SPEED_SLIDER);
 				ShowWindow(handle, SW_HIDE);
 				handle = GetDlgItem(window, 1812 /* RA2: the game speed caption, no name in language.h */);

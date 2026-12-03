@@ -68,6 +68,7 @@
 #include "scheme.h"
 #include "shapeset.h"
 #include "surface.h"
+#include "session.h"
 
 
 ShapeButtonClass TabClass::CommandButtons[TabClass::BUTTON_COUNT]; // RA2: 0xABD918
@@ -494,7 +495,7 @@ void TabClass::AI(KeyNumType &input, Point2D const & xy)	// RA2: a pressed comma
 		VocClass::PlayGlobal(Rule->GUICloseSound, 1.0f, 0x2000, NULL);
 		Close_Thumb();
 	} else if (key == (KN_BUTTON | BUTTON_THUMB_CLOSED)) {
-		if (MuteSWLaunches == 0) {
+		if (Session.MultiplayerObserver == 0) {
 			VocClass::PlayGlobal(Rule->GUIOpenSound, 1.0f, 0x2000, NULL);
 			Open_Thumb();
 		}
