@@ -12247,6 +12247,3 @@ int Classes_Registered;
 int OwnerDraw::Masks_Ready;
 long OwnerDraw::ODLastTooltipTime;
 int Mouse_Release_Depth;
-
-char const * OwnerDraw::Dialog_Back_Name = "dbak6440.pcx";
-char const * Listed_Kind_Art_Name = "SDWRNANM.SHP";

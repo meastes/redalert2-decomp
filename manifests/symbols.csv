@@ -1507,7 +1507,6 @@ symbol,address,evidence
 ?Detach_All@FootClass@@UAEX_N@Z,0x004C8220,slot +dc of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot54@FootClass@@UAEX_N@Z
 ?Detach_All@ObjectClass@@UAEX_N@Z,0x005D3C10,slot +dc of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot54@ObjectClass@@UAEX_N@Z
 ?Dialog_Back_Name@OwnerDraw@@3PBDB,0x007E8D1C,inferred: ownrdraw rows 005fc8a0 differ only at its sites
-?Listed_Kind_Art_Name@@3PBDB,0x007E8D3C,"ownrdraw defines it, SDWRNANM.SHP (codex2 link_rest ownrdraw packet, lane O284)"
 ?Dialog_ID_Of_Window@OwnerDraw@@YIHPAUHWND__@@@Z,0x005EAB00,inferred: wonline rows 007498e0 differ only at its sites
 ?Dim_Alpha@@3HA,0x00A763B8,"image: operand site 0x5de90e; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Direct3DObject2@@3PAUIDirect3D2@@A,0x00852FDC,inferred: dsurface rows 004b1340 004b1340 004b1340 004b1470 differ only at its sites
