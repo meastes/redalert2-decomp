@@ -1452,7 +1452,7 @@ void TechnoClass::Draw_Post_Render(Point2D const & point, Rect const & cliprect)
 				}
 
 				if (Strength > 0 && (House->Is_Ally(PlayerPtr) || Rule->IsHealthBar)) {
-					((TechnoClass *)this)->Unknown_Virtual_3DC((unsigned)&point, (unsigned)&cliprect); // RA2: the old health bar is a virtual taking the argument addresses
+					Draw_Health_Bar_Old(point, cliprect);
 				}
 
 				if (Fetch_RTTI() != RTTI_INFANTRY) {
@@ -11335,3 +11335,7 @@ double TechnoClass::Weed_Load(void) const
 #endif
 
 int TargetScanDelay;
+
+inline void TechnoClass::SetLastFlightMapCoords(Cell) {}
+inline bool TechnoClass::IsParalyzed(void) const { return false; }
+inline bool TechnoClass::Crash(ObjectClass *) { return false; }

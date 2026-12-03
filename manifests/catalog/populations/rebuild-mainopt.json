@@ -91,7 +91,7 @@
     "?AudioDeviceAvailable@@YIHXZ": 4222768,
     "__real@8@4002a000000000000000": 7983408,
     "__imp__EnableWindow@8": 7971984,
-    "?Focus_Next_Tab_Item@@YI_NJ_N@Z": 6156160,
+    "?Focus_Next_Tab_Item@@YI_NPAUHWND__@@_N@Z": 6156160,
     "?PacketTransport@@3PAVWinsockInterfaceClass@@A": 8625232,
     "??2@YAPAXI@Z": 7872535,
     "??0IPXInterfaceClass@@QAE@XZ": 7774320,
@@ -306,7 +306,7 @@
           "resolved": 10939388
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513056,
@@ -374,7 +374,7 @@
           "resolved": 10939400
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513088,
@@ -426,7 +426,7 @@
           "resolved": 10939648
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513136,
@@ -478,7 +478,7 @@
           "resolved": 10939632
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513168,
@@ -530,7 +530,7 @@
           "resolved": 10939624
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513200,
@@ -582,7 +582,7 @@
           "resolved": 10939408
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513232,
@@ -634,7 +634,7 @@
           "resolved": 10939368
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513264,
@@ -718,7 +718,7 @@
           "resolved": 10939656
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513296,
@@ -778,7 +778,7 @@
           "resolved": 10939416
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513360,
@@ -838,7 +838,7 @@
           "resolved": 10939440
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513408,
@@ -898,7 +898,7 @@
           "resolved": 10939640
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513456,
@@ -942,7 +942,7 @@
           "resolved": 10939394
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513504,
@@ -994,7 +994,7 @@
           "resolved": 10939432
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513520,
@@ -1038,7 +1038,7 @@
           "resolved": 616166
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513552,
@@ -1122,7 +1122,7 @@
           "resolved": 7972000
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513568,
@@ -1206,7 +1206,7 @@
           "resolved": 775283
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513744,
@@ -1466,7 +1466,7 @@
           "resolved": 615961
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5513856,
@@ -1686,7 +1686,7 @@
           "resolved": 10750296
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5514336,
@@ -2556,7 +2556,7 @@
           "resolved": 10939660
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5514640,
@@ -2603,7 +2603,7 @@
         {
           "offset": 107,
           "kind": 20,
-          "symbol": "?Focus_Next_Tab_Item@@YI_NJ_N@Z",
+          "symbol": "?Focus_Next_Tab_Item@@YI_NPAUHWND__@@_N@Z",
           "target": 6156160,
           "addend": 0,
           "resolved": 639409
@@ -3545,7 +3545,7 @@
           "resolved": 1005060
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5516640,
@@ -4797,7 +4797,7 @@
           "resolved": 4293668503
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5518560,
@@ -5113,7 +5113,7 @@
           "resolved": 8624476
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5519984,
@@ -5197,7 +5197,7 @@
           "resolved": 7972000
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5520448,
@@ -5547,7 +5547,7 @@
           "resolved": 10939668
         }
       ],
-      "source_sha256": "5f0c4dadfec119dca736ea6f02da165fb554280d0f419e67b84da54a4606dc29",
+      "source_sha256": "03812a0b4fc4aa8fe40b5395ee6b3005a992819a0bd0c843fa6a296ee8eae23f",
       "source": "src/mainopt.cpp",
       "population": "rebuild-mainopt",
       "source_order": 5520624,

@@ -129,7 +129,6 @@ struct TextRequest {
 // RA2: the module's functions, declared before their first use
 unsigned int __fastcall Hash_Key(unsigned int & key);
 int __fastcall Hash_CtrlMsg(int * pair);
-bool __fastcall Focus_Next_Tab_Item(HWND window, unsigned int previous);
 int __fastcall OwnerDraw_Control_Height(unsigned int key, HWND window);
 unsigned char __fastcall Kind_Test(int kind);
 int __fastcall OwnerDraw_Control_Kind(unsigned int key, HWND window);
@@ -459,12 +458,13 @@ bool MessageKey::operator==(MessageKey const & other) const
 /// colors that every owner-draw control paints with. Each control asks for it as it is
 /// subclassed, so the values are always current.
 /// </summary>
-unsigned int __fastcall Hash_Window(HWND & key);
+unsigned int __fastcall Hash_Window(HWND & key)
+{
+	return (unsigned int)key;
+}
 
 Dictionary<HWND, WNDPROC> Window_Proc_Table(Hash_Window);
 
-
-unsigned int __fastcall Hash_Window(HWND & key);
 
 Dictionary<HWND, WNDPROC> Window_Table(Hash_Window);
 
@@ -513,12 +513,12 @@ Dictionary<unsigned int, OwnerDraw::WinData> Control_Table(Hash_Key);
 using namespace OwnerDraw; // RA2: the per-function files
 
 
-bool __fastcall Focus_Next_Tab_Item(HWND window, unsigned int previous)
+bool __fastcall Focus_Next_Tab_Item(HWND window, bool previous)
 {
 	HWND item;
 
 	item = (GetParent(window));
-	item = (GetNextDlgTabItem(item, window, (int)(previous & 0xff)));
+	item = (GetNextDlgTabItem(item, window, previous));
 	if (item != window) {
 		SetFocus(item);
 		return 1;
@@ -2747,9 +2747,9 @@ BOOL __stdcall Enable_Animated_Control(HWND window, LPARAM lparam)
 
 
 void * __fastcall Get_Drawer();
-void * __fastcall Get_Alternate_Drawer();
+ConvertClass * __cdecl Get_Button_Anim_Drawer(void);
 void * Get_Chat_Art();
-Point2D __fastcall Point_Copy(Point2D const * source);
+Point2D __fastcall Copy_Point(Rect const * source);
 void __fastcall Audio_Service();
 
 namespace OwnerDraw {
@@ -2821,7 +2821,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 	bool has_d5 = record ? record->IsLobbyArt : false;
 
 	ConvertClass * drawer = (ConvertClass *)Get_Drawer();
-	ConvertClass * drawer_b = (ConvertClass *)Get_Alternate_Drawer();
+	ConvertClass * drawer_b = Get_Button_Anim_Drawer();
 	ShapeSet * shape_e8 = ArtSlideTop;
 	ShapeSet * shape_b8 = Slide_Button_Shape;
 	ShapeSet * shape_ec = ArtSlideMPButton;
@@ -2896,7 +2896,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 
 	for (int step = 0; step < steps; step++) {
 		if (has_d6) {
-			Point2D point = Point_Copy((Point2D const *)&rect_b8);
+			Point2D point = Copy_Point(&rect_b8);
 			int phase = Slide_Phase(step - order[pieces - 3]);
 			if (phase == -1) {
 				Draw_Shape(*AlternateSurface, *drawer, shape_ec, reverse ? 6 : 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
@@ -2907,21 +2907,21 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 			}
 		}
 		if (has_d5) {
-			Point2D point = Point_Copy((Point2D const *)&rect_bc);
+			Point2D point = Copy_Point(&rect_bc);
 			int phase = Slide_Phase(step - order[pieces - 2]);
 			if (phase == -1) {
 				Draw_Shape(*AlternateSurface, *drawer, shape_e8, !reverse, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				Draw_Shape(*AlternateSurface, *drawer, shape_e8, reverse != 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else {
-				point = Point_Copy((Point2D const *)&rect_c4);
+				point = Copy_Point(&rect_c4);
 				Draw_Shape(*AlternateSurface, *drawer, shape_e8, 1, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
-				point = Point_Copy((Point2D const *)&rect_bc);
+				point = Copy_Point(&rect_bc);
 				Draw_Shape(*AlternateSurface, *drawer, shape_b4, phase * dir + base_88, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			}
 		}
 		if (has_d6) {
-			Point2D point = Point_Copy((Point2D const *)&rect_b8);
+			Point2D point = Copy_Point(&rect_b8);
 			int phase = Slide_Phase(step - order[pieces - 3]);
 			if (phase == -2) {
 				if (reverse) {
@@ -2966,7 +2966,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 			}
 		}
 		if (has_d7) {
-			Point2D point = Point_Copy((Point2D const *)&rect_c0);
+			Point2D point = Copy_Point(&rect_c0);
 			int phase = Slide_Phase(step - order[total - 1]);
 			if (phase == -1) {
 				if (!reverse) {
@@ -6178,7 +6178,6 @@ LRESULT __stdcall Default_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 /// routine does not handle itself.</returns>
 ConvertClass * __cdecl Get_Sidebar_Art_Drawer(void); // RA2: 0x6F45F0, the side's button palette (ra2-decomp's GetSideButtonConvert)
 ConvertClass * __cdecl Get_Main_Button_Drawer(void); // RA2: 0x6F2250
-ConvertClass * __cdecl Get_Button_Anim_Drawer(void); // RA2: 0x6F34C0
 
 namespace OwnerDraw {
 
@@ -6322,7 +6321,7 @@ LRESULT __stdcall Owner_Button_Proc(HWND window, UINT message, WPARAM wparam, LP
 					color = Pixel_To_Color((unsigned short)pixel);
 				}
 
-				Point2D point = Point_Copy((Point2D const *)&rect);
+				Point2D point = Copy_Point(&rect);
 				Rect window_rect = AlternateSurface->Get_Rect();
 				if (convert && shape) {
 					Draw_Shape(*AlternateSurface, *convert, shape, frame, point, window_rect, SHAPE_WIN_REL);

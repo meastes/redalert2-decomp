@@ -631,7 +631,7 @@ BOOL CALLBACK IPX_Options_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			break;
 
 		case OD_TABFOCUS:
-			Focus_Next_Tab_Item(lparam, wparam != 0);
+			Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
 			return(0);
 	}
 	return(0);

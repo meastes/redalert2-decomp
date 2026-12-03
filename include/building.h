@@ -59,7 +59,6 @@ class FoggedObjectClass;
 **	these structures. This structure holds information that is specific
 **	and dynamic for a particular building.
 */
-extern Cell EmptyCell; // RA2: 0x84ED10, an all-zero cell
 
 class BuildingClass : public TechnoClass
 {

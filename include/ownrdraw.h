@@ -523,7 +523,7 @@ struct ToolTipTextRequest { // RA2: what a combo box asks for with message 0x4E9
 
 template<class K, class V> class Dictionary;
 // Declarations moved from the units that used them (one declaration per name).
-extern bool __fastcall Focus_Next_Tab_Item(long lparam, bool flag); // RA2: 0x005DEF80
+extern bool __fastcall Focus_Next_Tab_Item(HWND window, bool previous); // RA2: 0x005DEF80
 extern int __fastcall Dialog_Box(int resource, int(__stdcall * proc)(struct HWND__ *, unsigned int, unsigned int, long), bool show); // RA2: 0x005EAB60 (ownrdraw.cpp)
 extern Dictionary<unsigned int, OwnerDraw::WinData> Control_Table;
 extern OwnerDraw::Tooltip ODTooltip;

@@ -1278,30 +1278,27 @@ void __fastcall Planning_Update(void) // RA2: 0x00614010; the per frame update: 
 		PlanningSelectedNode = 0;
 	}
 	int count = PlanningTokenClass::Array.Count();
-	int i = 0;
-	if (count > 0) {
-		do {
-			PlanningTokenClass * token = PlanningTokenClass::Array[i];
-			TechnoClass * owner = token->OwnerUnit;
-			for (int j = token->PlanningNodes.Count() - 1; j >= 0; --j) {
-				EventClass event = token->Event_At(j);
-				bool remove = true;
-				if (event.Type == EventClass::MEGAMISSION) {
-					if (event.Data.MegaMission.Target.Is_Valid()) {
-						remove = event.Data.MegaMission.Target.As_Abstract() == 0;
-					} else if (event.Data.MegaMission.Destination.Is_Valid()) {
-						remove = event.Data.MegaMission.Destination.As_Abstract() == 0;
-					}
+	for (int i = 0; i < count; ++i) {
+		PlanningTokenClass * token = PlanningTokenClass::Array[i];
+		TechnoClass * owner = token->OwnerUnit;
+		for (int j = token->PlanningNodes.Count() - 1; j >= 0; --j) {
+			EventClass event = token->Event_At(j);
+			bool remove = true;
+			if (event.Type == EventClass::MEGAMISSION) {
+				if (event.Data.MegaMission.Target.Is_Valid()) {
+					remove = event.Data.MegaMission.Target.As_Abstract() == 0;
+				} else if (event.Data.MegaMission.Destination.Is_Valid()) {
+					remove = event.Data.MegaMission.Destination.As_Abstract() == 0;
 				}
-				if (!remove) {
-					continue;
-				}
-				PlanningNodeClass * node = token->Node_At(j);
-				PlanningNodeClass * next = node->Next_Node(owner);
-				Planning_Queue_Node(next);
-				token->Remove_Node_At(j);
 			}
-		} while (count > ++i);
+			if (!remove) {
+				continue;
+			}
+			PlanningNodeClass * node = token->Node_At(j);
+			PlanningNodeClass * next = node->Next_Node(owner);
+			Planning_Queue_Node(next);
+			token->Remove_Node_At(j);
+		}
 	}
 	Planning_Process_Queue();
 	int refusal = PlanningPendingRefusal;

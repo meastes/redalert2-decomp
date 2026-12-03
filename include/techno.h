@@ -108,6 +108,7 @@ struct RecoilData
 /****************************************************************************
 **	This is the common data between building and units.
 */
+extern Cell EmptyCell; // RA2: 0x84ED10, an all-zero cell
 class TechnoClass :	public RadioClass,
 					public FlasherClass,
 					public StageClass
@@ -645,7 +646,7 @@ class TechnoClass :	public RadioClass,
 		virtual int SelectNavalTargeting(AbstractClass * target) const;
 		virtual int Get_Z_Adjust(void) const;
 		virtual ZGradientType Get_Z_Gradient(void) const {return(ZGRAD_90DEG);}
-		virtual Cell GetLastFlightMapCoords(void) const;
+		virtual Cell GetLastFlightMapCoords(void) const {return EmptyCell;}
 		virtual void SetLastFlightMapCoords(Cell coord);
 		virtual Cell Find_Exit_Cell(TechnoClass const * techno) const;
 		virtual Coord Turret_Coord(int which=0) const;
@@ -744,7 +745,7 @@ class TechnoClass :	public RadioClass,
 		virtual unsigned GetDisguiseFlags(unsigned flags) const;
 		virtual bool IsClearlyVisibleTo(HouseClass * house) const;
 		virtual void Draw_Voxel(VoxelDataStruct const & voxeldata, int frame, int key, VoxelIndexClass * cache, Rect const & cliprect, Point2D const & point, Matrix3D const & matrix, int brightness, ShapeFlags_Type negflags) const;
-		virtual void Unknown_Virtual_3DC(unsigned, unsigned);
+		virtual void Draw_Health_Bar_Old(Point2D const & point, Rect const & rect) const;
 		virtual void Draw_Health_Bar(Point2D const & point, Rect const & rect, bool sensed_underground) const;
 		virtual void Draw_Pips(Point2D const & bottomleft, Point2D const & bottomright, Rect const & rect) const;
 		virtual void DrawVeterancyPips(Point2D const & point, Rect const & rect) const;
@@ -908,7 +909,6 @@ class TechnoClass :	public RadioClass,
 		SurfaceRegion Techno_Render_Voxel_Object(VoxelDataStruct const & voxeldata, Matrix3D const & matrix, Point2D const & point, Rect const & cliprect, int frame, ShapeFlags_Type flags, int brightness) const;
 		SurfaceRegion Techno_Render_Voxel_Shadow(VoxelDataStruct const & voxeldata, Matrix3D const & matrix, Point2D const & point, Rect const & cliprect, int layer_index, ShapeFlags_Type flags, bool cached, Surface * surface, unsigned shadow_x, unsigned shadow_y) const; // RA2: 0x6D2810 also takes the shadow surface and the two offsets (ret 40) and passes them to Prep_For_Shadow
 
-		void Draw_Health_Bar_Old(Point2D const & point, Rect const & rect) const; // RA2: not a virtual
 		virtual void Hidden(void) override;
 		virtual bool Mark(MarkType mark=MARK_CHANGE) override;
 		virtual int Exit_Object(TechnoClass *) override;

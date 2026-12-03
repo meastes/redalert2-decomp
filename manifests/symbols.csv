@@ -1717,7 +1717,7 @@ symbol,address,evidence
 ?Flag_To_Redraw@ListClass@@UAEXXZ,0x0053A990,slot +4c of ??_7ColorListClass@@6B@ at 0079dc68; main row ?Flag_To_Redraw@ListClass@@UAEXXZ
 ?Flight_Level@TechnoTypeClass@@UBEHXZ,0x006DF600,slot +bc of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?Flight_Level@TechnoTypeClass@@UBEHXZ
 ?Flush@Pipe@@UAEHXZ,0x0060EB10,slot +04 of ??_7BufferPipe@@6B@ at 0079ea08; main row ?Flush@Pipe@@UAEHXZ
-?Focus_Next_Tab_Item@@YI_NJ_N@Z,0x005DEF80,inferred: mainopt rows 00542d60 differ only at its sites
+?Focus_Next_Tab_Item@@YI_NPAUHWND__@@_N@Z,0x005DEF80,ownrdraw row 005def80
 ?Fog_Map_Cell@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z,0x0049A0F0,slot +98 of ??_7RadarClass@@6B@ at 007a871c; main row ?unknown_slot38@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z
 ?Force_Available@CD@@UAE_NW4DiskID@@@Z,0x0046E4F0,slot +00 of ??_7CD@@6B@ at 0079d868; main row ?Force_Available@CD@@UAE_NH@Z
 ?Force_Immediate_Destination@LocomotionClass@@UAGXUCoordStruct@@@Z,0x0053D500,slot +7c of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Force_Immediate_Destination@LocomotionClass@@UAGXUCoordStruct@@@Z
@@ -1852,7 +1852,7 @@ symbol,address,evidence
 ?GetSizeMax@TechnoTypeClass@@UAGJPAT_ULARGE_INTEGER@@@Z,0x006DEEE0,slot +1c of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?GetSizeMax@TechnoTypeClass@@UAGJPATULARGE_INTEGER@@@Z
 ?GetTechnoType@INIClass@@QBEPAVTechnoTypeClass@@PBD0@Z,0x0046C2F0,inferred: vanimtype rows 0070e470 differ only at its sites
 ?GetTurretWeapon@TechnoClass@@UBEPBUWeaponDataStruct@@XZ,0x006D85A0,slot +39c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot230@TechnoClass@@UAEPAUWeaponStruct@@XZ
-?Get_Alternate_Drawer@@YIPAXXZ,0x006F34C0,inferred: ownrdraw rows 005e5150 differ only at its sites
+?Get_Button_Anim_Drawer@@YAPAVConvertClass@@XZ,0x006F34C0,txtlabel2 row 006f34c0
 ?Get_Cameo_Data@ObjectTypeClass@@UBEPBXXZ,0x005D5D80,slot +9c of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?unknown_slot38@ObjectTypeClass@@UBEPBXXZ
 ?Get_Cameo_Data@TechnoTypeClass@@UBEPBXXZ,0x006DAE40,slot +98 of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?unknown_slot38@TechnoTypeClass@@UBEPBXXZ
 ?Get_Cell@ObjectClass@@UBE?AVCell@@XZ,0x0041B320,slot +1a4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Get_Cell@ObjectClass@@UBE?AVCell@@XZ
@@ -2600,7 +2600,7 @@ symbol,address,evidence
 ?Planning_Order_Kind@@YIHPAVTechnoClass@@ABVEventClass@@@Z,0x00615A80,inferred: planmgr rows 00614ec0 differ only at its sites
 ?Player_Assign_Mission@TechnoClass@@UAE_NW4MissionType@@PAVAbstractClass@@11@Z,0x006CC2A0,slot +324 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Player_Assign_Mission@TechnoClass@@UAE_NHPAVAbstractClass@@00@Z
 ?Plot_On_Radar@TechnoClass@@UBEXXZ,0x006D7530,slot +42c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot266@TechnoClass@@UAEXXZ
-?Point_Copy@@YI?AVPoint2D@@PBV1@@Z,0x006F1AE0,inferred: ownrdraw rows 005e5150 005e5150 005e5150 005e5150 differ only at its sites
+?Copy_Point@@YI?AVPoint2D@@PBV?$TRect@H@@@Z,0x006F1AE0,txtlabel2 row 006f1ae0
 ?PopulateTeamDropdown@MultiplayerGameMode@@UAEXPAUHWND__@@PAV?$DynamicVectorClass@PAVMultiplayerTeam@@@@PAVMultiplayerTeam@@@Z,0x005B74E0,slot +3c of ??_7FreeForAll@@6B@ at 007a6910; main row ?PopulateTeamDropdown@MultiplayerGameMode@@UAEXPAUHWND__@@PBV?$DynamicVectorClass@H@@H@Z
 ?PopulateTeamDropdownForPlayer@MultiplayerGameMode@@UAEXPAUHWND__@@H@Z,0x005B75D0,slot +44 of ??_7Megawealth@@6B@ at 007a6aa0; main row ?PopulateTeamDropdownForPlayer@MultiplayerGameMode@@UAEXPAUHWND__@@H@Z
 ?PortsRead@@3_NA,0x00AB9178,"image: operand site 0x66f442; session defines it (codex2 data5 session packet, lane O283)"
@@ -3107,7 +3107,7 @@ symbol,address,evidence
 ?Unknown_Virtual_0@AbstractClass@@UAE_NHH@Z,0x00410320,slot +00 of ??_7HouseClass@@6BINoticeSink@@@ at 007a2dbc; main row ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z
 ?Unknown_Virtual_0@TabClass@@UAE_NHH@Z,0x006A2020,slot +00 of ??_7MouseClass@@6BINoticeSink@@@ at 0079a94c; main row ?INoticeSink_Unknown@TabClass@@UAE_NHH@Z
 ?Unknown_Virtual_32C@TechnoClass@@UBE_NXZ,0x0041B390,slot +330 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot203@TechnoClass@@UAE_NXZ
-?Unknown_Virtual_3DC@TechnoClass@@UAEXII@Z,0x006C3B20,slot +3e0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot247@TechnoClass@@UAEXHH@Z
+?Draw_Health_Bar_Old@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,0x006C3B20,TechnoClass and BuildingClass vtable slot +0x3dc
 ?Unknown_Virtual_4@ReferenceCounted@@UAE_NH@Z,0x00639740,slot +04 of ??_7Map@WorldDominationTour@@6B@ at 007af1ec; main row ?unknown_slot1@ReferenceCounted@@UAE_NH@Z
 ?Unknown_Virtual_4D0@FootClass@@UAEXXZ,0x004CA340,slot +4d4 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot308@FootClass@@UAEXXZ
 ?Unlimbo@BulletClass@@UAE_NABVCoord@@ABV?$TVelocity3D@N@@@Z,0x004616B0,slot +1dc of ??_7BulletClass@@6BIPersistStream@@@ at 0079d370; main row ?unknown_slot118@BulletClass@@UAE_NABUCoordStruct@@ABU?$TVelocity3D@N@@@Z

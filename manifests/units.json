@@ -83428,7 +83428,7 @@
     "entry": "006c3b20",
     "body": 3,
     "padding": 13,
-    "symbol": "?Draw_Health_Bar_Old@TechnoClass@@QBEXABVPoint2D@@ABV?$TRect@H@@@Z",
+    "symbol": "?Draw_Health_Bar_Old@TechnoClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z",
     "main_symbol": "?unknown_slot247@TechnoClass@@UAEXHH@Z",
     "main_source": "src/recovered/techno.cpp"
    },
@@ -159430,7 +159430,7 @@
     "entry": "005def80",
     "body": 47,
     "padding": 1,
-    "symbol": "?Focus_Next_Tab_Item@@YI_NPAUHWND__@@I@Z",
+    "symbol": "?Focus_Next_Tab_Item@@YI_NPAUHWND__@@_N@Z",
     "main_symbol": "?unknown_focus_next_tab_item_005def80@seed_005def80@@YI_NPAXI@Z",
     "main_source": "src/recovered/ownrdraw/unknown_focus_next_tab_item.cpp"
    },
