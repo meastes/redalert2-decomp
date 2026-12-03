@@ -232,7 +232,7 @@ char g_MatchStartText[256]; // RA2: 0x00B2658C, what the match bot's Start comma
 
 bool Is_Tournament_Session(void)
 {
-	return(Online_Session_State == 2 || Online_Session_State == 1);
+	return(Session.TournamentState == 2 || Session.TournamentState == 1);
 }
 
 Wstring g_BirthdateEmail;
@@ -945,7 +945,7 @@ void SetPlayerAccepted(Wstring const & who, int status)
 	if (player_index >= Session.Players.Count()) return;
 	Session.Players[player_index]->Slot.Unknown77 = status;
 
-	if (local && (Online_Session_State == 2 || Online_Session_State == 1) && !g_GameStartRequested && player_index == 1 && g_UserList.length() == 2) {
+	if (local && (Session.TournamentState == 2 || Session.TournamentState == 1) && !g_GameStartRequested && player_index == 1 && g_UserList.length() == 2) {
 		User * node;
 		User * head = 0;
 		User copy;
@@ -1344,7 +1344,7 @@ bool WOL_Wait_Callback(void)
 		g_LastChannelLocaleRequestTime = time(0);
 	}
 
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2 && time(0) > g_NextWDTStatePollTime) {
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2 && time(0) > g_NextWDTStatePollTime) {
 		g_NextWDTStatePollTime = time(0) + 30;
 		Get_WDT_State_Silent();
 	}
@@ -1424,7 +1424,7 @@ void Reset_WOL_Globals(void)
 	g_BuddyRequests.clear();
 	g_BuddyStatus.clear();
 
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 		int sku = 0x2300;
 		g_InstalledLadderSKU = sku;
 		g_SelectedLadderSKU = sku;
@@ -1868,7 +1868,7 @@ void Draw_Player_List(int keep_selection, bool force)
 			thecell.hint.set(StringTable::LoadString("TXT_UNRANKED", NULL, "D:\\Ra2\\wonline.cpp", 3096));
 			Char_To_Wide(info, (char *)user.name, -1);
 			thecell.string.set(info);
-			if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+			if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 				if (!(user.flags & 1)) {
 					Wstring team_name = Wstring_Narrow(thecell.string.get());
 					if (g_WDTTeams.contains(team_name)) {
@@ -2656,7 +2656,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 					name.set((char *)channels->name);
 					name.truncate('\'');
 					name.toLower();
-					if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+					if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 						Wstring temp;
 						bool found = false;
 						for (int i = 0; i < g_WDTTeamLookupQueue.length(); i++) {
@@ -2939,7 +2939,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 					Wstring ladder_name;
 					ladder_name.set((char *)user->name);
 					ladder_name.toLower();
-					if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+					if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 						Wstring name;
 						bool found = false;
 						for (i = 0; i < g_WDTTeamLookupQueue.length(); i++) {
@@ -3074,7 +3074,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 						Session.Players.Add(node);
 						Assign_Slot(node);
 						if (Is_Tournament_Session() && channel->type != 0) {
-							bool not_wdt = Online_Session_State != 2;
+							bool not_wdt = Session.TournamentState != 2;
 							if (not_wdt) {
 								Net2DecodeGameopt(g_MatchStartText, NULL);
 							} else {
@@ -3237,7 +3237,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 				if (flags & 1) saw_owner = true;
 				ladder_name.set((char *)user->name);
 				ladder_name.toLower();
-				if (Session.Type == GAME_INTERNET && Online_Session_State == 2 && !g_WDTTeams.contains(ladder_name)) {
+				if (Session.Type == GAME_INTERNET && Session.TournamentState == 2 && !g_WDTTeams.contains(ladder_name)) {
 					g_WDTTeamLookupQueue.addHead(ladder_name);
 				}
 				if (!g_UserLocales.contains(ladder_name)) {
@@ -3822,7 +3822,7 @@ class CChatEventSink : public CComObjectRoot, public IChatEvent
 				g_GameStartRequested = false;
 				WolOptionsLocked = 0;
 			} else {
-				if (Online_Session_State == 2 || Online_Session_State == 1) {
+				if (Session.TournamentState == 2 || Session.TournamentState == 1) {
 					HWND dlg = WS_Find_Dialog(0x117);
 					WS_Destroy_Dialog(dlg, 0);
 				}
@@ -4339,7 +4339,7 @@ class CNetUtilEventSink : public CComObjectRoot, public INetUtilEvent
 
 		STDMETHOD(OnGameresSent)(HRESULT)
 		{
-			if (Session.Type == GAME_INTERNET && Online_Session_State == 2 && WestwoodOnline_Tournament) {
+			if (Session.Type == GAME_INTERNET && Session.TournamentState == 2 && WestwoodOnline_Tournament) {
 				WestwoodOnline_Tournament = 1;
 				Send_Statistics_Packet(true);
 			}
@@ -4806,7 +4806,7 @@ void Handle_User_Leave(User & user)
 				swprintf(name, L"%s %d", g_Lobbies[num1], num2 + 1);
 			}
 		}
-		if (Online_Session_State != 2 && Online_Session_State != 1) {
+		if (Session.TournamentState != 2 && Session.TournamentState != 1) {
 			Lobby_Chat_Printf(ColorSystem, StringTable::LoadString("TXT_YOULEFT", NULL, "D:\\Ra2\\wonline.cpp", 7993), name);
 		}
 		g_ChannelCount = 0;
@@ -4831,7 +4831,7 @@ void Handle_User_Leave(User & user)
 			WS_Destroy_Dialog(guest_dlg, 2);
 			ShowWindow(guest_dlg, SW_HIDE);
 			OwnerDraw::Set_Paint_Disabled(guest_dlg, 1);
-			if (Online_Session_State == 3) {
+			if (Session.TournamentState == 3) {
 				if (g_PlayingNetGame) {
 					if (mainwin) {
 						ShowWindow(mainwin, SW_HIDE);
@@ -4841,7 +4841,7 @@ void Handle_User_Leave(User & user)
 					Join_Selected_Lobby(false);
 					if (mainwin) PostMessageA(mainwin, 0x593, 0, 0);
 				}
-			} else if (Online_Session_State == 4) {
+			} else if (Session.TournamentState == 4) {
 				DebugString("Setting g_JoinLobbyNow, Guest\n");
 				g_JoinLobbyNow = 1;
 			}
@@ -4851,7 +4851,7 @@ void Handle_User_Leave(User & user)
 			WS_Destroy_Dialog(gamewin, 2);
 			ShowWindow(gamewin, SW_HIDE);
 			OwnerDraw::Set_Paint_Disabled(gamewin, 1);
-			if (Online_Session_State == 3) {
+			if (Session.TournamentState == 3) {
 				if (g_PlayingNetGame) {
 					if (mainwin) {
 						ShowWindow(mainwin, SW_HIDE);
@@ -4861,7 +4861,7 @@ void Handle_User_Leave(User & user)
 					Join_Selected_Lobby(false);
 					if (mainwin) PostMessageA(mainwin, 0x593, 0, 0);
 				}
-			} else if (Online_Session_State == 4) {
+			} else if (Session.TournamentState == 4) {
 				DebugString("Setting g_JoinLobbyNow, Host\n");
 			}
 		}
@@ -4971,7 +4971,7 @@ void Logout_WOnline(void)
 
 	g_IgnoreNetStatus = TRUE;
 
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 		g_WDTTeams.clear();
 	}
 
@@ -5200,7 +5200,7 @@ bool Connect_To_Server(Server * server) // RA2: 0x007424C0, not in TibSun (its L
 	} else {
 		profile = g_PlayerProfile; // RA2: the profile of Reset_WOL_Globals
 	}
-	if (Online_Session_State == 3 || Online_Session_State == 4) {
+	if (Session.TournamentState == 3 || Session.TournamentState == 4) {
 		{
 			Wstring name(Server_Name_Without_Prefix(server));
 			profile.Get()->SetName(&name); // RA2: the server's name is kept in the profile
@@ -5359,7 +5359,7 @@ static inline int Fetch_Server_List(void) // RA2: shows "fetching the server lis
 		Show_Wait_Window(16, fetching, false);
 	}
 	int sku = 0x2300;
-	if (Online_Session_State != 2) {
+	if (Session.TournamentState != 2) {
 		sku = 0x2100;
 	}
 	return(Request_And_Wait_Server_List(sku));
@@ -5541,7 +5541,7 @@ inline void Print_Message_Of_The_Day(void) // RA2: the message of the day
 int __fastcall Run_Lobby_Session(HWND window, bool first_time) // RA2: 0x00743720, not in TibSun: the lobby session of Westwood Online: ends the finished game (the tour's victory and defeat sounds), logs in again when the connection was lost, opens the lobby dialog (0x113) with the message of the day, requests the channel list, joins a lobby and waits for the events of the chat: 1 when a game starts, 2 when the skirmish event ended it, 0 otherwise (the dialog, the chat and the wait dialogs are closed again)
 {
 	int result = 0;
-	if (g_PlayingNetGame && Session.Type == GAME_INTERNET && Online_Session_State == 2 && Session.Winner != -1 && Session.Winner < 8) { // RA2: a tour game just ended
+	if (g_PlayingNetGame && Session.Type == GAME_INTERNET && Session.TournamentState == 2 && Session.Winner != -1 && Session.Winner < 8) { // RA2: a tour game just ended
 		Wstring winner = Narrow_Text(Session.Score[Session.Winner].Name); // RA2: the name of the winner
 		if (_strnicmp(winner.get(), Session.Handle, 20) == 0) { // RA2: the local player won
 			if (Session.House == 0) {
@@ -5555,7 +5555,7 @@ int __fastcall Run_Lobby_Session(HWND window, bool first_time) // RA2: 0x0074372
 	}
 	g_PlayingNetGame = false;
 	WolOptionsLocked = 0;
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) { // RA2: a tour game
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) { // RA2: a tour game
 		g_pChat->RequestSetTeam(Session.House); // RA2: virtual 0xB4
 		if (!g_WDTSoundsInitialized) {
 			Initialize_WDT_Sounds();
@@ -5673,7 +5673,7 @@ cleanup:
 	if (result == 1) {
 		g_PlayingNetGame = true;
 	}
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 		g_WDTTeams.clear();
 	}
 	return(result);
@@ -6278,7 +6278,7 @@ bool __fastcall Host_Game(void) // RA2: 0x007459A0, not in TibSun: hosts a game:
 	Encode_Channel_ExInfo(info);
 	info[40] = 0; // RA2: the info member holds 40 characters
 	strcpy((char *)channel.exInfo, info);
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) { // RA2: an Internet tournament game
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) { // RA2: an Internet tournament game
 		channel.tournament = 1;
 		channel.reserved |= 0x1000;
 	} else if (Is_Tournament_Session()) {
@@ -6453,7 +6453,7 @@ int __fastcall Parse_Page_Command(wchar_t const * text) // RA2: 0x00746480, not 
 			result = 1;
 		} else {
 			bool recipient_is_player = false;
-			if (MuteSWLaunches) {
+			if (Session.MultiplayerObserver) {
 				for (int i = 0; i < Session.Players.Count(); ++i) {
 					if (_wcsicmp(Session.Players[i]->Name, nickname) == 0) {
 						recipient_is_player = true;
@@ -6508,7 +6508,7 @@ int __fastcall Reply_To_Last_Pager(wchar_t const * text) // RA2: 0x007466C0, not
 			++message;
 		}
 		bool recipient_is_player = false;
-		if (MuteSWLaunches) {
+		if (Session.MultiplayerObserver) {
 			for (int i = 0; i < Session.Players.Count(); ++i) {
 				if (_wcsicmp(Session.Players[i]->Name, Narrow_To_Wide(LastPagerName)) == 0) {
 					recipient_is_player = true;
@@ -6905,8 +6905,8 @@ BOOL CALLBACK Wonline_Main_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 				}
 
 				case 0x689:
-					Online_Session_State = 4;
-					Online_Session_Return = 3;
+					Session.TournamentState = 4;
+					Session.TournamentReturnState = 3;
 					OwnerDraw::Set_Dialog_Waiting(window);
 					SetEvent(g_WaitEventHandles[6]);
 					return FALSE;
@@ -7088,7 +7088,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 			strcpy((char *)user.name,name.get());
 			if(text.length()>0 && strlen((char *)user.name)>0) {
 				bool recipient_is_player=false;
-				if(MuteSWLaunches) {
+				if (Session.MultiplayerObserver) {
 					for(int i=0;i<Session.Players.Count();++i) {
 						NodeNameType *player=Session.Players[i];
 						if(_stricmp(Wide_To_Narrow(player->Name),(char *)user.name)==0) {
@@ -7295,7 +7295,7 @@ LRESULT CALLBACK Create_Game_Dialog_Proc(HWND window,UINT message,WPARAM wparam,
 		SetFocus(GetDlgItem(window,0x72c));
 		CheckDlgButton(window,0x629,control->IsTournament!=false);
 		CheckDlgButton(window,0x66c,control->IsPrivate!=false);
-		if((Session.Type!=GAME_INTERNET || Online_Session_State!=2) && (int)g_OwnSquadID<1)
+		if ((Session.Type != GAME_INTERNET || Session.TournamentState != 2) && (int)g_OwnSquadID < 1)
 			EnableWindow(GetDlgItem(window,0x66c),0);
 		HWND resolution=GetDlgItem(window,0x71e);
 		bool high_resolution=VideoModeWidth>=1024;
@@ -7651,7 +7651,8 @@ static inline wchar_t * Wide_Squad_Name(User const & user)
 {
 	return Narrow_To_Wide((char const *)user.squadname);
 }
-wchar_t g_PlayerTooltip[256]; // RA2: the text Player_Info_Tooltip returns
+wchar_t g_PlayerTooltip[128]; // RA2: the text Player_Info_Tooltip returns; the mangler ports follow 0x100 bytes on (as in Yuri's Revenge)
+int ManglerPorts[64];
 wchar_t * __fastcall Player_Info_Tooltip(wchar_t const * name) // RA2: 0x0074A120, not in TibSun: the tooltip of a player of the game lobby: the rank of the player and of the player's clan, when they have one
 {
 	Wstring player_name;
@@ -9342,7 +9343,7 @@ void Start_Game_Now(void) // RA2: 0x0074F300, its own debug text names it: once 
 	if (wait) {
 		WS_Destroy_Dialog(wait, 0);
 	}
-	if (Session.Type != GAME_INTERNET || Online_Session_State != 2) {
+	if (Session.Type != GAME_INTERNET || Session.TournamentState != 2) {
 		Session.House = 0;
 	}
 	Session.FrameSendRate = 5;
@@ -9441,7 +9442,7 @@ squad_next:
 			if (i < g_UserList.length()) goto squad_next;
 squads_done:;
 		}
-		if (Online_Session_State == 2) { // RA2: a tournament game: the two sides
+		if (Session.TournamentState == 2) { // RA2: a tournament game: the two sides
 			User * user = NULL;
 			for (int i = 0; i < g_UserList.length(); ++i) {
 				g_UserList.getPointer(&user, i);
@@ -9828,7 +9829,7 @@ int __fastcall Negotiate_Scenario_Transfer(bool connected) // RA2: 0x00750330, i
 				Call_Back();
 			}
 		} else {
-			if ((Online_Session_State != 2 && Online_Session_State == 1) || (Session.ScenarioIsOfficial && !Session.Is_Random_Map())) {
+			if ((Session.TournamentState != 2 && Session.TournamentState == 1) || (Session.ScenarioIsOfficial && !Session.Is_Random_Map())) {
 				memset(&packet, 0, sizeof(packet));
 				packet.Command = NET_NO_SCENARIO;
 				owner = Find_Owner_User(); // RA2: expanded here
@@ -10266,7 +10267,7 @@ void Request_Server_List_With_Wait(void) // RA2: 0x00751BD0, no caller: shows "f
 		Show_Wait_Window(16, fetching, false);
 	}
 	int sku = 0x2300;
-	if (Online_Session_State != 2) {
+	if (Session.TournamentState != 2) {
 		sku = 0x2100;
 	}
 	Request_And_Wait_Server_List(sku);
@@ -10540,24 +10541,24 @@ LRESULT CALLBACK Wonline_Mode_Menu_Dialog_Proc(HWND window, UINT message, WPARAM
 	case WM_COMMAND:
 		switch (wparam & 0xFFFF) {
 		case 0x6E0: // RA2: the session kinds the buttons pick
-			Online_Session_State = 1;
+			Session.TournamentState = 1;
 			control->Set_Window((unsigned)window, (HWND)0x6E0);
 			return(0);
 		case 0x6E1:
-			Online_Session_State = 3;
+			Session.TournamentState = 3;
 			control->Set_Window((unsigned)window, (HWND)0x6E1);
 			return(0);
 		case 0x6E2:
-			Online_Session_State = 4;
-			Online_Session_Return = 0;
+			Session.TournamentState = 4;
+			Session.TournamentReturnState = 0;
 			control->Set_Window((unsigned)window, (HWND)0x6E2);
 			return(0);
 		case 0x6E3:
-			Online_Session_State = 2;
+			Session.TournamentState = 2;
 			control->Set_Window((unsigned)window, (HWND)0x6E3);
 			return(0);
 		case 0x686: // RA2: back
-			Online_Session_State = 0;
+			Session.TournamentState = 0;
 			control->Set_Window((unsigned)window, (HWND)0x686);
 			break;
 		}
@@ -10638,28 +10639,28 @@ LRESULT CALLBACK Wonline_Profile_Mode_Menu_Dialog_Proc(HWND window, UINT message
 	case WM_COMMAND:
 		switch (wparam & 0xFFFF) {
 		case 0x6E0: // RA2: the session kinds the buttons pick
-			Online_Session_State = 1;
+			Session.TournamentState = 1;
 			control->Set_Window((unsigned)window, (HWND)0x6E0);
 			return(0);
 		case 0x6E1:
-			Online_Session_State = 3;
+			Session.TournamentState = 3;
 			control->Set_Window((unsigned)window, (HWND)0x6E1);
 			return(0);
 		case 0x6E2:
-			Online_Session_State = 4;
-			Online_Session_Return = 0;
+			Session.TournamentState = 4;
+			Session.TournamentReturnState = 0;
 			control->Set_Window((unsigned)window, (HWND)0x6E2);
 			return(0);
 		case 0x6E3:
-			Online_Session_State = 2;
+			Session.TournamentState = 2;
 			control->Set_Window((unsigned)window, (HWND)0x6E3);
 			return(0);
 		case 0x6E4:
-			Online_Session_State = 5;
+			Session.TournamentState = 5;
 			control->Set_Window((unsigned)window, (HWND)0x6E4);
 			return(0);
 		case 0x686: // RA2: back
-			Online_Session_State = 0;
+			Session.TournamentState = 0;
 			control->Set_Window((unsigned)window, (HWND)0x686);
 			break;
 		}
@@ -10733,11 +10734,11 @@ int Run_Wonline_Selection_Dialog(void) // RA2: 0x00753110, runs the menu of onli
 	if (options.Is_Bit1_Clear()) {
 		SimpleWonlineDialogControl control;
 		OwnerDraw::Controlled_Dialog(0x10E, (DLGPROC)Wonline_Profile_Mode_Menu_Dialog_Proc, &control);
-		return(Online_Session_State != 0);
+		return(Session.TournamentState != 0);
 	}
 	SimpleWonlineDialogControl control;
 	OwnerDraw::Controlled_Dialog(0x11C, (DLGPROC)Wonline_Mode_Menu_Dialog_Proc, &control);
-	return(Online_Session_State != 0);
+	return(Session.TournamentState != 0);
 }
 
 void Fill_Locale_Combo(HWND combo) // RA2: 0x00753240, fills the country box of the login dialog with the chat server's locales (the first two at the top) and selects the persona's
@@ -10796,15 +10797,15 @@ LRESULT CALLBACK Wonline_Profile_Login_Dialog_Proc(HWND window, UINT message, WP
 	case WM_COMMAND:
 		switch (wparam & 0xFFFF) {
 		case 0x687: // RA2: log in with the persona
-			Online_Session_State = 4;
-			Online_Session_Return = 5;
+			Session.TournamentState = 4;
+			Session.TournamentReturnState = 5;
 			control->Set_Window((unsigned)window, (HWND)0x687);
 			return(0);
 		case 0x688: // RA2: the tournament pages
 			ViewHTML("http://www.westwood.com/westwoodonline/tournaments/redalert2/", 0);
 			return(0);
 		case 0x686: // RA2: back
-			Online_Session_State = 0;
+			Session.TournamentState = 0;
 			control->Set_Window((unsigned)window, (HWND)0x686);
 			return(0);
 		case 0x628: // RA2: the persona box
@@ -11047,7 +11048,7 @@ int Run_Wonline_Lobby(void) // RA2: 0x00753F70, starts the chat services, fetche
 			Show_Wait_Window(16, fetching, false);
 		}
 		int sku = 0x2300;
-		if (Online_Session_State != 2) {
+		if (Session.TournamentState != 2) {
 			sku = 0x2100;
 		}
 		switch (Request_And_Wait_Server_List(sku)) {
@@ -11063,7 +11064,7 @@ int Run_Wonline_Lobby(void) // RA2: 0x00753F70, starts the chat services, fetche
 		}
 		SimpleWonlineDialogControl control;
 		OwnerDraw::Controlled_Dialog(0x114, (DLGPROC)Wonline_Profile_Login_Dialog_Proc, &control);
-		return(Online_Session_State != 0);
+		return(Session.TournamentState != 0);
 	}
 	return(initialized);
 }
@@ -12274,7 +12275,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 	WolOptionsLocked = 0;
 	Start_Network_Session();
 	if (!Request_Chat_Channel_List(true)) {
-		Online_Session_Return = 0;
+		Session.TournamentReturnState = 0;
 		return(0);
 	}
 	Leave_Current_Channel(0x40, true);
@@ -12294,14 +12295,14 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 			if (event == EV_ABORT) {
 				Close_Wait_Window(~0U);
 				OwnerDraw::End_Dialog(dialog);
-				Online_Session_Return = 0;
+				Session.TournamentReturnState = 0;
 				ODMessageBox(StringTable::LoadString("TXT_YOURE_DISCON", NULL, "D:\\Ra2\\wonline.cpp", 25585), MB_OK, Wait_Callback_Thunk, false);
 				return(0);
 			}
 			if (event == EV_ERROR) {
 				Close_Wait_Window(~0U);
 				OwnerDraw::End_Dialog(dialog);
-				Online_Session_Return = 0;
+				Session.TournamentReturnState = 0;
 				ODMessageBox(StringTable::LoadString("TXT_YOURE_DISCON", NULL, "D:\\Ra2\\wonline.cpp", 25593), MB_OK, Wait_Callback_Thunk, false);
 				return(0);
 			}
@@ -12376,7 +12377,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 						case 4: {
 							Channel other;
 							memset(&other, 0, sizeof(other));
-							Online_Session_Return = 3;
+							Session.TournamentReturnState = 3;
 							for (int j = 0; j < g_UserChannels.length(); j++) {
 								g_UserChannels.get(other, j);
 								if (stricmp((char *)other.name, (char *)channel.name) == 0) {
@@ -12458,7 +12459,7 @@ int __fastcall Run_Online_Menu(bool first_time) // RA2: 0x00759370, the buddy li
 
 			case IDC_CANCEL:
 			case 0x686:
-				if (Online_Session_Return == 3) {
+				if (Session.TournamentReturnState == 3) {
 					g_HasJoinedLobby = false;
 					return(0);
 				}
@@ -12495,7 +12496,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 	g_PlayingNetGame = false;
 	Set_Match_State(1, -1, 0);
 	if (VideoModeWidth > 640) {
-		WideWstring query(Session.Type == GAME_INTERNET && Online_Session_State == 2
+		WideWstring query(Session.Type == GAME_INTERNET && Session.TournamentState == 2
 			? StringTable::LoadString("WOL:WDTResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25816)
 				: StringTable::LoadString("WOL:QuickMatchResolutionQuery", NULL, "D:\\Ra2\\wonline.cpp", 25817));
 		if (ODMessageBox(query.get(), MB_YESNO, Wait_Callback_Thunk, true) != IDYES) return(0);
@@ -12516,7 +12517,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 	}
 	Channel channel;
 	memset(&channel, 0, sizeof(channel));
-	bool tour = Session.Type == GAME_INTERNET && Online_Session_State == 2;
+	bool tour = Session.Type == GAME_INTERNET && Session.TournamentState == 2;
 	char const * prefix = tour ? "Lob_35_" : "Lob_38_";
 	int i;
 	for (i = 0; i < g_UserChannels.length(); i++) {
@@ -12575,7 +12576,7 @@ int __fastcall Start_Quick_Match(void) // RA2: 0x00759E20, the quick or tour mat
 				break;
 			}
 		} else if (event == 16) {
-			if (Start_Match() && Online_Session_State == 2) {
+			if (Start_Match() && Session.TournamentState == 2) {
 				HWND download = OwnerDraw::Begin_Dialog(0x11F, (DLGPROC)Wonline_Map_Download_Dialog_Proc, 0);
 				Set_Match_State(10, 180, 0);
 				SendMessageA(download, 0x4A9, 0, 1);
@@ -12672,7 +12673,7 @@ bool __fastcall Request_Match(void) // RA2: 0x0075A920, asks the match bot (the 
 	Wstring game("Match ");
 	Wstring wdt;
 
-	if (Online_Session_State == 2) { // RA2: a tour match
+	if (Session.TournamentState == 2) { // RA2: a tour match
 		game = "MatchWDT ";
 		rc_ptr<WorldDominationTour::Campaign> campaign(Current_WDT_Campaign());
 		if (campaign.Get() == NULL) {
@@ -13483,3 +13484,28 @@ char Dictionary<Wstring, Channel>::getPointer(Wstring const & key, Channel ** va
 
 	return(TRUE);
 }
+
+char ManglerAddresses[64][128];
+
+int WestwoodOnline_Tournament = 0;
+bool g_ConnectionLost = false;
+int g_SuspendChatPump;
+int RouterType;
+int ManglerCount;
+int ManglerIndex;
+int g_WDTGameSKU;
+wchar_t * g_TerritoryName;
+int g_WDTServerPort;
+int g_GameServerPort;
+int g_PingsSent;
+long GameStartTime;
+char g_GameServerHost[128];
+int GameID;
+int g_LadderPort;
+int g_PingsReceived;
+int GameProduct;
+bool g_PlayingNetGame;
+int g_MaxPlayers;
+int WolOptionsLocked;
+char g_LadderAddress[128];
+char GameHostName[16];
