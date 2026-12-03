@@ -292,6 +292,6 @@ class TActionClass : public AbstractClass
 		bool TAction_FLASH_CAMEO(HouseClass * house, ObjectClass * object, TriggerClass * trig, Cell const & cell); // RA2: 0x6B3060
 };
 
-AttachType Attaches_To(TActionType event);
+int __fastcall Action_Flags(int action);
 
 extern DynamicVectorClass<TActionClass *> Actions;

@@ -2488,7 +2488,7 @@ int DynamicVectorClass<DiskID>::ID(DiskID const & object)
 }
 
 template <>
-VectorClass<Wstring>::VectorClass(int size, Wstring const * array) :
+inline VectorClass<Wstring>::VectorClass(int size, Wstring const * array) :
 	Vector(0),
 	VectorMax(size),
 	IsValid(true),
@@ -2509,7 +2509,7 @@ VectorClass<Wstring>::VectorClass(int size, Wstring const * array) :
 }
 
 template <>
-bool DynamicVectorClass<Wstring>::Resize(int newsize, Wstring const * array)
+inline bool DynamicVectorClass<Wstring>::Resize(int newsize, Wstring const * array)
 {
 	if (BASECLASS::Resize(newsize, array)) {
 		if (Length() < ActiveCount) ActiveCount = Length();
@@ -2519,7 +2519,7 @@ bool DynamicVectorClass<Wstring>::Resize(int newsize, Wstring const * array)
 }
 
 template <>
-int DynamicVectorClass<Wstring>::ID(Wstring const & object)
+inline int DynamicVectorClass<Wstring>::ID(Wstring const & object)
 {
 	for (int index = 0; index < Count(); index++) {
 		if ((*this)[index] == object) return(index);

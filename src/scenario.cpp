@@ -192,7 +192,7 @@ char * Wide_To_Narrow(wchar_t const * text); // RA2: 0x6FA120, static buffer (wo
 Wstring Wstring_Narrow(WideWstring const & text); // RA2: 0x00771280 (wonline.cpp declares it the same way)
 void __fastcall Set_Frame_Rate_Limit(int value); // RA2: 0x53D820 (logic.cpp)
 void __fastcall Set_Buffer_Zone_Width(int value); // RA2: 0x53D830 (logic.cpp)
-ConvertClass * Get_Splash_Bar_Drawer(void); // RA2: 0x6F2490
+ConvertClass * __cdecl Get_Splash_Bar_Drawer(void); // RA2: 0x6F2490
 static inline int Player_Side(void); // RA2: defined below, with the other RA2 helpers
  // RA2: the multiplayer score screen (YR: MPScoreScreen, ctor 0x5AAA20); 0x5AAA40 shows it (placeholder name)
 void Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0 (init.cpp declares it the same way)

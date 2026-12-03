@@ -2750,7 +2750,7 @@ void * __fastcall Get_Drawer();
 void * __fastcall Get_Alternate_Drawer();
 void * Get_Chat_Art();
 Point2D __fastcall Point_Copy(Point2D const * source);
-void __cdecl Audio_Update();
+void __fastcall Audio_Service();
 
 namespace OwnerDraw {
 
@@ -2991,7 +2991,7 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 		}
 		AlternateSurface->Unlock();
 		VisibleSurface->Unlock();
-		Audio_Update();
+		Audio_Service();
 		Sleep(30);
 	}
 	delete[] order;
@@ -12078,7 +12078,7 @@ char ArrayList<HWND>::growVector(void)
 
 // Canonical growth and shrink members of the existing integer row lists.
 template<>
-char ArrayList<int>::growVector(void)
+inline char ArrayList<int>::growVector(void)
 {
 	if (Entries_ < Slots_)
 		return(FALSE);

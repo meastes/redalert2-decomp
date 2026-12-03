@@ -1049,6 +1049,7 @@ symbol,address,evidence
 ?AllyTeams@MultiplayerGameMode@@UAE_NXZ,0x005B8420,slot +74 of ??_7FreeForAll@@6B@ at 007a6910; main row ?unknown_slot28@MultiplayerGameMode@@UAE_NXZ
 ?AlternateListenPort@@3HA,0x007F60D8,"image: operand site 0x74f897; stats defines it (codex2 data5 stats packet, lane O283)"
 ?AlternateSendPort@@3HA,0x007F60D4,"image: operand site 0x74f88d; stats defines it (codex2 data5 stats packet, lane O283)"
+?LoopbackPort@@3HA,0x007F60DC,"the int after AlternateListenPort; stats defines it, 1237 (codex2 link_rest stats packet, lane O284)"
 ?Alternate_Frame_Color@@3HA,0x00A73910,"image: operand site 0x5de8e6; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Apparent_Brightness@TechnoClass@@UBEHH@Z,0x006D79D0,slot +3fc of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot254@TechnoClass@@UAEHH@Z
 ?Apparent_Speed@LocomotionClass@@UAGHXZ,0x0053D610,slot +88 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Apparent_Speed@LocomotionClass@@UAGHXZ

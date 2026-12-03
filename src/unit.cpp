@@ -6818,21 +6818,6 @@ double UnitClass::Weed_Load(void) const
 
 #ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
 /// <summary>
-/// Fetches the maximum speed this unit may travel at.
-/// A limpet drone clamped to the vehicle drags its top speed down; otherwise this is the
-/// normal speed for any foot object.
-/// </summary>
-// RA2: a stub (TibSun's body does not fit RA2's layout); kept for the declaration in its header
-int UnitClass::Get_Max_Speed(void) const
-{
-	int speed = BASECLASS::Get_Max_Speed();
-	return(speed); // RA2: no LimpetType, LimpetSpeedFactor (not in RA2's layout)
-}
-#endif
-
-
-#ifdef RA2_NON_MATCHING // not exact: no row of the original matches it yet (unplaced)
-/// <summary>
 /// Discharges this unit's stored EM pulse charge.
 /// This routine is used by the mobile EM pulse cannon once it has built up a full charge.
 /// The pulse goes off at the vehicle's own position and the charge is spent.

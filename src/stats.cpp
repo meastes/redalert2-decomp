@@ -720,3 +720,4 @@ void __fastcall Register_Game_End_Time(void)
 int UDPInterfaceClass::UDPListenPort = 1234;
 int AlternateSendPort = 1235;
 int AlternateListenPort = 1236;
+int LoopbackPort = 1237;

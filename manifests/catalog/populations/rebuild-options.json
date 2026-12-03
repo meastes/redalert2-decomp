@@ -153,7 +153,7 @@
     "?HotkeyCommands@@3V?$IndexClass@HPBVCommandClass@@@@A": 8594304,
     "?search_compfunc@?$IndexClass@HPBVCommandClass@@@@CAHPBX0@Z": 4721664,
     "_qsort": 7871814,
-    "?Get_Keyboard_Key_String@OwnerDraw@@YIXGPAG@Z": 6276608,
+    "?Hotkey_Text@OwnerDraw@@YIXGPAG@Z": 6276608,
     "_?current_selection@?1??Hotkey_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z@4HA": 8291348,
     "?AllCommands@@3V?$DynamicVectorClass@PBVCommandClass@@@@A": 8594264,
     "__wcsicmp": 7955224,
@@ -398,7 +398,7 @@
           "resolved": 10956824
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129120,
@@ -450,7 +450,7 @@
           "resolved": 10956896
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129168,
@@ -502,7 +502,7 @@
           "resolved": 10956880
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129200,
@@ -554,7 +554,7 @@
           "resolved": 10956872
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129232,
@@ -606,7 +606,7 @@
           "resolved": 10956832
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129264,
@@ -658,7 +658,7 @@
           "resolved": 10956792
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129296,
@@ -742,7 +742,7 @@
           "resolved": 10956904
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129328,
@@ -802,7 +802,7 @@
           "resolved": 10956840
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129392,
@@ -862,7 +862,7 @@
           "resolved": 10956864
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129440,
@@ -922,7 +922,7 @@
           "resolved": 10956888
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129488,
@@ -966,7 +966,7 @@
           "resolved": 10956818
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129536,
@@ -1018,7 +1018,7 @@
           "resolved": 10956856
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129552,
@@ -1078,7 +1078,7 @@
           "resolved": 10956812
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129584,
@@ -1105,7 +1105,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129616,
@@ -1132,7 +1132,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129664,
@@ -1159,7 +1159,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129728,
@@ -1186,7 +1186,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129936,
@@ -1254,7 +1254,7 @@
           "resolved": 4293058472
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6129952,
@@ -1322,7 +1322,7 @@
           "resolved": 4293058424
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6130000,
@@ -1446,7 +1446,7 @@
           "resolved": 4293058313
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6130048,
@@ -1554,7 +1554,7 @@
           "resolved": 4293058190
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6130160,
@@ -1686,7 +1686,7 @@
           "resolved": 4293058041
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6130288,
@@ -3418,7 +3418,7 @@
           "resolved": 810
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6130432,
@@ -4318,7 +4318,7 @@
           "resolved": 4293222029
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6132144,
@@ -4458,7 +4458,7 @@
           "resolved": 10745360
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6132944,
@@ -4838,7 +4838,7 @@
           "resolved": 1041007
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6133216,
@@ -4874,7 +4874,7 @@
           "resolved": 8291188
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6133600,
@@ -4910,7 +4910,7 @@
           "resolved": 1726836
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6133648,
@@ -5060,7 +5060,7 @@
         {
           "offset": 373,
           "kind": 20,
-          "symbol": "?Get_Keyboard_Key_String@OwnerDraw@@YIXGPAG@Z",
+          "symbol": "?Hotkey_Text@OwnerDraw@@YIXGPAG@Z",
           "target": 6276608,
           "addend": 0,
           "resolved": 142567
@@ -6274,7 +6274,7 @@
           "resolved": 8291348
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6133664,
@@ -6366,7 +6366,7 @@
           "resolved": 152338
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6136672,
@@ -6393,7 +6393,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6136800,
@@ -6469,7 +6469,7 @@
           "resolved": 1735383
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6136816,
@@ -6609,7 +6609,7 @@
           "resolved": 1177950
         }
       ],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6136944,
@@ -6636,7 +6636,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "46af9d25703a02e6dad1d210ecc1005dd370a956c65ef66ccc548a14605cf9da",
+      "source_sha256": "e756e612332d8af2d1492678e38c69b3ee006a3cb7c22c3c8c550260f7bc7b5d",
       "source": "src/options.cpp",
       "population": "rebuild-options",
       "source_order": 6137232,

@@ -3312,7 +3312,7 @@ class SetStructureTabCommandClass : public CommandClass // RA2: the executable's
 		{
 			if (Map.Column[0].Has_Buildables()) {
 				Map.Select_Tab(0);
-				BuildingClass * building = Structure_Tab_Building();
+				BuildingClass * building = static_cast<BuildingClass *>(Get_Structure_Tab_Object());
 				if (building != NULL) {
 					PlayerPtr->Manual_Place(building->Who_Can_Build_Me(false, false), building);
 				}
@@ -3343,7 +3343,7 @@ class SetDefenseTabCommandClass : public CommandClass // RA2: the executable's m
 		{
 			if (Map.Column[1].Has_Buildables()) {
 				Map.Select_Tab(1);
-				BuildingClass * building = Defense_Tab_Building();
+				BuildingClass * building = static_cast<BuildingClass *>(Get_Defense_Tab_Object());
 				if (building != NULL) {
 					PlayerPtr->Manual_Place(building->Who_Can_Build_Me(false, false), building);
 				}
@@ -3717,9 +3717,9 @@ class TypeSelectCommandClass : public CommandClass // RA2: the executable's meth
 		virtual void Execute(int key) const
 		{
 			if (key & KN_RLSE_BIT) {
-				Type_Select_Release();
+				Type_Select_Key_Up();
 			} else {
-				Type_Select_Press();
+				Type_Select_Key_Down();
 			}
 		}
 };
@@ -3749,7 +3749,7 @@ class HealthNavCommandClass : public CommandClass // RA2: the executable's metho
 		}
 		virtual void Execute(int key) const
 		{
-			Apply_State_Command((key & KN_SHIFT_BIT) == 0);
+			Select_By_Health((key & KN_SHIFT_BIT) == 0);
 		}
 };
 
@@ -3778,7 +3778,7 @@ class VeterancyNavCommandClass : public CommandClass // RA2: the executable's me
 		}
 		virtual void Execute(int key) const
 		{
-			Apply_Rank_Command((key & KN_SHIFT_BIT) == 0);
+			Select_By_Rank((key & KN_SHIFT_BIT) == 0);
 		}
 };
 

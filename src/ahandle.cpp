@@ -377,7 +377,7 @@ long __cdecl Start_Audio_Handler(VQAHandleP *vqap)
 	audio->SecondaryBufferPtr->SetCurrentPosition (0);
 	audio->Volume = (int)(Options.VoiceVolume * 255.0f);
 
-	audio->SecondaryBufferPtr->SetVolume(Convert_HMI_To_Direct_Sound_Volume(audio->Volume & 255));
+	audio->SecondaryBufferPtr->SetVolume(AudioGetLogVolume(audio->Volume & 255));
 
 	HRESULT return_code = audio->SecondaryBufferPtr->Play(0, 0, DSBPLAY_LOOPING);
 	LeaveCriticalSection(&audio->CriticalSection);
@@ -389,7 +389,7 @@ inline void Update_Volume(Ahandle *audio)
 	if (audio != NULL && audio->SecondaryBufferPtr != NULL) {
 		if ((double)audio->Volume != Options.VoiceVolume * 256.0f) {
 			audio->Volume = (int)(Options.VoiceVolume * 255.0f);
-			audio->SecondaryBufferPtr->SetVolume(Convert_HMI_To_Direct_Sound_Volume(audio->Volume & 255));
+			audio->SecondaryBufferPtr->SetVolume(AudioGetLogVolume(audio->Volume & 255));
 		}
 	}
 }

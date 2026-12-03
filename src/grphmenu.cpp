@@ -237,7 +237,7 @@ int GraphicMenu::Presentation(void)
 		item->Action(&Engine);
 	}
 
-	OwnerDraw::Release_Mouse();
+	OwnerDraw::Capture_Mouse_After_Dialog();
 
 	Theme.Fade_Out();
 

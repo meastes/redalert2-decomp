@@ -50,9 +50,9 @@
     "??_C@_1BA@KDAF@?$AAV?$AAe?$AAr?$AAs?$AAi?$AAo?$AAn?$AA?$AA@": 8330628,
     "??_C@_1BK@OOLI@?$AAP?$AAl?$AAa?$AAy?$AAe?$AAr?$AA?5?$AAH?$AAo?$AAu?$AAs?$AAe?$AA?$AA@": 8330644,
     "??_C@_1CK@DAHF@?$AAS?$AAc?$AAe?$AAn?$AAa?$AAr?$AAi?$AAo?$AA?5?$AAD?$AAe?$AAs?$AAc?$AAr?$AAi?$AAp?$AAt?$AAi?$AAo?$AAn@": 8330672,
-    "??0SavegameInformation@@QAE@XZ": 6656576,
-    "?Set_Version@SavegameInformation@@QAEXH@Z": 6656688,
-    "?Get_Version@SavegameInformation@@QAEHXZ": 6656704,
+    "??0SaveVersionInfo@@QAE@XZ": 6656576,
+    "?Set_Version@SaveVersionInfo@@QAEXH@Z": 6656688,
+    "?Get_Version@SaveVersionInfo@@QAEHXZ": 6656704,
     "?Set_Internal_Version@SaveVersionInfo@@QAEXH@Z": 6656720,
     "?Get_Internal_Version@SaveVersionInfo@@QAEHXZ": 6656736,
     "?Set_Scenario_Description@SaveVersionInfo@@QAEXPBG@Z": 6656752,
@@ -92,8 +92,8 @@
       "full_extent_sha256": "73322e3db69222ac465bdcb1ef1a5b635f2c8887ab25cd55c4838cae46857fcf",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "??0SavegameInformation@@QAE@XZ",
-      "symbol_prefix": "??0SavegameInformation@@QAE@XZ",
+      "symbol": "??0SaveVersionInfo@@QAE@XZ",
+      "symbol_prefix": "??0SaveVersionInfo@@QAE@XZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -103,7 +103,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656576,
@@ -119,8 +119,8 @@
       "full_extent_sha256": "c527e3808437af2a5e839f2a88b1a2d17d6a25569e476174e1625a3ab7988b3d",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Set_Version@SavegameInformation@@QAEXH@Z",
-      "symbol_prefix": "?Set_Version@SavegameInformation@@QAEXH@Z",
+      "symbol": "?Set_Version@SaveVersionInfo@@QAEXH@Z",
+      "symbol_prefix": "?Set_Version@SaveVersionInfo@@QAEXH@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -130,7 +130,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656688,
@@ -146,8 +146,8 @@
       "full_extent_sha256": "edffa6a9ad2a86d361d0a1c1371cd7428d9deb7c52ce700d1eff366e73ec882d",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "symbol": "?Get_Version@SavegameInformation@@QAEHXZ",
-      "symbol_prefix": "?Get_Version@SavegameInformation@@QAEHXZ",
+      "symbol": "?Get_Version@SaveVersionInfo@@QAEHXZ",
+      "symbol_prefix": "?Get_Version@SaveVersionInfo@@QAEHXZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -157,7 +157,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656704,
@@ -184,7 +184,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656720,
@@ -211,7 +211,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656736,
@@ -247,7 +247,7 @@
           "resolved": 1221401
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656752,
@@ -274,7 +274,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656784,
@@ -310,7 +310,7 @@
           "resolved": 1221350
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656800,
@@ -337,7 +337,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656848,
@@ -364,7 +364,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656864,
@@ -391,7 +391,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656880,
@@ -418,7 +418,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656896,
@@ -445,7 +445,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656912,
@@ -481,7 +481,7 @@
           "resolved": 1216531
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656928,
@@ -508,7 +508,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656976,
@@ -544,7 +544,7 @@
           "resolved": 1216470
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6656992,
@@ -571,7 +571,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657024,
@@ -607,7 +607,7 @@
           "resolved": 1216419
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657040,
@@ -634,7 +634,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657088,
@@ -661,7 +661,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657104,
@@ -688,7 +688,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657136,
@@ -715,7 +715,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657168,
@@ -742,7 +742,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657200,
@@ -769,7 +769,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657232,
@@ -796,7 +796,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657264,
@@ -823,7 +823,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657296,
@@ -850,7 +850,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657312,
@@ -1094,7 +1094,7 @@
           "resolved": 4740
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6657328,
@@ -1586,7 +1586,7 @@
           "resolved": 3885
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6658704,
@@ -1654,7 +1654,7 @@
           "resolved": 7971388
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6661024,
@@ -1714,7 +1714,7 @@
           "resolved": 1291317
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6661264,
@@ -1766,7 +1766,7 @@
           "resolved": 7971388
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6661440,
@@ -1818,7 +1818,7 @@
           "resolved": 1216326
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6661664,
@@ -1878,7 +1878,7 @@
           "resolved": 1290696
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6661888,
@@ -1922,7 +1922,7 @@
           "resolved": 1290511
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6662080,
@@ -2006,7 +2006,7 @@
           "resolved": 1290171
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6662288,
@@ -2082,7 +2082,7 @@
           "resolved": 1289904
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6662608,
@@ -2142,7 +2142,7 @@
           "resolved": 1289631
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6662864,
@@ -2194,7 +2194,7 @@
           "resolved": 1289389
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6663152,
@@ -2262,7 +2262,7 @@
           "resolved": 1289138
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6663392,
@@ -2314,7 +2314,7 @@
           "resolved": 1288909
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6663632,
@@ -2374,7 +2374,7 @@
           "resolved": 1288705
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6663872,
@@ -2418,7 +2418,7 @@
           "resolved": 1288520
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664064,
@@ -2486,7 +2486,7 @@
           "resolved": 1288242
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664288,
@@ -2538,7 +2538,7 @@
           "resolved": 1288000
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664528,
@@ -2590,7 +2590,7 @@
           "resolved": 8330260
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664784,
@@ -2626,7 +2626,7 @@
           "resolved": 1287854
         }
       ],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664832,
@@ -2653,7 +2653,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664864,
@@ -2680,7 +2680,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "e8aaf02b7831cb570aa308b3adcf26577ffbe38847ce0d9ccd28208f9d304550",
+      "source_sha256": "467c7896dc6f648533e1987797a080866c892205a31b66cb9aa01c4211429977",
       "source": "src/savever.cpp",
       "population": "rebuild-savever",
       "source_order": 6664880,
