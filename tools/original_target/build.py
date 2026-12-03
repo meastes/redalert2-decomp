@@ -655,6 +655,9 @@ def integrate(config, audit, manifest, destination, library=None, assembly=None,
     assembly_data, assembly_data_refused = assembly_build.place_data(
         config, audit, assembly, assembly_objects, assembly_receipts, manifest['accepted'], destination, scaffold,
         [tuple(int(x, 16) for x in r['range']) for r in generated_receipts])
+    # The linked library members' data sections (lane O288): placed from the pinned archives, proven exact.
+    library_data = library_build.place_data(audit, library, scaffold, pe,
+                                            [tuple(int(x, 16) for x in r['range']) for r in generated_receipts])
     library_notes += [r for r in assembly_receipts if 'superseded_by_accepted_source' in r]
     assembly_receipts = [r for r in assembly_receipts if 'entry' in r]
     library_parts = library_parts + assembly_parts
@@ -718,6 +721,7 @@ def integrate(config, audit, manifest, destination, library=None, assembly=None,
                generated_data_modules=generated_receipts, generated_data_bytes=sum(r['bytes'] for r in generated_receipts),
                build_stamps=stamp_receipts, build_stamp_bytes=sum(r['bytes'] for r in stamp_receipts),
                assembly_data_sections=assembly_data, assembly_data_bytes=sum(r['bytes'] for r in assembly_data),
+               library_data_sections=library_data, library_data_bytes=sum(r['bytes'] for r in library_data),
                assembly_data_refused=assembly_data_refused,
                remaining_text_scaffold_bytes=limit-base-text.VirtualAddress-sum(r['bytes'] for r in receipts)-sum(r['bytes'] for r in library_receipts)-sum(r['bytes'] for r in assembly_receipts),
                assembler=assembler,assembler_sha256=sha(Path(assembler).read_bytes()),
@@ -955,6 +959,7 @@ def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,genera
                       'data_with_generated_bytes':data_measure_result['with_generated_bytes'],
                       # Tracked assembly data (lane O223): inside data_reproduced_bytes; only-assembly bytes.
                       'data_assembly_bytes':data_measure_result.get('assembly_data_bytes', 0),
+                      'data_library_bytes':data_measure_result.get('library_data_bytes', 0),
                       'data_generated_flagged_constants':sorted({c for m in data_measure_result['generated_modules']
                                                                  for c in m['flagged_constants']})}
                      if data_measure_result and 'reproduced_bytes' in data_measure_result else

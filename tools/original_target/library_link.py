@@ -379,6 +379,162 @@ def identified_rows(text, base, executable, archives, rows, identified):
     return out
 
 
+UUID_ARCHIVE = ('UUID.LIB', 'VC6 RTM', TOOLCHAIN / 'media/VC98/LIB/UUID.LIB')
+DATA_RELOCATIONS = (0x06,)                # DIR32: the only relocation the data sections placed here carry
+
+
+def _is_data(section):
+    return section['size'] and section['data'] and section['flags'] & 0x40 and not section['flags'] & 0x20 and \
+        not section['name'].startswith(('.debug', '.drectve'))
+
+
+def data_rows(executable, archives, rows, references):
+    """Initialised data sections (.data, .rdata, .xdata$x, .CRT$X..) of the library members, linked in place
+    (lane O288): the counterpart of the code rows for the members' data. A section is placed when
+      - its member is one the ledger already links code from (same archive and position), or the member has no
+        code at all (a data-only member: ctype, constpow, days, ...; the earlier archive wins on a duplicate name),
+        or, for UUID.LIB, the member defines an id an accepted row references;
+      - its address follows from evidence, all of it agreeing: a relocation of a placed code row (the target less
+        the inline addend less the symbol's offset in the section), or an accepted row's reference to a symbol the
+        section defines;
+      - the section's bytes, each relocation site holding the value the image holds, equal the image, and every
+        relocation whose symbol the evidence places holds that symbol's address plus the inline addend;
+      - it lies in file-backed data, overlaps no other placed section, and is not a COMDAT an accepted row
+        references (the linker kept the game's copy of a folded literal or constant).
+    Returns (rows, skipped)."""
+    from coff import Coff
+    import pefile
+    pe = pefile.PE(str(executable), fast_load=True)
+    base = pe.OPTIONAL_HEADER.ImageBase
+    raw = [(base + s.VirtualAddress, s.get_data()[:min(s.SizeOfRawData, s.Misc_VirtualSize)]) for s in pe.sections
+           if not s.Characteristics & 0x20 and s.Name.rstrip(b'\0') in (b'.rdata', b'.data')]
+
+    def original(va, n):
+        for start, data in raw:
+            if start <= va and va + n <= start + len(data):
+                return data[va - start:va - start + n]
+        return None
+    objects = {}
+
+    def member(path, position):
+        key = (path, position)
+        if key not in objects:
+            if path not in objects:
+                objects[path] = list(LI.archive_members(path))
+            name, obj = objects[path][position]
+            try:
+                objects[key] = (name.split('\\')[-1], Coff(obj))
+            except ValueError:
+                objects[key] = (name.split('\\')[-1], None)
+        return objects[key]
+    by_sha = {sha(path.read_bytes()): (name, role, path) for name, role, path, _ in archives}
+    # Evidence: where the placed code rows' relocations put each symbol.
+    external = {}                                  # name -> {address}
+    local = {}                                     # (archive sha, position, section number) -> {(base, row entry)}
+    coded = set()
+    for row in rows:
+        if row['archive_sha256'] not in by_sha or row.get('section_index', -1) < 0:
+            continue
+        path = by_sha[row['archive_sha256']][2]
+        coded.add((row['archive_sha256'], row['member_index']))
+        _, coff = member(path, row['member_index'])
+        code = [s for s in coff.sections if s['flags'] & 0x20 and s['size'] and s['data']]
+        section = code[row['section_index']]
+        entry = int(row['entry'], 16)
+        resolved = {r['offset']: r['resolved'] for r in row['relocations']}
+        for offset, index, kind in section['relocs']:
+            symbol = coff.symbols[index]
+            addend = struct.unpack_from('<I', section['data'], offset)[0]
+            if offset not in resolved or kind not in (0x06, 0x14):
+                continue
+            value = resolved[offset]
+            target = (value - addend if kind == 0x06 else entry + offset + 4 + value - addend) & 0xFFFFFFFF
+            if symbol['section'] > 0:
+                local.setdefault((row['archive_sha256'], row['member_index'], symbol['section']), set()).add(
+                    ((target - symbol['value']) & 0xFFFFFFFF, '%s by %s at %s' % (symbol['name'], row['member'], row['entry'])))
+            else:
+                external.setdefault(symbol['name'], set()).add(target)
+    from_rows = {name: set(addresses) for name, addresses in references.items()}
+    out, skipped, taken, names_seen = [], [], [], set()
+    for name, role, path, _ in archives + [UUID_ARCHIVE + (None,)]:
+        digest = sha(path.read_bytes())
+        if path not in objects:
+            objects[path] = list(LI.archive_members(path))
+        for position in range(len(objects[path])):
+            member_name, coff = member(path, position)
+            if coff is None:
+                continue
+            has_code = any(s['flags'] & 0x20 and s['size'] for s in coff.sections)
+            defined = {s['name'] for s in coff.symbols.values() if s['storage'] == 2 and s['section'] > 0}
+            if (digest, position) in coded:
+                why = 'member linked by the ledger'
+            elif name == 'UUID.LIB':
+                if not defined & set(from_rows):
+                    continue
+                why = 'interface id an accepted row references'
+            elif not has_code and member_name not in names_seen:
+                why = 'data-only member'
+            else:
+                continue
+            for number, section in enumerate(coff.sections, 1):
+                if not _is_data(section):
+                    continue
+                evidence = set(local.get((digest, position, number), ()))
+                for symbol in coff.symbols.values():
+                    if symbol['section'] == number and symbol['storage'] == 2:
+                        for address in external.get(symbol['name'], set()) | from_rows.get(symbol['name'], set()):
+                            evidence.add(((address - symbol['value']) & 0xFFFFFFFF, symbol['name']))
+                if not evidence:
+                    continue
+                bases = {b for b, _ in evidence}
+                item = dict(member=member_name, section=section['name'], bytes=section['size'], archive=name,
+                            archive_role=role)
+                if len(bases) != 1:
+                    skipped.append(dict(item, reason='evidence places the section at %s' % ', '.join('%08x' % b for b in sorted(bases))))
+                    continue
+                address = bases.pop()
+                image = original(address, section['size'])
+                if image is None:
+                    skipped.append(dict(item, address='%08x' % address, reason='outside file-backed data'))
+                    continue
+                if section['flags'] & 0x1000 and any(address <= a < address + section['size']
+                                                     for addresses in from_rows.values() for a in addresses):
+                    skipped.append(dict(item, address='%08x' % address, reason='COMDAT an accepted row references: the game\'s copy'))
+                    continue
+                patched = bytearray(section['data'])
+                relocations, problem = [], None
+                for offset, index, kind in section['relocs']:
+                    symbol = coff.symbols[index]
+                    if kind not in DATA_RELOCATIONS:
+                        problem = 'relocation type %d' % kind; break
+                    value = struct.unpack_from('<I', image, offset)[0]
+                    addend = struct.unpack_from('<I', section['data'], offset)[0]
+                    struct.pack_into('<I', patched, offset, value)
+                    relocations.append(dict(offset=offset, type=kind, resolved=value))
+                    known = external.get(symbol['name'], set()) | from_rows.get(symbol['name'], set()) \
+                        if symbol['storage'] == 2 else {b + symbol['value'] for b, _ in local.get((digest, position, symbol['section']), ())}
+                    if known and (value - addend) & 0xFFFFFFFF not in known:
+                        problem = '%s holds %08x, the evidence places it elsewhere' % (symbol['name'], value); break
+                if problem or bytes(patched) != image:
+                    skipped.append(dict(item, address='%08x' % address, reason=problem or 'bytes differ from the original'))
+                    continue
+                if any(a < address + section['size'] and address < b for a, b in taken):
+                    skipped.append(dict(item, address='%08x' % address, reason='overlaps a placed section'))
+                    continue
+                taken.append((address, address + section['size']))
+                symbols = sorted(s['name'] for s in coff.symbols.values() if s['section'] == number and
+                                 (s['storage'] == 2 or s['storage'] == 3 and not s['name'].startswith('.')))
+                out.append(dict(address='%08x' % address, bytes=section['size'], archive=name, archive_role=role,
+                                archive_sha256=digest, member=member_name, member_index=position, section_number=number,
+                                section=section['name'], admitted=why,
+                                evidence=sorted(e for _, e in evidence)[:3], symbols=symbols[:8],
+                                relocations=relocations, sha256=sha(image)))
+            if not has_code:
+                names_seen.add(member_name)
+    out.sort(key=lambda r: int(r['address'], 16))
+    return out, skipped
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
@@ -438,17 +594,33 @@ def main():
     archive_meta += [(name, 'VC6 RTM import library', digest) for name, (path, digest) in sorted(import_libs.items())]
     archives_out = [dict(name=name, role=role, sha256=digest, members_used=sum(1 for r in rows if r['archive_sha256'] == digest))
                     for name, role, digest in archive_meta]
-    archives_out = [a for a in archives_out if a['members_used']]      # only archives the build will open
+    import catalog_io
+    references = {}
+    for table in catalog_io.load(CATALOG, references=False)['population_references'].values():
+        for symbol, address in table.items():
+            if isinstance(address, int):
+                references.setdefault(symbol, set()).add(address)
+    data, data_skipped = data_rows(executable, archives, rows, references)
+    for row in data:
+        if not any(a['sha256'] == row['archive_sha256'] for a in archives_out):
+            archives_out.append(dict(name=row['archive'], role=row['archive_role'], sha256=row['archive_sha256'], members_used=0))
+    for a in archives_out:
+        a['data_sections_used'] = sum(1 for r in data if r['archive_sha256'] == a['sha256'])
+    archives_out = [a for a in archives_out if a['members_used'] or a['data_sections_used']]   # archives the build opens
     doc = dict(schema='original-target-library-v1',
                scope='Identified library code linked from pinned archives in place of original-byte scaffold; own ledger category, not source credit. '
                      'Generated by tools/original_target/library_link.py; identity by relocation-masked byte search (library_identity.py).',
                region=['%08x' % lo, '%08x' % hi], archives=archives_out, identified=identified, regions=rows,
                skipped_overlapping_accepted=[s for s in skipped if 'accepted_entry' in s],
-               skipped_other=[s for s in skipped if 'accepted_entry' not in s])
+               skipped_other=[s for s in skipped if 'accepted_entry' not in s],
+               # Lane O288: the linked members' initialised data sections, placed in the image's data (data_rows).
+               data_regions=data, data_skipped=data_skipped)
     total = sum(r['bytes'] for r in rows)
     print('library regions: %d (%s B, of which %d import thunks %s B); skipped overlapping accepted source: %d (%s B); other skips: %d' % (
         len(rows), format(total, ','), len(thunk_rows), format(6 * len(thunk_rows), ','), len(doc['skipped_overlapping_accepted']),
         format(sum(s['bytes'] for s in doc['skipped_overlapping_accepted']), ','), len(doc['skipped_other'])))
+    print('library data sections: %d (%s B); refused: %d' % (len(data), format(sum(r['bytes'] for r in data), ','),
+                                                           len(data_skipped)))
     for sk in doc['skipped_other'][:6]:
         print('  skip', sk)
     for a in archives_out:
@@ -459,7 +631,7 @@ def main():
         pins = json.loads(toolchain.read_text())
         pins.setdefault('libraries', {})
         for a in archives_out:
-            if a['members_used']:
+            if a['members_used'] or a.get('data_sections_used'):
                 pins['libraries']['%s (%s)' % (a['name'], a['role'])] = a['sha256']
         toolchain.write_text(json.dumps(pins, indent=2) + '\n')
         print('wrote', MANIFEST, 'and the library pins in', toolchain.name)

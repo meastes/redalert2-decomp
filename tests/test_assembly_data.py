@@ -132,7 +132,7 @@ class FakeImage:
 class MeasureTest(unittest.TestCase):
     def setUp(self):
         self.saved = D.classify, D.item_starts
-        D.classify = lambda pe, catalog, repository=None: FakeImage()
+        D.classify = lambda pe, catalog, repository=None, library_data=(): FakeImage()
         D.item_starts = lambda image, repository=None, extra=(): sorted(set(extra))
 
     def tearDown(self):

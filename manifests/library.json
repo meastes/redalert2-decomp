@@ -10,91 +10,113 @@
    "name": "LIBCMT.LIB",
    "role": "VC6 SP3",
    "sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
-   "members_used": 565
+   "members_used": 565,
+   "data_sections_used": 110
   },
   {
    "name": "COMSUPP.LIB",
    "role": "VC6 RTM",
    "sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95",
-   "members_used": 14
+   "members_used": 14,
+   "data_sections_used": 5
   },
   {
    "name": "ADVAPI32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "88e77c6590be2a9139c0015c1f07965d7c261cc552de4209d6e8e8d86c4c11c4",
-   "members_used": 9
+   "members_used": 9,
+   "data_sections_used": 0
   },
   {
    "name": "COMCTL32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "dc4ced17b4735f570361f44b1739ee91f90f69a3705143f10154a3590891213e",
-   "members_used": 6
+   "members_used": 6,
+   "data_sections_used": 0
   },
   {
    "name": "DDRAW.LIB",
    "role": "VC6 RTM import library",
    "sha256": "329c7de4664532620fba0e1734e48069a9e8483032efb860db1329d78d91d457",
-   "members_used": 1
+   "members_used": 1,
+   "data_sections_used": 0
   },
   {
    "name": "DSOUND.LIB",
    "role": "VC6 RTM import library",
    "sha256": "37679dff670270005be960defafa10fab2ba4eda6706ffed7cbb5818007a6105",
-   "members_used": 1
+   "members_used": 1,
+   "data_sections_used": 0
   },
   {
    "name": "GDI32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "dc99cf3da3e3e6b2efeee7724a6cb400a615f8e2dde9ebf6df6b3bf3eb3d7c1b",
-   "members_used": 22
+   "members_used": 22,
+   "data_sections_used": 0
   },
   {
    "name": "IMM32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "eb5e8621914af650a8717b2d1789084cdc8d795b8c9a1a811969476c5436f161",
-   "members_used": 5
+   "members_used": 5,
+   "data_sections_used": 0
   },
   {
    "name": "KERNEL32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "cd4a546f71481319aeee455aa0fb51698a094f9d3e6d8339acf445489a263c68",
-   "members_used": 163
+   "members_used": 163,
+   "data_sections_used": 0
   },
   {
    "name": "OLE32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "f31f06ecaf4d8c5e9990cd65f752e9cc7466bf3694555c3914219cbfaf2026a9",
-   "members_used": 15
+   "members_used": 15,
+   "data_sections_used": 0
   },
   {
    "name": "OLEAUT32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "1941aff8f6281c696ed637269b0dd9fa253fb1eb46d525e32619c3023ff52f26",
-   "members_used": 11
+   "members_used": 11,
+   "data_sections_used": 0
   },
   {
    "name": "SHELL32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "53150052405bbce4f264226a7bd86d3496bafe8c4bc2252835415826d996bd53",
-   "members_used": 1
+   "members_used": 1,
+   "data_sections_used": 0
   },
   {
    "name": "USER32.LIB",
    "role": "VC6 RTM import library",
    "sha256": "0a3c34c4daec09c1b9fd163d5d0b2ee9a6cbe0b3e863ae81a1fae3b9f936fd19",
-   "members_used": 96
+   "members_used": 96,
+   "data_sections_used": 0
   },
   {
    "name": "VERSION.LIB",
    "role": "VC6 RTM import library",
    "sha256": "2a9530e6034db7e803a607da7d83d8d9325a369b9abd27846cb5d3af01786e95",
-   "members_used": 3
+   "members_used": 3,
+   "data_sections_used": 0
   },
   {
    "name": "WINMM.LIB",
    "role": "VC6 RTM import library",
    "sha256": "bb098679a802afdbc6fdaac03dfe1ea81453a36f6d4768b1c1cd092b1dbe9342",
-   "members_used": 5
+   "members_used": 5,
+   "data_sections_used": 0
+  },
+  {
+   "name": "UUID.LIB",
+   "role": "VC6 RTM",
+   "sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "members_used": 0,
+   "data_sections_used": 11
   }
  ],
  "identified": [
@@ -35397,6 +35419,5055 @@
    "entry": "00781c86",
    "bytes": 6,
    "reason": "import library BINKW32.LIB not on the VC98 disc (BINKW32.DLL!_BinkWait@4)"
+  }
+ ],
+ "data_regions": [
+  {
+   "address": "007afcc0",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "objidl_i_guid12.obj",
+   "member_index": 152,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IPersist"
+   ],
+   "symbols": [
+    "_IID_IPersist"
+   ],
+   "relocations": [],
+   "sha256": "e13ed6ae8ddf807f4ba24258af9acdff70c8147477d266b66aeb5dd82847a56b"
+  },
+  {
+   "address": "007afcd0",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "objidl_i_guid13.obj",
+   "member_index": 153,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IPersistStream"
+   ],
+   "symbols": [
+    "_IID_IPersistStream"
+   ],
+   "relocations": [],
+   "sha256": "125f8161cd25417d005f11cf3ad4a63e0b74edcd8a59ddbe38e201653a0adfc9"
+  },
+  {
+   "address": "007afce0",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "unknwn_i_guid0.obj",
+   "member_index": 291,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IUnknown"
+   ],
+   "symbols": [
+    "_IID_IUnknown"
+   ],
+   "relocations": [],
+   "sha256": "c0b8112a8998b72d19d314c4b80a0734cdd386cb917d2627cd68cc17d6080b65"
+  },
+  {
+   "address": "007afcf0",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "unknwn_i_guid1.obj",
+   "member_index": 292,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IClassFactory"
+   ],
+   "symbols": [
+    "_IID_IClassFactory"
+   ],
+   "relocations": [],
+   "sha256": "926ebed66f9eeb6365d7ab41c17b535d645423d1cdd750791e93cef33b251259"
+  },
+  {
+   "address": "007afd00",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "ocidl_i_guid0.obj",
+   "member_index": 223,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IEnumConnections"
+   ],
+   "symbols": [
+    "_IID_IEnumConnections"
+   ],
+   "relocations": [],
+   "sha256": "18d419f08fd17f43d8e6564e887e4f5c1ee7b5516212f078f6a3f119200b4155"
+  },
+  {
+   "address": "007afd10",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "ocidl_i_guid1.obj",
+   "member_index": 224,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IConnectionPoint"
+   ],
+   "symbols": [
+    "_IID_IConnectionPoint"
+   ],
+   "relocations": [],
+   "sha256": "0adc60a977231cd6e56e52a053a403712c8c6c670609dd27e70b46ca0d1118e3"
+  },
+  {
+   "address": "007afd20",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "ocidl_i_guid3.obj",
+   "member_index": 246,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IConnectionPointContainer"
+   ],
+   "symbols": [
+    "_IID_IConnectionPointContainer"
+   ],
+   "relocations": [],
+   "sha256": "899179b9bba298e4bd2a35c7f0c63660430282351f6f61fdde1e991b3c990f8a"
+  },
+  {
+   "address": "007afd30",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "ocidl_i_guid2.obj",
+   "member_index": 235,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IEnumConnectionPoints"
+   ],
+   "symbols": [
+    "_IID_IEnumConnectionPoints"
+   ],
+   "relocations": [],
+   "sha256": "7b3e4ea6f0a836d9e447b245ef678198db58ce7f230ee0b93e770c2042fe9425"
+  },
+  {
+   "address": "007afd40",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "objidl_i_guid18.obj",
+   "member_index": 158,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IStream"
+   ],
+   "symbols": [
+    "_IID_IStream"
+   ],
+   "relocations": [],
+   "sha256": "b7a5f1b43761bc643a756ad0ce1734b854f59a8ac350d0c8a6487a9b51ec60bb"
+  },
+  {
+   "address": "007afd50",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "objidl_i_guid43.obj",
+   "member_index": 186,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_IID_IPropertySetStorage"
+   ],
+   "symbols": [
+    "_IID_IPropertySetStorage"
+   ],
+   "relocations": [],
+   "sha256": "5e67196bcc200778cd3f3bfd0114868d328a2079fc66669c8d925759201fa1a3"
+  },
+  {
+   "address": "007afd60",
+   "bytes": 16,
+   "archive": "UUID.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "deddbb6c1b5859a221a71d74ea3311053980186753b11bac4401a34c61eb5656",
+   "member": "sifmt_i_guid0.obj",
+   "member_index": 286,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "interface id an accepted row references",
+   "evidence": [
+    "_FMTID_SummaryInformation"
+   ],
+   "symbols": [
+    "_FMTID_SummaryInformation"
+   ],
+   "relocations": [],
+   "sha256": "a7fb5a6c5aaa595a05afa0ffca279906d4a58e35d0c6468859acc9669fbee41a"
+  },
+  {
+   "address": "007b15e8",
+   "bytes": 33,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 11,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0CB@FCJM@Access?5violation?5?9?5no?5RTTI?5data?$CB@ by rtti.obj at 00783aef",
+    "??_C@_0CB@FCJM@Access?5violation?5?9?5no?5RTTI?5data?$CB@ by rtti.obj at 00783c05",
+    "??_C@_0CB@FCJM@Access?5violation?5?9?5no?5RTTI?5data?$CB@ by rtti.obj at 00783ce4"
+   ],
+   "symbols": [
+    "??_C@_0CB@FCJM@Access?5violation?5?9?5no?5RTTI?5data?$CB@"
+   ],
+   "relocations": [],
+   "sha256": "f6ec44804696971fa13e80d238704734936c0c2f340bb08e7ddc4a86b68ee95b"
+  },
+  {
+   "address": "007b1610",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 12,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17004 by rtti.obj at 00783aef"
+   ],
+   "symbols": [
+    "$T17004"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7879487
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7879507
+    }
+   ],
+   "sha256": "4a5f21f6a87926d7aae71cdc2c94167947113478c4c345802265e0b843dd8000"
+  },
+  {
+   "address": "007b161c",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 20,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_7__non_rtti_object@@6B@ by rtti.obj at 00783b71",
+    "??_7__non_rtti_object@@6B@ by rtti.obj at 00783bb4"
+   ],
+   "symbols": [
+    "??_7__non_rtti_object@@6B@"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8153792
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7879571
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7909863
+    }
+   ],
+   "sha256": "50699c681d851c6aabc62cbde3bc4af70f34dacf4724a4f9f268f06b49ea4132"
+  },
+  {
+   "address": "007b1628",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 31,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_7bad_typeid@@6B@ by rtti.obj at 00783bcc",
+    "??_7bad_typeid@@6B@ by rtti.obj at 00783ccb"
+   ],
+   "symbols": [
+    "??_7bad_typeid@@6B@"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8153848
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7879652
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7909863
+    }
+   ],
+   "sha256": "50b2dd4fd45a2286bb482caa444c808b307c9f9502be92622c2dc8f508a35c38"
+  },
+  {
+   "address": "007b1634",
+   "bytes": 33,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 39,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0CB@OFOA@Bad?5read?5pointer?5?9?5no?5RTTI?5data?$CB@ by rtti.obj at 00783c05"
+   ],
+   "symbols": [
+    "??_C@_0CB@OFOA@Bad?5read?5pointer?5?9?5no?5RTTI?5data?$CB@"
+   ],
+   "relocations": [],
+   "sha256": "a9a59b35a3ee5b46485c39217aa6664c44955183421f1de2e4ac904636989d25"
+  },
+  {
+   "address": "007b1658",
+   "bytes": 36,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 41,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0CE@DOMJ@Attempted?5a?5typeid?5of?5NULL?5point@ by rtti.obj at 00783c05"
+   ],
+   "symbols": [
+    "??_C@_0CE@DOMJ@Attempted?5a?5typeid?5of?5NULL?5point@"
+   ],
+   "relocations": [],
+   "sha256": "b6bd6c884115ec599fa8ea7b189ac0a203290dddfeefdf3fbf4e62897b483a63"
+  },
+  {
+   "address": "007b1680",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 42,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17052 by rtti.obj at 00783c05"
+   ],
+   "symbols": [
+    "$T17052"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7879833
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7879853
+    }
+   ],
+   "sha256": "af4f25632f54f154a57553fe490f87037ff27507b24c1d6250cb6e345569df19"
+  },
+  {
+   "address": "007b168c",
+   "bytes": 18,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 50,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BC@OEMP@Bad?5dynamic_cast?$CB?$AA@ by rtti.obj at 00783ce4"
+   ],
+   "symbols": [
+    "??_C@_0BC@OEMP@Bad?5dynamic_cast?$CB?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "496e51308127387dc009a03b2dd5123e21bb9f9e01640a285a7a344a51331478"
+  },
+  {
+   "address": "007b16a0",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 51,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17070 by rtti.obj at 00783ce4"
+   ],
+   "symbols": [
+    "$T17070"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7880137
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7880157
+    }
+   ],
+   "sha256": "4be22344d09007b517b9721319a3cd40607e1ef2ff743f79511c9ec906283238"
+  },
+  {
+   "address": "007b16ac",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 57,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_7bad_cast@@6B@ by rtti.obj at 00783dfb",
+    "??_7bad_cast@@6B@ by rtti.obj at 00783e34"
+   ],
+   "symbols": [
+    "??_7bad_cast@@6B@"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8153928
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7880211
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7909863
+    }
+   ],
+   "sha256": "9a243ab2c9f63e027b0f9ed409a4368d44b5a4f94ec5f6bc509413abbe343f19"
+  },
+  {
+   "address": "007b16b8",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "wincrt0.obj",
+   "member_index": 354,
+   "section_number": 4,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17306 by wincrt0.obj at 00785aa0"
+   ],
+   "symbols": [
+    "$T17306"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7887753
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7887773
+    }
+   ],
+   "sha256": "2afc429798d7cd813c89d87b8544ff4ed5fc9fce5aca0947e2cf15eb10e07ada"
+  },
+  {
+   "address": "007b1704",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "setlocal.obj",
+   "member_index": 310,
+   "section_number": 12,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_02BGDO@?$DN?$DL?$AA@ by setlocal.obj at 00785da4"
+   ],
+   "symbols": [
+    "??_C@_02BGDO@?$DN?$DL?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "1942749ba2f69b258d2d0213e628ea48c59f5cf2b5dcd406577d1e6b88a54240"
+  },
+  {
+   "address": "007b1708",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "setlocal.obj",
+   "member_index": 310,
+   "section_number": 23,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_03DBOJ@_?4?0?$AA@ by setlocal.obj at 007862fe"
+   ],
+   "symbols": [
+    "??_C@_03DBOJ@_?4?0?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "c89016c3ec2725b816c819c8a4e625256d02ed2d471199e91fe1cb753cd739e7"
+  },
+  {
+   "address": "007b170c",
+   "bytes": 89,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "output.obj",
+   "member_index": 410,
+   "section_number": 1,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___lookuptable",
+    "___lookuptable by output.obj at 00786535"
+   ],
+   "symbols": [
+    "___lookuptable"
+   ],
+   "relocations": [],
+   "sha256": "dc1a434091c9556591738b4d80d697c4e4d915c53fc9c26667938b7cb1f48f17"
+  },
+  {
+   "address": "007b1780",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "testfdiv.obj",
+   "member_index": 615,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__real@8@4015800bf60000000000 by testfdiv.obj at 00786d51"
+   ],
+   "symbols": [
+    "__real@8@4015800bf60000000000"
+   ],
+   "relocations": [],
+   "sha256": "9d627633113594859949781965fa4b72b758c9c0a29b597da51168a71084d7e4"
+  },
+  {
+   "address": "007b1788",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "testfdiv.obj",
+   "member_index": 615,
+   "section_number": 4,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__real@8@4014bffffc0000000000 by testfdiv.obj at 00786d51"
+   ],
+   "symbols": [
+    "__real@8@4014bffffc0000000000"
+   ],
+   "relocations": [],
+   "sha256": "1724fbf404a9bbc171654a82adaed33a0cda272fad02c00e0be6af90d4517814"
+  },
+  {
+   "address": "007b1790",
+   "bytes": 26,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "testfdiv.obj",
+   "member_index": 615,
+   "section_number": 6,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BK@JEGK@IsProcessorFeaturePresent?$AA@ by testfdiv.obj at 00786d8f"
+   ],
+   "symbols": [
+    "??_C@_0BK@JEGK@IsProcessorFeaturePresent?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "55f71f8c1134090f1f8e919d3cc7f3c6112139cafead8b49a41389c8e7203585"
+  },
+  {
+   "address": "007b17ac",
+   "bytes": 9,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "testfdiv.obj",
+   "member_index": 615,
+   "section_number": 7,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_08OBID@KERNEL32?$AA@ by testfdiv.obj at 00786d8f"
+   ],
+   "symbols": [
+    "??_C@_08OBID@KERNEL32?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "98aa8d3921926e401edb3be3d14537c79d9f0fde0dddd99af5a012f2586d0d4a"
+  },
+  {
+   "address": "007b17b8",
+   "bytes": 6,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "cvt.obj",
+   "member_index": 579,
+   "section_number": 11,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_05OFLO@e?$CL000?$AA@ by cvt.obj at 00786f17"
+   ],
+   "symbols": [
+    "??_C@_05OFLO@e?$CL000?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "143c1d5ed914a97bcccdd9eeb0ddcf4226078502938dde78d1eddc8c20fc0e69"
+  },
+  {
+   "address": "007b17c0",
+   "bytes": 68,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "common.obj",
+   "member_index": 601,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "DblMax by common.obj at 00787620",
+    "DblMin by common.obj at 00787620",
+    "IeeeAdjO by common.obj at 00787620"
+   ],
+   "symbols": [
+    "DblMax",
+    "DblMin",
+    "IeeeAdjO",
+    "IeeeAdjU",
+    "One",
+    "__DEFAULT_CW_in_mem",
+    "__pi_by_2_to_61",
+    "_infinity"
+   ],
+   "relocations": [],
+   "sha256": "0c39ae6c69f7fa32e651d3579fe52504dd37a7e1d402629cfe3c8d69d6e831c4"
+  },
+  {
+   "address": "007b1804",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "a_cmp.obj",
+   "member_index": 259,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_01A@?$AA?$AA@ by a_cmp.obj at 00793488"
+   ],
+   "symbols": [
+    "??_C@_01A@?$AA?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+  },
+  {
+   "address": "007b1808",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "a_cmp.obj",
+   "member_index": 259,
+   "section_number": 4,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_13A@?$AA?$AA?$AA?$AA@ by a_cmp.obj at 00793488"
+   ],
+   "symbols": [
+    "??_C@_13A@?$AA?$AA?$AA?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007b1810",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "a_map.obj",
+   "member_index": 262,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17201 by a_map.obj at 00789352"
+   ],
+   "symbols": [
+    "$T17201"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7902306
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7902310
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7902486
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7902490
+    }
+   ],
+   "sha256": "8be0fde8517c1c40a2d8cfd690da56368c712fc372ed01446c276bd0ad93f75b"
+  },
+  {
+   "address": "007b1828",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "stdexcpt.obj",
+   "member_index": 76,
+   "section_number": 8,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_7exception@@6B@ by stdexcpt.obj at 0078b0fe",
+    "??_7exception@@6B@ by stdexcpt.obj at 0078b12b",
+    "??_7exception@@6B@ by stdexcpt.obj at 0078b168"
+   ],
+   "symbols": [
+    "??_7exception@@6B@"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8153976
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7909647
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7909863
+    }
+   ],
+   "sha256": "465f181819293ee5a5f315cc849cded967d4324f937739a6a9a2b9f1fd8901b7"
+  },
+  {
+   "address": "007b1834",
+   "bytes": 18,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "stdexcpt.obj",
+   "member_index": 76,
+   "section_number": 21,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BC@OIDF@Unknown?5exception?$AA@ by stdexcpt.obj at 0078b1e7"
+   ],
+   "symbols": [
+    "??_C@_0BC@OIDF@Unknown?5exception?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "1e6c9bad54a148ee5c01ba24922167b072c4a10c691da3349c77d820d3ff4262"
+  },
+  {
+   "address": "007b1848",
+   "bytes": 32,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "throw.obj",
+   "member_index": 67,
+   "section_number": 1,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_?ExceptionTemplate@?1??_CxxThrowException@@9@8@4UEHExceptionRecord@@B by throw.obj at 0078b1f4"
+   ],
+   "symbols": [
+    "_?ExceptionTemplate@?1??_CxxThrowException@@9@8@4UEHExceptionRecord@@B"
+   ],
+   "relocations": [],
+   "sha256": "47319cfc7d36ae39541424fbeb90ab2cff937bd3bd6e1576c7351210075e0420"
+  },
+  {
+   "address": "007b1ba4",
+   "bytes": 37,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0msg.obj",
+   "member_index": 341,
+   "section_number": 24,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0CF@JPDF@Microsoft?5Visual?5C?$CL?$CL?5Runtime?5Lib@ by crt0msg.obj at 0078e63f"
+   ],
+   "symbols": [
+    "??_C@_0CF@JPDF@Microsoft?5Visual?5C?$CL?$CL?5Runtime?5Lib@"
+   ],
+   "relocations": [],
+   "sha256": "99b02f72dbb42a44bb629693f626a409c12c6c556ab6998fa19ac8a46a896f45"
+  },
+  {
+   "address": "007b1bcc",
+   "bytes": 26,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0msg.obj",
+   "member_index": 341,
+   "section_number": 26,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BK@DEOK@Runtime?5Error?$CB?6?6Program?3?5?$AA@ by crt0msg.obj at 0078e63f"
+   ],
+   "symbols": [
+    "??_C@_0BK@DEOK@Runtime?5Error?$CB?6?6Program?3?5?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "465f1d44236bf14ecf37d7200a6c96955cef72403f98afc7b38138c96836c30f"
+  },
+  {
+   "address": "007b1be8",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0msg.obj",
+   "member_index": 341,
+   "section_number": 27,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_03NAME@?4?4?4?$AA@ by crt0msg.obj at 0078e63f"
+   ],
+   "symbols": [
+    "??_C@_03NAME@?4?4?4?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "2c2b93ab063d64d75b80c9901170ce7ae0d79a64bc7f077ce1a010ab0956a391"
+  },
+  {
+   "address": "007b1bec",
+   "bytes": 23,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0msg.obj",
+   "member_index": 341,
+   "section_number": 28,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BH@NNCD@?$DMprogram?5name?5unknown?$DO?$AA@ by crt0msg.obj at 0078e63f"
+   ],
+   "symbols": [
+    "??_C@_0BH@NNCD@?$DMprogram?5name?5unknown?$DO?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "7fd035a12f341287a3c9823243ec8d61c76902a36a01f7de5ae0e2d8f6668676"
+  },
+  {
+   "address": "007b2264",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getqloc.obj",
+   "member_index": 282,
+   "section_number": 142,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_03DGJE@OCP?$AA@ by getqloc.obj at 0078fa84"
+   ],
+   "symbols": [
+    "??_C@_03DGJE@OCP?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "06cb9880008bed423b7a5a026b72f5622749fc084417a607f2b91cae12c8b17f"
+  },
+  {
+   "address": "007b2268",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getqloc.obj",
+   "member_index": 282,
+   "section_number": 143,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_03EKFG@ACP?$AA@ by getqloc.obj at 0078fa84"
+   ],
+   "symbols": [
+    "??_C@_03EKFG@ACP?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "03d2cf385793a96ae77ea93e9de97fd08922ca36eb3bd60cd618eb7a32689743"
+  },
+  {
+   "address": "007b2270",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "a_str.obj",
+   "member_index": 263,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17182 by a_str.obj at 00791c7f"
+   ],
+   "symbols": [
+    "$T17182"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7937400
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7937404
+    }
+   ],
+   "sha256": "06f4902b8abd442d16e4fc20495c1fdf65eebf30c77b6d464e02a91c7adcf0b8"
+  },
+  {
+   "address": "007b227c",
+   "bytes": 61,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "timeset.obj",
+   "member_index": 567,
+   "section_number": 1,
+   "section": ".rdata",
+   "admitted": "data-only member",
+   "evidence": [
+    "___dnames",
+    "___mnames"
+   ],
+   "symbols": [
+    "___dnames",
+    "___mnames"
+   ],
+   "relocations": [],
+   "sha256": "bdd75065889fd924d17915160c883c4a711e971b0d2cd7a21663c77e07cbf107"
+  },
+  {
+   "address": "007b22bc",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "tzset.obj",
+   "member_index": 568,
+   "section_number": 8,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_02JHIA@TZ?$AA@ by tzset.obj at 007924fa"
+   ],
+   "symbols": [
+    "??_C@_02JHIA@TZ?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "c7248b7bc28cedf9bbe6b55e7affa854e3b714e64fd28ba1e927f0c5319010d9"
+  },
+  {
+   "address": "007b22c0",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "w_str.obj",
+   "member_index": 320,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17198 by w_str.obj at 00792c19"
+   ],
+   "symbols": [
+    "$T17198"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7941381
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7941385
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7941474
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7941478
+    }
+   ],
+   "sha256": "41c8ec128b8884552c6c28280b69df6ad7c4ea65255bf38d34dc817602bc9523"
+  },
+  {
+   "address": "007b22d8",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "w_map.obj",
+   "member_index": 319,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17200 by w_map.obj at 00792dde"
+   ],
+   "symbols": [
+    "$T17200"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7941856
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7941860
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7941981
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7941985
+    }
+   ],
+   "sha256": "7c5e861100adcfb74545f0fcdf8396aaae1653b914183c426316cba659d1f0cc"
+  },
+  {
+   "address": "007b22f0",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "a_cmp.obj",
+   "member_index": 259,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17215 by a_cmp.obj at 00793488"
+   ],
+   "symbols": [
+    "$T17215"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7943743
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7943747
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7943854
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7943858
+    }
+   ],
+   "sha256": "2193fa0bed87c5ef8216f87c63ef357b1f64ecbe6965eec32f8b3606a68800dc"
+  },
+  {
+   "address": "007b2308",
+   "bytes": 19,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crtmbox.obj",
+   "member_index": 271,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BD@NJFP@GetLastActivePopup?$AA@ by crtmbox.obj at 00793d0f"
+   ],
+   "symbols": [
+    "??_C@_0BD@NJFP@GetLastActivePopup?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "ef2918049080cfeb6b9ab79fecf21f21bb17e626fcbb5da91ab56886de4a625f"
+  },
+  {
+   "address": "007b231c",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crtmbox.obj",
+   "member_index": 271,
+   "section_number": 4,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0BA@GILI@GetActiveWindow?$AA@ by crtmbox.obj at 00793d0f"
+   ],
+   "symbols": [
+    "??_C@_0BA@GILI@GetActiveWindow?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "293f5e20e5576ac1a3f7fdc6ce1e7ed5d9573fc8ab4d9bc3b54a6cd7109919c0"
+  },
+  {
+   "address": "007b232c",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crtmbox.obj",
+   "member_index": 271,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0M@PKCK@MessageBoxA?$AA@ by crtmbox.obj at 00793d0f"
+   ],
+   "symbols": [
+    "??_C@_0M@PKCK@MessageBoxA?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "a15212d1b91c5f8bef604d3acefdbdb471b6133ca74fa569ecc54cc3ba204514"
+  },
+  {
+   "address": "007b2338",
+   "bytes": 11,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crtmbox.obj",
+   "member_index": 271,
+   "section_number": 6,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_0L@HKL@user32?4dll?$AA@ by crtmbox.obj at 00793d0f"
+   ],
+   "symbols": [
+    "??_C@_0L@HKL@user32?4dll?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "5071963fd92c1657e2197560508edd5ed1b23df57565c2366696ba9b6d43ba49"
+  },
+  {
+   "address": "007b2468",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "strftime.obj",
+   "member_index": 562,
+   "section_number": 58,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_03MKGK@a?1p?$AA@ by strftime.obj at 007946d1"
+   ],
+   "symbols": [
+    "??_C@_03MKGK@a?1p?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "7abcae8340a17c0d6e80adf0c3bd30e1abe5e33fd616cb2caa25be0850773ca8"
+  },
+  {
+   "address": "007b246c",
+   "bytes": 6,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "strftime.obj",
+   "member_index": 562,
+   "section_number": 59,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_05BDJK@am?1pm?$AA@ by strftime.obj at 007946d1"
+   ],
+   "symbols": [
+    "??_C@_05BDJK@am?1pm?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "2fdfe15e3fd2290149ce59098bb7a05bb24c68ece8ce291c32767bbe6ecd46a7"
+  },
+  {
+   "address": "007b2474",
+   "bytes": 7,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "x10fout.obj",
+   "member_index": 585,
+   "section_number": 2,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_06PAPI@1?$CDQNAN?$AA@ by x10fout.obj at 00794c7f"
+   ],
+   "symbols": [
+    "??_C@_06PAPI@1?$CDQNAN?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "17142f57239bb715670c00426b6cb4fd06231187019b9c52f33bc4d9f35cdeb9"
+  },
+  {
+   "address": "007b247c",
+   "bytes": 6,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "x10fout.obj",
+   "member_index": 585,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_05BGNL@1?$CDINF?$AA@ by x10fout.obj at 00794c7f"
+   ],
+   "symbols": [
+    "??_C@_05BGNL@1?$CDINF?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "b9a5c4c1b053357255463de767026e5fcf23f65fdd49559eb2f441fd5ee45f33"
+  },
+  {
+   "address": "007b2484",
+   "bytes": 6,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "x10fout.obj",
+   "member_index": 585,
+   "section_number": 4,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_05EDPF@1?$CDIND?$AA@ by x10fout.obj at 00794c7f"
+   ],
+   "symbols": [
+    "??_C@_05EDPF@1?$CDIND?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "1da8982ec5b42b8cc719788d47c64300b81dc83c9ca36d52e5551be56d344174"
+  },
+  {
+   "address": "007b248c",
+   "bytes": 7,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "x10fout.obj",
+   "member_index": 585,
+   "section_number": 5,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_06LKFM@1?$CDSNAN?$AA@ by x10fout.obj at 00794c7f"
+   ],
+   "symbols": [
+    "??_C@_06LKFM@1?$CDSNAN?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "84a3ce33114e27588ef29415e6bba22b4d3192298560b7a79c8de25ddc3faf53"
+  },
+  {
+   "address": "007b2498",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "hooks.obj",
+   "member_index": 66,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T16755 by hooks.obj at 007953e4"
+   ],
+   "symbols": [
+    "$T16755"
+   ],
+   "relocations": [
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7951424
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7951404
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7951408
+    }
+   ],
+   "sha256": "bece7265aefdb5e5dae4bf5a0ee664c39f910159e653ffcc31f4e23d2c7d2622"
+  },
+  {
+   "address": "007b24b0",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "hooks.obj",
+   "member_index": 66,
+   "section_number": 7,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T16773 by hooks.obj at 0079545d"
+   ],
+   "symbols": [
+    "$T16773"
+   ],
+   "relocations": [
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7951534
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7951514
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7951518
+    }
+   ],
+   "sha256": "b20dec81e7a7484d96aa65f5256d0d27facec87649b660be19d6a852e8060a6f"
+  },
+  {
+   "address": "007b24c8",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "w_loc.obj",
+   "member_index": 318,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17148 by w_loc.obj at 007956eb"
+   ],
+   "symbols": [
+    "$T17148"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7952292
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7952296
+    }
+   ],
+   "sha256": "b7d0d9c34b3b33e3c101302657ea3931defdf8f62da342fbe06dd4bf35e6f89d"
+  },
+  {
+   "address": "007b24d8",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "a_loc.obj",
+   "member_index": 261,
+   "section_number": 3,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "$T17152 by a_loc.obj at 007957fe"
+   ],
+   "symbols": [
+    "$T17152"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7952573
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7952577
+    }
+   ],
+   "sha256": "3f607d54b94b64bb3a32d0d687728d01ff5cca4ed9da5988db68e6b234309762"
+  },
+  {
+   "address": "007b24e4",
+   "bytes": 8,
+   "archive": "COMSUPP.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95",
+   "member": "comraise.obj",
+   "member_index": 1,
+   "section_number": 14,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_7_com_error@@6B@ by comraise.obj at 00795fe0",
+    "??_7_com_error@@6B@ by comraise.obj at 0079602e",
+    "??_7_com_error@@6B@ by comraise.obj at 0079605b"
+   ],
+   "symbols": [
+    "??_7_com_error@@6B@"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8154048
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7954450
+    }
+   ],
+   "sha256": "974c353148a744f191adcf9ad753992cec8a7c77df1a3d5636fefdb9d528bf1c"
+  },
+  {
+   "address": "007b24ec",
+   "bytes": 7,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "initcon.obj",
+   "member_index": 160,
+   "section_number": 4,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_06MICP@CONIN$?$AA@ by initcon.obj at 00797311"
+   ],
+   "symbols": [
+    "??_C@_06MICP@CONIN$?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "5d0eb3b768b1c098c8625d01e7b36afd62802ea4d933d86cb719f354909f56f6"
+  },
+  {
+   "address": "007b24f4",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "initcon.obj",
+   "member_index": 160,
+   "section_number": 7,
+   "section": ".rdata",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "??_C@_07GLCC@CONOUT$?$AA@ by initcon.obj at 00797330"
+   ],
+   "symbols": [
+    "??_C@_07GLCC@CONOUT$?$AA@"
+   ],
+   "relocations": [],
+   "sha256": "d5cd29f6fb6fa1e283b27c1164761a935bb17dd5fe6e74d8bcea9967fb50403c"
+  },
+  {
+   "address": "007c6c48",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 10,
+   "section": ".xdata$x",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__TI3?AV__non_rtti_object@@ by rtti.obj at 00783aef",
+    "__TI3?AV__non_rtti_object@@ by rtti.obj at 00783c05",
+    "__TI3?AV__non_rtti_object@@ by rtti.obj at 00783ce4"
+   ],
+   "symbols": [
+    "__TI3?AV__non_rtti_object@@"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7879599
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8154168
+    }
+   ],
+   "sha256": "83af906d8f7109609e85555fb69629fa0c72c4a1726fe4b8f3d0136bca834412"
+  },
+  {
+   "address": "007c6c68",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 40,
+   "section": ".xdata$x",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__TI2?AVbad_typeid@@ by rtti.obj at 00783c05"
+   ],
+   "symbols": [
+    "__TI2?AVbad_typeid@@"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7879680
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8154200
+    }
+   ],
+   "sha256": "e3689e01b14d4c7495bac0a1a45de40327a98a314a28f25d038b8ede404d63af"
+  },
+  {
+   "address": "007c6ca8",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rtti.obj",
+   "member_index": 75,
+   "section_number": 49,
+   "section": ".xdata$x",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__TI2?AVbad_cast@@ by rtti.obj at 00783ce4"
+   ],
+   "symbols": [
+    "__TI2?AVbad_cast@@"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7880239
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8154264
+    }
+   ],
+   "sha256": "725bfb3b5c0635106af686b38ff330ab6e34684be180a7c4bd5ee2584c042351"
+  },
+  {
+   "address": "007c6ce0",
+   "bytes": 16,
+   "archive": "COMSUPP.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95",
+   "member": "comraise.obj",
+   "member_index": 1,
+   "section_number": 7,
+   "section": ".xdata$x",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__TI1?AV_com_error@@ by comraise.obj at 00795fbc"
+   ],
+   "symbols": [
+    "__TI1?AV_com_error@@"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7954523
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8154328
+    }
+   ],
+   "sha256": "fcffea1d850c5fd955b27aa95b98d05e83ec21acaa31b7f8425fd1cf6c909320"
+  },
+  {
+   "address": "007c9000",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 7,
+   "section": ".CRT$XCA",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xc_a"
+   ],
+   "symbols": [
+    "___xc_a"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc86c",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 6,
+   "section": ".CRT$XCZ",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xc_z"
+   ],
+   "symbols": [
+    "___xc_z"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc870",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 9,
+   "section": ".CRT$XIA",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xi_a"
+   ],
+   "symbols": [
+    "___xi_a"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc884",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 8,
+   "section": ".CRT$XIZ",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xi_z"
+   ],
+   "symbols": [
+    "___xi_z"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc888",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 5,
+   "section": ".CRT$XPA",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xp_a"
+   ],
+   "symbols": [
+    "___xp_a"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc898",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 4,
+   "section": ".CRT$XPZ",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xp_z"
+   ],
+   "symbols": [
+    "___xp_z"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc89c",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 3,
+   "section": ".CRT$XTA",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xt_a"
+   ],
+   "symbols": [
+    "___xt_a"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "007cc8a4",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0init.obj",
+   "member_index": 340,
+   "section_number": 2,
+   "section": ".CRT$XTZ",
+   "admitted": "data-only member",
+   "evidence": [
+    "___xt_z"
+   ],
+   "symbols": [
+    "___xt_z"
+   ],
+   "relocations": [],
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+   "address": "0082ebf0",
+   "bytes": 20,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "fpinit.obj",
+   "member_index": 580,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__FPinit"
+   ],
+   "symbols": [
+    "__FPinit",
+    "__FPmtinit",
+    "__FPmtterm",
+    "__fltused",
+    "__ldused"
+   ],
+   "relocations": [
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7872838
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 7872861
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7872861
+    }
+   ],
+   "sha256": "3f0b5e74618af35a987dcc88a3dc00ccdbd0f2250395803461e0587425e0c1a8"
+  },
+  {
+   "address": "0082ec10",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "pow.obj",
+   "member_index": 624,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "POW_name by pow.obj at 007821b0",
+    "__half by pow.obj at 007821b0"
+   ],
+   "symbols": [
+    "POW_name",
+    "__half"
+   ],
+   "relocations": [],
+   "sha256": "dbf9bb47c4956c375a8f106a8383caf2958f9ea5249b31d5fe1e364a7547ebd4"
+  },
+  {
+   "address": "0082ec90",
+   "bytes": 640,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "_file.obj",
+   "member_index": 378,
+   "section_number": 4,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__iob",
+    "__iob by _file.obj at 0078453d",
+    "__iob by _file.obj at 007845f9"
+   ],
+   "symbols": [
+    "__iob"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 11712960
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 11712960
+    }
+   ],
+   "sha256": "70949d0e0c3294d39b8d66bf52417dc1a1ce8b95e4e0526a46909e6071c1d35f"
+  },
+  {
+   "address": "0082ef10",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "exsup.obj",
+   "member_index": 251,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__NLG_Destination by exsup.obj at 007851dc"
+   ],
+   "symbols": [
+    "__NLG_Destination"
+   ],
+   "relocations": [],
+   "sha256": "3081097c647dde03b70e440e85945cc86c977d8402a4b62c04b8b023a511056e"
+  },
+  {
+   "address": "0082ef20",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "floor.obj",
+   "member_index": 604,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_newcw by floor.obj at 007855a9"
+   ],
+   "symbols": [
+    "_newcw"
+   ],
+   "relocations": [],
+   "sha256": "10f89608e7d53bb83a5b7bffea44ff10456d2d09af24e6660b086ae40f6ed93a"
+  },
+  {
+   "address": "0082ef30",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "wincrt0.obj",
+   "member_index": 354,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___app_type",
+    "__aexit_rtn by wincrt0.obj at 00785ba8"
+   ],
+   "symbols": [
+    "___app_type",
+    "__aexit_rtn"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 7884525
+    }
+   ],
+   "sha256": "7585ff820a62fb501df23a27fc50e36f8d53fb12e82bb91717247b81ad81aa6b"
+  },
+  {
+   "address": "0082ef38",
+   "bytes": 192,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "mlock.obj",
+   "member_index": 344,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__locktable by mlock.obj at 00785bf1",
+    "__locktable by mlock.obj at 00785c1a",
+    "__locktable by mlock.obj at 00785c86"
+   ],
+   "symbols": [
+    "__locktable"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 11710512
+    },
+    {
+     "offset": 36,
+     "type": 6,
+     "resolved": 11710560
+    },
+    {
+     "offset": 52,
+     "type": 6,
+     "resolved": 11710584
+    },
+    {
+     "offset": 68,
+     "type": 6,
+     "resolved": 11710536
+    }
+   ],
+   "sha256": "05867f4d1a7545cfa54aff50b3e30c3c0a009f59ddf9b1d9bc11fd0a6708f4d0"
+  },
+  {
+   "address": "0082f000",
+   "bytes": 267,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "setlocal.obj",
+   "member_index": 310,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_?cachein@?1??_expandlocale@@9@9 by setlocal.obj at 007861be",
+    "_?cacheout@?1??_expandlocale@@9@9 by setlocal.obj at 007861be",
+    "__clocalestr by setlocal.obj at 00785fea"
+   ],
+   "symbols": [
+    "_?cachein@?1??_expandlocale@@9@9",
+    "_?cacheout@?1??_expandlocale@@9@9",
+    "__clocalestr"
+   ],
+   "relocations": [],
+   "sha256": "0f2e983822ec17a7bed60162f7362c11dce8895aa6b6cb68f07e7280c3f62182"
+  },
+  {
+   "address": "0082f110",
+   "bytes": 72,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "setlocal.obj",
+   "member_index": 310,
+   "section_number": 3,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___lc_category by setlocal.obj at 00785da4",
+    "___lc_category by setlocal.obj at 00785fea",
+    "___lc_category by setlocal.obj at 00786105"
+   ],
+   "symbols": [
+    "___lc_category"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8066812
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7889622
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8066800
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 8581120
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7926773
+    },
+    {
+     "offset": 24,
+     "type": 6,
+     "resolved": 8066788
+    },
+    {
+     "offset": 28,
+     "type": 6,
+     "resolved": 8581120
+    },
+    {
+     "offset": 32,
+     "type": 6,
+     "resolved": 7926192
+    },
+    {
+     "offset": 36,
+     "type": 6,
+     "resolved": 8066776
+    },
+    {
+     "offset": 40,
+     "type": 6,
+     "resolved": 8581120
+    },
+    {
+     "offset": 44,
+     "type": 6,
+     "resolved": 7925566
+    },
+    {
+     "offset": 48,
+     "type": 6,
+     "resolved": 8066764
+    },
+    {
+     "offset": 52,
+     "type": 6,
+     "resolved": 8581120
+    },
+    {
+     "offset": 56,
+     "type": 6,
+     "resolved": 7925042
+    },
+    {
+     "offset": 60,
+     "type": 6,
+     "resolved": 8066756
+    },
+    {
+     "offset": 64,
+     "type": 6,
+     "resolved": 8581120
+    },
+    {
+     "offset": 68,
+     "type": 6,
+     "resolved": 7923651
+    }
+   ],
+   "sha256": "063072a99cc15c76186eb38032b0594255968aa8e2a8d842baa63a5e751537fa"
+  },
+  {
+   "address": "0082f158",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "output.obj",
+   "member_index": 410,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___nullstring",
+    "___nullstring by output.obj at 00786535",
+    "___wnullstring"
+   ],
+   "symbols": [
+    "___nullstring",
+    "___wnullstring"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8066936
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 8066920
+    }
+   ],
+   "sha256": "3bddd32cd39faef24e8b2ce1ef8509b4eb8dd578b5b5daaaaae63c39e49fe287"
+  },
+  {
+   "address": "0082f160",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "cmiscdat.obj",
+   "member_index": 270,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "data-only member",
+   "evidence": [
+    "__cfltcvt_tab"
+   ],
+   "symbols": [
+    "__cfltcvt_tab"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 7931362
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 7931362
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 7931362
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 7931362
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 7931362
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 7931362
+    }
+   ],
+   "sha256": "6c77315db1373f1fdb5d7eb4f20507628d1e55e542aeb2750c672a1f65442a5b"
+  },
+  {
+   "address": "0082f180",
+   "bytes": 90,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "87tran.obj",
+   "member_index": 595,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__infinity",
+    "__infinity by 87tran.obj at 007871e0",
+    "__minfinity by 87tran.obj at 007871e0"
+   ],
+   "symbols": [
+    "__OP_EXPjmptab",
+    "__infinity",
+    "__logemax",
+    "__minfinity",
+    "_half",
+    "_log2max"
+   ],
+   "relocations": [
+    {
+     "offset": 74,
+     "type": 6,
+     "resolved": 7893489
+    },
+    {
+     "offset": 78,
+     "type": 6,
+     "resolved": 7894269
+    },
+    {
+     "offset": 82,
+     "type": 6,
+     "resolved": 7894274
+    },
+    {
+     "offset": 86,
+     "type": 6,
+     "resolved": 7893809
+    }
+   ],
+   "sha256": "35c8f0c8568a853f87397b9f0ecf60cddd86b78c0d0924970553f77f564c4224"
+  },
+  {
+   "address": "0082f1e0",
+   "bytes": 44,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "87disp.obj",
+   "member_index": 591,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "One by 87disp.obj at 007873f0",
+    "XAMtoTagTab by 87disp.obj at 007873f0",
+    "__indefinite"
+   ],
+   "symbols": [
+    "One",
+    "XAMtoTagTab",
+    "__indefinite",
+    "__piby2"
+   ],
+   "relocations": [],
+   "sha256": "67b2a936d02f70c88d6a039524a1cfc0a60559de9414b124a87d9d20c441a275"
+  },
+  {
+   "address": "0082f214",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "sbheap.obj",
+   "member_index": 134,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___sbh_threshold",
+    "___sbh_threshold by sbheap.obj at 007879f2",
+    "___sbh_threshold by sbheap.obj at 007879f8"
+   ],
+   "symbols": [
+    "___sbh_threshold"
+   ],
+   "relocations": [],
+   "sha256": "90b91b611ef66e8892a4053d8b791478195a4d6b1661394eedc4f38dd301062e"
+  },
+  {
+   "address": "0082f220",
+   "bytes": 522,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "ctype.obj",
+   "member_index": 272,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "data-only member",
+   "evidence": [
+    "__ctype",
+    "__pctype",
+    "__pwctype"
+   ],
+   "symbols": [
+    "__ctype",
+    "__pctype",
+    "__pwctype"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8581674
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 8581674
+    }
+   ],
+   "sha256": "4bf95074124c22df51c60d55123ec7a299da784b3d56b1b9bd45b577c40df699"
+  },
+  {
+   "address": "0082f42c",
+   "bytes": 12,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "nlsdata1.obj",
+   "member_index": 298,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "data-only member",
+   "evidence": [
+    "___decimal_point",
+    "___decimal_point_length",
+    "___mb_cur_max"
+   ],
+   "symbols": [
+    "___decimal_point",
+    "___decimal_point_length",
+    "___mb_cur_max"
+   ],
+   "relocations": [],
+   "sha256": "45fb2b0c15987b86b53ead635e76e203f8cfad29956dffb04a0b25afed5baefb"
+  },
+  {
+   "address": "0082f438",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "tidtable.obj",
+   "member_index": 349,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___tlsindex by tidtable.obj at 00789616",
+    "___tlsindex by tidtable.obj at 0078966a",
+    "___tlsindex by tidtable.obj at 0078969b"
+   ],
+   "symbols": [
+    "___tlsindex"
+   ],
+   "relocations": [],
+   "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+  },
+  {
+   "address": "0082f440",
+   "bytes": 360,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "dosmap.obj",
+   "member_index": 39,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_errtable by dosmap.obj at 007898ab"
+   ],
+   "symbols": [
+    "_errtable"
+   ],
+   "relocations": [],
+   "sha256": "dc5aaf854d47b0fa4deddacb6ff02e9a7d99cb1ac06c16e03e587d4599067fbe"
+  },
+  {
+   "address": "0082f5a8",
+   "bytes": 10,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "input.obj",
+   "member_index": 409,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_cbrackset by input.obj at 0078999d",
+    "_sbrackset by input.obj at 0078999d"
+   ],
+   "symbols": [
+    "_cbrackset",
+    "_sbrackset"
+   ],
+   "relocations": [],
+   "sha256": "46defc8b73841d863c678afe4b0e6cacda573e362a74d954e930fb83baa256f0"
+  },
+  {
+   "address": "0082f5b8",
+   "bytes": 36,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "ioinit.obj",
+   "member_index": 161,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___badioinfo"
+   ],
+   "symbols": [
+    "___badioinfo"
+   ],
+   "relocations": [],
+   "sha256": "80665b223945f7161ddaf54a8e552b960f060e265a9d792f341e629c06c7c1bb"
+  },
+  {
+   "address": "0082f5e0",
+   "bytes": 248,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "mbctype.obj",
+   "member_index": 205,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___rgcode_page_info by mbctype.obj at 0078b712",
+    "___rgctypeflag by mbctype.obj at 0078b712"
+   ],
+   "symbols": [
+    "___rgcode_page_info",
+    "___rgctypeflag"
+   ],
+   "relocations": [],
+   "sha256": "399b92a081fbb1977a25e8862ffc89fe6bea71dd4fadcfa0f09e99b75590b0b9"
+  },
+  {
+   "address": "0082f6d8",
+   "bytes": 16,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "winput.obj",
+   "member_index": 444,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_cbrackset by winput.obj at 0078bcfd",
+    "_sbrackset by winput.obj at 0078bcfd"
+   ],
+   "symbols": [
+    "_cbrackset",
+    "_sbrackset"
+   ],
+   "relocations": [],
+   "sha256": "cb3c7dc2b7a0ae84bc42725ade44127fecc73ba55cc42af1352af96f3e33edde"
+  },
+  {
+   "address": "0082f6e8",
+   "bytes": 216,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "fpexcept.obj",
+   "member_index": 627,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_?_names@?1??_get_fname@@9@9 by fpexcept.obj at 0078d43c"
+   ],
+   "symbols": [
+    "_?_names@?1??_get_fname@@9@9"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 8067352
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8067348
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 8067344
+    },
+    {
+     "offset": 28,
+     "type": 6,
+     "resolved": 8067336
+    },
+    {
+     "offset": 36,
+     "type": 6,
+     "resolved": 8067328
+    },
+    {
+     "offset": 44,
+     "type": 6,
+     "resolved": 8067320
+    },
+    {
+     "offset": 52,
+     "type": 6,
+     "resolved": 8067312
+    },
+    {
+     "offset": 60,
+     "type": 6,
+     "resolved": 8067304
+    },
+    {
+     "offset": 68,
+     "type": 6,
+     "resolved": 8067296
+    },
+    {
+     "offset": 76,
+     "type": 6,
+     "resolved": 8067288
+    },
+    {
+     "offset": 84,
+     "type": 6,
+     "resolved": 8067280
+    },
+    {
+     "offset": 92,
+     "type": 6,
+     "resolved": 8067272
+    },
+    {
+     "offset": 100,
+     "type": 6,
+     "resolved": 8067268
+    },
+    {
+     "offset": 108,
+     "type": 6,
+     "resolved": 8067264
+    },
+    {
+     "offset": 116,
+     "type": 6,
+     "resolved": 8067260
+    },
+    {
+     "offset": 124,
+     "type": 6,
+     "resolved": 8067252
+    },
+    {
+     "offset": 132,
+     "type": 6,
+     "resolved": 8067244
+    },
+    {
+     "offset": 140,
+     "type": 6,
+     "resolved": 8067236
+    },
+    {
+     "offset": 148,
+     "type": 6,
+     "resolved": 8067228
+    },
+    {
+     "offset": 156,
+     "type": 6,
+     "resolved": 8067220
+    },
+    {
+     "offset": 164,
+     "type": 6,
+     "resolved": 8067212
+    },
+    {
+     "offset": 172,
+     "type": 6,
+     "resolved": 8067204
+    },
+    {
+     "offset": 180,
+     "type": 6,
+     "resolved": 8067196
+    },
+    {
+     "offset": 188,
+     "type": 6,
+     "resolved": 8067188
+    },
+    {
+     "offset": 196,
+     "type": 6,
+     "resolved": 8067184
+    },
+    {
+     "offset": 204,
+     "type": 6,
+     "resolved": 8067180
+    },
+    {
+     "offset": 212,
+     "type": 6,
+     "resolved": 8067176
+    }
+   ],
+   "sha256": "3e73dd7a638c34d61fdb73be1a5401bdc1cc58544bbe2d788d0785e55c112a22"
+  },
+  {
+   "address": "0082f7c0",
+   "bytes": 40,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "util.obj",
+   "member_index": 632,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__d_ind",
+    "__d_inf",
+    "__d_max"
+   ],
+   "symbols": [
+    "__d_ind",
+    "__d_inf",
+    "__d_max",
+    "__d_min",
+    "__d_mzero"
+   ],
+   "relocations": [],
+   "sha256": "cc1c1e4c589abe517ac2b6d8f307be3b2d2ce1b37c4b86c85c1cfef3254bea2b"
+  },
+  {
+   "address": "0082f7e8",
+   "bytes": 24,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "fpctrl.obj",
+   "member_index": 605,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_over by fpctrl.obj at 0078d688",
+    "_under by fpctrl.obj at 0078d688"
+   ],
+   "symbols": [
+    "_over",
+    "_under"
+   ],
+   "relocations": [],
+   "sha256": "79fa05238af60f943f6d7fd7347de909cad4d821cfb2debafe3dbe3b93b20851"
+  },
+  {
+   "address": "0082f800",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "rmtmp.obj",
+   "member_index": 417,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__tmpoff"
+   ],
+   "symbols": [
+    "__tempoff",
+    "__tmpoff"
+   ],
+   "relocations": [],
+   "sha256": "64ed86b909d6d0502b64b28db0ea1272ffb358e20e9b1d88b63ccb07fa900cf5"
+  },
+  {
+   "address": "0082f808",
+   "bytes": 136,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "winxfltr.obj",
+   "member_index": 322,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__First_FPE_Indx",
+    "__First_FPE_Indx by winxfltr.obj at 0078dffe",
+    "__Num_FPE"
+   ],
+   "symbols": [
+    "__First_FPE_Indx",
+    "__Num_FPE",
+    "__XcptActTab",
+    "__XcptActTabCount",
+    "__XcptActTabSize"
+   ],
+   "relocations": [],
+   "sha256": "71e6cde22ce4cb78a3ac5542ed903171a30df24b4c9cd30980fe63f312c62931"
+  },
+  {
+   "address": "0082f890",
+   "bytes": 144,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0msg.obj",
+   "member_index": 341,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_rterrs by crt0msg.obj at 0078e63f",
+    "_rterrs by crt0msg.obj at 0078e792"
+   ],
+   "symbols": [
+    "_rterrs"
+   ],
+   "relocations": [
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 8067964
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8067920
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 8067876
+    },
+    {
+     "offset": 28,
+     "type": 6,
+     "resolved": 8067840
+    },
+    {
+     "offset": 36,
+     "type": 6,
+     "resolved": 8067796
+    },
+    {
+     "offset": 44,
+     "type": 6,
+     "resolved": 8067748
+    },
+    {
+     "offset": 52,
+     "type": 6,
+     "resolved": 8067712
+    },
+    {
+     "offset": 60,
+     "type": 6,
+     "resolved": 8067668
+    },
+    {
+     "offset": 68,
+     "type": 6,
+     "resolved": 8067612
+    },
+    {
+     "offset": 76,
+     "type": 6,
+     "resolved": 8067572
+    },
+    {
+     "offset": 84,
+     "type": 6,
+     "resolved": 8067516
+    },
+    {
+     "offset": 92,
+     "type": 6,
+     "resolved": 8067460
+    },
+    {
+     "offset": 100,
+     "type": 6,
+     "resolved": 8067420
+    },
+    {
+     "offset": 108,
+     "type": 6,
+     "resolved": 8067404
+    },
+    {
+     "offset": 116,
+     "type": 6,
+     "resolved": 8067388
+    },
+    {
+     "offset": 124,
+     "type": 6,
+     "resolved": 8067372
+    },
+    {
+     "offset": 132,
+     "type": 6,
+     "resolved": 8223980
+    },
+    {
+     "offset": 140,
+     "type": 6,
+     "resolved": 8067356
+    }
+   ],
+   "sha256": "65bf8c27b5bb88ae666b7bf1c994a4789a24b244d01d94a5420c3ecf8c1ed914"
+  },
+  {
+   "address": "0082f920",
+   "bytes": 1188,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getqloc.obj",
+   "member_index": 282,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___rgLocInfo by getqloc.obj at 0078fba1"
+   ],
+   "symbols": [
+    "___rgLocInfo"
+   ],
+   "relocations": [
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8068424
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 8068416
+    },
+    {
+     "offset": 56,
+     "type": 6,
+     "resolved": 8068408
+    },
+    {
+     "offset": 64,
+     "type": 6,
+     "resolved": 8068400
+    },
+    {
+     "offset": 100,
+     "type": 6,
+     "resolved": 8359444
+    },
+    {
+     "offset": 108,
+     "type": 6,
+     "resolved": 8068392
+    },
+    {
+     "offset": 144,
+     "type": 6,
+     "resolved": 8068380
+    },
+    {
+     "offset": 152,
+     "type": 6,
+     "resolved": 8068372
+    },
+    {
+     "offset": 188,
+     "type": 6,
+     "resolved": 8068364
+    },
+    {
+     "offset": 196,
+     "type": 6,
+     "resolved": 8068356
+    },
+    {
+     "offset": 232,
+     "type": 6,
+     "resolved": 8068348
+    },
+    {
+     "offset": 240,
+     "type": 6,
+     "resolved": 8068416
+    },
+    {
+     "offset": 276,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 284,
+     "type": 6,
+     "resolved": 8068340
+    },
+    {
+     "offset": 320,
+     "type": 6,
+     "resolved": 8359444
+    },
+    {
+     "offset": 328,
+     "type": 6,
+     "resolved": 8068332
+    },
+    {
+     "offset": 364,
+     "type": 6,
+     "resolved": 8359460
+    },
+    {
+     "offset": 372,
+     "type": 6,
+     "resolved": 8068324
+    },
+    {
+     "offset": 408,
+     "type": 6,
+     "resolved": 8068316
+    },
+    {
+     "offset": 416,
+     "type": 6,
+     "resolved": 8068304
+    },
+    {
+     "offset": 452,
+     "type": 6,
+     "resolved": 8068280
+    },
+    {
+     "offset": 460,
+     "type": 6,
+     "resolved": 8068416
+    },
+    {
+     "offset": 496,
+     "type": 6,
+     "resolved": 8359444
+    },
+    {
+     "offset": 504,
+     "type": 6,
+     "resolved": 8068272
+    },
+    {
+     "offset": 540,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 548,
+     "type": 6,
+     "resolved": 8068260
+    },
+    {
+     "offset": 584,
+     "type": 6,
+     "resolved": 8359444
+    },
+    {
+     "offset": 592,
+     "type": 6,
+     "resolved": 8068248
+    },
+    {
+     "offset": 628,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 636,
+     "type": 6,
+     "resolved": 8068236
+    },
+    {
+     "offset": 672,
+     "type": 6,
+     "resolved": 8359444
+    },
+    {
+     "offset": 680,
+     "type": 6,
+     "resolved": 8068224
+    },
+    {
+     "offset": 716,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 724,
+     "type": 6,
+     "resolved": 8068216
+    },
+    {
+     "offset": 760,
+     "type": 6,
+     "resolved": 8068316
+    },
+    {
+     "offset": 768,
+     "type": 6,
+     "resolved": 8068200
+    },
+    {
+     "offset": 804,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 812,
+     "type": 6,
+     "resolved": 8068180
+    },
+    {
+     "offset": 848,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 856,
+     "type": 6,
+     "resolved": 8068168
+    },
+    {
+     "offset": 892,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 900,
+     "type": 6,
+     "resolved": 8068156
+    },
+    {
+     "offset": 936,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 944,
+     "type": 6,
+     "resolved": 8068148
+    },
+    {
+     "offset": 980,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 988,
+     "type": 6,
+     "resolved": 8068136
+    },
+    {
+     "offset": 1024,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 1032,
+     "type": 6,
+     "resolved": 8068128
+    },
+    {
+     "offset": 1068,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 1076,
+     "type": 6,
+     "resolved": 8068120
+    },
+    {
+     "offset": 1112,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 1120,
+     "type": 6,
+     "resolved": 8068112
+    },
+    {
+     "offset": 1156,
+     "type": 6,
+     "resolved": 8359428
+    },
+    {
+     "offset": 1164,
+     "type": 6,
+     "resolved": 8068100
+    }
+   ],
+   "sha256": "1b1e0c7acb27bdc2f864281e835bb9dd1812111073b72f2bf8ea944f8b5e1a3a"
+  },
+  {
+   "address": "0082fdc4",
+   "bytes": 20,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getqloc.obj",
+   "member_index": 282,
+   "section_number": 38,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___rglangidNotDefault by getqloc.obj at 0078faea"
+   ],
+   "symbols": [
+    "___rglangidNotDefault"
+   ],
+   "relocations": [],
+   "sha256": "0f33fb8d4124bf1679554bb929642391f902f4e56707b51046fea01e93b62093"
+  },
+  {
+   "address": "0082fdd8",
+   "bytes": 184,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getqloc.obj",
+   "member_index": 282,
+   "section_number": 39,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___rg_country by getqloc.obj at 0078f43a"
+   ],
+   "symbols": [
+    "___rg_country"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8068688
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 8068680
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 8068672
+    },
+    {
+     "offset": 24,
+     "type": 6,
+     "resolved": 8068664
+    },
+    {
+     "offset": 32,
+     "type": 6,
+     "resolved": 8068656
+    },
+    {
+     "offset": 40,
+     "type": 6,
+     "resolved": 8068640
+    },
+    {
+     "offset": 48,
+     "type": 6,
+     "resolved": 8068632
+    },
+    {
+     "offset": 56,
+     "type": 6,
+     "resolved": 8068620
+    },
+    {
+     "offset": 64,
+     "type": 6,
+     "resolved": 8068608
+    },
+    {
+     "offset": 72,
+     "type": 6,
+     "resolved": 8068604
+    },
+    {
+     "offset": 80,
+     "type": 6,
+     "resolved": 8068592
+    },
+    {
+     "offset": 88,
+     "type": 6,
+     "resolved": 8068580
+    },
+    {
+     "offset": 96,
+     "type": 6,
+     "resolved": 8068568
+    },
+    {
+     "offset": 104,
+     "type": 6,
+     "resolved": 8068560
+    },
+    {
+     "offset": 112,
+     "type": 6,
+     "resolved": 8068544
+    },
+    {
+     "offset": 120,
+     "type": 6,
+     "resolved": 8068532
+    },
+    {
+     "offset": 128,
+     "type": 6,
+     "resolved": 8068516
+    },
+    {
+     "offset": 136,
+     "type": 6,
+     "resolved": 8068504
+    },
+    {
+     "offset": 144,
+     "type": 6,
+     "resolved": 8068484
+    },
+    {
+     "offset": 152,
+     "type": 6,
+     "resolved": 8359468
+    },
+    {
+     "offset": 160,
+     "type": 6,
+     "resolved": 8068468
+    },
+    {
+     "offset": 168,
+     "type": 6,
+     "resolved": 8068452
+    },
+    {
+     "offset": 176,
+     "type": 6,
+     "resolved": 8359480
+    }
+   ],
+   "sha256": "a419c056c388a9094297508db0aed25f986644495ef006ef3309784a08d9a9ea"
+  },
+  {
+   "address": "0082fe90",
+   "bytes": 520,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getqloc.obj",
+   "member_index": 282,
+   "section_number": 61,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___rg_language by getqloc.obj at 0078f43a"
+   ],
+   "symbols": [
+    "___rg_language"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8069720
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 8069700
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 8069680
+    },
+    {
+     "offset": 24,
+     "type": 6,
+     "resolved": 8069668
+    },
+    {
+     "offset": 32,
+     "type": 6,
+     "resolved": 8069660
+    },
+    {
+     "offset": 40,
+     "type": 6,
+     "resolved": 8069648
+    },
+    {
+     "offset": 48,
+     "type": 6,
+     "resolved": 8069644
+    },
+    {
+     "offset": 56,
+     "type": 6,
+     "resolved": 8069640
+    },
+    {
+     "offset": 64,
+     "type": 6,
+     "resolved": 8069632
+    },
+    {
+     "offset": 72,
+     "type": 6,
+     "resolved": 8069612
+    },
+    {
+     "offset": 80,
+     "type": 6,
+     "resolved": 8069592
+    },
+    {
+     "offset": 88,
+     "type": 6,
+     "resolved": 8069572
+    },
+    {
+     "offset": 96,
+     "type": 6,
+     "resolved": 8069552
+    },
+    {
+     "offset": 104,
+     "type": 6,
+     "resolved": 8069536
+    },
+    {
+     "offset": 112,
+     "type": 6,
+     "resolved": 8069516
+    },
+    {
+     "offset": 120,
+     "type": 6,
+     "resolved": 8069504
+    },
+    {
+     "offset": 128,
+     "type": 6,
+     "resolved": 8069488
+    },
+    {
+     "offset": 136,
+     "type": 6,
+     "resolved": 8069476
+    },
+    {
+     "offset": 144,
+     "type": 6,
+     "resolved": 8069456
+    },
+    {
+     "offset": 152,
+     "type": 6,
+     "resolved": 8069444
+    },
+    {
+     "offset": 160,
+     "type": 6,
+     "resolved": 8069428
+    },
+    {
+     "offset": 168,
+     "type": 6,
+     "resolved": 8069416
+    },
+    {
+     "offset": 176,
+     "type": 6,
+     "resolved": 8069392
+    },
+    {
+     "offset": 184,
+     "type": 6,
+     "resolved": 8069364
+    },
+    {
+     "offset": 192,
+     "type": 6,
+     "resolved": 8069352
+    },
+    {
+     "offset": 200,
+     "type": 6,
+     "resolved": 8069340
+    },
+    {
+     "offset": 208,
+     "type": 6,
+     "resolved": 8069328
+    },
+    {
+     "offset": 216,
+     "type": 6,
+     "resolved": 8069312
+    },
+    {
+     "offset": 224,
+     "type": 6,
+     "resolved": 8069296
+    },
+    {
+     "offset": 232,
+     "type": 6,
+     "resolved": 8069276
+    },
+    {
+     "offset": 240,
+     "type": 6,
+     "resolved": 8069260
+    },
+    {
+     "offset": 248,
+     "type": 6,
+     "resolved": 8069244
+    },
+    {
+     "offset": 256,
+     "type": 6,
+     "resolved": 8069224
+    },
+    {
+     "offset": 264,
+     "type": 6,
+     "resolved": 8069204
+    },
+    {
+     "offset": 272,
+     "type": 6,
+     "resolved": 8069188
+    },
+    {
+     "offset": 280,
+     "type": 6,
+     "resolved": 8069172
+    },
+    {
+     "offset": 288,
+     "type": 6,
+     "resolved": 8069156
+    },
+    {
+     "offset": 296,
+     "type": 6,
+     "resolved": 8069144
+    },
+    {
+     "offset": 304,
+     "type": 6,
+     "resolved": 8069124
+    },
+    {
+     "offset": 312,
+     "type": 6,
+     "resolved": 8069104
+    },
+    {
+     "offset": 320,
+     "type": 6,
+     "resolved": 8069080
+    },
+    {
+     "offset": 328,
+     "type": 6,
+     "resolved": 8069060
+    },
+    {
+     "offset": 336,
+     "type": 6,
+     "resolved": 8069044
+    },
+    {
+     "offset": 344,
+     "type": 6,
+     "resolved": 8069028
+    },
+    {
+     "offset": 352,
+     "type": 6,
+     "resolved": 8069008
+    },
+    {
+     "offset": 360,
+     "type": 6,
+     "resolved": 8068988
+    },
+    {
+     "offset": 368,
+     "type": 6,
+     "resolved": 8068960
+    },
+    {
+     "offset": 376,
+     "type": 6,
+     "resolved": 8068944
+    },
+    {
+     "offset": 384,
+     "type": 6,
+     "resolved": 8068924
+    },
+    {
+     "offset": 392,
+     "type": 6,
+     "resolved": 8068904
+    },
+    {
+     "offset": 400,
+     "type": 6,
+     "resolved": 8068884
+    },
+    {
+     "offset": 408,
+     "type": 6,
+     "resolved": 8068868
+    },
+    {
+     "offset": 416,
+     "type": 6,
+     "resolved": 8068852
+    },
+    {
+     "offset": 424,
+     "type": 6,
+     "resolved": 8068832
+    },
+    {
+     "offset": 432,
+     "type": 6,
+     "resolved": 8068816
+    },
+    {
+     "offset": 440,
+     "type": 6,
+     "resolved": 8068796
+    },
+    {
+     "offset": 448,
+     "type": 6,
+     "resolved": 8068780
+    },
+    {
+     "offset": 456,
+     "type": 6,
+     "resolved": 8068760
+    },
+    {
+     "offset": 464,
+     "type": 6,
+     "resolved": 8068744
+    },
+    {
+     "offset": 472,
+     "type": 6,
+     "resolved": 8068724
+    },
+    {
+     "offset": 480,
+     "type": 6,
+     "resolved": 8068708
+    },
+    {
+     "offset": 488,
+     "type": 6,
+     "resolved": 8068700
+    },
+    {
+     "offset": 496,
+     "type": 6,
+     "resolved": 8359468
+    },
+    {
+     "offset": 504,
+     "type": 6,
+     "resolved": 8359480
+    },
+    {
+     "offset": 512,
+     "type": 6,
+     "resolved": 8068696
+    }
+   ],
+   "sha256": "64ef14400a4469b2a0281b5c5b2b0aeb7958a8f37dafef812d17255a1057b9e8"
+  },
+  {
+   "address": "008300a0",
+   "bytes": 48,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "intrncvt.obj",
+   "member_index": 581,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_DoubleFormat by intrncvt.obj at 0079032b",
+    "_FloatFormat by intrncvt.obj at 00790341"
+   ],
+   "symbols": [
+    "_DoubleFormat",
+    "_FloatFormat"
+   ],
+   "relocations": [],
+   "sha256": "d00493890edadbfe0400e51640472c2aa1b2a324755875dca5886e4ba6d9f3dd"
+  },
+  {
+   "address": "008300d0",
+   "bytes": 352,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "adj_fdiv.obj",
+   "member_index": 599,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "big_number by adj_fdiv.obj at 007905f0",
+    "dispatch_table by adj_fdiv.obj at 007905f0",
+    "fdiv_risc_table by adj_fdiv.obj at 007905f0"
+   ],
+   "symbols": [
+    "big_number",
+    "dispatch_table",
+    "fdiv_risc_table",
+    "fdiv_scale_1",
+    "fdiv_scale_2",
+    "fprem_risc_table",
+    "half",
+    "one_shl_63"
+   ],
+   "relocations": [
+    {
+     "offset": 94,
+     "type": 6,
+     "resolved": 7931668
+    },
+    {
+     "offset": 98,
+     "type": 6,
+     "resolved": 7931674
+    },
+    {
+     "offset": 102,
+     "type": 6,
+     "resolved": 7931679
+    },
+    {
+     "offset": 106,
+     "type": 6,
+     "resolved": 7931685
+    },
+    {
+     "offset": 110,
+     "type": 6,
+     "resolved": 7931690
+    },
+    {
+     "offset": 114,
+     "type": 6,
+     "resolved": 7931696
+    },
+    {
+     "offset": 118,
+     "type": 6,
+     "resolved": 7931702
+    },
+    {
+     "offset": 122,
+     "type": 6,
+     "resolved": 7931708
+    },
+    {
+     "offset": 126,
+     "type": 6,
+     "resolved": 7931714
+    },
+    {
+     "offset": 130,
+     "type": 6,
+     "resolved": 7931742
+    },
+    {
+     "offset": 134,
+     "type": 6,
+     "resolved": 7931747
+    },
+    {
+     "offset": 138,
+     "type": 6,
+     "resolved": 7931769
+    },
+    {
+     "offset": 142,
+     "type": 6,
+     "resolved": 7931774
+    },
+    {
+     "offset": 146,
+     "type": 6,
+     "resolved": 7931802
+    },
+    {
+     "offset": 150,
+     "type": 6,
+     "resolved": 7931818
+    },
+    {
+     "offset": 154,
+     "type": 6,
+     "resolved": 7931838
+    },
+    {
+     "offset": 158,
+     "type": 6,
+     "resolved": 7931854
+    },
+    {
+     "offset": 162,
+     "type": 6,
+     "resolved": 7931886
+    },
+    {
+     "offset": 166,
+     "type": 6,
+     "resolved": 7931891
+    },
+    {
+     "offset": 170,
+     "type": 6,
+     "resolved": 7931917
+    },
+    {
+     "offset": 174,
+     "type": 6,
+     "resolved": 7931922
+    },
+    {
+     "offset": 178,
+     "type": 6,
+     "resolved": 7931954
+    },
+    {
+     "offset": 182,
+     "type": 6,
+     "resolved": 7931974
+    },
+    {
+     "offset": 186,
+     "type": 6,
+     "resolved": 7931998
+    },
+    {
+     "offset": 190,
+     "type": 6,
+     "resolved": 7932018
+    },
+    {
+     "offset": 194,
+     "type": 6,
+     "resolved": 7932050
+    },
+    {
+     "offset": 198,
+     "type": 6,
+     "resolved": 7932055
+    },
+    {
+     "offset": 202,
+     "type": 6,
+     "resolved": 7932081
+    },
+    {
+     "offset": 206,
+     "type": 6,
+     "resolved": 7932086
+    },
+    {
+     "offset": 210,
+     "type": 6,
+     "resolved": 7932118
+    },
+    {
+     "offset": 214,
+     "type": 6,
+     "resolved": 7932138
+    },
+    {
+     "offset": 218,
+     "type": 6,
+     "resolved": 7932162
+    },
+    {
+     "offset": 222,
+     "type": 6,
+     "resolved": 7932182
+    },
+    {
+     "offset": 226,
+     "type": 6,
+     "resolved": 7932214
+    },
+    {
+     "offset": 230,
+     "type": 6,
+     "resolved": 7932219
+    },
+    {
+     "offset": 234,
+     "type": 6,
+     "resolved": 7932245
+    },
+    {
+     "offset": 238,
+     "type": 6,
+     "resolved": 7932250
+    },
+    {
+     "offset": 242,
+     "type": 6,
+     "resolved": 7932282
+    },
+    {
+     "offset": 246,
+     "type": 6,
+     "resolved": 7932302
+    },
+    {
+     "offset": 250,
+     "type": 6,
+     "resolved": 7932326
+    },
+    {
+     "offset": 254,
+     "type": 6,
+     "resolved": 7932346
+    },
+    {
+     "offset": 258,
+     "type": 6,
+     "resolved": 7932378
+    },
+    {
+     "offset": 262,
+     "type": 6,
+     "resolved": 7932383
+    },
+    {
+     "offset": 266,
+     "type": 6,
+     "resolved": 7932409
+    },
+    {
+     "offset": 270,
+     "type": 6,
+     "resolved": 7932414
+    },
+    {
+     "offset": 274,
+     "type": 6,
+     "resolved": 7932446
+    },
+    {
+     "offset": 278,
+     "type": 6,
+     "resolved": 7932466
+    },
+    {
+     "offset": 282,
+     "type": 6,
+     "resolved": 7932490
+    },
+    {
+     "offset": 286,
+     "type": 6,
+     "resolved": 7932510
+    },
+    {
+     "offset": 290,
+     "type": 6,
+     "resolved": 7932542
+    },
+    {
+     "offset": 294,
+     "type": 6,
+     "resolved": 7932547
+    },
+    {
+     "offset": 298,
+     "type": 6,
+     "resolved": 7932573
+    },
+    {
+     "offset": 302,
+     "type": 6,
+     "resolved": 7932578
+    },
+    {
+     "offset": 306,
+     "type": 6,
+     "resolved": 7932610
+    },
+    {
+     "offset": 310,
+     "type": 6,
+     "resolved": 7932630
+    },
+    {
+     "offset": 314,
+     "type": 6,
+     "resolved": 7932654
+    },
+    {
+     "offset": 318,
+     "type": 6,
+     "resolved": 7932674
+    },
+    {
+     "offset": 322,
+     "type": 6,
+     "resolved": 7932706
+    },
+    {
+     "offset": 326,
+     "type": 6,
+     "resolved": 7932711
+    },
+    {
+     "offset": 330,
+     "type": 6,
+     "resolved": 7932737
+    },
+    {
+     "offset": 334,
+     "type": 6,
+     "resolved": 7932742
+    },
+    {
+     "offset": 338,
+     "type": 6,
+     "resolved": 7932774
+    },
+    {
+     "offset": 342,
+     "type": 6,
+     "resolved": 7932794
+    },
+    {
+     "offset": 346,
+     "type": 6,
+     "resolved": 7932818
+    }
+   ],
+   "sha256": "7019c8a6572a644537dd077e24ce52b26e74c809a9c9523952dc91c05bae65bb"
+  },
+  {
+   "address": "00830230",
+   "bytes": 148,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "timeset.obj",
+   "member_index": 567,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "data-only member",
+   "evidence": [
+    "__daylight",
+    "__dstbias",
+    "__timezone"
+   ],
+   "symbols": [
+    "__daylight",
+    "__dstbias",
+    "__timezone",
+    "__tzname",
+    "_tzdst",
+    "_tzstd"
+   ],
+   "relocations": [
+    {
+     "offset": 140,
+     "type": 6,
+     "resolved": 8585788
+    },
+    {
+     "offset": 144,
+     "type": 6,
+     "resolved": 8585852
+    }
+   ],
+   "sha256": "12543b325e903dcfc2fbfc3143811b370517de4d23b08ee9a6bebb43264fa21e"
+  },
+  {
+   "address": "008302c8",
+   "bytes": 28,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "tzset.obj",
+   "member_index": 568,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_dstend by tzset.obj at 007924fa",
+    "_dstend by tzset.obj at 007927a2",
+    "_dstend by tzset.obj at 0079294e"
+   ],
+   "symbols": [
+    "_dstend",
+    "_dststart"
+   ],
+   "relocations": [],
+   "sha256": "3f8cac84bfdeae39d9ee7db0e3c41bd128f75b50ef891999d342dfbc671fb221"
+  },
+  {
+   "address": "008302e4",
+   "bytes": 104,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "days.obj",
+   "member_index": 555,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "data-only member",
+   "evidence": [
+    "__days",
+    "__lpdays"
+   ],
+   "symbols": [
+    "__days",
+    "__lpdays"
+   ],
+   "relocations": [],
+   "sha256": "c7bae0c8ca6ab58a041bf992c18cc8853c4732f07caa47d49f7b5bb446356be7"
+  },
+  {
+   "address": "0083034c",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "matherr.obj",
+   "member_index": 631,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__matherr_flag"
+   ],
+   "symbols": [
+    "__matherr_flag"
+   ],
+   "relocations": [],
+   "sha256": "ee668c09cd59ec598c72c344113e4dc44d6a14a89da2358cf8a8fb2f47c3c865"
+  },
+  {
+   "address": "00830350",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "strftime.obj",
+   "member_index": 562,
+   "section_number": 2,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___lc_time_curr",
+    "___lc_time_curr by strftime.obj at 00793d98",
+    "___lc_time_curr by strftime.obj at 00793e27"
+   ],
+   "symbols": [
+    "___lc_time_curr"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8586072
+    }
+   ],
+   "sha256": "905ca0cde6f9ff8447859d11e88670c5ae1176cf50ad5c75266182e6f475f405"
+  },
+  {
+   "address": "00830358",
+   "bytes": 172,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "strftime.obj",
+   "member_index": 562,
+   "section_number": 3,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___lc_time_c"
+   ],
+   "symbols": [
+    "___lc_time_c"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 8070244
+    },
+    {
+     "offset": 4,
+     "type": 6,
+     "resolved": 8070240
+    },
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 8070236
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 8070232
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 8070228
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 8070224
+    },
+    {
+     "offset": 24,
+     "type": 6,
+     "resolved": 8070220
+    },
+    {
+     "offset": 28,
+     "type": 6,
+     "resolved": 8070212
+    },
+    {
+     "offset": 32,
+     "type": 6,
+     "resolved": 8070204
+    },
+    {
+     "offset": 36,
+     "type": 6,
+     "resolved": 8070196
+    },
+    {
+     "offset": 40,
+     "type": 6,
+     "resolved": 8070184
+    },
+    {
+     "offset": 44,
+     "type": 6,
+     "resolved": 8070172
+    },
+    {
+     "offset": 48,
+     "type": 6,
+     "resolved": 8070164
+    },
+    {
+     "offset": 52,
+     "type": 6,
+     "resolved": 8070152
+    },
+    {
+     "offset": 56,
+     "type": 6,
+     "resolved": 8070148
+    },
+    {
+     "offset": 60,
+     "type": 6,
+     "resolved": 8070144
+    },
+    {
+     "offset": 64,
+     "type": 6,
+     "resolved": 8070140
+    },
+    {
+     "offset": 68,
+     "type": 6,
+     "resolved": 8070136
+    },
+    {
+     "offset": 72,
+     "type": 6,
+     "resolved": 8070132
+    },
+    {
+     "offset": 76,
+     "type": 6,
+     "resolved": 8070128
+    },
+    {
+     "offset": 80,
+     "type": 6,
+     "resolved": 8070124
+    },
+    {
+     "offset": 84,
+     "type": 6,
+     "resolved": 8070120
+    },
+    {
+     "offset": 88,
+     "type": 6,
+     "resolved": 8070116
+    },
+    {
+     "offset": 92,
+     "type": 6,
+     "resolved": 8070112
+    },
+    {
+     "offset": 96,
+     "type": 6,
+     "resolved": 8070108
+    },
+    {
+     "offset": 100,
+     "type": 6,
+     "resolved": 8070104
+    },
+    {
+     "offset": 104,
+     "type": 6,
+     "resolved": 8070096
+    },
+    {
+     "offset": 108,
+     "type": 6,
+     "resolved": 8070084
+    },
+    {
+     "offset": 112,
+     "type": 6,
+     "resolved": 8070076
+    },
+    {
+     "offset": 116,
+     "type": 6,
+     "resolved": 8070068
+    },
+    {
+     "offset": 120,
+     "type": 6,
+     "resolved": 8070132
+    },
+    {
+     "offset": 124,
+     "type": 6,
+     "resolved": 8070060
+    },
+    {
+     "offset": 128,
+     "type": 6,
+     "resolved": 8070052
+    },
+    {
+     "offset": 132,
+     "type": 6,
+     "resolved": 8070044
+    },
+    {
+     "offset": 136,
+     "type": 6,
+     "resolved": 8070032
+    },
+    {
+     "offset": 140,
+     "type": 6,
+     "resolved": 8070024
+    },
+    {
+     "offset": 144,
+     "type": 6,
+     "resolved": 8070012
+    },
+    {
+     "offset": 148,
+     "type": 6,
+     "resolved": 8070000
+    },
+    {
+     "offset": 152,
+     "type": 6,
+     "resolved": 8069996
+    },
+    {
+     "offset": 156,
+     "type": 6,
+     "resolved": 8069992
+    },
+    {
+     "offset": 160,
+     "type": 6,
+     "resolved": 8069984
+    },
+    {
+     "offset": 164,
+     "type": 6,
+     "resolved": 8069964
+    },
+    {
+     "offset": 168,
+     "type": 6,
+     "resolved": 8069956
+    }
+   ],
+   "sha256": "2939babc02503b2851d5fd215cb122c601e1ede43a4a8855b18fd5ba308dd1c3"
+  },
+  {
+   "address": "00830408",
+   "bytes": 60,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "lconv.obj",
+   "member_index": 291,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "___lconv",
+    "___lconv by lconv.obj at 00794ad8",
+    "___lconv_c"
+   ],
+   "symbols": [
+    "___lconv",
+    "___lconv_c",
+    "___lconv_static_decimal"
+   ],
+   "relocations": [
+    {
+     "offset": 8,
+     "type": 6,
+     "resolved": 8586248
+    },
+    {
+     "offset": 12,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 16,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 20,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 24,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 28,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 32,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 36,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 40,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 44,
+     "type": 6,
+     "resolved": 11711368
+    },
+    {
+     "offset": 56,
+     "type": 6,
+     "resolved": 8586256
+    }
+   ],
+   "sha256": "20c5d1b7753857016794e30099c38054e2e68d9445ea9039e8bf2873ce29e2f6"
+  },
+  {
+   "address": "00830444",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "hooks.obj",
+   "member_index": 66,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "?__pInconsistency@@3P6AXXZA by hooks.obj at 0079545d"
+   ],
+   "symbols": [
+    "?__pInconsistency@@3P6AXXZA"
+   ],
+   "relocations": [
+    {
+     "offset": 0,
+     "type": 6,
+     "resolved": 7951332
+    }
+   ],
+   "sha256": "45d613837193f6c685ac1e37f3e96b430b96aae16e47efe55fa1cf9b42a85653"
+  },
+  {
+   "address": "00830448",
+   "bytes": 700,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "constpow.obj",
+   "member_index": 578,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "data-only member",
+   "evidence": [
+    "__pow10neg",
+    "__pow10pos"
+   ],
+   "symbols": [
+    "__pow10neg",
+    "__pow10pos"
+   ],
+   "relocations": [],
+   "sha256": "1be6b9bcfbebc370831ae298fcf28d4fbfe45d9537d311ef7b9ab09ac525e9f0"
+  },
+  {
+   "address": "00830708",
+   "bytes": 16,
+   "archive": "COMSUPP.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95",
+   "member": "comsupp.obj",
+   "member_index": 2,
+   "section_number": 7,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__GUID_df0b3d60_548f_101b_8e65_08002b2bd119 by comsupp.obj at 0079594e"
+   ],
+   "symbols": [
+    "__GUID_df0b3d60_548f_101b_8e65_08002b2bd119"
+   ],
+   "relocations": [],
+   "sha256": "d5556205fa405333ecbb9cf5c3b1de7531576993aecbcb10022dfd9456c873f2"
+  },
+  {
+   "address": "00830718",
+   "bytes": 16,
+   "archive": "COMSUPP.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95",
+   "member": "comsupp.obj",
+   "member_index": 2,
+   "section_number": 12,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__GUID_1cf2b120_547d_101b_8e65_08002b2bd119 by comsupp.obj at 007959eb"
+   ],
+   "symbols": [
+    "__GUID_1cf2b120_547d_101b_8e65_08002b2bd119"
+   ],
+   "relocations": [],
+   "sha256": "f345ecb2198169a176dbb6947f33e941939aca452f4a419ea5f6f0d48b3e84f8"
+  },
+  {
+   "address": "00830728",
+   "bytes": 16,
+   "archive": "COMSUPP.LIB",
+   "archive_role": "VC6 RTM",
+   "archive_sha256": "8fa400883dcada21b59d9768d7b2d66426a2e646c95097f540ffe6724511ee95",
+   "member": "comsupp.obj",
+   "member_index": 2,
+   "section_number": 13,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__GUID_00020400_0000_0000_c000_000000000046 by comsupp.obj at 007959eb"
+   ],
+   "symbols": [
+    "__GUID_00020400_0000_0000_c000_000000000046"
+   ],
+   "relocations": [],
+   "sha256": "94e533e1caca7ce05541668bf5235540c85083fb4468e1b29f76bc4b41b57083"
+  },
+  {
+   "address": "00830758",
+   "bytes": 836,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "getch.obj",
+   "member_index": 178,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "_EnhancedKeys by getch.obj at 00796654",
+    "_NormalKeys by getch.obj at 00796654",
+    "_chbuf by getch.obj at 0079642f"
+   ],
+   "symbols": [
+    "_EnhancedKeys",
+    "_NormalKeys",
+    "_chbuf"
+   ],
+   "relocations": [],
+   "sha256": "1f58f05c86c122bfb9331b3454c4824d2004c229ae5e7bbc9bfbcb152ae49a8a"
+  },
+  {
+   "address": "00830aa0",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "initcon.obj",
+   "member_index": 160,
+   "section_number": 1,
+   "section": ".data",
+   "admitted": "member linked by the ledger",
+   "evidence": [
+    "__confh",
+    "__confh by initcon.obj at 00797330",
+    "__confh by initcon.obj at 0079734f"
+   ],
+   "symbols": [
+    "__confh",
+    "__coninpfh"
+   ],
+   "relocations": [],
+   "sha256": "d68892270a4358c723fefd6c3df811000689d276a7b15205c65037a41a989cce"
+  }
+ ],
+ "data_skipped": [
+  {
+   "member": "typinfo.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b15e0",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "a_map.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1804",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "a_map.obj",
+   "section": ".rdata",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1808",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "a_str.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1804",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "a_str.obj",
+   "section": ".rdata",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1808",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "getqloc.obj",
+   "section": ".rdata",
+   "bytes": 7,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007f8e24",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "getqloc.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007f8e04",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "getqloc.obj",
+   "section": ".rdata",
+   "bytes": 7,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007f8e14",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "getqloc.obj",
+   "section": ".rdata",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007f8e38",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "getqloc.obj",
+   "section": ".rdata",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007f8e2c",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "initnum.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007dbe44",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "setlocal.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007d27e4",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "setlocal.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007cf3bc",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "setlocal.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007dbe44",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "setlocal.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007cf730",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "w_map.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1804",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "w_map.obj",
+   "section": ".rdata",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1808",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "w_str.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1804",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "w_str.obj",
+   "section": ".rdata",
+   "bytes": 4,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007b1808",
+   "reason": "overlaps a placed section"
+  },
+  {
+   "member": "crt0msg.obj",
+   "section": ".rdata",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007d7cec",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "crt0msg.obj",
+   "section": ".rdata",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007f3820",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "tmpfile.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007dbe44",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "tmpfile.obj",
+   "section": ".rdata",
+   "bytes": 2,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "007cc944",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "cvt.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079b610",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "floor.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079a708",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "powhlp.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079a708",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "powhlp.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079b610",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "powhlp.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079a6f8",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "testfdiv.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079a708",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "fpexcept.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079b610",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "ieeemisc.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079b610",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "ieeemisc.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079a708",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "ldexp.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079b610",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "ldexp.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079a708",
+   "reason": "COMDAT an accepted row references: the game's copy"
+  },
+  {
+   "member": "util.obj",
+   "section": ".rdata",
+   "bytes": 8,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "address": "0079b610",
+   "reason": "COMDAT an accepted row references: the game's copy"
   }
  ]
 }
