@@ -4712,3 +4712,5 @@ bool DynamicVectorClass<MultiMission const *>::Add(MultiMission const * const & 
 
 HouseClass * ObserverHouse;
 bool LobbyDialogFlag;
+
+int ObserverMode;
