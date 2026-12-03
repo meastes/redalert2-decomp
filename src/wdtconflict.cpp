@@ -173,7 +173,7 @@ WideWstring Conflict::Describe_Options(void) const // RA2: 0x00727960, the text 
 /// </summary>
 /// <param name="territory">The territory to read.</param>
 /// <returns>Returns with the territory's starting unit count.</returns>
-int __fastcall WDT_Get_Unit_Count(WDTTerritory const * territory) // RA2: 0x00727B70, the getter of the WDT:UnitCount option
+int __fastcall WorldDominationTour::WDT_Get_Unit_Count(WDTTerritory const * territory) // RA2: 0x00727B70, the getter of the WDT:UnitCount option
 {
 	return(territory->UnitCount);
 }
@@ -185,7 +185,7 @@ int __fastcall WDT_Get_Unit_Count(WDTTerritory const * territory) // RA2: 0x0072
 /// </summary>
 /// <param name="territory">The territory to read.</param>
 /// <returns>Returns with the territory's tech level.</returns>
-int __fastcall WDT_Get_Tech_Level(WDTTerritory const * territory) // RA2: 0x00727B80, the getter of the WDT:TechLevel option
+int __fastcall WorldDominationTour::WDT_Get_Tech_Level(WDTTerritory const * territory) // RA2: 0x00727B80, the getter of the WDT:TechLevel option
 {
 	return(territory->TechLevel);
 }

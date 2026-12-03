@@ -12,11 +12,11 @@
 #include <comdef.h>
 #include "fastmath.h"
 
-SavegameInformation::SavegameInformation(void)
+SaveVersionInfo::SaveVersionInfo(void)
 {
 	InternalVersion = 0;
 	Version = 0;
-	Campaign = -1;
+	CampaignNumber = -1;
 	ScenarioNumber = 0;
 	GameType = 0;
 	ScenarioDescription[0] = 0;
@@ -32,12 +32,12 @@ SavegameInformation::SavegameInformation(void)
 	LastSaveTime.dwHighDateTime = 0;
 }
 
-void SavegameInformation::Set_Version(int num)
+void SaveVersionInfo::Set_Version(int num)
 {
 	Version = num;
 }
 
-int SavegameInformation::Get_Version(void)
+int SaveVersionInfo::Get_Version(void)
 {
 	return Version;
 }

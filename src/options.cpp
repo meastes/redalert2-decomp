@@ -810,7 +810,7 @@ BOOL CALLBACK Hotkey_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARA
 				}
 
 				HWND key_label = GetDlgItem(window, IDC_KEY_CURRENT_SHORTCUT);
-				OwnerDraw::Get_Keyboard_Key_String(Key_To_Hotkey(key), buffer);
+				OwnerDraw::Hotkey_Text(Key_To_Hotkey(key), buffer);
 				SendMessage(key_label, OD_SETTEXTW, 0, (LPARAM)buffer);
 
 				HWND hotkey = GetDlgItem(window, IDC_KEY_HOTKEY);

@@ -168,7 +168,6 @@ class UnitClass : public FootClass
 		virtual double Tiberium_Load(void) const override;
 		double Weed_Load(void) const; // RA2: not a virtual
 		virtual bool IsUnderEMP(void) const override;
-		virtual int Get_Max_Speed(void) const override;
 		bool Is_Route_Broken(Cell const & from, Cell const & to) const;
 		virtual bool Unknown_Virtual_0(int code, int) override; // RA2: 0x709890, the INoticeSink virtual
 		virtual void ReceiveGunner(FootClass * gunner) override; // RA2: 0x709A20

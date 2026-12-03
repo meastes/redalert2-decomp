@@ -259,7 +259,7 @@ namespace OwnerDraw {
 	bool Subclass_Dialog(HWND window, LPARAM lParam);
 
 	int Capture_Mouse(void);
-	int Release_Mouse(void);
+	int Capture_Mouse_After_Dialog(void);
 
 	HWND Begin_Dialog(int id, DLGPROC proc, LPARAM param = 0); // RA2: param
 	void Display_Dialog(HWND window);
@@ -276,7 +276,7 @@ namespace OwnerDraw {
 
 	HWND Custom_Message_Box(wchar_t const * btn1txt, wchar_t const * btn2txt = NULL, bool * cancelled = NULL); // RA2: wide text
 	void Set_Custom_Message_Box_Text(HWND window, wchar_t const * text); // RA2: wide text
-	void __fastcall Get_Keyboard_Key_String(unsigned short hotkey, wchar_t * text); // RA2: 0x5FC600; the key name of a hotkey value
+	void __fastcall Hotkey_Text(unsigned short hotkey, wchar_t * text); // RA2: 0x5FC600; the key name of a hotkey value
 };
 
 

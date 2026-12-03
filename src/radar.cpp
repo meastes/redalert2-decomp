@@ -138,8 +138,8 @@ void Remove_Speech_Hold(void); // RA2: 0x00716950
 void Flush_Speech(void); // RA2: 0x007157B0
 void __fastcall Queue_Speech(int voice, int position, int priority); // RA2: 0x007158C0
 bool __fastcall Is_Speech_Finished(int voice); // RA2: 0x00716690
-void Pause_Game_Audio(void); // RA2: 0x005A0B10
-void Resume_Game_Audio(void); // RA2: 0x005A0AC0
+void Movie_Audio_Suspend(void); // RA2: 0x005A0B10
+void Movie_Audio_Resume(void); // RA2: 0x005A0AC0
 void __fastcall Set_Frame_Rate_Limit(int value); // RA2: 0x0053D820
 void __fastcall Hold_Scenario(int seconds); // RA2: 0x0065C1F0
 void Release_Scenario(void); // RA2: 0x0065C310
@@ -2515,7 +2515,7 @@ void RadarClass::Update_Transmission(void)
 			if (IngameVQ.Count() == 0 || AudioStreamerAllFaded()) {
 				if (IngameVQ.Count()) {
 					Remove_Speech_Hold();
-					Pause_Game_Audio();
+					Movie_Audio_Suspend();
 				}
 				Radar_Activate(RMODE_MOVIE, false);
 				MovieSound.EndLooping();
@@ -2587,7 +2587,7 @@ void RadarClass::Play_Movie(void)
 		DebugString("Radar: Movie done.\n");
 		RadarState = RSTATE_MOVIE_DONE;
 		Radar_Activate(SuspendedRadarMode, false);
-		Resume_Game_Audio();
+		Movie_Audio_Resume();
 		hold = has;
 		MovieSound.EndLooping();
 		MovieSound.SetEvent((AudioEvent *)VocClass::PlayGlobal(Rule->MovieOff, 1.0f, 0x2000), NULL);

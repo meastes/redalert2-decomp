@@ -837,7 +837,7 @@ void MapRegionClass::Create_Water_Regions(void)
 		Cell cell = RMGCellData[i].CellID;
 		CellClass *cptr = &Map[cell];
 		if (RMGCellData[i].RegionID == -1 && RMGCellData[i].CellID != Cell(0,0)) {
-			if (cptr->Is_Tile_With_Water() || cptr->Is_Tile_Swamp()) {
+			if (cptr->Is_Tile_With_Water() || cptr->Is_Tile_Clear_To_Green_LAT()) {
 				Create_Region_From_Cell(cptr);
 			}
 		}
@@ -10633,7 +10633,7 @@ void MapGeneratorClass::Generate_Swamp(DynamicVectorClass<Cell> &cells, int last
 
 	while (swamp_origin == CELL_NONE) {
 		Cell c = cells[Pick_Random_UInt(0, cells.Count() - 1)];
-		if (!Map[c].Is_Tile_Swamp()) {
+		if (!Map[c].Is_Tile_Clear_To_Green_LAT()) {
 			swamp_origin = c;
 		}
 

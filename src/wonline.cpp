@@ -172,8 +172,8 @@ int g_Col_GamePrivate;
 int g_Col_GameObserver;
 int g_Col_GamePingTime;
 bool g_GameListRefreshing;
-void __fastcall Clear_Listbox(HWND list);
-void __fastcall Get_Window_Item_Text(HWND list, int row, Wstring & text);
+int __fastcall Clear_List_Box(HWND list);
+LRESULT __fastcall Get_List_Item_Text(HWND list, WPARAM row, Wstring & text);
 /*
 **	Initializes OLE and COM for the life of the program.
 */
@@ -1526,9 +1526,9 @@ void Refresh_Lobby_List(void)
 
 	Wstring selected;
 	int top_row = SendMessageA(list, LB_GETTOPINDEX, 0, 0);
-	if (top_row != -1) Get_Window_Item_Text(list, top_row, selected);
+	if (top_row != -1) Get_List_Item_Text(list, top_row, selected);
 	SendMessageA(list, OD_DISABLEPAINT, 0, 1);
-	Clear_Listbox(list);
+	Clear_List_Box(list);
 
 	int count = g_UserChannels.length();
 	for (int i = 0; i < count; ++i) {
@@ -1689,10 +1689,10 @@ void Refresh_Game_List(void)
 
 	Wstring selected;
 	int selected_row = SendMessageA(list, LB_GETCURSEL, 0, 0);
-	if (selected_row != -1) Get_Window_Item_Text(list, selected_row, selected);
+	if (selected_row != -1) Get_List_Item_Text(list, selected_row, selected);
 	Wstring top;
 	int top_row = SendMessageA(list, LB_GETTOPINDEX, 0, 0);
-	if (top_row != -1) Get_Window_Item_Text(list, top_row, top);
+	if (top_row != -1) Get_List_Item_Text(list, top_row, top);
 	SendMessageA(list, OD_DISABLEPAINT, 0, 1);
 	g_GameListRefreshing = true;
 	SendMessageA(list, LB_RESETCONTENT, 0, 0);
@@ -6101,7 +6101,7 @@ bool Populate_Server_Choices(HWND list, bool combo) // RA2: 0x007454C0, not in T
 	if (combo) {
 		Clear_ComboBox(list);
 	} else {
-		Clear_Listbox(list);
+		Clear_List_Box(list);
 	}
 	if (g_Servers.length() == 1) { // RA2: only the entry 0 of the list: no server to choose from
 		if (combo) {
@@ -6553,8 +6553,8 @@ int __fastcall Reply_To_Last_Pager(wchar_t const * text) // RA2: 0x007466C0, not
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x005FEE70, before a dialog paints (netdlg2.cpp declares it the same way)
 void __fastcall Dialog_On_WM_DRAWITEM(long item); // RA2: 0x005FE380
 WideWstring __fastcall Limit_Name_Text(HWND control); // RA2: 0x005CCF50, defined in netshare.cpp
-void __fastcall Get_Window_Wide_Text(HWND window, WideWstring & text); // RA2: 0x00600E50
-void __fastcall Get_Window_Text(HWND window, Wstring & text); // RA2: 0x00600DF0, the narrow form of Get_Window_Wide_Text
+LRESULT __fastcall Get_Control_Wide_Text(HWND window, WideWstring & text); // RA2: 0x00600E50
+LRESULT __fastcall Get_Control_Text(HWND window, Wstring & text); // RA2: 0x00600DF0, the narrow form of Get_Control_Wide_Text
 void __fastcall Save_Observer_Mode(void); // RA2: 0x005CD3A0, defined in netshare.cpp
 void __fastcall Update_Observer_Buttons(HWND dialog); // RA2: 0x005CD540, defined in netshare.cpp
 void __fastcall Darken_Surface(Surface * surface, bool update); // RA2: 0x005159B0, defined in init.cpp
@@ -6890,7 +6890,7 @@ BOOL CALLBACK Wonline_Main_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 				case 0x608: {
 					WideWstring text;
 					HWND input = GetDlgItem(window, 0x540);
-					Get_Window_Wide_Text(input, text);
+					Get_Control_Wide_Text(input, text);
 					SendMessage(input, 0x4B2, 0, (LPARAM)L"");
 					SetFocus(input);
 					if (g_OwnSquadID) {
@@ -7067,9 +7067,9 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 			return 0;
 		case 0x5c1: {
 			Wstring name;
-			Get_Window_Text((HWND)lparam,name);
+			Get_Control_Text((HWND)lparam,name);
 			WideWstring text;
-			Get_Window_Wide_Text(GetDlgItem(window,0x540),text);
+			Get_Control_Wide_Text(GetDlgItem(window,0x540),text);
 			BOOL enabled=(name.length()>0 && text.length()>0)?1:0;
 			EnableWindow(GetDlgItem(window,0x5c2),enabled);
 			return 0;
@@ -7082,7 +7082,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 			SetFocus(edit);
 			if(!g_pChat) return 0;
 			Wstring name;
-			Get_Window_Text(GetDlgItem(window,0x5c1),name);
+			Get_Control_Text(GetDlgItem(window,0x5c1),name);
 			name.truncate(9u);
 			User user;
 			strcpy((char *)user.name,name.get());
@@ -7130,7 +7130,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 				} else {
 					WideWstring text;
 					HWND edit=GetDlgItem(window,0x540);
-					Get_Window_Wide_Text(edit,text);
+					Get_Control_Wide_Text(edit,text);
 					SendMessageA(edit,0x4b2,0,(LPARAM)L"");
 					SetFocus(edit);
 					User user;
@@ -7173,7 +7173,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 	case 0x540: {
 		WideWstring text=Limit_Name_Text((HWND)lparam);
 		Wstring name;
-		Get_Window_Text(GetDlgItem(window,0x5c1),name);
+		Get_Control_Text(GetDlgItem(window,0x5c1),name);
 		BOOL enabled=(text.length()>0 && name.length()>0)?1:0;
 		EnableWindow(GetDlgItem(window,0x5c2),enabled);
 		return 0;
@@ -7241,7 +7241,7 @@ LRESULT CALLBACK Create_Game_Dialog_Proc(HWND window,UINT message,WPARAM wparam,
 		case 1: {
 			g_MaxPlayers=5;
 			Wstring password;
-			Get_Window_Text(GetDlgItem(window,0x72c),password);
+			Get_Control_Text(GetDlgItem(window,0x72c),password);
 			control->Text=password;
 			control->Set_Window((unsigned)window,(HWND)1);
 			return 0;
@@ -7270,7 +7270,7 @@ LRESULT CALLBACK Create_Game_Dialog_Proc(HWND window,UINT message,WPARAM wparam,
 		case 0x72c:
 			if(lparam) {
 				Wstring password;
-				Get_Window_Text((HWND)lparam,password);
+				Get_Control_Text((HWND)lparam,password);
 				EnableWindow(GetDlgItem(window,1),!password.containsAny(" ,;"));
 			}
 			return 0;
@@ -7332,7 +7332,7 @@ LRESULT CALLBACK Wonline_Password_Dialog_Proc(HWND window,UINT message,WPARAM wp
 		switch(wparam&0xffff) {
 		case 1: {
 			Wstring password;
-			Get_Window_Text(GetDlgItem(window,0x72c),password);
+			Get_Control_Text(GetDlgItem(window,0x72c),password);
 			control->Text=password;
 			control->Set_Window((unsigned)window,(HWND)1);
 			return 0;
@@ -7343,7 +7343,7 @@ LRESULT CALLBACK Wonline_Password_Dialog_Proc(HWND window,UINT message,WPARAM wp
 		case 0x72c:
 			if(lparam) {
 				Wstring password;
-				Get_Window_Text((HWND)lparam,password);
+				Get_Control_Text((HWND)lparam,password);
 				EnableWindow(GetDlgItem(window,1),!password.containsAny(" ,;"));
 			}
 			return 0;
@@ -7383,23 +7383,23 @@ LRESULT CALLBACK Birthdate_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LP
 		case 1: {
 			g_BirthdateEmail.clear();
 			HWND edit=GetDlgItem(window,0x626);
-			if (edit) Get_Window_Text(edit, g_BirthdateEmail);
+			if (edit) Get_Control_Text(edit, g_BirthdateEmail);
 			g_AccountBirthMonth.clear();
 			edit=GetDlgItem(window,0x62e);
 			if(edit) {
-				Get_Window_Text(edit,g_AccountBirthMonth);
+				Get_Control_Text(edit,g_AccountBirthMonth);
 				g_BirthdateMonth=atoi(g_AccountBirthMonth.get());
 			} else g_BirthdateMonth=0;
 			g_AccountBirthDay.clear();
 			edit=GetDlgItem(window,0x62f);
 			if(edit) {
-				Get_Window_Text(edit,g_AccountBirthDay);
+				Get_Control_Text(edit,g_AccountBirthDay);
 				g_BirthdateDay=atoi(g_AccountBirthDay.get());
 			}
 			g_AccountBirthYear.clear();
 			edit=GetDlgItem(window,0x630);
 			if(edit) {
-				Get_Window_Text(edit,g_AccountBirthYear);
+				Get_Control_Text(edit,g_AccountBirthYear);
 				g_BirthdateYear=atoi(g_AccountBirthYear.get());
 			}
 			g_BirthdateNewsletter=0;
@@ -7449,7 +7449,7 @@ LRESULT CALLBACK Birthdate_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LP
 }
 
 
-namespace OwnerDraw { int __fastcall Dialog_ID_Of_Window(HWND control); }
+int __fastcall Dialog_ID_Of_Window(HWND control);
 LRESULT CALLBACK Account_Details_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
 	switch(message) {
@@ -7462,20 +7462,20 @@ LRESULT CALLBACK Account_Details_Dialog_Proc(HWND window,UINT message,WPARAM wpa
 	case 0x111:
 		switch(wparam&0xffff) {
 		case 1: {
-			int kind=OwnerDraw::Dialog_ID_Of_Window(window);
+			int kind=::Dialog_ID_Of_Window(window);
 			g_AccountName.clear();
 			HWND edit=GetDlgItem(window,0x628);
-			if(edit) Get_Window_Text(edit,g_AccountName);
+			if(edit) Get_Control_Text(edit,g_AccountName);
 			g_AccountPassword.clear();
 			edit=GetDlgItem(window,0x72c);
-			if(edit) Get_Window_Text(edit,g_AccountPassword);
+			if(edit) Get_Control_Text(edit,g_AccountPassword);
 			g_AccountPasswordCheck.clear();
 			edit=GetDlgItem(window,0x627);
-			if(edit) Get_Window_Text(edit,g_AccountPasswordCheck);
+			if(edit) Get_Control_Text(edit,g_AccountPasswordCheck);
 			if(kind==0xf3) {
 				g_AccountParentEmail.clear();
 				edit=GetDlgItem(window,0x5e5);
-				if(edit) Get_Window_Text(edit,g_AccountParentEmail);
+				if(edit) Get_Control_Text(edit,g_AccountParentEmail);
 			} else if(kind==0xf4) {
 				g_AccountShareInfo=0;
 				edit=GetDlgItem(window,0x66b);
@@ -10847,7 +10847,7 @@ LRESULT CALLBACK Wonline_Profile_Login_Dialog_Proc(HWND window, UINT message, WP
 			switch (HIWORD(wparam)) {
 			case CBN_SELCHANGE: {
 				Wstring server;
-				Get_Window_Text((HWND)lparam, server);
+				Get_Control_Text((HWND)lparam, server);
 				rc_ptr<PlayerProfile> profile = PlayerProfile::Load(g_NickName);
 				if (profile.Get()) {
 					profile->SetName(&server);
@@ -11145,7 +11145,7 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 				if ((unsigned short)(wparam >> 16) == CBN_EDITCHANGE && keeps_profiles) break;
 				if (g_AccountDialogUpdating) break;
 				Wstring text;
-				Get_Window_Text((HWND)lparam, text);
+				Get_Control_Text((HWND)lparam, text);
 				bool match = Recall_Stored_Login(text);
 				bool remember = match || g_RememberLogin;
 				if (!match) {
@@ -11175,7 +11175,7 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 		case 0x629: // RA2: the server box
 			if (WS_Find_Dialog(0x11D) && g_PlayerProfile.Get()) {
 				Wstring server;
-				Get_Window_Text(GetDlgItem(window, 0x629), server);
+				Get_Control_Text(GetDlgItem(window, 0x629), server);
 				g_PlayerProfile->SetName(&server);
 				return(0);
 			}
@@ -11215,9 +11215,9 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 		case 0x72C: // RA2: the password box
 			if ((unsigned short)(wparam >> 16) == EN_CHANGE && !g_AccountDialogUpdating) {
 				g_PlaintextPassword = true;
-				Get_Window_Text((HWND)lparam, g_LoginPassword);
+				Get_Control_Text((HWND)lparam, g_LoginPassword);
 				Wstring text;
-				Get_Window_Text(GetDlgItem(window, 0x628), text);
+				Get_Control_Text(GetDlgItem(window, 0x628), text);
 				bool valid = text.length() > 0 && g_LoginPassword.length() == 8;
 				HWND check = GetDlgItem(window, 0x72D);
 				SendMessageA(check, 0x49D, 0, 1);
@@ -11347,9 +11347,9 @@ LRESULT CALLBACK Wonline_Account_Dialog_Proc(HWND window, UINT message, WPARAM w
 		return(0);
 	}
 	case 0x4DA: { // RA2: Enter in the password box
-		Get_Window_Text(GetDlgItem(window, 0x72C), g_LoginPassword);
+		Get_Control_Text(GetDlgItem(window, 0x72C), g_LoginPassword);
 		Wstring text;
-		Get_Window_Text(GetDlgItem(window, 0x628), text);
+		Get_Control_Text(GetDlgItem(window, 0x628), text);
 		if (text.length() > 0 && g_LoginPassword.length() == 8) {
 			PostMessageA(GetDlgItem(window, 0x539), BM_CLICK, 0, 0);
 		}
@@ -11886,13 +11886,13 @@ BOOL CALLBACK Buddy_Message_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 			switch (wparam >> 16) {
 			case EN_CHANGE: {
 				WideWstring text;
-				Get_Window_Wide_Text((HWND)lparam, text);
+				Get_Control_Wide_Text((HWND)lparam, text);
 				EnableWindow(GetDlgItem(window, 0x5C2), text.length() > 0);
 				break;
 			}
 			case EN_UPDATE: {
 				WideWstring text;
-				Get_Window_Wide_Text((HWND)lparam, text);
+				Get_Control_Wide_Text((HWND)lparam, text);
 				text.trimTrailing(L"\n\r");
 				return(FALSE);
 			}
@@ -11904,7 +11904,7 @@ BOOL CALLBACK Buddy_Message_Dialog_Proc(HWND window, UINT message, WPARAM wparam
 		case 0x5C2: {
 			WideWstring text;
 			HWND edit = GetDlgItem(window, 0x540);
-			Get_Window_Wide_Text(edit, text);
+			Get_Control_Wide_Text(edit, text);
 			SendMessageA(edit, 0x4B2, 0, (LPARAM)L"");
 			if (text.length() > 0) {
 				text.trimTrailing(L"\n\r");
@@ -11979,19 +11979,19 @@ BOOL CALLBACK Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 			switch ((unsigned short)(wparam >> 16)) {
 			case EN_CHANGE: {
 				WideWstring text;
-				Get_Window_Wide_Text((HWND)lparam, text);
+				Get_Control_Wide_Text((HWND)lparam, text);
 				EnableWindow(GetDlgItem(window, 0x5C2), text.length() > 0);
 				return(FALSE);
 			}
 			case EN_UPDATE: {
 				WideWstring text;
-				Get_Window_Wide_Text((HWND)lparam, text);
+				Get_Control_Wide_Text((HWND)lparam, text);
 				text.trimTrailing(L"\n\r");
 				return(FALSE);
 			}
 			case EN_MAXTEXT: {
 				WideWstring text;
-				Get_Window_Wide_Text((HWND)lparam, text);
+				Get_Control_Wide_Text((HWND)lparam, text);
 				text.trimTrailing(L"\n\r");
 				if (text.length() > 0) SendMessageA(GetDlgItem(window, 0x5C2), BM_CLICK, 0, 0);
 				return(FALSE);
@@ -12011,7 +12011,7 @@ BOOL CALLBACK Page_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		case 0x5C2: {
 			WideWstring text;
 			HWND edit = GetDlgItem(window, 0x540);
-			Get_Window_Wide_Text(edit, text);
+			Get_Control_Wide_Text(edit, text);
 			SendMessageA(edit, 0x4B2, 0, (LPARAM)L"");
 			Wstring name = Get_Page_Recipient(GetDlgItem(window, 0x53F));
 			if (name.length() > 0 && text.length() > 0) {
@@ -12066,7 +12066,7 @@ LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 		case 0x540:
 			if ((unsigned short)(wparam >> 16) != 0) {
 				Wstring name;
-				Get_Window_Text((HWND)lparam, name);
+				Get_Control_Text((HWND)lparam, name);
 				EnableWindow(GetDlgItem(window, 0x702), Can_Add_Buddy(name));
 			}
 			break;
@@ -12076,7 +12076,7 @@ LRESULT CALLBACK Add_Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam,
 		case 0x702: {
 			Wstring name;
 			HWND edit = GetDlgItem(window, 0x540);
-			Get_Window_Text(edit, name);
+			Get_Control_Text(edit, name);
 			SendMessageA(edit, 0x4B4, 0, (LPARAM) "");
 			if (Can_Add_Buddy(name)) {
 				Request_Add_Buddy(name);
@@ -12145,7 +12145,7 @@ BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 		case 0x540:
 			if (HIWORD(wparam) == EN_CHANGE) {
 				Wstring text;
-				Get_Window_Text((HWND)lparam, text);
+				Get_Control_Text((HWND)lparam, text);
 				EnableWindow(GetDlgItem(window, 0x702), text.length() != 0);
 			}
 			return(FALSE);
@@ -12172,7 +12172,7 @@ BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 			case LBN_SELCHANGE: {
 				int selected = SendMessageA((HWND)lparam, LB_GETCURSEL, 0, 0);
 				if (selected == -1) g_SelectedBuddy.clear();
-				else Get_Window_Item_Text((HWND)lparam, selected, g_SelectedBuddy);
+				else Get_List_Item_Text((HWND)lparam, selected, g_SelectedBuddy);
 				Update_Buddy_Buttons(window);
 				Update_Buddy_Profile(window);
 				return(FALSE);
@@ -12200,7 +12200,7 @@ BOOL CALLBACK Buddy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LPARAM
 			int selected = SendMessageA(list, LB_GETCURSEL, 0, 0);
 			if (selected != -1) {
 				Wstring name;
-				Get_Window_Item_Text(list, selected, name);
+				Get_List_Item_Text(list, selected, name);
 				Remove_Buddy(name);
 				SendMessageA(list, LB_DELETESTRING, selected, 0);
 				g_SelectedBuddy.clear();

@@ -65,7 +65,7 @@ LRESULT __fastcall Get_List_Item_Wide_Text(HWND window, WPARAM index, WideWstrin
 void __fastcall Dialog_On_WM_PAINT(HWND dialog); // RA2: 0x005FEE70, defined in ownrdraw.cpp
 void __fastcall Dialog_On_WM_DRAWITEM(long item);
 void __fastcall Show_Dialog(HWND dialog, int kind);
-void __fastcall Move_Default_Button_Owner(HWND window);
+namespace OwnerDraw { void __fastcall Move_Default_Button_Owner(HWND window); }
 void __fastcall Slide_Pending_Dialog(HWND window); // RA2: 0x005E5F20, defined in ownrdraw.cpp
 MultiplayerGameMode * First_Game_Mode(void); // RA2: 0x005B6EC0, defined in the game mode list
 int Net2SetHouseAndColor(char const * who, int house, int color); // RA2: 0x005BCCF0, defined in netdlg2.cpp
@@ -555,7 +555,7 @@ int ODMessageBox(const wchar_t * text, int type, bool (*callback)(void), bool la
 			HWND ok = GetDlgItem(dialog, IDOK);
 			SetWindowLong(ok, GWL_STYLE, GetWindowLong(ok, GWL_STYLE) | WS_VISIBLE);
 			if (large) {
-				Move_Default_Button_Owner(ok);
+				OwnerDraw::Move_Default_Button_Owner(ok);
 			}
 		} else if (type == MB_OKCANCEL) {
 			HWND ok = GetDlgItem(dialog, IDOK);
@@ -4468,12 +4468,12 @@ void __fastcall Load_Lobby_Options(HWND dialog, SessionOptionsClass * options) /
 }
 
 
-void __fastcall Get_Window_Wide_Text(HWND window, WideWstring & text); // RA2: 0x00600E50, the text of a window, as Get_List_Item_Wide_Text for a list box item
+LRESULT __fastcall Get_Control_Wide_Text(HWND window, WideWstring & text); // RA2: 0x00600E50, the text of a window, as Get_List_Item_Wide_Text for a list box item
 
 WideWstring __fastcall Limit_Name_Text(HWND control) // RA2: 0x005CCF50, not in TibSun; the text of a name edit with the line breaks cut off; it is cut to what the lobby allows: 120 characters, or the ones below 0x100 after the first wider character (40 at least) in a name with wider characters
 {
 	WideWstring text;
-	Get_Window_Wide_Text(control, text);
+	Get_Control_Wide_Text(control, text);
 	unsigned int limit = 120;
 	if (!text.Is_Narrow()) {
 		unsigned int i;

@@ -26461,7 +26461,7 @@
     "entry": "00727b70",
     "body": 6,
     "padding": 10,
-    "symbol": "?WDT_Get_Unit_Count@@YIHPBVWDTTerritory@@@Z",
+    "symbol": "?WDT_Get_Unit_Count@WorldDominationTour@@YIHPBVWDTTerritory@@@Z",
     "main_symbol": "?WDTTerritory_Get_Unit_Count@@YIHPBVWDTTerritory@@@Z",
     "main_source": "src/recovered/wdtconflict.cpp"
    },
@@ -26469,7 +26469,7 @@
     "entry": "00727b80",
     "body": 6,
     "padding": 10,
-    "symbol": "?WDT_Get_Tech_Level@@YIHPBVWDTTerritory@@@Z",
+    "symbol": "?WDT_Get_Tech_Level@WorldDominationTour@@YIHPBVWDTTerritory@@@Z",
     "main_symbol": "?WDTTerritory_Get_Tech_Level@@YIHPBVWDTTerritory@@@Z",
     "main_source": "src/recovered/wdtconflict.cpp"
    },
@@ -30089,7 +30089,9 @@
    "_CELL_SLOPE_ANGLE": "00a70fd8",
    "_COORD_NONE": "00a70fe0",
    "_LEVEL_LEPTON_H": "00a71018",
-   "_RECT_NONE": "00a70fb0"
+   "_RECT_NONE": "00a70fb0",
+   "?AudioSetDeviceFormat@@YIXXZ": "0040a770",
+   "?AudioSetPrimaryFormat@@YIXHHH@Z": "0040a6e0"
   }
  },
  "tagtype": {
@@ -39486,7 +39488,8 @@
    "?Fetch_Object_Size@VoxelAnimTypeClass@@UBEHXZ": "0070ee20",
    "?Compute_CRC@VoxelAnimTypeClass@@UBEXAAVCRCEngine@@@Z": "0070eab0",
    "?Read_INI@VoxelAnimTypeClass@@UAE_NABVCCINIClass@@@Z": "0070e470",
-   "?Create_And_Place@VoxelAnimTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "0070ee30"
+   "?Create_And_Place@VoxelAnimTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z": "0070ee30",
+   "?Get_TechnoType@CCINIClass@@QBEPAVTechnoTypeClass@@PBD0@Z": "0046c2f0"
   }
  },
  "bullettype": {
@@ -47844,7 +47847,8 @@
    }
   ],
   "references": {
-   "_RECT_NONE": "00839d60"
+   "_RECT_NONE": "00839d60",
+   "?AudioGetLogVolume@@YIHH@Z": "0040a820"
   },
   "partial_ok": true
  },
@@ -48768,7 +48772,8 @@
    "?Write_INI@TriggerTypeClass@@UBE_NAAVCCINIClass@@@Z": "006ee8c0",
    "?Fetch_RTTI@TriggerTypeClass@@UBE?AW4RTTIType@@XZ": "006eeec0",
    "?Fetch_Object_Size@TriggerTypeClass@@UBEHXZ": "006eeed0",
-   "?Fetch_Heap_ID@TriggerTypeClass@@UBEHXZ": "006eeee0"
+   "?Fetch_Heap_ID@TriggerTypeClass@@UBEHXZ": "006eeee0",
+   "?Action_Flags@@YIHH@Z": "006b2df0"
   }
  },
  "winstub": {
@@ -69436,7 +69441,8 @@
    "?HotkeyName@OptionsClass@@0QBDB": "007a77a8",
    "?IntroMovieEntry@@3UMovieEntry@@A": "007e8248",
    "?AlliedMovieList@@3PAUMovieEntry@@A": "007e8258",
-   "?SovietMovieList@@3PAUMovieEntry@@A": "007e82f8"
+   "?SovietMovieList@@3PAUMovieEntry@@A": "007e82f8",
+   "?Hotkey_Text@OwnerDraw@@YIXGPAG@Z": "005fc600"
   },
   "partial_ok": true
  },
@@ -69823,7 +69829,7 @@
     "entry": "00659240",
     "body": 97,
     "padding": 15,
-    "symbol": "??0SavegameInformation@@QAE@XZ",
+    "symbol": "??0SaveVersionInfo@@QAE@XZ",
     "main_symbol": "??0SaveVersionInfo@@QAE@XZ",
     "main_source": "src/recovered/savever.cpp"
    },
@@ -69831,7 +69837,7 @@
     "entry": "006592b0",
     "body": 10,
     "padding": 6,
-    "symbol": "?Set_Version@SavegameInformation@@QAEXH@Z",
+    "symbol": "?Set_Version@SaveVersionInfo@@QAEXH@Z",
     "main_symbol": "?Set_Version@SaveVersionInfo@@QAEXH@Z",
     "main_source": "src/recovered/savever.cpp"
    },
@@ -69839,7 +69845,7 @@
     "entry": "006592c0",
     "body": 4,
     "padding": 12,
-    "symbol": "?Get_Version@SavegameInformation@@QAEHXZ",
+    "symbol": "?Get_Version@SaveVersionInfo@@QAEHXZ",
     "main_symbol": "?Get_Version@SaveVersionInfo@@QBEHXZ",
     "main_source": "src/recovered/savever.cpp"
    },
@@ -80418,7 +80424,8 @@
    "??_C@_0BG@JGA@RMGVegetationMaximums?$AA@": "007e1814",
    "??_C@_0BH@IGBL@TemperateOrePatchLamps?$AA@": "007e174c",
    "??_C@_0P@MAEF@SnowAmbientRed?$AA@": "007e1794",
-   "_?section@?1??Read_RMG_INI@MapGeneratorClass@@QAEXXZ@4PBDB": "007e0be4"
+   "_?section@?1??Read_RMG_INI@MapGeneratorClass@@QAEXXZ@4PBDB": "007e0be4",
+   "?Is_Tile_Clear_To_Green_LAT@CellClass@@QBE_NXZ": "0047b9c0"
   },
   "partial_ok": true,
   "data_bound_by": {
@@ -91183,7 +91190,9 @@
    "??_7?$VectorClass@PBVMultiMission@@@@6B@": "007a7388",
    "??_7?$DynamicVectorClass@PBVMultiMission@@@@6B@": "007a73a8",
    "_MapListBusy": "00a72d58",
-   "_ModeWarningShown": "00a72d59"
+   "_ModeWarningShown": "00a72d59",
+   "?Get_Control_Wide_Text@@YIJPAUHWND__@@AAVWideWstring@@@Z": "00600e50",
+   "?Move_Default_Button_Owner@OwnerDraw@@YIXPAUHWND__@@@Z": "005e8fa0"
   },
   "partial_ok": true
  },
@@ -94256,7 +94265,8 @@
    "??_C@_0CN@LDAF@Carrier?5Detect?5is?5false?4?5Abortin@": "007f1f3c",
    "??_C@_0DI@OCKB@Player?5?$CFs?5failed?5to?5make?5it?5into@": "007f1f04",
    "__real@8@3ffeffbe76c8b4395800": "007a9220",
-   "__real@8@3ffeffdf3b645a1cb000": "007a9228"
+   "__real@8@3ffeffdf3b645a1cb000": "007a9228",
+   "?Get_Splash_Bar_Drawer@@YAPAVConvertClass@@XZ": "006f2490"
   },
   "partial_ok": true
  },
@@ -97792,7 +97802,9 @@
    "_RAD_60": "00ab6358",
    "_RAD_90": "00ab6310",
    "_RECT_NONE": "00ab6320",
-   "_$S193": "00ab6308"
+   "_$S193": "00ab6308",
+   "?Movie_Audio_Suspend@@YIXXZ": "005a0b10",
+   "?Movie_Audio_Resume@@YIXXZ": "005a0ac0"
   },
   "partial_ok": true,
   "held_reason": "worker",
@@ -118813,7 +118825,11 @@
    "?Get_Mouse_Point@WWMouseClass@@UBE?AVPoint2D@@XZ": "007736d0",
    "?Show_Mouse@WWMouseClass@@UAEXXZ": "00772ac0",
    "?Capture_Mouse@WWMouseClass@@UAEXXZ": "00772dd0",
-   "?Set_Mouse_Point@WWMouseClass@@UAEXHH@Z": "007736f0"
+   "?Set_Mouse_Point@WWMouseClass@@UAEXHH@Z": "007736f0",
+   "_MouseThreadActive": "00b2af64",
+   "_MouseThreadInfo": "00b2af30",
+   "_MouseThreadID": "00b2af50",
+   "_MouseThread": "00b2af4c"
   },
   "partial_ok": true
  },
@@ -123371,7 +123387,9 @@
    "?Advance@MSFrameAnim@@UAE_NPAVSurface@@AAV?$TRect@H@@@Z": "00729200",
    "?Redraw@MSFrameAnim@@UAEXPAVSurface@@PBV?$TRect@H@@@Z": "00729220",
    "?Get_Rect@MSFrameAnim@@UBE?AV?$TRect@H@@XZ": "007292b0",
-   "??_7?$VectorClass@VCentroid@WorldDominationTour@@@@6B@": "007af298"
+   "??_7?$VectorClass@VCentroid@WorldDominationTour@@@@6B@": "007af298",
+   "?Restore_Anims@MSEngine@@QAEXABV?$TRect@H@@@Z": "005b3800",
+   "?Restore_And_Advance@MSEngine@@QAEXXZ": "005b2f90"
   },
   "partial_ok": true,
   "build_refused": {
@@ -143125,7 +143143,64 @@
    "??_C@_0BC@CLPJ@TXT_CANT_JOINCHAN?$AA@": "007fde40",
    "??_C@_0BN@CEKM@Sending?5observer?5slot?5of?5?$CFc?6?$AA@": "007fde00",
    "??_C@_0M@GHGJ@TXT_JOINBAN?$AA@": "007fde54",
-   "??_C@_0N@JP@TXT_JOINED_S?$AA@": "007fde20"
+   "??_C@_0N@JP@TXT_JOINED_S?$AA@": "007fde20",
+   "?Clear_List_Box@@YIHPAUHWND__@@@Z": "00600db0",
+   "?Dialog_ID_Of_Window@@YIHPAUHWND__@@@Z": "005eab00",
+   "?Get_List_Item_Text@@YIJPAUHWND__@@IAAVWstring@@@Z": "00600eb0",
+   "?Get_Control_Text@@YIJPAUHWND__@@AAVWstring@@@Z": "00600df0",
+   "?Get_Control_Wide_Text@@YIJPAUHWND__@@AAVWideWstring@@@Z": "00600e50",
+   "?g_PlayerProfile@@3V?$rc_ptr@VPlayerProfile@@@@A": "00b28cc0",
+   "?g_LoginPassword@@3VWstring@@A": "00b2a63c",
+   "?g_CurrentServerIndex@@3HA": "00b292d8",
+   "?g_ChannelCount@@3HA": "00b2abe8",
+   "?g_PlaintextPassword@@3_NA": "007fd374",
+   "?g_OnConnectionResult@@3JA": "00b2ac10",
+   "??_C@_0DO@IJAB@http?3?1?1apiregister?4westwood?4com?1@": "007fe61c",
+   "??_C@_0EC@DCMK@http?3?1?1apiregister?4westwood?4com?1@": "007fe5d8",
+   "??_C@_0DH@MHE@http?3?1?1apiregister?4westwood?4com?1@": "007fe5a0",
+   "??_C@_0DJ@MMPH@http?3?1?1apiregister?4westwood?4com?1@": "007fe564",
+   "??_C@_0DN@JJLA@http?3?1?1apiregister?4westwood?4com?1@": "007fe524",
+   "??_C@_0DK@GILF@http?3?1?1apiregister?4westwood?4com?1@": "007fe4e8",
+   "??_C@_0BE@GLLI@Creating?5login?5dlg?6?$AA@": "007fe65c",
+   "?g_RememberLogin@@3_NA": "00b2ac74",
+   "?g_WDTSoundsInitialized@@3_NA": "00b2ac28",
+   "??_C@_0BC@FKEC@GUI?3LoginComplete?$AA@": "007fe694",
+   "?g_HasJoinedLobby@@3_NA": "007fd354",
+   "?g_LobbyNumber@@3HA": "00b2abec",
+   "??_C@_0CD@EBOD@Leave_Channel?0?5channel?5?$CFs?5type?5?$CF@": "007fe6f8",
+   "??_C@_0BD@IINN@WOL?3LeavingChannel?$AA@": "007fe6e4",
+   "??_C@_0BM@NLDJ@Requesting?5channel?5join?5?$CFs?6?$AA@": "007fe71c",
+   "??_C@_0BE@DEGP@WOL?3NewAccountFetch?$AA@": "007fe82c",
+   "??_C@_0BG@DFOC@Newnick?5update?5check?6?$AA@": "007fe814",
+   "??_C@_09MACH@TibPass99?$AA@": "007fe808",
+   "??_C@_06CLFG@TibSun?$AA@": "007fe800",
+   "?g_BirthdateYear@@3HA": "00b2a6d4",
+   "?g_BirthdateMonth@@3HA": "00b26894",
+   "?g_BirthdateDay@@3HA": "00b26930",
+   "?g_BirthdateNewsletter@@3HA": "00b29098",
+   "??_C@_0BH@FLCM@WOL?3RequestingNickname?$AA@": "007fe7e8",
+   "?g_AgeCheckResult@@3HA": "00b2ac0c",
+   "??_C@_0BD@EMMD@TXT_REQUIRED_FIELD?$AA@": "007fe7d4",
+   "??_C@_0BF@GEEA@TXT_CONSENT_REQUIRED?$AA@": "007fe7bc",
+   "??_C@_0DL@NAHI@http?3?1?1apiregister?4westwood?4com?1@": "007fe780",
+   "?g_AccountShareInfo@@3HA": "00b29ad0",
+   "??_C@_0BE@IEGM@TXT_PASSWORD_VERIFY?$AA@": "007fe76c",
+   "??_C@_0BH@OPIO@TXT_PASSWORD_TOO_SHORT?$AA@": "007fe754",
+   "??_C@_0N@IPH@TXT_REQ_NICK?$AA@": "007fe744",
+   "?g_NewNickResult@@3HA": "00b2ac08",
+   "??_C@_0BH@DFKH@GUI?3NoServersAvailable?$AA@": "007fe854",
+   "??_C@_0BB@DLCH@Server?5found?5?$CFs?6?$AA@": "007fe840",
+   "??_C@_0BJ@NAPI@WOL?3ResolutionLimited800?$AA@": "007fe8b8",
+   "??_C@_0BJ@PGJA@WOL?3ResolutionLimited640?$AA@": "007fe89c",
+   "??_C@_09HPLK@?$CFs?8s_game?$AA@": "007fe938",
+   "??_C@_0BA@BHKC@TXT_BAD_CHANKEY?$AA@": "007fe928",
+   "??_C@_0BE@ENMG@TXT_CANTCREATE_CHAN?$AA@": "007fe914",
+   "??_C@_0BE@GMEN@GUI?3CreatingChannel?$AA@": "007fe900",
+   "??_C@_0BD@DKIP@TXT_ONLINE_COMMAND?$AA@": "007fe950",
+   "?LastFindName@@3PADA": "00b29cd8",
+   "??_C@_0M@KNHB@TXT_NO_NAME?$AA@": "007fe944",
+   "??_C@_0BH@CKDB@TXT_OBSERVER_CANT_PAGE?$AA@": "007fe964",
+   "??_C@_0BJ@OFLE@TXT_NO_ONE_WHOM_TO_REPLY?$AA@": "007fe97c"
   },
   "partial_ok": true,
   "parked_rows": [
@@ -148619,7 +148694,8 @@
    "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z": "004df120",
    "??B?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UBE_NXZ": "004def90",
    "??E?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ": "004df220",
-   "??F?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ": "004df230"
+   "??F?$VectorCursor@PAVGraphicMenuItem@@V?$DynamicVectorClass@PAVGraphicMenuItem@@@@@@UAEAAV0@XZ": "004df230",
+   "?Capture_Mouse_After_Dialog@OwnerDraw@@YIHXZ": "005ff5d0"
   },
   "partial_ok": true
  },
@@ -159034,7 +159110,13 @@
    "?CameoDrawer@@3PAVConvertClass@@A": "008323b0",
    "?EndGameGraphicsPalette@@3PAXA": "00a41670",
    "?Is_Bit0_Clear@WOLOptionsClass@@QAE_NXZ": "004ff2b0",
-   "?Is_Bit2_Clear@WOLOptionsClass@@QAE_NXZ": "004ff2d0"
+   "?Is_Bit2_Clear@WOLOptionsClass@@QAE_NXZ": "004ff2d0",
+   "?Select_By_Rank@@YIX_N@Z": "006f7ec0",
+   "?Select_By_Health@@YIX_N@Z": "006f7b80",
+   "?Get_Defense_Tab_Object@@YIPAVTechnoClass@@XZ": "006f8a60",
+   "?Get_Structure_Tab_Object@@YIPAVTechnoClass@@XZ": "006f8a50",
+   "?Type_Select_Key_Down@@YIXXZ": "006f7650",
+   "?Type_Select_Key_Up@@YIXXZ": "006f7670"
   },
   "partial_ok": true
  },
@@ -161198,7 +161280,10 @@
    "_?max_update_rect@?1??Control_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4UtagPOINT@@A": "00a76404",
    "__imp__WindowFromPoint@8": "0079a394",
    "_wcsnicmp": "007970a0",
-   "_wcsicmp": "00796318"
+   "_wcsicmp": "00796318",
+   "?Audio_Service@@YIXXZ": "00406ea0",
+   "?Get_Button_Anim_Drawer@@YAPAVConvertClass@@XZ": "006f34c0",
+   "?Hash_Key@@YIIAAI@Z": "005de970"
   },
   "partial_ok": true,
   "count_watch": {

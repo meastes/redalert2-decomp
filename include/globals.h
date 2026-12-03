@@ -469,12 +469,12 @@ extern int __fastcall Wonline_Main(bool returning); // RA2: 0x0073A300, the Inte
 extern bool MovieListShown; // RA2: 0x00A40D10, the trailer button plays the movies of the list in turn
 extern int TrailerMovieIndex; // RA2: 0x00A41698, the movie the trailer button plays next
 extern VoxelDataStruct DropPodVoxel;
-extern BuildingClass * Structure_Tab_Building(void); // RA2: 0x006F8A50
-extern BuildingClass * Defense_Tab_Building(void); // RA2: 0x006F8A60
-extern void Type_Select_Press(void); // RA2: 0x006F7650
-extern void Type_Select_Release(void); // RA2: 0x006F7670
-extern void __fastcall Apply_State_Command(bool shifted); // RA2: 0x006F7B80
-extern void __fastcall Apply_Rank_Command(bool shifted); // RA2: 0x006F7EC0
+extern TechnoClass * Get_Structure_Tab_Object(void); // RA2: 0x006F8A50
+extern TechnoClass * Get_Defense_Tab_Object(void); // RA2: 0x006F8A60
+extern void Type_Select_Key_Down(void); // RA2: 0x006F7650
+extern void Type_Select_Key_Up(void); // RA2: 0x006F7670
+extern void __fastcall Select_By_Health(bool shifted); // RA2: 0x006F7B80
+extern void __fastcall Select_By_Rank(bool shifted); // RA2: 0x006F7EC0
 extern void Jump_To_Radar_Event(void); // RA2: 0x006F88F0
 extern void Group_Select_Members(int group); // RA2: 0x006F61F0; uicmnds.cpp defines it, tab.h does not declare it
 extern void Select_All_Combatants(bool clear); // RA2: 0x006F6D00; as above

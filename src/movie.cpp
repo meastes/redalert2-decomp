@@ -37,8 +37,8 @@
 
 void Audio_Pause_Channels(void); // RA2: 0x00406DE0
 void Audio_Resume_Channels(void); // RA2: 0x00406E00
-void __fastcall Set_Primary_Audio_Format(int rate, int bits, int channels); // RA2: 0x0040A6E0
-void Restore_Primary_Audio_Format(void); // RA2: 0x0040A770
+void __fastcall AudioSetPrimaryFormat(int rate, int bits, int channels); // RA2: 0x0040A6E0
+void AudioSetDeviceFormat(void); // RA2: 0x0040A770
 void Theme_Suspend(void); // RA2: 0x00716980
 void Theme_Resume(void); // RA2: 0x007169F0
 
@@ -87,9 +87,9 @@ void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool str
 		}
 		Movie_Audio_Suspend();
 		Audio_Pause_Channels();
-		Set_Primary_Audio_Format(0xAC44, 0x10, 2);
+		AudioSetPrimaryFormat(0xAC44, 0x10, 2);
 		bink.Play();
-		Restore_Primary_Audio_Format();
+		AudioSetDeviceFormat();
 		Audio_Resume_Channels();
 		Movie_Audio_Resume();
 		if (clrscrn_after == true) {
@@ -128,9 +128,9 @@ void Play_Movie(char const * name, ThemeType theme, bool clrscrn_after, bool str
 		}
 		Movie_Audio_Suspend();
 		Audio_Pause_Channels();
-		Set_Primary_Audio_Format(0xAC44, 0x10, 2);
+		AudioSetPrimaryFormat(0xAC44, 0x10, 2);
 		Movie_Play(vqa, true, theme, false);
-		Restore_Primary_Audio_Format();
+		AudioSetDeviceFormat();
 		Audio_Resume_Channels();
 		Movie_Audio_Resume();
 		Movie_Destroy(vqa);

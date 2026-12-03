@@ -419,7 +419,7 @@ AttachType TriggerTypeClass::Attaches_To(void) const
 	}
 	TActionClass * taction = FirstAction;
 	while (taction != NULL) {
-		attach = AttachType(attach | ::Attaches_To(taction->Action));
+		attach = AttachType(attach | ::Action_Flags(taction->Action));
 		taction = taction->Next;
 	}
 
