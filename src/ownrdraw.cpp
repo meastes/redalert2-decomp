@@ -12078,7 +12078,7 @@ char ArrayList<HWND>::growVector(void)
 
 // Canonical growth and shrink members of the existing integer row lists.
 template<>
-char ArrayList<int>::growVector(void)
+inline char ArrayList<int>::growVector(void)
 {
 	if (Entries_ < Slots_)
 		return(FALSE);

@@ -11581,7 +11581,7 @@ VectorClass<Rect>::VectorClass(int size, Rect const * array) :
 
 
 template<>
-DynamicVectorClass<BuildingTypeClass const *>::DynamicVectorClass(unsigned size, BuildingTypeClass const * const * array)
+inline DynamicVectorClass<BuildingTypeClass const *>::DynamicVectorClass(unsigned size, BuildingTypeClass const * const * array)
 	: BASECLASS(size, array)
 {
 	GrowthStep = 10;
@@ -11598,7 +11598,7 @@ int DynamicVectorClass<Rect>::ID(Rect const & object)
 }
 
 template<>
-bool DynamicVectorClass<BuildingTypeClass const *>::Add(BuildingTypeClass const * const & object)
+inline bool DynamicVectorClass<BuildingTypeClass const *>::Add(BuildingTypeClass const * const & object)
 {
 	if (ActiveCount >= Length()) {
 		if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
