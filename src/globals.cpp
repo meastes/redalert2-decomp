@@ -177,12 +177,15 @@ int NewINIFormat;
 bool GameInFocus;
 int Frame;
 int _dialog_count;
+bool VisceroidsAsSnoBees = false;
 bool Just4Fun;
 int Seed;
 int CustomSeed;
 bool IgnoreInput;
 bool drag_select_aborted;
+SpecialDialogType SpecialDialog = SDLG_NONE;
 int ReadyToQuit;
+bool GameControlsShown;
 
 bool UnknownGlobalBool = true;
 bool DrawShapeShadows = true;
