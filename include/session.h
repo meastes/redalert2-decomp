@@ -587,7 +587,7 @@ class SessionClass
 		MultiplayerGameMode * MPGameMode;
 		int TournamentTerritory; // RA2: +0x08, index of the tournament territory being fought over
 		int TournamentState; // RA2: +0x0C, 2 while a tournament game is played
-		int unknown_10;
+		int TournamentReturnState; // RA2: +0x10, the state the online menu (4) returns to; cleared whenever the session ends
 
 		CommProtocolType CommProtocol;
 
