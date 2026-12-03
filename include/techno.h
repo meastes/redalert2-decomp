@@ -646,7 +646,7 @@ class TechnoClass :	public RadioClass,
 		virtual int SelectNavalTargeting(AbstractClass * target) const;
 		virtual int Get_Z_Adjust(void) const;
 		virtual ZGradientType Get_Z_Gradient(void) const {return(ZGRAD_90DEG);}
-		virtual Cell GetLastFlightMapCoords(void) const {return EmptyCell;}
+		virtual Cell GetLastFlightMapCoords(void) const { return EmptyCell; }
 		virtual void SetLastFlightMapCoords(Cell coord);
 		virtual Cell Find_Exit_Cell(TechnoClass const * techno) const;
 		virtual Coord Turret_Coord(int which=0) const;

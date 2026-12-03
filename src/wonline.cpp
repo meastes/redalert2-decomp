@@ -7168,7 +7168,7 @@ BOOL CALLBACK WOL_Find_Page_Dialog_Proc(HWND window,UINT message,WPARAM wparam,L
 		PostMessageA(GetDlgItem(window,0x5c2),0xf5,0,0);
 		break;
 	case 0x4db:
-		Focus_Next_Tab_Item((HWND)lparam,wparam!=0);
+		Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
 		return 0;
 	case 0x540: {
 		WideWstring text=Limit_Name_Text((HWND)lparam);
@@ -7442,7 +7442,7 @@ LRESULT CALLBACK Birthdate_Dialog_Proc(HWND window,UINT message,WPARAM wparam,LP
 		return 0;
 	}
 	case 0x4db:
-		Focus_Next_Tab_Item((HWND)lparam,wparam!=0);
+		Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
 		return 0;
 	}
 	return 0;
@@ -7506,7 +7506,7 @@ LRESULT CALLBACK Account_Details_Dialog_Proc(HWND window,UINT message,WPARAM wpa
 	}
 	case 0x4db:
 		++g_AccountInputEvents;
-		Focus_Next_Tab_Item((HWND)lparam,wparam!=0);
+		Focus_Next_Tab_Item((HWND)lparam, wparam != 0);
 		return 0;
 	}
 	return 0;
