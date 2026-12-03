@@ -85,7 +85,10 @@ def defining_unit(name, skip):
 
 def defines(text, name):
     pat = re.compile(r'^(?!extern)(?![ \t])[^\n;()=]*\b%s\s*(\[[^\]\n]*\]\s*)*(=|;|\{)' % re.escape(name), re.M)
-    return bool(pat.search(C.code_only(text)))
+    # an object defined with constructor arguments (RGBClass const RedColor(255, 0, 0);), lane O283
+    ctor = re.compile(r'^(?!extern)(?![ \t])[A-Za-z_][\w:<>,* \t]*[\w>*&][ \t]+%s\(([^()\n]|\([^()\n]*\))*\);' % re.escape(name), re.M)
+    code = C.code_only(text)
+    return bool(pat.search(code) or ctor.search(code))
 
 
 def module_of(name):

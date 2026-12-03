@@ -2155,7 +2155,7 @@ void Draw_Sync_Bars(HWND window)
 		int percent = MAX(100 - (int)(100 * progress / 1200), 0);
 		int w = percent * bar_rect.Width;
 		bar_rect.Width = MAX(6, w / 100);
-		int border_color = DSurface::Build_Hicolor_Pixel(SyncBarOutlineColor);
+		int border_color = DSurface::Build_Hicolor_Pixel(RedColor);
 		AlternateSurface->Draw_Rect(AlternateSurface->Get_Rect(), border, border_color);
 		Rect inside = bar_rect;
 		inside.X += 2;
@@ -3410,7 +3410,7 @@ int Execute_DoList(int max_houses, HousesType base_house,
 					int stamp = DoList.Timings[(DoList.Head + j) & 0x3FFF];
 					DebugTime = timeGetTime() - stamp;
 					if (DoList[j].Type == EventClass::MEGAMISSION) {
-						MegaMissionQueue.Add(DoList[j]);
+						MirrorList.Add(DoList[j]);
 					} else {
 						DoList[j].Execute();
 					}
@@ -3425,10 +3425,10 @@ int Execute_DoList(int max_houses, HousesType base_house,
 
 
         int start = 0;
-		for (k = 0; k < MegaMissionQueue.Count; k++) {
+		for (k = 0; k < MirrorList.Count; k++) {
 			bool differ = false;
 			if (mission != MISSION_NONE) {
-				EventClass & event = MegaMissionQueue[k];
+				EventClass & event = MirrorList[k];
 				if ((char)event.Data.MegaMission.Mission != (char)mission) {
 					differ = true;
 				}
@@ -3437,21 +3437,21 @@ int Execute_DoList(int max_houses, HousesType base_house,
 					differ = true;
 				}
 			}
-			mission = (char)MegaMissionQueue[k].Data.MegaMission.Mission;
-			target = *(TargetClass *)&MegaMissionQueue[k].Data.MegaMission.Target;
-			destination = *(TargetClass *)&MegaMissionQueue[k].Data.MegaMission.Destination;
+			mission = (char)MirrorList[k].Data.MegaMission.Mission;
+			target = *(TargetClass *)&MirrorList[k].Data.MegaMission.Target;
+			destination = *(TargetClass *)&MirrorList[k].Data.MegaMission.Destination;
 			if (differ) {
 				if (k - start > 1) {
 					Spread_Units_Around_Cell(start, k - start);
 				}
 				start = k;
-			} else if (k == MegaMissionQueue.Count - 1 && k - start + 1 > 1) {
+			} else if (k == MirrorList.Count - 1 && k - start + 1 > 1) {
 				Spread_Units_Around_Cell(start, k - start + 1);
 			}
 		}
-		while (MegaMissionQueue.Count) {
-			MegaMissionQueue.First().Execute();
-			MegaMissionQueue.Next();
+		while (MirrorList.Count) {
+			MirrorList.First().Execute();
+			MirrorList.Next();
 		}
 	}
 	return 1;
@@ -3470,8 +3470,8 @@ int Execute_DoList(int max_houses, HousesType base_house,
 void __fastcall Update_Event_Destination(int start, int count, TargetClass whom, TargetClass const & target) // RA2: 0x00629220
 {
 	for (int i = start; i <= start + count; i++) {
-		if (whom == *(xTargetClass *)&MegaMissionQueue[i].Data.MegaMission.Whom) {
-			*(TargetClass *)&MegaMissionQueue[i].Data.MegaMission.Destination = target;
+		if (whom == *(xTargetClass *)&MirrorList[i].Data.MegaMission.Whom) {
+			*(TargetClass *)&MirrorList[i].Data.MegaMission.Destination = target;
 			return;
 		}
 	}
@@ -3490,10 +3490,10 @@ void __fastcall Update_Event_Destination(int start, int count, TargetClass whom,
 /// <param name="count">The length of the run.</param>
 void __fastcall Spread_Units_Around_Cell(int start, int count) // RA2: 0x00629290
 {
-	if (!((TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination)->Is_Valid() || (RTTIType) * (TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination != RTTI_CELL) {
+	if (!((TargetClass *)&MirrorList[start].Data.MegaMission.Destination)->Is_Valid() || (RTTIType) * (TargetClass *)&MirrorList[start].Data.MegaMission.Destination != RTTI_CELL) {
 		return;
 	}
-	CellClass * cptr = ((TargetClass *)&MegaMissionQueue[start].Data.MegaMission.Destination)->As_Cell();
+	CellClass * cptr = ((TargetClass *)&MirrorList[start].Data.MegaMission.Destination)->As_Cell();
 	if (cptr == NULL || cptr == &BlubCell) {
 		return;
 	}
@@ -3504,7 +3504,7 @@ void __fastcall Spread_Units_Around_Cell(int start, int count) // RA2: 0x0062929
 	DynamicVectorClass<ObjectClass *> list;
 	int i;
 	for (i = start; i < start + count; i++) {
-		TechnoClass *techno = ((TargetClass *)&MegaMissionQueue[i].Data.MegaMission.Whom)->As_Techno();
+		TechnoClass * techno = ((TargetClass *)&MirrorList[i].Data.MegaMission.Whom)->As_Techno();
 		bool foot = false;
 		if (techno != NULL) {
 			foot = (techno->AbstractFlags & 4);

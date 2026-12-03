@@ -42,6 +42,7 @@ RGBClass const BlackColor(0, 0, 0);
 // RA2: the remaining standard palette colours.
 RGBClass const GreyColor(127, 127, 127);
 RGBClass const WhiteColor(255, 255, 255);
+extern RGBClass const RedColor; // RA2: external: queue's Draw_Sync_Bars outlines the bar with it (globals.h)
 RGBClass const RedColor(255, 0, 0);
 RGBClass const GreenColor(0, 255, 0);
 RGBClass const BlueColor(0, 0, 255);
