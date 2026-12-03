@@ -376,11 +376,11 @@ extern int MuteSWLaunches; // RA2: 0x00A3D548, nonzero while the launch announce
 extern char const * const Difficulty_Labels[3]; // RA2: 0x007D8404, as init.cpp declares it
 extern bool GameControlsShown; // RA2: 0x00A40D84, set by -SPEEDCONTROL, as init.cpp declares it
 extern int LowResWidth; // RA2: 0x007ADD68 (640); the three screen widths and heights are six scalars, as ra2-decomp reads them (DAT_007F5BE0 in Yuri's Revenge)
-extern int MedResWidth; // RA2: 0x007ADD6C (800), ra2-decomp's DAT_007F5BE4
-extern int HighResWidth; // RA2: 0x007ADD70 (1024), ra2-decomp's WideScreenThreshold
+extern int const MedResWidth; // RA2: 0x007ADD6C (800), ra2-decomp's DAT_007F5BE4
+extern int const HighResWidth; // RA2: 0x007ADD70 (1024), ra2-decomp's WideScreenThreshold
 extern int LowResHeight; // RA2: 0x007ADD74 (480), ra2-decomp's DAT_007F5BEC
-extern int MedResHeight; // RA2: 0x007ADD78 (600), ra2-decomp's DAT_007F5BF0
-extern int HighResHeight; // RA2: 0x007ADD7C (768), ra2-decomp's DAT_007F5BF4
+extern int const MedResHeight; // RA2: 0x007ADD78 (600), ra2-decomp's DAT_007F5BF0
+extern int const HighResHeight; // RA2: 0x007ADD7C (768), ra2-decomp's DAT_007F5BF4
 extern bool ScenarioSaveNameSet; // RA2: 0x00A6EBD0, as in mainloop.cpp
 extern bool InMainLoop;
 extern int ChatTarget; // RA2: 0x00A6EBE0; who a typed message goes to: 1 everybody, 2 allies, 3 one player, 0 nobody
@@ -440,7 +440,7 @@ extern bool InputLockedBeforeHold; // RA2: 0x00AB6EF4
 extern int SavedSpeechVolume; // RA2: 0x7F1DEC, set to full volume with EVA's level when a scenario is cleared
 extern CCINIClass UIINI; // RA2: 0x00839860, UI.INI (init.cpp declares it the same way)
 extern bool Net2JoinListEnabled; // RA2: 0x007E699C, the join dialog's game list accepts a selection, initially true
-extern int SidebarWidth; // RA2: 0x007ADD80
+extern int const SidebarWidth; // RA2: 0x007ADD80
 extern void * BriefingButtonShape; // RA2: 0x00AB6350
 extern void * OptionsButtonShape; // RA2: 0x00AB6318
 extern bool IsBriefingButtonShapeLoaded; // RA2: 0x00AB6369
@@ -524,5 +524,5 @@ extern void * ArtPopupBackAllied; // RA2: 0xAC121C (txtlabel2.cpp)
 extern void * ArtPopupBackSoviet; // RA2: 0xAC1220 (txtlabel2.cpp)
 extern int Counter; // RA2: 0x00A3FABC, nonzero while a modal loop runs (Dialog_Message_Handler then leaves the message to it)
 
-extern QueueClass<EventClass, 256> MegaMissionQueue;
-extern RGBClass SyncBarOutlineColor;
+extern QueueClass<EventClass, 256> MirrorList; // RA2: 0xA35E30; RA2 keeps it without MIRROR_QUEUE: Execute_DoList queues the mega missions in it
+extern RGBClass const RedColor; // RA2: rgb.cpp's (255, 0, 0); Draw_Sync_Bars outlines the bar with it

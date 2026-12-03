@@ -334,3 +334,5 @@ void __stdcall Release_Font(BitFont * font)
 		BitFont::Instance = 0;
 	}
 }
+
+BitFont * BitFont::Instance;

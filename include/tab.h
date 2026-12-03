@@ -160,7 +160,7 @@ extern ShapeSet const * TabTileShape; // RA2: 0xAC10A4; repeated TabTileCount ti
 extern ShapeSet const * TabRightShape; // RA2: 0xAC10B0
 extern ShapeSet const * TabBackShape; // RA2: 0xAC10F8; the bar's backdrop on the sidebar surface
 extern int TabTileCount; // RA2: 0xAC0FF4
-extern int TabBarHeight; // RA2: 0x7ADD84; the mouse region of the bar is this less 2 high
+extern int const TabBarHeight; // RA2: 0x7ADD84; the mouse region of the bar is this less 2 high
 bool Is_Sidebar_Art_Loaded(void); // RA2: 0x6F4590 (the sidebar layout's module); the flag at 0xAC11B0
 void Planning_Set_Sink(INoticeSink * sink); // RA2: 0x613E00 (the planning mode's module); stores the sink at 0xA76680
 

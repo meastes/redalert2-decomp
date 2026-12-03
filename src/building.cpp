@@ -4088,7 +4088,7 @@ void BuildingClass::Grand_Opening(bool captured)
 		Submit_Radar_Event(RADAREVENT_SUPERWEAPON_DETECTED, Cell(Get_Coord()));
 	}
 
-	if (!House->Is_Player_Control() && MuteSWLaunches == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == SUPER_NONE || !SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
+	if (!House->Is_Player_Control() && Session.MultiplayerObserver == 0 && Session.Type != GAME_NORMAL && (Class->SuperWeapon == SUPER_NONE || !SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding || House->ABQuantity.Value(SuperWeapons[Class->SuperWeapon]->Class->AuxBuilding->HeapID) != 0)) { // RA2: other players hear about the detected super weapon
 		switch (Class->SuperWeapon) {
 			case SUPER_MULTI_MISSILE:
 				Queue_Speech("EVA_NuclearSiloDetected", -1, -1);
@@ -11147,7 +11147,7 @@ void BuildingClass::Spied_By(HouseClass * house)
 			house->WarFactoryInfiltrated = true;
 			house->IsRecalcNeeded = true;
 			if (house->Is_Player_Control()) {
-				IsCameoRefreshPending = true;
+				Map.SidebarClass::IsToRedraw = true;
 			}
 			if (House->Is_Player_Control() && visible) {
 				Queue_Speech("EVA_TechnologyStolen", -1, -1);
@@ -11160,7 +11160,7 @@ void BuildingClass::Spied_By(HouseClass * house)
 			house->BarracksInfiltrated = true;
 			house->IsRecalcNeeded = true;
 			if (house->Is_Player_Control()) {
-				IsCameoRefreshPending = true;
+				Map.SidebarClass::IsToRedraw = true;
 			}
 			if (House->Is_Player_Control() && visible) {
 				Queue_Speech("EVA_TechnologyStolen", -1, -1);

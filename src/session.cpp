@@ -396,7 +396,7 @@ SessionClass::SessionClass(void) :
 		Options.AISlots.Colors[i] = -1;
 	}
 	TournamentState = 0;
-	unknown_10 = 0;
+	TournamentReturnState = 0;
 	ScenarioFileName[0] = 0;
 	ScenarioFileLength = 0;
 	ScenarioIsOfficial = false;
@@ -2118,7 +2118,7 @@ void SessionClass::Assign_Random_Choices(void)
 			}
 		}
 		if (i == 0) {
-			Game::PlayerColor = player->Slot.ColorIdx;
+			Session.PrefColor = player->Slot.ColorIdx;
 		}
 	}
 	for (i = 0; i < 8; i++) {
@@ -2528,3 +2528,6 @@ int DynamicVectorClass<Wstring>::ID(Wstring const & object)
 }
 
 int SavedGameSpeed = -1;
+
+int UnlockInputFrame;
+bool PortsRead;

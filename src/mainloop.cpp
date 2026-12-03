@@ -660,7 +660,7 @@ bool Main_Loop(void)
 	if (Keyboard->Down(Options.KeySelect1) || Keyboard->Down(Options.KeySelect2)) {
 		scroll = scroll * ScrollBoost;
 	} else if (Keyboard->Down(Options.KeyForceAttack1) || Keyboard->Down(Options.KeyForceAttack2)) {
-		scroll = MapSizeX > MapSizeY ? MapSizeX : MapSizeY;
+		scroll = Map.PlayRect.Width > Map.PlayRect.Height ? Map.PlayRect.Width : Map.PlayRect.Height;
 		scroll <<= 8;
 	}
 	if (ScrollKeys & SCROLL_LEFT) {

@@ -91,7 +91,7 @@ void Game_Options_Dialog(void)
 	if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH) {
 		dialog = OwnerDraw::Begin_Dialog(IDD_OPT_CTRL_SP, Game_Options_Dialog_Proc, 0);
 	} else if (Session.Type == GAME_INTERNET) {
-		if (MuteSWLaunches) {
+		if (Session.MultiplayerObserver) {
 			dialog = OwnerDraw::Begin_Dialog(IDD_OPT_CTRL_MP, Game_Options_Dialog_Proc, 0);
 		} else {
 			dialog = OwnerDraw::Begin_Dialog(IDD_OPT_CTRL_WOL_SLIDERS, Game_Options_Dialog_Proc, 0);
@@ -206,7 +206,7 @@ static BOOL Game_Options_On_COMMAND(HWND window, WPARAM wparam)
 		case IDC_RESUME_MISSION:
 		case IDC_GOPTIONS_RESUME:
 			if (!code) {
-				if (Session.Type == GAME_INTERNET && !MuteSWLaunches) {
+				if (Session.Type == GAME_INTERNET && !Session.MultiplayerObserver) {
 					handle = GetDlgItem(window, IDC_CTRLWOL_CONNECTION);
 					if (handle) {
 						int fudge = 3 - SendMessage(handle, TBM_GETPOS, 0, 0);
@@ -329,7 +329,7 @@ void Game_Options_On_INITDIALOG(HWND window)
 		if (handle) {
 			EnableWindow(handle, present);
 		}
-	} else if (Session.Type == GAME_INTERNET && !MuteSWLaunches) {
+	} else if (Session.Type == GAME_INTERNET && !Session.MultiplayerObserver) {
 		handle = GetDlgItem(window, IDC_CTRLWOL_CONNECTION);
 		if (handle) {
 			int fudge = 3 - Session.LatencyFudge;

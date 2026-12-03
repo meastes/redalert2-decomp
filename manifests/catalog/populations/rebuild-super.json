@@ -65,7 +65,7 @@
     "?Is_Ion_Storm_Pending@IonStormClass@@SI_NXZ": 5372976,
     "?Ion_Storm_Active_Message@IonStormClass@@SIXXZ": 5377008,
     "?Delete_Index@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NH@Z": 6942096,
-    "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A": 8599188,
+    "?Map@@3VMouseClass@@A": 8594656,
     "?End@AudioController@@QAEXXZ": 4218848,
     "??_C@_0BI@IALN@EVA_NuclearMissileReady?$AA@": 8349092,
     "?Queue_Speech@@YIXPBDHH@Z": 7428928,
@@ -81,7 +81,6 @@
     "??_C@_09IMGH@TXT_READY?$AA@": 8197648,
     "??_C@_0N@FBLE@TXT_CHARGING?$AA@": 8349116,
     "??_C@_08JP@TXT_HOLD?$AA@": 8339124,
-    "?Map@@3VMouseClass@@A": 8594656,
     "??AMapClass@@QBEAAVCellClass@@ABVCell@@@Z": 5537904,
     "??0Coord@@QAE@HHH@Z": 4409376,
     "??H?$TPoint3D@H@@QBE?BV0@ABV0@@Z": 6941936,
@@ -95,7 +94,7 @@
     "??AMapClass@@QBEAAVCellClass@@ABVCoord@@@Z": 5537792,
     "?_AddRef@?$_com_ptr_t@V?$_com_IIID@UIPiggyback@@$1?_GUID_92fea800_a184_11d1_b70a_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ": 6941984,
     "?_AddRef@?$_com_ptr_t@V?$_com_IIID@UILocomotion@@$1?_GUID_070f3290_9841_11d1_b709_00a024ddafd1@@3U__s_GUID@@A@@@@AAEXXZ": 4538016,
-    "?MuteSWLaunches@@3HA": 10736968,
+    "?Session@@3VSessionClass@@A": 10736280,
     "??_C@_0BK@KIGD@EVA_ChronosphereActivated?$AA@": 8349228,
     "?Vox_From_Name@@YI?AW4VoxType@@PBD@Z": 7431744,
     "?Speech_Cancel@@YIXH@Z": 7429760,
@@ -216,6 +215,8 @@
     "?Clear@?$VectorClass@USubzoneConnectionStruct@@@@UAEXXZ": 4239776,
     "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHABUSubzoneConnectionStruct@@@Z": 4239824,
     "?ID@?$VectorClass@USubzoneConnectionStruct@@@@UAEHPBUSubzoneConnectionStruct@@@Z": 4239888,
+    "??_EWstring@@QAEPAXI@Z": 4239168,
+    "??1Wstring@@QAE@XZ": 7789024,
     "__GUID_92fea800_a184_11d1_b70a_00a024ddafd1": 8191024,
     "?QueryInterface@AbstractClass@@W3AGJABU_GUID@@PAPAX@Z": 4260736,
     "?AddRef@AbstractClass@@W3AGKXZ": 4260752,
@@ -276,7 +277,7 @@
           "resolved": 11261796
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931376,
@@ -344,7 +345,7 @@
           "resolved": 11261808
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931408,
@@ -396,7 +397,7 @@
           "resolved": 11261920
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931456,
@@ -448,7 +449,7 @@
           "resolved": 11261904
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931488,
@@ -500,7 +501,7 @@
           "resolved": 11261896
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931520,
@@ -552,7 +553,7 @@
           "resolved": 11261816
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931552,
@@ -604,7 +605,7 @@
           "resolved": 11261776
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931584,
@@ -688,7 +689,7 @@
           "resolved": 11261928
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931616,
@@ -748,7 +749,7 @@
           "resolved": 11261824
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931680,
@@ -808,7 +809,7 @@
           "resolved": 11261848
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931728,
@@ -868,7 +869,7 @@
           "resolved": 11261912
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931776,
@@ -912,7 +913,7 @@
           "resolved": 11261802
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931824,
@@ -964,7 +965,7 @@
           "resolved": 11261840
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931840,
@@ -1064,7 +1065,7 @@
           "resolved": 11261888
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6931872,
@@ -1228,7 +1229,7 @@
           "resolved": 10706220
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6932064,
@@ -1536,7 +1537,7 @@
           "resolved": 11275532
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6932272,
@@ -1860,7 +1861,7 @@
           "resolved": 4292293928
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6932656,
@@ -1984,7 +1985,7 @@
           "resolved": 11275272
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6933104,
@@ -2172,7 +2173,7 @@
           "resolved": 11275260
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6933296,
@@ -2216,7 +2217,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6933600,
@@ -2412,7 +2413,7 @@
           "resolved": 1896
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6933744,
@@ -2488,7 +2489,7 @@
           "resolved": 10706376
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6934336,
@@ -2515,7 +2516,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6934448,
@@ -2624,7 +2625,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6934464,
@@ -2852,7 +2853,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6934672,
@@ -2883,9 +2884,9 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -3073,7 +3074,7 @@
           "resolved": 6935806
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6935440,
@@ -3173,7 +3174,7 @@
           "resolved": 924335
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6935904,
@@ -3200,7 +3201,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6936192,
@@ -3358,7 +3359,7 @@
           "resolved": 6936342
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6936208,
@@ -3385,7 +3386,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6936416,
@@ -3533,7 +3534,7 @@
           "resolved": 378542
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6936432,
@@ -3560,7 +3561,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6936608,
@@ -3663,9 +3664,9 @@
         {
           "offset": 220,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -4151,9 +4152,9 @@
         {
           "offset": 2047,
           "kind": 6,
-          "symbol": "?MuteSWLaunches@@3HA",
-          "target": 10736968,
-          "addend": 0,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 688,
           "resolved": 10736968
         },
         {
@@ -4183,9 +4184,9 @@
         {
           "offset": 2092,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -4223,9 +4224,9 @@
         {
           "offset": 2173,
           "kind": 6,
-          "symbol": "?MuteSWLaunches@@3HA",
-          "target": 10736968,
-          "addend": 0,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 688,
           "resolved": 10736968
         },
         {
@@ -4255,9 +4256,9 @@
         {
           "offset": 2218,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -4319,9 +4320,9 @@
         {
           "offset": 2384,
           "kind": 6,
-          "symbol": "?MuteSWLaunches@@3HA",
-          "target": 10736968,
-          "addend": 0,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 688,
           "resolved": 10736968
         },
         {
@@ -4399,9 +4400,9 @@
         {
           "offset": 2550,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -4591,9 +4592,9 @@
         {
           "offset": 3020,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -4927,9 +4928,9 @@
         {
           "offset": 3912,
           "kind": 6,
-          "symbol": "?MuteSWLaunches@@3HA",
-          "target": 10736968,
-          "addend": 0,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 688,
           "resolved": 10736968
         },
         {
@@ -4975,9 +4976,9 @@
         {
           "offset": 3975,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -5055,9 +5056,9 @@
         {
           "offset": 4273,
           "kind": 6,
-          "symbol": "?MuteSWLaunches@@3HA",
-          "target": 10736968,
-          "addend": 0,
+          "symbol": "?Session@@3VSessionClass@@A",
+          "target": 10736280,
+          "addend": 688,
           "resolved": 10736968
         },
         {
@@ -5087,9 +5088,9 @@
         {
           "offset": 4314,
           "kind": 6,
-          "symbol": "?CurrentSuperWeaponType@@3W4SuperWeaponType@@A",
-          "target": 8599188,
-          "addend": 0,
+          "symbol": "?Map@@3VMouseClass@@A",
+          "target": 8594656,
+          "addend": 4532,
           "resolved": 8599188
         },
         {
@@ -5165,7 +5166,7 @@
           "resolved": 6939709
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6936656,
@@ -5192,7 +5193,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941056,
@@ -5220,7 +5221,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941072,
@@ -5280,7 +5281,7 @@
           "resolved": 8002300
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941104,
@@ -5476,7 +5477,7 @@
           "resolved": 4202
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941168,
@@ -5512,7 +5513,7 @@
           "resolved": 4292285916
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941392,
@@ -5539,7 +5540,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941424,
@@ -5647,7 +5648,7 @@
           "resolved": 4292825993
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941472,
@@ -5755,7 +5756,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941616,
@@ -5782,7 +5783,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941856,
@@ -5809,7 +5810,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941872,
@@ -5836,7 +5837,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941888,
@@ -5880,7 +5881,7 @@
           "resolved": 929878
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941904,
@@ -5907,7 +5908,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941936,
@@ -5935,7 +5936,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6941984,
@@ -5972,7 +5973,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6942000,
@@ -6000,7 +6001,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6942016,
@@ -6028,7 +6029,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "0e530e470a035941e5698d20bcc3c2a1f86070030099d88b3c3248fcf94c1521",
+      "source_sha256": "2cf49658544a243e19708642728bdba12bc62b99312af79272abb823f72f4ac3",
       "source": "src/super.cpp",
       "population": "rebuild-super",
       "source_order": 6942096,

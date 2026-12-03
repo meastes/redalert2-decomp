@@ -175,7 +175,7 @@ void __fastcall Play_Ingame_Movie(char const * name, bool loop)
 	if (Session.Type == GAME_NORMAL) {
 		MovieHandle * movie = OwnerDraw_InitMovieHandle(name, SidebarSurface, NULL);
 		if (movie != NULL) {
-			movie->SetPosition(SidebarMovieX - 3, SidebarMovieY - 1);
+			movie->SetPosition(Map.RadHeight - 3, Map.RadOffX - 1);
 			movie->InitSubtitles(Ingame_Movie_Subtitle);
 			movie->State = loop;
 			IngameVQ.Add(movie);
@@ -197,7 +197,7 @@ void __fastcall Play_Ingame_Movie(VQType vq, bool loop)
 		if (Session.Type == GAME_NORMAL) {
 			MovieHandle * movie = OwnerDraw_InitMovieHandle(name, SidebarSurface, NULL);
 			if (movie != NULL) {
-				movie->SetPosition(SidebarMovieX - 3, SidebarMovieY - 1);
+				movie->SetPosition(Map.RadHeight - 3, Map.RadOffX - 1);
 				movie->InitSubtitles(Ingame_Movie_Subtitle);
 				movie->State = loop;
 				IngameVQ.Add(movie);

@@ -20,8 +20,8 @@
     "?Remove@LinkClass@@UAEPAV1@XZ": 5476624,
     "?Get_Next@LinkClass@@UBEPAV1@XZ": 5476384,
     "?Get_Prev@LinkClass@@UBEPAV1@XZ": 5476400,
-    "?HighResWidth@@3HA": 8052080,
-    "?HighResHeight@@3HA": 8052092,
+    "?HighResWidth@@3HB": 8052080,
+    "?HighResHeight@@3HB": 8052092,
     "?Keyboard@@3PAUKeyboardClass@@A": 8594536,
     "?Check@WWKeyboardClass@@QBEGXZ": 5448400,
     "?Get@WWKeyboardClass@@QAEGXZ": 5448480,
@@ -772,7 +772,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?HighResWidth@@3HA",
+          "symbol": "?HighResWidth@@3HB",
           "target": 8052080,
           "addend": 0,
           "resolved": 8052080
@@ -780,7 +780,7 @@
         {
           "offset": 10,
           "kind": 6,
-          "symbol": "?HighResHeight@@3HA",
+          "symbol": "?HighResHeight@@3HB",
           "target": 8052092,
           "addend": 0,
           "resolved": 8052092

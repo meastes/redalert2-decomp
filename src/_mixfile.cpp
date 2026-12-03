@@ -23,6 +23,7 @@ DynamicVectorClass<MFCD *> MoviesMixLocal;
 
 MFCD * MultiMix;
 MFCD * GameMix;
+MFCD * LanguageMix;
 MFCD * TheaterData;
 MFCD * TheaterDat;
 MFCD * GenericMix;

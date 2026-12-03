@@ -340,7 +340,7 @@ inline int __cdecl Sidebar_Inset(int width, unsigned char ingame)
 {
 	int inset = 0;
 	if (!ingame) {
-		int excess = (width - Base_Screen_Width) / 2;
+		int excess = (width - MedResWidth) / 2;
 		inset = excess < 0 ? 0 : excess;
 	}
 	return(inset);
@@ -2370,7 +2370,7 @@ char const * __fastcall Control_Tooltip_Label(unsigned int key, HWND window)
 			return "STT:WOLMatchOutput";
 		}
 		if (id == 0x5c0) {
-			return (Session.Type == GAME_INTERNET) && (Online_Session_State == 2) ? "WOL:WDTMatchBack" : "STT:WOLMatchCancel";
+			return (Session.Type == GAME_INTERNET) && (Session.TournamentState == 2) ? "WOL:WDTMatchBack" : "STT:WOLMatchCancel";
 		}
 	} else if (kind == 0x114) {
 		if (id == 0x628) {
@@ -2970,16 +2970,16 @@ void __fastcall Slide_Dialog(HWND dialog, bool reverse)
 			int phase = Slide_Phase(step - order[total - 1]);
 			if (phase == -1) {
 				if (!reverse) {
-					if (VideoModeWidth >= Base_Screen_Width) point.X += 0x50;
+					if (VideoModeWidth >= MedResWidth) point.X += 0x50;
 				}
 				Draw_Shape(*AlternateSurface, *drawer_c, (reverse ? Art_Chat_Back : shape_f0), 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else if (phase == -2) {
 				if (reverse) {
-					if (VideoModeWidth >= Base_Screen_Width) point.X += 0x50;
+					if (VideoModeWidth >= MedResWidth) point.X += 0x50;
 				}
 				Draw_Shape(*AlternateSurface, *drawer_c, (reverse ? shape_f0 : Art_Chat_Back), 0, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			} else {
-				if (VideoModeWidth >= Base_Screen_Width) point.X += 0x50;
+				if (VideoModeWidth >= MedResWidth) point.X += 0x50;
 				Draw_Shape(*AlternateSurface, *drawer_c, shape_f0, phase * dir + base_90, point, window, ShapeFlags_Type(SHAPE_WIN_REL), 0, 0, ZGradientType(ZGRAD_GROUND), 1000, 0, 0, Point2D(0, 0));
 			}
 		}
@@ -3908,12 +3908,12 @@ void __fastcall Move_Control_To_Rect(HWND window, Rect const & rect)
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
-		offset = (((area.Width - Base_Screen_Width) / 2) < 0 ? 0 : ((area.Width - Base_Screen_Width) / 2));
+		offset = (((area.Width - MedResWidth) / 2) < 0 ? 0 : ((area.Width - MedResWidth) / 2));
 	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
-		shift = (((area2.Height - Base_Screen_Height) / 2) < 0 ? 0 : ((area2.Height - Base_Screen_Height) / 2));
+		shift = (((area2.Height - MedResHeight) / 2) < 0 ? 0 : ((area2.Height - MedResHeight) / 2));
 	}
 	MoveWindow(window, rect.X + offset, rect.Y + shift, rect.Width, rect.Height, FALSE);
 }
@@ -3935,14 +3935,14 @@ void __fastcall Move_Free_Button(HWND window, Point2D const & size)
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
-		offset = (area.Width - Base_Screen_Width) / 2;
+		offset = (area.Width - MedResWidth) / 2;
 		offset = offset < 0 ? 0 : offset;
 	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
-		shift = (((area2.Height - Base_Screen_Height) / 2) < 0 ? 0 : ((area2.Height - Base_Screen_Height) / 2));
-		shift -= (((size.Y - Base_Screen_Height) / 2) < 0 ? 0 : ((size.Y - Base_Screen_Height) / 2));
+		shift = (((area2.Height - MedResHeight) / 2) < 0 ? 0 : ((area2.Height - MedResHeight) / 2));
+		shift -= (((size.Y - MedResHeight) / 2) < 0 ? 0 : ((size.Y - MedResHeight) / 2));
 	}
 	int x;
 	int y;
@@ -3992,14 +3992,14 @@ void __fastcall Move_Tested_Control(HWND window, Point2D const & size)
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
-		int excess = (area.Width - Base_Screen_Width) / 2;
+		int excess = (area.Width - MedResWidth) / 2;
 		offset = excess < 0 ? 0 : excess;
 	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
-		shift = (((area2.Height - Base_Screen_Height) / 2) < 0 ? 0 : ((area2.Height - Base_Screen_Height) / 2));
-		shift -= (((size.Y - Base_Screen_Height) / 2) < 0 ? 0 : ((size.Y - Base_Screen_Height) / 2));
+		shift = (((area2.Height - MedResHeight) / 2) < 0 ? 0 : ((area2.Height - MedResHeight) / 2));
+		shift -= (((size.Y - MedResHeight) / 2) < 0 ? 0 : ((size.Y - MedResHeight) / 2));
 	}
 	Rect box(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 	MoveWindow(window, parent_rect.right - Sidebar_Margin(window, box.Width) - box.Width - offset - parent_rect.left, rect.top - parent_rect.top + shift, box.Width, box.Height, FALSE);
@@ -4056,7 +4056,7 @@ void __fastcall Move_Default_Button(HWND window)
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
-		int excess = (area.Width - Base_Screen_Width) / 2;
+		int excess = (area.Width - MedResWidth) / 2;
 		offset = excess < 0 ? 0 : excess;
 	}
 	Rect box(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
@@ -4085,13 +4085,13 @@ void __fastcall Move_Flag_Control(HWND window)
 	Rect area(left, parent_rect.top, parent_rect.right - left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
-		offset = (area.Width - Base_Screen_Width) / 2;
+		offset = (area.Width - MedResWidth) / 2;
 		offset = offset < 0 ? 0 : offset;
 	}
 	Rect area2(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int shift = 0;
 	if (!flag) {
-		shift = (area2.Height - Base_Screen_Height) / 2;
+		shift = (area2.Height - MedResHeight) / 2;
 		shift = shift < 0 ? 0 : shift;
 	}
 	int width = rect.right - rect.left;
@@ -4115,7 +4115,7 @@ void __fastcall Move_Lobby_Control(HWND window)
 	Rect area(parent_rect.left, parent_rect.top, parent_rect.right - parent_rect.left, parent_rect.bottom - parent_rect.top);
 	int offset = 0;
 	if (!flag) {
-		int excess = (area.Width - Base_Screen_Width) / 2;
+		int excess = (area.Width - MedResWidth) / 2;
 		offset = excess < 0 ? 0 : excess;
 	}
 	Rect box(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
@@ -4203,14 +4203,14 @@ void __fastcall Adjust_Control_Position(HWND window)
 		}
 	} else if (kind == 0x103) {
 		if (Is_Quick_Control_A(id)) {
-			if (VideoModeWidth >= Base_Screen_Width) {
-				y -= (Base_Screen_Height - LowResHeight) / 2;
+			if (VideoModeWidth >= MedResWidth) {
+				y -= (MedResHeight - LowResHeight) / 2;
 			}
 		}
 	} else if (kind == 0xbc7) {
 		if (id == 0x733 || id == 0x735 || id == 0x732 || id == 0x3ea || id == 0x73c || id == 0x411 || id == 0x412 || id == 0x73d || id == 0x419 || id == 0x41a || id == 0x73e || id == 0x6a3 || id == 0x6a4 || id == 0x73f || id == 0x6a5 || id == 0x6a7 || id == 0x740 || id == 0x6a6 || id == 0x6a8 || id == 0x736 || id == 0x73a || id == 0x73b || id == 0x737 || id == 0x739 || id == 0x738) {
-			if (VideoModeWidth >= Base_Screen_Width) {
-				y -= (Base_Screen_Height - LowResHeight) / 2;
+			if (VideoModeWidth >= MedResWidth) {
+				y -= (MedResHeight - LowResHeight) / 2;
 			}
 		}
 	}
@@ -9836,7 +9836,7 @@ namespace OwnerDraw {
 bool Dialog_Message_Handler()
 {
 	Windows_Message_Handler();
-	if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH || Session_Busy ||
+	if (Session.Type == GAME_NORMAL || Session.Type == GAME_SKIRMISH || Session.NetOpen ||
 		Session.Suspended != 0) {
 		Call_Back();
 		return false;
@@ -10257,7 +10257,7 @@ bool __fastcall Prompt_Dialog(unsigned short const * text)
 		OwnerDraw::Display_Dialog(dialog);
 		while (result < 0) {
 			Windows_Message_Handler();
-			if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session_Busy &&
+			if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && !Session.NetOpen &&
 				Session.Suspended == 0 && !Is_In_Main_Loop() && Main_Loop()) {
 				break;
 			}
@@ -12217,3 +12217,33 @@ char ArrayList<OwnerDraw::ColumnData>::growVector(void)
 
 	return(TRUE);
 }
+
+int White_Color;
+int Glow_Color;
+int Text_Color;
+int Light_Grey_Color;
+int Brown_Color;
+int Frame_Color;
+int Visible_Free_Buttons;
+int Highlight_Text_Color;
+int Disabled_Text_Color;
+int Alternate_Frame_Color;
+int Border_Width;
+unsigned short Edit_Buffer[0x1400];
+int Fill_Color;
+int Olive_Color;
+int Tab_Text_Color;
+int Dark_Grey_Color;
+int Default_Frame_Color;
+int Grey_Color;
+int Pressed_Fill_Color;
+int Visible_Default_Buttons;
+int Dim_Alpha;
+HWND Current_Dialog;
+int Dark_Brown_Color;
+int Surface_Count;
+int OwnerDraw::Caret_Hidden;
+int Classes_Registered;
+int OwnerDraw::Masks_Ready;
+long OwnerDraw::ODLastTooltipTime;
+int Mouse_Release_Depth;

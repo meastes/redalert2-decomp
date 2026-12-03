@@ -715,3 +715,7 @@ void BitFont::Reset(void)
 	SetRect((RECT *)&Bounds, 0, 0, 0, 0);
 	Spacing = 1;
 }
+
+#include "bittext.h"
+
+BitText * BitText::Instance;

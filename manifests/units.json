@@ -70777,7 +70777,7 @@
     "entry": "006a0460",
     "body": 41,
     "padding": 7,
-    "symbol": "_$E133",
+    "symbol": "_$E149",
     "main_symbol": "_$E84",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70785,7 +70785,7 @@
     "entry": "006a0490",
     "body": 48,
     "padding": 0,
-    "symbol": "_$E130",
+    "symbol": "_$E146",
     "main_symbol": "_$E81",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70793,7 +70793,7 @@
     "entry": "006a04c0",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E138",
+    "symbol": "_$E154",
     "main_symbol": "_$E89",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70801,7 +70801,7 @@
     "entry": "006a04e0",
     "body": 31,
     "padding": 1,
-    "symbol": "_$E136",
+    "symbol": "_$E152",
     "main_symbol": "_$E87",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70809,7 +70809,7 @@
     "entry": "006a0500",
     "body": 22,
     "padding": 10,
-    "symbol": "_$E143",
+    "symbol": "_$E159",
     "main_symbol": "_$E94",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70817,7 +70817,7 @@
     "entry": "006a0520",
     "body": 31,
     "padding": 1,
-    "symbol": "_$E141",
+    "symbol": "_$E157",
     "main_symbol": "_$E92",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -70985,7 +70985,7 @@
     "entry": "006a1700",
     "body": 1,
     "padding": 15,
-    "symbol": "_$E146",
+    "symbol": "_$E162",
     "main_symbol": "_$E97",
     "main_source": "src/recovered/tab.cpp"
    },
@@ -71149,8 +71149,8 @@
    "_?DrawnOn@?1??Draw_It@TabClass@@UAEX_N@Z@4PAPAVSurface@@A": "00abe350",
    "_?LastMouseSpot@?1??Draw_It@TabClass@@UAEX_N@Z@4UTabMouseSpot@@A": "00abe348",
    "_?MouseInside@?1??Draw_It@TabClass@@UAEX_N@Z@4_NA": "00abe480",
-   "_$S131": "00abd904",
-   "_?$S145@?1??Draw_It@TabClass@@UAEX_N@Z@4EA": "00abe298"
+   "_$S147": "00abd904",
+   "_?$S161@?1??Draw_It@TabClass@@UAEX_N@Z@4EA": "00abe298"
   },
   "partial_ok": true
  },
@@ -172843,5 +172843,80 @@
   "status": "catalogued",
   "rows": [],
   "evidence": "TibSun code/vqalib/vertag.cpp:55-56 (VerTag, ReqTag; archive vqalib/task.cpp:1614-1615 keeps their symbols; codex2 data3 vqalib_vertag packet)"
+ },
+ "_keyboar": {
+  "kind": "data",
+  "source": "src/_keyboar.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_keyboar.cpp (the one definition, archive text); bss only; codex1 data5 _keyboar packet (native BSS symbol check), lane O283"
+ },
+ "_tactica": {
+  "kind": "data",
+  "source": "src/_tactica.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_tactica.cpp (the one definition, archive text); bss only; codex1 data5 _tactica packet (native BSS symbol check), lane O283"
+ },
+ "_tooltip": {
+  "kind": "data",
+  "source": "src/_tooltip.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_tooltip.cpp (the one definition, archive text); bss only; codex1 data5 _tooltip packet (native BSS symbol check), lane O283"
+ },
+ "_wsproto": {
+  "kind": "data",
+  "source": "src/_wsproto.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/_wsproto.cpp (the one definition, archive text); bss only; codex1 data5 _wsproto packet (native BSS symbol check), lane O283"
+ },
+ "internet": {
+  "kind": "data",
+  "source": "src/internet.cpp",
+  "options": [
+   "/O2",
+   "/Ob2",
+   "/G5",
+   "/Gy",
+   "/Gr",
+   "/GR"
+  ],
+  "status": "catalogued",
+  "rows": [],
+  "evidence": "TibSun code/internet.cpp (the one definition, archive text); bss only; codex1 data5 internet packet (native BSS symbol check), lane O283"
  }
 }

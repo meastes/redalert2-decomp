@@ -12186,7 +12186,7 @@ bool MapClass::Is_Fogged(Coord const & coord)
 {
 	CellClass * cptr;
 
-	if (Session.Type == GAME_NORMAL || !PlayerPtr->IsDefeated || !MuteSWLaunches) {
+	if (Session.Type == GAME_NORMAL || !PlayerPtr->IsDefeated || !Session.MultiplayerObserver) {
 		int level_height = coord.Z / LEVEL_LEPTON_H;
 		if ((level_height & 1) != 0) {
 			int offset = level_height / 2 + 1;

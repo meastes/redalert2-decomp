@@ -632,3 +632,5 @@ HashString * SchemeTable::Next(HashIterator * it) // RA2: 0x00605120, the next n
 }
 
 char const * PaletteExtension = "PAL";
+
+SchemeLibrary * TheSchemeLibrary;

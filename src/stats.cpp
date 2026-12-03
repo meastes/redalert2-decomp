@@ -66,6 +66,7 @@
 #include "wolapi.h"
 #include "wonline.h"
 
+
 #define FIELD_SHORT_GAME "SHRT"
 #define FIELD_SUPER_WEAPONS "SUPR"
 #define FIELD_GAME_MODE "MODE"
@@ -196,7 +197,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 	/*
 	**	Product SKU
 	*/
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2) {
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2) {
 		stats.Add_Field(FIELD_WDT_TERRITORY, Session.TournamentTerritory);
 		if (alt_server) {
 			stats.Add_Field(FIELD_GAME_SKU, (unsigned int)GameProduct);
@@ -212,7 +213,7 @@ void __fastcall Send_Statistics_Packet(bool alt_server)
 	*/
 	stats.Add_Field(FIELD_TOURNAMENT, (unsigned int)WestwoodOnline_Tournament);
 
-	if (Session.Type == GAME_INTERNET && Online_Session_State == 2 && alt_server) {
+	if (Session.Type == GAME_INTERNET && Session.TournamentState == 2 && alt_server) {
 		WestwoodOnline_Tournament = 0;
 	}
 
@@ -713,3 +714,9 @@ void __fastcall Register_Game_End_Time(void)
 	GameEndTime = GameTimer;
 	GameTimerInUse = false;
 }
+
+#include "wspudp.h"
+
+int UDPInterfaceClass::UDPListenPort = 1234;
+int AlternateSendPort = 1235;
+int AlternateListenPort = 1236;

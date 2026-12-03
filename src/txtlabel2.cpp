@@ -35,6 +35,13 @@
 #include "tab.h"
 #include "init.h"
 
+int const MedResWidth = 800;
+int const HighResWidth = 1024;
+int const MedResHeight = 600;
+int const HighResHeight = 768;
+int const SidebarWidth = 168;
+int const TabBarHeight = 32;
+
 RGBClass YellowColor1(255, 255, 0); // RA2: 0x00AC1124
 RGBClass DarkRedColor1(72, 0, 0); // RA2: 0x00AC109C
 RGBClass TealColor(0, 82, 117); // RA2: 0x00AC1008

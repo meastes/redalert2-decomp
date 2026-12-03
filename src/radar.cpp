@@ -2244,7 +2244,7 @@ bool RadarClass::Is_Radar_Active(void)
  *=============================================================================================*/
 void RadarClass::Radar_Activate(int control, bool sound)
 {
-	if (Session.Type != GAME_NORMAL && PlayerPtr->IsDefeated && MuteSWLaunches) {
+	if (Session.Type != GAME_NORMAL && PlayerPtr->IsDefeated && Session.MultiplayerObserver) {
 		control = 1;
 	}
 	if (RadarMode == control) {
@@ -2740,7 +2740,7 @@ BOOL CALLBACK Diplomacy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 							SendMessage(ally, BM_SETCHECK, allied, 0);
 							Send_Control_Flag(ally, house->Is_Ally(PlayerPtr));
 							any_ally = true;
-							if (MuteSWLaunches) {
+							if (Session.MultiplayerObserver) {
 								EnableWindow(ally, FALSE);
 							}
 						} else {
@@ -2753,8 +2753,8 @@ BOOL CALLBACK Diplomacy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 					if (!house->Is_Human_Player()) {
 						ShowWindow(chat, SW_HIDE); // RA2: a computer house has no chat box
 					} else {
-						if (!MuteSWLaunches) {
-							SendMessage(chat, BM_SETCHECK, DiplomacyChatFlags[slot], 0); // RA2: the chat box shows whether that player's chat is listened to
+						if (!Session.MultiplayerObserver) {
+							SendMessage(chat, BM_SETCHECK, Session.PlayerChatEnabled[slot], 0); // RA2: the chat box shows whether that player's chat is listened to
 						} else {
 							SendMessage(chat, BM_SETCHECK, BST_CHECKED, 0);
 							EnableWindow(chat, FALSE);
@@ -2849,7 +2849,7 @@ BOOL CALLBACK Diplomacy_Dialog_Proc(HWND window, UINT message, WPARAM wparam, LP
 					if (house == PlayerPtr->HeapID) {
 						house = 0;
 					}
-					DiplomacyChatFlags[house] = checked;
+					Session.PlayerChatEnabled[house] = checked;
 					return(FALSE);
 				}
 			} else if (id == 1840) { // RA2: the team chat check box
@@ -2911,7 +2911,7 @@ void RadarDiplomacy::Update_Diplomacy_Row(HWND window, int row, HouseClass * hou
 
 		int alliance_id = Diplomacy_Ally_Controls[row]; // RA2: no test for a missing control here; the ID is read once, in the form the twin gives the chat control below
 		HWND alliance = GetDlgItem(window, alliance_id);
-		if (MuteSWLaunches) {
+		if (Session.MultiplayerObserver) {
 			EnableWindow(alliance, FALSE);
 		}
 		if (house->IsDefeated) {
@@ -2927,7 +2927,7 @@ void RadarDiplomacy::Update_Diplomacy_Row(HWND window, int row, HouseClass * hou
 			int chat_id = Diplomacy_Chat_Controls[row];
 			HWND chat = GetDlgItem(window, chat_id);
 			ShowWindow(chat, SW_HIDE);
-		} else if (MuteSWLaunches) {
+		} else if (Session.MultiplayerObserver) {
 			int chat_id = Diplomacy_Chat_Controls[row];
 			HWND chat = GetDlgItem(window, chat_id);
 			SendMessage(chat, BM_SETCHECK, 1, 0);
@@ -3017,3 +3017,8 @@ char const * RadarClass::Help_Text(int id) // RA2: at 0x00634AA0
 {
 	return(DisplayClass::Help_Text(id)); // RA2: the radar adds nothing to the display's help text
 }
+
+void * OptionsButtonShape;
+void * BriefingButtonShape;
+bool IsOptionsButtonShapeLoaded;
+bool IsBriefingButtonShapeLoaded;

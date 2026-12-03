@@ -11333,3 +11333,5 @@ double TechnoClass::Weed_Load(void) const
 	return(0.0);
 } // RA2: last, no copy in game.exe
 #endif
+
+int TargetScanDelay;

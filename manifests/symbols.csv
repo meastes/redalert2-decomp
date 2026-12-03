@@ -1047,6 +1047,9 @@ symbol,address,evidence
 ?Advance_Waypoint_Path@TechnoClass@@UAEXXZ,0x00453BB0,slot +30c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453bb0@@QAEXXZ
 ?Alloc_Cells@MapClass@@UAEXXZ,0x00548370,slot +58 of ??_7RadarClass@@6B@ at 007a871c; main row ?unknown_slot22@MapClass@@UAEXXZ
 ?AllyTeams@MultiplayerGameMode@@UAE_NXZ,0x005B8420,slot +74 of ??_7FreeForAll@@6B@ at 007a6910; main row ?unknown_slot28@MultiplayerGameMode@@UAE_NXZ
+?AlternateListenPort@@3HA,0x007F60D8,"image: operand site 0x74f897; stats defines it (codex2 data5 stats packet, lane O283)"
+?AlternateSendPort@@3HA,0x007F60D4,"image: operand site 0x74f88d; stats defines it (codex2 data5 stats packet, lane O283)"
+?Alternate_Frame_Color@@3HA,0x00A73910,"image: operand site 0x5de8e6; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Apparent_Brightness@TechnoClass@@UBEHH@Z,0x006D79D0,slot +3fc of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot254@TechnoClass@@UAEHH@Z
 ?Apparent_Speed@LocomotionClass@@UAGHXZ,0x0053D610,slot +88 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Apparent_Speed@LocomotionClass@@UAGHXZ
 ?Apply_Rank_Command@@YIX_N@Z,0x006F7EC0,inferred: init rows 0051bc90 differ only at its sites
@@ -1172,9 +1175,12 @@ symbol,address,evidence
 ?Blit_From@XSurface@@UAE_NABVSurface@@_N1@Z,0x00774E60,slot +08 of ??_7BSurface@@6B@ at 0079aef4; main row ?Copy_From@XSurface@@UAE_NAAVSurface@@_N1@Z
 ?Block_Mouse@WWMouseClass@@CIXXZ,0x00773630,inferred: wwmouse rows 00772ac0 00772dd0 differ only at its sites
 ?BoltsPresent@IonStormClass@@0V?$DynamicVectorClass@PBVAnimClass@@@@A,0x00A518C8,inferred: ion rows 0051f250 0051f250 0051f250 0051f250 differ only at its sites
+?Border_Width@@3HA,0x00A73928,"image: operand site 0x5de887; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?BriefingButton@RadarClass@@1VShapeButtonClass@@A,0x00AB63E8,radar's object: its destructor thunk 0x0062ED70 shares RadarButton's guard byte 0x00AB6308 (a static member's); mischa85 names.csv binds the button here as the global ?BriefingButton
+?BriefingButtonShape@@3PAXA,0x00AB6350,"image: operand site 0x62f21d; radar defines it (codex2 data5 radar packet, lane O283)"
 ?Broadcast@MSEngine@@QAEXPAX@Z,0x005B3800,inferred: wdtmap rows 0072a6d0 0072a720 differ only at its sites
 ?Broadcast@WinsockInterfaceClass@@UAEXPAXH_N@Z,0x0076B7A0,slot +14 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Broadcast@WinsockInterfaceClass@@UAEXPAXH_N@Z
+?Brown_Color@@3HA,0x00A736D0,"image: operand site 0x5de92c; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?BuildChoice@HouseClass@@0V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A,0x00A40F20,inferred: house rows 004e15e0 004e15e0 004e15e0 004e15e0 differ only at its sites
 ?Build_Packet_CRC@WinsockInterfaceClass@@MAEXPAUWinsockBufferType@1@@Z,0x0076B290,slot +58 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Build_Packet_CRC@WinsockInterfaceClass@@UAEXPAVWinsockBufferType@1@@Z
 ?BuildingRunAwayOnDamage@@3_NA,0x007CF670,"main: accepted row 0043ee70 (BuildingClass::Take_Damage, src-final) refers to it there (Damage_Radio_Runaway_007cf670); mischa85 building.cpp names the address"
@@ -1216,6 +1222,7 @@ symbol,address,evidence
 ?Cancel_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z,0x00600260,inferred: ownrdraw rows 006001e0 differ only at its sites
 ?Capture_Mouse@WWMouseClass@@UAEXXZ,0x00772DD0,slot +1c of ??_7WWMouseClass@@6B@ at 007afbe8; main row ?Capture_Mouse@WWMouseClass@@UAEXXZ
 ?Captured@FootClass@@UAE_NPAVHouseClass@@_N@Z,0x004CA7D0,slot +37c of ??_7InfantryClass@@6BIPersistStream@@@ at 007a353c; main row ?Captured@FootClass@@UAE_NPAVHouseClass@@H@Z
+?Caret_Hidden@OwnerDraw@@3HA,0x00A763EC,"image: operand site 0x5f2748; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Catch_Fire@ObjectClass@@UAE_NXZ,0x005D2D00,slot +164 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Catch_Fire@ObjectClass@@UAE_NXZ
 ?CellCount@@3HA,0x00A35F28,"exact row 00475680 (CellClass::Draw_It, cell) refers to it there; defined by globals, lane O220"
 ?Center_Coord@AbstractClass@@UBE?AVCoord@@XZ,0x00410260,slot +4c of ??_7TeamClass@@6BIPersistStream@@@ at 007ac94c; main row ?Center_Coord@AbstractClass@@UBE?AUCoordStruct@@XZ
@@ -1227,6 +1234,7 @@ symbol,address,evidence
 ?Class_Of@BulletClass@@UBEPBVObjectTypeClass@@XZ,0x00463EF0,slot +88 of ??_7BulletClass@@6BIPersistStream@@@ at 0079d370; main row ?Class_Of@BulletClass@@UBEPAVObjectTypeClass@@XZ
 ?Class_Of@ObjectClass@@UBEPBVObjectTypeClass@@XZ,0x004CDDD0,slot +88 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_4cddd0@@QAEHXZ
 ?Class_Of@ParticleSystemClass@@UBEPBVObjectTypeClass@@XZ,0x0060D020,slot +88 of ??_7ParticleSystemClass@@6BIPersistStream@@@ at 007a7f88; main row ?Class_Of@ParticleSystemClass@@UBEPAVObjectTypeClass@@XZ
+?Classes_Registered@@3HA,0x00A763F0,"image: operand site 0x5eac32; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Clear@?$DynamicVectorClass@G@@UAEXXZ,0x0042AE60,slot +10 of ??_7?$DynamicVectorClass@G@@6B@ at 0079c550; main row ?get@Cleanup_42ae60@@QAEXXZ
 ?Clear@?$DynamicVectorClass@H@@UAEXXZ,0x0046CC80,slot +10 of ??_7?$DynamicVectorClass@H@@6B@ at 0079da90; main row ?Clear@?$DynamicVectorClass@H@@UAEXXZ
 ?Clear@?$DynamicVectorClass@I@@UAEXXZ,0x0042AE00,slot +10 of ??_7?$DynamicVectorClass@I@@6B@ at 0079c4d8; main row ?Clear@?$DynamicVectorClass@I@@UAEXXZ
@@ -1462,16 +1470,20 @@ symbol,address,evidence
 ?Create_One_Of@ParticleSystemTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z,0x00620EB0,slot +90 of ??_7ParticleSystemTypeClass@@6BIPersistStream@@@ at 007a847c; main row ?Create_One_Of@ParticleSystemTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z
 ?CreditDisplay@@3VCreditClass@@A,0x00A35E78,inferred: globals rows 004d46c0 differ only at its sites
 ?Crew_Type@TechnoClass@@UBEPBVInfantryTypeClass@@XZ,0x006D30B0,slot +2e4 of ??_7FootClass@@6BIPersistStream@@@ at 007a129c; main row ?Crew_Type@TechnoClass@@UAEPAVInfantryTypeClass@@XZ
+?Current_Dialog@@3PAUHWND__@@A,0x00A763CC,"image: operand site 0x5e9bc3; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Current_Index@ListClass@@UBEHXZ,0x0053A4C0,slot +9c of ??_7ColorListClass@@6B@ at 0079dc68; main row ?Current_Index@ListClass@@UBEHXZ
 ?Current_Item@ListClass@@UBEPBGXZ,0x0053A4A0,slot +a0 of ??_7ColorListClass@@6B@ at 0079dc68; main row ?Current_Item@ListClass@@UBEPAGXZ
 ?Current_Speed@FootClass@@UAEHXZ,0x004C9B10,slot +4c0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?Current_Speed@FootClass@@UAEHXZ
 ?Damage_Low_Bridge2@MapClass@@QAE_NABVCell@@@Z,0x0055EDB0,inferred: map rows 00557ce0 00558010 00569090 differ only at its sites
 ?DarkRedColor1@@3VRGBClass@@A,0x00AC109C,inferred: txtlabel2 rows 006f1a20 006f1a20 006f1a20 differ only at its sites
 ?DarkRedColor2@@3VRGBClass@@A,0x00AC1100,inferred: txtlabel2 rows 006f1a60 006f1a60 006f1a60 differ only at its sites
+?Dark_Brown_Color@@3HA,0x00A763D4,"image: operand site 0x5de922; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
+?Dark_Grey_Color@@3HA,0x00A76154,"image: operand site 0x5de904; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Death_Announcement@FootClass@@UBEXPBVTechnoClass@@@Z,0x004C83C0,slot +364 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot216@FootClass@@UAEXH@Z
 ?DefaultCameraAngle@@3MB,0x0079ACF4,"exact row 005116a0 (Init_Game, init) refers to it there; defined by _voxel (TibSun _voxel.cpp), lane O220"
 ?DefaultCountry@MultiplayerGameMode@@UAEHXZ,0x005B6EB0,slot +2c of ??_7FreeForAll@@6B@ at 007a6910; main row ?unknown_slot10@MultiplayerGameMode@@UAEHXZ
 ?DefaultLightAngle@@3MB,0x0079ACF0,"exact row 005116a0 (Init_Game, init) refers to it there; defined by _voxel (TibSun _voxel.cpp), lane O220"
+?Default_Frame_Color@@3HA,0x00A76158,"image: operand site 0x5de895; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Defense_Tab_Building@@YIPAVBuildingClass@@XZ,0x006F8A60,inferred: init rows 0051b0f0 differ only at its sites
 ?Delete@RawFileClass@@UAEHXZ,0x00639240,slot +14 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Delete@RawFileClass@@UAEHXZ
 ?Delete_Caption@LoadOptionsClass@@UBEPBGXZ,0x0053C9B0,slot +1c of ??_7LoadOptionsClass@@6B@ at 007a581c; main row _recover_53c9b0
@@ -1495,10 +1507,12 @@ symbol,address,evidence
 ?Detach_All@ObjectClass@@UAEX_N@Z,0x005D3C10,slot +dc of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot54@ObjectClass@@UAEX_N@Z
 ?Dialog_Back_Name@OwnerDraw@@3PBDB,0x007E8D1C,inferred: ownrdraw rows 005fc8a0 differ only at its sites
 ?Dialog_ID_Of_Window@OwnerDraw@@YIHPAUHWND__@@@Z,0x005EAB00,inferred: wonline rows 007498e0 differ only at its sites
+?Dim_Alpha@@3HA,0x00A763B8,"image: operand site 0x5de90e; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Direct3DObject2@@3PAUIDirect3D2@@A,0x00852FDC,inferred: dsurface rows 004b1340 004b1340 004b1340 004b1470 differ only at its sites
 ?Direct3DObject@@3PAUIDirect3D@@A,0x00852FE8,inferred: dsurface rows 004b1340 004b1340 differ only at its sites
 ?Direct3DViewport@@3PAUIDirect3DViewport2@@A,0x00852FE4,inferred: dsurface rows 004b1340 004b1340 004b1340 004b1340 differ only at its sites
 ?Disable@GadgetClass@@UAEXXZ,0x004CF150,slot +3c of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Disable@GadgetClass@@UAEXXZ
+?Disabled_Text_Color@@3HA,0x00A737EC,"image: operand site 0x5de8ef; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Discard_In_Buffers@WinsockInterfaceClass@@UAEXXZ,0x0076AF60,slot +18 of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Discard_In_Buffers@WinsockInterfaceClass@@UAEXXZ
 ?Discard_Out_Buffers@WinsockInterfaceClass@@UAEXXZ,0x0076AFD0,slot +1c of ??_7IPXInterfaceClass@@6B@ at 007afa08; main row ?Discard_Out_Buffers@WinsockInterfaceClass@@UAEXXZ
 ?DisguiseAs@TechnoClass@@UAEIPAVAbstractClass@@@Z,0x006D8680,slot +400 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?DisguiseAs@TechnoClass@@UAEXPAV1@@Z
@@ -1597,6 +1611,7 @@ symbol,address,evidence
 ?Dropdown_Owner@OwnerDraw@@3PAUHWND__@@A,0x00A763E8,"main's exact row 0x5EAD20 stores the combo's parent there (?unknown_dropdown_owner_a763e8@OwnerDraw@@3PAUHWND__@@A), as this tree's draft stores Dropdown_Owner"
 ?Dropdown_Window@OwnerDraw@@3PAUHWND__@@A,0x00A763E4,"main's exact row 0x5EAD20 stores the window there (?unknown_dropdown_window_a763e4@OwnerDraw@@3PAUHWND__@@A), as this tree's draft stores Dropdown_Window"
 ?EBoltArray@@3V?$DynamicVectorClass@PAVEBolt@@@@A,0x00853050,"ra2-decomp src/ebolt.cpp:54 (EBoltArray, a plain global); mischa85 names.csv binds the list here as ?Bolts@EBolt; the original destructor thunk 0x004B17B0 has no guard, which a static member gets"
+?Edit_Buffer@@3PAGA,0x00A7393C,"image: operand site 0x5f1e57; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?EditorINI@@3VCCINIClass@@A,0x008396E0,inferred: _rules rows 0040e020 0040e020 0040e020 0040e020 differ only at its sites
 ?Editor_Draw_It@ObjectClass@@UBEXABVPoint2D@@ABV?$TRect@H@@@Z,0x005D4E70,slot +114 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Editor_Draw_It@ObjectClass@@UAEXABUPoint2D@@ABVRect@@@Z
 ?EgoList@@3V?$DynamicVectorClass@PAVEgoClass@@@@A,0x00855930,inferred: egos rows 004b35a0 004b35a0 004b35a0 004b35a0 differ only at its sites
@@ -1676,6 +1691,7 @@ symbol,address,evidence
 ?Fetch_RTTI@TriggerTypeClass@@UBE?AW4RTTIType@@XZ,0x006EEEC0,slot +30 of ??_7TriggerTypeClass@@6BIPersistStream@@@ at 007ada88; main row ?Kind_Of@TriggerTypeClass@@UBEHXZ
 ?File_Name@RawFileClass@@UBEPBDXZ,0x00401940,slot +08 of ??_7CDFileClass@@6B@ at 0079a654; main row ?get@Leaf_401940@@QAEIXZ
 ?Fill@XSurface@@UAE_NH@Z,0x00774E20,slot +1c of ??_7BSurface@@6B@ at 0079aef4; main row ?Fill@XSurface@@UAE_NH@Z
+?Fill_Color@@3HA,0x00A7613C,"image: operand site 0x5de890; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@0H@Z,0x007743C0,slot +14 of ??_7BSurface@@6B@ at 0079aef4; main row ?Fill_Rect@XSurface@@UAE_NABVRect@@0H@Z
 ?Fill_Rect@XSurface@@UAE_NABV?$TRect@H@@H@Z,0x00774390,slot +18 of ??_7BSurface@@6B@ at 0079aef4; main row ?Fill_Rect@XSurface@@UAE_NABVRect@@H@Z
 ?Fill_Rect_Trans@XSurface@@UAE_NABV?$TRect@H@@ABVRGBClass@@I@Z,0x007746B0,slot +20 of ??_7BSurface@@6B@ at 0079aef4; main row ?Fill_Rect_Trans@XSurface@@UAE_NABVRect@@ABVRGBClass@@I@Z
@@ -1707,10 +1723,15 @@ symbol,address,evidence
 ?Force_New_Slope@LocomotionClass@@UAGXH@Z,0x0053D5E0,slot +80 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Force_New_Slope@LocomotionClass@@UAGXH@Z
 ?Force_Track@DriveLocomotionClass@@UAGXHUCoordStruct@@@Z,0x004A0D30,slot +74 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Force_Track@DriveLocomotionClass@@UAGXHUCoordStruct@@@Z
 ?Force_Track@LocomotionClass@@UAGXHUCoordStruct@@@Z,0x0053D510,slot +74 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Force_Track@LocomotionClass@@UAGXHUCoordStruct@@@Z
+?Frame_Color@@3HA,0x00A737E0,"image: operand site 0x5de8fe; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Free_Cells@MapClass@@UAEXXZ,0x005483D0,slot +5c of ??_7RadarClass@@6B@ at 007a871c; main row ?unknown_slot23@MapClass@@UAEXXZ
 ?Full_Name@ObjectClass@@UBEPBGXZ,0x00423D40,slot +90 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_423d40@@QAEIXZ
 ?GUID_ATLVer30@ATL@@3U_GUID@@A,0x007FD528,main: AtlModuleInit's caller Startup_Chat 0x00741300 (accepted) stores it in _Module.pguidVer (src/shared/atl_module.hpp); ATL 3.0's select-any GUID (atlbase.h)
+?GameHostName@@3PADA,0x00B2A808,"image: operand site 0x6991f1; wonline defines it (codex2 data5 wonline packet, lane O283)"
+?GameID@@3HA,0x00B2A7FC,"image: operand site 0x5a57f7; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?GameMap@@3V?$_com_ptr_t@V?$_com_IIID@UIGameMap@@$1?IID_IGameMap@@3U_GUID@@B@@@@A,0x008324B0,inferred: _map rows 0040d0d0 differ only at its sites
+?GameProduct@@3HA,0x00B2AB84,"image: operand site 0x5a57fd; wonline defines it (codex2 data5 wonline packet, lane O283)"
+?GameStartTime@@3JA,0x00B2A638,"image: operand site 0x69931e; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?Game_Speed_Labels@@3QBQBDB,0x007D83C0,inferred: goptions rows 004dd8a0 differ only at its sites
 ?GenerateStartingUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@AAH@Z,0x005B8060,slot +b4 of ??_7FreeForAll@@6B@ at 007a6910; main row ?GenerateStartingUnits@MultiplayerGameMode@@UAE_NPAVHouseClass@@PAH@Z
 ?Get@BlowStraw@@UAEHPAXH@Z,0x00435840,slot +08 of ??_7BlowStraw@@6B@ at 007a6460; main row ?Get@BlowStraw@@UAEHPAXH@Z
@@ -1892,9 +1913,11 @@ symbol,address,evidence
 ?Get_Z_Adjust@TechnoClass@@UBEHXZ,0x006CFEA0,slot +2c4 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot176@TechnoClass@@UAEHXZ
 ?Get_Z_Gradient@FootClass@@UBE?AW4ZGradientType@@XZ,0x004C9A10,slot +2c8 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot177@FootClass@@UAEHXZ
 ?Get_Z_Gradient@TechnoClass@@UBE?AW4ZGradientType@@XZ,0x00453B70,slot +2c8 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453b70@@QAEIXZ
+?Glow_Color@@3HA,0x00A733D0,"image: operand site 0x5de8a0; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Greatest_Threat@FootClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x004C8420,slot +370 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ?unknown_slot219@FootClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
 ?Greatest_Threat@TechnoClass@@UBEPAVAbstractClass@@W4ThreatType@@ABVCoord@@_N@Z,0x006C6530,slot +370 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot219@TechnoClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z
 ?Green_Mask@OwnerDraw@@3GA,0x00A763DE,inferred: ownrdraw rows 005ed180 005ed180 005ed180 005fc820 differ only at its sites
+?Grey_Color@@3HA,0x00A7615C,"image: operand site 0x5de8d2; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Group_Box_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005FC020,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?Grow_Water_Region@MapGeneratorClass@@QAE_NHMABV?$TRect@H@@ABVCell@@_N@Z,0x005820B0,inferred: mapgen row 0057ff20 (Place_Waterfall) differs only at its site
 ?Has_Finished@MSAnim@@UBE_NXZ,0x005AFC80,slot +1c of ??_7MSFrameAnim@@6B@ at 007af1bc; main row ?Has_Finished@MSAnim@@UAE_NXZ
@@ -1915,8 +1938,9 @@ symbol,address,evidence
 ?Help_Text@TabClass@@UAEPBDH@Z,0x006A20B0,slot +84 of ??_7MouseClass@@6BSidebarClass@@@ at 0079a954; main row ?Help_Text@TabClass@@UAEPBGH@Z
 ?Hidden@ObjectClass@@UAEXXZ,0x005D2C80,slot +118 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Hidden@ObjectClass@@UAEXXZ
 ?Hidden@TechnoClass@@UAEXXZ,0x006C2520,slot +118 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Hidden@TechnoClass@@UAEXXZ
-?HighResHeight@@3HA,0x007ADD7C,inferred: gadget rows 004cf290 differ only at its sites
-?HighResWidth@@3HA,0x007ADD70,inferred: ownrdraw rows 005e6450 005e6450 differ only at its sites
+?HighResHeight@@3HB,0x007ADD7C,"inferred: gadget rows 004cf290 differ only at its sites; const since txtlabel2 defines it (codex1 data3 txtlabel2 packet, lane O283)"
+?HighResWidth@@3HB,0x007ADD70,"inferred: ownrdraw rows 005e6450 005e6450 differ only at its sites; const since txtlabel2 defines it (codex1 data3 txtlabel2 packet, lane O283)"
+?Highlight_Text_Color@@3HA,0x00A737E8,"image: operand site 0x5de8b4; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Horizontal_Speed@?$TVelocity3D@N@@QBENXZ,0x0041B750,"aircraft emission order: TVelocity3D::Get_Pitch (0x41B6E0) calls this copy, emitted right after it; see TVelocity2D::Speed"
 ?Hotkey_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005FC330,inferred: ownrdraw rows 005ed180 differ only at its sites
 ?How_Many_Survivors@TechnoClass@@UBEHXZ,0x006C16D0,slot +2b4 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot172@TechnoClass@@UAEHXZ
@@ -2317,12 +2341,14 @@ symbol,address,evidence
 ?Init_Theater@AbstractTypeClass@@UAEXW4TheaterType@@@Z,0x004109A0,slot +60 of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?Init_Theater@AbstractTypeClass@@UAEXH@Z
 ?Input@GScreenClass@@UAEXAAW4KeyNumType@@AAH1@Z,0x004E09D0,slot +24 of ??_7RadarClass@@6B@ at 007a871c; main row ?Get_Input@GScreenClass@@UAEXAAH00@Z
 ?Input@GadgetClass@@UAE?AW4KeyNumType@@XZ,0x004CF330,slot +28 of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Input@GadgetClass@@UAEHXZ
+?InputLockedBeforeHold@@3_NA,0x00AB6EF4,"image: operand site 0x65c2ac; scenario defines it (codex2 data5 scenario packet, lane O283)"
 ?IronCurtain@FootClass@@UAEXH@Z,0x004CD3F0,slot +14c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?IronCurtain@FootClass@@UAEXH@Z
 ?IronCurtain@ObjectClass@@UAEXH@Z,0x00423DE0,slot +14c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?get@Leaf_423de0@@QAEXI@Z
 ?IsAIAllowed@MultiplayerGameMode@@UAE_NXZ,0x005B73E0,slot +30 of ??_7FreeForAll@@6B@ at 007a6910; main row ?IsAIAllowed@MultiplayerGameMode@@UAE_NXZ
 ?IsAreaFire@TechnoClass@@UBE_NXZ,0x006D84D0,slot +388 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot225@TechnoClass@@UAE_NXZ
 ?IsBeingWarpedOut@ObjectClass@@UBE_NXZ,0x00423E20,slot +1c0 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?get@Leaf_423e20@@QAE_NXZ
 ?IsBeingWarpedOut@TechnoClass@@UBE_NXZ,0x006D6DF0,slot +1c0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot111@TechnoClass@@UAE_NXZ
+?IsBriefingButtonShapeLoaded@@3_NA,0x00AB6369,"image: operand site 0x62f211; radar defines it (codex2 data5 radar packet, lane O283)"
 ?IsClearlyVisibleTo@TechnoClass@@UBE_NPAVHouseClass@@@Z,0x006D8CE0,slot +3d8 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot245@TechnoClass@@UAE_NPAVHouseClass@@@Z
 ?IsCloseEnoughToAttack@TechnoClass@@UBE_NPAVAbstractClass@@@Z,0x006C5070,slot +358 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot213@TechnoClass@@UAE_NPAVAbstractClass@@@Z
 ?IsCloseEnoughToAttackCoords@TechnoClass@@UBE_NABVCoord@@@Z,0x006C5200,slot +35c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot214@TechnoClass@@UAE_NABUCoordStruct@@@Z
@@ -2339,6 +2365,7 @@ symbol,address,evidence
 ?IsNotWarping@ObjectClass@@UBE_NXZ,0x00423E50,slot +1cc of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?get@Leaf_423e50@@QAEEXZ
 ?IsNotWarping@TechnoClass@@UBE_NXZ,0x006D6E30,slot +1cc of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot114@TechnoClass@@UAE_NXZ
 ?IsNotWarpingIn@TechnoClass@@UBE_NXZ,0x006D1460,slot +3cc of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?IsNotWarpingIn@TechnoClass@@UAE_NXZ
+?IsOptionsButtonShapeLoaded@@3_NA,0x00AB6368,"image: operand site 0x62f231; radar defines it (codex2 data5 radar packet, lane O283)"
 ?IsParalyzed@FootClass@@UBE_NXZ,0x004CD080,slot +32c of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot202@FootClass@@UAE_NXZ
 ?IsParalyzed@TechnoClass@@UBE_NXZ,0x00453BC0,slot +32c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?get@Leaf_453bc0@@QAE_NXZ
 ?IsPowerOnline@TechnoClass@@UBE_NXZ,0x006CD6E0,slot +310 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?IsPowerOnline_006cd6e0@Leaf_6cd6e0@@QAE_NXZ
@@ -2424,12 +2451,14 @@ symbol,address,evidence
 ?JumpJet_To_Walk@FootClass@@UAE_NXZ,0x0041B480,slot +488 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b480@@QAE_NXZ
 ?Jump_To_Radar_Event@@YIXXZ,0x006F88F0,inferred: init rows 0051c640 differ only at its sites
 ?LabelBuffer@@3PADA,0x00AC4380,strtable: the fourth argument of both Read_Text_Entry calls (LoadFile +0x252 and Read_Text_File +0x209); used only by the two parked drafts
+?LanguageMix@@3PAVMixFileClass@@A,0x008374BC,"image: operand site 0x69001b; _mixfile defines it (codex2 data5 _mixfile packet, lane O283)"
 ?Laser_Zap@TechnoClass@@QAEPAVLaserDrawClass@@PAVAbstractClass@@HPBVWeaponTypeClass@@ABVCoord@@@Z,0x006C9DF0,called at 0x6C9DF0 by BulletClass::Shrapnel 0x462C50 (lane O2 probe: the twin-mapped text exact with it bound); main's unknown_6c9df0 (non-exact)
 ?LastAdjacentZone@@3HA,0x00A6FC34,main: the accepted map.cpp rows name this global unknown_zone_a6fc34 (0x00A6FC34) (lane R5)
 ?LastHealthKind@@3HA,0x007F8BD8,inferred: uicmnds rows 006f7b80 006f7b80 differ only at its sites
 ?LastRankKind@@3HA,0x007F8BDC,inferred: uicmnds rows 006f7ec0 006f7ec0 differ only at its sites
 ?Legal_Placement@TechnoTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z,0x006DE0E0,slot +ac of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ?Legal_Placement@TechnoTypeClass@@UBE_NABVCell@@PAVHouseClass@@@Z
 ?Lepton_Dimensions@ObjectTypeClass@@UBE?AV?$TPoint3D@H@@XZ,0x005D5D30,slot +7c of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Lepton_Dimensions@ObjectTypeClass@@UBE?AUCoordStruct@@XZ
+?Light_Grey_Color@@3HA,0x00A7363C,"image: operand site 0x5de8f5; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Likely_Coord@FootClass@@UBE?AVCoord@@XZ,0x004C8AC0,slot +480 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot287@FootClass@@UAE?AUCoordStruct@@XZ
 ?Limbo@FootClass@@UAE_NXZ,0x004C9BD0,slot +d4 of ??_7AircraftClass@@6BIPersistStream@@@ at 0079b128; main row ?Limbo@FootClass@@UAE_NXZ
 ?Limbo@ObjectClass@@UAE_NXZ,0x005D3700,slot +d4 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Limbo@ObjectClass@@UAE_NXZ
@@ -2475,10 +2504,11 @@ symbol,address,evidence
 ?Mark_All_Occupation_Bits@LocomotionClass@@UAGXH@Z,0x004A65A0,slot +a0 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Mark_All_Occupation_Bits@LocomotionClass@@UAGXH@Z
 ?Mark_All_Occupation_Bits@MechLocomotionClass@@UAGXH@Z,0x00593210,slot +a0 of ??_7MechLocomotionClass@@6BILocomotion@@@ at 007a60a8; main row ?Mark_All_Occupation_Bits@MechLocomotionClass@@UAGXH@Z
 ?Mark_For_Redraw@ObjectClass@@EAEXXZ,0x005D36E0,slot +130 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Mark_For_Redraw@ObjectClass@@UAEXXZ
+?Masks_Ready@OwnerDraw@@3HA,0x00A763F8,"image: operand site 0x5ed1ff; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Max_Pips@ObjectTypeClass@@UBEHXZ,0x005D5D00,slot +78 of ??_7IsometricTileTypeClass@@6BIPersistStream@@@ at 007a51a4; main row ?Max_Pips@ObjectTypeClass@@UBEHXZ
 ?Max_Pips@TechnoTypeClass@@UBEHXZ,0x006DE220,slot +78 of ??_7UnitTypeClass@@6BIPersistStream@@@ at 007ae324; main row ?Max_Pips@TechnoTypeClass@@UBEHXZ
-?MedResHeight@@3HA,0x007ADD78,inferred: ldprgmgr rows 005359e0 005359e0 00536b80 00536c00 differ only at its sites
-?MedResWidth@@3HA,0x007ADD6C,inferred: ownrdraw rows 005e6450 005e6450 005e6450 005e6450 differ only at its sites
+?MedResHeight@@3HB,0x007ADD78,"inferred: ldprgmgr rows 005359e0 005359e0 00536b80 00536c00 differ only at its sites; const since txtlabel2 defines it (codex1 data3 txtlabel2 packet, lane O283)"
+?MedResWidth@@3HB,0x007ADD6C,"inferred: ownrdraw rows 005e6450 005e6450 005e6450 005e6450 differ only at its sites; const since txtlabel2 defines it (codex1 data3 txtlabel2 packet, lane O283)"
 ?MegaMissionIsAttackMove@FootClass@@UBE_NXZ,0x004CDBD0,slot +454 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?FootClass_MegaMissionIsAttackMove@@YI_NH@Z
 ?MegaMissionIsAttackMove@TechnoClass@@UBE_NXZ,0x006D8F90,slot +454 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?get@Leaf_6d8f90@@QAE_NXZ
 ?Message_Handler@WinsockInterfaceClass@@UAEHPAUHWND__@@IIJ@Z,0x0076BA30,slot +40 of ??_7WinsockInterfaceClass@@6B@ at 007afa7c; main row ?Message_Handler@WinsockInterfaceClass@@UAEHHHHH@Z
@@ -2506,6 +2536,7 @@ symbol,address,evidence
 ?Next@SchemeTable@@QAEPAVHashString@@PAUHashIterator@@@Z,0x00605120,"main row ?Next@?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAEPAVHashString@@AAUUnknownSchemeListIterator@@@Z (palette.cpp), the scheme table's iterator step"
 ?NoExceptionHandler@@3_NA,0x00A4168C,"exact row 0068e280 (WinMain, startup) refers to it there; defined by init, lane O220"
 ?Not_Underground@ObjectClass@@UBE_NXZ,0x005D5490,slot +7c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Not_Underground@ObjectClass@@UBE_NXZ
+?ODLastTooltipTime@OwnerDraw@@3JA,0x00A763FC,"image: operand site 0x5ee08c; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?ONE_RAD@@3NB,0x007A6C48,inferred: mpsiegeteam rows 005abc60 005abc80 005abca0 differ only at its sites
 ?OcclusionOffset@MapClass@@2QBVCell@@B,0x00A6ED18,inferred: map rows 005461a0 005461a0 005461a0 005461a0 differ only at its sites
 ?Occupies_Cells@FootClass@@UBE_NXZ,0x0041B470,slot +c0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?get@Leaf_41b470@@QAEEXZ
@@ -2513,6 +2544,7 @@ symbol,address,evidence
 ?Occupy_List@ObjectClass@@UBEPBVCell@@_N@Z,0x005D4470,slot +104 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Occupy_List@ObjectClass@@UAEPBVCell@@H@Z
 ?Occupy_List@ObjectTypeClass@@UBEPBVCell@@_N@Z,0x005D5D90,slot +90 of ??_7TechnoTypeClass@@6BIPersistStream@@@ at 007ad080; main row ?Occupy_List@ObjectTypeClass@@UBEPBVCell@@H@Z
 ?Offload_Tiberium_Bail@FootClass@@UAEHXZ,0x004C86D0,slot +4ac of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot298@FootClass@@UAEHXZ
+?Olive_Color@@3HA,0x00A76140,"image: operand site 0x5de918; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?OnGameStart@MultiplayerGameMode@@UAE_NXZ,0x005B8470,slot +78 of ??_7FreeForAll@@6B@ at 007a6910; main row ?unknown_slot29@MultiplayerGameMode@@UAE_NXZ
 ?On_Enabled_Change@GraphicMenuItem@@UAEX_N@Z,0x004E01B0,slot +18 of ??_7GraphicMenuShortcutItem@@6B@ at 007a2be8; main row ?Visible_Changed@GraphicMenuItem@@UAEX_N@Z
 ?On_Ground@AbstractClass@@UBE_NXZ,0x004102C0,slot +54 of ??_7TeamClass@@6BIPersistStream@@@ at 007ac94c; main row ?On_Ground@AbstractClass@@UBE_NXZ
@@ -2535,6 +2567,7 @@ symbol,address,evidence
 ?Open@RawFileClass@@UAEHPBDH@Z,0x00638BE0,slot +24 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Open@RawFileClass@@UAEHPBDH@Z
 ?Open_Socket@WinsockInterfaceClass@@UAE_NI@Z,0x0076BA20,slot +3c of ??_7WinsockInterfaceClass@@6B@ at 007afa7c; main row ?Open_Socket@WinsockInterfaceClass@@UAE_NH@Z
 ?OptionsButton@RadarClass@@1VShapeButtonClass@@A,0x00AB6380,radar's object: its destructor thunk 0x0062EDC0 shares RadarButton's guard byte 0x00AB6308 (a static member's); mischa85 names.csv binds the button here as the global ?OptionsButton
+?OptionsButtonShape@@3PAXA,0x00AB6318,"image: operand site 0x62f241; radar defines it (codex2 data5 radar packet, lane O283)"
 ?Override_Mission@FootClass@@UAEXW4MissionType@@PAVAbstractClass@@1@Z,0x004C7AC0,slot +1e0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z
 ?Override_Mission@MissionClass@@UAEXW4MissionType@@PAVAbstractClass@@1@Z,0x00594D20,slot +1e0 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Override_Mission@MissionClass@@UAEXHPAVAbstractClass@@0@Z
 ?Override_Mission@TechnoClass@@UAEXW4MissionType@@PAVAbstractClass@@1@Z,0x006CD840,slot +1e0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Override_Mission@TechnoClass@@UAEXHPAVAbstractClass@@0@Z
@@ -2569,8 +2602,11 @@ symbol,address,evidence
 ?Point_Copy@@YI?AVPoint2D@@PBV1@@Z,0x006F1AE0,inferred: ownrdraw rows 005e5150 005e5150 005e5150 005e5150 differ only at its sites
 ?PopulateTeamDropdown@MultiplayerGameMode@@UAEXPAUHWND__@@PAV?$DynamicVectorClass@PAVMultiplayerTeam@@@@PAVMultiplayerTeam@@@Z,0x005B74E0,slot +3c of ??_7FreeForAll@@6B@ at 007a6910; main row ?PopulateTeamDropdown@MultiplayerGameMode@@UAEXPAUHWND__@@PBV?$DynamicVectorClass@H@@H@Z
 ?PopulateTeamDropdownForPlayer@MultiplayerGameMode@@UAEXPAUHWND__@@H@Z,0x005B75D0,slot +44 of ??_7Megawealth@@6B@ at 007a6aa0; main row ?PopulateTeamDropdownForPlayer@MultiplayerGameMode@@UAEXPAUHWND__@@H@Z
+?PortsRead@@3_NA,0x00AB9178,"image: operand site 0x66f442; session defines it (codex2 data5 session packet, lane O283)"
 ?Power_Off@LocomotionClass@@UAGEXZ,0x0053D210,slot +60 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Power_Off@LocomotionClass@@UAG_NXZ
 ?Power_On@LocomotionClass@@UAGEXZ,0x0053D1F0,slot +5c of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Power_On@LocomotionClass@@UAG_NXZ
+?Pressed_Fill_Color@@3HA,0x00A763B0,"image: operand site 0x5de8dc; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
+?PreviewSurface@@3PAVSurface@@A,0x00839968,"image: operand site 0x690ea1; _surface defines it (codex2 data5 _surface packet, lane O283)"
 ?Process@DriveLocomotionClass@@UAGEXZ,0x004A05F0,slot +44 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Process@DriveLocomotionClass@@UAG_NXZ
 ?Process@LocomotionClass@@UAGEXZ,0x0053D560,slot +44 of ??_7LocomotionClass@@6BILocomotion@@@ at 007a32e8; main row ?Process@LocomotionClass@@UAG_NXZ
 ?Process@RocketLocomotionClass@@UAGEXZ,0x0063DE90,slot +44 of ??_7RocketLocomotionClass@@6BILocomotion@@@ at 007a8ed8; main row ?Process@RocketLocomotionClass@@UAG_NXZ
@@ -2635,6 +2671,7 @@ symbol,address,evidence
 ?Receive_Message@RadioClass@@UAE?AW4RadioMessageType@@PAV1@W42@AAH@Z,0x00636900,slot +180 of ??_7RadioClass@@6BIPersistStream@@@ at 007a88e4; main row ?Receive_Message@RadioClass@@UAEHPAV1@HAAPAVAbstractClass@@@Z
 ?Record_The_Kill@ObjectClass@@UAEXPAVTechnoClass@@@Z,0x005D2C50,slot +e0 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Record_The_Kill@ObjectClass@@UAEXPAVTechnoClass@@@Z
 ?Record_The_Kill@TechnoClass@@UAEXPAV1@@Z,0x006CED90,slot +e0 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Record_The_Kill@TechnoClass@@UAEXPAV1@@Z
+?RedColor@@3VRGBClass@@B,0x00AB6831,"image: Draw_Sync_Bars 0x626CB0 (image-derived bound) reads its red byte at 0xAB6831 and its green and blue as one word at 0xAB6832 for the outline colour, the only difference of the row with the name unbound; ra2-decomp's twin reads DAT_00A8EAE4 the same way (lane O39); rgb defines it as RedColor (const, external), queue reads it (codex2 data5 rgb/queue packets, lane O283)"
 ?Red_Mask@OwnerDraw@@3GA,0x00A763DC,inferred: ownrdraw rows 005ed180 005ed180 005ed180 005fc820 differ only at its sites
 ?Reduce_Ammunition@TechnoClass@@UAEXXZ,0x006D7E00,slot +340 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Reduce_Ammunition@TechnoClass@@UAEXXZ
 ?RefreshMegaMission@FootClass@@UAE_NXZ,0x004CDD70,slot +460 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot279@FootClass@@UAE_NXZ
@@ -2970,6 +3007,7 @@ symbol,address,evidence
 ?Shove@LocomotionClass@@UAGEUDirStruct@@@Z,0x0053D480,slot +70 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Shove@LocomotionClass@@UAG_NUUnknownFacingDir@@@Z
 ?Show_Mouse@WWMouseClass@@UAEXXZ,0x00772AC0,slot +14 of ??_7WWMouseClass@@6B@ at 007afbe8; main row ?Show_Mouse@WWMouseClass@@UAEXXZ
 ?Shrapnel@BulletClass@@QAEXXZ,0x00462C50,inferred: bullet rows 00462110 differ only at its sites
+?SidebarWidth@@3HB,0x007ADD80,"image: .rdata int 168 there; txtlabel2 defines it const (codex1 data3 txtlabel2 packet, lane O283)"
 ?Size@BufferIOFileClass@@UAEHXZ,0x0042FD80,slot +30 of ??_7CDFileClass@@6B@ at 0079a654; main row ?Size@BufferIOFileClass@@UAEJXZ
 ?Size@CCFileClass@@UAEHXZ,0x00469150,slot +30 of ??_7CCFileClass@@6B@ at 0079a69c; main row ?Size@CCFileClass@@UAEJXZ
 ?Size@RawFileClass@@UAEHXZ,0x00639180,slot +30 of ??_7RawFileClass@@6B@ at 007a8cc0; main row ?Size@RawFileClass@@UAEJXZ
@@ -3008,8 +3046,8 @@ symbol,address,evidence
 ?Submit@LayerClass@@UAE_NPBVObjectClass@@_N@Z,0x005348A0,slot +20 of ??_7LayerClass@@6B@ at 0079e864; main row ?Submit@LayerClass@@UAE_NPAVObjectClass@@_N@Z
 ?Submit@LogicClass@@UAE_NPBVObjectClass@@_N@Z,0x0053E330,slot +20 of ??_7LogicClass@@6B@ at 0079a8e8; main row ?Submit@LogicClass@@UAE_NPAVObjectClass@@_N@Z
 ?Subzone_Span@MapClass@@QAEHPAUCellSubzoneStruct@@HHABV?$TRect@H@@ABVCell@@@Z,0x00564290,inferred: map rows 00563d80 differ only at its sites
+?Surface_Count@@3HA,0x00A763D8,"image: operand site 0x5eb141; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Swap@CD@@UAE_NW4DiskID@@@Z,0x0046E750,slot +08 of ??_7CD@@6B@ at 0079d868; main row ?Swap_Disk@CD@@UAE_NH@Z
-?SyncBarOutlineColor@@3VRGBClass@@A,0x00AB6831,"image: Draw_Sync_Bars 0x626CB0 (image-derived bound) reads its red byte at 0xAB6831 and its green and blue as one word at 0xAB6832 for the outline colour, the only difference of the row with the name unbound; ra2-decomp's twin reads DAT_00A8EAE4 the same way (lane O39)"
 ?TCPStateNames@@3PAY0CA@DA,0x007FD388,"image: the COFF object bytes (string relocations resolved) equal the image there (wonline); codex2 data3 packet, lane O280"
 ?TFind_Or_Make@@YIPAVVoxelAnimTypeClass@@PBDABV?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@@Z,0x0070EF40,inferred: vanimtype rows 0070e470 differ only at its sites
 ?TGet_Class@@YIPBVAircraftTypeClass@@ABVCCINIClass@@PBD1PBV1@@Z,0x006540B0,inferred: rules rows 00647f40 00647f40 differ only at its sites
@@ -3019,12 +3057,15 @@ symbol,address,evidence
 ?TGet_TypeList@@YI?AV?$TypeList@PBVInfantryTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z,0x00653E90,inferred: rules rows 00647f40 00647f40 differ only at its sites
 ?TGet_TypeList@@YI?AV?$TypeList@PBVTerrainTypeClass@@@@ABVCCINIClass@@PBD1ABV1@@Z,0x00654150,inferred: rules rows 00647f40 differ only at its sites
 ?TRIG_DIFFICULTIES@@3PAPBDA,0x007CEAC0,"image: the COFF object bytes (string relocations resolved) equal the image there (aitrig); codex2 data3 packet, lane O280"
+?TabBarHeight@@3HB,0x007ADD84,inferred: tab rows 006a0f30 differ only at its sites
 ?Tab_Proc@OwnerDraw@@YGJPAUHWND__@@IIJ@Z,0x005F0F40,inferred: ownrdraw rows 005ed180 differ only at its sites
+?Tab_Text_Color@@3HA,0x00A76150,"image: operand site 0x5de8be; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Tail_Of_List@LinkClass@@UAEAAV1@XZ,0x00539070,slot +1c of ??_7RTacticalClass@RadarClass@@6B@ at 007a8694; main row ?Tail_Of_List@LinkClass@@UAEAAV1@XZ
 ?Take_Damage@ObjectClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,0x005D3D20,slot +15c of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Take_Damage@ObjectClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z
 ?Take_Damage@TechnoClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAV1@_N3@Z,0x006CDC40,slot +15c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Take_Damage@TechnoClass@@UAEHPAHHPAVWarheadTypeClass@@PAV1@_NH@Z
 ?Take_Damage@TerrainClass@@UAE?AW4ResultType@@AAHHPBVWarheadTypeClass@@PAVTechnoClass@@_N3@Z,0x006E3170,slot +158 of ??_7TerrainClass@@6BIPersistStream@@@ at 007ad3cc; main row ?Take_Damage@TerrainClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z
 ?TargetScan@@3HA,0x00A40BE4,"exact row 006c6530 (TechnoClass::Greatest_Threat, techno) refers to it there; defined by globals, lane O220"
+?TargetScanDelay@@3HA,0x00AC01CC,"image: operand site 0x6d40cb; techno defines it (codex2 data5 techno packet, lane O283)"
 ?Target_Coord@ObjectClass@@UBE?AVCoord@@XZ,0x0041B240,slot +a4 of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?unknown_slot40@ObjectClass@@UAE?AUCoordStruct@@XZ
 ?Target_Something_Nearby@TechnoClass@@UAE_NABVCoord@@W4ThreatType@@@Z,0x006D46D0,slot +348 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot209@TechnoClass@@UAE_NPBUCoordStruct@@H@Z
 ?TealColor@@3VRGBClass@@A,0x00AC1008,inferred: txtlabel2 rows 006f1a40 006f1a40 006f1a40 differ only at its sites
@@ -3032,6 +3073,8 @@ symbol,address,evidence
 ?Techno_Type_Class@TechnoClass@@UBEPBVTechnoTypeClass@@XZ,0x006C12C0,slot +84 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Techno_Type_Class@TechnoClass@@UAEPAVTechnoTypeClass@@XZ
 ?TextBuffer@@3PADA,0x00AC3378,strtable: the third argument of both Read_Text_Entry calls (LoadFile 0x6F8E30 +0x257 and Read_Text_File 0x6F9790 +0x20E); used only by the two parked drafts
 ?TextFile@@3PAU_iobuf@@A,0x00AD0430,strtable: the file LoadFile 0x6F8E30 opens (+0x18D) and Read_Text_File reads (+0x11); used only by the two parked drafts
+?Text_Color@@3HA,0x00A733E4,"image: operand site 0x5de8aa; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
+?TheSchemeLibrary@@3PAVSchemeLibrary@@A,0x00A76414,"image: operand site 0x60338c; palette defines it (codex2 data5 palette packet, lane O283)"
 ?Threat_Range@TechnoClass@@UBEHH@Z,0x006D31E0,slot +2f4 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot188@TechnoClass@@UAEHH@Z
 ?ThumbWasActive@@3_NA,0x007D9FE8,inferred: house rows 004e77f0 004e77f0 004e77f0 differ only at its sites
 ?Tiberium_Load@TechnoClass@@UBENXZ,0x006D3EA0,slot +298 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?unknown_slot165@TechnoClass@@UAENXZ
@@ -3050,10 +3093,13 @@ symbol,address,evidence
 ?Turret_Facing@TechnoClass@@UBE?AVDirType@@XZ,0x004CDDF0,slot +28c of ??_7TechnoClass@@6BIPersistStream@@@ at 007acb7c; main row ?Turret_Facing@TechnoClass@@UAE?AUUnknownFacingDir@@XZ
 ?Type_Select_Press@@YIXXZ,0x006F7650,inferred: init rows 0051bb50 differ only at its sites
 ?Type_Select_Release@@YIXXZ,0x006F7670,inferred: init rows 0051bb50 differ only at its sites
+?UDPListenPort@UDPInterfaceClass@@2HA,0x007F60D0,"image: operand site 0x74f50f; stats defines it (codex2 data5 stats packet, lane O283)"
 ?UnVQ1_4x2_Table@@YAXPAE00KKK@Z,0x0070C0A0,inferred: vqa rows 0071ccd0 differ only at its sites
 ?UnVQ2_4x2_Table@@YAXPAE00KKK@Z,0x0070BBC0,inferred: vqa rows 0071ccd0 differ only at its sites
 ?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ,0x005B7820,slot +6c of ??_7FreeForAll@@6B@ at 007a6910; main row ?UnfixAlliances@MultiplayerGameMode@@UAE_NXZ
 ?Unit_Draw_Shape@UnitClass@@UBEXVPoint2D@@V?$TRect@H@@H@Z,0x007005B0,slot +4e0 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot311@UnitClass@@UAEXUPoint2D@@VRect@@H@Z
+?Unk1Surface@@3PAVSurface@@A,0x0083994C,"sequence: TibSun _surface.cpp defines the Surface pointers in this order; between the bound SidebarSurface (0x839948) and VisibleSurface (0x839950); no code reference (codex1 data5 _surface packet, lane O283)"
+?Unk2Surface@@3PAVSurface@@A,0x00839960,"sequence: TibSun _surface.cpp defines the Surface pointers in this order; between the bound LogicalSurface (0x83995C) and CompositeSurface (0x839964); no code reference (codex1 data5 _surface packet, lane O283)"
 ?UnkBuffer@@3PAVBuffer@@A,0x00A35E20,"exact row 006909e0 (Prog_End, startup) refers to it there; defined by globals, lane O220"
 ?UnknownGlobalBool@@3_NA,0x007D88D4,"image: TibSun globals.cpp:261 defines bool UnknownGlobalBool = true directly ahead of DrawShapeShadows; its offset (-1) from the bound DrawShapeShadows (0x7d88d5) in the same COFF section and its byte (01) equal the image there; no code operand names it (globals); codex1 data4 packet, lane O282"
 ?Unknown_Virtual_0@AbstractClass@@UAEXH@Z,0x00410330,slot +00 of ??_7HouseClass@@6BINoticeSource@@@ at 007a2db4; main row ?INoticeSource_Unknown@AbstractClass@@UAGXXZ
@@ -3068,6 +3114,7 @@ symbol,address,evidence
 ?Unlimbo@ObjectClass@@UAE_NABVCoord@@W4Dir256@@@Z,0x005D3890,slot +d8 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?Unlimbo@ObjectClass@@UAE_NPBUCoordStruct@@H@Z
 ?Unlock@LocomotionClass@@UAGXXZ,0x004A65E0,slot +b8 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Unlock@LocomotionClass@@UAGXXZ
 ?Unlock@XSurface@@UBE_NXZ,0x004112F0,slot +64 of ??_7BSurface@@6B@ at 0079aef4; main row ?Unlock@XSurface@@UAE_NXZ
+?UnlockInputFrame@@3HA,0x00AB9174,"image: operand site 0x54067d; session defines it (codex2 data5 session packet, lane O283)"
 ?Unselect@ObjectClass@@UAEXXZ,0x005D2DF0,slot +148 of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Unselect@ObjectClass@@UAEXXZ
 ?UnusedDisplayState@@3PBXB,0x00852630,inferred: display rows 00498a50 differ only at its sites
 ?Update@CCToolTip@@UAE_NPAUToolTipText@@@Z,0x0046DFC0,slot +08 of ??_7CCToolTip@@6B@ at 007af518; main row ?Show@CCToolTip@@UAE_NPAUToolTipRecord@@@Z
@@ -3083,6 +3130,9 @@ symbol,address,evidence
 ?Value@TechnoClass@@UBEHXZ,0x006D3150,slot +16c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Value@TechnoClass@@UAEHXZ
 ?VerTag@@3PADA,0x00801524,"image: the $VER$ string at 0x801524 (73 B with its terminator); codex2 data3 vqalib_vertag packet, lane O281"
 ?VideoBackBufferAllowed@@3_NA,0x007F4CC4,"TibSun startup.cpp global ([Video] VideoBackBuffer, read in WinMain); main binds 0x7F4CC4 in Allocate_Surfaces 0x519500"
+?VisceroidsAsSnoBees@@3_NA,0x00A40D38,"image: operand of the matched consumer; TibSun globals.cpp defines bool VisceroidsAsSnoBees = false (codex1 data5 globals packet, lane O283)"
+?Visible_Default_Buttons@@3HA,0x00A763B4,"image: operand site 0x5e559a; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
+?Visible_Free_Buttons@@3HA,0x00A737E4,"image: operand site 0x5e5559; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Visual_Character@FootClass@@UBE?AW4VisualType@@_NPBVHouseClass@@@Z,0x004C8FA0,slot +68 of ??_7UnitClass@@6BIPersistStream@@@ at 007addf4; main row ?unknown_slot25@FootClass@@UAEH_NH@Z
 ?Visual_Character@LocomotionClass@@UAG?AW4VisualType@@E@Z,0x0053D4C0,slot +38 of ??_7DriveLocomotionClass@@6BILocomotion@@@ at 007a04c8; main row ?Visual_Character@LocomotionClass@@UAGH_N@Z
 ?Visual_Character@ObjectClass@@UBE?AW4VisualType@@_NPBVHouseClass@@@Z,0x00423D20,slot +68 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?get@Leaf_423d20@@QAEIII@Z
@@ -3099,6 +3149,7 @@ symbol,address,evidence
 ?What_Action@ObjectClass@@UBE?AW4ActionType@@PBV1@_N@Z,0x005D2BA0,slot +74 of ??_7MissionClass@@6BIPersistStream@@@ at 007a61fc; main row ?unknown_slot28@ObjectClass@@UAEHPAV1@_N@Z
 ?What_Am_I@AbstractClass@@UBGHXZ,0x0040FFB0,slot +10 of ??_7BuildingClass@@6BIRTTITypeInfo@@@ at 0079cb9c; main row ?What_Am_I@AbstractClass@@UAGHXZ
 ?What_Weapon_Should_I_Use@TechnoClass@@UBEHPAVAbstractClass@@@Z,0x006C1380,slot +2bc of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?What_Weapon_Should_I_Use@TechnoClass@@UAEHPAVAbstractClass@@@Z
+?White_Color@@3HA,0x00A7338C,"image: operand site 0x5de8c8; ownrdraw defines it (codex2 data5 ownrdraw packet, lane O283)"
 ?Who_Can_Build_Me@ObjectClass@@UBEPAVBuildingClass@@_N0@Z,0x005D4500,slot +17c of ??_7BuildingClass@@6BIPersistStream@@@ at 0079cbb8; main row ?Who_Can_Build_Me@ObjectClass@@UAEPAVBuildingClass@@_N0@Z
 ?Who_Can_Build_Me@ObjectTypeClass@@UBEPAVBuildingClass@@_N00PAVHouseClass@@@Z,0x005D5FC0,slot +94 of ??_7BuildingTypeClass@@6BIPersistStream@@@ at 0079d1f8; main row ?Who_Can_Build_Me@ObjectTypeClass@@UBEPAVBuildingClass@@_N00PAVHouseClass@@@Z
 ?Will_Jump_Tracks@LocomotionClass@@UAGEXZ,0x004A65C0,slot +a8 of ??_7FlyLocomotionClass@@6BILocomotion@@@ at 007a1000; main row ?Will_Jump_Tracks@LocomotionClass@@UAG_NXZ
@@ -3160,6 +3211,8 @@ symbol,address,evidence
 ?g_GameChannelList@@3V?$ArrayList@UChannel@WOL@@@@A,0x00B29990,inferred: wonline rows 0073a9c0 0073a9c0 0073a9c0 0073a9e0 differ only at its sites
 ?g_GameServer@@3UServer@@A,0x00B28CD0,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_GameServer@@3UServer@WOL@@A,0x00B28CD0,inferred: wonline rows 0073e8d0 differ only at its sites
+?g_GameServerHost@@3PADA,0x00B2A758,"image: operand site 0x62751e; wonline defines it (codex2 data5 wonline packet, lane O283)"
+?g_GameServerPort@@3HA,0x00B28FFC,"image: operand site 0x69a0d6; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
 ?g_GeneralLadderDict@@3V?$Dictionary@VWstring@@ULadder@WOL@@@@A,0x00B2AB98,inferred: wonline rows 0073ae20 0073ae20 0073ae20 0073ae20 differ only at its sites
 ?g_InstalledLadderSKU@@3HA,0x00B2A7F0,inferred: wonline rows 0073e8d0 0073e8d0 differ only at its sites
@@ -3179,6 +3232,7 @@ symbol,address,evidence
 ?g_MatchOpponent@@3VWstring@@A,0x00B2997C,inferred: wonline rows 0073bd80 differ only at its sites
 ?g_MatchPingsReceived@@3HA,0x00B26568,inferred: wonline rows 0075a920 differ only at its sites
 ?g_MatchStartText@@3PADA,0x00B2658C,inferred: wonline rows 0075b910 0075b910 differ only at its sites
+?g_MaxPlayers@@3HA,0x00B2ABDC,"image: operand site 0x745a21; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?g_MessageOfTheDay@@3VWstring@@A,0x00B26954,inferred: wonline rows 0073a910 differ only at its sites
 ?g_NewAllowFind@@3HA,0x00B294F0,inferred: wonline rows 00749b50 00749b50 differ only at its sites
 ?g_NewAllowPage@@3HA,0x00B292E4,inferred: wonline rows 00749b50 00749b50 differ only at its sites
@@ -3197,10 +3251,13 @@ symbol,address,evidence
 ?g_PingQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29980,inferred: wonline rows 0073bcc0 0073bcc0 0073bcc0 differ only at its sites
 ?g_PingTooltip@@3PAGA,0x00B28DE4,inferred: wonline rows 0074a4e0 0074a4e0 differ only at its sites
 ?g_PingsPending@@3V?$ArrayList@VWstring@@@@A,0x00B29828,inferred: wonline rows 0073bd20 0073bd20 0073bd20 differ only at its sites
+?g_PingsReceived@@3HA,0x00B2AAF8,"image: operand site 0x626121; wonline defines it (codex2 data5 wonline packet, lane O283)"
+?g_PingsSent@@3HA,0x00B2A630,"image: operand site 0x62611b; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?g_PlayerCheckBoxIDs@@3PAHA,0x007FD334,inferred: wonline rows 0074dab0 0074db40 0074db40 0074db40 differ only at its sites
 ?g_PlayerChecked@@3PA_NA,0x00B28DCC,inferred: wonline rows 0074dab0 0074db40 0074db40 differ only at its sites
 ?g_PlayerPings@@3PAHA,0x00B292AC,inferred: wonline rows 00741750 00741750 differ only at its sites
 ?g_PlayerReady@@3PA_NA,0x00B28DC4,inferred: wonline rows 0074db40 differ only at its sites
+?g_PlayingNetGame@@3_NA,0x00B2ABD9,"image: operand site 0x5c4186; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?g_ReceivingHostPreview@@3_NA,0x00B2AC46,inferred: wonline rows 00750d10 00750d10 differ only at its sites
 ?g_RequestingOwnSquadInfo@@3HA,0x00B2ABF8,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_SelectedBuddy@@3VWstring@@A,0x00B29CD4,inferred: wonline rows 0073b8a0 differ only at its sites
@@ -3218,10 +3275,12 @@ symbol,address,evidence
 ?g_UserConsent@@3HA,0x00B2AC70,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_UserList@@3V?$ArrayList@UUser@WOL@@@@A,0x00B2A728,inferred: wonline rows 0073aa00 0073aa00 0073aa00 0073aa20 differ only at its sites
 ?g_UserLocaleLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B29468,inferred: wonline rows 0073b3f0 0073b3f0 0073b3f0 differ only at its sites
+?g_WDTGameSKU@@3HA,0x00B2668C,"image: operand site 0x698de2; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@@@@A,0x00B26970,inferred: wonline rows 0073ac50 0073ac50 0073ac50 0073ac50 differ only at its sites
 ?g_WDTLadderDict@@3V?$Dictionary@VWstring@@ULadder@WOL@@@@A,0x00B26970,inferred: wonline rows 0073ac50 0073ac50 0073ac50 0073ac50 differ only at its sites
 ?g_WDTServer@@3UServer@@A,0x00B29880,inferred: wonline rows 0073e8d0 differ only at its sites
 ?g_WDTServer@@3UServer@WOL@@A,0x00B29880,inferred: wonline rows 0073e8d0 00751df0 differ only at its sites
+?g_WDTServerPort@@3HA,0x00B28DD4,"image: operand site 0x69a0c8; wonline defines it (codex2 data5 wonline packet, lane O283)"
 ?g_WDTTeamLookupQueue@@3V?$ArrayList@VWstring@@@@A,0x00B2A648,inferred: wonline rows 0073b1c0 0073b1c0 0073b1c0 differ only at its sites
 ?g_WDT_GDILoseEmphasisSounds@@3V?$ArrayList@VWstring@@@@A,0x00B29380,inferred: wonline rows 0073b570 0073b570 0073b570 differ only at its sites
 ?g_WDT_GDITerritoryLoseSounds@@3V?$ArrayList@VWstring@@@@A,0x00B29000,inferred: wonline rows 0073b6f0 0073b6f0 0073b6f0 differ only at its sites
@@ -3319,7 +3378,12 @@ _?_width@?1??Draw_Cost@@YIXHHAAVSurface@@ABVPoint2D@@PBG_NAAVConvertClass@@PBVBl
 _?_width@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0B00,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
 _?_xpos@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0AF8,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
 _?_ypos@?1??Draw_Unit_Info@@YIXPAVSurface@@PAVConvertClass@@PAVTechnoTypeClass@@_N@Z@4HB,0x007A0AFC,"image: the unit object under /Z7 lays this static const local at this address and its bytes equal the image there (dropship .rdata); codex1 data3 packet, lane O281"
+_CLSID_ParasiteClass,0x007A1DF0,"image: operand site 0x606672; globals defines it (codex2 data5 globals packet, lane O283)"
+_CLSID_RadSiteClass,0x007A1E10,"image: operand site 0x637542; globals defines it (codex2 data5 globals packet, lane O283)"
 _CLSID_Registrar,0x007AF6D0,"ATL 3.0 select-any GUID (atliface.h): its 16 bytes occur once in the image, right after wolapi_i.c's ids in wonline's .rdata"
+_CLSID_RocketLocomotion,0x007A2010,"image: operand site 0x63eb72; globals defines it (codex2 data5 globals packet, lane O283)"
+_CLSID_SpawnManagerClass,0x007A1DD0,"image: operand site 0x68a7a2; globals defines it (codex2 data5 globals packet, lane O283)"
+_CLSID_TemporalClass,0x007A1E20,"image: operand site 0x68f12b; globals defines it (codex2 data5 globals packet, lane O283)"
 _DeformPointHeight,0x008286E0,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointHeight@@3HA); codex2 data3 packet, lane O280"
 _DeformPointWidth,0x008286E4,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointWidth@@3HA); codex2 data3 packet, lane O280"
 _DeformPointXAdd,0x008286E8,"image: the four dwords of smartdeform_.asm at 0x008286E0-EF, bound by smartdeform code references (was ?DeformPointXAdd@@3HA); codex2 data3 packet, lane O280"

@@ -187,3 +187,5 @@ char const * const CrateNames[CRATE_COUNT] = {
 };
 
 GroundType Ground[LAND_COUNT];
+
+bool CrateWater[CRATE_COUNT];

@@ -153,7 +153,7 @@
     "??0Buffer@@QAE@PAXH@Z": 4424384,
     "??_7BSurface@@6B@": 7974648,
     "?Draw_Interface_Screen@@YIXPAVSurface@@ABV?$TRect@H@@_N@Z": 7289376,
-    "?WideScreenThreshold@@3HA": 8052080,
+    "?HighResWidth@@3HB": 8052080,
     "?Get_Title_Screen_Area@@YI?AV?$TRect@H@@XZ": 7282480,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0ABVSurface@@H_N@Z": 4732496,
     "?Blit_Block@@YIXAAVSurface@@AAVConvertClass@@ABV1@ABV?$TRect@H@@ABVPoint2D@@3PBEPBVBlitter@@HW4ZGradientType@@HH@Z": 4846496,
@@ -209,19 +209,6 @@
     "?IME_Stub3@@YIXXZ": 7569696,
     "?IME_Char_To_Wide@@YIGIJ@Z": 7569712,
     "?Load_Title_Screen@@YIXPBDPAVSurface@@PAVPaletteClass@@@Z": 7569808,
-    "?Error@RawFileClass@@UAEXHHPBD@Z": 6523696,
-    "?Set_Date_Time@RawFileClass@@UAE_NI@Z": 6525680,
-    "?Get_Date_Time@RawFileClass@@UAEIXZ": 6525600,
-    "?Close@BufferIOFileClass@@UAEXXZ": 4390304,
-    "?Write@BufferIOFileClass@@UAEHPBXH@Z": 4388912,
-    "?Size@BufferIOFileClass@@UAEHXZ": 4390272,
-    "?Seek@BufferIOFileClass@@UAEHHH@Z": 4390032,
-    "?Read@BufferIOFileClass@@UAEHPAXH@Z": 4389504,
-    "?Open@CDFileClass@@UAEHPBDH@Z": 4653648,
-    "?Open@CDFileClass@@UAEHH@Z": 4652560,
-    "?Is_Open@BufferIOFileClass@@UBE_NXZ": 4388608,
-    "?Is_Available@BufferIOFileClass@@UAE_NH@Z": 4388576,
-    "??_GCDFileClass@@UAEPAXI@Z": 4200784,
     "__purecall": 4950368,
     "??_GXSurface@@UAEPAXI@Z": 4264736,
     "?Error@CCFileClass@@UAEXHHPBD@Z": 4624384,
@@ -235,14 +222,7 @@
     "?Open@CCFileClass@@UAEHH@Z": 4624928,
     "?Is_Open@CCFileClass@@UBE_NXZ": 4624864,
     "?Is_Available@CCFileClass@@UAE_NH@Z": 4624800,
-    "?Delete@RawFileClass@@UAEHXZ": 6525504,
-    "?Create@RawFileClass@@UAEHXZ": 6525440,
-    "?Set_Name@CDFileClass@@UAEPBDPBD@Z": 4653392,
     "??_GCCFileClass@@UAEPAXI@Z": 4200864,
-    "??_R0?AVFileClass@@@8": 8177872,
-    "??_R0?AVRawFileClass@@@8": 8177896,
-    "??_R0?AVBufferIOFileClass@@@8": 8177928,
-    "??_R0?AVCDFileClass@@@8": 8177960,
     "??_R0?AVCCFileClass@@@8": 8177840,
     "?Get_Pixel_Clip@XSurface@@UBEHABVPoint2D@@ABV?$TRect@H@@@Z": 7815808,
     "?Put_Pixel_Clip@XSurface@@UAE_NABVPoint2D@@HABV?$TRect@H@@@Z": 7815936,
@@ -272,6 +252,26 @@
     "??_R0?AVSurface@@@8": 8184496,
     "??_R0?AVXSurface@@@8": 8184520,
     "??_R0?AVBSurface@@@8": 8184544,
+    "?Error@RawFileClass@@UAEXHHPBD@Z": 6523696,
+    "?Set_Date_Time@RawFileClass@@UAE_NI@Z": 6525680,
+    "?Get_Date_Time@RawFileClass@@UAEIXZ": 6525600,
+    "?Close@BufferIOFileClass@@UAEXXZ": 4390304,
+    "?Write@BufferIOFileClass@@UAEHPBXH@Z": 4388912,
+    "?Size@BufferIOFileClass@@UAEHXZ": 4390272,
+    "?Seek@BufferIOFileClass@@UAEHHH@Z": 4390032,
+    "?Read@BufferIOFileClass@@UAEHPAXH@Z": 4389504,
+    "?Open@CDFileClass@@UAEHPBDH@Z": 4653648,
+    "?Open@CDFileClass@@UAEHH@Z": 4652560,
+    "?Is_Open@BufferIOFileClass@@UBE_NXZ": 4388608,
+    "?Is_Available@BufferIOFileClass@@UAE_NH@Z": 4388576,
+    "?Delete@RawFileClass@@UAEHXZ": 6525504,
+    "?Create@RawFileClass@@UAEHXZ": 6525440,
+    "?Set_Name@CDFileClass@@UAEPBDPBD@Z": 4653392,
+    "??_GCDFileClass@@UAEPAXI@Z": 4200784,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVBufferIOFileClass@@@8": 8177928,
+    "??_R0?AVCDFileClass@@@8": 8177960,
     "?File_Name@RawFileClass@@UBEPBDXZ": 4200768,
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
     "?Can_Lock@Surface@@UBE_NHH@Z": 4264560,
@@ -354,7 +354,7 @@
           "resolved": 11689812
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565744,
@@ -422,7 +422,7 @@
           "resolved": 11689824
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565776,
@@ -474,7 +474,7 @@
           "resolved": 11690944
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565824,
@@ -526,7 +526,7 @@
           "resolved": 11690928
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565856,
@@ -578,7 +578,7 @@
           "resolved": 11690400
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565888,
@@ -630,7 +630,7 @@
           "resolved": 11689832
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565920,
@@ -682,7 +682,7 @@
           "resolved": 11689792
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565952,
@@ -766,7 +766,7 @@
           "resolved": 11690952
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7565984,
@@ -826,7 +826,7 @@
           "resolved": 11689840
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566048,
@@ -886,7 +886,7 @@
           "resolved": 11690392
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566096,
@@ -946,7 +946,7 @@
           "resolved": 11690936
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566144,
@@ -990,7 +990,7 @@
           "resolved": 11689818
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566192,
@@ -1042,7 +1042,7 @@
           "resolved": 11690384
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566208,
@@ -1158,7 +1158,7 @@
           "resolved": 8625256
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566240,
@@ -1570,7 +1570,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566336,
@@ -2287,7 +2287,7 @@
           "resolved": 7567709
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7566752,
@@ -2314,7 +2314,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7567952,
@@ -2374,7 +2374,7 @@
           "resolved": 304687
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7567968,
@@ -2426,7 +2426,7 @@
           "resolved": 304656
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568080,
@@ -2462,7 +2462,7 @@
           "resolved": 8227072
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568112,
@@ -2507,7 +2507,7 @@
           "resolved": 305344
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568128,
@@ -2560,7 +2560,7 @@
           "resolved": 312818
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568160,
@@ -2653,7 +2653,7 @@
           "resolved": 304445
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568208,
@@ -3026,7 +3026,7 @@
           "resolved": 7971896
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568336,
@@ -3110,7 +3110,7 @@
           "resolved": 302692
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568784,
@@ -3170,7 +3170,7 @@
           "resolved": 305089
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568848,
@@ -3358,7 +3358,7 @@
           "resolved": 11690992
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7568944,
@@ -3418,7 +3418,7 @@
           "resolved": 7972000
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569184,
@@ -3543,7 +3543,7 @@
           "resolved": 7569549
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569344,
@@ -3579,7 +3579,7 @@
           "resolved": 11691000
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569584,
@@ -3624,7 +3624,7 @@
           "resolved": 301927
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569600,
@@ -3668,7 +3668,7 @@
           "resolved": 301895
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569632,
@@ -3695,7 +3695,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569664,
@@ -3723,7 +3723,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569680,
@@ -3751,7 +3751,7 @@
         "/GR"
       ],
       "relocations": [],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569696,
@@ -3788,7 +3788,7 @@
           "resolved": 7971256
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569712,
@@ -3874,7 +3874,7 @@
         {
           "offset": 242,
           "kind": 6,
-          "symbol": "?WideScreenThreshold@@3HA",
+          "symbol": "?HighResWidth@@3HB",
           "target": 8052080,
           "addend": 0,
           "resolved": 8052080
@@ -3944,7 +3944,7 @@
           "resolved": 4291784520
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7569808,
@@ -3996,7 +3996,7 @@
           "resolved": 301312
         }
       ],
-      "source_sha256": "f717771c4cefe97ede4a2283d13974e17e27b6bc49eb08c7f6832154b9e9962c",
+      "source_sha256": "961141bae4cef4ddc23592d90afba472901d4e310ce59bb694d85d304761356f",
       "source": "src/winstub.cpp",
       "population": "rebuild-winstub",
       "source_order": 7570464,

@@ -312,7 +312,7 @@ void IonStormClass::Ion_Storm_Begin(int duration, int deferment, Cell cell, Hous
 	IsActive = true;
 	for (int index = 0; index < Houses.Count(); index++) {
 		if (Owner == NULL || !Owner->Is_Ally(Houses[index])) {
-			if (!Houses[index]->IsDefeated && !MuteSWLaunches) {
+			if (!Houses[index]->IsDefeated && !Session.MultiplayerObserver) {
 				Houses[index]->Begin_Radar_Blackout(duration);
 			}
 		}
